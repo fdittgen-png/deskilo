@@ -43,6 +43,19 @@ String purchaseStateLabel(
       PurchaseState.cancelled => l10n.purchasesStateCancelled,
     };
 
+/// The words of a purchase order's [state], for a place that does not hold the order. A closed rest is said with how much
+/// came of the order (`purchaseRestClosedText`); without it, and for a state this app does not know, the server's [wire]
+/// text is shown.
+String purchaseOrderStateLabel(AppLocalizations l10n, PurchaseOrderState state, {required String wire}) =>
+    switch (state) {
+      PurchaseOrderState.unknown || PurchaseOrderState.closed => l10n.unknownWireValue(wire),
+      PurchaseOrderState.draft => l10n.purchasesStateDraft,
+      PurchaseOrderState.sent => l10n.purchaseOrderStateSent,
+      PurchaseOrderState.partlyReceived => l10n.purchaseOrderStatePartlyReceived,
+      PurchaseOrderState.received => l10n.purchaseOrderStateReceived,
+      PurchaseOrderState.cancelled => l10n.purchaseOrderStateCancelled,
+    };
+
 /// #2576 — what a purchase line is for, in plain words; `unresolved` asks
 /// for a review.
 String purchasePurposeLabel(AppLocalizations l10n, PurchasePurpose purpose) =>

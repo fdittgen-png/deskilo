@@ -27,6 +27,14 @@
   "@purchaseOrderPickDate": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderProjectClosed": "This project is closed. The order keeps it until you choose another one.",
+  "@purchaseOrderProjectClosed": {
+    "description": "Under the project of a purchase order when that project was closed since."
+  },
+  "purchaseOrderProjectHidden": "This order is for a project you cannot open.",
+  "@purchaseOrderProjectHidden": {
+    "description": "On the page of a purchase order whose project the person may not read, instead of its link."
+  },
   "purchaseOrderNote": "Note to the supplier",
   "@purchaseOrderNote": {
     "description": "#3307 purchase orders"

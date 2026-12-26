@@ -1,0 +1,7 @@
+# restates project_work_v1 and save_purchase_order_v1 from their snapshots (supabase/schema/functions, pg_get_functiondef of
+# the replayed schema), which carry the earlier patches. Against them project_work_v1 gains 'documents' and nothing else;
+# save_purchase_order_v1 keeps, sets, takes off or refuses the project of an order, and refuses with a code, a field and a
+# reason what it refused with a general code; every sentence stands. pgTAP 1402 runs what is new; 762, 1381, 1391, 1392 and
+# 1398 run the project book, and 359, 360, 578, 597, 751, 901 and 975 the purchase order.
+project_work_v1@1402
+save_purchase_order_v1@1402

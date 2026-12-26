@@ -6,6 +6,8 @@
   "purchaseOrderSupplier": "Fournisseur",
   "purchaseOrderExpected": "Livraison prévue",
   "purchaseOrderPickDate": "Choisir la date de livraison prévue",
+  "purchaseOrderProjectClosed": "Ce projet est clôturé. La commande le conserve tant que vous n’en choisissez pas un autre.",
+  "purchaseOrderProjectHidden": "Cette commande est pour un projet que vous ne pouvez pas ouvrir.",
   "purchaseOrderNote": "Note au fournisseur",
   "purchaseOrderEmail": "Adresse e-mail d’envoi",
   "purchaseOrderLine": "Ligne {n}",

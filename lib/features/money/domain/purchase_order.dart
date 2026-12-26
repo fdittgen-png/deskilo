@@ -146,6 +146,7 @@ class PurchaseOrder {
     this.createdAt,
     this.stateWire = '',
     this.documentNumber,
+    this.projectId,
   });
 
   /// Reads `purchase_order_json` (0681) and a table row with its lines and
@@ -179,6 +180,7 @@ class PurchaseOrder {
       cancelReason: r.stringOr('cancel_reason'),
       closeReason: r.stringOr('close_reason'),
       documentNumber: r.stringOrNull('document_number'),
+      projectId: r.stringOrNull('project_id'),
       createdAt: DateTime.tryParse(
         r.stringOrNull('created_at') ?? r.stringOr('created_datetime'),
       ),
@@ -193,6 +195,9 @@ class PurchaseOrder {
   /// #5002 -- the number of the purchase-order series, drawn when the order was sent; null on a draft and on an
   /// order sent before the series (which shows its [reference]).
   final String? documentNumber;
+
+  /// The project it was ordered for; null for none.
+  final String? projectId;
 
   /// #5002 -- the number the order shows and prints: its series number once sent, its earlier number for an order sent
   /// before the series; null for a draft, which shows that it is one.
@@ -336,6 +341,7 @@ class PurchaseOrderDraft {
     this.expectedOn,
     this.note = '',
     this.recipientEmail = '',
+    this.project,
   });
 
   final String? orderId;
@@ -345,6 +351,9 @@ class PurchaseOrderDraft {
   final DateTime? expectedOn;
   final String note;
   final String recipientEmail;
+
+  /// The project the person chose, its id null for none; null where nothing is said of it: the order keeps its own.
+  final ({String? id})? project;
 
   /// What the lines come to before VAT, its VAT and both together: the
   /// summary beside the form, which the server recomputes on save.
@@ -385,6 +394,7 @@ class PurchaseOrderDraft {
     },
     'note': note.trim(),
     'recipient_email': recipientEmail.trim(),
+    if (project case (:final id)) 'project_id': id,
     'lines': [for (final l in lines) l.toJson()],
   };
 }

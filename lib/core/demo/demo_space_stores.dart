@@ -283,6 +283,7 @@ DemoSpaceStores _shop(DemoFixture fixture) {
 DemoSpaceStores _freelancer(DemoFixture fixture) {
   final stores = _withPurchases(fixture, DemoSpaceKey.freelancer);
   seedFreelancerPurchases(stores.buying.suppliers, stores.buying.purchases, fixture.seededAt);
+  seedFreelancerPurchaseOrder(stores.orders, fixture.seededAt);
   return stores;
 }
 

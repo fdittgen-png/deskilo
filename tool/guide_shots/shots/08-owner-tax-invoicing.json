@@ -1281,13 +1281,13 @@
    "link": "space=freelancer&persona=member&to=/money",
    "persona": "member",
    "view": "phone",
-   "shows": "the overview of a freelancer's project on a phone: customer, next event, the five figures and the sales by how far they are",
+   "shows": "the overview of a freelancer's project on a phone: customer, next event, the buttons New purchase order and Close project, the figures with the sales orders, the amounts, and the documents down to the oldest, its sales order",
    "full": false,
    "steps": [
     {
      "viewport": [
       390,
-      1000
+      1500
      ]
     },
     {
@@ -1295,12 +1295,10 @@
      "wait": 5000
     }
    ],
-   "clip": [
-    0,
-    0,
-    390,
-    787
-   ]
+   "cut": {
+    "below": "ORD-2026-0001",
+    "pad": 6
+   }
   },
   {
    "id": "user-invoicing-project-desk",
@@ -1308,13 +1306,13 @@
    "link": "space=freelancer&persona=member&to=/money",
    "persona": "member",
    "view": "desktop",
-   "shows": "the same project beside the list of projects in a wide window",
+   "shows": "the same project beside the list of projects in a wide window, down to its documents",
    "full": false,
    "steps": [
     {
      "viewport": [
       1280,
-      940
+      1400
      ]
     },
     {

@@ -56246,6 +56246,15 @@
   "@projectsAddToTeam": {
     "description": "Button that adds a partner to a project."
   },
+  "projectsAllDocuments": "{count, plural, one{All documents ({count})} other{All documents ({count})}}",
+  "@projectsAllDocuments": {
+    "description": "Under the newest documents of a project: shows all of them; count is how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectsAllWork": "All work",
   "@projectsAllWork": {
     "description": "Under the timeline of a project: opens its whole work."
@@ -56552,6 +56561,15 @@
   "@projectsDayOutside": {
     "description": "Shown under the day of a new entry that lies before the start or after the end of its project."
   },
+  "projectsDocumentsRest": "{count, plural, one{1 older document is not listed here} other{{count} older documents are not listed here}}",
+  "@projectsDocumentsRest": {
+    "description": "Under the full list of a project's documents: the oldest ones that the list leaves out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectsDoneOn": "done on {day}",
   "@projectsDoneOn": {
     "description": "In the line of an event of a project that was done; the day arrives formatted.",
@@ -56770,6 +56788,15 @@
   "@projectsHoursPositive": {
     "description": "Under the field \"Planned hours\" of a project when 0 was typed."
   },
+  "projectsInOtherCurrency": "{count, plural, one{1 document in another currency is not in these figures} other{{count} documents in another currency are not in these figures}}",
+  "@projectsInOtherCurrency": {
+    "description": "Under the figures of a project: documents that stand in none of them because no exchange rate is known.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectsInvoice": "Invoice time and sales",
   "@projectsInvoice": {
     "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
@@ -56940,6 +56967,16 @@
       }
     }
   },
+  "projectsOrdersInvoiced": "ordered, {amount} invoiced",
+  "@projectsOrdersInvoiced": {
+    "description": "Under what the customers of a project ordered, before VAT: that it is ordered, and how much of it stands on invoices; amount arrives formatted, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€4,000.00"
+      }
+    }
+  },
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
@@ -57024,6 +57061,10 @@
   "projectsSalesOnDraft": "On a draft",
   "@projectsSalesOnDraft": {
     "description": "Sales of a project on an invoice draft."
+  },
+  "projectsSalesOrdersInvoiced": "Sales orders, invoiced",
+  "@projectsSalesOrdersInvoiced": {
+    "description": "Among the amounts of a project: what of its sales orders stands on invoices, paid or not."
   },
   "projectsSalesPlanned": "Planned for later",
   "@projectsSalesPlanned": {
@@ -58062,6 +58103,14 @@
   "purchaseOrderPrint": "Print",
   "@purchaseOrderPrint": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderProjectClosed": "This project is closed. The order keeps it until you choose another one.",
+  "@purchaseOrderProjectClosed": {
+    "description": "Under the project of a purchase order when that project was closed since."
+  },
+  "purchaseOrderProjectHidden": "This order is for a project you cannot open.",
+  "@purchaseOrderProjectHidden": {
+    "description": "On the page of a purchase order whose project the person may not read, instead of its link."
   },
   "purchaseOrderQuantityDecimals": "At most six decimals",
   "@purchaseOrderQuantityDecimals": {
