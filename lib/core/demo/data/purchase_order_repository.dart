@@ -16,12 +16,12 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
-import '../../../features/money/domain/service_item.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
+import '../seed/demo_offer_domain.dart' show ServiceItem;
+import '../seed/purchasing/demo_purchasing_domain.dart';
 import 'purchases/demo_purchase_rules.dart' show demoFieldRefused, demoRefused;
 
 /// What the purchase order [orderId] still brings of one item, in the line's own unit; [draft]: it is not ordered yet.
@@ -340,12 +340,15 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   }
 
   @override
-  Future<PurchaseOrder> markSent(
-    String workspaceId,
-    String orderId,
-    int revision,
-    String requestId,
-  ) async {
+  Future<PurchaseOrder> markSent(String workspaceId, String orderId, int revision, String requestId) =>
+      _markSent(orderId, revision, requestId, 'print');
+
+  /// Marks the draft [orderId] as sent through the link: the order an accepted quote of a linked business becomes.
+  Future<PurchaseOrder> markSentByLink(String orderId, int revision, String requestId) =>
+      _markSent(orderId, revision, requestId, 'linked');
+
+  /// The draft [orderId] at its [revision] is sent, [via] the way it went.
+  Future<PurchaseOrder> _markSent(String orderId, int revision, String requestId, String via) async {
     if (_requests[requestId] case final done?) return done;
     final i = _index(orderId);
     if (i < 0) throw _refused('unknown purchase order');
@@ -358,7 +361,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return _requests[requestId] = orders[i] = _with(
       o,
       state: PurchaseOrderState.sent,
-      sent: (at: now(), via: 'print'),
+      sent: (at: now(), via: via),
     );
   }
 

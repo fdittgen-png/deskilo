@@ -12,10 +12,12 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../storage/start_page_store.dart';
 import '../text/collation.dart';
 import 'data/demo_overview_kpi_repository.dart';
+import 'data/fake_counterparts.dart' show Counterpart;
 import 'dataset/demo_dataset_domain.dart' show Member, MemberStatus, eventsAwaitingDecisionBy, mayDecideAlone;
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
 import 'routing/demo_routing_features.dart' show BusinessWaiting, MyWaitingPort, myWaitingPortProvider;
+import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
 
 /// The Demo's summary in place of the server's.
 List<Override> demoBusinessesSummaryOverrides(DemoFixture fixture) => [
@@ -25,7 +27,7 @@ List<Override> demoBusinessesSummaryOverrides(DemoFixture fixture) => [
 ];
 
 /// What waits for the persona of [_fixture] in each of their businesses: the requests that business's own inbox asks
-/// them to decide, so that Open shows as many as Me said.
+/// them to decide, so that Open shows as many as Me said, and what a linked business sent and was not answered.
 @visibleForTesting
 class DemoMyWaiting implements MyWaitingPort {
   DemoMyWaiting(this._fixture);
@@ -38,7 +40,7 @@ class DemoMyWaiting implements MyWaitingPort {
       if (member.status == MemberStatus.active) await _of(member),
   ];
 
-  /// The requests of the one business [member] belongs to, with the time of the oldest.
+  /// What waits in the one business [member] belongs to, with the time of the oldest.
   Future<BusinessWaiting> _of(Member member) async {
     final id = member.workspaceId;
     final events = _fixture.space(DemoSpaceKey.of(id)).events;
@@ -50,8 +52,12 @@ class DemoMyWaiting implements MyWaitingPort {
       decisions: await events.fetchDecisions(id, [for (final e in all) e.id]),
       alone: mayDecideAlone(member, all) ? (await events.fetchDecisionOverview(id)).alone : const {},
     );
-    final times = [for (final e in waiting) e.createdAt]..sort();
-    return BusinessWaiting(workspaceId: id, count: waiting.length, since: times.firstOrNull);
+    final orders = [
+      for (final c in await demoCounterparts(_fixture).of(id) ?? const <Counterpart>[])
+        if (c.canAnswer) c,
+    ];
+    final times = [for (final e in waiting) e.createdAt, for (final c in orders) c.proposedAt]..sort();
+    return BusinessWaiting(workspaceId: id, count: waiting.length + orders.length, since: times.firstOrNull);
   }
 }
 

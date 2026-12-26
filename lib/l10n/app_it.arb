@@ -6361,6 +6361,66 @@
   "counterSaleTotal": "Totale {amount}",
   "counterSaleTotalLabel": "Totale",
   "counterSaleWaitingTitle": "In attesa della risposta della carta",
+  "counterpartAccept": "Accetta",
+  "counterpartAcceptBuys": "Crea il Suo ordine di acquisto per {amount} netti e avvisa {business}.",
+  "counterpartAcceptSells": "Crea la bozza di un ordine di vendita e avvisa {business}.",
+  "counterpartAccepted": "{business} ha accettato.",
+  "counterpartAcceptedQuote": "{business} ha accettato questo preventivo. Ne crei il Suo ordine di vendita quando vuole.",
+  "counterpartAddItem": "Aggiungi ai miei articoli",
+  "counterpartAskChange": "Chiedi una modifica",
+  "counterpartBeingChanged": "{business} lo sta modificando. Tornerà come nuova versione.",
+  "counterpartChangeOrder": "Lo chiarisca con {business}, poi lo invii di nuovo.",
+  "counterpartChangeQuote": "Modifichi il preventivo e invii la nuova versione. Poi lo invii di nuovo a {business}.",
+  "counterpartEnded": "Il collegamento con {business} è terminato. Questo documento resta com’è.",
+  "counterpartInItems": "Nei Suoi articoli",
+  "counterpartIsItem": "Il Suo articolo: {item}",
+  "counterpartItemAsSent": "L’ordine inviato mantiene la riga così com’è. L’articolo esiste da ora in poi.",
+  "counterpartItemLineChanged": "La bozza del Suo ordine è stata modificata nel frattempo. Aggiunga Lei l’articolo alla sua riga.",
+  "counterpartLineAdded": "Riga aggiunta: {line}",
+  "counterpartLineChanged": "{line}: dettagli modificati",
+  "counterpartLineRemoved": "Riga rimossa: {line}",
+  "counterpartLineTimes": "{quantity} × {price}",
+  "counterpartMadeFrom": "Creato da {reference} di {business}.",
+  "counterpartNet": "{amount} netti",
+  "counterpartNetTotal": "Totale netto: {amount}",
+  "counterpartNewVersion": "{business} ha inviato una nuova versione mentre questo era aperto. Ora è qui. Non è stato ancora risposto nulla.",
+  "counterpartNewer": "{business} ha ancora la versione precedente.",
+  "counterpartNoCode": "Il fornitore non indica alcun codice articolo: il prossimo ordine non troverà questo articolo da solo.",
+  "counterpartNoDay": "(nessun giorno)",
+  "counterpartOpenOrder": "Apri il mio ordine",
+  "counterpartOpenSalesOrder": "Apri il mio ordine di vendita",
+  "counterpartOrderMade": "Accettato. Il Suo ordine è creato.",
+  "counterpartOwnVat": "Tutti gli importi sono netti. La Sua IVA compare nel Suo documento.",
+  "counterpartPriceChanged": "{line}: prezzo {now}, prima {before}",
+  "counterpartProposalsTitle": "Inviato da aziende collegate",
+  "counterpartQuantityChanged": "{line}: quantità {now}, prima {before}",
+  "counterpartReason": "Che cosa deve cambiare",
+  "counterpartReasonHint": "{business} legge il Suo motivo e può inviare una nuova versione.",
+  "counterpartReasonMissing": "Scriva che cosa deve cambiare.",
+  "counterpartRefused": "Non è stato fatto. Nulla è cambiato.",
+  "counterpartReturned": "Rimandato a {business}.",
+  "counterpartSalesOrderMade": "Accettato. La bozza del Suo ordine di vendita è creata.",
+  "counterpartSameTerms": "Le stesse condizioni di prima",
+  "counterpartSeeTerms": "Vedi quanto concordato",
+  "counterpartSend": "Invia a {business} in DesKilo",
+  "counterpartSendAgain": "Invia di nuovo",
+  "counterpartSendBack": "Rimanda indietro",
+  "counterpartSendHint": "{business} legge le condizioni e risponde nel proprio DesKilo. Nulla viene inserito due volte.",
+  "counterpartSendHintSeveral": "Scelga l’azienda a cui inviarlo. Legge le condizioni e risponde nel proprio DesKilo. Nulla viene scritto due volte.",
+  "counterpartSendNew": "Invia la nuova versione",
+  "counterpartSentBack": "{business} lo ha rimandato indietro: {reason}",
+  "counterpartSentBackByUs": "Rimandato indietro: {reason}",
+  "counterpartTitle": "Con {business}",
+  "counterpartTitleSeveral": "Con un’azienda collegata",
+  "counterpartTotalChanged": "Totale netto {now}, prima {before}",
+  "counterpartUnreached": "Non è arrivata alcuna risposta. Prema di nuovo: nulla viene fatto due volte.",
+  "counterpartValidChanged": "Valido fino al {now}, prima {before}",
+  "counterpartValidUntil": "Valido fino al {date}",
+  "counterpartVersionOf": "Versione {version}, {date}: {amount} netti",
+  "counterpartVersions": "Versioni",
+  "counterpartWaits": "In attesa di {business} dal {date}, versione {version}.",
+  "counterpartWantedChanged": "Richiesto per il {now}, prima {before}",
+  "counterpartWordsChanged": "La riga ora si chiama {now}, prima {before}",
   "countryChangeBody": "In {country} queste funzionalità non sono disponibili e smettono di funzionare: {features}. I loro interruttori vengono conservati: tornano se reimposta il paese.",
   "@countryChangeBody": {
     "description": "#2454 country change",
@@ -11154,6 +11214,8 @@
   },
   "featureIntakeStoppedNote": "Disattivato: non inizia nulla di nuovo; ciò che è già aperto può ancora essere gestito e chiuso.",
   "featureIntakeUnconfirmedNote": "Disattivato: non inizia nulla di nuovo. Questo server non ha potuto confermare che ciò che è già aperto resti gestibile; non ci conti.",
+  "featureInterWorkspaceOrdersDesc": "Si invia un preventivo o un ordine a un’azienda collegata. L’azienda accetta e il suo ordine nasce da quello ricevuto: nulla si scrive due volte. Entrambe le aziende attivano questa funzione.",
+  "featureInterWorkspaceOrdersTitle": "Ordini con aziende collegate",
   "featureInvoiceAddressWindow": "Finestra indirizzo",
   "@featureInvoiceAddressWindow": {
     "description": "Features screen name for the #869 window-envelope address placement flag"
@@ -17949,6 +18011,15 @@
   "linkedInvoiceTaxWithoutRate": "{line}: il venditore indica {tax} di IVA senza le aliquote. Resta così com’è.",
   "linkedInvoiceTitle": "Fattura {number} di {seller}",
   "linkedInvoicesTitle": "Fatture di attività collegate",
+  "linkedOrderRefusedAnswered": "Questa proposta ha già ricevuto una risposta.",
+  "linkedOrderRefusedCopy": "La copia di un’azienda non scambia ordini con un’azienda reale.",
+  "linkedOrderRefusedCurrency": "Le due aziende non usano la stessa valuta.",
+  "linkedOrderRefusedDocument": "Le righe di questo documento non si possono trasmettere così come sono.",
+  "linkedOrderRefusedFeature": "Gli ordini con aziende collegate non sono attivi in entrambe le aziende con gli ordini necessari.",
+  "linkedOrderRefusedLinePrice": "La riga {line} non ha un prezzo in centesimi interi che dia il suo totale. Occorre cambiare il prezzo o la quantità e proporla di nuovo.",
+  "linkedOrderRefusedNoLink": "Le due aziende non sono più collegate in entrambe le direzioni. Occorre collegarle di nuovo e inviare ancora la proposta.",
+  "linkedOrderRefusedService": "Questa riga è un servizio. Non ha bisogno di un articolo in magazzino.",
+  "linkedOrderRefusedStale": "Il documento è cambiato da quando è stato aperto. Occorre riaprirlo e guardare la versione attuale.",
   "linkedRentalsNoCharge": "ancora nessun addebito",
   "linkedRentalsSpan": "Dal {from} al {until}",
   "linkedRentalsTitle": "Che cosa noleggia dalle aziende collegate",
@@ -23175,6 +23246,7 @@
   "purchaseOrderSendLost": "Non è arrivata",
   "purchaseOrderSendRefused": "L’e-mail è stata rifiutata: {reason}. L’ordine resta una bozza.",
   "purchaseOrderSendUnconfirmed": "Nessuna risposta confermata. Verifica con il fornitore prima di inviare di nuovo.",
+  "purchaseOrderSentLinked": "Ordinato tramite il collegamento con questo fornitore",
   "purchaseOrderSentTo": "Inviato a {recipient}",
   "purchaseOrderStateCancelled": "Annullato",
   "purchaseOrderStatePartlyReceived": "Ricevuto in parte",
@@ -23959,6 +24031,7 @@
   "quoteConvertReviewed": "Ho rivisto questa fattura",
   "quoteConvertWouldBe": "La fattura sarebbe di {amount}",
   "quoteDecisionByIssuer": "Registrato da lei, come emittente: {source}, il {date}. È l'annotazione della risposta, non la firma del cliente.",
+  "quoteDecisionByLinkedBusiness": "Accettato dall’impresa collegata nel suo DesKilo, il {date}.",
   "quoteDecisionNote": "Nota: {note}",
   "quoteDepositAmount": "Importo IVA inclusa",
   "quoteDepositAmountBelow": "Un acconto è maggiore di zero e minore del totale di {amount}.",
@@ -27770,6 +27843,7 @@
   "searchWordsFunctionEinvoiceCustomerDelivery": "ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma",
   "searchWordsFunctionEmployees": "personale, stipendio, salario, contratto di lavoro",
   "searchWordsFunctionGoodsDelivery": "numero di serie, partita, spedire, dare la merce",
+  "searchWordsFunctionInterWorkspaceOrders": "azienda collegata, ordine partner, fornitore, cliente, preventivo accettato, ordine condiviso",
   "searchWordsFunctionInvoiceCreditNotes": "rimborso, rimborsare, annullare una fattura, storno",
   "searchWordsFunctionMemberDataExport": "eliminare i miei dati, eliminare account",
   "searchWordsFunctionMultiSite": "filiale, succursale, secondo negozio",
@@ -38374,6 +38448,10 @@
   "@vatDeclarationBasisPayment": {
     "description": "#896 vat exigibility: vatDeclarationBasisPayment"
   },
+  "vatDeclarationBasisPaymentGoodsApart": "Base: servizi all'incasso (IVA sui pagamenti ricevuti nel periodo), beni alla consegna.",
+  "@vatDeclarationBasisPaymentGoodsApart": {
+    "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
+  },
   "vatDeclarationBasisServicePeriod": "Base: periodo della prestazione (IVA nel mese in cui la prestazione è eseguita; acconti nel mese dell'incasso).",
   "@vatDeclarationBasisServicePeriod": {
     "description": "#2355 vat tax point: vatDeclarationBasisServicePeriod"
@@ -38404,9 +38482,17 @@
   "@vatExigibilityPayment": {
     "description": "#896 vat exigibility: vatExigibilityPayment"
   },
+  "vatExigibilityPaymentGoodsApart": "Servizi all'incasso, beni alla consegna",
+  "@vatExigibilityPaymentGoodsApart": {
+    "description": "The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment."
+  },
   "vatExigibilitySubtitle": "La regola di legge dipende dal Paese: l'incasso in Francia, il mese della prestazione in Germania e Spagna, la fattura o il pagamento se anteriore in Italia, nel Regno Unito e in Canada, la fattura in Svizzera. Decide ciò che un periodo dichiara ed è stampata su ogni fattura.",
   "@vatExigibilitySubtitle": {
     "description": "#896 vat exigibility: vatExigibilitySubtitle"
+  },
+  "vatExigibilitySubtitleGoodsApart": "In Francia l'IVA sulle prestazioni di servizi è dovuta all'incasso, o con la fattura se Lei ha optato per i débits. L'IVA sui beni che Lei vende è dovuta alla consegna, anche se la fattura non è pagata. La Sua scelta riguarda i servizi; vale per le nuove fatture e vi è stampata.",
+  "@vatExigibilitySubtitleGoodsApart": {
+    "description": "Help under that choice for a French seller. \"Debits\" is the French option for paying the tax with the invoice; it covers services only."
   },
   "vatExigibilityTitle": "Esigibilità dell’IVA",
   "@vatExigibilityTitle": {
@@ -38666,7 +38752,7 @@
       }
     }
   },
-  "vatTaxPointNoticeFr": "In Francia le prestazioni di servizi sono tassate all'incasso, salvo opzione per i débits. Questo spazio non ha mai scelto: le sue dichiarazioni seguono ora gli incassi. Se ha optato per i débits, lo scelga in Identità legale e fatturazione elettronica.",
+  "vatTaxPointNoticeFr": "In Francia l'IVA sulle prestazioni di servizi è dovuta all'incasso, salvo opzione per i débits; quella sui beni venduti è dovuta alla consegna. Questo spazio non ha mai scelto: le sue dichiarazioni seguono gli incassi per i servizi e le consegne per i beni. Se Lei ha optato per i débits, lo scelga in Identità legale e fatturazione elettronica.",
   "@vatTaxPointNoticeFr": {
     "description": "#2355 vat tax point: vatTaxPointNoticeFr"
   },

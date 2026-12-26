@@ -9,6 +9,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../domain/counterpart.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/delivery_destination.dart';
 import '../../domain/goods_delivery.dart';
@@ -16,6 +17,7 @@ import '../../domain/order_next_step.dart';
 import '../../domain/sales_contribution.dart' show SalesContributionSource;
 import '../../providers/billing_customer_providers.dart';
 import '../goods_delivery_section.dart';
+import '../orders/counterpart_card.dart';
 import '../orders/sales_contribution_section.dart';
 import '../quote_print.dart';
 import '../screens/money_view_data.dart';
@@ -90,6 +92,13 @@ class QuotePageContent extends ConsumerWidget {
           next: canIssue
               ? null
               : quoteSteps(quote, ordersOn: MoneyViewData.gates(ref).salesOrdersOn).where((s) => s.writes).firstOrNull,
+        ),
+        CounterpartCard(
+          workspaceId: workspaceId,
+          kind: CounterpartKind.quote,
+          documentId: quote.id,
+          partyId: quote.subjectId,
+          revision: quote.status == QuoteStatus.sent && quote.draft == null ? quote.current?.revision : null,
         ),
         if (shown != null) ...[
           const SizedBox(height: AppSpacing.md),

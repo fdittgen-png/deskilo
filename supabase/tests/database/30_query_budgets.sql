@@ -712,11 +712,10 @@ select is(current_setting('deskilo.scale.period'), 'clean clean clean clean 2000
   'a month of 2 000 customers adds up, each of its 4 000 documents still to be exported');
 select cmp_ok(current_setting('deskilo.scale.own_ms')::int, '<', 8000,
   'its receivables, provider money, checks and exports are read within the time a statement of a signed-in person has');
--- The fifth section reads the books (compute_postings). Beside three other test files this machine takes 8 to 9 seconds for
--- the whole; the ceiling is loose on purpose and only catches a time that grows with the square of the documents of a day.
--- It does not promise that the check ends within the 8 seconds of a signed-in person's statement.
-select cmp_ok(current_setting('deskilo.scale.period_ms')::int, '<', 15000,
-  format('the whole check of 2 000 customers does not grow with the square of its documents (%s ms, %s ms of it without the postings)',
+-- The whole, with the books (compute_postings), ends within that time too: two seconds on a machine of ours, where it took up
+-- to four while each customer's statement was read on its own. Two thirds of what is left are the books.
+select cmp_ok(current_setting('deskilo.scale.period_ms')::int, '<', 8000,
+  format('the whole check of 2 000 customers ends within the time a statement of a signed-in person has (%s ms, %s ms of it without the postings)',
          current_setting('deskilo.scale.period_ms'), current_setting('deskilo.scale.own_ms')));
 
 select * from finish();
