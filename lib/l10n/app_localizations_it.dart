@@ -37366,6 +37366,75 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String movedValueActive(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'attivo',
+      'other': 'non attivo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueBy(String name, String date) {
+    return 'Modificato da $name il $date.';
+  }
+
+  @override
+  String get movedValueKeep => 'Tieni il mio';
+
+  @override
+  String get movedValueNone => 'vuoto';
+
+  @override
+  String movedValueSentence(String what, String now, String seen) {
+    return '$what ora è $now; Lei ha visto $seen.';
+  }
+
+  @override
+  String get movedValueStandardRate => 'l’aliquota ordinaria';
+
+  @override
+  String movedValueSwitch(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'attivato',
+      'other': 'disattivato',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueTake(String value) {
+    return 'Prendi $value';
+  }
+
+  @override
+  String get movedValueTakeText => 'Prendi il testo salvato';
+
+  @override
+  String movedValueWhat(String field, String label) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'Il nome',
+      'price_cents': 'Il prezzo',
+      'active': 'L’articolo',
+      'vat_rate_id': 'L’aliquota IVA',
+      'description': 'La descrizione',
+      'duration_minutes': 'La durata in minuti',
+      'category_id': 'La categoria',
+      'other': '«$label»',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueWhen(String date) {
+    return 'Modificato il $date.';
+  }
+
+  @override
+  String get movedValuesTitle =>
+      'Nel frattempo qualcun altro ha cambiato questo';
+
+  @override
   String get myBadgeTitle => 'Il mio badge';
 
   @override

@@ -41,7 +41,7 @@ Future<InMemorySessionResources> _formWithAna(WidgetTester tester, {required boo
   final money = DemoMoney();
   final yoga = await money.commercialTerms.createService('ws-1',
       name: 'Yoga', priceCents: 1500, details: const ServiceDetails(durationMinutes: 60));
-  await money.commercialTerms.updateService(yoga.id,
+  await money.commercialTerms.updateService(yoga,
       const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)));
   final resources = InMemorySessionResources(
     offered: (_, _) async => true,

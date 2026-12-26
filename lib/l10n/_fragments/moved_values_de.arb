@@ -1,0 +1,15 @@
+{
+  "@@locale": "de",
+  "movedValueWhat": "{field, select, name{Der Name} price_cents{Der Preis} active{Der Artikel} vat_rate_id{Der MwSt.-Satz} description{Die Beschreibung} duration_minutes{Die Dauer in Minuten} category_id{Die Kategorie} other{„{label}“}}",
+  "movedValueSentence": "{what} ist jetzt {now}, Sie haben {seen} gesehen.",
+  "movedValueBy": "Geändert von {name} am {date}.",
+  "movedValueWhen": "Geändert am {date}.",
+  "movedValueTake": "{value} übernehmen",
+  "movedValueTakeText": "Den gespeicherten Text übernehmen",
+  "movedValueKeep": "Meine Angabe behalten",
+  "movedValueNone": "leer",
+  "movedValueStandardRate": "der Standardsatz",
+  "movedValueActive": "{on, select, yes{aktiv} other{nicht aktiv}}",
+  "movedValueSwitch": "{on, select, yes{ein} other{aus}}",
+  "movedValuesTitle": "Das hat inzwischen jemand anders geändert"
+}

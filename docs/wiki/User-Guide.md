@@ -4513,7 +4513,8 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 
 - **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
 - **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
-- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When somebody else changed the unit, the barcode or a switch in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When somebody else changed the name, the price, the VAT rate or the description in the meantime**, nothing is overwritten. The form stays open and says under the field what is stored now and what you saw. **Take €4.80** puts the stored value into the field, and you save as usual. **Keep mine** stores what you typed; the form saves by itself once no such question is open. Until then nothing else of the form is stored, except that an item you take off sale is taken off at once.
 - **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
 - **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
@@ -7785,6 +7786,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 **Good to know**
 
 - A service is never deleted, only deactivated, because invoices refer to it.
+- When somebody else changed the same field of a service while you had it open, nothing is overwritten: the form says under the field what is stored now and what you saw, and you take that value or keep yours.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
 - To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.

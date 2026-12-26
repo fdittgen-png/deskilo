@@ -104,7 +104,7 @@ Future<_Studio> _pump(
       details: ServiceDetails(durationMinutes: minutes),
     );
     await money.commercialTerms.updateService(
-      made.id,
+      made,
       const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)),
     );
     return made.id;

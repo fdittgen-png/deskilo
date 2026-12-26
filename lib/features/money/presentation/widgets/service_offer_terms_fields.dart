@@ -108,7 +108,7 @@ class ServiceOfferTermsFields extends ConsumerWidget {
             value: draft.unit,
             items: [
               (null, l10n.serviceOfferNotStated),
-              for (final u in ServiceOfferUnit.values) (u, _unitLabel(l10n, u)),
+              for (final u in ServiceOfferUnit.values) (u, serviceOfferUnitLabel(l10n, u)),
             ],
             onChanged: (u) => draft.unit = u,
           ),
@@ -120,7 +120,7 @@ class ServiceOfferTermsFields extends ConsumerWidget {
             items: [
               (null, l10n.serviceOfferNotStated),
               for (final r in {...serviceOfferResources, ?draft.resource})
-                (r, _resourceLabel(l10n, r)),
+                (r, serviceOfferResourceLabel(l10n, r)),
             ],
             onChanged: (r) => draft.resource = r,
           ),
@@ -148,7 +148,7 @@ class ServiceOfferTermsFields extends ConsumerWidget {
                 ...serviceOfferEligibilities,
                 ?draft.eligibility,
               })
-                (e, _eligibilityLabel(l10n, e)),
+                (e, serviceOfferEligibilityLabel(l10n, e)),
             ],
             onChanged: (e) => draft.eligibility = e,
           ),
@@ -168,14 +168,15 @@ class ServiceOfferTermsFields extends ConsumerWidget {
   }
 }
 
-String _unitLabel(AppLocalizations l10n, ServiceOfferUnit u) => switch (u) {
+/// What the form calls the unit [u].
+String serviceOfferUnitLabel(AppLocalizations l10n, ServiceOfferUnit u) => switch (u) {
   ServiceOfferUnit.session => l10n.serviceOfferUnitSession,
   ServiceOfferUnit.day => l10n.serviceOfferUnitDay,
   ServiceOfferUnit.month => l10n.serviceOfferUnitMonth,
 };
 
 /// The words of the resource types this app offers; one a newer app or a file stored is shown as it is.
-String _resourceLabel(AppLocalizations l10n, String r) =>
+String serviceOfferResourceLabel(AppLocalizations l10n, String r) =>
     _resourceWords[r]?.call(l10n) ?? r;
 
 final Map<String, String Function(AppLocalizations)> _resourceWords = {
@@ -188,7 +189,8 @@ final Map<String, String Function(AppLocalizations)> _resourceWords = {
   'appointment': (l) => l.serviceOfferResourceAppointment,
 };
 
-String _eligibilityLabel(AppLocalizations l10n, String e) =>
+/// What the form calls those who may take the offer; a value it does not know is said as it is stored.
+String serviceOfferEligibilityLabel(AppLocalizations l10n, String e) =>
     _eligibilityWords[e]?.call(l10n) ?? e;
 
 final Map<String, String Function(AppLocalizations)> _eligibilityWords = {
