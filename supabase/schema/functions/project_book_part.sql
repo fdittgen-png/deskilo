@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.project_book_part(w uuid, op text, data jsonb)
 AS $function$
 declare
  most constant int := 1000;
+ longest constant interval := make_interval(days => 400);
  buys boolean := public.has_permission(w,'managePurchases');
  only_project uuid := case when op='entries' then (data->>'project')::uuid end;
  since timestamptz := (data->>'from')::timestamptz;
@@ -48,7 +49,7 @@ begin
   if since is null then perform public.refuse('DKG11', '{"field": "from", "reason": "missing"}'::jsonb, 'a begin is required'); end if;
   if until is null then perform public.refuse('DKG11', '{"field": "to", "reason": "missing"}'::jsonb, 'an end is required'); end if;
   if until<=since then perform public.refuse('DKG11', '{"field": "to", "reason": "before_start"}'::jsonb, 'the end lies before the begin'); end if;
-  if until>since+interval '400 days' then perform public.refuse('DKG11', '{"field": "to", "reason": "too_long"}'::jsonb, 'at most 400 days are read at once'); end if;
+  if until>since+longest then perform public.refuse('DKG11', '{"field": "to", "reason": "too_long"}'::jsonb, 'at most 400 days are read at once'); end if;
   select count(*) into in_all from public.project_entries b where b.workspace_id=w and b.at_time>=since and b.at_time<until and (b.supplier is null or buys);
   page:=array(select b from public.project_entries b where b.workspace_id=w and b.at_time>=greatest(since,last_hour) and b.at_time<until
     and (b.supplier is null or buys) and (after is null or (b.at_time,b.id)>(last_hour,last_id))

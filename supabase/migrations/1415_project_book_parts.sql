@@ -27,6 +27,7 @@ create function public.project_book_part(w uuid, op text, data jsonb)
 as $function$
 declare
  most constant int := 1000;
+ longest constant interval := make_interval(days => 400);
  buys boolean := public.has_permission(w,'managePurchases');
  only_project uuid := case when op='entries' then (data->>'project')::uuid end;
  since timestamptz := (data->>'from')::timestamptz;
@@ -67,7 +68,7 @@ begin
   if since is null then perform public.refuse('DKG11', '{"field": "from", "reason": "missing"}'::jsonb, 'a begin is required'); end if;
   if until is null then perform public.refuse('DKG11', '{"field": "to", "reason": "missing"}'::jsonb, 'an end is required'); end if;
   if until<=since then perform public.refuse('DKG11', '{"field": "to", "reason": "before_start"}'::jsonb, 'the end lies before the begin'); end if;
-  if until>since+interval '400 days' then perform public.refuse('DKG11', '{"field": "to", "reason": "too_long"}'::jsonb, 'at most 400 days are read at once'); end if;
+  if until>since+longest then perform public.refuse('DKG11', '{"field": "to", "reason": "too_long"}'::jsonb, 'at most 400 days are read at once'); end if;
   select count(*) into in_all from public.project_entries b where b.workspace_id=w and b.at_time>=since and b.at_time<until and (b.supplier is null or buys);
   page:=array(select b from public.project_entries b where b.workspace_id=w and b.at_time>=greatest(since,last_hour) and b.at_time<until
     and (b.supplier is null or buys) and (after is null or (b.at_time,b.id)>(last_hour,last_id))
@@ -107,7 +108,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def, 'if op not in (''list'',''draft'',''overview'') then', 'if op not in (''list'',''projects'',''entries'',''dated'',''draft'',''overview'') then');
   v_def := pg_temp.anchor_replace(v_def, ' elsif op=''overview'' then',
     ' elsif op in (''projects'',''entries'',''dated'') then' || chr(10) || '  return public.project_book_part(w,op,data);' || chr(10) || ' elsif op=''overview'' then');
-  if v_def is null then raise exception '1415: project_work_v1 is not the function this file extends'; end if;
+  if v_def is null then raise exception '1415: the project_work_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end $do$;
 
