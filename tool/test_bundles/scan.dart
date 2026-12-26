@@ -50,10 +50,11 @@ String? unbundleableReason(
   if (_golden.hasMatch(source)) {
     return 'its goldens resolve against its own location';
   }
-  if (source.contains('loadRealFonts') || _sheetFontsAlways.hasMatch(source)) {
+  if (source.contains('loadRealFonts') || source.contains('FontLoader(') || _sheetFontsAlways.hasMatch(source)) {
     // real fonts stay loaded in the engine for the rest of the isolate: every later file of the bundle measures its
     // text with them and lays out differently (desk_filter_line at 1100 px after desk_booking_chip; desk_guards'
-    // stretched sentence on one line after desk_guard_till, which loads them through loadSheetFonts(always: true))
+    // stretched sentence on one line after desk_guard_till, which loads them through loadSheetFonts(always: true); the
+    // search of My places in the open after personal_first_visit, which has a FontLoader of its own)
     return 'it loads real fonts for the whole isolate';
   }
   if (_timeZones.hasMatch(source)) {

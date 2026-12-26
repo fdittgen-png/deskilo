@@ -755,7 +755,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 - **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
 - **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
-- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe. L'interruttore **Tempo dei membri**, in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features), è a parte: con esso i membri del team di un progetto [registrano da sé le proprie ore](Guida-utente#registrare-il-suo-tempo-su-un-progetto).
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe. L'interruttore **Tempo dei membri**, in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features), si attiva insieme: i membri del team di un progetto [registrano da sé le proprie ore](Guida-utente#registrare-il-suo-tempo-su-un-progetto).
 - **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
 - **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
 - **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.

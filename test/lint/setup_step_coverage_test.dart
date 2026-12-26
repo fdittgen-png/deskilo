@@ -189,7 +189,7 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.instanceWizard,
   // Project schedule: nothing to set up.
   WorkspaceFeature.projectSchedule,
-  // Members' time: the switch and one setting, no step of its own yet.
+  // Members' time: the switch, which comes with the projects, and one setting; no step of its own.
   WorkspaceFeature.projectTime,
   // Bring data from a file: nothing to set up.
   WorkspaceFeature.dataTakeOn,

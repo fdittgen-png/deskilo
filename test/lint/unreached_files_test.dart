@@ -61,6 +61,8 @@ const Map<String, String> _reviewed = {
       'workspace_export_sources.dart',
   'lib/features/workspace/domain/workspace_export_sources_sessions.dart':
       'workspace_export_sources.dart',
+  'lib/features/workspace/domain/workspace_export_sources_stock.dart':
+      'workspace_export_sources.dart',
 };
 
 void main() {
