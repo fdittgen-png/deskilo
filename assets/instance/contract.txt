@@ -8508,7 +8508,7 @@ routine public.workspaces_administrator_role() -> trigger | function | definer |
 routine public.workspaces_cash_reasons_seed() -> trigger | function | definer | volatile | exec:service_role | body:5717d0edd480
 routine public.workspaces_delegated_columns() -> trigger | function | invoker | volatile | exec:service_role | body:62d32635919b
 routine public.workspaces_einvoice_address() -> trigger | function | definer | volatile | exec:service_role | body:1809b78de6b6
-routine public.workspaces_feature_marks() -> trigger | function | invoker | volatile | exec:service_role | body:4e16ea68ce8d
+routine public.workspaces_feature_marks() -> trigger | function | invoker | volatile | exec:service_role | body:20ed54b509b2
 routine public.workspaces_hosted_here() -> trigger | function | definer | volatile | exec:service_role | body:80161ebd0ca7
 routine public.workspaces_keep_live_since() -> trigger | function | invoker | volatile | exec:service_role | body:30fe0208b887
 routine public.workspaces_money_feature_guard() -> trigger | function | invoker | volatile | exec:service_role | body:07407883ec6d
