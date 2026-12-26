@@ -62,6 +62,7 @@ begin
   else
   perform set_config('deskilo.quote_conversion', v_draft.id::text, true);
   v_prep := public.preview_standalone_invoice_v1(p_workspace_id, v_draft.id, v_draft.revision);
+  v_rev.frozen := jsonb_set(v_rev.frozen, '{totals}', public.document_totals_less_deposit(v_rev.frozen -> 'totals', v_prep #> '{preview,lines}'));
   perform set_config('deskilo.quote_conversion', '', true);
   if jsonb_array_length(v_prep -> 'missing') = 0
      and ((v_prep #>> '{preview,total_cents}') is distinct from (v_rev.frozen #>> '{totals,total_cents}')

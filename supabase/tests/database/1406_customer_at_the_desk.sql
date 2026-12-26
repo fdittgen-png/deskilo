@@ -84,7 +84,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 -- 5 Dirk, who checks people in and reads the directory, but books for nobody; 6 the owner of another business; 7 Gaston, who
 -- is no member and buys a pass online; 8 Paul, a member without any of these rights
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'desk1405-' || n || '@example.test',
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'desk1406-' || n || '@example.test',
        '', now(), now(), now() from generate_series(1, 8) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, default_locale) values

@@ -54,6 +54,9 @@ begin
   if v_inv.voided_at is not null then
     raise exception 'invoice already voided' using errcode = 'DKI03', detail = '{"reason": "voided"}';
   end if;
+  if public.deposit_deducted_by(p_invoice_id) is not null then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'deposit_deducted:' || public.deposit_deducted_by(p_invoice_id);
+  end if;
   if p_goods is not null then
     if coalesce(p_goods ->> 'to', '') not in ('origin', 'place', 'customer') then
       raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods';
@@ -173,6 +176,9 @@ begin
              sum((l #>> '{commercial,amounts,net_minor}')::bigint)::int as net
         from jsonb_array_elements(v_lines) l group by 1, 2) g;
 
+  if public.credit_note_lacks_deposit_line(v_inv, v_lines) then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'deposit_line';
+  end if;
   select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
   -- no profile behind the acting record (a guest's purchase): the business's name as the corrected invoice froze it
   if not found then

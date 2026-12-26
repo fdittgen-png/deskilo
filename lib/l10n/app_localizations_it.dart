@@ -46979,6 +46979,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalQuoteDepositCountry =>
+      'La fattura di acconto su un preventivo non è disponibile nel paese della sua azienda. Fatturi il preventivo per intero.';
+
+  @override
   String refusalReceiptLineTwice(String line) {
     return 'La riga $line compare due volte in questa consegna: inseritela una sola volta.';
   }
