@@ -15314,6 +15314,8 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
+  "invoicePdfDeposit": "Facture d'acompte",
+  "invoicePdfDepositNumber": "Facture d'acompte {number}",
   "invoicePdfDescription": "Description",
   "invoicePdfDueOn": "Échéance",
   "@invoicePdfDueOn": {
@@ -25645,6 +25647,10 @@
     "description": "#3851 report guide: meaning of currency"
   },
   "reportFieldMeaningDeclarationNote": "La mise en garde de la déclaration : vérifier avant de déposer",
+  "reportFieldMeaningDepositInvoice": "Vrai sur une facture d'acompte",
+  "@reportFieldMeaningDepositInvoice": {
+    "description": "report guide: meaning of deposit_invoice"
+  },
   "reportFieldMeaningDueDate": "La date d'échéance",
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"

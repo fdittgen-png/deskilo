@@ -43525,6 +43525,18 @@ abstract class AppLocalizations {
   /// **'Credit note'**
   String get invoicePdfCreditNote;
 
+  /// Title of the invoice that asks for a deposit on an accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit invoice'**
+  String get invoicePdfDeposit;
+
+  /// Title line of the plain deposit invoice; the number is the invoice reference, as text
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit invoice {number}'**
+  String invoicePdfDepositNumber(String number);
+
   /// PDF positions table column header
   ///
   /// In en, this message translates to:
@@ -74896,6 +74908,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The declaration\'s caution to verify before filing'**
   String get reportFieldMeaningDeclarationNote;
+
+  /// report guide: meaning of deposit_invoice
+  ///
+  /// In en, this message translates to:
+  /// **'True on an invoice that asks for a deposit'**
+  String get reportFieldMeaningDepositInvoice;
 
   /// #966 report guide: meaning of due_date
   ///

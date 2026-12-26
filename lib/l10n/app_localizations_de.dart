@@ -28593,6 +28593,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicePdfCreditNote => 'Gutschrift';
 
   @override
+  String get invoicePdfDeposit => 'Anzahlungsrechnung';
+
+  @override
+  String invoicePdfDepositNumber(String number) {
+    return 'Anzahlungsrechnung $number';
+  }
+
+  @override
   String get invoicePdfDescription => 'Beschreibung';
 
   @override
@@ -49167,6 +49175,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportFieldMeaningDeclarationNote =>
       'Der Hinweis der Erklärung: vor der Abgabe prüfen';
+
+  @override
+  String get reportFieldMeaningDepositInvoice =>
+      'Wahr auf einer Anzahlungsrechnung';
 
   @override
   String get reportFieldMeaningDueDate => 'Das Fälligkeitsdatum';

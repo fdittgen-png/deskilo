@@ -175,6 +175,8 @@ void main() {
       // what a month's bill lists
       'entitlement', 'services', 'services_total', 'packages', 'open_positions', 'payments_credits',
       'invoiced_separately', 'balance_state', 'balance_amount', 'balance_note',
+      // yes on an invoice that asks for a deposit
+      'deposit_invoice',
     ]);
     });
 
@@ -256,12 +258,17 @@ void main() {
     await pumpInvoices(tester, money: await seededMoney());
 
     await tapInvoicingTool(tester, 'invoice-template-button');
+    // the list of fields above the button grows with every field
+    await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-presets')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('invoice-template-presets')));
     await tester.pumpAndSettle();
     await tester
         .tap(find.byKey(ValueKey('invoice-template-preset-$presetId')));
     await tester.pumpAndSettle();
     // #822 — read the bands in Markup.
+    await tester.ensureVisible(find.text('Markup'));
+    await tester.pump();
     await tester.tap(find.text('Markup'));
     await tester.pumpAndSettle();
 

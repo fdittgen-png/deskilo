@@ -4658,7 +4658,7 @@ public,purchase_order_sends,table,15,created_by_user,uuid,false,,,,false,,
 public,purchase_order_sends,table,16,modified_by_user,uuid,false,,,,false,,
 public,purchase_order_sends,table,17,recipient_replaced,boolean,true,false,,,false,,"Begun on the test side: the address is that of the sender, not of the supplier."
 public,purchase_orders,table,1,id,uuid,true,gen_random_uuid(),,,true,,
-public,purchase_orders,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.workspaces.id,
+public,purchase_orders,table,2,workspace_id,uuid,true,,,,false,public.freelance_projects.workspace_id; public.members.workspace_id; public.workspaces.id,
 public,purchase_orders,table,3,year,integer,true,,,,false,,
 public,purchase_orders,table,4,number,integer,true,,,,false,,
 public,purchase_orders,table,5,reference,text,false,"(((year)::text || '-'::text) || lpad((number)::text, 4, '0'::text))",,s,false,,
@@ -4683,6 +4683,7 @@ public,purchase_orders,table,23,modified_by_user,uuid,false,,,,false,,
 public,purchase_orders,table,24,document_number,text,false,,,,false,,
 public,purchase_orders,table,25,closed_at,timestamp with time zone,false,,,,false,,when the rest of a partly received order was closed: nothing more is expected and nothing more is received
 public,purchase_orders,table,26,close_reason,text,true,''::text,,,false,,
+public,purchase_orders,table,27,project_id,uuid,false,,,,false,public.freelance_projects.id,The project this is bought for; empty for the business itself. The bills of the order follow it.
 public,purchase_requests,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,purchase_requests,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,purchase_requests,table,3,request_id,uuid,true,,,,false,,

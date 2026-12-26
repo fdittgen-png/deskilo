@@ -36,7 +36,9 @@ Future<String> facturXmlOf(
 }) async {
   final association = ref.read(sellerIsAssociationProvider);
   // #4558 -- BG-3 of a credit note, from the invoices as read (all of them)
-  final preceding = precedingInvoiceOf(invoice, ref.read(invoicesProvider).value);
+  final archive = ref.read(invoicesProvider).value;
+  final preceding = precedingInvoiceOf(invoice, archive);
+  final deposits = depositInvoicesOf(invoice, archive);
   // #941 — the same due date and terms the PDF prints.
   final dueDate = invoiceDueAt(ref, invoice);
   // #1916 — an issued invoice states the terms frozen with it.
@@ -52,6 +54,7 @@ Future<String> facturXmlOf(
       nationalRules: installedNationalInvoiceRules,
       invoice: invoice,
       preceding: preceding,
+      deposits: deposits,
       // #4162 -- the line each credit-note line credits, in the PDF's language
       creditedLineNote: words.creditedLine,
       seller: seller,

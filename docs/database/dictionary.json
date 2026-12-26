@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 475,
-            "columns": 7675,
+            "columns": 7676,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1318
+            "foreignKeys": 1319
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "99602068da1a07afeecf206e4f6fd972dc255624b2b63a8bec07d906dabbeaf5",
+        "checksum": "5a9663f9802bbab506c0a5d99decf26f31142877c723fc6c963c0629e5f403b8",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1401,
+        "schemaMarker": 1403,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -31883,6 +31883,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX customer_orders_pkey ON public.customer_orders USING btree (id)"
+                },
+                {
+                    "name": "customer_orders_project_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX customer_orders_project_idx ON public.customer_orders USING btree (workspace_id, project_id) WHERE (project_id IS NOT NULL)"
                 },
                 {
                     "name": "customer_orders_reference_key",
@@ -80851,6 +80858,13 @@
                     "default": "''::text",
                     "notNull": true,
                     "position": 26
+                },
+                {
+                    "name": "project_id",
+                    "type": "uuid",
+                    "comment": "The project this is bought for; empty for the business itself. The bills of the order follow it.",
+                    "notNull": false,
+                    "position": 27
                 }
             ],
             "indexes": [
@@ -80860,6 +80874,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX purchase_orders_pkey ON public.purchase_orders USING btree (id)"
+                },
+                {
+                    "name": "purchase_orders_project_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX purchase_orders_project_idx ON public.purchase_orders USING btree (workspace_id, project_id) WHERE (project_id IS NOT NULL)"
                 },
                 {
                     "name": "purchase_orders_supplier",
@@ -81010,6 +81031,31 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "purchase_orders_project_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project_id) REFERENCES freelance_projects(workspace_id, id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "freelance_projects",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "purchase_orders_recipient_email_check",

@@ -249,6 +249,10 @@ Map<String, Object?> _lineData(ReportStrings strings, Invoice invoice,
   };
 }
 
+/// The field `deposit_invoice`, on an invoice that asks for a deposit only: every other document keeps its data as it was,
+/// and the field reads there as no.
+Map<String, Object?> _depositMark(Invoice invoice) => invoice.isDepositInvoice ? const {'deposit_invoice': true} : const {};
+
 /// The report data model (#470/#474) — every value the Liquid bands
 /// can reference, resolved where formatting is at hand. Amounts arrive
 /// pre-formatted in the workspace currency; the flags feed
@@ -332,7 +336,7 @@ Map<String, Object?> invoiceReportData(
     'proforma': proforma, 'invoice_reference': _invoiceReferenceOf(invoice, workspace, proforma: proforma),
     'copy': copy,
     // #508 — a negative document is a credit note the workspace pays.
-    'credit_note': invoice.totalCents < 0,
+    'credit_note': invoice.isCreditNote, ..._depositMark(invoice),
     'refund_total': currency.formatMinor(-invoice.totalCents),
     'has_vat': invoice.vatTotals.any((t) => t.vatCents > 0),
     'lines': [
@@ -377,7 +381,7 @@ String _invoiceReferenceOf(Invoice invoice, Workspace? workspace, {required bool
   return invoicePayerReference(
     toQrIban: qr,
     invoiceNumber: invoice.number,
-    creditNote: invoice.totalCents < 0,
+    creditNote: invoice.isCreditNote,
     legalSnapshot: invoice.legalSnapshot,
   );
 }
