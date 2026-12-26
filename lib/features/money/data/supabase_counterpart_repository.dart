@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/released_call.dart';
 import '../domain/counterpart.dart';
+import '../domain/link_auto_accept.dart';
 
 /// The shared orders of linked businesses, asked of the server. A refusal reaches the caller as the server gave it.
 class SupabaseCounterpartRepository implements CounterpartRepository {
@@ -104,5 +105,20 @@ class SupabaseCounterpartRepository implements CounterpartRepository {
       nextOrderFindsIt: r.stringOr('next_order') == 'mapped',
       orderLine: AddedOrderLine.of(r.stringOrNull('order_line')),
     );
+  }
+
+  @override
+  Future<LinkAutoAccept?> setAutoAccept(
+    String workspaceId,
+    String linkId, {
+    required bool on,
+    required String requestId,
+  }) async {
+    const fn = 'set_counterpart_auto_v1';
+    final answer = await _client.rpc<Object?>(
+      fn,
+      params: {'p_workspace_id': workspaceId, 'p_link_id': linkId, 'p_on': on, 'p_request_id': requestId},
+    );
+    return LinkAutoAccept.of(JsonReader.of(answer, context: fn));
   }
 }

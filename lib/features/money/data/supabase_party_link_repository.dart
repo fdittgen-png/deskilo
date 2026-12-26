@@ -6,6 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/business_link.dart';
+import '../domain/link_auto_accept.dart';
 import '../domain/party_link.dart';
 
 class SupabasePartyLinkRepository implements PartyLinkRepository {
@@ -24,6 +25,7 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
     revokedAt: r.dateTimeOrNull('revoked_at'),
     business: r.stringOr('business'),
     hoursShared: r.boolOr('hours_shared', fallback: false),
+    autoAccept: LinkAutoAccept.of(r),
   );
 
   static AskedPartyLink _askedOf(JsonReader r) => AskedPartyLink(

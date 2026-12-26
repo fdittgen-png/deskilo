@@ -4,6 +4,7 @@
 // the host asks with the link code the business gave it, an admin of the business confirms or refuses, either side
 // ends the link. The states, the code and the refusals are those of the billing customers' links (1048, 1059).
 import 'billing_party_link.dart';
+import 'link_auto_accept.dart';
 
 export 'billing_party_link.dart'
     show
@@ -38,6 +39,7 @@ class PartyLink {
     this.revokedAt,
     this.business = '',
     this.hoursShared = false,
+    this.autoAccept,
   });
 
   final String id;
@@ -56,6 +58,9 @@ class PartyLink {
 
   /// #4690 step 4 -- whether the host shares the teacher's classes held with the business.
   final bool hoursShared;
+
+  /// Whether the open business takes over by itself what the linked supplier sends about orders; null when it is off.
+  final LinkAutoAccept? autoAccept;
 
   /// Asked or confirmed: the link that stands.
   bool get isLive => state == BillingPartyLinkState.requested || state == BillingPartyLinkState.confirmed;

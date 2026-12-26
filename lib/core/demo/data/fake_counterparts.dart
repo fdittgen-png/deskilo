@@ -15,6 +15,10 @@ export 'demo_orders_domain.dart';
 /// its lines are services.
 typedef SharedDocument = ({Set<String> partners, int revision, CounterpartTerms terms, Set<String> services});
 
+/// A link of a business as the setting asks for it: the other business, the side the open one has on it, and whether it
+/// is confirmed.
+typedef OwnLink = ({String partnerId, CounterpartSide side, bool confirmed});
+
 /// The shared orders of the Demo and of the tests.
 class FakeCounterpartRepository implements CounterpartRepository {
   /// [names] gives a business its name. [documentOf] reads a sent document for its proposal, null when it
@@ -31,6 +35,8 @@ class FakeCounterpartRepository implements CounterpartRepository {
     this.mayRead,
     this.mayAdd,
     this.stands,
+    this.linkOf,
+    this.me,
   });
 
   final String Function(String workspaceId) names;
@@ -46,7 +52,16 @@ class FakeCounterpartRepository implements CounterpartRepository {
   final FutureOr<bool> Function(String workspaceId)? mayAdd;
   final Future<bool> Function(({String seller, String buyer}) pair)? stands;
 
+  /// Reads a link of a business's own by its id; null when it has none such.
+  final FutureOr<OwnLink?> Function(String workspaceId, String linkId)? linkOf;
+
+  /// The name of the open person, who switches a setting on in their own name.
+  final String Function()? me;
+
   final List<_Shared> _rows = [];
+
+  /// What takes over by itself, by the link it is switched on at, with the business and the link it belongs to.
+  final Map<String, ({String workspaceId, OwnLink link, LinkAutoAccept setting})> _auto = {};
 
   /// The requests that were answered yes, in order; a test counts them.
   final List<String> accepted = [];
@@ -137,6 +152,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       terms: now.terms,
       proposedAt: now.proposedAt,
       accepted: r.documents.length > 1,
+      automatic: received && r.automatic,
       canAnswer: received && r.state == CounterpartState.proposed,
       canAddItems: received && side == CounterpartSide.buyer && open && adds,
       reason: now.reason,
@@ -176,7 +192,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
     if (rows.any((r) => r.state == CounterpartState.linked)) throw _refused(DkCode.dkq20, 'answered');
     final row = rows.where((r) => r.isBetween(between)).firstOrNull;
     if (row != null && row.state == CounterpartState.proposed && row.revision == revision) return;
-    seed(
+    final id = seed(
       between: between,
       kind: kind,
       documentId: documentId,
@@ -184,7 +200,45 @@ class FakeCounterpartRepository implements CounterpartRepository {
       revision: revision,
       services: document.services,
     );
+    if (kind != CounterpartKind.quote) await _takeOver(_rows.firstWhere((r) => r.id == id));
   }
+
+  /// Accepts [row] by itself where the business that received it has that switched on. What is refused waits for a person,
+  /// and the business that sent it hears nothing of it. A quote never comes here: accepting it places an order.
+  Future<void> _takeOver(_Shared row) async {
+    final side = row.origin == CounterpartKind.purchaseOrder ? CounterpartSide.seller : CounterpartSide.buyer;
+    final mine = row.businessOf(side);
+    final on = _auto.values.any((a) => a.workspaceId == mine && a.link.side == side && a.link.partnerId == row.sender);
+    if (!on) return;
+    try {
+      await accept(mine, row.id, version: row.versions.last.version, requestId: '${row.id}:auto');
+      row.automatic = true;
+    } on PostgrestException {
+      return;
+    }
+  }
+
+  @override
+  Future<LinkAutoAccept?> setAutoAccept(
+    String workspaceId,
+    String linkId, {
+    required bool on,
+    required String requestId,
+  }) async {
+    final link = await linkOf?.call(workspaceId, linkId);
+    if (link == null) throw _refused(DkCode.dkq01, null);
+    if (!on) {
+      _auto.remove(linkId);
+      return null;
+    }
+    if (!link.confirmed) throw _refused(DkCode.dkq22, 'no_link');
+    final setting = _auto[linkId]?.setting ?? LinkAutoAccept(since: clock(), by: me?.call() ?? '');
+    _auto[linkId] = (workspaceId: workspaceId, link: link, setting: setting);
+    return setting;
+  }
+
+  /// The setting of a link, for the list of a business's own links; null when it is off.
+  LinkAutoAccept? autoAcceptOf(String linkId) => _auto[linkId]?.setting;
 
   @override
   Future<MadeCounterpart> accept(
@@ -329,6 +383,9 @@ class _Shared {
   final List<CounterpartVersion> versions = [];
   int revision = 1;
   CounterpartState state = CounterpartState.proposed;
+
+  /// Whether it was accepted by itself.
+  bool automatic = false;
 
   /// The request that sent it back.
   String? answered;

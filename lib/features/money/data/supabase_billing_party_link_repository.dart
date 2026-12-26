@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../domain/billing_party_link.dart';
+import '../domain/link_auto_accept.dart';
 
 class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
   const SupabaseBillingPartyLinkRepository(this._client);
@@ -25,6 +26,7 @@ class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
         decidedAt: r.dateTimeOrNull('decided_at'),
         revokedAt: r.dateTimeOrNull('revoked_at'),
         business: r.stringOr('business'),
+        autoAccept: LinkAutoAccept.of(r),
       );
 
   static AskedBillingPartyLink _askedOf(JsonReader r) => AskedBillingPartyLink(

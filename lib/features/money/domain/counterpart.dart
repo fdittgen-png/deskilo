@@ -5,6 +5,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'link_auto_accept.dart';
+
 /// The side of the open business in a shared order.
 enum CounterpartSide { seller, buyer }
 
@@ -203,6 +205,7 @@ class Counterpart {
     required this.proposedAt,
     this.partnerId,
     this.accepted = false,
+    this.automatic = false,
     this.canAnswer = false,
     this.canAddItems = false,
     this.reason = '',
@@ -228,6 +231,7 @@ class Counterpart {
       terms: CounterpartTerms.fromJson(r.raw('payload')),
       proposedAt: r.dateTime('proposed_at'),
       accepted: r.stringOrNull('answered_at') != null && r.stringOr('reason').isEmpty,
+      automatic: r.isTrue('automatic'),
       canAnswer: r.isTrue('can_answer'),
       canAddItems: r.isTrue('can_add_items'),
       reason: r.stringOr('reason'),
@@ -269,6 +273,9 @@ class Counterpart {
 
   /// Whether it was accepted, also after its link ended: the document is offered to nobody else then.
   final bool accepted;
+
+  /// Whether the open business accepted it by itself; the business that sent it never reads this.
+  final bool automatic;
 
   /// Whether the open business can answer now.
   final bool canAnswer;
@@ -350,4 +357,8 @@ abstract interface class CounterpartRepository {
     required int version,
     required String requestId,
   });
+
+  /// Switches [on] or off, at the open business's own link [linkId], that what the linked business sends is taken over by
+  /// itself; how it stands then, null for off.
+  Future<LinkAutoAccept?> setAutoAccept(String workspaceId, String linkId, {required bool on, required String requestId});
 }
