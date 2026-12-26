@@ -138,6 +138,21 @@ const _yes = 'You can take your first class booking.';
 const _unchecked = 'Could not be checked';
 
 void main() {
+  testWidgets('the guide counts no steps as all done while a piece is missing', (tester) async {
+    final server = _Server(status: _status(can: _missing('no_room', 'session_rooms')));
+    await _open(tester, _Place.guide, server);
+    expect(find.byKey(const ValueKey('setup-goal-title')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-goal-count')), findsNothing);
+  });
+
+  testWidgets('and counts them while one of them is open', (tester) async {
+    final server = _Server(
+      status: _status(can: _missing('no_class', 'session_timetable'), open: {'session_timetable'}),
+    );
+    await _open(tester, _Place.guide, server);
+    expect(find.text('1 of 2 done'), findsOneWidget);
+  });
+
   for (final place in _Place.values) {
     group('the ${place.name}', () {
       testWidgets('a read that fails says could not be checked and never ready', (tester) async {

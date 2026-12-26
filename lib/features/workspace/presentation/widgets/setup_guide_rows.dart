@@ -25,7 +25,8 @@ import '../setup_step_values.dart';
 import '../setup_step_words.dart';
 import 'setup_goal_answer_line.dart';
 
-/// The first goal as the heading of the list, and under it the only counter.
+/// The first goal as the heading of the list, and under it the only counter. All steps done is not said over a piece that is
+/// still missing: the card below names it, and the two together would contradict each other.
 class SetupGoalHeading extends StatelessWidget {
   const SetupGoalHeading({required this.goal, super.key});
   final SetupFirstGoal goal;
@@ -47,15 +48,16 @@ class SetupGoalHeading extends StatelessWidget {
               style: theme.textTheme.headlineSmall,
             ),
           ),
-          Semantics(
-            container: true,
-            liveRegion: true,
-            child: Text(
-              l10n.setupFirstGoalCount(goal.done, goal.steps.length),
-              key: const ValueKey('setup-goal-count'),
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          if (goal.can is! SetupGoalLacks || goal.done < goal.steps.length)
+            Semantics(
+              container: true,
+              liveRegion: true,
+              child: Text(
+                l10n.setupFirstGoalCount(goal.done, goal.steps.length),
+                key: const ValueKey('setup-goal-count'),
+                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
             ),
-          ),
         ],
       ),
     );

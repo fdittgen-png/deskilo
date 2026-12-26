@@ -104,7 +104,8 @@ SetupFirstGoal? setupGoalFor(
   KnownBusinessKind? kind,
   SetupStatus status, {
   required Set<WorkspaceFeature> features,
-  Set<SetupGoal> reached = const {},}) {
+  Set<SetupGoal> reached = const {},
+}) {
   final applying = [
     for (final s in status.steps)
       if (s.state != SetupStepState.notApplicable) s,

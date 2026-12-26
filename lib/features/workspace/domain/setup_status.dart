@@ -325,14 +325,16 @@ class SetupStatus {
   SetupStatus withGoalOfKind(
     String? kindCode, {
     required Set<WorkspaceFeature> features,
-    Set<SetupGoal> reached = const {},  }) => SetupStatus(
+    Set<SetupGoal> reached = const {},
+  }) => SetupStatus(
     steps: steps,
     milestones: milestones,
     firstGoal: setupGoalFor(
       KnownBusinessKind.fromCode(kindCode),
       this,
       features: features,
-      reached: reached,    ),
+      reached: reached,
+    ),
   );
 
   /// #2869 — steps outside the levels the owner chose. The server marks a
