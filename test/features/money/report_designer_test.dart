@@ -351,6 +351,9 @@ void main() {
     money.reportImages['logo.png'] = _png;
     await pumpInvoices(tester, money: money);
     await openEditor(tester);
+    // the list of fields above the button grows with every field
+    await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-image')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('invoice-template-image')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('report-image-logo.png')));

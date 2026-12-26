@@ -46,6 +46,10 @@ enum UblProfile {
   /// Whether BT-34 and BT-49 (the electronic addresses) are mandatory.
   bool get needsEndpoints => this == peppolBis || this == xrechnung;
 
+  /// Whether the profile's code list holds 386, the deposit invoice: EN 16931 (BR-CL-01) and Peppol (P0100) do,
+  /// XRechnung (BR-DE-17) and CIUS-RO (BR-RO-020) do not and get an ordinary invoice, 380.
+  bool get knowsDepositInvoice => this == en16931 || this == peppolBis;
+
   /// Whether a card payment (BT-81 code 48) must name the card (BG-18): XRechnung's BR-DE-24-a refuses it without.
   bool get asksCardDetails => this == xrechnung;
 }

@@ -28559,6 +28559,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePdfCreditNote => 'Nota di credito';
 
   @override
+  String get invoicePdfDeposit => 'Fattura di acconto';
+
+  @override
+  String invoicePdfDepositNumber(String number) {
+    return 'Fattura di acconto $number';
+  }
+
+  @override
   String get invoicePdfDescription => 'Descrizione';
 
   @override
@@ -49220,6 +49228,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportFieldMeaningDeclarationNote =>
       'L\'avvertenza della dichiarazione: verificare prima dell\'invio';
+
+  @override
+  String get reportFieldMeaningDepositInvoice =>
+      'Vero su una fattura di acconto';
 
   @override
   String get reportFieldMeaningDueDate => 'La data di scadenza';

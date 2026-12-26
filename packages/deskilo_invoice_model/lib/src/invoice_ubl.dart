@@ -63,6 +63,7 @@ String buildInvoiceUbl(
   }
   _refuseQrIbanWithoutReference(input);
   refuseCreditNoteWithoutPreceding(input);
+  refuseDeductionWithoutDeposit(input);
   return writer.write();
 }
 
@@ -73,7 +74,7 @@ String buildInvoiceUbl(
 void _refuseQrIbanWithoutReference(EInvoiceInput input) {
   if (qrIbanWithoutReference(
     account: input.iban,
-    creditNote: input.invoice.totalCents < 0,
+    creditNote: input.invoice.isCreditNote,
     legalSnapshot: input.invoice.legalSnapshot,
     rules: input.paymentReferenceRules,
   )) {
@@ -158,14 +159,8 @@ class _UblWriter {
     if (profiled && !creditNote && dueDate != null) {
       cbc('DueDate', dueDate.toIso8601String().split('T').first);
     }
-    // 380 = commercial invoice; 384 = corrective (a replacement);
-    // 381 = credit note — a document that gives money back (#894).
-    if (creditNote) {
-      cbc('CreditNoteTypeCode', '381');
-    } else {
-      cbc('InvoiceTypeCode',
-          invoice.replacesNumber.isNotEmpty ? '384' : '380');
-    }
+    cbc(creditNote ? 'CreditNoteTypeCode' : 'InvoiceTypeCode',
+        invoiceTypeCodeOf(invoice, knowsDeposit: profile.knowsDepositInvoice));
     cbc('DocumentCurrencyCode', invoice.currency);
   }
 
@@ -200,17 +195,24 @@ class _UblWriter {
   }
 
   /// BG-3 -- the invoice a credit note credits, with its date (#4558); a
-  /// replacement names the invoice it replaces.
+  /// replacement names the invoice it replaces, and a final invoice every
+  /// deposit invoice it takes off.
   void billingReference() {
     final preceding = input.preceding;
     final number = preceding?.number ?? invoice.replacesNumber;
-    if (number.isEmpty) return;
+    if (number.isNotEmpty) referencedInvoice(number, preceding?.issuedAt);
+    for (final deposit in input.deposits) {
+      referencedInvoice(deposit.number, deposit.issuedAt);
+    }
+  }
+
+  /// One earlier invoice by its number (BT-25) and, where known, its date (BT-26).
+  void referencedInvoice(String number, DateTime? issuedAt) {
     builder.element('cac:BillingReference', nest: () {
       builder.element('cac:InvoiceDocumentReference', nest: () {
         cbc('ID', number);
-        if (preceding != null) {
-          cbc('IssueDate',
-              preceding.issuedAt.toIso8601String().split('T').first);
+        if (issuedAt != null) {
+          cbc('IssueDate', issuedAt.toIso8601String().split('T').first);
         }
       });
     });
@@ -325,7 +327,7 @@ class _UblWriter {
     final reference = paymentReferenceFor(
       account: iban,
       invoiceNumber: invoice.number,
-      creditNote: invoice.totalCents < 0,
+      creditNote: creditNote,
       legalSnapshot: invoice.legalSnapshot,
       rules: input.paymentReferenceRules,
     );

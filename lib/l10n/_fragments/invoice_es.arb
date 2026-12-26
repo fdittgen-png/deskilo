@@ -722,6 +722,8 @@
       }
     }
   },
+  "invoicePdfDeposit": "Factura de anticipo",
+  "invoicePdfDepositNumber": "Factura de anticipo {number}",
   "invoicePdfCreditNote": "Nota de crédito",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"

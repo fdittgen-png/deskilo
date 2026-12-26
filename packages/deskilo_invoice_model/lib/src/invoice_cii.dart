@@ -33,6 +33,7 @@ import 'vat_regime.dart';
 String buildInvoiceCii(EInvoiceInput input) {
   _refuseQrIbanWithoutReference(input);
   refuseCreditNoteWithoutPreceding(input);
+  refuseDeductionWithoutDeposit(input);
   return _CiiWriter(input).write();
 }
 
@@ -43,7 +44,7 @@ String buildInvoiceCii(EInvoiceInput input) {
 void _refuseQrIbanWithoutReference(EInvoiceInput input) {
   if (qrIbanWithoutReference(
     account: input.iban,
-    creditNote: input.invoice.totalCents < 0,
+    creditNote: input.invoice.isCreditNote,
     legalSnapshot: input.invoice.legalSnapshot,
     rules: input.paymentReferenceRules,
   )) {
@@ -144,11 +145,7 @@ class _CiiWriter {
   void document() {
     builder.element('rsm:ExchangedDocument', nest: () {
       ram('ID', invoice.number);
-      // 380 = commercial invoice; 384 = corrective (a replacement);
-      // 381 = credit note — a document that gives money back (#894).
-      ram('TypeCode', invoice.isCreditNote
-              ? '381'
-              : invoice.replacesNumber.isNotEmpty ? '384' : '380');
+      ram('TypeCode', invoiceTypeCodeOf(invoice, knowsDeposit: true));
       date('IssueDateTime', invoice.issuedAt);
       legalNotes();
     });
@@ -361,7 +358,7 @@ class _CiiWriter {
         final reference = paymentReferenceFor(
           account: input.iban,
           invoiceNumber: invoice.number,
-          creditNote: invoice.totalCents < 0,
+          creditNote: invoice.isCreditNote,
           legalSnapshot: invoice.legalSnapshot,
           rules: input.paymentReferenceRules,
         );
@@ -381,9 +378,12 @@ class _CiiWriter {
   }
 
   /// BG-3 -- the invoice a credit note credits, with its date (#4558); a
-  /// replacement names the invoice it replaces.
+  /// replacement names the invoice it replaces, a final invoice the deposit
+  /// invoice it takes off. The schema has room for one: a replacement keeps
+  /// it for the invoice it replaces.
   void precedingInvoice() {
-    final preceding = input.preceding;
+    final preceding = input.preceding ??
+        (invoice.replacesNumber.isEmpty ? input.deposits.firstOrNull : null);
     if (preceding != null) {
       builder.element('ram:InvoiceReferencedDocument', nest: () {
         ram('IssuerAssignedID', preceding.number);

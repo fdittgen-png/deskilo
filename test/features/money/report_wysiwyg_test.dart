@@ -156,6 +156,9 @@ void main() {
     await pumpInvoices(tester, money: money);
 
     await tapInvoicingTool(tester, 'invoice-template-button');
+    // the list of fields above the button grows with every field
+    await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-image')));
+    await tester.pump();
     await tester
         .tap(find.byKey(const ValueKey('invoice-template-image')));
     await tester.pumpAndSettle();
@@ -166,6 +169,8 @@ void main() {
     await tester.pumpAndSettle();
     // #822 — the image landed in the designer's header band; Markup
     // shows the line it wrote.
+    await tester.ensureVisible(find.text('Markup'));
+    await tester.pump();
     await tester.tap(find.text('Markup'));
     await tester.pumpAndSettle();
 
