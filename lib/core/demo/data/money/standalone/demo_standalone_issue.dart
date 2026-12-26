@@ -44,7 +44,7 @@ class DemoStandaloneIssue {
     final named = d.draft.terms?.profileId;
     final frozen = named == null
         ? null
-        : await demoFrozenTerms(_b.business, workspaceId, named, _b.namedTerms);
+        : await demoFrozenTerms(_b.business, workspaceId, named, _b.namedTerms, today: _b.today);
     final built = _b.build(workspaceId, draftId);
     if (built.missing.isNotEmpty) throw _b.refused(built.missing.join(','));
     final p = built.preview!;

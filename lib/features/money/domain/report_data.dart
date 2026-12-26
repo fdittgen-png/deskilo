@@ -180,7 +180,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     counterpartyCategory: invoice.counterpartyCategory,
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
-  ), asOf: isoDay(invoice.issuedAt));
+  ), lines: invoice.lines, asOf: isoDay(invoice.issuedAt));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
   return {
@@ -418,10 +418,12 @@ typedef StatutoryMentionInput = ({
   LegalClauseSnapshot? frozen,
 });
 
-/// `vat_exigibility_mention` and `exemption_reason` of a document.
+/// `vat_exigibility_mention` and `exemption_reason` of a document. Its
+/// [lines] decide whether the first speaks of services alone.
 @visibleForTesting
 Map<String, Object?> statutoryMentionData(
   StatutoryMentionInput c, {
+  Iterable<InvoiceLine> lines = const [],
   required TaxReferenceSet reference,
   String? asOf,
 }) {
@@ -459,6 +461,7 @@ Map<String, Object?> statutoryMentionData(
       sellerCountry: country,
       onPaymentBasis:
           c.frozen?.onPaymentBasis ?? taxPointBasisOf(legal, country, reference: reference).onReceipts,
+      apart: c.frozen?.goodsExigibility == goodsAtDelivery ? lines : const [],
       asOf: asOf,
       reference: reference,
     ),

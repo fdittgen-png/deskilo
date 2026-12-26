@@ -49,8 +49,20 @@
   "@vatDeclarationBasisEarlierOf": {
     "description": "#2355 vat tax point: vatDeclarationBasisEarlierOf"
   },
-  "vatTaxPointNoticeFr": "En Francia, las prestaciones de servicios tributan con el cobro salvo opción por los débitos. Este espacio nunca eligió: sus declaraciones siguen ahora los cobros. Si usted optó por los débitos, elíjalo en Identidad legal y facturación electrónica.",
+  "vatTaxPointNoticeFr": "En Francia, el IVA de los servicios se devenga con su cobro, salvo opción por los débitos; el de los bienes vendidos, con su entrega. Este espacio nunca eligió: sus declaraciones siguen los cobros en los servicios y las entregas en los bienes. Si usted optó por los débitos, elíjalo en Identidad legal y facturación electrónica.",
   "@vatTaxPointNoticeFr": {
     "description": "#2355 vat tax point: vatTaxPointNoticeFr"
+  },
+  "vatExigibilityPaymentGoodsApart": "Servicios con el cobro, bienes con la entrega",
+  "@vatExigibilityPaymentGoodsApart": {
+    "description": "The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment."
+  },
+  "vatExigibilitySubtitleGoodsApart": "En Francia, el IVA de los servicios se devenga con su cobro, o con la factura si usted optó por los débitos. El IVA de los bienes que usted vende se devenga con la entrega, aunque la factura no esté pagada. Su elección se refiere a los servicios; vale para las facturas nuevas y se imprime en ellas.",
+  "@vatExigibilitySubtitleGoodsApart": {
+    "description": "Help under that choice for a French seller. \"Debits\" is the French option for paying the tax with the invoice; it covers services only."
+  },
+  "vatDeclarationBasisPaymentGoodsApart": "Base: servicios con el cobro (IVA sobre los pagos recibidos durante el periodo), bienes con la entrega.",
+  "@vatDeclarationBasisPaymentGoodsApart": {
+    "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
   }
 }

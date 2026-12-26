@@ -136,6 +136,36 @@ void main() {
     expect(find.textContaining('until Jan 1, 2027'), findsOneWidget);
   });
 
+  testWidgets('a new version of a tax point keeps when goods fall due', (tester) async {
+    final store = _store()
+      ..rows.add(const TaxReferenceRow(
+        id: 'p1',
+        country: 'FR',
+        key: 'policy',
+        validFrom: '2020-01-01',
+        value: TaxPointValue(standard: 'receipt', invoiceOption: true, cashOption: false, goods: 'delivery'),
+        source: 'CGI art. 269',
+        confirmed: false,
+      ));
+    await _pump(tester, store, owner: true);
+    final domain = find.byKey(ValueKey('tax-reference-domain-${TaxDomain.taxPoint.wire}'));
+    await tester.ensureVisible(domain);
+    await tester.tap(domain);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey('tax-reference-tax_point-FR-policy')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.enterText(find.byKey(const ValueKey('tax-ref-valid_from')), '2027-01-01');
+    await tester.enterText(find.byKey(const ValueKey('tax-ref-source')), 'Finance act 2027');
+    await tester.ensureVisible(find.byKey(const ValueKey('tax-reference-save')));
+    await tester.tap(find.byKey(const ValueKey('tax-reference-save')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(store.rows.last.validFrom, '2027-01-01');
+    expect((store.rows.last.value as TaxPointValue).goods, 'delivery');
+  });
+
   testWidgets('a version without a source is refused by the form', (tester) async {
     final store = _store();
     await _pump(tester, store, owner: true);

@@ -10,7 +10,8 @@
 //
 // | country | the rule by default                                   | option        |
 // |---------|-------------------------------------------------------|---------------|
-// | FR      | each payment, when received (CGI art. 269-2-c)        | débits        |
+// | FR      | each payment, when received (CGI art. 269-2-c); goods | débits        |
+// |         | at their delivery (269-2-a, vat_goods_tax_point.dart) |               |
 // | DE      | end of the month the service is performed (§ 13 UStG), | Ist (§ 20)   |
 // |         | an earlier payment when received (Mindest-Ist)        |               |
 // | ES      | the service period, prepayments when received (75 LIVA) | criterio de caja |
@@ -39,6 +40,7 @@ import 'package:meta/meta.dart';
 import 'invoice.dart';
 import 'invoice_kind.dart';
 import 'invoice_line_commercial.dart';
+import 'vat_goods_tax_point.dart';
 import 'vat_rate.dart';
 import 'vat_tax_point_policy.dart';
 
@@ -61,6 +63,7 @@ class VatTaxPointAmount {
     required this.grossCents,
     required this.netCents,
     required this.vatCents,
+    this.atDelivery = false,
   });
 
   final String invoiceId;
@@ -72,6 +75,10 @@ class VatTaxPointAmount {
   final int netCents;
   final int vatCents;
 
+  /// Whether the amount is of goods that fell due with their delivery. Only the parts ([vatTaxPointParts]) say so; in a
+  /// sum per day and rate goods and services are one amount.
+  final bool atDelivery;
+
   /// Whether [on] lies in [start]..[end], both inclusive days.
   bool within(DateTime start, DateTime end) =>
       !on.isBefore(DateTime(start.year, start.month, start.day)) &&
@@ -79,13 +86,50 @@ class VatTaxPointAmount {
 }
 
 /// The dated amounts [invoice] declares under [basis], given the
-/// [payments] it received (or, for a credit note, the refunds paid).
+/// [payments] it received (or, for a credit note, the refunds paid): one per
+/// day and rate, the goods and the rest of [_taxPointPartsOf] added up. The
+/// twin of `vat_return_amounts`.
+@visibleForTesting
+List<VatTaxPointAmount> taxPointsOf(
+  Invoice invoice,
+  List<TaxPointPayment> payments, {
+  required VatTaxPointBasis basis,
+  required TaxReferenceSet reference,
+  required DateTime Function(DateTime instant) dayOf,
+}) => _summed(_taxPointPartsOf(invoice, payments, basis: basis, reference: reference, dayOf: dayOf));
+
+/// [parts] of one invoice added up per day and rate, in the order in which
+/// each first appears; what comes to nothing is left out.
+List<VatTaxPointAmount> _summed(List<VatTaxPointAmount> parts) {
+  // only goods can meet another part on one day and at one rate
+  if (!parts.any((p) => p.atDelivery)) return parts;
+  final sums = <(DateTime, double), VatTaxPointAmount>{};
+  for (final p in parts) {
+    final before = sums[(p.on, p.percent)];
+    sums[(p.on, p.percent)] = VatTaxPointAmount(
+      invoiceId: p.invoiceId,
+      on: p.on,
+      percent: p.percent,
+      grossCents: (before?.grossCents ?? 0) + p.grossCents,
+      netCents: (before?.netCents ?? 0) + p.netCents,
+      vatCents: (before?.vatCents ?? 0) + p.vatCents,
+    );
+  }
+  return [
+    for (final sum in sums.values)
+      if (sum.grossCents != 0 || sum.netCents != 0) sum,
+  ];
+}
+
+/// The amounts of [taxPointsOf] before they are added up, each saying whether
+/// it is of goods that fell due with their delivery. The books ask for them,
+/// because the tax of goods and that of services wait on their own. The twin
+/// of `vat_return_parts`.
 ///
 /// A voided document and a settlement declare nothing: the settlement's
 /// sources carry the VAT, and their payments arrive through
 /// `accountingView`'s allocation.
-@visibleForTesting
-List<VatTaxPointAmount> taxPointsOf(
+List<VatTaxPointAmount> _taxPointPartsOf(
   Invoice invoice,
   List<TaxPointPayment> payments, {
   required VatTaxPointBasis basis,
@@ -108,11 +152,36 @@ List<VatTaxPointAmount> taxPointsOf(
   if (gross.isEmpty) return const [];
   final total = gross.values.fold(0, (s, c) => s + c);
   final issued = dayOf(invoice.issuedAt);
+  // Goods fall due whole on their day. What is left of each rate is dated by
+  // the money below, measured on the whole document: 600 of 1,200 paid are
+  // half of the services, whatever else the invoice holds.
+  final delivered = <VatTaxPointAmount>[];
+  var rest = total;
+  for (final due in invoice.goodsDue(issued)) {
+    gross[due.percent] = gross[due.percent]! - due.grossCents;
+    net[due.percent] = net[due.percent]! - due.netCents;
+    rest -= due.grossCents;
+    if (due.grossCents == 0 && due.netCents == 0) continue;
+    delivered.add(
+      VatTaxPointAmount(
+        invoiceId: invoice.id,
+        on: due.on,
+        percent: due.percent,
+        grossCents: due.grossCents,
+        netCents: due.netCents,
+        vatCents: due.grossCents - due.netCents,
+        atDelivery: true,
+      ),
+    );
+  }
   final portions = total == 0
       // Settled by itself — its credits paid it before it was issued.
       ? [(on: issued, cents: 0)]
       : _portions(invoice, payments, declared, issued, total.abs(), dayOf);
-  return _slices(invoice.id, portions, gross, net, total);
+  return [
+    ...delivered,
+    ..._slices(invoice.id, portions, gross, net, rest: rest, magnitude: total.abs()),
+  ];
 }
 
 /// #2357 — the basis [invoice] declares on: [basis], unless the invoice
@@ -238,15 +307,16 @@ DateTime? _backstop(
 /// settled document add up to its per-line arithmetic exactly — the
 /// declaration matches the issued document to the cent, however many
 /// instalments paid it. The rounding remainder of each step goes to the
-/// widest rate.
+/// widest rate. [rest] is what [gross] adds up to, [magnitude] the whole
+/// document the portions are parts of; they differ by its goods.
 List<VatTaxPointAmount> _slices(
   String invoiceId,
   List<({DateTime on, int cents})> portions,
   Map<double, int> gross,
-  Map<double, int> net,
-  int total,
-) {
-  final magnitude = total.abs();
+  Map<double, int> net, {
+  required int rest,
+  required int magnitude,
+}) {
   final rates = gross.keys.toList()..sort((a, b) => b.compareTo(a));
   final widest = rates.reduce(
     (a, b) => gross[a]!.abs() >= gross[b]!.abs() ? a : b,
@@ -267,7 +337,7 @@ List<VatTaxPointAmount> _slices(
         cumGross[r] = (gross[r]! * received / magnitude).round();
         placed += cumGross[r]!;
       }
-      final target = (total * received / magnitude).round();
+      final target = (rest * received / magnitude).round();
       cumGross[widest] = cumGross[widest]! + (target - placed);
     }
     for (final r in rates) {
@@ -342,6 +412,26 @@ List<VatTaxPointAmount> vatTaxPointLedger(
     ),
 ];
 
+/// [vatTaxPointLedger] with the goods of an invoice apart from the rest: what
+/// the books and the exports of the books read ([VatTaxPointIndex.waitingOf]).
+List<VatTaxPointAmount> vatTaxPointParts(
+  Iterable<Invoice> invoices, {
+  Map<String, InvoiceMatch> matches = const {},
+  Map<String, List<TaxPointPayment>> instalments = const {},
+  VatTaxPointBasis basis = VatTaxPointBasis.invoiceDate,
+  required TaxReferenceSet reference,
+  required DateTime Function(DateTime instant) dayOf,
+}) => [
+  for (final invoice in invoices)
+    ..._taxPointPartsOf(
+      invoice,
+      paymentsOf(matches[invoice.id], instalments[invoice.id] ?? const []),
+      basis: basis,
+      reference: reference,
+      dayOf: dayOf,
+    ),
+];
+
 /// The declaration lines of [start]..[end]: the tax points inside the
 /// period, summed per rate, with the documents behind each rate.
 List<VatDeclarationLine> vatDeclarationLinesOf(
@@ -369,44 +459,4 @@ List<VatDeclarationLine> vatDeclarationLinesOf(
         invoiceCount: count[p]!.length,
       ),
   ];
-}
-
-/// The ledger by invoice, as the exports read it (#2355): the FEC moves
-/// VAT to the collected account per tax point day, DATEV dates each part
-/// of a sale in field 116.
-class VatTaxPointIndex {
-  VatTaxPointIndex(Iterable<VatTaxPointAmount> amounts) {
-    for (final a in amounts) {
-      _byInvoice.putIfAbsent(a.invoiceId, () => []).add(a);
-    }
-  }
-
-  final _byInvoice = <String, List<VatTaxPointAmount>>{};
-
-  /// #2365 — every dated amount of [invoiceId].
-  List<VatTaxPointAmount> amountsOf(String invoiceId) =>
-      _byInvoice[invoiceId] ?? const [];
-
-  /// [invoiceId]'s amounts summed per tax point day by [of], in date
-  /// order; empty when nothing of it is due yet.
-  Map<DateTime, int> byDay(
-    String invoiceId,
-    int Function(VatTaxPointAmount amount) of,
-  ) {
-    final days = <DateTime, int>{};
-    for (final a in _byInvoice[invoiceId] ?? const <VatTaxPointAmount>[]) {
-      days[a.on] = (days[a.on] ?? 0) + of(a);
-    }
-    final ordered = days.keys.toList()..sort();
-    return {for (final day in ordered) day: days[day]!};
-  }
-
-  /// Whether the [booked] VAT of [invoiceId] is NOT exactly due on
-  /// [issued] — and so waits on a pending account until its tax points.
-  bool vatAwayFrom(String invoiceId, DateTime issued, int booked) {
-    final days = byDay(invoiceId, (a) => a.vatCents)
-      ..removeWhere((_, vat) => vat == 0);
-    return days.keys.any((day) => day != issued) ||
-        (days[issued] ?? 0) != booked;
-  }
 }

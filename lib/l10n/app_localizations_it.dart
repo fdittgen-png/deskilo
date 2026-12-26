@@ -73177,6 +73177,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Base: incassi (IVA sui pagamenti ricevuti nel periodo).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Base: servizi all\'incasso (IVA sui pagamenti ricevuti nel periodo), beni alla consegna.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Base: periodo della prestazione (IVA nel mese in cui la prestazione è eseguita; acconti nel mese dell\'incasso).';
 
@@ -73201,8 +73205,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatExigibilityPayment => 'All\'incasso (IVA per cassa)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Servizi all\'incasso, beni alla consegna';
+
+  @override
   String get vatExigibilitySubtitle =>
       'La regola di legge dipende dal Paese: l\'incasso in Francia, il mese della prestazione in Germania e Spagna, la fattura o il pagamento se anteriore in Italia, nel Regno Unito e in Canada, la fattura in Svizzera. Decide ciò che un periodo dichiara ed è stampata su ogni fattura.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'In Francia l\'IVA sulle prestazioni di servizi è dovuta all\'incasso, o con la fattura se Lei ha optato per i débits. L\'IVA sui beni che Lei vende è dovuta alla consegna, anche se la fattura non è pagata. La Sua scelta riguarda i servizi; vale per le nuove fatture e vi è stampata.';
 
   @override
   String get vatExigibilityTitle => 'Esigibilità dell’IVA';
@@ -73524,7 +73536,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'In Francia le prestazioni di servizi sono tassate all\'incasso, salvo opzione per i débits. Questo spazio non ha mai scelto: le sue dichiarazioni seguono ora gli incassi. Se ha optato per i débits, lo scelga in Identità legale e fatturazione elettronica.';
+      'In Francia l\'IVA sulle prestazioni di servizi è dovuta all\'incasso, salvo opzione per i débits; quella sui beni venduti è dovuta alla consegna. Questo spazio non ha mai scelto: le sue dichiarazioni seguono gli incassi per i servizi e le consegne per i beni. Se Lei ha optato per i débits, lo scelga in Identità legale e fatturazione elettronica.';
 
   @override
   String get vatTaxPointServicePeriod =>
