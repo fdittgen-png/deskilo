@@ -5666,6 +5666,7 @@ routine public.customer_contacts_write_guard(p_workspace_id uuid) -> void | func
 routine public.customer_document_number_at_creation() -> trigger | function | definer | volatile | exec:service_role | body:6bc85abc896a
 routine public.customer_group_json(g customer_groups) -> jsonb | function | invoker | immutable | exec:service_role | body:857a89ab3bda
 routine public.customer_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5aa096bfaba1
+routine public.customer_item_code_for_line(p_workspace_id uuid, p_customer_id uuid, p_item_id text, p_variant_id text, p_unit text) -> SETOF customer_item_codes | function | definer | stable | exec:service_role | body:088b72af2dad
 routine public.customer_item_code_id(p_code jsonb, p_key text, p_default uuid) -> uuid | function | invoker | immutable | exec:service_role | body:1ec869beb074
 routine public.customer_item_code_resolve_v1(p_workspace_id uuid, p_customer_id uuid, p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a920cefaa122
 routine public.customer_item_codes_on(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:7cef2a67a946
@@ -5739,7 +5740,7 @@ routine public.delete_plan_object(p_kind text, p_id uuid) -> void | function | d
 routine public.delete_revoked_badge(p_badge_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:747ca38f51d1
 routine public.delete_site(p_site_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:655bbbf503a5
 routine public.delete_workspace_template(p_template_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:9df2586e6a5e
-routine public.deliver_goods_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb, p_request_id uuid, p_day date, p_place_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c86e4b34bbfc
+routine public.deliver_goods_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb, p_request_id uuid, p_day date, p_place_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7865e61649c6
 routine public.deliver_linked_invoice_v1(p_invoice_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cee3792de658
 routine public.deploy_entities(p_from uuid, p_to uuid, p_entities text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7ad66808509d
 routine public.deployable_entities() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f7ebbed8fedf
@@ -5790,7 +5791,7 @@ routine public.document_line_units(p_lines jsonb) -> text[] | function | invoker
 routine public.document_lines_accepted(p_workspace_id uuid, p_lines jsonb, p_returns text, p_order uuid, p_currency text) -> jsonb | function | definer | stable | exec:service_role | body:b0a51c1f7eba
 routine public.document_lines_archived_guard() -> trigger | function | invoker | volatile | exec:service_role | body:d14d4bdf2071
 routine public.document_lines_complete(p_workspace_id uuid, p_lines jsonb) -> void | function | invoker | stable | exec:service_role | body:7921f1366a66
-routine public.document_lines_customer_code(p_workspace_id uuid, p_customer_id uuid, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:71b0f76bdbbe
+routine public.document_lines_customer_code(p_workspace_id uuid, p_customer_id uuid, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c42caf98d022
 routine public.document_lines_dated(p_sent jsonb, p_lines jsonb, p_stored jsonb, p_header date, p_from date) -> jsonb | function | invoker | immutable | exec:service_role | body:21aabbee1268
 routine public.document_lines_missing(p_workspace_id uuid, p_lines jsonb) -> text[] | function | invoker | stable | exec:service_role | body:c244814bada7
 routine public.document_lines_numbered(p_workspace_id uuid, p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:91eaeb26e11f
@@ -5975,6 +5976,8 @@ routine public.goods_delivery_pick_parts(p_workspace_id uuid, p_item services, p
 routine public.goods_delivery_since(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> date | function | definer | stable | exec:service_role | body:0c3e7fe4dfd5
 routine public.goods_delivery_source_lines(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1de34c21507e
 routine public.goods_delivery_tracking(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:cdc40a253a7b
+routine public.goods_delivery_unit_codes(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:b9836ab45f59
+routine public.goods_delivery_unit_codes_asked(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(line_id text, item_id uuid, line_unit text, code_unit text) | function | definer | stable | exec:service_role | body:91432ee2789e
 routine public.grant_database_admin_internal(p_target uuid, p_can_provision boolean, p_granted_by text) -> jsonb | function | definer | volatile | exec:service_role | body:f424674c09a4
 routine public.grant_workspace_template(p_template_id uuid, p_email text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:234a872cde5d
 routine public.guard_oauth_client_purpose() -> trigger | function | invoker | volatile | exec: | body:a18b6684527b

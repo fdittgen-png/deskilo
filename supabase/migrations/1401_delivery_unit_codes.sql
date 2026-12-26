@@ -100,6 +100,147 @@ insert into public.export_tables (table_name, required_permission) values
 ('goods_delivery_line_codes', null);
 -- END EXPORT TABLE ROWS
 
+-- ── which lines ask, and what a delivery names ──────────────────────────────────────────────────────────────────────
+-- the customer's preferred code in use for an item, a variant and a unit: the one of the unit, else the one without a unit.
+-- The ids come as the texts a document's line keeps.
+create function public.customer_item_code_for_line(p_workspace_id uuid, p_customer_id uuid, p_item_id text, p_variant_id text, p_unit text)
+returns setof public.customer_item_codes language sql stable security definer set search_path = public as $fn$
+  select c.*
+    from public.customer_item_codes c
+   where c.workspace_id = p_workspace_id and c.customer_id = p_customer_id and c.preferred and c.active
+     and c.item_id::text = p_item_id and c.variant_id::text is not distinct from nullif(p_variant_id, '')
+     and (c.unit is null or c.unit = p_unit)
+   order by c.unit nulls last limit 1
+$fn$;
+revoke execute on function public.customer_item_code_for_line(uuid, uuid, text, text, text) from public, anon, authenticated;
+
+-- document_lines_customer_code: chooses through the function above, so that the code printed on a line is the one a
+-- delivery asks
+create or replace function public.document_lines_customer_code(p_workspace_id uuid, p_customer_id uuid, p_lines jsonb)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select coalesce(jsonb_object_agg(e ->> 'line_id', jsonb_build_object('code', c.code, 'kind', c.kind)), '{}'::jsonb)
+    from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
+   cross join lateral public.customer_item_code_for_line(p_workspace_id, p_customer_id, e ->> 'item_id', e ->> 'variant_id',
+                                                         e #>> '{unit,code}') c
+   where e ->> 'supply' = 'goods' and coalesce(e ->> 'line_id', '') <> ''
+$fn$;
+revoke execute on function public.document_lines_customer_code(uuid, uuid, jsonb) from public, anon, authenticated;
+
+-- The goods lines of a document whose units bear the customer's codes, as the codes say it today: the line, its item and
+-- unit, and the unit that is counted (null: the item's inventory unit). None while the function is off, and none for a
+-- document made out to somebody who is no customer.
+create function public.goods_delivery_unit_codes_asked(p_workspace_id uuid, p_source_kind text, p_source_id uuid)
+returns table (line_id text, item_id uuid, line_unit text, code_unit text)
+language sql stable security definer set search_path = public as $fn$
+  select x #>> '{commercial,line_id}', c.item_id, nullif(x #>> '{commercial,unit,code}', ''), c.unit
+    from (select case p_source_kind
+                   when 'invoice' then (select i.member_id from public.invoices i where i.id = p_source_id and i.workspace_id = p_workspace_id)
+                   when 'quote' then (select q.subject_member_id from public.customer_quotes q where q.id = p_source_id and q.workspace_id = p_workspace_id)
+                   when 'order' then (select o.subject_member_id from public.customer_orders o where o.id = p_source_id and o.workspace_id = p_workspace_id)
+                 end as customer_id) s
+   cross join lateral jsonb_array_elements(public.goods_delivery_source_lines(p_workspace_id, p_source_kind, p_source_id)) x
+   cross join lateral public.customer_item_code_for_line(p_workspace_id, s.customer_id, x #>> '{stock,item_id}', x #>> '{stock,variant_id}',
+                                                         x #>> '{commercial,unit,code}') c
+   where x ->> 'supply' = 'goods' and c.per_unit and public.customer_item_codes_on(p_workspace_id)
+$fn$;
+revoke execute on function public.goods_delivery_unit_codes_asked(uuid, text, uuid) from public, anon, authenticated;
+
+-- The codes [p_lines] of a delivery name, by line and in their order, checked before anything moves: a line that asks for
+-- them names one per unit, no other line names any, and none comes twice in the delivery. A refusal says the line and the
+-- place of the code in its list. A line without a quantity is left to deliver_goods_v1, which refuses it.
+create function public.goods_delivery_unit_codes(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_out jsonb := '{}'::jsonb;
+  v_seen text[] := '{}';
+  v_line jsonb;
+  v_sent jsonb;
+  v_codes text[];
+  v_code text;
+  v_qty numeric;
+  v_needed numeric;
+  v_no integer;
+  v_reason text;
+  v_more jsonb;
+  e jsonb;
+  r record;
+begin
+  for r in select l.value as line, a.*
+             from jsonb_array_elements(p_lines) l
+             left join public.goods_delivery_unit_codes_asked(p_workspace_id, p_source_kind, p_source_id) a
+               on a.line_id = nullif(l.value ->> 'line_id', '')::uuid::text
+            order by l.value ->> 'line_id' loop
+    v_line := jsonb_build_object('line_id', nullif(r.line ->> 'line_id', '')::uuid);
+    v_sent := case when coalesce(jsonb_typeof(r.line -> 'unit_codes'), 'null') = 'null' then '[]'::jsonb else r.line -> 'unit_codes' end;
+    if r.line_id is null then
+      if v_sent <> '[]'::jsonb then
+        perform public.refuse('DKJ10', v_line || '{"pick": 1, "reason": "unit_codes_not_asked"}', 'no codes are asked for on this line');
+      end if;
+      continue;
+    end if;
+    v_qty := nullif(r.line ->> 'quantity', '')::numeric;
+    continue when v_qty is null or v_qty <= 0;
+    if jsonb_typeof(v_sent) <> 'array' then
+      perform public.refuse('DKJ10', v_line || '{"pick": 1, "reason": "unit_codes_malformed"}', 'the codes of the units are a list of texts');
+    end if;
+    -- a code of a unit is chosen for lines in that unit alone, so their quantity counts it already; rounded as deliver_goods_v1
+    -- rounds what moves, since a unit of three pieces does not divide exactly
+    v_needed := round(case when r.code_unit is not null then v_qty else public.stock_to_inventory(r.item_id, r.line_unit, v_qty) end, 6);
+    if v_needed <> trunc(v_needed) then
+      perform public.refuse('DKJ10', v_line || jsonb_build_object('pick', 1, 'reason', 'unit_codes_not_whole', 'needed', trim_scale(v_needed)::text),
+        'a part of a unit bears no code');
+    end if;
+    if jsonb_array_length(v_sent) <> v_needed then
+      perform public.refuse('DKJ10', v_line || jsonb_build_object('pick', 1, 'reason', 'unit_codes_count',
+        'named', jsonb_array_length(v_sent)::text, 'needed', trim_scale(v_needed)::text), 'each unit bears a code of its own');
+    end if;
+    v_no := 0;
+    v_codes := '{}';
+    for e in select value from jsonb_array_elements(v_sent) loop
+      v_no := v_no + 1;
+      v_code := btrim(e #>> '{}');
+      v_reason := case when jsonb_typeof(e) <> 'string' then 'unit_codes_malformed'
+                       when v_code = '' then 'unit_code_empty'
+                       when char_length(v_code) > 96 then 'unit_code_too_long'
+                       when v_code = any (v_seen) then 'unit_code_twice' end;
+      if v_reason is not null then
+        v_more := case when v_reason = 'unit_code_twice' then jsonb_build_object('code', v_code) else '{}'::jsonb end;
+        perform public.refuse('DKJ10', v_line || jsonb_build_object('pick', v_no, 'reason', v_reason) || v_more,
+          'this code cannot stand on a unit of the delivery');
+      end if;
+      v_seen := v_seen || v_code;
+      v_codes := v_codes || v_code;
+    end loop;
+    v_out := v_out || jsonb_build_object(r.line_id, to_jsonb(v_codes));
+  end loop;
+  return v_out;
+end;
+$fn$;
+revoke execute on function public.goods_delivery_unit_codes(uuid, text, uuid, jsonb) from public, anon, authenticated;
+
+-- deliver_goods_v1: the codes are checked before the delivery is written, and stand on their lines
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.deliver_goods_v1(uuid, text, uuid, jsonb, uuid, date, uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$  v_lots uuid[];$o$, $n$  v_lots uuid[];
+  v_unit_codes jsonb;$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$  insert into public.goods_deliveries (id, workspace_id,$o$,
+    $n$  -- the customer's code of each unit, where the customer asks for them: all lines are checked before one moves
+  v_unit_codes := public.goods_delivery_unit_codes(p_workspace_id, p_source_kind, p_source_id, p_lines);
+  insert into public.goods_deliveries (id, workspace_id,$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$    values (p_workspace_id, v_delivery, v_line_id, v_qty) returning id into v_dl;$o$,
+    $n$    values (p_workspace_id, v_delivery, v_line_id, v_qty) returning id into v_dl;
+    insert into public.goods_delivery_line_codes (workspace_id, delivery_id, delivery_line_id, position, code)
+    select p_workspace_id, v_delivery, v_dl, c.o, c.value
+      from jsonb_array_elements_text(v_unit_codes -> v_line_id::text) with ordinality c (value, o);$n$);
+  if v_def is null then
+    raise exception '1401: a deliver_goods_v1 anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
 notify pgrst, 'reload schema';
 
 select public.set_deskilo_schema_version(1401);
