@@ -11929,11 +11929,23 @@ abstract class AppLocalizations {
   /// **'Manage'**
   String get billingCustomerManage;
 
+  /// Why a customer was not made a member: the record is archived. Shown on the record, beside the button.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is archived. Bring them back first, then make them a member.'**
+  String get billingCustomerMemberArchived;
+
   /// #4642 marks a member who chose a billing identity, in the list of billing customers.
   ///
   /// In en, this message translates to:
   /// **'Member'**
   String get billingCustomerMemberMark;
+
+  /// Why a customer was not made a member: the record was added for one order only and not kept yet. Shown on the record, beside the button.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer was added for one order only. Keep them as a customer first, then make them a member.'**
+  String get billingCustomerMemberMetOnce;
 
   /// the billing customers screen and editor (#4164)
   ///

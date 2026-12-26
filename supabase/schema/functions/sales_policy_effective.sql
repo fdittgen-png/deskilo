@@ -16,7 +16,7 @@ AS $function$
         from public.members m
         join public.sales_policy_overrides v on v.workspace_id = m.workspace_id
          and (v.member_id = m.id or v.customer_group_id = m.customer_group_id)
-       where m.id = p_member_id and m.workspace_id = p_workspace_id and m.status = 'customer' and v.policy = p_policy
+       where m.id = p_member_id and m.workspace_id = p_workspace_id and public.customer_record_kept(m) and v.policy = p_policy
       union all
       select 5, (public.setting_value(p_workspace_id, 'sales.' || p_policy) #>> '{}')::boolean,
              case when public.setting_origin(p_workspace_id, 'sales.' || p_policy) = 'default' then 'default' else 'workspace' end

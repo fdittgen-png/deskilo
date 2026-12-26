@@ -35,6 +35,8 @@
   "billingCustomerEmailInvalid": "Esto no parece una dirección de correo.",
   "billingCustomerStale": "Este cliente cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.",
   "billingCustomerNotAllowed": "No puede gestionar clientes facturados aquí. No se guardó nada.",
+  "billingCustomerMemberArchived": "Este cliente está archivado. Recupérelo primero y luego hágalo miembro.",
+  "billingCustomerMemberMetOnce": "Este cliente se añadió para un solo pedido. Consérvelo primero como cliente y luego hágalo miembro.",
   "billingCustomerGone": "Este cliente ya no es suyo. No se guardó nada.",
   "billingCustomerSaveFailed": "El cliente no se ha guardado.",
   "billingCustomerLinkTarget": "Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.",

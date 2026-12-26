@@ -8,6 +8,6 @@ CREATE OR REPLACE FUNCTION public.class_guest_of(p_workspace uuid, p_account uui
 AS $function$
   select m.id
     from public.class_guest_keys g join public.members m on m.workspace_id = g.workspace_id and m.id = g.member_id
-   where g.workspace_id = p_workspace and g.account_id = p_account
-     and m.user_id is null and m.status in ('exited', 'customer')
+   where g.workspace_id = p_workspace and g.account_id = p_account and m.user_id is null
+     and ((m.status = 'exited' and m.managed_by is null) or public.customer_record_kept(m))
 $function$

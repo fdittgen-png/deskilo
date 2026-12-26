@@ -21,7 +21,7 @@ begin
   -- the customer first, as a save does, so the two never wait for each other
   perform 1 from public.members m
     join public.customer_addresses a on a.workspace_id = m.workspace_id and a.member_id = m.id
-   where a.id = p_id and a.workspace_id = p_workspace_id and m.status = 'customer'
+   where a.id = p_id and a.workspace_id = p_workspace_id and public.customer_record_kept(m)
    for update of m;
   if not found then raise exception 'unknown address' using errcode = 'DKU15'; end if;
   select * into v_row from public.customer_addresses a

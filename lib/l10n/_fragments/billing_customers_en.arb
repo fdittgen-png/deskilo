@@ -140,6 +140,14 @@
   "@billingCustomerNotAllowed": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerMemberArchived": "This customer is archived. Bring them back first, then make them a member.",
+  "@billingCustomerMemberArchived": {
+    "description": "Why a customer was not made a member: the record is archived. Shown on the record, beside the button."
+  },
+  "billingCustomerMemberMetOnce": "This customer was added for one order only. Keep them as a customer first, then make them a member.",
+  "@billingCustomerMemberMetOnce": {
+    "description": "Why a customer was not made a member: the record was added for one order only and not kept yet. Shown on the record, beside the button."
+  },
   "billingCustomerGone": "This customer is no longer one of yours. Nothing was saved.",
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"

@@ -224,6 +224,12 @@ enum BillingCustomerRefusalKind {
   /// The server asked for a name or a company.
   nameNeeded,
 
+  /// An archived customer is brought back before they become a member.
+  archived,
+
+  /// A customer met once is kept before they become a member.
+  metOnce,
+
   /// Anything else: shown with the screen's own sentence.
   other,
 }

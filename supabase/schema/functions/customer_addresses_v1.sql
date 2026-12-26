@@ -11,7 +11,7 @@ begin
     raise exception 'reading billing customers needs its right' using errcode = 'DKN01';
   end if;
   if not exists (select 1 from public.members m
-                  where m.id = p_subject and m.workspace_id = p_workspace_id and m.status = 'customer') then
+                  where m.id = p_subject and m.workspace_id = p_workspace_id and public.customer_record_kept(m)) then
     raise exception 'unknown billing subject' using errcode = 'DKU04';
   end if;
   return coalesce((

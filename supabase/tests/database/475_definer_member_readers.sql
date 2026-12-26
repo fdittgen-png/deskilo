@@ -118,8 +118,10 @@ insert into listed (sig, reason) values
    'archives or takes back one billing customer under manageBillingCustomers (status customer only; a member subject is answered as unknown)'),
   ('billing_access_invite_v1(uuid,uuid,uuid)',
    'invites one billing customer to billing access under manageBillingCustomers (status customer only; a member subject is refused)'),
+  ('billing_customer_becomes_member_v1(uuid,uuid,integer,uuid)',
+   'makes a member of a billing customer, for whoever manages the customers and the members: the customer is its purpose, and a member gets the answer of an unknown record'),
   ('billing_party_save_v1(uuid,uuid,jsonb,integer,text)',
-   'edits the billing identity of one billing customer under manageBillingCustomers (status customer only; any other id answers as unknown)'),
+   'edits the billing identity of one billing customer under manageBillingCustomers (a customer, or a member who was one and whose record is kept: customer_record_kept; any other id answers as unknown)'),
   ('member_emails(uuid)',
    'lists addresses through a join on auth.users by user_id: a customer-only subject has no login and no address here'),
   ('counter_receipt_draft_v1(uuid,uuid,uuid,integer,jsonb)',
@@ -315,7 +317,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 107, 'the list holds 107 reasoned exceptions');
+select ok((select count(*) from listed) = 108, 'the list holds 108 reasoned exceptions');
 
 select * from finish();
 rollback;

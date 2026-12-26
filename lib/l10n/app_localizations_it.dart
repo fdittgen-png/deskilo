@@ -8104,7 +8104,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerManage => 'Gestire';
 
   @override
+  String get billingCustomerMemberArchived =>
+      'Questo cliente è archiviato. Lo ripristini prima, poi lo faccia diventare membro.';
+
+  @override
   String get billingCustomerMemberMark => 'Membro';
+
+  @override
+  String get billingCustomerMemberMetOnce =>
+      'Questo cliente è stato aggiunto per un solo ordine. Lo tenga prima come cliente, poi lo faccia diventare membro.';
 
   @override
   String get billingCustomerNameNeeded => 'Inserire un\'azienda o un nome.';

@@ -35,6 +35,8 @@
   "billingCustomerEmailInvalid": "Ceci ne ressemble pas à une adresse e-mail.",
   "billingCustomerStale": "Ce client a changé depuis son ouverture. Fermez-le et rouvrez-le ; rien n'a été enregistré.",
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
+  "billingCustomerMemberArchived": "Ce client est archivé. Rétablissez-le d'abord, puis faites-en un membre.",
+  "billingCustomerMemberMetOnce": "Ce client n'a été ajouté que pour une commande. Gardez-le d'abord comme client, puis faites-en un membre.",
   "billingCustomerGone": "Ce client n'est plus l'un des vôtres. Rien n'a été enregistré.",
   "billingCustomerSaveFailed": "Le client n'a pas été enregistré.",
   "billingCustomerLinkTarget": "Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.",

@@ -32,7 +32,8 @@ begin
   if subject is null and guest is null then
     insert into public.members(workspace_id,user_id,status,origin,subscription_pct,overage_policy,managed_name)
       values(p_workspace,null,'exited','guest',0,'blocked','Guest '||left(gen_random_uuid()::text,8)) returning id into guest;
-    insert into public.class_guest_keys values(p_workspace,actor,guest);
+    insert into public.class_guest_keys values(p_workspace,actor,guest)
+      on conflict (workspace_id, account_id) do update set member_id = excluded.member_id;
   end if;
   subject := coalesce(subject,guest);
   perform pg_advisory_xact_lock(hashtextextended('session_member:'||subject::text,0));

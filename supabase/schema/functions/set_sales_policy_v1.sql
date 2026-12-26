@@ -18,7 +18,7 @@ begin
     if not found then raise exception 'unknown customer group' using errcode = 'DKU12'; end if;
   else
     perform 1 from public.members m
-     where m.id = p_id and m.workspace_id = p_workspace_id and m.status = 'customer' for update;
+     where m.id = p_id and m.workspace_id = p_workspace_id and public.customer_record_kept(m) for update;
     if not found then raise exception 'unknown billing subject' using errcode = 'DKU04'; end if;
   end if;
   if p_allowed is null then

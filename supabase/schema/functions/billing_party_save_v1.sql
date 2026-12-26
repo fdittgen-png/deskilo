@@ -22,8 +22,8 @@ begin
   -- Only a billing customer: the billing data of a regular member stays with the
   -- existing flows. Anything else answers exactly as an unknown id does, so the
   -- refusal never says that a member exists.
-  select * into v_member from public.members
-   where id = p_subject and workspace_id = p_workspace and status = 'customer'
+  select * into v_member from public.members m
+   where m.id = p_subject and m.workspace_id = p_workspace and public.customer_record_kept(m)
    for update;
   if v_member.id is null then raise exception 'unknown billing subject' using errcode = 'DKU04'; end if;
   v_party := public.billing_party_clean(p_party);

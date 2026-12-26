@@ -10731,9 +10731,17 @@
   "@billingCustomerManage": {
     "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
   },
+  "billingCustomerMemberArchived": "This customer is archived. Bring them back first, then make them a member.",
+  "@billingCustomerMemberArchived": {
+    "description": "Why a customer was not made a member: the record is archived. Shown on the record, beside the button."
+  },
   "billingCustomerMemberMark": "Member",
   "@billingCustomerMemberMark": {
     "description": "#4642 marks a member who chose a billing identity, in the list of billing customers."
+  },
+  "billingCustomerMemberMetOnce": "This customer was added for one order only. Keep them as a customer first, then make them a member.",
+  "@billingCustomerMemberMetOnce": {
+    "description": "Why a customer was not made a member: the record was added for one order only and not kept yet. Shown on the record, beside the button."
   },
   "billingCustomerNameNeeded": "Enter a company or a name.",
   "@billingCustomerNameNeeded": {

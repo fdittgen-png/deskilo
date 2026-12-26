@@ -122,7 +122,7 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
 
   /// The server's refusals of 0821, by code: the permission refusal DKN01, the
   /// assistant's DKU02, the name DKU03, the unknown subject DKU04 and the stale
-  /// revision DKU05. A link's refusals of 1048 (#4168), DKU06 and DKU07, are
+  /// revision DKU05, and of 1410 the archived customer DKU17 and the one met once DKU18. A link's refusals of 1048 (#4168), DKU06 and DKU07, are
   /// read with the link itself, by `BillingPartyLinkRefusal`.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
@@ -135,6 +135,8 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku05 => BillingCustomerRefusalKind.stale,
         DkCode.dku04 => BillingCustomerRefusalKind.unknownCustomer,
         DkCode.dku03 => BillingCustomerRefusalKind.nameNeeded,
+        DkCode.dku17 => BillingCustomerRefusalKind.archived,
+        DkCode.dku18 => BillingCustomerRefusalKind.metOnce,
         // a request id that holds another create (1099)
         DkCode.dkg30 => BillingCustomerRefusalKind.other,
         // a method off the list, or sales orders switched off, for a customer's usual method (1247)

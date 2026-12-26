@@ -35,6 +35,8 @@
   "billingCustomerEmailInvalid": "Non sembra un indirizzo e-mail.",
   "billingCustomerStale": "Questo cliente è cambiato dopo l'apertura. Lo si chiuda e lo si riapra; non è stato salvato nulla.",
   "billingCustomerNotAllowed": "Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.",
+  "billingCustomerMemberArchived": "Questo cliente è archiviato. Lo ripristini prima, poi lo faccia diventare membro.",
+  "billingCustomerMemberMetOnce": "Questo cliente è stato aggiunto per un solo ordine. Lo tenga prima come cliente, poi lo faccia diventare membro.",
   "billingCustomerGone": "Questo cliente non è più tra quelli dell'attività. Non è stato salvato nulla.",
   "billingCustomerSaveFailed": "Il cliente non è stato salvato.",
   "billingCustomerLinkTarget": "Questo codice non apre alcuna richiesta: potrebbe essere scritto male, usato, scaduto o revocato, oppure essere della Sua azienda. Chieda un nuovo codice all’azienda. Non è stato salvato nulla.",
