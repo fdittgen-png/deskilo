@@ -160,7 +160,14 @@ const _Row _noGoods = {'billable': true, 'quantity': null, 'unit': null, 'item':
 
 /// What the [book] answers the question [op] with [data]: all of it, as apps of before ask, or one of its parts,
 /// whose days are those of [zone].
-_Row _read(_Book book, StandaloneInvoiceCommands Function() sales, String op, _Row data, {required bool buys, String? zone}) {
+_Row _read(
+  _Book book,
+  StandaloneInvoiceCommands Function() sales,
+  String op,
+  _Row data, {
+  required bool buys,
+  String? zone,
+}) {
   final whole = op == 'list';
   final listed = _listed(book, sales, buys: buys, states: !whole || data['states'] == true);
   return whole ? listed : demoProjectPart(listed, op, data, buys: buys, zone: zone);

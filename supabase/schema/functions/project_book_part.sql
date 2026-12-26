@@ -56,7 +56,7 @@ begin
   if until>since+longest then perform public.refuse('DKG11', '{"field": "to", "reason": "too_long"}'::jsonb, 'at most 400 days are read at once'); end if;
   -- the days of the business the two moments touch; one that ends at midnight does not touch the day that begins there
   first_date:=(since at time zone zone_name)::date;
-  final_date:=((until-interval '1 microsecond') at time zone zone_name)::date;
+  final_date:=((until-make_interval(secs => 0.000001)) at time zone zone_name)::date;
   select (select count(*) from public.project_entries b where b.workspace_id=w and b.at_time>=since and b.at_time<until and (b.supplier is null or buys))
    +(select count(*) from public.project_entries b where b.workspace_id=w and whole_days and b.kind='Event' and b.at_time is null
       and b.day between first_date and final_date and (b.supplier is null or buys)) into in_all;

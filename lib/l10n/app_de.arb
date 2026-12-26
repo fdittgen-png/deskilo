@@ -22713,7 +22713,7 @@
   "projectsAllWork": "Alle Arbeiten",
   "projectsAlsoChanged": "Inzwischen hat jemand anderes geändert: {fields} – es wurde nichts gespeichert; Ihre Eingaben stehen noch hier.",
   "projectsAlsoPlanned": "Auch geplant: {work}, {from} bis {until}",
-  "projectsAlsoPlannedMore": "{more, plural, =1{Auch geplant: {work}, {from} bis {until}, und 1 weiteres} other{Auch geplant: {work}, {from} bis {until}, und {more} weitere}}",
+  "projectsAlsoPlannedMore": "{more, plural, one{Auch geplant: {work}, {from} bis {until}, und {more} weiteres} other{Auch geplant: {work}, {from} bis {until}, und {more} weitere}}",
   "projectsAmount": "{decimals, plural, =0{Geben Sie einen positiven ganzen Betrag ein} one{Geben Sie einen positiven Betrag mit höchstens 1 Nachkommastelle ein} other{Geben Sie einen positiven Betrag mit höchstens {decimals} Nachkommastellen ein}}",
   "projectsAmounts": "Beträge ohne MwSt.",
   "projectsAssign": "Zuweisen",

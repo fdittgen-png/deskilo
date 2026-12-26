@@ -43393,7 +43393,7 @@ class AppLocalizationsIt extends AppLocalizations {
       more,
       locale: localeName,
       other: 'Anche previsto: $work, dalle $from alle $until, e altri $more',
-      one: 'Anche previsto: $work, dalle $from alle $until, e 1 altro',
+      one: 'Anche previsto: $work, dalle $from alle $until, e $more altro',
     );
     return '$_temp0';
   }

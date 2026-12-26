@@ -30,12 +30,12 @@ class ProjectAlsoPlanned extends ConsumerWidget {
     final member = offer.shown ? offer.doer?.member : people.me.value?.id;
     if (member == null && supplier == null) return const SizedBox.shrink();
     // the days around it, so that typing a length asks for nothing new and work over midnight is found
-    final day = DateTime.utc(editor.day.year, editor.day.month, editor.day.day);
+    final DateTime(:year, :month, :day) = editor.day;
     final read = ref.watch(
       projectDatedWorkProvider((
         workspaceId: editor.request.workspaceId,
-        from: day.subtract(const Duration(days: 2)),
-        to: day.add(const Duration(days: 3)),
+        from: DateTime.utc(year, month, day - 2),
+        to: DateTime.utc(year, month, day + 3),
       )),
     );
     final own = read.value?.entries.where(

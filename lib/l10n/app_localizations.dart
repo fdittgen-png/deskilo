@@ -66394,7 +66394,7 @@ abstract class AppLocalizations {
   /// Under the hour of an event: the first of several pieces of project work the person already has then, and how many more
   ///
   /// In en, this message translates to:
-  /// **'{more, plural, =1{Also planned: {work}, {from} to {until}, and 1 more} other{Also planned: {work}, {from} to {until}, and {more} more}}'**
+  /// **'{more, plural, one{Also planned: {work}, {from} to {until}, and {more} more} other{Also planned: {work}, {from} to {until}, and {more} more}}'**
   String projectsAlsoPlannedMore(
     String work,
     String from,

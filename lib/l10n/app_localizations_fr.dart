@@ -43510,7 +43510,7 @@ class AppLocalizationsFr extends AppLocalizations {
       more,
       locale: localeName,
       other: 'Aussi prévu : $work, de $from à $until, et $more autres',
-      one: 'Aussi prévu : $work, de $from à $until, et 1 autre',
+      one: 'Aussi prévu : $work, de $from à $until, et $more autre',
     );
     return '$_temp0';
   }

@@ -496,7 +496,7 @@
       "until": {"type": "String"}
     }
   },
-  "projectsAlsoPlannedMore": "{more, plural, =1{Also planned: {work}, {from} to {until}, and 1 more} other{Also planned: {work}, {from} to {until}, and {more} more}}",
+  "projectsAlsoPlannedMore": "{more, plural, one{Also planned: {work}, {from} to {until}, and {more} more} other{Also planned: {work}, {from} to {until}, and {more} more}}",
   "@projectsAlsoPlannedMore": {
     "description": "Under the hour of an event: the first of several pieces of project work the person already has then, and how many more",
     "placeholders": {

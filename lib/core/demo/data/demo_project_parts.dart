@@ -20,12 +20,12 @@ const _longest = Duration(days: 400);
 /// The hour [e] is at; null for an entry without one.
 DateTime? _hourOf(_Row e) => DateTime.tryParse('${e['at_time']}');
 
-/// The moment the day of [e] begins in the time zone [zone]; without one, in UTC.
-DateTime _dayOf(_Row e, String? zone) {
-  final day = DateTime.parse('${e['day']}');
+/// The moment the day of [e] begins in the time zone [zone], or the day [later] days after it; without a zone, in UTC.
+DateTime _dayOf(_Row e, String? zone, {int later = 0}) {
+  final DateTime(:year, :month, :day) = DateTime.parse('${e['day']}');
   return zone == null
-      ? DateTime.utc(day.year, day.month, day.day)
-      : tz.TZDateTime(tz.getLocation(zone), day.year, day.month, day.day).toUtc();
+      ? DateTime.utc(year, month, day + later)
+      : tz.TZDateTime(tz.getLocation(zone), year, month, day + later).toUtc();
 }
 
 /// Compares two hours: an entry without one comes after those that have one.
@@ -68,7 +68,11 @@ Map<String, Object?> demoProjectPart(
   return {
     'entries': part,
     'next': rest.length > part.length
-        ? {'id': part.last['id'], 'at_time': part.last['at_time'] ?? hourOf(part.last)?.toIso8601String(), if (!dated) 'day': part.last['day']}
+        ? {
+            'id': part.last['id'],
+            'at_time': part.last['at_time'] ?? hourOf(part.last)?.toIso8601String(),
+            if (!dated) 'day': part.last['day'],
+          }
         : null,
     'total': asked.length,
     if (buys && !dated && after == null) 'last_costs': _lastCosts(all..sort(order)),
@@ -85,10 +89,8 @@ bool Function(_Row) _between(_Row data, String? zone) {
   if (to.difference(from) > _longest) throw demoProjectRefused('to', 'too_long');
   return (e) => switch (_hourOf(e)) {
     final at? => !at.isBefore(from) && at.isBefore(to),
-    null when data['whole_days'] == true && e['kind'] == 'Event' => () {
-      final begins = _dayOf(e, zone), next = DateTime.parse('${e['day']}').add(const Duration(days: 1));
-      return begins.isBefore(to) && _dayOf({'day': next.toIso8601String().substring(0, 10)}, zone).isAfter(from);
-    }(),
+    null when data['whole_days'] == true && e['kind'] == 'Event' =>
+      _dayOf(e, zone).isBefore(to) && _dayOf(e, zone, later: 1).isAfter(from),
     null => false,
   };
 }

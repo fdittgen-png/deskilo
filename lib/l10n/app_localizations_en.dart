@@ -43033,7 +43033,7 @@ class AppLocalizationsEn extends AppLocalizations {
       more,
       locale: localeName,
       other: 'Also planned: $work, $from to $until, and $more more',
-      one: 'Also planned: $work, $from to $until, and 1 more',
+      one: 'Also planned: $work, $from to $until, and $more more',
     );
     return '$_temp0';
   }

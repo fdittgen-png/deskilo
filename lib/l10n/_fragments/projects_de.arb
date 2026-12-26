@@ -94,7 +94,7 @@
   "projectsWorkerGone": "Diese Person ist hier nicht mehr aktiv. Wählen Sie eine andere.",
   "projectsChooseMember": "Wählen Sie ein Mitglied",
   "projectsAlsoPlanned": "Auch geplant: {work}, {from} bis {until}",
-  "projectsAlsoPlannedMore": "{more, plural, =1{Auch geplant: {work}, {from} bis {until}, und 1 weiteres} other{Auch geplant: {work}, {from} bis {until}, und {more} weitere}}",
+  "projectsAlsoPlannedMore": "{more, plural, one{Auch geplant: {work}, {from} bis {until}, und {more} weiteres} other{Auch geplant: {work}, {from} bis {until}, und {more} weitere}}",
   "projectsStartOptional": "Startzeit (optional)",
   "projectsStartRemove": "Startzeit entfernen",
   "projectsSupplyUnknown": "Wählen Sie eine der beiden Arten der Leistung.",

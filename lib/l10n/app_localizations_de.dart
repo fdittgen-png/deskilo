@@ -43461,7 +43461,7 @@ class AppLocalizationsDe extends AppLocalizations {
       more,
       locale: localeName,
       other: 'Auch geplant: $work, $from bis $until, und $more weitere',
-      one: 'Auch geplant: $work, $from bis $until, und 1 weiteres',
+      one: 'Auch geplant: $work, $from bis $until, und $more weiteres',
     );
     return '$_temp0';
   }
