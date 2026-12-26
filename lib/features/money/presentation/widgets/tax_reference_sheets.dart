@@ -184,11 +184,7 @@ class _VersionForm {
             invoiceOption: flag['invoice_option']!,
             cashOption: flag['cash_option']!,
             cashBackstop: choice['cash_backstop']!,
-            // the form has no field for it, so a new version keeps what the row says about goods
-            goods: switch (from?.value) {
-              TaxPointValue(:final goods) => goods,
-              _ => '',
-            },
+            goods: from?.value is TaxPointValue ? (from!.value as TaxPointValue).goods : '', // no field: kept from the row
           ),
         TaxDomain.mandate || TaxDomain.retention || TaxDomain.country || TaxDomain.documentLanguage || TaxDomain.documentPaper ||
             TaxDomain.postalCountry || TaxDomain.subdivision || TaxDomain.withdrawalPeriod => _pairedValue(),

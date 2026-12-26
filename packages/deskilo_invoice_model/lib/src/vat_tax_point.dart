@@ -87,7 +87,7 @@ class VatTaxPointAmount {
 
 /// The dated amounts [invoice] declares under [basis], given the
 /// [payments] it received (or, for a credit note, the refunds paid): one per
-/// day and rate, the goods and the rest of [taxPointPartsOf] added up. The
+/// day and rate, the goods and the rest of [_taxPointPartsOf] added up. The
 /// twin of `vat_return_amounts`.
 @visibleForTesting
 List<VatTaxPointAmount> taxPointsOf(
@@ -96,7 +96,7 @@ List<VatTaxPointAmount> taxPointsOf(
   required VatTaxPointBasis basis,
   required TaxReferenceSet reference,
   required DateTime Function(DateTime instant) dayOf,
-}) => _summed(taxPointPartsOf(invoice, payments, basis: basis, reference: reference, dayOf: dayOf));
+}) => _summed(_taxPointPartsOf(invoice, payments, basis: basis, reference: reference, dayOf: dayOf));
 
 /// [parts] of one invoice added up per day and rate, in the order in which
 /// each first appears; what comes to nothing is left out.
@@ -129,8 +129,7 @@ List<VatTaxPointAmount> _summed(List<VatTaxPointAmount> parts) {
 /// A voided document and a settlement declare nothing: the settlement's
 /// sources carry the VAT, and their payments arrive through
 /// `accountingView`'s allocation.
-@visibleForTesting
-List<VatTaxPointAmount> taxPointPartsOf(
+List<VatTaxPointAmount> _taxPointPartsOf(
   Invoice invoice,
   List<TaxPointPayment> payments, {
   required VatTaxPointBasis basis,
@@ -424,7 +423,7 @@ List<VatTaxPointAmount> vatTaxPointParts(
   required DateTime Function(DateTime instant) dayOf,
 }) => [
   for (final invoice in invoices)
-    ...taxPointPartsOf(
+    ..._taxPointPartsOf(
       invoice,
       paymentsOf(matches[invoice.id], instalments[invoice.id] ?? const []),
       basis: basis,

@@ -17,8 +17,8 @@ AccountingAmount amountIn(Invoice i, int minor) => AccountingAmount(i.currency, 
 
 /// One rate group of a document: its gross, net and tax, the goods in them,
 /// and the group that qualifies its roles (null: the bases, for an untaxed
-/// document), with the rate and category its lines are found by.
-typedef SalePart = ({int gross, int net, int vat, GoodsPart goods, String? group, double percent, String category});
+/// document), with the total its lines are found by.
+typedef SalePart = ({int gross, int net, int vat, GoodsPart goods, String? group, InvoiceVatTotal? total});
 
 /// The parts of [i]: one per VAT total, or one untaxed part of its amount.
 List<SalePart> salePartsOf(Invoice i, String Function(InvoiceVatTotal) groupOf) =>
@@ -31,11 +31,10 @@ List<SalePart> salePartsOf(Invoice i, String Function(InvoiceVatTotal) groupOf) 
             vat: t.vatCents,
             goods: goodsPartOf(i, t),
             group: groupOf(t),
-            percent: t.percent,
-            category: t.category,
+            total: t,
           ),
       ]
-    : [(gross: i.totalCents, net: i.totalCents, vat: 0, goods: goodsPartOf(i), group: null, percent: 0, category: '')];
+    : [(gross: i.totalCents, net: i.totalCents, vat: 0, goods: goodsPartOf(i), group: null, total: null)];
 
 /// The credit side of part [p]: its services, then its goods where the book
 /// has an account for them. Each tax line follows its own base, which is how
@@ -62,8 +61,8 @@ List<PostingLine> saleLines(Invoice i, SalePart p, PostingBook book, DateTime da
         ),
       if (vat != 0 && !apart) ?_outputTax(i, vat, p.group, book, day, deferred: waiting.rest),
     ],
-    if (apart)
-      for (final (:cents, :waits) in taxByWaiting(i, waiting, percent: p.percent, category: p.category, vatCents: p.vat))
+    if (p.total case final total? when apart)
+      for (final (:cents, :waits) in taxByWaiting(i, waiting, percent: total.percent, category: total.category, vatCents: p.vat))
         ?_outputTax(i, cents, p.group, book, day, deferred: waits),
   ];
 }
@@ -104,12 +103,13 @@ TaxWaiting waitingTaxOf(Invoice i, VatTaxPointIndex? taxPoints) {
 /// that is the written-off tax itself; else it is what no payment released,
 /// and the tax of goods that fell due leaves `vat_output` instead.
 int stillWaiting(Invoice i, SalePart p, int tax, TaxWaiting waiting, VatTaxPointIndex? taxPoints) {
-  if (!waiting.rest) return 0;
+  final total = p.total;
+  if (!waiting.rest || total == null) return 0;
   if (!waiting.split) return tax;
   final released = (taxPoints?.amountsOf(i.id) ?? const [])
-      .where((a) => !a.atDelivery && a.percent == p.percent)
+      .where((a) => !a.atDelivery && a.percent == total.percent)
       .fold(0, (s, a) => s + a.vatCents);
-  return p.vat - i.deliveryVatOf(p.percent, p.category) - released;
+  return p.vat - i.deliveryVatOf(total.percent, total.category) - released;
 }
 
 /// The tax of [i] released on each tax point, one entry per day and rate

@@ -16,9 +16,9 @@ const goodsExigibilityKey = 'vat_exigibility_goods';
 const goodsAtDelivery = 'delivery';
 
 /// When the tax on goods sold in [country] falls due by the policy in force on [asOf]: [goodsAtDelivery], or null where
-/// goods and services have one rule. The day must be named: without one the reference answers with the last confirmed
-/// version, and the server goes by the day alone.
-String? vatGoodsTaxPoint(String country, {required String asOf, required TaxReferenceSet reference}) {
+/// goods and services have one rule. Name the day, or hand in the reference of a day (`TaxReferenceSet.on`): without either
+/// the reference answers with the last confirmed version, and the server goes by the day alone.
+String? vatGoodsTaxPoint(String country, {String? asOf, required TaxReferenceSet reference}) {
   final row = reference.resolved(asOf).lookup(TaxDomain.taxPoint, country, 'policy');
   final goods = (row?.value as TaxPointValue?)?.goods ?? '';
   return goods.isEmpty ? null : goods;
@@ -27,7 +27,7 @@ String? vatGoodsTaxPoint(String country, {required String asOf, required TaxRefe
 /// What an invoice of a seller in [country] freezes under [goodsExigibilityKey], given its `vat_exigibility`
 /// [exigibility]. Goods fall due apart only where services wait for the money: a seller who chose invoices has one day
 /// for both, and the answer is null.
-String? goodsExigibilityOf(String exigibility, String country, {required String asOf, required TaxReferenceSet reference}) =>
+String? goodsExigibilityOf(String exigibility, String country, {String? asOf, required TaxReferenceSet reference}) =>
     exigibility == 'payment' ? vatGoodsTaxPoint(country, asOf: asOf, reference: reference) : null;
 
 /// The goods of one day and rate of an invoice.

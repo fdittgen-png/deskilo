@@ -22,9 +22,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'goods_due_fixture.dart';
-
 import '../../helpers/installed_reference_shims.dart';
+import 'goods_due_fixture.dart';
 
 Invoice _invoice(
   String id,
@@ -408,7 +407,7 @@ void main() {
 
     test('a preview works the key out as the server does', () {
       String key(InvoiceLegal legal, String country) => LegalClauseSnapshot.live(
-        legal: legal, sellerCountry: country, asOf: '2026-12-26', reference: ActiveTaxReference.current).goodsExigibility;
+        legal: legal, sellerCountry: country, reference: ActiveTaxReference.current.on('2026-12-26')).goodsExigibility;
       final chose = InvoiceLegal.fromJson(const {'vat_tax_point': 'invoice'});
       expect([key(const InvoiceLegal(), 'FR'), key(chose, 'FR'), key(const InvoiceLegal(), 'DE')], ['delivery', '', '']);
     });
