@@ -7004,7 +7004,7 @@ routine public.quote_deposit_json(p_quote_id uuid) -> jsonb | function | definer
 routine public.quote_deposit_quote(p_workspace_id uuid, p_quote_id uuid) -> customer_quotes | function | definer | volatile | exec:service_role | body:bc694f78ac0d
 routine public.quote_deposit_split(p_frozen_lines jsonb, p_draft_lines jsonb, p_amount bigint) -> jsonb | function | invoker | immutable | exec:service_role | body:b0567669404d
 routine public.quote_deposit_standing(p_quote_id uuid) -> customer_quote_deposits | function | definer | stable | exec:service_role | body:7b268e4ace5a
-routine public.quote_deposit_subject(p_reference text, p_percent numeric, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:5e51ced563d8
+routine public.quote_deposit_subject(p_reference text, p_percent numeric, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:9ea6bac5b83c
 routine public.quote_deposit_supported(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:4aea92ad2660
 routine public.quote_draft_guard() -> trigger | function | invoker | volatile | exec:service_role | body:03d0fe3741ec
 routine public.rate_component_conflict(p_country text, p_key text, p_percent numeric, p_components jsonb, p_valid_from date, p_valid_to date) -> text | function | invoker | stable | exec:service_role | body:7d9aa1fd7125
