@@ -42,6 +42,17 @@ class ProjectSales {
   int get done => ready + inReview + invoiced + paid;
 }
 
+/// The customer orders of a project before VAT. They are no part of its [ProjectSales], which are the work.
+class ProjectOrders {
+  const ProjectOrders({required this.ordered, required this.invoiced});
+
+  /// What customers ordered and confirmed.
+  final int ordered;
+
+  /// What of it stands on invoices, paid or not.
+  final int invoiced;
+}
+
 /// What a project costs before VAT, for a person who manages purchases.
 class ProjectCosts {
   const ProjectCosts({required this.cost, required this.withVat, this.budget, this.margin, this.budgetState});
@@ -55,7 +66,7 @@ class ProjectCosts {
   /// What the project may cost; null for no limit.
   final int? budget;
 
-  /// The sales done less the costs; null while it is not known.
+  /// The sales done and the orders invoiced, less the costs; null while it is not known.
   final int? margin;
 
   /// Whether the costs stay within their [budget].
@@ -98,6 +109,8 @@ class ProjectOverview {
     this.budgetState,
     this.next,
     this.costs,
+    this.orders,
+    this.inOtherCurrency = 0,
   });
 
   /// The minutes of the time up to today; what is planned for later is not among them.
@@ -124,4 +137,10 @@ class ProjectOverview {
 
   /// The costs; null for a person who may not see them.
   final ProjectCosts? costs;
+
+  /// The customer orders; null where there is none, or none the person may see.
+  final ProjectOrders? orders;
+
+  /// How many documents in another currency stand in none of these figures.
+  final int inOtherCurrency;
 }

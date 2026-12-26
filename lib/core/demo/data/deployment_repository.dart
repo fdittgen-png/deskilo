@@ -17,6 +17,10 @@ class FakeDeploymentRepository implements DeploymentRepository {
   final String Function() actor;
   final DateTime Function() clock;
 
+  /// Refuses while deployments are off in the business that is written, [toWorkspaceId]; the Demo wires it, a test that
+  /// wires none has them on.
+  void Function(String toWorkspaceId)? requireDeployments;
+
   static const defaultRegistry = [
     DeployableEntity(key: 'identity', kind: 'configuration'),
     DeployableEntity(key: 'vat', kind: 'master_data'),
@@ -83,6 +87,7 @@ class FakeDeploymentRepository implements DeploymentRepository {
   @override
   Future<String> deploy(
       String fromWorkspaceId, String toWorkspaceId, List<String> entities) async {
+    requireDeployments?.call(toWorkspaceId);
     deployed.add((from: fromWorkspaceId, to: toWorkspaceId, entities: entities));
     final id = 'dep-${deployed.length}';
     journalRows.insert(

@@ -20,17 +20,40 @@ void demoRequireFeature(
   WorkspacePermission? right,
   bool ownerOnly = false,
 }) {
+  final refusal = demoFeatureRefusal(state, feature, workspaceId: workspaceId, right: right, ownerOnly: ownerOnly);
+  if (refusal != null) throw refusal;
+}
+
+/// What [demoRequireFeature] throws, as a value, or null while [feature] is on: for the bookings of the Demo, whose
+/// refusals have a shape of their own.
+PostgrestException? demoFeatureRefusal(
+  FakeWorkspaceState state,
+  WorkspaceFeature feature, {
+  String? workspaceId,
+  WorkspacePermission? right,
+  bool ownerOnly = false,
+}) {
   final me = state.myMember;
   final space = state.target(workspaceId ?? me.workspaceId);
-  if (space == null || effectiveFeatures(resolveEnabledFeatures(space.featureFlags)).contains(feature)) return;
+  if (space == null || effectiveFeatures(resolveEnabledFeatures(space.featureFlags)).contains(feature)) return null;
   final may = (!ownerOnly || me.isOwner) && (right == null || effectivePermissions(me, space).contains(right));
-  if (!may) throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
-  throw PostgrestException(
+  if (!may) return const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
+  return PostgrestException(
     message: 'this function is off in this business',
     code: DkCode.dkg01,
     details: jsonEncode({'feature': feature.dbKey}),
   );
 }
+
+/// The question whether a function is on in the business of [state], for its plan and its requests, which do not know the
+/// business themselves. The right to edit sites is asked here, as the plan does not know the person either.
+void Function(WorkspaceFeature feature) demoFunctionsGate(FakeWorkspaceState state) =>
+    (feature) => demoRequireFeature(state, feature,
+        right: feature == WorkspaceFeature.multiSite ? WorkspacePermission.manageSites : null);
+
+/// The question whether deployments are on in the business a deployment writes.
+void Function(String toWorkspaceId) demoDeploymentsGate(FakeWorkspaceState state) =>
+    (to) => demoRequireFeature(state, WorkspaceFeature.deployments, workspaceId: to);
 
 /// The question whether [feature] is on in the business that is open in [state], for a repository of the Demo that does
 /// not know the business itself.

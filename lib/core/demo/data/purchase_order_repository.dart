@@ -22,6 +22,7 @@ import '../../../features/money/domain/service_item.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
+import 'purchases/demo_purchase_rules.dart' show demoFieldRefused, demoRefused;
 
 /// What the purchase order [orderId] still brings of one item, in the line's own unit; [draft]: it is not ordered yet.
 typedef DemoOpenOrderLine = ({
@@ -53,6 +54,12 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
 
   /// Where a mail to a supplier's address goes now: from the test side to the signed-in person. Unset: to the supplier.
   String Function(String address)? mailGoesTo;
+
+  /// Whether a project of the business is closed, by its id; null for one it does not have. Unset, there are no projects.
+  bool? Function(String workspaceId, String projectId)? projectClosed;
+
+  /// Whether who saves may read the project book, without which an order's project is not theirs to change.
+  bool Function() readsProjects = () => true;
 
   /// The space's suppliers and catalogue, read at each call.
   final List<Supplier> Function() suppliers;
@@ -183,6 +190,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     cancelReason: state == PurchaseOrderState.cancelled ? reason ?? '' : o.cancelReason,
     closeReason: state == PurchaseOrderState.closed ? reason ?? '' : o.closeReason,
     createdAt: o.createdAt,
+    projectId: o.projectId,
     // #5002 -- as the server's trigger: a draft leaving for its supplier takes the next number of its series
     documentNumber: o.documentNumber ??
         (o.state == PurchaseOrderState.draft && state != null && state != PurchaseOrderState.cancelled &&
@@ -198,13 +206,26 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     PurchaseOrderDraft draft,
   ) async {
     if (_requests[requestId] case final done?) return done;
-    if (draft.problems.isNotEmpty) throw _refused('invalid purchase order');
+    if (requestId.isEmpty) throw demoFieldRefused('request_id', 'missing', 'an order and a request id are required');
     final supplier = suppliers()
         .where((s) => s.id == draft.supplierId && s.isActive)
         .firstOrNull;
     if (supplier == null) {
-      throw _refused('an order goes to an active supplier of the space');
+      throw demoFieldRefused('supplier_id', 'unknown', 'an order goes to an active supplier of the space');
     }
+    final problems = draft.problems;
+    if (problems.contains(PurchaseOrderProblem.recipientEmail)) {
+      const said = 'the address the order is e-mailed to is not an e-mail address';
+      throw demoFieldRefused('recipient_email', 'invalid', said);
+    }
+    if (problems.contains(PurchaseOrderProblem.noLines)) {
+      throw demoFieldRefused('lines', 'count', 'an order has between 1 and 200 lines');
+    }
+    final was = draft.orderId == null ? null : _editable(draft.orderId!, draft.expectedRevision);
+    final projectId = _projectOf(workspaceId, draft, was);
+    _checkLines(draft);
+    // what no field of the server's answer names, such as a VAT rate that was not decided
+    if (problems.isNotEmpty) throw _refused('invalid purchase order');
     final names = {for (final s in services()) s.id: s.name};
     final lines = [
       for (final (i, l) in draft.lines.indexed)
@@ -222,17 +243,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         ),
     ];
     final PurchaseOrder saved;
-    if (draft.orderId case final id?) {
-      final i = _index(id);
-      if (i < 0) throw _refused('unknown purchase order');
-      final was = orders[i];
-      if (was.state != PurchaseOrderState.draft) {
-        throw _refused('only a draft purchase order is edited');
-      }
-      if (was.revision != draft.expectedRevision) {
-        throw _refused('stale revision', PgCode.serializationFailure);
-      }
-      _noSendInFlight(was.id);
+    if (was != null) {
       saved = PurchaseOrder(
         id: was.id,
         reference: was.reference,
@@ -246,8 +257,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         note: draft.note.trim(),
         recipientEmail: draft.recipientEmail.trim(),
         createdAt: was.createdAt,
+        projectId: projectId,
       );
-      orders[i] = saved;
+      orders[_index(was.id)] = saved;
     } else {
       final year = now().year;
       final number =
@@ -265,10 +277,65 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         note: draft.note.trim(),
         recipientEmail: draft.recipientEmail.trim(),
         createdAt: now(),
+        projectId: projectId,
       );
       orders.add(saved);
     }
     return _requests[requestId] = saved;
+  }
+
+  /// The draft [id] as it is changed from [revision]; refused as the server refuses an order that is gone, no draft any
+  /// more, changed meanwhile or on its way by e-mail.
+  PurchaseOrder _editable(String id, int revision) {
+    final i = _index(id);
+    if (i < 0) throw demoFieldRefused('order_id', 'unknown', 'unknown purchase order');
+    final was = orders[i];
+    if (was.state != PurchaseOrderState.draft) {
+      throw demoRefused(DkCode.dkg32, 'only a draft purchase order is edited', {
+        'reason': 'not_draft',
+        // the server keeps the state of an order whose rest was closed
+        'state': was.state == PurchaseOrderState.closed ? PurchaseOrderState.partlyReceived.wire : was.state.wire,
+      });
+    }
+    if (was.revision != revision) throw _refused('stale revision', PgCode.serializationFailure);
+    _noSendInFlight(was.id);
+    return was;
+  }
+
+  /// The project the order names once [draft] is saved: the one it had, [was], where the draft says nothing of it or the
+  /// same. Another is refused as the server refuses it.
+  String? _projectOf(String workspaceId, PurchaseOrderDraft draft, PurchaseOrder? was) {
+    final said = draft.project;
+    if (said == null || said.id == was?.projectId) return was?.projectId;
+    if (!readsProjects()) {
+      const why = {'field': 'project_id', 'reason': 'project_book'};
+      throw demoRefused(DkCode.dkn01, 'the project book is required', why);
+    }
+    final id = said.id;
+    if (id == null) return null;
+    final closed = projectClosed?.call(workspaceId, id);
+    if (closed == null) throw demoFieldRefused('project_id', 'unknown', 'unknown project');
+    if (closed) throw demoFieldRefused('project_id', 'closed', 'the project is closed');
+    return id;
+  }
+
+  /// Refuses the first line of [draft] the server would not take, naming its field.
+  void _checkLines(PurchaseOrderDraft draft) {
+    final items = {for (final s in services()) s.id};
+    for (final (i, l) in draft.lines.indexed) {
+      if (l.serviceId case final item? when !items.contains(item)) {
+        throw demoFieldRefused('lines[$i].service_id', 'unknown', 'unknown item');
+      }
+      if (l.serviceId == null && l.description.trim().isEmpty) {
+        throw demoFieldRefused('lines[$i].description', 'missing', 'a line names an item or describes what is ordered');
+      }
+      if (l.quantity <= 0) {
+        throw demoFieldRefused('lines[$i].quantity', 'invalid', 'a line is ordered in a quantity above zero');
+      }
+      if (l.unitPriceCents < 0) {
+        throw demoFieldRefused('lines[$i].unit_price_cents', 'missing', 'a line has a unit price');
+      }
+    }
   }
 
   @override

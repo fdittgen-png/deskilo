@@ -20,13 +20,14 @@ class PurchaseOrderSheet {
   final BuildContext context;
   final WidgetRef ref;
 
-  /// The address of the page that edits [orderId], or starts a new order, to [supplierId] when one is named.
-  static String addressOf(String? orderId, {String? supplierId}) => orderId == null
-      ? Routes.purchaseOrderNewFor(supplierId)
+  /// The address of the page that edits [orderId], or starts a new order, to [supplierId] and for [projectId] when they are
+  /// named.
+  static String addressOf(String? orderId, {String? supplierId, String? projectId}) => orderId == null
+      ? Routes.purchaseOrderNewFor(supplierId, projectId: projectId)
       : '/money/purchase-orders/${Uri.encodeComponent(orderId)}/edit';
 
-  /// Opens the form for a new order, with [supplierId] chosen when one is named, or for the draft [orderId]. True once
-  /// the server has it.
-  Future<bool> open({required String workspaceId, String? orderId, String? supplierId}) async =>
-      await showLongTask<bool>(context, address: addressOf(orderId, supplierId: supplierId)) ?? false;
+  /// Opens the form for a new order, with [supplierId] and [projectId] chosen when they are named, or for the draft
+  /// [orderId]. True once the server has it.
+  Future<bool> open({required String workspaceId, String? orderId, String? supplierId, String? projectId}) async =>
+      await showLongTask<bool>(context, address: addressOf(orderId, supplierId: supplierId, projectId: projectId)) ?? false;
 }

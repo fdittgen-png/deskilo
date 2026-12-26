@@ -84,13 +84,13 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   expect(find.byKey(const ValueKey('engagement-step-row-3')), findsOneWidget, reason: 'ordered, started, done');
   expect(find.byKey(const ValueKey('engagement-no-invoice')), findsOneWidget, reason: 'nothing was invoiced yet');
   await open('invoices', '/invoices');
-  // the EUR 60.00 invoice is open under its customer, the EUR 108.00 one was
-  // received, both in the business's own euros
+  // the EUR 60.00 invoice is open under its customer; the EUR 108.00 one and the EUR 1,800.00 one of the project's
+  // order were received, all in the business's own euros
   await _settle(tester);
   await _settle(tester);
   expect(_text('Chiara Bernard'), isTrue);
   expect(_text('€60.00'), isTrue);
-  expect(_text('€108.00'), isTrue);
+  expect(_text('€1,908.00'), isTrue);
 
   // #5012 -- the project in Sales; its dated work on the calendar, in its own section; Invoice offers the recorded time
   // and the hosting sold, both ticked, and Create draft opens the invoice editor over the draft
@@ -104,8 +104,27 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   expect(find.bySemanticsLabel(RegExp('^Hosting')), findsNothing, reason: 'a sale with no hour stays off');
   router.go('/money/projects/kessler-project-website');
   await _settle(tester);
+  // its order and the purchase order of its printer stand with their invoice and bill, and each opens its own page
+  for (final (id, path) in [
+    ('order-1', '/money/orders/order-1'),
+    ('invoice-KC-2026-0004', '/invoices/invoice-KC-2026-0004'),
+    ('kessler-order-printer', '/money/purchase-orders/order/kessler-order-printer'),
+    ('kessler-bill-printer', '/money/purchases/doc/kessler-bill-printer'),
+  ]) {
+    final line = find.byKey(ValueKey('project-document-$id'));
+    expect(line, findsOneWidget, reason: id);
+    await tester.ensureVisible(line);
+    await _settle(tester);
+    await tester.tap(line);
+    await _settle(tester);
+    expect(router.routerDelegate.currentConfiguration.last.matchedLocation, path, reason: id);
+    expect(tester.takeException(), isNull, reason: id);
+    router.go('/money/projects/kessler-project-website');
+    await _settle(tester);
+  }
   final invoice = find.byKey(const ValueKey('project-invoice'));
   await tester.ensureVisible(invoice);
+  await _settle(tester);
   await tester.tap(invoice);
   await _settle(tester);
   final create = find.byKey(const ValueKey('project-choice-create'));

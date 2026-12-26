@@ -18,6 +18,7 @@ import '../../application/booking_recovery.dart';
 import '../../domain/series_preview.dart';
 import '../../providers/reservation_providers.dart';
 import '../booked_for_text.dart';
+import '../booking_error_text.dart';
 import '../booking_feedback.dart';
 import '../booking_trace_points.dart';
 import '../widgets/booking_recovery_sheet.dart';
@@ -173,6 +174,7 @@ Future<void> submitSeatBooking(
         choice.walkUp ? l10n.planCheckInFailed : l10n.reserveBookingFailed,
       ),
       replace: true,
+      wayOut: bookingWayOut(l10n, e),
     );
     return;
   }
