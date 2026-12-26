@@ -2,19 +2,25 @@
 //
 // The orders two linked businesses share, kept in memory by the server's rules: one answer per version, an older version
 // is refused, the same acceptance asked twice makes one document, a line becomes an item once.
+import 'dart:async' show FutureOr;
+
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/counterpart.dart';
 import '../../codes/dk_code.dart';
 
-/// The businesses the customer or supplier of a document is linked with, and the terms its sent revision shares.
-typedef SharedDocument = ({Set<String> partners, int revision, CounterpartTerms terms});
+export 'package:deskilo/features/money/domain/counterpart.dart';
+
+/// The businesses the customer or supplier of a document is linked with, the terms its sent revision shares, and which of
+/// its lines are services.
+typedef SharedDocument = ({Set<String> partners, int revision, CounterpartTerms terms, Set<String> services});
 
 /// The shared orders of the Demo and of the tests.
 class FakeCounterpartRepository implements CounterpartRepository {
   /// [names] gives a business its name. [documentOf] reads a sent document for its proposal, null when it
   /// cannot be shared. [make] makes the document of the business that accepts; [makeItem] makes an item of
-  /// a line. [mayRead] says whether the open person reads a side of a business.
+  /// a line. [mayRead] says whether the open person reads a side of a business, [mayAdd] whether they add items there.
+  /// [stands] says whether two businesses are still linked.
   FakeCounterpartRepository({
     required this.names,
     required this.clock,
@@ -23,17 +29,22 @@ class FakeCounterpartRepository implements CounterpartRepository {
     this.makeItem,
     this.nameInOrder,
     this.mayRead,
+    this.mayAdd,
+    this.stands,
   });
 
   final String Function(String workspaceId) names;
   final DateTime Function() clock;
   final Future<MadeCounterpart> Function(String workspaceId, Counterpart proposal, String requestId) make;
-  final SharedDocument? Function(String workspaceId, CounterpartKind kind, String documentId)? documentOf;
+  final FutureOr<SharedDocument?> Function(String workspaceId, CounterpartKind kind, String documentId)? documentOf;
   final Future<String> Function(String workspaceId, Counterpart proposal, CounterpartLine line)? makeItem;
 
   /// Names the item in the line of the draft order it came from; what became of that line.
-  final Future<AddedOrderLine> Function(String orderId, CounterpartLine line, String itemId)? nameInOrder;
-  final bool Function(String workspaceId, CounterpartSide side)? mayRead;
+  final Future<AddedOrderLine> Function(String workspaceId, String orderId, CounterpartLine line, String itemId)?
+  nameInOrder;
+  final FutureOr<bool> Function(String workspaceId, CounterpartSide side)? mayRead;
+  final FutureOr<bool> Function(String workspaceId)? mayAdd;
+  final Future<bool> Function(({String seller, String buyer}) pair)? stands;
 
   final List<_Shared> _rows = [];
 
@@ -75,18 +86,39 @@ class FakeCounterpartRepository implements CounterpartRepository {
     return made.id;
   }
 
+  /// The business that proposed [id], and its document.
+  ({String businessId, String documentId}) senderOf(String id) {
+    final row = _rows.firstWhere((r) => r.id == id);
+    return (businessId: row.sender, documentId: row.documents[row.origin]!);
+  }
+
   /// Ends the link of [id]: what was proposed cannot be answered any more, documents stay.
   void end(String id) => _rows.firstWhere((r) => r.id == id).state = CounterpartState.ended;
 
   @override
-  Future<List<Counterpart>?> of(String workspaceId) async => [
-    for (final r in _rows.reversed)
-      for (final side in CounterpartSide.values)
-        if (r.businessOf(side) == workspaceId && (mayRead?.call(workspaceId, side) ?? true)) _seen(r, side),
-  ];
+  Future<List<Counterpart>?> of(String workspaceId) async {
+    await _endUnlinked();
+    final adds = await _adds(workspaceId);
+    return [
+      for (final r in [..._rows.reversed])
+        for (final side in CounterpartSide.values)
+          if (r.businessOf(side) == workspaceId && (await mayRead?.call(workspaceId, side) ?? true))
+            _seen(r, side, adds: adds),
+    ];
+  }
 
-  /// The row [r] as the business on [side] reads it.
-  Counterpart _seen(_Shared r, CounterpartSide side) {
+  /// Whether the open person makes items of lines in [workspaceId].
+  Future<bool> _adds(String workspaceId) async => makeItem != null && (await mayAdd?.call(workspaceId) ?? true);
+
+  /// Ends what stands between businesses whose link has ended.
+  Future<void> _endUnlinked() async {
+    for (final r in [..._rows]) {
+      if (!await (stands?.call((seller: r.seller, buyer: r.buyer)) ?? Future.value(true))) r.state = CounterpartState.ended;
+    }
+  }
+
+  /// The row [r] as the business on [side] reads it; [adds]: its person makes items.
+  Counterpart _seen(_Shared r, CounterpartSide side, {required bool adds}) {
     final received = (side == CounterpartSide.seller) == (r.origin == CounterpartKind.purchaseOrder);
     final now = r.versions.last;
     final partnerId = r.businessOf(side == CounterpartSide.seller ? CounterpartSide.buyer : CounterpartSide.seller);
@@ -104,7 +136,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       terms: now.terms,
       proposedAt: now.proposedAt,
       canAnswer: received && r.state == CounterpartState.proposed,
-      canAddItems: received && side == CounterpartSide.buyer && open && makeItem != null,
+      canAddItems: received && side == CounterpartSide.buyer && open && adds,
       reason: now.reason,
       documents: {
         for (final MapEntry(:key, :value) in r.documents.entries)
@@ -132,7 +164,8 @@ class FakeCounterpartRepository implements CounterpartRepository {
     required int revision,
     required String requestId,
   }) async {
-    final document = documentOf?.call(workspaceId, kind, documentId);
+    await _endUnlinked();
+    final document = await documentOf?.call(workspaceId, kind, documentId);
     if (document == null || !document.partners.contains(partnerId)) throw _refused(DkCode.dkq18, 'no_link');
     if (document.revision != revision) throw _refused(DkCode.dkq20, 'stale');
     final buys = kind == CounterpartKind.purchaseOrder;
@@ -147,6 +180,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       documentId: documentId,
       terms: document.terms,
       revision: revision,
+      services: document.services,
     );
   }
 
@@ -157,13 +191,16 @@ class FakeCounterpartRepository implements CounterpartRepository {
     required int version,
     required String requestId,
   }) async {
-    final (row, seen) = _received(workspaceId, id);
+    final (row, seen) = await _received(workspaceId, id);
     final bought = row.origin == CounterpartKind.purchaseOrder;
     final kind = bought ? CounterpartKind.salesOrder : CounterpartKind.purchaseOrder;
     if (row.state == CounterpartState.linked && seen.version == version) {
       return (kind: kind, documentId: row.documents[kind]!);
     }
     _judge(row, seen, version);
+    // a document its sender changed or withdrew since is not the one that was read
+    final document = await documentOf?.call(row.sender, row.origin, row.documents[row.origin]!);
+    if (documentOf != null && document?.revision != row.revision) throw _refused(DkCode.dkq20, 'stale');
     final made = await make(workspaceId, seen, requestId);
     accepted.add(requestId);
     row
@@ -180,7 +217,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
     required String reason,
     required String requestId,
   }) async {
-    final (row, seen) = _received(workspaceId, id);
+    final (row, seen) = await _received(workspaceId, id);
     if (row.state == CounterpartState.refused && row.answered == requestId) return;
     _judge(row, seen, version);
     final last = row.versions.removeLast();
@@ -206,7 +243,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
     required int version,
     required String requestId,
   }) async {
-    final (row, seen) = _received(workspaceId, id);
+    final (row, seen) = await _received(workspaceId, id);
     if (seen.version != version) throw _refused(DkCode.dkq20, 'stale');
     if (!seen.canAddItems) throw _refused(DkCode.dkq20, 'answered');
     if (row.services.contains(lineId)) throw _refused(DkCode.dkq21, 'service');
@@ -220,16 +257,18 @@ class FakeCounterpartRepository implements CounterpartRepository {
         null => AddedOrderLine.named,
         // an order made from a quote is sent at once
         _ when row.origin == CounterpartKind.quote => AddedOrderLine.asSent,
-        final id => await nameInOrder?.call(id, line, item) ?? AddedOrderLine.changed,
+        final id => await nameInOrder?.call(workspaceId, id, line, item) ?? AddedOrderLine.changed,
       },
     );
   }
 
   /// The proposal [id] that [workspaceId] received, as it is kept and as it is read.
-  (_Shared, Counterpart) _received(String workspaceId, String id) {
+  Future<(_Shared, Counterpart)> _received(String workspaceId, String id) async {
+    await _endUnlinked();
+    final adds = await _adds(workspaceId);
     for (final r in _rows.where((r) => r.id == id)) {
       final side = r.origin == CounterpartKind.purchaseOrder ? CounterpartSide.seller : CounterpartSide.buyer;
-      if (r.businessOf(side) == workspaceId) return (r, _seen(r, side));
+      if (r.businessOf(side) == workspaceId) return (r, _seen(r, side, adds: adds));
     }
     throw _refused(DkCode.dkq01, null);
   }
@@ -297,6 +336,9 @@ class _Shared {
 
   /// Whether it stands between these two businesses.
   bool isBetween(({String seller, String buyer}) pair) => seller == pair.seller && buyer == pair.buyer;
+
+  /// The business that proposed it.
+  String get sender => origin == CounterpartKind.purchaseOrder ? buyer : seller;
 
   /// The business on [side].
   String businessOf(CounterpartSide side) => side == CounterpartSide.seller ? seller : buyer;

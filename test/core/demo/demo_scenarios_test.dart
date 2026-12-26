@@ -73,6 +73,7 @@ import 'package:deskilo/core/demo/demo_space_stores.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_asset_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_book_period_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_counterpart_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_flags.dart';
 import 'package:deskilo/core/demo/seed/demo_lease_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
@@ -2364,6 +2365,21 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           done.reference.startsWith('ORD-') &&
           after.status == OrderStatus.confirmed &&
           after.current?.totals != null;
+    },
+  ),
+  // Kessler Conseil's quote for the mats reached the owner twice, 3,500.00 net and then 3,114.00; her yes makes the
+  // order of the reference business, sent, and the quote accepted (the walk: demo_shared_order_journey_test).
+  WorkspaceFeature.interWorkspaceOrders: _action(
+    _owner,
+    'Ada accepts the quote of Kessler Conseil, which came a second time for less, and has her purchase order',
+    (w) async {
+      final shared = demoCounterparts(w.f);
+      final waiting = (await shared.of(demoFirstSpaceId))!.single;
+      final made = await shared.accept(demoFirstSpaceId, waiting.id, version: waiting.version, requestId: 'scenario');
+      final order = w.f.stores.at(DemoSpaceKey.home).orders.orders.byId(made.documentId);
+      return waiting.versions.length == 2 &&
+          waiting.terms.netCents < waiting.versions.first.terms.netCents &&
+          order?.state == PurchaseOrderState.sent;
     },
   ),
   // The owner sells to a customer met once: the order's first save makes the customer, marked one-time, which the

@@ -403,6 +403,7 @@ const Set<String> demoOverriddenProviders = {
   'costAllocationRepositoryProvider', // #2582 C2
   'biExportRepositoryProvider', // #2581
   'linkedInvoiceRepositoryProvider', // an issued invoice that goes straight to a linked business
+  'counterpartRepositoryProvider', // a quote or an order proposed to a linked business
   'realtimeSyncProvider',
   'notificationServiceProvider',
   'appBadgeProvider',

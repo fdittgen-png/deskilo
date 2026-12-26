@@ -28,9 +28,6 @@ import '../../../features/workspace/domain/workspace_feature.dart';
 /// The features the demo's main space keeps off, and why.
 @visibleForTesting
 const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
-  WorkspaceFeature.interWorkspaceOrders:
-      'the server side is delivered first; its Demo scenario arrives with the pages, '
-      'which turn the feature on and add it',
   WorkspaceFeature.performanceTraces:
       '#4731: form timings leave only for a real installation, and only its operator reads them; the Demo has no '
       'installation to send to and its visitor is no operator',

@@ -1,0 +1,341 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the Demo's linked businesses order from each other: Kessler Conseil's quote for the Atelier's mats was sent twice,
+// 3,500.00 net and then 3,114.00, and waits on top of the Atelier's purchase orders. What the visitor sends, accepts or
+// sends back in one business is there in the other in the same visit, by the server's rules.
+import '../../../features/workspace/domain/workspace_feature.dart';
+import '../../../features/workspace/domain/workspace_permission.dart';
+import '../data/demo_orders_domain.dart';
+import '../data/fake_business_links.dart' show BillingPartyLink, BillingPartyLinkState;
+import '../data/fake_counterparts.dart';
+import '../data/fake_party_links.dart';
+import '../data/quotes/demo_quotes_domain.dart';
+import '../demo_fixture.dart';
+import '../demo_space_ids.dart';
+import '../demo_space_orders.dart';
+import '../demo_spaces.dart';
+import 'demo_freelancer_seed.dart';
+import 'demo_offer_domain.dart' show ServiceItem;
+import 'demo_party_link_seed.dart';
+import 'purchasing/demo_purchasing_domain.dart';
+
+final _sessions = Expando<FakeCounterpartRepository>('shared orders');
+
+/// The Demo's shared orders: one set, whichever business is open and whoever looks at it.
+FakeCounterpartRepository demoCounterparts(DemoFixture fixture) => _sessions[fixture] ??= _DemoCounterparts(fixture)._seed();
+
+/// When Kessler Conseil sent its quote, and sent it again.
+const _firstSentDaysAgo = 3, _sentAgainDaysAgo = 1;
+
+/// The documents of the Demo's businesses behind the orders they share.
+class _DemoCounterparts {
+  _DemoCounterparts(this._fixture);
+
+  final DemoFixture _fixture;
+  late final FakeCounterpartRepository _shared;
+
+  /// The day of the quote that is laid down; null once the visitor is there.
+  DateTime? _sentAt;
+
+  /// The links of the teachers and suppliers.
+  FakePartyLinkRepository get _parties =>
+      demoPartyLinks(_fixture, _fixture.stores.at(DemoSpaceKey.home).buying.suppliers);
+
+  /// The set with the quote that waits.
+  FakeCounterpartRepository _seed() {
+    _shared = FakeCounterpartRepository(
+      names: (id) => demoBusinessNames(_fixture)[id] ?? '',
+      clock: () => _sentAt ?? _fixture.seededAt,
+      documentOf: _documentOf,
+      make: _make,
+      makeItem: _makeItem,
+      nameInOrder: _nameInOrder,
+      mayRead: _mayRead,
+      mayAdd: _mayAdd,
+      stands: (pair) async => await _customerOf(pair) != null && _supplierOf(pair) != null,
+    );
+    final quotes = _fixture.stores.at(DemoSpaceKey.freelancer).customerQuotes;
+    final quote = quotes.view(demoFreelancerSpaceId, quotes.of(demoFreelancerSpaceId).last);
+    for (final (revision, daysAgo) in [
+      (quote.revisions.first, _firstSentDaysAgo),
+      (quote.revisions.last, _sentAgainDaysAgo),
+    ]) {
+      _sentAt = _fixture.seededAt.subtract(Duration(days: daysAgo));
+      _shared.seed(
+        between: (seller: demoFreelancerSpaceId, buyer: demoFirstSpaceId),
+        kind: CounterpartKind.quote,
+        documentId: quote.id,
+        terms: _ofQuote(quote, revision),
+        revision: revision.revision,
+      );
+    }
+    _sentAt = null;
+    return _shared;
+  }
+
+  /// The Demo space of the business [id].
+  DemoSpaceKey _key(String id) => DemoSpaceKey.of(id);
+
+  /// The confirmed links of [seller] to the businesses its customers are.
+  Future<List<BillingPartyLink>> _customers(String seller) async => [
+    for (final l in await demoBillingPartyLinks(_fixture).linksOf(seller))
+      if (l.state == BillingPartyLinkState.confirmed) l,
+  ];
+
+  /// The customer by which the seller of [pair] holds the buyer; null without a confirmed link.
+  Future<String?> _customerOf(({String seller, String buyer}) pair) async =>
+      (await _customers(pair.seller))
+          .where((l) => l.targetWorkspaceId == pair.buyer)
+          .firstOrNull
+          ?.subjectId;
+
+  /// The supplier by which the buyer of [pair] holds the seller; null without a confirmed link.
+  String? _supplierOf(({String seller, String buyer}) pair) => _parties.supplierLinkedTo(pair.buyer, pair.seller);
+
+  /// The businesses that are the customer [subjectId] of [seller], linked both ways.
+  Future<Set<String>> _buyers(String seller, String subjectId) async => {
+    for (final l in await _customers(seller))
+      if (l.subjectId == subjectId && _supplierOf((seller: seller, buyer: l.targetWorkspaceId)) != null)
+        l.targetWorkspaceId,
+  };
+
+  /// The businesses that are the supplier [supplierId] of [buyer], linked both ways.
+  Future<Set<String>> _sellers(String buyer, String supplierId) async => {
+    for (final id in demoBusinessNames(_fixture).keys)
+      if (_supplierOf((seller: id, buyer: buyer)) == supplierId &&
+          await _customerOf((seller: id, buyer: buyer)) != null)
+        id,
+  };
+
+  /// What the document [id] of [workspaceId] shares, as it was sent; null while it cannot be shared.
+  Future<SharedDocument?> _documentOf(String workspaceId, CounterpartKind kind, String id) async {
+    final stores = _fixture.stores.at(_key(workspaceId));
+    switch (kind) {
+      case CounterpartKind.quote:
+        final quote = await stores.customerQuotes.quote(workspaceId, id);
+        final now = quote.current;
+        if (quote.status != QuoteStatus.sent || quote.draft != null || now == null) return null;
+        return (
+          partners: await _buyers(workspaceId, quote.subjectId),
+          revision: now.revision,
+          terms: _ofQuote(quote, now),
+          services: _services(now.lines),
+        );
+      case CounterpartKind.salesOrder:
+        final order = await demoCustomerOrders(_fixture, _key(workspaceId)).orderById(workspaceId, id);
+        final now = order.current;
+        if (order.status != OrderStatus.confirmed || now == null) return null;
+        return (
+          partners: await _buyers(workspaceId, order.subjectId),
+          revision: now.revision,
+          terms: _terms(order.reference ?? '', _currency(workspaceId), _sold(now.lines), wantedOn: now.requestedOn),
+          services: _services(now.lines),
+        );
+      case CounterpartKind.purchaseOrder:
+        final order = stores.orders.orders.byId(id);
+        final supplier = order?.supplierId;
+        if (order == null || supplier == null || order.state != PurchaseOrderState.sent) return null;
+        return (
+          partners: await _sellers(workspaceId, supplier),
+          revision: order.revision,
+          terms: _terms(order.documentNumber ?? order.reference, order.currency, [
+            for (final l in order.lines)
+              CounterpartLine(
+                id: '${l.lineNo}',
+                description: l.description,
+                quantity: _whole(l.quantity),
+                unit: l.unit,
+                unitPriceCents: l.unitPriceCents,
+              ),
+          ], wantedOn: order.expectedOn),
+          services: const <String>{},
+        );
+    }
+  }
+
+  /// The currency of the business [id].
+  String _currency(String id) => demoBusiness(_fixture, id).currencyCode;
+
+  /// What [revision] of [quote] shares.
+  CounterpartTerms _ofQuote(CustomerQuote quote, QuoteRevision revision) => _terms(
+    quote.reference ?? '',
+    _currency(demoFreelancerSpaceId),
+    _sold(revision.lines),
+    validUntil: revision.validUntil,
+    wantedOn: revision.header.requestedOn,
+  );
+
+  /// The terms of [lines], their total the sum of the lines.
+  CounterpartTerms _terms(
+    String reference,
+    String currency,
+    List<CounterpartLine> lines, {
+    DateTime? validUntil,
+    DateTime? wantedOn,
+  }) => CounterpartTerms(
+    reference: reference,
+    currency: currency,
+    netCents: lines.fold(0, (sum, l) => sum + l.netCents),
+    lines: lines,
+    validUntil: validUntil,
+    wantedOn: wantedOn,
+  );
+
+  /// The sold [lines] as the other business reads them.
+  List<CounterpartLine> _sold(List<StandaloneLine> lines) => [
+    for (final l in lines)
+      CounterpartLine(
+        id: l.lineId ?? '',
+        description: l.description,
+        quantity: num.parse(l.quantity),
+        unit: l.unitLabel,
+        unitPriceCents: (num.parse(l.unitPrice) * 100).round(),
+      ),
+  ];
+
+  /// The lines that are services: a service of the catalogue, a room, or time.
+  Set<String> _services(List<StandaloneLine> lines) => {
+    for (final l in lines)
+      if (l.serviceId != null || l.supply == 'property' || const {'HUR', 'DAY', 'MIN'}.contains(l.unEceCode)) l.lineId ?? '',
+  };
+
+  /// [quantity] without its decimals where it has none.
+  num _whole(double quantity) => quantity == quantity.roundToDouble() ? quantity.round() : quantity;
+
+  /// Makes the document of the business [workspaceId] that accepts [proposal]: a draft, and for a quote an order that is
+  /// sent at once, the quote accepted with it.
+  Future<MadeCounterpart> _make(String workspaceId, Counterpart proposal, String requestId) async {
+    final terms = proposal.terms;
+    final (businessId: partner, :documentId) = _shared.senderOf(proposal.id);
+    if (proposal.origin == CounterpartKind.purchaseOrder) {
+      final customer = await _customerOf((seller: workspaceId, buyer: partner));
+      final saved = await demoCustomerOrders(_fixture, _key(workspaceId)).saveDraft(
+        workspaceId,
+        input: OrderDraftInput(
+          subjectId: customer,
+          requestId: requestId,
+          buyerReference: terms.reference,
+          lines: [
+            for (final l in terms.lines)
+              StandaloneLine(
+                description: l.description,
+                quantity: '${l.quantity}',
+                unitCode: 'piece',
+                unitLabel: l.unit,
+                unitPrice: (l.unitPriceCents / 100).toStringAsFixed(2),
+              ),
+          ],
+        ),
+      );
+      return (kind: CounterpartKind.salesOrder, documentId: saved.orderId);
+    }
+    final orders = _fixture.stores.at(_key(workspaceId)).orders;
+    final order = await orders.save(
+      workspaceId,
+      requestId,
+      PurchaseOrderDraft(
+        supplierId: _supplierOf((seller: partner, buyer: workspaceId)),
+        expectedOn: terms.wantedOn,
+        lines: [
+          for (final l in terms.lines)
+            PurchaseOrderLineDraft(
+              serviceId: proposal.items[l.id]?.itemId,
+              description: l.description,
+              quantity: l.quantity.toDouble(),
+              unit: l.unit,
+              unitPriceCents: l.unitPriceCents,
+            ),
+        ],
+      ),
+    );
+    if (proposal.origin == CounterpartKind.quote) {
+      await _fixture.stores
+          .at(_key(partner))
+          .customerQuotes
+          .recordDecision(
+            partner,
+            documentId,
+            QuoteDecisionInput(
+              accepted: true,
+              revision: proposal.revision,
+              decidedOn: DateTime(_fixture.seededAt.year, _fixture.seededAt.month, _fixture.seededAt.day),
+              source: 'linked_business',
+            ),
+          );
+      await orders.markSent(workspaceId, order.id, order.revision, '$requestId-sent', via: 'linked');
+    }
+    return (kind: CounterpartKind.purchaseOrder, documentId: order.id);
+  }
+
+  /// Makes the item [line] names among the items of [workspaceId]; it is counted, not sold.
+  Future<String> _makeItem(String workspaceId, Counterpart _, CounterpartLine line) async {
+    final items = _fixture.space(_key(workspaceId)).money.services;
+    final item = ServiceItem(
+      id: 'service-${items.length + 1}',
+      workspaceId: workspaceId,
+      name: line.description,
+      priceCents: line.unitPriceCents,
+      active: true,
+      stock: 0,
+    );
+    items.add(item);
+    return item.id;
+  }
+
+  /// Names [itemId] in the line of the draft [orderId] it came from, unless the line was written anew or the order sent.
+  Future<AddedOrderLine> _nameInOrder(String workspaceId, String orderId, CounterpartLine line, String itemId) async {
+    final orders = _fixture.stores.at(_key(workspaceId)).orders;
+    final order = orders.orders.byId(orderId);
+    if (order == null || order.state != PurchaseOrderState.draft) return AddedOrderLine.asSent;
+    if (order.lines.any((l) => l.serviceId == itemId)) return AddedOrderLine.named;
+    final at = order.lines.indexWhere((l) => l.serviceId == null && l.description == line.description);
+    if (at < 0) return AddedOrderLine.changed;
+    await orders.save(
+      workspaceId,
+      '$orderId-$itemId',
+      PurchaseOrderDraft(
+        orderId: order.id,
+        expectedRevision: order.revision,
+        supplierId: order.supplierId,
+        expectedOn: order.expectedOn,
+        note: order.note,
+        recipientEmail: order.recipientEmail,
+        lines: [
+          for (final (i, l) in order.lines.indexed)
+            PurchaseOrderLineDraft(
+              serviceId: i == at ? itemId : l.serviceId,
+              description: l.description,
+              quantity: l.quantity,
+              unit: l.unit,
+              unitPriceCents: l.unitPriceCents,
+              vatRatePercent: l.vatRatePercent,
+              vatRateId: l.vatRateId,
+            ),
+        ],
+      ),
+    );
+    return AddedOrderLine.named;
+  }
+
+  /// Whether [workspaceId] has all of [features] on, and the open person holds [right] there.
+  Future<bool> _may(String workspaceId, Set<WorkspaceFeature> features, WorkspacePermission right) async =>
+      effectiveFeatures(resolveEnabledFeatures(demoBusiness(_fixture, workspaceId).featureFlags)).containsAll({
+        WorkspaceFeature.interWorkspaceOrders,
+        ...features,
+      }) &&
+      await demoHoldsRight(_fixture, workspaceId, right.name);
+
+  /// Whether the open person reads what [workspaceId] shares on [side].
+  Future<bool> _mayRead(String workspaceId, CounterpartSide side) => switch (side) {
+    CounterpartSide.seller => _may(workspaceId, {WorkspaceFeature.salesOrders}, WorkspacePermission.issueInvoices),
+    CounterpartSide.buyer => _may(workspaceId, _buys, WorkspacePermission.managePurchases),
+  };
+
+  /// Whether the open person makes items in [workspaceId].
+  Future<bool> _mayAdd(String workspaceId) async =>
+      await _may(workspaceId, {..._buys, WorkspaceFeature.stockManagement}, WorkspacePermission.manageServices) &&
+      await demoHoldsRight(_fixture, workspaceId, WorkspacePermission.manageStock.name);
+}
+
+/// What a business that buys from a linked one has on.
+const _buys = {WorkspaceFeature.purchases, WorkspaceFeature.purchaseOrders};

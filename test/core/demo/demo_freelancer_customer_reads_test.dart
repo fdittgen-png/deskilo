@@ -88,7 +88,7 @@ void main() {
       fixture.becomePersona(DemoPersona.member);
       final quotes = fixture.stores.at(DemoSpaceKey.freelancer).customerQuotes;
       final commands = CustomerQuoteCommands(quotes);
-      final quote = (await quotes.quotes(demoFreelancerSpaceId)).single;
+      final quote = (await quotes.quotes(demoFreelancerSpaceId)).last;
       final prep = await commands.prepareConversion(
         demoFreelancerSpaceId,
         quote.id,

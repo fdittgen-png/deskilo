@@ -5,7 +5,6 @@
 import 'package:deskilo/core/demo/data/fake_counterparts.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/counterpart_commands.dart';
-import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _mats = CounterpartLine(id: 'l1', description: 'Mats', quantity: 5, unitPriceCents: 70000, articleCode: 'M-1');
@@ -120,7 +119,7 @@ void main() {
       names: (id) => id,
       clock: () => DateTime(2026, 12, 22),
       make: (_, _, _) async => (kind: CounterpartKind.purchaseOrder, documentId: 'order-1'),
-      documentOf: (_, _, _) => (partners: {'first', 'second'}, revision: 1, terms: _terms([_mats])),
+      documentOf: (_, _, _) => (partners: {'first', 'second'}, revision: 1, terms: _terms([_mats]), services: <String>{}),
     );
     final commands = CounterpartCommands(fake);
     Future<CommandOutcome<void>> send(String partnerId) =>

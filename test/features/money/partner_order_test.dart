@@ -10,7 +10,6 @@ import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
-import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -104,9 +103,10 @@ Future<_Page> _open(
     names: (id) => _businesses[id] ?? 'Coworkonti',
     clock: () => today,
     documentOf: (_, _, _) => (
-      partners: bothWays ? links.keys.toSet() : const {},
+      partners: bothWays ? links.keys.toSet() : const <String>{},
       revision: kind == CounterpartKind.purchaseOrder ? sent.revision : 1,
       terms: _terms,
+      services: const <String>{},
     ),
     make: (_, _, _) async => (kind: CounterpartKind.purchaseOrder, documentId: 'po-1'),
   );

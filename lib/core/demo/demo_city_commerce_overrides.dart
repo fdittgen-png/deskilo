@@ -9,6 +9,7 @@ import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart';
 import '../../features/money/providers/business_receivables_providers.dart';
+import '../../features/money/providers/counterpart_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
@@ -53,6 +54,7 @@ import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'routing/demo_routing_features.dart' show goodsOnDeliveryProvider;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
+import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;
 import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
@@ -135,6 +137,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         now: () => ref.read(clockProvider).now(),
       ),
     ),
+    // a quote or an order of a linked business is proposed and answered between the two
+    counterpartRepositoryProvider.overrideWith((ref) => demoCounterparts(fixture)),
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {

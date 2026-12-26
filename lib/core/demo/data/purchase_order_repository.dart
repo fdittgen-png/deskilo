@@ -276,8 +276,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     String workspaceId,
     String orderId,
     int revision,
-    String requestId,
-  ) async {
+    String requestId, {
+    // 'linked' for the order an accepted quote of a linked business becomes
+    String via = 'print',
+  }) async {
     if (_requests[requestId] case final done?) return done;
     final i = _index(orderId);
     if (i < 0) throw _refused('unknown purchase order');
@@ -290,7 +292,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return _requests[requestId] = orders[i] = _with(
       o,
       state: PurchaseOrderState.sent,
-      sent: (at: now(), via: 'print'),
+      sent: (at: now(), via: via),
     );
   }
 
