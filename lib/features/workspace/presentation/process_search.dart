@@ -51,12 +51,13 @@ class ProcessSearchHit {
 }
 
 /// Every item whose name or description contains [query], in registry
-/// order, each level before the levels beneath it. An empty query finds
-/// nothing: the overview shows its cards instead.
+/// order, each level before the levels beneath it, without the features in
+/// [hidden]. An empty query finds nothing: the overview shows its cards instead.
 List<ProcessSearchHit> searchProcesses(
   AppLocalizations l10n,
   String query, {
   List<WorkspaceProcess> processes = workspaceProcesses,
+  Map<WorkspaceFeature, String> hidden = internalCapabilities,
 }) {
   final needle = foldForSearch(query.trim());
   if (needle.isEmpty) return const [];
@@ -91,6 +92,7 @@ List<ProcessSearchHit> searchProcesses(
         );
       }
       for (final feature in subprocess.capabilities) {
+        if (hidden.containsKey(feature)) continue;
         final name = featureName(l10n, feature);
         if (found(name, featureDescription(l10n, feature))) {
           hits.add(

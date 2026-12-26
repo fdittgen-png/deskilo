@@ -45516,6 +45516,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Your own units and how they convert",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"
@@ -75081,7 +75085,7 @@
   "@setupLevelOutcomeBookingsNone": {
     "description": "#3283 the setup review: what the level bookings_none lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeBookingsResources": "You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.",
+  "setupLevelOutcomeBookingsResources": "You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.",
   "@setupLevelOutcomeBookingsResources": {
     "description": "#3283 the setup review: what the level bookings_resources lets the business do, one truthful sentence."
   },

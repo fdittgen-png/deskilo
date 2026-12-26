@@ -18793,6 +18793,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "Les unités dans lesquelles vos articles, devis et factures sont mesurés, et leurs conversions : 1 km = 1000 m. Les unités de base sont toujours là.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Vos propres unités et leurs conversions",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"
@@ -30440,7 +30444,7 @@
   "setupLevelOutcomeAssistantOn": "Vous pourrez laisser un assistant de votre choix agir pour vous, et enregistrer des tâches qui guident les autres.",
   "setupLevelOutcomeBookingsMeasured": "Vous pourrez enregistrer les arrivées par badge, QR code ou tablette d'accueil et voir le taux d'occupation.",
   "setupLevelOutcomeBookingsNone": "Vous pourrez gérer votre activité sans places à réserver.",
-  "setupLevelOutcomeBookingsResources": "Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites, accueillir des invités et fermer les jours fériés.",
+  "setupLevelOutcomeBookingsResources": "Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites et fermer les jours fériés.",
   "setupLevelOutcomeBookingsSimple": "Vous pourrez laisser les membres réserver bureaux et salles sur votre plan, dans vos horaires et vos règles de réservation, aussi en série ou pour quelqu'un d'autre.",
   "setupLevelOutcomeCommunityBasic": "Vous pourrez tenir un annuaire des membres avec leurs rôles, partager un calendrier et envoyer messages et notifications.",
   "setupLevelOutcomeCommunityOrganised": "Vous pourrez partager la propriété, définir vos propres rôles et champs, gérer des profils pour d'autres et faire valider les demandes par étapes.",

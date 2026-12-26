@@ -1,12 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2494 / #2603 -- which switches the Features screen lists, as a table on
-// the decision (no taps): a query finds a row by its name, its description
-// or its "Requires" line, case-insensitively; "Changed" keeps the rows whose
-// stored state is not their default; the maturity filter drops rows; the
-// Changed count is every row that moved, whatever the filters.
+// the decision (no taps): a query finds a row by the start of the words of its
+// name, its description or its "Requires" line, those found by name first;
+// "Changed" keeps the rows whose stored state is not the one the business
+// started with; the maturity filter drops rows; the Changed count is every row
+// that moved, whatever the filters.
+import 'package:deskilo/core/demo/data/business_kind_profiles.g.dart';
+import 'package:deskilo/features/workspace/domain/business_kind.dart';
+import 'package:deskilo/features/workspace/domain/business_start_draft.dart';
+import 'package:deskilo/features/workspace/domain/business_start_plan.dart';
 import 'package:deskilo/features/workspace/domain/feature_switch_rows.dart';
+import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/presentation/feature_row_text.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _calendar = FeatureManifestEntry(
@@ -47,6 +55,29 @@ const _text = <WorkspaceFeature, FeatureRowText>{
   ),
 };
 
+/// What the business of these tests started with.
+const _start = {WorkspaceFeature.calendarTab, WorkspaceFeature.moneyTab};
+
+/// Whether a switch was moved from [_start].
+bool Function(FeatureManifestEntry) _moved(Set<WorkspaceFeature> raw) =>
+    (entry) => featureChanged(entry, raw: raw, start: _start);
+
+/// The functions of the whole registry that [query] finds in English, by name, in the order they are listed.
+List<String> _found(String query) {
+  final l10n = AppLocalizationsEn();
+  return [
+    for (final entry in featureSwitchRows(
+      featureManifest.values,
+      changed: (_) => false,
+      query: query,
+      changedOnly: false,
+      maturityMatches: (_) => true,
+      textOf: (entry) => featureRowText(l10n, entry),
+    ).rows)
+      featureRowText(l10n, entry).name,
+  ];
+}
+
 /// The rows shown, by feature, for one combination of the filters.
 List<WorkspaceFeature> _shown({
   Set<WorkspaceFeature> raw = const {
@@ -59,7 +90,7 @@ List<WorkspaceFeature> _shown({
 }) => [
   for (final entry in featureSwitchRows(
     _manifest,
-    raw: raw,
+    changed: _moved(raw),
     query: query,
     changedOnly: changedOnly,
     maturityMatches: (entry) => !immature.contains(entry.feature),
@@ -89,14 +120,18 @@ void main() {
         'nfc badges',
         [WorkspaceFeature.badgeSignIn],
       ),
-      'a word every row holds': (
+      'the start of a word every row holds, the row it names first': (
         'a',
         [
-          WorkspaceFeature.calendarTab,
           WorkspaceFeature.badgeSignIn,
+          WorkspaceFeature.calendarTab,
           WorkspaceFeature.moneyTab,
         ],
       ),
+      'two words, in any order, both must match': ('tab money', [WorkspaceFeature.moneyTab]),
+      'two words of which one is nowhere': ('money closed', []),
+      'a word of the name and one of the description': ('calendar closed', [WorkspaceFeature.calendarTab]),
+      'the middle of a word finds nothing': ('lendar', []),
       'nothing matching': ('zzzznope', []),
     };
     for (final MapEntry(key: name, value: (query, shown)) in table.entries) {
@@ -153,7 +188,7 @@ void main() {
     test('counts every row away from its default, whatever is filtered', () {
       final result = featureSwitchRows(
         _manifest,
-        raw: const {WorkspaceFeature.badgeSignIn},
+        changed: _moved(const {WorkspaceFeature.badgeSignIn}),
         query: 'zzzznope',
         changedOnly: true,
         maturityMatches: (_) => false,
@@ -167,7 +202,7 @@ void main() {
     test('is zero at the defaults', () {
       final result = featureSwitchRows(
         _manifest,
-        raw: const {WorkspaceFeature.calendarTab, WorkspaceFeature.moneyTab},
+        changed: _moved(const {WorkspaceFeature.calendarTab, WorkspaceFeature.moneyTab}),
         query: '',
         changedOnly: false,
         maturityMatches: (_) => true,
@@ -177,11 +212,61 @@ void main() {
     });
   });
 
+  group('a new business has moved nothing', () {
+    final kinds = [
+      for (final (i, e) in businessKindProfiles.entries.indexed) BusinessKind(code: e.key, sortOrder: i, profile: e.value),
+    ];
+    /// How many switches count as changed in a business that stores [raw] and started with [start].
+    int changedIn(Set<WorkspaceFeature> raw, Set<WorkspaceFeature> start) =>
+        featureManifest.values.where((e) => featureChanged(e, raw: raw, start: start)).length;
+
+    test('of a kind nobody has said', () {
+      expect(changedIn(resolveEnabledFeatures(defaultFeatureFlagsForNewWorkspace()), generalStartFeatures), 0);
+    });
+
+    for (final kind in KnownBusinessKind.values) {
+      test('of the kind ${kind.code}, and one switch moved is one', () {
+        const place = (country: 'FR', hasVat: true);
+        // stored as the creation stores it: the general start, and over it what the kind sends
+        final stored = resolveEnabledFeatures({
+          ...defaultFeatureFlagsForNewWorkspace(),
+          ...planBusinessStart(BusinessStartDraft(kind: kind), place: place, kinds: kinds, rates: const []).start.flags,
+        });
+        final start = startFeaturesOf(BusinessStartDraft(kind: kind), place: place, kinds: kinds);
+        expect(changedIn(stored, start), 0);
+        expect(changedIn({...stored}..remove(WorkspaceFeature.invoicing), start), start.contains(WorkspaceFeature.invoicing) ? 1 : 0);
+      });
+    }
+
+    test('a studio starts with more than the general start', () {
+      final start = startFeaturesOf(
+        const BusinessStartDraft(kind: KnownBusinessKind.studio),
+        place: (country: 'FR', hasVat: true),
+        kinds: kinds,
+      );
+      expect(changedIn(start, generalStartFeatures), greaterThan(0));
+    });
+  });
+
+  test('"VAT" finds the VAT functions first, and none by the middle of a word', () {
+    final found = _found('VAT');
+    expect(found.first, contains('VAT'));
+    final byName = found.where((n) => n.contains('VAT')).length;
+    expect(byName, greaterThan(1));
+    expect(found.take(byName), everyElement(contains('VAT')));
+    final l10n = AppLocalizationsEn();
+    for (final entry in featureManifest.values) {
+      final text = featureRowText(l10n, entry);
+      if (!found.contains(text.name)) continue;
+      expect('${text.name} ${text.description} ${text.requires}', matches(RegExp(r'\bVAT', caseSensitive: false)));
+    }
+  });
+
   test('the words are read only for rows the other filters keep', () {
     final read = <WorkspaceFeature>[];
     featureSwitchRows(
       _manifest,
-      raw: const {WorkspaceFeature.calendarTab, WorkspaceFeature.moneyTab},
+      changed: _moved(const {WorkspaceFeature.calendarTab, WorkspaceFeature.moneyTab}),
       query: 'x',
       changedOnly: false,
       maturityMatches: (entry) => entry.feature != WorkspaceFeature.moneyTab,

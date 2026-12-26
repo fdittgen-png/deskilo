@@ -22,6 +22,7 @@ import 'package:deskilo/features/workspace/presentation/search_words.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -131,6 +132,7 @@ const _switched = {
   WorkspaceFeature.configurableSettings,
   WorkspaceFeature.invoicing,
   WorkspaceFeature.invoiceCreditNotes,
+  WorkspaceFeature.guestParticipation,
 };
 
 /// The widget with the value key [key].
@@ -440,5 +442,15 @@ void main() {
     final kept = internalCapabilities.keys.first;
     await _find(tester, featureName(l10n, kept));
     expect(_k('search-result-function:${kept.name}'), findsNothing);
+  });
+
+  testWidgets('guest visits, not offered yet, are found only by a business that stores them on', (tester) async {
+    const guests = WorkspaceFeature.guestParticipation;
+    for (final on in [true, false]) {
+      await _pump(tester, on: {if (on) guests});
+      await _find(tester, featureName(AppLocalizationsEn(), guests));
+      expect(_k('search-result-function:${guests.name}'), on ? findsOneWidget : findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 }
