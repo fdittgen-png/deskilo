@@ -8,10 +8,12 @@ import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/features/me/providers/my_waiting_provider.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/purchase_orders_screen.dart';
 import 'package:deskilo/features/money/providers/counterpart_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/money_catalogue_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -51,7 +53,7 @@ enum _Way { arrives, lostBefore, lostAfter }
 
 /// The shared orders behind a page. The first acceptance can be lost before the server hears it, or its answer after.
 class _Shared extends FakeCounterpartRepository {
-  _Shared(this.way, this.made)
+  _Shared(this.way, this.made, this.items)
     : super(
         names: (id) => 'Coworkonti',
         clock: () => DateTime(2026, 12, 22),
@@ -61,12 +63,21 @@ class _Shared extends FakeCounterpartRepository {
               ? (kind: CounterpartKind.purchaseOrder, documentId: 'po-${made.length}')
               : (kind: CounterpartKind.salesOrder, documentId: 'so-${made.length}');
         },
+        makeItem: (workspaceId, _, line) async {
+          items.add(
+            ServiceItem(id: 'item-${items.length + 1}', workspaceId: workspaceId, name: line.description, priceCents: 0, active: true),
+          );
+          return items.last.id;
+        },
       );
 
   final _Way way;
 
   /// The requests an order was made for.
   final List<String> made;
+
+  /// The items that were made of lines.
+  final List<ServiceItem> items;
 
   /// The requests that were asked, the lost ones too.
   final List<String> asked = [];
@@ -97,7 +108,12 @@ class _Lists {
   final FakeMyWaiting waiting;
 
   /// The linked business sends [terms] of its quote, or of its purchase order.
-  String receive(CounterpartTerms terms, {CounterpartKind kind = CounterpartKind.quote, int revision = 1}) => shared.seed(
+  String receive(
+    CounterpartTerms terms, {
+    CounterpartKind kind = CounterpartKind.quote,
+    int revision = 1,
+    Set<String> services = const {},
+  }) => shared.seed(
     between: kind == CounterpartKind.purchaseOrder
         ? (seller: workspaceId, buyer: 'partner')
         : (seller: 'partner', buyer: workspaceId),
@@ -105,6 +121,7 @@ class _Lists {
     documentId: 'sent-1',
     terms: terms,
     revision: revision,
+    services: services,
   );
 }
 
@@ -132,7 +149,7 @@ Future<_Lists> _open(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final today = DateTime(2026, 12, 22);
-  final shared = _Shared(way, []);
+  final shared = _Shared(way, [], []);
   final waiting = FakeMyWaiting();
   await pumpApp(
     tester,
@@ -169,6 +186,7 @@ Future<_Lists> _open(
       ),
       customerOrderRepositoryProvider.overrideWithValue(FakeCustomerOrderRepository(clock: () => today)),
       counterpartRepositoryProvider.overrideWithValue(shared),
+      allServicesProvider.overrideWith((ref) async => [...shared.items]),
       myPermissionsProvider.overrideWithValue(may),
     ],
   );
@@ -195,6 +213,10 @@ Future<void> _tap(WidgetTester tester, String key) async {
 /// The list row of the proposal [id].
 Finder _row(String id) => find.byKey(ValueKey('counterpart-proposal-$id'));
 final _waits = find.byKey(const ValueKey('counterpart-proposals'));
+
+/// Finds [words] in the line [id] of an open proposal.
+Finder _inLine(String id, String words) =>
+    find.descendant(of: find.byKey(ValueKey('counterpart-line-$id')), matching: find.textContaining(words));
 
 void main() {
   for (final size in const [_phone, _desk]) {
@@ -305,6 +327,71 @@ void main() {
     expect(find.textContaining('Makes your purchase order over €3,114.00'), findsOneWidget);
     await _tap(tester, 'counterpart-accept');
     expect(page.shared.made, hasLength(1));
+  });
+
+  for (final size in const [_phone, _desk]) {
+    testWidgets('a line becomes an item with one tap, and says which, at ${size.width.round()}', (tester) async {
+      final page = await _open(tester, size);
+      final id = page.receive(_second);
+      await _again(tester, page);
+      await tester.tap(_row(id));
+      await _settle(tester);
+      expect(_inLine('l1', 'no article code'), findsNothing);
+      expect(_inLine('l2', 'no article code'), findsOneWidget);
+      await _tap(tester, 'counterpart-add-item-l1');
+      expect(page.shared.items.single.name, 'Mats');
+      expect(_inLine('l1', 'Your item: Mats'), findsOneWidget);
+      expect(find.byKey(const ValueKey('counterpart-add-item-l1')), findsNothing);
+      expect(find.byKey(const ValueKey('counterpart-add-item-l2')), findsOneWidget);
+      expect(find.byKey(const ValueKey('counterpart-accept')), findsOneWidget, reason: 'nothing was answered by it');
+    });
+  }
+
+  testWidgets('an item added after the order was sent says that the order keeps its line', (tester) async {
+    final page = await _open(tester, _phone);
+    final id = page.receive(_first);
+    await _again(tester, page);
+    await tester.tap(_row(id));
+    await _settle(tester);
+    await _tap(tester, 'counterpart-accept');
+    await _tap(tester, 'counterpart-add-item-l1');
+    expect(_inLine('l1', 'The order that was sent keeps its line'), findsOneWidget);
+    expect(_inLine('l1', 'Your item: Mats'), findsOneWidget);
+  });
+
+  testWidgets('an item added to a draft that was changed since says what is left to do', (tester) async {
+    final page = await _open(tester, _phone);
+    final id = page.receive(_first, kind: CounterpartKind.salesOrder);
+    await _again(tester, page);
+    await tester.tap(_row(id));
+    await _settle(tester);
+    await _tap(tester, 'counterpart-accept');
+    await _tap(tester, 'counterpart-add-item-l1');
+    expect(_inLine('l1', 'Add the item to its line there yourself'), findsOneWidget);
+  });
+
+  testWidgets('a service offers no item, and an item of an older version is refused', (tester) async {
+    final page = await _open(tester, _phone);
+    final id = page.receive(_second, services: {'l1'});
+    await _again(tester, page);
+    await tester.tap(_row(id));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('counterpart-add-item-l1')), findsNothing);
+    page.receive(_first, revision: 2, services: {'l1'});
+    await _tap(tester, 'counterpart-add-item-l2');
+    expect(page.shared.items, isEmpty);
+    expect(find.textContaining('sent a new version while this was open'), findsOneWidget);
+  });
+
+  testWidgets('the selling side adds no item from a line', (tester) async {
+    final page = await _open(tester, _phone, sells: true);
+    final id = page.receive(_first, kind: CounterpartKind.purchaseOrder);
+    await _again(tester, page);
+    await tester.tap(_row(id));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('counterpart-accept')), findsOneWidget);
+    expect(find.byKey(const ValueKey('counterpart-add-item-l1')), findsNothing);
+    expect(_inLine('l1', 'article code'), findsNothing);
   });
 
   testWidgets('what was answered waits no more', (tester) async {

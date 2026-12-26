@@ -21,6 +21,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
     required this.make,
     this.documentOf,
     this.makeItem,
+    this.nameInOrder,
     this.mayRead,
   });
 
@@ -29,6 +30,9 @@ class FakeCounterpartRepository implements CounterpartRepository {
   final Future<MadeCounterpart> Function(String workspaceId, Counterpart proposal, String requestId) make;
   final SharedDocument? Function(String workspaceId, CounterpartKind kind, String documentId)? documentOf;
   final Future<String> Function(String workspaceId, Counterpart proposal, CounterpartLine line)? makeItem;
+
+  /// Names the item in the line of the draft order it came from; what became of that line.
+  final Future<AddedOrderLine> Function(String orderId, CounterpartLine line, String itemId)? nameInOrder;
   final bool Function(String workspaceId, CounterpartSide side)? mayRead;
 
   final List<_Shared> _rows = [];
@@ -208,7 +212,17 @@ class FakeCounterpartRepository implements CounterpartRepository {
     if (row.services.contains(lineId)) throw _refused(DkCode.dkq21, 'service');
     final line = seen.terms.lines.firstWhere((l) => l.id == lineId);
     final item = row.items[lineId] ??= await makeItem!(workspaceId, seen, line);
-    return (itemId: item, nextOrderFindsIt: line.articleCode.isNotEmpty);
+    final order = row.documents[CounterpartKind.purchaseOrder];
+    return (
+      itemId: item,
+      nextOrderFindsIt: line.articleCode.isNotEmpty,
+      orderLine: switch (order) {
+        null => AddedOrderLine.named,
+        // an order made from a quote is sent at once
+        _ when row.origin == CounterpartKind.quote => AddedOrderLine.asSent,
+        final id => await nameInOrder?.call(id, line, item) ?? AddedOrderLine.changed,
+      },
+    );
   }
 
   /// The proposal [id] that [workspaceId] received, as it is kept and as it is read.

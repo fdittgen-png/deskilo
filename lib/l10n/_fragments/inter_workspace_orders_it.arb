@@ -67,5 +67,11 @@
   "counterpartBeingChanged": "{business} lo sta modificando. Tornerà come nuova versione.",
   "counterpartSeeTerms": "Vedi quanto concordato",
   "counterpartSalesOrderMade": "Accettato. La bozza del Suo ordine di vendita è creata.",
-  "counterpartOpenSalesOrder": "Apri il mio ordine di vendita"
+  "counterpartOpenSalesOrder": "Apri il mio ordine di vendita",
+  "counterpartAddItem": "Aggiungi ai miei articoli",
+  "counterpartIsItem": "Il Suo articolo: {item}",
+  "counterpartInItems": "Nei Suoi articoli",
+  "counterpartNoCode": "Il fornitore non indica alcun codice articolo: il prossimo ordine non troverà questo articolo da solo.",
+  "counterpartItemLineChanged": "La bozza del Suo ordine è stata modificata nel frattempo. Aggiunga Lei l’articolo alla sua riga.",
+  "counterpartItemAsSent": "L’ordine inviato mantiene la riga così com’è. L’articolo esiste da ora in poi."
 }

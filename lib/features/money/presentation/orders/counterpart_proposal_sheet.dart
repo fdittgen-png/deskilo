@@ -21,6 +21,7 @@ import '../../domain/counterpart.dart';
 import '../../providers/counterpart_providers.dart';
 import '../widgets/billing_party_link_texts.dart';
 import 'counterpart_answer.dart';
+import 'counterpart_line_item.dart';
 import 'counterpart_terms_view.dart';
 
 /// How the sheet was left: to the order at [address], or with something to say on the page below.
@@ -129,8 +130,9 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
   bool _overtaken(CommandOutcome<Object?> outcome) =>
       outcome is CommandRefused && outcome.refusal.code == DkCode.dkq20;
 
-  /// Reads everything again after [outcome], and shows the proposal as it stands now with the words for it.
-  Future<void> _follow(CommandOutcome<Object?> outcome) async {
+  /// Reads everything again after [outcome], and shows the proposal as it stands now with the words for it. [onLine]: the
+  /// outcome is of one line, which says it by itself.
+  Future<void> _follow(CommandOutcome<Object?> outcome, {bool onLine = false}) async {
     final l10n = context.l10n;
     await readCounterpartsAgain(ref);
     if (!mounted) return;
@@ -141,6 +143,7 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
         final r? when r.version != _read.version => l10n.counterpartNewVersion(_name),
         // where it stands says it all: accepted after a lost answer, answered by somebody else, being changed
         final r? when !r.canAnswer => null,
+        _ when onLine => _said,
         _ => counterpartSaid(l10n, outcome),
       };
       _read = live ?? _read;
@@ -174,7 +177,19 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
           ),
           const FormGap(),
         ],
-        CounterpartTermsView(proposal: _read),
+        CounterpartTermsView(
+          proposal: _read,
+          under: (line) => _read.side == CounterpartSide.buyer
+              ? CounterpartLineItemPart(
+                  key: ValueKey((_read.version, line.id)),
+                  workspaceId: widget.workspaceId,
+                  proposal: _read,
+                  line: line,
+                  // a refusal is said at the line itself
+                  onAnswer: (outcome) => _follow(outcome, onLine: true),
+                )
+              : const SizedBox.shrink(),
+        ),
         const FormGap.large(),
         ..._answers(),
       ],

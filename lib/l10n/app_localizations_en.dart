@@ -12564,6 +12564,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterpartAddItem => 'Add to my items';
+
+  @override
   String get counterpartAskChange => 'Ask for a change';
 
   @override
@@ -12585,6 +12588,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartEnded(String business) {
     return 'The link with $business has ended. This document stays as it is.';
   }
+
+  @override
+  String get counterpartInItems => 'In your items';
+
+  @override
+  String counterpartIsItem(String item) {
+    return 'Your item: $item';
+  }
+
+  @override
+  String get counterpartItemAsSent =>
+      'The order that was sent keeps its line as it is. The item is there from now on.';
+
+  @override
+  String get counterpartItemLineChanged =>
+      'Your draft order was changed since. Add the item to its line there yourself.';
 
   @override
   String counterpartLineAdded(String line) {
@@ -12630,6 +12649,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartNewer(String business) {
     return '$business still has the version before this one.';
   }
+
+  @override
+  String get counterpartNoCode =>
+      'The supplier gives no article code: the next order will not find this item by itself.';
 
   @override
   String get counterpartNoDay => '(no day)';

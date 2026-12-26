@@ -99,6 +99,10 @@ class SupabaseCounterpartRepository implements CounterpartRepository {
       },
     );
     final r = JsonReader.of(answer, context: fn);
-    return (itemId: r.string('item_id'), nextOrderFindsIt: r.stringOr('next_order') == 'mapped');
+    return (
+      itemId: r.string('item_id'),
+      nextOrderFindsIt: r.stringOr('next_order') == 'mapped',
+      orderLine: AddedOrderLine.of(r.stringOrNull('order_line')),
+    );
   }
 }

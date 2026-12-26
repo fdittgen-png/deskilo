@@ -287,8 +287,27 @@ class Counterpart {
 /// What an accepted proposal made at the business that accepted it.
 typedef MadeCounterpart = ({CounterpartKind kind, String documentId});
 
-/// What became of a line that was added to the items.
-typedef AddedItem = ({String itemId, bool nextOrderFindsIt});
+/// What an added item did to the line of the order that was made from the proposal.
+enum AddedOrderLine {
+  /// There is no order yet, or its line names the item.
+  named,
+
+  /// The draft was changed since: its line is written by the person.
+  changed,
+
+  /// The order was sent, and keeps its line.
+  asSent;
+
+  /// The word of the server: `named`, `changed`, `as_sent`, or none without an order.
+  static AddedOrderLine of(String? wire) => switch (wire) {
+    'changed' => changed,
+    'as_sent' => asSent,
+    _ => named,
+  };
+}
+
+/// What became of a line that was added to the items, and whether the next order finds the item by itself.
+typedef AddedItem = ({String itemId, bool nextOrderFindsIt, AddedOrderLine orderLine});
 
 /// The shared orders of linked businesses.
 abstract interface class CounterpartRepository {

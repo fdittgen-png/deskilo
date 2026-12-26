@@ -67,5 +67,11 @@
   "counterpartBeingChanged": "{business} ändert das gerade. Es kommt als neue Fassung wieder.",
   "counterpartSeeTerms": "Vereinbartes ansehen",
   "counterpartSalesOrderMade": "Angenommen. Der Entwurf Ihres Auftrags ist erstellt.",
-  "counterpartOpenSalesOrder": "Meinen Auftrag öffnen"
+  "counterpartOpenSalesOrder": "Meinen Auftrag öffnen",
+  "counterpartAddItem": "Zu meinen Artikeln hinzufügen",
+  "counterpartIsItem": "Ihr Artikel: {item}",
+  "counterpartInItems": "In Ihren Artikeln",
+  "counterpartNoCode": "Der Lieferant nennt keine Artikelnummer: Die nächste Bestellung findet diesen Artikel nicht von selbst.",
+  "counterpartItemLineChanged": "Ihr Bestellentwurf wurde seitdem geändert. Tragen Sie den Artikel dort selbst in der Position ein.",
+  "counterpartItemAsSent": "Die gesendete Bestellung behält ihre Position, wie sie ist. Den Artikel gibt es ab jetzt."
 }

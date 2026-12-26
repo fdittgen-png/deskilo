@@ -18790,6 +18790,12 @@ abstract class AppLocalizations {
   /// **'{business} accepted this quote. Make your sales order from it when you are ready.'**
   String counterpartAcceptedQuote(String business);
 
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; the button that makes the item
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my items'**
+  String get counterpartAddItem;
+
   /// a quote or an order that a linked business sent to this one, waiting for an answer
   ///
   /// In en, this message translates to:
@@ -18819,6 +18825,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The link with {business} has ended. This document stays as it is.'**
   String counterpartEnded(String business);
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said while the name of the item is not read
+  ///
+  /// In en, this message translates to:
+  /// **'In your items'**
+  String get counterpartInItems;
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for
+  ///
+  /// In en, this message translates to:
+  /// **'Your item: {item}'**
+  String counterpartIsItem(String item);
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made
+  ///
+  /// In en, this message translates to:
+  /// **'The order that was sent keeps its line as it is. The item is there from now on.'**
+  String get counterpartItemAsSent;
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made
+  ///
+  /// In en, this message translates to:
+  /// **'Your draft order was changed since. Add the item to its line there yourself.'**
+  String get counterpartItemLineChanged;
 
   /// what changed between two versions of a quote or an order that a linked business sent
   ///
@@ -18873,6 +18903,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{business} still has the version before this one.'**
   String counterpartNewer(String business);
+
+  /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier gives no article code: the next order will not find this item by itself.'**
+  String get counterpartNoCode;
 
   /// what changed between two versions of a quote or an order that a linked business sent; stands in place of a date
   ///

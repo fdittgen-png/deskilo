@@ -67,5 +67,11 @@
   "counterpartBeingChanged": "{business} lo está cambiando. Volverá como una nueva versión.",
   "counterpartSeeTerms": "Ver lo acordado",
   "counterpartSalesOrderMade": "Aceptado. El borrador de su pedido de venta está creado.",
-  "counterpartOpenSalesOrder": "Abrir mi pedido de venta"
+  "counterpartOpenSalesOrder": "Abrir mi pedido de venta",
+  "counterpartAddItem": "Añadir a mis artículos",
+  "counterpartIsItem": "Su artículo: {item}",
+  "counterpartInItems": "En sus artículos",
+  "counterpartNoCode": "El proveedor no indica ningún código de artículo: el próximo pedido no encontrará este artículo por sí solo.",
+  "counterpartItemLineChanged": "Su borrador de pedido se ha cambiado desde entonces. Añada usted el artículo a su línea.",
+  "counterpartItemAsSent": "El pedido enviado conserva su línea tal como está. El artículo existe a partir de ahora."
 }

@@ -14,9 +14,11 @@ import 'counterpart_change_words.dart';
 
 /// The current terms of [proposal]; nothing in it is typed.
 class CounterpartTermsView extends StatelessWidget {
-  const CounterpartTermsView({required this.proposal, super.key});
+  /// The terms, with what [under] puts below each line.
+  const CounterpartTermsView({required this.proposal, required this.under, super.key});
 
   final Counterpart proposal;
+  final Widget Function(CounterpartLine line) under;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,12 @@ class CounterpartTermsView extends StatelessWidget {
         ),
         if (terms.wantedOn case final day?) Text(l10n.orderWantedBy(dates.format(day))),
         if (terms.validUntil case final day?) Text(l10n.counterpartValidUntil(dates.format(day))),
-        for (final l in terms.lines) _Line(line: l, format: format, money: money),
+        for (final l in terms.lines)
+          Column(
+            key: ValueKey('counterpart-line-${l.id}'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [_Line(line: l, format: format, money: money), under(l)],
+          ),
         Text(l10n.counterpartOwnVat, style: Theme.of(context).textTheme.bodySmall),
         if (proposal.versions.length > 1) CounterpartVersionsView(proposal: proposal),
       ],
@@ -52,7 +59,6 @@ class _Line extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-    key: ValueKey('counterpart-line-${line.id}'),
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: AppSpacing.md,
     children: [

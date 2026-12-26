@@ -12697,6 +12697,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterpartAddItem => 'Ajouter à mes articles';
+
+  @override
   String get counterpartAskChange => 'Demander une modification';
 
   @override
@@ -12718,6 +12721,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartEnded(String business) {
     return 'Le lien avec $business a pris fin. Ce document reste tel quel.';
   }
+
+  @override
+  String get counterpartInItems => 'Dans vos articles';
+
+  @override
+  String counterpartIsItem(String item) {
+    return 'Votre article : $item';
+  }
+
+  @override
+  String get counterpartItemAsSent =>
+      'La commande envoyée garde sa ligne telle quelle. L’article existe désormais.';
+
+  @override
+  String get counterpartItemLineChanged =>
+      'Votre brouillon de commande a été modifié depuis. Ajoutez-y vous-même l’article à sa ligne.';
 
   @override
   String counterpartLineAdded(String line) {
@@ -12763,6 +12782,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartNewer(String business) {
     return '$business a encore la version précédente.';
   }
+
+  @override
+  String get counterpartNoCode =>
+      'Le fournisseur ne donne aucun code article : la prochaine commande ne trouvera pas cet article d’elle-même.';
 
   @override
   String get counterpartNoDay => '(aucun jour)';

@@ -67,5 +67,11 @@
   "counterpartBeingChanged": "{business} est en train de modifier ceci. Une nouvelle version arrivera.",
   "counterpartSeeTerms": "Voir ce qui a été convenu",
   "counterpartSalesOrderMade": "Accepté. Le brouillon de votre commande client est créé.",
-  "counterpartOpenSalesOrder": "Ouvrir ma commande client"
+  "counterpartOpenSalesOrder": "Ouvrir ma commande client",
+  "counterpartAddItem": "Ajouter à mes articles",
+  "counterpartIsItem": "Votre article : {item}",
+  "counterpartInItems": "Dans vos articles",
+  "counterpartNoCode": "Le fournisseur ne donne aucun code article : la prochaine commande ne trouvera pas cet article d’elle-même.",
+  "counterpartItemLineChanged": "Votre brouillon de commande a été modifié depuis. Ajoutez-y vous-même l’article à sa ligne.",
+  "counterpartItemAsSent": "La commande envoyée garde sa ligne telle quelle. L’article existe désormais."
 }

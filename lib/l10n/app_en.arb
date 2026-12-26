@@ -16753,6 +16753,10 @@
       }
     }
   },
+  "counterpartAddItem": "Add to my items",
+  "@counterpartAddItem": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; the button that makes the item"
+  },
   "counterpartAskChange": "Ask for a change",
   "@counterpartAskChange": {
     "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
@@ -16792,6 +16796,27 @@
         "type": "String"
       }
     }
+  },
+  "counterpartInItems": "In your items",
+  "@counterpartInItems": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said while the name of the item is not read"
+  },
+  "counterpartIsItem": "Your item: {item}",
+  "@counterpartIsItem": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartItemAsSent": "The order that was sent keeps its line as it is. The item is there from now on.",
+  "@counterpartItemAsSent": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made"
+  },
+  "counterpartItemLineChanged": "Your draft order was changed since. Add the item to its line there yourself.",
+  "@counterpartItemLineChanged": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said after the item was made"
   },
   "counterpartLineAdded": "Line added: {line}",
   "@counterpartLineAdded": {
@@ -16879,6 +16904,10 @@
         "type": "String"
       }
     }
+  },
+  "counterpartNoCode": "The supplier gives no article code: the next order will not find this item by itself.",
+  "@counterpartNoCode": {
+    "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for"
   },
   "counterpartNoDay": "(no day)",
   "@counterpartNoDay": {
