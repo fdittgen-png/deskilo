@@ -32818,8 +32818,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The lines of this document cannot be handed over as they are.';
 
   @override
+  String get linkedOrderRefusedDraftOpen =>
+      'A change of this order is already open as a draft. Confirm or discard it first.';
+
+  @override
   String get linkedOrderRefusedFeature =>
       'Orders with linked businesses are not switched on at both businesses, with the orders they need.';
+
+  @override
+  String linkedOrderRefusedLineBilled(String line, String bill) {
+    return 'Line $line is charged on the bill $bill. Add a new line for the difference, or cancel that bill first.';
+  }
 
   @override
   String linkedOrderRefusedLinePrice(String line) {
@@ -32827,8 +32836,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String linkedOrderRefusedLineReceived(String line) {
+    return 'Line $line was already received. Its quantity cannot go below what arrived, and it cannot be removed.';
+  }
+
+  @override
   String get linkedOrderRefusedNoLink =>
       'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.';
+
+  @override
+  String get linkedOrderRefusedNoOrder =>
+      'There is no sales order for this proposal yet. Make it first, then answer the change.';
+
+  @override
+  String get linkedOrderRefusedNotOpen =>
+      'This order takes no change any more: it is complete, closed, invoiced or cancelled.';
 
   @override
   String get linkedOrderRefusedService =>

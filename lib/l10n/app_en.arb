@@ -43906,9 +43906,25 @@
   "@linkedOrderRefusedDocument": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },
+  "linkedOrderRefusedDraftOpen": "A change of this order is already open as a draft. Confirm or discard it first.",
+  "@linkedOrderRefusedDraftOpen": {
+    "description": "why a change of an order kept with a linked business was refused"
+  },
   "linkedOrderRefusedFeature": "Orders with linked businesses are not switched on at both businesses, with the orders they need.",
   "@linkedOrderRefusedFeature": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedLineBilled": "Line {line} is charged on the bill {bill}. Add a new line for the difference, or cancel that bill first.",
+  "@linkedOrderRefusedLineBilled": {
+    "description": "why a change of an order kept with a linked business was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
   },
   "linkedOrderRefusedLinePrice": "Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.",
   "@linkedOrderRefusedLinePrice": {
@@ -43919,9 +43935,26 @@
       }
     }
   },
+  "linkedOrderRefusedLineReceived": "Line {line} was already received. Its quantity cannot go below what arrived, and it cannot be removed.",
+  "@linkedOrderRefusedLineReceived": {
+    "description": "why a change of an order kept with a linked business was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "linkedOrderRefusedNoLink": "The two businesses are no longer linked both ways. Link them again, then send the proposal once more.",
   "@linkedOrderRefusedNoLink": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedNoOrder": "There is no sales order for this proposal yet. Make it first, then answer the change.",
+  "@linkedOrderRefusedNoOrder": {
+    "description": "why a change of an order kept with a linked business was refused"
+  },
+  "linkedOrderRefusedNotOpen": "This order takes no change any more: it is complete, closed, invoiced or cancelled.",
+  "@linkedOrderRefusedNotOpen": {
+    "description": "why a change of an order kept with a linked business was refused"
   },
   "linkedOrderRefusedService": "This line is a service. It needs no item in your stock.",
   "@linkedOrderRefusedService": {

@@ -50397,11 +50397,23 @@ abstract class AppLocalizations {
   /// **'The lines of this document cannot be handed over as they are.'**
   String get linkedOrderRefusedDocument;
 
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'A change of this order is already open as a draft. Confirm or discard it first.'**
+  String get linkedOrderRefusedDraftOpen;
+
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
   /// **'Orders with linked businesses are not switched on at both businesses, with the orders they need.'**
   String get linkedOrderRefusedFeature;
+
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} is charged on the bill {bill}. Add a new line for the difference, or cancel that bill first.'**
+  String linkedOrderRefusedLineBilled(String line, String bill);
 
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
@@ -50409,11 +50421,29 @@ abstract class AppLocalizations {
   /// **'Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.'**
   String linkedOrderRefusedLinePrice(String line);
 
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} was already received. Its quantity cannot go below what arrived, and it cannot be removed.'**
+  String linkedOrderRefusedLineReceived(String line);
+
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
   /// **'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.'**
   String get linkedOrderRefusedNoLink;
+
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'There is no sales order for this proposal yet. Make it first, then answer the change.'**
+  String get linkedOrderRefusedNoOrder;
+
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This order takes no change any more: it is complete, closed, invoiced or cancelled.'**
+  String get linkedOrderRefusedNotOpen;
 
   /// why a line of a linked order is not added to the items
   ///

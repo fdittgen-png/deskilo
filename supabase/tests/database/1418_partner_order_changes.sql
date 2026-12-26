@@ -317,7 +317,7 @@ do $do$ begin perform pg_temp.joined('e', jsonb_build_array(pg_temp.line(41, 'Pa
 select is(pg_temp.answer(2, 102, 'e', 'seller')::jsonb ->> 'refusal', 'billed', 'a price on a billed line is kept, while the bill waits');
 select is(concat_ws(' ', pg_temp.stands('e'), pg_temp.reads(2, 102, 'e') -> 'sync_detail'), 'diverged billed {"bill": "F-77", "line": 1}', 'the buyer reads which bill it is');
 select ok(pg_temp.reads(1, 101, 'e')::text not like '%F-77%', 'the seller does not');
-select is(pg_temp.wish('e', jsonb_build_array(pg_temp.want('e', 1, '9'), pg_temp.want('e', 2, '2'))), 'ERR DKQ19 line_1_billed', 'nor does its quantity go down');
+select is(pg_temp.wish('e', jsonb_build_array(pg_temp.want('e', 1, '9'), pg_temp.want('e', 2, '2'))), 'ERR DKQ19 line_1_billed:F-77', 'nor does its quantity go down; the refusal names the bill');
 do $do$ begin perform pg_temp.must(pg_temp.sets('e', 41, '{"unit_price": "4", "quantity": "12"}')); perform pg_temp.must(pg_temp.answer(2, 102, 'e', 'seller')); end $do$;
 select is(pg_temp.bought('e'), 'sent 3: 1 Paper 12 400, 2 Ink 2 900', 'a quantity may go up');
 do $do$ begin perform pg_temp.must(pg_temp.wish('e', jsonb_build_array(pg_temp.want('e', 1, '12'), pg_temp.want('e', 2, '2'), '{"description": "Clips", "quantity": "1", "unit": "piece"}'::jsonb))); perform pg_temp.must(pg_temp.answer(1, 101, 'e', 'buyer'));

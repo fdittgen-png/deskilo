@@ -33172,8 +33172,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les lignes de ce document ne peuvent pas être transmises telles quelles.';
 
   @override
+  String get linkedOrderRefusedDraftOpen =>
+      'Une modification de cette commande est déjà ouverte en brouillon. Confirmez-la ou abandonnez-la d’abord.';
+
+  @override
   String get linkedOrderRefusedFeature =>
       'Les commandes avec des entreprises liées ne sont pas activées dans les deux entreprises avec les commandes nécessaires.';
+
+  @override
+  String linkedOrderRefusedLineBilled(String line, String bill) {
+    return 'La ligne $line figure sur la facture $bill. Ajoutez une nouvelle ligne pour la différence, ou annulez d’abord cette facture.';
+  }
 
   @override
   String linkedOrderRefusedLinePrice(String line) {
@@ -33181,8 +33190,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String linkedOrderRefusedLineReceived(String line) {
+    return 'La ligne $line a déjà été reçue. Sa quantité ne peut pas passer sous ce qui est arrivé, et elle ne peut pas être supprimée.';
+  }
+
+  @override
   String get linkedOrderRefusedNoLink =>
       'Les deux entreprises ne sont plus liées dans les deux sens. Liez-les à nouveau, puis renvoyez la proposition.';
+
+  @override
+  String get linkedOrderRefusedNoOrder =>
+      'Il n’y a pas encore de commande client pour cette proposition. Créez-la d’abord, puis répondez à la modification.';
+
+  @override
+  String get linkedOrderRefusedNotOpen =>
+      'Cette commande n’accepte plus de modification : elle est complète, clôturée, facturée ou annulée.';
 
   @override
   String get linkedOrderRefusedService =>

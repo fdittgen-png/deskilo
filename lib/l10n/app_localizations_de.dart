@@ -33155,8 +33155,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Positionen dieses Dokuments lassen sich so nicht übergeben.';
 
   @override
+  String get linkedOrderRefusedDraftOpen =>
+      'Eine Änderung dieses Auftrags ist bereits als Entwurf offen. Bestätigen oder verwerfen Sie sie zuerst.';
+
+  @override
   String get linkedOrderRefusedFeature =>
       'Bestellungen mit verbundenen Betrieben sind nicht in beiden Betrieben samt den nötigen Bestellungen eingeschaltet.';
+
+  @override
+  String linkedOrderRefusedLineBilled(String line, String bill) {
+    return 'Position $line steht auf der Rechnung $bill. Fügen Sie für den Unterschied eine neue Position hinzu oder stornieren Sie zuerst diese Rechnung.';
+  }
 
   @override
   String linkedOrderRefusedLinePrice(String line) {
@@ -33164,8 +33173,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String linkedOrderRefusedLineReceived(String line) {
+    return 'Position $line ist bereits eingetroffen. Ihre Menge kann nicht unter das Erhaltene sinken, und sie lässt sich nicht entfernen.';
+  }
+
+  @override
   String get linkedOrderRefusedNoLink =>
       'Die beiden Betriebe sind nicht mehr gegenseitig verbunden. Verbinden Sie sie wieder und senden Sie den Vorschlag erneut.';
+
+  @override
+  String get linkedOrderRefusedNoOrder =>
+      'Zu diesem Vorschlag gibt es noch keinen Auftrag. Legen Sie ihn zuerst an und beantworten Sie dann die Änderung.';
+
+  @override
+  String get linkedOrderRefusedNotOpen =>
+      'Diese Bestellung nimmt keine Änderung mehr an: Sie ist vollständig, abgeschlossen, abgerechnet oder storniert.';
 
   @override
   String get linkedOrderRefusedService =>

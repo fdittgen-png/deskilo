@@ -33032,8 +33032,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las líneas de este documento no se pueden transmitir tal como están.';
 
   @override
+  String get linkedOrderRefusedDraftOpen =>
+      'Ya hay un cambio de este pedido abierto como borrador. Confírmelo o descártelo primero.';
+
+  @override
   String get linkedOrderRefusedFeature =>
       'Los pedidos con empresas vinculadas no están activados en ambas empresas con los pedidos necesarios.';
+
+  @override
+  String linkedOrderRefusedLineBilled(String line, String bill) {
+    return 'La línea $line figura en la factura $bill. Añada una línea nueva por la diferencia o cancele antes esa factura.';
+  }
 
   @override
   String linkedOrderRefusedLinePrice(String line) {
@@ -33041,8 +33050,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String linkedOrderRefusedLineReceived(String line) {
+    return 'La línea $line ya se ha recibido. Su cantidad no puede bajar de lo recibido y la línea no se puede quitar.';
+  }
+
+  @override
   String get linkedOrderRefusedNoLink =>
       'Las dos empresas ya no están vinculadas en ambos sentidos. Vincúlelas de nuevo y vuelva a enviar la propuesta.';
+
+  @override
+  String get linkedOrderRefusedNoOrder =>
+      'Todavía no hay un pedido de venta para esta propuesta. Créelo primero y responda después al cambio.';
+
+  @override
+  String get linkedOrderRefusedNotOpen =>
+      'Este pedido ya no admite cambios: está completo, cerrado, facturado o cancelado.';
 
   @override
   String get linkedOrderRefusedService =>

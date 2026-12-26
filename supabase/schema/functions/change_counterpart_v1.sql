@@ -71,8 +71,8 @@ begin
     end if;
     if public.purchase_order_line_bill(v_purchase.id, v_line.line_no) is not null
        and coalesce(v_line.quantity, 0) < (select l.quantity from public.purchase_order_lines l where l.id = v_line.id) then
-      raise exception 'line % is billed', v_line.line_no using errcode = 'DKQ19', detail = 'line_' || v_line.line_no || '_billed',
-        hint = public.purchase_order_line_bill(v_purchase.id, v_line.line_no);
+      raise exception 'line % is billed', v_line.line_no using errcode = 'DKQ19', detail = 'line_' || v_line.line_no || '_billed:'
+        || public.purchase_order_line_bill(v_purchase.id, v_line.line_no);
     end if;
   end loop;
   v_wish := jsonb_strip_nulls((v_now - 'net_cents') || jsonb_build_object('lines', v_lines, 'wanted_on', p_wanted_on));
