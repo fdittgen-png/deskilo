@@ -398,6 +398,7 @@ grant execute on function public.setup_goal_ready_v1(uuid, text) to authenticate
 
 -- the first goal of a business with the steps [p_steps]: the first of its kind's order whose function is on and that has
 -- a step that applies; null when none is. "can" says whether it can be done now, asked of the one goal that is chosen
+-- restates 1383
 create or replace function public.setup_first_goal(p_workspace_id uuid, p_steps jsonb)
 returns jsonb language sql stable security definer set search_path = public as $fn$
   with goals as (
@@ -423,6 +424,7 @@ revoke execute on function public.setup_first_goal(uuid, jsonb) from public, ano
 -- then the first of the goal's steps nobody has set yet; or, where that one waits for another, the one it waits for.
 -- Null once the goal is reached or nothing is left to do for it; one of the goal's steps set aside for later is left
 -- alone. The app's SetupStatus.nextStep follows the same rule.
+-- restates 1383
 create or replace function public.setup_goal_next_step(p_status jsonb)
 returns text language sql stable set search_path = public as $fn$
   with recursive steps as (
