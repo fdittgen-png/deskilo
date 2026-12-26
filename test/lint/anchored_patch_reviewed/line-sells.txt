@@ -1,0 +1,4 @@
+# restates save_standalone_invoice_draft_v1 (0820, patched twice since, last by 1347) from its snapshot
+# (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries both patches; against it the change
+# is that a line of a stock item drops the answer whether it sells goods or a service (2 lines). pgTAP 908 runs it.
+save_standalone_invoice_draft_v1@1417
