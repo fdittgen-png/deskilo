@@ -11,4 +11,4 @@
 grant select (personal_home_kind, personal_home_url, personal_home_key)
   on public.installation_identity to anon, authenticated;
 
-select public.set_deskilo_schema_version(1426);
+select public.set_deskilo_schema_version(1429);
