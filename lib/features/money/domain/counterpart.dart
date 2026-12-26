@@ -130,65 +130,61 @@ class CounterpartTerms {
   final List<CounterpartLine> lines;
 }
 
+/// What the server found different in a version against the one before it: the ids of the lines, in their order. The
+/// words before and after stand in the terms of the two versions.
+typedef CounterpartChange = ({
+  int netCentsBefore,
+  bool dates,
+  List<String> added,
+  List<String> removed,
+  List<String> changed,
+});
+
 /// One version of a proposal, and why it was sent back when it was.
 @immutable
 class CounterpartVersion {
-  const CounterpartVersion({required this.version, required this.terms, required this.proposedAt, this.reason = ''});
+  const CounterpartVersion({
+    required this.version,
+    required this.terms,
+    required this.proposedAt,
+    this.reason = '',
+    this.change,
+  });
+
+  /// Reads one entry of a row's versions.
+  factory CounterpartVersion.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'counterparts_v1 version');
+    return CounterpartVersion(
+      version: r.integer('version'),
+      terms: CounterpartTerms.fromJson(r.raw('payload')),
+      proposedAt: r.dateTime('proposed_at'),
+      reason: r.stringOr('reason'),
+      change: _changeOf(r.objectOrEmpty('change')),
+    );
+  }
+
+  /// The change the server names; null for the first version, which has no amount before it.
+  static CounterpartChange? _changeOf(Map<String, Object?> json) {
+    final r = JsonReader.of(json, context: 'counterparts_v1 change');
+    final before = r.intOrNull('net_cents_before');
+    if (before == null) return null;
+    List<String> ids(String key) => [for (final id in r.listOrAbsent(key)) '$id'];
+    return (
+      netCentsBefore: before,
+      dates: r.isTrue('dates'),
+      added: ids('added'),
+      removed: ids('removed'),
+      changed: ids('changed'),
+    );
+  }
 
   final int version;
   final CounterpartTerms terms;
   final DateTime proposedAt;
   final String reason;
-}
 
-/// One thing that is different in a version from the one before it.
-sealed class CounterpartChange {
-  const CounterpartChange();
-}
-
-/// A line that was not there before.
-class LineAdded extends CounterpartChange {
-  const LineAdded(this.line);
-  final CounterpartLine line;
-}
-
-/// A line that is no longer there.
-class LineRemoved extends CounterpartChange {
-  const LineRemoved(this.line);
-  final CounterpartLine line;
-}
-
-/// A line whose quantity, price or words are different.
-class LineChanged extends CounterpartChange {
-  const LineChanged(this.before, this.after);
-  final CounterpartLine before;
-  final CounterpartLine after;
-}
-
-/// The day wanted or the end of the offer is different.
-class DatesChanged extends CounterpartChange {
-  const DatesChanged();
-}
-
-/// What [now] changed against [before], in the order of the lines of [now] and then the removed ones.
-List<CounterpartChange> changesOf(CounterpartTerms before, CounterpartTerms now) {
-  final old = {for (final l in before.lines) l.id: l};
-  final ids = {for (final l in now.lines) l.id};
-  return [
-    for (final l in now.lines)
-      if (old[l.id] case final was?) ...[
-        if (was.quantity != l.quantity ||
-            was.unitPriceCents != l.unitPriceCents ||
-            was.description != l.description ||
-            was.unit != l.unit ||
-            was.articleCode != l.articleCode)
-          LineChanged(was, l),
-      ] else
-        LineAdded(l),
-    for (final l in before.lines)
-      if (!ids.contains(l.id)) LineRemoved(l),
-    if (before.validUntil != now.validUntil || before.wantedOn != now.wantedOn) const DatesChanged(),
-  ];
+  /// What changed since the version before; null for the first one.
+  final CounterpartChange? change;
 }
 
 /// One order two linked businesses share, as the open business sees it.
@@ -205,6 +201,7 @@ class Counterpart {
     required this.revision,
     required this.terms,
     required this.proposedAt,
+    this.partnerId,
     this.canAnswer = false,
     this.canAddItems = false,
     this.reason = '',
@@ -220,6 +217,7 @@ class Counterpart {
     return Counterpart(
       id: r.string('id'),
       side: r.string('side') == 'seller' ? CounterpartSide.seller : CounterpartSide.buyer,
+      partnerId: r.stringOrNull('partner_id'),
       partner: r.stringOr('partner_name'),
       origin: CounterpartKind.of(r.string('origin')),
       received: r.isTrue('received'),
@@ -237,13 +235,7 @@ class Counterpart {
       },
       versions: [
         for (final v in r.listOrAbsent('versions'))
-          if (JsonReader.of(v, context: 'counterparts_v1 version') case final e)
-            CounterpartVersion(
-              version: e.integer('version'),
-              terms: CounterpartTerms.fromJson(e.raw('payload')),
-              proposedAt: e.dateTime('proposed_at'),
-              reason: e.stringOr('reason'),
-            ),
+          CounterpartVersion.fromJson(v),
       ],
       items: {
         for (final l in r.listOrAbsent('lines'))
@@ -255,6 +247,9 @@ class Counterpart {
 
   final String id;
   final CounterpartSide side;
+
+  /// The business a new version goes to; null on a proposal the open business received.
+  final String? partnerId;
 
   /// The name of the other business.
   final String partner;
@@ -300,11 +295,13 @@ abstract interface class CounterpartRepository {
   /// Every shared order the person may read in [workspaceId]; null on a server that knows none.
   Future<List<Counterpart>?> of(String workspaceId);
 
-  /// Sends revision [revision] of the document to the business its customer or supplier is, once per [requestId].
+  /// Sends revision [revision] of the document to the business [partnerId] its customer or supplier is linked with, once
+  /// per [requestId].
   Future<void> propose(
     String workspaceId,
     CounterpartKind kind,
     String documentId, {
+    required String partnerId,
     required int revision,
     required String requestId,
   });

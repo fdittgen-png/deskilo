@@ -30,5 +30,7 @@
   "counterpartEnded": "Il collegamento con {business} è terminato. Questo documento resta com’è.",
   "counterpartOpenOrder": "Apri il mio ordine",
   "counterpartUnreached": "Non è arrivata alcuna risposta. Prema di nuovo: nulla viene fatto due volte.",
-  "counterpartRefused": "Non è stato fatto. Nulla è cambiato."
+  "counterpartRefused": "Non è stato fatto. Nulla è cambiato.",
+  "counterpartTitleSeveral": "Con un’azienda collegata",
+  "counterpartSendHintSeveral": "Scelga l’azienda a cui inviarlo. Legge le condizioni e risponde nel proprio DesKilo. Nulla viene scritto due volte."
 }

@@ -30,5 +30,7 @@
   "counterpartEnded": "Le lien avec {business} a pris fin. Ce document reste tel quel.",
   "counterpartOpenOrder": "Ouvrir ma commande",
   "counterpartUnreached": "Aucune réponse n’est arrivée. Appuyez à nouveau : rien n’est fait deux fois.",
-  "counterpartRefused": "Cela n’a pas été fait. Rien n’a changé."
+  "counterpartRefused": "Cela n’a pas été fait. Rien n’a changé.",
+  "counterpartTitleSeveral": "Avec une entreprise liée",
+  "counterpartSendHintSeveral": "Choisissez l’entreprise à qui l’envoyer. Elle lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois."
 }

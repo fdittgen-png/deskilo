@@ -30,5 +30,7 @@
   "counterpartEnded": "Die Verknüpfung mit {business} ist beendet. Dieses Dokument bleibt, wie es ist.",
   "counterpartOpenOrder": "Meine Bestellung öffnen",
   "counterpartUnreached": "Es kam keine Antwort. Drücken Sie noch einmal: Nichts wird doppelt ausgeführt.",
-  "counterpartRefused": "Das wurde nicht ausgeführt. Nichts hat sich geändert."
+  "counterpartRefused": "Das wurde nicht ausgeführt. Nichts hat sich geändert.",
+  "counterpartTitleSeveral": "Mit einem verbundenen Betrieb",
+  "counterpartSendHintSeveral": "Wählen Sie den Betrieb, an den das geht. Er liest die Bedingungen und antwortet im eigenen DesKilo. Nichts wird doppelt erfasst."
 }

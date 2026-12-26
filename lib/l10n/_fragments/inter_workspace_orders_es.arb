@@ -30,5 +30,7 @@
   "counterpartEnded": "El vínculo con {business} ha terminado. Este documento queda como está.",
   "counterpartOpenOrder": "Abrir mi pedido",
   "counterpartUnreached": "No llegó ninguna respuesta. Pulse de nuevo: nada se hace dos veces.",
-  "counterpartRefused": "No se ha hecho. Nada ha cambiado."
+  "counterpartRefused": "No se ha hecho. Nada ha cambiado.",
+  "counterpartTitleSeveral": "Con una empresa vinculada",
+  "counterpartSendHintSeveral": "Elija la empresa a la que va. Lee las condiciones y responde en su propio DesKilo. Nada se escribe dos veces."
 }

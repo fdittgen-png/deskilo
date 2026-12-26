@@ -7,13 +7,13 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/money/domain/counterpart.dart';
 import '../../codes/dk_code.dart';
 
-/// The two businesses of a document and the terms its sent revision shares.
-typedef SharedDocument = ({String seller, String buyer, int revision, CounterpartTerms terms});
+/// The businesses the customer or supplier of a document is linked with, and the terms its sent revision shares.
+typedef SharedDocument = ({Set<String> partners, int revision, CounterpartTerms terms});
 
 /// The shared orders of the Demo and of the tests.
 class FakeCounterpartRepository implements CounterpartRepository {
-  /// [names] gives a business its name. [documentOf] reads a sent document for its proposal, null when its customer or
-  /// supplier is no linked business. [make] makes the document of the business that accepts; [makeItem] makes an item of
+  /// [names] gives a business its name. [documentOf] reads a sent document for its proposal, null when it
+  /// cannot be shared. [make] makes the document of the business that accepts; [makeItem] makes an item of
   /// a line. [mayRead] says whether the open person reads a side of a business.
   FakeCounterpartRepository({
     required this.names,
@@ -45,8 +45,17 @@ class FakeCounterpartRepository implements CounterpartRepository {
     int revision = 1,
     Set<String> services = const {},
   }) {
-    final row = _rows.where((r) => r.origin == kind && r.documents[kind] == documentId).firstOrNull;
-    final version = CounterpartVersion(version: (row?.versions.length ?? 0) + 1, terms: terms, proposedAt: clock());
+    // the proposal to another business ends with what it read
+    for (final other in _rows.where((r) => r.isOf(kind, documentId) && !r.isBetween(between))) {
+      other.state = CounterpartState.ended;
+    }
+    final row = _rows.where((r) => r.isOf(kind, documentId) && r.isBetween(between)).firstOrNull;
+    final version = CounterpartVersion(
+      version: (row?.versions.length ?? 0) + 1,
+      terms: terms,
+      proposedAt: clock(),
+      change: _change(row?.versions.last.terms, terms),
+    );
     if (row != null) {
       row
         ..versions.add(version)
@@ -76,11 +85,13 @@ class FakeCounterpartRepository implements CounterpartRepository {
   Counterpart _seen(_Shared r, CounterpartSide side) {
     final received = (side == CounterpartSide.seller) == (r.origin == CounterpartKind.purchaseOrder);
     final now = r.versions.last;
+    final partnerId = r.businessOf(side == CounterpartSide.seller ? CounterpartSide.buyer : CounterpartSide.seller);
     final open = r.state == CounterpartState.proposed || r.state == CounterpartState.linked;
     return Counterpart(
       id: r.id,
       side: side,
-      partner: names(r.businessOf(side == CounterpartSide.seller ? CounterpartSide.buyer : CounterpartSide.seller)),
+      partnerId: received ? null : partnerId,
+      partner: names(partnerId),
       origin: r.origin,
       received: received,
       state: r.state,
@@ -113,17 +124,21 @@ class FakeCounterpartRepository implements CounterpartRepository {
     String workspaceId,
     CounterpartKind kind,
     String documentId, {
+    required String partnerId,
     required int revision,
     required String requestId,
   }) async {
     final document = documentOf?.call(workspaceId, kind, documentId);
-    if (document == null) throw _refused(DkCode.dkq18, 'no_link');
+    if (document == null || !document.partners.contains(partnerId)) throw _refused(DkCode.dkq18, 'no_link');
     if (document.revision != revision) throw _refused(DkCode.dkq20, 'stale');
-    final row = _rows.where((r) => r.origin == kind && r.documents[kind] == documentId).firstOrNull;
-    if (row?.state == CounterpartState.linked) throw _refused(DkCode.dkq20, 'answered');
+    final buys = kind == CounterpartKind.purchaseOrder;
+    final between = (seller: buys ? partnerId : workspaceId, buyer: buys ? workspaceId : partnerId);
+    final rows = _rows.where((r) => r.isOf(kind, documentId));
+    if (rows.any((r) => r.state == CounterpartState.linked)) throw _refused(DkCode.dkq20, 'answered');
+    final row = rows.where((r) => r.isBetween(between)).firstOrNull;
     if (row != null && row.state == CounterpartState.proposed && row.revision == revision) return;
     seed(
-      between: (seller: document.seller, buyer: document.buyer),
+      between: between,
       kind: kind,
       documentId: documentId,
       terms: document.terms,
@@ -167,7 +182,13 @@ class FakeCounterpartRepository implements CounterpartRepository {
     final last = row.versions.removeLast();
     row
       ..versions.add(
-        CounterpartVersion(version: last.version, terms: last.terms, proposedAt: last.proposedAt, reason: reason),
+        CounterpartVersion(
+          version: last.version,
+          terms: last.terms,
+          proposedAt: last.proposedAt,
+          reason: reason,
+          change: last.change,
+        ),
       )
       ..answered = requestId
       ..state = CounterpartState.refused;
@@ -206,10 +227,36 @@ class FakeCounterpartRepository implements CounterpartRepository {
     if (row.state != CounterpartState.proposed) throw _refused(DkCode.dkq20, 'answered');
   }
 
+  /// What [now] changed against [before], as the server says it; null for a first version.
+  CounterpartChange? _change(CounterpartTerms? before, CounterpartTerms now) {
+    if (before == null) return null;
+    final old = {for (final l in before.lines) l.id: _said(l)};
+    final ids = {for (final l in now.lines) l.id};
+    return (
+      netCentsBefore: before.netCents,
+      dates: before.validUntil != now.validUntil || before.wantedOn != now.wantedOn,
+      added: [
+        for (final l in now.lines)
+          if (!old.containsKey(l.id)) l.id,
+      ],
+      removed: [
+        for (final id in old.keys)
+          if (!ids.contains(id)) id,
+      ],
+      changed: [
+        for (final l in now.lines)
+          if (old[l.id] case final was? when was != _said(l)) l.id,
+      ],
+    );
+  }
+
   /// A refusal as the server words it.
   PostgrestException _refused(String code, String? detail) =>
       PostgrestException(message: 'a shared order was refused', code: code, details: detail);
 }
+
+/// Everything a line says, to tell two versions of it apart.
+Object _said(CounterpartLine l) => (l.description, l.quantity, l.unit, l.unitPriceCents, l.articleCode);
 
 /// One shared order as the server keeps it, read by both businesses.
 class _Shared {
@@ -230,6 +277,12 @@ class _Shared {
 
   /// The request that sent it back.
   String? answered;
+
+  /// Whether it was made from the document [documentId] of [kind].
+  bool isOf(CounterpartKind kind, String documentId) => origin == kind && documents[kind] == documentId;
+
+  /// Whether it stands between these two businesses.
+  bool isBetween(({String seller, String buyer}) pair) => seller == pair.seller && buyer == pair.buyer;
 
   /// The business on [side].
   String businessOf(CounterpartSide side) => side == CounterpartSide.seller ? seller : buyer;

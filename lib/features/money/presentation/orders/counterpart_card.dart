@@ -1,19 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Where a quote, a sales order or a purchase order stands with the linked business it is for: not sent there, waiting,
-// accepted, sent back, or its link ended. One state at a time, and at most one button.
+// accepted, sent back, or its link ended. One state at a time, and at most one button for each business it can go to.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/routes.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/billing_party_link.dart';
 import '../../domain/counterpart.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -55,31 +54,43 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
   /// The right the document is written with; the server asks for the same one.
   String get _right => widget.kind == CounterpartKind.purchaseOrder ? 'managePurchases' : 'issueInvoices';
 
-  /// The name of the linked business the document is for; null when there is none.
-  String? _linkedName() {
-    if (widget.kind == CounterpartKind.purchaseOrder) {
-      final links = ref.watch(partyLinksProvider((widget.workspaceId, PartyLinkKind.supplier))).settled;
-      return links
-          ?.where((l) => l.subjectId == widget.partyId && l.state == BillingPartyLinkState.confirmed)
-          .firstOrNull
-          ?.business;
-    }
-    final links = ref.watch(billingPartyLinksProvider(widget.workspaceId)).settled;
-    return links
-        ?.where((l) => l.subjectId == widget.partyId && l.state == BillingPartyLinkState.confirmed)
-        .firstOrNull
-        ?.business;
+  /// The names of the businesses the document's customer or supplier is linked with now, by their id.
+  Map<String, String> _linked() {
+    final links = widget.kind == CounterpartKind.purchaseOrder
+        ? [
+            for (final l in ref.watch(partyLinksProvider((widget.workspaceId, PartyLinkKind.supplier))).settled ?? const <PartyLink>[])
+              (party: l.subjectId, state: l.state, business: l.targetWorkspaceId, name: l.business),
+          ]
+        : [
+            for (final l in ref.watch(billingPartyLinksProvider(widget.workspaceId)).settled ?? const <BillingPartyLink>[])
+              (party: l.subjectId, state: l.state, business: l.targetWorkspaceId, name: l.business),
+          ];
+    return {
+      for (final l in links)
+        if (l.party == widget.partyId && l.state == BillingPartyLinkState.confirmed) l.business: l.name,
+    };
   }
 
-  /// Sends the document's current revision, says a refusal, and reads everything again.
-  Future<void> _propose(int revision) async {
+  /// The businesses the current revision can go to, with their names: the one it was sent to while its link stands, and
+  /// each linked one before it was sent to any.
+  Map<String, String> _reachable(Counterpart? row) {
+    if (widget.revision == null) return const {};
+    final linked = _linked();
+    if (row == null) return {for (final MapEntry(:key, :value) in linked.entries) key: filmedName(ref, key, value)};
+    return {
+      if (row.partnerId case final id? when linked.containsKey(id)) id: filmedName(ref, id, row.partner),
+    };
+  }
+
+  /// Sends the document's current revision to the business [partnerId], says a refusal, and reads everything again.
+  Future<void> _propose(String partnerId, int revision) async {
     setState(() {
       _busy = true;
       _said = null;
     });
     final outcome = await ref
         .read(counterpartCommandProvider)
-        .propose(widget.workspaceId, widget.kind, widget.documentId, revision);
+        .propose(widget.workspaceId, widget.kind, widget.documentId, partnerId: partnerId, revision: revision);
     if (!mounted) return;
     readCounterpartsAgain(ref);
     setState(() {
@@ -98,13 +109,15 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
     final rows = ref.watch(counterpartsProvider(widget.workspaceId)).settled;
     if (rows == null) return const SizedBox.shrink();
     final row = rows.where((r) => r.documents[widget.kind] == widget.documentId).firstOrNull;
-    final linked = _linkedName();
-    final revision = linked == null ? null : widget.revision;
-    if (row == null && revision == null) return const SizedBox.shrink();
+    final reachable = _reachable(row);
+    if (row == null && reachable.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final name = filmedName(ref, widget.partyId, linked ?? row?.partner ?? '');
-    final send = _sendLabel(l10n, row, name, revision);
-    final open = row?.documents[CounterpartKind.salesOrder];
+    final revision = reachable.isEmpty ? null : widget.revision;
+    // a row names its own business; without one the card names the only business there is, or none of several
+    final name = switch (row) {
+      final r? => filmedName(ref, r.partnerId ?? r.id, r.partner),
+      null => reachable.length == 1 ? reachable.values.single : null,
+    };
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -113,8 +126,8 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.counterpartTitle(name), style: theme.textTheme.titleSmall),
-            for (final words in _standing(l10n, appFormatOf(context), row, name, revision)) ...[
+            Text(name == null ? l10n.counterpartTitleSeveral : l10n.counterpartTitle(name), style: theme.textTheme.titleSmall),
+            for (final words in (name == null ? [l10n.counterpartSendHintSeveral] : _standing(l10n, appFormatOf(context), row, name, revision))) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(words),
             ],
@@ -126,21 +139,15 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ],
-            if (send != null) ...[
-              const SizedBox(height: AppSpacing.md),
-              FilledButton(
-                key: const ValueKey('counterpart-send'),
-                onPressed: _busy ? null : () => _propose(revision!),
-                child: Text(send),
-              ),
-            ] else if (open != null && open != widget.documentId) ...[
-              const SizedBox(height: AppSpacing.md),
-              FilledButton(
-                key: const ValueKey('counterpart-open'),
-                onPressed: () => context.go(Routes.moneyOrder(open)),
-                child: Text(l10n.counterpartOpenOrder),
-              ),
-            ],
+            for (final MapEntry(key: partnerId, value: business) in reachable.entries)
+              if (_sendLabel(l10n, row, business, revision) case final send?) ...[
+                const SizedBox(height: AppSpacing.md),
+                FilledButton(
+                  key: ValueKey(reachable.length == 1 ? 'counterpart-send' : 'counterpart-send-$partnerId'),
+                  onPressed: _busy ? null : () => _propose(partnerId, revision!),
+                  child: Text(send),
+                ),
+              ],
           ],
         ),
       ),
@@ -173,7 +180,11 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
         l10n.counterpartMadeFrom(row.terms.reference, name),
       ],
       Counterpart(state: CounterpartState.linked) => [
-        if (quote) l10n.counterpartAcceptedQuote(name) else l10n.counterpartAccepted(name),
+        // once the order is made the page itself opens it
+        if (quote && row.documents[CounterpartKind.salesOrder] == null)
+          l10n.counterpartAcceptedQuote(name)
+        else
+          l10n.counterpartAccepted(name),
       ],
       Counterpart(state: CounterpartState.refused) => [
         l10n.counterpartSentBack(name, row.reason),

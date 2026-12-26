@@ -30,6 +30,7 @@ class SupabaseCounterpartRepository implements CounterpartRepository {
     String workspaceId,
     CounterpartKind kind,
     String documentId, {
+    required String partnerId,
     required int revision,
     required String requestId,
   }) => _client.rpc<Object?>(
@@ -38,6 +39,7 @@ class SupabaseCounterpartRepository implements CounterpartRepository {
       'p_workspace_id': workspaceId,
       'p_kind': kind.wire,
       'p_document_id': documentId,
+      'p_partner_id': partnerId,
       'p_revision': revision,
       'p_request_id': requestId,
     },

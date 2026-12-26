@@ -18832,6 +18832,12 @@ abstract class AppLocalizations {
   /// **'{business} reads the terms and answers in its own DesKilo. Nothing is typed twice.'**
   String counterpartSendHint(String business);
 
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.'**
+  String get counterpartSendHintSeveral;
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
@@ -18849,6 +18855,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'With {business}'**
   String counterpartTitle(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses
+  ///
+  /// In en, this message translates to:
+  /// **'With a linked business'**
+  String get counterpartTitleSeveral;
 
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///

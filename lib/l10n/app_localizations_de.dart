@@ -12720,6 +12720,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get counterpartSendHintSeveral =>
+      'Wählen Sie den Betrieb, an den das geht. Er liest die Bedingungen und antwortet im eigenen DesKilo. Nichts wird doppelt erfasst.';
+
+  @override
   String get counterpartSendNew => 'Neue Fassung senden';
 
   @override
@@ -12731,6 +12735,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterpartTitle(String business) {
     return 'Mit $business';
   }
+
+  @override
+  String get counterpartTitleSeveral => 'Mit einem verbundenen Betrieb';
 
   @override
   String get counterpartUnreached =>

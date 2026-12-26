@@ -12728,6 +12728,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterpartSendHintSeveral =>
+      'Choisissez l’entreprise à qui l’envoyer. Elle lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois.';
+
+  @override
   String get counterpartSendNew => 'Envoyer la nouvelle version';
 
   @override
@@ -12739,6 +12743,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartTitle(String business) {
     return 'Avec $business';
   }
+
+  @override
+  String get counterpartTitleSeveral => 'Avec une entreprise liée';
 
   @override
   String get counterpartUnreached =>

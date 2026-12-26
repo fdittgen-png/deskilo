@@ -15,12 +15,24 @@ class CounterpartCommands {
   /// The requests without an answer, by what they ask.
   final Map<Object, String> _open = {};
 
-  /// Sends [revision] of the document [documentId] to the linked business.
-  Future<CommandOutcome<void>> propose(String workspaceId, CounterpartKind kind, String documentId, int revision) =>
-      _ask(
-        ('propose', workspaceId, kind, documentId, revision),
-        (request) => _repository.propose(workspaceId, kind, documentId, revision: revision, requestId: request),
-      );
+  /// Sends [revision] of the document [documentId] to the linked business [partnerId]; another business is another intent.
+  Future<CommandOutcome<void>> propose(
+    String workspaceId,
+    CounterpartKind kind,
+    String documentId, {
+    required String partnerId,
+    required int revision,
+  }) => _ask(
+    ('propose', workspaceId, kind, documentId, partnerId, revision),
+    (request) => _repository.propose(
+      workspaceId,
+      kind,
+      documentId,
+      partnerId: partnerId,
+      revision: revision,
+      requestId: request,
+    ),
+  );
 
   /// Accepts the version of [proposal] that was shown.
   Future<CommandOutcome<MadeCounterpart>> accept(String workspaceId, Counterpart proposal) => _ask(

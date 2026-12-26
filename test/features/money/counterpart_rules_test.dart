@@ -67,24 +67,39 @@ void main() {
       },
       'versions': [
         {'version': 1, 'revision': 1, 'proposed_at': '2026-12-20T09:00:00Z', 'reason': 'Fewer mats',
-         'payload': {'reference': 'Q-7', 'currency': 'EUR', 'net_cents': 0, 'lines': <Object?>[]}},
+         'payload': {'reference': 'Q-7', 'currency': 'EUR', 'net_cents': 350000, 'lines': <Object?>[]},
+         'change': {'net_cents_before': null, 'dates': null, 'added': ['l1', 'l0'], 'removed': <Object?>[], 'changed': <Object?>[]}},
+        {'version': 2, 'revision': 3, 'proposed_at': '2026-12-22T09:00:00Z', 'reason': '',
+         'payload': {'reference': 'Q-7', 'currency': 'EUR', 'net_cents': 210000, 'lines': <Object?>[]},
+         'change': {'net_cents_before': 350000, 'dates': true, 'added': <Object?>[], 'removed': ['l0'], 'changed': ['l1']}},
       ],
       'lines': [{'id': 'l1', 'item_id': null, 'item': 'unmapped'}],
     });
     expect((row.side, row.state, row.canAnswer), (CounterpartSide.buyer, CounterpartState.proposed, true));
     expect(row.terms.lines.single.netCents, 210000);
     expect(row.terms.lines.single.unit, 'Piece');
-    expect(row.versions.single.reason, 'Fewer mats');
+    expect(row.partnerId, isNull, reason: 'a received proposal names its sender by name alone');
+    expect(row.versions.first.reason, 'Fewer mats');
+    expect(row.versions.first.change, isNull, reason: 'the first version changed nothing');
+    final change = row.versions.last.change!;
+    expect((change.netCentsBefore, change.dates), (350000, true));
+    expect([change.added, change.removed, change.changed], [<String>[], ['l0'], ['l1']]);
     expect(row.items['l1']?.state, CounterpartLineItem.unmapped);
   });
 
-  test('what changed is the changed line, the added one and the removed one', () {
-    final forward = changesOf(_terms([_mats]), _terms([_fewer, _blocks]));
-    expect(forward, hasLength(2));
-    expect(forward.first, isA<LineChanged>().having((c) => (c.before.quantity, c.after.quantity), 'quantity', (5, 3)));
-    expect(forward.last, isA<LineAdded>());
-    expect(changesOf(_terms([_mats, _blocks]), _terms([_mats])).single, isA<LineRemoved>());
-    expect(changesOf(_terms([_mats]), _terms([_mats])), isEmpty);
+  test('the Demo names what changed as the server does: the lines by their id, and the total before', () async {
+    final fake = _proposed([]);
+    for (final (i, lines) in const [[_fewer, _blocks], [_fewer]].indexed) {
+      fake.seed(
+        between: (seller: 'seller', buyer: 'buyer'), kind: CounterpartKind.quote, documentId: 'q1', revision: i + 2,
+        terms: _terms(lines),
+      );
+    }
+    final [first, second, third] = (await fake.of('buyer'))!.single.versions;
+    expect(first.change, isNull);
+    expect((second.change!.netCentsBefore, second.change!.dates), (350000, false));
+    expect([second.change!.changed, second.change!.added], [['l1'], ['l2']]);
+    expect([third.change!.removed, third.change!.changed], [['l2'], <String>[]]);
   });
 
   test('accepted again after a lost answer it is the same request and one order', () async {
@@ -98,6 +113,23 @@ void main() {
     expect((again as CommandDone<MadeCounterpart>).value.documentId, 'order-1');
     expect(losing.requests.toSet(), hasLength(1));
     expect(made, hasLength(1));
+  });
+
+  test('another business is another intent, and one the document is not for is refused', () async {
+    final fake = FakeCounterpartRepository(
+      names: (id) => id,
+      clock: () => DateTime(2026, 12, 22),
+      make: (_, _, _) async => (kind: CounterpartKind.purchaseOrder, documentId: 'order-1'),
+      documentOf: (_, _, _) => (partners: {'first', 'second'}, revision: 1, terms: _terms([_mats])),
+    );
+    final commands = CounterpartCommands(fake);
+    Future<CommandOutcome<void>> send(String partnerId) =>
+        commands.propose('seller', CounterpartKind.quote, 'q1', partnerId: partnerId, revision: 1);
+    expect(await send('first'), isA<CommandDone<void>>());
+    expect(await send('second'), isA<CommandDone<void>>());
+    expect((await fake.of('second'))!.single.state, CounterpartState.proposed);
+    expect((await fake.of('first'))!.single.state, CounterpartState.ended, reason: 'one business has it at a time');
+    expect(_detail(await send('stranger')), 'no_link');
   });
 
   test('an older version is refused, and an answered one too', () async {
