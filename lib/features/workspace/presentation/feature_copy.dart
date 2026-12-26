@@ -233,6 +233,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.memberAbsences => l10n.featureMemberAbsencesDesc,
       WorkspaceFeature.employees => l10n.featureEmployeesDesc,
       WorkspaceFeature.projectSchedule => l10n.featureProjectScheduleDesc,
+      WorkspaceFeature.stockRecipes => l10n.featureStockRecipesDesc,
       WorkspaceFeature.projectTime => l10n.featureProjectTimeDesc,
       WorkspaceFeature.dataTakeOn => l10n.featureDataTakeOnDesc,
       WorkspaceFeature.deliveryCharges => l10n.featureDeliveryChargesDesc,

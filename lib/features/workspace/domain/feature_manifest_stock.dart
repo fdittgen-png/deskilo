@@ -52,6 +52,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     requires: WorkspaceFeature.stockManagement,
     defaultOn: false,
   ),
+  // What an item is made of: a dish, a kit. Asked for, under the taking out of goods. Off: no composition is shown or
+  // saved; those that were written stay.
+  WorkspaceFeature.stockRecipes: FeatureManifestEntry(
+    feature: WorkspaceFeature.stockRecipes,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.stockTakeOut,
+    defaultOn: false,
+  ),
   // #4294 — reorder points per item and site, low-stock alerts in the inbox and a
   // replenishment list. Asked for, under the goods ledger. Off: no point is set, no
   // alert is raised and no list is offered; the ledger is unaffected.

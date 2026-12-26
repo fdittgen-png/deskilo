@@ -11676,6 +11676,8 @@
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
   },
+  "featureStockRecipesDesc": "Un plato o un lote indica sus componentes, con cantidad y merma, y la página del artículo dice cuántos se pueden hacer todavía con lo que hay en existencias.",
+  "featureStockRecipesTitle": "De qué se compone un artículo",
   "featureStockReorderDesc": "Fije un mínimo por artículo y sede: la bandeja avisa cuando las existencias lo alcanzan y una lista de reposición propone qué pedir. Desactivado: ningún punto, ninguna alerta ni lista; el libro no se ve afectado.",
   "@featureStockReorderDesc": {
     "description": "#4294 feature description"
@@ -16049,6 +16051,20 @@
     "description": "#3587 list view: one line per customer"
   },
   "invoicingYouOwe": "Usted debe {amount}",
+  "itemCompositionAdd": "Añadir un componente",
+  "itemCompositionAsItem": "Como en todo el artículo",
+  "itemCompositionEdit": "Editar los componentes",
+  "itemCompositionEmptied": "Si se guarda sin componentes, vuelve a ser un artículo corriente, con existencias propias.",
+  "itemCompositionEnough": "Alcanza para {count}",
+  "itemCompositionEnoughUnknown": "No se puede decir cuántos se pueden hacer: la unidad de un componente ya no se puede convertir. Edite los componentes.",
+  "itemCompositionNone": "Sin componentes: este artículo se guarda él mismo en existencias.",
+  "itemCompositionPart": "Componente",
+  "itemCompositionPer": "Cantidades para 1 {unit}",
+  "itemCompositionRemove": "Quitar este componente",
+  "itemCompositionTitle": "Se compone de",
+  "itemCompositionWaste": "Merma (%)",
+  "itemCompositionWasteOnTop": "{quantity}, más {percent} % de merma",
+  "itemCompositionWhole": "Todo el artículo",
   "itemGroupAssignNone": "Sin grupo",
   "itemGroupAssignTitle": "Grupo de {item}",
   "itemGroupClose": "Cerrar",
@@ -27711,6 +27727,7 @@
   "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos",
+  "searchWordsFunctionStockRecipes": "receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionSubscriptionInvoices": "recurrente, cada mes, mensual",
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
@@ -33217,6 +33234,13 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionHasStock": "Este artículo tiene existencias propias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero sus existencias y después indique los componentes.",
+  "stockReasonCompositionHeld": "Hay {quantity} de este artículo en existencias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero estas existencias y después indique los componentes.",
+  "stockReasonCompositionInsideItself": "Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.",
+  "stockReasonCompositionQuantity": "La cantidad debe ser superior a cero.",
+  "stockReasonCompositionService": "Un servicio no tiene existencias y no puede ser un componente. Elija una mercancía.",
+  "stockReasonCompositionUnitFactor": "Esta unidad no se puede convertir a la unidad en que se guarda el componente. Elija otra unidad o añada la conversión al componente.",
+  "stockReasonCompositionWaste": "La merma es un porcentaje de 0 a menos de 100.",
   "stockReasonConversionSameUnit": "Una conversión necesita dos unidades distintas.",
   "@stockReasonConversionSameUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"

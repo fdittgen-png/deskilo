@@ -1,0 +1,122 @@
+{
+  "@@locale": "en",
+  "featureStockRecipesTitle": "What an item is made of",
+  "@featureStockRecipesTitle": {
+    "description": "the name of the feature switch stockRecipes"
+  },
+  "featureStockRecipesDesc": "A dish or a kit names its components, with quantity and waste, and the item's page says how many can still be made from what is in stock.",
+  "@featureStockRecipesDesc": {
+    "description": "what the feature switch stockRecipes does, on the features page"
+  },
+  "searchWordsFunctionStockRecipes": "recipe, ingredients, bill of materials, BOM, kit, bundle, set, dish, menu, components, portions left",
+  "@searchWordsFunctionStockRecipes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"What an item is made of\"; words a person would type, not a translation"
+  },
+  "itemCompositionTitle": "Made of",
+  "@itemCompositionTitle": {
+    "description": "heading of the card on an item's page that says what the item is made of; also the title of its form"
+  },
+  "itemCompositionNone": "No components: this item is kept in stock itself.",
+  "@itemCompositionNone": {
+    "description": "said on the item's page while no components are named"
+  },
+  "itemCompositionAsItem": "As for the whole item",
+  "@itemCompositionAsItem": {
+    "description": "said for a variant that has no components of its own: those of the item count for it"
+  },
+  "itemCompositionWhole": "The whole item",
+  "@itemCompositionWhole": {
+    "description": "heading over the components that count for every variant without its own"
+  },
+  "itemCompositionEnough": "Enough for {count}",
+  "@itemCompositionEnough": {
+    "description": "how many of the item can still be made from the components in stock; count is a formatted number",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCompositionEnoughUnknown": "How many can be made cannot be said: the unit of a component is no longer convertible. Edit the components.",
+  "@itemCompositionEnoughUnknown": {
+    "description": "said instead of 'enough for' when the unit of a component lost its conversion"
+  },
+  "itemCompositionWasteOnTop": "{quantity}, plus {percent} % waste",
+  "@itemCompositionWasteOnTop": {
+    "description": "beside the quantity of a component: quantity with its unit, then what is lost on top",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCompositionEdit": "Edit components",
+  "@itemCompositionEdit": {
+    "description": "button that opens the form of the components"
+  },
+  "itemCompositionPer": "Quantities for 1 {unit}",
+  "@itemCompositionPer": {
+    "description": "above the components in the form: the quantities are for one unit of the item",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCompositionPart": "Component",
+  "@itemCompositionPart": {
+    "description": "label of the choice of a component"
+  },
+  "itemCompositionWaste": "Waste (%)",
+  "@itemCompositionWaste": {
+    "description": "label of the field for what is lost of a component, in percent, added on top"
+  },
+  "itemCompositionAdd": "Add a component",
+  "@itemCompositionAdd": {
+    "description": "button in the form that adds a component"
+  },
+  "itemCompositionRemove": "Remove this component",
+  "@itemCompositionRemove": {
+    "description": "button in the form that takes one component out"
+  },
+  "itemCompositionEmptied": "Saved without components, this is an ordinary item again, with stock of its own.",
+  "@itemCompositionEmptied": {
+    "description": "in the form after the last component was taken out: what saving does"
+  },
+  "stockReasonCompositionInsideItself": "An item cannot be made of itself, and this component is or contains the item. Choose another one.",
+  "@stockReasonCompositionInsideItself": {
+    "description": "why a component was refused: it is the item itself or is made of it"
+  },
+  "stockReasonCompositionUnitFactor": "This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.",
+  "@stockReasonCompositionUnitFactor": {
+    "description": "why a component was refused: its unit has no conversion to the unit it is stocked in"
+  },
+  "stockReasonCompositionService": "A service has no stock and cannot be a component. Choose goods.",
+  "@stockReasonCompositionService": {
+    "description": "why a component was refused: it is a service, which has no stock"
+  },
+  "stockReasonCompositionHasStock": "This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.",
+  "@stockReasonCompositionHasStock": {
+    "description": "why components were refused, when the quantity in stock may not be told"
+  },
+  "stockReasonCompositionHeld": "{quantity} of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.",
+  "@stockReasonCompositionHeld": {
+    "description": "why components were refused: how much of the item is in stock (quantity with its unit) and what to do",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReasonCompositionQuantity": "The quantity must be above zero.",
+  "@stockReasonCompositionQuantity": {
+    "description": "why the quantity of a component was refused"
+  },
+  "stockReasonCompositionWaste": "Waste is a percentage from 0 to below 100.",
+  "@stockReasonCompositionWaste": {
+    "description": "why the waste of a component was refused"
+  }
+}

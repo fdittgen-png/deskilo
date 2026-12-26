@@ -479,7 +479,10 @@ enum WorkspaceFeature {
   customerItemCodes,
 
   /// A member on a project's team records their own time, and somebody entitled accepts it.
-  projectTime;
+  projectTime,
+
+  /// An item says what it is made of, and its page how many can still be made.
+  stockRecipes;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

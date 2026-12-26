@@ -11676,6 +11676,8 @@
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
   },
+  "featureStockRecipesDesc": "Ein Gericht oder ein Set nennt seine Bestandteile mit Menge und Verlust, und die Seite des Artikels sagt, wie viele sich aus dem Bestand noch machen lassen.",
+  "featureStockRecipesTitle": "Woraus ein Artikel besteht",
   "featureStockReorderDesc": "Legen Sie je Artikel und Standort einen Mindestbestand fest: Der Posteingang meldet, wenn der Bestand ihn erreicht, und eine Nachschubliste schlägt vor, was zu bestellen ist. Aus: kein Meldebestand, kein Alarm, keine Liste; das Lagerbuch bleibt unberührt.",
   "@featureStockReorderDesc": {
     "description": "#4294 feature description"
@@ -16049,6 +16051,20 @@
     "description": "#3587 list view: one line per customer"
   },
   "invoicingYouOwe": "Sie schulden {amount}",
+  "itemCompositionAdd": "Bestandteil hinzufügen",
+  "itemCompositionAsItem": "Wie beim ganzen Artikel",
+  "itemCompositionEdit": "Bestandteile bearbeiten",
+  "itemCompositionEmptied": "Ohne Bestandteile gespeichert, ist dies wieder ein gewöhnlicher Artikel mit eigenem Bestand.",
+  "itemCompositionEnough": "Reicht für {count}",
+  "itemCompositionEnoughUnknown": "Wie viele sich machen lassen, kann nicht gesagt werden: Die Einheit eines Bestandteils lässt sich nicht mehr umrechnen. Bearbeiten Sie die Bestandteile.",
+  "itemCompositionNone": "Keine Bestandteile: Dieser Artikel wird selbst im Bestand geführt.",
+  "itemCompositionPart": "Bestandteil",
+  "itemCompositionPer": "Mengen für 1 {unit}",
+  "itemCompositionRemove": "Diesen Bestandteil entfernen",
+  "itemCompositionTitle": "Besteht aus",
+  "itemCompositionWaste": "Verlust (%)",
+  "itemCompositionWasteOnTop": "{quantity}, dazu {percent} % Verlust",
+  "itemCompositionWhole": "Der ganze Artikel",
   "itemGroupAssignNone": "Keine Gruppe",
   "itemGroupAssignTitle": "Gruppe von {item}",
   "itemGroupClose": "Schließen",
@@ -27711,6 +27727,7 @@
   "searchWordsFunctionSessions": "stundenplan, unterricht, yoga, training, lehrkraft, kursleitung",
   "searchWordsFunctionSpaceRental": "raum mieten, saal",
   "searchWordsFunctionStockManagement": "inventar, inventur, produkte",
+  "searchWordsFunctionStockRecipes": "Rezept, Rezeptur, Zutaten, Stückliste, Set, Bündel, Gericht, Menü, Bestandteile, Portionen",
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
   "searchWordsFunctionSubscriptionInvoices": "monatlich, wiederkehrend, jeden monat",
   "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
@@ -33217,6 +33234,13 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionHasStock": "Dieser Artikel hat eigenen Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie seinen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
+  "stockReasonCompositionHeld": "{quantity} dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
+  "stockReasonCompositionInsideItself": "Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.",
+  "stockReasonCompositionQuantity": "Die Menge muss über null liegen.",
+  "stockReasonCompositionService": "Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.",
+  "stockReasonCompositionUnitFactor": "Diese Einheit lässt sich nicht in die Einheit umrechnen, in der der Bestandteil geführt wird. Wählen Sie eine andere Einheit oder ergänzen Sie die Umrechnung beim Bestandteil.",
+  "stockReasonCompositionWaste": "Der Verlust ist ein Prozentsatz von 0 bis unter 100.",
   "stockReasonConversionSameUnit": "Eine Umrechnung braucht zwei verschiedene Einheiten.",
   "@stockReasonConversionSameUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"

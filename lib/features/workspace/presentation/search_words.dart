@@ -97,6 +97,7 @@ String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch 
   WorkspaceFeature.parking => l10n.searchWordsFunctionParking,
   WorkspaceFeature.paymentReminders => l10n.searchWordsFunctionPaymentReminders,
   WorkspaceFeature.projectSchedule => l10n.searchWordsFunctionProjectSchedule,
+  WorkspaceFeature.stockRecipes => l10n.searchWordsFunctionStockRecipes,
   WorkspaceFeature.projectTime => l10n.searchWordsFunctionProjectTime,
   WorkspaceFeature.promotions => l10n.searchWordsFunctionPromotions,
   WorkspaceFeature.publicHolidays => l10n.searchWordsFunctionPublicHolidays,

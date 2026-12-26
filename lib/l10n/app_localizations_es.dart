@@ -21901,6 +21901,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureStockReceivingTitle => 'Recepción en existencias';
 
   @override
+  String get featureStockRecipesDesc =>
+      'Un plato o un lote indica sus componentes, con cantidad y merma, y la página del artículo dice cuántos se pueden hacer todavía con lo que hay en existencias.';
+
+  @override
+  String get featureStockRecipesTitle => 'De qué se compone un artículo';
+
+  @override
   String get featureStockReorderDesc =>
       'Fije un mínimo por artículo y sede: la bandeja avisa cuando las existencias lo alcanzan y una lista de reposición propone qué pedir. Desactivado: ningún punto, ninguna alerta ni lista; el libro no se ve afectado.';
 
@@ -29430,6 +29437,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String invoicingYouOwe(String amount) {
     return 'Usted debe $amount';
   }
+
+  @override
+  String get itemCompositionAdd => 'Añadir un componente';
+
+  @override
+  String get itemCompositionAsItem => 'Como en todo el artículo';
+
+  @override
+  String get itemCompositionEdit => 'Editar los componentes';
+
+  @override
+  String get itemCompositionEmptied =>
+      'Si se guarda sin componentes, vuelve a ser un artículo corriente, con existencias propias.';
+
+  @override
+  String itemCompositionEnough(String count) {
+    return 'Alcanza para $count';
+  }
+
+  @override
+  String get itemCompositionEnoughUnknown =>
+      'No se puede decir cuántos se pueden hacer: la unidad de un componente ya no se puede convertir. Edite los componentes.';
+
+  @override
+  String get itemCompositionNone =>
+      'Sin componentes: este artículo se guarda él mismo en existencias.';
+
+  @override
+  String get itemCompositionPart => 'Componente';
+
+  @override
+  String itemCompositionPer(String unit) {
+    return 'Cantidades para 1 $unit';
+  }
+
+  @override
+  String get itemCompositionRemove => 'Quitar este componente';
+
+  @override
+  String get itemCompositionTitle => 'Se compone de';
+
+  @override
+  String get itemCompositionWaste => 'Merma (%)';
+
+  @override
+  String itemCompositionWasteOnTop(String quantity, String percent) {
+    return '$quantity, más $percent % de merma';
+  }
+
+  @override
+  String get itemCompositionWhole => 'Todo el artículo';
 
   @override
   String get itemGroupAssignNone => 'Sin grupo';
@@ -51900,6 +51958,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'inventario, almacén, productos';
 
   @override
+  String get searchWordsFunctionStockRecipes =>
+      'receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones';
+
+  @override
   String get searchWordsFunctionStockReorder =>
       'stock mínimo, agotado, reponer';
 
@@ -63282,6 +63344,35 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockReasonCombinationDuplicate =>
       'Dos variantes tienen la misma combinación.';
+
+  @override
+  String get stockReasonCompositionHasStock =>
+      'Este artículo tiene existencias propias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero sus existencias y después indique los componentes.';
+
+  @override
+  String stockReasonCompositionHeld(String quantity) {
+    return 'Hay $quantity de este artículo en existencias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero estas existencias y después indique los componentes.';
+  }
+
+  @override
+  String get stockReasonCompositionInsideItself =>
+      'Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.';
+
+  @override
+  String get stockReasonCompositionQuantity =>
+      'La cantidad debe ser superior a cero.';
+
+  @override
+  String get stockReasonCompositionService =>
+      'Un servicio no tiene existencias y no puede ser un componente. Elija una mercancía.';
+
+  @override
+  String get stockReasonCompositionUnitFactor =>
+      'Esta unidad no se puede convertir a la unidad en que se guarda el componente. Elija otra unidad o añada la conversión al componente.';
+
+  @override
+  String get stockReasonCompositionWaste =>
+      'La merma es un porcentaje de 0 a menos de 100.';
 
   @override
   String get stockReasonConversionSameUnit =>

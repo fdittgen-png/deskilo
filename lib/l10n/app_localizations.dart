@@ -33886,6 +33886,18 @@ abstract class AppLocalizations {
   /// **'Receiving into stock'**
   String get featureStockReceivingTitle;
 
+  /// what the feature switch stockRecipes does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'A dish or a kit names its components, with quantity and waste, and the item\'s page says how many can still be made from what is in stock.'**
+  String get featureStockRecipesDesc;
+
+  /// the name of the feature switch stockRecipes
+  ///
+  /// In en, this message translates to:
+  /// **'What an item is made of'**
+  String get featureStockRecipesTitle;
+
   /// #4294 feature description
   ///
   /// In en, this message translates to:
@@ -44928,6 +44940,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You owe {amount}'**
   String invoicingYouOwe(String amount);
+
+  /// button in the form that adds a component
+  ///
+  /// In en, this message translates to:
+  /// **'Add a component'**
+  String get itemCompositionAdd;
+
+  /// said for a variant that has no components of its own: those of the item count for it
+  ///
+  /// In en, this message translates to:
+  /// **'As for the whole item'**
+  String get itemCompositionAsItem;
+
+  /// button that opens the form of the components
+  ///
+  /// In en, this message translates to:
+  /// **'Edit components'**
+  String get itemCompositionEdit;
+
+  /// in the form after the last component was taken out: what saving does
+  ///
+  /// In en, this message translates to:
+  /// **'Saved without components, this is an ordinary item again, with stock of its own.'**
+  String get itemCompositionEmptied;
+
+  /// how many of the item can still be made from the components in stock; count is a formatted number
+  ///
+  /// In en, this message translates to:
+  /// **'Enough for {count}'**
+  String itemCompositionEnough(String count);
+
+  /// said instead of 'enough for' when the unit of a component lost its conversion
+  ///
+  /// In en, this message translates to:
+  /// **'How many can be made cannot be said: the unit of a component is no longer convertible. Edit the components.'**
+  String get itemCompositionEnoughUnknown;
+
+  /// said on the item's page while no components are named
+  ///
+  /// In en, this message translates to:
+  /// **'No components: this item is kept in stock itself.'**
+  String get itemCompositionNone;
+
+  /// label of the choice of a component
+  ///
+  /// In en, this message translates to:
+  /// **'Component'**
+  String get itemCompositionPart;
+
+  /// above the components in the form: the quantities are for one unit of the item
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities for 1 {unit}'**
+  String itemCompositionPer(String unit);
+
+  /// button in the form that takes one component out
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this component'**
+  String get itemCompositionRemove;
+
+  /// heading of the card on an item's page that says what the item is made of; also the title of its form
+  ///
+  /// In en, this message translates to:
+  /// **'Made of'**
+  String get itemCompositionTitle;
+
+  /// label of the field for what is lost of a component, in percent, added on top
+  ///
+  /// In en, this message translates to:
+  /// **'Waste (%)'**
+  String get itemCompositionWaste;
+
+  /// beside the quantity of a component: quantity with its unit, then what is lost on top
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}, plus {percent} % waste'**
+  String itemCompositionWasteOnTop(String quantity, String percent);
+
+  /// heading over the components that count for every variant without its own
+  ///
+  /// In en, this message translates to:
+  /// **'The whole item'**
+  String get itemCompositionWhole;
 
   /// #4361 G12 item groups: itemGroupAssignNone
   ///
@@ -79313,6 +79409,12 @@ abstract class AppLocalizations {
   /// **'inventory, warehouse, products'**
   String get searchWordsFunctionStockManagement;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'recipe, ingredients, bill of materials, BOM, kit, bundle, set, dish, menu, components, portions left'**
+  String get searchWordsFunctionStockRecipes;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Reorder points"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -96716,6 +96818,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two variants have the same combination.'**
   String get stockReasonCombinationDuplicate;
+
+  /// why components were refused, when the quantity in stock may not be told
+  ///
+  /// In en, this message translates to:
+  /// **'This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.'**
+  String get stockReasonCompositionHasStock;
+
+  /// why components were refused: how much of the item is in stock (quantity with its unit) and what to do
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.'**
+  String stockReasonCompositionHeld(String quantity);
+
+  /// why a component was refused: it is the item itself or is made of it
+  ///
+  /// In en, this message translates to:
+  /// **'An item cannot be made of itself, and this component is or contains the item. Choose another one.'**
+  String get stockReasonCompositionInsideItself;
+
+  /// why the quantity of a component was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity must be above zero.'**
+  String get stockReasonCompositionQuantity;
+
+  /// why a component was refused: it is a service, which has no stock
+  ///
+  /// In en, this message translates to:
+  /// **'A service has no stock and cannot be a component. Choose goods.'**
+  String get stockReasonCompositionService;
+
+  /// why a component was refused: its unit has no conversion to the unit it is stocked in
+  ///
+  /// In en, this message translates to:
+  /// **'This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.'**
+  String get stockReasonCompositionUnitFactor;
+
+  /// why the waste of a component was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Waste is a percentage from 0 to below 100.'**
+  String get stockReasonCompositionWaste;
 
   /// #4479 the units of measure: a text under a field the server refused
   ///

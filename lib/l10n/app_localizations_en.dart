@@ -21748,6 +21748,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureStockReceivingTitle => 'Receiving into stock';
 
   @override
+  String get featureStockRecipesDesc =>
+      'A dish or a kit names its components, with quantity and waste, and the item\'s page says how many can still be made from what is in stock.';
+
+  @override
+  String get featureStockRecipesTitle => 'What an item is made of';
+
+  @override
   String get featureStockReorderDesc =>
       'Set a minimum per item and site: the inbox says when stock falls to it, and a replenishment list proposes what to order. Off: no point is set, no alert is raised and no list is offered; the ledger is unaffected.';
 
@@ -29232,6 +29239,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoicingYouOwe(String amount) {
     return 'You owe $amount';
   }
+
+  @override
+  String get itemCompositionAdd => 'Add a component';
+
+  @override
+  String get itemCompositionAsItem => 'As for the whole item';
+
+  @override
+  String get itemCompositionEdit => 'Edit components';
+
+  @override
+  String get itemCompositionEmptied =>
+      'Saved without components, this is an ordinary item again, with stock of its own.';
+
+  @override
+  String itemCompositionEnough(String count) {
+    return 'Enough for $count';
+  }
+
+  @override
+  String get itemCompositionEnoughUnknown =>
+      'How many can be made cannot be said: the unit of a component is no longer convertible. Edit the components.';
+
+  @override
+  String get itemCompositionNone =>
+      'No components: this item is kept in stock itself.';
+
+  @override
+  String get itemCompositionPart => 'Component';
+
+  @override
+  String itemCompositionPer(String unit) {
+    return 'Quantities for 1 $unit';
+  }
+
+  @override
+  String get itemCompositionRemove => 'Remove this component';
+
+  @override
+  String get itemCompositionTitle => 'Made of';
+
+  @override
+  String get itemCompositionWaste => 'Waste (%)';
+
+  @override
+  String itemCompositionWasteOnTop(String quantity, String percent) {
+    return '$quantity, plus $percent % waste';
+  }
+
+  @override
+  String get itemCompositionWhole => 'The whole item';
 
   @override
   String get itemGroupAssignNone => 'No group';
@@ -51550,6 +51608,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'inventory, warehouse, products';
 
   @override
+  String get searchWordsFunctionStockRecipes =>
+      'recipe, ingredients, bill of materials, BOM, kit, bundle, set, dish, menu, components, portions left';
+
+  @override
   String get searchWordsFunctionStockReorder => 'low stock, run out';
 
   @override
@@ -62810,6 +62872,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockReasonCombinationDuplicate =>
       'Two variants have the same combination.';
+
+  @override
+  String get stockReasonCompositionHasStock =>
+      'This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.';
+
+  @override
+  String stockReasonCompositionHeld(String quantity) {
+    return '$quantity of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.';
+  }
+
+  @override
+  String get stockReasonCompositionInsideItself =>
+      'An item cannot be made of itself, and this component is or contains the item. Choose another one.';
+
+  @override
+  String get stockReasonCompositionQuantity =>
+      'The quantity must be above zero.';
+
+  @override
+  String get stockReasonCompositionService =>
+      'A service has no stock and cannot be a component. Choose goods.';
+
+  @override
+  String get stockReasonCompositionUnitFactor =>
+      'This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.';
+
+  @override
+  String get stockReasonCompositionWaste =>
+      'Waste is a percentage from 0 to below 100.';
 
   @override
   String get stockReasonConversionSameUnit =>

@@ -11676,6 +11676,8 @@
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
   },
+  "featureStockRecipesDesc": "Un plat ou un lot nomme ses composants, avec quantité et perte, et la page de l'article dit combien on peut encore en faire avec le stock.",
+  "featureStockRecipesTitle": "De quoi un article est fait",
   "featureStockReorderDesc": "Fixez un minimum par article et par site : la boîte de réception signale quand le stock l’atteint, et une liste de réapprovisionnement propose quoi commander. Désactivé : aucun seuil, aucune alerte, aucune liste ; le registre n’est pas touché.",
   "@featureStockReorderDesc": {
     "description": "#4294 feature description"
@@ -16049,6 +16051,20 @@
     "description": "#3587 list view: one line per customer"
   },
   "invoicingYouOwe": "Vous devez {amount}",
+  "itemCompositionAdd": "Ajouter un composant",
+  "itemCompositionAsItem": "Comme pour tout l'article",
+  "itemCompositionEdit": "Modifier les composants",
+  "itemCompositionEmptied": "Enregistré sans composants, il redevient un article ordinaire, avec son propre stock.",
+  "itemCompositionEnough": "Suffit pour {count}",
+  "itemCompositionEnoughUnknown": "Impossible de dire combien on peut en faire : l'unité d'un composant n'est plus convertible. Modifiez les composants.",
+  "itemCompositionNone": "Aucun composant : cet article est lui-même tenu en stock.",
+  "itemCompositionPart": "Composant",
+  "itemCompositionPer": "Quantités pour 1 {unit}",
+  "itemCompositionRemove": "Retirer ce composant",
+  "itemCompositionTitle": "Composé de",
+  "itemCompositionWaste": "Perte (%)",
+  "itemCompositionWasteOnTop": "{quantity}, plus {percent} % de perte",
+  "itemCompositionWhole": "Tout l'article",
   "itemGroupAssignNone": "Aucun groupe",
   "itemGroupAssignTitle": "Groupe de {item}",
   "itemGroupClose": "Fermer",
@@ -27711,6 +27727,7 @@
   "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
   "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",
+  "searchWordsFunctionStockRecipes": "recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionSubscriptionInvoices": "récurrent, tous les mois, mensuel",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
@@ -33217,6 +33234,13 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionHasStock": "Cet article a son propre stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord son stock, puis nommez les composants.",
+  "stockReasonCompositionHeld": "{quantity} de cet article sont en stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord ce stock, puis nommez les composants.",
+  "stockReasonCompositionInsideItself": "Un article ne peut pas être composé de lui-même, et ce composant est ou contient l'article. Choisissez-en un autre.",
+  "stockReasonCompositionQuantity": "La quantité doit être supérieure à zéro.",
+  "stockReasonCompositionService": "Une prestation n'a pas de stock et ne peut pas être un composant. Choisissez une marchandise.",
+  "stockReasonCompositionUnitFactor": "Cette unité ne se convertit pas dans l'unité de stock du composant. Choisissez une autre unité ou ajoutez la conversion au composant.",
+  "stockReasonCompositionWaste": "La perte est un pourcentage de 0 à moins de 100.",
   "stockReasonConversionSameUnit": "Une conversion demande deux unités différentes.",
   "@stockReasonConversionSameUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"

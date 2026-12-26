@@ -2597,6 +2597,12 @@
       "capabilities": []
     },
     {
+      "key": "stockRecipes",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "stockReorder",
       "maturity": "beta",
       "lifecycle": "active",

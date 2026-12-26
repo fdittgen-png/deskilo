@@ -21976,6 +21976,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureStockReceivingTitle => 'Wareneingang ins Lager';
 
   @override
+  String get featureStockRecipesDesc =>
+      'Ein Gericht oder ein Set nennt seine Bestandteile mit Menge und Verlust, und die Seite des Artikels sagt, wie viele sich aus dem Bestand noch machen lassen.';
+
+  @override
+  String get featureStockRecipesTitle => 'Woraus ein Artikel besteht';
+
+  @override
   String get featureStockReorderDesc =>
       'Legen Sie je Artikel und Standort einen Mindestbestand fest: Der Posteingang meldet, wenn der Bestand ihn erreicht, und eine Nachschubliste schlägt vor, was zu bestellen ist. Aus: kein Meldebestand, kein Alarm, keine Liste; das Lagerbuch bleibt unberührt.';
 
@@ -29542,6 +29549,57 @@ class AppLocalizationsDe extends AppLocalizations {
   String invoicingYouOwe(String amount) {
     return 'Sie schulden $amount';
   }
+
+  @override
+  String get itemCompositionAdd => 'Bestandteil hinzufügen';
+
+  @override
+  String get itemCompositionAsItem => 'Wie beim ganzen Artikel';
+
+  @override
+  String get itemCompositionEdit => 'Bestandteile bearbeiten';
+
+  @override
+  String get itemCompositionEmptied =>
+      'Ohne Bestandteile gespeichert, ist dies wieder ein gewöhnlicher Artikel mit eigenem Bestand.';
+
+  @override
+  String itemCompositionEnough(String count) {
+    return 'Reicht für $count';
+  }
+
+  @override
+  String get itemCompositionEnoughUnknown =>
+      'Wie viele sich machen lassen, kann nicht gesagt werden: Die Einheit eines Bestandteils lässt sich nicht mehr umrechnen. Bearbeiten Sie die Bestandteile.';
+
+  @override
+  String get itemCompositionNone =>
+      'Keine Bestandteile: Dieser Artikel wird selbst im Bestand geführt.';
+
+  @override
+  String get itemCompositionPart => 'Bestandteil';
+
+  @override
+  String itemCompositionPer(String unit) {
+    return 'Mengen für 1 $unit';
+  }
+
+  @override
+  String get itemCompositionRemove => 'Diesen Bestandteil entfernen';
+
+  @override
+  String get itemCompositionTitle => 'Besteht aus';
+
+  @override
+  String get itemCompositionWaste => 'Verlust (%)';
+
+  @override
+  String itemCompositionWasteOnTop(String quantity, String percent) {
+    return '$quantity, dazu $percent % Verlust';
+  }
+
+  @override
+  String get itemCompositionWhole => 'Der ganze Artikel';
 
   @override
   String get itemGroupAssignNone => 'Keine Gruppe';
@@ -52082,6 +52140,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'inventar, inventur, produkte';
 
   @override
+  String get searchWordsFunctionStockRecipes =>
+      'Rezept, Rezeptur, Zutaten, Stückliste, Set, Bündel, Gericht, Menü, Bestandteile, Portionen';
+
+  @override
   String get searchWordsFunctionStockReorder => 'nachbestellen, ausverkauft';
 
   @override
@@ -63471,6 +63533,35 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockReasonCombinationDuplicate =>
       'Zwei Varianten haben dieselbe Kombination.';
+
+  @override
+  String get stockReasonCompositionHasStock =>
+      'Dieser Artikel hat eigenen Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie seinen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.';
+
+  @override
+  String stockReasonCompositionHeld(String quantity) {
+    return '$quantity dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.';
+  }
+
+  @override
+  String get stockReasonCompositionInsideItself =>
+      'Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.';
+
+  @override
+  String get stockReasonCompositionQuantity =>
+      'Die Menge muss über null liegen.';
+
+  @override
+  String get stockReasonCompositionService =>
+      'Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.';
+
+  @override
+  String get stockReasonCompositionUnitFactor =>
+      'Diese Einheit lässt sich nicht in die Einheit umrechnen, in der der Bestandteil geführt wird. Wählen Sie eine andere Einheit oder ergänzen Sie die Umrechnung beim Bestandteil.';
+
+  @override
+  String get stockReasonCompositionWaste =>
+      'Der Verlust ist ein Prozentsatz von 0 bis unter 100.';
 
   @override
   String get stockReasonConversionSameUnit =>

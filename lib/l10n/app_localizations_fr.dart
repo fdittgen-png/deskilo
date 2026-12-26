@@ -22004,6 +22004,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureStockReceivingTitle => 'Réception en stock';
 
   @override
+  String get featureStockRecipesDesc =>
+      'Un plat ou un lot nomme ses composants, avec quantité et perte, et la page de l\'article dit combien on peut encore en faire avec le stock.';
+
+  @override
+  String get featureStockRecipesTitle => 'De quoi un article est fait';
+
+  @override
   String get featureStockReorderDesc =>
       'Fixez un minimum par article et par site : la boîte de réception signale quand le stock l’atteint, et une liste de réapprovisionnement propose quoi commander. Désactivé : aucun seuil, aucune alerte, aucune liste ; le registre n’est pas touché.';
 
@@ -29562,6 +29569,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String invoicingYouOwe(String amount) {
     return 'Vous devez $amount';
   }
+
+  @override
+  String get itemCompositionAdd => 'Ajouter un composant';
+
+  @override
+  String get itemCompositionAsItem => 'Comme pour tout l\'article';
+
+  @override
+  String get itemCompositionEdit => 'Modifier les composants';
+
+  @override
+  String get itemCompositionEmptied =>
+      'Enregistré sans composants, il redevient un article ordinaire, avec son propre stock.';
+
+  @override
+  String itemCompositionEnough(String count) {
+    return 'Suffit pour $count';
+  }
+
+  @override
+  String get itemCompositionEnoughUnknown =>
+      'Impossible de dire combien on peut en faire : l\'unité d\'un composant n\'est plus convertible. Modifiez les composants.';
+
+  @override
+  String get itemCompositionNone =>
+      'Aucun composant : cet article est lui-même tenu en stock.';
+
+  @override
+  String get itemCompositionPart => 'Composant';
+
+  @override
+  String itemCompositionPer(String unit) {
+    return 'Quantités pour 1 $unit';
+  }
+
+  @override
+  String get itemCompositionRemove => 'Retirer ce composant';
+
+  @override
+  String get itemCompositionTitle => 'Composé de';
+
+  @override
+  String get itemCompositionWaste => 'Perte (%)';
+
+  @override
+  String itemCompositionWasteOnTop(String quantity, String percent) {
+    return '$quantity, plus $percent % de perte';
+  }
+
+  @override
+  String get itemCompositionWhole => 'Tout l\'article';
 
   @override
   String get itemGroupAssignNone => 'Aucun groupe';
@@ -52135,6 +52193,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'inventaire, entrepôt, produits';
 
   @override
+  String get searchWordsFunctionStockRecipes =>
+      'recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions';
+
+  @override
   String get searchWordsFunctionStockReorder => 'rupture, réassort';
 
   @override
@@ -63568,6 +63630,35 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockReasonCombinationDuplicate =>
       'Deux variantes ont la même combinaison.';
+
+  @override
+  String get stockReasonCompositionHasStock =>
+      'Cet article a son propre stock, et un article composé n\'est jamais stocké. Écoulez ou sortez d\'abord son stock, puis nommez les composants.';
+
+  @override
+  String stockReasonCompositionHeld(String quantity) {
+    return '$quantity de cet article sont en stock, et un article composé n\'est jamais stocké. Écoulez ou sortez d\'abord ce stock, puis nommez les composants.';
+  }
+
+  @override
+  String get stockReasonCompositionInsideItself =>
+      'Un article ne peut pas être composé de lui-même, et ce composant est ou contient l\'article. Choisissez-en un autre.';
+
+  @override
+  String get stockReasonCompositionQuantity =>
+      'La quantité doit être supérieure à zéro.';
+
+  @override
+  String get stockReasonCompositionService =>
+      'Une prestation n\'a pas de stock et ne peut pas être un composant. Choisissez une marchandise.';
+
+  @override
+  String get stockReasonCompositionUnitFactor =>
+      'Cette unité ne se convertit pas dans l\'unité de stock du composant. Choisissez une autre unité ou ajoutez la conversion au composant.';
+
+  @override
+  String get stockReasonCompositionWaste =>
+      'La perte est un pourcentage de 0 à moins de 100.';
 
   @override
   String get stockReasonConversionSameUnit =>
