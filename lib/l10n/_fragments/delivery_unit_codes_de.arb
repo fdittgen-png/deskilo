@@ -1,0 +1,23 @@
+{
+  "@@locale": "de",
+  "goodsDeliverUnitCodes": "Code jeder Einheit",
+  "goodsDeliverUnitCodesHint": "Die Eingabetaste übernimmt einen Code. Eine eingefügte Liste ergibt mehrere.",
+  "goodsDeliverUnitCodesHeading": "Der Code des Kunden für jede Einheit",
+  "goodsDeliverOwnGoodsHeading": "Unsere eigenen Chargen und Stücke",
+  "goodsDeliverUnitCodesOf": "{named} von {needed}",
+  "goodsUnitCodesCount": "{count, plural, one{1 Code} other{{count} Codes}}",
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{1 Code fehlt: Jede Einheit trägt einen eigenen.} other{{count} Codes fehlen: Jede Einheit trägt einen eigenen.}}",
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 Code zu viel. Nehmen Sie einen heraus oder erhöhen Sie die Menge.} other{{count} Codes zu viel. Nehmen Sie sie heraus oder erhöhen Sie die Menge.}}",
+  "goodsDeliverUnitCodesPart": "Ein Teil einer Einheit trägt keinen Code. Geben Sie eine Menge ganzer Einheiten ein.",
+  "goodsDeliverUnitCodeTwice": "{code} steht schon auf dieser Lieferung: Jede Einheit trägt einen eigenen Code.",
+  "goodsDeliverUnitCodeLong": "Code {place} ist länger als {max} Zeichen.",
+  "goodsDeliverUnitCodeEmpty": "Code {place} ist leer.",
+  "goodsDeliverUnitCodesNotAsked": "Der Kunde wünscht auf diesen Einheiten keine Codes mehr. Liefern Sie erneut ohne sie.",
+  "goodsDeliverUnitCodesUnread": "Die Codes konnten nicht gelesen werden. Geben Sie sie noch einmal ein.",
+  "goodsDeliverUnitCodeTakeOut": "{code} herausnehmen",
+  "salesAtOnceUnitCodes": "Der Kunde wünscht auf jeder Einheit einen Code: Geben Sie die Codes bei der Lieferung ein.",
+  "goodsUnitCodesTitle": "Codes der Einheiten",
+  "goodsUnitCodesCopy": "Alle kopieren",
+  "unitLabelsAsText": "{count, plural, one{1 Code passt in keinen Barcode auf diesem Etikett und wird als Text gedruckt: {codes}} other{{count} Codes passen in keinen Barcode auf diesem Etikett und werden als Text gedruckt: {codes}}}",
+  "unitLabelsSent": "{count, plural, one{1 Etikett an den Drucker gesendet.} other{{count} Etiketten an den Drucker gesendet.}}"
+}

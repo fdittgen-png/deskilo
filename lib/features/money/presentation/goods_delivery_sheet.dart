@@ -7,6 +7,7 @@
 // decides again and its refusal is worded by the goods delivery's table (goods_delivery_refusal_words.dart).
 import 'dart:async';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +30,7 @@ import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'goods_delivery_picks.dart';
+import 'goods_delivery_unit_codes.dart';
 import 'goods_delivery_when_where.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 import 'widgets/document_handover_lines.dart' show handoverAddressText, shownHandoverAddress;
@@ -69,6 +71,9 @@ Future<bool> showGoodsDeliverySheet(
   return done;
 }
 
+/// What a person names on the lines: our own lots and pieces, and the codes the customer asks for.
+typedef _NamedLines = ({Map<String, LineTracking> tracked, Map<String, UnitCodesAsked> asked});
+
 /// The state of one open sheet: a quantity per line, the stopped lines left for a later delivery, and the addresses whose
 /// delivery is made already, when the one to another address was refused after it.
 class _DeliveryForm {
@@ -89,6 +94,7 @@ class _DeliveryForm {
   final fields = FormControllers();
   final _when = DeliveryWhenWhere();
   final _goods = DeliveryPickFields();
+  final _codes = DeliveryUnitCodeFields();
   final _reached = <String>{};
   final _later = <String>{};
   final _made = <int>{};
@@ -107,6 +113,7 @@ class _DeliveryForm {
   void dispose() {
     fields.dispose();
     _goods.dispose();
+    _codes.dispose();
   }
 
   /// The tracked lines that are delivered now, as [facts] say them.
@@ -126,10 +133,19 @@ class _DeliveryForm {
     return sent.isEmpty ? open.map((r) => r.lineId) : sent;
   }
 
-  /// The problems of the day, of the place and of the scanned goods, under their fields.
+  /// The quantities [sent] of each address whose delivery is still to make: each of them is a delivery of its own.
+  Iterable<Map<String, ExactQuantity>> _deliveries(Map<String, ExactQuantity> sent) => [
+    for (final (i, group) in groups.indexed)
+      if (!_made.contains(i)) {for (final r in group.lines) r.lineId: ?sent[r.lineId]},
+  ];
+
+  /// The problems of the day, of the place, of the customer's codes and of the scanned goods, under their fields.
   Map<String, String> goodsErrors(WidgetRef ref, AppLocalizations l10n, AppFormat format) {
     final sent = outcome.lines;
+    final asked = _facts(ref).unitCodes;
+    _codes.takeTyped(asked.keys.where(sent.containsKey));
     return {
+      for (final lines in _deliveries(sent)) ..._codes.problems(l10n, lines, asked),
       deliveryDayField: ?_when.problem(l10n),
       deliveryPlaceField: ?_when.placeProblem(l10n, _facts(ref), _leaving),
       if (ref.read(deliveryScannerProvider) != null)
@@ -138,13 +154,19 @@ class _DeliveryForm {
     };
   }
 
-  /// What the delivery of [lines] says beyond its quantities, with the place [placeId] when it is not the usual one.
-  DeliveryExtras _extras(Iterable<String> lines, String? placeId) => DeliveryExtras(
+  /// What the delivery of [lines] says beyond its quantities, with the place [placeId] when it is not the usual one and the
+  /// customer's codes on the lines [asked] that want them.
+  DeliveryExtras _extras(Iterable<String> lines, String? placeId, Map<String, UnitCodesAsked> asked) => DeliveryExtras(
     day: _when.day,
     placeId: placeId,
     picks: {
       for (final line in lines)
         if (_goods.toSend(line) case final named when named.isNotEmpty) line: named,
+    },
+    unitCodes: {
+      for (final line in lines)
+        if (asked.containsKey(line))
+          if (_codes.entries.of(line) case final codes when codes.isNotEmpty) line: codes,
     },
   );
 
@@ -167,8 +189,8 @@ class _DeliveryForm {
       for (final (i, group) in groups.indexed) {
         final lines = {for (final r in group.lines) r.lineId: ?typed.lines[r.lineId]};
         if (lines.isEmpty) continue;
-        final extras = _extras(lines.keys, placeId);
-        final requestId = _intents[i].idFor('${deliveryLinesJson(lines, extras.picks)}${extras.day ?? ''}${extras.placeId ?? ''}');
+        final extras = _extras(lines.keys, placeId, _facts(ref).unitCodes);
+        final requestId = _intents[i].idFor('${deliveryLinesJson(lines, extras.picks, extras.unitCodes)}${extras.day ?? ''}${extras.placeId ?? ''}');
         Future<void> deliver() => sentRequests.send(
           requestId,
           () => ref
@@ -192,7 +214,8 @@ class _DeliveryForm {
       unawaited(saves.refresh());
       TraceLogger.instance.warn('money', 'a delivery was not made', error: e, stackTrace: st);
       final (:code, :details) = refusalCodeOf(e);
-      return _goods.refusal(l10n, code, details, _labelOf) ??
+      return _codes.refusal(l10n, code, details, _labelOf) ??
+          _goods.refusal(l10n, code, details, _labelOf) ??
           knownRefusalText(l10n, e) ?? l10n.goodsDeliveryRefusalNotDeliverable;
     }
   }
@@ -222,7 +245,16 @@ class _DeliveryForm {
           Text(l10n.goodsDeliverPiecesNeedStock, key: const ValueKey('goods-deliver-need-stock')),
           const FormGap(),
         ],
-      ] else if (scanner != null && tracked.values.any((t) => !t.named))
+      ] else if (scanner != null && tracked.values.any((t) => !t.named)) ...[
+        // a line that names both has a heading over each field, so that nobody scans one into the other
+        if (tracked.keys.any(facts.unitCodes.containsKey)) ...[
+          Text(
+            l10n.goodsDeliverOwnGoodsHeading,
+            key: const ValueKey('goods-deliver-own-heading'),
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const FormGap.small(),
+        ],
         ..._goods.scanFields(
           l10n,
           scanner,
@@ -232,12 +264,13 @@ class _DeliveryForm {
           placeId: _when.placeFor(facts, _leaving)?.id ?? (facts.mustChoose(_leaving) ? null : facts.salePlace?.id),
           refresh: refresh,
         ),
-      ..._lines(context, l10n, tracked, refresh),
+      ],
+      ..._lines(context, l10n, (tracked: tracked, asked: facts.unitCodes), refresh),
     ];
   }
 
-  /// The lines, each with what was scanned for it.
-  List<Widget> _lines(BuildContext context, AppLocalizations l10n, Map<String, LineTracking> tracked, VoidCallback refresh) => [
+  /// The lines, each with what was scanned for it and the customer's codes it asks for.
+  List<Widget> _lines(BuildContext context, AppLocalizations l10n, _NamedLines named, VoidCallback refresh) => [
     if (groups.length > 1) ...[
       Text(l10n.goodsDeliverSeveralAddresses, key: const ValueKey('goods-deliver-several')),
       const FormGap(),
@@ -258,8 +291,14 @@ class _DeliveryForm {
       else
         for (final line in group.lines) ...[
           ...lineFields(l10n, line, refresh),
-          if (tracked[line.lineId] case final how?)
+          if (named.tracked[line.lineId] case final how?)
             ..._goods.underLine(context, l10n, line.lineId, how, outcome.lines[line.lineId], refresh),
+          if (named.asked[line.lineId] case final asked? when !_later.contains(line.lineId))
+            ..._codes.underLine(context, l10n, line.lineId, asked, outcome.lines[line.lineId], (
+              together: group.lines.map((r) => r.lineId).where(outcome.lines.containsKey).where(named.asked.containsKey),
+              headed: named.tracked.containsKey(line.lineId),
+              refresh: refresh,
+            )),
         ],
     ],
   ];

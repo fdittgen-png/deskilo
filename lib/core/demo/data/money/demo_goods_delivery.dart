@@ -149,17 +149,18 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
           l.lineId: switch (quantities[l.label]) { final part? => ExactQuantity.parse(part), null => l.quantity },
     };
     // what the seed delivers left before the customer asked for a code on each unit
-    return _deliverOrder(workspaceId, orderId, sent, requestId: requestId, at: at, asksUnitCodes: false);
+    return _deliverOrder(workspaceId, orderId, sent, requestId: requestId, at: at);
   }
 
+  /// Delivers [lines] of an order, as [extras] names them; without extras it is the seed that delivers, before the customer
+  /// asked for a code on each unit.
   Future<DeliveryMade> _deliverOrder(
     String workspaceId,
     String orderId,
     Map<String, ExactQuantity> lines, {
     required String requestId,
     required DateTime at,
-    DeliveryExtras extras = const DeliveryExtras(),
-    bool asksUnitCodes = true,
+    DeliveryExtras? extras,
   }) async {
     // a request said again delivers nothing twice: a switch of persona seeds the same business a second time
     if (_requests[requestId] case final made?) return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
@@ -178,15 +179,16 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         sold.add((itemId: item, quantity: out));
       }
     }
-    final asked = asksUnitCodes ? _unitCodesAsked(workspaceId, GoodsDeliverySource.order, orderId) : const <String, UnitCodesAsked>{};
-    final codes = DemoUnitCodes.check(lines, extras.unitCodes, asked);
+    final asked = extras == null ? const <String, UnitCodesAsked>{} : _unitCodesAsked(workspaceId, GoodsDeliverySource.order, orderId);
+    final named = extras ?? const DeliveryExtras();
+    final codes = DemoUnitCodes.check(lines, named.unitCodes, asked);
     final id = 'demo-delivery-${_made.length + 1}';
     if (sold.isNotEmpty) {
       await _take(
         workspaceId,
         (id: id, source: GoodsDeliverySource.order, sourceId: orderId),
         lines,
-        extras,
+        named,
         causes: {'goods_delivery': id},
         otherwise: (goods) => goods.sellOnDelivery(id, sold),
       );
@@ -196,12 +198,12 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       delivery: GoodsDelivery(
         id: id,
         deliveredAt: at,
-        deliveredOn: extras.day ?? DateTime(at.year, at.month, at.day),
+        deliveredOn: named.day ?? DateTime(at.year, at.month, at.day),
         lines: Map.of(lines),
         handover: _went(workspaceId, orderId, lines.keys),
       ),
     ));
-    _unitCodes.keep(orderId, id, extras.day ?? DateTime(at.year, at.month, at.day), codes);
+    _unitCodes.keep(orderId, id, named.day ?? DateTime(at.year, at.month, at.day), codes);
     onDelivered(orderId, id, at);
     return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
   }

@@ -12526,6 +12526,7 @@
       }
     }
   },
+  "goodsDeliverOwnGoodsHeading": "Unsere eigenen Chargen und Stücke",
   "goodsDeliverPickAt": "{line}: {why}",
   "@goodsDeliverPickAt": {
     "description": "Refusal of a delivery that names the line and what is wrong with it",
@@ -12707,6 +12708,19 @@
   },
   "goodsDeliverToday": "Heute",
   "goodsDeliverTodayFrom": "Heute · ab {place}",
+  "goodsDeliverUnitCodeEmpty": "Code {place} ist leer.",
+  "goodsDeliverUnitCodeLong": "Code {place} ist länger als {max} Zeichen.",
+  "goodsDeliverUnitCodeTakeOut": "{code} herausnehmen",
+  "goodsDeliverUnitCodeTwice": "{code} steht schon auf dieser Lieferung: Jede Einheit trägt einen eigenen Code.",
+  "goodsDeliverUnitCodes": "Code jeder Einheit",
+  "goodsDeliverUnitCodesHeading": "Der Code des Kunden für jede Einheit",
+  "goodsDeliverUnitCodesHint": "Die Eingabetaste übernimmt einen Code. Eine eingefügte Liste ergibt mehrere.",
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{1 Code fehlt: Jede Einheit trägt einen eigenen.} other{{count} Codes fehlen: Jede Einheit trägt einen eigenen.}}",
+  "goodsDeliverUnitCodesNotAsked": "Der Kunde wünscht auf diesen Einheiten keine Codes mehr. Liefern Sie erneut ohne sie.",
+  "goodsDeliverUnitCodesOf": "{named} von {needed}",
+  "goodsDeliverUnitCodesPart": "Ein Teil einer Einheit trägt keinen Code. Geben Sie eine Menge ganzer Einheiten ein.",
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 Code zu viel. Nehmen Sie einen heraus oder erhöhen Sie die Menge.} other{{count} Codes zu viel. Nehmen Sie sie heraus oder erhöhen Sie die Menge.}}",
+  "goodsDeliverUnitCodesUnread": "Die Codes konnten nicht gelesen werden. Geben Sie sie noch einmal ein.",
   "goodsDeliverWhichLine": "{code} passt zu mehreren Zeilen. Für welche ist es?",
   "@goodsDeliverWhichLine": {
     "description": "Asked when a scanned code fits several lines of the delivery",
@@ -12803,6 +12817,9 @@
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsUnitCodesCopy": "Alle kopieren",
+  "goodsUnitCodesCount": "{count, plural, one{1 Code} other{{count} Codes}}",
+  "goodsUnitCodesTitle": "Codes der Einheiten",
   "groupAnnounceOnly": "Nur Admins dürfen schreiben",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -27252,6 +27269,7 @@
   "salesAtOnceOrderMissing": "Der Auftrag wurde nicht angelegt. {why}",
   "salesAtOncePieces": "Einige Artikel werden Stück für Stück geführt: Nennen Sie die Stücke, die hinausgehen.",
   "salesAtOnceRest": "Ein Teil der Ware ist noch zu liefern.",
+  "salesAtOnceUnitCodes": "Der Kunde wünscht auf jeder Einheit einen Code: Geben Sie die Codes bei der Lieferung ein.",
   "salesAtOnceWithVat": "{amount} inkl. USt.",
   "salesContributionDelivered": "Geliefert: {quantity} zu je {each} = {total}",
   "salesContributionGaps": "{count, plural, one{Nicht vollständig: In {count} Zeile fehlen Kosten oder ein Preis.} other{Nicht vollständig: In {count} Zeilen fehlen Kosten oder ein Preis.}}",
@@ -37112,6 +37130,8 @@
   "@unitConversionsTitle": {
     "description": "#4479 Settings > Units of measure: the general conversions"
   },
+  "unitLabelsAsText": "{count, plural, one{1 Code passt in keinen Barcode auf diesem Etikett und wird als Text gedruckt: {codes}} other{{count} Codes passen in keinen Barcode auf diesem Etikett und werden als Text gedruckt: {codes}}}",
+  "unitLabelsSent": "{count, plural, one{1 Etikett an den Drucker gesendet.} other{{count} Etiketten an den Drucker gesendet.}}",
   "unknownWireInvoiceKind": "Eine Art, die diese App-Version nicht kennt",
   "unknownWireKindFeatures": "Diese Art stellt außerdem {count, plural, one{eine Funktion} other{{count} Funktionen}} ein, die diese App-Version nicht kennt. Aktualisieren Sie die App, um sie zu wählen.",
   "unknownWireReadOnly": "Diese App-Version weiß nicht, was dieser Eintrag ist: Er kann gelesen, aber nicht geändert werden. Aktualisieren Sie die App, um damit zu arbeiten.",

@@ -35689,6 +35689,12 @@ abstract class AppLocalizations {
   /// **'{day} · from {place}'**
   String goodsDeliverOnFrom(String day, String place);
 
+  /// heading above the scan field for our own lots and pieces, when a line also asks for the customer's codes
+  ///
+  /// In en, this message translates to:
+  /// **'Our own lots and pieces'**
+  String get goodsDeliverOwnGoodsHeading;
+
   /// Refusal of a delivery that names the line and what is wrong with it
   ///
   /// In en, this message translates to:
@@ -35845,6 +35851,84 @@ abstract class AppLocalizations {
   /// **'Today · from {place}'**
   String goodsDeliverTodayFrom(String place);
 
+  /// a code is blank; place is its number in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Code {place} is empty.'**
+  String goodsDeliverUnitCodeEmpty(String place);
+
+  /// a code is longer than may be; place is its number in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Code {place} is longer than {max} characters.'**
+  String goodsDeliverUnitCodeLong(String place, String max);
+
+  /// takes an entered code out again
+  ///
+  /// In en, this message translates to:
+  /// **'Take out {code}'**
+  String goodsDeliverUnitCodeTakeOut(String code);
+
+  /// a code is entered a second time in one delivery
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is already on this delivery: each unit bears a code of its own.'**
+  String goodsDeliverUnitCodeTwice(String code);
+
+  /// the field of the delivery sheet that reads the customer's own code of each unit
+  ///
+  /// In en, this message translates to:
+  /// **'Code of each unit'**
+  String get goodsDeliverUnitCodes;
+
+  /// heading above the field for the customer's codes, on a line that also names our own pieces
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s code of each unit'**
+  String get goodsDeliverUnitCodesHeading;
+
+  /// under the field for the customer's codes
+  ///
+  /// In en, this message translates to:
+  /// **'Enter takes a code. A pasted list is taken as several.'**
+  String get goodsDeliverUnitCodesHint;
+
+  /// fewer codes are entered than units leave
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code is missing: each unit bears its own.} other{{count} codes are missing: each unit bears its own.}}'**
+  String goodsDeliverUnitCodesMissing(int count);
+
+  /// the server refuses codes on a line whose customer no longer wants any
+  ///
+  /// In en, this message translates to:
+  /// **'The customer no longer wants codes on these units. Deliver again without them.'**
+  String get goodsDeliverUnitCodesNotAsked;
+
+  /// how many of the codes a line needs are entered
+  ///
+  /// In en, this message translates to:
+  /// **'{named} of {needed}'**
+  String goodsDeliverUnitCodesOf(String named, String needed);
+
+  /// the quantity ends within a unit, on a line whose units bear a code each
+  ///
+  /// In en, this message translates to:
+  /// **'A part of a unit bears no code. Enter a quantity of whole units.'**
+  String get goodsDeliverUnitCodesPart;
+
+  /// more codes are entered than units leave
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code too many. Take one out or raise the quantity.} other{{count} codes too many. Take them out or raise the quantity.}}'**
+  String goodsDeliverUnitCodesTooMany(int count);
+
+  /// the server could not read the list of codes
+  ///
+  /// In en, this message translates to:
+  /// **'The codes could not be read. Enter them again.'**
+  String get goodsDeliverUnitCodesUnread;
+
   /// Asked when a scanned code fits several lines of the delivery
   ///
   /// In en, this message translates to:
@@ -36000,6 +36084,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To deliver'**
   String get goodsToDeliverTitle;
+
+  /// copies all codes of the window together
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get goodsUnitCodesCopy;
+
+  /// how many of the customer's codes a delivered line bears
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code} other{{count} codes}}'**
+  String goodsUnitCodesCount(int count);
+
+  /// title of the window with the customer's codes of one delivered line
+  ///
+  /// In en, this message translates to:
+  /// **'Codes of the units'**
+  String get goodsUnitCodesTitle;
 
   /// workspace groups: rename, description, admins, info
   ///
@@ -77255,6 +77357,12 @@ abstract class AppLocalizations {
   /// **'Part of the goods is still to be delivered.'**
   String get salesAtOnceRest;
 
+  /// the one press stops before a delivery whose units bear a code of the customer each
+  ///
+  /// In en, this message translates to:
+  /// **'The customer wants a code on each unit: enter the codes on the delivery.'**
+  String get salesAtOnceUnitCodes;
+
   /// an invoice total that holds VAT; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
@@ -107854,6 +107962,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conversions'**
   String get unitConversionsTitle;
+
+  /// before printing: codes that fit no barcode on the chosen label size
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 code fits no barcode on this label and is printed as text: {codes}} other{{count} codes fit no barcode on this label and are printed as text: {codes}}}'**
+  String unitLabelsAsText(int count, String codes);
+
+  /// the labels of a delivery's units went to the till printer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 label sent to the printer.} other{{count} labels sent to the printer.}}'**
+  String unitLabelsSent(int count);
 
   /// #3730 the kind of an invoice whose kind a newer server sent and this app does not know.
   ///

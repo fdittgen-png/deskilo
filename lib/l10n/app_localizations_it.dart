@@ -23167,6 +23167,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get goodsDeliverOwnGoodsHeading => 'I nostri lotti e pezzi';
+
+  @override
   String goodsDeliverPickAt(String line, String why) {
     return '$line: $why';
   }
@@ -23281,6 +23284,76 @@ class AppLocalizationsIt extends AppLocalizations {
   String goodsDeliverTodayFrom(String place) {
     return 'Oggi · da $place';
   }
+
+  @override
+  String goodsDeliverUnitCodeEmpty(String place) {
+    return 'Il codice $place è vuoto.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeLong(String place, String max) {
+    return 'Il codice $place supera i $max caratteri.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTakeOut(String code) {
+    return 'Togliere $code';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTwice(String code) {
+    return '$code è già in questa consegna: ogni unità porta un codice proprio.';
+  }
+
+  @override
+  String get goodsDeliverUnitCodes => 'Codice di ogni unità';
+
+  @override
+  String get goodsDeliverUnitCodesHeading =>
+      'Il codice del cliente per ogni unità';
+
+  @override
+  String get goodsDeliverUnitCodesHint =>
+      'Il tasto Invio prende un codice. Un elenco incollato ne dà diversi.';
+
+  @override
+  String goodsDeliverUnitCodesMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $count codici: ogni unità porta il proprio.',
+      one: 'Manca 1 codice: ogni unità porta il proprio.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesNotAsked =>
+      'Il cliente non vuole più codici su queste unità. Consegni di nuovo senza.';
+
+  @override
+  String goodsDeliverUnitCodesOf(String named, String needed) {
+    return '$named di $needed';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesPart =>
+      'Una parte di unità non porta alcun codice. Inserisca una quantità di unità intere.';
+
+  @override
+  String goodsDeliverUnitCodesTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codici di troppo. Li tolga o aumenti la quantità.',
+      one: '1 codice di troppo. Ne tolga uno o aumenti la quantità.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesUnread =>
+      'Non è stato possibile leggere i codici. Li inserisca di nuovo.';
 
   @override
   String goodsDeliverWhichLine(String code) {
@@ -23400,6 +23473,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsToDeliverTitle => 'Da consegnare';
+
+  @override
+  String get goodsUnitCodesCopy => 'Copia tutto';
+
+  @override
+  String goodsUnitCodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codici',
+      one: '1 codice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsUnitCodesTitle => 'Codici delle unità';
 
   @override
   String get groupAnnounceOnly => 'Solo gli admin possono scrivere';
@@ -50577,6 +50667,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una parte degli articoli è ancora da consegnare.';
 
   @override
+  String get salesAtOnceUnitCodes =>
+      'Il cliente vuole un codice su ogni unità: inserisca i codici nella consegna.';
+
+  @override
   String salesAtOnceWithVat(String amount) {
     return '$amount IVA incl.';
   }
@@ -70993,6 +71087,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get unitConversionsTitle => 'Conversioni';
+
+  @override
+  String unitLabelsAsText(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count codici non entrano in alcun codice a barre su questa etichetta e vengono stampati come testo: $codes',
+      one:
+          '1 codice non entra in alcun codice a barre su questa etichetta e viene stampato come testo: $codes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitLabelsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count etichette inviate alla stampante.',
+      one: '1 etichetta inviata alla stampante.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unknownWireInvoiceKind =>

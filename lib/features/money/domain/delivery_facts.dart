@@ -117,26 +117,8 @@ class DeliveryFacts {
                 },
           ],
       },
-      unitCodes: {
-        for (final MapEntry(:key, :value) in _object(r.raw('unit_codes')))
-          key: switch (JsonReader.of(value, context: 'goods_delivery_facts.unit_codes')) {
-            final u => UnitCodesAsked(codesPerUnit: ExactQuantity.parse(u.string('codes_per_unit')), unit: u.stringOr('unit')),
-          },
-      },
-      deliveredUnitCodes: {
-        for (final MapEntry(:key, :value) in _object(r.raw('delivered_unit_codes')))
-          key: [
-            if (value is List)
-              for (final e in value)
-                switch (JsonReader.of(e, context: 'goods_delivery_facts.delivered_unit_codes')) {
-                  final d => DeliveredUnitCodes(
-                    deliveryId: d.string('delivery_id'),
-                    deliveredOn: _day(d, 'delivered_on'),
-                    codes: [for (final code in d.listOrAbsent('codes')) '$code'],
-                  ),
-                },
-          ],
-      },
+      unitCodes: _unitCodesOf(r),
+      deliveredUnitCodes: _deliveredUnitCodesOf(r),
     );
   }
 
@@ -197,6 +179,30 @@ class DeliveryFacts {
 
   /// Whether [place] is the one goods leave from without a choice.
   bool _isUsual(DeliveryPlace place) => place.id == salePlace?.id;
+
+  /// Which lines ask for a code of the customer on each unit; an answer without the key asks for none.
+  static Map<String, UnitCodesAsked> _unitCodesOf(JsonReader r) => {
+    for (final MapEntry(:key, :value) in _object(r.raw('unit_codes')))
+      key: switch (JsonReader.of(value, context: 'goods_delivery_facts.unit_codes')) {
+        final u => UnitCodesAsked(codesPerUnit: ExactQuantity.parse(u.string('codes_per_unit')), unit: u.stringOr('unit')),
+      },
+  };
+
+  /// The codes that left, by line; an answer without the key recorded none.
+  static Map<String, List<DeliveredUnitCodes>> _deliveredUnitCodesOf(JsonReader r) => {
+    for (final MapEntry(:key, :value) in _object(r.raw('delivered_unit_codes')))
+      key: [
+        if (value is List)
+          for (final e in value)
+            switch (JsonReader.of(e, context: 'goods_delivery_facts.delivered_unit_codes')) {
+              final d => DeliveredUnitCodes(
+                deliveryId: d.string('delivery_id'),
+                deliveredOn: _day(d, 'delivered_on'),
+                codes: [for (final code in d.listOrAbsent('codes')) '$code'],
+              ),
+            },
+      ],
+  };
 
   static DateTime? _day(JsonReader r, String key) => switch (r.stringOrNull(key)) { final d? => DateTime.parse(d), null => null };
 

@@ -1,0 +1,142 @@
+{
+  "@@locale": "en",
+  "goodsDeliverUnitCodes": "Code of each unit",
+  "@goodsDeliverUnitCodes": {
+    "description": "the field of the delivery sheet that reads the customer's own code of each unit"
+  },
+  "goodsDeliverUnitCodesHint": "Enter takes a code. A pasted list is taken as several.",
+  "@goodsDeliverUnitCodesHint": {
+    "description": "under the field for the customer's codes"
+  },
+  "goodsDeliverUnitCodesHeading": "The customer’s code of each unit",
+  "@goodsDeliverUnitCodesHeading": {
+    "description": "heading above the field for the customer's codes, on a line that also names our own pieces"
+  },
+  "goodsDeliverOwnGoodsHeading": "Our own lots and pieces",
+  "@goodsDeliverOwnGoodsHeading": {
+    "description": "heading above the scan field for our own lots and pieces, when a line also asks for the customer's codes"
+  },
+  "goodsDeliverUnitCodesOf": "{named} of {needed}",
+  "@goodsDeliverUnitCodesOf": {
+    "description": "how many of the codes a line needs are entered",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsUnitCodesCount": "{count, plural, one{1 code} other{{count} codes}}",
+  "@goodsUnitCodesCount": {
+    "description": "how many of the customer's codes a delivered line bears",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{1 code is missing: each unit bears its own.} other{{count} codes are missing: each unit bears its own.}}",
+  "@goodsDeliverUnitCodesMissing": {
+    "description": "fewer codes are entered than units leave",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 code too many. Take one out or raise the quantity.} other{{count} codes too many. Take them out or raise the quantity.}}",
+  "@goodsDeliverUnitCodesTooMany": {
+    "description": "more codes are entered than units leave",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodsDeliverUnitCodesPart": "A part of a unit bears no code. Enter a quantity of whole units.",
+  "@goodsDeliverUnitCodesPart": {
+    "description": "the quantity ends within a unit, on a line whose units bear a code each"
+  },
+  "goodsDeliverUnitCodeTwice": "{code} is already on this delivery: each unit bears a code of its own.",
+  "@goodsDeliverUnitCodeTwice": {
+    "description": "a code is entered a second time in one delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodeLong": "Code {place} is longer than {max} characters.",
+  "@goodsDeliverUnitCodeLong": {
+    "description": "a code is longer than may be; place is its number in the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodeEmpty": "Code {place} is empty.",
+  "@goodsDeliverUnitCodeEmpty": {
+    "description": "a code is blank; place is its number in the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverUnitCodesNotAsked": "The customer no longer wants codes on these units. Deliver again without them.",
+  "@goodsDeliverUnitCodesNotAsked": {
+    "description": "the server refuses codes on a line whose customer no longer wants any"
+  },
+  "goodsDeliverUnitCodesUnread": "The codes could not be read. Enter them again.",
+  "@goodsDeliverUnitCodesUnread": {
+    "description": "the server could not read the list of codes"
+  },
+  "goodsDeliverUnitCodeTakeOut": "Take out {code}",
+  "@goodsDeliverUnitCodeTakeOut": {
+    "description": "takes an entered code out again",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "salesAtOnceUnitCodes": "The customer wants a code on each unit: enter the codes on the delivery.",
+  "@salesAtOnceUnitCodes": {
+    "description": "the one press stops before a delivery whose units bear a code of the customer each"
+  },
+  "goodsUnitCodesTitle": "Codes of the units",
+  "@goodsUnitCodesTitle": {
+    "description": "title of the window with the customer's codes of one delivered line"
+  },
+  "goodsUnitCodesCopy": "Copy all",
+  "@goodsUnitCodesCopy": {
+    "description": "copies all codes of the window together"
+  },
+  "unitLabelsAsText": "{count, plural, one{1 code fits no barcode on this label and is printed as text: {codes}} other{{count} codes fit no barcode on this label and are printed as text: {codes}}}",
+  "@unitLabelsAsText": {
+    "description": "before printing: codes that fit no barcode on the chosen label size",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "unitLabelsSent": "{count, plural, one{1 label sent to the printer.} other{{count} labels sent to the printer.}}",
+  "@unitLabelsSent": {
+    "description": "the labels of a delivery's units went to the till printer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

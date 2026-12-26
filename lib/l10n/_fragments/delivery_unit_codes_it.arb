@@ -1,0 +1,23 @@
+{
+  "@@locale": "it",
+  "goodsDeliverUnitCodes": "Codice di ogni unità",
+  "goodsDeliverUnitCodesHint": "Il tasto Invio prende un codice. Un elenco incollato ne dà diversi.",
+  "goodsDeliverUnitCodesHeading": "Il codice del cliente per ogni unità",
+  "goodsDeliverOwnGoodsHeading": "I nostri lotti e pezzi",
+  "goodsDeliverUnitCodesOf": "{named} di {needed}",
+  "goodsUnitCodesCount": "{count, plural, one{1 codice} other{{count} codici}}",
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{Manca 1 codice: ogni unità porta il proprio.} other{Mancano {count} codici: ogni unità porta il proprio.}}",
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 codice di troppo. Ne tolga uno o aumenti la quantità.} other{{count} codici di troppo. Li tolga o aumenti la quantità.}}",
+  "goodsDeliverUnitCodesPart": "Una parte di unità non porta alcun codice. Inserisca una quantità di unità intere.",
+  "goodsDeliverUnitCodeTwice": "{code} è già in questa consegna: ogni unità porta un codice proprio.",
+  "goodsDeliverUnitCodeLong": "Il codice {place} supera i {max} caratteri.",
+  "goodsDeliverUnitCodeEmpty": "Il codice {place} è vuoto.",
+  "goodsDeliverUnitCodesNotAsked": "Il cliente non vuole più codici su queste unità. Consegni di nuovo senza.",
+  "goodsDeliverUnitCodesUnread": "Non è stato possibile leggere i codici. Li inserisca di nuovo.",
+  "goodsDeliverUnitCodeTakeOut": "Togliere {code}",
+  "salesAtOnceUnitCodes": "Il cliente vuole un codice su ogni unità: inserisca i codici nella consegna.",
+  "goodsUnitCodesTitle": "Codici delle unità",
+  "goodsUnitCodesCopy": "Copia tutto",
+  "unitLabelsAsText": "{count, plural, one{1 codice non entra in alcun codice a barre su questa etichetta e viene stampato come testo: {codes}} other{{count} codici non entrano in alcun codice a barre su questa etichetta e vengono stampati come testo: {codes}}}",
+  "unitLabelsSent": "{count, plural, one{1 etichetta inviata alla stampante.} other{{count} etichette inviate alla stampante.}}"
+}

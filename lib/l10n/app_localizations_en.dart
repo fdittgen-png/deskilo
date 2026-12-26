@@ -22973,6 +22973,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get goodsDeliverOwnGoodsHeading => 'Our own lots and pieces';
+
+  @override
   String goodsDeliverPickAt(String line, String why) {
     return '$line: $why';
   }
@@ -23087,6 +23090,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String goodsDeliverTodayFrom(String place) {
     return 'Today · from $place';
   }
+
+  @override
+  String goodsDeliverUnitCodeEmpty(String place) {
+    return 'Code $place is empty.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeLong(String place, String max) {
+    return 'Code $place is longer than $max characters.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTakeOut(String code) {
+    return 'Take out $code';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTwice(String code) {
+    return '$code is already on this delivery: each unit bears a code of its own.';
+  }
+
+  @override
+  String get goodsDeliverUnitCodes => 'Code of each unit';
+
+  @override
+  String get goodsDeliverUnitCodesHeading => 'The customer’s code of each unit';
+
+  @override
+  String get goodsDeliverUnitCodesHint =>
+      'Enter takes a code. A pasted list is taken as several.';
+
+  @override
+  String goodsDeliverUnitCodesMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes are missing: each unit bears its own.',
+      one: '1 code is missing: each unit bears its own.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesNotAsked =>
+      'The customer no longer wants codes on these units. Deliver again without them.';
+
+  @override
+  String goodsDeliverUnitCodesOf(String named, String needed) {
+    return '$named of $needed';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesPart =>
+      'A part of a unit bears no code. Enter a quantity of whole units.';
+
+  @override
+  String goodsDeliverUnitCodesTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes too many. Take them out or raise the quantity.',
+      one: '1 code too many. Take one out or raise the quantity.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesUnread =>
+      'The codes could not be read. Enter them again.';
 
   @override
   String goodsDeliverWhichLine(String code) {
@@ -23206,6 +23278,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsToDeliverTitle => 'To deliver';
+
+  @override
+  String get goodsUnitCodesCopy => 'Copy all';
+
+  @override
+  String goodsUnitCodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codes',
+      one: '1 code',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsUnitCodesTitle => 'Codes of the units';
 
   @override
   String get groupAnnounceOnly => 'Only admins can post';
@@ -50156,6 +50245,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salesAtOnceRest => 'Part of the goods is still to be delivered.';
 
   @override
+  String get salesAtOnceUnitCodes =>
+      'The customer wants a code on each unit: enter the codes on the delivery.';
+
+  @override
   String salesAtOnceWithVat(String amount) {
     return '$amount incl. VAT';
   }
@@ -70352,6 +70445,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitConversionsTitle => 'Conversions';
+
+  @override
+  String unitLabelsAsText(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count codes fit no barcode on this label and are printed as text: $codes',
+      one:
+          '1 code fits no barcode on this label and is printed as text: $codes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitLabelsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labels sent to the printer.',
+      one: '1 label sent to the printer.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unknownWireInvoiceKind =>
