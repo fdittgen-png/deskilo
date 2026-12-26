@@ -19,8 +19,11 @@ const Duration _furthestBehind = Duration(hours: 36);
 
 /// The projects of a business, read from its project book.
 MeBusinessDates meProjectsFromApp(Ref ref) => (workspaceId, business, from, to) async {
-  final book = await ProjectRepository(ref.read(projectCommandProvider)).book(workspaceId);
-  return meProjectItems(book, workspaceId, business, from, to);
+  final repository = ProjectRepository(ref.read(projectCommandProvider));
+  final known = await repository.projects(workspaceId);
+  // one after the other: work with a day and no hour is a date as well, and only its project answers it
+  final entries = [for (final p in known.projects) ...(await repository.work(workspaceId, p.id)).entries];
+  return meProjectItems(known.withWork(ProjectBook(entries: entries)), workspaceId, business, from, to);
 };
 
 /// The dates of [book] in the business [businessId] named [business] that touch [from]..[to], as me_calendar_page answers

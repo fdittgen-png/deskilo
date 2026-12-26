@@ -89,7 +89,7 @@ void main() {
       final door = FakeProjectDoor(
         entries: [entry('t', 'Time', atTime: '2026-12-12T09:00:00Z')],
       );
-      final book = await ProjectRepository(door.call).book(ws);
+      final book = await openBook(ProjectRepository(door.call), ws);
       expect(book.projects.single.budget, projectAmount(1000));
       final time = book.entries.single;
       expect(time.kind, ProjectKind.time);
@@ -98,7 +98,7 @@ void main() {
       expect(book.timedBetween(DateTime.utc(2026, 12, 12, 10), DateTime.utc(2026, 12, 13)), isEmpty, reason: 'half-open range');
 
       door.entries.add(entry('x', 'Mystery', supplier: 's-1'));
-      final entries = (await ProjectRepository(door.call).book(ws)).entries;
+      final entries = (await openBook(ProjectRepository(door.call), ws)).entries;
       final x = entries.last;
       expect((x.kind, x.kindName, x.label), (ProjectKind.unknown, 'Mystery', 'Design'));
       expect([x.draftable, x.loggable, x.removable, x.timed], everyElement(isFalse));

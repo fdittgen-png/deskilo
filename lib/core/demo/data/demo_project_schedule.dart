@@ -36,7 +36,7 @@ Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> 
 }) {
   final plans = visit == null ? _seeded() : _plansOf[visit] ??= _seeded();
   return (w, op, data) async {
-    final listed = (await projects(w, 'list', const {}))['projects']! as List<_Row>;
+    final listed = (await projects(w, 'projects', const {}))['projects']! as List<_Row>;
     final project = listed.where((p) => p['id'] == data['project']).firstOrNull;
     if (project == null) {
       throw Refusal(

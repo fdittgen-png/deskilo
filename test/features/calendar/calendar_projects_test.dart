@@ -215,7 +215,7 @@ void main() {
     );
     expect(boardEntry('Yoga · Studio 1'), findsWidgets);
     expect(boardEntry('Draft · Website'), findsNothing);
-    expect(door.callsOf('list'), isEmpty, reason: 'the projects are not even read');
+    expect([...door.callsOf('projects'), ...door.callsOf('dated')], isEmpty, reason: 'the projects are not even read');
     await pressBoardTool(tester, 'filters');
     expect(find.byKey(const ValueKey('calendar-kind-project')), findsNothing);
     expect(find.byKey(const ValueKey('calendar-kind-session')), findsOneWidget);
@@ -224,7 +224,7 @@ void main() {
   testWidgets('a failed read of the projects says so with Try again and keeps the classes; the retry shows the work', (
     tester,
   ) async {
-    final door = _door()..failures['list'] = Exception('down');
+    final door = _door()..failures['dated'] = Exception('down');
     await _pump(tester, door);
     expect(boardEntry('Yoga · Studio 1'), findsWidgets);
     expect(boardEntry('Draft · Website'), findsNothing);
@@ -237,9 +237,22 @@ void main() {
     expect(boardEntry('Draft · Website'), findsWidgets);
   });
 
+  testWidgets('the calendar asks for the work of the days it shows, not for that of a project', (tester) async {
+    final door = _door();
+    await _pump(tester, door);
+    expect(door.callsOf('entries'), isEmpty);
+    expect(door.callsOf('dated'), isNotEmpty);
+    for (final (_, data) in door.callsOf('dated')) {
+      final from = DateTime.parse('${data['from']}'), to = DateTime.parse('${data['to']}');
+      expect(from.isAfter(kTestNow) || to.isBefore(kTestNow), isFalse, reason: 'today is among the days shown');
+      expect(to.difference(from), lessThan(const Duration(days: 62)));
+    }
+  });
+
   test('the dated entries become calendar items of the projects kind: label, project, span and record', () async {
-    final book = await ProjectRepository(_door().call).book(ws);
     final day = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day);
+    final repository = ProjectRepository(_door().call);
+    final book = (await repository.projects(ws)).withWork(await repository.dated(ws, day, day.add(const Duration(days: 2))));
     final work = projectCalendarItems(book, day, day.add(const Duration(days: 1))).single;
     expect(work.kind, CalendarKind.project);
     expect(work.kind.group, CalendarKind.session.group, reason: 'coloured as a class is');

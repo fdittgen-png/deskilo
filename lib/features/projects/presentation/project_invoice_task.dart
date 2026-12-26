@@ -258,7 +258,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final read = ref.watch(projectBookProvider(widget.workspaceId));
+    final read = ref.watch(openProjectBookProvider((workspaceId: widget.workspaceId, project: widget.project)));
     // a choice that was sent and got no answer stays as it was, so that it can be sent again as the same request
     if (read.value case final book? when read.isCurrent && !identical(book, _book) && !_busy && !_unanswered) {
       _adopt(book);

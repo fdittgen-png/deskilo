@@ -110,7 +110,7 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
     if (on(WorkspaceFeature.standaloneInvoicing) && may(const {WorkspacePermission.issueInvoices}))
       source('project', () async {
         final names = _customerNames(ref, workspaceId, projectCustomerNames);
-        final book = await searchRead(ref, projectBookProvider(workspaceId).future);
+        final book = await searchRead(ref, projectListProvider(workspaceId).future);
         final customers = await names;
         return book.projects.map(
           (p) => (
