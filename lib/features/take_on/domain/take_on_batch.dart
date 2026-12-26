@@ -114,6 +114,10 @@ class TakeOnBatch {
   final int? waiting;
 }
 
+/// The accepted lines of a file of items that have no price and so come in as not for sale: how many, and up to three of
+/// them by name.
+typedef TakeOnNotForSale = ({int count, List<String> names});
+
 /// The answer of every call about a file: where the server stands with it.
 class TakeOnStanding {
   /// The answer about the file [batchId].
@@ -127,6 +131,7 @@ class TakeOnStanding {
     required this.toWrite,
     required this.written,
     this.replayed = false,
+    this.notForSale = (count: 0, names: const []),
   });
 
   /// What the list of files says of [batch]: every accepted line of a file nothing is written of still waits, and of one
@@ -169,6 +174,9 @@ class TakeOnStanding {
 
   /// Whether this answers a request that was answered before.
   final bool replayed;
+
+  /// The accepted lines without a price; none for another kind, and while only the list was read.
+  final TakeOnNotForSale notForSale;
 }
 
 /// Why the server does not add a line. Worded by [field] and [reason], and by [code] where the refusal is the one of

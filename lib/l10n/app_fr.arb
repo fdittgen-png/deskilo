@@ -7532,6 +7532,10 @@
   "@demoNameCentralDepot": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameCleaningCloths": "Chiffons de nettoyage",
+  "@demoNameCleaningCloths": {
+    "description": "An item the Demo's shop uses up and does not sell: cloths to clean with. In the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Café en grains",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
@@ -7587,6 +7591,10 @@
   "demoNameParking": "Places de stationnement",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNamePostcards": "Cartes postales",
+  "@demoNamePostcards": {
+    "description": "An item the Demo's shop hands out free of charge: picture postcards. In the language the Demo was entered in"
   },
   "demoNameRed": "Rouge",
   "@demoNameRed": {
@@ -11407,6 +11415,8 @@
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
   "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
+  "featureNeededHere": "Nécessite la fonction « {function} », qui est désactivée.",
+  "featureNeededWho": "Le propriétaire de l’entreprise peut l’activer, ou une personne ayant le droit « {right} ».",
   "featureNeedsNewerInstallation": "Cette installation est trop ancienne pour cette fonction. Elle a besoin de {feature} à partir du schéma {since} ; demandez à la personne qui gère le serveur de le mettre à jour.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -16322,6 +16332,8 @@
   "itemGroupsTitle": "Groupes d’articles",
   "itemKindProduct": "Un produit : son stock est géré",
   "itemKindService": "Un service : aucun stock n'est géré",
+  "itemPriceFree": "Gratuit",
+  "itemPriceNotSold": "Non vendu",
   "journalBlocked": "Ces types d’écriture n’ont pas encore de compte : {roles}.",
   "journalBlockedDocuments": "Ces documents n’ont pas pu être comptabilisés : {documents}",
   "journalFecMissingRate": "Ces documents sont dans une autre devise que celle de la comptabilité et aucun taux de change n'est enregistré pour eux ; le FEC n'a pas été écrit : {documents}",
@@ -17698,6 +17710,8 @@
       }
     }
   },
+  "lineItemNotBought": "N’est plus acheté",
+  "lineItemNotSold": "N’est plus vendu",
   "lineLess": "Fermer les détails de cette ligne",
   "lineMore": "Plus sur cette ligne",
   "lineMoreParts": "Livraison partielle",
@@ -23115,6 +23129,7 @@
     "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
   },
   "purchaseOrderItem": "Article du catalogue",
+  "purchaseOrderItemsNotBought": "{count, plural, one{{count} article n’est pas acheté} other{{count} articles ne sont pas achetés}}",
   "purchaseOrderLastPaid": "Dernier prix payé : {amount} le {date}",
   "@purchaseOrderLastPaid": {
     "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
@@ -27871,6 +27886,10 @@
   "searchWordsFunctionWorkingHours": "ouverture, fermeture, fermé",
   "searchWordsFunctionWorkspaceBranding": "logo, apparence, charte graphique",
   "searchWordsMemberTime": "feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter",
+  "searchWordsPageItems": "pas à vendre, non vendu, acheté seulement, je vends cet article, j’achète cet article, j'achète, gratuit, offert, cadeau, consommables",
+  "@searchWordsPageItems": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
+  },
   "searchWordsSettingBookingCheckInLeewayMinutes": "arriver en avance, arrivée, trop tôt",
   "searchWordsSettingCalendarHours": "horaires, ouverture, début de journée",
   "searchWordsSettingCalendarWeekdays": "week-end, samedi, dimanche",
@@ -32584,10 +32603,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditInventoryUnitFixed": "Figée : le stock a déjà bougé dans cette unité.",
-  "@stockEditInventoryUnitFixed": {
-    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
-  },
   "stockEditItemTitle": "Réglages du stock de {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -32601,7 +32616,7 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditPurchasable": "Peut être acheté",
+  "stockEditPurchasable": "J’achète cet article",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32621,7 +32636,7 @@
   "@stockEditSave": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditSellable": "Peut être vendu",
+  "stockEditSellable": "Je vends cet article",
   "@stockEditSellable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32799,6 +32814,8 @@
   "stockItemAddTitle": "Ajouter un article",
   "stockItemAttentionLow": "Stock bas",
   "stockItemAttentionNoPrice": "Sans prix",
+  "stockItemCodeCheckHint": "Le dernier chiffre ne correspond pas aux autres. Vérifiez le code, ou enregistrez-le tel quel.",
+  "stockItemCodeTakenBy": "« {name} » a déjà ce code.",
   "stockItemEditDetails": "Modifier l’article",
   "stockItemEditGroup": "Changer de groupe",
   "stockItemEditHome": "Changer l’emplacement de rangement",
@@ -32811,20 +32828,21 @@
   "stockItemFactVat": "TVA",
   "stockItemFilterAll": "Tous les articles",
   "stockItemFilterNoHome": "Sans emplacement de rangement",
+  "stockItemFixedOnceMoved": "Ne peut plus être changé dès que le stock a bougé.",
   "stockItemFormBeforeVat": "{net} HT · TVA {rate}",
   "stockItemFormMoved": "Quelqu’un d’autre a modifié cet article entre-temps. Enregistré maintenant : {stored}. Vérifiez les champs et enregistrez à nouveau.",
   "stockItemFormPartly": "Enregistré : {saved}. Non enregistré : {open}. {reason}",
   "stockItemFormPriceVat": "Prix TTC",
   "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
   "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
-  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement et l’unité de vente sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement, l’unité de vente et le fait de vendre ou d’acheter l’article sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemNewBarcode": "Code-barres (facultatif)",
   "stockItemNewHome": "Emplacement d’origine (facultatif)",
   "stockItemNewName": "Nom",
   "stockItemNewNameRequired": "Donnez un nom à l’article.",
   "stockItemNewNoHome": "Aucun pour l’instant",
   "stockItemNewOption": "Créer un nouvel article",
-  "stockItemNewPriceInvalid": "Saisissez un prix, ou laissez vide.",
+  "stockItemNewPriceInvalid": "Ce n’est pas un prix. Saisissez-en un comme 4,50, ou 0 si l’article est gratuit.",
   "stockItemNewTitle": "Nouvel article",
   "stockItemNewUnit": "Compté en",
   "stockItemNoGroup": "Dans aucun groupe",
@@ -32835,14 +32853,18 @@
   "stockItemPartItem": "le nouvel article",
   "stockItemPartSaleUnit": "unité de vente",
   "stockItemPartService": "nom, prix, taux de TVA et description",
-  "stockItemPartSettings": "unité et code-barres",
+  "stockItemPartSettings": "unité, code-barres et le fait de le vendre ou de l’acheter",
   "stockItemPlacesTitle": "Où il se trouve",
+  "stockItemPriceAsk": "Combien coûte-t-il ? Saisissez 0 s’il est gratuit.",
   "stockItemSectionGroupTags": "Groupe et puces",
   "stockItemSectionOverview": "Aperçu",
   "stockItemSectionStock": "Stock",
   "stockItemSectionSuppliers": "Articles fournisseur",
   "stockItemSectionVariants": "Variantes",
   "stockItemSeeWhere": "Voir tous les emplacements",
+  "stockItemSellInDetails": "Activez-le dans les détails de l’article, où le prix est demandé.",
+  "stockItemTrackingStays": "Le stock a bougé depuis le {date}, le suivi reste donc le même.",
+  "stockItemUnitStays": "Le stock a bougé depuis le {date}, l’unité reste donc la même.",
   "stockItemsEmpty": "Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
@@ -34984,6 +35006,7 @@
   "takeOnNoLines": "Il n’y a aucune ligne sous les titres des colonnes. Écrivez une ligne par fiche, enregistrez le fichier et choisissez-le à nouveau.",
   "takeOnNoLinesSheets": "La première feuille n’a aucune ligne sous les titres, et seule la première est lue. Placez la bonne feuille en premier, enregistrez le fichier et choisissez-le à nouveau. Ces feuilles contiennent des données :",
   "takeOnNoTable": "Ce fichier n’est pas un tableau. Enregistrez votre tableau en classeur Excel (.xlsx) ou en CSV et choisissez ce fichier.",
+  "takeOnNotForSale": "{count, plural, =0{{shown} ligne n’a pas de prix ({names}).} one{{shown} ligne n’a pas de prix : l’article est importé comme non vendu ({names}).} other{{shown} lignes n’ont pas de prix : les articles sont importés comme non vendus ({names}).}}",
   "takeOnNotReached": "La connexion a été perdue. Réessayez : tout reprend là où cela s’est arrêté, et rien n’est importé deux fois.",
   "takeOnNotYet": "Rien n’est encore importé.",
   "takeOnNotYetAfter": "{parts}. Rien n’est encore importé.",

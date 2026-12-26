@@ -184,6 +184,7 @@
   "user.money.stock.registry": "El registro de artículos",
   "user.money.stock.actions": "Actuar sobre un artículo desde la lista",
   "user.money.stock.item": "La página de un artículo",
+  "user.money.stock.item-form": "Nuevo artículo y Editar el artículo",
   "user.money.stock.groups": "Grupos de artículos",
   "user.money.stock.labels": "Etiquetas de estante y de precio",
   "user.money.stock.scanning": "Trabajar con un escáner",

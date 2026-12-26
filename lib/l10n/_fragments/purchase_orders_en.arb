@@ -201,5 +201,18 @@
   },
   "@purchaseOrderSummaryVat": {
     "description": "#3608 the order's VAT"
+  },
+  "lineItemNotBought": "No longer bought",
+  "@lineItemNotBought": {
+    "description": "Under the item of a line of a purchase order or a supplier's bill being typed: the line keeps it, new lines are not offered it"
+  },
+  "purchaseOrderItemsNotBought": "{count, plural, one{{count} item is not bought} other{{count} items are not bought}}",
+  "@purchaseOrderItemsNotBought": {
+    "description": "Under the lines of a purchase order: goods whose switch \"I buy this\" is off are not offered; beside it stands the way to the items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

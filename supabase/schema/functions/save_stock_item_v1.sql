@@ -167,9 +167,11 @@ begin
     if v_unit is not null and not (v_unit = any (v_resulting)) then
       perform public.stock_config_refuse(format('codes[%s].unit', i - 1), 'unit_unknown');
     end if;
-    if v_code = any (v_codes_seen)
-       or exists (select 1 from public.item_codes c
-                   where c.workspace_id = p_workspace_id and c.code = v_code and c.item_id <> p_item_id) then
+    perform public.refuse('DKG11', jsonb_build_object('field', format('codes[%s].code', i - 1), 'reason', 'code_duplicate',
+                                                      'item_id', s.id, 'item_name', s.name), 'another item has this code')
+       from public.item_codes c join public.services s on s.id = c.item_id
+      where c.workspace_id = p_workspace_id and c.code = v_code and c.item_id <> p_item_id;
+    if v_code = any (v_codes_seen) then
       perform public.stock_config_refuse(format('codes[%s].code', i - 1), 'code_duplicate');
     end if;
     v_codes_seen := v_codes_seen || v_code;

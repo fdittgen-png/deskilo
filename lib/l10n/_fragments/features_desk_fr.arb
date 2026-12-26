@@ -18,5 +18,7 @@
   "featureSwitchOnTitle": "Activer {feature} ?",
   "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
   "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
-  "featureComesOnWith": "{feature} : s’active avec {needs}"
+  "featureComesOnWith": "{feature} : s’active avec {needs}",
+  "featureNeededHere": "Nécessite la fonction « {function} », qui est désactivée.",
+  "featureNeededWho": "Le propriétaire de l’entreprise peut l’activer, ou une personne ayant le droit « {right} »."
 }

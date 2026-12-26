@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/item_price.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/state/settled_value.dart';
@@ -134,7 +135,7 @@ class StockItemVariantsSection extends ConsumerWidget {
                   title: v.label,
                   subtitle: v.priceCents == null
                       ? null
-                      : format.money(v.priceCents!),
+                      : ItemPrice.words(context.l10n, v.priceCents!, format.money),
                 ),
             ],
           ),

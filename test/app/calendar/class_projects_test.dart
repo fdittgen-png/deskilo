@@ -47,7 +47,7 @@ void main() {
   });
 
   testWidgets('work that cannot be read says so with Try again, and then stands there', (tester) async {
-    final door = _door()..failures['list'] = Exception('down');
+    final door = _door()..failures['dated'] = Exception('down');
     await _pump(tester, door);
     final again = find.byKey(const ValueKey('inline-banner-action'));
     expect(again, findsOneWidget);
@@ -63,6 +63,6 @@ void main() {
     await _pump(tester, door, projects: false);
     expect(find.byTooltip('By room'), findsOneWidget);
     expect(find.byTooltip('By project'), findsNothing);
-    expect(door.callsOf('list'), isEmpty);
+    expect([...door.callsOf('projects'), ...door.callsOf('dated')], isEmpty);
   });
 }

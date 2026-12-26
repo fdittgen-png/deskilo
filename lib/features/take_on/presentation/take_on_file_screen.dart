@@ -306,6 +306,10 @@ class _Standing extends StatelessWidget {
             child: Text(standing.headline, style: theme.textTheme.titleMedium),
           ),
           if (standing.note case final note?) ...[const SizedBox(height: AppSpacing.xs), Text(note)],
+          if (standing.unpriced case final unpriced?) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(unpriced, key: const ValueKey('take-on-not-for-sale')),
+          ],
           if (standing.part case final part?) ...[
             const SizedBox(height: AppSpacing.md),
             LinearProgressIndicator(value: part, semanticsLabel: standing.headline),

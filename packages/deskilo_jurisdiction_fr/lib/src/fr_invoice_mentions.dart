@@ -2,11 +2,13 @@
 //
 // #3429 (of #3328) -- what French law adds to an invoice: the category of the
 // operation (CGI ann. II art. 242 nonies A, since the 2026 e-invoicing reform).
-// A workspace supplies services. Moved from the invoice model, text unchanged.
+// The invoice states whether it bills deliveries of goods, supplies of services or
+// both (Service-Public, F31808: the information and its terms, no fixed
+// sentence); where its lines do not say it, nothing is stated.
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
 /// Bumped in the same commit as any change of the lines this add-on states.
-const frInvoiceMentionsImplementationVersion = '2';
+const frInvoiceMentionsImplementationVersion = '3';
 
 /// The French invoice mentions.
 class FrInvoiceMentions extends InvoiceMentionsContribution {
@@ -76,7 +78,14 @@ class FrInvoiceMentions extends InvoiceMentionsContribution {
 
   @override
   List<String> mentions(InvoiceMentionContext context) => [
-    if (context.sellerVatRegistered)
-      "Cat\u00e9gorie de l'op\u00e9ration : prestation de services.",
+    if (context.sellerVatRegistered) ?_categoryLine(context.operationCategory),
   ];
 }
+
+/// The line that states [category]; null where it is not known.
+String? _categoryLine(OperationCategory category) => switch (category) {
+  OperationCategory.goods => "Catégorie de l'opération : livraison de biens.",
+  OperationCategory.services => "Catégorie de l'opération : prestation de services.",
+  OperationCategory.both => "Catégorie de l'opération : livraison de biens et prestation de services.",
+  OperationCategory.unknown => null,
+};

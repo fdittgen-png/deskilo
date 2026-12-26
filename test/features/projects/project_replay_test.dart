@@ -146,10 +146,10 @@ void main() {
     await tester.tap(find.text(en.projectsLogTime));
     await settle(tester);
     await _type(tester, 'sell', '80');
-    final reads = door.callsOf('list').length;
+    final reads = door.callsOf('entries').length;
     await _tap(tester, 'project-editor-save');
     expect(find.text('This event is already logged as time.'), findsOneWidget);
-    expect(door.callsOf('list').length, greaterThan(reads));
+    expect(door.callsOf('entries').length, greaterThan(reads));
   });
 
   testWidgets('what the server refuses by name stands at its field', (tester) async {

@@ -2,10 +2,12 @@
 //
 // #4350 -- the services of the Demo's reference business that its owner may start keeping as stock
 // items, and the ones kept so far in this session. An item IS a service whose stock setting is on: the
-// Demo's shop keeps five from the start; turning the setting on for another one adds it to the one
+// Demo's shop keeps some from the start; turning the setting on for another one adds it to the one
 // goods ledger, to the items page and to what the moves and the counts offer. Nothing leaves the
 // process, and a reset of the Demo forgets them.
 import 'package:deskilo/features/stock/domain/stock_page.dart';
+
+import 'demo_stock_ledger.dart';
 
 /// The Demo's services that are not items yet, and the ones that became items.
 class DemoStockCandidates {
@@ -14,8 +16,8 @@ class DemoStockCandidates {
   /// Every service of the business (id, name), as the Demo's catalogue holds them.
   final Future<List<({String id, String name})>> Function() _services;
 
-  /// The ids of the five items the shop keeps from the start.
-  static const _start = {'demo-item-beans', 'demo-item-milk', 'demo-item-mugs', 'demo-item-shirt', 'demo-item-syrup'};
+  /// The ids of the items the shop keeps from the start: none of them can become an item again.
+  static final Set<String> _start = {for (final item in DemoStockLedger.items) item.id};
 
   /// The services turned into items in this session, in the order they were.
   final List<StockItem> added = [];

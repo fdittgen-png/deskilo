@@ -3,6 +3,7 @@
 // The projects screens over a scripted projects door: one customer, one
 // supplier, a book the test writes, every call recorded, and the operations
 // the server refuses.
+import 'package:deskilo/core/demo/data/demo_project_parts.dart';
 import 'package:deskilo/core/demo/data/demo_projects.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
@@ -15,6 +16,8 @@ import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/projects/data/project_repository.dart';
+import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/presentation/project_record_screen.dart';
 import 'package:deskilo/features/projects/presentation/projects_screen.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
@@ -94,7 +97,11 @@ ProjectRow entry(
   'bill': bill,
 };
 
-/// The scripted door: [projects] and [entries] answer `list`; an operation
+/// The projects of [repository] with the entries of 'p-1', as its page reads them.
+Future<ProjectBook> openBook(ProjectRepository repository, String w) async =>
+    (await repository.projects(w)).withWork(await repository.work(w, 'p-1'));
+
+/// The scripted door: [projects] and [entries] answer the parts of the book; an operation
 /// in [refused] throws, one in [failures] throws its error; [answers] gives
 /// an operation its object.
 class FakeProjectDoor {
@@ -117,7 +124,9 @@ class FakeProjectDoor {
     calls.add((op, data));
     if (refused.contains(op)) throw StateError('refused $op');
     if (failures[op] case final error?) throw error;
-    if (op == 'list') return {'projects': projects, 'entries': entries};
+    if (demoProjectParts.contains(op)) {
+      return demoProjectPart({'projects': projects, 'entries': entries}, op, data, buys: true);
+    }
     return answers[op] ?? {};
   }
 }

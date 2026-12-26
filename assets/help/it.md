@@ -4131,6 +4131,8 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 
 **Le righe rifiutate.** Ognuna dice perché, per esempio perché manca un nome o perché un numero compare due volte. Le altre righe si possono importare senza di essa. **Salva le righe rifiutate** Le dà una tabella con queste sole righe, ognuna con la sua riga nel file e il motivo. Le corregga in quella tabella e la importi come ogni altra.
 
+**Articoli senza prezzo.** Una riga con il prezzo vuoto viene importata come articolo non in vendita. Il risultato dice quanti sono e nomina i primi. Scriva 0 per ciò che è gratuito. Per vendere più tardi un articolo del genere, lo apra, scelga **Modifica l’articolo** e attivi **Vendo questo articolo**: il modulo chiede il prezzo.
+
 **Numeri vecchi e nuovi.** Quando clienti, fornitori o articoli sono stati importati, **Salva i numeri vecchi e nuovi** Le dà una tabella con il numero nel vecchio sistema accanto al numero attuale. Per un articolo è il codice a barre.
 
 **Annullare l’importazione di un file.** Apra il file sotto **File importati finora** e scelga **Altro** → **Annulla l’importazione di questo file**. L’app chiede **Annullare l’importazione di questo file?** e dice che cosa succede. Scelga **Annulla l’importazione** o **Lasciare com’è**. Clienti e fornitori passano in archivio, gli articoli vengono disattivati e le quantità escono di nuovo dal magazzino con un movimento proprio. Nulla viene eliminato, e lo stesso file si può importare di nuovo. Finché una delle voci è in uso, per esempio un cliente che ha una fattura, l’importazione non viene annullata, e la pagina elenca che cosa lo impedisce.
@@ -4217,6 +4219,7 @@ Lei vuole un’unica lista che dica, per ogni articolo e variante, che cos’è,
 Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, il suo prezzo, ciò che è disponibile e la sua ubicazione abituale, e un contrassegno quando all’articolo manca qualcosa: *Scorta bassa* o *Senza prezzo*. Su un telefono ogni articolo è una scheda; su un tablet tenuto in orizzontale o su un computer gli articoli formano una tabella con le colonne **Nome**, **Prezzo IVA inclusa**, **IVA**, **Disponibile**, **Ubicazione abituale**, **Gruppo** e **Stato**, ordinata con un clic su **Nome**, **Prezzo IVA inclusa** o **Disponibile**. Un’attività che non applica l’IVA vede **Prezzo** e nessuna colonna **IVA**. Un solo clic su un articolo lo apre, per vedere e modificare tutto ([La pagina di un articolo](help:user.money.stock.item)); può anche agire dalla lista ([Agire su un articolo dalla lista](help:user.money.stock.actions)).
 
 - **Filtri** per un’ubicazione per vedere ciò che vi è sistemato e nelle ubicazioni sottostanti, oppure scelga il chip *Senza ubicazione abituale* per vedere ciò che non ne ha. Il chip compare solo finché ha più di una posizione, come il *Nessuna ubicazione abituale* in grigio su un articolo: non è un avviso.
+- **Non in vendita e gratuito.** Un articolo che Lei non vende mostra **Non in vendita** al posto di un prezzo. Il chip *Gratuito* tiene gli articoli attivi che vende al prezzo di 0; *Tutti gli articoli* riporta gli altri.
 - **Cerchi** per nome, codice a barre o indirizzo. Digitare o scansionare un codice a barre nella ricerca e confermare apre quell’articolo.
 - Le liste lunghe si caricano a pagine: scelga *Mostra altri*.
 - Finché non c’è alcun articolo, la pagina dice *Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.* e offre **Aggiungi un articolo**.
@@ -4248,19 +4251,11 @@ Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogn
 
 Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia clic sulla sua riga o prema Invio su di essa: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la spunta. L’indirizzo nomina l’articolo aperto: un collegamento o un ricaricamento apre lo stesso, e tornare indietro lo chiude. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
 
-- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica l’articolo** apre il modulo con lo stesso nome.
+- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica l’articolo** apre [il modulo con lo stesso nome](help:user.money.stock.item-form).
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
-
-**Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
-
-- **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
-- **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
-- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
-- **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
-- **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
 **Da sapere**
 
@@ -4270,6 +4265,36 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 
 **Vedi anche:** [Il registro degli articoli](help:user.money.stock.registry) · [Gruppi di articoli](help:user.money.stock.groups)
+
+### Nuovo articolo e Modifica l’articolo
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista o entrambe le cose.
+
+**Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, se Lei vende e acquista l’articolo, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
+
+**A che cosa serve l’articolo.** Lo dicono due interruttori; in un nuovo articolo sono entrambi attivi.
+
+- **Vendo questo articolo** lo propone in una fattura, in un preventivo e in un ordine cliente, e alla cassa. Lo disattivi per ciò che consuma Lei: il modulo non chiede allora alcun prezzo e la lista dice **Non in vendita**. Un prezzo precedente resta conservato e ricompare quando lo riattiva.
+- **Acquisto questo articolo** lo propone in un ordine di acquisto e in una fattura fornitore.
+- Una riga che ha già l’articolo lo mantiene e dice **Non più venduto** o **Non più acquistato**. Nulla di ciò che ha scritto cambia.
+
+**Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
+
+**Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo e **Modifica unità, codici e tracciamento** dicono da quando.
+
+**Un codice già in uso.** Se un altro articolo ha già il codice, il modulo nomina quell’articolo. **Apra** lo mostra sopra il Suo modulo, che mantiene ciò che ha scritto.
+
+**Da un ordine di acquisto.** L’elenco **Articolo del catalogo** di una riga termina con **Nuovo articolo**, che apre questo modulo, e **Nuovo servizio**, per ciò che non tiene a magazzino. Il Suo ruolo decide quali vede. Ciò che crea compare subito nella riga. Se nell’elenco manca un articolo, il suo interruttore **Acquisto questo articolo** è disattivato: l’ordine dice sotto le righe quanti articoli non vengono acquistati, e **Articoli** La porta da loro.
+
+- **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
+- **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
+- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
+- **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
+
+**Vedi anche:** [La pagina di un articolo](help:user.money.stock.item) · [Il registro degli articoli](help:user.money.stock.registry)
 
 ### Gruppi di articoli
 
@@ -8457,7 +8482,7 @@ Vuole che le Sue fatture Le somiglino: logo, impaginazione, testi.
 - Il modello cambia solo il PDF. L'XML della fattura elettronica non viene mai toccato.
 - Una fattura emessa conserva l'originale con cui è stata emessa: un modello cambiato in seguito cambia solo le fatture emesse dopo. Immagini che rendono una fattura più grande di quanto possa essere un originale impediscono di conservarne l'originale; usi immagini più piccole.
 - Chiunque abbia il permesso di progettare i documenti può farlo.
-- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata.
+- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata. Questa stampa sotto i totali le diciture richieste dalla legge, come quando l'IVA diventa esigibile, le condizioni di pagamento e le penali di ritardo; lo stesso vale per le fatture raggruppate stampate dietro una fattura.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor)
 
@@ -10617,6 +10642,8 @@ Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Sch
 | Disattiva una funzionalità madre | Non cancella le scelte delle sue funzionalità figlie. Restano memorizzate come le aveva impostate, ma non fanno nulla; la riga dice «In attesa della funzione qui sopra: attivala e anche questa torna a funzionare». |
 | Riattiva la funzionalità madre | Le figlie che erano attive tornano subito a funzionare. |
 | Disattiva un intero processo o sottoprocesso mentre qualcosa ne ha ancora bisogno | Rifiuta e indica chi ne ha bisogno («… è ancora necessaria per: …»), a meno che non scelga **Disattiva comunque, conserva le impostazioni** o di disattivare anche le dipendenti. |
+
+Alcuni pulsanti richiedono una seconda funzionalità oltre a quella della loro pagina: **Fattura ora**, nella prenotazione di una sala noleggiata, richiede **Fatture singole**, e **Aggiungi un contratto** richiede **Scorte dalle spese**. Finché la seconda è disattivata, il pulsante resta al suo posto, inattivo, e sotto l’app dice: «Richiede la funzione «Fatture singole», che è disattivata.» Chi può attivare le funzionalità trova **Attivare** accanto alla frase: l’app chiede prima conferma dove la chiede anche l’elenco degli interruttori, poi il pulsante funziona subito, sulla stessa pagina e con ciò che aveva già scritto. Gli altri leggono chi può attivarla.
 
 **Da sapere**
 

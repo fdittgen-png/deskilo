@@ -126,7 +126,7 @@ select 'unit', 'item_units_save_v1', b.kase, pg_temp.door(1, format('select publ
 -- the inventory unit and an item's or a group's sale unit
 insert into matrix (field, door, kase, got)
 select 'unit', 'create_stock_item_v1', b.kase, pg_temp.door(1, format('select public.create_stock_item_v1(%L, gen_random_uuid(), %L::jsonb)',
-  pg_temp.u(101), jsonb_build_object('name', 'Crates ' || b.n, 'inventory_unit', b.unit))) from bad b order by b.n;
+  pg_temp.u(101), jsonb_build_object('name', 'Crates ' || b.n, 'price_cents', 100, 'inventory_unit', b.unit))) from bad b order by b.n;
 insert into matrix (field, door, kase, got)
 select 'unit', 'save_stock_item_v1 inventory unit', b.kase, pg_temp.door(1, format('select public.save_stock_item_v1(%L, %L, %s, gen_random_uuid(), %L::jsonb)',
   pg_temp.u(101), pg_temp.u(301), pg_temp.rev(301), jsonb_build_object('stockable', true, 'purchasable', true, 'sellable', true, 'inventory_unit', b.unit,

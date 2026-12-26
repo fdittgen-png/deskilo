@@ -173,11 +173,11 @@ void main() {
       expect(_key('project-entry-assign-e-2'), findsNothing);
       expect(_key('project-entry-done-t-1'), findsNothing);
 
-      var reads = door.callsOf('list').length;
+      var reads = door.callsOf('entries').length;
       door.entries[0]['done_on'] = '2026-12-12';
       await _press(tester, 'project-entry-done-e-1');
       expect(door.callsOf('done').single.$2, containsPair('id', 'e-1'));
-      expect(door.callsOf('list').length, greaterThan(reads));
+      expect(door.callsOf('entries').length, greaterThan(reads));
       expect(_card(tester, 'e-1').last, endsWith(' · Noah · done on Dec 12, 2026'));
 
       door.entries[1]['done_on'] = null;
@@ -185,7 +185,7 @@ void main() {
       expect(door.callsOf('reopen').single.$2, containsPair('id', 'e-2'));
       expect(_key('project-entry-done-e-2'), findsOneWidget);
 
-      reads = door.callsOf('list').length;
+      reads = door.callsOf('entries').length;
       await _press(tester, 'project-entry-assign-e-3');
       expect(find.text('Who does Review?'), findsOneWidget);
       expect(_list(tester).value, (member: null));
@@ -195,7 +195,7 @@ void main() {
       final sent = door.callsOf('assign').single.$2;
       expect((sent['id'], sent['worker'], sent['expected_worker']), ('e-3', 'm-4', null));
       expect(_key('project-assign-save'), findsNothing);
-      expect(door.callsOf('list').length, greaterThan(reads));
+      expect(door.callsOf('entries').length, greaterThan(reads));
       expect(_card(tester, 'e-3').last, endsWith(' · Lea'));
     });
   }
@@ -320,7 +320,7 @@ void main() {
       openProjectAssign(
         tester.element(_key('project-tabs')),
         workspaceId: 'ws-2',
-        book: const ProjectBook(projects: [], entries: [event]),
+        book: const ProjectBook(entries: [event]),
         event: event,
       ),
     );

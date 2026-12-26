@@ -207,7 +207,7 @@ void main() {
     });
 
     testWidgets('on a $size, a book that cannot be read says so beside the figures', (tester) async {
-      final door = _door()..refused.add('list');
+      final door = _door()..refused.add('entries');
       await _open(tester, door, size: size);
       expect(_key('projects-retry'), findsWidgets);
       _says(tester, ['25 h', '€252.00']);

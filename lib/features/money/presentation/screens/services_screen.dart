@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/item_price.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
@@ -19,6 +20,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/item_offer.dart';
 import '../../domain/public_page.dart';
 import '../../domain/service_item.dart';
 import '../../domain/service_room_kinds.dart';
@@ -238,7 +240,7 @@ class ServicesScreen extends ConsumerWidget {
         numeric: true,
         flex: 2,
         sortKey: (s) => s.priceCents,
-        cell: (_, s) => muted(s, look.currency.formatMinor(s.priceCents)),
+        cell: (_, s) => muted(s, ItemPrice.cell(l10n, s.priceCents, look.currency.formatMinor, sold: ItemOffer.isSold(s))),
       ),
       RecordColumn(
         id: 'vat',
@@ -342,6 +344,7 @@ class _ServiceTile extends StatelessWidget {
         ? l10n.serviceOutOfStock
         : l10n.serviceStockCount(service.stock!);
     final minutes = service.durationMinutes;
+    final sold = ItemOffer.isSold(service);
     return ListTile(
       key: ValueKey('services-price-vat-included-${service.id}'),
       leading: Icon(
@@ -357,8 +360,8 @@ class _ServiceTile extends StatelessWidget {
       // #537 — a gross price under a VAT-charging regime NAMES its tax.
       subtitle: Text(
         [
-          currency.formatMinor(service.priceCents),
-          if (rate != null) l10n.priceVatIncluded(rate),
+          ItemPrice.cell(l10n, service.priceCents, currency.formatMinor, sold: sold),
+          if (rate != null && sold && service.priceCents != 0) l10n.priceVatIncluded(rate),
           // #4681 -- its promotion, whatever its dates
           if (service.promotion.priceCents case final promo?) l10n.servicePromoLine(currency.formatMinor(promo)),
           if (minutes != null) l10n.servicesDurationShort(minutes),

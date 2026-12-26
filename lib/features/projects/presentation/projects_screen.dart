@@ -78,7 +78,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final l10n = context.l10n;
     final w = ref.watch(currentWorkspaceProvider).value?.id;
     // the doors open on a book that was read: a new record is checked against it
-    final book = w == null ? null : ref.watch(projectBookProvider(w)).value;
+    final book = w == null ? null : ref.watch(projectListProvider(w)).value;
     final contacts = w == null ? null : watchProjectContacts(ref, w);
     void create(ProjectKind kind) => unawaited(_create(w!, kind, book!));
     if (_toAdd && w != null && book != null) _addOnce(w, book);
@@ -91,7 +91,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
             IconButton(
               key: const ValueKey('projects-refresh'),
               tooltip: l10n.projectsRefresh,
-              onPressed: () => ref.invalidate(projectBookProvider(w)),
+              onPressed: () => readProjectsAgain(ref, w),
               icon: const Icon(Icons.refresh),
             ),
             pageBarAction(
@@ -140,7 +140,7 @@ class _Body extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final read = ref.watch(projectBookProvider(workspaceId));
+    final read = ref.watch(projectListProvider(workspaceId));
     final error = read.error;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -171,7 +171,7 @@ class _Body extends ConsumerWidget {
                     error: error,
                     refusal: classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
                     retryKey: const ValueKey('projects-retry'),
-                    onRetry: () => ref.invalidate(projectBookProvider(workspaceId)),
+                    onRetry: () => ref.invalidate(projectListProvider(workspaceId)),
                   ),
                 )
               : _ProjectsTable(
