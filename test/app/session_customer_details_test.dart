@@ -12,7 +12,6 @@ import 'package:deskilo/features/sessions/data/in_memory_session_desk_customers.
 import 'package:deskilo/features/sessions/domain/session_desk_customers.dart';
 import 'package:deskilo/features/sessions/presentation/session_customer_pane.dart';
 import 'package:deskilo/features/sessions/providers/session_desk_customer_providers.dart';
-import 'package:deskilo/features/workspace/domain/managed_identity_read.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -33,6 +32,20 @@ const _lumi = BillingParty(subjectId: 'c-1', revision: 1, draft: BillingPartyDra
 const _boss = Member(id: 'm-boss', workspaceId: 'ws-1', userId: 'u-boss', isOwner: true, isAdmin: true, status: MemberStatus.active);
 const _tom = Member(id: 'm-tom', workspaceId: 'ws-1', userId: '', isAdmin: false, isOwner: false, status: MemberStatus.active);
 
+/// The members of the test, which counts how often a kept profile was read: the server writes every such read down.
+class _Profiles extends FakeWorkspaceRepository {
+  _Profiles() : super.withWorkspace();
+
+  /// The members whose profile was read, in order.
+  final read = <String>[];
+
+  @override
+  Future<PersonalInfo> managedIdentityOf(String memberId) {
+    read.add(memberId);
+    return super.managedIdentityOf(memberId);
+  }
+}
+
 /// The pane of [customer] at the desk, with [details] where the app puts it.
 Widget _inPane(DeskCustomer customer, Widget details) => DeskCustomerPane(
   workspaceId: 'ws-1',
@@ -42,13 +55,15 @@ Widget _inPane(DeskCustomer customer, Widget details) => DeskCustomerPane(
 );
 
 /// Shows the pane for [customer] to a reader who may keep the billing customers ([bills]) and runs the members ([admin]);
-/// [refused] is a client whose profile the reader is not named for. How often the desk was told of a save is in the list.
+/// [rule] says who may keep the client's profile, as the member list carries it. How often the desk was told of a save is in the list.
 Future<List<String>> _pump(
   WidgetTester tester,
   DeskCustomer customer, {
   bool bills = true,
   bool admin = true,
-  bool refused = false,
+  Member? reader,
+  Map<String, dynamic> rule = const {},
+  _Profiles? profiles,
   Size size = const Size(390, 800),
   Locale locale = const Locale('en'),
 }) async {
@@ -80,7 +95,7 @@ Future<List<String>> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(workspace: profiles),
         enabledFeaturesSyncProvider.overrideWithValue({
           WorkspaceFeature.sessions,
           WorkspaceFeature.billingCustomers,
@@ -94,12 +109,8 @@ Future<List<String>> _pump(
         mayManageBillingCustomersProvider.overrideWithValue(bills),
         billingCustomersProvider.overrideWith((ref, _) async => const [_lumi]),
         billingCustomersWithOneTimeProvider.overrideWith((ref, _) async => const [_lumi]),
-        myMemberProvider.overrideWith((ref) async => admin ? _boss : _boss.copyWith(isOwner: false, isAdmin: false)),
-        workspaceMembersProvider.overrideWith((ref) async => const [_boss, _tom]),
-        managedIdentityProvider.overrideWith(
-          (ref, _) async =>
-              refused ? const ManagedIdentityRead.refused() : const ManagedIdentityRead.loaded(PersonalInfo.empty),
-        ),
+        myMemberProvider.overrideWith((ref) async => reader ?? (admin ? _boss : _boss.copyWith(isOwner: false, isAdmin: false))),
+        workspaceMembersProvider.overrideWith((ref) async => [_boss, _tom.copyWith(managedAccess: rule)]),
       ],
       child: MaterialApp.router(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -152,8 +163,27 @@ void main() {
       expect(find.byKey(_own), findsNothing, reason: customer.name);
       await tester.pumpWidget(const SizedBox());
     }
-    await _pump(tester, _client, refused: true);
-    expect(find.byKey(_entry), findsNothing, reason: 'the profile names other keepers');
+  });
+
+  testWidgets('a profile that names its keepers is offered to them alone, an administrator or not', (tester) async {
+    const owners = {'roles': ['owner'], 'members': <String>[]};
+    const other = {'roles': ['admin'], 'members': ['m-other']};
+    const boss = {'roles': <String>[], 'members': ['m-boss']};
+    await _pump(tester, _client, rule: owners, reader: _boss.copyWith(isOwner: false));
+    expect(find.byKey(_entry), findsNothing, reason: 'an administrator, and the owners alone keep it');
+    await tester.pumpWidget(const SizedBox());
+    await _pump(tester, _client, rule: other, bills: false, admin: false);
+    expect(find.byKey(_entry), findsNothing, reason: 'neither the role nor the name');
+    await tester.pumpWidget(const SizedBox());
+    await _pump(tester, _client, rule: boss, bills: false, admin: false);
+    expect(find.byKey(_entry), findsOneWidget, reason: 'named, though no administrator');
+  });
+
+  testWidgets('opening the desk of a kept client reads nobody\'s address', (tester) async {
+    final profiles = _Profiles();
+    await _pump(tester, _client, profiles: profiles);
+    expect(find.byKey(_entry), findsOneWidget);
+    expect(profiles.read, isEmpty, reason: 'the server writes every read of a profile down');
   });
 
   testWidgets('it holds in German at every width with larger text', (tester) async {

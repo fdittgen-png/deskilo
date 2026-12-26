@@ -19,7 +19,6 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
-import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
@@ -28,6 +27,7 @@ import 'package:deskilo/features/money/presentation/screens/purchases_desk.dart'
 import 'package:deskilo/features/money/presentation/screens/service_fulfilment_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/service_fulfilments_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/suppliers_desk.dart';
+import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_bill_order_field.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_link_inbox.dart';

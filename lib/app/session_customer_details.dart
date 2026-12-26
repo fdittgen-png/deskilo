@@ -15,6 +15,7 @@ import '../features/money/domain/billing_customer.dart';
 import '../features/money/presentation/standalone/document_buyer.dart' show documentParties;
 import '../features/money/presentation/widgets/billing_customer_opener.dart';
 import '../features/sessions/domain/session_desk_customers.dart';
+import '../features/workspace/domain/managed_access.dart';
 import '../features/workspace/domain/member.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -40,20 +41,18 @@ class SessionCustomerDetails extends ConsumerWidget {
         .firstOrNull;
   }
 
-  /// Whether the reader may save the profile the business keeps for [customer]: they run the members, and the profile, which
-  /// can name its own keepers, does not refuse them.
-  bool _keepsProfile(WidgetRef ref, {required bool runsMembers}) {
-    if (!runsMembers || !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.managedProfiles)) return false;
+  /// Whether the reader may save the profile the business keeps for [customer], from the rule the member list carries. The
+  /// profile itself is read on its own page only: every read of it is written down as one.
+  bool _keepsProfile(WidgetRef ref, Member? reader) {
+    if (reader == null || !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.managedProfiles)) return false;
     final members = ref.watch(workspaceMembersProvider).value ?? const <Member>[]; // empty-ok: no entry before the read
-    final kept = members.any(
+    return members.any(
       (m) =>
           m.id == customer.memberId &&
           m.isManaged &&
-          (m.status == MemberStatus.active || m.status == MemberStatus.paused),
+          (m.status == MemberStatus.active || m.status == MemberStatus.paused) &&
+          ManagedAccess.fromJson(m.managedAccess).allows(reader),
     );
-    if (!kept) return false;
-    final read = ref.watch(managedIdentityProvider(customer.memberId));
-    return read.hasValue && !read.requireValue.refused;
   }
 
   /// Opens the billing record and tells the desk when it was saved.
@@ -71,9 +70,9 @@ class SessionCustomerDetails extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final runsMembers = ref.watch(myMemberProvider).value?.canAdminister ?? false;
+    final reader = ref.watch(myMemberProvider).value;
     if (customer.hasAccount) {
-      if (!runsMembers && !ref.watch(mayManageBillingCustomersProvider)) return const SizedBox.shrink();
+      if (!(reader?.canAdminister ?? false) && !ref.watch(mayManageBillingCustomersProvider)) return const SizedBox.shrink();
       return ListTile(
         key: const ValueKey('desk-customer-details-own'),
         leading: const Icon(Icons.contact_mail_outlined),
@@ -81,7 +80,7 @@ class SessionCustomerDetails extends ConsumerWidget {
       );
     }
     final record = _record(ref);
-    if (record == null && !_keepsProfile(ref, runsMembers: runsMembers)) return const SizedBox.shrink();
+    if (record == null && !_keepsProfile(ref, reader)) return const SizedBox.shrink();
     return ListTile(
       key: const ValueKey('desk-customer-details'),
       leading: const Icon(Icons.contact_mail_outlined),
