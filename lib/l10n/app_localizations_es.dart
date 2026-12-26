@@ -39644,7 +39644,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String overviewAttentionShown(int shown, int count) {
-    return 'Se muestran $shown de $count tareas';
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: 'muestran $shown',
+      one: 'muestra $shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tareas',
+      one: '$count tarea',
+    );
+    return 'Se $_temp0 de $_temp1';
   }
 
   @override

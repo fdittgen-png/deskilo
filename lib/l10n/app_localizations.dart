@@ -60737,7 +60737,7 @@ abstract class AppLocalizations {
   /// Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many
   ///
   /// In en, this message translates to:
-  /// **'Showing {shown} of {count} tasks'**
+  /// **'Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}'**
   String overviewAttentionShown(int shown, int count);
 
   /// The figures on memberships, places and passes, and the lists behind them

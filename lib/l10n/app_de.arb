@@ -20933,7 +20933,7 @@
   "overviewAppointmentsDefinition": "Die Termine, die heute und an den Tagen danach stattfinden. Ein abgesagter zählt nicht.",
   "overviewAppointmentsTitle": "Kommende Termine",
   "overviewAttentionAll": "{count, plural, one{Liste ansehen} other{Alle {count} ansehen}}",
-  "overviewAttentionShown": "{shown} von {count} Aufgaben",
+  "overviewAttentionShown": "{shown, plural, one{{shown}} other{{shown}}} von {count, plural, one{{count} Aufgabe} other{{count} Aufgaben}}",
   "overviewClassPlacesAhead": "Gebuchte Plätze, {days, plural, one{nächster {days} Tag} other{nächste {days} Tage}}",
   "overviewClassPlacesDefinition": "Die angesetzten Kurse {days, plural, one{des nächsten {days} Tages} other{der nächsten {days} Tage}}, heute eingeschlossen: wie viele ihrer Plätze belegt sind. Abgesagte Kurse und Termine zählen nicht.",
   "overviewClassPlacesOf": "{taken} von {places}",

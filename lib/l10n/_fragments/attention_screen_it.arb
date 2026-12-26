@@ -9,7 +9,7 @@
   "attentionKindConfiguration": "Configurazione che non fa ciò che dice",
   "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
   "attentionKindSpoken": "{kind}, {count, plural, one{1 riga} other{{count} righe}}",
-  "overviewAttentionShown": "{shown} di {count} attività mostrate",
+  "overviewAttentionShown": "{shown, plural, one{{shown}} other{{shown}}} di {count, plural, one{{count} attività mostrata} other{{count} attività mostrate}}",
   "overviewAttentionAll": "{count, plural, one{Vedi la lista} other{Vedi tutte ({count})}}",
   "attentionKindYours": "Per lei",
   "attentionSettleClassPlaces": "{count, plural, one{{count} posto a lezione o corso da pagare, {amount}} other{{count} posti a lezione o corso da pagare, {amount}}}",

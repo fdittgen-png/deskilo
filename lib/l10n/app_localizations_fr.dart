@@ -39821,14 +39821,26 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Voir les $count',
-      one: 'Voir la liste',
+      one: 'Voir la liste ($count)',
     );
     return '$_temp0';
   }
 
   @override
   String overviewAttentionShown(int shown, int count) {
-    return '$shown tâches affichées sur $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown tâches affichées',
+      one: '$shown tâche affichée',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return '$_temp0 sur $_temp1';
   }
 
   @override

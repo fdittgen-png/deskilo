@@ -576,7 +576,7 @@ You open the space and want to see first what needs you, then the figures you ma
 **Steps**
 
 1. Open [Overview](https://fdittgen-png.github.io/deskilo/#/workspace-overview).
-2. Read **Needs attention**: your own tasks, and a line for the whole space counting the requests nobody has decided yet, yours or not. "Nothing needs you" means there is nothing.
+2. Read **Needs attention**: what waits for you, and a line counting the requests nobody in the space has decided yet. "Nothing needs you" means there is nothing.
 3. Read **Key indicators**: the four figures that tell most about your kind of business stand first. Tap a tile to open where its figure comes from.
 4. Tap **More figures** for the others, grouped as **Capacity**, **Sales**, **Purchases**, **Cash** and **People**.
 5. Tap **Customize** to pin the tiles you want, in your order.

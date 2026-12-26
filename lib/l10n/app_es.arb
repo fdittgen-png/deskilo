@@ -20933,7 +20933,7 @@
   "overviewAppointmentsDefinition": "Las citas que tienen lugar hoy y los días siguientes. Una cancelada no cuenta.",
   "overviewAppointmentsTitle": "Próximas citas",
   "overviewAttentionAll": "{count, plural, one{Ver la lista} other{Ver las {count}}}",
-  "overviewAttentionShown": "Se muestran {shown} de {count} tareas",
+  "overviewAttentionShown": "Se {shown, plural, one{muestra {shown}} other{muestran {shown}}} de {count, plural, one{{count} tarea} other{{count} tareas}}",
   "overviewClassPlacesAhead": "Plazas reservadas, {days, plural, one{próximo {days} día} other{próximos {days} días}}",
   "overviewClassPlacesDefinition": "Las clases previstas {days, plural, one{del próximo {days} día} other{de los próximos {days} días}}, hoy incluido: cuántas de sus plazas están ocupadas. Las clases canceladas y las citas no cuentan.",
   "overviewClassPlacesOf": "{taken} de {places}",

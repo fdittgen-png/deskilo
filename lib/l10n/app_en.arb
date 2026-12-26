@@ -52614,7 +52614,7 @@
       }
     }
   },
-  "overviewAttentionShown": "Showing {shown} of {count} tasks",
+  "overviewAttentionShown": "Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}",
   "@overviewAttentionShown": {
     "description": "Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many",
     "placeholders": {
