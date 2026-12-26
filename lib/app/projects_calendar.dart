@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #5012 (S2) -- the projects' dated work on the calendar, composed where the app is assembled: the calendar does not
-// import the projects, so the app reads the project book and hands the hub its dated entries as calendar items. Only
+// import the projects, so the app reads the dated entries of the days shown and hands them to the hub as calendar items. Only
 // the work that carries a date and an hour shows (a recorded time, a task with its hour), each in the projects'
 // own section of its day, opening its project; undated work and the project itself stay off the calendar. On another
 // member's calendar, the work that member does, whoever filed it; a server of before does not say who does it, and there
@@ -34,7 +34,10 @@ bool _offered(WidgetRef ref) {
 AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to, {String? memberId}) {
   final workspace = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
   if (workspace == null) return const AsyncData([]);
-  final book = ref.watch(projectBookProvider(workspace));
+  final book = projectsWithWork(
+    ref.watch(projectListProvider(workspace)),
+    ref.watch(projectDatedWorkProvider((workspaceId: workspace, from: from, to: to))),
+  );
   if (memberId == null) return book.whenData((book) => projectCalendarItems(book, from, to));
   if (book.value?.knowsTeam ?? true) {
     return book.whenData((book) => projectCalendarItems(book, from, to, worker: memberId));
@@ -49,9 +52,15 @@ AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to,
   return book.whenData((book) => projectCalendarItems(book, from, to, recordedBy: account));
 }
 
-void _retry(WidgetRef ref) => ref
-  ..invalidate(projectBookProvider)
-  ..invalidate(workspaceMembersProvider);
+/// Asks again for the days shown and the members, and for the projects when it was they that could not be read.
+void _retry(WidgetRef ref) {
+  final workspace = ref.read(currentWorkspaceProvider).value?.id;
+  // #4414 kept: the hub draws the failure; here it only decides what is asked again
+  if (workspace != null && ref.read(projectListProvider(workspace)).hasError) ref.invalidate(projectListProvider);
+  ref
+    ..invalidate(projectDatedWorkProvider)
+    ..invalidate(workspaceMembersProvider);
+}
 
 /// The entries of [book] dated in `[from, to)` (with [worker], those that member does; with [recordedBy], those that
 /// account recorded), as calendar items of the projects' kind: the entry's label (else its project's title), its project

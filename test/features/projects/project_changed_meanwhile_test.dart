@@ -91,7 +91,7 @@ void main() {
     await _type(tester, 'hours', '20');
     await _press(tester);
     expect(_save, findsNothing);
-    expect(_ops(door), ['update', 'list'], reason: 'the read is the page behind the form');
+    expect(_ops(door), ['update', 'projects'], reason: 'the read is the page behind the form');
     expect(_revisions(door), [1]);
     expect((await _held(door))['hours'], 20);
   });
@@ -209,7 +209,7 @@ void main() {
     await _type(tester, 'budget', '1200');
     await _somebodyElse(door, {'budget': '1500'});
     await _press(tester);
-    door.failures['list'] = _dropped;
+    door.failures['projects'] = _dropped;
     await _tap(tester, 'project-load-again');
     expect(_error, findsOneWidget);
     expect(_typed(tester, 'budget'), '1200');
@@ -229,7 +229,7 @@ void main() {
     expect(_save, findsNothing);
     final held = await _held(door);
     expect((held['budget'].toString(), held['revision']), ('1200', 2));
-    expect(_ops(door), ['update', 'update', 'list']);
+    expect(_ops(door), ['update', 'update', 'projects']);
   });
 
   for (final (what, typed) in [('another value', '1300'), ('the value of before', '1000')]) {
@@ -349,7 +349,7 @@ void main() {
     await _type(tester, 'hours', '20');
     door.projects[0] = {...project(), 'budget': 1500};
     await _press(tester);
-    expect(_ops(door), ['list', 'update', 'list']);
+    expect(_ops(door), ['projects', 'update', 'projects']);
     final filed = door.callsOf('update').single.$2;
     expect(filed.containsKey('expected_revision'), isFalse);
     expect((filed['hours'], filed['budget']), (20, '1500'));

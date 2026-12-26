@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_project_parts.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
@@ -45,7 +46,7 @@ class _Door extends FakeProjectDoor {
 
   @override
   Future<ProjectRow> call(String w, String op, ProjectRow data) async {
-    if (closedMeanwhile && op != 'list' && op != 'overview' && op != 'documents') projects.first['closed_on'] = '2026-12-19';
+    if (closedMeanwhile && !demoProjectParts.contains(op) && op != 'overview' && op != 'documents') projects.first['closed_on'] = '2026-12-19';
     final answer = await super.call(w, op, data);
     if (op == 'close_project') projects.first['closed_on'] ??= '2026-12-21';
     if (op == 'reopen_project') projects.first['closed_on'] = null;

@@ -132,7 +132,7 @@ Future<String?> _loadAgain(WidgetRef ref, ProjectEditorState editor) {
     domain: 'projects',
     message: 'the project was not loaded again',
     read: () async {
-      final now = (await ref.refresh(projectBookProvider(r.workspaceId).future)).project(r.id);
+      final now = (await ref.refresh(projectListProvider(r.workspaceId).future)).project(r.id);
       // the form was left while it was read
       if (!at.mounted) return null;
       if (now == null) {

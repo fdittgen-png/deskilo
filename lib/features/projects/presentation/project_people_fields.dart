@@ -22,6 +22,7 @@ import '../../money/providers/supplier_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import '../domain/project_rules.dart';
+import '../providers/project_providers.dart' show projectWorkProvider;
 import 'project_contacts.dart';
 import 'project_editor_state.dart';
 import 'project_worker_choice.dart';
@@ -144,6 +145,11 @@ class ProjectDoerFields extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    // a form opened beside no project learns from the one picked who is on it already
+    if ((editor.request.scope.active, editor.project) case (null, final picked?)) {
+      final work = ref.watch(projectWorkProvider((workspaceId: editor.request.workspaceId, project: picked))).settled;
+      if (work != null) editor.book = editor.request.scope.book.withWork(work);
+    }
     final offer = ProjectWorkerOffer(editor, ref.watch(projectPeopleProvider));
     final fields = [
       ?above,
@@ -233,7 +239,7 @@ class ProjectSupplierField extends ConsumerWidget {
     final w = editor.request.workspaceId;
     final read = ref.watch(projectSuppliersProvider(w));
     final names = offeredContacts({...?read.value}, held: editor.request.event?.supplier);
-    final entries = editor.request.scope.book.entriesOf(editor.project);
+    final entries = editor.book.entriesOf(editor.project);
     final nobody = editor.sold ? '' : null;
     return _NamesRead(
       read: read,

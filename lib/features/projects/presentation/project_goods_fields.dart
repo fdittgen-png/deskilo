@@ -196,7 +196,7 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
               itemId: item,
               unit: goods.unit ?? '',
               variantId: goods.variant,
-              memberId: editor.request.scope.book.project(editor.project)?.customer,
+              memberId: editor.book.project(editor.project)?.customer,
               onDate: editor.day,
             ),
           );
@@ -219,7 +219,7 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
     if (!ref.read(businessChargesVatProvider)) return gross;
     final own = ref.read(itemRatesInForceProvider(_workspace).future);
     final List<VatRate> rates = await ref.read(vatRatesProvider.future);
-    final id = (await own)[item]?.sale ?? editor.request.scope.book.project(editor.project)?.vatRateId;
+    final id = (await own)[item]?.sale ?? editor.book.project(editor.project)?.vatRateId;
     final rate = rates.firstWhere((r) => id == null ? r.isDefault : r.id == id);
     return projectNetOf(gross, projectAmount(rate.percent), editor.decimals);
   }
