@@ -80,6 +80,7 @@ class QuoteEditorForm extends ChangeNotifier {
     version = draft.draftVersion;
     revision = draft.revision;
     doc.replaceLines(draft.lines);
+    doc.charges.declined = draft.header.chargesDeclined;
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
     doc.takeMissing(draft.missing, draft.lines);
@@ -98,7 +99,7 @@ class QuoteEditorForm extends ChangeNotifier {
       notes: doc.notesText,
       lines: doc.toLines(context),
       terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
-      header: QuoteHeader(requestedOn: wantedOn, handover: handover),
+      header: QuoteHeader(requestedOn: wantedOn, handover: handover, chargesDeclined: doc.charges.declined),
     );
   }
 
@@ -116,14 +117,15 @@ class QuoteEditorForm extends ChangeNotifier {
       'reference': i.buyerReference,
       'order': i.purchaseOrder,
       'notes': i.notes,
+      'declined': doc.charges.declined,
       'terms': i.terms?.profileId,
       'header': i.header?.toWire(),
       'lines': [
         for (final (at, l) in i.lines.indexed)
           {...l.toDatedWire()}
             ..remove('line_id')
-            // the empty line a quote starts with is numbered by the app, not by the person
-            ..remove(doc.lines[at].isUntouched ? 'line_no' : null),
+            // the empty line a quote starts with is numbered by the app, not by the person; the charges come after the lines
+            ..remove(at < doc.lines.length && doc.lines[at].isUntouched ? 'line_no' : null),
       ],
     });
   }

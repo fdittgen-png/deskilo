@@ -11,12 +11,11 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show creditableLines;
 
-import '../../../features/money/domain/quote_validity.dart';
-import '../../../features/money/domain/standalone_invoice.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/money/demo_goods_delivery.dart';
+import '../data/quotes/demo_quotes_domain.dart';
 import '../demo_dataset.dart' show demoCast;
 import '../demo_names.dart';
 

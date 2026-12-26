@@ -8032,6 +8032,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerCourtesy => 'Titolo';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'Il cliente è stato salvato, ma non le sue spese di consegna. Salvi di nuovo.';
+
+  @override
   String get billingCustomerEditTitle => 'Modificare il cliente fatturato';
 
   @override
@@ -11074,6 +11078,88 @@ class AppLocalizationsIt extends AppLocalizations {
   String get chOptionToTaxDate => 'Opzione efficace dal (AAAA-MM-GG)';
 
   @override
+  String get chargeCodeActive => 'In uso';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Disattivata, nessun documento la riceve più; quelli che la riportano la conservano.';
+
+  @override
+  String get chargeCodeAdd => 'Aggiungi una spesa di consegna';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Questo importo non si può usare. Ne indichi uno maggiore di zero.';
+
+  @override
+  String get chargeCodeAuto => 'Si aggiunge da sola';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Ogni preventivo e ordine con consegna la riceve al salvataggio.';
+
+  @override
+  String get chargeCodeCode => 'Codice';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Fino a 20 caratteri. Dopo non si può più cambiare.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Indichi un codice di al massimo 20 caratteri.';
+
+  @override
+  String get chargeCodeCodeTaken =>
+      'Un’altra spesa di consegna ha questo codice.';
+
+  @override
+  String get chargeCodeFreeFrom => 'Gratis da questo valore di merce senza IVA';
+
+  @override
+  String get chargeCodeFreeFromHint => 'Lasci vuoto per addebitarla sempre.';
+
+  @override
+  String get chargeCodeName => 'Nome sul documento';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Indichi un nome di al massimo 80 caratteri.';
+
+  @override
+  String get chargeCodeNewTitle => 'Nuova spesa di consegna';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'La spesa di consegna non è stata salvata. Riprovi.';
+
+  @override
+  String get chargeCodeOff => 'Disattivata';
+
+  @override
+  String get chargeCodeRate => 'Aliquota IVA';
+
+  @override
+  String get chargeCodeRateMissing => 'Scelga un’aliquota IVA in uso.';
+
+  @override
+  String get chargeCodeStale =>
+      'Questa spesa di consegna è cambiata da quando l’ha aperta. La chiuda e la riapra; non è stato salvato nulla.';
+
+  @override
+  String get chargeCodeVat => 'IVA';
+
+  @override
+  String get chargeCodeVatOwn => 'Un’aliquota propria';
+
+  @override
+  String get chargeCodesEmpty => 'Ancora nessuna spesa di consegna.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'Il trasporto, l’imballaggio e la movimentazione che i Suoi preventivi e ordini possono riportare';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -13517,6 +13603,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un altro gruppo di clienti ha già questo codice.';
 
   @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'Il gruppo è stato salvato, ma non le sue spese di consegna. Salvi di nuovo.';
+
+  @override
   String get customerGroupEditTitle => 'Modificare il gruppo di clienti';
 
   @override
@@ -14111,6 +14201,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Corriere: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Addebitate';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Ereditato: addebitate ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Ereditato: non addebitate ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Non addebitate';
 
   @override
   String deliveryNoteDeliveredOn(String date) {
@@ -15923,14 +16029,69 @@ class AppLocalizationsIt extends AppLocalizations {
   String get documentBuyerNoAddress => 'Ancora nessun indirizzo';
 
   @override
+  String get documentChargeAdd => 'Aggiungi una spesa';
+
+  @override
+  String get documentChargeAmount => 'Importo senza IVA';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Si aggiunge da sola; calcolata al salvataggio.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'la spesa di consegna «$label» è incompleta';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '«$label» arriva al prossimo salvataggio.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount al $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '«$label» non è stata salvata: le spese di consegna sono bloccate ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Togli «$label»';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'riga $number: le spese di consegna sono bloccate ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'IVA come la merce';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'IVA $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'riga $number: le spese di consegna sono disattivate';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Qui niente spese di consegna, bloccate da: $source.';
+  }
+
+  @override
+  String get documentChargesSwitchedOff =>
+      'Le spese di consegna sono disattivate qui. Tolga la spesa per salvare il documento.';
+
+  @override
+  String get documentChargesTitle => 'Spese di consegna';
 
   @override
   String get documentCustomerNew => 'Nuovo cliente';

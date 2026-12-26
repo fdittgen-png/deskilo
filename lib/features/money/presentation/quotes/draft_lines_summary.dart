@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../domain/standalone_line.dart';
 import '../standalone/document_composer.dart';
 import 'quote_text.dart';
 
@@ -33,11 +34,17 @@ class DraftLinesSummary extends StatelessWidget {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final currency = format.currencyCode;
-    final lines = [
-      for (final (i, line) in draft.toLines(context).indexed)
-        if (!draft.lines[i].isUntouched) line,
-    ];
-    final nets = [for (final line in lines) quoteLineNetMinor(line, currency)]; // #4938 the currency's own decimals
+    final lines = <StandaloneLine>[];
+    final charges = <StandaloneLine>[];
+    for (final (i, line) in draft.toLines(context).indexed) {
+      if (i >= draft.lines.length) {
+        charges.add(line);
+      } else if (!draft.lines[i].isUntouched) {
+        lines.add(line);
+      }
+    }
+    // the charges are no lines to a person, but they are part of what the document comes to
+    final nets = [for (final line in [...lines, ...charges]) quoteLineNetMinor(line, currency)]; // #4938 the currency's own decimals
     final theme = Theme.of(context);
     return Card.outlined(
       margin: EdgeInsets.zero,

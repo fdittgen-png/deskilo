@@ -19,7 +19,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:meta/meta.dart';
 
 import '../../../features/money/domain/service_fulfilment.dart';
-import '../../../features/money/domain/standalone_invoice.dart';
 import '../../../features/workspace/domain/business_kind_proposal.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/workspace.dart';
@@ -34,6 +33,7 @@ import '../data/fake_billing_party_links.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/fake_service_fulfilments.dart';
 import '../data/purchase_repository.dart';
+import '../data/quotes/demo_quotes_domain.dart';
 import '../data/supplier_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_fixture.dart';

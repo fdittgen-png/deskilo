@@ -81,6 +81,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/stock/settings': {_P.manageStock, _P.manageConfiguration, _P.workspaceSettings},
   '/money/customers': {_P.manageBillingCustomers, _P.issueInvoices, _P.viewFinances},
   '/money/customer-groups': {_P.manageBillingCustomers, _P.issueInvoices, _P.viewFinances},
+  '/money/delivery-charges': {_P.workspaceSettings, _P.issueInvoices, _P.viewFinances}, // any one of them reads the list
   // #4166 — the quotes read under the right to issue or the finances; the server decides who acts.
   '/money/quotes': {_P.issueInvoices, _P.viewFinances},
   // #4366 — the till sells at the counter: a member who may issue invoices.

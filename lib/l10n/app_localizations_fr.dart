@@ -8052,6 +8052,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerCourtesy => 'Civilité';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'Le client a été enregistré, mais pas ses frais de livraison. Enregistrez à nouveau.';
+
+  @override
   String get billingCustomerEditTitle => 'Modifier le client facturé';
 
   @override
@@ -11109,6 +11113,89 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chOptionToTaxDate => 'Option effective dès (AAAA-MM-JJ)';
 
   @override
+  String get chargeCodeActive => 'Utilisé';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Désactivé, aucun document ne le reçoit plus ; ceux qui le portent le gardent.';
+
+  @override
+  String get chargeCodeAdd => 'Ajouter des frais de livraison';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Ce montant ne peut pas être utilisé. Indiquez-en un supérieur à zéro.';
+
+  @override
+  String get chargeCodeAuto => 'S’ajoute tout seul';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Chaque devis et commande avec livraison le reçoit à l’enregistrement.';
+
+  @override
+  String get chargeCodeCode => 'Code des frais';
+
+  @override
+  String get chargeCodeCodeHint =>
+      '20 caractères au plus. Il ne peut plus être changé ensuite.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Indiquez un code de 20 caractères au plus.';
+
+  @override
+  String get chargeCodeCodeTaken => 'D’autres frais de livraison ont ce code.';
+
+  @override
+  String get chargeCodeFreeFrom =>
+      'Offert à partir de cette valeur de marchandises hors TVA';
+
+  @override
+  String get chargeCodeFreeFromHint =>
+      'Laissez vide pour le facturer toujours.';
+
+  @override
+  String get chargeCodeName => 'Nom sur le document';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Indiquez un nom de 80 caractères au plus.';
+
+  @override
+  String get chargeCodeNewTitle => 'Nouveaux frais de livraison';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'Les frais de livraison n’ont pas été enregistrés. Réessayez.';
+
+  @override
+  String get chargeCodeOff => 'Désactivé';
+
+  @override
+  String get chargeCodeRate => 'Taux de TVA';
+
+  @override
+  String get chargeCodeRateMissing => 'Choisissez un taux de TVA utilisé.';
+
+  @override
+  String get chargeCodeStale =>
+      'Ces frais de livraison ont changé depuis que vous les avez ouverts. Fermez-les et rouvrez-les ; rien n’a été enregistré.';
+
+  @override
+  String get chargeCodeVat => 'TVA';
+
+  @override
+  String get chargeCodeVatOwn => 'Un taux propre';
+
+  @override
+  String get chargeCodesEmpty => 'Aucun frais de livraison pour l’instant.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'Le port, l’emballage et la manutention que vos devis et commandes peuvent porter';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -13556,6 +13643,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un autre groupe de clients a déjà ce code.';
 
   @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'Le groupe a été enregistré, mais pas ses frais de livraison. Enregistrez à nouveau.';
+
+  @override
   String get customerGroupEditTitle => 'Modifier le groupe de clients';
 
   @override
@@ -14152,6 +14243,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Transporteur : $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Facturés';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Hérité : facturés ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Hérité : non facturés ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Non facturés';
 
   @override
   String deliveryNoteDeliveredOn(String date) {
@@ -15975,14 +16082,69 @@ class AppLocalizationsFr extends AppLocalizations {
   String get documentBuyerNoAddress => 'Pas encore d’adresse';
 
   @override
+  String get documentChargeAdd => 'Ajouter des frais';
+
+  @override
+  String get documentChargeAmount => 'Montant hors TVA';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Ajoutés automatiquement ; calculés à l’enregistrement.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'les frais de livraison « $label » sont incomplets';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '« $label » arrive au prochain enregistrement.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount à $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '« $label » n’a pas été enregistré : les frais de livraison sont bloqués ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Retirer « $label »';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'ligne $number : les frais de livraison sont bloqués ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'TVA comme les marchandises';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'TVA $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'ligne $number : les frais de livraison sont désactivés';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Pas de frais de livraison ici, bloqués par : $source.';
+  }
+
+  @override
+  String get documentChargesSwitchedOff =>
+      'Les frais de livraison sont désactivés ici. Retirez les frais pour enregistrer le document.';
+
+  @override
+  String get documentChargesTitle => 'Frais de livraison';
 
   @override
   String get documentCustomerNew => 'Nouveau client';

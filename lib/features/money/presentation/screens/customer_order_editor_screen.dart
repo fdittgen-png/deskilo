@@ -180,7 +180,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         ref.invalidate(customerOrdersProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
-        _say(orderRefusalText(l10n, refusal, format: appFormatOf(context)), busy: true);
+        _say(_form.doc.refusalText(l10n, refusal.missing, () => orderRefusalText(l10n, refusal, format: appFormatOf(context))), busy: true);
       case _:
         _say(l10n.orderUnreached, busy: true);
     }
@@ -443,6 +443,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           endShown: doc.endDate,
           locked: _form.busy,
           onChanged: () => _edited(workspaceId),
+          charges: (own: _form.header.policies.deliveryCharges),
           pricing: _pricesOf(workspaceId),
           lineFacts: (line) => _lineFacts(l10n, line),
           // the day each line is wanted by, locked while the order's own day is set

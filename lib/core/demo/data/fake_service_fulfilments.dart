@@ -6,8 +6,8 @@
 // read back through the real reader: the Demo cannot drift from the shape.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-import '../../../features/money/domain/customer_quote.dart';
 import '../../../features/money/domain/service_fulfilment.dart';
+import 'quotes/demo_quotes_domain.dart';
 
 typedef _Key = ({CommercialSourceKind kind, String id, String line});
 
