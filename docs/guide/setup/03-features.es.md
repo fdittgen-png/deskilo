@@ -125,6 +125,8 @@ Usted quiere poder cambiar de idea más adelante, así que necesita saber qué n
 
 Desactivar una función detiene lo nuevo. No borra ni un solo registro: facturas, reservas, mensajes, roles y ajustes se quedan donde están, y volver a activar la función los recupera. Lo ya hecho, hecho está: una factura emitida mientras la función estaba activada conserva lo que dice.
 
+El detalle de una función dice en **Cuando está desactivada** qué significa para ella: en la mayoría desaparecen sus páginas y botones, y en algunas el servidor rechaza además todo lo nuevo. Cuando un valor guardado se sigue aplicando, como en **Horario laboral** o **Gestión del IVA**, su fila en la lista lo dice mientras el interruptor esté desactivado.
+
 Detrás de esto, DesKilo clasifica las acciones de una función conmutable en tres tipos:
 
 | Tipo | Qué le hace el interruptor | Ejemplo |

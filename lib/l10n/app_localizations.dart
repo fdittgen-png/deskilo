@@ -31474,6 +31474,12 @@ abstract class AppLocalizations {
   /// **'Used by'**
   String get featureDetailUsedBy;
 
+  /// heading on the sheet of one feature: what follows says what happens when it is off
+  ///
+  /// In en, this message translates to:
+  /// **'When it is off'**
+  String get featureDetailWhenOff;
+
   /// Workspace document library (#500)
   ///
   /// In en, this message translates to:
@@ -31921,7 +31927,7 @@ abstract class AppLocalizations {
   /// #914 managed profile access: description
   ///
   /// In en, this message translates to:
-  /// **'Each managed profile says who may administer it — by role, by named people, or both. Off: every owner and admin may, as before. The identity itself is protected either way, and every read is written down for the person who takes the profile over.'**
+  /// **'Each managed profile says who may administer it — by role, by named people, or both. The identity itself is protected either way, and every read is written down for the person who takes the profile over.'**
   String get featureManagedProfileAccessDesc;
 
   /// #887 managed profiles: featureManagedProfiles
@@ -32233,7 +32239,7 @@ abstract class AppLocalizations {
   /// #945 sites: featureMultiSiteDesc
   ///
   /// In en, this message translates to:
-  /// **'Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern. Off: one address for the whole workspace.'**
+  /// **'Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern.'**
   String get featureMultiSiteDesc;
 
   /// #969 navigation style: featureNavigationStyle
@@ -32803,7 +32809,7 @@ abstract class AppLocalizations {
   /// Feature description (#513)
   ///
   /// In en, this message translates to:
-  /// **'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.'**
+  /// **'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own.'**
   String get featureRoleManagementDesc;
 
   /// #4623 the sales order
@@ -33523,7 +33529,7 @@ abstract class AppLocalizations {
   /// #840 - feature description
   ///
   /// In en, this message translates to:
-  /// **'A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act. Off: every validation is asked at once and nobody validates their own event.'**
+  /// **'A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act.'**
   String get featureValidationChainDesc;
 
   /// #840 - feature title
@@ -33535,7 +33541,7 @@ abstract class AppLocalizations {
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many. Off: owner and admins as before.'**
+  /// **'Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many.'**
   String get featureValidationScopesDesc;
 
   /// Shown as a text in feature names (workspace).
@@ -33553,7 +33559,7 @@ abstract class AppLocalizations {
   /// #985 VAT versions and counterparty: featureVatCounterpartyDesc
   ///
   /// In en, this message translates to:
-  /// **'Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason. Off: the automatic rule only.'**
+  /// **'Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason.'**
   String get featureVatCounterpartyDesc;
 
   /// Feature toggle description (#534)
@@ -33589,7 +33595,7 @@ abstract class AppLocalizations {
   /// #947 VAT groups: featureVatGroupsDesc
   ///
   /// In en, this message translates to:
-  /// **'Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies. Off: bare percentages.'**
+  /// **'Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies.'**
   String get featureVatGroupsDesc;
 
   /// Feature toggle description: VAT management (#544)
@@ -33613,7 +33619,7 @@ abstract class AppLocalizations {
   /// #985 VAT versions and counterparty: featureVatRateHistoryDesc
   ///
   /// In en, this message translates to:
-  /// **'A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed. Off: one value per rate.'**
+  /// **'A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed.'**
   String get featureVatRateHistoryDesc;
 
   /// #878 VAT review / report: featureVatReport
@@ -33664,6 +33670,162 @@ abstract class AppLocalizations {
   /// **'Members share their WhatsApp number on their profile; one tap on a member opens a chat with it; the community group link in the directory. No server-side WhatsApp integration.'**
   String get featureWhatsappIntegrationDesc;
 
+  /// what the feature adminInvoicing does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'Administrators may no longer issue invoices; the owner still can. What is stored is kept.'**
+  String get featureWhenOffAdminInvoicing;
+
+  /// what the feature autoCheckInOut does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is checked in or out by itself any more. What is recorded is kept.'**
+  String get featureWhenOffAutoCheckInOut;
+
+  /// what the feature bookingPolicies does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The rules you stored for past bookings, bookings by the minute and check-outs keep applying; only the page for them goes.'**
+  String get featureWhenOffBookingPolicies;
+
+  /// what the feature captureProtection does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots of a conversation are possible again, and nobody is told about them.'**
+  String get featureWhenOffCaptureProtection;
+
+  /// what the feature coOwner does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'A co-owner you appointed keeps the owner\'s rights; only the choice of co-owners goes.'**
+  String get featureWhenOffCoOwner;
+
+  /// what the feature deletionRequests does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'A request that was already made still waits for its decision; only the button for new requests goes.'**
+  String get featureWhenOffDeletionRequests;
+
+  /// what the feature managedProfileAccess does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever you named to administer a managed profile stays the only one who may; only the choice of them goes.'**
+  String get featureWhenOffManagedProfileAccess;
+
+  /// what the feature memberPaymentTerms does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The payment terms you stored for a member keep deciding when their invoices are due; only the pages for them go.'**
+  String get featureWhenOffMemberPaymentTerms;
+
+  /// what the feature multiSite does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The sites you stored stay on levels, members and documents; only the pages for them go.'**
+  String get featureWhenOffMultiSite;
+
+  /// what the feature nfcBadges does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'A card you gave to a member still identifies them at a kiosk with a connected card reader. Only the page for cards, the registering of new cards and the tablet\'s own reading go. Revoke a card that must no longer work.'**
+  String get featureWhenOffNfcBadges;
+
+  /// what the feature numberSequences does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The number formats you stored keep applying, except that credit notes are numbered with the invoices; the page for them goes.'**
+  String get featureWhenOffNumberSequences;
+
+  /// what the feature paymentReminders does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder goes out by itself any more; you still send one by hand. What was sent is kept.'**
+  String get featureWhenOffPaymentReminders;
+
+  /// what the feature personalInfo does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The names, addresses and legal ids that members stored keep being printed on invoices and letters; only the page for them goes.'**
+  String get featureWhenOffPersonalInfo;
+
+  /// what the feature planDecor does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The walls and furniture you drew stay on the plan; only the tool that draws them goes.'**
+  String get featureWhenOffPlanDecor;
+
+  /// what the feature publicHolidays does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The holidays you took over stay closed days; only the proposal of a year\'s holidays goes.'**
+  String get featureWhenOffPublicHolidays;
+
+  /// under "When it is off": a feature whose server also refuses anything new
+  ///
+  /// In en, this message translates to:
+  /// **'Its pages and buttons go, and nothing new can be recorded. What is stored is kept.'**
+  String get featureWhenOffRefuses;
+
+  /// what the feature roleManagement does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The permissions you stored for each role keep deciding who may do what; only the page for them goes.'**
+  String get featureWhenOffRoleManagement;
+
+  /// under "When it is off": a feature of which only the pages and buttons go
+  ///
+  /// In en, this message translates to:
+  /// **'Its pages and buttons go. What is stored is kept.'**
+  String get featureWhenOffShown;
+
+  /// what the feature supplyClassification does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The place of supply you stored for a service keeps deciding where it is taxed; only the choice of it goes.'**
+  String get featureWhenOffSupplyClassification;
+
+  /// what the feature validationChain does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The order of validations you stored, and the owner\'s right to validate their own act, keep applying until you save that rule again; only the choice of them goes.'**
+  String get featureWhenOffValidationChain;
+
+  /// what the feature validationScopes does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The persons a rule names stay the ones who validate until you save that rule again; only the choice of them goes.'**
+  String get featureWhenOffValidationScopes;
+
+  /// what the feature vatCounterparty does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT treatment you stored for a member keeps applying to their invoices; only the choice of it goes.'**
+  String get featureWhenOffVatCounterparty;
+
+  /// what the feature vatGroups does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT group you stored on a rate keeps deciding how a sale is posted; only the choice of it goes.'**
+  String get featureWhenOffVatGroups;
+
+  /// what the feature vatManagement does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rates you stored keep applying to every invoice; only the pages for rates and returns go.'**
+  String get featureWhenOffVatManagement;
+
+  /// what the feature vatRateHistory does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'A new value you stored for a rate still applies from its date; only the editor of these values goes.'**
+  String get featureWhenOffVatRateHistory;
+
+  /// what the feature workingHours does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'The hours you stored keep applying to bookings; only the page for them goes.'**
+  String get featureWhenOffWorkingHours;
+
   /// Shown as a text in feature names (workspace).
   ///
   /// In en, this message translates to:
@@ -33673,7 +33835,7 @@ abstract class AppLocalizations {
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Configure the working day and offer exact-hours booking; off keeps the 8:00–17:00 defaults.'**
+  /// **'Configure the working day and offer exact-hours booking.'**
   String get featureWorkingHoursDesc;
 
   /// #1289 workspace branding: the feature switch description

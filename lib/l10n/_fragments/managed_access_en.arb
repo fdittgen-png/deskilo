@@ -4,7 +4,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Each managed profile says who may administer it — by role, by named people, or both. Off: every owner and admin may, as before. The identity itself is protected either way, and every read is written down for the person who takes the profile over.",
+  "featureManagedProfileAccessDesc": "Each managed profile says who may administer it — by role, by named people, or both. The identity itself is protected either way, and every read is written down for the person who takes the profile over.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },

@@ -10904,6 +10904,7 @@
   "featureDetailRequires": "Nécessite",
   "featureDetailTechnical": "Détails techniques",
   "featureDetailUsedBy": "Utilisée par",
+  "featureDetailWhenOff": "Quand elle est désactivée",
   "featureDocuments": "Bibliothèque de documents",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -11065,7 +11066,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Chaque profil géré indique qui peut l'administrer — par rôle, par personnes nommées, ou les deux. Désactivé : tout propriétaire et tout admin le peuvent, comme avant. L'identité elle-même est protégée dans les deux cas, et chaque consultation est consignée pour la personne qui reprendra le profil.",
+  "featureManagedProfileAccessDesc": "Chaque profil géré indique qui peut l'administrer — par rôle, par personnes nommées, ou les deux. L'identité elle-même est protégée dans les deux cas, et chaque consultation est consignée pour la personne qui reprendra le profil.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -11189,7 +11190,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Plusieurs adresses : les étages sont regroupés par site, chaque site a son adresse et son SIRET, chaque adhérent un site de rattachement, et les documents nomment le site concerné. Désactivé : une seule adresse pour l'espace.",
+  "featureMultiSiteDesc": "Plusieurs adresses : les étages sont regroupés par site, chaque site a son adresse et son SIRET, chaque adhérent un site de rattachement, et les documents nomment le site concerné.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -11415,7 +11416,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matrice centrale rôle→permission : le propriétaire décide quelle permission revient à quel rôle ; les autres consultent les leurs. Désactivée, les valeurs par défaut s'appliquent simplement.",
+  "featureRoleManagementDesc": "La matrice centrale rôle→permission : le propriétaire décide quelle permission revient à quel rôle ; les autres consultent les leurs.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -11658,15 +11659,15 @@
   },
   "featureUseCatalogueDesc": "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient. Activé, une réservation au-delà de la part du mois utilise les carnets du membre, ceux qui expirent le plus tôt d'abord, et une annulation rend les usages.",
   "featureUseCatalogueTitle": "Catalogue des abonnements et carnets",
-  "featureValidationChainDesc": "Une règle de validation peut demander ses validations l'une après l'autre, chaque étape sollicitée une fois la précédente passée, et peut autoriser le propriétaire — jamais un admin — à valider son propre acte. Désactivé : tout est demandé d'un coup et personne ne valide son propre événement.",
+  "featureValidationChainDesc": "Une règle de validation peut demander ses validations l'une après l'autre, chaque étape sollicitée une fois la précédente passée, et peut autoriser le propriétaire — jamais un admin — à valider son propre acte.",
   "featureValidationChainTitle": "Validations enchaînées",
-  "featureValidationScopesDesc": "Chaque règle de validation nomme qui valide : les admins, des personnes désignées quel que soit leur rôle, ou tous les membres — et combien. Désactivé : propriétaire et admins comme avant.",
+  "featureValidationScopesDesc": "Chaque règle de validation nomme qui valide : les admins, des personnes désignées quel que soit leur rôle, ou tous les membres — et combien.",
   "featureValidationScopesTitle": "Validateurs par rôle ou par personne",
   "featureVatCounterparty": "TVA selon le client",
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Qui est l'acheteur pour la TVA, réglé sur chaque membre : TVA nationale, autoliquidation, hors UE, ou exonéré avec le motif imprimé. Désactivé : la règle automatique seule.",
+  "featureVatCounterpartyDesc": "Qui est l'acheteur pour la TVA, réglé sur chaque membre : TVA nationale, autoliquidation, hors UE, ou exonéré avec le motif imprimé.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -11690,7 +11691,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Chaque taux de TVA porte le groupe fiscal de ce qu'il taxe — normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, consigne remboursable, produit à accises — avec la catégorie et la mention d'exonération que le groupe implique. Désactivé : de simples pourcentages.",
+  "featureVatGroupsDesc": "Chaque taux de TVA porte le groupe fiscal de ce qu'il taxe — normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, consigne remboursable, produit à accises — avec la catégorie et la mention d'exonération que le groupe implique.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -11706,7 +11707,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Un taux est une famille de versions datées : un changement par la loi ajoute la nouvelle valeur à sa date, l'ancienne reste sur toute prestation antérieure, rien n'est repointé. Désactivé : une valeur par taux.",
+  "featureVatRateHistoryDesc": "Un taux est une famille de versions datées : un changement par la loi ajoute la nouvelle valeur à sa date, l'ancienne reste sur toute prestation antérieure, rien n'est repointé.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -11730,8 +11731,34 @@
   },
   "featureWhatsappIntegration": "Intégration WhatsApp",
   "featureWhatsappIntegrationDesc": "Les membres partagent leur numéro WhatsApp sur leur profil ; un geste sur un membre ouvre la discussion ; le lien du groupe dans l'annuaire. Aucune intégration WhatsApp côté serveur.",
+  "featureWhenOffAdminInvoicing": "Les admins ne peuvent plus émettre de factures ; le propriétaire le peut toujours. Ce qui est enregistré est conservé.",
+  "featureWhenOffAutoCheckInOut": "Plus aucune arrivée ni aucun départ n'est enregistré tout seul. Ce qui est enregistré est conservé.",
+  "featureWhenOffBookingPolicies": "Les règles enregistrées pour les réservations passées, les réservations à la minute et les départs continuent de s'appliquer ; seule leur page disparaît.",
+  "featureWhenOffCaptureProtection": "Les captures d'écran d'une conversation redeviennent possibles, et personne n'en est averti.",
+  "featureWhenOffCoOwner": "Un copropriétaire nommé garde les droits du propriétaire ; seul le choix des copropriétaires disparaît.",
+  "featureWhenOffDeletionRequests": "Une demande déjà faite attend toujours sa décision ; seul le bouton des nouvelles demandes disparaît.",
+  "featureWhenOffManagedProfileAccess": "Les personnes désignées pour administrer un profil géré restent les seules à le pouvoir ; seul leur choix disparaît.",
+  "featureWhenOffMemberPaymentTerms": "Les conditions de paiement enregistrées pour un membre continuent de fixer l'échéance de ses factures ; seules leurs pages disparaissent.",
+  "featureWhenOffMultiSite": "Les sites enregistrés restent sur les étages, les membres et les documents ; seules leurs pages disparaissent.",
+  "featureWhenOffNfcBadges": "Une carte remise à un membre l'identifie encore à une borne munie d'un lecteur de cartes. Seuls la page des cartes, l'enregistrement de nouvelles cartes et la lecture par la tablette elle-même disparaissent. Révoquez une carte qui ne doit plus fonctionner.",
+  "featureWhenOffNumberSequences": "Les formats de numéro enregistrés continuent de s'appliquer, sauf que les avoirs sont numérotés avec les factures ; leur page disparaît.",
+  "featureWhenOffPaymentReminders": "Plus aucune relance ne part toute seule ; vous pouvez toujours en envoyer une à la main. Ce qui a été envoyé est conservé.",
+  "featureWhenOffPersonalInfo": "Les noms, adresses et identifiants légaux enregistrés par les membres restent imprimés sur les factures et les courriers ; seule leur page disparaît.",
+  "featureWhenOffPlanDecor": "Les murs et les meubles dessinés restent sur le plan ; seul l'outil de dessin disparaît.",
+  "featureWhenOffPublicHolidays": "Les jours fériés repris restent des jours de fermeture ; seule la proposition des jours fériés d'une année disparaît.",
+  "featureWhenOffRefuses": "Ses pages et ses boutons disparaissent, et rien de nouveau ne peut être saisi. Ce qui est enregistré est conservé.",
+  "featureWhenOffRoleManagement": "Les permissions enregistrées pour chaque rôle continuent de décider qui peut faire quoi ; seule leur page disparaît.",
+  "featureWhenOffShown": "Ses pages et ses boutons disparaissent. Ce qui est enregistré est conservé.",
+  "featureWhenOffSupplyClassification": "Le lieu de prestation enregistré pour un service continue de décider où il est taxé ; seul son choix disparaît.",
+  "featureWhenOffValidationChain": "L'ordre des validations enregistré et le droit du propriétaire de valider son propre acte continuent de s'appliquer jusqu'à ce que vous enregistriez de nouveau cette règle ; seul leur choix disparaît.",
+  "featureWhenOffValidationScopes": "Les personnes nommées dans une règle restent celles qui valident jusqu'à ce que vous enregistriez de nouveau cette règle ; seul leur choix disparaît.",
+  "featureWhenOffVatCounterparty": "Le traitement de TVA enregistré pour un membre continue de s'appliquer à ses factures ; seul son choix disparaît.",
+  "featureWhenOffVatGroups": "Le groupe de TVA enregistré sur un taux continue de décider comment une vente est comptabilisée ; seul son choix disparaît.",
+  "featureWhenOffVatManagement": "Les taux de TVA enregistrés continuent de s'appliquer à chaque facture ; seules les pages des taux et des déclarations disparaissent.",
+  "featureWhenOffVatRateHistory": "Une nouvelle valeur enregistrée pour un taux s'applique toujours à partir de sa date ; seule la modification de ces valeurs disparaît.",
+  "featureWhenOffWorkingHours": "Les horaires enregistrés continuent de s'appliquer aux réservations ; seule leur page disparaît.",
   "featureWorkingHours": "Horaires de travail",
-  "featureWorkingHoursDesc": "Configurer la journée de travail et proposer la réservation à l'heure exacte ; désactivé, les valeurs par défaut 8h–17h s'appliquent.",
+  "featureWorkingHoursDesc": "Configurer la journée de travail et proposer la réservation à l'heure exacte.",
   "featureWorkspaceBrandingDesc": "L’espace choisit une couleur de marque dont l’application dérive ses thèmes clair et sombre, et les couleurs de remplissage de ses salles. Une couleur qui rendrait l’application illisible est refusée avec la raison ; la palette du produit reste la valeur par défaut.",
   "@featureWorkspaceBrandingDesc": {
     "description": "#1289 workspace branding: the feature switch description"

@@ -10384,6 +10384,8 @@ Vous voulez pouvoir changer d’avis plus tard : il faut donc savoir ce qu’un 
 
 Désactiver une fonctionnalité arrête les nouvelles opérations. Elle ne supprime pas un seul enregistrement : factures, réservations, messages, rôles et réglages restent où ils sont, et réactiver la fonctionnalité les ramène. Ce qui est fait reste fait : une facture émise pendant que la fonctionnalité était activée garde ce qu’elle dit.
 
+Le détail d’une fonctionnalité dit sous **Quand elle est désactivée** ce que cela signifie pour elle : pour la plupart, ses pages et ses boutons disparaissent, et pour certaines le serveur refuse aussi tout nouvel enregistrement. Quand une valeur enregistrée continue de s’appliquer, comme pour **Horaires de travail** ou **Gestion de la TVA**, sa ligne dans la liste le dit tant que l’interrupteur est désactivé.
+
 Derrière cela, DesKilo range les actions d’une fonctionnalité activable en trois catégories :
 
 | Catégorie | Ce que fait l’interrupteur | Exemple |

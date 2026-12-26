@@ -10384,6 +10384,8 @@ Vuole poter cambiare idea in seguito, quindi deve sapere che cosa un interruttor
 
 Disattivare una funzionalità blocca le nuove operazioni. Non cancella nemmeno un dato: fatture, prenotazioni, messaggi, ruoli e impostazioni restano dove sono, e riattivando la funzionalità tornano disponibili. Ciò che è già stato fatto resta fatto: una fattura emessa mentre la funzionalità era attiva conserva quanto riporta.
 
+Il dettaglio di una funzionalità dice sotto **Quando è disattivata** che cosa significa per essa: per la maggior parte spariscono le sue pagine e i suoi pulsanti, e per alcune il server rifiuta anche ogni novità. Dove un valore salvato continua a valere, come per **Orario di lavoro** o **Gestione IVA**, la sua riga nell’elenco lo dice finché l’interruttore è disattivato.
+
 Dietro le quinte, DesKilo suddivide le azioni di una funzionalità attivabile in tre tipi:
 
 | Tipo | Che cosa fa l’interruttore | Esempio |

@@ -4,7 +4,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Chaque taux de TVA porte le groupe fiscal de ce qu'il taxe — normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, consigne remboursable, produit à accises — avec la catégorie et la mention d'exonération que le groupe implique. Désactivé : de simples pourcentages.",
+  "featureVatGroupsDesc": "Chaque taux de TVA porte le groupe fiscal de ce qu'il taxe — normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, consigne remboursable, produit à accises — avec la catégorie et la mention d'exonération que le groupe implique.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },

@@ -4,7 +4,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Chaque profil géré indique qui peut l'administrer — par rôle, par personnes nommées, ou les deux. Désactivé : tout propriétaire et tout admin le peuvent, comme avant. L'identité elle-même est protégée dans les deux cas, et chaque consultation est consignée pour la personne qui reprendra le profil.",
+  "featureManagedProfileAccessDesc": "Chaque profil géré indique qui peut l'administrer — par rôle, par personnes nommées, ou les deux. L'identité elle-même est protégée dans les deux cas, et chaque consultation est consignée pour la personne qui reprendra le profil.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
