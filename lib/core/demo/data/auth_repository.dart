@@ -140,11 +140,14 @@ class FakeAuthRepository implements AuthRepository {
   @override
   FederationPort? federation;
 
+  /// The current user first, then each change, for every listener. Not a generator: one that is cancelled needs a running
+  /// clock to end, and in a test the clock has stopped by then, so the whole Demo stayed in memory with it.
   @override
-  Stream<String?> authStateChanges() async* {
-    yield _userId;
-    yield* _controller.stream;
-  }
+  Stream<String?> authStateChanges() => Stream.multi((listener) {
+    listener.add(_userId);
+    final changes = _controller.stream.listen(listener.add, onDone: listener.close);
+    listener.onCancel = changes.cancel;
+  });
 
   @override
   String? get currentUserId => _userId;
