@@ -5,9 +5,9 @@
   "goodsDeliverUnitCodesHeading": "Le code du client pour chaque unité",
   "goodsDeliverOwnGoodsHeading": "Nos propres lots et pièces",
   "goodsDeliverUnitCodesOf": "{named} sur {needed}",
-  "goodsUnitCodesCount": "{count, plural, one{1 code} other{{count} codes}}",
-  "goodsDeliverUnitCodesMissing": "{count, plural, one{Il manque 1 code : chaque unité porte le sien.} other{Il manque {count} codes : chaque unité porte le sien.}}",
-  "goodsDeliverUnitCodesTooMany": "{count, plural, one{1 code de trop. Retirez-en un ou augmentez la quantité.} other{{count} codes de trop. Retirez-les ou augmentez la quantité.}}",
+  "goodsUnitCodesCount": "{count, plural, one{{count} code} other{{count} codes}}",
+  "goodsDeliverUnitCodesMissing": "{count, plural, one{Il manque {count} code : chaque unité porte le sien.} other{Il manque {count} codes : chaque unité porte le sien.}}",
+  "goodsDeliverUnitCodesTooMany": "{count, plural, one{{count} code de trop. Retirez-en un ou augmentez la quantité.} other{{count} codes de trop. Retirez-les ou augmentez la quantité.}}",
   "goodsDeliverUnitCodesPart": "Une partie d’unité ne porte pas de code. Saisissez une quantité d’unités entières.",
   "goodsDeliverUnitCodeTwice": "{code} figure déjà sur cette livraison : chaque unité porte son propre code.",
   "goodsDeliverUnitCodeLong": "Le code {place} dépasse {max} caractères.",
@@ -18,6 +18,6 @@
   "salesAtOnceUnitCodes": "Le client veut un code sur chaque unité : saisissez les codes sur la livraison.",
   "goodsUnitCodesTitle": "Codes des unités",
   "goodsUnitCodesCopy": "Tout copier",
-  "unitLabelsAsText": "{count, plural, one{1 code ne tient dans aucun code-barres sur cette étiquette et s’imprime en texte : {codes}} other{{count} codes ne tiennent dans aucun code-barres sur cette étiquette et s’impriment en texte : {codes}}}",
-  "unitLabelsSent": "{count, plural, one{1 étiquette envoyée à l’imprimante.} other{{count} étiquettes envoyées à l’imprimante.}}"
+  "unitLabelsAsText": "{count, plural, one{{count} code ne tient dans aucun code-barres sur cette étiquette et s’imprime en texte : {codes}} other{{count} codes ne tiennent dans aucun code-barres sur cette étiquette et s’impriment en texte : {codes}}}",
+  "unitLabelsSent": "{count, plural, one{{count} étiquette envoyée à l’imprimante.} other{{count} étiquettes envoyées à l’imprimante.}}"
 }

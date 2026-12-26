@@ -87,7 +87,7 @@ class _UnitLabelsDialogState extends ConsumerState<_UnitLabelsDialog> {
         fallback: (_) {},
       );
       if (!mounted) return;
-      await printLabels(context, ref, _labels(format), format, printer, (
+      await LabelPrint(context, ref).send(_labels(format), format, printer, (
         fileName: 'deskilo-unit-labels.pdf',
         sent: sent,
         again: () => unawaited(_print(format, printer)),
@@ -112,6 +112,7 @@ class _UnitLabelsDialogState extends ConsumerState<_UnitLabelsDialog> {
       ),
       actions: [
         TextButton(
+          key: const ValueKey('unit-labels-close'),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(MaterialLocalizations.of(context).closeButtonLabel),
         ),

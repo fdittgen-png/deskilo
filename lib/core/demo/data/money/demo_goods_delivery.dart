@@ -179,7 +179,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         sold.add((itemId: item, quantity: out));
       }
     }
-    final asked = extras == null ? const <String, UnitCodesAsked>{} : _unitCodesAsked(workspaceId, GoodsDeliverySource.order, orderId);
+    final asked = extras == null
+        ? const <String, UnitCodesAsked>{}
+        : _unitCodesAsked(workspaceId, GoodsDeliverySource.order, orderId);
     final named = extras ?? const DeliveryExtras();
     final codes = DemoUnitCodes.check(lines, named.unitCodes, asked);
     final id = 'demo-delivery-${_made.length + 1}';
@@ -322,7 +324,10 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     return {
       for (final l in _stockLines(workspaceId, source, sourceId))
         if (l.itemId == demoUnitCodedArticle.itemId)
-          l.lineId: UnitCodesAsked(codesPerUnit: _goods()?.inInventoryUnit(l.itemId, l.unit, one) ?? one, unit: 'piece'),
+          l.lineId: UnitCodesAsked(
+            codesPerUnit: _goods()?.inInventoryUnit(l.itemId, l.unit, one) ?? one,
+            unit: 'piece',
+          ),
     };
   }
 

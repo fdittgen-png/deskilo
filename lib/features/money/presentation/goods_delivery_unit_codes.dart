@@ -30,7 +30,7 @@ String? _countText(AppLocalizations l10n, int named, int needed) => switch (need
 };
 
 /// The field errors are reported under for the codes of the line [lineId].
-String unitCodesField(String lineId) => 'unit-codes-$lineId';
+String _unitCodesField(String lineId) => 'unit-codes-$lineId';
 
 /// What a line's field knows of its sheet: the lines that leave on the same delivery, whether the line also names our own
 /// pieces, so that each field needs a heading, and how the sheet is drawn again.
@@ -78,7 +78,7 @@ class DeliveryUnitCodeFields {
           : need is UnitCodesCounted
           ? _countText(l10n, entries.of(line).length, need.count)
           : null;
-      if (why != null) out[unitCodesField(line)] = why;
+      if (why != null) out[_unitCodesField(line)] = why;
     }
     return out;
   }
@@ -121,7 +121,7 @@ class DeliveryUnitCodeFields {
       AppTextField(
         key: ValueKey('goods-deliver-codes-$lineId'),
         controller: _typed[lineId],
-        fieldKey: unitCodesField(lineId),
+        fieldKey: _unitCodesField(lineId),
         focusNode: _focusOf(lineId),
         label: l10n.goodsDeliverUnitCodes,
         helper: l10n.goodsDeliverUnitCodesHint,

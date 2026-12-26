@@ -54,6 +54,9 @@ class _Port implements GoodsDeliveryPort {
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
+/// The open window of the private type [name].
+Finder _window(String name) => find.byWidgetPredicate((widget) => '${widget.runtimeType}' == name);
+
 Future<void> _frames(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -108,6 +111,7 @@ void main() {
     expect(find.text('Mugs · 2 codes'), findsOneWidget);
     expect(_key('goods-delivery-codes-d-1-cups'), findsNothing);
     await _tap(tester, 'goods-delivery-codes-d-1-mugs');
+    expect(_window('_UnitCodesDialog'), findsOneWidget);
     await _tap(tester, 'unit-codes-copy');
     expect(copied, 'LUMI-2\nLUMI-1');
   });
@@ -124,6 +128,7 @@ void main() {
       await _open(tester, ['LUMI-1', 'Tasse-Ä', long], size: Size(width, 1000), text: 1.3);
       await _tap(tester, 'goods-delivery-codes-d-1-mugs');
       await _tap(tester, 'unit-codes-print');
+      expect(_window('_UnitLabelsDialog'), findsOneWidget);
       expect(find.text(_en.unitLabelsAsText(2, 'Tasse-Ä, $long')), findsOneWidget, reason: 'said before printing');
       await _tap(tester, 'unit-labels-preview');
       final preview = _key('label-preview-sheet');

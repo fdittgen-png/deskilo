@@ -175,6 +175,7 @@ class PrintedLabel {
 /// Whether a label of [format] holds [code] as a readable Code 128: printable ASCII alone, and short enough that the bars
 /// keep a width a scanner reads (0.19 mm on a sheet). A roll of either width prints 192 modules, and its printer prints
 /// nothing at all for a longer one.
+@visibleForTesting
 bool holdsCode128(LabelFormat format, String code) {
   if (!RegExp(r'^[\x20-\x7e]+$').hasMatch(code)) return false;
   final modules = 11 * code.length + 35;

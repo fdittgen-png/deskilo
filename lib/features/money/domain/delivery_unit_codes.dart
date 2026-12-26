@@ -35,7 +35,7 @@ class UnitCodesAsked {
   final ExactQuantity codesPerUnit;
   final String unit;
 
-  static final _one = BigInt.from(1000000);
+  static final _one = ExactQuantity.parse('1').micro;
 
   /// How many codes [quantity] of the line needs, rounded to six decimals as the server rounds it. A factor that uses its
   /// last decimal may be a rounded one (a third is 0.333333): then the answer is told only when no whole number is near.

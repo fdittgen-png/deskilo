@@ -42,7 +42,7 @@ class DemoUnitCodes {
       if (asks.neededFor(lines[line]!) case UnitCodesCounted(count: final needed)) {
         if (codes.length != needed) refuse(1, 'unit_codes_count', {'named': '${codes.length}', 'needed': '$needed'});
       } else {
-        final needed = lines[line]!.micro * asks.codesPerUnit.micro ~/ BigInt.from(1000000);
+        final needed = lines[line]!.micro * asks.codesPerUnit.micro ~/ ExactQuantity.parse('1').micro;
         refuse(1, 'unit_codes_not_whole', {'needed': ExactQuantity.fromMicro(needed).text});
       }
       for (final (i, code) in codes.indexed) {
@@ -59,7 +59,8 @@ class DemoUnitCodes {
   void keep(String sourceId, String deliveryId, DateTime day, Map<String, List<String>> codes) {
     for (final MapEntry(key: line, value: named) in codes.entries) {
       if (named.isEmpty) continue;
-      ((_kept[sourceId] ??= {})[line] ??= []).add(DeliveredUnitCodes(deliveryId: deliveryId, deliveredOn: day, codes: named));
+      final left = DeliveredUnitCodes(deliveryId: deliveryId, deliveredOn: day, codes: named);
+      ((_kept[sourceId] ??= {})[line] ??= []).add(left);
     }
   }
 }

@@ -23394,7 +23394,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Il manque $count codes : chaque unité porte le sien.',
-      one: 'Il manque 1 code : chaque unité porte le sien.',
+      one: 'Il manque $count code : chaque unité porte le sien.',
     );
     return '$_temp0';
   }
@@ -23418,7 +23418,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count codes de trop. Retirez-les ou augmentez la quantité.',
-      one: '1 code de trop. Retirez-en un ou augmentez la quantité.',
+      one: '$count code de trop. Retirez-en un ou augmentez la quantité.',
     );
     return '$_temp0';
   }
@@ -23556,7 +23556,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count codes',
-      one: '1 code',
+      one: '$count code',
     );
     return '$_temp0';
   }
@@ -71381,7 +71381,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           '$count codes ne tiennent dans aucun code-barres sur cette étiquette et s’impriment en texte : $codes',
       one:
-          '1 code ne tient dans aucun code-barres sur cette étiquette et s’imprime en texte : $codes',
+          '$count code ne tient dans aucun code-barres sur cette étiquette et s’imprime en texte : $codes',
     );
     return '$_temp0';
   }
@@ -71392,7 +71392,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count étiquettes envoyées à l’imprimante.',
-      one: '1 étiquette envoyée à l’imprimante.',
+      one: '$count étiquette envoyée à l’imprimante.',
     );
     return '$_temp0';
   }

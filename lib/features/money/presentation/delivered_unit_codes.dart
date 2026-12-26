@@ -18,14 +18,15 @@ List<Widget> deliveredUnitCodes(DeliveryFacts? facts, String deliveryId, Iterabl
   if (facts != null)
     for (final line in lines)
       if (facts.codesOn(deliveryId, line.lineId) case final codes when codes.isNotEmpty)
-        _UnitCodesButton(buttonKey: ValueKey('goods-delivery-codes-$deliveryId-${line.lineId}'), name: line.label, codes: codes),
+        _UnitCodesLine(id: '$deliveryId-${line.lineId}', name: line.label, codes: codes),
 ];
 
 /// "Mugs · 3 codes", which opens them.
-class _UnitCodesButton extends StatelessWidget {
-  const _UnitCodesButton({required this.buttonKey, required this.name, required this.codes});
+class _UnitCodesLine extends StatelessWidget {
+  const _UnitCodesLine({required this.id, required this.name, required this.codes});
 
-  final Key buttonKey;
+  /// The delivery and the line, for the key of the button.
+  final String id;
   final String name;
   final List<String> codes;
 
@@ -33,7 +34,7 @@ class _UnitCodesButton extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: TextButton(
-      key: buttonKey,
+      key: ValueKey('goods-delivery-codes-$id'),
       onPressed: () => showAppDialog<void>(context: context, builder: (_) => _UnitCodesDialog(name: name, codes: codes)),
       child: Text('$name · ${context.l10n.goodsUnitCodesCount(codes.length)}'),
     ),
@@ -68,6 +69,7 @@ class _UnitCodesDialog extends ConsumerWidget {
       ),
       actions: [
         TextButton(
+          key: const ValueKey('unit-codes-close'),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(MaterialLocalizations.of(context).closeButtonLabel),
         ),

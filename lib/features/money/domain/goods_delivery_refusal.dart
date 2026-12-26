@@ -3,6 +3,8 @@
 // #4561 — why a delivery of goods was refused, read by the code the server raises (deliver_goods_v1, 1068).
 import 'dart:convert' show jsonDecode;
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import '../../../core/codes/dk_code.dart';
 import 'delivery_picks.dart' show PickProblem, pickProblemsOfServer;
 
@@ -115,15 +117,15 @@ RefusedUnitCode? refusedUnitCode(String? details) {
   final reason = UnitCodeRefusal.values.where((r) => r.wire == pickRefusalReason(details)).firstOrNull;
   if (reason == null) return null;
   // a code is any text, quotes and backslashes too, so the facts are read as what they are
-  final facts = switch (jsonDecode(details!)) { final Map<String, Object?> facts => facts, _ => const <String, Object?>{} };
-  int number(String key) => num.tryParse('${facts[key]}')?.toInt() ?? 0;
+  final facts = JsonReader.of(jsonDecode(details!), context: 'refused code of a unit');
+  int number(String text) => num.tryParse(text)?.toInt() ?? 0;
   return (
     reason: reason,
-    lineId: '${facts['line_id'] ?? ''}',
-    place: number('pick'),
-    code: '${facts['code'] ?? ''}',
-    named: number('named'),
-    needed: number('needed'),
+    lineId: facts.stringOr('line_id'),
+    place: facts.intOrNull('pick') ?? 1,
+    code: facts.stringOr('code'),
+    named: number(facts.stringOr('named')),
+    needed: number(facts.stringOr('needed')),
   );
 }
 

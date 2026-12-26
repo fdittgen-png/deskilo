@@ -125,7 +125,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
     final sent = context.l10n.printLabelsTagsSent;
     _edit(() => _printing = true);
     try {
-      await printLabels(context, ref, labels, format, printer, (
+      await LabelPrint(context, ref).send(labels, format, printer, (
         fileName: 'deskilo-shelf-labels.pdf',
         sent: sent,
         again: () => unawaited(_print(labels, format, printer)),

@@ -75,6 +75,7 @@ Future<bool> showGoodsDeliverySheet(
       action: labels == null
           ? null
           : SnackBarAction(
+              key: const ValueKey('goods-deliver-print-labels'),
               label: l10n.printLabelsAction,
               onPressed: () {
                 if (context.mounted) unawaited(labels(context));
