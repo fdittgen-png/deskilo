@@ -57,9 +57,9 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         surface: FeatureSurface.everywhere,
         tier: FeatureTier.core,
       ),
-      // #4690 — an office or a level of the business rented out to a billing customer, as a booking priced by the
-      // place's rental fees. Under the places; the rental also needs the billing customers, which the command and the
-      // app check themselves (one parent per flag). Asked for.
+      // #4690 — a place of the business rented out to a member or a billing customer, as a booking priced by the
+      // place's rental fees. Under the places; the rental also needs the pages of money, and a billing customer the
+      // customers for invoices, which the command and the app check themselves (one parent per flag). Asked for.
       WorkspaceFeature.spaceRental: FeatureManifestEntry(
         feature: WorkspaceFeature.spaceRental,
         surface: FeatureSurface.reserve,

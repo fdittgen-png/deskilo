@@ -8,8 +8,10 @@ import 'package:timezone/timezone.dart' as tz;
 import '../codes/dk_code.dart';
 import '../trace/trace_logger.dart';
 import 'data/demo_booking_refusal.dart';
+import 'data/demo_feature_gate.dart';
 import 'data/demo_rental_charges.dart';
 import 'data/demo_rentals_domain.dart';
+import 'data/demo_workspace_domain.dart';
 import 'data/fake_business_links.dart';
 import 'data/floor_plan_repository.dart';
 import 'data/money/standalone/demo_rental_lines.dart' show demoRentalInvoiced;
@@ -119,12 +121,43 @@ DemoRentalBooks _booksOf(DemoFixture fixture, DemoSpaceKey key) => (
   booking: (id) => fixture.spaceReservations.at(key).reservations.where((r) => r.id == id).firstOrNull,
   customer: (id) {
     final known = fixture.stores.at(key).billingCustomers.of(key.id);
-    return known.where((c) => c.subjectId == id).firstOrNull?.displayName ?? '';
+    final billed = known.where((c) => c.subjectId == id).firstOrNull?.displayName ?? '';
+    return billed.isNotEmpty ? billed : fixture.space(key).workspaces.nameOf(id);
   },
   place: (place) => _nameOf(fixture.space(key).floorPlan, place),
   local: (at) => tz.TZDateTime.from(at, _location),
   currency: key.currency,
 );
+
+/// Whether [customerId] may rent in [key]'s space, as the server decides: whoever is on record there, a billing customer
+/// that is not archived or a member who is active or paused, and never a kiosk. Throws while the pages of money are off,
+/// and for a billing customer while the function that keeps them is off.
+bool _rents(DemoFixture fixture, DemoSpaceKey key, String workspaceId, String customerId) {
+  final functions = DemoMoneyFunctions(fixture.space(key).workspaces);
+  if (!functions.isOn(WorkspaceFeature.moneyTab, workspaceId)) throw rentalCustomersOff;
+  final billed = fixture.stores.at(key).billingCustomers.of(workspaceId).where((c) => c.subjectId == customerId);
+  if (billed.isNotEmpty) {
+    if (billed.first.archived) return false;
+    if (!functions.isOn(WorkspaceFeature.billingCustomers, workspaceId)) throw rentalCustomersOff;
+    return true;
+  }
+  return workspaceId == key.id && fixture.space(key).workspaces.isOnRecord(customerId);
+}
+
+/// Refuses that whoever rents a place cancels it, as the server does for everybody who holds neither the bookings nor the
+/// billing: the business that rents it out ends it.
+void Function(Reservation) _refuseCancelOf(DemoFixture fixture, DemoSpaceKey key) => (booking) {
+  final state = fixture.space(key).workspaces;
+  final space = state.target(key.id);
+  if (!booking.rented || space == null) return;
+  final held = effectivePermissions(state.myMember, space);
+  if (held.contains(WorkspacePermission.manageReservations) || held.contains(WorkspacePermission.manageBilling)) return;
+  throw demoBookingRefusal(
+    message: 'a rented booking is changed by the business',
+    code: DkCode.dkk46,
+    details: '{"reason": "business_changes"}',
+  );
+};
 
 /// The name of [place] on [plan]; empty for one that is not on it.
 String _nameOf(FakeFloorPlanRepository plan, RentalPlace place) =>
@@ -138,8 +171,8 @@ String _nameOf(FakeFloorPlanRepository plan, RentalPlace place) =>
     '';
 
 /// Refuses to move a booking whose rental is on an invoice, as the server does: the invoice names its time and place; and
-/// for the desk every rented one.
-void Function(String) _refuseMoveOf(DemoRentalCharges rentals, {required bool Function(String memberId) isMe}) =>
+/// so is every other rented one, whoever asks: its rent was agreed for its place and its times.
+void Function(String) _refuseMoveOf(DemoRentalCharges rentals) =>
     (reservationId) {
   for (final charge in rentals.charges) {
     if (charge.reservationId != reservationId || !rentals.counts(charge)) continue;
@@ -152,10 +185,7 @@ void Function(String) _refuseMoveOf(DemoRentalCharges rentals, {required bool Fu
         cause: refused,
       );
     }
-    // only its holder moves a rented booking: its rent is priced for the place and the time
-    if (!isMe(charge.memberId)) {
-      throw demoBookingRefusal(message: 'a rented booking keeps its place', code: DkCode.dkk46);
-    }
+    throw demoBookingRefusal(message: 'a rented booking keeps its place', code: DkCode.dkk46);
   }
 };
 
@@ -218,30 +248,27 @@ Future<String?> demoRentInvoiceOf(DemoFixture fixture, String workspaceId, Strin
 FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final bookings = fixture.spaceReservations.at(key);
-      bool billed(String workspaceId, String customerId) => fixture.stores
-          .at(key)
-          .billingCustomers
-          .of(workspaceId)
-          .any((c) => c.subjectId == customerId && !c.archived);
+      bool rents(String workspaceId, String customerId) => _rents(fixture, key, workspaceId, customerId);
+      bookings.refuseCancel = _refuseCancelOf(fixture, key);
       final rentals = (key == DemoSpaceKey.home
           ? _HomeRentals(
               fixture,
               book: bookings.rentPlace,
-              knowsCustomer: billed,
+              knowsCustomer: rents,
               refuse: _refusalsOf(fixture, key),
               location: _location,
               space: (taken: _bookedIn(fixture, key), vatPercent: () => _vatOf(fixture, key)),
             )
           : FakeRentalSeriesRepository(
               book: bookings.rentPlace,
-              knowsCustomer: billed,
+              knowsCustomer: rents,
               refuse: _refusalsOf(fixture, key),
               location: _location,
               space: (taken: _bookedIn(fixture, key), vatPercent: () => _vatOf(fixture, key)),
             ))
         ..charges = DemoRentalCharges(_booksOf(fixture, key));
       if (rentals.charges case final charges?) {
-        bookings.refuseMove = _refuseMoveOf(charges, isMe: (id) => id == bookings.myMemberId);
+        bookings.refuseMove = _refuseMoveOf(charges);
       }
       if (key == DemoSpaceKey.home) {
         rentals.seedOneOfEachKind(

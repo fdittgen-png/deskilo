@@ -13,7 +13,8 @@ begin
   return jsonb_build_object('charges', coalesce((
     select jsonb_agg(jsonb_build_object(
              'charge_id', c.id, 'reservation_id', c.reservation_id, 'member_id', c.member_id,
-             'customer', public.billing_party_display_name(c.member_id),
+             'customer', coalesce(nullif(public.billing_party_display_name(c.member_id), ''),
+                                  (select public.session_person_name(m) from public.members m where m.id = c.member_id)),
              'place', public.reservation_charge_place_day(c) ->> 'place',
              'starts_at', r.starts_at, 'ends_at', r.ends_at,
              'unit', c.unit, 'units', c.units, 'unit_fee_cents', c.unit_fee_cents, 'amount_cents', c.amount_cents,

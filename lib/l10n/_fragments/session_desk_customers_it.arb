@@ -46,5 +46,7 @@
   "refusalSessionGiveBackDone": "Questa sessione è già stata restituita.",
   "refusalSessionGiveBackRevoked": "Questa tessera è stata revocata: non vi si può restituire alcuna sessione.",
   "refusalSessionGiveBackUpcoming": "Questa prenotazione è ancora da venire: la annulli invece, il che restituisce la sua sessione.",
-  "refusalSessionGiveBackRefused": "Non è stato possibile restituire la sessione."
+  "refusalSessionGiveBackRefused": "Non è stato possibile restituire la sessione.",
+  "deskCustomerDetails": "Indirizzo e dati fiscali",
+  "deskCustomerDetailsOwn": "Questa persona ha un account e tiene indirizzo e codice fiscale nel proprio profilo."
 }

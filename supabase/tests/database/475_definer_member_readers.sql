@@ -176,6 +176,8 @@ insert into listed (sig, reason) values
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('preview_invoices_v1(uuid,text,uuid[])',
    'by the subject ids of one business, under viewFinances or issueInvoices: a customer-only subject is a legitimate target, the seller bills it'),
+  ('rental_charges_open_v1(uuid,uuid)',
+   'the customers'' billing under the billing right: a rental to be invoiced names who rents, by the name an invoice carries'),
   ('reconcile_workspace(uuid)',
    'integrity check: rows of another workspace; reads and changes nothing for a caller'),
   ('record_rights_request(uuid,uuid,text,text,timestamp with time zone)',
@@ -313,7 +315,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 106, 'the list holds 106 reasoned exceptions');
+select ok((select count(*) from listed) = 107, 'the list holds 107 reasoned exceptions');
 
 select * from finish();
 rollback;
