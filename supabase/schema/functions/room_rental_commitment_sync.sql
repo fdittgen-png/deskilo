@@ -14,6 +14,7 @@ declare
   v_from date;
   v_member uuid;
   v_title text;
+  v_today date := public.workspace_today(new.workspace_id);
 begin
   select * into s from public.expense_schedules
    where origin = 'workspace_contract' and contract_id = new.id and status in ('pending', 'active')
@@ -31,12 +32,12 @@ begin
     -- Changed or no longer due: what was generated stays, nothing more is.
     update public.expense_schedules
        set status = 'ended', next_due = null,
-           ends_on = greatest(starts_on, least(coalesce(ends_on, current_date - 1), current_date - 1))
+           ends_on = greatest(starts_on, least(coalesce(ends_on, v_today - 1), v_today - 1))
      where id = s.id;
   end if;
   if not v_due then return new; end if;
   v_from := case when s.id is null then new.available_from
-                 else greatest(new.available_from, current_date) end;
+                 else greatest(new.available_from, v_today) end;
   if new.available_until is not null and new.available_until < v_from then return new; end if;
   select m.id into v_member from public.members m
    where m.workspace_id = new.workspace_id and m.user_id = auth.uid() and m.status = 'active';

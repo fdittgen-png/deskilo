@@ -20,7 +20,7 @@ begin
   insert into public.tax_exemption_certificates
     (workspace_id, member_id, kind, state, number, valid_from, valid_to, file_path)
   values (p_workspace_id, p_member_id, p_kind, upper(btrim(p_state)), btrim(p_number),
-          coalesce(p_valid_from, current_date), p_valid_to, coalesce(p_file_path, ''))
+          coalesce(p_valid_from, public.workspace_today(p_workspace_id)), p_valid_to, coalesce(p_file_path, ''))
   returning id into v_id;
   return v_id;
 end;
