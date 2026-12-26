@@ -37,7 +37,7 @@ begin
      or p_period_end - p_period_start > 400 then
     raise exception 'the settled period is at most 400 days';
   end if;
-  if p_period_end > current_date then raise exception 'a period is settled once it is over'; end if;
+  if p_period_end > public.workspace_today(p_workspace_id) then raise exception 'a period is settled once it is over'; end if;
   if coalesce(p_actual_cents, -1) < 0 then raise exception 'the billed amount cannot be negative'; end if;
   if p_due_on is null or p_due_on < p_period_end then
     raise exception 'the settlement is due on or after the end of the period';
