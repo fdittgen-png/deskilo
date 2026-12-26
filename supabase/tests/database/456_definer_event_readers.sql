@@ -96,6 +96,8 @@ insert into listed (sig, reason) values
    'callable by the service role only (a part of period_check_v1: when a payment was decided, no event)'),
   ('period_check_moves(uuid,timestamp with time zone,timestamp with time zone)',
    'callable by the service role only (a part of period_check_v1: amounts and days of payments, no event)'),
+  ('quote_deposit_json(uuid)',
+   'callable by the service role only: whether a payment recorded for a quote''s deposit still waits for its decision, yes or no, for whoever reads the quote or the order'),
   ('record_payment(uuid,uuid,integer,text,text,date,text,uuid[],uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (a repeat under the same request id returns the id of the caller''s own first declaration)'),
   ('record_standalone_payment_v1(uuid,uuid,integer,text,text,date,uuid[],uuid)',

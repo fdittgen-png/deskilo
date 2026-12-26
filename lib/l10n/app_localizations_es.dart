@@ -47210,6 +47210,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalQuoteDepositCountry =>
+      'La factura de anticipo sobre un presupuesto no está disponible en el país de su empresa. Facture el presupuesto completo.';
+
+  @override
   String refusalReceiptLineTwice(String line) {
     return 'La línea $line aparece dos veces en esta entrega: introdúzcala una sola vez.';
   }

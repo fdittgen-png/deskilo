@@ -144,7 +144,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   WorkspaceFeature.customerQuotes: Refuses(
     [
       'amend_customer_quote_v1', 'cancel_customer_quote_v1', 'convert_customer_quote_v1',
-      'discard_customer_quote_draft_v1', 'prepare_quote_conversion_v1', 'record_customer_quote_decision_v1',
+      'discard_customer_quote_draft_v1', 'issue_quote_deposit_v1', 'prepare_quote_conversion_v1',
+      'prepare_quote_deposit_v1', 'record_customer_quote_decision_v1',
       'save_customer_quote_draft_v1', 'send_customer_quote_v1',
     ],
     'the quotes with their pages, search and menu entry',
@@ -235,8 +236,9 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   ),
   WorkspaceFeature.standaloneInvoicing: Refuses(
     [
-      'convert_customer_quote_v1', 'invoice_customer_order_v1', 'issue_standalone_invoice_v1',
-      'prepare_order_invoice_v1', 'prepare_quote_conversion_v1', 'preview_standalone_invoice_v1', 'project_work_v1',
+      'convert_customer_quote_v1', 'invoice_customer_order_v1', 'issue_quote_deposit_v1',
+      'issue_standalone_invoice_v1', 'prepare_order_invoice_v1', 'prepare_quote_conversion_v1',
+      'prepare_quote_deposit_v1', 'preview_standalone_invoice_v1', 'project_work_v1',
       'save_standalone_invoice_draft_v1', 'session_room_hire_invoice_v1',
     ],
     'the invoice without a month, with the quotes, projects and tills that build on it',

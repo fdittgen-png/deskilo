@@ -168,7 +168,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
   }) async {
     await _endUnlinked();
     final document = await documentOf?.call(workspaceId, kind, documentId);
-    if (document == null || !document.partners.contains(partnerId)) throw _refused(DkCode.dkq18, 'no_link');
+    if (document == null || !document.partners.contains(partnerId)) throw _refused(DkCode.dkq22, 'no_link');
     if (document.revision != revision) throw _refused(DkCode.dkq20, 'stale');
     final buys = kind == CounterpartKind.purchaseOrder;
     final between = (seller: buys ? partnerId : workspaceId, buyer: buys ? workspaceId : partnerId);
@@ -277,7 +277,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// Refuses an answer to what was answered, ended or changed.
   void _judge(_Shared row, Counterpart seen, int version) {
-    if (row.state == CounterpartState.ended) throw _refused(DkCode.dkq18, 'no_link');
+    if (row.state == CounterpartState.ended) throw _refused(DkCode.dkq22, 'no_link');
     if (seen.version != version) throw _refused(DkCode.dkq20, 'stale');
     if (row.state != CounterpartState.proposed) throw _refused(DkCode.dkq20, 'answered');
   }

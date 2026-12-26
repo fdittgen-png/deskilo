@@ -32,7 +32,7 @@ begin
   end if;
   if v_row.state = 'refused' then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
-    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   select l.e, l.i into v_line, v_no from jsonb_array_elements(v_row.payload -> 'lines') with ordinality l(e, i) where l.e ->> 'id' = p_line_id::text;
   if v_line is null then raise exception 'unknown line' using errcode = 'DKQ01'; end if;

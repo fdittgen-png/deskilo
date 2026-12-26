@@ -27,10 +27,10 @@ begin
     'places', coalesce((
       select jsonb_agg(jsonb_build_object(
                'booking_id', b.id, 'member_id', b.member_id,
-               'person', coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, ''),
+               'person', public.session_person_name(m),
                'state', b.state, 'checked_in_at', b.checked_in_at, 'checked_in_via', b.checked_in_via)
              || case when v_money then public.session_place_payment(b.id) else '{}'::jsonb end
-             order by coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, ''), b.id)
+             order by public.session_person_name(m), b.id)
         from public.session_bookings b join public.members m on m.id = b.member_id
        where b.workspace_id = p_workspace_id and b.session_id = v_s.id
          and b.state in ('booked', 'held', 'attended', 'no_show')), '[]'::jsonb))

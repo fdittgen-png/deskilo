@@ -121,14 +121,14 @@ create temp table money as select pg_temp.books() as before;
 insert into t values ('q', pg_temp.quote(jsonb_build_array(pg_temp.line(1, 'Oak desk', '4', '746.5'), pg_temp.line(2, 'Lamp', '2', '200', 'crate'), pg_temp.line(3, 'Assembly', '1', '114'))));
 
 -- one link confirmed: refused
-select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKQ18 no_link', 'with one of the two links nothing is proposed');
+select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKQ22 no_link', 'with one of the two links nothing is proposed');
 select is((select count(*)::int from public.interworkspace_orders), 0, 'and nothing is written');
 insert into public.party_links (id, workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, requested_by, decided_at) values
   (pg_temp.u(502), pg_temp.u(102), 'supplier', pg_temp.u(401), pg_temp.u(101), 'confirmed', pg_temp.u(592), pg_temp.u(202), now());
 
 -- the feature off on either side; an assistant; a quote of another business
 do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', false); end $do$;
-select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKQ18 feature', 'with the feature off at the buyer nothing is proposed');
+select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKQ22 feature', 'with the feature off at the buyer nothing is proposed');
 do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', true); perform pg_temp.flag(101, 'interWorkspaceOrders', false); end $do$;
 select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'q'), 1), 'ERR DKG01 {"feature": "interWorkspaceOrders"}', 'nor with it off at the seller, which hears that it is its own switch');
 select is(pg_temp.waits(1, 101), 'none', 'and what waits there is as before');
@@ -220,7 +220,7 @@ do $do$ begin perform pg_temp.propose(2, 102, 'purchase_order', (select id from 
 insert into t values ('r', pg_temp.quote(jsonb_build_array(pg_temp.line(31, 'Rug', '1', '90'))));
 do $do$ begin perform pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1); perform pg_temp.as_user(1, format('select public.revoke_party_link_v1(%L)::text', pg_temp.u(502))); end $do$;
 select is((select state from public.party_links where id = pg_temp.u(502)), 'revoked', 'the seller ends the link');
-select is(pg_temp.accept(2, 102, (select id from t where k = 'r'), 1), 'ERR DKQ18 no_link', 'before the acceptance: refused');
+select is(pg_temp.accept(2, 102, (select id from t where k = 'r'), 1), 'ERR DKQ22 no_link', 'before the acceptance: refused');
 select is((select (pg_temp.row_of(id)).state || (select status from public.customer_quotes q where q.id = t.id) || pg_temp.purchases() from t where k = 'r'), 'proposedsent5', 'and nothing is written');
 select is(pg_temp.waits(2, 102), '0', 'nothing waits for an answer any more');
 select is(pg_temp.reads(2, 102, (select id from t where k = 'q')) ->> 'state', 'ended', 'after it: the order reads as ended');
@@ -253,14 +253,14 @@ do $do$ begin perform pg_temp.join_up(601, 101, 301, 104, 404); end $do$;
 select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1, p_partner => 104)::jsonb - 'id', '{"state": "proposed", "version": 1}', 'the customer is another business now: its proposal is a first version');
 select is(pg_temp.reads_ref(4, 104, (select r from refs)), 'proposed 1 1 true', 'that business reads one version and no history');
 select is(pg_temp.reads_ref(2, 102, (select r from refs)), 'ended 1 1 false', 'the earlier one reads its own version as ended and nothing of the new one');
-select is(pg_temp.answers(2, 102, (select id from t where k = 'r'), 101, 102), 'ERR DKQ18 no_link / ERR DKQ18 no_link', 'and neither accepts it nor sends it back');
+select is(pg_temp.answers(2, 102, (select id from t where k = 'r'), 101, 102), 'ERR DKQ22 no_link / ERR DKQ22 no_link', 'and neither accepts it nor sends it back');
 select is(pg_temp.answers(2, 102, (select id from t where k = 'r'), 101, 104), 'ERR DKQ01 / ERR DKQ01', 'nor finds the new one');
 do $do$ begin perform pg_temp.join_up(611, 104, 304, 102, 401); end $do$;
 select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'x'), 2, p_partner => 104)::jsonb - 'id', '{"state": "proposed", "version": 1}', 'the supplier is another business now: its proposal is a first version');
 select is(pg_temp.reads_ref(4, 104, (select x from refs)), 'proposed 1 1 true', 'that business reads one version and no history');
 select is(pg_temp.reads_ref(1, 101, (select x from refs)), 'ended 1 1 false', 'the earlier one reads its own version as ended');
 select is(pg_temp.propose(2, 102, 'purchase_order', (select id from t where k = 'p'), 2, p_partner => 104), 'ERR DKQ20 answered', 'an order the earlier one accepted is not offered to another business');
-select is(pg_temp.answers(1, 101, (select id from t where k = 'x'), 101, 102), 'ERR DKQ18 no_link / ERR DKQ18 no_link', 'and neither accepts it nor sends it back');
+select is(pg_temp.answers(1, 101, (select id from t where k = 'x'), 101, 102), 'ERR DKQ22 no_link / ERR DKQ22 no_link', 'and neither accepts it nor sends it back');
 do $do$ begin perform pg_temp.join_up(621, 101, 301, 102, 401); end $do$;
 select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1)::jsonb - 'id', '{"state": "proposed", "version": 2}', 'the first two linked again: their proposal goes on');
 select is(pg_temp.reads_ref(2, 102, (select r from refs)), 'proposed 2 2 true', 'with its history');
@@ -272,9 +272,9 @@ insert into public.billing_party_links (id, workspace_id, member_id, target_work
   values (pg_temp.u(631), pg_temp.u(101), pg_temp.u(301), pg_temp.u(104), 'confirmed', pg_temp.u(681), now());
 insert into public.party_links (id, workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, decided_at)
   values (pg_temp.u(632), pg_temp.u(104), 'supplier', pg_temp.u(404), pg_temp.u(101), 'confirmed', pg_temp.u(682), now());
-select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1, p_partner => 103), 'ERR DKQ18 no_link', 'a business the customer is not linked to gets nothing');
+select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1, p_partner => 103), 'ERR DKQ22 no_link', 'a business the customer is not linked to gets nothing');
 select is(pg_temp.as_user(1, format('select public.propose_counterpart_v1(%L, ''quote'', %L, null, 1, gen_random_uuid())::text', pg_temp.u(101), (select id from t where k = 'r'))),
-  'ERR DKQ18 no_link', 'and with no business named nobody does');
+  'ERR DKQ22 no_link', 'and with no business named nobody does');
 select is(pg_temp.reads_ref(2, 102, (select r from refs)), 'proposed 2 2 true', 'the standing proposal is as it was');
 select is(pg_temp.propose(1, 101, 'quote', (select id from t where k = 'r'), 1, p_partner => 104)::jsonb ->> 'state', 'proposed', 'the second business is named');
 select is(pg_temp.reads_ref(4, 104, (select r from refs)) || ' / ' || pg_temp.reads_ref(2, 102, (select r from refs)), 'proposed 2 2 true / ended 2 2 false', 'it goes there, and the first one''s has ended');
@@ -295,7 +295,7 @@ select is(pg_temp.accept(2, 102, (select id from t where k = 'w'), 1), 'ERR DKG0
 select is(pg_temp.refuse(2, 102, (select id from t where k = 'w'), 1, 'Not now')::jsonb ->> 'state', 'refused', 'but still sends back what waits');
 do $do$ begin perform pg_temp.flag(102, 'interWorkspaceOrders', true); perform pg_temp.propose(1, 101, 'quote', (select id from t where k = 'w'), 1);
   perform pg_temp.flag(101, 'interWorkspaceOrders', false); end $do$;
-select is(pg_temp.accept(2, 102, (select id from t where k = 'w'), 2), 'ERR DKQ18 feature', 'the switch of the other business is said as such');
+select is(pg_temp.accept(2, 102, (select id from t where k = 'w'), 2), 'ERR DKQ22 feature', 'the switch of the other business is said as such');
 do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', true); end $do$;
 
 -- ── add to my items ──
@@ -417,7 +417,7 @@ do $do$ begin perform pg_temp.flag(101, 'customerItemCodes', false); end $do$;
 select is(pg_temp.sells('C-7'), 'none', 'with the codes of customers off only its own count');
 
 do $do$ begin perform pg_temp.as_user(1, format('select public.revoke_party_link_v1(%L)::text', pg_temp.u(622))); end $do$;
-select is(pg_temp.adds(2, 102, (select id from t where k = 'n'), 1, 44), 'ERR DKQ18 no_link', 'once the link has ended nothing is added');
+select is(pg_temp.adds(2, 102, (select id from t where k = 'n'), 1, 44), 'ERR DKQ22 no_link', 'once the link has ended nothing is added');
 
 select is(pg_temp.books(), (select before from money), 'no bill, invoice, posting, request or received invoice came of any of it');
 

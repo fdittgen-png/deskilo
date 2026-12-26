@@ -14123,6 +14123,7 @@ Map<String, _Getter> _part21() => {
   'refusalBankLineRefused': (l) => l.refusalBankLineRefused,
   'refusalCounterInvoiceAboveDue': (l) => l.refusalCounterInvoiceAboveDue,
   'refusalCounterKept': (l) => l.refusalCounterKept,
+  'refusalQuoteDepositCountry': (l) => l.refusalQuoteDepositCountry,
   'refusalSessionBookingClash': (l) => l.refusalSessionBookingClash,
   'refusalSessionEngagementOverlap': (l) => l.refusalSessionEngagementOverlap,
   'refusalSessionFeeSupplierArchived': (l) => l.refusalSessionFeeSupplierArchived,

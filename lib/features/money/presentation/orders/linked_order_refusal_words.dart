@@ -34,7 +34,7 @@ final _linePrice = RegExp(r'^line_(\d+)_price$');
 String? _linkedOrderRefusalWords(AppLocalizations l10n, String code, String? details) {
   final reason = _Reason.of(details);
   return switch (code) {
-    DkCode.dkq18 => switch (reason) {
+    DkCode.dkq22 => switch (reason) {
       _Reason.feature => l10n.linkedOrderRefusedFeature,
       _Reason.copy => l10n.linkedOrderRefusedCopy,
       _ => l10n.linkedOrderRefusedNoLink,

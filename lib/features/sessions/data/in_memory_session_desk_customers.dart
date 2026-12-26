@@ -16,7 +16,8 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
   /// [bookings] are each customer's bookings by member id, the latest first.
   /// [made] are the clients made at the desk since, and [rosters] the classes whose places count: a visit from the
   /// check-in on, never from the booking.
-  InMemoryDeskCustomers(this.answer, {this.bookings = const {}, this.made, this.rosters, this.sold, this.own});
+  /// [invoiced] are the customers of the invoices in a business who hold something or were booked.
+  InMemoryDeskCustomers(this.answer, {this.bookings = const {}, this.made, this.rosters, this.sold, this.own, this.invoiced});
 
   final DeskCustomers answer;
   final Map<String, List<DeskCustomerBooking>> bookings;
@@ -26,6 +27,10 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
 
   /// What a customer was sold or granted since, by member id.
   final List<DeskHolding> Function(String memberId)? sold;
+
+  /// The customers a business has on record for its invoices, from their first pass or appointment on. Who was only
+  /// invoiced is not among them.
+  final List<SessionClient> Function(String workspaceId)? invoiced;
 
   /// The reader's own people in a business, null for a reader of every customer. It refuses who may read none.
   final Future<OwnClients?> Function(String workspaceId)? own;
@@ -46,7 +51,7 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
   @override
   Future<DeskCustomers> read(String workspaceId) async => switch (await own?.call(workspaceId)) {
     final mine? => _ownOf(mine),
-    null => _every(),
+    null => _every(workspaceId),
   };
 
   /// The people of [mine] with the last visit to the reader, and no figure: an absent one, never a zero.
@@ -85,8 +90,15 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
     };
   }
 
-  /// Every customer with every figure.
-  DeskCustomers _every() => DeskCustomers(
+  /// The people who are neither among the customers given nor made at the desk: with a place on the rosters, or among
+  /// the [invoiced] of [workspaceId].
+  Map<String, String> _sinceBooked(String workspaceId) => {
+    ..._onlyBooked(),
+    for (final c in invoiced?.call(workspaceId) ?? const <SessionClient>[]) c.memberId: c.name,
+  };
+
+  /// Every customer of [workspaceId] with every figure.
+  DeskCustomers _every(String workspaceId) => DeskCustomers(
     scope: answer.scope,
     complete: answer.complete,
     customers: [
@@ -113,7 +125,7 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
           lateCancellations: 0,
           noShows: 0,
         ),
-      for (final MapEntry(key: id, value: name) in _onlyBooked().entries)
+      for (final MapEntry(key: id, value: name) in _sinceBooked(workspaceId).entries)
         DeskCustomer(
           memberId: id,
           name: name,

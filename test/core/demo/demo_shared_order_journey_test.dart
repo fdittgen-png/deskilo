@@ -181,7 +181,7 @@ void main() {
     expect((await _waiting(fixture)).state, CounterpartState.ended);
     await expectLater(
       demoCounterparts(fixture).accept(_atelier, proposal.id, version: 2, requestId: 'r-1'),
-      _refused(DkCode.dkq18),
+      _refused(DkCode.dkq22),
     );
   });
 }

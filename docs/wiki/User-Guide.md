@@ -6313,6 +6313,8 @@ Staff book any client into a coming class, or an appointment with any practition
 
 The people who come to your sessions, as a table: what each holds and until when, their last visit, their late cancellations and their no-shows.
 
+Somebody you have only invoiced so far is found too when you book or sell and may book for anyone: type their first or last name. They need no account for it, and join this table with their first pass or booking.
+
 **Steps**
 
 1. Open **Clients** from the menu, in the studio's group.

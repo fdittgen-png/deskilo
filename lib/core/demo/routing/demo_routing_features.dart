@@ -24,6 +24,17 @@ export 'package:deskilo/features/money/domain/hmrc_submission.dart';
 export 'package:deskilo/features/money/domain/till_drawer.dart'
     show DrawerSettings;
 export 'package:deskilo/features/money/providers/bank_statement_providers.dart';
+export 'package:deskilo/features/money/providers/billing_customer_providers.dart'
+    show
+        InMemoryCustomerContacts,
+        billingAccessRepositoryProvider,
+        billingCustomerRepositoryProvider,
+        billingPartyLinkRepositoryProvider,
+        businessLinkRepositoryProvider,
+        customerContactRepositoryProvider,
+        linkedInvoiceRepositoryProvider,
+        partyLinkRepositoryProvider,
+        personalBillingAccessRepositoryProvider;
 export 'package:deskilo/features/money/providers/counter_book_providers.dart';
 export 'package:deskilo/features/money/providers/credit_move_providers.dart';
 export 'package:deskilo/features/money/providers/credit_providers.dart';

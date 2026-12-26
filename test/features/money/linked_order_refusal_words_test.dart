@@ -13,9 +13,9 @@ void main() {
   test('each refusal of a proposal has words of its own, and a line is named', () {
     final said = [
       for (final (code, detail) in const [
-        (DkCode.dkq18, 'no_link'),
-        (DkCode.dkq18, 'copy'),
-        (DkCode.dkq18, 'feature'),
+        (DkCode.dkq22, 'no_link'),
+        (DkCode.dkq22, 'copy'),
+        (DkCode.dkq22, 'feature'),
         (DkCode.dkq19, 'line_3_price'),
         (DkCode.dkq19, 'currency'),
         (DkCode.dkq19, 'document'),

@@ -29,7 +29,7 @@ begin
   end if;
   if v_row.state in ('linked', 'refused') then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
-    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   update public.interworkspace_orders set state = 'refused', reason = v_reason, answered_by = v_got.me, answered_at = now(),
     answered_request_id = p_request_id where id = v_row.id;

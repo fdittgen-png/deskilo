@@ -6019,6 +6019,8 @@ Il personale prenota per qualsiasi cliente una lezione in arrivo, o un appuntame
 
 Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna possiede e fino a quando, la sua ultima visita, le sue cancellazioni tardive e le assenze.
 
+Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o vende e può prenotare per tutti: scriva il nome o il cognome. Per questo non serve un account, e la persona entra in questa tabella con la sua prima tessera o la sua prima prenotazione.
+
 **Passaggi**
 
 1. Apra **Clienti** dal menu, nel gruppo dello studio.

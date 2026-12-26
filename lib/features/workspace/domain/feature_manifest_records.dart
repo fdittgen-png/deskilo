@@ -78,6 +78,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     surface: FeatureSurface.money,
     tier: FeatureTier.platform,
     defaultOn: false,
-    since: 1406,
+    since: 1407,
   ),
 };

@@ -24540,6 +24540,10 @@
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
   "refusalQuantityDecimals": "Riga {line}: una quantità ha al massimo sei decimali.",
+  "refusalQuoteDepositCountry": "La fattura di acconto su un preventivo non è disponibile nel paese della sua azienda. Fatturi il preventivo per intero.",
+  "@refusalQuoteDepositCountry": {
+    "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
   "refusalReceiptLineTwice": "La riga {line} compare due volte in questa consegna: inseritela una sola volta.",
   "refusalReceiptQuantities": "Riga {line}: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.",
   "refusalReceiptRejectionReason": "Indicate perché la merce della riga {line} è respinta.",

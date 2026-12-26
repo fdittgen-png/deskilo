@@ -6019,6 +6019,8 @@ El equipo reserva para cualquier cliente una clase próxima, o una cita con cual
 
 Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y hasta cuándo, su última visita, sus cancelaciones tardías y sus ausencias.
 
+También se encuentra a quien hasta ahora solo ha recibido una factura cuando usted reserva o vende y puede reservar para cualquiera: escriba su nombre o su apellido. Esa persona no necesita una cuenta para ello, y entra en esta tabla con su primer bono o su primera reserva.
+
 **Pasos**
 
 1. Abra **Clientes** desde el menú, en el grupo del estudio.

@@ -19,7 +19,7 @@
 --   * add_counterpart_item_v1 makes an item of the buyer, and the supplier's article, from a line that named none of its own.
 --
 -- Refusals: DKG01 the caller's own business has switched this off: nothing new is proposed, accepted or added, while sending
--- back and reading go on; DKQ18 the two are not joined for this (no_link, copy, feature); DKQ19 the terms cannot be handed over (currency,
+-- back and reading go on; DKQ22 the two are not joined for this (no_link, copy, feature); DKQ19 the terms cannot be handed over (currency,
 -- document, line_N_price: the line has no price in whole cents that gives its total); DKQ20 the proposal is not the current one or
 -- was answered (stale, answered); DKQ21 the line needs no item (service).
 --
@@ -117,17 +117,17 @@ begin
        and (p_supplier is null or l.supplier_id = p_supplier) order by l.id limit 1 for share;
   end if;
   if billing_link_id is null or party_link_id is null then
-    raise exception 'the two businesses are not linked both ways' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the two businesses are not linked both ways' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   if exists (select 1 from public.workspaces s join public.workspaces b on b.id = p_buyer
               where s.id = p_seller and (s.environment = 'dev') <> (b.environment = 'dev')) then
-    raise exception 'a copy of a business hands nothing to a live one' using errcode = 'DKQ18', detail = 'copy';
+    raise exception 'a copy of a business hands nothing to a live one' using errcode = 'DKQ22', detail = 'copy';
   end if;
   if (public.feature_effective(p_seller, 'interWorkspaceOrders') and public.feature_effective(p_seller, 'salesOrders')
       and (not p_quote or public.feature_effective(p_seller, 'customerQuotes'))
       and public.feature_effective(p_buyer, 'interWorkspaceOrders') and public.feature_effective(p_buyer, 'purchases')
       and public.feature_effective(p_buyer, 'purchaseOrders')) is not true then
-    raise exception 'orders with linked businesses are not switched on at both' using errcode = 'DKQ18', detail = 'feature';
+    raise exception 'orders with linked businesses are not switched on at both' using errcode = 'DKQ22', detail = 'feature';
   end if;
   return next;
 end;
@@ -582,53 +582,13 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
 $fn$;
 -- A quote with its revisions, its answer and what was made of it: who recorded the answer is said as it is.
--- restates 1291: 1 of 46 lines change
-create or replace function public.customer_quote_json(q customer_quotes)
- RETURNS jsonb
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $fn$
-  select jsonb_build_object(
-    'quote_id', q.id, 'subject_id', q.subject_member_id, 'reference', q.reference, 'status', q.status,
-    -- derived, never stored: an unaccepted offer past its validity on the business clock
-    'expired', q.status = 'sent' and not exists (
-      select 1 from public.customer_quote_revisions r
-       where r.quote_id = q.id and r.status = 'sent' and r.superseded_at is null
-         and r.valid_until >= public.workspace_today(q.workspace_id)),
-    'revisions', coalesce((select jsonb_agg(jsonb_build_object(
-        'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
-        'issued_on', r.issued_on, 'valid_until', r.valid_until,
-        'buyer_reference', r.buyer_reference, 'purchase_order', r.purchase_order, 'notes', r.notes,
-        'payment_term_profile_id', r.payment_term_profile_id,
-        'header', r.header,
-        -- the goods go to another country than the customer's, while the VAT stays the customer's
-        'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
-        'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
-        -- #4996: each line's number by its identity (a sent revision's lines are the frozen ones, which carry none)
-        'line_numbers', public.document_line_numbers(r.lines),
-        -- where each line's price comes from, its list price and the percentage taken off it
-        'line_prices', public.document_line_prices(r.lines),
-        -- the address of each line that says its own
-        'line_addresses', public.document_line_addresses(r.lines),
-        -- what a draft still misses, by the names a refusal uses
-        'missing', case when r.status = 'draft' then to_jsonb(public.document_lines_missing(r.workspace_id, r.lines)) else '[]'::jsonb end,
-        'totals', case when r.status = 'sent' then r.frozen -> 'totals' else null end,
-        'content_digest', r.content_digest, 'sent_at', r.sent_at, 'superseded', r.superseded_at is not null)
-        order by r.revision)
-      from public.customer_quote_revisions r where r.quote_id = q.id), '[]'::jsonb),
-    'decision', (select jsonb_build_object(
-        'decision', d.decision, 'revision', r.revision, 'decided_on', d.decided_on,
-        'source', d.source, 'evidence', d.evidence, 'recorded_at', d.recorded_at,
-        'recorded_by_issuer', d.recorded_by_issuer)
-      from public.customer_quote_decisions d
-      join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = q.id),
-    'order', (select jsonb_build_object('order_id', o.id, 'reference', o.reference, 'status', o.status)
-      from public.customer_orders o where o.origin_quote_id = q.id),
-    'conversion', (select jsonb_build_object('invoice_id', c.invoice_id, 'converted_at', c.converted_at)
-      from public.customer_quote_conversions c where c.quote_id = q.id));
-$fn$;
-revoke execute on function public.customer_quote_json(public.customer_quotes) from public, anon, authenticated;
+do $do$
+declare v_def text := pg_temp.anchor_replace(pg_get_functiondef('public.customer_quote_json(public.customer_quotes)'::regprocedure),
+  '''recorded_by_issuer'', true', '''recorded_by_issuer'', d.recorded_by_issuer');
+begin
+  if v_def is null then raise exception 'customer_quote_json is not as expected' using errcode = 'DKQ05'; end if;
+  execute v_def;
+end $do$;
 
 -- an order placed at a linked business was sent by neither print nor e-mail
 alter table public.purchase_orders
@@ -727,14 +687,14 @@ begin
   perform public.require_feature(p_workspace_id, 'interWorkspaceOrders');
   if v_row.state in ('linked', 'refused') then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
-    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   -- the customer and the supplier are those of the row's own two links, never of another link of the same businesses
   select * into v_pair from public.interworkspace_pair(v_row.workspace_id, v_row.buyer_workspace_id, v_row.origin = 'quote',
     (select l.member_id from public.billing_party_links l where l.id = v_row.billing_link_id),
     (select l.supplier_id from public.party_links l where l.id = v_row.party_link_id));
   if v_pair.billing_link_id <> v_row.billing_link_id or v_pair.party_link_id <> v_row.party_link_id then
-    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   -- the document itself is held before it is judged, so that a revision or a cancellation comes before this or after it
   if v_row.origin = 'quote' then perform 1 from public.customer_quotes q where q.id = v_row.quote_id for update;
@@ -800,7 +760,7 @@ begin
   end if;
   if v_row.state in ('linked', 'refused') then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
-    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   update public.interworkspace_orders set state = 'refused', reason = v_reason, answered_by = v_got.me, answered_at = now(),
     answered_request_id = p_request_id where id = v_row.id;
@@ -844,7 +804,7 @@ begin
   end if;
   if v_row.state = 'refused' then raise exception 'the proposal was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   if not public.interworkspace_stands(v_row) then
-    raise exception 'the link of the proposal has ended' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the link of the proposal has ended' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   select l.e, l.i into v_line, v_no from jsonb_array_elements(v_row.payload -> 'lines') with ordinality l(e, i) where l.e ->> 'id' = p_line_id::text;
   if v_line is null then raise exception 'unknown line' using errcode = 'DKQ01'; end if;
@@ -952,4 +912,4 @@ insert into public.template_field_entries (field_id, entry) values
 on conflict (field_id) do update set entry = excluded.entry;
 -- END TEMPLATE FIELD ROWS
 
-select public.set_deskilo_schema_version(1406);
+select public.set_deskilo_schema_version(1407);

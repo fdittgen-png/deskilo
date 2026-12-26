@@ -18,17 +18,17 @@ begin
        and (p_supplier is null or l.supplier_id = p_supplier) order by l.id limit 1 for share;
   end if;
   if billing_link_id is null or party_link_id is null then
-    raise exception 'the two businesses are not linked both ways' using errcode = 'DKQ18', detail = 'no_link';
+    raise exception 'the two businesses are not linked both ways' using errcode = 'DKQ22', detail = 'no_link';
   end if;
   if exists (select 1 from public.workspaces s join public.workspaces b on b.id = p_buyer
               where s.id = p_seller and (s.environment = 'dev') <> (b.environment = 'dev')) then
-    raise exception 'a copy of a business hands nothing to a live one' using errcode = 'DKQ18', detail = 'copy';
+    raise exception 'a copy of a business hands nothing to a live one' using errcode = 'DKQ22', detail = 'copy';
   end if;
   if (public.feature_effective(p_seller, 'interWorkspaceOrders') and public.feature_effective(p_seller, 'salesOrders')
       and (not p_quote or public.feature_effective(p_seller, 'customerQuotes'))
       and public.feature_effective(p_buyer, 'interWorkspaceOrders') and public.feature_effective(p_buyer, 'purchases')
       and public.feature_effective(p_buyer, 'purchaseOrders')) is not true then
-    raise exception 'orders with linked businesses are not switched on at both' using errcode = 'DKQ18', detail = 'feature';
+    raise exception 'orders with linked businesses are not switched on at both' using errcode = 'DKQ22', detail = 'feature';
   end if;
   return next;
 end;

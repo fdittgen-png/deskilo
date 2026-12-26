@@ -30,10 +30,11 @@ begin
                      where b.workspace_id = p_workspace_id and b.member_id = m.id and p.member_id = v_me
                        and s.starts_at < now() and b.state in ('booked', 'attended', 'no_show')) as last_with_me
               from public.members m
-              cross join lateral (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
+              cross join lateral (select public.session_person_name(m)
                                            as name) n
-             where m.workspace_id = p_workspace_id and m.status = 'active' and n.name ilike '%' || v_query || '%'
-               and (v_all or public.session_client_is_mine(p_workspace_id, m.id))
+             where m.workspace_id = p_workspace_id and public.session_bookable(p_workspace_id, m.id) and n.name ilike '%' || v_query || '%'
+               and ((v_all and (m.status <> 'customer' or public.session_books_for_anyone(p_workspace_id)))
+                    or public.session_client_is_mine(p_workspace_id, m.id))
              order by lower(n.name), m.id
              limit 20) c), '[]'::jsonb);
 end;
