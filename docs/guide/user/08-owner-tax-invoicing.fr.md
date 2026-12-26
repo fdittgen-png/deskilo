@@ -1066,6 +1066,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 **Bon à savoir**
 
 - Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous **À faire** : son nom, le nombre de locations, le montant et **Facturer**. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.
+- Une facture qui n’a pas été émise d’elle-même a une entrée sous **À faire** ; les dépenses prévues et les passages qui n’ont pas abouti en ont une seconde. **Voir les raisons** ouvre la liste : le client, le mois, la raison et un bouton. **Ouvrir le client** mène à l’adresse manquante ; de retour dans la liste, touchez **Émettre**. La ligne disparaît dès que la facture existe. Voir [Calendrier de facturation](help:user.money.billing.schedule).
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.

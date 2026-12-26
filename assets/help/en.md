@@ -7401,6 +7401,9 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 - Each half needs its feature switched on in [Features](help:user.features.switch): "Subscription invoices" and "End-of-month invoices".
 - The subscription invoice can therefore name a month that has not started yet.
+- The invoices come at night, by themselves. A night on which the run did not take place is made up while the month lasts. Nothing is issued for the months before it: invoice those yourself in [The Invoicing screen](help:user.invoicing.hub).
+- Below the days you read when the last run was, how many invoices it issued and how many it could not. Tap that number, or **Show the reasons**, to see for whom and why. The next run tries again.
+- The same list names planned expenses that were not entered and runs that failed. You see planned expenses only when you may see the expenses.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules) · [Fee bands](help:user.money.billing.fee-bands)
 
@@ -8610,6 +8613,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 **Good to know**
 
 - A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
+- An invoice that was not issued by itself has an entry under **To do**; planned expenses and runs that did not go through have a second one. **Show the reasons** opens the list: the customer, the month, the reason and one button. **Open customer** leads to the missing address; back in the list, tap **Issue**. The line goes once the invoice is there. See [Invoice schedule](help:user.money.billing.schedule).
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.

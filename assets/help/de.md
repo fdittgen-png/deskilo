@@ -7401,6 +7401,9 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 - Jede Hälfte braucht ihre Funktion, eingeschaltet unter [Funktionen](help:user.features.switch): „Abo-Rechnungen“ und „Monatsend-Rechnungen“.
 - Die Abo-Rechnung kann daher einen Monat nennen, der noch nicht begonnen hat.
+- Die Rechnungen kommen nachts von selbst. Eine Nacht, in der der Lauf nicht stattfand, wird nachgeholt, solange der Monat dauert. Für die Monate davor wird nichts ausgestellt: Diese rechnen Sie selbst unter [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub) ab.
+- Unter den Tagen lesen Sie, wann der letzte Lauf war, wie viele Rechnungen er ausgestellt hat und wie viele nicht. Tippen Sie auf diese Zahl oder auf **Gründe anzeigen**, um zu sehen, für wen und warum. Der nächste Lauf versucht es erneut.
+- Dieselbe Liste nennt geplante Ausgaben, die nicht eingetragen wurden, und Läufe, die fehlgeschlagen sind. Geplante Ausgaben sehen Sie nur, wenn Sie die Ausgaben sehen dürfen.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules) · [Gebührenbänder](help:user.money.billing.fee-bands)
 
@@ -8610,6 +8613,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 **Gut zu wissen**
 
 - Ein Kunde mit Vermietungen bis heute, die auf keiner Rechnung stehen, hat unter **Zu tun** einen eigenen Eintrag: Name, Anzahl der Vermietungen, Betrag und **Abrechnen**. Die Schaltfläche öffnet eine neue Rechnung mit diesen Vermietungen; die Seite des Kunden zeigt dieselbe Zeile. Spätere Termine einer wiederholten Vermietung warten, bis ihr Tag gekommen ist.
+- Eine Rechnung, die nicht von selbst ausgestellt wurde, hat einen Eintrag unter **Zu tun**; geplante Ausgaben und Läufe, die nicht durchgelaufen sind, haben einen zweiten. **Gründe anzeigen** öffnet die Liste: der Kunde, der Monat, der Grund und eine Schaltfläche. **Kunde öffnen** führt zur fehlenden Adresse; zurück in der Liste tippen Sie auf **Ausstellen**. Die Zeile verschwindet, sobald die Rechnung da ist. Siehe [Rechnungsplan](help:user.money.billing.schedule).
 - Eine Gutschrift, die der Betrieb schuldet, zählt nie zu dem, was Ihnen geschuldet wird: Sie wartet in **Erstattungen auszahlen**.
 - Jeder Status ist ein Wort und eine Farbe: **Heute fällig**, **Zahlung eingegangen · zuzuordnen**, **Wartet auf die Bestätigung des Kunden**, **Angehalten**. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.
 - Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter **Meine eigenen Rechnungen**.

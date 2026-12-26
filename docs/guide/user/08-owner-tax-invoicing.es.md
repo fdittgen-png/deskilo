@@ -1066,6 +1066,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 **Conviene saber**
 
 - Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en **Pendiente**: su nombre, el número de alquileres, el importe y **Facturar**. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.
+- Una factura que no se emitió por sí sola tiene una entrada en **Pendiente**; los gastos previstos y las ejecuciones que no se completaron tienen otra. **Ver los motivos** abre la lista: el cliente, el mes, el motivo y un botón. **Abrir cliente** lleva a la dirección que falta; de vuelta en la lista, pulse **Emitir**. La línea desaparece en cuanto existe la factura. Consulte [Calendario de facturación](help:user.money.billing.schedule).
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
 - Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
