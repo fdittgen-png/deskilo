@@ -25,7 +25,7 @@ import 'standalone_invoice.dart';
 // an order's one-time customer is written with the customer form's party and checked by its rules
 export 'billing_customer.dart' show BillingPartyDraft, validateBillingParty;
 // what the customer calls the articles of its lines
-export 'customer_item_code.dart' show LineCustomerCode;
+export 'customer_item_code.dart';
 // the header store of a revision, and how the order is paid
 export 'customer_order_header.dart';
 export 'customer_order_payment.dart';

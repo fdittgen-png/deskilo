@@ -3,11 +3,15 @@
 // The Demo answers for a customer's codes as the server does: the same order of meanings, the same refusals, and a code
 // that a confirmation froze.
 import 'package:deskilo/core/demo/data/demo_customer_item_codes.dart';
+import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
+import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
+import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
+import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/scan/sgtin.dart';
-import 'package:deskilo/features/money/domain/customer_item_code.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/stock/domain/stock_tags.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _ws = 'ws-1';
@@ -20,14 +24,12 @@ const _beans = CodeArticle(id: 'beans', name: 'Beans', unit: 'kg');
 DemoCustomerItemCodes _port(
   DemoCustomerCodeStore store, {
   Map<String, CodeMeaning> own = const {},
-  Set<WorkspacePermission> held = const {
-    WorkspacePermission.manageStock,
-    WorkspacePermission.issueInvoices,
-    WorkspacePermission.viewFinances,
-  },
+  bool mayConfigure = true,
 }) => DemoCustomerItemCodes(
   store,
-  held: () => held,
+  mayRead: () => true,
+  mayConfigure: () => mayConfigure,
+  mayWriteOrders: () => true,
   customerName: (id) => const {_lumi: 'Atelier Lumi', _kessler: 'Kessler Conseil'}[id],
   article: (id) => const {'mugs': _mugs, 'beans': _beans}[id],
   unitsOf: (id) async => id == 'mugs' ? const {'box'} : const {},
@@ -98,8 +100,29 @@ void main() {
       port.save(_ws, stop, codeId: id, expectedRevision: 1, requestId: 'stop again'),
       throwsA(isA<CustomerCodeStale>()),
     );
-    final reader = _port(DemoCustomerCodeStore(), held: const {WorkspacePermission.viewFinances});
+    final reader = _port(DemoCustomerCodeStore(), mayConfigure: false);
     await expectLater(_save(reader, 'P-3'), throwsA(isA<CustomerCodesDenied>()));
+  });
+
+  test('the Demo\'s stock says which of our own a code is: the article, its unit, a tag, a tag with our number', () async {
+    final config = DemoStockConfigCommands(_ws);
+    final ledger = DemoStockLedger(_ws, config);
+    final tags = DemoStockTags();
+    await tags.bind(_ws, requestId: 'bind', code: '04A1B2C3D4', owner: const TagOwner.item('demo-item-mugs'));
+    final stock = DemoStockCodeResolver(_ws, config, DemoStockRegistry(_ws, ledger, config), tags, ledger);
+    Future<(String?, String?, String?)> asked(String code) async {
+      final found = await stock.article(code);
+      return (found?.item?.id, found?.matchedBy, found?.unit?.unit);
+    }
+
+    expect(await asked('MUG-001'), ('demo-item-mugs', 'own_code', null));
+    expect(await asked('MUG-CARTON'), ('demo-item-mugs', 'unit_code', 'carton'));
+    expect(await asked('04:a1:b2:c3:d4'), ('demo-item-mugs', 'tag', null));
+    final number = await asked('4006381333931');
+    expect(number.$1, isNotNull);
+    expect(await asked('04006381333931'), number, reason: 'the same trade number in another length');
+    expect(await asked('3034F487B4209C4000000001'), (number.$1, 'sgtin', null));
+    expect(await asked('MAIN'), (null, null, null), reason: 'a place is no article');
   });
 
   test('a radio tag gives the number of the barcode it stands for', () {

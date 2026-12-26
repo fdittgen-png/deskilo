@@ -310,15 +310,21 @@ CustomerOrder demoOrderView(
         'line_dates': demoLineDates(o, r),
         'line_prices': demoLinePricesJson(r.lines),
         'line_addresses': demoLineAddressesJson(r.lines),
-        // the codes of today; switched off there are none, on a confirmed revision neither
-        if (customerCodes?.call(o.subjectId, r.lines) case final today? when !r.confirmed || r.customerCodes != null) ...{
-          'line_customer_code': r.confirmed ? r.customerCodes : today,
-          'line_customer_code_frozen': r.confirmed,
-        },
+        ..._customerCodeKeys(r, customerCodes?.call(o.subjectId, r.lines)),
         'accepted_lines': r.confirmed ? const <String>[] : acceptedLines?.call(r) ?? const <String>[],
       },
   ],
 });
+
+/// The keys of the customer's codes on the revision [r], where [today] is what the codes say now: a draft follows them, a
+/// confirmed revision keeps what it froze. Switched off, or confirmed without any, there are no such keys.
+Map<String, Object?> _customerCodeKeys(DemoOrderRevision r, Map<String, Object?>? today) =>
+    today == null || (r.confirmed && r.customerCodes == null)
+    ? const {}
+    : {
+        'line_customer_code': r.confirmed ? r.customerCodes : today,
+        'line_customer_code_frozen': r.confirmed,
+      };
 
 /// A day as the server writes it in the order's JSON.
 String _demoDay(DateTime d) => d.toIso8601String().substring(0, 10);

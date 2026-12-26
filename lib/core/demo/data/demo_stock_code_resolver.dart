@@ -40,7 +40,7 @@ class DemoStockCodeResolver implements StockCodeResolver {
   }
 
   /// What [code] means on a document: one of the business's own codes, the same trade number in another length, a tag of
-  /// an article or a lot, then a tag that carries the number of our barcode. Places are passed over; null for nothing.
+  /// an article, then a tag that carries the number of our barcode. Places are passed over; null for nothing.
   Future<StockCodeResolution?> article(String code) async {
     final typed = code.trim();
     if (typed.isEmpty) return null;
@@ -53,7 +53,13 @@ class DemoStockCodeResolver implements StockCodeResolver {
     final ours = carried == null ? null : await _sameNumber(carried);
     return ours == null
         ? null
-        : StockCodeResolution(kind: ScannedKind.item, code: typed, matchedBy: 'sgtin', item: ours.item, unit: ours.unit);
+        : StockCodeResolution(
+            kind: ScannedKind.item,
+            code: typed,
+            matchedBy: 'sgtin',
+            item: ours.item,
+            unit: ours.unit,
+          );
   }
 
   /// The item whose trade number is [typed], whatever the length either is written in.

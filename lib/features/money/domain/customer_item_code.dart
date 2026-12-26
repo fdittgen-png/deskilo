@@ -17,11 +17,16 @@ enum CustomerCodeKind {
   rfid,
 
   /// An article number that is typed or read out.
-  reference;
+  reference,
 
-  /// The kind the server calls [wire]; one this build does not know reads as a plain article number.
-  static CustomerCodeKind fromWire(String? wire) =>
-      values.firstWhere((k) => k.name == wire, orElse: () => CustomerCodeKind.reference);
+  /// A kind a newer server knows and this build does not: it is shown and never offered.
+  unknown;
+
+  /// The kinds a form offers.
+  static const offered = [barcode, rfid, reference];
+
+  /// The kind the server calls [wire].
+  static CustomerCodeKind fromWire(String? wire) => values.firstWhere((k) => k.name == wire, orElse: () => unknown);
 }
 
 /// The most characters a customer's code has.
@@ -236,14 +241,16 @@ enum CustomerCodeReason {
 
   /// Empty, too long, or no RFID code.
   codeMalformed('code_malformed'),
-  other('');
+
+  /// A reason this build does not know.
+  unknown('');
 
   const CustomerCodeReason(this.wire);
 
   final String wire;
 
-  /// The reason the server calls [wire]; [other] for one this build does not know.
-  static CustomerCodeReason fromWire(String? wire) => values.firstWhere((r) => r.wire == wire, orElse: () => other);
+  /// The reason the server calls [wire]; [unknown] for one this build does not know.
+  static CustomerCodeReason fromWire(String? wire) => values.firstWhere((r) => r.wire == wire, orElse: () => unknown);
 }
 
 /// Why a customer's codes could not be read, saved or asked.

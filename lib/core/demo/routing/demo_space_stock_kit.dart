@@ -8,7 +8,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../features/stock/domain/stock_code_resolver.dart' show StockCodeResolution;
 import '../../time/clock.dart';
 import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_groups.dart';
@@ -38,6 +37,7 @@ import '../demo_space_orders.dart' show demoCustomerCodes, demoPromisedGoods, se
 import '../demo_space_pick.dart';
 import '../seed/demo_customer_quote_seed.dart'
     show seedDemoCreditedGoods, seedDemoDeliveredGoods;
+import 'demo_routing_features.dart' show WorkspacePermission;
 import 'demo_viewer.dart';
 
 /// The stock kits of a Demo session, one per business that keeps stock, and the units of measure they count in. They
@@ -153,7 +153,9 @@ class DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags, ledger);
     customerCodes = DemoCustomerItemCodes(
       demoCustomerCodes(fixture, key)..on = () => viewer.usesCustomerCodes,
-      held: () => viewer.permissions,
+      mayRead: () => viewer.readsCustomers,
+      mayConfigure: () => viewer.permissions.contains(WorkspacePermission.manageStock),
+      mayWriteOrders: () => viewer.permissions.contains(WorkspacePermission.issueInvoices),
       customerName: (customer) => fixture.stores
           .at(key)
           .billingCustomers
@@ -166,20 +168,21 @@ class DemoStock {
         final kept? => CodeArticle(id: kept.id, name: kept.name, unit: kept.unit),
         null => null,
       },
-      unitsOf: (item) async => {for (final u in (await config.item(id, item))?.units ?? const <StockUnitDraft>[]) u.unit},
+      unitsOf: (item) async => {
+        for (final u in (await config.item(id, item))?.units ?? const <StockUnitDraft>[]) u.unit,
+      },
       variantsOf: (item) async => {
         for (final v in await config.variants(id, item))
           if (v.active) ?v.id: v.label,
       },
       ownMeaning: (code) async => switch (await codeResolver.article(code)) {
-        StockCodeResolution(item: final item?, :final matchedBy, :final unit, :final variantId, :final variantLabel) => CodeMeaning(
+        final own? => CodeMeaning(
           code: code,
-          matchedBy: CodeMatch.fromWire(matchedBy),
-          article: CodeArticle(id: item.id, name: item.name, unit: item.unit),
-          variant: variantId == null ? null : (id: variantId, label: variantLabel ?? ''),
-          unit: unit?.unit,
+          matchedBy: CodeMatch.fromWire(own.matchedBy),
+          article: CodeArticle(id: own.item?.id ?? '', name: own.item?.name ?? '', unit: own.item?.unit),
+          unit: own.unit?.unit,
         ),
-        _ => null,
+        null => null,
       },
     );
     units = DemoStockHandlingUnits(ledger);

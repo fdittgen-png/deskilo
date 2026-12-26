@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What the server answers about a customer's codes, read into its types: a code, a meaning, and each refusal.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_customer_item_codes.dart';
 import 'package:deskilo/features/money/domain/customer_item_code.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,19 +14,19 @@ CustomerCodeFailure? _refusal(String code, [String? details]) =>
 
 void main() {
   test('each refusal has its type, and another error stays what it is', () {
-    expect(_refusal('DKN01'), isA<CustomerCodesDenied>());
-    expect(_refusal('DKG01'), isA<CustomerCodesOff>());
-    expect(_refusal('DKG04'), isA<CustomerCodeGone>());
-    expect(_refusal('DKG10'), isA<CustomerCodeStale>());
-    expect(_refusal('57014'), isNull);
-    final twice = _refusal('DKG11', '{"field": "preferred", "reason": "preferred_twice"}')! as CustomerCodeRefused;
+    expect(_refusal(DkCode.dkn01), isA<CustomerCodesDenied>());
+    expect(_refusal(DkCode.dkg01), isA<CustomerCodesOff>());
+    expect(_refusal(DkCode.dkg04), isA<CustomerCodeGone>());
+    expect(_refusal(DkCode.dkg10), isA<CustomerCodeStale>());
+    expect(_refusal(PgCode.queryCanceled), isNull);
+    final twice = _refusal(DkCode.dkg11, '{"field": "preferred", "reason": "preferred_twice"}')! as CustomerCodeRefused;
     expect((twice.field, twice.reason), ('preferred', CustomerCodeReason.preferredTwice));
-    expect((_refusal('DKG11', 'no facts')! as CustomerCodeRefused).reason, CustomerCodeReason.other);
+    expect((_refusal(DkCode.dkg11, 'no facts')! as CustomerCodeRefused).reason, CustomerCodeReason.unknown);
   });
 
   test('a code of two articles names both, with the unit and the variant of each', () {
     final both = _refusal(
-      'DKG11',
+      DkCode.dkg11,
       '{"field":"code","reason":"code_duplicate","articles":[{"item_id":"i1","name":"Beans"},'
           '{"item_id":"i2","name":"Mugs","variant_id":"v1","variant":"blue","unit":"box"}]}',
     )! as CustomerCodeAmbiguous;

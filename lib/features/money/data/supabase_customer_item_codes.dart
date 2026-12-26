@@ -5,10 +5,12 @@
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_item_code.dart';
 
 /// The customers' codes on the server.
@@ -21,7 +23,7 @@ class SupabaseCustomerItemCodes implements CustomerItemCodesPort {
   Future<T> _asked<T>(String code, Future<T> Function() ask) async {
     try {
       return await ask();
-    } on PostgrestException catch (e, stack) {
+    } on Object catch (e, stack) {
       final refusal = customerCodeFailureOf(e, code: code);
       if (refusal == null) rethrow;
       Error.throwWithStackTrace(refusal, stack);
@@ -71,6 +73,7 @@ class SupabaseCustomerItemCodes implements CustomerItemCodesPort {
 }
 
 /// The refusal [error] is, for a question about [code]; null when it is none of the customers' codes.
+@visibleForTesting
 CustomerCodeFailure? customerCodeFailureOf(Object error, {String code = ''}) => switch (serverErrorCode(error)) {
   DkCode.dkn01 => const CustomerCodesDenied(),
   DkCode.dkg01 => const CustomerCodesOff(),
@@ -102,7 +105,8 @@ JsonReader? _factsOf(String? details) {
   if (details == null) return null;
   try {
     return JsonReader.of(jsonDecode(details), context: 'customer code refusal');
-  } on FormatException {
+  } on FormatException catch (e, st) {
+    TraceLogger.instance.warn('money', 'the facts of a refused customer code are no JSON', error: e, stackTrace: st);
     return null;
   }
 }

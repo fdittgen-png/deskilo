@@ -1,40 +1,36 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The codes Atelier Lumi has for the goods it orders: the ones its orders name, one it no longer uses, and one that fits
-// two articles.
+// The codes Atelier Lumi has for the goods it orders: the ones its orders name, one it no longer uses, and one that
+// fits two articles.
 import '../data/demo_orders_domain.dart';
 import '../demo_names.dart';
 
-/// One code of Atelier Lumi for [item], counted in [unit].
-CustomerItemCode _lumi(
-  int number,
-  String code, {
-  required String item,
-  required DemoName name,
-  String unit = 'piece',
-  String? packed,
-  CustomerCodeKind kind = CustomerCodeKind.reference,
-  bool preferred = false,
-  bool active = true,
-}) => CustomerItemCode(
-  id: 'demo-customer-code-$number',
-  customerId: 'demo-customer-lumi',
-  customerName: 'Atelier Lumi',
-  article: CodeArticle(id: item, name: DemoNames.of(name), unit: unit),
-  unit: packed,
-  code: code,
-  kind: kind,
-  preferred: preferred,
-  active: active,
-  revision: 1,
-);
+/// The code [code] of Atelier Lumi, of the kind [kind], for [article] in the package unit [unit].
+CustomerItemCode _lumi(String code, CodeArticle article, CustomerCodeKind kind, {String? unit, bool? preferred}) =>
+    CustomerItemCode(
+      id: 'demo-customer-code-$code-${kind.name}',
+      customerId: 'demo-customer-lumi',
+      customerName: 'Atelier Lumi',
+      article: article,
+      unit: unit,
+      code: code,
+      kind: kind,
+      preferred: preferred ?? false,
+      // null: it says neither, as a code that is no longer used
+      active: preferred != null,
+      revision: 1,
+    );
 
 /// The codes the reference business keeps for its customers.
-List<CustomerItemCode> seedDemoCustomerCodes() => [
-  _lumi(1, 'LUMI-CAFE-01', item: 'demo-item-beans', name: DemoName.coffeeBeans, unit: 'kg', preferred: true),
-  _lumi(2, 'LUMI-MUG', item: 'demo-item-mugs', name: DemoName.mugs, preferred: true),
-  _lumi(3, 'LUMI-MUG-6', item: 'demo-item-mugs', name: DemoName.mugs, packed: 'box', kind: CustomerCodeKind.barcode, preferred: true),
-  _lumi(4, 'LUMI-2024-MUG', item: 'demo-item-mugs', name: DemoName.mugs, active: false),
-  _lumi(5, 'LUMI-GIFT', item: 'demo-item-mugs', name: DemoName.mugs),
-  _lumi(6, 'LUMI-GIFT', item: 'demo-item-beans', name: DemoName.coffeeBeans, unit: 'kg', kind: CustomerCodeKind.barcode),
-];
+List<CustomerItemCode> seedDemoCustomerCodes() {
+  final beans = CodeArticle(id: 'demo-item-beans', name: DemoNames.of(DemoName.coffeeBeans), unit: 'kg');
+  final mugs = CodeArticle(id: 'demo-item-mugs', name: DemoNames.of(DemoName.mugs), unit: 'piece');
+  return [
+    _lumi('LUMI-CAFE-01', beans, CustomerCodeKind.reference, preferred: true),
+    _lumi('LUMI-MUG', mugs, CustomerCodeKind.reference, preferred: true),
+    _lumi('LUMI-MUG-6', mugs, CustomerCodeKind.barcode, unit: 'box', preferred: true),
+    _lumi('LUMI-2024-MUG', mugs, CustomerCodeKind.reference),
+    _lumi('LUMI-GIFT', mugs, CustomerCodeKind.reference, preferred: false),
+    _lumi('LUMI-GIFT', beans, CustomerCodeKind.barcode, preferred: false),
+  ];
+}
