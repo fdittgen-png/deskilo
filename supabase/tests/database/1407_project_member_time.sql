@@ -56,12 +56,12 @@ exception when others then
 end
 $f$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'time1405-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'time1407-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 9) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Time 1405', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true, "projectTime": true}',
+  (pg_temp.u(101), 'Time 1407', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true, "projectTime": true}',
    '{"co_owner": ["issueInvoices"], "admin": ["viewFinances"], "member": ["recordProjectTime"]}'),
-  (pg_temp.u(102), 'Elsewhere 1405', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(8), '{"standaloneInvoicing": true, "projectTime": true}', '{}');
+  (pg_temp.u(102), 'Elsewhere 1407', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(8), '{"standaloneInvoicing": true, "projectTime": true}', '{}');
 -- 201 the owner, 202 a co-owner who invoices and is on the team, 203 on the team, 205 a kiosk, 206 sees the finances and may not
 -- invoice, 207 on the team of project 402, 208 another business, 209 on the team, 210 a customer
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, co_owner, is_kiosk, status, joined_at) values

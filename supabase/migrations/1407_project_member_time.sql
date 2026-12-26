@@ -637,4 +637,4 @@ begin
 end
 $readiness$;
 
-select public.set_deskilo_schema_version(1405);
+select public.set_deskilo_schema_version(1407);
