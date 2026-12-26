@@ -27,8 +27,8 @@ begin
      and m.status = 'active'
      and p.left_at is null;
   if v_me is null then raise exception 'not in this conversation'; end if;
-  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
 
+  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
   -- A DIRECT message keeps its `to_member_id`, so every path that has
   -- read it since 0089 — the push trigger, the read receipts, the
   -- recipient's RLS — keeps working unchanged. A GROUP message has no

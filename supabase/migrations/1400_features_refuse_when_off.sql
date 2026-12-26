@@ -115,9 +115,9 @@ declare
   v_def text;
 begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.register_my_nfc_badge(uuid, text, text)'::regprocedure),
-    $o$  if v_member.id is null then raise exception 'not an active member'; end if;$o$,
-    $n$  if v_member.id is null then raise exception 'not an active member'; end if;
-  perform public.require_feature(p_workspace_id, 'nfcBadges');$n$);
+    $o$  -- Normalization contract (0046): lowercase hex, no separators.$o$,
+    $n$  perform public.require_feature(p_workspace_id, 'nfcBadges');
+  -- Normalization contract (0046): lowercase hex, no separators.$n$);
   if v_def is null then
     raise exception '1400: the register_my_nfc_badge anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -147,9 +147,9 @@ declare
   v_def text;
 begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.issue_my_badge(uuid, text)'::regprocedure),
-    $o$  if v_member.id is null then raise exception 'not an active member'; end if;$o$,
-    $n$  if v_member.id is null then raise exception 'not an active member'; end if;
-  perform public.require_feature(p_workspace_id, 'qrBadges');$n$);
+    $o$  v_token := encode(extensions.gen_random_bytes(32), 'hex');$o$,
+    $n$  perform public.require_feature(p_workspace_id, 'qrBadges');
+  v_token := encode(extensions.gen_random_bytes(32), 'hex');$n$);
   if v_def is null then
     raise exception '1400: the issue_my_badge anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -163,11 +163,11 @@ declare
   v_def text;
 begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_badge_auth_enabled(uuid, boolean)'::regprocedure),
-    $o$  if not v_owned then raise exception 'not your badge'; end if;$o$,
-    $n$  if not v_owned then raise exception 'not your badge'; end if;
-  if p_enabled then
+    $o$  -- Arming a badge without a PIN would be exactly the "UID is the$o$,
+    $n$  if p_enabled then
     perform public.require_feature((select b.workspace_id from public.member_badges b where b.id = p_badge_id), 'badgeSignIn');
-  end if;$n$);
+  end if;
+  -- Arming a badge without a PIN would be exactly the "UID is the$n$);
   if v_def is null then
     raise exception '1400: the set_badge_auth_enabled anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -181,11 +181,11 @@ declare
   v_def text;
 begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_member_kiosk(uuid, boolean)'::regprocedure),
-    $o$  if v_member.is_owner then raise exception 'the owner cannot be a kiosk'; end if;$o$,
+    $o$  if v_member.co_owner <> 'none' then$o$,
     $n$  if p_is_kiosk then
     perform public.require_feature(v_member.workspace_id, 'kioskMode');
   end if;
-  if v_member.is_owner then raise exception 'the owner cannot be a kiosk'; end if;$n$);
+  if v_member.co_owner <> 'none' then$n$);
   if v_def is null then
     raise exception '1400: the set_member_kiosk anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -226,7 +226,8 @@ end
 $patch$;
 
 -- set_role_permissions: the same write without the question who decides; only the two above call it. Stated whole from its
--- live definition, which carries what was patched into it since.
+-- live definition, which carries what was patched into it since; its other two refusals name
+-- their code, as those of one right do.
 -- restates 0180
 CREATE OR REPLACE FUNCTION public.set_role_permissions(p_workspace_id uuid, p_role text, p_permissions text[])
  RETURNS void
@@ -242,9 +243,13 @@ begin
     raise exception 'only role managers may edit permissions' using errcode = 'DKN01';
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
-  if p_role not in ('co_owner','admin','member') then raise exception 'unknown role'; end if;
+  if p_role not in ('co_owner','admin','member') then
+    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
+  end if;
   foreach v_perm in array coalesce(p_permissions, '{}') loop
-    if not (v_perm = any(v_catalog)) then raise exception 'unknown permission %', v_perm; end if;
+    if not (v_perm = any(v_catalog)) then
+      raise exception 'unknown permission %', v_perm using errcode = 'DKN02', detail = 'permission';
+    end if;
   end loop;
   update public.workspaces set role_permissions = jsonb_set(coalesce(role_permissions, '{}'::jsonb), array[p_role], coalesce(to_jsonb(p_permissions), '[]'::jsonb))
    where id = p_workspace_id;
@@ -304,9 +309,9 @@ declare
   v_def text;
 begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.send_conversation_message(uuid, text)'::regprocedure),
-    $o$  if v_me is null then raise exception 'not in this conversation'; end if;$o$,
-    $n$  if v_me is null then raise exception 'not in this conversation'; end if;
-  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');$n$);
+    $o$  -- A DIRECT message keeps its `to_member_id`, so every path that has$o$,
+    $n$  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
+  -- A DIRECT message keeps its `to_member_id`, so every path that has$n$);
   if v_def is null then
     raise exception '1400: the send_conversation_message anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -368,9 +373,9 @@ declare
   v_def text;
 begin
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.forward_message(text, uuid, text, uuid, uuid)'::regprocedure),
-    $o$    if v_conv.id is null or v_me is null then raise exception 'not in this conversation'; end if;$o$,
-    $n$    if v_conv.id is null or v_me is null then raise exception 'not in this conversation'; end if;
-    perform public.require_feature(v_conv.workspace_id, 'memberNotifications');$n$);
+    $o$    if length(v_src->>'body') > 500 then$o$,
+    $n$    perform public.require_feature(v_conv.workspace_id, 'memberNotifications');
+    if length(v_src->>'body') > 500 then$n$);
   if v_def is null then
     raise exception '1400: the forward_message anchor is not found exactly once' using errcode = 'P0001';
   end if;
@@ -463,6 +468,8 @@ begin
   return public.mcp_usage_note(c.spec, v_envelope);
 end;
 $function$;
+revoke execute on function public.mcp_execute_v1(uuid, uuid, text, jsonb, uuid) from public, anon;
+revoke execute on function public.set_role_permissions(uuid, text, text[]) from public, anon;
 
 -- mcp_outcome_of: and says why. Stated whole from its live definition.
 -- restates 1299: 1 of 22 lines change
@@ -488,6 +495,7 @@ AS $function$
       or p_sqlstate in ('DKI01', 'DKI03', 'DKI04', 'DKI05', 'DKI06', 'DKI07', 'DKI11', 'DKB02', 'DK409', 'DKD01', 'DKN01', 'DKG01') then left(p_message, 200) end), 'refused')
   end;
 $function$;
+revoke execute on function public.mcp_outcome_of(text, text) from public, anon, authenticated;
 
 -- Guest visits have no page yet: a level no longer switches them on (dart run tool/build_setup_steps.dart). A lower one
 -- still ends them where a business has them on.
