@@ -32,6 +32,7 @@ import 'fixture_clock.dart';
 import 'lease_commitment_repository.dart';
 import 'money/demo_accounting_source_queries.dart';
 import 'money/demo_billing_rules_repository.dart';
+import 'money/demo_billing_run.dart';
 import 'money/demo_commercial_terms_repository.dart';
 import 'money/demo_consumed_goods.dart';
 import 'money/demo_document_numbering.dart';
@@ -322,6 +323,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// The last run and what the runs could not make.
   BillingRunOverview runOverview = BillingRunOverview.none;
+
+  /// The run that issues the business's invoices by itself.
+  late final billingRun = DemoBillingRun(this);
 
   /// Workspaces passed to [sweepBillingInvoices], in order.
   final List<String> billingSweeps = [];

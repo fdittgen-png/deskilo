@@ -50,10 +50,11 @@ class DemoBillingRules implements BillingRulesRepository {
     _m.billingRules = rules;
   }
 
+  /// Starts the run of the store and answers how many invoices it issued.
   @override
-  Future<int> sweepBillingInvoices(String workspaceId) async {
+  Future<int> sweepBillingInvoices(String workspaceId) {
     _m.billingSweeps.add(workspaceId);
-    return 0;
+    return _m.billingRun.run(workspaceId);
   }
 
   /// #3633 — the Demo's studio holds no monthly subscription yet (its use case comes with the products editor).
@@ -66,21 +67,9 @@ class DemoBillingRules implements BillingRulesRepository {
     final kept = _m.runOverview;
     return BillingRunOverview(
       lastRun: kept.lastRun,
-      notIssued: [for (final r in kept.notIssued) if (!_issued(r)) r],
+      notIssued: [for (final r in kept.notIssued) if (_m.billingRun.stillOpen(r)) r],
       expenses: kept.expenses,
       failedRuns: kept.failedRuns,
     );
   }
-
-  /// Whether the month of [row] has its invoice: of any state for a subscription, one still valid for the use.
-  bool _issued(NotIssued row) => _m.invoices.any(
-    (i) =>
-        i.memberId == row.memberId &&
-        i.period == row.period &&
-        switch (row.kind) {
-          NotIssuedKind.subscription => i.kind == InvoiceKind.subscription || i.kind == InvoiceKind.full,
-          NotIssuedKind.usage => !i.isVoided && (i.kind == InvoiceKind.usage || i.kind == InvoiceKind.full),
-          _ => false,
-        },
-  );
 }
