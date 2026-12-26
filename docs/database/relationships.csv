@@ -757,6 +757,7 @@ defined,public.purchase_order_sends,workspace_id actor_member_id,public.members,
 defined,public.purchase_orders,supplier_id,public.suppliers,id,purchase_orders_supplier_id_fkey,NO ACTION,NO ACTION,true
 defined,public.purchase_orders,workspace_id,public.workspaces,id,purchase_orders_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.purchase_orders,workspace_id created_by_member_id,public.members,workspace_id id,purchase_orders_workspace_id_created_by_member_id_fkey,NO ACTION,NO ACTION,true
+defined,public.purchase_orders,workspace_id project_id,public.freelance_projects,workspace_id id,purchase_orders_project_fkey,RESTRICT,NO ACTION,true
 defined,public.purchase_requests,workspace_id,public.workspaces,id,purchase_requests_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.purchase_settlement_allocations,invoice_id,public.invoices,id,purchase_settlement_allocations_invoice_id_fkey,NO ACTION,NO ACTION,true
 defined,public.purchase_settlement_allocations,ledger_entry_id,public.ledger_entries,id,purchase_settlement_allocations_ledger_entry_id_fkey,NO ACTION,NO ACTION,true
