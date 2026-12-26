@@ -1039,6 +1039,7 @@ Map<String, _Getter> _part1() => {
   'projectsFieldCostHourly': (l) => l.projectsFieldCostHourly,
   'projectsFieldDuration': (l) => l.projectsFieldDuration,
   'projectsRemoveEntryTitle': (l) => l.projectsRemoveEntryTitle,
+  'projectsSalesOrdersInvoiced': (l) => l.projectsSalesOrdersInvoiced,
   'publicHolidaysPreviewNone': (l) => l.publicHolidaysPreviewNone,
   'publicPageHoursNoteHelp': (l) => l.publicPageHoursNoteHelp,
   'publicProfileTitle': (l) => l.publicProfileTitle,

@@ -55,6 +55,7 @@ import '../providers/project_name_reads.dart';
 import '../providers/project_providers.dart';
 import 'project_assign.dart';
 import 'project_contacts.dart';
+import 'project_documents.dart';
 import 'project_editor.dart';
 import 'project_entry_card.dart' show confirmEntryRemoval;
 import 'project_figures.dart';
@@ -212,15 +213,18 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     );
     final opening = draft;
     if (!done || opening == null || !mounted || _space != w) return;
-    if (opening.issued case final issued?) {
-      // on a large window the invoice opens beside its own list, and this page is left
-      if (recordBesideList(context)) return openRecordFrom(context, Routes.invoice(issued));
-      await visitRecordOver(context, Routes.invoice(issued));
-    } else {
-      await projectDraftPage.open<void>(context, opening.draft);
-    }
+    if (opening.issued case final issued?) return _visit(w, Routes.invoice(issued));
+    await projectDraftPage.open<void>(context, opening.draft);
     await _backFromInvoice(w);
   });
+
+  /// Opens the document at [address] and reads the project again on the way back. On a large window it opens beside its own
+  /// list, and this page is left.
+  Future<void> _visit(String w, String address) async {
+    if (recordBesideList(context)) return openRecordFrom(context, address);
+    await visitRecordOver(context, address);
+    await _backFromInvoice(w);
+  }
 
   /// Reads the project of workspace [w] again when the person comes back from an invoice opened here: it may be issued,
   /// paid or gone by now, by somebody else too.
@@ -436,6 +440,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
             const SizedBox(height: AppSpacing.md),
             if (figures != null) _figures(figures),
             const SizedBox(height: AppSpacing.md),
+            ProjectDocumentsPart(workspaceId: w, project: project.id, onOpen: (page) => unawaited(_visit(w, page))),
             ProjectTimelinePart(shown: shown, onAll: actions.openWork),
           ],
           ProjectTab.work => [waits(ProjectWorkPart(shown: shown, actions: actions))],

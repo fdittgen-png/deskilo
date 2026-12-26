@@ -41985,6 +41985,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsAddToTeam => 'Ins Team aufnehmen';
 
   @override
+  String projectsAllDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle Dokumente ($count)',
+      one: 'Alle Dokumente ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get projectsAllWork => 'Alle Arbeiten';
 
   @override
@@ -42219,6 +42230,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Tag liegt außerhalb der Projektdaten';
 
   @override
+  String projectsDocumentsRest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ältere Dokumente sind hier nicht aufgeführt',
+      one: '1 älteres Dokument ist hier nicht aufgeführt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsDoneOn(String day) {
     return 'erledigt am $day';
   }
@@ -42363,6 +42385,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie mehr als 0 Stunden ein oder lassen Sie das Feld leer.';
 
   @override
+  String projectsInOtherCurrency(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Dokumente in einer anderen Währung sind in diesen Zahlen nicht enthalten',
+      one: '1 Dokument in einer anderen Währung ist in diesen Zahlen nicht enthalten',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get projectsInvoice => 'Zeit und Verkäufe abrechnen';
 
   @override
@@ -42491,6 +42525,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String projectsOrdersInvoiced(String amount) {
+    return 'beauftragt, $amount berechnet';
+  }
+
+  @override
   String get projectsOwnWork => 'Eigene Arbeit';
 
   @override
@@ -42544,6 +42583,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsSalesOnDraft => 'Auf einem Entwurf';
+
+  @override
+  String get projectsSalesOrdersInvoiced => 'Kundenaufträge, berechnet';
 
   @override
   String get projectsSalesPlanned => 'Für später geplant';

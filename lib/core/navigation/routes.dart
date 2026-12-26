@@ -261,6 +261,9 @@ abstract final class Routes {
   /// The page of purchases with the delivered invoice [id] of a linked business opened over it.
   static String deliveredInvoice(String id) => '/money/purchases?invoice=${Uri.encodeQueryComponent(id)}';
 
+  /// The page of the purchase order [id].
+  static String purchaseOrder(String id) => '/money/purchase-orders/order/${Uri.encodeComponent(id)}';
+
   /// The page of the purchase document [id]: a supplier's bill, a credit note or a receipt.
   static String purchase(String id) => '/money/purchases/doc/${Uri.encodeComponent(id)}';
 

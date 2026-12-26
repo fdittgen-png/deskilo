@@ -64255,6 +64255,12 @@ abstract class AppLocalizations {
   /// **'Add to team'**
   String get projectsAddToTeam;
 
+  /// Under the newest documents of a project: shows all of them; count is how many there are.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{All documents ({count})} other{All documents ({count})}}'**
+  String projectsAllDocuments(int count);
+
   /// Under the timeline of a project: opens its whole work.
   ///
   /// In en, this message translates to:
@@ -64543,6 +64549,12 @@ abstract class AppLocalizations {
   /// **'This day is outside the dates of the project'**
   String get projectsDayOutside;
 
+  /// Under the full list of a project's documents: the oldest ones that the list leaves out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 older document is not listed here} other{{count} older documents are not listed here}}'**
+  String projectsDocumentsRest(int count);
+
   /// In the line of an event of a project that was done; the day arrives formatted.
   ///
   /// In en, this message translates to:
@@ -64771,6 +64783,12 @@ abstract class AppLocalizations {
   /// **'Enter more than 0 hours, or leave it empty.'**
   String get projectsHoursPositive;
 
+  /// Under the figures of a project: documents that stand in none of them because no exchange rate is known.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document in another currency is not in these figures} other{{count} documents in another currency are not in these figures}}'**
+  String projectsInOtherCurrency(int count);
+
   /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
   ///
   /// In en, this message translates to:
@@ -64944,6 +64962,12 @@ abstract class AppLocalizations {
   /// **'{ready, plural, =0{} one{1 entry is still to be invoiced. } other{{ready} entries are still to be invoiced. }}{inReview, plural, =0{} one{1 entry is on a draft or in review. } other{{inReview} entries are on a draft or in review. }}Invoice this work or mark it as not billable, then close the project.'**
   String projectsOpenWork(int ready, int inReview);
 
+  /// Under what the customers of a project ordered, before VAT: that it is ordered, and how much of it stands on invoices; amount arrives formatted, with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'ordered, {amount} invoiced'**
+  String projectsOrdersInvoiced(String amount);
+
   /// Choice of the supplier picker meaning no supplier: the person's own work.
   ///
   /// In en, this message translates to:
@@ -65039,6 +65063,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On a draft'**
   String get projectsSalesOnDraft;
+
+  /// Among the amounts of a project: what of its sales orders stands on invoices, paid or not.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders, invoiced'**
+  String get projectsSalesOrdersInvoiced;
 
   /// Sales of a project dated after today.
   ///

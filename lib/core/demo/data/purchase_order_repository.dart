@@ -183,6 +183,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     cancelReason: state == PurchaseOrderState.cancelled ? reason ?? '' : o.cancelReason,
     closeReason: state == PurchaseOrderState.closed ? reason ?? '' : o.closeReason,
     createdAt: o.createdAt,
+    projectId: o.projectId,
     // #5002 -- as the server's trigger: a draft leaving for its supplier takes the next number of its series
     documentNumber: o.documentNumber ??
         (o.state == PurchaseOrderState.draft && state != null && state != PurchaseOrderState.cancelled &&
@@ -246,6 +247,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         note: draft.note.trim(),
         recipientEmail: draft.recipientEmail.trim(),
         createdAt: was.createdAt,
+        projectId: was.projectId,
       );
       orders[i] = saved;
     } else {
