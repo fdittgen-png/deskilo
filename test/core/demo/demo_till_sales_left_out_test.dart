@@ -22,6 +22,7 @@ void main() {
       receipts: (ws) async => (await till.book(ws)).receipts,
       siteOfTill: (_, _) async => null,
       defaultSite: () async => 'main',
+      dayOf: (at) => DateTime(at.year, at.month, at.day),
     );
     final saturday = DateTime(2026, 6, 13);
     const said = (currency: 'EUR', sales: 20, salesMinor: 82134, corrections: 0, correctionsMinor: 0);

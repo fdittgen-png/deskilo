@@ -3,12 +3,16 @@
 // The Demo counts the sales its own till made, by the server's rule: the business's days,
 // the corrections beside the sales,
 // an invoice paid at the till left aside.
-import '../../../time/workspace_time.dart';
 import 'demo_till_domain.dart';
 
 /// Counts over the receipts of one business's till.
 class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
-  const DemoTillSalesLeftOut({required this.receipts, required this.siteOfTill, required this.defaultSite});
+  const DemoTillSalesLeftOut({
+    required this.receipts,
+    required this.siteOfTill,
+    required this.defaultSite,
+    required this.dayOf,
+  });
 
   /// The receipts of the business's book.
   final Future<List<CounterBookReceipt>> Function(String workspaceId) receipts;
@@ -19,6 +23,9 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
   /// The site that answers for what names no site; null where the business has none.
   final Future<String?> Function() defaultSite;
 
+  /// The business's own day of a moment.
+  final DateTime Function(DateTime at) dayOf;
+
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
     final all = await receipts(period.workspaceId);
@@ -28,7 +35,7 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
     for (final r in all) {
       final at = r.finalizedAt;
       if (at == null || r.state != 'finalized' || (r.kind != 'sale' && r.kind != 'correction')) continue;
-      final day = WorkspaceTime.dateOf(at);
+      final day = dayOf(at);
       if (day.isBefore(period.from) || day.isAfter(period.to)) continue;
       if (period.issuerSiteId case final issuer?) {
         final till = r.tillId ?? byId[r.correctsId]?.tillId;

@@ -138,6 +138,7 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
       receipts: (ws) async => (await till.book(ws)).receipts,
       siteOfTill: (ws, id) async => (await till.drawer!.tills(ws)).where((t) => t.id == id).firstOrNull?.siteId,
       defaultSite: () async => (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
+      dayOf: ref.read(invoicingBusinessProvider).dayOf,
     );
   }),
   tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),
