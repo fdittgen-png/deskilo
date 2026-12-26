@@ -28,5 +28,9 @@
   "refusalEinvoiceAccountTaken": "Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business's own account.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
+  },
+  "refusalQuoteDepositCountry": "A deposit invoice on a quote is not available in the country of your business. Invoice the quote as a whole.",
+  "@refusalQuoteDepositCountry": {
+    "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
   }
 }

@@ -46765,6 +46765,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalQuoteDepositCountry =>
+      'La facture d\'acompte sur un devis n\'est pas disponible dans le pays de votre entreprise. Facturez le devis en entier.';
+
+  @override
   String refusalReceiptLineTwice(String line) {
     return 'La ligne $line figure deux fois dans cette livraison : saisissez-la une seule fois.';
   }

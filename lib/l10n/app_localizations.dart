@@ -71371,6 +71371,12 @@ abstract class AppLocalizations {
   /// **'Line {line}: a quantity has at most six decimals.'**
   String refusalQuantityDecimals(String line);
 
+  /// Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice on a quote is not available in the country of your business. Invoice the quote as a whole.'**
+  String get refusalQuoteDepositCountry;
+
   /// #4973 refusal: one delivery names the same order line twice
   ///
   /// In en, this message translates to:
