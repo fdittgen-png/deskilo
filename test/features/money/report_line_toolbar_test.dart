@@ -130,4 +130,98 @@ void main() {
       reason: 'its toolbar',
     );
   });
+
+  testWidgets('Tab goes through a band of two columns in the order of the document, there and back, each line once', (
+    tester,
+  ) async {
+    await _open(tester, const Size(1440, 900));
+    final lines = _linesOf(tester);
+    final right = _rightColumnLine(tester, lines);
+    final selected = find.byKey(ValueKey('$_columns-line-$right'));
+    await tester.ensureVisible(selected);
+    await tester.pump();
+    await tester.tap(selected);
+    await tester.pumpAndSettle();
+    // the tools of the band come first, a selected line is its field and then its toolbar, the button that adds a line last
+    final expected = [
+      'tools',
+      for (final line in lines) ...line == right ? ['field $line', 'toolbar $line'] : ['line $line'],
+      'add',
+    ];
+    expect(await _placesOf(tester, back: false), expected);
+    expect(await _placesOf(tester, back: true), expected.reversed);
+  });
+}
+
+/// A band whose default design has two columns.
+const _columns = 'visual-body';
+
+/// The numbers of the lines of [_columns] as they are drawn, the marks of the columns among them, in their order.
+List<int> _linesOf(WidgetTester tester) =>
+    {
+      for (final e in find.byType(InkWell).evaluate())
+        if (e.widget.key case ValueKey(value: final String key) when key.startsWith('$_columns-line-'))
+          int.parse(key.split('-').last),
+    }.toList()
+      ..sort();
+
+/// The second line of the right column: it starts further right than the first line of the band, and so does the line
+/// before it.
+int _rightColumnLine(WidgetTester tester, List<int> lines) {
+  double left(int line) => tester.getTopLeft(find.byKey(ValueKey('$_columns-line-$line'))).dx;
+  // the handle between the columns stands further right too, so the line looked for is the second behind it
+  final first = lines.indexWhere((line) => left(line) > left(lines.first) + 1);
+  expect(first, greaterThan(0), reason: 'the band has two columns');
+  return lines[first + 2];
+}
+
+/// What the keyboard is on in [_columns], in words; null outside the band.
+String? _placeInColumns() {
+  final context = FocusManager.instance.primaryFocus?.context;
+  if (context == null || !context.mounted) return null;
+  final part = RegExp('^$_columns-(token|line|add|[a-z]+)(?:-(\\d+))?');
+  String? place;
+  context.visitAncestorElements((e) {
+    if (e.widget.key case ValueKey(value: final String key)) {
+      place = switch (part.firstMatch(key)) {
+        null => null,
+        final m => switch (m.group(1)!) {
+          'token' || 'palette' => 'tools',
+          'add' => 'add',
+          'drop' => null,
+          final name && ('line' || 'field') => '$name ${m.group(2)}',
+          _ => 'toolbar ${m.group(2)}',
+        },
+      };
+    }
+    return place == null;
+  });
+  return place;
+}
+
+/// The places Tab (or, [back], Shift+Tab) comes to from entering [_columns] until it leaves the band, the stops of one
+/// place taken as one.
+Future<List<String>> _placesOf(WidgetTester tester, {required bool back}) async {
+  Future<String?> step() async {
+    if (back) await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    if (back) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pump();
+    return _placeInColumns();
+  }
+
+  // out of the band first, wherever the keyboard stands, then to its first place
+  for (var i = 0; i < 400 && _placeInColumns() != null; i++) {
+    await step();
+  }
+  String? place;
+  for (var i = 0; i < 400 && place == null; i++) {
+    place = await step();
+  }
+  final places = <String>[];
+  for (var i = 0; i < 400 && place != null; i++) {
+    if (places.lastOrNull != place) places.add(place);
+    place = await step();
+  }
+  return places;
 }
