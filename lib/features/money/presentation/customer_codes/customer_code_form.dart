@@ -39,6 +39,7 @@ Future<void> showCustomerCodeForm(BuildContext context, {required CustomerCodesK
     );
 
 /// The form while it is open.
+@visibleForTesting
 class CustomerCodeForm extends ConsumerStatefulWidget {
   const CustomerCodeForm({super.key, required this.owner, required this.code});
 
