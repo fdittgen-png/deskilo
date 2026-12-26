@@ -52,6 +52,7 @@ Future<({List<int> bytes, String fileName})> channelXmlFile(
     paymentTerms: terms,
     reference: reference,
     preceding: await precedingInvoiceForSend(invoice, () => archive),
+    deposits: await depositInvoicesForSend(invoice, () => archive),
     creditedLineNote: words.creditedLine,
   );
   final xml = buildChannelEInvoiceXml(

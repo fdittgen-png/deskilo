@@ -12,9 +12,12 @@
 // whose net price no eight-place decimal reproduces (`netPriceOfGross`).
 // A credit-note line names the invoice line it credits and is stated as what
 // it credits: its quantity and its net positive, as a 381 document states them.
+// The line that takes a deposit off is the one line below zero: a quantity below
+// zero at a price above zero, on the invoice and on its credit note alike.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import 'commercial_deposit.dart';
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
 import 'invoice_line_commercial.dart';
@@ -71,11 +74,13 @@ StructuredCommercialLine? structuredCommercialLine(
   // #4162 -- a credit note's line credits one line (positive quantity,
   // negated net, 1043); any other line charges (positive net).
   final credits = commercial is CommercialLineV1 && commercial.creditsLineId.isNotEmpty;
+  final deduction = line.deductsDeposit;
   if (commercial is! CommercialLineV1 ||
       credits != creditNote ||
       commercial.isCorrection ||
       !commercial.exportable ||
-      (credits ? commercial.amounts.netMinor > 0 : commercial.amounts.netMinor < 0) ||
+      // the net as the document states it: below zero only for a deposit taken off
+      (credits != deduction ? commercial.amounts.netMinor > 0 : commercial.amounts.netMinor < 0) ||
       commercial.amounts.currency != currency.trim().toUpperCase() ||
       commercial.unitPrice.currency != commercial.amounts.currency) {
     throw const CommercialOutputBlocked();
@@ -90,13 +95,14 @@ StructuredCommercialLine? structuredCommercialLine(
           exponent: exponentOf(currency),
         )
       : _atLeastCurrencyPlaces(
-          commercial.unitPrice.amount.text,
+          // BR-27: the price is above zero, the quantity carries the sign
+          deduction ? commercial.unitPrice.amount.text.replaceFirst('-', '') : commercial.unitPrice.amount.text,
           exponentOf(currency),
         );
   if (unitPrice == null) throw const CommercialOutputBlocked();
   final unitCode = commercial.unit.hasStructuredCode ? commercial.unit.unEceCode : pieceUnitCode;
   return StructuredCommercialLine(
-    quantity: commercial.quantity.text,
+    quantity: deduction ? '-${commercial.quantity.text}' : commercial.quantity.text,
     unitCode: unitCode,
     unitLabel: commercial.unit.label,
     netCents: credits ? -commercial.amounts.netMinor : commercial.amounts.netMinor,
