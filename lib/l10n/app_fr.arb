@@ -34869,7 +34869,7 @@
   "takeOnNoLines": "Il n’y a aucune ligne sous les titres des colonnes. Écrivez une ligne par fiche, enregistrez le fichier et choisissez-le à nouveau.",
   "takeOnNoLinesSheets": "La première feuille n’a aucune ligne sous les titres, et seule la première est lue. Placez la bonne feuille en premier, enregistrez le fichier et choisissez-le à nouveau. Ces feuilles contiennent des données :",
   "takeOnNoTable": "Ce fichier n’est pas un tableau. Enregistrez votre tableau en classeur Excel (.xlsx) ou en CSV et choisissez ce fichier.",
-  "takeOnNotForSale": "{count, plural, one{{shown} ligne n’a pas de prix : l’article est importé comme non vendu ({names}).} other{{shown} lignes n’ont pas de prix : les articles sont importés comme non vendus ({names}).}}",
+  "takeOnNotForSale": "{count, plural, =0{{shown} ligne n’a pas de prix ({names}).} one{{shown} ligne n’a pas de prix : l’article est importé comme non vendu ({names}).} other{{shown} lignes n’ont pas de prix : les articles sont importés comme non vendus ({names}).}}",
   "takeOnNotReached": "La connexion a été perdue. Réessayez : tout reprend là où cela s’est arrêté, et rien n’est importé deux fois.",
   "takeOnNotYet": "Rien n’est encore importé.",
   "takeOnNotYetAfter": "{parts}. Rien n’est encore importé.",

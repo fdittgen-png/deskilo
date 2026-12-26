@@ -66871,6 +66871,7 @@ class AppLocalizationsFr extends AppLocalizations {
           '$shown lignes n’ont pas de prix : les articles sont importés comme non vendus ($names).',
       one:
           '$shown ligne n’a pas de prix : l’article est importé comme non vendu ($names).',
+      zero: '$shown ligne n’a pas de prix ($names).',
     );
     return '$_temp0';
   }

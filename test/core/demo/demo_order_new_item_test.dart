@@ -7,8 +7,10 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/presentation/widgets/line_unit_picker.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/stock/presentation/stock_items_toolbar.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,6 +76,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the address of the filter "Free of charge" opens the items with it', (tester) async {
+    final container = await _open(tester, 1440);
+    container.read(routerProvider).go(Routes.stockItemsFree);
+    await _frames(tester);
+    final chips = tester.widget<StockItemsFilters>(_key('stock-items-filters'));
+    expect(chips.keep, StockItemsKeep.free);
+  });
 
   testWidgets('a form that is left changes nothing, and "New service" makes a service', (tester) async {
     final container = await _open(tester, 1440);

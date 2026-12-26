@@ -82,7 +82,7 @@ List<RouteBase> stockRoutes(RouteEnv env) {
           redirect: env.guard(access),
           builder: (context, state) => StockItemsScreen(
             addFirst: state.uri.queryParameters['add'] == '1',
-            free: state.uri.queryParameters['free'] == '1',
+            free: '${state.uri}' == Routes.stockItemsFree,
           ),
           // #4480 — one item at its own address: beside the list on a wide window, a page of its own on a phone.
           routes: [
