@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.workspace_licence_status(p_workspace uuid, p_on date DEFAULT CURRENT_DATE)
+CREATE OR REPLACE FUNCTION public.workspace_licence_status(p_workspace uuid, p_on date DEFAULT NULL::date)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -14,6 +14,7 @@ declare
   v_nonprofit boolean;
   v_plan public.licence_plans;
   v_override boolean := false;
+  v_on date := coalesce(p_on, public.workspace_today(p_workspace));
 begin
   if auth.uid() is null
      or not (public.is_owner_of(p_workspace) or public.is_admin_of(p_workspace)) then
@@ -41,7 +42,7 @@ begin
        and (not lp.requires_nonprofit or v_nonprofit)
        and (lp.max_users is null or v_users <= lp.max_users)
        and (lp.max_subscribers is null or v_subscribers <= lp.max_subscribers)
-       and (lp.free_until is null or p_on <= lp.free_until)
+       and (lp.free_until is null or v_on <= lp.free_until)
      order by lp.sort
      limit 1;
   end if;
@@ -59,7 +60,7 @@ begin
     'nonprofit_verified', v_nonprofit,
     'override', v_override,
     'paid_until', v_lic.paid_until,
-    'evaluated_on', p_on,
+    'evaluated_on', v_on,
     'enforced', false);
 end;
 $function$

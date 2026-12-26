@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.require_session_figures(p_workspace_id uuid, p
 AS $function$
 declare
   c_dimensions constant text[] := array['service', 'room', 'weekday', 'hour', 'practitioner'];
-  v_month constant text := to_char(now(), 'YYYY-MM');
+  v_month constant text := to_char(public.workspace_today(p_workspace_id), 'YYYY-MM');
   -- the longest exact period is the one of the figure on places
   v_days constant int := (public.setting_value(null, 'kpi.capacity_range_days') #>> '{}')::int;
 begin

@@ -9,7 +9,7 @@ AS $function$
 declare
   v_member public.members;
   v_pkg public.packages;
-  v_tz text;
+  v_day date;
   v_period text;
   v_ext_id uuid;
   v_vat numeric;
@@ -30,8 +30,8 @@ begin
   -- #744 — the member's negotiated package price, the catalogue otherwise.
   v_unit := coalesce(public.negotiated_item_price(v_member.id, 'packages', v_pkg.id),
                      v_pkg.price_cents);
-  select timezone into v_tz from public.workspaces where id = p_workspace_id;
-  v_period := to_char(now() at time zone v_tz, 'YYYY-MM');
+  v_day := public.workspace_today(p_workspace_id);
+  v_period := to_char(v_day, 'YYYY-MM');
 
   insert into public.quota_extensions
     (workspace_id, member_id, period, half_days)
@@ -40,8 +40,8 @@ begin
 
   if public.workspace_charges_vat(p_workspace_id) then
     select coalesce(
-        public.vat_rate_percent_at(v_pkg.vat_rate_id, current_date),
-        public.workspace_default_vat_percent(p_workspace_id))
+        public.vat_rate_percent_at(v_pkg.vat_rate_id, v_day),
+        public.workspace_default_vat_percent(p_workspace_id, v_day))
       into v_vat;
   else
     v_vat := 0;
