@@ -7585,6 +7585,9 @@
       }
     }
   },
+  "demoTakeOnCustomers": "1001;Tischlerei Ahrens;;;Lindenweg 4;21335;Lüneburg;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE\n1003;;Marlene;Voss;Obstgarten 7;18055;Rostock;DE\n1004;;;;Mühlenstraße 22;21335;Lüneburg;DE\n1005;Buchhandlung Federkiel;;;Schlosstreppe 3;19053;Schwerin;DE\n1006;;Tobias;Renner;Seeblick 51;23966;Wismar;DE\n1007;Atelier Kiesel und Kiefer;;;Kapellenweg 9;18439;Stralsund;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE",
+  "demoTakeOnItems": "2001;Klappstuhl;45;STUHL-01;MAIN\n2002;Schreibtischlampe;39.90;LAMPE-01;MAIN\n2003;Notizbuch A5;6.50;HEFT-01;MAIN\n2004;Wasserkrug;18;KRUG-01;MAIN\n2005;Garderobenständer;72;GARD-01;DACHBODEN",
+  "demoTakeOnSuppliers": "501;Papierhaus Weidenbach;Ines Hartwig;Steinbruch 12;21335;Lüneburg;DE\n502;Kaffeerösterei Fennmoor;Piet Fennmoor;Am Kai 5;23552;Lübeck;DE\n503;;Lena Marsch;Feldrain 40;18055;Rostock;DE\n504;Büromöbel Eichhorst;Karl Eichhorst;Bahnhofshof 27;19053;Schwerin;DE\n505;Reinigung Hellbrunn;Rosa Hellbrunn;Klostergang 8;23966;Wismar;DE",
   "deployEntityBookingRules": "Buchungsregeln",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -8058,6 +8061,7 @@
   "directoryLocate": "Auf der Karte anzeigen",
   "directoryLocating": "Öffentliche Adresse wird gesucht…",
   "directoryLocationMissing": "Standort nicht verfügbar. Der Eigentümer kann genaue Koordinaten veröffentlichen.",
+  "directoryMapCredits": "Quellen der Karte",
   "directoryMapOpenFailed": "Die Karte konnte nicht geöffnet werden.",
   "directoryNoUpcoming": "Keine anstehenden Reservierungen",
   "directoryNothingToPin": "Keiner dieser Orte konnte auf der Karte platziert werden.",
@@ -8134,6 +8138,8 @@
   "discoveryView": "Ansehen",
   "documentBuyerChange": "Ändern",
   "documentBuyerNoAddress": "Noch keine Adresse",
+  "documentChargeStopped": "Zeile {number}: Lieferzuschläge sind gesperrt ({source})",
+  "documentChargesOff": "Zeile {number}: Lieferzuschläge sind ausgeschaltet",
   "documentCustomerNew": "Neuer Kunde",
   "documentCustomersNoneFound": "Niemand gefunden.",
   "documentLanguageFollows": "Folgt der Sprache der App",
@@ -10856,6 +10862,8 @@
   "featureDataExportDesc": "Alle Daten des Spaces als Excel-Arbeitsmappe herunterladen, und die Analyseberichte als CSV-Datei oder Arbeitsmappe.",
   "featureDataReportDesc": "Die Daten des Spaces als lesbares PDF: Mitglieder, Buchungen nach Monat, Rechnungsregister, Zahlungen und Salden, Einkäufe und Lieferanten sowie der Plan mit seinen Preisen. Dieselben Zeilen wie die Excel-Arbeitsmappe, mit Summen.",
   "featureDataReportTitle": "Datenbericht (PDF)",
+  "featureDataTakeOnDesc": "Kunden, Lieferanten, Artikel und Anfangsbestand kommen aus Dateien eines anderen Systems. Jede Zeile wird zuerst geprüft, und man sieht, was abgelehnt würde, bevor etwas geschrieben wird.",
+  "featureDataTakeOnTitle": "Daten aus einer Datei übernehmen",
   "featureDecisionSurfaceDesc": "Ein Ort, der beantwortet: „Wartet etwas auf mich?“ — sortiert danach, was die Verzögerung kostet: zuerst Geld, das abfließt, dann jemand, der auf eine Antwort wartet. Eine Zeile erscheint nur, wenn jemand entscheiden oder handeln muss; eine Zahl, mit der niemand etwas anfangen kann, bleibt auf ihrem eigenen Bildschirm.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -10872,6 +10880,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "Fracht, Verpackung und Handling kommen mit der richtigen Mehrwertsteuer auf Angebote und Aufträge: von selbst, wo Sie es so einstellen, oder von Hand eingetragen. Eine Zeile, ein Auftrag, ein Kunde oder eine Gruppe kann davon ausgenommen werden.",
+  "featureDeliveryChargesTitle": "Lieferkosten",
   "featureDemoMode": "Der Demobereich",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -10900,6 +10910,7 @@
   "featureDetailRequires": "Benötigt",
   "featureDetailTechnical": "Technische Details",
   "featureDetailUsedBy": "Verwendet von",
+  "featureDetailWhenOff": "Wenn sie aus ist",
   "featureDocuments": "Dokumentbibliothek",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -11061,7 +11072,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Jedes verwaltete Profil nennt, wer es verwalten darf — nach Rolle, nach benannten Personen oder beides. Aus: jeder Inhaber und jeder Admin darf, wie bisher. Die Identität selbst ist in beiden Fällen geschützt, und jeder Zugriff wird für die Person festgehalten, die das Profil übernimmt.",
+  "featureManagedProfileAccessDesc": "Jedes verwaltete Profil nennt, wer es verwalten darf — nach Rolle, nach benannten Personen oder beides. Die Identität selbst ist in beiden Fällen geschützt, und jeder Zugriff wird für die Person festgehalten, die das Profil übernimmt.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -11185,7 +11196,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Mehrere Adressen: Ebenen werden nach Standort gruppiert, jeder Standort hat eigene Adresse und Registrierung, jedes Mitglied einen Heimatstandort, und Belege nennen den betroffenen Standort. Aus: eine Adresse für den ganzen Arbeitsbereich.",
+  "featureMultiSiteDesc": "Mehrere Adressen: Ebenen werden nach Standort gruppiert, jeder Standort hat eigene Adresse und Registrierung, jedes Mitglied einen Heimatstandort, und Belege nennen den betroffenen Standort.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -11411,7 +11422,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen. Aus: Es gelten einfach die Standardwerte.",
+  "featureRoleManagementDesc": "Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -11654,15 +11665,15 @@
   },
   "featureUseCatalogueDesc": "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt. Eingeschaltet nutzt eine Buchung über den Monatsanteil hinaus die Karten des Mitglieds, die zuerst ablaufenden zuerst, und eine Stornierung gibt die Nutzungen zurück.",
   "featureUseCatalogueTitle": "Katalog der Mitgliedschaften und Karten",
-  "featureValidationChainDesc": "Eine Freigaberegel kann ihre Freigaben nacheinander einholen — jede Stufe erst, wenn die vorige durch ist — und kann der Inhaberin oder dem Inhaber, nie einem Admin, die Freigabe der eigenen Handlung erlauben. Aus: alles wird auf einmal angefragt, und niemand gibt das Eigene frei.",
+  "featureValidationChainDesc": "Eine Freigaberegel kann ihre Freigaben nacheinander einholen — jede Stufe erst, wenn die vorige durch ist — und kann der Inhaberin oder dem Inhaber, nie einem Admin, die Freigabe der eigenen Handlung erlauben.",
   "featureValidationChainTitle": "Verkettete Freigaben",
-  "featureValidationScopesDesc": "Jede Prüfregel nennt, wer prüft: die Admins, benannte Personen jeder Rolle oder alle Mitglieder — und wie viele. Aus: Inhaber und Admins wie bisher.",
+  "featureValidationScopesDesc": "Jede Prüfregel nennt, wer prüft: die Admins, benannte Personen jeder Rolle oder alle Mitglieder — und wie viele.",
   "featureValidationScopesTitle": "Prüfer nach Rolle oder Person",
   "featureVatCounterparty": "USt nach Kunde",
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund. Aus: nur die automatische Regel.",
+  "featureVatCounterpartyDesc": "Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -11686,7 +11697,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Jeder USt-Satz trägt die steuerliche Gruppe dessen, was er besteuert — Regel-, Zwischen-, ermäßigter, stark ermäßigter, Null-Satz, steuerfrei, nicht steuerbar, Pfand, verbrauchsteuerpflichtig — mit der Kategorie und dem Befreiungsvermerk, den die Gruppe impliziert. Aus: bloße Prozentsätze.",
+  "featureVatGroupsDesc": "Jeder USt-Satz trägt die steuerliche Gruppe dessen, was er besteuert — Regel-, Zwischen-, ermäßigter, stark ermäßigter, Null-Satz, steuerfrei, nicht steuerbar, Pfand, verbrauchsteuerpflichtig — mit der Kategorie und dem Befreiungsvermerk, den die Gruppe impliziert.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -11702,7 +11713,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt. Aus: ein Wert je Satz.",
+  "featureVatRateHistoryDesc": "Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -11726,8 +11737,34 @@
   },
   "featureWhatsappIntegration": "WhatsApp-Integration",
   "featureWhatsappIntegrationDesc": "Mitglieder teilen ihre WhatsApp-Nummer im Profil; ein Tipp auf ein Mitglied öffnet den Chat; der Gruppenlink im Verzeichnis. Keine serverseitige WhatsApp-Integration.",
+  "featureWhenOffAdminInvoicing": "Admins dürfen keine Rechnungen mehr ausstellen; der Inhaber darf es weiterhin. Was gespeichert ist, bleibt erhalten.",
+  "featureWhenOffAutoCheckInOut": "Niemand wird mehr von selbst ein- oder ausgecheckt. Was erfasst ist, bleibt erhalten.",
+  "featureWhenOffBookingPolicies": "Die gespeicherten Regeln für vergangene Buchungen, minutengenaue Buchungen und Check-outs gelten weiter; nur die Seite dafür entfällt.",
+  "featureWhenOffCaptureProtection": "Bildschirmfotos einer Unterhaltung sind wieder möglich, und niemand erfährt davon.",
+  "featureWhenOffCoOwner": "Ernannte Mit-Inhaber behalten die Rechte des Inhabers; nur die Auswahl der Mit-Inhaber entfällt.",
+  "featureWhenOffDeletionRequests": "Ein bereits gestellter Antrag wartet weiter auf seine Entscheidung; nur die Schaltfläche für neue Anträge entfällt.",
+  "featureWhenOffManagedProfileAccess": "Wen Sie als Verwalter eines verwalteten Profils benannt haben, der bleibt der Einzige, der es darf; nur die Auswahl entfällt.",
+  "featureWhenOffMemberPaymentTerms": "Die für ein Mitglied gespeicherten Zahlungsbedingungen bestimmen weiter, wann seine Rechnungen fällig sind; nur die Seiten dafür entfallen.",
+  "featureWhenOffMultiSite": "Die gespeicherten Standorte bleiben an Ebenen, Mitgliedern und Belegen stehen; nur die Seiten dafür entfallen.",
+  "featureWhenOffNfcBadges": "Eine Karte, die Sie einem Mitglied gegeben haben, weist es an einem Kiosk mit angeschlossenem Kartenleser weiterhin aus. Nur die Seite für Karten, das Registrieren neuer Karten und das Lesen durch das Tablet selbst entfallen. Widerrufen Sie eine Karte, die nicht mehr gelten soll.",
+  "featureWhenOffNumberSequences": "Die gespeicherten Nummernformate gelten weiter, nur werden Gutschriften mit den Rechnungen nummeriert; die Seite dafür entfällt.",
+  "featureWhenOffPaymentReminders": "Keine Mahnung geht mehr von selbst hinaus; von Hand senden Sie weiterhin eine. Was gesendet wurde, bleibt erhalten.",
+  "featureWhenOffPersonalInfo": "Namen, Anschriften und Kennungen, die Mitglieder gespeichert haben, werden weiter auf Rechnungen und Briefe gedruckt; nur die Seite dafür entfällt.",
+  "featureWhenOffPlanDecor": "Die gezeichneten Wände und Möbel bleiben auf dem Plan; nur das Werkzeug zum Zeichnen entfällt.",
+  "featureWhenOffPublicHolidays": "Die übernommenen Feiertage bleiben Schließtage; nur der Vorschlag der Feiertage eines Jahres entfällt.",
+  "featureWhenOffRefuses": "Ihre Seiten und Schaltflächen entfallen, und nichts Neues kann erfasst werden. Was gespeichert ist, bleibt erhalten.",
+  "featureWhenOffRoleManagement": "Die je Rolle gespeicherten Berechtigungen entscheiden weiter, wer was darf; nur die Seite dafür entfällt.",
+  "featureWhenOffShown": "Ihre Seiten und Schaltflächen entfallen. Was gespeichert ist, bleibt erhalten.",
+  "featureWhenOffSupplyClassification": "Der an einer Leistung gespeicherte Leistungsort bestimmt weiter, wo sie besteuert wird; nur seine Auswahl entfällt.",
+  "featureWhenOffValidationChain": "Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.",
+  "featureWhenOffValidationScopes": "Die in einer Regel benannten Personen prüfen weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.",
+  "featureWhenOffVatCounterparty": "Die für ein Mitglied gespeicherte USt-Behandlung gilt weiter für seine Rechnungen; nur ihre Auswahl entfällt.",
+  "featureWhenOffVatGroups": "Die an einem Satz gespeicherte USt-Gruppe entscheidet weiter, wie ein Verkauf verbucht wird; nur ihre Auswahl entfällt.",
+  "featureWhenOffVatManagement": "Die gespeicherten USt-Sätze gelten weiter für jede Rechnung; nur die Seiten für Sätze und Voranmeldungen entfallen.",
+  "featureWhenOffVatRateHistory": "Ein gespeicherter neuer Wert eines Satzes gilt weiterhin ab seinem Datum; nur das Bearbeiten dieser Werte entfällt.",
+  "featureWhenOffWorkingHours": "Die gespeicherten Arbeitszeiten gelten weiter für Buchungen; nur die Seite dafür entfällt.",
   "featureWorkingHours": "Arbeitszeiten",
-  "featureWorkingHoursDesc": "Arbeitstag konfigurieren und Buchung nach exakten Uhrzeiten anbieten; aus = Standard 8–17 Uhr.",
+  "featureWorkingHoursDesc": "Arbeitstag konfigurieren und Buchung nach exakten Uhrzeiten anbieten.",
   "featureWorkspaceBrandingDesc": "Der Arbeitsbereich wählt eine Markenfarbe, aus der die App ihr helles und dunkles Thema ableitet, sowie die Füllfarben seiner Räume. Eine Farbe, die die App unlesbar machen würde, wird mit Begründung abgelehnt; die Palette des Produkts bleibt der Standard.",
   "@featureWorkspaceBrandingDesc": {
     "description": "#1289 workspace branding: the feature switch description"
@@ -12127,6 +12164,10 @@
   "@financesNothingOwed": {
     "description": "Me › Finances"
   },
+  "financesNothingOwedAsMember": "Als Mitglied ist nichts zu zahlen.",
+  "@financesNothingOwedAsMember": {
+    "description": "Me › Finances, above open invoices billed to me as a customer"
+  },
   "financesNothingPaid": "Noch keine beglichene Rechnung.",
   "@financesNothingPaid": {
     "description": "Me › Finances"
@@ -12435,6 +12476,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "Der Tag einer Lieferung liegt nicht in der Zukunft und nicht vor der Bestätigung des Auftrags, der Annahme des Angebots oder der Ausstellung der Rechnung.",
   "goodsDeliveryRefusalLineWhole": "Eine Zeile dieses Auftrags darf nicht in Teilen geliefert werden: Liefern Sie den ganzen Rest.",
   "goodsDeliveryRefusalMoreThanLeft": "Mehr als bei einer Zeile noch zu liefern ist, vielleicht inzwischen geliefert: lesen Sie die Zeilen erneut.",
   "@goodsDeliveryRefusalMoreThanLeft": {
@@ -12449,10 +12491,14 @@
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
   "goodsDeliveryRefusalOrderWhole": "Dieser Auftrag wird in einer Lieferung geliefert: Eine offene Zeile fehlt.",
+  "goodsDeliveryRefusalPickCount": "Nennen Sie genau so viele Stücke oder Chargen, wie diese Position ausliefert.",
+  "goodsDeliveryRefusalPickNoPieces": "Dieser Artikel wird nicht stückweise geführt, deshalb kann kein einzelnes Stück genannt werden. Nennen Sie stattdessen die Charge.",
+  "goodsDeliveryRefusalPickRefused": "Eine hier genannte Charge oder ein Stück kann auf dieser Position nicht ausgeliefert werden. Prüfen Sie, ob es zu diesem Artikel gehört, vorrätig ist und an dem Ort liegt, von dem die Ware abgeht.",
   "goodsDeliveryRefusalPiecesWhole": "Eine Zeile mit benannten Stücken wird vollständig geliefert.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalPlace": "Von diesem Ort kann keine Ware verkauft werden. Wählen Sie einen Ihrer eigenen Lagerorte, der in Gebrauch ist.",
   "goodsDeliveryRefusalSeveralAddresses": "Diese Zeilen gehen an verschiedene Adressen, und eine Lieferung geht an eine Adresse. Liefern Sie die Zeilen jeder Adresse für sich.",
   "goodsDeliveryRefusalTracking": "Der Name des Transporteurs oder die Sendungsnummer ist zu lang oder enthält einen Zeilenumbruch.",
   "goodsDeliveryRefusalUnknownDelivery": "Diese Lieferung gibt es nicht mehr. Öffnen Sie die Seite noch einmal.",
@@ -12683,7 +12729,7 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
-  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} recurringCost{Öffnen Sie die gemeinten wiederkehrenden Kosten.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} file{Öffnen Sie die gemeinte Datei.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} recurringCost{Öffnen Sie die gemeinten wiederkehrenden Kosten.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12749,7 +12795,7 @@
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
   "guidePageUnnamed": "eine andere Seite",
-  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} recurringCost{Wiederkehrende Kosten} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} file{Datei} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} recurringCost{Wiederkehrende Kosten} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -18044,7 +18090,7 @@
   "meCalendarFeedOnce": "Kopieren Sie sie jetzt: Sie wird nur dieses eine Mal gezeigt.",
   "meCalendarFeedRevoke": "Adresse entfernen",
   "meCalendarFeedRotate": "Neue Adresse",
-  "meCalendarFeedRotateDesc": "Die aktuelle Adresse funktioniert nicht mehr: Abonnieren Sie mit der neuen erneut.",
+  "meCalendarFeedRotateDesc": "Mit einer neuen Adresse funktioniert diese nicht mehr.",
   "meCalendarFeedShowBusy": "Nur belegte Zeiten",
   "meCalendarFeedShowBusyDesc": "Ihr anderer Kalender zeigt, wann Sie belegt sind, und sonst nichts.",
   "meCalendarFeedShowFull": "Jeder Termin vollständig",
@@ -18779,6 +18825,10 @@
   "measureUnitsIntro": "Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da; ergänzen Sie eigene, etwa eine Kabeltrommel zu 50 m.",
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
+  },
+  "measureUnitsIntroBuiltIn": "Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
   },
   "measureUnitsSubtitle": "Eigene Einheiten und ihre Umrechnung",
   "@measureUnitsSubtitle": {
@@ -27160,6 +27210,11 @@
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",
   "searchWordsFunctionCustomRoles": "rechte, wer darf",
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot",
+  "searchWordsFunctionDataTakeOn": "Import, importieren, CSV, Excel, Tabelle, Umzug, Umstieg, Übernahme, Migration, Softwarewechsel",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionDeliveryCharges": "fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag",
   "searchWordsFunctionDocuments": "dateien, verträge, ordner",
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
   "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",
@@ -27231,6 +27286,10 @@
   "searchWordsSettingTakeOnKeepDays": "Import, CSV, Umzug, Übernahme, alte Daten, löschen, Datenschutz, Aufbewahrung",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "Import, CSV, Excel, Tabelle, Dateigröße, zu groß, Umzug, Umstieg, Übernahme, Softwarewechsel",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   },
   "searchWordsSettingTakeOnMaxRows": "Import, CSV, Excel, Tabelle, Dateigröße, Umzug, Umstieg, Übernahme, Softwarewechsel",
   "@searchWordsSettingTakeOnMaxRows": {
@@ -29242,7 +29301,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Gilt für ein neues Angebot oder einen neuen Auftrag ohne eigene Angabe. Die Ware eines Thekenauftrags wird an der Theke übergeben.",
-  "settingHintSalesDeliveryCharges": "Es wird dadurch noch nichts berechnet.",
+  "settingHintSalesDeliveryCharges": "Aus: Es kommt kein Lieferzuschlag hinzu, sofern Kundengruppe, Kunde oder Auftrag nichts anderes sagen.",
   "settingHintSalesMaxOrderDiscount": "Der höchste Rabatt in Prozent, der auf einen ganzen Kundenauftrag gegeben werden darf. 100 setzt keine Grenze, 0 erlaubt keinen. Ein höherer wird abgelehnt, außer dem, mit dem ein Auftrag bereits bestätigt wurde.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
@@ -29368,6 +29427,10 @@
   "settingHintTakeOnKeepDays": "Wie viele Tage die Werte jeder Zeile einer Datei aus einem anderen System aufbewahrt werden. Danach werden sie geleert; der Schlüssel im alten System, das Ergebnis und der daraus entstandene Datensatz bleiben.",
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
+  },
+  "settingHintTakeOnMaxBytes": "Wie groß eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System sein darf. Eine größere Datei wird nicht geöffnet; teilen Sie sie vorher auf.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
   },
   "settingHintTakeOnMaxRows": "Wie viele Zeilen eine Datei mit Kunden, Lieferanten, Artikeln oder Anfangsbestand aus einem anderen System haben darf. Eine längere Datei wird nicht angenommen; teilen Sie sie vorher auf.",
   "@settingHintTakeOnMaxRows": {
@@ -29771,6 +29834,10 @@
   "settingLabelTakeOnKeepDays": "Tage, die die Werte einer solchen Datei bleiben",
   "@settingLabelTakeOnKeepDays": {
     "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxBytes": "Größe einer Datei aus einem anderen System",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
   },
   "settingLabelTakeOnMaxRows": "Zeilen einer Datei aus einem anderen System",
   "@settingLabelTakeOnMaxRows": {
@@ -30323,6 +30390,7 @@
   "setupGuidanceTitle": "Hinweise und Prüfungen",
   "setupGuideAfterGoal": "Später",
   "setupGuideDone": "Erledigt",
+  "setupGuideFromFile": "Listen aus einem anderen Programm?",
   "setupGuideLevelsLink": "Wählen, was Ihr Unternehmen tut",
   "setupGuideMarkDone": "Als erledigt markieren",
   "setupGuideNoInvoicing": "{money, select, statements{Rechnungen sind nicht gewählt: Mitglieder erhalten Kontoauszüge über das, was sie schulden, und zahlen darauf. Weder Umsatzsteuer noch Rechnungsnummern noch E-Rechnung sind nötig, daher fragt der Leitfaden nicht danach.} other{Rechnungen sind nicht gewählt: Weder Umsatzsteuer noch Rechnungsnummern noch E-Rechnung sind nötig, daher fragt der Leitfaden nicht danach.}}",
@@ -30463,7 +30531,7 @@
   "setupLevelOutcomeAssistantOn": "Sie können einen Assistenten Ihrer Wahl für Sie handeln lassen und Abläufe aufzeichnen, die andere anleiten.",
   "setupLevelOutcomeBookingsMeasured": "Sie können Anwesenheit per Ausweis, QR-Code oder Empfangstablet erfassen und sehen, wie voll der Bereich ist.",
   "setupLevelOutcomeBookingsNone": "Sie können Ihr Geschäft ohne buchbare Plätze führen.",
-  "setupLevelOutcomeBookingsResources": "Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen, Gäste empfangen und an Feiertagen schließen.",
+  "setupLevelOutcomeBookingsResources": "Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen und an Feiertagen schließen.",
   "setupLevelOutcomeBookingsSimple": "Sie können Mitglieder Schreibtische und Räume auf Ihrem Plan buchen lassen, innerhalb Ihrer Öffnungszeiten und Buchungsregeln, auch als Serie oder für andere.",
   "setupLevelOutcomeCommunityBasic": "Sie können ein Mitgliederverzeichnis mit Rollen führen, einen Kalender teilen und Nachrichten und Benachrichtigungen senden.",
   "setupLevelOutcomeCommunityOrganised": "Sie können die Inhaberschaft teilen, eigene Rollen und Felder festlegen, Profile für andere verwalten und Anträge stufenweise genehmigen lassen.",
@@ -34191,6 +34259,162 @@
   "tabEvents": "Ereignisse",
   "tabMoney": "Meine Finanzen",
   "tabPlan": "Plan",
+  "takeOnAdd": "{kind, select, customers{{count, plural, one{{shown} Kunden übernehmen} other{{shown} Kunden übernehmen}}} suppliers{{count, plural, one{{shown} Lieferanten übernehmen} other{{shown} Lieferanten übernehmen}}} items{{count, plural, one{{shown} Artikel übernehmen} other{{shown} Artikel übernehmen}}} stock{{count, plural, one{{shown} Artikel in den Bestand übernehmen} other{{shown} Artikel in den Bestand übernehmen}}} other{{count, plural, one{{shown} Zeile übernehmen} other{{shown} Zeilen übernehmen}}}}",
+  "takeOnAdded": "{kind, select, customers{{count, plural, one{{shown} Kunde wurde übernommen.} other{{shown} Kunden wurden übernommen.}}} suppliers{{count, plural, one{{shown} Lieferant wurde übernommen.} other{{shown} Lieferanten wurden übernommen.}}} items{{count, plural, one{{shown} Artikel wurde übernommen.} other{{shown} Artikel wurden übernommen.}}} stock{{count, plural, one{{shown} Artikel ist jetzt im Bestand.} other{{shown} Artikel sind jetzt im Bestand.}}} other{{count, plural, one{{shown} Zeile wurde übernommen.} other{{shown} Zeilen wurden übernommen.}}}}",
+  "takeOnAddingOf": "Übernahme läuft: {done} von {shown} {kind, select, customers{{count, plural, one{Kunden} other{Kunden}}} suppliers{{count, plural, one{Lieferanten} other{Lieferanten}}} items{{count, plural, one{Artikel} other{Artikeln}}} stock{{count, plural, one{Artikel} other{Artikeln}}} other{{count, plural, one{Zeile} other{Zeilen}}}}",
+  "takeOnAddingStopped": "Übernahme angehalten bei {done} von {shown} {kind, select, customers{{count, plural, one{Kunden} other{Kunden}}} suppliers{{count, plural, one{Lieferanten} other{Lieferanten}}} items{{count, plural, one{Artikel} other{Artikeln}}} stock{{count, plural, one{Artikel} other{Artikeln}}} other{{count, plural, one{Zeile} other{Zeilen}}}}",
+  "takeOnAlike": "{alike, select, name{Gleicher Name wie {who}} email{Gleiche E-Mail-Adresse wie {who}} other{Ähnlich wie {who}}}",
+  "takeOnAlikeUnnamed": "{alike, select, name{Gleicher Name wie ein schon vorhandener Eintrag} email{Gleiche E-Mail-Adresse wie ein schon vorhandener Eintrag} other{Ähnlich wie ein schon vorhandener Eintrag}}",
+  "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} Kunde ist schon da} other{{shown} Kunden sind schon da}}} suppliers{{count, plural, one{{shown} Lieferant ist schon da} other{{shown} Lieferanten sind schon da}}} items{{count, plural, one{{shown} Artikel ist schon da} other{{shown} Artikel sind schon da}}} stock{{count, plural, one{{shown} Artikel ist schon im Bestand} other{{shown} Artikel sind schon im Bestand}}} other{{count, plural, one{{shown} Zeile ist schon da} other{{shown} Zeilen sind schon da}}}}",
+  "takeOnAndMore": "und {shown} weitere",
+  "takeOnCanAdd": "{kind, select, customers{{count, plural, one{{shown} Kunde kann übernommen werden} other{{shown} Kunden können übernommen werden}}} suppliers{{count, plural, one{{shown} Lieferant kann übernommen werden} other{{shown} Lieferanten können übernommen werden}}} items{{count, plural, one{{shown} Artikel kann übernommen werden} other{{shown} Artikel können übernommen werden}}} stock{{count, plural, one{{shown} Artikel kann in den Bestand übernommen werden} other{{shown} Artikel können in den Bestand übernommen werden}}} other{{count, plural, one{{shown} Zeile kann übernommen werden} other{{shown} Zeilen können übernommen werden}}}}",
+  "takeOnCanAddNone": "Aus dieser Datei kann nichts übernommen werden",
+  "takeOnCellAt": "Zeile {row}, {title}",
+  "takeOnCellEmpty": "Zeile {row}, {title}",
+  "takeOnCellSays": "Zeile {row}, {title}: {text}",
+  "takeOnCheckLines": "{count, plural, one{{shown} Zeile prüfen} other{{shown} Zeilen prüfen}}",
+  "takeOnCheckTitle": "Diese Datei prüfen",
+  "takeOnCheckingLines": "{count, plural, one{Prüfung läuft: {done} von {shown} Zeile} other{Prüfung läuft: {done} von {shown} Zeilen}}",
+  "takeOnCheckingStopped": "{count, plural, one{Prüfung angehalten bei {done} von {shown} Zeile} other{Prüfung angehalten bei {done} von {shown} Zeilen}}",
+  "takeOnChoose": "Datei wählen",
+  "takeOnChooseAgain": "Datei noch einmal wählen",
+  "takeOnChooseOther": "Andere Datei wählen",
+  "takeOnColumnAt": "Spalte {letter}: {title}",
+  "takeOnColumnKey": "Nummer im alten System",
+  "takeOnColumnNewNumber": "Nummer jetzt",
+  "takeOnColumnReason": "Warum sie nicht übernommen wurde",
+  "takeOnColumnRemark": "Bemerkung",
+  "takeOnColumnRow": "Zeile in Ihrer Datei",
+  "takeOnColumnSubdivision": "Bundesland oder Provinz",
+  "takeOnColumnUnitCost": "Kosten je Stück ohne MwSt.",
+  "takeOnColumnUntitled": "Spalte {letter}, ohne Überschrift",
+  "takeOnDamaged": "Diese Datei ist beschädigt oder unvollständig. Öffnen Sie sie in Ihrer Tabellenkalkulation, speichern Sie sie unter einem neuen Namen und wählen Sie die neue Datei. Lässt sie sich auch dort nicht öffnen, exportieren Sie sie noch einmal aus dem alten System.",
+  "takeOnExampleFile": "Beispiel {kind}",
+  "takeOnExampleItem": "Stuhl",
+  "takeOnExampleTake": "Beispiel nehmen",
+  "takeOnFileEmpty": "Die Datei hat keine Zeilen.",
+  "takeOnFileFingerprint": "Die Datei konnte nicht erkannt werden. Wählen Sie sie noch einmal.",
+  "takeOnFileKindUnknown": "Eine Datei enthält Kunden, Lieferanten, Artikel oder den Anfangsbestand.",
+  "takeOnFileLinesMalformed": "Die Zeilen dieser Datei konnten nicht übernommen werden. Speichern Sie die Datei neu und wählen Sie sie noch einmal.",
+  "takeOnFileName": "Die Datei braucht einen Namen mit höchstens 255 Zeichen.",
+  "takeOnFileNothingWritten": "Aus dieser Datei wurde nichts übernommen, es gibt also nichts zurückzunehmen.",
+  "takeOnFileOther": "Diese Datei wurde schon mit anderen Zeilen übernommen. Speichern Sie Ihre Tabelle als neue Datei und übernehmen Sie diese.",
+  "takeOnFileTooMany": "Die Datei hat mehr Zeilen, als auf einmal angenommen werden. Teilen Sie sie auf.",
+  "takeOnFileTooManyOf": "Die Datei hat {rows} Zeilen, und höchstens {max} werden auf einmal angenommen. Teilen Sie sie auf mehrere Dateien auf.",
+  "takeOnFileUnchecked": "Einige Zeilen dieser Datei sind noch nicht geprüft.",
+  "takeOnFileUndone": "Diese Datei wurde zurückgenommen. Übernehmen Sie sie noch einmal, um fortzufahren.",
+  "takeOnFileUnknown": "Diese Datei ist hier nicht bekannt.",
+  "takeOnFileUnknownColumns": "Die Datei hat Spalten, die hier nicht bekannt sind. Verwenden Sie die Vorlage.",
+  "takeOnFileValuesGone": "Die Werte dieser Datei werden nicht mehr aufbewahrt. Übernehmen Sie die Datei noch einmal.",
+  "takeOnFilesNone": "Es gibt noch keine Datei.",
+  "takeOnFilesTitle": "Bisherige Dateien",
+  "takeOnGoOn": "Fortfahren",
+  "takeOnHeadings": "Zeile {row} wurde als Überschriften der Spalten gelesen, und sie passen nicht. Verwenden Sie die Überschriften der Vorlage, speichern Sie die Datei und wählen Sie sie noch einmal.",
+  "takeOnHeadingsMissing": "Diese Spalte fehlt:",
+  "takeOnHeadingsRepeated": "Diese Spalten sind doppelt. Behalten Sie jeweils eine:",
+  "takeOnHeadingsUnknown": "Diese Spalten sind hier nicht bekannt. Benennen Sie sie um oder löschen Sie sie:",
+  "takeOnHoldsCustomers": "Ein Kunde je Zeile, mit Adresse, USt-IdNr. und Kontakt.",
+  "takeOnHoldsItems": "Ein Artikel je Zeile, mit Einheit, Preis, MwSt.-Satz und Barcode.",
+  "takeOnHoldsStock": "Übernehmen Sie zuerst die Artikel: Eine Zeile nennt ihren Artikel mit seiner Nummer im alten System.",
+  "takeOnHoldsSuppliers": "Ein Lieferant je Zeile, mit Adresse, USt-IdNr. und Kontakt.",
+  "takeOnInUseAdvice": "Erledigen oder entfernen Sie, was sie verwendet, und versuchen Sie es noch einmal. Oder lassen Sie die Datei, wie sie ist.",
+  "takeOnInUseFirst": "Diese Liste zeigt die ersten {listed} von {all}.",
+  "takeOnInUseNothing": "Es wurde nichts zurückgenommen: {kind, select, customers{{count, plural, one{{shown} Kunde wird noch verwendet.} other{{shown} Kunden werden noch verwendet.}}} suppliers{{count, plural, one{{shown} Lieferant wird noch verwendet.} other{{shown} Lieferanten werden noch verwendet.}}} items{{count, plural, one{{shown} Artikel wird noch verwendet.} other{{shown} Artikel werden noch verwendet.}}} stock{{count, plural, one{{shown} Menge wird noch verwendet.} other{{shown} Mengen werden noch verwendet.}}} other{{count, plural, one{{shown} Zeile wird noch verwendet.} other{{shown} Zeilen werden noch verwendet.}}}}",
+  "takeOnInUseStopped": "Das steht im Weg: {kind, select, customers{{count, plural, one{{shown} Kunde wird noch verwendet.} other{{shown} Kunden werden noch verwendet.}}} suppliers{{count, plural, one{{shown} Lieferant wird noch verwendet.} other{{shown} Lieferanten werden noch verwendet.}}} items{{count, plural, one{{shown} Artikel wird noch verwendet.} other{{shown} Artikel werden noch verwendet.}}} stock{{count, plural, one{{shown} Menge wird noch verwendet.} other{{shown} Mengen werden noch verwendet.}}} other{{count, plural, one{{shown} Zeile wird noch verwendet.} other{{shown} Zeilen werden noch verwendet.}}}}",
+  "takeOnIntro": "Jede Zeile wird zuerst geprüft, und Sie sehen, was abgelehnt würde, bevor etwas geschrieben wird.",
+  "takeOnKeepFailed": "Die Datei konnte nicht erstellt werden. Versuchen Sie es noch einmal.",
+  "takeOnKept": "Was in den Zeilen steht, bleibt {days, plural, one{{shown} Tag} other{{shown} Tage}} auf dem Server. Danach bleiben nur die Nummer im alten System, das Ergebnis und der angelegte Eintrag.",
+  "takeOnKindItems": "Artikel",
+  "takeOnKindStock": "Anfangsbestand",
+  "takeOnKindUnknown": "Andere Daten",
+  "takeOnLineAddable": "Kann übernommen werden",
+  "takeOnLineAdded": "Übernommen",
+  "takeOnLineKnown": "Schon vorhanden",
+  "takeOnLineRow": "Zeile {row}",
+  "takeOnLineUnchecked": "Noch nicht geprüft",
+  "takeOnLinesAddable": "Kann übernommen werden",
+  "takeOnLinesAdded": "Übernommen",
+  "takeOnLinesKnown": "Schon vorhanden",
+  "takeOnLinesRemarked": "Mit Hinweis",
+  "takeOnListMore": "{list} und {shown} weitere",
+  "takeOnLostDigits": "Ihre Tabellenkalkulation hat diese langen Nummern gekürzt. Stellen Sie die Spalte auf Text, geben Sie die Nummern neu ein, speichern Sie die Datei und wählen Sie sie noch einmal.",
+  "takeOnLostError": "Die Formel in diesen Zellen zeigt einen Fehler. Berichtigen Sie sie oder schreiben Sie den Wert selbst hinein, speichern Sie die Datei und wählen Sie sie noch einmal.",
+  "takeOnLostNoResult": "In diesen Zellen steht eine Formel, und ihr Ergebnis ist nicht in der Datei. Öffnen Sie die Datei in Ihrer Tabellenkalkulation, speichern Sie sie dort und wählen Sie sie noch einmal.",
+  "takeOnMixed": "Manche Zahlen haben einen Dezimalpunkt, andere ein Dezimalkomma, und bei einigen ist es nicht zu erkennen. Schreiben Sie alle auf dieselbe Weise, speichern Sie die Datei und wählen Sie sie noch einmal.",
+  "takeOnMixedCommas": "Mit Dezimalkomma:",
+  "takeOnMixedOpen": "Auf beide Arten lesbar:",
+  "takeOnMixedPoints": "Mit Dezimalpunkt:",
+  "takeOnNeverDone": "{count, plural, one{Der Server kommt nicht weiter: {shown} Zeile ist noch offen.} other{Der Server kommt nicht weiter: {shown} Zeilen sind noch offen.}} Was erledigt ist, bleibt. Versuchen Sie es später noch einmal.",
+  "takeOnNoLines": "Unter den Überschriften der Spalten steht keine Zeile. Schreiben Sie je Eintrag eine Zeile, speichern Sie die Datei und wählen Sie sie noch einmal.",
+  "takeOnNoLinesSheets": "Das erste Blatt hat keine Zeile unter den Überschriften, und nur das erste wird gelesen. Schieben Sie das richtige Blatt nach vorn, speichern Sie die Datei und wählen Sie sie noch einmal. Diese Blätter enthalten etwas:",
+  "takeOnNoTable": "Diese Datei ist keine Tabelle. Speichern Sie Ihre Tabelle als Excel-Datei (.xlsx) oder als CSV und wählen Sie diese Datei.",
+  "takeOnNotReached": "Die Verbindung ist abgebrochen. Versuchen Sie es noch einmal: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.",
+  "takeOnNotYet": "Es ist noch nichts übernommen.",
+  "takeOnNotYetAfter": "{parts}. Es ist noch nichts übernommen.",
+  "takeOnNothingLost": "Die Verbindung wurde unterbrochen, verloren ist nichts. Fahren Sie fort: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.",
+  "takeOnNumbersFileName": "Alte und neue Nummern {file}",
+  "takeOnOldOrLocked": "Diese Datei hat ein Passwort oder stammt aus Excel 2003 oder älter. Öffnen Sie sie in Ihrer Tabellenkalkulation, entfernen Sie das Passwort, speichern Sie sie als Excel-Datei (.xlsx) und wählen Sie diese.",
+  "takeOnOpenQuote": "In Zeile {row} beginnt ein Anführungszeichen, das nirgends endet. Was danach kommt, lässt sich nicht trennen. Löschen Sie es oder ergänzen Sie das fehlende, speichern Sie die Datei und wählen Sie sie noch einmal.",
+  "takeOnReadDecimals": "{count, plural, one{{example} ({place}) wird nach Ihrem Zahlenformat als Zahl mit drei Nachkommastellen gelesen.} other{{shown} Zahlen sind geschrieben wie {example} ({place}). Sie werden nach Ihrem Zahlenformat mit drei Nachkommastellen gelesen.}} Stimmt das nicht, speichern Sie die Tabelle als Excel-Datei (.xlsx) und wählen Sie diese.",
+  "takeOnReadLines": "{count, plural, one{{shown} Zeile} other{{shown} Zeilen}}",
+  "takeOnReadNotes": "{count, plural, one{Zeile {rows} ist ein Hinweis und wird nicht gelesen.} other{Die Zeilen {rows} sind Hinweise und werden nicht gelesen.}}",
+  "takeOnReadSheets": "{count, plural, one{Ein weiteres Blatt enthält etwas und wird nicht gelesen: {sheets}. Um es auch zu übernehmen, speichern Sie es als eigene Datei.} other{Weitere Blätter enthalten etwas und werden nicht gelesen: {sheets}. Um sie auch zu übernehmen, speichern Sie jedes als eigene Datei.}}",
+  "takeOnReadThousands": "{count, plural, one{{example} ({place}) wird nach Ihrem Zahlenformat als {plain} gelesen.} other{{shown} Zahlen sind geschrieben wie {example} ({place}). Sie werden nach Ihrem Zahlenformat gelesen: {example} ist {plain}.}} Stimmt das nicht, speichern Sie die Tabelle als Excel-Datei (.xlsx) und wählen Sie diese.",
+  "takeOnReasonItemUnknown": "Kein Artikel hat diese Nummer. Bringen Sie zuerst die Artikel ein.",
+  "takeOnReasonMissing": "„{column}“ ist leer.",
+  "takeOnReasonNotANumber": "„{column}“ ist keine gültige Zahl oder hat zu viele Nachkommastellen.",
+  "takeOnReasonOpeningExists": "Dieser Artikel hat an diesem Lagerplatz schon seinen Anfangsbestand.",
+  "takeOnReasonOtherColumn": "„{column}“ wurde abgelehnt; diese Version der App kann den Grund nicht nennen.",
+  "takeOnReasonOtherLine": "Diese Zeile wurde abgelehnt; diese Version der App kann den Grund nicht nennen.",
+  "takeOnReasonPlaceAmbiguous": "„{column}“: Mehrere Lagerplätze haben diesen Code. Geben Sie den ganzen Pfad an.",
+  "takeOnReasonPlaceUnknown": "„{column}“: Kein Lagerplatz hat diesen Code.",
+  "takeOnReasonRateAmbiguous": "Das Unternehmen hat mehrere aktive MwSt.-Sätze mit diesem Prozentwert. Lassen Sie das Feld leer und wählen Sie den Satz am Artikel.",
+  "takeOnReasonRateUnknown": "Das Unternehmen hat keinen aktiven MwSt.-Satz mit diesem Prozentwert.",
+  "takeOnReasonRepeated": "„{column}“ steht schon in Zeile {line}.",
+  "takeOnReasonTaken": "„{column}“: Ein anderer Datensatz hat diese Angabe schon.",
+  "takeOnReasonTooLong": "„{column}“ ist zu lang.",
+  "takeOnRefusedFileName": "Abgelehnte Zeilen {file}",
+  "takeOnRefusedLines": "{count, plural, one{{shown} Zeile ist abgelehnt} other{{shown} Zeilen sind abgelehnt}}",
+  "takeOnResultAddable": "{count, plural, one{{shown} kann übernommen werden} other{{shown} können übernommen werden}}",
+  "takeOnResultAdded": "{count, plural, one{{shown} übernommen} other{{shown} übernommen}}",
+  "takeOnResultChecked": "Geprüft, noch nichts übernommen: {parts}",
+  "takeOnResultKnown": "{count, plural, one{{shown} war schon da} other{{shown} waren schon da}}",
+  "takeOnResultNothing": "Es wurde nichts übernommen",
+  "takeOnResultRefused": "{count, plural, one{{shown} abgelehnt} other{{shown} abgelehnt}}",
+  "takeOnResultUnchecked": "Nicht zu Ende geprüft",
+  "takeOnResultUndoing": "Zurücknehmen angehalten",
+  "takeOnResultUndone": "Zurückgenommen",
+  "takeOnResultUnknown": "Diese Version der App kennt den Stand dieser Datei nicht",
+  "takeOnResultWaiting": "{count, plural, one{Übernahme angehalten, {shown} Zeile wartet noch} other{Übernahme angehalten, {shown} Zeilen warten noch}}",
+  "takeOnResultWaitingSome": "Übernahme angehalten, einige Zeilen warten noch",
+  "takeOnRowNote": "Daten aus einem anderen System. Jede Zeile wird zuerst geprüft.",
+  "takeOnSaveNumbers": "Alte und neue Nummern speichern",
+  "takeOnSaveRefused": "Abgelehnte Zeilen speichern",
+  "takeOnShow": "{kind, select, customers{Kunden anzeigen} suppliers{Lieferanten anzeigen} items{Artikel anzeigen} other{Bestand anzeigen}}",
+  "takeOnTakeBack": "Diese Datei zurücknehmen",
+  "takeOnTakeBackAsk": "Diese Datei zurücknehmen?",
+  "takeOnTakeBackCustomers": "{count, plural, one{Der Kunde dieser Datei kommt ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie ihn zurück.} other{Die {shown} Kunden dieser Datei kommen ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.}}",
+  "takeOnTakeBackDo": "Zurücknehmen",
+  "takeOnTakeBackItems": "{count, plural, one{Der Artikel dieser Datei wird ausgeschaltet. Es wird nichts gelöscht, und mit derselben Datei holen Sie ihn zurück.} other{Die {shown} Artikel dieser Datei werden ausgeschaltet. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.}}",
+  "takeOnTakeBackNot": "So lassen",
+  "takeOnTakeBackStock": "{count, plural, one{Die Menge dieser Datei verlässt das Lager wieder mit einer eigenen Bewegung. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.} other{Die {shown} Mengen dieser Datei verlassen das Lager wieder, jede mit einer eigenen Bewegung. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.}}",
+  "takeOnTakeBackSuppliers": "{count, plural, one{Der Lieferant dieser Datei kommt ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie ihn zurück.} other{Die {shown} Lieferanten dieser Datei kommen ins Archiv. Es wird nichts gelöscht, und mit derselben Datei holen Sie sie zurück.}}",
+  "takeOnTakenBackAfter": "{parts}. Dieselbe Datei kann wieder übernommen werden.",
+  "takeOnTakenBackAgain": "Dieselbe Datei kann wieder übernommen werden.",
+  "takeOnTakenBackDone": "{kind, select, customers{{count, plural, one{{shown} Kunde ist im Archiv} other{{shown} Kunden sind im Archiv}}} suppliers{{count, plural, one{{shown} Lieferant ist im Archiv} other{{shown} Lieferanten sind im Archiv}}} items{{count, plural, one{{shown} Artikel ist ausgeschaltet} other{{shown} Artikel sind ausgeschaltet}}} stock{{count, plural, one{{shown} Menge hat das Lager verlassen} other{{shown} Mengen haben das Lager verlassen}}} other{{count, plural, one{{shown} Zeile wurde zurückgenommen} other{{shown} Zeilen wurden zurückgenommen}}}}",
+  "takeOnTakenBackOn": "Zurückgenommen am {date}",
+  "takeOnTakingBack": "Zurücknehmen läuft: {done} von {shown} {kind, select, customers{{count, plural, one{Kunden} other{Kunden}}} suppliers{{count, plural, one{Lieferanten} other{Lieferanten}}} items{{count, plural, one{Artikel} other{Artikeln}}} stock{{count, plural, one{Menge} other{Mengen}}} other{{count, plural, one{Zeile} other{Zeilen}}}}",
+  "takeOnTakingBackNothingLost": "Die Verbindung wurde unterbrochen, verloren ist nichts. Fahren Sie fort: Das Zurücknehmen geht dort weiter, wo es aufgehört hat.",
+  "takeOnTakingBackStopped": "Zurücknehmen angehalten bei {done} von {shown} {kind, select, customers{{count, plural, one{Kunden} other{Kunden}}} suppliers{{count, plural, one{Lieferanten} other{Lieferanten}}} items{{count, plural, one{Artikel} other{Artikeln}}} stock{{count, plural, one{Menge} other{Mengen}}} other{{count, plural, one{Zeile} other{Zeilen}}}}",
+  "takeOnTemplateFailed": "Die Vorlage konnte nicht erstellt werden. Versuchen Sie es noch einmal.",
+  "takeOnTemplateFile": "Vorlage {kind}",
+  "takeOnTemplateGet": "Vorlage holen",
+  "takeOnTitleShort": "Daten übernehmen",
+  "takeOnTooLarge": "Diese Datei ist größer, als auf einmal gelesen wird. Teilen Sie die Tabelle auf mehrere Dateien auf und wählen Sie eine nach der anderen.",
+  "takeOnUnknownLetters": "Die Umlaute und Akzente in dieser Datei sind nicht sicher zu erkennen, weil ein altes Programm sie geschrieben hat. Öffnen Sie sie in Ihrer Tabellenkalkulation, sehen Sie nach, ob die Namen stimmen, speichern Sie sie als Excel-Datei (.xlsx) und wählen Sie diese.",
+  "takeOnUsedBy": "{use, select, invoice{hat eine Rechnung} quote{hat ein Angebot} order{hat einen Auftrag} project{hat ein Projekt} stock{hat eine spätere Lagerbewegung} purchase{hat einen Einkaufsbeleg} payment{hat eine Zahlung} booking{hat eine Buchung} other{wird an anderer Stelle im Betrieb verwendet}}",
+  "takeOnValuesGoneNote": "Die Werte dieser Zeilen werden nicht mehr aufbewahrt. Übernehmen Sie sie anhand der Zeile und der Nummer aus Ihrer eigenen Datei.",
+  "takeOnWasThere": "War schon da",
   "taskExportActionBack": "Gehen Sie zurück.",
   "taskExportActionCancelReview": "Brechen Sie die Prüfung ab, ohne zu buchen.",
   "taskExportActionChangeField": "Ändern Sie das Feld: {field}.",

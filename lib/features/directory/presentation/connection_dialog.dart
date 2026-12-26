@@ -13,11 +13,13 @@ import '../../../core/backend/connected_installations.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/inline_banner.dart';
+import '../../../core/ui/me_kit/me_peek.dart';
+import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -49,6 +51,17 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
   late final _key = TextEditingController(text: widget.publicKey);
   final _email = TextEditingController(), _credential = TextEditingController();
   bool _code = false, _busy = false;
+
+  /// Why the server was not connected, said in the form until it is sent again.
+  String? _refusal;
+  final _refusalSaid = GlobalKey();
+
+  /// Brings what was refused into sight: on a phone the form is longer than the window.
+  void _showRefusal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (_refusalSaid.currentContext case final said?) {
+      unawaited(Scrollable.ensureVisible(said, alignment: 0.5, duration: Durations.short4));
+    }
+  });
   @override
   void dispose() {
     for (final c in [_url, _key, _email, _credential]) {
@@ -61,7 +74,10 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
     if (_busy) return;
     final l10n = context.l10n;
     final endpoint = BackendEndpoint(_url.text.trim(), _key.text.trim());
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _refusal = null;
+    });
     // #1832 A — a typed outcome says what went wrong and what to do; only
     // an error without one falls back to the generic sentence.
     ConnectionFailure? failure;
@@ -80,15 +96,11 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
       },
     );
     if (!mounted) return;
-    setState(() => _busy = false);
-    if (!ok) {
-      AppSnack.error(
-        context,
-        failure != null
-            ? connectionFailureText(l10n, failure!)
-            : (l10n.portalConnectionFailed),
-      );
-    }
+    setState(() {
+      _busy = false;
+      if (!ok) _refusal = failure != null ? connectionFailureText(l10n, failure!) : l10n.portalConnectionFailed;
+    });
+    if (!ok) _showRefusal();
     if (ok && requestCode) {
       setState(() => _code = true);
     }
@@ -222,9 +234,17 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return TaskChoice(
+    return MeSheet(
       title: l.portalConnect,
-      content: Column(
+      closeKey: const ValueKey('connection-dialog-close'),
+      button: FilledButton(
+        key: const ValueKey('connection-dialog-save'),
+        onPressed: _busy ? null : _submit,
+        child: Text(l.commonSave),
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s4, vertical: MeSpace.s2),
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.sm,
@@ -271,20 +291,20 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
               child: Text(l.portalSendCode),
             ),
             ..._otherWays(context.l10n),
+            // beside the button that was pressed: a notice of the page would stand behind this form
+            if (_refusal case final refusal?)
+              Semantics(
+                key: _refusalSaid,
+                liveRegion: true,
+                child: InlineBanner(
+                  key: const ValueKey('connection-dialog-refusal'),
+                  icon: Icons.error_outline,
+                  text: refusal,
+                ),
+              ),
           ],
         ),
-      actions: [
-        TextButton(
-          key: const ValueKey('connection-dialog-text-button'),
-          onPressed: _busy ? null : () => Navigator.of(context).maybePop(),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          key: const ValueKey('connection-dialog-save'),
-          onPressed: _busy ? null : _submit,
-          child: Text(l.commonSave),
-        ),
-      ],
+      ),
     );
   }
 }

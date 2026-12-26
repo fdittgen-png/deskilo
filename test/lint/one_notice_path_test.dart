@@ -50,6 +50,7 @@ const _ceilings = <String, int>{
   'lib/features/search': 0,
   'lib/features/sessions': 0,
   'lib/features/stock': 0,
+  'lib/features/take_on': 0,
   'lib/features/task_recorder': 0,
   'lib/features/visits': 0,
   'lib/features/workspace': 0,

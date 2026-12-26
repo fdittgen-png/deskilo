@@ -192,7 +192,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 **Conviene saber**
 
 - Dice **No compartido** hasta que lo fije.
-- Quién ve el número se decide en **WhatsApp y correo**, dentro de [Quién me ve](help:user.privacy.audiences).
+- Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](help:user.privacy.audiences).
 - La fila solo aparece cuando su espacio usa WhatsApp.
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences)
@@ -513,8 +513,8 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 **Pasos**
 
 1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
-2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el lugar** o **Quién puede iniciar una conversación conmigo**.
-3. Elija un público, por ejemplo **Nadie**, **Miembros de mis lugares** o **Miembros de lugares elegidos**, marque los lugares si eligió algunos y toque **Guardar**.
+2. Debajo de cada elemento están sus públicos: **Nombre y foto**, **Profesión y biografía**, **¿Quién puede ver mis datos de contacto?**, **Hoy en el lugar**, **¿Quién puede escribirme?** y **Mis horas ocupadas**.
+3. Toque un público, por ejemplo **Nadie** o **Miembros de mis lugares**: se aplica al momento. **Miembros de lugares elegidos** abre la lista de sus lugares; marque algunos y toque **Guardar**.
 4. Compruebe **Cómo me ven los demás**: muestra su perfil tal como lo lee cada uno de ellos.
 
 **Conviene saber**
@@ -522,7 +522,7 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
 - **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 

@@ -391,7 +391,7 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 
 **Gut zu wissen**
 
-- Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer ein Gespräch mit mir beginnen darf**.
+- Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer kann mir schreiben?**.
 - Tippen Sie in einer Gruppe auf ihren Namen, um die Mitglieder zu sehen; ein Administrator kann Personen hinzufügen oder entfernen, die Gruppe umbenennen oder erlauben, dass nur Administratoren schreiben (**Nur Admins dürfen schreiben**). Jeder kann **Gruppe verlassen**.
 - Eine lange Nachricht ist auf 4000 Zeichen begrenzt.
 - Ein Space steht nur einmal in der Liste. Teilen Sie nur seine Testseite, trägt sein Name das Zeichen **DEV**, ebenso jedes Gespräch darin.
@@ -415,7 +415,7 @@ Jemand, von dem Sie nicht hören wollten, hat Ihnen geschrieben, und Sie entsche
 **Gut zu wissen**
 
 - Die Seite sagt es deutlich: Diese Personen gehören nicht zu denen, von denen Sie sich ansprechen lassen wollten, und sie erfahren nicht, was Sie entscheiden.
-- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](app:/me/account) bei **Wer ein Gespräch mit mir beginnen darf** fest.
+- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](app:/me/account) bei **Wer kann mir schreiben?** fest.
 
 **Siehe auch:** [Jemanden blockieren](help:user.collaborate.block) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
@@ -531,7 +531,7 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 
 **Gut zu wissen**
 
-- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Über mich** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
+- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Beruf und Kurzprofil** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
 - Ein Link zu einem zurückgezogenen oder unbekannten Profil sagt **Dieses Profil ist nicht öffentlich.**
 - **Wie andere mich sehen** zeigt vorab, was jedes Publikum sieht.
 

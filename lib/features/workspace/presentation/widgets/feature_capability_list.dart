@@ -9,6 +9,7 @@ import '../../domain/feature_lifecycle.dart';
 import '../../domain/workspace_feature.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
+import '../feature_when_off_copy.dart';
 import 'feature_tile.dart';
 
 /// The capability list of the Features screen: the surface headings and
@@ -41,7 +42,7 @@ class FeatureCapabilityList extends StatelessWidget {
     this.surfaceHeadings = true,
   });
 
-  /// The rows that survived the screen's filter, in registry order.
+  /// The rows that survived the screen's filter, in the order they were found.
   final List<FeatureManifestEntry> rows;
 
   /// The RAW stored set, not the effective one: a child's saved choice
@@ -74,6 +75,7 @@ class FeatureCapabilityList extends StatelessWidget {
 
   /// #5061 -- the heading of each surface over its rows. Off on a page whose own section names the features (the Stock
   /// settings): the stock's features sit on the Money surface, and its heading there read as the page's own.
+  /// Without headings the rows stand as given: a search puts those found by their name first.
   final bool surfaceHeadings;
 
   @override
@@ -103,14 +105,16 @@ class FeatureCapabilityList extends StatelessWidget {
         // "should a space like mine have this"; the surface answers
         // "where would I see it", which is the question an owner
         // actually arrives with. The tier survives as a chip on the row.
-        for (final surface in FeatureSurface.values) ...[
-          // A heading over nothing is worse than no heading: while
-          // filtering, a surface that matched nothing is simply absent.
-          if (surfaceHeadings && rows.any((e) => e.surface == surface))
-            FeatureSurfaceHeading(surface: surface),
-          for (final entry in rows)
-            if (entry.surface == surface) _tile(l10n, entry),
-        ],
+        if (surfaceHeadings)
+          for (final surface in FeatureSurface.values) ...[
+            // A heading over nothing is worse than no heading: while
+            // filtering, a surface that matched nothing is simply absent.
+            if (rows.any((e) => e.surface == surface)) FeatureSurfaceHeading(surface: surface),
+            for (final entry in rows)
+              if (entry.surface == surface) _tile(l10n, entry),
+          ]
+        else
+          for (final entry in rows) _tile(l10n, entry),
       ],
     );
   }
@@ -128,6 +132,7 @@ class FeatureCapabilityList extends StatelessWidget {
           featureAssessmentOf(entry.feature, assessments: assessments),
       name: featureName(l10n, entry.feature),
       description: featureDescription(l10n, entry.feature),
+      keptWhileOff: featureKeptWhileOff(l10n, entry.feature, effectiveFeatures(raw)),
       requiresLabel: requires == null
           ? null
           : (l10n.featureRequires(featureName(l10n, requires))),

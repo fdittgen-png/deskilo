@@ -45,6 +45,8 @@ const taken = new Date().toISOString().slice(0, 10);
 const made = [];
 const LOCALE = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT' };
 // --phone WxH overrides the phone window (store screenshots: 430x932 at --dpr 3 is 1290x2796).
+// The Demo's place is in Pézenas: its hours read as they do there, wherever the pictures are taken.
+const ZONE = 'Europe/Paris';
 const VIEW = { phone: opt('phone', '390x844').split('x').map(Number), tablet: [820, 1100], desktop: [1280, 860] };
 const PERSONA = { owner: 'demoPersonaOwner', admin: 'demoPersonaAdmin', member: 'demoPersonaMember', kiosk: 'demoPersonaKiosk' };
 
@@ -77,7 +79,7 @@ for (const lang of langs) {
   async function boot(view, link) {
     if (ctx) await ctx.close();
     [w, h] = VIEW[view]; h0 = h;
-    ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: Number(opt('dpr', '1.2')), locale: LOCALE[lang] });
+    ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: Number(opt('dpr', '1.2')), locale: LOCALE[lang], timezoneId: ZONE });
     page = await ctx.newPage();
     await page.goto(`http://localhost:${port}/#/demo${link ? `?${link}` : ''}`);
     await sleep(page, 9000);
@@ -94,7 +96,7 @@ for (const lang of langs) {
   async function bootPlain(view, url) {
     if (ctx) await ctx.close();
     [w, h] = VIEW[view]; h0 = h;
-    ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: Number(opt('dpr', '1.2')), locale: LOCALE[lang] });
+    ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: Number(opt('dpr', '1.2')), locale: LOCALE[lang], timezoneId: ZONE });
     page = await ctx.newPage();
     await page.goto(`http://localhost:${port}${url.replace('{lang}', lang)}`);
     await sleep(page, 2500);
@@ -121,14 +123,30 @@ for (const lang of langs) {
       else if (s.at) { const top = await topOfApp(); await page.mouse.click(s.at[0], top + s.at[1]); await sleep(page, s.wait ?? 1400); }
       else if (s.viewport) { [w, h] = s.viewport; await page.setViewportSize({ width: w, height: h }); await sleep(page, 1500); }
       else if (s.type) { await page.keyboard.type(s.type, { delay: 40 }); await sleep(page, 500); }
-      else if (s.fill) await app.fill(txt(s.fill[0]), txt(s.fill[1]));
+      else if (s.fill) await app.fill(txt(s.fill[0]), txt(s.fill[1]), { nth: s.nth }); // the lines of a document have fields of one name
       else if (s.scroll != null) { await page.mouse.move(w / 2, h / 2); await page.mouse.wheel(0, s.scroll); await sleep(page, s.wait ?? 900); }
+      else if (s.show) await show(s.show);
       else if (s.press) { await page.keyboard.press(s.press); await sleep(page, 700); }
       else if (s.css) { await page.locator(s.css).first().click(); await sleep(page, s.wait ?? 900); }
       else if (s.eval) { await page.evaluate(s.eval); await sleep(page, s.wait ?? 600); }
       else if (s.wait) await sleep(page, s.wait);
       else throw new Error('unknown step ' + JSON.stringify(s));
     }
+  }
+  // Scrolls until the control that says [label] stands well inside the page, as a person does before tapping it: what is
+  // off the screen has a place too, and a tap there goes nowhere.
+  async function show(label) {
+    let before = null;
+    for (let i = 0; i < 40; i++) {
+      const box = await boxOf(label).catch(() => null), top = await topOfApp();
+      if (box && box.y >= top + 130 && box.y + Math.min(box.height, h / 2) <= h - 60) return;
+      if (box && before === box.y) return; // the end of the list
+      before = box?.y ?? null;
+      await page.mouse.move(w / 2, h * 0.6);
+      await page.mouse.wheel(0, box ? Math.max(-600, Math.min(600, Math.round(box.y - (top + 160)))) : 400);
+      await sleep(page, 600);
+    }
+    throw new Error('not on the page: ' + label + ' (' + lang + ')');
   }
   // The demo banner sits above the app; every shot starts below it. The fixed cuts of the recipes are measured from a
   // line this far below the banner; a whole picture begins at the app's own edge.
@@ -221,7 +239,7 @@ for (const lang of langs) {
     if (p.steps) await run(p.steps);
     if (p.from || p.to || p.below) {
       const y0 = p.from ? await yOf(p.from, top, p.pad ?? 10) : 0;
-      const y1 = p.below ? await below(p.below, top, p.padBelow ?? p.pad ?? 10) : p.to ? await yOf(p.to, top, p.pad ?? 10) : h - top;
+      const y1 = p.below ? await below(p.below, top, p.padBelow ?? p.pad ?? 10) : p.to ? await yOf(p.to, top, p.padTo ?? p.pad ?? 10) : h - top;
       await shoot(file, [0, y0, w, Math.max(40, y1 - y0)], true);
     } else await shoot(file, p.clip, true);
   }
@@ -243,7 +261,8 @@ for (const lang of langs) {
       }
       if (process.env.GUIDE_SHOTS_DEBUG) await page.screenshot({ path: path.join(process.env.TMPDIR || '/tmp', `guide-shots-debug-${sh.id}.${lang}.png`) });
       const top = await topOfApp();
-      if (sh.clip !== false) await shoot(name(sh.id), sh.clip, true);
+      if (sh.cut) await part(name(sh.id), sh.cut, top);
+      else if (sh.clip !== false) await shoot(name(sh.id), sh.clip, true);
       for (const p of sh.parts ?? []) await part(name(sh.id, p.id), p, top);
       await page.setViewportSize({ width: w, height: (h = h0) });
       made.push({ id: sh.id, lang, file: path.basename(name(sh.id)), parts: (sh.parts ?? []).map(p => path.basename(name(sh.id, p.id))), persona: sh.persona ?? 'owner', view: sh.view ?? 'phone', build: sha, version, taken, shows: sh.shows ?? '' });

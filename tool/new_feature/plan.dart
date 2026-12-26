@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../code_health_budgets.dart';
+import 'when_off.dart';
 
 const String featureDomain = 'lib/features/workspace/domain';
 const String featureNamesPath = 'lib/features/workspace/presentation/feature_names.dart';
@@ -71,7 +72,7 @@ class FeatureRequest {
     return FeatureRequest._(args.first, options, defaultOn: defaultOn);
   }
 
-  static const _required = ['--part', '--surface', '--process', '--level', '--name', '--description'];
+  static const _required = ['--part', '--surface', '--process', '--level', '--name', '--description', '--when-off'];
   static const _optional = ['--requires', '--migration'];
 
   final String key;
@@ -87,6 +88,9 @@ class FeatureRequest {
   String get level => _options['--level']!;
   String get name => _options['--name']!;
   String get description => _options['--description']!;
+
+  /// What the switch does when it is off.
+  WhenOffRequest get whenOff => WhenOffRequest.parse(_options['--when-off']!);
 
   /// The migration file the server's rows go to; null prints them instead.
   String? get migration => _options['--migration'];
@@ -150,6 +154,10 @@ FeaturePlan planFeature(FeatureRequest request, String root) {
       (text, path) =>
           _insert(text, ['String featureDescription('], '\n};', '\n      $reference => l10n.${request.arbKey}Desc,', path),
     )
+    ..edit(_whenOffFile(request, files), (text, path) {
+      final line = '\n${request.whenOff.line(reference)}';
+      return _insert(text, [RegExp(r'whenOff\w+ = \{').stringMatch(text) ?? 'whenOff'], '\n};', line, path);
+    })
     ..edit(
       '$featureDomain/feature_lifecycle.dart',
       (text, path) => _insert(text, ['featureAssessments = {'], '\n};', '\n  $reference: _ownerBeta,', path),
@@ -240,6 +248,19 @@ List<String> levelPaths(String root) {
 /// The file that holds the levels of a `process/level` path.
 String _levelFile(String level) => '$featureDomain/levels/${level.split('/').first}_levels.dart';
 
+/// The part of the table of what goes that takes [request]: the one of its parent, else the one of its surface.
+String _whenOffFile(FeatureRequest request, _Files files) {
+  if (request.parent case final parent?) {
+    for (final f in Directory('${files.root}/$featureDomain').listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      if (name.startsWith('feature_when_off_') && f.readAsStringSync().contains('WorkspaceFeature.$parent: ')) {
+        return '$featureDomain/$name';
+      }
+    }
+  }
+  return '$featureDomain/feature_when_off_${whenOffPart(request.surface)}.dart';
+}
+
 /// Holds every argument of [request] against what the repository knows; [part] is the manifest file it names.
 void _checkArguments(FeatureRequest request, _Files files, String part) {
   final list = files.read('$featureDomain/workspace_feature.dart');
@@ -257,6 +278,7 @@ void _checkArguments(FeatureRequest request, _Files files, String part) {
       if (RegExp(r'feature_manifest_(\w+)\.dart$').firstMatch(f.path) case final m?)
         if (f.readAsStringSync().contains('FeatureManifest =')) m[1]!,
   ]..sort();
+  request.whenOff;
   _oneOf('--part', request.part, parts);
   const entryPath = '$featureDomain/feature_manifest_entry.dart';
   _oneOf('--surface', request.surface, _enumValues(files.read(entryPath), 'FeatureSurface', entryPath));

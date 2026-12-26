@@ -11,11 +11,28 @@ import '../ui/app_snack.dart';
 import 'file_delivery.dart';
 import 'file_saver.dart';
 
-/// Tells the person what [delivery] achieved, in the platform's own terms:
-/// "Saved to" only for a file they can open, a private copy named as such,
-/// a browser request as a request, the share sheet as a hand-over, a
-/// refusal as a refusal. [retry] is offered on a browser request, whose
-/// hand-over a browser may have blocked: the action is the user gesture
+/// The sentence that says what [delivery] achieved, for a notice
+/// ([announceFileDelivery]) and for a place that says it itself, such as an
+/// open task; null for a save dialog the person closed: they know, and nothing
+/// happened that needs saying.
+String? fileDeliveryText(AppLocalizations l10n, FileDelivery delivery) => switch (delivery) {
+  LocalSave(outcome: SavedFile(:final path)) => l10n.commonSavedTo(path),
+  LocalSave(outcome: SavedPrivately(:final path)) => l10n.fileKeptInApp(_nameOf(path)),
+  LocalSave(outcome: DownloadRequested(:final fileName)) => l10n.fileDownloadRequested(fileName),
+  // The replaced file could not be written back: where its earlier content is,
+  // said in full, so the person can take it back.
+  LocalSave(outcome: SaveFailed(recoveryPath: final kept?)) => l10n.fileSaveFailedEarlierKept(kept),
+  LocalSave(outcome: SaveFailed(:final reason)) || DeliveryFailed(:final reason) => _failure(l10n, reason),
+  HandedToShareSheet(:final fileName) => l10n.fileHandedToShareSheet(fileName),
+  DeliveryCancelled() => l10n.fileDeliveryCancelled,
+  LocalSave(outcome: SaveCancelled()) => null,
+};
+
+/// Tells the person what [delivery] achieved, in the platform's own terms
+/// ([fileDeliveryText]): "Saved to" only for a file they can open, a private
+/// copy named as such, a browser request as a request, the share sheet as a
+/// hand-over, a refusal as a refusal. [retry] is offered on a browser request,
+/// whose hand-over a browser may have blocked: the action is the user gesture
 /// that lets it through.
 void announceFileDelivery(
   BuildContext context,
@@ -23,17 +40,17 @@ void announceFileDelivery(
   VoidCallback? retry,
 }) {
   final l10n = context.l10n;
+  final text = fileDeliveryText(l10n, delivery);
+  if (text == null) return;
   switch (delivery) {
     case LocalSave(outcome: SavedFile(:final path, atChosenPlace: true)):
-      _announceAtChosenPlace(context, l10n, path);
-    case LocalSave(outcome: SavedFile(:final path)):
-      AppSnack.success(context, l10n.commonSavedTo(path));
-    case LocalSave(outcome: SavedPrivately(:final path)):
-      AppSnack.info(context, l10n.fileKeptInApp(_nameOf(path)));
-    case LocalSave(outcome: DownloadRequested(:final fileName)):
+      _announceAtChosenPlace(context, l10n, path, text);
+    case LocalSave(outcome: SavedFile()):
+      AppSnack.success(context, text);
+    case LocalSave(outcome: DownloadRequested()):
       AppSnack.info(
         context,
-        l10n.fileDownloadRequested(fileName),
+        text,
         action: retry == null
             ? null
             : SnackBarAction(
@@ -42,32 +59,22 @@ void announceFileDelivery(
                 onPressed: retry,
               ),
       );
-    case LocalSave(outcome: SaveFailed(recoveryPath: final kept?)):
-      // The replaced file could not be written back: where its earlier
-      // content is, said in full, so the person can take it back.
-      AppSnack.error(context, l10n.fileSaveFailedEarlierKept(kept));
-    case LocalSave(outcome: SaveFailed(:final reason)):
-    case DeliveryFailed(:final reason):
-      AppSnack.error(context, _failure(l10n, reason));
-    case HandedToShareSheet(:final fileName):
-      AppSnack.info(context, l10n.fileHandedToShareSheet(fileName));
-    case DeliveryCancelled():
-      AppSnack.info(context, l10n.fileDeliveryCancelled);
-    case LocalSave(outcome: SaveCancelled()):
-      // #3613 — the person closed the desktop save dialog: they know, and
-      // nothing happened that needs saying.
-      break;
+    case LocalSave(outcome: SaveFailed()) || DeliveryFailed():
+      AppSnack.error(context, text);
+    case LocalSave() || HandedToShareSheet() || DeliveryCancelled():
+      AppSnack.info(context, text);
   }
 }
 
 /// #3613 — a desktop save the person placed and the write acknowledged:
-/// "Saved to", with Open and Show in folder through the app's one way out
+/// [text] ("Saved to"), with Open and Show in folder through the app's one way out
 /// to the system ([linkLauncherProvider]). Show in folder opens the folder
 /// that holds the file.
 void _announceAtChosenPlace(
   BuildContext context,
   AppLocalizations l10n,
   String path,
+  String text,
 ) {
   final launch = ProviderScope.containerOf(
     context,
@@ -76,7 +83,7 @@ void _announceAtChosenPlace(
   final file = Uri.file(path);
   AppSnack.success(
     context,
-    l10n.commonSavedTo(path),
+    text,
     action: SnackBarAction(
       key: const ValueKey('file-open'),
       label: l10n.fileOpenSaved,

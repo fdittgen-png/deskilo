@@ -215,7 +215,7 @@ Vous ne vous souvenez plus de votre mot de passe. Vous recevez un code à usage 
 
 Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace fictif, Atelier du Marché : les personnes, les réservations et les factures sont inventées, rien de ce que vous faites n'atteint un espace réel, et aucun compte n'est nécessaire.
 
-<p><img src="images/user-start-demo.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -225,7 +225,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
-<p><img src="images/user-start-demo--bar.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-demo--bar.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
@@ -349,7 +349,7 @@ Lisez le nom, le lieu, l'activité, votre réponse sur la TVA, le plan, et les l
 
 Vous n'avez pas de code mais aimeriez trouver un lieu près de chez vous. Les entreprises qui publient une page figurent dans un annuaire public.
 
-<p><img src="images/user-start-find.fr.b13625c10.jpg" width="280"></p>
+<p><img src="images/user-start-find.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -377,7 +377,7 @@ De chaque lieu, vous voyez l’image, l’emplacement et le type d’activité. 
 
 Vous voulez un endroit unique qui montre ce qui vient ensuite, ce qui vous attend et ce que vous devez, dans toutes les entreprises dont vous faites partie. **Moi** est à vous seul. Il ne prend jamais l'apparence d'une entreprise ; chaque entreprise garde une seule couleur sur toutes les pages de Moi.
 
-<p><img src="images/user-me-home.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -386,7 +386,7 @@ Vous voulez un endroit unique qui montre ce qui vient ensuite, ce qui vous atten
 3. Ouvrez [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces) pour entrer dans une entreprise. Touchez **Ouvrir**, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner. L'écran se remplit de la couleur, du motif et du logo de l'entreprise, puis l'entreprise s'ouvre.
 4. Pour ajouter un lieu, choisissez **Rejoindre avec un code** en haut, ou **Créer une entreprise** dans le menu à trois points.
 
-<p><img src="images/user-me-home--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-home--card.fr.bee5c9eb1.jpg" width="280"></p>
 
 Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages** et **Découvrir**. Ce qui vous concerne en tant que personne s'ouvre depuis votre photo, sous **Votre compte** : **Mes données**, **Confidentialité et compte**, et **Aide et assistant**. Toutes les pages sont construites de la même façon : leur nom et leurs boutons en haut, en dessous une ou deux lignes pour affiner ce que vous voyez, puis les entrées. Touchez une entrée pour la lire. Sur un grand écran, elle s'ouvre à côté de la page ; sur un téléphone, par-dessus.
 
@@ -406,17 +406,17 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 
 Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœurs, les groupes, les étoiles et l'ordre n'appartiennent qu'à vous : aucune entreprise ne les voit.
 
-<p><img src="images/user-me-organise.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
 1. Ouvrez [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces) et touchez les trois points à côté d'un lieu.
-2. Choisissez **Ajouter aux favoris** : le lieu passe dans **Favoris**, en haut de la liste.
+2. Choisissez **Ajouter aux favoris** : le lieu passe dans **Favoris**.
 3. Choisissez **Déplacer vers un groupe…** pour le ranger dans un autre groupe. **Nouveau groupe** s'y trouve aussi, ainsi que dans le menu à trois points en haut de la page.
 4. Choisissez **Mon avis** et donnez une à cinq étoiles, ou **Aucune note** pour les effacer.
 5. Saisissez quelques lettres dans **Rechercher mes lieux** pour en trouver un. Le bouton de tri propose **Mon ordre**, **Utilisés récemment**, **Mieux notés** et **A–Z** ; **Tous**, **Actifs**, **Demandes et visites** et **Passés** choisissent lesquels s'affichent.
 
-<p><img src="images/user-me-organise--favourite.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-me-organise--favourite.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
@@ -435,6 +435,8 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans [Confidentialité et compte](https://fdittgen-png.github.io/deskilo/#/me/account), sous **Ce que Moi affiche** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. **Aujourd'hui**, **Mes lieux** et **Mes données**, où se trouvent les factures reçues, restent toujours là.
 
 [Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-calendar) · Sam réserve un bureau à 9 h et donne un cours de yoga à 18 h. Comparez son agenda avec la réservation visible chez North Desk.
+
+<p><img src="images/user-me-calendar.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -455,6 +457,8 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 **Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
 **Vos cours dans votre liste.** Dans [Mes données](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**. **À venir**, **Passées** et **Annulées**, la période et l’établissement affinent les deux listes. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. Touchez un cours pour le lire et pour utiliser **Annuler la réservation** ou **Renoncer** ; **Prendre la place** figure sur le cours lui-même. Les trois agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
+
+<p><img src="images/user-me-reservations.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
@@ -1681,7 +1685,7 @@ Vous voulez que les administrateurs suppriment leurs propres réservations sans 
 
 Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'entreprise ou le serveur dont elles dépendent.
 
-<p><img src="images/user-collaborate-messages.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1708,7 +1712,7 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 
 Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la fois.
 
-<p><img src="images/user-collaborate-messages-new.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-new.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1717,11 +1721,11 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 3. Touchez la personne ; la conversation s'ouvre.
 4. Pour un groupe, choisissez **Nouveau groupe** dans le menu à trois points en haut, donnez-lui un **Nom du groupe**, ajoutez des personnes avec **Ajouter des personnes** et touchez **Créer le groupe**.
 
-<p><img src="images/user-collaborate-messages-group.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-messages-group.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Bon à savoir**
 
-- Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut démarrer une conversation avec moi**.
+- Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut m’écrire ?**.
 - Dans un groupe, touchez son nom pour voir les membres ; un administrateur peut ajouter ou retirer des personnes, le renommer ou n'autoriser que les administrateurs à écrire (**Seuls les admins peuvent écrire**). Chacun peut **Quitter le groupe**.
 - Un long message est limité à 4 000 caractères.
 - Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **DEV**, comme chaque conversation qui s'y tient.
@@ -1745,7 +1749,7 @@ Quelqu'un dont vous n'aviez pas choisi de recevoir des nouvelles vous a écrit, 
 **Bon à savoir**
 
 - La page le dit clairement : ces personnes ne font pas partie de celles par qui vous avez choisi d'être joignable, et elles ne sont pas informées de votre décision.
-- Qui peut vous écrire en premier se règle dans [Confidentialité et compte](https://fdittgen-png.github.io/deskilo/#/me/account), sous **Qui peut démarrer une conversation avec moi**.
+- Qui peut vous écrire en premier se règle dans [Confidentialité et compte](https://fdittgen-png.github.io/deskilo/#/me/account), sous **Qui peut m’écrire ?**.
 
 **Voir aussi:** [Bloquer quelqu'un](#bloquer-quelquun) · [Qui peut voir mes données](#confidentialité--qui-peut-voir-mes-données)
 
@@ -1756,7 +1760,7 @@ Quelqu'un dont vous n'aviez pas choisi de recevoir des nouvelles vous a écrit, 
 
 Vous voulez qu'une personne cesse de vous voir et de vous écrire.
 
-<p><img src="images/user-collaborate-me-privacy--blocked.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--blocked.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1802,7 +1806,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 
 Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 
-<p><img src="images/user-collaborate-discover.fr.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-collaborate-discover.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1850,7 +1854,7 @@ Vous voulez savoir lesquelles des entreprises listées dans Découvrir ont un po
 
 Vous voulez que des personnes extérieures à vos espaces puissent lire quelques mots sur vous.
 
-<p><img src="images/user-collaborate-me-privacy--public-profile.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-collaborate-me-privacy--public-profile.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -1861,7 +1865,7 @@ Vous voulez que des personnes extérieures à vos espaces puissent lire quelques
 
 **Bon à savoir**
 
-- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **À propos de moi** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
+- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **Métier et présentation** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
 - Le lien vers un profil retiré ou inconnu indique **Ce profil n'est pas public.**
 - **Comment les autres me voient** donne un aperçu de ce que voit chaque public.
 
@@ -1956,8 +1960,8 @@ Vous voulez l'anglais dans un espace et le français dans les autres, ou un thè
 
 Vous voulez que l'on vous reconnaisse dans l'annuaire, sur le plan et dans les messages.
 
-<p><img src="images/user-profile-settings-photo.fr.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-profile-settings-photo-sheet.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo.fr.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-photo-sheet.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2070,7 +2074,7 @@ Vous voulez savoir à quelles conditions vous êtes facturé.
 
 Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de partager le numéro.
 
-<p><img src="images/user-profile-settings-whatsapp.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-whatsapp.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2081,7 +2085,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 **Bon à savoir**
 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
-- Qui voit le numéro se règle sous **WhatsApp et e-mail** dans [Qui me voit](#choisir-qui-me-voit).
+- Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](#choisir-qui-me-voit).
 - La ligne n'apparaît que si votre espace utilise WhatsApp.
 
 **Voir aussi:** [Qui me voit](#choisir-qui-me-voit)
@@ -2183,7 +2187,7 @@ Vous voulez vous connecter en scannant votre badge plutôt qu'en saisissant votr
 
 Vous voulez l'application dans votre langue.
 
-<p><img src="images/user-profile-settings-language.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-language.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2204,7 +2208,7 @@ Vous voulez l'application dans votre langue.
 
 Vous voulez l'application plus claire ou plus sombre.
 
-<p><img src="images/user-profile-settings-theme.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-theme.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2244,7 +2248,7 @@ Vous préférez la barre du bas, ou le menu que vous connaissez du web.
 
 Vous voulez que les montants et les dates soient écrits comme vous les lisez, quelle que soit la langue de l'application.
 
-<p><img src="images/user-profile-settings-regional-formats.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-regional-formats.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2267,7 +2271,7 @@ Vous voulez que les montants et les dates soient écrits comme vous les lisez, q
 
 Vous préférez les heures sur 24 heures ou sur 12 heures.
 
-<p><img src="images/user-profile-settings-clock.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-clock.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2289,7 +2293,7 @@ Vous préférez les heures sur 24 heures ou sur 12 heures.
 
 Vous voyagez et voulez les heures telles que votre propre horloge les montre.
 
-<p><img src="images/user-profile-settings-device-zone.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-device-zone.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2311,7 +2315,7 @@ Vous voyagez et voulez les heures telles que votre propre horloge les montre.
 
 Vous avez masqué les astuces d'aide et vous voulez les retrouver.
 
-<p><img src="images/user-profile-settings-restore-hints.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-restore-hints.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2353,7 +2357,7 @@ Vous scannez des badges avec une tablette fixée au mur dont la caméra arrière
 
 Vous voulez vous connecter avec une autre identité, comme un compte Google, en plus de votre e-mail.
 
-<p><img src="images/user-profile-settings-linked-accounts.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-settings-linked-accounts.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2374,8 +2378,8 @@ Vous voulez vous connecter avec une autre identité, comme un compte Google, en 
 
 Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regardé.
 
-<p><img src="images/user-privacy-overview.fr.b8fa17aa9.jpg" width="280"></p>
-<p><img src="images/user-privacy-visibility.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-overview.fr.bee5c9eb1.jpg" width="280"></p>
+<p><img src="images/user-privacy-visibility.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2397,13 +2401,13 @@ Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regar
 
 Vous voulez décider, élément par élément, qui voit votre nom, votre présentation, vos coordonnées et votre présence.
 
-<p><img src="images/user-privacy-audiences--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-audiences--card.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
 1. Ouvrez [Confidentialité et compte](https://fdittgen-png.github.io/deskilo/#/me/account) et allez à **Qui me voit**.
-2. Touchez un élément : **À propos de moi**, **Nom et photo**, **Métier et présentation**, **WhatsApp et e-mail**, **Présent sur place aujourd'hui** ou **Qui peut démarrer une conversation avec moi**.
-3. Choisissez un public, par exemple **Personne**, **Membres de mes lieux** ou **Membres de lieux choisis**, cochez des lieux si vous en avez choisi, et touchez **Enregistrer**.
+2. Sous chaque élément se trouvent ses publics : **Nom et photo**, **Métier et présentation**, **Qui peut voir mes coordonnées ?**, **Présent sur place aujourd'hui**, **Qui peut m’écrire ?** et **Mes heures prises**.
+3. Touchez un public, par exemple **Personne** ou **Membres de mes lieux** : il s'applique aussitôt. **Membres de lieux choisis** ouvre la liste de vos lieux ; cochez-en et touchez **Enregistrer**.
 4. Vérifiez **Comment les autres me voient** : votre profil y apparaît tel que chacun d'eux le lit.
 
 **Bon à savoir**
@@ -2411,7 +2415,7 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
 - **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **WhatsApp et e-mail** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
 
 **Voir aussi:** [Profil public](#publier-un-profil-public) · [Qui peut voir mes données](#confidentialité--qui-peut-voir-mes-données)
 
@@ -2452,7 +2456,7 @@ Vous voulez savoir quelles entreprises vous connaissent, à quel titre et depuis
 
 Vous voulez une page avec votre nom et quelques mots que l'on puisse lire sans compte.
 
-<p><img src="images/user-privacy-public-profile.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-public-profile.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2474,7 +2478,7 @@ Vous voulez une page avec votre nom et quelques mots que l'on puisse lire sans c
 
 Vous voulez une copie de tout ce que DesKilo détient à votre sujet.
 
-<p><img src="images/user-privacy-export.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-export.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2496,7 +2500,7 @@ Vous voulez une copie de tout ce que DesKilo détient à votre sujet.
 
 Vous voulez quitter un espace et faire effacer vos données.
 
-<p><img src="images/user-privacy-erase.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-erase.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2519,7 +2523,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 Vous voulez demander à l'espace une copie, une correction, une limitation ou un effacement, et en garder une trace.
 
-<p><img src="images/user-privacy-requests.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-requests.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2541,7 +2545,7 @@ Vous voulez demander à l'espace une copie, une correction, une limitation ou un
 
 Vous voulez cesser d'envoyer des notifications à cet appareil, ou les réactiver.
 
-<p><img src="images/user-privacy-push.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-push.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2586,7 +2590,7 @@ Vous voulez savoir ce que l'application envoie quand quelque chose se passe mal,
 
 Vous voulez relire ce que vous avez accepté au sujet de vos données.
 
-<p><img src="images/user-privacy-consent.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-privacy-consent.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 
@@ -2661,6 +2665,7 @@ Dans ce chapitre :
 - [Ouvrir un document](#ouvrir-un-document-de-la-bibliothèque) de la bibliothèque
 - [Soumettre une dépense](#soumettre-une-dépense) et [l'approuver ou la refuser](#approuver-ou-refuser-une-dépense)
 - [Coûts récurrents](#coûts-récurrents) : ce que l'entreprise paie régulièrement à ses fournisseurs
+- [Importer des données d’un fichier](#importer-des-données-dun-fichier) : clients, fournisseurs, articles et stock initial d’un autre logiciel
 - [Comment les montants sont affichés](#comment-les-montants-sont-affichés) et [vos finances dans tous vos espaces](#vos-finances-dans-tous-vos-espaces)
 - Pour les administrateurs facturation : [La facturation en un coup d'œil](#la-facturation-en-un-coup-dœil)
 
@@ -4004,6 +4009,8 @@ Choisissez **Nouveau devis**, le client, les dates et ajoutez les lignes. **Enre
 
 **Les lignes forment un tableau.** Sur un ordinateur ou une tablette, chaque ligne est une rangée : **Description**, **Quantité**, **Unité**, **Prix unitaire**, **Taux de TVA** et **Total** ; **Souhaitée pour le** n'est une colonne que si les lignes ont leurs propres jours. Sur un téléphone, chaque ligne est une carte. Une ligne que vous n'avez pas commencée propose tout de suite son article et son service. Ce qu'une ligne peut avoir d'autre (son article, son service et sa variante, où va la marchandise, **Le prix est TTC**, pour combien d'unités vaut le prix, d'où vient le prix) s'ouvre dessous avec le bouton **Plus sur cette ligne** ; une marque sur le bouton dit que quelque chose y est renseigné, et une ligne à laquelle il en manque un élément s'ouvre d'elle-même. Sous un prix unitaire TTC, il est écrit **TVA comprise**. La touche Tab parcourt la rangée dans l'ordre de lecture, et la touche Entrée dans le prix unitaire de la dernière ligne, ou dans son numéro, commence la suivante. Une commande et une facture sans mois s'écrivent de la même façon.
 
+<p><img src="images/user-money-quotes.fr.bee5c9eb1.jpg" width="560"></p>
+
 **Un brouillon peut attendre inachevé.** **Enregistrer le brouillon** garde aussi un devis dont les lignes n'ont pas encore de texte, d'article, de variante, de quantité, de prix ou d'unité. Rien n'est rempli à votre place : un prix que vous laissez de côté reste vide, il n'est pas de 0, et un article dont les variantes ont leurs propres prix n'a pas de prix tant que vous n'avez pas choisi la variante. À la place du total, le devis indique alors **Total dès que chaque ligne a un prix**. La page nomme la première ligne à laquelle il manque quelque chose et dit quoi y faire ; **Aller au champ** vous y conduit. **Envoyer** n'envoie rien tant qu'il manque une partie, ni dans l'éditeur ni sur la page du devis, où **Aller au champ** ouvre l'éditeur sur ce champ.
 
 Si le client veut les articles pour un jour précis, indiquez **Souhaitée pour le**. Ce jour vaut alors pour chaque ligne : chacune l'affiche, verrouillé, jusqu'à ce que vous l'effaciez pour donner aux lignes leurs propres jours. Il ne peut pas précéder la date du devis. Une commande faite du devis reprend ce jour, sauf s'il est déjà passé.
@@ -4122,6 +4129,51 @@ Le devis, la facture et les paiements restent exactement tels quels à côté : 
 Une prestation engagée directement se facture depuis sa page. **La facturer** ouvre une nouvelle facture où le client et la ligne de la prestation sont déjà écrits : indiquez le prix, vérifiez-la et **Émettre la facture** ; la ligne émise est liée à la prestation, qui s'ouvre de nouveau avec la facture sous **Facturée sur**. Si vous l'avez facturée autrement, **Lier une facture** liste les lignes des factures émises à ce client : choisissez celle qui l'a facturée. Une ligne déjà liée à une autre prestation, ou celle d'un autre client, est refusée, et rien n'est lié.
 
 Si une étape est refusée parce que la prestation a évolué entre-temps, elle est relue et vous réessayez ; si aucune réponse n'est arrivée, la même demande est renvoyée et le serveur ne la traite qu'une fois.
+
+<!-- anchor: user.money.from-file -->
+### Importer des données d’un fichier
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fournisseurs et vos marchandises sans les saisir un par un.
+
+<p><img src="images/user-money-from-file.fr.b4b5360e5.jpg" width="280"></p>
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez [Importer des données d’un fichier](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files).
+2. Sur la carte de ce que vous importez, touchez **Obtenir le modèle**.
+3. Écrivez une ligne par fiche et enregistrez le tableau en classeur Excel (.xlsx) ou en CSV.
+4. Sur la même carte, touchez **Choisir un fichier** et prenez votre tableau.
+5. Touchez le bouton qui dit combien de lignes ont été lues, par exemple **Vérifier 8 lignes**.
+6. Lisez le résultat : ce qui peut être importé, ce qui existe déjà et les lignes refusées. Rien n’est encore écrit.
+7. Touchez le bouton qui dit combien de fiches sont importées, par exemple **Importer 6 clients** ou **Mettre 5 articles en stock**.
+
+<p><img src="images/user-money-from-file-checked.fr.b4b5360e5.jpg" width="280"></p>
+
+<p><img src="images/user-money-from-file-checked--wide.fr.b4b5360e5.jpg" width="560"></p>
+
+**L’ordre.** La page montre quatre sortes de données dans l’ordre où vous les importez : **Clients**, **Fournisseurs**, **Articles**, **Stock initial**. Les articles viennent avant le stock, car une ligne de stock désigne son article par son numéro dans l’ancien système.
+
+**Le modèle.** Sa première ligne nomme les colonnes ; laissez-la telle quelle. Les deux lignes suivantes commencent par # et ne sont pas lues : les titres dans votre langue, et un exemple. Écrivez vos propres lignes en dessous.
+
+**Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
+
+**Anciens et nouveaux numéros.** Quand des clients, des fournisseurs ou des articles sont importés, **Enregistrer les anciens et nouveaux numéros** vous donne un tableau avec le numéro dans l’ancien système à côté du numéro actuel. Pour un article, c’est le code-barres.
+
+**Annuler l’import d’un fichier.** Ouvrez le fichier sous **Fichiers déjà importés**, puis choisissez **Plus** → **Annuler l’import de ce fichier**. L’application demande **Annuler l’import de ce fichier ?** et dit ce qui se passe. Choisissez **Annuler l’import** ou **Laisser tel quel**. Les clients et les fournisseurs passent aux archives, les articles sont désactivés, et les quantités quittent de nouveau le stock par un mouvement distinct. Rien n’est supprimé, et le même fichier peut être importé de nouveau. Tant qu’une des fiches est utilisée, par exemple un client qui a une facture, l’import n’est pas annulé, et la page liste ce qui l’empêche.
+
+**Bon à savoir**
+
+- Vous voyez les cartes de ce que vous pouvez aussi créer à la main : les clients avec **Gérer les clients facturés**, les fournisseurs avec **Saisir les factures fournisseur**, les articles avec **Entrer et sortir des marchandises du stock**, le stock initial avec ce droit et **Approuver les ajustements de stock**.
+- Les membres, les réservations, les factures et les listes de prix ne s’importent pas d’un fichier, et les colonnes sont celles du modèle.
+- Un fichier a d’ordinaire 10 000 lignes au plus ; partagez un fichier plus long. Le contenu des lignes reste d’ordinaire 30 jours sur le serveur ; ensuite, il ne reste que le numéro dans l’ancien système, le résultat et la fiche. Qui détient **Modifier les réglages de l'espace** change les deux dans [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) : **Lignes d’un fichier venu d’un autre système** et **Jours de conservation des valeurs d’un tel fichier**.
+- Si la connexion est coupée, rien n’est perdu : **Continuer** reprend là où cela s’est arrêté, et rien n’est importé deux fois.
+
+> **Astuce** Dans la Démo, **Prendre un exemple** sur chaque carte apporte un tableau déjà rempli.
+
+**Voir aussi:** [Données de base](#données-de-base) · [Stock](#stock)
+
 <!-- anchor: user.money.stock -->
 ### Stock
 
@@ -4723,12 +4775,14 @@ Vous voulez lire un chiffre sans vous demander ce qu'il inclut.
 
 Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos paiements et vos rappels au même endroit.
 
+<p><img src="images/user-money-finances.fr.bee5c9eb1.jpg" width="280"></p>
+
 **Étapes**
 
 1. Ouvrez [Mes finances](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances) dans Moi : elles se trouvent sur la page **Mes données**, qui s'ouvre depuis votre photo. Depuis les finances d'un espace, la carte **Vos finances dans tous vos espaces** y mène aussi.
 2. Choisissez **À payer**, **Payées**, **Paiements** ou **Rappels**.
 3. Si vous appartenez à plusieurs entreprises, touchez-en une sur la même ligne pour ne voir que ses documents. La période et le type de document se trouvent au-dessus, au bout de la ligne.
-4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement.
+4. Touchez une facture pour l'ouvrir dans son entreprise. **Payer** sert à la régler en ligne ; dans son menu à trois points, **J’ai payé** signale que vous l'avez payée autrement. Sur un téléphone, **Payer** se trouve aussi dans ce menu.
 
 **Bon à savoir**
 
@@ -5495,6 +5549,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 - Vous ne voyez une carte que si vous pouvez ouvrir son écran : sa fonctionnalité est activée et vous détenez son autorisation.
 - Un nombre qui ne peut pas être lu le dit, avec **Réessayer** ; il n’est jamais affiché comme 0.
+
+**Voir aussi:** [Importer des données d’un fichier](#importer-des-données-dun-fichier)
 
 <!-- anchor: user.workspace.master-data.measures -->
 #### Mesures et taxes
@@ -9487,7 +9543,7 @@ Dans ce chapitre :
 
 Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservations ni aux vraies factures. Un espace peut venir en paire : un côté test et un côté réel, avec le même nom.
 
-<p><img src="images/user-advanced-environments.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-advanced-environments.fr.bee5c9eb1.jpg" width="280"></p>
 
 **Étapes**
 

@@ -19,6 +19,11 @@ dart run tool/build_user_guide.dart && dart run tool/build_help.dart && dart run
   label `to`, or to the lower edge of the control `below`; `padBelow` keeps more under it, for a line that says the
   same words). `field:` before a name means the field that is called so, where a heading or a sentence says the same
   words.
+- `cut` cuts the picture of the shot itself the way a part is cut (`from`, `to`, `below`, `pad`, `padTo`, `padBelow`), where a
+  fixed `clip` would hold for one language and one build only.
+- `show` scrolls until a control stands well inside the page. On a long page it comes before the `click`: a control that
+  is off the screen is found, but a tap there goes nowhere. `fill` takes `nth` where the lines of a document have fields
+  of one name. The browser keeps the time of the Demo's place (Europe/Paris), wherever the pictures are taken.
 - Steps: `hash`, `click` (text, `@arbKey`, `@arbKey|name=value`, where a value may be another `@arbKey`, or a list of alternatives; `via` for a tab behind the
   overflow button), `at`, `viewport` (`[width, height]`), `type`, `fill`, `scroll`, `press`, `css`, `eval`, `wait`. A `url` shot photographs a static
   page of the build (the setup wizard) without entering the demo.

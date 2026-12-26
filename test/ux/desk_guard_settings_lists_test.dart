@@ -96,7 +96,11 @@ Future<void> _open(WidgetTester tester, String path, Size size) async {
     router: router,
     size: size,
     overrides: [
-      ...standardTestOverrides(privacyRecords: records),
+      ...standardTestOverrides(
+        privacyRecords: records,
+        // the units have their "New unit" while their function is on
+        workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: const {'unitsOfMeasure': true}),
+      ),
       workspaceUnitsProvider.overrideWithValue(units),
       unitConversionsProvider.overrideWithValue(conversions),
       billingPartyLinkRepositoryProvider.overrideWith(

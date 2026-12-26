@@ -26,6 +26,7 @@ void main() {
     expect(notSelectableIn('DE', const {}).keys, {
       WorkspaceFeature.personalShell,
       WorkspaceFeature.availabilitySearch,
+      WorkspaceFeature.guestParticipation,
       WorkspaceFeature.mtdSubmission,
       WorkspaceFeature.counterIscaFr,
     });
@@ -76,8 +77,6 @@ void main() {
     // #1869 — accountingBook is the thirty-fourth: a finance decision.
     // #1865 — taskRecorder is the thirty-fifth: recording is offered
     // deliberately.
-    // #1835 — guestParticipation is the thirty-sixth: a space admits
-    // guests deliberately.
     // #2579 — biReportDesigner: authoring reports is asked for.
     // #2582 — purchaseAnalytics: the purchase figures are asked for.
     // #2583 — workspaceOverview: the overview is asked for.
@@ -141,7 +140,8 @@ void main() {
     // memberAbsences: asked for.
     // employees: asked for.
     // projectSchedule: asked for.
-    expect(onCount, featureManifest.length - 113);
+    // deliveryCharges: asked for.
+    expect(onCount, featureManifest.length - 114);
   });
 
   testWidgets(

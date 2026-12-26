@@ -350,7 +350,7 @@ Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e
 **Passaggi**
 
 1. Apra [I miei posti](app:/me/spaces) e tocchi i tre puntini accanto a un posto.
-2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**, in cima all'elenco.
+2. Scelga **Aggiungi ai preferiti**: il posto passa in **Preferiti**.
 3. Scelga **Sposta in un gruppo…** per inserirlo in un altro gruppo. **Nuovo gruppo** si trova lì e anche nel menu a tre puntini in alto nella pagina.
 4. Scelga **La mia valutazione** e dia da una a cinque stelle, oppure **Nessuna valutazione** per cancellarle.
 5. Digiti qualche lettera in **Cerca nei miei posti** per trovarne uno. Il pulsante di ordinamento offre **Il mio ordine**, **Usati di recente**, **Meglio valutati** e **A–Z**; **Tutti**, **Attivi**, **Richieste e visite** e **Passati** scelgono quali posti vedere.
@@ -375,6 +375,8 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-calendar) · Sam prenota una scrivania alle 9 e tiene una lezione di yoga alle 18. Confronta il calendario di Sam con la prenotazione visibile a North Desk.
 
+<p><img src="images/user-me-calendar.it.jpg" width="280"></p>
+
 **Passi**
 
 1. In Io, apra il [Calendario](app:/me/calendar).
@@ -394,6 +396,8 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 **Lezioni.** In Io › **Scopri**, **Lezioni** mostra i corsi che può prenotare, una settimana alla volta, come **Elenco** o come **Calendario**. **Filtri** li restringe a un corso, un professionista o un livello, quando c’è una scelta. **Prenotare** prenota subito il Suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Tocchi un corso per leggerne tutto e per salvarlo di nuovo. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
 **Le sue lezioni nel suo elenco.** In [I miei dati](app:/me/data?view=reservations) › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**. **In arrivo**, **Passate** e **Annullate**, il periodo e l’attività restringono entrambi gli elenchi. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. Tocchi una lezione per leggerla e per usare **Annullare la prenotazione** o **Rinuncia**; **Prendi il posto** sta sulla lezione stessa. Tutti e tre agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
+
+<p><img src="images/user-me-reservations.it.jpg" width="280"></p>
 
 **Buono a sapersi**
 

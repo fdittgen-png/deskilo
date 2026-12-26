@@ -204,7 +204,7 @@ Sie wissen Ihr Passwort nicht mehr. Sie erhalten per E-Mail einen Einmalcode und
 
 Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener Space, Atelier du Marché: Die Personen, Buchungen und Rechnungen sind ausgedacht, nichts, was Sie tun, erreicht einen echten Space, und ein Konto brauchen Sie nicht.
 
-![](assets/help/images/user-start-demo.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-demo.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -214,7 +214,7 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 4. Tippen Sie auf **Demo zurücksetzen** und bestätigen Sie, um alles wieder auf den Anfang zu stellen: Was Sie dort getan haben, geht verloren.
 5. Tippen Sie auf **Demo verlassen**, wenn Sie fertig sind.
 
-![](assets/help/images/user-start-demo--bar.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-demo--bar.de.bee5c9eb1.jpg)
 
 **Gut zu wissen**
 
@@ -329,7 +329,7 @@ Lesen Sie den Namen, den Ort, die Art, Ihre Antwort zur Umsatzsteuer, den Plan u
 
 Sie haben keinen Code, möchten aber einen Ort in Ihrer Nähe finden. Betriebe, die eine Seite veröffentlichen, erscheinen in einem öffentlichen Verzeichnis.
 
-![](assets/help/images/user-start-find.de.b13625c10.jpg)
+![](assets/help/images/user-start-find.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -356,7 +356,7 @@ Ein Ort zeigt sein Bild, seine Lage und die Art des Betriebs. Seine Seite gliede
 
 Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet und was Sie schulden, über alle Betriebe hinweg, denen Sie angehören. **Ich** gehört Ihnen allein. Es übernimmt nie das Aussehen eines Betriebs; jeder Betrieb behält auf allen Seiten von Ich dieselbe Farbe.
 
-![](assets/help/images/user-me-home.de.b8fa17aa9.jpg)
+![](assets/help/images/user-me-home.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -365,7 +365,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 3. Öffnen Sie [Meine Orte](app:/me/spaces), um in einen Betrieb zu gehen. Tippen Sie auf **Öffnen** oder, für die Seite zum Üben, auf **Testbetrieb öffnen**. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Betriebs, dann öffnet sich der Betrieb.
 4. Um einen Ort hinzuzufügen, wählen Sie oben **Mit Code beitreten** oder hinter den drei Punkten **Betrieb gründen**.
 
-![](assets/help/images/user-me-home--card.de.b8fa17aa9.jpg)
+![](assets/help/images/user-me-home--card.de.bee5c9eb1.jpg)
 
 **Ich** besteht aus fünf Seiten: **Heute**, **Kalender**, **Meine Orte**, **Nachrichten** und **Entdecken**. Was Sie als Person betrifft, steht hinter Ihrem Bild, unter **Ihr Konto**: **Meine Daten**, **Privatsphäre und Konto** und **Hilfe und Assistent**. Jede Seite ist gleich aufgebaut: oben ihr Name und ihre Schaltflächen, darunter ein oder zwei Zeilen, mit denen Sie eingrenzen, was Sie sehen, dann die Einträge. Tippen Sie auf einen Eintrag, um ihn zu lesen. Auf einem breiten Bildschirm öffnet er sich neben der Seite, auf einem Smartphone über ihr.
 
@@ -384,17 +384,17 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 
 Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen, Gruppen, Sterne und die Reihenfolge gehören Ihnen allein: Kein Betrieb sieht sie.
 
-![](assets/help/images/user-me-organise.de.b8fa17aa9.jpg)
+![](assets/help/images/user-me-organise.de.bee5c9eb1.jpg)
 
 **Schritte**
 
 1. Öffnen Sie [Meine Orte](app:/me/spaces) und tippen Sie bei einem Ort auf die drei Punkte.
-2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**, ganz oben in der Liste.
+2. Wählen Sie **Zu den Favoriten hinzufügen**: Der Ort wandert zu **Favoriten**.
 3. Wählen Sie **In Gruppe verschieben…**, um ihn in eine andere Gruppe zu legen. **Neue Gruppe** finden Sie dort ebenfalls, außerdem hinter den drei Punkten oben auf der Seite.
 4. Wählen Sie **Meine Bewertung** und vergeben Sie einen bis fünf Sterne, oder **Keine Bewertung**, um sie zu entfernen.
 5. Tragen Sie bei **Meine Orte durchsuchen** etwas ein, um einen Ort zu finden. Die Sortier-Schaltfläche bietet **Meine Reihenfolge**, **Zuletzt genutzt**, **Am besten bewertet** und **A–Z**; mit **Alle**, **Aktiv**, **Anfragen und Besuche** und **Vergangen** wählen Sie aus, welche Sie sehen.
 
-![](assets/help/images/user-me-organise--favourite.de.b8fa17aa9.jpg)
+![](assets/help/images/user-me-organise--favourite.de.bee5c9eb1.jpg)
 
 **Gut zu wissen**
 
@@ -412,6 +412,8 @@ Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen,
 Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind: Ihre Buchungen und die Kurse, die Sie besuchen oder geben, Ihre wartenden Anträge und die getroffenen Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat, auch wenn Sie dort kein Mitglied sind. Er ist immer da. Wenn Sie ihn nicht nutzen, blenden Sie ihn für sich in [Privatsphäre und Konto](app:/me/account) unter **Was Ich zeigt** aus: Dort blenden Sie auch **Gemeinsame Besprechungen**, **Kalenderexport und Abonnement**, **Entdecken** und **Nachrichten** aus. Eine ausgeblendete Funktion verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie sie wieder einblenden. **Heute**, **Meine Orte** und **Meine Daten**, wo die erhaltenen Rechnungen sind, bleiben immer da.
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-calendar) · Sam bucht um 9 Uhr einen Schreibtisch und gibt um 18 Uhr einen Yogakurs. Vergleichen Sie Sams Kalender mit der Buchung bei North Desk.
+
+![](assets/help/images/user-me-calendar.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -432,6 +434,8 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 **Kurse.** In Ich › **Entdecken** zeigt **Kurse** die Kurse, die Sie buchen können, eine Woche nach der anderen, als **Liste** oder als **Kalender**. **Filter** grenzt sie auf einen Kurs, eine Fachkraft oder eine Stufe ein, wenn es eine Auswahl gibt. **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Tippen Sie auf einen Kurs, um alles über ihn zu lesen und ihn erneut zu speichern. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
 **Ihre Kurse in Ihrer Liste.** In [Meine Daten](app:/me/data?view=reservations) › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**. **Anstehend**, **Vergangen** und **Storniert**, der Zeitraum und der Betrieb grenzen beides ein. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. Tippen Sie auf einen Kurs, um ihn zu lesen und um **Buchung stornieren** oder **Verzichten** zu wählen; **Platz nehmen** steht direkt beim Kurs. Jedes davon wirkt in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
+
+![](assets/help/images/user-me-reservations.de.bee5c9eb1.jpg)
 
 **Gut zu wissen**
 
@@ -1609,7 +1613,7 @@ Sie möchten, dass Administratoren ihre eigenen Buchungen ohne Warten löschen.
 
 Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb oder Server sie gehören.
 
-![](assets/help/images/user-collaborate-messages.de.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -1635,7 +1639,7 @@ Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb 
 
 Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 
-![](assets/help/images/user-collaborate-messages-new.de.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages-new.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -1644,11 +1648,11 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 3. Tippen Sie auf die Person; die Unterhaltung öffnet sich.
 4. Für eine Gruppe wählen Sie oben hinter den drei Punkten **Neue Gruppe**, geben ihr einen **Gruppenname**, wählen **Personen hinzufügen** und tippen auf **Gruppe erstellen**.
 
-![](assets/help/images/user-collaborate-messages-group.de.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages-group.de.bee5c9eb1.jpg)
 
 **Gut zu wissen**
 
-- Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer ein Gespräch mit mir beginnen darf**.
+- Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer kann mir schreiben?**.
 - Tippen Sie in einer Gruppe auf ihren Namen, um die Mitglieder zu sehen; ein Administrator kann Personen hinzufügen oder entfernen, die Gruppe umbenennen oder erlauben, dass nur Administratoren schreiben (**Nur Admins dürfen schreiben**). Jeder kann **Gruppe verlassen**.
 - Eine lange Nachricht ist auf 4000 Zeichen begrenzt.
 - Ein Space steht nur einmal in der Liste. Teilen Sie nur seine Testseite, trägt sein Name das Zeichen **DEV**, ebenso jedes Gespräch darin.
@@ -1671,7 +1675,7 @@ Jemand, von dem Sie nicht hören wollten, hat Ihnen geschrieben, und Sie entsche
 **Gut zu wissen**
 
 - Die Seite sagt es deutlich: Diese Personen gehören nicht zu denen, von denen Sie sich ansprechen lassen wollten, und sie erfahren nicht, was Sie entscheiden.
-- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](app:/me/account) bei **Wer ein Gespräch mit mir beginnen darf** fest.
+- Wer Ihnen zuerst schreiben darf, legen Sie in [Privatsphäre und Konto](app:/me/account) bei **Wer kann mir schreiben?** fest.
 
 **Siehe auch:** [Jemanden blockieren](help:user.collaborate.block) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
@@ -1681,7 +1685,7 @@ Jemand, von dem Sie nicht hören wollten, hat Ihnen geschrieben, und Sie entsche
 
 Sie möchten, dass eine Person Sie nicht mehr sieht und Ihnen nicht mehr schreibt.
 
-![](assets/help/images/user-collaborate-me-privacy--blocked.de.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-me-privacy--blocked.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -1725,7 +1729,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 
 Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastgebern schreiben.
 
-![](assets/help/images/user-collaborate-discover.de.b52c27427.jpg)
+![](assets/help/images/user-collaborate-discover.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -1771,7 +1775,7 @@ Sie wollen wissen, welche der in Entdecken gelisteten Betriebe einen Arbeitsplat
 
 Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie lesen können.
 
-![](assets/help/images/user-collaborate-me-privacy--public-profile.de.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-me-privacy--public-profile.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -1782,7 +1786,7 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 
 **Gut zu wissen**
 
-- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Über mich** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
+- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Beruf und Kurzprofil** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
 - Ein Link zu einem zurückgezogenen oder unbekannten Profil sagt **Dieses Profil ist nicht öffentlich.**
 - **Wie andere mich sehen** zeigt vorab, was jedes Publikum sieht.
 
@@ -1872,9 +1876,9 @@ Sie möchten in einem Workspace Englisch und in den anderen Französisch, oder n
 
 Sie möchten, dass Menschen Sie im Verzeichnis, auf dem Plan und in Nachrichten erkennen.
 
-![](assets/help/images/user-profile-settings-photo.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-photo.de.bee5c9eb1.jpg)
 
-![](assets/help/images/user-profile-settings-photo-sheet.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-photo-sheet.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -1982,7 +1986,7 @@ Sie möchten wissen, zu welchen Bedingungen Sie abgerechnet werden.
 
 Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die Nummer nicht mehr teilen.
 
-![](assets/help/images/user-profile-settings-whatsapp.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-whatsapp.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -1993,7 +1997,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 **Gut zu wissen**
 
 - Es steht auf **Nicht geteilt**, bis Sie es festlegen.
-- Wer die Nummer sieht, legen Sie unter **WhatsApp und E-Mail** in [Wer mich sieht](help:user.privacy.audiences) fest.
+- Wer die Nummer sieht, legen Sie unter **Wer kann meine Kontaktdaten sehen?** in [Wer mich sieht](help:user.privacy.audiences) fest.
 - Die Zeile erscheint nur, wenn Ihr Workspace WhatsApp nutzt.
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences)
@@ -2090,7 +2094,7 @@ Sie möchten sich durch Scannen Ihres Badges anmelden, statt Ihre E-Mail einzuti
 
 Sie möchten die App in Ihrer eigenen Sprache.
 
-![](assets/help/images/user-profile-settings-language.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-language.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2110,7 +2114,7 @@ Sie möchten die App in Ihrer eigenen Sprache.
 
 Sie möchten die App heller oder dunkler.
 
-![](assets/help/images/user-profile-settings-theme.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-theme.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2148,7 +2152,7 @@ Sie bevorzugen die untere Leiste oder das Menü, das Sie vom Web kennen.
 
 Sie möchten Beträge und Daten so geschrieben haben, wie Sie sie lesen, unabhängig von der Sprache der App.
 
-![](assets/help/images/user-profile-settings-regional-formats.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-regional-formats.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2170,7 +2174,7 @@ Sie möchten Beträge und Daten so geschrieben haben, wie Sie sie lesen, unabhä
 
 Sie bevorzugen Uhrzeiten im 24-Stunden- oder im 12-Stunden-Format.
 
-![](assets/help/images/user-profile-settings-clock.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-clock.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2191,7 +2195,7 @@ Sie bevorzugen Uhrzeiten im 24-Stunden- oder im 12-Stunden-Format.
 
 Sie sind unterwegs und möchten Uhrzeiten so, wie Ihre eigene Uhr sie zeigt.
 
-![](assets/help/images/user-profile-settings-device-zone.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-device-zone.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2212,7 +2216,7 @@ Sie sind unterwegs und möchten Uhrzeiten so, wie Ihre eigene Uhr sie zeigt.
 
 Sie haben die Hilfe-Hinweise ausgeblendet und möchten sie nun zurück.
 
-![](assets/help/images/user-profile-settings-restore-hints.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-restore-hints.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2252,7 +2256,7 @@ Sie scannen Badges mit einem an der Wand montierten Tablet, dessen Rückkamera z
 
 Sie möchten sich außer mit Ihrer E-Mail auch mit einer anderen Identität anmelden, etwa einem Google-Konto.
 
-![](assets/help/images/user-profile-settings-linked-accounts.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-linked-accounts.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2272,9 +2276,9 @@ Sie möchten sich außer mit Ihrer E-Mail auch mit einer anderen Identität anme
 
 Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgesehen hat.
 
-![](assets/help/images/user-privacy-overview.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-overview.de.bee5c9eb1.jpg)
 
-![](assets/help/images/user-privacy-visibility.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-visibility.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2295,13 +2299,13 @@ Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgeseh
 
 Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, Ihre Kontaktdaten und Ihre Anwesenheit sieht.
 
-![](assets/help/images/user-privacy-audiences--card.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-audiences--card.de.bee5c9eb1.jpg)
 
 **Schritte**
 
 1. Öffnen Sie [Privatsphäre und Konto](app:/me/account) und gehen Sie zu **Wer mich sieht**.
-2. Tippen Sie auf einen Punkt: **Über mich**, **Name und Foto**, **Beruf und Kurzprofil**, **WhatsApp und E-Mail**, **Heute am Ort** oder **Wer ein Gespräch mit mir beginnen darf**.
-3. Wählen Sie ein Publikum, zum Beispiel **Niemand**, **Mitglieder meiner Orte** oder **Mitglieder ausgewählter Orte**, haken Sie Orte an, wenn Sie welche gewählt haben, und tippen Sie auf **Speichern**.
+2. Unter jedem Punkt steht, wer ihn sehen kann: **Name und Foto**, **Beruf und Kurzprofil**, **Wer kann meine Kontaktdaten sehen?**, **Heute am Ort**, **Wer kann mir schreiben?** und **Meine belegten Zeiten**.
+3. Tippen Sie auf ein Publikum, zum Beispiel **Niemand** oder **Mitglieder meiner Orte**: Es gilt sofort. **Mitglieder ausgewählter Orte** öffnet die Liste Ihrer Orte; haken Sie welche an und tippen Sie auf **Speichern**.
 4. Prüfen Sie **Wie andere mich sehen**: Dort steht Ihr Profil so, wie es jeder von ihnen liest.
 
 **Gut zu wissen**
@@ -2309,7 +2313,7 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 - Nichts ist öffentlich, es sei denn, Sie wählen es.
 - Wenn Sie ein Publikum erweitern, werden Sie zuerst um Bestätigung gebeten.
 - **Blockierte Personen** unter diesen Einträgen listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
-- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **WhatsApp und E-Mail** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
+- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **Wer kann meine Kontaktdaten sehen?** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
@@ -2348,7 +2352,7 @@ Sie möchten wissen, welche Betriebe Sie kennen, in welcher Eigenschaft und seit
 
 Sie möchten eine Seite mit Ihrem Namen und ein paar Worten, die Menschen ohne Konto lesen können.
 
-![](assets/help/images/user-privacy-public-profile.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-public-profile.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2369,7 +2373,7 @@ Sie möchten eine Seite mit Ihrem Namen und ein paar Worten, die Menschen ohne K
 
 Sie möchten eine Kopie von allem, was DesKilo über Sie speichert.
 
-![](assets/help/images/user-privacy-export.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-export.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2390,7 +2394,7 @@ Sie möchten eine Kopie von allem, was DesKilo über Sie speichert.
 
 Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
-![](assets/help/images/user-privacy-erase.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-erase.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2412,7 +2416,7 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
 Sie möchten den Workspace um eine Kopie, eine Berichtigung, eine Einschränkung oder die Löschung bitten und einen Nachweis behalten.
 
-![](assets/help/images/user-privacy-requests.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-requests.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2433,7 +2437,7 @@ Sie möchten den Workspace um eine Kopie, eine Berichtigung, eine Einschränkung
 
 Sie möchten verhindern, dass Benachrichtigungen an dieses Gerät gesendet werden, oder sie wieder einschalten.
 
-![](assets/help/images/user-privacy-push.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-push.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2476,7 +2480,7 @@ Sie möchten wissen, was die App sendet, wenn etwas schiefgeht, oder es abstelle
 
 Sie möchten noch einmal nachlesen, was Sie zu Ihren Daten akzeptiert haben.
 
-![](assets/help/images/user-privacy-consent.de.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-consent.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -2548,6 +2552,7 @@ In diesem Kapitel:
 - [Ein Dokument öffnen](help:user.money.documents.library) aus der Bibliothek
 - [Eine Ausgabe einreichen](help:user.money.expense) und [eine Ausgabe genehmigen oder ablehnen](help:user.money.expense.approve)
 - [Wiederkehrende Kosten](help:user.money.purchases.recurring): was das Unternehmen seinen Lieferanten regelmäßig zahlt
+- [Daten aus einer Datei übernehmen](help:user.money.from-file): Kunden, Lieferanten, Artikel und Anfangsbestand aus einem anderen Programm
 - [Wie Beträge angezeigt werden](help:user.money.amounts) und [Ihre Finanzen in allen Workspaces](help:user.money.finances)
 - Für Abrechnungsadministrator:innen: [Rechnungsstellung im Überblick](help:user.money.invoicing)
 
@@ -3832,6 +3837,8 @@ Wählen Sie **Neues Angebot**, den Kunden, die Daten und fügen Sie die Position
 
 **Die Positionen sind eine Tabelle.** Am Computer oder Tablet ist jede Position eine Zeile: **Beschreibung**, **Menge**, **Einheit**, **Einzelpreis**, **Steuersatz** und **Gesamt**; **Gewünscht bis** ist nur dann eine Spalte, wenn die Positionen eigene Tage haben. Auf dem Telefon ist jede Position eine Karte. Eine Position, die Sie noch nicht begonnen haben, bietet Artikel und Leistung sofort an. Was eine Position sonst haben kann (Artikel, Leistung und Variante, wohin die Ware geht, **Der Preis enthält die Steuer**, für wie viele Einheiten der Preis gilt, woher der Preis kommt), öffnet die Schaltfläche **Mehr zu dieser Position** darunter; eine Markierung an der Schaltfläche zeigt, dass dort etwas angegeben ist, und eine Position, der davon etwas fehlt, öffnet sich von selbst. Unter einem Einzelpreis, der die Steuer enthält, steht **inkl. MwSt.** Die Tabulatortaste geht in Leserichtung durch die Zeile, und die Eingabetaste im Einzelpreis der letzten Position oder in ihrer Nummer beginnt die nächste. Ein Auftrag und eine Rechnung ohne Monat werden genauso geschrieben.
 
+![](assets/help/images/user-money-quotes.de.bee5c9eb1.jpg)
+
 **Ein Entwurf darf unfertig warten.** **Entwurf speichern** behält auch ein Angebot, in dessen Positionen noch ein Text, ein Artikel, eine Variante, eine Menge, ein Preis oder eine Einheit fehlt. Nichts wird für Sie eingesetzt: Ein Preis, den Sie weglassen, bleibt leer, er ist nicht 0, und ein Artikel, dessen Varianten eigene Preise haben, hat keinen Preis, bis Sie die Variante wählen. Anstelle der Summe steht dann **Summe, sobald jede Position einen Preis hat**. Die Seite nennt die erste Position, in der etwas fehlt, und sagt, was dort zu tun ist; **Zum Feld** führt Sie hin. **Senden** sendet nichts, solange etwas fehlt, weder im Editor noch auf der eigenen Seite des Angebots; dort öffnet **Zum Feld** den Editor an diesem Feld.
 
 Möchte der Kunde die Ware bis zu einem bestimmten Tag, setzen Sie **Gewünscht bis**. Dieser Tag gilt dann für jede Position: Jede zeigt ihn gesperrt an, bis Sie ihn leeren und den Positionen eigene Tage geben. Er darf nicht vor dem Datum des Angebots liegen. Ein Auftrag aus dem Angebot übernimmt den Tag, sofern er nicht schon vorbei ist.
@@ -3946,6 +3953,49 @@ Angebot, Rechnung und Zahlungen bleiben daneben genau wie sie sind: Der Auftrag 
 Ein direkt erfasster Auftrag wird von seiner Seite aus abgerechnet. **Abrechnen** öffnet eine neue Rechnung, in der Kunde und Position des Auftrags schon stehen: Geben Sie den Preis ein, prüfen Sie sie und wählen Sie **Rechnung ausstellen**; die ausgestellte Position wird mit dem Auftrag verknüpft, der sich mit der Rechnung unter **Abgerechnet auf** wieder öffnet. Haben Sie ihn anders abgerechnet, listet **Rechnung verknüpfen** die Positionen der an diesen Kunden ausgestellten Rechnungen: Wählen Sie die, die ihn abgerechnet hat. Eine Position, die schon mit einem anderen Auftrag verknüpft ist, oder die eines anderen Kunden wird abgelehnt, und nichts wird verknüpft.
 
 Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird er neu gelesen und Sie versuchen es noch einmal; kam keine Antwort, wird dieselbe Anfrage erneut gesendet und der Server beantwortet sie nur einmal.
+
+### Daten aus einer Datei übernehmen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren hier haben, ohne sie einzeln einzutippen.
+
+![](assets/help/images/user-money-from-file.de.b4b5360e5.jpg)
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf [Daten aus einer Datei übernehmen](app:/settings/master-data/files).
+2. Tippen Sie auf der Karte dessen, was Sie übernehmen, auf **Vorlage holen**.
+3. Schreiben Sie eine Zeile je Eintrag und speichern Sie die Tabelle als Excel-Datei (.xlsx) oder als CSV.
+4. Tippen Sie auf derselben Karte auf **Datei wählen** und wählen Sie Ihre Tabelle.
+5. Tippen Sie auf die Schaltfläche, die sagt, wie viele Zeilen gelesen wurden, zum Beispiel **8 Zeilen prüfen**.
+6. Lesen Sie das Ergebnis: was übernommen werden kann, was schon da ist und welche Zeilen abgelehnt sind. Geschrieben ist noch nichts.
+7. Tippen Sie auf die Schaltfläche, die sagt, wie viele Einträge übernommen werden, zum Beispiel **6 Kunden übernehmen** oder **5 Artikel in den Bestand übernehmen**.
+
+![](assets/help/images/user-money-from-file-checked.de.b4b5360e5.jpg)
+
+![](assets/help/images/user-money-from-file-checked--wide.de.b4b5360e5.jpg)
+
+**Die Reihenfolge.** Die Seite zeigt vier Arten in der Reihenfolge, in der Sie sie übernehmen: **Kunden**, **Lieferanten**, **Artikel**, **Anfangsbestand**. Die Artikel kommen vor dem Bestand, weil eine Bestandszeile ihren Artikel mit seiner Nummer im alten System nennt.
+
+**Die Vorlage.** Ihre erste Zeile benennt die Spalten; lassen Sie sie, wie sie ist. Die zwei Zeilen darunter beginnen mit # und werden nicht gelesen: die Titel in Ihrer Sprache und ein Beispiel. Schreiben Sie Ihre eigenen Zeilen darunter.
+
+**Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
+
+**Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
+
+**Eine Datei zurücknehmen.** Öffnen Sie die Datei unter **Bisherige Dateien** und wählen Sie **Mehr** → **Diese Datei zurücknehmen**. Die App fragt **Diese Datei zurücknehmen?** und sagt, was geschieht. Wählen Sie **Zurücknehmen** oder **So lassen**. Kunden und Lieferanten kommen ins Archiv, Artikel werden ausgeschaltet, und Mengen verlassen das Lager wieder mit einer eigenen Bewegung. Es wird nichts gelöscht, und dieselbe Datei kann wieder übernommen werden. Solange einer der Einträge verwendet wird, zum Beispiel ein Kunde mit einer Rechnung, wird die Datei nicht zurückgenommen, und die Seite listet auf, was im Weg steht.
+
+**Gut zu wissen**
+
+- Sie sehen die Karten dessen, was Sie auch von Hand anlegen dürfen: Kunden mit **Rechnungskunden verwalten**, Lieferanten mit **Lieferantenrechnungen erfassen**, Artikel mit **Waren ein- und auslagern**, den Anfangsbestand mit diesem Recht und **Bestandskorrekturen genehmigen**.
+- Mitglieder, Buchungen, Rechnungen und Preislisten werden nicht aus einer Datei übernommen, und die Spalten sind die der Vorlage.
+- Eine Datei hat üblicherweise höchstens 10.000 Zeilen; teilen Sie eine längere auf. Was in den Zeilen steht, bleibt üblicherweise 30 Tage auf dem Server; danach bleiben nur die Nummer im alten System, das Ergebnis und der Eintrag. Wer **Workspace-Einstellungen bearbeiten** hat, ändert beides unter [Workspace](app:/workspace-settings?section=business): **Zeilen einer Datei aus einem anderen System** und **Tage, die die Werte einer solchen Datei bleiben**.
+- Bricht die Verbindung ab, geht nichts verloren: **Fortfahren** macht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.
+
+> **Tipp** In der Demo bringt **Beispiel nehmen** auf jeder Karte eine Tabelle, die schon ausgefüllt ist.
+
+**Siehe auch:** [Stammdaten](help:user.workspace.settings.master-data) · [Lager](help:user.money.stock)
 
 ### Lager
 
@@ -4508,12 +4558,14 @@ Sie möchten eine Zahl lesen, ohne sich zu fragen, was sie enthält.
 
 Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und Erinnerungen an einem Ort sehen.
 
+![](assets/help/images/user-money-finances.de.bee5c9eb1.jpg)
+
 **Schritte**
 
 1. Öffnen Sie in Ich [Meine Finanzen](app:/me/data?view=finances); sie stehen in **Meine Daten**, hinter Ihrem Bild. Aus den Finanzen eines Spaces führt auch die Karte **Ihre Finanzen in allen Workspaces** dorthin.
 2. Wählen Sie **Ausstehend**, **Bezahlt**, **Zahlungen** oder **Erinnerungen**.
 3. Wenn Sie mehreren Betrieben angehören, tippen Sie in derselben Zeile auf einen, um nur seine Dokumente zu sehen. Der Zeitraum und die Art des Dokuments stehen darüber, am Ende der Zeile.
-4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben.
+4. Tippen Sie auf eine Rechnung, um sie in ihrem Betrieb zu öffnen. **Bezahlen** bezahlt sie online; mit **Ich habe bezahlt**, hinter ihren drei Punkten, sagen Sie, dass Sie sie anders bezahlt haben. Am Telefon steht auch **Bezahlen** hinter den drei Punkten.
 
 **Gut zu wissen**
 
@@ -5241,6 +5293,8 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 - Sie sehen eine Karte nur, wenn Sie ihren Bildschirm öffnen dürfen: Ihre Funktion ist eingeschaltet und Sie haben ihre Berechtigung.
 - Eine Anzahl, die nicht gelesen werden kann, sagt es, mit **Erneut versuchen**; sie wird nie als 0 angezeigt.
+
+**Siehe auch:** [Daten aus einer Datei übernehmen](help:user.money.from-file)
 
 #### Maße und Steuern
 
@@ -8994,7 +9048,7 @@ In diesem Kapitel:
 
 Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnungen anzufassen. Ein Space kann als Paar angelegt werden: eine Testseite und eine echte Seite mit demselben Namen.
 
-![](assets/help/images/user-advanced-environments.de.b8fa17aa9.jpg)
+![](assets/help/images/user-advanced-environments.de.bee5c9eb1.jpg)
 
 **Schritte**
 
@@ -9795,6 +9849,8 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
+**Listen aus einem anderen Programm?** Das fragt der Einrichtungsassistent an seinem Ende, wenn Sie etwas übernehmen dürfen. Von dort geht es zu [Daten aus einer Datei übernehmen](app:/settings/master-data/files): Ihre Kunden, Lieferanten und Waren kommen aus Tabellen, und jede Zeile wird geprüft, bevor etwas geschrieben wird ([so geht es](help:user.money.from-file)). Rechnungen, die Ihre Kunden noch nicht bezahlt haben, werden nicht übernommen. Ziehen Sie sie im alten System ein, bis sie bezahlt sind; in DesKilo beginnen Sie mit einer leeren Liste der Rechnungen.
+
 **Gut zu wissen**
 
 - Bis **Das nehmen** ändert sich nichts; dann werden die Art, die Art des Ladens und die Funktionen zusammen gespeichert. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
@@ -10328,6 +10384,8 @@ Sie möchten es sich später anders überlegen können und müssen daher wissen,
 
 Eine Funktion auszuschalten stoppt neue Vorgänge. Es löscht keinen einzigen Datensatz: Rechnungen, Buchungen, Nachrichten, Rollen und Einstellungen bleiben, wo sie sind, und wieder Einschalten bringt sie zurück. Was schon geschehen ist, bleibt geschehen: Eine Rechnung, die ausgestellt wurde, als die Funktion an war, behält ihren Inhalt.
 
+Die Einzelheiten einer Funktion sagen unter **Wenn sie aus ist**, was das für sie heißt: Bei den meisten entfallen ihre Seiten und Schaltflächen, bei einigen lehnt der Server zusätzlich alles Neue ab. Wo ein gespeicherter Wert weiter gilt, wie bei **Arbeitszeiten** oder **USt-Verwaltung**, sagt es ihre Zeile in der Liste, solange der Schalter aus ist.
+
 Dahinter ordnet DesKilo die Aktionen einer schaltbaren Funktion in drei Arten ein:
 
 | Art | Was der Schalter damit macht | Beispiel |
@@ -10593,7 +10651,7 @@ Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein.
 **Gut zu wissen**
 
 - Hat jemand anderes die Funktionen geändert, während Sie hinsahen, schreibt die App nichts und sagt es: „Die Funktionen haben sich inzwischen geändert, daher wurde nichts gespeichert.“ Sehen Sie die Liste noch einmal an und schalten Sie erneut.
-- **Geändert** zählt die Schalter, die vom Standard der Registry abweichen. In einem neuen Space zeigt es schon eine Zahl (die Plattformfunktionen, die ausgeschaltet starten); es ist also keine Zählung Ihrer eigenen Änderungen.
+- **Geändert** zählt die Schalter, die von dem abweichen, womit ein neues Unternehmen Ihrer Art beginnt. In einem neuen Space steht dort 0.
 - Nur ein Inhaber oder Mitinhaber kann Funktionen schreiben. Der Server prüft es im Moment des Schreibens noch einmal.
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](help:user.features.processes) · [Ein Funktionsschalter](help:user.features.switch)
@@ -10649,7 +10707,6 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Persönliche Angaben** | Name, Adresse, Telefon und Kennungen, die Briefe drucken. | | Mitglieder |
 | **Verwaltete Profile** | Mitglieder ohne Konto, für die gebucht und abgerechnet wird. | **Mitgliederverzeichnis** | Administrator:in |
 | **Mitgliedsseite** | Eine Seite pro Mitglied. | **Mitgliederverzeichnis** | Niemand |
-| **Gastbesuche** | Eine Person, die kein Mitglied ist, kann um einen Besuch bitten. | | Wer Besuche zulässt |
 | **Kiosk-Modus** | Ein Wand-Tablet, das auf den Live-Plan festgelegt ist. | Ein Tablet und ein Kiosk-Mitglied | Inhaber |
 | **RFID-/NFC-Badges** | Einchecken durch Auflegen einer Karte. | **Kiosk-Modus**, Android mit NFC, ausgegebene Badges | Inhaber |
 | **QR-Badges** | Druckbare QR-Badge-Karten. | **Kiosk-Modus** | Inhaber |

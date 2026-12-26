@@ -204,7 +204,7 @@ Usted no recuerda su contraseña. Recibe por correo un código de un solo uso y 
 
 Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espacio inventado, Atelier du Marché: las personas, las reservas y las facturas son ficticias, nada de lo que haga llega a un espacio real y no hace falta ninguna cuenta.
 
-![](assets/help/images/user-start-demo.es.b8fa17aa9.jpg)
+![](assets/help/images/user-start-demo.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -214,7 +214,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
-![](assets/help/images/user-start-demo--bar.es.b8fa17aa9.jpg)
+![](assets/help/images/user-start-demo--bar.es.bee5c9eb1.jpg)
 
 **Conviene saber**
 
@@ -329,7 +329,7 @@ Lea el nombre, el lugar, la actividad, su respuesta sobre el IVA, el plano y las
 
 Usted no tiene ningún código pero quisiera encontrar un lugar cercano. Los negocios que publican una página aparecen en un directorio público.
 
-![](assets/help/images/user-start-find.es.b13625c10.jpg)
+![](assets/help/images/user-start-find.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -356,7 +356,7 @@ Un lugar muestra su imagen, su ubicación y su tipo de negocio. Su página agrup
 
 Usted quiere ver en un solo sitio qué viene después, qué le espera y qué debe, en todos los negocios a los que pertenece. **Yo** es solo suyo. Nunca adopta el aspecto de un negocio; cada negocio conserva el mismo color en todas las páginas de Yo.
 
-![](assets/help/images/user-me-home.es.b8fa17aa9.jpg)
+![](assets/help/images/user-me-home.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -365,7 +365,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
 4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
-![](assets/help/images/user-me-home--card.es.b8fa17aa9.jpg)
+![](assets/help/images/user-me-home--card.es.bee5c9eb1.jpg)
 
 **Yo** tiene cinco páginas: **Hoy**, **Calendario**, **Mis lugares**, **Mensajes** y **Descubrir**. Lo que le concierne como persona está detrás de su foto, en **Su cuenta**: **Mis datos**, **Privacidad y cuenta**, y **Ayuda y asistente**. Todas las páginas están hechas igual: arriba, el nombre de la página y sus botones; debajo, una o dos líneas que acotan lo que ve; y después, las entradas. Toque una entrada para leerla. En una pantalla ancha se abre junto a la página; en un teléfono, encima de ella.
 
@@ -384,17 +384,17 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 
 Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los grupos, las estrellas y el orden son solo suyos: ningún negocio los ve.
 
-![](assets/help/images/user-me-organise.es.b8fa17aa9.jpg)
+![](assets/help/images/user-me-organise.es.bee5c9eb1.jpg)
 
 **Pasos**
 
 1. Abra [Mis lugares](app:/me/spaces) y toque los tres puntos de un lugar.
-2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**, al principio de la lista.
+2. Elija **Añadir a favoritos**: el lugar pasa a **Favoritos**.
 3. Elija **Mover a un grupo…** para archivarlo en otro grupo. **Nuevo grupo** también está ahí, y en el menú de los tres puntos de la parte superior de la página.
 4. Elija **Mi valoración** y dé de una a cinco estrellas, o **Sin valoración** para borrarlas.
 5. Escriba en **Buscar mis lugares** para encontrar uno. El botón de orden ofrece **Mi orden**, **Usados recientemente**, **Mejor valorados** y **A–Z**; con **Todos**, **Activos**, **Solicitudes y visitas** y **Pasados** elige cuáles ve.
 
-![](assets/help/images/user-me-organise--favourite.es.b8fa17aa9.jpg)
+![](assets/help/images/user-me-organise--favourite.es.bee5c9eb1.jpg)
 
 **Conviene saber**
 
@@ -412,6 +412,8 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en [Privacidad y cuenta](app:/me/account), en **Lo que muestra Yo**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Hoy**, **Mis lugares** y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-calendar) · Sam reserva un escritorio a las 9:00 e imparte yoga a las 18:00. Compara su calendario con la reserva que ve North Desk.
+
+![](assets/help/images/user-me-calendar.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -432,6 +434,8 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 **Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
 **Sus clases en su lista.** En [Mis datos](app:/me/data?view=reservations) › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**. **Próximas**, **Pasadas** y **Canceladas**, el periodo y el negocio acotan unas y otras. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. Toque una clase para leerla y para usar **Cancelar la reserva** o **Renunciar**; **Aceptar la plaza** está en la propia clase. Cada uno de estos botones actúa en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
+
+![](assets/help/images/user-me-reservations.es.bee5c9eb1.jpg)
 
 **Conviene saber**
 
@@ -1609,7 +1613,7 @@ Usted quiere que los administradores eliminen sus propias reservas sin esperar.
 
 Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio o el servidor al que pertenezcan.
 
-![](assets/help/images/user-collaborate-messages.es.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -1635,7 +1639,7 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 
 Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 
-![](assets/help/images/user-collaborate-messages-new.es.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages-new.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -1644,11 +1648,11 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 3. Toque a la persona; se abre la conversación.
 4. Para un grupo, elija **Nuevo grupo** en el menú de los tres puntos de arriba, póngale un **Nombre del grupo**, **Añadir personas** y toque **Crear grupo**.
 
-![](assets/help/images/user-collaborate-messages-group.es.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-messages-group.es.bee5c9eb1.jpg)
 
 **Conviene saber**
 
-- Encuentra a las personas que han elegido ser localizables: cada persona decide en **Quién puede iniciar una conversación conmigo**.
+- Encuentra a las personas que han elegido ser localizables: cada persona decide en **¿Quién puede escribirme?**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
 - Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
@@ -1671,7 +1675,7 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 **Conviene saber**
 
 - La página lo dice claramente: estas personas están fuera de aquellas por las que usted eligió ser localizable, y no se les informa de lo que usted decida.
-- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **Quién puede iniciar una conversación conmigo**.
+- Quién puede escribirle primero se fija en [Privacidad y cuenta](app:/me/account), en **¿Quién puede escribirme?**.
 
 **Véase también:** [Bloquear a alguien](help:user.collaborate.block) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -1681,7 +1685,7 @@ Alguien de quien usted no eligió recibir noticias le ha escrito, y usted decide
 
 Usted quiere que una persona deje de verle y de escribirle.
 
-![](assets/help/images/user-collaborate-me-privacy--blocked.es.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-me-privacy--blocked.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -1725,7 +1729,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 
 Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus anfitriones.
 
-![](assets/help/images/user-collaborate-discover.es.b52c27427.jpg)
+![](assets/help/images/user-collaborate-discover.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -1771,7 +1775,7 @@ Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una s
 
 Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras sobre usted.
 
-![](assets/help/images/user-collaborate-me-privacy--public-profile.es.b8fa17aa9.jpg)
+![](assets/help/images/user-collaborate-me-privacy--public-profile.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -1782,7 +1786,7 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 
 **Conviene saber**
 
-- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre. Su profesión y su presentación solo aparecen mientras **Sobre mí** se muestre a **Cualquiera con sesión iniciada**. Los datos de contacto, la presencia y los espacios siguen siendo privados.
+- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre. Su profesión y su presentación solo aparecen mientras **Profesión y biografía** se muestre a **Cualquiera con sesión iniciada**. Los datos de contacto, la presencia y los espacios siguen siendo privados.
 - Un enlace a un perfil retirado o desconocido dice **Este perfil no es público.**
 - **Cómo me ven los demás** muestra una vista previa de lo que ve cada público.
 
@@ -1872,9 +1876,9 @@ Usted quiere el inglés en un espacio y el francés en los demás, o un tema osc
 
 Usted quiere que le reconozcan en el directorio, en el plano y en los mensajes.
 
-![](assets/help/images/user-profile-settings-photo.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-photo.es.bee5c9eb1.jpg)
 
-![](assets/help/images/user-profile-settings-photo-sheet.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-photo-sheet.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -1982,7 +1986,7 @@ Usted quiere saber en qué condiciones se le factura.
 
 Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de compartir el número.
 
-![](assets/help/images/user-profile-settings-whatsapp.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-whatsapp.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -1993,7 +1997,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 **Conviene saber**
 
 - Dice **No compartido** hasta que lo fije.
-- Quién ve el número se decide en **WhatsApp y correo**, dentro de [Quién me ve](help:user.privacy.audiences).
+- Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](help:user.privacy.audiences).
 - La fila solo aparece cuando su espacio usa WhatsApp.
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences)
@@ -2090,7 +2094,7 @@ Usted quiere iniciar sesión escaneando su credencial en lugar de escribir su co
 
 Usted quiere la app en su propio idioma.
 
-![](assets/help/images/user-profile-settings-language.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-language.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2110,7 +2114,7 @@ Usted quiere la app en su propio idioma.
 
 Usted quiere la app más clara o más oscura.
 
-![](assets/help/images/user-profile-settings-theme.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-theme.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2148,7 +2152,7 @@ Usted prefiere la barra inferior, o el menú que conoce de la web.
 
 Usted quiere que los importes y las fechas se escriban como usted los lee, sea cual sea el idioma de la app.
 
-![](assets/help/images/user-profile-settings-regional-formats.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-regional-formats.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2170,7 +2174,7 @@ Usted quiere que los importes y las fechas se escriban como usted los lee, sea c
 
 Usted prefiere las horas en formato de 24 o de 12 horas.
 
-![](assets/help/images/user-profile-settings-clock.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-clock.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2191,7 +2195,7 @@ Usted prefiere las horas en formato de 24 o de 12 horas.
 
 Usted está de viaje y quiere las horas tal como las marca su propio reloj.
 
-![](assets/help/images/user-profile-settings-device-zone.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-device-zone.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2212,7 +2216,7 @@ Usted está de viaje y quiere las horas tal como las marca su propio reloj.
 
 Usted ocultó los consejos de ayuda y ahora quiere recuperarlos.
 
-![](assets/help/images/user-profile-settings-restore-hints.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-restore-hints.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2252,7 +2256,7 @@ Usted escanea credenciales con una tableta fijada a la pared cuya cámara traser
 
 Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, además de con su correo.
 
-![](assets/help/images/user-profile-settings-linked-accounts.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-settings-linked-accounts.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2272,9 +2276,9 @@ Usted quiere iniciar sesión con otra identidad, como una cuenta de Google, adem
 
 Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realmente.
 
-![](assets/help/images/user-privacy-overview.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-overview.es.bee5c9eb1.jpg)
 
-![](assets/help/images/user-privacy-visibility.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-visibility.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2295,13 +2299,13 @@ Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realme
 
 Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía, sus datos de contacto y su presencia.
 
-![](assets/help/images/user-privacy-audiences--card.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-audiences--card.es.bee5c9eb1.jpg)
 
 **Pasos**
 
 1. Abra [Privacidad y cuenta](app:/me/account) y vaya a **Quién me ve**.
-2. Toque un elemento: **Sobre mí**, **Nombre y foto**, **Profesión y biografía**, **WhatsApp y correo**, **Hoy en el lugar** o **Quién puede iniciar una conversación conmigo**.
-3. Elija un público, por ejemplo **Nadie**, **Miembros de mis lugares** o **Miembros de lugares elegidos**, marque los lugares si eligió algunos y toque **Guardar**.
+2. Debajo de cada elemento están sus públicos: **Nombre y foto**, **Profesión y biografía**, **¿Quién puede ver mis datos de contacto?**, **Hoy en el lugar**, **¿Quién puede escribirme?** y **Mis horas ocupadas**.
+3. Toque un público, por ejemplo **Nadie** o **Miembros de mis lugares**: se aplica al momento. **Miembros de lugares elegidos** abre la lista de sus lugares; marque algunos y toque **Guardar**.
 4. Compruebe **Cómo me ven los demás**: muestra su perfil tal como lo lee cada uno de ellos.
 
 **Conviene saber**
@@ -2309,7 +2313,7 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
 - **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **WhatsApp y correo** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -2348,7 +2352,7 @@ Quiere saber qué negocios le conocen, en qué calidad y desde cuándo, y qué p
 
 Usted quiere una página con su nombre y unas pocas palabras que la gente pueda leer sin una cuenta.
 
-![](assets/help/images/user-privacy-public-profile.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-public-profile.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2369,7 +2373,7 @@ Usted quiere una página con su nombre y unas pocas palabras que la gente pueda 
 
 Usted quiere una copia de todo lo que DesKilo guarda sobre usted.
 
-![](assets/help/images/user-privacy-export.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-export.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2390,7 +2394,7 @@ Usted quiere una copia de todo lo que DesKilo guarda sobre usted.
 
 Usted quiere dejar un espacio y que se borren sus datos.
 
-![](assets/help/images/user-privacy-erase.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-erase.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2412,7 +2416,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 Usted quiere pedir al espacio una copia, una corrección, una limitación o la supresión, y conservar un registro.
 
-![](assets/help/images/user-privacy-requests.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-requests.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2433,7 +2437,7 @@ Usted quiere pedir al espacio una copia, una corrección, una limitación o la s
 
 Usted quiere dejar de recibir notificaciones en este dispositivo, o volver a activarlas.
 
-![](assets/help/images/user-privacy-push.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-push.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2476,7 +2480,7 @@ Usted quiere saber qué envía la app cuando algo falla, o impedirlo.
 
 Usted quiere volver a leer lo que aceptó sobre sus datos.
 
-![](assets/help/images/user-privacy-consent.es.b8fa17aa9.jpg)
+![](assets/help/images/user-privacy-consent.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -2548,6 +2552,7 @@ En este capítulo:
 - [Abra un documento](help:user.money.documents.library) de la biblioteca
 - [Envíe un gasto](help:user.money.expense) y [apruebe o rechace uno](help:user.money.expense.approve)
 - [Costes recurrentes](help:user.money.purchases.recurring): lo que la empresa paga con regularidad a sus proveedores
+- [Importar datos de un archivo](help:user.money.from-file): clientes, proveedores, artículos y existencias iniciales de otro programa
 - [Cómo se muestran los importes](help:user.money.amounts) y [sus finanzas en todos sus espacios](help:user.money.finances)
 - Para administradores de facturación: [La facturación de un vistazo](help:user.money.invoicing)
 
@@ -3832,6 +3837,8 @@ Elija **Nuevo presupuesto**, el cliente, las fechas y añada las líneas. **Guar
 
 **Las líneas forman una tabla.** En un ordenador o una tableta cada línea es una fila: **Descripción**, **Cantidad**, **Unidad**, **Precio unitario**, **Tipo de IVA** y **Total**; **Deseado para el** es una columna solo mientras las líneas tienen días propios. En un teléfono cada línea es una tarjeta. Una línea que aún no ha empezado ofrece enseguida su artículo y su servicio. Lo demás que puede tener una línea (su artículo, su servicio y su variante, adónde va la mercancía, **El precio incluye el impuesto**, para cuántas unidades es el precio, de dónde viene el precio) se abre debajo con el botón **Más sobre esta línea**; una marca en el botón dice que ahí hay algo indicado, y una línea a la que le falta algo de esto se abre sola. Debajo de un precio unitario que incluye el impuesto pone **IVA incluido**. El tabulador recorre la fila en el orden de lectura, y la tecla Intro en el precio unitario de la última línea, o en su número, empieza la siguiente. Un pedido y una factura sin mes se escriben igual.
 
+![](assets/help/images/user-money-quotes.es.bee5c9eb1.jpg)
+
 **Un borrador puede esperar sin terminar.** **Guardar borrador** conserva también un presupuesto a cuyas líneas aún les falta un texto, un artículo, una variante, una cantidad, un precio o una unidad. Nada se rellena por usted: un precio que deja sin indicar queda vacío, no es 0, y un artículo cuyas variantes tienen precios propios no tiene precio hasta que elija la variante. En lugar del total, el presupuesto dice entonces **Total cuando cada línea tenga un precio**. La página nombra la primera línea en la que falta algo y dice qué hacer allí; **Ir al campo** le lleva hasta él. **Enviar** no envía nada mientras falte una parte, ni en el editor ni en la página del presupuesto, donde **Ir al campo** abre el editor en ese campo.
 
 Si el cliente quiere los artículos para un día concreto, indique **Deseado para el**. Ese día vale entonces para cada línea: todas lo muestran, bloqueado, hasta que usted lo borre y dé a las líneas sus propios días. No puede ser anterior a la fecha del presupuesto. Un pedido hecho a partir del presupuesto toma ese día, salvo que ya haya pasado.
@@ -3946,6 +3953,49 @@ El presupuesto, la factura y los pagos quedan exactamente como están: el servic
 Un servicio comprometido directamente se factura desde su página. **Facturarlo** abre una nueva factura con el cliente y la línea del servicio ya escritos: indique el precio, revísela y **Emitir la factura**; la línea emitida queda vinculada al servicio, que se abre de nuevo con la factura en **Facturado en**. Si lo facturó de otro modo, **Vincular una factura** lista las líneas de las facturas emitidas a ese cliente: elija la que lo facturó. Una línea ya vinculada a otro servicio, o la de otro cliente, se rechaza y no se vincula nada.
 
 Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a leer y lo intenta de nuevo; si no llegó respuesta, se reenvía la misma solicitud y el servidor la atiende una sola vez.
+
+### Importar datos de un archivo
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus mercancías sin escribirlos uno a uno.
+
+![](assets/help/images/user-money-from-file.es.b4b5360e5.jpg)
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque [Importar datos de un archivo](app:/settings/master-data/files).
+2. En la tarjeta de lo que importa, toque **Obtener la plantilla**.
+3. Escriba una línea por ficha y guarde la tabla como libro de Excel (.xlsx) o como CSV.
+4. En la misma tarjeta, toque **Elegir un archivo** y tome su tabla.
+5. Toque el botón que dice cuántas líneas se han leído, por ejemplo **Comprobar 8 líneas**.
+6. Lea el resultado: lo que se puede importar, lo que ya existe y las líneas que se rechazan. Todavía no se ha escrito nada.
+7. Toque el botón que dice cuántas fichas se importan, por ejemplo **Importar 6 clientes** o **Pasar 5 artículos a existencias**.
+
+![](assets/help/images/user-money-from-file-checked.es.b4b5360e5.jpg)
+
+![](assets/help/images/user-money-from-file-checked--wide.es.b4b5360e5.jpg)
+
+**El orden.** La página muestra cuatro clases de datos en el orden en que se importan: **Clientes**, **Proveedores**, **Artículos**, **Existencias iniciales**. Los artículos van antes que las existencias, porque una línea de existencias nombra su artículo por su número en el sistema anterior.
+
+**La plantilla.** Su primera fila nombra las columnas; déjela como está. Las dos filas siguientes empiezan por # y no se leen: los títulos en su idioma y un ejemplo. Escriba sus propias líneas debajo.
+
+**Las líneas rechazadas.** Cada una dice por qué, por ejemplo porque falta un nombre o porque un número aparece dos veces. Las demás líneas se pueden importar sin ella. **Guardar las líneas rechazadas** le da una tabla solo con esas líneas, cada una con su fila en el archivo y el motivo. Corríjalas en esa tabla e impórtela como cualquier otra.
+
+**Números antiguos y nuevos.** Cuando se han importado clientes, proveedores o artículos, **Guardar los números antiguos y nuevos** le da una tabla con el número en el sistema anterior junto al número actual. En un artículo es el código de barras.
+
+**Anular la importación de un archivo.** Abra el archivo en **Archivos importados hasta ahora** y elija **Más** → **Anular la importación de este archivo**. La aplicación pregunta **¿Anular la importación de este archivo?** y dice qué ocurre. Elija **Anular la importación** o **Dejarlo como está**. Los clientes y los proveedores quedan archivados, los artículos quedan desactivados y las cantidades vuelven a salir de las existencias con un movimiento propio. No se elimina nada, y el mismo archivo se puede importar de nuevo. Mientras una de las fichas esté en uso, por ejemplo un cliente que tiene una factura, la importación no se anula, y la página enumera lo que lo impide.
+
+**Conviene saber**
+
+- Ve las tarjetas de lo que también puede crear a mano: los clientes con **Gestionar clientes facturados**, los proveedores con **Registrar facturas de proveedor**, los artículos con **Entrar y sacar mercancías del almacén**, las existencias iniciales con este derecho y **Aprobar ajustes de existencias**.
+- Los miembros, las reservas, las facturas y las listas de precios no se importan de un archivo, y las columnas son las de la plantilla.
+- Un archivo suele tener como máximo 10.000 líneas; divida uno más largo. El contenido de las líneas suele quedarse 30 días en el servidor; después solo quedan el número en el sistema anterior, el resultado y la ficha. Quien tiene **Editar la configuración del espacio** cambia ambos en [Espacio](app:/workspace-settings?section=business): **Líneas de un archivo de otro sistema** y **Días que se guardan los valores de ese archivo**.
+- Si se corta la conexión, no se pierde nada: **Continuar** sigue donde se detuvo, y nada se importa dos veces.
+
+> **Consejo** En la Demo, **Tomar un ejemplo** en cada tarjeta trae una tabla ya rellenada.
+
+**Véase también:** [Datos maestros](help:user.workspace.settings.master-data) · [Existencias](help:user.money.stock)
 
 ### Existencias
 
@@ -4508,12 +4558,14 @@ Quiere leer una cifra sin dudar de lo que incluye.
 
 Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatorios en un solo lugar.
 
+![](assets/help/images/user-money-finances.es.bee5c9eb1.jpg)
+
 **Pasos**
 
 1. Abra [Mis finanzas](app:/me/data?view=finances) en Yo: están en **Mis datos**, detrás de su foto. Desde las finanzas de un espacio, la tarjeta **Sus finanzas en todos sus espacios** también lleva allí.
 2. Elija **Pendiente**, **Pagadas**, **Pagos** o **Recordatorios**.
 3. Si pertenece a varios negocios, pulse uno en la misma línea para ver solo sus documentos. El periodo y el tipo de documento están encima, al final de la línea.
-4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera.
+4. Pulse una factura para abrirla en el negocio que la emitió. **Pagar** la paga en línea; **He pagado**, en su menú de los tres puntos, indica que la pagó de otra manera. En un teléfono, **Pagar** también está en ese menú.
 
 **Conviene saber**
 
@@ -5241,6 +5293,8 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 - Solo ve una tarjeta si puede abrir su pantalla: su función está activada y tiene su permiso.
 - Un número que no se puede leer lo dice, con **Reintentar**; nunca se muestra como 0.
+
+**Véase también:** [Importar datos de un archivo](help:user.money.from-file)
 
 #### Medidas e impuestos
 
@@ -8994,7 +9048,7 @@ En este capítulo:
 
 Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un espacio puede venir en pareja: una cara de pruebas y una cara real, con el mismo nombre.
 
-![](assets/help/images/user-advanced-environments.es.b8fa17aa9.jpg)
+![](assets/help/images/user-advanced-environments.es.bee5c9eb1.jpg)
 
 **Pasos**
 
@@ -9795,6 +9849,8 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
 3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
+**¿Listas de otro programa?** La guía de configuración lo pregunta al final cuando usted puede importar algo. Desde ahí se llega a [Importar datos de un archivo](app:/settings/master-data/files): sus clientes, sus proveedores y sus mercancías vienen de tablas, y cada línea se comprueba antes de que se escriba nada ([cómo funciona](help:user.money.from-file)). Las facturas que sus clientes aún no han pagado no se importan. Cóbrelas en el sistema anterior hasta que estén pagadas; en DesKilo empieza con una lista de facturas vacía.
+
 **Conviene saber**
 
 - Nada cambia hasta **Usar esto**; entonces el tipo de negocio, el tipo de tienda y las funciones se guardan juntos. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
@@ -10328,6 +10384,8 @@ Usted quiere poder cambiar de idea más adelante, así que necesita saber qué n
 
 Desactivar una función detiene lo nuevo. No borra ni un solo registro: facturas, reservas, mensajes, roles y ajustes se quedan donde están, y volver a activar la función los recupera. Lo ya hecho, hecho está: una factura emitida mientras la función estaba activada conserva lo que dice.
 
+El detalle de una función dice en **Cuando está desactivada** qué significa para ella: en la mayoría desaparecen sus páginas y botones, y en algunas el servidor rechaza además todo lo nuevo. Cuando un valor guardado se sigue aplicando, como en **Horario laboral** o **Gestión del IVA**, su fila en la lista lo dice mientras el interruptor esté desactivado.
+
 Detrás de esto, DesKilo clasifica las acciones de una función conmutable en tres tipos:
 
 | Tipo | Qué le hace el interruptor | Ejemplo |
@@ -10593,7 +10651,7 @@ Otras cosas que una función puede esperar no están en esta pantalla. Una funci
 **Conviene saber**
 
 - Si otra persona cambió las funciones mientras usted miraba, la aplicación no escribe nada y lo dice: «Las funciones cambiaron mientras tanto, así que no se guardó nada.» Vuelva a mirar la lista y accione de nuevo.
-- **Modificadas** cuenta los interruptores que difieren del valor por defecto del registro. En un espacio nuevo ya muestra un número (las funciones de Plataforma que arrancan desactivadas), así que no es un recuento de sus propios cambios.
+- **Modificadas** cuenta los interruptores que difieren de aquello con lo que empieza un negocio nuevo de su tipo. En un espacio nuevo es 0.
 - Solo un propietario o un copropietario puede escribir las funciones. El servidor lo vuelve a comprobar en el momento de escribir.
 
 **Véase también:** [Activar y desactivar procesos enteros](help:user.features.processes) · [Un interruptor de función](help:user.features.switch)
@@ -10649,7 +10707,6 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Datos personales** | Nombre, dirección, teléfono e identificadores que imprimen las cartas. | | Los miembros |
 | **Perfiles gestionados** | Miembros sin cuenta, a quienes se reserva y se factura. | **Directorio de miembros** | Administrador/a |
 | **Ficha de socio** | Una página por miembro. | **Directorio de miembros** | Nadie |
-| **Visitas de invitados** | Una persona que no es miembro puede pedir visitar. | | Quien admite las visitas |
 | **Modo quiosco** | Una tableta de pared fijada al plano en vivo. | Una tableta y un miembro de quiosco | Propietario |
 | **Credenciales RFID / NFC** | Entrar acercando una tarjeta. | **Modo quiosco**, Android con NFC, credenciales emitidas | Propietario |
 | **Credenciales QR** | Tarjetas de credencial QR imprimibles. | **Modo quiosco** | Propietario |

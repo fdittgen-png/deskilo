@@ -180,6 +180,7 @@
 <li>Tocchi <strong>Che tipo di attività è?</strong> e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto <strong>È anche… (facoltativo)</strong>.</li>
 <li>Legga i due elenchi, <strong>Si attiva</strong> e <strong>Si disattiva</strong>. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un <strong>Negozio</strong> sceglie qui anche il suo tipo. Poi tocchi <strong>Usa questo</strong>.</li>
 </ol>
+<p><strong>Elenchi da un altro programma?</strong> La guida alla configurazione lo chiede alla fine, quando Lei può importare qualcosa. Da lì si arriva a <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/master-data/files">Importare dati da un file</a>: i Suoi clienti, i Suoi fornitori e le Sue merci vengono da tabelle, e ogni riga viene controllata prima che sia scritto qualcosa (<a href="it.html#user.money.from-file">come funziona</a>). Le fatture che i Suoi clienti non hanno ancora pagato non si importano. Le incassi nel vecchio sistema finché non sono pagate; in DesKilo comincia con un elenco di fatture vuoto.</p>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Nulla cambia prima di <strong>Usa questo</strong>; allora il tipo di attività, il tipo di negozio e le funzioni vengono salvati insieme. Scegliere un tipo più tardi propone di nuovo e non cambia mai nulla in silenzio.</li>
@@ -844,6 +845,7 @@
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html">Un interruttore di funzionalità</a> · <a href="it.html#user.features.processes">Attivare o disattivare interi processi</a></p>
 </div></article><article class="section no-media" id="setup.features.off" data-roles="owner coowner"><header><h3>Disattivare non cancella nulla <a class="permalink" href="#setup.features.off" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-coowner">Comproprietario</span></div></header><div class="body"><p>Vuole poter cambiare idea in seguito, quindi deve sapere che cosa un interruttore non tocca.</p>
 <p>Disattivare una funzionalità blocca le nuove operazioni. Non cancella nemmeno un dato: fatture, prenotazioni, messaggi, ruoli e impostazioni restano dove sono, e riattivando la funzionalità tornano disponibili. Ciò che è già stato fatto resta fatto: una fattura emessa mentre la funzionalità era attiva conserva quanto riporta.</p>
+<p>Il dettaglio di una funzionalità dice sotto <strong>Quando è disattivata</strong> che cosa significa per essa: per la maggior parte spariscono le sue pagine e i suoi pulsanti, e per alcune il server rifiuta anche ogni novità. Dove un valore salvato continua a valere, come per <strong>Orario di lavoro</strong> o <strong>Gestione IVA</strong>, la sua riga nell’elenco lo dice finché l’interruttore è disattivato.</p>
 <p>Dietro le quinte, DesKilo suddivide le azioni di una funzionalità attivabile in tre tipi:</p>
 <table>
 <thead>
@@ -1208,7 +1210,7 @@
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Se qualcun altro ha modificato le funzionalità mentre le guardava, l’app non scrive nulla e lo dice: «Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla.» Riguardi l’elenco e riprovi.</li>
-<li><strong>Modificate</strong> conta gli interruttori che differiscono dal valore predefinito del registro. In un nuovo spazio mostra già un numero (le funzionalità Piattaforma che partono disattivate), quindi non è un conteggio delle sue modifiche.</li>
+<li><strong>Modificate</strong> conta gli interruttori che differiscono da ciò con cui parte una nuova attività del suo tipo. In un nuovo spazio è 0.</li>
 <li>Solo un proprietario o un comproprietario può scrivere le funzionalità. Il server ricontrolla nel momento della scrittura.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html#user.features.processes">Attivare o disattivare interi processi</a> · <a href="it.html">Un interruttore di funzionalità</a></p>
@@ -1362,12 +1364,6 @@
 <td>Una pagina per ogni membro.</td>
 <td><strong>Elenco dei membri</strong></td>
 <td>Nessuno</td>
-</tr>
-<tr>
-<td><strong>Visite degli ospiti</strong></td>
-<td>Una persona che non è membro può chiedere di fare visita.</td>
-<td></td>
-<td>Chi ammette le visite</td>
 </tr>
 <tr>
 <td><strong>Modalità chiosco</strong></td>

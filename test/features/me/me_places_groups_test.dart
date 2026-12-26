@@ -84,11 +84,12 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
 }
 
-/// Carries the Atelier card onto [group]: held first when [hold].
+/// Carries the Atelier card onto [group]: held first when [hold]. Without [carried] the same movement takes nothing up.
 Future<void> _carry(
   WidgetTester tester,
   String group, {
   required bool hold,
+  bool carried = true,
 }) async {
   final target = _key('me-places-group-$group');
   await tester.ensureVisible(target);
@@ -104,8 +105,23 @@ Future<void> _carry(
   await tester.pump();
   await gesture.moveTo(to);
   await tester.pump();
+  if (carried) {
+    _expectGround(tester);
+  } else {
+    expect(_key('me-place-carried'), findsNothing);
+  }
   await gesture.up();
   await tester.pumpAndSettle();
+}
+
+/// The carried place is under the hand, on a ground of its own: what it passes over does not show through its words.
+void _expectGround(WidgetTester tester) {
+  final card = _key('me-place-carried');
+  expect(card, findsOneWidget, reason: 'the place is taken up');
+  expect(find.descendant(of: card, matching: _atelier), findsOneWidget);
+  final ground = tester.widget<Material>(card);
+  expect(ground.type, isNot(MaterialType.transparency));
+  expect(ground.color?.a, 1);
 }
 
 /// Opens what the person keeps about the Atelier, behind its three dots.
@@ -159,7 +175,7 @@ void main() {
     'on a phone a quick drag scrolls: nothing moves without the hold',
     (tester) async {
       final store = await _pump(tester, _phone);
-      await _carry(tester, _studio.id, hold: false);
+      await _carry(tester, _studio.id, hold: false, carried: false);
       expect(store.prefs.groupOf, isEmpty);
     },
   );
@@ -199,6 +215,28 @@ void main() {
       tester.getSemantics(_key('me-spaces-sort-alphabet')),
       isSemantics(isChecked: true),
     );
+  });
+
+  testWidgets('who chooses My order before moving a place starts from what the page shows, and the choice holds', (tester) async {
+    final store = await _pump(tester, _desk);
+    await _tap(tester, 'me-spaces-sort');
+    await _tap(tester, 'me-spaces-sort-alphabet');
+    List<String> shown() {
+      final cards = {for (final id in [_one, _two]) id: tester.getTopLeft(_key('my-space-$_home:$id'))};
+      return cards.keys.toList()
+        ..sort((a, b) {
+          final (p, q) = (cards[a]!, cards[b]!);
+          return p.dy == q.dy ? p.dx.compareTo(q.dx) : p.dy.compareTo(q.dy);
+        });
+    }
+
+    final before = shown();
+    await _tap(tester, 'me-spaces-sort');
+    await _tap(tester, 'me-spaces-sort-${SpaceSort.byHand.wire}');
+    expect(store.prefs.shownSort, SpaceSort.byHand);
+    expect(shown(), before);
+    await _tap(tester, 'me-spaces-sort');
+    expect(tester.getSemantics(_key('me-spaces-sort-${SpaceSort.byHand.wire}')), isSemantics(isChecked: true));
   });
 
   testWidgets(

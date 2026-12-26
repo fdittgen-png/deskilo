@@ -4,7 +4,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Un taux est une famille de versions datées : un changement par la loi ajoute la nouvelle valeur à sa date, l'ancienne reste sur toute prestation antérieure, rien n'est repointé. Désactivé : une valeur par taux.",
+  "featureVatRateHistoryDesc": "Un taux est une famille de versions datées : un changement par la loi ajoute la nouvelle valeur à sa date, l'ancienne reste sur toute prestation antérieure, rien n'est repointé.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -12,7 +12,7 @@
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Qui est l'acheteur pour la TVA, réglé sur chaque membre : TVA nationale, autoliquidation, hors UE, ou exonéré avec le motif imprimé. Désactivé : la règle automatique seule.",
+  "featureVatCounterpartyDesc": "Qui est l'acheteur pour la TVA, réglé sur chaque membre : TVA nationale, autoliquidation, hors UE, ou exonéré avec le motif imprimé.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },

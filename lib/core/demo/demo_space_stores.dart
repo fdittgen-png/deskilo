@@ -63,6 +63,7 @@ import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_activities.dart' show demoStudioTutorSupplier;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
+import 'seed/demo_take_on_seed.dart' show demoPracticeSuppliers;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
 import 'seed/purchasing/demo_arrived_einvoices_seed.dart';
@@ -223,10 +224,15 @@ DemoSpaceStores _leipzig(DemoFixture fixture) {
 }
 
 /// #3863 — the practice's own purchases and books: it recorded no purchase
-/// yet, and its one supplier is the linked business Kessler Conseil.
+/// yet. Its suppliers are the linked business Kessler Conseil and those a file
+/// brought.
 DemoSpaceStores _practice(DemoFixture fixture) {
   final buying = DemoPurchasing(
-    suppliers: FakeSupplierRepository()..suppliers.add(demoPracticeKesslerSupplier()),
+    suppliers: FakeSupplierRepository()
+      ..suppliers.addAll([
+        demoPracticeKesslerSupplier(),
+        ...demoPracticeSuppliers.values,
+      ]),
     inbox: FakeEInvoiceInboxRepository(),
     purchases: FakePurchaseRepository(
       actor: () => fixture.activeMemberId,

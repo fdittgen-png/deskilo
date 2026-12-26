@@ -59,6 +59,9 @@ begin
                     else public.document_handover_defaults(p_workspace_id, 'sales') end
             || case when v_rev.header ? 'addresses'
                     then jsonb_build_object('addresses', v_rev.header -> 'addresses') else '{}'::jsonb end
+            -- a charge the quote does without does not come back with the first save of its order
+            || case when v_rev.header ? 'charges_declined'
+                    then jsonb_build_object('charges_declined', v_rev.header -> 'charges_declined') else '{}'::jsonb end
             || jsonb_build_object('currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id))))
   returning * into v_new;
   insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)

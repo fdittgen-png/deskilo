@@ -28,6 +28,7 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/fake_my_waiting.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/replacing_overrides.dart';
 
 /// ws-1 (owner) and ws-2 (a plain member, a development space);
 /// [serverDefault] is where the person was last.
@@ -83,13 +84,14 @@ Future<GoRouter> pumpMeApp(
   TimeZoneMode? timeZoneMode,
   List<Override> extraOverrides = const [],
   bool opensOnPlan = true,
+  bool settles = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides:
+      overrides: replacingOverrides(
           standardTestOverrides(
             workspace: workspace,
             auth: auth,
@@ -111,15 +113,24 @@ Future<GoRouter> pumpMeApp(
             clock: clock,
             timeZoneMode: timeZoneMode ?? TimeZoneMode.workspace,
             opensOnPlan: opensOnPlan,
-          )..addAll([
+          ),
+          [
             if (launcher != null)
               linkLauncherProvider.overrideWithValue(launcher),
             ...extraOverrides,
-          ]),
+          ],
+      ),
       child: const DeskiloApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settles) {
+    await tester.pumpAndSettle();
+  } else {
+    // the page in front loads until the test gives its answer
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
   return GoRouter.of(tester.element(find.byType(Scaffold).first));
 }
 

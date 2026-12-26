@@ -189,6 +189,10 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.instanceWizard,
   // Project schedule: nothing to set up.
   WorkspaceFeature.projectSchedule,
+  // Bring data from a file: nothing to set up.
+  WorkspaceFeature.dataTakeOn,
+  // Delivery charges: nothing to set up.
+  WorkspaceFeature.deliveryCharges,
 };
 
 Set<WorkspaceFeature> _levelled() => {

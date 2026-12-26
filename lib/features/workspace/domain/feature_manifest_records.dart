@@ -41,4 +41,22 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1360,
   ),
+  // Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a
+  // person sees what would be refused before anything is written.
+  WorkspaceFeature.dataTakeOn: FeatureManifestEntry(
+    feature: WorkspaceFeature.dataTakeOn,
+    surface: FeatureSurface.settings,
+    tier: FeatureTier.core,
+    since: 1393,
+  ),
+  // Freight, packing and handling come onto quotes and orders with the right VAT: by themselves where you set it so, or
+  // typed by hand. A line, an order, a customer or a group can do without. Asked for.
+  WorkspaceFeature.deliveryCharges: FeatureManifestEntry(
+    feature: WorkspaceFeature.deliveryCharges,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.salesOrders,
+    defaultOn: false,
+    since: 1395,
+  ),
 };

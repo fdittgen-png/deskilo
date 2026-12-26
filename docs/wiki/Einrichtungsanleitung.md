@@ -83,6 +83,8 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
 3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
 
+**Listen aus einem anderen Programm?** Das fragt der Einrichtungsassistent an seinem Ende, wenn Sie etwas übernehmen dürfen. Von dort geht es zu [Daten aus einer Datei übernehmen](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files): Ihre Kunden, Lieferanten und Waren kommen aus Tabellen, und jede Zeile wird geprüft, bevor etwas geschrieben wird ([so geht es](Benutzerhandbuch#daten-aus-einer-datei-übernehmen)). Rechnungen, die Ihre Kunden noch nicht bezahlt haben, werden nicht übernommen. Ziehen Sie sie im alten System ein, bis sie bezahlt sind; in DesKilo beginnen Sie mit einer leeren Liste der Rechnungen.
+
 **Gut zu wissen**
 
 - Bis **Das nehmen** ändert sich nichts; dann werden die Art, die Art des Ladens und die Funktionen zusammen gespeichert. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
@@ -637,6 +639,8 @@ Sie möchten es sich später anders überlegen können und müssen daher wissen,
 
 Eine Funktion auszuschalten stoppt neue Vorgänge. Es löscht keinen einzigen Datensatz: Rechnungen, Buchungen, Nachrichten, Rollen und Einstellungen bleiben, wo sie sind, und wieder Einschalten bringt sie zurück. Was schon geschehen ist, bleibt geschehen: Eine Rechnung, die ausgestellt wurde, als die Funktion an war, behält ihren Inhalt.
 
+Die Einzelheiten einer Funktion sagen unter **Wenn sie aus ist**, was das für sie heißt: Bei den meisten entfallen ihre Seiten und Schaltflächen, bei einigen lehnt der Server zusätzlich alles Neue ab. Wo ein gespeicherter Wert weiter gilt, wie bei **Arbeitszeiten** oder **USt-Verwaltung**, sagt es ihre Zeile in der Liste, solange der Schalter aus ist.
+
 Dahinter ordnet DesKilo die Aktionen einer schaltbaren Funktion in drei Arten ein:
 
 | Art | Was der Schalter damit macht | Beispiel |
@@ -911,7 +915,7 @@ Auf anderes, worauf eine Funktion warten kann, geht dieser Bildschirm nicht ein.
 **Gut zu wissen**
 
 - Hat jemand anderes die Funktionen geändert, während Sie hinsahen, schreibt die App nichts und sagt es: „Die Funktionen haben sich inzwischen geändert, daher wurde nichts gespeichert.“ Sehen Sie die Liste noch einmal an und schalten Sie erneut.
-- **Geändert** zählt die Schalter, die vom Standard der Registry abweichen. In einem neuen Space zeigt es schon eine Zahl (die Plattformfunktionen, die ausgeschaltet starten); es ist also keine Zählung Ihrer eigenen Änderungen.
+- **Geändert** zählt die Schalter, die von dem abweichen, womit ein neues Unternehmen Ihrer Art beginnt. In einem neuen Space steht dort 0.
 - Nur ein Inhaber oder Mitinhaber kann Funktionen schreiben. Der Server prüft es im Moment des Schreibens noch einmal.
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](Benutzerhandbuch#ganze-prozesse-ein--oder-ausschalten) · [Ein Funktionsschalter](Benutzerhandbuch#ein-funktionsschalter)
@@ -969,7 +973,6 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **Persönliche Angaben** | Name, Adresse, Telefon und Kennungen, die Briefe drucken. | | Mitglieder |
 | **Verwaltete Profile** | Mitglieder ohne Konto, für die gebucht und abgerechnet wird. | **Mitgliederverzeichnis** | Administrator:in |
 | **Mitgliedsseite** | Eine Seite pro Mitglied. | **Mitgliederverzeichnis** | Niemand |
-| **Gastbesuche** | Eine Person, die kein Mitglied ist, kann um einen Besuch bitten. | | Wer Besuche zulässt |
 | **Kiosk-Modus** | Ein Wand-Tablet, das auf den Live-Plan festgelegt ist. | Ein Tablet und ein Kiosk-Mitglied | Inhaber |
 | **RFID-/NFC-Badges** | Einchecken durch Auflegen einer Karte. | **Kiosk-Modus**, Android mit NFC, ausgegebene Badges | Inhaber |
 | **QR-Badges** | Druckbare QR-Badge-Karten. | **Kiosk-Modus** | Inhaber |

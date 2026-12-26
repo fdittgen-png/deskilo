@@ -42,7 +42,7 @@ own flags: this catalogue does not invent switches for those workflows.
   for (final process in workspaceProcesses) {
     for (final subprocess in process.subprocesses) {
       for (final feature in subprocess.capabilities) {
-        row(process.key, subprocess.key, feature, 'selectable');
+        row(process.key, subprocess.key, feature, notOfferedYet[feature] ?? 'selectable');
       }
     }
   }

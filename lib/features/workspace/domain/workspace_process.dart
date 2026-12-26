@@ -32,8 +32,26 @@ const internalCapabilities = <WorkspaceFeature, String>{
       'publish, so no process of one business owns it.',
 };
 
+/// The capabilities a business decides about but cannot switch on yet, each
+/// with why. Unlike an internal capability, one a business stores on stays
+/// among the switches until it is switched off: the server acts on it, so its
+/// owner must see it and be able to end it.
+const notOfferedYet = <WorkspaceFeature, String>{
+  WorkspaceFeature.guestParticipation:
+      'No page of the app asks for a visit or admits one yet, so switching it '
+      'on would let the server take visits nobody can see.',
+};
+
+/// What no page names for a business that stores [raw] on: the internal
+/// capabilities always, and one that is not offered yet unless it is on.
+Map<WorkspaceFeature, String> hiddenCapabilities(Set<WorkspaceFeature> raw) => {
+  ...internalCapabilities,
+  for (final MapEntry(key: feature, value: why) in notOfferedYet.entries)
+    if (!raw.contains(feature)) feature: why,
+};
+
 /// #4875 -- what a business in [country] neither counts nor switches on: the
-/// internal capabilities, and a feature another country's law asks for that
+/// [hiddenCapabilities], and a feature another country's law asks for that
 /// [raw] does not hold (one stored on stays, so it can still be switched off).
 /// The switches, the process cards and their switch-on preview all read it, so
 /// both views count the same features. [asked] is the function somebody was
@@ -44,7 +62,7 @@ Map<WorkspaceFeature, String> notSelectableIn(
   Set<WorkspaceFeature> raw, {
   WorkspaceFeature? asked,
 }) => {
-  ...internalCapabilities,
+  ...hiddenCapabilities(raw),
   for (final entry in featureManifest.values)
     if (entry.feature != asked &&
         !raw.contains(entry.feature) &&
@@ -275,6 +293,7 @@ const workspaceProcesses = <WorkspaceProcess>[
             // #4178 — after the offer and the invoice: the work that is delivered.
             WorkspaceFeature.serviceFulfilment,
       WorkspaceFeature.projectSchedule,
+      WorkspaceFeature.deliveryCharges,
     ]),
     WorkspaceSubprocess('collection', [
       WorkspaceFeature.onlinePayments,
@@ -347,6 +366,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       // not with the look-and-feel switches: what it decides is whether
       // a picture of this space may carry a member's personal data.
       WorkspaceFeature.recordingPrivacy,
+      WorkspaceFeature.dataTakeOn,
     ]),
   ]),
   WorkspaceProcess('operations', [

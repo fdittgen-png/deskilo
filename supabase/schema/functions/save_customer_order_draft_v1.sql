@@ -178,6 +178,11 @@ begin
                                           v_rev.header ->> 'currency',
                                           coalesce(p_header ->> 'returns_order_id', v_o.returns_order_id::text), v_o.id,
                                           (v_rev.header ->> 'discount_percent')::numeric, v_discount_was);
+  -- the charges come last: until here every step finds a line by its place in what was sent
+  v_lines := public.document_charges_set(p_workspace_id, p_subject, p_lines, v_lines, v_stored, v_rev.header, v_on,
+                                         v_rev.header ->> 'currency',
+                                         case when p_header ? 'order_type' then coalesce(p_header ->> 'order_type', 'sales')
+                                              else v_o.order_type end);
   update public.customer_order_revisions set lines = v_lines where id = v_rev.id returning * into v_rev;
   -- the kind is the order's own: its keys are written on the order, never kept in the revision's header
   v_o := public.customer_order_type_set(p_workspace_id, v_o, p_header, v_lines);

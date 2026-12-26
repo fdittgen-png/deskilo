@@ -20,11 +20,13 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/list_detail_route.dart';
+import '../core/navigation/routes.dart';
 import '../core/text/search_match.dart';
 import '../features/money/providers/recorded_invoices.dart';
 import '../features/money/providers/supplier_providers.dart';
 import '../features/search/domain/search_result.dart';
 import '../features/search/presentation/search_palette.dart';
+import '../features/take_on/providers/take_on_providers.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/report_pages.dart';
@@ -55,7 +57,7 @@ Future<void> openSearch(
 }) => showSearchPalette(
   context,
   offers: (context, ref) =>
-      _searchOffers(context, ref, router, later: later, appRef: appRef),
+      searchOffers(context, ref, router, later: later, appRef: appRef),
   openRoute: (route) {
     // #4936 — a place opens on Reserve's plan.
     if (!openFoundPlace(appRef, router, route)) {
@@ -78,8 +80,11 @@ void _openFound(BuildContext context, GoRouter router, String route) {
   }
 }
 
-/// What [ref]'s person may find now.
-SearchOffers _searchOffers(
+/// What [ref]'s person may find now: the lines the window holds itself and
+/// the sources it asks. [router] opens a page, [later] and [appRef] a sheet
+/// once the window has closed.
+@visibleForTesting
+SearchOffers searchOffers(
   BuildContext context,
   WidgetRef ref,
   GoRouter router, {
@@ -174,6 +179,22 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
           where: '${l10n.searchKindPage} · ${l10n.uxReportsTitle}',
         ),
         () => unawaited(router.push(r.route)),
+      ),
+    );
+  }
+  // a page under Master data, with no entry of its own in the menu
+  if (ref.watch(takeOnKindsProvider).isNotEmpty) {
+    fixed.add(
+      SearchOffer(
+        SearchResult(
+          id: 'page:take-on',
+          kind: SearchKind.page,
+          source: 'pages',
+          title: l10n.featureDataTakeOnTitle,
+          where: '${l10n.searchKindPage} · ${l10n.deploymentKindMasterData}',
+        ),
+        () => unawaited(router.push(Routes.takeOn)),
+        words: l10n.searchWordsFunctionDataTakeOn,
       ),
     );
   }

@@ -180,6 +180,7 @@
 <li>Tap <strong>What kind of business is it?</strong> and choose a kind. If the business is several things, tick further kinds under <strong>It is also… (optional)</strong>.</li>
 <li>Read the two lists, <strong>Comes on</strong> and <strong>Goes off</strong>. Every line is ticked: untick what you do not want. What a line needs, or what falls with it, is named under it. A <strong>Shop</strong> also chooses its type here. Then tap <strong>Use this</strong>.</li>
 </ol>
+<p><strong>Lists from another program?</strong> The setup guide asks this at its foot when you may bring something. It leads to <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/master-data/files">Bring data from a file</a>: your customers, suppliers and goods come from tables, and every line is checked before anything is written (<a href="en.html#user.money.from-file">how it works</a>). Invoices your customers have not paid yet are not brought. Collect them in the old system until they are paid; in DesKilo you start with an empty list of invoices.</p>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Nothing changes until <strong>Use this</strong>; then the kind, the type of shop and the functions are saved together. Choosing a kind later proposes again and never switches anything silently.</li>
@@ -844,6 +845,7 @@
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.features.switch">A feature switch</a> · <a href="en.html#user.features.processes">Switch whole processes on or off</a></p>
 </div></article><article class="section no-media" id="setup.features.off" data-roles="owner coowner"><header><h3>Switching off deletes nothing <a class="permalink" href="#setup.features.off" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>You want to change your mind later, so you need to know what a switch does not touch.</p>
 <p>Switching a feature off stops new business. It does not delete a single record: invoices, bookings, messages, roles and settings stay where they are, and switching the feature on again brings them back. Something already done stays done: an invoice issued while the feature was on keeps what it says.</p>
+<p>The details of a feature say under <strong>When it is off</strong> what that means for it: for most, its pages and buttons go, and for some the server also refuses anything new. Where a value you stored keeps applying, as with <strong>Working hours</strong> or <strong>VAT management</strong>, its row in the list says so for as long as the switch is off.</p>
 <p>Behind this, DesKilo sorts the actions of a switchable feature into three kinds:</p>
 <table>
 <thead>
@@ -1208,7 +1210,7 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>If somebody else changed the features while you were looking, the app writes nothing and says so: &quot;The features changed meanwhile, so nothing was written.&quot; Look at the list again and switch again.</li>
-<li><strong>Changed</strong> counts the switches that differ from the registry default. On a new space it already shows a number (the Platform features that start off), so it is not a count of your own changes.</li>
+<li><strong>Changed</strong> counts the switches that differ from what a new business of your kind starts with. In a new space it is 0.</li>
 <li>Nobody but an owner or co-owner can write features. The server checks again at the moment of writing.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.features.processes">Switch whole processes on or off</a> · <a href="en.html#user.features.switch">A feature switch</a></p>
@@ -1362,12 +1364,6 @@
 <td>One page per member.</td>
 <td><strong>Members directory</strong></td>
 <td>Nobody</td>
-</tr>
-<tr>
-<td><strong>Guest visits</strong></td>
-<td>A person who is not a member can ask to visit.</td>
-<td></td>
-<td>Whoever admits visits</td>
 </tr>
 <tr>
 <td><strong>Kiosk mode</strong></td>

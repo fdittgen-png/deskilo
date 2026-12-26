@@ -123,7 +123,7 @@ class _ProcessOverviewState extends State<ProcessOverview> {
         if (status.matches(_filter)) status.process.key,
     };
     final hits = [
-      for (final hit in searchProcesses(l10n, _query))
+      for (final hit in searchProcesses(l10n, _query, hidden: hiddenCapabilities(widget.raw)))
         if (visible.contains(hit.processKey)) hit,
     ];
 

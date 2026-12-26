@@ -3,7 +3,7 @@
   "@settingLabelTakeOnMaxRows": {
     "description": "the name of the setting for how many lines a file brought from another system may have"
   },
-  "settingHintTakeOnMaxRows": "Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di portarlo.",
+  "settingHintTakeOnMaxRows": "Quante righe può avere un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più lungo non viene accettato; lo divida prima di importarlo.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
   },
@@ -22,5 +22,17 @@
   "searchWordsSettingTakeOnKeepDays": "importare, csv, passaggio, migrazione, vecchi dati, cancellare, privacy, conservazione",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "settingLabelTakeOnMaxBytes": "Dimensione di un file da un altro sistema",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
+  },
+  "settingHintTakeOnMaxBytes": "Quanto può essere grande un file con clienti, fornitori, articoli o giacenze iniziali da un altro sistema. Un file più grande non viene aperto; lo divida prima di importarlo.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "importare, csv, excel, foglio di calcolo, dimensione del file, troppo grande, passaggio, migrazione, cambiare programma",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   }
 }

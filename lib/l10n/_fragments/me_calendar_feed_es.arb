@@ -13,7 +13,7 @@
   "meCalendarFeedCopied": "Dirección copiada",
   "meCalendarFeedActive": "Su dirección está activa.",
   "meCalendarFeedRotate": "Nueva dirección",
-  "meCalendarFeedRotateDesc": "La dirección actual deja de funcionar: suscríbase de nuevo con la nueva.",
+  "meCalendarFeedRotateDesc": "Con una dirección nueva, esta deja de funcionar.",
   "meCalendarFeedRevoke": "Eliminar la dirección",
   "meCalendarFeedNoBackend": "Esta instalación funciona sin servidor, así que no hay dirección a la que suscribirse.",
   "meCalendarFeedBusyWord": "Ocupado",

@@ -20,11 +20,15 @@ import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
 import 'unit_conversion_sheet.dart';
 
+/// What converts to what in the business, under its units of measure.
 class UnitConversionsSection extends ConsumerWidget {
-  const UnitConversionsSection({super.key, required this.workspaceId, required this.units});
+  const UnitConversionsSection({super.key, required this.workspaceId, required this.units, this.readOnly = false});
 
   final String workspaceId;
   final List<WorkspaceUnit> units;
+
+  /// Whether the conversions are only shown: none is added, changed or deleted.
+  final bool readOnly;
 
   Future<void> _edit(BuildContext context, WidgetRef ref, UnitConversion? conversion) => showUnitConversionSheet(
     context,
@@ -64,15 +68,16 @@ class UnitConversionsSection extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         Text(l10n.unitConversionsIntro),
         const SizedBox(height: AppSpacing.sm),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            key: const ValueKey('unit-conversion-new'),
-            onPressed: list.hasValue ? () => _edit(context, ref, null) : null,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.unitConversionNew),
+        if (!readOnly)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              key: const ValueKey('unit-conversion-new'),
+              onPressed: list.hasValue ? () => _edit(context, ref, null) : null,
+              icon: const Icon(Icons.add),
+              label: Text(l10n.unitConversionNew),
+            ),
           ),
-        ),
         switch (list) {
           AsyncData(:final value) when value.isEmpty => Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
@@ -89,13 +94,15 @@ class UnitConversionsSection extends ConsumerWidget {
                   subtitle: c.needsReview
                       ? Text(l10n.unitConversionNeedsReview, key: ValueKey('unit-conversion-review-${c.fromUnit}-${c.toUnit}'))
                       : (c.authored ? Text(l10n.unitConversionAuthored) : null),
-                  onTap: () => _edit(context, ref, c),
-                  trailing: IconButton(
-                    key: ValueKey('unit-conversion-delete-${c.fromUnit}-${c.toUnit}'),
-                    tooltip: l10n.unitConversionDelete,
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => _delete(context, ref, c),
-                  ),
+                  onTap: readOnly ? null : () => _edit(context, ref, c),
+                  trailing: readOnly
+                      ? null
+                      : IconButton(
+                          key: ValueKey('unit-conversion-delete-${c.fromUnit}-${c.toUnit}'),
+                          tooltip: l10n.unitConversionDelete,
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: () => _delete(context, ref, c),
+                        ),
                 ),
             ],
           ),

@@ -7585,6 +7585,9 @@
       }
     }
   },
+  "demoTakeOnCustomers": "1001;Carpintería Olmedal;;;Camino de los Tilos 4;17600;Figueras;ES\n1002;Panadería Muelle Viejo;;;Calle del Muelle Viejo 18;17480;Rosas;ES\n1003;;Marlena;Vosa;Pasaje del Huerto 7;17001;Gerona;ES\n1004;;;;Carretera del Molino 22;17600;Figueras;ES\n1005;Librería Plumafina;;;Subida del Castillo 3;17800;Olot;ES\n1006;;Tobías;Renedal;Paseo de la Brisa 51;17300;Blanes;ES\n1007;Estudio Guijarro y Pino;;;Calle de la Capilla 9;17820;Bañolas;ES\n1002;Panadería Muelle Viejo;;;Calle del Muelle Viejo 18;17480;Rosas;ES",
+  "demoTakeOnItems": "2001;Silla plegable;45;SILLA-01;MAIN\n2002;Lámpara de escritorio;39.90;LAMPARA-01;MAIN\n2003;Cuaderno A5;6.50;CUADERNO-01;MAIN\n2004;Jarra de agua;18;JARRA-01;MAIN\n2005;Perchero;72;PERCHERO-01;DESVAN",
+  "demoTakeOnSuppliers": "501;Papelería Saucebruno;Inés Hartal;Camino de la Cantera 12;17600;Figueras;ES\n502;Tostadero Hinojal;Pedro Hinojal;Muelle de Barcas 5;17300;Blanes;ES\n503;;Lena Marisma;Calle de los Campos 40;17001;Gerona;ES\n504;Muebles Robleverde;Carlos Robleverde;Patio de la Estación 27;17800;Olot;ES\n505;Limpiezas Fuenteclara;Rosa Fuenteclara;Calle del Priorato 8;17480;Rosas;ES",
   "deployEntityBookingRules": "Reglas de reserva",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -8058,6 +8061,7 @@
   "directoryLocate": "Localizar en el mapa",
   "directoryLocating": "Localizando la dirección pública…",
   "directoryLocationMissing": "Ubicación no disponible. El propietario puede publicar coordenadas precisas.",
+  "directoryMapCredits": "Créditos del mapa",
   "directoryMapOpenFailed": "No se pudo abrir el mapa.",
   "directoryNoUpcoming": "Sin reservas próximas",
   "directoryNothingToPin": "Ninguno de estos lugares se pudo situar en el mapa.",
@@ -8134,6 +8138,8 @@
   "discoveryView": "Ver",
   "documentBuyerChange": "Cambiar",
   "documentBuyerNoAddress": "Aún sin dirección",
+  "documentChargeStopped": "línea {number}: los gastos de envío están bloqueados ({source})",
+  "documentChargesOff": "línea {number}: los gastos de envío están desactivados",
   "documentCustomerNew": "Nuevo cliente",
   "documentCustomersNoneFound": "Nadie encontrado.",
   "documentLanguageFollows": "Sigue el idioma de la aplicación",
@@ -10856,6 +10862,8 @@
   "featureDataExportDesc": "Descargue todos los datos del espacio en un libro de Excel, y los informes de análisis como archivo CSV o libro.",
   "featureDataReportDesc": "Los datos del espacio en un PDF legible: miembros, reservas por mes, registro de facturas, pagos y saldos, compras y proveedores, y el plano con sus precios. Las mismas filas que el libro de Excel, con totales.",
   "featureDataReportTitle": "Informe de datos (PDF)",
+  "featureDataTakeOnDesc": "Los clientes, los proveedores, los artículos y las existencias iniciales vienen de archivos de otro sistema. Cada línea se comprueba primero, y se ve lo que se rechazaría antes de que se escriba nada.",
+  "featureDataTakeOnTitle": "Importar datos de un archivo",
   "featureDecisionSurfaceDesc": "Un único lugar que responde «¿hay algo que me espere?», ordenado por lo que cuesta la demora: primero el dinero que se va, luego alguien que espera una respuesta. Una línea aparece solo si alguien debe decidir o actuar; una cifra sobre la que nadie puede actuar se queda en la pantalla que la tiene.",
   "@featureDecisionSurfaceDesc": {
     "description": "#1247: featureDecisionSurfaceDesc"
@@ -10872,6 +10880,8 @@
   "@featureDeletionRequestsDesc": {
     "description": "Feature-registry completeness (#502)"
   },
+  "featureDeliveryChargesDesc": "El transporte, el embalaje y la manipulación se añaden a los presupuestos y pedidos con el IVA correcto: por sí solos donde lo haya configurado, o escritos a mano. Una línea, un pedido, un cliente o un grupo puede quedar exento.",
+  "featureDeliveryChargesTitle": "Gastos de entrega",
   "featureDemoMode": "El espacio de demostración",
   "@featureDemoMode": {
     "description": "#1380 the demo workspace: featureDemoMode"
@@ -10900,6 +10910,7 @@
   "featureDetailRequires": "Requiere",
   "featureDetailTechnical": "Detalles técnicos",
   "featureDetailUsedBy": "Usada por",
+  "featureDetailWhenOff": "Cuando está desactivada",
   "featureDocuments": "Biblioteca de documentos",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -11061,7 +11072,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Cada perfil gestionado indica quién puede administrarlo: por rol, por personas nombradas o ambos. Desactivado: todo propietario y todo admin puede, como antes. La identidad está protegida en ambos casos, y cada consulta queda registrada para la persona que reciba el perfil.",
+  "featureManagedProfileAccessDesc": "Cada perfil gestionado indica quién puede administrarlo: por rol, por personas nombradas o ambos. La identidad está protegida en ambos casos, y cada consulta queda registrada para la persona que reciba el perfil.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -11185,7 +11196,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Varias direcciones: las plantas se agrupan por sede, cada sede tiene su dirección y su registro, cada socio una sede de referencia, y los documentos nombran la sede a la que se refieren. Desactivado: una sola dirección para todo el espacio.",
+  "featureMultiSiteDesc": "Varias direcciones: las plantas se agrupan por sede, cada sede tiene su dirección y su registro, cada socio una sede de referencia, y los documentos nombran la sede a la que se refieren.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -11411,7 +11422,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos. Desactivada, simplemente aplican los valores por defecto.",
+  "featureRoleManagementDesc": "La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -11654,15 +11665,15 @@
   },
   "featureUseCatalogueDesc": "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene. Activado, una reserva más allá de la parte del mes usa los bonos del miembro, primero los que caducan antes, y una anulación devuelve los usos.",
   "featureUseCatalogueTitle": "Catálogo de abonos y bonos",
-  "featureValidationChainDesc": "Una regla de validación puede pedir sus validaciones una tras otra, cada paso solicitado cuando el anterior ha pasado, y puede permitir que la propiedad —nunca un admin— valide su propio acto. Desactivado: todo se pide a la vez y nadie valida su propio evento.",
+  "featureValidationChainDesc": "Una regla de validación puede pedir sus validaciones una tras otra, cada paso solicitado cuando el anterior ha pasado, y puede permitir que la propiedad —nunca un admin— valide su propio acto.",
   "featureValidationChainTitle": "Validaciones encadenadas",
-  "featureValidationScopesDesc": "Cada regla de validación nombra quién valida: los admins, personas designadas de cualquier rol, o todos los miembros — y cuántos. Desactivado: propietario y admins como antes.",
+  "featureValidationScopesDesc": "Cada regla de validación nombra quién valida: los admins, personas designadas de cualquier rol, o todos los miembros — y cuántos.",
   "featureValidationScopesTitle": "Validadores por rol o persona",
   "featureVatCounterparty": "IVA según el cliente",
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso. Desactivado: solo la regla automática.",
+  "featureVatCounterpartyDesc": "Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -11686,7 +11697,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Cada tipo de IVA lleva el grupo fiscal de lo que grava — general, intermedio, reducido, superreducido, cero, exento, no sujeto, envase retornable, con impuestos especiales — con la categoría y la mención de exención que el grupo implica. Desactivado: simples porcentajes.",
+  "featureVatGroupsDesc": "Cada tipo de IVA lleva el grupo fiscal de lo que grava — general, intermedio, reducido, superreducido, cero, exento, no sujeto, envase retornable, con impuestos especiales — con la categoría y la mención de exención que el grupo implica.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -11702,7 +11713,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna. Desactivado: un valor por tipo.",
+  "featureVatRateHistoryDesc": "Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -11726,8 +11737,34 @@
   },
   "featureWhatsappIntegration": "Integración con WhatsApp",
   "featureWhatsappIntegrationDesc": "Los miembros comparten su número de WhatsApp en su perfil; un toque en un miembro abre el chat; el enlace del grupo en el directorio. Sin integración de WhatsApp en el servidor.",
+  "featureWhenOffAdminInvoicing": "Los admins ya no pueden emitir facturas; el propietario sigue pudiendo. Lo guardado se conserva.",
+  "featureWhenOffAutoCheckInOut": "Ya no se registra ninguna entrada ni salida por sí sola. Lo registrado se conserva.",
+  "featureWhenOffBookingPolicies": "Las reglas guardadas para reservas pasadas, reservas por minutos y salidas se siguen aplicando; solo desaparece su página.",
+  "featureWhenOffCaptureProtection": "Vuelven a ser posibles las capturas de pantalla de una conversación, y nadie recibe aviso.",
+  "featureWhenOffCoOwner": "Un copropietario nombrado conserva los derechos del propietario; solo desaparece la elección de copropietarios.",
+  "featureWhenOffDeletionRequests": "Una solicitud ya hecha sigue esperando su decisión; solo desaparece el botón para solicitudes nuevas.",
+  "featureWhenOffManagedProfileAccess": "Las personas que nombró para administrar un perfil gestionado siguen siendo las únicas que pueden; solo desaparece su elección.",
+  "featureWhenOffMemberPaymentTerms": "Las condiciones de pago guardadas para un miembro siguen fijando cuándo vencen sus facturas; solo desaparecen sus páginas.",
+  "featureWhenOffMultiSite": "Las sedes guardadas permanecen en plantas, miembros y documentos; solo desaparecen sus páginas.",
+  "featureWhenOffNfcBadges": "Una tarjeta que entregó a un miembro lo sigue identificando en un quiosco con un lector de tarjetas conectado. Solo desaparecen la página de las tarjetas, el registro de tarjetas nuevas y la lectura con la propia tableta. Revoque una tarjeta que ya no deba funcionar.",
+  "featureWhenOffNumberSequences": "Los formatos de número guardados se siguen aplicando, salvo que las facturas rectificativas se numeran con las facturas; su página desaparece.",
+  "featureWhenOffPaymentReminders": "Ya no sale ningún recordatorio por sí solo; puede seguir enviando uno a mano. Lo enviado se conserva.",
+  "featureWhenOffPersonalInfo": "Los nombres, direcciones e identificadores que guardaron los miembros se siguen imprimiendo en facturas y cartas; solo desaparece su página.",
+  "featureWhenOffPlanDecor": "Las paredes y los muebles dibujados permanecen en el plano; solo desaparece la herramienta de dibujo.",
+  "featureWhenOffPublicHolidays": "Los festivos adoptados siguen siendo días de cierre; solo desaparece la propuesta de festivos de un año.",
+  "featureWhenOffRefuses": "Sus páginas y botones desaparecen, y no se puede registrar nada nuevo. Lo guardado se conserva.",
+  "featureWhenOffRoleManagement": "Los permisos guardados para cada rol siguen decidiendo quién puede hacer qué; solo desaparece su página.",
+  "featureWhenOffShown": "Sus páginas y botones desaparecen. Lo guardado se conserva.",
+  "featureWhenOffSupplyClassification": "El lugar de prestación guardado en un servicio sigue decidiendo dónde tributa; solo desaparece su elección.",
+  "featureWhenOffValidationChain": "El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando hasta que vuelva a guardar esa regla; solo desaparece su elección.",
+  "featureWhenOffValidationScopes": "Las personas nombradas en una regla siguen siendo quienes validan hasta que vuelva a guardar esa regla; solo desaparece su elección.",
+  "featureWhenOffVatCounterparty": "El tratamiento de IVA guardado para un miembro se sigue aplicando a sus facturas; solo desaparece su elección.",
+  "featureWhenOffVatGroups": "El grupo de IVA guardado en un tipo sigue decidiendo cómo se contabiliza una venta; solo desaparece su elección.",
+  "featureWhenOffVatManagement": "Los tipos de IVA guardados se siguen aplicando a cada factura; solo desaparecen las páginas de tipos y declaraciones.",
+  "featureWhenOffVatRateHistory": "Un valor nuevo guardado para un tipo se sigue aplicando desde su fecha; solo desaparece la edición de estos valores.",
+  "featureWhenOffWorkingHours": "El horario guardado se sigue aplicando a las reservas; solo desaparece su página.",
   "featureWorkingHours": "Horario laboral",
-  "featureWorkingHoursDesc": "Configura la jornada laboral y ofrece reservas por horas exactas; desactivado se aplican los valores 8:00–17:00.",
+  "featureWorkingHoursDesc": "Configura la jornada laboral y ofrece reservas por horas exactas.",
   "featureWorkspaceBrandingDesc": "El espacio elige un color de marca del que la aplicación deriva sus temas claro y oscuro, y los colores de relleno de sus salas. Un color que haría ilegible la aplicación se rechaza con el motivo; la paleta del producto sigue siendo la predeterminada.",
   "@featureWorkspaceBrandingDesc": {
     "description": "#1289 workspace branding: the feature switch description"
@@ -12127,6 +12164,10 @@
   "@financesNothingOwed": {
     "description": "Me › Finances"
   },
+  "financesNothingOwedAsMember": "Nada que pagar como miembro.",
+  "@financesNothingOwedAsMember": {
+    "description": "Me › Finances, above open invoices billed to me as a customer"
+  },
   "financesNothingPaid": "Aún no hay facturas saldadas.",
   "@financesNothingPaid": {
     "description": "Me › Finances"
@@ -12435,6 +12476,7 @@
   "@goodsDeliveriesTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalDay": "El día de una entrega no está en el futuro ni es anterior a la confirmación del pedido, la aceptación del presupuesto o la emisión de la factura.",
   "goodsDeliveryRefusalLineWhole": "Una línea de este pedido no se puede entregar por partes: entregue todo lo que queda.",
   "goodsDeliveryRefusalMoreThanLeft": "Más de lo que queda por entregar en una línea, quizá entregado entretanto: vuelva a leer las líneas.",
   "@goodsDeliveryRefusalMoreThanLeft": {
@@ -12449,10 +12491,14 @@
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
   "goodsDeliveryRefusalOrderWhole": "Este pedido se entrega de una sola vez: falta una línea por entregar.",
+  "goodsDeliveryRefusalPickCount": "Indique exactamente tantas piezas o lotes como entrega esta línea.",
+  "goodsDeliveryRefusalPickNoPieces": "Este artículo no se lleva pieza por pieza, así que no se puede indicar una pieza concreta. Indique su lote.",
+  "goodsDeliveryRefusalPickRefused": "Un lote o una pieza indicados aquí no pueden salir en esta línea. Compruebe que son de este artículo, que están en existencias y en el lugar del que sale la mercancía.",
   "goodsDeliveryRefusalPiecesWhole": "Una línea cuyas piezas están nombradas se entrega entera.",
   "@goodsDeliveryRefusalPiecesWhole": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliveryRefusalPlace": "No se puede vender mercancía desde este lugar. Elija uno de sus propios lugares de almacén en uso.",
   "goodsDeliveryRefusalSeveralAddresses": "Estas líneas van a direcciones distintas, y una entrega va a una sola dirección. Entregue por separado las líneas de cada dirección.",
   "goodsDeliveryRefusalTracking": "El nombre del transportista o el número de seguimiento es demasiado largo o contiene un salto de línea.",
   "goodsDeliveryRefusalUnknownDelivery": "Esta entrega ya no existe. Abra la página de nuevo.",
@@ -12683,7 +12729,7 @@
   },
   "guideHostNotOnScreen": "Abra la página del paso y siga los pasos anteriores para mostrar este control.",
   "guideHostOpenLabel": "Abra «{label}».",
-  "guideHostOpenRecord": "{kind, select, absence{Abra la ausencia deseada.} bill{Abra la factura deseada.} booking{Abra la reserva deseada.} conversation{Abra la conversación deseada.} count{Abra el recuento deseado.} customer{Abra el cliente deseado.} engagement{Abra el servicio deseado.} invoice{Abra la factura deseada.} item{Abra el artículo deseado.} level{Abra la planta deseada.} member{Abra el miembro deseado.} movement{Abra el movimiento deseado.} order{Abra el pedido deseado.} organisation{Abra la organización deseada.} place{Abra el puesto deseado.} plan{Abra el plan deseado.} project{Abra el proyecto deseado.} purchaseOrder{Abra el pedido de compra deseado.} quote{Abra el presupuesto deseado.} recurringCost{Abra el coste recurrente deseado.} report{Abra el informe deseado.} request{Abra la solicitud deseada.} session{Abra la sesión deseada.} step{Abra el paso deseado.} supplier{Abra el proveedor deseado.} till{Abra la caja deseada.} vatReturn{Abra la declaración de IVA deseada.} other{Abra el elemento deseado.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Abra la ausencia deseada.} bill{Abra la factura deseada.} booking{Abra la reserva deseada.} conversation{Abra la conversación deseada.} count{Abra el recuento deseado.} customer{Abra el cliente deseado.} engagement{Abra el servicio deseado.} file{Abra el archivo deseado.} invoice{Abra la factura deseada.} item{Abra el artículo deseado.} level{Abra la planta deseada.} member{Abra el miembro deseado.} movement{Abra el movimiento deseado.} order{Abra el pedido deseado.} organisation{Abra la organización deseada.} place{Abra el puesto deseado.} plan{Abra el plan deseado.} project{Abra el proyecto deseado.} purchaseOrder{Abra el pedido de compra deseado.} quote{Abra el presupuesto deseado.} recurringCost{Abra el coste recurrente deseado.} report{Abra el informe deseado.} request{Abra la solicitud deseada.} session{Abra la sesión deseada.} step{Abra el paso deseado.} supplier{Abra el proveedor deseado.} till{Abra la caja deseada.} vatReturn{Abra la declaración de IVA deseada.} other{Abra el elemento deseado.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -12749,7 +12795,7 @@
   "guideHostUncertain": "No llegó la respuesta. Compruebe si ocurrió antes de volver a intentarlo.",
   "guideHostWaiting": "Esperando el resultado…",
   "guidePageUnnamed": "otra página",
-  "guideRecordKind": "{kind, select, absence{Ausencia} bill{Factura} booking{Reserva} conversation{Conversación} count{Recuento} customer{Cliente} engagement{Servicio} invoice{Factura} item{Artículo} level{Planta} member{Miembro} movement{Movimiento} order{Pedido} organisation{Organización} place{Puesto} plan{Plan} project{Proyecto} purchaseOrder{Pedido de compra} quote{Presupuesto} recurringCost{Coste recurrente} report{Informe} request{Solicitud} session{Sesión} step{Paso} supplier{Proveedor} till{Caja} vatReturn{Declaración de IVA} other{Elemento}}",
+  "guideRecordKind": "{kind, select, absence{Ausencia} bill{Factura} booking{Reserva} conversation{Conversación} count{Recuento} customer{Cliente} engagement{Servicio} file{Archivo} invoice{Factura} item{Artículo} level{Planta} member{Miembro} movement{Movimiento} order{Pedido} organisation{Organización} place{Puesto} plan{Plan} project{Proyecto} purchaseOrder{Pedido de compra} quote{Presupuesto} recurringCost{Coste recurrente} report{Informe} request{Solicitud} session{Sesión} step{Paso} supplier{Proveedor} till{Caja} vatReturn{Declaración de IVA} other{Elemento}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -18044,7 +18090,7 @@
   "meCalendarFeedOnce": "Cópiela ahora: solo se muestra esta vez.",
   "meCalendarFeedRevoke": "Eliminar la dirección",
   "meCalendarFeedRotate": "Nueva dirección",
-  "meCalendarFeedRotateDesc": "La dirección actual deja de funcionar: suscríbase de nuevo con la nueva.",
+  "meCalendarFeedRotateDesc": "Con una dirección nueva, esta deja de funcionar.",
   "meCalendarFeedShowBusy": "Solo horas ocupadas",
   "meCalendarFeedShowBusyDesc": "Su otro calendario muestra cuándo está ocupado, y nada más.",
   "meCalendarFeedShowFull": "Cada fecha completa",
@@ -18779,6 +18825,10 @@
   "measureUnitsIntro": "Las unidades en que se miden sus artículos, presupuestos y facturas, y cómo se convierten: 1 km = 1000 m. Las unidades básicas siempre están; añada las suyas, por ejemplo una bobina de cable de 50 m.",
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
+  },
+  "measureUnitsIntroBuiltIn": "Las unidades en que se miden sus artículos, presupuestos y facturas, y cómo se convierten: 1 km = 1000 m. Las unidades básicas siempre están.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
   },
   "measureUnitsSubtitle": "Sus propias unidades y sus conversiones",
   "@measureUnitsSubtitle": {
@@ -27160,6 +27210,11 @@
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",
   "searchWordsFunctionCustomRoles": "derechos, quién puede",
   "searchWordsFunctionCustomerQuotes": "cotización, estimación",
+  "searchWordsFunctionDataTakeOn": "importar, importación, csv, excel, hoja de cálculo, traspaso, migración, cambiar de programa",
+  "@searchWordsFunctionDataTakeOn": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionDeliveryCharges": "gastos de envío, portes, embalaje, transporte, mensajería",
   "searchWordsFunctionDocuments": "archivos, contratos, carpeta",
   "searchWordsFunctionDunning": "vencido, impagado, moroso",
   "searchWordsFunctionEinvoiceCustomerDelivery": "recibir facturas, factura de proveedor, factura recibida, factura electrónica, plataforma",
@@ -27231,6 +27286,10 @@
   "searchWordsSettingTakeOnKeepDays": "importar, csv, traspaso, migración, datos antiguos, borrar, privacidad, conservación",
   "@searchWordsSettingTakeOnKeepDays": {
     "description": "other words the setting for the days the values are kept is found by, comma separated"
+  },
+  "searchWordsSettingTakeOnMaxBytes": "importar, csv, excel, hoja de cálculo, tamaño del archivo, demasiado grande, traspaso, migración, cambiar de programa",
+  "@searchWordsSettingTakeOnMaxBytes": {
+    "description": "The words somebody may search for to find the setting of the size of a file from another system"
   },
   "searchWordsSettingTakeOnMaxRows": "importar, csv, excel, hoja de cálculo, tamaño del archivo, traspaso, migración, cambiar de programa",
   "@searchWordsSettingTakeOnMaxRows": {
@@ -29242,7 +29301,7 @@
     "description": "#2571 retention settings"
   },
   "settingHintSalesDefaultDeliveryMode": "Lo toma un presupuesto o pedido nuevo que no lo indica. La mercancía de un pedido de mostrador se entrega en el mostrador.",
-  "settingHintSalesDeliveryCharges": "Todavía no se cobra nada con este ajuste.",
+  "settingHintSalesDeliveryCharges": "Desactivado: no se añade ningún gasto de entrega, salvo que el grupo de clientes, el cliente o el pedido digan otra cosa.",
   "settingHintSalesMaxOrderDiscount": "El mayor descuento, en porcentaje, que puede darse en un pedido de cliente completo. 100 no pone límite; 0 no permite ninguno. Uno mayor se rechaza, salvo aquel con el que un pedido ya se confirmó.",
   "@settingHintSalesMaxOrderDiscount": {
     "description": "what the setting sales.max_order_discount_percent does"
@@ -29369,7 +29428,11 @@
   "@settingHintTakeOnKeepDays": {
     "description": "what the setting for the days such values are kept does"
   },
-  "settingHintTakeOnMaxRows": "Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de traerlo.",
+  "settingHintTakeOnMaxBytes": "Qué tamaño puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más grande no se abre; divídalo antes de importarlo.",
+  "@settingHintTakeOnMaxBytes": {
+    "description": "What the setting of the size of a file from another system does"
+  },
+  "settingHintTakeOnMaxRows": "Cuántas líneas puede tener un archivo con clientes, proveedores, artículos o existencias iniciales de otro sistema. Un archivo más largo no se acepta; divídalo antes de importarlo.",
   "@settingHintTakeOnMaxRows": {
     "description": "what the setting for the lines of a file brought from another system does"
   },
@@ -29771,6 +29834,10 @@
   "settingLabelTakeOnKeepDays": "Días que se guardan los valores de ese archivo",
   "@settingLabelTakeOnKeepDays": {
     "description": "the name of the setting for how many days the values of a file brought from another system are kept"
+  },
+  "settingLabelTakeOnMaxBytes": "Tamaño de un archivo de otro sistema",
+  "@settingLabelTakeOnMaxBytes": {
+    "description": "The name of the setting that bounds the size of a file from another system"
   },
   "settingLabelTakeOnMaxRows": "Líneas de un archivo de otro sistema",
   "@settingLabelTakeOnMaxRows": {
@@ -30323,6 +30390,7 @@
   "setupGuidanceTitle": "Orientación y comprobaciones",
   "setupGuideAfterGoal": "Más tarde",
   "setupGuideDone": "Hecho",
+  "setupGuideFromFile": "¿Listas de otro programa?",
   "setupGuideLevelsLink": "Elegir lo que hace su empresa",
   "setupGuideMarkDone": "Marcar como hecho",
   "setupGuideNoInvoicing": "{money, select, statements{La facturación no está elegida: los miembros reciben extractos de lo que deben y pagan según ellos. No se necesita IVA, numeración ni facturación electrónica, así que la guía no los pide.} other{La facturación no está elegida: no se necesita IVA, numeración ni facturación electrónica, así que la guía no los pide.}}",
@@ -30463,7 +30531,7 @@
   "setupLevelOutcomeAssistantOn": "Podrá dejar que un asistente de su elección actúe por usted, y grabar tareas que guíen a otros.",
   "setupLevelOutcomeBookingsMeasured": "Podrá registrar llegadas con tarjeta, código QR o una tableta de recepción y ver la ocupación del espacio.",
   "setupLevelOutcomeBookingsNone": "Podrá gestionar su negocio sin plazas reservables.",
-  "setupLevelOutcomeBookingsResources": "Podrá ofrecer salas de reuniones, aparcamiento y plantas enteras, gestionar varias sedes, recibir invitados y cerrar los días festivos.",
+  "setupLevelOutcomeBookingsResources": "Podrá ofrecer salas de reuniones, aparcamiento y plantas enteras, gestionar varias sedes y cerrar los días festivos.",
   "setupLevelOutcomeBookingsSimple": "Podrá dejar que los miembros reserven puestos y salas en su plano, dentro de su horario y sus reglas de reserva, también en serie o para otra persona.",
   "setupLevelOutcomeCommunityBasic": "Podrá llevar un directorio de miembros con sus funciones, compartir un calendario y enviar mensajes y notificaciones.",
   "setupLevelOutcomeCommunityOrganised": "Podrá compartir la titularidad, definir sus propias funciones y campos, gestionar perfiles de otras personas y aprobar solicitudes por etapas.",
@@ -34191,6 +34259,162 @@
   "tabEvents": "Eventos",
   "tabMoney": "Mis finanzas",
   "tabPlan": "Plano",
+  "takeOnAdd": "{kind, select, customers{{count, plural, one{Importar {shown} cliente} other{Importar {shown} clientes}}} suppliers{{count, plural, one{Importar {shown} proveedor} other{Importar {shown} proveedores}}} items{{count, plural, one{Importar {shown} artículo} other{Importar {shown} artículos}}} stock{{count, plural, one{Pasar {shown} artículo a existencias} other{Pasar {shown} artículos a existencias}}} other{{count, plural, one{Importar {shown} línea} other{Importar {shown} líneas}}}}",
+  "takeOnAdded": "{kind, select, customers{{count, plural, one{Se importó {shown} cliente.} other{Se importaron {shown} clientes.}}} suppliers{{count, plural, one{Se importó {shown} proveedor.} other{Se importaron {shown} proveedores.}}} items{{count, plural, one{Se importó {shown} artículo.} other{Se importaron {shown} artículos.}}} stock{{count, plural, one{{shown} artículo ya está en existencias.} other{{shown} artículos ya están en existencias.}}} other{{count, plural, one{Se importó {shown} línea.} other{Se importaron {shown} líneas.}}}}",
+  "takeOnAddingOf": "Importando {done} de {shown} {kind, select, customers{{count, plural, one{cliente} other{clientes}}} suppliers{{count, plural, one{proveedor} other{proveedores}}} items{{count, plural, one{artículo} other{artículos}}} stock{{count, plural, one{artículo} other{artículos}}} other{{count, plural, one{línea} other{líneas}}}}",
+  "takeOnAddingStopped": "La importación se detuvo en {done} de {shown} {kind, select, customers{{count, plural, one{cliente} other{clientes}}} suppliers{{count, plural, one{proveedor} other{proveedores}}} items{{count, plural, one{artículo} other{artículos}}} stock{{count, plural, one{artículo} other{artículos}}} other{{count, plural, one{línea} other{líneas}}}}",
+  "takeOnAlike": "{alike, select, name{Mismo nombre que {who}} email{Mismo correo electrónico que {who}} other{Se parece a {who}}}",
+  "takeOnAlikeUnnamed": "{alike, select, name{Mismo nombre que un registro ya existente} email{Mismo correo electrónico que un registro ya existente} other{Se parece a un registro ya existente}}",
+  "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} cliente ya existe} other{{shown} clientes ya existen}}} suppliers{{count, plural, one{{shown} proveedor ya existe} other{{shown} proveedores ya existen}}} items{{count, plural, one{{shown} artículo ya existe} other{{shown} artículos ya existen}}} stock{{count, plural, one{{shown} artículo ya estaba en existencias} other{{shown} artículos ya estaban en existencias}}} other{{count, plural, one{{shown} línea ya existe} other{{shown} líneas ya existen}}}}",
+  "takeOnAndMore": "y {shown} más",
+  "takeOnCanAdd": "{kind, select, customers{{count, plural, one{Se puede importar {shown} cliente} other{Se pueden importar {shown} clientes}}} suppliers{{count, plural, one{Se puede importar {shown} proveedor} other{Se pueden importar {shown} proveedores}}} items{{count, plural, one{Se puede importar {shown} artículo} other{Se pueden importar {shown} artículos}}} stock{{count, plural, one{{shown} artículo puede pasar a existencias} other{{shown} artículos pueden pasar a existencias}}} other{{count, plural, one{Se puede importar {shown} línea} other{Se pueden importar {shown} líneas}}}}",
+  "takeOnCanAddNone": "No se puede importar nada de este archivo",
+  "takeOnCellAt": "fila {row}, {title}",
+  "takeOnCellEmpty": "Fila {row}, {title}",
+  "takeOnCellSays": "Fila {row}, {title}: {text}",
+  "takeOnCheckLines": "{count, plural, one{Comprobar {shown} línea} other{Comprobar {shown} líneas}}",
+  "takeOnCheckTitle": "Comprobar este archivo",
+  "takeOnCheckingLines": "{count, plural, one{Comprobando {done} de {shown} línea} other{Comprobando {done} de {shown} líneas}}",
+  "takeOnCheckingStopped": "{count, plural, one{La comprobación se detuvo en {done} de {shown} línea} other{La comprobación se detuvo en {done} de {shown} líneas}}",
+  "takeOnChoose": "Elegir un archivo",
+  "takeOnChooseAgain": "Elegir el archivo de nuevo",
+  "takeOnChooseOther": "Elegir otro archivo",
+  "takeOnColumnAt": "Columna {letter}: {title}",
+  "takeOnColumnKey": "Número en el sistema anterior",
+  "takeOnColumnNewNumber": "Número actual",
+  "takeOnColumnReason": "Por qué no se añadió",
+  "takeOnColumnRemark": "Observación",
+  "takeOnColumnRow": "Fila en su archivo",
+  "takeOnColumnSubdivision": "Estado o provincia",
+  "takeOnColumnUnitCost": "Coste por unidad sin IVA",
+  "takeOnColumnUntitled": "Columna {letter}, sin título",
+  "takeOnDamaged": "Este archivo está dañado o incompleto. Ábralo en su hoja de cálculo, guárdelo con otro nombre y elija el archivo nuevo. Si tampoco se abre ahí, expórtelo otra vez del sistema anterior.",
+  "takeOnExampleFile": "Ejemplo {kind}",
+  "takeOnExampleItem": "Silla",
+  "takeOnExampleTake": "Tomar un ejemplo",
+  "takeOnFileEmpty": "El archivo no tiene líneas.",
+  "takeOnFileFingerprint": "No se pudo identificar el archivo. Elíjalo de nuevo.",
+  "takeOnFileKindUnknown": "Un archivo trae clientes, proveedores, artículos o existencias iniciales.",
+  "takeOnFileLinesMalformed": "No se pudieron leer las líneas de este archivo. Guárdelo de nuevo e impórtelo otra vez.",
+  "takeOnFileName": "El archivo necesita un nombre de 255 caracteres como máximo.",
+  "takeOnFileNothingWritten": "No se añadió nada de este archivo, así que no hay nada que retirar.",
+  "takeOnFileOther": "Este archivo ya se importó con otras líneas. Guarde su tabla como un archivo nuevo e importe ese.",
+  "takeOnFileTooMany": "El archivo tiene más líneas de las que se admiten a la vez. Divídalo.",
+  "takeOnFileTooManyOf": "El archivo tiene {rows} líneas y se admiten {max} como máximo a la vez. Divídalo en varios archivos.",
+  "takeOnFileUnchecked": "Algunas líneas de este archivo aún no se han comprobado.",
+  "takeOnFileUndone": "Este archivo se retiró. Impórtelo de nuevo para continuar.",
+  "takeOnFileUnknown": "Este archivo no se conoce aquí.",
+  "takeOnFileUnknownColumns": "El archivo tiene columnas que aquí no se conocen. Use la plantilla.",
+  "takeOnFileValuesGone": "Los valores de este archivo ya no se conservan. Impórtelo de nuevo.",
+  "takeOnFilesNone": "Todavía no se ha importado ningún archivo.",
+  "takeOnFilesTitle": "Archivos importados hasta ahora",
+  "takeOnGoOn": "Continuar",
+  "takeOnHeadings": "La fila {row} se leyó como los títulos de las columnas, y no coinciden. Use los títulos de la plantilla, guarde el archivo y elíjalo de nuevo.",
+  "takeOnHeadingsMissing": "Falta esta columna:",
+  "takeOnHeadingsRepeated": "Estas columnas están repetidas. Deje solo una de cada:",
+  "takeOnHeadingsUnknown": "Estas columnas no se conocen aquí. Cámbieles el nombre o bórrelas:",
+  "takeOnHoldsCustomers": "Un cliente por línea, con dirección, NIF y contacto.",
+  "takeOnHoldsItems": "Un artículo por línea, con unidad, precio, tipo de IVA y código de barras.",
+  "takeOnHoldsStock": "Importe primero los artículos: una línea nombra su artículo por su número en el sistema anterior.",
+  "takeOnHoldsSuppliers": "Un proveedor por línea, con dirección, NIF y contacto.",
+  "takeOnInUseAdvice": "Resuelva o elimine lo que los usa y vuelva a intentarlo, o deje el archivo como está.",
+  "takeOnInUseFirst": "Esta lista muestra {listed} de {all}.",
+  "takeOnInUseNothing": "No se ha anulado nada: {kind, select, customers{{count, plural, one{{shown} cliente está en uso.} other{{shown} clientes están en uso.}}} suppliers{{count, plural, one{{shown} proveedor está en uso.} other{{shown} proveedores están en uso.}}} items{{count, plural, one{{shown} artículo está en uso.} other{{shown} artículos están en uso.}}} stock{{count, plural, one{{shown} cantidad está en uso.} other{{shown} cantidades están en uso.}}} other{{count, plural, one{{shown} línea está en uso.} other{{shown} líneas están en uso.}}}}",
+  "takeOnInUseStopped": "Esto lo impide: {kind, select, customers{{count, plural, one{{shown} cliente está en uso.} other{{shown} clientes están en uso.}}} suppliers{{count, plural, one{{shown} proveedor está en uso.} other{{shown} proveedores están en uso.}}} items{{count, plural, one{{shown} artículo está en uso.} other{{shown} artículos están en uso.}}} stock{{count, plural, one{{shown} cantidad está en uso.} other{{shown} cantidades están en uso.}}} other{{count, plural, one{{shown} línea está en uso.} other{{shown} líneas están en uso.}}}}",
+  "takeOnIntro": "Cada línea se comprueba primero, y usted ve lo que se rechazaría antes de que se escriba nada.",
+  "takeOnKeepFailed": "No se pudo crear el archivo. Inténtelo de nuevo.",
+  "takeOnKept": "El contenido de las líneas se queda {days, plural, one{{shown} día} other{{shown} días}} en el servidor. Después solo quedan el número en el sistema anterior, el resultado y la ficha creada.",
+  "takeOnKindItems": "Artículos",
+  "takeOnKindStock": "Existencias iniciales",
+  "takeOnKindUnknown": "Otros datos",
+  "takeOnLineAddable": "Se puede importar",
+  "takeOnLineAdded": "Importada",
+  "takeOnLineKnown": "Ya existente",
+  "takeOnLineRow": "Fila {row}",
+  "takeOnLineUnchecked": "Aún sin comprobar",
+  "takeOnLinesAddable": "Se pueden importar",
+  "takeOnLinesAdded": "Importadas",
+  "takeOnLinesKnown": "Ya existentes",
+  "takeOnLinesRemarked": "Con una nota",
+  "takeOnListMore": "{list} y {shown} más",
+  "takeOnLostDigits": "Su hoja de cálculo ha acortado estos números largos. Ponga la columna como texto, escriba los números otra vez, guarde el archivo y elíjalo de nuevo.",
+  "takeOnLostError": "La fórmula de estas celdas muestra un error. Corríjala o escriba usted el valor, guarde el archivo y elíjalo de nuevo.",
+  "takeOnLostNoResult": "Estas celdas tienen una fórmula cuyo resultado no está en el archivo. Abra el archivo en su hoja de cálculo, guárdelo ahí y elíjalo de nuevo.",
+  "takeOnMixed": "Unos números llevan punto decimal, otros coma decimal, y en algunos no se puede saber. Escríbalos todos igual, guarde el archivo y elíjalo de nuevo.",
+  "takeOnMixedCommas": "Con coma decimal:",
+  "takeOnMixedOpen": "Se pueden leer de dos maneras:",
+  "takeOnMixedPoints": "Con punto decimal:",
+  "takeOnNeverDone": "{count, plural, one{El servidor no avanza: queda {shown} línea pendiente.} other{El servidor no avanza: quedan {shown} líneas pendientes.}} Lo hecho se conserva. Inténtelo más tarde.",
+  "takeOnNoLines": "No hay ninguna línea debajo de los títulos de las columnas. Escriba una línea por ficha, guarde el archivo y elíjalo de nuevo.",
+  "takeOnNoLinesSheets": "La primera hoja no tiene ninguna línea debajo de los títulos, y solo se lee la primera. Ponga la hoja correcta en primer lugar, guarde el archivo y elíjalo de nuevo. Estas hojas contienen datos:",
+  "takeOnNoTable": "Este archivo no es una tabla. Guarde su tabla como libro de Excel (.xlsx) o como CSV y elija ese archivo.",
+  "takeOnNotReached": "Se perdió la conexión. Inténtelo de nuevo: continúa donde se detuvo y nada se importa dos veces.",
+  "takeOnNotYet": "Todavía no se ha importado nada.",
+  "takeOnNotYetAfter": "{parts}. Todavía no se ha importado nada.",
+  "takeOnNothingLost": "Se cortó la conexión, pero no se ha perdido nada. Continúe: sigue donde se detuvo y nada se importa dos veces.",
+  "takeOnNumbersFileName": "Números antiguos y nuevos {file}",
+  "takeOnOldOrLocked": "Este archivo tiene contraseña o es de Excel 2003 o anterior. Ábralo en su hoja de cálculo, quite la contraseña, guárdelo como libro de Excel (.xlsx) y elija ese archivo.",
+  "takeOnOpenQuote": "En la fila {row} se abren unas comillas que nunca se cierran, y lo que sigue no se puede separar. Bórrelas o añada las que faltan, guarde el archivo y elíjalo de nuevo.",
+  "takeOnReadDecimals": "{count, plural, one{{example} ({place}) se lee como un número con tres decimales, según su formato de números.} other{{shown} números están escritos como {example} ({place}). Se leen según su formato de números, con tres decimales.}} Si no es correcto, guarde la tabla como libro de Excel (.xlsx) y elija ese archivo.",
+  "takeOnReadLines": "{count, plural, one{{shown} línea} other{{shown} líneas}}",
+  "takeOnReadNotes": "{count, plural, one{La fila {rows} es una nota y no se lee.} other{Las filas {rows} son notas y no se leen.}}",
+  "takeOnReadSheets": "{count, plural, one{Otra hoja contiene datos y no se lee: {sheets}. Para importarla también, guárdela en un archivo aparte.} other{Otras hojas contienen datos y no se leen: {sheets}. Para importarlas también, guarde cada una en un archivo aparte.}}",
+  "takeOnReadThousands": "{count, plural, one{{example} ({place}) se lee como {plain}, según su formato de números.} other{{shown} números están escritos como {example} ({place}). Se leen según su formato de números: {example} es {plain}.}} Si no es correcto, guarde la tabla como libro de Excel (.xlsx) y elija ese archivo.",
+  "takeOnReasonItemUnknown": "Ningún artículo tiene este número. Importe primero los artículos.",
+  "takeOnReasonMissing": "«{column}» está vacío.",
+  "takeOnReasonNotANumber": "«{column}» no es un número válido o tiene demasiados decimales.",
+  "takeOnReasonOpeningExists": "Este artículo ya tiene sus existencias iniciales en esta ubicación.",
+  "takeOnReasonOtherColumn": "«{column}» se rechazó y esta versión de la aplicación no puede decir por qué.",
+  "takeOnReasonOtherLine": "Esta línea se rechazó y esta versión de la aplicación no puede decir por qué.",
+  "takeOnReasonPlaceAmbiguous": "«{column}»: varias ubicaciones tienen este código. Escriba la ruta completa.",
+  "takeOnReasonPlaceUnknown": "«{column}»: ninguna ubicación tiene este código.",
+  "takeOnReasonRateAmbiguous": "La empresa tiene varios tipos de IVA activos con este porcentaje. Déjelo vacío y elija el tipo en el artículo.",
+  "takeOnReasonRateUnknown": "La empresa no tiene ningún tipo de IVA activo con este porcentaje.",
+  "takeOnReasonRepeated": "«{column}» ya está en la fila {line}.",
+  "takeOnReasonTaken": "«{column}»: otra ficha ya tiene este dato.",
+  "takeOnReasonTooLong": "«{column}» es demasiado largo.",
+  "takeOnRefusedFileName": "Líneas rechazadas {file}",
+  "takeOnRefusedLines": "{count, plural, one{{shown} línea se rechaza} other{{shown} líneas se rechazan}}",
+  "takeOnResultAddable": "{count, plural, one{{shown} se puede añadir} other{{shown} se pueden añadir}}",
+  "takeOnResultAdded": "{count, plural, one{{shown} añadida} other{{shown} añadidas}}",
+  "takeOnResultChecked": "Comprobado, aún no se ha añadido nada: {parts}",
+  "takeOnResultKnown": "{count, plural, one{{shown} ya estaba} other{{shown} ya estaban}}",
+  "takeOnResultNothing": "No se añadió nada",
+  "takeOnResultRefused": "{count, plural, one{{shown} rechazada} other{{shown} rechazadas}}",
+  "takeOnResultUnchecked": "Comprobación sin terminar",
+  "takeOnResultUndoing": "Anulación detenida",
+  "takeOnResultUndone": "Importación anulada",
+  "takeOnResultUnknown": "Esta versión de la app no conoce el estado de este archivo",
+  "takeOnResultWaiting": "{count, plural, one{Se detuvo al añadir, {shown} línea sigue esperando} other{Se detuvo al añadir, {shown} líneas siguen esperando}}",
+  "takeOnResultWaitingSome": "Se detuvo al añadir, algunas líneas siguen esperando",
+  "takeOnRowNote": "Los datos de otro sistema. Cada línea se comprueba primero.",
+  "takeOnSaveNumbers": "Guardar los números antiguos y nuevos",
+  "takeOnSaveRefused": "Guardar las líneas rechazadas",
+  "takeOnShow": "{kind, select, customers{Ver los clientes} suppliers{Ver los proveedores} items{Ver los artículos} other{Ver las existencias}}",
+  "takeOnTakeBack": "Anular la importación de este archivo",
+  "takeOnTakeBackAsk": "¿Anular la importación de este archivo?",
+  "takeOnTakeBackCustomers": "{count, plural, one{El cliente de este archivo queda archivado. No se elimina nada, y con el mismo archivo puede recuperarlo.} other{Los {shown} clientes de este archivo quedan archivados. No se elimina nada, y con el mismo archivo puede recuperarlos.}}",
+  "takeOnTakeBackDo": "Anular la importación",
+  "takeOnTakeBackItems": "{count, plural, one{El artículo de este archivo queda desactivado. No se elimina nada, y con el mismo archivo puede recuperarlo.} other{Los {shown} artículos de este archivo quedan desactivados. No se elimina nada, y con el mismo archivo puede recuperarlos.}}",
+  "takeOnTakeBackNot": "Dejarlo como está",
+  "takeOnTakeBackStock": "{count, plural, one{La cantidad de este archivo vuelve a salir de las existencias con un movimiento propio. No se elimina nada, y con el mismo archivo puede recuperarla.} other{Las {shown} cantidades de este archivo vuelven a salir de las existencias, cada una con un movimiento propio. No se elimina nada, y con el mismo archivo puede recuperarlas.}}",
+  "takeOnTakeBackSuppliers": "{count, plural, one{El proveedor de este archivo queda archivado. No se elimina nada, y con el mismo archivo puede recuperarlo.} other{Los {shown} proveedores de este archivo quedan archivados. No se elimina nada, y con el mismo archivo puede recuperarlos.}}",
+  "takeOnTakenBackAfter": "{parts}. El mismo archivo se puede importar de nuevo.",
+  "takeOnTakenBackAgain": "El mismo archivo se puede importar de nuevo.",
+  "takeOnTakenBackDone": "{kind, select, customers{{count, plural, one{{shown} cliente está archivado} other{{shown} clientes están archivados}}} suppliers{{count, plural, one{{shown} proveedor está archivado} other{{shown} proveedores están archivados}}} items{{count, plural, one{{shown} artículo está desactivado} other{{shown} artículos están desactivados}}} stock{{count, plural, one{{shown} cantidad ha salido de las existencias} other{{shown} cantidades han salido de las existencias}}} other{{count, plural, one{{shown} línea quedó anulada} other{{shown} líneas quedaron anuladas}}}}",
+  "takeOnTakenBackOn": "Importación anulada el {date}",
+  "takeOnTakingBack": "Anulando la importación: {done} de {shown} {kind, select, customers{{count, plural, one{cliente} other{clientes}}} suppliers{{count, plural, one{proveedor} other{proveedores}}} items{{count, plural, one{artículo} other{artículos}}} stock{{count, plural, one{cantidad} other{cantidades}}} other{{count, plural, one{línea} other{líneas}}}}",
+  "takeOnTakingBackNothingLost": "Se cortó la conexión, pero no se ha perdido nada. Continúe: la anulación sigue donde se detuvo.",
+  "takeOnTakingBackStopped": "La anulación se detuvo en {done} de {shown} {kind, select, customers{{count, plural, one{cliente} other{clientes}}} suppliers{{count, plural, one{proveedor} other{proveedores}}} items{{count, plural, one{artículo} other{artículos}}} stock{{count, plural, one{cantidad} other{cantidades}}} other{{count, plural, one{línea} other{líneas}}}}",
+  "takeOnTemplateFailed": "No se pudo crear la plantilla. Inténtelo de nuevo.",
+  "takeOnTemplateFile": "Plantilla {kind}",
+  "takeOnTemplateGet": "Obtener la plantilla",
+  "takeOnTitleShort": "Importar",
+  "takeOnTooLarge": "Este archivo es más grande de lo que se lee de una vez. Reparta la tabla en varios archivos y elíjalos uno tras otro.",
+  "takeOnUnknownLetters": "Los acentos de este archivo no se reconocen con seguridad, porque lo escribió un programa antiguo. Ábralo en su hoja de cálculo, compruebe que los nombres son correctos, guárdelo como libro de Excel (.xlsx) y elija ese archivo.",
+  "takeOnUsedBy": "{use, select, invoice{tiene una factura} quote{tiene un presupuesto} order{tiene un pedido} project{tiene un proyecto} stock{tiene un movimiento de existencias posterior} purchase{tiene un documento de compra} payment{tiene un pago} booking{tiene una reserva} other{se usa en otra parte de la empresa}}",
+  "takeOnValuesGoneNote": "Los valores de estas líneas ya no se conservan. Tómelos de su propio archivo por la fila y el número.",
+  "takeOnWasThere": "Ya existía",
   "taskExportActionBack": "Vuelva atrás.",
   "taskExportActionCancelReview": "Cancele la revisión sin reservar.",
   "taskExportActionChangeField": "Cambie el campo: {field}.",
