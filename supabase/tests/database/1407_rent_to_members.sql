@@ -4,7 +4,7 @@
 -- business are refused. The rent is on an invoice of its own, with the member's name and address, or on their month's invoice,
 -- never on both. A rental uses up none of the member's plan or open bookings.
 begin;
-select plan(42);
+select plan(63);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005570' || lpad(n::text, 4, '0'))::uuid;
@@ -192,6 +192,88 @@ select is(pg_temp.month_has('2027-06-05'), true, 'the month''s invoice of the me
 select is(pg_temp.month_has('2027-06-01'), false, 'and leaves out the one that has its own');
 select matches(pg_temp.save(203, '2027-06-05'), '^ERR DKI04', 'which is then not invoiced once more');
 select is(jsonb_array_length(pg_temp.open(203)), 3, 'nothing of June is left to invoice, only the three of July and August');
+
+-- ── what was agreed as a rental is ended by the business ────────────────────────────────────────────────────────────
+-- the member may book and cancel for themselves; the desk is the owner. 401 runs now, 402 and 403 are a series, 404 is a seat
+-- rented out, 405 starts in half an hour and its renter is there already
+insert into public.reservations (id, workspace_id, member_id, office_id, seat_id, starts_at, ends_at, status, checked_in_at, rented, rental_unit) values
+  (pg_temp.u(401), pg_temp.u(101), pg_temp.u(205), pg_temp.u(311), null, now() - interval '1 hour', now() + interval '1 hour', 'checked_in', now(), true, 'hour'),
+  (pg_temp.u(405), pg_temp.u(101), pg_temp.u(203), pg_temp.u(311), null, now() + interval '90 minutes', now() + interval '210 minutes', 'checked_in', now(), true, 'hour');
+update public.members set status = 'active' where id = pg_temp.u(205);
+create function pg_temp.of_day(p_day text) returns uuid language sql as $$
+  select r.id from public.reservations r where r.member_id = pg_temp.u(203) and (r.starts_at at time zone 'Europe/Paris')::date = p_day::date;
+$$;
+create function pg_temp.cancelled(n int, p_id uuid) returns text language sql as $$
+  select left(pg_temp.q(n, format('select public.cancel_reservation(%L)::text', p_id)), 9);
+$$;
+create function pg_temp.state(p_id uuid) returns text language sql as $$ select status::text from public.reservations where id = p_id $$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.cancelled(3, pg_temp.of_day('2027-06-11')), 'ERR DKK46', 'the member does not cancel a rental before its start');
+select is(pg_temp.cancelled(1, pg_temp.of_day('2027-06-11')) || pg_temp.state(pg_temp.of_day('2027-06-11')), 'cancelled', 'the desk cancels the same one');
+select is(pg_temp.cancelled(5, pg_temp.u(401)), 'ERR DKK46', 'nor one that is running');
+select is(pg_temp.cancelled(1, pg_temp.u(401)) || pg_temp.state(pg_temp.u(401)), 'cancelled', 'and the desk that one too');
+update public.members set max_active_reservations = null where id = pg_temp.u(203);
+select pg_temp.own('2027-06-14'), pg_temp.own('2027-06-15'), pg_temp.own('2027-06-16');
+select is(pg_temp.cancelled(3, pg_temp.of_day('2027-06-14')) || pg_temp.state(pg_temp.of_day('2027-06-14')), 'cancelled', 'the member cancels a booking of their own');
+update public.reservations set series_id = pg_temp.u(451) where id in (pg_temp.of_day('2027-07-06'), pg_temp.of_day('2027-07-13'), pg_temp.of_day('2027-06-15'));
+create function pg_temp.series_ended(p_from text default null) returns text language sql as $$
+  select left(pg_temp.q(3, format('select public.cancel_series(%L, %L)::text', pg_temp.u(451), p_from)), 9);
+$$;
+select is(pg_temp.series_ended(), '1', 'through a series the member cancels their own booking alone');
+select is(array[pg_temp.state(pg_temp.of_day('2027-06-15')), pg_temp.state(pg_temp.of_day('2027-07-06')), pg_temp.state(pg_temp.of_day('2027-07-13'))],
+  array['cancelled', 'reserved', 'reserved'], 'and the rented days stand');
+select is(pg_temp.series_ended(), 'ERR DKK46', 'with only rentals left, the refusal is the rental''s');
+select is(pg_temp.series_ended('2027-12-01'), 'ERR P0001', 'and with nothing left it says so as before');
+create function pg_temp.repeated(n int, p_id uuid) returns text language sql as $$
+  select left(pg_temp.q(n, format('select public.convert_to_series(%L, %L, %L)::text', p_id,
+    'weekly', '2027-07-30 12:00+02')), 9);
+$$;
+insert into public.reservations (id, workspace_id, member_id, seat_id, starts_at, ends_at, status, rented, rental_unit) values
+  (pg_temp.u(404), pg_temp.u(101), pg_temp.u(203), pg_temp.u(331), '2027-06-17 08:00+02', '2027-06-17 12:00+02', 'reserved', true, 'hour');
+select is(pg_temp.repeated(3, pg_temp.u(404)), 'ERR DKK46', 'a rented seat is not made a repeat by the member');
+select is(pg_temp.repeated(1, pg_temp.u(404)), 'ERR DKK46', 'nor by the desk');
+select isnt(pg_temp.repeated(3, pg_temp.of_day('2027-06-16')), 'ERR DKK46', 'a booking of their own is not refused so');
+
+-- there before the rent begins and gone early: the times and the rent stay as they were agreed
+select is(left(pg_temp.q(3, format('select public.check_out_reservation(%L)::text', pg_temp.u(405))), 3) || pg_temp.state(pg_temp.u(405)),
+  'completed', 'the renter who came early checks out');
+select is((select extract(epoch from r.ends_at - r.starts_at)::int || ' ' || c.amount_cents from public.reservations r
+             join public.reservation_charges c on c.reservation_id = r.id and c.reversed_at is null where r.id = pg_temp.u(405)),
+  '7200 4800', 'and the two hours are charged as rented');
+insert into public.usage_records (id, workspace_id, member_id, reservation_id, period, reserved_from, reserved_to, checked_in_at, checked_out_at,
+                                  counted_minutes, reserved_minutes, actual_minutes, space_label)
+select pg_temp.u(461), r.workspace_id, r.member_id, r.id, '2027-06', r.starts_at, r.ends_at, r.starts_at, r.starts_at + interval '1 hour', 120, 120, 60, ''
+  from public.reservations r where r.id = pg_temp.of_day('2027-06-07');
+select lives_ok(format('select public.apply_usage_correction(%L, null)', pg_temp.u(461)), 'a record of use from before is corrected');
+select is((select extract(epoch from r.ends_at - r.starts_at)::int from public.reservations r where r.id = pg_temp.of_day('2027-06-07')), 7200,
+  'and does not shorten the rental');
+
+-- an assistant is told the same, and is not first sent to ask the person about the invoice the rent stands on
+create function pg_temp.assistant(p_id uuid) returns text language plpgsql as $f$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(3), 'role', 'authenticated')::text, true);
+  return public.mcp_op_cancel_reservation(jsonb_populate_record(null::public.mcp_call_context,
+    jsonb_build_object('workspace_id', pg_temp.u(101), 'member_id', pg_temp.u(203))), jsonb_build_object('reservation_id', p_id))::text;
+exception when others then return 'ERR ' || sqlstate;
+end $f$;
+select is(pg_temp.assistant(pg_temp.of_day('2027-06-01')), 'ERR DKK46', 'an assistant does not cancel a rental for the renter');
+select isnt(pg_temp.assistant(pg_temp.of_day('2027-06-16')), 'ERR DKK46', 'a booking of their own is not refused so');
+
+-- a rental that ran, and the person's request to delete it: a yes given without anybody deciding is not the business's
+update public.workspaces set feature_flags = feature_flags || '{"deletionRequests": true}', role_permissions = role_permissions || '{"admin": []}'
+ where id = pg_temp.u(101);
+update public.members set is_admin = true where id = pg_temp.u(202);
+insert into public.validation_policies (workspace_id, event_type, auto_validate_admin) values (pg_temp.u(101), 'reservation_delete', true);
+insert into public.reservations (id, workspace_id, member_id, office_id, seat_id, starts_at, ends_at, status, rented, rental_unit) values
+  (pg_temp.u(406), pg_temp.u(101), pg_temp.u(202), pg_temp.u(311), null, now() - interval '50 hours', now() - interval '48 hours', 'completed', true, 'hour'),
+  (pg_temp.u(407), pg_temp.u(101), pg_temp.u(202), null, pg_temp.u(331), now() - interval '98 hours', now() - interval '96 hours', 'completed', false, null);
+create function pg_temp.asked(p_id uuid) returns text language sql as $$
+  select left(pg_temp.q(2, format('select (public.request_reservation_deletion(%L, null)) is not null', p_id)), 9);
+$$;
+select is(pg_temp.asked(pg_temp.u(406)), 'true', 'the renter may ask to delete a rental');
+select is(pg_temp.state(pg_temp.u(406)) || (select ' ' || e.status::text from public.events e where e.type = 'reservation_delete'
+            and e.payload ->> 'reservation_id' = pg_temp.u(406)::text), 'completed pending', 'and the business decides, whatever is decided by itself');
+select is(pg_temp.asked(pg_temp.u(407)) || pg_temp.state(pg_temp.u(407)), 'truecancelled', 'a booking of their own is deleted at once, as set');
 
 -- ── customers for invoices switched off ─────────────────────────────────────────────────────────────────────────────
 update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": false}' where id = pg_temp.u(101);

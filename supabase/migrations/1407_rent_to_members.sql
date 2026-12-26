@@ -14,7 +14,9 @@
 --   * The rent of a rental may be on an invoice of its own whoever rents. What is on none is on the member's month, as every
 --     charge is; 1315 keeps the two apart.
 --   * A rental is no use of a member's plan: it takes no half day, no pass and no open booking, for it is paid by itself.
---   * The person who rents does not change its times. The rent was agreed for them.
+--   * The person who rents does not change its times, cancel it or make it a repeat: what was agreed is changed and ended by
+--     the business (DKK46). They may ask for it to be deleted, and the business decides.
+--   * Coming before the rent begins changes no rent.
 --   * What is still to be invoiced names a member as it names a customer.
 
 -- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
@@ -218,6 +220,187 @@ begin
   execute v_def;
 end
 $patch$;
+
+-- ── a rental is changed and ended by the business ───────────────────────────────────────────────────────────────────
+-- (what is put before a place stands on one line with it: a line that begins with a backslash is a command to psql)
+
+-- Whether the booking [p_reservation] is a place rented out that the caller may not end: they hold neither the bookings nor
+-- the billing of the business. Asked by the commands a person gives, and by no trigger: leaving the business, erasing a
+-- membership, a removed place and the night go on with a rental standing.
+create or replace function public.rental_kept_from_caller(p_reservation public.reservations)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select p_reservation.rented
+     and not public.has_permission(p_reservation.workspace_id, 'manageReservations')
+     and not public.has_permission(p_reservation.workspace_id, 'manageBilling');
+$fn$;
+revoke execute on function public.rental_kept_from_caller(public.reservations) from public, anon, authenticated;
+
+-- Refuses what only the business does with a place rented out.
+create or replace function public.rental_kept_refuse()
+returns void language plpgsql stable security definer set search_path = public as $fn$
+begin
+  raise exception 'a rented booking is changed by the business' using errcode = 'DKK46',
+    detail = '{"reason": "business_changes"}';
+end
+$fn$;
+revoke execute on function public.rental_kept_refuse() from public, anon, authenticated;
+
+-- one booking
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.cancel_reservation(uuid)'::regprocedure),
+    $p$if\s+v_res\.status\s+not\s+in\s*\(\s*'reserved'\s*,\s*'checked_in'\s*\)\s*then$p$,
+    $n$if public.rental_kept_from_caller(v_res) then perform public.rental_kept_refuse(); end if; \&$n$);
+  if v_def is null then
+    raise exception '1407: the cancel_reservation place is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- a series: the rented days stand
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.cancel_series(uuid, timestamptz)'::regprocedure),
+    $p$and\s+r\.status\s*=\s*'reserved'$p$,
+    $n$\&
+      and not public.rental_kept_from_caller(r)$n$);
+  if v_def is null then
+    raise exception '1407: the cancel_series place is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- and where nothing else was left, that is what is said
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.cancel_series(uuid, timestamptz)'::regprocedure),
+    $p$if\s+v_count\s*=\s*0\s+then$p$,
+    $n$if v_count = 0 and exists (
+       select 1 from public.reservations r join public.members m on m.id = r.member_id
+        where r.series_id = p_series_id and m.user_id = auth.uid() and r.status = 'reserved' and r.rented
+          and (p_from is null or r.starts_at >= p_from)) then
+    perform public.rental_kept_refuse();
+  end if; \&$n$);
+  if v_def is null then
+    raise exception '1407: the cancel_series place is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- a repeat books the seat again without the rent, so a rental becomes none, whoever asks
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.convert_to_series(uuid, text, timestamptz, timestamptz, timestamptz)'::regprocedure),
+    $p$if\s+v_res\.status\s*<>\s*'reserved'\s*then$p$,
+    $n$if v_res.rented then perform public.rental_kept_refuse(); end if; \&$n$);
+  if v_def is null then
+    raise exception '1407: the convert_to_series place is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- somebody who came before the rent begins: earlier times would raise the rent, and be refused where it is on an invoice
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.complete_check_out(uuid)'::regprocedure),
+    $p$v_start\s*:=\s*(least\([^;]*\))\s*;$p$,
+    $n$v_start := case when v_res.rented then v_res.starts_at else \1 end;$n$);
+  if v_def is null then
+    raise exception '1407: the complete_check_out place is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- a record of use written before today does not shorten a rental
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.apply_usage_correction(uuid, uuid)'::regprocedure),
+    $p$and\s+ends_at\s*>\s*v_rec\.checked_out_at$p$,
+    $n$\&
+       and not rented$n$);
+  if v_def is null then
+    raise exception '1407: the apply_usage_correction place is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- the renter asks for it; an answer nobody gave is no answer of the business
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.request_reservation_deletion(uuid, text)'::regprocedure),
+    $p$update\s+public\.events\s+set\s+status\s*=\s*'expired'$p$,
+    $n$v_auto := v_auto and not public.rental_kept_from_caller(v_res); \&$n$);
+  if v_def is null then
+    raise exception '1407: the request_reservation_deletion place is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- An assistant cancels a booking of the person who asks.
+-- restates 1328
+create or replace function public.mcp_op_cancel_reservation(c public.mcp_call_context, p_args jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v uuid;
+  v_refusal jsonb;
+  v_args jsonb := p_args;
+  v_invoice text;
+  v_told text;
+begin
+  -- a place rented out: told before the person is asked about its invoice, which they could not act on
+  perform public.rental_kept_refuse() from public.reservations r
+    where r.id = public.mcp_uuid_arg(p_args, 'reservation_id') and r.workspace_id = c.workspace_id
+      and r.member_id = c.member_id and r.status in ('reserved', 'checked_in') and public.rental_kept_from_caller(r);
+  -- the invoice this booking's rent stands on, read for the person's own booking alone
+  select i.number into v_invoice
+    from public.reservations r
+    join public.reservation_charges ch on ch.reservation_id = r.id
+    join public.invoices i on i.id = ch.invoice_id
+   where r.id = public.mcp_uuid_arg(p_args, 'reservation_id') and r.workspace_id = c.workspace_id
+     and r.member_id = c.member_id and r.status in ('reserved', 'checked_in')
+   order by ch.id limit 1;
+  if v_invoice is not null then
+    -- the state this answer names holds the invoice too, so only an assistant that read the answer can send it back
+    v_told := md5(public.mcp_reservation_digest(public.mcp_uuid_arg(p_args, 'reservation_id')) || '|' || v_invoice);
+    if p_args->>'expected_state' is distinct from v_told then
+      return public.mcp_outcome('conflict',
+        public.mcp_reservation_view(public.mcp_uuid_arg(p_args, 'reservation_id')) || jsonb_build_object(
+          'state_digest', v_told,
+          'reason', 'Nothing is cancelled yet: the rent of this booking stands on invoice ' || v_invoice
+            || ', and cancelling leaves that invoice as it is. Tell the person. If they still want it, send the same '
+            || 'with a new request_id and expected_state set to the state_digest of this answer.'),
+        'refused');
+    end if;
+    v_args := p_args - 'expected_state';
+  end if;
+  select o.reservation_id, o.refusal into v, v_refusal from public.mcp_own_reservation(c, v_args) o;
+  if v_refusal is not null then return v_refusal; end if;
+  perform public.cancel_reservation(v);
+  return public.mcp_reservation_outcome('completed', v);
+end;
+$fn$;
+revoke execute on function public.mcp_op_cancel_reservation(public.mcp_call_context, jsonb) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
 
