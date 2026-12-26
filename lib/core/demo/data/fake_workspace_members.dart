@@ -11,11 +11,12 @@ import 'package:deskilo/features/workspace/domain/membership_repository.dart';
 import 'package:deskilo/features/workspace/domain/new_member_defaults.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show easAddressRefusal;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeWorkspaceMembers on FakeWorkspaceState
@@ -320,6 +321,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
 
   @override
   Future<void> setMemberKiosk(String memberId, {required bool isKiosk}) async {
+    // giving the wall tablet back always works
+    if (isKiosk) {
+      demoRequireFeature(this, WorkspaceFeature.kioskMode, right: WorkspacePermission.operateKiosk);
+    }
     if (myMember.id == memberId) {
       myMember = myMember.copyWith(isKiosk: isKiosk);
       return;
@@ -347,6 +352,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
 
   @override
   Future<void> setCoOwner(String memberId, CoOwnerStatus status) async {
+    // an appointment is taken back whatever is off
+    if (status != CoOwnerStatus.none) {
+      demoRequireFeature(this, WorkspaceFeature.coOwner, ownerOnly: true);
+    }
     // Server contract (0058): active co-owners also become admins.
     Member patch(Member m) => m.copyWith(
       coOwner: status,

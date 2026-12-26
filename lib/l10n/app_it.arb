@@ -23987,6 +23987,8 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "La funzione «{function}» è disattivata in questa attività.",
+  "refusalFunctionOffAskOwner": "La funzione «{function}» è disattivata in questa attività. Chieda al proprietario.",
   "refusalInboxAlreadyHere": "Questa fattura è già nella casella.",
   "refusalMainStoreExpired": "Il magazzino principale contiene solo {held} dei {asked} richiesti da questa vendita che siano vendibili: il resto è scaduto. Nulla è stato prelevato e la vendita non è stata confermata.",
   "@refusalMainStoreExpired": {

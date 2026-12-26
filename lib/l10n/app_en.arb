@@ -60542,6 +60542,24 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "{function} is switched off in this business.",
+  "@refusalFunctionOff": {
+    "description": "the server refused because this function is switched off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalFunctionOffAskOwner": "{function} is switched off in this business. Ask the owner.",
+  "@refusalFunctionOffAskOwner": {
+    "description": "the same, for who may not change functions",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
   "refusalInboxAlreadyHere": "This invoice is already in the inbox.",
   "@refusalInboxAlreadyHere": {
     "description": "an upload by hand of a document that is there"

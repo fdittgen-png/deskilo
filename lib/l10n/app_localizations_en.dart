@@ -45683,6 +45683,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return '$function is switched off in this business.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return '$function is switched off in this business. Ask the owner.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'This invoice is already in the inbox.';
 
   @override

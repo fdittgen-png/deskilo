@@ -45991,6 +45991,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se acepta el IVA de este gasto: elija un tipo de IVA de este negocio e indique el IVA repercutido por un proveedor en el extranjero solo como el tipo y el importe de su documento.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return 'La función «$function» está desactivada en este negocio.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La función «$function» está desactivada en este negocio. Pregunte al propietario.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'Esta factura ya está en la bandeja.';
 
   @override

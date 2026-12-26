@@ -46067,6 +46067,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’IVA di questa spesa non è accettata: scegliere un’aliquota IVA di questa attività e indicare l’IVA addebitata da un fornitore all’estero solo come aliquota e importo del suo documento.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return 'La funzione «$function» è disattivata in questa attività.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La funzione «$function» è disattivata in questa attività. Chieda al proprietario.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'Questa fattura è già nella casella.';
 
   @override

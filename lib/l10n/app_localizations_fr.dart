@@ -46191,6 +46191,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'La TVA de cette dépense n’est pas acceptée : choisissez un taux de TVA de cette entreprise et saisissez la TVA facturée par un fournisseur à l’étranger uniquement comme taux et montant de son document.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return 'La fonction « $function » est désactivée dans cette entreprise.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La fonction « $function » est désactivée dans cette entreprise. Demandez au propriétaire.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'Cette facture est déjà dans la boîte.';
 
   @override

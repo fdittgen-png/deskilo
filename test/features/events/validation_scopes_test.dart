@@ -10,6 +10,7 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_event_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/validation_settings.dart' show admin, pumpValidationSettings;
 
@@ -124,9 +125,8 @@ void main() {
           minAmountCents: minAmount,
         );
 
-    /// Opens the rule for payments, asks for [more] validations and saves.
-    Future<ValidationPolicy> raiseCountAndSave(WidgetTester tester, ValidationPolicy rule, Map<String, dynamic> flags,
-        {int more = 1}) async {
+    /// Opens the editor of the one rule for payments, [rule].
+    Future<FakeEventRepository> openRule(WidgetTester tester, ValidationPolicy rule, Map<String, dynamic> flags) async {
       final events = await pumpValidationSettings(
         tester,
         policies: [rule],
@@ -135,6 +135,13 @@ void main() {
       );
       await tester.tap(find.text('Payment'));
       await tester.pumpAndSettle();
+      return events;
+    }
+
+    /// Opens the rule for payments, asks for [more] validations and saves.
+    Future<ValidationPolicy> raiseCountAndSave(WidgetTester tester, ValidationPolicy rule, Map<String, dynamic> flags,
+        {int more = 1}) async {
+      final events = await openRule(tester, rule, flags);
       for (var i = 0; i < more; i++) {
         await tester.tap(find.byKey(const ValueKey('policy-editor-sheet-a11y-increase')));
         await tester.pump();
@@ -186,14 +193,7 @@ void main() {
     });
 
     testWidgets('the editor says as text what is stored, without a field for it', (tester) async {
-      await pumpValidationSettings(
-        tester,
-        policies: [paymentRule(ownerSelf: true, sequential: true, minAmount: 5000)],
-        otherMembers: [admin('member-2'), plain('member-3')],
-        featureFlags: {...noScopes, ...noChain},
-      );
-      await tester.tap(find.text('Payment'));
-      await tester.pumpAndSettle();
+      await openRule(tester, paymentRule(ownerSelf: true, sequential: true, minAmount: 5000), {...noScopes, ...noChain});
       final said = find.byKey(const ValueKey('policy-kept-choices'));
       Finder line(String text) => find.descendant(of: said, matching: find.textContaining(text));
       expect(line('Ana, Bo'), findsOneWidget);

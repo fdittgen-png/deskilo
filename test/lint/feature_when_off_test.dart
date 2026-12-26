@@ -117,6 +117,12 @@ Set<String> _nothingSeen() {
   return {for (final m in block.allMatches(golden)) m.group(1)!};
 }
 
+/// The functions [off] says refuse: every one of [Refuses], and those of a stored value that refuse another choice.
+List<String>? _refusing(WhenOff off) => switch (off) {
+      Refuses(:final functions) || KeepsApplying(:final functions) => functions,
+      ShownNoMore() => null,
+    };
+
 void main() {
   final functions = _serverFunctions();
   final helpers = {for (final group in _helpers) ...group.names};
@@ -129,9 +135,9 @@ void main() {
   test('a function that is said to refuse is there and asks for this very switch', () {
     final wrong = [
       for (final MapEntry(key: feature, value: off) in whenOffTable.entries)
-        if (off is Refuses) ...[
-          if (off.functions.isEmpty) '${feature.name}: names no function',
-          for (final f in off.functions)
+        if (_refusing(off) case final refusing?) ...[
+          if (refusing.isEmpty && off is Refuses) '${feature.name}: names no function',
+          for (final f in refusing)
             if (!functions.containsKey(f))
               '${feature.name}: the server has no function $f'
             else if (!_asksFor(f, feature.dbKey, functions, helpers))

@@ -70609,6 +70609,18 @@ abstract class AppLocalizations {
   /// **'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.'**
   String get refusalExpenseVat;
 
+  /// the server refused because this function is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in this business.'**
+  String refusalFunctionOff(String function);
+
+  /// the same, for who may not change functions
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in this business. Ask the owner.'**
+  String refusalFunctionOffAskOwner(String function);
+
   /// an upload by hand of a document that is there
   ///
   /// In en, this message translates to:

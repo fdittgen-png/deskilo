@@ -46140,6 +46140,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Umsatzsteuer dieser Ausgabe wird nicht angenommen: Wählen Sie einen Steuersatz dieses Unternehmens und geben Sie von einem Lieferanten im Ausland berechnete Umsatzsteuer nur als Satz und Betrag des Belegs an.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return 'Die Funktion „$function“ ist in diesem Unternehmen ausgeschaltet.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'Die Funktion „$function“ ist in diesem Unternehmen ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'Diese Rechnung ist schon im Eingang.';
 
   @override

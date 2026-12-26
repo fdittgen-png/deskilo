@@ -8,17 +8,16 @@
 // `conversation_visibility.dart`.
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/conversation_repository.dart';
-import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/pg_code.dart';
 import 'conversation_visibility.dart';
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
+import 'fake_workspace_state.dart';
 
-mixin FakeConversations implements ConversationRepository {
-  /// The signed-in member the rules are applied to (the host's field).
-  Member get myMember;
-
+mixin FakeConversations on FakeWorkspaceState implements ConversationRepository {
   /// #4838 -- the instant a message or a new thread is stamped with: the
   /// Demo sets its own day; the suite keeps the date its tests were written on.
   DateTime Function() conversationClock = () => DateTime.utc(2026, 8, 27, 12);
@@ -147,6 +146,7 @@ mixin FakeConversations implements ConversationRepository {
           : people.containsAll({me, otherMemberId});
     }).firstOrNull;
     if (existing != null) return existing.id;
+    demoRequireFeature(this, WorkspaceFeature.memberNotifications, workspaceId: workspaceId);
     final created = Conversation(
       id: 'conv-direct-$otherMemberId',
       kind: ConversationKind.direct,
@@ -183,6 +183,7 @@ mixin FakeConversations implements ConversationRepository {
     required String title,
     required List<String> memberIds,
   }) async {
+    demoRequireFeature(this, WorkspaceFeature.memberNotifications, workspaceId: workspaceId);
     conversations.add(Conversation(
       id: nextGroupId,
       kind: ConversationKind.group,
@@ -207,6 +208,7 @@ mixin FakeConversations implements ConversationRepository {
 
   @override
   Future<void> addParticipant(String conversationId, String memberId) async {
+    demoRequireFeature(this, WorkspaceFeature.memberNotifications);
     addedParticipants.add((conversationId: conversationId, memberId: memberId));
     participants.putIfAbsent(conversationId, () => []).add(
           ConversationParticipant(memberId: memberId, isAdmin: false),
@@ -263,6 +265,7 @@ mixin FakeConversations implements ConversationRepository {
         code: PgCode.insufficientPrivilege,
       );
     }
+    demoRequireFeature(this, WorkspaceFeature.memberNotifications);
     // #5153 — as send_conversation_message_v2: a request already answered is the same message, written once.
     if (requestId != null && !answeredRequests.add((me, requestId))) return;
     sentMessages.add((conversationId: conversationId, body: body));
@@ -371,6 +374,7 @@ mixin FakeConversations implements ConversationRepository {
     required String? toMemberId,
     required String body,
   }) async {
+    demoRequireFeature(this, WorkspaceFeature.memberNotifications, workspaceId: workspaceId);
     memberNotes.add(MemberNote(
       id: 'note-${memberNotes.length + 1}',
       workspaceId: workspaceId,
