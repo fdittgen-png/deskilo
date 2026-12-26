@@ -424,7 +424,8 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
             hours: ref.watch(workHoursProvider).value ?? WorkHours.defaults, // empty-ok: default hours, not a list
           ),
           offered: workspace != null &&
-              ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.spaceRental) &&
+              // a rent is money: without the pages of money nobody would see it or invoice it
+              ref.watch(enabledFeaturesSyncProvider).containsAll(const [WorkspaceFeature.spaceRental, WorkspaceFeature.moneyTab]) &&
               // the billing right, by its name: the sheet reads the rights without their enum
               ref.watch(myPermissionsProvider).any((p) => p.name == 'manageBilling'),
         ),

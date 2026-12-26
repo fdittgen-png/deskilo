@@ -174,6 +174,7 @@ Future<_Page> _pump(WidgetTester tester, {
         spaceRentalRepositoryProvider.overrideWithValue(rentals),
         billingCustomerRepositoryProvider.overrideWithValue(customers),
         enabledFeaturesSyncProvider.overrideWithValue(const {
+          WorkspaceFeature.moneyTab,
           WorkspaceFeature.placeBooking,
           WorkspaceFeature.spaceRental,
           WorkspaceFeature.billingCustomers,

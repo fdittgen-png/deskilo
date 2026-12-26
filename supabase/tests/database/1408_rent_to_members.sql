@@ -4,7 +4,7 @@
 -- business are refused. The rent is on an invoice of its own, with the member's name and address, or on their month's invoice,
 -- never on both. A rental uses up none of the member's plan or open bookings.
 begin;
-select plan(70);
+select plan(72);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005570' || lpad(n::text, 4, '0'))::uuid;
@@ -326,7 +326,10 @@ select is(pg_temp.hall(521, 203, '2032-06-21'), '4800', 'without customers for i
 select is(left(pg_temp.hall(522, 211, '2032-06-22'), 9), 'ERR DKK40', 'and to no billing customer');
 select is(pg_temp.hall_v1(523, 203, '2032-06-24'), '4800', 'the call of the last release says the same');
 select is(pg_temp.site(524, 203, '2032-08-04'), '12000', 'a whole site is rented to a member there too');
-update public.workspaces set feature_flags = feature_flags || '{"spaceRental": false}' where id = pg_temp.u(101);
+update public.workspaces set feature_flags = feature_flags || '{"moneyTab": false}' where id = pg_temp.u(101);
+select is(left(pg_temp.hall(526, 203, '2032-06-25'), 9), 'ERR DKK40', 'with the pages of money switched off nobody rents, since nobody would see the rent');
+select is(left(pg_temp.site(527, 203, '2032-08-06'), 9), 'ERR DKK40', 'nor a whole site');
+update public.workspaces set feature_flags = feature_flags || '{"moneyTab": true, "spaceRental": false}' where id = pg_temp.u(101);
 select is(left(pg_temp.hall(525, 203, '2032-06-23'), 9), 'ERR DKK40', 'renting out switched off, nobody rents');
 select * from finish();
 rollback;

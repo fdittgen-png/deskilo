@@ -130,13 +130,14 @@ DemoRentalBooks _booksOf(DemoFixture fixture, DemoSpaceKey key) => (
 );
 
 /// Whether [customerId] may rent in [key]'s space, as the server decides: whoever is on record there, a billing customer
-/// that is not archived or a member who is active or paused, and never a kiosk. Throws for a billing customer while the
-/// function that keeps them is off.
+/// that is not archived or a member who is active or paused, and never a kiosk. Throws while the pages of money are off,
+/// and for a billing customer while the function that keeps them is off.
 bool _rents(DemoFixture fixture, DemoSpaceKey key, String workspaceId, String customerId) {
+  final functions = DemoMoneyFunctions(fixture.space(key).workspaces);
+  if (!functions.isOn(WorkspaceFeature.moneyTab, workspaceId)) throw rentalCustomersOff;
   final billed = fixture.stores.at(key).billingCustomers.of(workspaceId).where((c) => c.subjectId == customerId);
   if (billed.isNotEmpty) {
     if (billed.first.archived) return false;
-    final functions = DemoMoneyFunctions(fixture.space(key).workspaces);
     if (!functions.isOn(WorkspaceFeature.billingCustomers, workspaceId)) throw rentalCustomersOff;
     return true;
   }
