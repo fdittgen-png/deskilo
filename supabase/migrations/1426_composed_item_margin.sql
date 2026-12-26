@@ -1,7 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- The item figures cost a charged item that is made of others by its components.
+-- A composed item in variants is sold only with its variant named, and the item figures cost a charged item that is made of
+-- others by its components.
+--   * A sale that names no variant of a composed item in variants is refused (DKG12), at the till, from the queue of a till that
+--     was offline and on a document, as it is for a plain item: which components leave depends on the variant.
 --   * Before: a composed item was costed by the bills of the item itself. Bought ready made once and made from others since,
 --     it kept its old cost and showed a margin that was too good; never bought itself, it showed none.
 --   * Now: the cost is the sum of what its components cost, each by the quantity that left and by the method of the business
@@ -128,5 +131,24 @@ $n$);
   execute v_def;
 end $patch$;
 revoke execute on function public.kpi_item_margins(uuid, text, text) from public, anon;
+
+-- the components of a sold line: none are guessed for an item whose variant is not named
+do $patch$
+declare
+  v_def text := pg_temp.anchor_replace(
+    pg_get_functiondef('public.sold_line_parts(uuid, uuid, uuid, uuid, text, numeric, date, jsonb, boolean)'::regprocedure),
+    $a$  for c in select * from public.sold_components($a$,
+    $n$  -- which components leave depends on the variant: it is named, never guessed
+  if p_variant_id is null and exists (select 1 from public.item_variants v where v.item_id = p_item_id and v.active) then
+    raise exception 'this item has variants: the sale must name its variant' using errcode = 'DKG12';
+  end if;
+  for c in select * from public.sold_components($n$);
+begin
+  if v_def is null then
+    raise exception 'sold_line_parts: a place to change is not there once' using errcode = 'XX000';
+  end if;
+  execute v_def;
+end $patch$;
+revoke execute on function public.sold_line_parts(uuid, uuid, uuid, uuid, text, numeric, date, jsonb, boolean) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1426);

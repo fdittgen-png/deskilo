@@ -352,17 +352,16 @@ select is((select string_agg(distinct right(composition_id::text, 3), ',') from 
 -- A charge has no field for a variant: an item sold in variants is refused, as a plain one is, and nothing moves.
 select is(pg_temp.charge(311, 1) || '|' || pg_temp.shelf(), 'DKG12|Milk 8.14, Bean F2 4, Cup 5, Mug 3, Napkin -3, Bowl -2', 'a charge cannot say which juice: it is refused and nothing moves');
 update public.events set status = 'rejected' where workspace_id = pg_temp.u(101) and type = 'service_charge' and status <> 'confirmed';
--- The queue of a till that was offline names none either. A plain item in variants is refused there; a composed one sells by
--- the composition of the item, never by that of one of its variants.
+-- The queue of a till that was offline names none either: a plain item in variants and a composed one are both refused.
 insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values (pg_temp.u(328), pg_temp.u(101), 'Shirt', 600, true, 'piece', 'none', true);
 insert into public.item_variants (id, workspace_id, item_id, canonical) values (pg_temp.u(604), pg_temp.u(101), pg_temp.u(328), 'size:l');
 select is(pg_temp.handover(array[pg_temp.osale(13, '-1 hour', 328, 1), pg_temp.osale(14, '-1 hour', 311, 1)]) || '|' || pg_temp.shelf(),
-  '13 refused refused:DKG12, 14 accepted|Milk 8.14, Bean F2 4, Cup 4, Mug 3, Napkin -3, Bowl -2', 'a shirt sold offline without its size is refused; a juice takes the cup of the item');
+  '13 refused refused:DKG12, 14 refused refused:DKG12|Milk 8.14, Bean F2 4, Cup 5, Mug 3, Napkin -3, Bowl -2', 'a shirt and a juice sold offline without their size are refused, and no component is guessed');
 -- Once its variant is no longer sold the item is charged as itself, by its own composition and never the variant's.
 select pg_temp.made_of(713, 312, 1, pg_temp.today() - 20, '[[304, 1, "piece", 0]]');
 select pg_temp.made_of(714, 312, 1, pg_temp.today() - 20, '[[302, 0.1, "kg", 0]]', 603);
 update public.item_variants set active = false where id = pg_temp.u(603);
-select is(pg_temp.charge(312, 1) || '|' || pg_temp.shelf(), 'ok|Milk 8.14, Bean F2 4, Cup 3, Mug 3, Napkin -3, Bowl -2', 'a charge of a tea whose variant is retired takes the cup of the tea');
+select is(pg_temp.charge(312, 1) || '|' || pg_temp.shelf(), 'ok|Milk 8.14, Bean F2 4, Cup 4, Mug 3, Napkin -3, Bowl -2', 'a charge of a tea whose variant is retired takes the cup of the tea');
 
 -- ── 4. the margin when the cost of the components is known ──
 -- A cake is half a kilo of flour and three eggs. Its flour cost 50 a kilo, two of its eggs 50 each and the others 30. A pie
