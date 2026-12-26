@@ -7921,6 +7921,7 @@ routine public.setup_current_additions(p_flags jsonb, p_country text) -> jsonb |
 routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | function | invoker | stable | exec:service_role | body:d35de9383c8c
 routine public.setup_first_goal(p_workspace_id uuid, p_steps jsonb) -> jsonb | function | definer | stable | exec:service_role | body:a5f31fb69653
 routine public.setup_goal_appointment_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:02bbc3983b1c
+routine public.setup_goal_choose_v1(p_workspace uuid, p_goal text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d0359bbbbeab
 routine public.setup_goal_class_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:bb90ec1368cc
 routine public.setup_goal_customer_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:6c8d366d5716
 routine public.setup_goal_fee_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:da3a8b82f462

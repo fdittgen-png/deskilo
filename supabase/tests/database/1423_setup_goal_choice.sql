@@ -2,7 +2,7 @@
 -- The owner says what the business does first: the choice counts while its function is on, the kind only suggests, and a
 -- quote and an hour of work are goals like the others. After each "ready" the action itself is done. Rolled back.
 begin;
-select plan(43);
+select plan(55);
 
 create temp table held (name text primary key, value text);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
@@ -48,6 +48,13 @@ $f$;
 -- the owner's choice, written the way every setting is
 create function pg_temp.chooses(p_who int, p_goal text) returns text language sql as $f$
   select pg_temp.says(p_who, format('select public.set_setting(%L, ''business.first_goal'', %L::jsonb, null) ->> ''status''', pg_temp.g('work'), to_jsonb(p_goal))) $f$;
+-- the owner's choice, made in the guide itself
+create function pg_temp.picks(p_who int, p_goal text) returns text language sql as $f$
+  select pg_temp.says(p_who, format('select public.setup_goal_choose_v1(%L, %L) ->> ''status''', pg_temp.g('work'), p_goal)) $f$;
+-- how often a setting of the business was written, as the audit has it
+create function pg_temp.written() returns bigint language sql as $f$
+  select count(*) from public.database_authority_audit a where a.action = 'setting_set' and a.actor = 'member:' || pg_temp.u(1)
+     and a.detail ->> 'key' = 'business.first_goal' and a.detail ->> 'workspace_id' = pg_temp.g('work') $f$;
 create function pg_temp.first() returns jsonb language sql as $f$
   select pg_temp.says(1, format('select (public.workspace_setup_status(%L) -> ''first_goal'')::text', pg_temp.g('work')))::jsonb $f$;
 -- the goal that counts and whether the owner chose it
@@ -99,6 +106,24 @@ select is(pg_temp.goal(), 'invoice false', 'one that stands there all the same c
 select is(pg_temp.chooses(1, ''), 'saved', 'the choice is taken back');
 select is(pg_temp.goal(), 'invoice false', 'and the kind suggests again');
 
+-- ── chosen in the guide, which asks no function of the settings editor ──────────────────────────────────
+do $d$ begin perform pg_temp.turns('configurableSettings', false); perform pg_temp.keep('writes', pg_temp.written()::text); end $d$;
+select is(pg_temp.picks(1, 'quote') || ', ' || pg_temp.goal(), 'saved, quote true', 'with the settings editor off the owner still chooses the first goal');
+select is(pg_temp.written() - pg_temp.g('writes')::bigint, 1::bigint, 'the audit has the same line as for every other setting');
+select is(pg_temp.picks(1, 'quote'), 'unchanged', 'the same choice again changes nothing');
+select is(pg_temp.written() - pg_temp.g('writes')::bigint, 1::bigint, 'and is no second line');
+select is(pg_temp.picks(1, 'fly'), 'refused DKX11 this goal does not exist {"goal": "fly", "problem": "goal"}', 'a goal that does not exist is refused by its code');
+select matches(pg_temp.picks(1, null), 'refused DKX11', 'and so is no answer at all');
+do $d$ begin perform pg_temp.turns('projectTime', false); end $d$;
+select is(pg_temp.picks(1, 'time'), 'refused DKX11 the function of this goal is off {"goal": "time", "problem": "goal_off"}', 'and one whose function is off');
+do $d$ begin perform pg_temp.turns('projectTime', true); end $d$;
+select is(pg_temp.goal(), 'quote true', 'a refusal keeps the choice');
+select is(pg_temp.picks(1, 'none') || ', ' || pg_temp.goal(), 'saved, no goal true', 'no goal is a choice too');
+select is(pg_temp.picks(1, '') || ', ' || pg_temp.goal(), 'saved, invoice false', 'and so is the suggestion');
+do $d$ begin perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2', 'client_id', 'assistant')::text, true); end $d$;
+select throws_ok(format('select public.setup_goal_choose_v1(%L, ''quote'')', pg_temp.g('work')), 'DKN01', null, 'an assistant chooses nothing');
+do $d$ begin perform set_config('request.jwt.claims', '', true); perform pg_temp.turns('configurableSettings', true); end $d$;
+
 -- ── a quote ─────────────────────────────────────────────────────────────────────────────────────────────
 do $d$ begin perform pg_temp.chooses(1, 'quote'); end $d$;
 select is(pg_temp.can('work', 'quote'), 'missing no_identity legal_identity', 'a quote needs the seller''s address and number');
@@ -144,6 +169,7 @@ select is((pg_temp.first() ->> 'reached') || ' ' || (pg_temp.first() -> 'can'), 
 -- ── a member without the right ──────────────────────────────────────────────────────────────────────────
 insert into public.members (workspace_id, user_id, status) values (pg_temp.g('work')::uuid, pg_temp.u(2), 'active');
 select matches(pg_temp.chooses(2, 'quote'), 'refused .*not allowed', 'who does not configure the business chooses nothing');
+select matches(pg_temp.picks(2, 'quote'), 'refused DKN01', 'not in the guide either');
 select is(pg_temp.goal(), 'time true', 'and nothing changed');
 select matches(pg_temp.says(2, format('select public.setup_goal_ready_v1(%L, ''time'')::text', pg_temp.g('work'))), 'refused DKN01',
   'who does not configure the business reads nothing of it');

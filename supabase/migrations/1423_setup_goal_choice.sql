@@ -7,6 +7,10 @@
 --
 --   * New setting business.first_goal: the code of a goal; empty = the suggestion; "none" = the guide names no goal. It is
 --     written by set_setting like every other, by whoever configures the business.
+--   * setup_goal_choose_v1(business, goal): the same choice made in the guide. The guide needs no function of the settings
+--     editor (configurableSettings), so the choice has its own door; it stores with store_setting and leaves the audit line
+--     of set_setting. Refusals: DKN01 without manageConfiguration and for an assistant; DKX11 with the problem "goal"
+--     (there is no such goal) or "goal_off" (its function is off).
 --   * setup_first_goal: the chosen goal counts while its function is on; while it is off the suggestion counts and the
 --     choice stays stored. "choices" are the goals whose function is on, those of the kind first; "chosen" is true for the
 --     owner's own choice. No goal, but something to choose from: "goal" is null.
@@ -180,6 +184,33 @@ returns jsonb language sql stable security definer set search_path = public as $
    where a.codes is not null
 $$;
 revoke execute on function public.setup_first_goal(uuid, jsonb) from public, anon, authenticated;
+
+-- The owner chooses in the guide what the business does first: a goal whose function is on, '' for the suggestion of the
+-- kind, 'none' for no goal. The same choice again changes nothing and leaves no line.
+create or replace function public.setup_goal_choose_v1(p_workspace uuid, p_goal text)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v_needs text := public.setup_goal_table() -> 'needs' ->> p_goal;
+  v_changed boolean;
+begin
+  perform public.command_actor(p_workspace, 'manageConfiguration', null, 'not allowed to choose what this business does first');
+  if p_goal is null or v_needs is null and p_goal not in ('', 'none') then
+    perform public.refuse('DKX11', jsonb_build_object('problem', 'goal', 'goal', p_goal), 'this goal does not exist');
+  end if;
+  if v_needs is not null and not public.feature_effective(p_workspace, v_needs) then
+    perform public.refuse('DKX11', jsonb_build_object('problem', 'goal_off', 'goal', p_goal), 'the function of this goal is off');
+  end if;
+  v_changed := public.store_setting(p_workspace, 'business.first_goal', to_jsonb(p_goal), '', auth.uid());
+  if v_changed then
+    insert into public.database_authority_audit (installation_id, action, actor, detail)
+    values (public.installation_id(), 'setting_set', 'member:' || auth.uid(),
+            jsonb_build_object('key', 'business.first_goal', 'workspace_id', p_workspace, 'value', to_jsonb(p_goal)));
+  end if;
+  return jsonb_build_object('status', case when v_changed then 'saved' else 'unchanged' end, 'goal', p_goal);
+end;
+$fn$;
+revoke execute on function public.setup_goal_choose_v1(uuid, text) from public, anon;
+grant execute on function public.setup_goal_choose_v1(uuid, text) to authenticated;
 
 -- the assistants' get_setup_status names the two new keys
 -- restates 1421
