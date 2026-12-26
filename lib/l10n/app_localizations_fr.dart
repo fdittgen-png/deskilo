@@ -22527,14 +22527,41 @@ class AppLocalizationsFr extends AppLocalizations {
       'La configuration de l\'espace lui-même.';
 
   @override
+  String get featureSwitchOffBack =>
+      'Tout est de nouveau là quand vous réactivez.';
+
+  @override
+  String featureSwitchOffGoesWith(String features) {
+    return 'Désactivé en même temps : $features';
+  }
+
+  @override
+  String featureSwitchOffRecords(String feature, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enregistrements',
+      one: '$count enregistrement',
+    );
+    return '$feature : $_temp0';
+  }
+
+  @override
+  String get featureSwitchOffStays => 'Reste enregistré';
+
+  @override
   String featureSwitchOffTitle(String feature) {
     return 'Désactiver $feature ?';
   }
 
   @override
-  String featureSwitchOffWaits(String features) {
-    return 'Ces fonctionnalités restent activées mais attendent son retour : $features.';
+  String featureSwitchOffUncounted(String feature) {
+    return '$feature : ce qui a été saisi reste enregistré';
   }
+
+  @override
+  String get featureSwitchOffUnread =>
+      'Ce qui a été saisi reste enregistré. La quantité n\'a pas pu être lue.';
 
   @override
   String featureSwitchOnNeeds(String features, String needs, int count) {

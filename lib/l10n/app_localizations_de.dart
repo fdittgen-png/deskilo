@@ -22500,14 +22500,41 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie der Raum selbst eingerichtet ist.';
 
   @override
+  String get featureSwitchOffBack =>
+      'Alles ist wieder da, wenn Sie wieder einschalten.';
+
+  @override
+  String featureSwitchOffGoesWith(String features) {
+    return 'Geht mit aus: $features';
+  }
+
+  @override
+  String featureSwitchOffRecords(String feature, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge',
+      one: '$count Eintrag',
+    );
+    return '$feature: $_temp0';
+  }
+
+  @override
+  String get featureSwitchOffStays => 'Bleibt gespeichert';
+
+  @override
   String featureSwitchOffTitle(String feature) {
     return '$feature ausschalten?';
   }
 
   @override
-  String featureSwitchOffWaits(String features) {
-    return 'Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: $features.';
+  String featureSwitchOffUncounted(String feature) {
+    return '$feature: Was erfasst wurde, bleibt gespeichert';
   }
+
+  @override
+  String get featureSwitchOffUnread =>
+      'Was erfasst wurde, bleibt gespeichert. Wie viel es ist, konnte nicht gelesen werden.';
 
   @override
   String featureSwitchOnNeeds(String features, String needs, int count) {

@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 476,
-            "columns": 7695,
+            "columns": 7696,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1323
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "3b08d2a5ede70de71de3074a314c363564c52eca6e775f3295b8abba5c09428e",
+        "checksum": "3775ebb6c60df3949e53888e627dc092246eafca0dd673a120a889ae4494309b",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1408,
+        "schemaMarker": 1410,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -18981,7 +18981,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -40523,6 +40523,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 11
+                },
+                {
+                    "name": "also_needs",
+                    "type": "text[]",
+                    "comment": "The functions this one needs beside its parent: it is off while one of them is off.",
+                    "notNull": false,
+                    "position": 12
                 }
             ],
             "indexes": [
@@ -40535,6 +40542,18 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "feature_registry_entries_also_needs",
+                    "type": "check",
+                    "columns": [
+                        "also_needs",
+                        "feature_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((also_needs IS NULL) OR ((cardinality(also_needs) > 0) AND (array_position(also_needs, NULL::text) IS NULL) AND (feature_key <> ALL (also_needs)))))"
+                },
                 {
                     "name": "feature_registry_entries_check",
                     "type": "check",
@@ -62892,7 +62911,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = 'customer'::text)))"
+                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text]))))"
                 },
                 {
                     "name": "members_home_site_id_fkey",
