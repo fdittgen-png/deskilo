@@ -80727,6 +80727,12 @@ abstract class AppLocalizations {
   /// **'arrive early'**
   String get searchWordsSettingBookingCheckInLeewayMinutes;
 
+  /// words a person types who looks for the setting business.first_goal, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'first goal, setup, get started, where to begin'**
+  String get searchWordsSettingBusinessFirstGoal;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Hours shown"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -86462,6 +86468,18 @@ abstract class AppLocalizations {
   /// **'Add and check in'**
   String get sessionWalkInSubmit;
 
+  /// the choice none of the setting business.first_goal: the setup guide names no goal
+  ///
+  /// In en, this message translates to:
+  /// **'No goal any more'**
+  String get settingChoiceBusinessFirstGoalNone;
+
+  /// the empty choice of the setting business.first_goal: the goal the kind of the business suggests
+  ///
+  /// In en, this message translates to:
+  /// **'What suits the kind of business'**
+  String get settingChoiceBusinessFirstGoalSuggested;
+
   /// calendar: calendar.ask_before
   ///
   /// In en, this message translates to:
@@ -87013,6 +87031,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Length of the stay booked on the spot with a badge or a space code on a minute grid.'**
   String get settingHintBookingWalkUpWindowMinutes;
+
+  /// what the setting business.first_goal does
+  ///
+  /// In en, this message translates to:
+  /// **'Where the setup leads you, for example to the first invoice or the first quote. A goal whose function is off waits; until then the suggestion counts.'**
+  String get settingHintBusinessFirstGoal;
 
   /// Settings editor: the hint under the business kind setting (#3549).
   ///
@@ -88291,6 +88315,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A stay taken on the spot lasts'**
   String get settingLabelBookingWalkUpWindowMinutes;
+
+  /// the name of the setting business.first_goal
+  ///
+  /// In en, this message translates to:
+  /// **'What to do first'**
+  String get settingLabelBusinessFirstGoal;
 
   /// Settings editor: the label of the setting that says what kind of business the workspace is (#3549).
   ///
@@ -90554,6 +90584,18 @@ abstract class AppLocalizations {
   /// **'Send your first invoice'**
   String get setupFirstGoalInvoice;
 
+  /// Setup: the first goal, sending a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your first quote'**
+  String get setupFirstGoalQuote;
+
+  /// Setup: the first goal, recording time on a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your first time'**
+  String get setupFirstGoalTime;
+
   /// The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.
   ///
   /// In en, this message translates to:
@@ -90602,6 +90644,18 @@ abstract class AppLocalizations {
   /// **'You can take your first booking.'**
   String get setupGoalCanPlace;
 
+  /// Setup: the first quote can be sent now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send your first quote.'**
+  String get setupGoalCanQuote;
+
+  /// Setup: the first time can be recorded now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can record your first time.'**
+  String get setupGoalCanTime;
+
   /// #3076 — opens the screen where the space's levels, and so its goal, are chosen.
   ///
   /// In en, this message translates to:
@@ -90613,6 +90667,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Charge the fees'**
   String get setupGoalChargeFees;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first appointment'**
+  String get setupGoalNameAppointment;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first class booking'**
+  String get setupGoalNameClass;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first booking of a place'**
+  String get setupGoalNamePlace;
 
   /// Button of the ready card: opens the calendar, where a class or an appointment is booked.
   ///
@@ -91244,6 +91316,12 @@ abstract class AppLocalizations {
   /// **'No open day can be booked.'**
   String get setupLacksOpenDay;
 
+  /// Setup: what is missing before the first time is recorded, while projects exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No project is open: each one is closed or has not begun yet.'**
+  String get setupLacksOpenProject;
+
   /// Setup: what is missing before the first membership fee.
   ///
   /// In en, this message translates to:
@@ -91267,6 +91345,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A price is missing.'**
   String get setupLacksPrice;
+
+  /// Setup: what is missing before the first time is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no project yet.'**
+  String get setupLacksProject;
 
   /// Setup: what is missing before the first booking of a class or an appointment.
   ///

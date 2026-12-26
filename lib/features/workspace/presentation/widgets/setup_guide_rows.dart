@@ -269,6 +269,10 @@ class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
         return (l10n.setupGoalOpenPlan, () => context.go(Routes.plan));
       case SetupGoal.membershipFee:
         return (l10n.setupGoalChargeFees, () => context.go(Routes.money));
+      case SetupGoal.quote:
+        return (l10n.quotesNew, () => context.go(Routes.moneyQuoteNew));
+      case SetupGoal.time:
+        return (l10n.projectsMenu, () => context.go(Routes.moneyProjects));
     }
   }
 }

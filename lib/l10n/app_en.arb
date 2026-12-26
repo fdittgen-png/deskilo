@@ -69489,6 +69489,10 @@
   "@searchWordsSettingBookingCheckInLeewayMinutes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Check-in opens before the start\"; words a person would type, not a translation"
   },
+  "searchWordsSettingBusinessFirstGoal": "first goal, setup, get started, where to begin",
+  "@searchWordsSettingBusinessFirstGoal": {
+    "description": "words a person types who looks for the setting business.first_goal, separated by commas"
+  },
   "searchWordsSettingCalendarHours": "opening hours, day starts",
   "@searchWordsSettingCalendarHours": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Hours shown\"; words a person would type, not a translation"
@@ -74595,6 +74599,14 @@
   "@sessionWalkInSubmit": {
     "description": "#3635 the walk-in sheet: book and check in"
   },
+  "settingChoiceBusinessFirstGoalNone": "No goal any more",
+  "@settingChoiceBusinessFirstGoalNone": {
+    "description": "the choice none of the setting business.first_goal: the setup guide names no goal"
+  },
+  "settingChoiceBusinessFirstGoalSuggested": "What suits the kind of business",
+  "@settingChoiceBusinessFirstGoalSuggested": {
+    "description": "the empty choice of the setting business.first_goal: the goal the kind of the business suggests"
+  },
   "settingChoiceCalendarAskBeforeAlways": "Always",
   "@settingChoiceCalendarAskBeforeAlways": {
     "description": "calendar: calendar.ask_before"
@@ -74975,6 +74987,10 @@
   "settingHintBookingWalkUpWindowMinutes": "Length of the stay booked on the spot with a badge or a space code on a minute grid.",
   "@settingHintBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting hint."
+  },
+  "settingHintBusinessFirstGoal": "Where the setup leads you, for example to the first invoice or the first quote. A goal whose function is off waits; until then the suggestion counts.",
+  "@settingHintBusinessFirstGoal": {
+    "description": "what the setting business.first_goal does"
   },
   "settingHintBusinessKind": "What the business is: a coworking space, a studio, a practice, a salon or another service business. It proposes the features and words it needs; a coworking space keeps everything as it was.",
   "@settingHintBusinessKind": {
@@ -75827,6 +75843,10 @@
   "settingLabelBookingWalkUpWindowMinutes": "A stay taken on the spot lasts",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
+  },
+  "settingLabelBusinessFirstGoal": "What to do first",
+  "@settingLabelBusinessFirstGoal": {
+    "description": "the name of the setting business.first_goal"
   },
   "settingLabelBusinessKind": "Kind of business",
   "@settingLabelBusinessKind": {
@@ -77539,6 +77559,14 @@
   "@setupFirstGoalInvoice": {
     "description": "Heading of the setup guide while a business has not issued an invoice yet."
   },
+  "setupFirstGoalQuote": "Send your first quote",
+  "@setupFirstGoalQuote": {
+    "description": "Setup: the first goal, sending a quote."
+  },
+  "setupFirstGoalTime": "Record your first time",
+  "@setupFirstGoalTime": {
+    "description": "Setup: the first goal, recording time on a project."
+  },
   "setupGoalBannerLine": "{goal}: {progress}",
   "@setupGoalBannerLine": {
     "description": "The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.",
@@ -77595,6 +77623,14 @@
   "@setupGoalCanPlace": {
     "description": "Setup: the first booking of a place can be taken now."
   },
+  "setupGoalCanQuote": "You can send your first quote.",
+  "@setupGoalCanQuote": {
+    "description": "Setup: the first quote can be sent now."
+  },
+  "setupGoalCanTime": "You can record your first time.",
+  "@setupGoalCanTime": {
+    "description": "Setup: the first time can be recorded now."
+  },
   "setupGoalChange": "Change",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -77602,6 +77638,18 @@
   "setupGoalChargeFees": "Charge the fees",
   "@setupGoalChargeFees": {
     "description": "Button of the ready card: opens the page where the members' fees are charged."
+  },
+  "setupGoalNameAppointment": "Take your first appointment",
+  "@setupGoalNameAppointment": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNameClass": "Take your first class booking",
+  "@setupGoalNameClass": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNamePlace": "Take your first booking of a place",
+  "@setupGoalNamePlace": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
   },
   "setupGoalOpenCalendar": "Open the calendar",
   "@setupGoalOpenCalendar": {
@@ -78117,6 +78165,10 @@
   "@setupLacksOpenDay": {
     "description": "Setup: what is missing before the first booking of a place."
   },
+  "setupLacksOpenProject": "No project is open: each one is closed or has not begun yet.",
+  "@setupLacksOpenProject": {
+    "description": "Setup: what is missing before the first time is recorded, while projects exist."
+  },
   "setupLacksPayingMember": "Nobody has a membership with a fee yet.",
   "@setupLacksPayingMember": {
     "description": "Setup: what is missing before the first membership fee."
@@ -78132,6 +78184,10 @@
   "setupLacksPrice": "A price is missing.",
   "@setupLacksPrice": {
     "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksProject": "There is no project yet.",
+  "@setupLacksProject": {
+    "description": "Setup: what is missing before the first time is recorded."
   },
   "setupLacksRoom": "A room is missing.",
   "@setupLacksRoom": {

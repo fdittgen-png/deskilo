@@ -1,0 +1,16 @@
+{
+  "setupFirstGoalQuote": "Envoyez votre premier devis",
+  "setupFirstGoalTime": "Saisissez votre premier temps",
+  "setupGoalCanQuote": "Vous pouvez envoyer votre premier devis.",
+  "setupGoalCanTime": "Vous pouvez saisir votre premier temps.",
+  "setupLacksProject": "Il n’y a pas encore de projet.",
+  "setupLacksOpenProject": "Aucun projet n’est ouvert : tous sont clôturés ou n’ont pas encore commencé.",
+  "settingLabelBusinessFirstGoal": "Ce qu’il faut faire d’abord",
+  "settingHintBusinessFirstGoal": "Où la mise en place vous mène, par exemple à la première facture ou au premier devis. Un objectif dont la fonction est désactivée attend ; d’ici là, la suggestion compte.",
+  "settingChoiceBusinessFirstGoalSuggested": "Ce qui convient au type d’activité",
+  "settingChoiceBusinessFirstGoalNone": "Plus d’objectif",
+  "setupGoalNameClass": "Prenez la première réservation d’un cours",
+  "setupGoalNameAppointment": "Prenez votre premier rendez-vous",
+  "setupGoalNamePlace": "Prenez la première réservation d’une place",
+  "searchWordsSettingBusinessFirstGoal": "premier objectif, mise en place, démarrer, par où commencer"
+}

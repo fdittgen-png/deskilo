@@ -17,7 +17,9 @@ enum SetupGoal {
   classBooking('class_booking', WorkspaceFeature.sessions, [SetupStepId.sessionServices, SetupStepId.sessionTimetable]),
   appointment('appointment', WorkspaceFeature.sessionAppointments, [SetupStepId.sessionServices, SetupStepId.sessionPractitioners]),
   placeBooking('place_booking', WorkspaceFeature.placeBooking, [SetupStepId.places, SetupStepId.pricing]),
-  membershipFee('membership_fee', WorkspaceFeature.subscriptionInvoices, [SetupStepId.pricing, SetupStepId.invite]);
+  membershipFee('membership_fee', WorkspaceFeature.subscriptionInvoices, [SetupStepId.pricing, SetupStepId.invite]),
+  quote('quote', WorkspaceFeature.customerQuotes, [SetupStepId.legalIdentity]),
+  time('time', WorkspaceFeature.projectTime, []);
 
   const SetupGoal(this.code, this.needs, this.steps);
 
@@ -27,7 +29,7 @@ enum SetupGoal {
   /// The function the goal is about; a business without it has another goal.
   final WorkspaceFeature needs;
 
-  /// What has to be set before the goal can be reached, in order.
+  /// What has to be set before the goal can be reached, in order; empty for a goal no step of the guide leads to.
   final List<SetupStepId> steps;
 
   /// The goal [code] names; null for one this app does not know.
@@ -87,7 +89,9 @@ const List<SetupGoal> _usualOrder = [
 
 /// The goals of a business of the main kind [kind], the likeliest first.
 List<SetupGoal> _orderOf(KnownBusinessKind? kind) => switch (kind) {
-  KnownBusinessKind.shop || KnownBusinessKind.service || KnownBusinessKind.freelancer => const [SetupGoal.invoice],
+  KnownBusinessKind.shop => const [SetupGoal.invoice],
+  KnownBusinessKind.service ||
+  KnownBusinessKind.freelancer => const [SetupGoal.invoice, SetupGoal.quote, SetupGoal.time],
   KnownBusinessKind.studio => const [SetupGoal.classBooking, SetupGoal.appointment, SetupGoal.invoice],
   KnownBusinessKind.practice ||
   KnownBusinessKind.salon => const [SetupGoal.appointment, SetupGoal.classBooking, SetupGoal.invoice],
@@ -118,7 +122,7 @@ SetupFirstGoal? setupGoalFor(
         for (final s in applying)
           if (s.step == id.wire) s,
     ];
-    if (steps.isEmpty) continue;
+    if (steps.isEmpty && goal.steps.isNotEmpty) continue;
     final happened = reached.contains(goal) || (goal == SetupGoal.placeBooking && ready(SetupStepId.firstBooking));
     return SetupFirstGoal(goal: goal, steps: steps, reached: happened);
   }
@@ -136,6 +140,7 @@ String setupGoalTableSql() {
       for (final kind in KnownBusinessKind.values) kind.code: [for (final goal in _orderOf(kind)) goal.code],
     },
     'usual_order': [for (final goal in _usualOrder) goal.code],
+    'all': [for (final goal in SetupGoal.values) goal.code],
   };
   return '''
 create or replace function public.setup_goal_table()

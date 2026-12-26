@@ -1,0 +1,16 @@
+{
+  "setupFirstGoalQuote": "Verschicken Sie Ihr erstes Angebot",
+  "setupFirstGoalTime": "Erfassen Sie Ihre erste Arbeitszeit",
+  "setupGoalCanQuote": "Sie können Ihr erstes Angebot verschicken.",
+  "setupGoalCanTime": "Sie können Ihre erste Arbeitszeit erfassen.",
+  "setupLacksProject": "Es gibt noch kein Projekt.",
+  "setupLacksOpenProject": "Kein Projekt ist offen: Alle sind abgeschlossen oder haben noch nicht begonnen.",
+  "settingLabelBusinessFirstGoal": "Was zuerst geschehen soll",
+  "settingHintBusinessFirstGoal": "Womit die Einrichtung Sie führt, zum Beispiel zur ersten Rechnung oder zum ersten Angebot. Ein Ziel, dessen Funktion aus ist, wartet; bis dahin gilt der Vorschlag.",
+  "settingChoiceBusinessFirstGoalSuggested": "Was zur Art des Betriebs passt",
+  "settingChoiceBusinessFirstGoalNone": "Kein Ziel mehr",
+  "setupGoalNameClass": "Nehmen Sie die erste Kursbuchung an",
+  "setupGoalNameAppointment": "Nehmen Sie den ersten Termin an",
+  "setupGoalNamePlace": "Nehmen Sie die erste Platzbuchung an",
+  "searchWordsSettingBusinessFirstGoal": "erstes ziel, einrichtung, loslegen, womit anfangen"
+}

@@ -11,6 +11,16 @@ String setupGoalTitle(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
   SetupGoal.invoice => l10n.setupFirstGoalInvoice,
   SetupGoal.classBooking || SetupGoal.appointment || SetupGoal.placeBooking => l10n.setupFirstGoalBooking,
   SetupGoal.membershipFee => l10n.setupFirstGoalFee,
+  SetupGoal.quote => l10n.setupFirstGoalQuote,
+  SetupGoal.time => l10n.setupFirstGoalTime,
+};
+
+/// The name of [goal] in a list of goals, where a class, an appointment and a place stand beside each other.
+String setupGoalName(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
+  SetupGoal.classBooking => l10n.setupGoalNameClass,
+  SetupGoal.appointment => l10n.setupGoalNameAppointment,
+  SetupGoal.placeBooking => l10n.setupGoalNamePlace,
+  _ => setupGoalTitle(l10n, goal),
 };
 
 /// Whether [goal] can be done, in one sentence: that it can, the one piece that is missing, or that nobody could check.
@@ -21,6 +31,8 @@ String setupGoalAnswerWords(AppLocalizations l10n, SetupGoal goal, SetupGoalAnsw
     SetupGoal.appointment => l10n.setupGoalCanAppointment,
     SetupGoal.placeBooking => l10n.setupGoalCanPlace,
     SetupGoal.membershipFee => l10n.setupGoalCanFee,
+    SetupGoal.quote => l10n.setupGoalCanQuote,
+    SetupGoal.time => l10n.setupGoalCanTime,
   },
   SetupGoalLacks(:final piece) => _missingPiece(l10n, piece),
   SetupGoalUnchecked() => l10n.setupGoalUnchecked,
@@ -44,6 +56,8 @@ String _missingPiece(AppLocalizations l10n, SetupGoalPiece piece) => switch (pie
   SetupGoalPiece.noIdentity => l10n.setupLacksIdentity,
   SetupGoalPiece.noVat => l10n.setupLacksVat,
   SetupGoalPiece.noCustomer => l10n.setupLacksCustomer,
+  SetupGoalPiece.noProject => l10n.setupLacksProject,
+  SetupGoalPiece.noOpenProject => l10n.setupLacksOpenProject,
 };
 
 /// How far a business is from [goal], and its [next] step; without one, that all is ready for the goal itself.

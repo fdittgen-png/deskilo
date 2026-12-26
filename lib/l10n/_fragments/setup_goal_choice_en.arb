@@ -1,0 +1,58 @@
+{
+  "setupFirstGoalQuote": "Send your first quote",
+  "@setupFirstGoalQuote": {
+    "description": "Setup: the first goal, sending a quote."
+  },
+  "setupFirstGoalTime": "Record your first time",
+  "@setupFirstGoalTime": {
+    "description": "Setup: the first goal, recording time on a project."
+  },
+  "setupGoalCanQuote": "You can send your first quote.",
+  "@setupGoalCanQuote": {
+    "description": "Setup: the first quote can be sent now."
+  },
+  "setupGoalCanTime": "You can record your first time.",
+  "@setupGoalCanTime": {
+    "description": "Setup: the first time can be recorded now."
+  },
+  "setupLacksProject": "There is no project yet.",
+  "@setupLacksProject": {
+    "description": "Setup: what is missing before the first time is recorded."
+  },
+  "setupLacksOpenProject": "No project is open: each one is closed or has not begun yet.",
+  "@setupLacksOpenProject": {
+    "description": "Setup: what is missing before the first time is recorded, while projects exist."
+  },
+  "settingLabelBusinessFirstGoal": "What to do first",
+  "@settingLabelBusinessFirstGoal": {
+    "description": "the name of the setting business.first_goal"
+  },
+  "settingHintBusinessFirstGoal": "Where the setup leads you, for example to the first invoice or the first quote. A goal whose function is off waits; until then the suggestion counts.",
+  "@settingHintBusinessFirstGoal": {
+    "description": "what the setting business.first_goal does"
+  },
+  "settingChoiceBusinessFirstGoalSuggested": "What suits the kind of business",
+  "@settingChoiceBusinessFirstGoalSuggested": {
+    "description": "the empty choice of the setting business.first_goal: the goal the kind of the business suggests"
+  },
+  "settingChoiceBusinessFirstGoalNone": "No goal any more",
+  "@settingChoiceBusinessFirstGoalNone": {
+    "description": "the choice none of the setting business.first_goal: the setup guide names no goal"
+  },
+  "setupGoalNameClass": "Take your first class booking",
+  "@setupGoalNameClass": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNameAppointment": "Take your first appointment",
+  "@setupGoalNameAppointment": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNamePlace": "Take your first booking of a place",
+  "@setupGoalNamePlace": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "searchWordsSettingBusinessFirstGoal": "first goal, setup, get started, where to begin",
+  "@searchWordsSettingBusinessFirstGoal": {
+    "description": "words a person types who looks for the setting business.first_goal, separated by commas"
+  }
+}

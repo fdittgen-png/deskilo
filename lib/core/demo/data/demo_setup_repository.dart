@@ -186,7 +186,10 @@ typedef _GoalFacts = ({String id, DemoMoney money, List<Member> members, Set<Str
 
 /// Whether [goal] can be done in the space of [facts], or the piece it lacks.
 SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
+  // the Demo's projects are not read here, and what nobody checked is never a yes
+  if (goal == SetupGoal.time) return const SetupGoalUnchecked();
   final lacks = switch (goal) {
+    SetupGoal.time => null,
     SetupGoal.classBooking => _classLacks(facts),
     SetupGoal.appointment => _appointmentLacks(facts),
     SetupGoal.placeBooking => _firstOf([
@@ -195,7 +198,7 @@ SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
       (SetupGoalPiece.noPrice, !facts.ready.contains('pricing')),
     ]),
     SetupGoal.membershipFee => _feeLacks(facts),
-    SetupGoal.invoice => _firstOf([
+    SetupGoal.invoice || SetupGoal.quote => _firstOf([
       (SetupGoalPiece.noIdentity, !facts.ready.contains('legal_identity')),
       (SetupGoalPiece.noVat, facts.asksVat && !facts.ready.contains('vat')),
       (SetupGoalPiece.noCustomer, !facts.members.any((m) => !m.isOwner)),

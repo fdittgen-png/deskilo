@@ -156,6 +156,14 @@
    "class": "operational",
    "purpose": "a reference, state, time, count or authorised amount the tool needs (#1644)"
   },
+  "choices": {
+   "class": "operational",
+   "purpose": "a setup step, milestone, process, level or feature key and its state: configuration the person reads, never a secret"
+  },
+  "chosen": {
+   "class": "operational",
+   "purpose": "a setup step, milestone, process, level or feature key and its state: configuration the person reads, never a secret"
+  },
   "confirmation_id": {
    "class": "operational",
    "purpose": "a reference, state, time, count or authorised amount the tool needs (#1644)"
@@ -3081,6 +3089,8 @@
     "goal",
     "done",
     "can",
+    "choices",
+    "chosen",
     "missing",
     "next_milestone",
     "next_step",
