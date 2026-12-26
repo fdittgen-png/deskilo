@@ -58,7 +58,7 @@ class StockItemAdd {
         : await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, candidates, mayCreate));
     if (chosen == null || !context.mounted) return false;
     // the form for a new item says itself what it wrote
-    if (chosen.brandNew) return StockItemForms.openNew(context, _ref, workspaceId);
+    if (chosen.brandNew) return await StockItemForms.openNew(context, _ref, workspaceId) != null;
     final saved = await _existing(context, workspaceId, chosen.service!);
     if (saved && context.mounted) unawaited(savedTo(_ref, const ['services']));
     return saved;

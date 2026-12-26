@@ -29,6 +29,7 @@ class LineGoodsField extends StatelessWidget {
     required this.chosenName,
     required this.onChosen,
     this.error,
+    this.note,
   });
 
   final List<InvoiceGoodsItem> goods;
@@ -41,6 +42,9 @@ class LineGoodsField extends StatelessWidget {
   /// Called with the article chosen, or null for none; null: nothing can be chosen now.
   final ValueChanged<String?>? onChosen;
   final String? error;
+
+  /// What is to be known of the article chosen (that it is no longer sold); null for nothing.
+  final String? note;
 
   /// Opens the list and hands the answer on.
   Future<void> _choose(BuildContext context) async {
@@ -62,6 +66,7 @@ class LineGoodsField extends StatelessWidget {
       hint: l10n.standaloneInvoiceLineNoGoods,
       text: id == null ? null : _named(known?.name ?? chosenName, codes[id]),
       error: error,
+      helper: note,
       // recorder-key-exempt: the field around it carries the key
       onTap: onChosen == null ? null : () => unawaited(_choose(context)),
     );

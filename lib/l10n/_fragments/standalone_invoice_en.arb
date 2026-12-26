@@ -404,5 +404,9 @@
   "invoiceNewMemberMonth": "Bill of a member’s month",
   "@invoiceNewMemberMonth": {
     "description": "Second choice of New invoice: the bill of one month of a member"
+  },
+  "lineItemNotSold": "No longer sold",
+  "@lineItemNotSold": {
+    "description": "Under the item or service of a line of a draft invoice, quote or order, or of a project sale: the line keeps it, new lines are not offered it"
   }
 }

@@ -4131,6 +4131,8 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 **Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
 
+**Les articles sans prix.** Une ligne dont le prix est vide est importée comme article non vendu. Le résultat dit combien il y en a et nomme les premiers. Écrivez 0 pour ce qui est gratuit. Pour vendre un tel article plus tard, ouvrez-le, choisissez **Modifier l’article** et activez **Je vends cet article** : le formulaire demande le prix.
+
 **Anciens et nouveaux numéros.** Quand des clients, des fournisseurs ou des articles sont importés, **Enregistrer les anciens et nouveaux numéros** vous donne un tableau avec le numéro dans l’ancien système à côté du numéro actuel. Pour un article, c’est le code-barres.
 
 **Annuler l’import d’un fichier.** Ouvrez le fichier sous **Fichiers déjà importés**, puis choisissez **Plus** → **Annuler l’import de ce fichier**. L’application demande **Annuler l’import de ce fichier ?** et dit ce qui se passe. Choisissez **Annuler l’import** ou **Laisser tel quel**. Les clients et les fournisseurs passent aux archives, les articles sont désactivés, et les quantités quittent de nouveau le stock par un mouvement distinct. Rien n’est supprimé, et le même fichier peut être importé de nouveau. Tant qu’une des fiches est utilisée, par exemple un client qui a une facture, l’import n’est pas annulé, et la page liste ce qui l’empêche.
@@ -4217,6 +4219,7 @@ Vous voulez une seule liste qui dise, pour chaque article et chaque variante, ce
 Ouvrez **Stock → Articles**. Chaque article montre son nom, son prix, ce qui est en stock et son emplacement de rangement, et un badge quand l’article attend quelque chose : *Stock bas* ou *Sans prix*. Sur un téléphone, chaque article est une carte ; sur une tablette tenue à l’horizontale ou un ordinateur, les articles forment un tableau aux colonnes **Nom**, **Prix TTC**, **TVA**, **En stock**, **Emplacement de rangement**, **Groupe** et **Statut**, trié d’un clic sur **Nom**, **Prix TTC** ou **En stock**. Une entreprise qui ne facture pas de TVA voit **Prix** et aucune colonne **TVA**. Un seul clic sur un article l’ouvre, pour tout voir et tout modifier ([La page d’un article](help:user.money.stock.item)) ; vous pouvez aussi agir depuis la liste ([Agir sur un article depuis la liste](help:user.money.stock.actions)).
 
 - **Filtrez** par un emplacement pour voir ce qui y est rangé et dans les emplacements en dessous, ou choisissez la puce *Sans emplacement de rangement* pour voir ce qui n’en a pas. La puce n’apparaît que tant que vous avez plus d’un emplacement, tout comme le *Pas d’emplacement de rangement* en gris sur un article : ce n’est pas un avertissement.
+- **Non vendu et gratuit.** Un article que vous ne vendez pas affiche **Non vendu** à la place d’un prix. La puce *Gratuit* garde les articles actifs que vous vendez au prix de 0 ; *Tous les articles* ramène les autres.
 - **Recherchez** par nom, code-barres ou adresse. Saisir ou scanner un code-barres dans la recherche et valider ouvre cet article.
 - Les longues listes se chargent par pages : choisissez *Afficher plus*.
 - Tant qu’il n’y a aucun article, la page dit *Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.* et propose **Ajouter un article**.
@@ -4248,19 +4251,11 @@ Vous voulez tout ce qui concerne un article au même endroit, et modifier chaque
 
 Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, cliquez sur sa ligne ou appuyez sur Entrée : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et la coche. L’adresse nomme l’article ouvert : un lien ou un rechargement ouvre le même, et revenir en arrière le ferme. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
 
-- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier l’article** ouvre le formulaire du même nom.
+- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier l’article** ouvre [le formulaire du même nom](help:user.money.stock.item-form).
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
 - **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
-
-**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
-
-- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
-- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
-- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
-- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
-- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
 **Bon à savoir**
 
@@ -4270,6 +4265,36 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 
 **Voir aussi:** [Le registre des articles](help:user.money.stock.registry) · [Groupes d’articles](help:user.money.stock.groups)
+
+### Nouvel article et Modifier l’article
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez, l’achetez ou les deux.
+
+**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, si vous vendez et achetez l’article, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
+
+**À quoi sert l’article.** Deux interrupteurs le disent ; pour un nouvel article, les deux sont activés.
+
+- **Je vends cet article** le propose sur une facture, un devis et une commande client, et à la caisse. Désactivez-le pour ce que vous consommez vous-même : le formulaire ne demande alors aucun prix, et la liste indique **Non vendu**. Un prix déjà saisi est conservé et réapparaît quand vous le réactivez.
+- **J’achète cet article** le propose sur un bon de commande et sur une facture fournisseur.
+- Une ligne qui contient déjà l’article le garde et indique **N’est plus vendu** ou **N’est plus acheté**. Rien de ce que vous avez écrit ne change.
+
+**Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
+
+**Ce qui ne change plus.** Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire et **Modifier les unités, les codes et le suivi** disent depuis quand.
+
+**Un code déjà utilisé.** Si un autre article a déjà ce code, le formulaire nomme cet article. **L’ouvrir** l’affiche par-dessus votre formulaire, qui garde ce que vous avez saisi.
+
+**Depuis un bon de commande.** La liste **Article du catalogue** d’une ligne se termine par **Nouvel article**, qui ouvre ce formulaire, et **Nouveau service**, pour ce que vous ne gardez pas en stock. Votre rôle décide de ce que vous voyez. Ce que vous créez figure aussitôt sur la ligne. S’il manque un article dans la liste, son interrupteur **J’achète cet article** est désactivé : le bon indique sous ses lignes combien d’articles ne sont pas achetés, et **Articles** vous y mène.
+
+- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
+- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
+- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
+- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
+
+**Voir aussi:** [La page d’un article](help:user.money.stock.item) · [Le registre des articles](help:user.money.stock.registry)
 
 ### Groupes d’articles
 

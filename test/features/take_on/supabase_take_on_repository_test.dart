@@ -38,6 +38,7 @@ const _answer = {
   'to_write': 3,
   'written': 2,
   'replayed': true,
+  'not_for_sale': {'count': 4, 'names': ['Beans', 'Cups', 'Lids']},
 };
 
 /// What taking back answers when nothing is in the way: the same and two keys more.
@@ -129,6 +130,10 @@ void main() {
     );
     expect(now.counts, const TakeOnCounts(rows: 9, accepted: 5, refused: 1, known: 1));
     expect((now.left, now.toWrite, now.written, now.replayed), (2, 3, 2, true));
+    expect(now.notForSale.count, 4);
+    expect(now.notForSale.names, ['Beans', 'Cups', 'Lids']);
+    final older = await answering({..._answer}..remove('not_for_sale')).check('ws', 'b');
+    expect(older.notForSale.count, 0);
     final newer = await answering({..._answer, 'kind': 'machines', 'state': 'resting'}).check('ws', 'b');
     expect((newer.kind, newer.state), (null, TakeOnState.unknown));
   });

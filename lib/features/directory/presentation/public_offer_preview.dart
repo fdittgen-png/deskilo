@@ -20,7 +20,7 @@ import 'public_service_line.dart';
 String _serviceLine(BuildContext context, PublicService s) => publicServiceLine(
   context.l10n,
   s,
-  appFormatOf(context).money(s.priceMinor, currency: s.currency),
+  publicServicePrice(context.l10n, s, (cents) => appFormatOf(context).money(cents, currency: s.currency)),
 );
 
 class PublicOfferPreview extends StatelessWidget {

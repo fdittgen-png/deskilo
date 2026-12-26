@@ -5,6 +5,7 @@
 // preview in the business's format, Discover in the person's, the currency
 // named) and what that price means for tax. A price is never shown without
 // its tax word.
+import '../../../core/i18n/item_price.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/public_workspace.dart';
 
@@ -22,6 +23,13 @@ String publicServiceLine(
   String price,
 ) => '${service.name} · ${publicServiceTerms(l10n, service, price)}';
 
+/// Whether nothing is paid for [service]: a price of 0, and no fee that comes with it.
+bool _isFree(PublicService service) => service.priceMinor == 0 && (service.feesMinor ?? 0) == 0;
+
+/// The price of [service] as [amount] writes it, or that it is free of charge.
+String publicServicePrice(AppLocalizations l10n, PublicService service, String Function(int cents) amount) =>
+    _isFree(service) ? ItemPrice.cell(l10n, 0, amount) : amount(service.priceMinor);
+
 /// "60 min · [price] · tax word": the service's terms, under its name.
 String publicServiceTerms(
   AppLocalizations l10n,
@@ -31,5 +39,6 @@ String publicServiceTerms(
   if (service.durationMinutes case final minutes?)
     l10n.portalOfferMinutes(minutes),
   price,
-  _taxWords(l10n, service.taxTreatment),
+  // nothing to pay has no tax to name
+  if (!_isFree(service)) _taxWords(l10n, service.taxTreatment),
 ].join(' · ');

@@ -4,7 +4,7 @@
 // concern since the split, each with its own generated part; this door keeps every name).
 export 'active_workspace_providers.dart';
 export 'feature_records_provider.dart';
-export 'member_display_providers.dart' show accountMemberNameProvider, mayChangeLegalIdentityProvider, mayChangeSettingsProvider, mayIssueInvoicesProvider, mayManageBillingCustomersProvider, mayManageBillingProvider, mayManagePurchasesProvider, mayManageServicesProvider, maySeeAllPurchasesProvider, mayViewFinancesProvider, memberNameReads, memberNameSourcesProvider, memberNamesAsSentProvider, memberNamesProvider, memberProfileOnceProvider, memberProfileReads, memberProfilesAsSentProvider, memberProfilesProvider, memberProfilesReadAsSentProvider, membersWithoutAccountProvider;
+export 'member_display_providers.dart' show accountMemberNameProvider, mayChangeLegalIdentityProvider, mayChangeSettingsProvider, mayIssueInvoicesProvider, mayManageBillingCustomersProvider, mayManageBillingProvider, mayManagePurchasesProvider, mayManageServicesProvider, maySeeAllPurchasesProvider, maySeeStockProvider, mayViewFinancesProvider, memberNameReads, memberNameSourcesProvider, memberNamesAsSentProvider, memberNamesProvider, memberProfileOnceProvider, memberProfileReads, memberProfilesAsSentProvider, memberProfilesProvider, memberProfilesReadAsSentProvider, membersWithoutAccountProvider;
 export 'member_notes_providers.dart';
 export 'my_business_kind_providers.dart' show kindFirstSessionOfferProvider; // #3641
 export 'operation_context_providers.dart'; // #2561 C1: the contexts

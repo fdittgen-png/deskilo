@@ -46,9 +46,8 @@ begin
   if v_item is null then
     if (v_line ->> 'service')::boolean then raise exception 'a service needs no item' using errcode = 'DKQ21', detail = 'service'; end if;
     v_made := public.create_stock_item_v1(p_workspace_id, md5(p_request_id::text || ':item')::uuid,
-      jsonb_build_object('name', v_text, 'inventory_unit', case when v_known and v_unit is not null then v_unit else 'piece' end));
+      jsonb_build_object('name', v_text, 'inventory_unit', case when v_known and v_unit is not null then v_unit else 'piece' end, 'sellable', false));
     v_item := (v_made ->> 'item_id')::uuid;
-    perform public.save_stock_item_v1(p_workspace_id, v_item, (v_made ->> 'revision')::int, md5(p_request_id::text || ':offer')::uuid, '{"sellable": false}');
     if v_code is not null then
       perform public.save_supplier_item_mapping_v1(p_workspace_id, null, null, md5(p_request_id::text || ':article')::uuid,
         jsonb_build_object('supplier_id', v_supplier, 'item_id', v_item, 'article_ref', v_code, 'net_price_cents', v_line -> 'unit_price_cents',
