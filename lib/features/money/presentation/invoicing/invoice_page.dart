@@ -279,7 +279,7 @@ class InvoicePage extends ConsumerWidget {
     Map<String, InvoiceMatch>? matches,
   ) => [
     if (matches != null &&
-        (invoice.totalCents < 0 || liveCreditNotesOf(invoice, documents).isNotEmpty))
+        (invoice.isCreditNote || liveCreditNotesOf(invoice, documents).isNotEmpty))
       InvoiceCreditStory(
         key: const ValueKey('invoice-page-credit-story'),
         invoice: invoice,

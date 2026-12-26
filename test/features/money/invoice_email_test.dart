@@ -186,6 +186,7 @@ void main() {
           amounts: (
             currency: 'EUR',
             totalCents: 12000,
+            credit: false,
             owedCents: 4500,
             dueOn: DateTime(2026, 4, 2),
           ),
@@ -203,6 +204,7 @@ void main() {
           amounts: (
             currency: 'EUR',
             totalCents: 12000,
+            credit: false,
             owedCents: 0,
             dueOn: null,
           ),
@@ -219,6 +221,7 @@ void main() {
           amounts: (
             currency: 'EUR',
             totalCents: -3000,
+            credit: true,
             owedCents: -3000,
             dueOn: null,
           ),

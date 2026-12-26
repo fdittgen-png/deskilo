@@ -44,6 +44,7 @@ class DemoStandaloneCredit {
         details: '{"reason": "voided"}',
       );
     }
+    if (_b.deposits.deductedBy(invoiceId) case final number?) throw _b.refused('deposit_deducted:$number');
     return invoice;
   }
 
@@ -78,6 +79,7 @@ class DemoStandaloneCredit {
     }
     if (lines.isEmpty) missing.add('lines');
     if (missing.isNotEmpty) throw _b.refused(missing.join(','));
+    if (_b.deposits.lacksLine(invoice, credited)) throw _b.refused('deposit_line');
     return credited;
   }
 

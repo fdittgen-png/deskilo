@@ -43,7 +43,7 @@
   "searchWordsFunctionOnlinePayments": "tarjeta, stripe, mollie",
   "searchWordsFunctionInvoiceCreditNotes": "devolución, reembolso, anular una factura, abono",
   "searchWordsFunctionPurchaseOrders": "comprar, compra, reponer",
-  "searchWordsFunctionCustomerQuotes": "cotización, estimación",
+  "searchWordsFunctionCustomerQuotes": "cotización, estimación, anticipo, señal, arras, pago a cuenta",
   "searchWordsFunctionSalesOrders": "confirmación, encargo, reservar mercancía",
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos",

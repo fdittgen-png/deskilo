@@ -13,6 +13,7 @@ import '../../demo_rental_charges.dart';
 import '../../workspace_repository.dart';
 import '../demo_document_language.dart';
 import '../demo_frozen_terms.dart';
+import 'demo_deposit_book.dart';
 import 'demo_invoice_goods.dart';
 import 'demo_line_tax.dart';
 import 'demo_rental_lines.dart';
@@ -61,6 +62,9 @@ class DemoStandaloneBook {
 
   /// #4855 -- the category each line takes from the business and its buyer, the switch for EU businesses read.
   late final DemoLineTax tax = DemoLineTax(() => business);
+
+  /// The deposits asked on the space's quotes, and what a final invoice takes off for them.
+  late final DemoDepositBook deposits = DemoDepositBook(this);
 
   /// The id a new draft takes.
   String nextDraftId() => 'demo-draft-${_next++}';
@@ -130,7 +134,13 @@ class DemoStandaloneBook {
       ]);
       if (short != null) missing.add('line_${sold[short].n}_stock_not_enough');
     }
+    // as the server: the paid deposit of the quote behind this invoice, below zero after the draft's own lines
+    final off = deposits.deduction(workspaceId, draftId, missing.isEmpty ? lines : null);
+    missing.addAll(off.missing);
     if (missing.isNotEmpty) return (preview: null, missing: missing);
-    return (missing: const [], preview: demoStandalonePreview(lines, currency));
+    return (
+      missing: const [],
+      preview: demoStandalonePreview([...deposits.marked(draftId, lines), ...off.lines], currency),
+    );
   }
 }

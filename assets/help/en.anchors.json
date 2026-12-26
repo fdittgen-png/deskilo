@@ -168,6 +168,7 @@
   "user.money.invoices.pay-back": "Pay back a credit note",
   "user.money.invoices.keep-credit": "Keep the amount as credit",
   "user.money.quotes": "Quotes",
+  "user.money.quotes.deposit": "A deposit on a quote",
   "user.money.orders": "Sales orders",
   "user.money.delivery-charges": "Delivery charges",
   "user.money.customer-codes": "Customers' own codes",
