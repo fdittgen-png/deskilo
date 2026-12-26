@@ -462,4 +462,4 @@ $fn$;
 revoke execute on function public.save_item_composition_v1(uuid, uuid, uuid, integer, uuid, jsonb) from public, anon;
 grant execute on function public.save_item_composition_v1(uuid, uuid, uuid, integer, uuid, jsonb) to authenticated, service_role;
 
-select public.set_deskilo_schema_version(1413);
+select public.set_deskilo_schema_version(1414);
