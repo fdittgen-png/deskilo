@@ -18,5 +18,14 @@
   "setupGoalSuggested": "Suggerito",
   "setupGoalTake": "Iniziare da qui",
   "setupGoalChoiceFailed": "La sua scelta non è stata salvata. Vale ancora quella di prima.",
-  "setupGoalChoiceOff": "Questa funzione nel frattempo è disattivata, quindi non è cambiato nulla. Scelga qualcos’altro."
+  "setupGoalChoiceOff": "Questa funzione nel frattempo è disattivata, quindi non è cambiato nulla. Scelga qualcos’altro.",
+  "setupGoalHappenedInvoice": "La Sua prima fattura è scritta.",
+  "setupGoalHappenedClass": "È arrivata la prima prenotazione di una lezione.",
+  "setupGoalHappenedAppointment": "Il Suo primo appuntamento è fissato.",
+  "setupGoalHappenedPlace": "È arrivata la prima prenotazione di un posto.",
+  "setupGoalHappenedFee": "La prima quota associativa è addebitata.",
+  "setupGoalHappenedQuote": "Il Suo primo preventivo è inviato.",
+  "setupGoalHappenedTime": "Il Suo primo tempo è registrato.",
+  "setupGoalNext": "Poi: {goal}",
+  "setupGoalNothingMore": "Nient’altro"
 }

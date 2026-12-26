@@ -28,6 +28,7 @@ import '../setup_step_words.dart';
 import 'sample_data_card.dart';
 import 'setup_advanced_settings.dart';
 import 'setup_goal_answer_line.dart';
+import 'setup_goal_happened.dart';
 import 'setup_goal_question.dart';
 import 'setup_guide_rows.dart';
 import 'setup_no_invoicing_banner.dart';
@@ -63,6 +64,22 @@ class SetupGuideList extends ConsumerStatefulWidget {
 class _SetupGuideListState extends ConsumerState<SetupGuideList> {
   /// Whether another page or a sheet lies over this one.
   bool _away = false;
+
+  /// The goals this page has shown as still ahead.
+  final Set<SetupGoal> _ahead = {};
+
+  /// The goal at [status] to say that it has happened: one the owner chose, or one that was still ahead when this page was
+  /// opened. Null for a business that never chose and had done its first thing before.
+  SetupGoal? _happened(SetupStatus status) {
+    final goal = status.firstGoal;
+    if (goal == null) return null;
+    if (!goal.reached) {
+      _ahead.add(goal.goal);
+      return null;
+    }
+    final choices = status.goalChoices;
+    return choices.goals.isNotEmpty && (choices.chosen || _ahead.contains(goal.goal)) ? goal.goal : null;
+  }
 
   /// Reads again what a banner elsewhere has kept since it was read.
   @override
@@ -124,6 +141,7 @@ class _SetupGuideListState extends ConsumerState<SetupGuideList> {
         workspaceId: workspaceId,
         status: value,
         plan: SetupGuidePlan.of(value),
+        happened: _happened(value),
         reload: reload,
         beside: widget.beside,
       ),
@@ -154,6 +172,7 @@ class _GuideList extends ConsumerWidget {
     required this.workspaceId,
     required this.status,
     required this.plan,
+    required this.happened,
     required this.reload,
     required this.beside,
   });
@@ -161,6 +180,9 @@ class _GuideList extends ConsumerWidget {
   final String workspaceId;
   final SetupStatus status;
   final SetupGuidePlan plan;
+
+  /// The goal to say that it has happened; null for nothing to say.
+  final SetupGoal? happened;
 
   /// Reads the guide again.
   final Future<void> Function() reload;
@@ -190,6 +212,8 @@ class _GuideList extends ConsumerWidget {
               children: [
                 if (beside != null) _PaneTitle(text: l10n.setupGuideTitle),
                 SetupGoalQuestion(workspaceId: workspaceId, status: status),
+                if (happened case final goal?)
+                  SetupGoalHappened(workspaceId: workspaceId, goal: goal, next: status.goalChoices.next),
                 if (goal != null) SetupGoalHeading(goal: goal),
                 if (_answerAbove case final answer?)
                   Padding(

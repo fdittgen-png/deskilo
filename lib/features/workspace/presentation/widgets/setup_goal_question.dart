@@ -137,32 +137,32 @@ class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> {
   /// Stores [goal]; the list folds once it counts and stays as it was after a refusal.
   Future<void> _choose(SetupGoal goal) async {
     setState(() => _writing = true);
-    final done = await _store(goal);
+    final done = await storeSetupGoal(context, ref, widget.workspaceId, goal);
     if (!mounted) return;
     setState(() {
       _writing = false;
       if (done) _open = false;
     });
   }
+}
 
-  /// Sends [goal] to the server; a refusal is said and answers false.
-  Future<bool> _store(SetupGoal goal) {
-    final l10n = context.l10n;
-    return runGuarded(
-      context,
-      domain: 'workspace',
-      message: 'first goal choice failed',
-      errorText: l10n.setupGoalChoiceFailed,
-      action: () async {
-        try {
-          await ref.read(setupGoalChoosingProvider)(widget.workspaceId, goal);
-        } on SetupGoalOff {
-          if (mounted) AppSnack.error(context, l10n.setupGoalChoiceOff);
-          throw const ActionStopped('the server does not offer this goal any more');
-        }
-      },
-    );
-  }
+/// Stores [goal] as what [workspaceId] does first, null for no goal any more. A refusal is said and answers false.
+Future<bool> storeSetupGoal(BuildContext context, WidgetRef ref, String workspaceId, SetupGoal? goal) {
+  final l10n = context.l10n;
+  return runGuarded(
+    context,
+    domain: 'workspace',
+    message: 'first goal choice failed',
+    errorText: l10n.setupGoalChoiceFailed,
+    action: () async {
+      try {
+        await ref.read(setupGoalChoosingProvider)(workspaceId, goal);
+      } on SetupGoalOff {
+        if (context.mounted) AppSnack.error(context, l10n.setupGoalChoiceOff);
+        throw const ActionStopped('the server does not offer this goal any more');
+      }
+    },
+  );
 }
 
 /// The goals under their question, as a phone shows them over the guide.

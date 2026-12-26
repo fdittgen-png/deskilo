@@ -90686,6 +90686,48 @@ abstract class AppLocalizations {
   /// **'Choose'**
   String get setupGoalChoose;
 
+  /// Setup guide: the first appointment has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first appointment is booked.'**
+  String get setupGoalHappenedAppointment;
+
+  /// Setup guide: the first class has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first class booking is in.'**
+  String get setupGoalHappenedClass;
+
+  /// Setup guide: the first membership fee has been invoiced, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first membership fee is invoiced.'**
+  String get setupGoalHappenedFee;
+
+  /// Setup guide: the first invoice has been issued, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first invoice is written.'**
+  String get setupGoalHappenedInvoice;
+
+  /// Setup guide: the first place has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first booking of a place is in.'**
+  String get setupGoalHappenedPlace;
+
+  /// Setup guide: the first quote has been sent, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first quote is sent.'**
+  String get setupGoalHappenedQuote;
+
+  /// Setup guide: the first time has been recorded, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first time is recorded.'**
+  String get setupGoalHappenedTime;
+
   /// Setup: a goal in the list of goals, beside the other kinds of booking
   ///
   /// In en, this message translates to:
@@ -90703,6 +90745,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take your first booking of a place'**
   String get setupGoalNamePlace;
+
+  /// Setup guide: the button that goes on with the next goal; {goal} is its name, such as Send your first quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {goal}'**
+  String setupGoalNext(String goal);
+
+  /// Setup guide: the button beside it, for an owner who wants no goal in the guide any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more'**
+  String get setupGoalNothingMore;
 
   /// Button of the ready card: opens the calendar, where a class or an appointment is booked.
   ///

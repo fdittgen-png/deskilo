@@ -77651,6 +77651,34 @@
   "@setupGoalChoose": {
     "description": "Setup guide: the button that opens the list of goals while no goal counts."
   },
+  "setupGoalHappenedAppointment": "Your first appointment is booked.",
+  "@setupGoalHappenedAppointment": {
+    "description": "Setup guide: the first appointment has been booked, said once above what comes next."
+  },
+  "setupGoalHappenedClass": "Your first class booking is in.",
+  "@setupGoalHappenedClass": {
+    "description": "Setup guide: the first class has been booked, said once above what comes next."
+  },
+  "setupGoalHappenedFee": "Your first membership fee is invoiced.",
+  "@setupGoalHappenedFee": {
+    "description": "Setup guide: the first membership fee has been invoiced, said once above what comes next."
+  },
+  "setupGoalHappenedInvoice": "Your first invoice is written.",
+  "@setupGoalHappenedInvoice": {
+    "description": "Setup guide: the first invoice has been issued, said once above what comes next."
+  },
+  "setupGoalHappenedPlace": "Your first booking of a place is in.",
+  "@setupGoalHappenedPlace": {
+    "description": "Setup guide: the first place has been booked, said once above what comes next."
+  },
+  "setupGoalHappenedQuote": "Your first quote is sent.",
+  "@setupGoalHappenedQuote": {
+    "description": "Setup guide: the first quote has been sent, said once above what comes next."
+  },
+  "setupGoalHappenedTime": "Your first time is recorded.",
+  "@setupGoalHappenedTime": {
+    "description": "Setup guide: the first time has been recorded, said once above what comes next."
+  },
   "setupGoalNameAppointment": "Take your first appointment",
   "@setupGoalNameAppointment": {
     "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
@@ -77662,6 +77690,19 @@
   "setupGoalNamePlace": "Take your first booking of a place",
   "@setupGoalNamePlace": {
     "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNext": "Next: {goal}",
+  "@setupGoalNext": {
+    "description": "Setup guide: the button that goes on with the next goal; {goal} is its name, such as Send your first quote.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGoalNothingMore": "Nothing more",
+  "@setupGoalNothingMore": {
+    "description": "Setup guide: the button beside it, for an owner who wants no goal in the guide any more."
   },
   "setupGoalOpenCalendar": "Open the calendar",
   "@setupGoalOpenCalendar": {

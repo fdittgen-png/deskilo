@@ -82,7 +82,7 @@ class SetupFirstGoal {
 
 /// The goals a business can choose from, and what its owner chose.
 class SetupGoalChoices {
-  const SetupGoalChoices({this.goals = const [], this.chosen = false, this.none = false});
+  const SetupGoalChoices({this.goals = const [], this.chosen = false, this.none = false, this.next});
 
   /// The goals whose function is on, the usual ones of the kind first; empty from a server that offers no choice, and then
   /// nobody is asked.
@@ -93,6 +93,9 @@ class SetupGoalChoices {
 
   /// Whether the owner wants no goal in the guide any more.
   final bool none;
+
+  /// The goal to go on with once the one that counts has happened; null before, and when every one of [goals] has.
+  final SetupGoal? next;
 }
 
 /// The server took a chosen goal no longer: its function is off by now, or it knows no such goal.

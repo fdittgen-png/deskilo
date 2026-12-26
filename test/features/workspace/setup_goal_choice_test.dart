@@ -11,8 +11,11 @@ import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/screens/setup_launch_screen.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setup_goal_question.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setup_guide_list.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/setup_resume_banner.dart';
+import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +35,7 @@ class _Server extends FakeLocalSetupRepository {
   /// The goals that have happened.
   final Set<String> happened = {};
 
-  /// Whether the server sends the two keys of the choice at all.
+  /// Whether the server sends the keys of the choice at all.
   bool older = false;
 
   /// What a choice is refused with; null while it is taken.
@@ -60,6 +63,7 @@ class _Server extends FakeLocalSetupRepository {
         'can': goal == null || happened.contains(goal) ? null : {'state': 'ready', 'missing': null, 'step': null},
         if (!older) 'choices': _goals,
         if (!older) 'chosen': choice.isNotEmpty,
+        if (!older) 'next': happened.contains(goal) ? _goals.where((g) => !happened.contains(g)).firstOrNull : null,
       },
       'steps': [
         for (final id in ['legal_identity', 'payment_methods'])
@@ -86,7 +90,7 @@ Project _project(String id, {String starts = '2020-01-01', String? closedOn}) =>
 /// Finds by the value of a key.
 Finder _key(String key) => find.byKey(ValueKey(key));
 
-/// Opens the guide over [server], on a window [width] wide.
+/// Opens the guide, or another [home], over [server], on a window [width] wide.
 Future<void> _open(
   WidgetTester tester,
   _Server server, {
@@ -94,13 +98,14 @@ Future<void> _open(
   double scale = 1,
   String locale = 'en',
   List<Project> projects = const [],
+  Widget home = const Scaffold(body: SetupGuideList()),
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = Size(width, 1400);
   addTearDown(tester.view.reset);
   final router = GoRouter(
     routes: [
-      GoRoute(path: '/', builder: (_, _) => const Scaffold(body: SetupGuideList())),
+      GoRoute(path: '/', builder: (_, _) => home),
       for (final page in ['quotes/new/edit', 'projects', 'projects/:id'])
         GoRoute(
           path: '/money/$page',
@@ -150,6 +155,17 @@ Future<void> _choose(WidgetTester tester, String goal) async {
   await _press(tester, 'setup-goal-choice-$goal');
   await _press(tester, 'setup-goal-take');
 }
+
+/// Has the open page read the guide again, as after a change made elsewhere.
+Future<void> _readAgain(WidgetTester tester) async {
+  readSetupAgain(ProviderScope.containerOf(tester.element(find.byType(SetupGuideList))), 'ws-1');
+  await tester.pumpAndSettle();
+}
+
+/// The banner of the overview, which leads back to the guide.
+final _bannerPage = Consumer(
+  builder: (_, ref, _) => Scaffold(body: Column(children: [?setupResumeBannerFor(ref, 'ws-1', configures: true)])),
+);
 
 /// The words of the heading over the goal's steps.
 String _heading(WidgetTester tester) => tester.widget<Text>(_key('setup-goal-title')).data!;
@@ -251,6 +267,105 @@ void main() {
     expect(find.text('No goal any more'), findsOneWidget);
     await _choose(tester, 'invoice');
     expect(_heading(tester), 'Send your first invoice');
+  });
+
+  testWidgets('the chosen goal has happened: it says so and leads to the next one', (tester) async {
+    final server = _Server()
+      ..choice = 'quote'
+      ..happened.add('quote');
+    await _open(tester, server);
+    expect(find.text('Your first quote is sent.'), findsOneWidget);
+    expect(find.text('Next: Send your first invoice'), findsOneWidget);
+    await _press(tester, 'setup-goal-next');
+    expect(server.choice, 'invoice');
+    expect(_heading(tester), 'Send your first invoice');
+    expect(_key('setup-goal-happened'), findsNothing);
+  });
+
+  testWidgets('nothing more: the guide names no goal, and the banner is gone', (tester) async {
+    final server = _Server()
+      ..choice = 'quote'
+      ..happened.add('quote');
+    await _open(tester, server);
+    server.refusal = Exception('the server fell over');
+    await _press(tester, 'setup-goal-nothing-more');
+    expect(find.text('Your choice was not saved. What counted before still counts.'), findsOneWidget);
+    expect(_key('setup-goal-happened'), findsOneWidget);
+    server.refusal = null;
+    await tester.pumpAndSettle(const Duration(seconds: 10));
+    await _press(tester, 'setup-goal-nothing-more');
+    expect(server.choice, 'none');
+    expect(_key('setup-goal-happened'), findsNothing);
+    expect(find.text('No goal any more'), findsOneWidget);
+    await _open(tester, server, home: _bannerPage);
+    expect(_key('setup-resume-banner'), findsNothing);
+  });
+
+  testWidgets('every goal has happened: there is no next one to offer', (tester) async {
+    await _open(
+      tester,
+      _Server()
+        ..choice = 'time'
+        ..happened.addAll(['invoice', 'quote', 'time']),
+    );
+    expect(find.text('Your first time is recorded.'), findsOneWidget);
+    expect(_key('setup-goal-next'), findsNothing);
+    expect(_key('setup-goal-nothing-more'), findsOneWidget);
+  });
+
+  testWidgets('the suggested goal is spoken of only when it happens while the page is open', (tester) async {
+    final server = _Server();
+    await _open(tester, server);
+    server.happened.add('invoice');
+    await _readAgain(tester);
+    expect(find.text('Your first invoice is written.'), findsOneWidget);
+    expect(find.text('Next: Send your first quote'), findsOneWidget);
+    // who comes later, never having chosen, sees the guide as before
+    await tester.pumpWidget(const SizedBox());
+    await _open(tester, server);
+    expect(_key('setup-goal-happened'), findsNothing);
+    expect(find.text('What do you want to do first?'), findsNothing);
+  });
+
+  testWidgets('a server from before the choice offers no next goal', (tester) async {
+    final server = _Server()..older = true;
+    await _open(tester, server);
+    server.happened.add('invoice');
+    await _readAgain(tester);
+    expect(_key('setup-goal-happened'), findsNothing);
+  });
+
+  testWidgets('the app closed and opened again: the quote is still the goal, in the guide and on its banner', (tester) async {
+    final server = _Server();
+    await _open(tester, server);
+    await _choose(tester, 'quote');
+    await tester.pumpWidget(const SizedBox());
+    await _open(tester, server);
+    expect(_heading(tester), 'Send your first quote');
+    await tester.pumpWidget(const SizedBox());
+    await _open(tester, server, home: _bannerPage);
+    expect(find.text('Send your first quote'), findsOneWidget);
+    expect(find.text('You can send your first quote.'), findsOneWidget);
+  });
+
+  testWidgets('the check before going live speaks of the chosen goal', (tester) async {
+    await _open(tester, _Server()..choice = 'quote', home: const SetupLaunchScreen());
+    expect(find.textContaining('You can send your first quote.'), findsOneWidget);
+  });
+
+  testWidgets('German in large text on a phone: what has happened and what comes next have room', (tester) async {
+    await _open(
+      tester,
+      _Server()
+        ..choice = 'quote'
+        ..happened.addAll(['invoice', 'quote']),
+      scale: 1.3,
+      locale: 'de',
+    );
+    expect(find.text('Ihr erstes Angebot ist verschickt.'), findsOneWidget);
+    expect(find.text('Als Nächstes: Erfassen Sie Ihre erste Arbeitszeit'), findsOneWidget);
+    expect(find.text('Nichts weiter'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   for (final (width, sheet) in [(390.0, true), (768.0, false), (1440.0, false)]) {

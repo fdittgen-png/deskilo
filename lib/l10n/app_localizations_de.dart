@@ -59658,6 +59658,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGoalChoose => 'Auswählen';
 
   @override
+  String get setupGoalHappenedAppointment => 'Ihr erster Termin ist gebucht.';
+
+  @override
+  String get setupGoalHappenedClass => 'Ihre erste Kursbuchung ist da.';
+
+  @override
+  String get setupGoalHappenedFee =>
+      'Der erste Mitgliedsbeitrag ist berechnet.';
+
+  @override
+  String get setupGoalHappenedInvoice => 'Ihre erste Rechnung ist geschrieben.';
+
+  @override
+  String get setupGoalHappenedPlace => 'Ihre erste Platzbuchung ist da.';
+
+  @override
+  String get setupGoalHappenedQuote => 'Ihr erstes Angebot ist verschickt.';
+
+  @override
+  String get setupGoalHappenedTime => 'Ihre erste Arbeitszeit ist erfasst.';
+
+  @override
   String get setupGoalNameAppointment => 'Nehmen Sie den ersten Termin an';
 
   @override
@@ -59665,6 +59687,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGoalNamePlace => 'Nehmen Sie die erste Platzbuchung an';
+
+  @override
+  String setupGoalNext(String goal) {
+    return 'Als Nächstes: $goal';
+  }
+
+  @override
+  String get setupGoalNothingMore => 'Nichts weiter';
 
   @override
   String get setupGoalOpenCalendar => 'Kalender öffnen';

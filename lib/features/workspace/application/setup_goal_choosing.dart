@@ -22,6 +22,8 @@ final setupGoalChoosingProvider = Provider<SetupGoalChoosing>(
       ref.invalidate(workspaceSetupStatusProvider(workspaceId));
     }
     ref
+      // a setup that was done goes on with another goal: What needs you asks again
+      ..invalidate(finishedSetupProvider)
       ..invalidate(settingsSetProvider(workspaceId))
       ..invalidate(currentSettingsProvider);
   },

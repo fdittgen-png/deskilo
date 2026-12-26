@@ -59049,6 +59049,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupGoalChoose => 'Choose';
 
   @override
+  String get setupGoalHappenedAppointment =>
+      'Your first appointment is booked.';
+
+  @override
+  String get setupGoalHappenedClass => 'Your first class booking is in.';
+
+  @override
+  String get setupGoalHappenedFee => 'Your first membership fee is invoiced.';
+
+  @override
+  String get setupGoalHappenedInvoice => 'Your first invoice is written.';
+
+  @override
+  String get setupGoalHappenedPlace => 'Your first booking of a place is in.';
+
+  @override
+  String get setupGoalHappenedQuote => 'Your first quote is sent.';
+
+  @override
+  String get setupGoalHappenedTime => 'Your first time is recorded.';
+
+  @override
   String get setupGoalNameAppointment => 'Take your first appointment';
 
   @override
@@ -59056,6 +59078,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupGoalNamePlace => 'Take your first booking of a place';
+
+  @override
+  String setupGoalNext(String goal) {
+    return 'Next: $goal';
+  }
+
+  @override
+  String get setupGoalNothingMore => 'Nothing more';
 
   @override
   String get setupGoalOpenCalendar => 'Open the calendar';

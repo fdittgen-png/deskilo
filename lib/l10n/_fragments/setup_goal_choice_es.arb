@@ -18,5 +18,14 @@
   "setupGoalSuggested": "Sugerido",
   "setupGoalTake": "Empezar por esto",
   "setupGoalChoiceFailed": "Su elección no se ha guardado. Sigue valiendo lo anterior.",
-  "setupGoalChoiceOff": "Esta función está desactivada ahora, así que nada ha cambiado. Elija otra cosa."
+  "setupGoalChoiceOff": "Esta función está desactivada ahora, así que nada ha cambiado. Elija otra cosa.",
+  "setupGoalHappenedInvoice": "Su primera factura está hecha.",
+  "setupGoalHappenedClass": "Ya tiene la primera reserva de una clase.",
+  "setupGoalHappenedAppointment": "Ya tiene su primera cita.",
+  "setupGoalHappenedPlace": "Ya tiene la primera reserva de una plaza.",
+  "setupGoalHappenedFee": "La primera cuota de socio está cobrada.",
+  "setupGoalHappenedQuote": "Su primer presupuesto está enviado.",
+  "setupGoalHappenedTime": "Su primer tiempo está registrado.",
+  "setupGoalNext": "A continuación: {goal}",
+  "setupGoalNothingMore": "Nada más"
 }

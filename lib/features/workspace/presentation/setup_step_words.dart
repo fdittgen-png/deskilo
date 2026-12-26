@@ -23,6 +23,17 @@ String setupGoalName(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
   _ => setupGoalTitle(l10n, goal),
 };
 
+/// That [goal] has happened, in one sentence.
+String setupGoalHappenedWords(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
+  SetupGoal.invoice => l10n.setupGoalHappenedInvoice,
+  SetupGoal.classBooking => l10n.setupGoalHappenedClass,
+  SetupGoal.appointment => l10n.setupGoalHappenedAppointment,
+  SetupGoal.placeBooking => l10n.setupGoalHappenedPlace,
+  SetupGoal.membershipFee => l10n.setupGoalHappenedFee,
+  SetupGoal.quote => l10n.setupGoalHappenedQuote,
+  SetupGoal.time => l10n.setupGoalHappenedTime,
+};
+
 /// Whether [goal] can be done, in one sentence: that it can, the one piece that is missing, or that nobody could check.
 String setupGoalAnswerWords(AppLocalizations l10n, SetupGoal goal, SetupGoalAnswer answer) => switch (answer) {
   SetupGoalCan() => switch (goal) {

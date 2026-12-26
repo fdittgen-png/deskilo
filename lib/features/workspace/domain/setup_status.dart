@@ -202,6 +202,7 @@ class SetupStatus {
       goals: [for (final code in r.strings('choices')) ?SetupGoal.fromCode(code)],
       chosen: chosen,
       none: chosen && r.stringOrNull('goal') == null,
+      next: SetupGoal.fromCode(r.stringOrNull('next')),
     );
   }
 
