@@ -104,13 +104,21 @@ void main() {
     expect([for (final l in s.log) l.split(' ').first], ['settings', 'home']);
   });
 
-  test('off sale: the settings go first, then the price, so a save that stops between leaves nothing on sale at 0', () async {
+  test('off sale alone sends the settings and leaves the stored price', () async {
+    final s = _Server();
+    await _save(s).save(_values(sold: false));
+    expect([for (final l in s.log) l.split(' ').first], ['settings']);
+    expect(s.saved!.sellable, isFalse);
+  });
+
+  test('off sale with a new name: the settings go first, so a save that stops between has it off sale already', () async {
     final s = _Server()..fails['service'] = Exception('no answer');
     final save = _save(s);
-    await expectLater(save.save(_values(price: 0, sold: false)), throwsA(isA<Exception>()));
+    final values = _values(name: 'Ale', sold: false);
+    await expectLater(save.save(values), throwsA(isA<Exception>()));
     expect([for (final l in s.log) l.split(' ').first], ['settings', 'service']);
-    expect(s.saved!.sellable, isFalse, reason: 'it is off sale before its price goes');
-    expect(save.open(_values(price: 0, sold: false)), [StockItemPart.service]);
+    expect(s.saved!.sellable, isFalse);
+    expect(save.open(values), [StockItemPart.service]);
   });
 
   test('on sale: the price goes first, and a refused price leaves the item off sale', () async {

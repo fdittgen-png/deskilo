@@ -25,6 +25,15 @@ final _en = AppLocalizationsEn();
 class _Ports implements StockServiceCreator, StockConfigCommands, StockRegistry {
   final changes = <StockServiceChange>[];
 
+  /// The settings as they were saved last; null while none were.
+  StockItemConfig? saved;
+
+  @override
+  Future<StockSaved> saveItem(String workspaceId, StockItemConfig config, String requestId) async {
+    saved = config;
+    return (id: config.itemId, revision: config.revision + 1, replayed: false);
+  }
+
   @override
   int beforeVat(int grossCents, double percent) => vatSplit(grossCents, percent).netCents;
 
@@ -39,6 +48,12 @@ const _main = StockPlaceConfig(id: 'p-main', revision: 1, kind: 'warehouse', cod
 
 const _beer = StockItemConfig(
   itemId: 'i-1', revision: 1, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'piece', tracking: 'none',
+  shelfLifeDays: null, units: [], codes: [],
+);
+
+/// The beer while it is not sold.
+const _kept = StockItemConfig(
+  itemId: 'i-1', revision: 1, stockable: true, purchasable: true, sellable: false, inventoryUnit: 'piece', tracking: 'none',
   shelfLifeDays: null, units: [], codes: [],
 );
 
@@ -182,11 +197,7 @@ void main() {
   });
 
   testWidgets('an item that was not sold is asked for its price when it is put on sale: its stored 0 is nobody\'s price', (tester) async {
-    const kept = StockItemConfig(
-      itemId: 'i-1', revision: 1, stockable: true, purchasable: true, sellable: false, inventoryUnit: 'piece', tracking: 'none',
-      shelfLifeDays: null, units: [], codes: [],
-    );
-    final ports = await _open(tester, const Size(390, 844), price: 0, config: kept);
+    final ports = await _open(tester, const Size(390, 844), price: 0, config: _kept);
     expect(_key('stock-new-item-price'), findsNothing);
     await tester.tap(_key('stock-item-form-sold'));
     await settleStock(tester);
@@ -194,6 +205,30 @@ void main() {
     await settleStock(tester);
     expect(find.text(_en.stockItemPriceAsk), findsOneWidget);
     expect(ports.changes, isEmpty, reason: 'nothing is sent');
+  });
+
+  testWidgets('taken off sale an item keeps its price: it is not shown, and stands in the field when it is sold again', (tester) async {
+    final off = await _open(tester, const Size(390, 844), price: 500);
+    await tester.tap(_key('stock-item-form-sold'));
+    await settleStock(tester);
+    expect(_key('stock-new-item-price'), findsNothing);
+    await tester.tap(_key('stock-item-form-sold'));
+    await settleStock(tester);
+    expect(find.widgetWithText(TextField, '5.00'), findsOneWidget, reason: 'off and on again');
+    await tester.tap(_key('stock-item-form-sold'));
+    await settleStock(tester);
+    await tester.tap(_key('stock-new-item-save'));
+    await settleStock(tester);
+    expect(off.saved?.sellable, isFalse);
+    expect(off.changes, isEmpty, reason: 'the price that is stored is left alone');
+  });
+
+  testWidgets('an item that is not sold but has a price shows it again when it is put on sale', (tester) async {
+    await _open(tester, const Size(390, 844), price: 500, config: _kept);
+    expect(_key('stock-new-item-price'), findsNothing);
+    await tester.tap(_key('stock-item-form-sold'));
+    await settleStock(tester);
+    expect(find.widgetWithText(TextField, '5.00'), findsOneWidget);
   });
 
   for (final (currency, minor, shown) in [('JPY', 500, '500'), ('KWD', 1250, '1.250'), ('EUR', 1250, '12.50')]) {

@@ -32,7 +32,7 @@ class StockItemValues {
 
   final String name;
 
-  /// With its VAT, in minor units; 0 for an item that is not sold.
+  /// With its VAT, in minor units. An item that is not sold keeps the one it had, unseen; 0 for one that never had any.
   final int priceCents;
 
   /// Null while no rate is asked for: the item then takes the business's standard rate.
@@ -76,8 +76,8 @@ class StockItemValues {
       unit != stored.unit || barcode != stored.barcode || sellable != stored.sellable || purchasable != stored.purchasable;
 
   /// The parts in which this differs from [stored], in the order they are sent. The price goes before the settings, so
-  /// that an item put on sale has its price first; one taken off sale is taken off first and loses its price after it.
-  /// A save that stops half way so never leaves an item on sale for nothing.
+  /// that an item put on sale has its price first; one taken off sale is taken off first, whatever else changed with it.
+  /// A save that stops half way so never leaves an item on sale at a price nobody meant.
   List<StockItemPart> changedFrom(StockItemValues stored) => [
     if (stored.sellable && !sellable) StockItemPart.settings,
     if (_otherService(stored)) StockItemPart.service,

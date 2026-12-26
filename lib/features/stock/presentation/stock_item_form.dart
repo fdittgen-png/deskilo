@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The one form for goods, for a new item and for a change: name, whether it is sold and bought, for an item that is
-// sold its price with its VAT and the rate, then unit, barcode and home place; the description and the sale unit under "More". It asks nothing a service is asked (how long, where it is
-// supplied). What a person may not change is shown and not editable, with who may; what could not be read says so,
-// with "Try again". The saves are StockItemSave's.
+// sold its price with its VAT and the rate, then unit, barcode and home place; the description and the sale unit
+// under "More". It asks nothing a service is asked (how long, where it is supplied). What a person may not change is
+// shown and not editable, with who may; what could not be read says so, with "Try again". The saves are
+// StockItemSave's.
 import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
@@ -102,7 +103,7 @@ class _ItemFormDraft {
   /// Opens another item over the form; null where there is no way to it.
   final Future<void> Function(String itemId)? onOpenItem;
 
-  /// "I sell this": without it the item has no price.
+  /// "I sell this": without it no price is shown or asked for; an item that has one keeps it for when it is sold again.
   bool sold;
 
   /// "I buy this".
@@ -161,12 +162,9 @@ class _ItemFormDraft {
     if (sold && setup.mayServices && price == null) _price: _unpriced ? l10n.stockItemPriceAsk : l10n.stockItemNewPriceInvalid,
   };
 
-  /// The price a save stores. One that goes off sale loses its price; whoever may not change prices sends the stored one.
-  int get _priceToSave {
-    final stored = start?.values;
-    if (stored != null && (!setup.mayServices || (!sold && !stored.sellable))) return stored.priceCents;
-    return sold ? price ?? 0 : 0;
-  }
+  /// The price a save stores: the one typed while the item is sold. While it is not, and for whoever may not change
+  /// prices, the one that is stored stays; a new item that is not sold has none, which is 0 here.
+  int get _priceToSave => sold && setup.mayServices ? price ?? 0 : start?.values.priceCents ?? 0;
 
   /// What a save sends. A rate left alone is sent as it is stored, the standard one of the business unnamed.
   StockItemValues get values => StockItemValues(
