@@ -642,6 +642,8 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo para presentarlo ante la administración tributaria o entregarlo a su gestor. Quien lee las finanzas abre la página, lee las declaraciones y exporta sus archivos; solo el propietario prepara y presenta una declaración.
 
+Lo que usted vende en caja todavía no está en las cifras de la declaración. La página dice cuántas ventas y correcciones del período faltan y su total; **Abrir los informes del día** muestra las cifras para sus libros.
+
 <p><img src="images/user-money-vat-declaration.es.jpg" width="280"></p>
 
 **Pasos**
@@ -1287,7 +1289,8 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 
 **Conviene saber**
 
-- **Por correo** envía la factura al correo de contacto del cliente, y **Volver a enviar** la envía una vez más. Un correo aceptado por el proveedor no prueba que se haya leído.
+- **Por correo** envía la factura a la dirección de la ficha de facturación del cliente. Si no hay ninguna, va a la dirección de la cuenta del cliente o, para un miembro sin cuenta, a la del perfil que usted lleva por él. **Volver a enviar** la envía una vez más, a la dirección que figure entonces. Los recordatorios van a la misma dirección. Un correo aceptado por el proveedor no prueba que se haya leído.
+- Si la página dice que el cliente no tiene dirección, o que una dirección no está completa, **Introducir la dirección de correo** abre la ficha donde se introduce. Un cliente con cuenta mantiene él mismo su dirección.
 - Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
@@ -1608,6 +1611,8 @@ El programa de su gestor conoce sus diarios por sus propios códigos, y usted qu
 
 Entrega a su gestor las facturas y los pagos del año.
 
+Lo que usted vende en caja todavía no está en estos archivos. Antes de que elija un archivo, la aplicación dice cuántas ventas faltan y su total, y la carpeta para su asesor también lo dice; el informe del día tiene las cifras para los libros.
+
 <p><img src="images/user-invoicing-accounting-export.es.jpg" width="280"></p>
 
 **Pasos**
@@ -1633,6 +1638,8 @@ Entrega a su gestor las facturas y los pagos del año.
 **Público:** Propietario · Administrador/a de facturación
 
 Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los clientes debían al principio, lo que cambió y lo que deben al final.
+
+Lo que usted vende en caja todavía no se comprueba aquí. Junto al resultado, también cuando todo cuadra, usted lee cuántas ventas faltan y su total; el informe del día tiene las cifras para los libros.
 
 **Pasos**
 

@@ -32982,6 +32982,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localSlotSite => 'At least one site';
 
   @override
+  String get mailAddressEnterAction => 'Enter the e-mail address';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'The address $address is not complete';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'The customer keeps their e-mail address themselves, in their own account';
+
+  @override
   String get mailRefusalInvalid =>
       'an address or the attached letter was not valid';
 
@@ -39381,10 +39393,27 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'All ($count)',
-      one: 'All ($count)',
+      other: 'View all $count',
+      one: 'View the list',
     );
     return '$_temp0';
+  }
+
+  @override
+  String overviewAttentionShown(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown',
+      one: '$shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+    );
+    return 'Showing $_temp0 of $_temp1';
   }
 
   @override
@@ -39581,8 +39610,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count requests wait on a decision in the space.',
-      one: '1 request waits on a decision in the space.',
+      other:
+          'Whole space: $count requests wait on a decision, by you or by others.',
+      one: 'Whole space: 1 request waits on a decision, by you or by others.',
     );
     return '$_temp0';
   }
@@ -39669,6 +39699,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewTodayNoBookings => 'No more bookings today.';
+
+  @override
+  String get overviewTodayOngoing => 'Ongoing';
 
   @override
   String get overviewTodaySomeone => 'A member';
@@ -48876,7 +48909,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'To $recipient, the contact e-mail of the customer\'s profile';
+    return 'To $recipient, the customer\'s e-mail address';
   }
 
   @override
@@ -63998,6 +64031,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockReasonCompositionNotStocked =>
+      'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.';
+
+  @override
   String get stockReasonCompositionQuantity =>
       'The quantity must be above zero.';
 
@@ -69917,6 +69954,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillConfirmSale => 'Confirm the sale';
 
   @override
+  String tillCorrectionsLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count corrections at the till, which took back $amount in total, are not in here.',
+      one:
+          '$count correction at the till, which took back $amount, is not in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCustomerAdd => 'Name the customer';
 
   @override
@@ -71756,6 +71806,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillRingUpFirst => 'Ring up an item first.';
+
+  @override
+  String tillSalesLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales at the till, $amount in total, are not in here.',
+      one: '$count sale at the till, $amount in total, is not in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillSalesLeftOutOpen => 'Open the day reports';
+
+  @override
+  String get tillSalesLeftOutReading => 'Counting the sales at the till…';
+
+  @override
+  String get tillSalesLeftOutUnread =>
+      'The sales at the till could not be read, so how many are missing in here is not known.';
 
   @override
   String get tillScanLabel => 'Scan a code';

@@ -12,12 +12,14 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../application/generic_journal_export.dart';
+import '../../domain/accounting_format.dart' show ExportKind;
 import '../../providers/book_profile_providers.dart';
 import '../../providers/books_page_providers.dart';
 import '../../providers/money_providers.dart';
 import '../accounting_export.dart';
 import '../accounting_export_fec.dart' show exportFormatsOf;
 import '../accounting_export_refusals.dart';
+import '../accounting_export_till_sales.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import '../widgets/accounting_export_sheet.dart';
 
@@ -61,9 +63,11 @@ class BookExportStep extends ConsumerWidget {
     return ListView(
       children: [
         Text(l10n.booksExportYear('$year'), style: Theme.of(context).textTheme.titleMedium),
+        ExportTillSales(workspaceId: workspaceId, year: year, invoices: invoices),
         for (final f in formats)
           AccountingFormatTile(
             format: f,
+            note: f.kind == ExportKind.frEReporting ? SalesReportTillSales(workspaceId: workspaceId, invoices: invoices) : null,
             refusal: refusals[f.id],
             // a step of this page is chosen here; any other place is a page of its own
             onFix: (fix) => switch (fix.step) {

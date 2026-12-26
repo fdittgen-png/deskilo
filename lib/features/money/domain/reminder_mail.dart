@@ -7,6 +7,8 @@
 // customer's document language and asks.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'purchase_order_mail_settings.dart' show isOrderEmail;
+
 /// The feature key of reminders by e-mail (`WorkspaceFeature.reminderEmail`).
 const reminderEmailKey = 'reminderEmail';
 
@@ -24,6 +26,13 @@ enum ReminderMailUnavailable {
       values.firstWhere((r) => r.wire == wire, orElse: () => featureOff);
 }
 
+/// What is [typed] as the address of a customer, as the server answers it: the address, or the text that cannot be one as
+/// the problem; both empty when nothing is typed.
+({String address, String problem}) customerMailAddress(String typed) {
+  final text = typed.trim();
+  return isOrderEmail(text) ? (address: text, problem: '') : (address: '', problem: text);
+}
+
 /// Whether a reminder of one invoice can leave by e-mail, and to whom
 /// (`reminder_email_target_v1`).
 class ReminderMailTarget {
@@ -31,6 +40,7 @@ class ReminderMailTarget {
     required this.available,
     this.recipient = '',
     this.reason = ReminderMailUnavailable.none,
+    this.addressProblem = '',
   });
 
   factory ReminderMailTarget.fromJson(Object? raw) {
@@ -39,12 +49,16 @@ class ReminderMailTarget {
       available: r.boolOr('available', fallback: false),
       recipient: r.stringOr('recipient'),
       reason: ReminderMailUnavailable.of(r.stringOr('reason')),
+      addressProblem: r.stringOr('address_problem'),
     );
   }
 
   final bool available;
   final String recipient;
   final ReminderMailUnavailable reason;
+
+  /// What is typed as the customer's address and cannot be one; empty when there is an address, or nothing at all.
+  final String addressProblem;
 }
 
 /// Where one e-mail of a reminder stands. `unconfirmed` is nobody knowing

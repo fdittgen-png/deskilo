@@ -44112,6 +44112,23 @@
   "@localSlotSite": {
     "description": "#1656 local_setup"
   },
+  "mailAddressEnterAction": "Enter the e-mail address",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "The address {address} is not complete",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "The customer keeps their e-mail address themselves, in their own account",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "an address or the attached letter was not valid",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -52605,10 +52622,22 @@
   "@overviewAppointmentsTitle": {
     "description": "A figure the Overview puts first for a kind of business"
   },
-  "overviewAttentionAll": "{count, plural, one{All ({count})} other{All ({count})}}",
+  "overviewAttentionAll": "{count, plural, one{View the list} other{View all {count}}}",
   "@overviewAttentionAll": {
     "description": "Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines",
     "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewAttentionShown": "Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}",
+  "@overviewAttentionShown": {
+    "description": "Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
       "count": {
         "type": "int"
       }
@@ -52838,7 +52867,7 @@
   "@overviewPendingActionsDefinition": {
     "description": "#2580 overview figure definition"
   },
-  "overviewPendingInSpace": "{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}",
+  "overviewPendingInSpace": "{count, plural, one{Whole space: 1 request waits on a decision, by you or by others.} other{Whole space: {count} requests wait on a decision, by you or by others.}}",
   "@overviewPendingInSpace": {
     "description": "#2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.",
     "placeholders": {
@@ -52949,6 +52978,10 @@
   "overviewTodayNoBookings": "No more bookings today.",
   "@overviewTodayNoBookings": {
     "description": "#4935 the Today's bookings card when no booking is left today"
+  },
+  "overviewTodayOngoing": "Ongoing",
+  "@overviewTodayOngoing": {
+    "description": "Overview, Today's bookings: a booking that has started and is not over yet, beside its time"
   },
   "overviewTodaySomeone": "A member",
   "@overviewTodaySomeone": {
@@ -64694,7 +64727,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "To {recipient}, the contact e-mail of the customer's profile",
+  "reminderEmailTo": "To {recipient}, the customer's e-mail address",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -84062,6 +84095,10 @@
       }
     }
   },
+  "stockReasonCompositionNotStocked": "This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.",
+  "@stockReasonCompositionNotStocked": {
+    "description": "Why an item made of others was refused where stock is received, counted, moved or taken out"
+  },
   "stockReasonCompositionQuantity": "The quantity must be above zero.",
   "@stockReasonCompositionQuantity": {
     "description": "why the quantity of a component was refused"
@@ -91379,6 +91416,18 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} correction at the till, which took back {amount}, is not in here.} other{{count} corrections at the till, which took back {amount} in total, are not in here.}}",
+  "@tillCorrectionsLeftOut": {
+    "description": "After the sentence about the sales at the till that are missing: the corrections of sales that are missing too, with the amount they took back; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillCustomerAdd": "Name the customer",
   "@tillCustomerAdd": {
     "description": "#4583: the basket's and the cell's action that opens the customer picker while no customer is named"
@@ -93892,6 +93941,30 @@
   "tillRingUpFirst": "Ring up an item first.",
   "@tillRingUpFirst": {
     "description": "#4476 the till price keys"
+  },
+  "tillSalesLeftOut": "{count, plural, one{{count} sale at the till, {amount} in total, is not in here.} other{{count} sales at the till, {amount} in total, are not in here.}}",
+  "@tillSalesLeftOut": {
+    "description": "Beside a VAT return, an accounting export, a sales report or the check of a period: the sales at the till these figures do not hold, with their total in one currency; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillSalesLeftOutOpen": "Open the day reports",
+  "@tillSalesLeftOutOpen": {
+    "description": "Button beside the number of missing sales: opens the page with the reports of the closed days of the till"
+  },
+  "tillSalesLeftOutReading": "Counting the sales at the till…",
+  "@tillSalesLeftOutReading": {
+    "description": "Shown while the sales at the till of the period are counted"
+  },
+  "tillSalesLeftOutUnread": "The sales at the till could not be read, so how many are missing in here is not known.",
+  "@tillSalesLeftOutUnread": {
+    "description": "Shown when the sales at the till of the period could not be counted; a button to try again follows"
   },
   "tillScanLabel": "Scan a code",
   "@tillScanLabel": {

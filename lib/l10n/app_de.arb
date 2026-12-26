@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Ein Online-Zahlungsanbieter",
   "localSlotRecommended": "Empfohlen",
   "localSlotSite": "Mindestens ein Standort",
+  "mailAddressEnterAction": "E-Mail-Adresse eintragen",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "Die Adresse {address} ist nicht vollständig",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "Der Kunde pflegt seine E-Mail-Adresse selbst, in seinem eigenen Konto",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "eine Adresse oder der angehängte Brief war ungültig",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -20932,7 +20949,8 @@
   "overviewAppointmentsAhead": "{days, plural, one{Termine heute} other{Termine, nächste {days} Tage}}",
   "overviewAppointmentsDefinition": "Die Termine, die heute und an den Tagen danach stattfinden. Ein abgesagter zählt nicht.",
   "overviewAppointmentsTitle": "Kommende Termine",
-  "overviewAttentionAll": "{count, plural, one{Alle ({count})} other{Alle ({count})}}",
+  "overviewAttentionAll": "{count, plural, one{Liste ansehen} other{Alle {count} ansehen}}",
+  "overviewAttentionShown": "{shown, plural, one{{shown}} other{{shown}}} von {count, plural, one{{count} Aufgabe} other{{count} Aufgaben}}",
   "overviewClassPlacesAhead": "Gebuchte Plätze, {days, plural, one{nächster {days} Tag} other{nächste {days} Tage}}",
   "overviewClassPlacesDefinition": "Die angesetzten Kurse {days, plural, one{des nächsten {days} Tages} other{der nächsten {days} Tage}}, heute eingeschlossen: wie viele ihrer Plätze belegt sind. Abgesagte Kurse und Termine zählen nicht.",
   "overviewClassPlacesOf": "{taken} von {places}",
@@ -21030,7 +21048,7 @@
   "overviewPassesEndingRule": "Höchstens {sessions, plural, one{{sessions} Kurs} other{{sessions} Kurse}} oder {days, plural, one{{days} Tag} other{{days} Tage}} übrig",
   "overviewPendingActions": "Wartet auf eine Entscheidung",
   "overviewPendingActionsDefinition": "Die Anträge, über die die Prüfer des Raums noch nicht entschieden haben, und die Personen, die beitreten möchten, heute.",
-  "overviewPendingInSpace": "{count, plural, one{Im Raum wartet 1 Anfrage auf eine Entscheidung.} other{Im Raum warten {count} Anfragen auf eine Entscheidung.}}",
+  "overviewPendingInSpace": "{count, plural, one{Ganzer Raum: 1 Anfrage wartet auf eine Entscheidung, von Ihnen oder von anderen.} other{Ganzer Raum: {count} Anfragen warten auf eine Entscheidung, von Ihnen oder von anderen.}}",
   "overviewPeople": "{count, plural, one{{count} Person} other{{count} Personen}}",
   "overviewPinned": "Ihre angehefteten Kacheln",
   "@overviewPinned": {
@@ -21067,6 +21085,7 @@
   "overviewTodayAll": "Alle",
   "overviewTodayBookings": "Buchungen heute",
   "overviewTodayNoBookings": "Heute keine weiteren Buchungen.",
+  "overviewTodayOngoing": "Läuft",
   "overviewTodaySomeone": "Ein Mitglied",
   "overviewUnavailable": "Nicht verfügbar",
   "overviewUnpinTile": "{title} lösen",
@@ -25195,7 +25214,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "An {recipient}, die Kontakt-E-Mail aus dem Profil des Kunden",
+  "reminderEmailTo": "An {recipient}, die E-Mail-Adresse des Kunden",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -33517,6 +33536,7 @@
   "stockReasonCompositionHeld": "{quantity} dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
   "stockReasonCompositionInsideItself": "Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.",
   "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
+  "stockReasonCompositionNotStocked": "Dieser Artikel besteht aus anderen und wird nicht selbst geführt. Wählen Sie stattdessen seine Bestandteile: Sie liegen im Regal.",
   "stockReasonCompositionQuantity": "Die Menge muss über null liegen.",
   "stockReasonCompositionService": "Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.",
   "stockReasonCompositionTwice": "Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.",
@@ -36377,6 +36397,7 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} Korrektur an der Kasse, die {amount} zurücknahm, ist hier nicht enthalten.} other{{count} Korrekturen an der Kasse, die zusammen {amount} zurücknahmen, sind hier nicht enthalten.}}",
   "tillCustomerAdd": "Kunden angeben",
   "tillCustomerNone": "Kein Kunde",
   "tillCustomerRequired": "Dieses Unternehmen gibt bei jedem Verkauf einen Kunden an",
@@ -37325,6 +37346,10 @@
   "tillReturnedLabel": "Pfand zurück: {item}",
   "tillReturnedLine": "Pfand zurückgenommen",
   "tillRingUpFirst": "Erfassen Sie zuerst einen Artikel.",
+  "tillSalesLeftOut": "{count, plural, one{{count} Verkauf an der Kasse über {amount} ist hier nicht enthalten.} other{{count} Verkäufe an der Kasse, zusammen {amount}, sind hier nicht enthalten.}}",
+  "tillSalesLeftOutOpen": "Tagesberichte öffnen",
+  "tillSalesLeftOutReading": "Die Verkäufe an der Kasse werden gezählt…",
+  "tillSalesLeftOutUnread": "Die Verkäufe an der Kasse konnten nicht gelesen werden. Wie viele hier fehlen, ist nicht bekannt.",
   "tillScanLabel": "Code scannen",
   "@tillScanLabel": {
     "description": "#4366 the till"

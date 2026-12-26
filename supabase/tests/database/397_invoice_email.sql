@@ -8,9 +8,12 @@
 -- invoice adds no event and no push. The sender may be set when only
 -- invoices by e-mail are on. From the test side of a business an invoice, a
 -- reminder and an order go to whoever sends them; an attempt already begun
--- keeps its address when the business changes its side. Rolled back.
+-- keeps its address when the business changes its side. The address is the
+-- one of the billing record, then of the account, then of the managed
+-- identity; one that cannot be an address is named, never passed over.
+-- Rolled back.
 begin;
-select plan(30);
+select plan(42);
 
 do $seed$
 declare ws uuid := '00000000-0000-4000-8000-0000036731b1';
@@ -194,6 +197,99 @@ select is(pg_temp.goes(pg_temp.begin_('1a1', 'f7', 'first', 'b')), '1a1@invoice.
 do $s$ begin perform pg_temp.finish('b', 'accepted'); end $s$;
 select is(pg_temp.goes(pg_temp.begin_('1a1', 'f7', 'resend', 'd')), 'a2@invoice.test false',
           'and the next one goes to the customer');
+
+-- ── which address of the customer ───────────────────────────────────
+-- c4 only a billing record, c5 an account and a billing record, c6 a billing record without an address, c7 a managed
+-- identity, c8 a billing record with half an address beside a good account, c9 one with a line break, ca a managed
+-- identity with half an address; invoice 9x belongs to customer cx. d4 is c5's person in another business.
+do $s$
+declare
+  ws constant uuid := '00000000-0000-4000-8000-0000036731b1';
+  other constant uuid := '00000000-0000-4000-8000-0000036731b2';
+  base constant text := '00000000-0000-4000-8000-0000036731';
+begin
+  -- the seed is nobody's session: the last caller above is no member of the other business
+  perform set_config('request.jwt.claims', '', true);
+  insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+  select (base || s)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', s || '@login.test', '',
+         now(), now(), now() from unnest(array['a5', 'a6', 'a8']) s;
+  insert into public.profiles (id, email) select (base || s)::uuid, s || '@invoice.test' from unnest(array['a5', 'a6', 'a8']) s
+  on conflict (id) do update set email = excluded.email;
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment)
+  values (other, 'Other', 'FR', 'EUR', 'Europe/Paris', (base || 'a1')::uuid, 'prod');
+  insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, managed_name, joined_at)
+  select (base || c.id)::uuid, c.ws, (base || c.account)::uuid, c.status, c.origin, 0, 'blocked', 'Customer ' || c.id, now()
+    from (values ('c4', ws, null, 'customer', 'delegated'), ('c5', ws, 'a5', 'active', 'invited'),
+                 ('c6', ws, 'a6', 'active', 'invited'), ('c7', ws, null, 'active', 'delegated'),
+                 ('c8', ws, 'a8', 'active', 'invited'), ('c9', ws, null, 'customer', 'delegated'),
+                 ('ca', ws, null, 'active', 'delegated'), ('d4', other, 'a5', 'active', 'invited'))
+         c(id, ws, account, status, origin);
+  insert into public.billing_parties (member_id, workspace_id, company, email)
+  select (base || b.id)::uuid, b.ws, 'Company ' || b.id, b.email
+    from (values ('c4', ws, 'billing@company.test'), ('c5', ws, 'office@company.test'), ('c6', ws, '  '), ('c8', ws, 'anna@'),
+                 ('c9', ws, 'x@company.test' || chr(10) || 'Bcc: y@company.test'), ('d4', other, 'office@other.test'))
+         b(id, ws, email);
+  insert into public.managed_identities (member_id, workspace_id, identity) values
+    ((base || 'c7')::uuid, ws, '{"last_name": "Managed", "email": "managed@invoice.test"}'),
+    ((base || 'ca')::uuid, ws, '{"last_name": "Half", "email": "half@invoice"}');
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents,
+                               currency, member_name, workspace_name, issuer_name, signature, issued_at)
+  select (base || '9' || k)::uuid, ws, (base || 'c' || k)::uuid, (base || 'c1')::uuid, 'IE-9' || k, 'T', '[]'::jsonb, 12000,
+         'EUR', 'A', 'Invoice', 'Owner', 'sig', now() - interval '5 days'
+    from unnest(array['4', '5', '6', '7', '8', '9', 'a']) k;
+  -- a second invoice of the customer without an account, for the test side
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents,
+                               currency, member_name, workspace_name, issuer_name, signature, issued_at)
+  values ((base || '9b')::uuid, ws, (base || 'c4')::uuid, (base || 'c1')::uuid, 'IE-9b', 'T', '[]'::jsonb, 12000,
+          'EUR', 'A', 'Invoice', 'Owner', 'sig', now() - interval '5 days');
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents,
+                               currency, member_name, workspace_name, issuer_name, signature, issued_at)
+  values ((base || 'd9')::uuid, other, (base || 'd4')::uuid, (base || 'd4')::uuid, 'OT-1', 'T', '[]'::jsonb, 12000,
+          'EUR', 'A', 'Other', 'Owner', 'sig', now() - interval '5 days');
+end $s$;
+-- what the invoice page reads: may it leave, to whom, why not, and what is typed instead of an address
+create or replace function pg_temp.page(p_invoice text) returns text language sql as $f$
+  select concat_ws('|', s ->> 'available', s ->> 'recipient', s ->> 'reason', coalesce(s ->> 'address_problem', 'no key'))
+    from pg_temp.state_('1a1', p_invoice) s
+$f$;
+-- an attempt with ids of its own
+create or replace function pg_temp.open_(p_invoice text, p_kind text, p_attempt text) returns text language sql as $f$
+  select pg_temp.as_user('1a1', format(
+    'select public.begin_invoice_email_v1(''00000000-0000-4000-8000-0000036731b1'', %L, %L, ''fr'', %L)::text',
+    '00000000-0000-4000-8000-0000036731' || p_invoice, p_kind, '00000000-0000-4000-8000-0000036734e' || p_attempt))
+$f$;
+select is(pg_temp.page('94') || ', ' || pg_temp.goes(pg_temp.open_('94', 'first', '1')),
+          'true|billing@company.test||, billing@company.test false',
+          'an invoice to a customer without an account goes to the address of the billing record');
+select is(pg_temp.page('f1'), 'true|a2@invoice.test||', 'only an account: the address of the account');
+select is(pg_temp.page('95'), 'true|office@company.test||', 'an account and a billing record: the address entered for invoices');
+select is(pg_temp.page('96'), 'true|a6@invoice.test||', 'a billing record without an address: the one of the account');
+select is(pg_temp.page('97') || ', ' || pg_temp.goes(pg_temp.open_('97', 'first', '2')),
+          'true|managed@invoice.test||, managed@invoice.test false', 'no account: the address the business keeps for the member');
+select is(pg_temp.page('98') || ', ' || pg_temp.open_('98', 'first', '3'),
+          'false||no_address|anna@, ERROR: the customer has no e-mail address on file',
+          'half an address is named and nothing leaves, least of all to the account behind it');
+select is(pg_temp.page('99') || ', ' || pg_temp.open_('99', 'first', '3'),
+          'false||no_address|x@company.test' || chr(10) || 'Bcc: y@company.test, ERROR: the customer has no e-mail address on file',
+          'an address with a line break is none');
+select is(pg_temp.page('9a'), 'false||no_address|half@invoice', 'nor is half an address the business keeps for a member');
+select is(pg_temp.page('f3'), 'false||no_address|', 'where nothing is typed, nothing is named');
+select is(pg_temp.page('d9') || ', ' || public.invoice_customer_email('00000000-0000-4000-8000-0000036731d9'),
+          'false|ERROR: unknown invoice|no key, office@other.test',
+          'the same person in another business: its invoice is not told here, and each business writes to its own record');
+
+-- an invoice sent before keeps its address, and "send again" reads the one of today
+do $s$ begin perform public.finish_invoice_email('00000000-0000-4000-8000-0000036734e1', 'accepted', 'prov-94', ''); end $s$;
+update public.billing_parties set email = 'new@company.test' where member_id = '00000000-0000-4000-8000-0000036731c4';
+select is(pg_temp.goes(pg_temp.open_('94', 'resend', '4')) || ', ' || pg_temp.goes(pg_temp.open_('94', 'first', '1')),
+          'new@company.test false, billing@company.test false',
+          'an e-mail that left keeps the address it went to; "send again" goes to the one of today');
+select pg_temp.side('dev');
+select is(pg_temp.goes(pg_temp.open_('95', 'first', '5')) || ', ' || pg_temp.goes(pg_temp.open_('9b', 'first', '6'))
+          || ', ' || pg_temp.open_('99', 'first', '7'),
+          '1a1@invoice.test true, 1a1@invoice.test true, ERROR: the customer has no e-mail address on file',
+          'from the test side it goes to whoever sends it, also for a customer without an account');
+select pg_temp.side('prod');
 
 -- the reminder, and the order to a supplier
 create or replace function pg_temp.remind(p_invoice text, p_attempt text) returns text language sql as $f$

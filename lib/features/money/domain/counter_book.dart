@@ -11,6 +11,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'till_quantity.dart';
 
+export 'till_sales_left_out.dart';
+
 /// The longest reason a correction or a return carries.
 // not-mirrored: the server cuts a longer reason to 200 characters (left()), it does not refuse it
 const int counterReasonMaxLength = 200;

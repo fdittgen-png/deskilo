@@ -50649,6 +50649,24 @@ abstract class AppLocalizations {
   /// **'At least one site'**
   String get localSlotSite;
 
+  /// Invoice page: opens the customer's record, where the missing e-mail address is entered
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the e-mail address'**
+  String get mailAddressEnterAction;
+
+  /// Invoices and reminders by e-mail: what is typed as the customer's address cannot be one
+  ///
+  /// In en, this message translates to:
+  /// **'The address {address} is not complete'**
+  String mailAddressIncomplete(String address);
+
+  /// Invoice page: the customer signs in, so nobody else enters their e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'The customer keeps their e-mail address themselves, in their own account'**
+  String get mailAddressOwnAccount;
+
   /// #3774 e-mail refusals: mailRefusalInvalid
   ///
   /// In en, this message translates to:
@@ -60731,8 +60749,14 @@ abstract class AppLocalizations {
   /// Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{All ({count})} other{All ({count})}}'**
+  /// **'{count, plural, one{View the list} other{View all {count}}}'**
   String overviewAttentionAll(int count);
+
+  /// Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}'**
+  String overviewAttentionShown(int shown, int count);
 
   /// The figures on memberships, places and passes, and the lists behind them
   ///
@@ -60995,7 +61019,7 @@ abstract class AppLocalizations {
   /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
+  /// **'{count, plural, one{Whole space: 1 request waits on a decision, by you or by others.} other{Whole space: {count} requests wait on a decision, by you or by others.}}'**
   String overviewPendingInSpace(int count);
 
   /// The figures on memberships, places and passes, and the lists behind them
@@ -61111,6 +61135,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No more bookings today.'**
   String get overviewTodayNoBookings;
+
+  /// Overview, Today's bookings: a booking that has started and is not over yet, beside its time
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get overviewTodayOngoing;
 
   /// #4935 a booking whose member's name is not known to the reader
   ///
@@ -75020,7 +75050,7 @@ abstract class AppLocalizations {
   /// #3673 reminders by e-mail: reminderEmailTo
   ///
   /// In en, this message translates to:
-  /// **'To {recipient}, the contact e-mail of the customer\'s profile'**
+  /// **'To {recipient}, the customer\'s e-mail address'**
   String reminderEmailTo(String recipient);
 
   /// #3673 reminders by e-mail: reminderEmailUnconfirmed
@@ -98383,6 +98413,12 @@ abstract class AppLocalizations {
   /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
   String stockReasonCompositionLevels(String levels);
 
+  /// Why an item made of others was refused where stock is received, counted, moved or taken out
+  ///
+  /// In en, this message translates to:
+  /// **'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.'**
+  String get stockReasonCompositionNotStocked;
+
   /// why the quantity of a component was refused
   ///
   /// In en, this message translates to:
@@ -107048,6 +107084,12 @@ abstract class AppLocalizations {
   /// **'Confirm the sale'**
   String get tillConfirmSale;
 
+  /// After the sentence about the sales at the till that are missing: the corrections of sales that are missing too, with the amount they took back; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} correction at the till, which took back {amount}, is not in here.} other{{count} corrections at the till, which took back {amount} in total, are not in here.}}'**
+  String tillCorrectionsLeftOut(int count, String amount);
+
   /// #4583: the basket's and the cell's action that opens the customer picker while no customer is named
   ///
   /// In en, this message translates to:
@@ -109922,6 +109964,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ring up an item first.'**
   String get tillRingUpFirst;
+
+  /// Beside a VAT return, an accounting export, a sales report or the check of a period: the sales at the till these figures do not hold, with their total in one currency; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} sale at the till, {amount} in total, is not in here.} other{{count} sales at the till, {amount} in total, are not in here.}}'**
+  String tillSalesLeftOut(int count, String amount);
+
+  /// Button beside the number of missing sales: opens the page with the reports of the closed days of the till
+  ///
+  /// In en, this message translates to:
+  /// **'Open the day reports'**
+  String get tillSalesLeftOutOpen;
+
+  /// Shown while the sales at the till of the period are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Counting the sales at the till…'**
+  String get tillSalesLeftOutReading;
+
+  /// Shown when the sales at the till of the period could not be counted; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read, so how many are missing in here is not known.'**
+  String get tillSalesLeftOutUnread;
 
   /// #4366 the till
   ///

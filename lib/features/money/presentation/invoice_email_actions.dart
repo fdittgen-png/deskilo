@@ -34,6 +34,7 @@ import '../providers/money_providers.dart';
 import 'business_shown.dart';
 import 'invoice_documents.dart';
 import 'invoice_journey.dart' show invoiceRemainingCents;
+import 'invoice_mail_address.dart';
 import 'invoice_original_document.dart';
 import 'invoice_pdf_actions.dart';
 import 'mail_refusal_text.dart';
@@ -289,6 +290,12 @@ class InvoiceEmailPanel extends ConsumerWidget {
     final waiting = latest != null && latest.awaitsDecision ? latest : null;
     final date = appFormatOf(context).dates(DateShape.date);
     final filming = ref.watch(recordingPrivacyProvider);
+    final status = _status(l10n, view, date.format, (address) => mailAddressShown(invoice, address, filming: filming));
+    // the way to the address is no help while a person has an e-mail to decide first
+    final noAddress = view.reason == InvoiceMailUnavailable.noAddress && waiting == null
+        // what is typed instead of an address is the customer's own: not named while the app is being filmed
+        ? mailNoAddressText(l10n, filming ? '' : view.addressProblem)
+        : null;
     return Column(
       key: const ValueKey('invoice-email'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -299,9 +306,14 @@ class InvoiceEmailPanel extends ConsumerWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         Text(
-          _status(l10n, view, date.format, (address) => mailAddressShown(invoice, address, filming: filming)),
+          // without an address the last thing that happened stays first, and why it cannot be repeated follows
+          status ?? noAddress ?? '',
           key: const ValueKey('invoice-email-state'),
         ),
+        if (noAddress != null) ...[
+          if (status != null) Text(noAddress, key: const ValueKey('invoice-email-no-address')),
+          InvoiceMailAddress(invoice: invoice, onReturn: () => flow._refresh(invoice)),
+        ],
         if (waiting != null)
           Wrap(
             spacing: AppSpacing.sm,
@@ -341,8 +353,9 @@ class InvoiceEmailPanel extends ConsumerWidget {
   }
 
   /// What the rows say, newest first: a decision to take, a refusal, the
-  /// last e-mail that left, or to whom (or why not) it would go.
-  static String _status(
+  /// last e-mail that left, or to whom (or why not) it would go. Null when
+  /// all there is to say is that the customer has no address.
+  static String? _status(
     AppLocalizations l10n,
     InvoiceMailView view,
     String Function(DateTime) date,
@@ -363,7 +376,7 @@ class InvoiceEmailPanel extends ConsumerWidget {
     return switch (view.reason) {
       InvoiceMailUnavailable.none => l10n.reminderEmailTo(shown(view.recipient)),
       InvoiceMailUnavailable.voided => l10n.invoiceEmailVoided,
-      InvoiceMailUnavailable.noAddress => l10n.reminderEmailNoAddress,
+      InvoiceMailUnavailable.noAddress => null,
       InvoiceMailUnavailable.senderNotConfigured => l10n.reminderEmailNoSender,
       InvoiceMailUnavailable.featureOff => l10n.reminderEmailOff,
     };

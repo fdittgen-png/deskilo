@@ -642,6 +642,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
+Ciò che Lei vende alla cassa non è ancora nelle cifre della dichiarazione. La pagina dice quante vendite e correzioni del periodo mancano e il loro totale; **Aprire i rapporti di giornata** mostra le cifre per i Suoi libri.
+
 <p><img src="images/user-money-vat-declaration.it.jpg" width="280"></p>
 
 **Passaggi**
@@ -1287,7 +1289,8 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 **Da sapere**
 
-- **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- **Via e-mail** invia la fattura all'indirizzo della scheda di fatturazione del cliente. Se non ne riporta nessuno, va all'indirizzo dell'account del cliente o, per un membro senza account, a quello del profilo che lei tiene per lui. **Invia di nuovo** la invia ancora una volta, all'indirizzo che vi figura in quel momento. I solleciti vanno allo stesso indirizzo. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- Se la pagina dice che il cliente non ha un indirizzo, o che un indirizzo non è completo, **Inserisci l'indirizzo e-mail** apre la scheda in cui si inserisce. Un cliente con un account tiene aggiornato da sé il proprio indirizzo.
 - Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
@@ -1608,6 +1611,8 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
+Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga un file, l’app dice quante vendite mancano e il loro totale, e lo dice anche la cartella per il Suo commercialista; il rapporto di giornata ha le cifre per i libri.
+
 <p><img src="images/user-invoicing-accounting-export.it.jpg" width="280"></p>
 
 **Passaggi**
@@ -1633,6 +1638,8 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.
+
+Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato, anche quando tutto torna, Lei legge quante vendite mancano e il loro totale; il rapporto di giornata ha le cifre per i libri.
 
 **Passaggi**
 

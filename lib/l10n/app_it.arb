@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Un fornitore di pagamenti online",
   "localSlotRecommended": "Consigliato",
   "localSlotSite": "Almeno una sede",
+  "mailAddressEnterAction": "Inserisci l'indirizzo e-mail",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "L'indirizzo {address} non è completo",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "Il cliente tiene aggiornato da sé il proprio indirizzo e-mail, nel proprio account",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "un indirizzo o la lettera allegata non era valida",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -20932,7 +20949,8 @@
   "overviewAppointmentsAhead": "{days, plural, one{Appuntamenti di oggi} other{Appuntamenti, prossimi {days} giorni}}",
   "overviewAppointmentsDefinition": "Gli appuntamenti di oggi e dei giorni successivi. Uno annullato non conta.",
   "overviewAppointmentsTitle": "Prossimi appuntamenti",
-  "overviewAttentionAll": "{count, plural, one{Tutto ({count})} other{Tutto ({count})}}",
+  "overviewAttentionAll": "{count, plural, one{Vedi la lista} other{Vedi tutte ({count})}}",
+  "overviewAttentionShown": "{shown, plural, one{{shown}} other{{shown}}} di {count, plural, one{{count} attività mostrata} other{{count} attività mostrate}}",
   "overviewClassPlacesAhead": "Posti prenotati, {days, plural, one{prossimo {days} giorno} other{prossimi {days} giorni}}",
   "overviewClassPlacesDefinition": "Le lezioni previste {days, plural, one{del prossimo {days} giorno} other{dei prossimi {days} giorni}}, oggi compreso: quanti dei loro posti sono occupati. Le lezioni annullate e gli appuntamenti non contano.",
   "overviewClassPlacesOf": "{taken} su {places}",
@@ -21030,7 +21048,7 @@
   "overviewPassesEndingRule": "Al massimo {sessions, plural, one{{sessions} lezione} other{{sessions} lezioni}} o {days, plural, one{{days} giorno} other{{days} giorni}} rimasti",
   "overviewPendingActions": "In attesa di una decisione",
   "overviewPendingActionsDefinition": "Le richieste che i validatori dello spazio non hanno ancora deciso e le persone che chiedono di entrare, oggi.",
-  "overviewPendingInSpace": "{count, plural, one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}",
+  "overviewPendingInSpace": "{count, plural, one{Tutto lo spazio: 1 richiesta attende una decisione, sua o di altri.} other{Tutto lo spazio: {count} richieste attendono una decisione, sua o di altri.}}",
   "overviewPeople": "{count, plural, one{{count} persona} other{{count} persone}}",
   "overviewPinned": "I Suoi riquadri fissati",
   "@overviewPinned": {
@@ -21067,6 +21085,7 @@
   "overviewTodayAll": "Tutte",
   "overviewTodayBookings": "Prenotazioni di oggi",
   "overviewTodayNoBookings": "Nessun'altra prenotazione oggi.",
+  "overviewTodayOngoing": "In corso",
   "overviewTodaySomeone": "Un membro",
   "overviewUnavailable": "Non disponibile",
   "overviewUnpinTile": "Sblocchi {title}",
@@ -25195,7 +25214,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "A {recipient}, l'e-mail di contatto del profilo del cliente",
+  "reminderEmailTo": "A {recipient}, l'indirizzo e-mail del cliente",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -33517,6 +33536,7 @@
   "stockReasonCompositionHeld": "{quantity} di questo articolo sono in giacenza, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima questa giacenza, poi indichi i componenti.",
   "stockReasonCompositionInsideItself": "Un articolo non può essere fatto di sé stesso, e questo componente è o contiene l'articolo. Ne scelga un altro.",
   "stockReasonCompositionLevels": "Gli articoli possono essere annidati fino a {levels} livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.",
+  "stockReasonCompositionNotStocked": "Questo articolo è composto da altri e non è in giacenza. Scelga i suoi componenti: sono quelli sullo scaffale.",
   "stockReasonCompositionQuantity": "La quantità deve essere superiore a zero.",
   "stockReasonCompositionService": "Un servizio non ha giacenza e non può essere un componente. Scelga una merce.",
   "stockReasonCompositionTwice": "Questo componente è nella lista due volte. Metta le due quantità in una sola riga.",
@@ -36377,6 +36397,7 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} correzione alla cassa, che ha tolto {amount}, non è compresa qui.} other{{count} correzioni alla cassa, che hanno tolto {amount} in totale, non sono comprese qui.}}",
   "tillCustomerAdd": "Indica il cliente",
   "tillCustomerNone": "Nessun cliente",
   "tillCustomerRequired": "Questa attività indica un cliente in ogni vendita",
@@ -37325,6 +37346,10 @@
   "tillReturnedLabel": "Vuoto reso: {item}",
   "tillReturnedLine": "Vuoto reso",
   "tillRingUpFirst": "Registri prima un articolo.",
+  "tillSalesLeftOut": "{count, plural, one{{count} vendita alla cassa, {amount} in totale, non è compresa qui.} other{{count} vendite alla cassa, {amount} in totale, non sono comprese qui.}}",
+  "tillSalesLeftOutOpen": "Aprire i rapporti di giornata",
+  "tillSalesLeftOutReading": "Conteggio delle vendite alla cassa…",
+  "tillSalesLeftOutUnread": "Non è stato possibile leggere le vendite alla cassa, quindi non si sa quante mancano qui.",
   "tillScanLabel": "Scansiona un codice",
   "@tillScanLabel": {
     "description": "#4366 the till"

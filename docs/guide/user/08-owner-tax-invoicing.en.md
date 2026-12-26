@@ -642,6 +642,8 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
+What you sell at the till is not in the figures of the return yet. The page says how many sales and corrections of the period are missing and their total, and **Open the day reports** shows the figures for your books.
+
 <p><img src="images/user-money-vat-declaration.en.jpg" width="280"></p>
 
 **Steps**
@@ -1287,7 +1289,8 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 **Good to know**
 
-- **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
+- **By e-mail** sends the invoice to the address on the customer's billing record. Where that names none, it goes to the address of the customer's account or, for a member without an account, to the one in the profile you keep for them. **Send again** sends it once more, to the address that stands there then. Reminders go to the same address. An e-mail the provider accepted is not proof it was read.
+- Where the page says that the customer has no address, or that an address is not complete, **Enter the e-mail address** opens the record it is entered on. A customer with an account keeps the address themselves.
 - From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](help:user.advanced.test-space).
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
@@ -1608,6 +1611,8 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 You hand the year's invoices and payments to your accountant.
 
+What you sell at the till is not in these files yet. The app says how many sales are missing and their total before you choose a file, and the folder for your accountant says it too; the day report has the figures for the books.
+
 <p><img src="images/user-invoicing-accounting-export.en.jpg" width="280"></p>
 
 **Steps**
@@ -1633,6 +1638,8 @@ You hand the year's invoices and payments to your accountant.
 **Audience:** Owner · Billing administrator
 
 Before figures go to your accountant, you see whether a period adds up: what customers owed at the start, what moved it, and what they owe at the end.
+
+What you sell at the till is not part of the check yet. Beside the result, also when everything adds up, you read how many sales are missing and their total; the day report has the figures for the books.
 
 **Steps**
 

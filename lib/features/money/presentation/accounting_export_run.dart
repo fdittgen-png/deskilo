@@ -53,6 +53,7 @@ import 'accounting_export_saft_audit.dart';
 import 'accounting_export_sage.dart';
 import 'accounting_export_sage50_ca.dart';
 import 'accounting_export_swiss.dart';
+import 'accounting_export_till_sales.dart';
 import 'accounting_export_xero.dart';
 import 'e_invoice_identity.dart';
 import 'export_year_books.dart';
@@ -176,6 +177,10 @@ class AccountingExportRun {
     context,
     formats: formats,
     refusals: refusals,
+    tillSales: (
+      files: ExportTillSales(workspaceId: workspace.id, year: year, invoices: invoices),
+      salesReport: SalesReportTillSales(workspaceId: workspace.id, invoices: invoices),
+    ),
     onFix: (fix) => unawaited(router?.push(fix.route!)),
     notices: [if (registeredSystemsFor(country, reference: taxReference) case final s when s.isNotEmpty) l10n.exportDenmarkRegisteredSystem(s.join(', ')),
         ...importNotices(l10n, country, reference: taxReference)],

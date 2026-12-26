@@ -23,6 +23,7 @@ import '../../providers/money_workspace_seam.dart';
 import '../../providers/period_check_providers.dart';
 import 'period_check_again.dart';
 import 'period_check_result.dart';
+import 'till_sales_left_out_section.dart';
 import 'vat_left_out_section.dart';
 
 /// The permission the server asks for, by its name in the role matrix.
@@ -289,6 +290,10 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
+        // beside the result, also a clean one: the check reads the books, and the till's sales are not in them
+        TillSalesLeftOutSection(
+          period: (workspaceId: widget.workspaceId, from: _period.start, to: _period.end, issuerSiteId: siteId),
+        ),
         // the bills without entry for want of their VAT, each with the way to state it
         VatLeftOutSection(workspaceId: widget.workspaceId, start: _period.start, end: _period.end),
         PeriodCheckResult(

@@ -82,13 +82,13 @@ class ReminderEmailFlow {
       return null;
     }
     final target = reach!.target;
-    final customer = mailNameShown(invoice, filming: ref.read(recordingPrivacyProvider));
-    return _ask(target, _shown(invoice, target.recipient), customer);
+    final filming = ref.read(recordingPrivacyProvider);
+    return _ask(target, _shown(invoice, target.recipient), mailNameShown(invoice, filming: filming), filming: filming);
   }
 
   /// Asks how the reminder leaves; [recipient] is the address of [target] as the page may show it, [customer] whose
-  /// reminder it is, by the name the page may show.
-  Future<ReminderChannel?> _ask(ReminderMailTarget target, String recipient, String customer) =>
+  /// reminder it is, by the name the page may show; [filming] leaves out what is typed instead of an address.
+  Future<ReminderChannel?> _ask(ReminderMailTarget target, String recipient, String customer, {required bool filming}) =>
       showAppSheet<ReminderChannel>(
         context: context,
         showDragHandle: true,
@@ -108,7 +108,7 @@ class ReminderEmailFlow {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [Text(l10n.reminderEmailTo(recipient)), TestSideMailNote(name: customer)],
                         )
-                      : Text(_unavailable(l10n, target.reason)),
+                      : Text(_unavailable(l10n, target, filming: filming)),
                   onTap: () => Navigator.of(sheet).pop(ReminderChannel.email),
                 ),
                 ListTile(
@@ -123,11 +123,14 @@ class ReminderEmailFlow {
         },
       );
 
+  /// Why the reminder cannot leave by e-mail. What is typed instead of an address is the customer's own and is not named
+  /// while the app is being filmed.
   static String _unavailable(
     AppLocalizations l10n,
-    ReminderMailUnavailable reason,
-  ) => switch (reason) {
-    ReminderMailUnavailable.noAddress => l10n.reminderEmailNoAddress,
+    ReminderMailTarget target, {
+    required bool filming,
+  }) => switch (target.reason) {
+    ReminderMailUnavailable.noAddress => mailNoAddressText(l10n, filming ? '' : target.addressProblem),
     ReminderMailUnavailable.senderNotConfigured => l10n.reminderEmailNoSender,
     ReminderMailUnavailable.featureOff ||
     ReminderMailUnavailable.none => l10n.reminderEmailOff,

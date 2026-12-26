@@ -47,7 +47,11 @@ class ReserveCanvas extends ConsumerWidget {
     required this.day,
     required this.focus,
     required this.onSeatTap,
+    this.coveredCorner = Size.zero,
   });
+
+  /// The room the floor choice takes over the top right corner of the plan.
+  final Size coveredCorner;
 
   final FloorPlan plan;
   final Level level;
@@ -104,7 +108,7 @@ class ReserveCanvas extends ConsumerWidget {
         seatPhotos: seatPhotos,
         singleRoomByLevel: namesSingleRoomsByLevel(ref),
         paintKey: const ValueKey('reserve-plan-canvas'),
-        plan: plan,
+        coveredCorner: coveredCorner, plan: plan,
         highlightedSeatId: focus.seatId,
         highlightedDeskId: focus.deskId,
         highlightedOfficeId: focus.officeId,
