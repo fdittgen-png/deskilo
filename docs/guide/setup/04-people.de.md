@@ -239,7 +239,7 @@ Sie möchten Handlung für Handlung wählen, ob eine zweite Person zustimmen mus
 |---|---|---|
 | **Finanzen** | Eine Zahlung, eine Ausgabe, eine Leistung, eine Rechnung, die ihrer Zahlung zugeordnet wird, eine ausgestellte oder stornierte Rechnung, eine Erstattung, eine Abschreibung, eine Preisvereinbarung, eine gemeinsame Ausgabe, eine geplante Ausgabe, eine Änderung der Zahlungsbedingungen, ein vorzeitiger Austritt, ein entfernter Nutzungssatz | Der Betrag zählt auf keinem Kontoauszug. |
 | **Buchungen** | **Zusätzliche Halbtage**, um die ein Mitglied bittet, **Ganzraum-Reservierungen**, eine Buchung, die ein Administrator für ein Mitglied macht, eine **Buchungslöschung**, ein **Verspätetes Einchecken in einen Kurs** nach Schließen der Anwesenheit, eine **Vertretung für eine Einheit**, um die eine leitende Person bittet | Der Platz bleibt, wie er war. |
-| **Personen und Rollen** | **Neues Mitglied**, ein Rollenwechsel, eine Statusänderung, eine Abo-Änderung, eine Änderung der Berechtigungsmatrix | Die Person behält den Zugang, den sie jetzt hat. |
+| **Personen und Rollen** | **Neues Mitglied**, ein Rollenwechsel, eine Statusänderung, eine Abo-Änderung, eine Änderung der Berechtigungsmatrix, die **Zeit auf einem Projekt**, die ein Mitglied erfasst hat | Die Person behält den Zugang, den sie jetzt hat. |
 
 Jeder Bereich beginnt mit **Erbt den Standard**: eine Freigabe durch einen beliebigen Administrator oder Inhaber. Die **Standardregel** ist die Regel, die alle anderen erben. Ein Bereich, den Sie öffnen und speichern, wird **Angepasst**.
 
@@ -269,6 +269,7 @@ Jeder Bereich beginnt mit **Erbt den Standard**: eine Freigabe durch einen belie
 - Niemand validiert die eigene Handlung. Sie wartet auf jemand anderen, es sei denn, die Ausnahme für den Inhaber ist eingeschaltet oder der Inhaber kann als Einziger entscheiden. Dann entscheidet er, und das wird festgehalten.
 - Jede Entscheidung wird festgehalten: wer, wann, wozu.
 - Eine Anfrage, die niemand beantwortet, verfällt nach sieben Tagen, beim nächsten Öffnen von Ereignisse durch irgendjemanden aufgeräumt. Eine Handlung, die ein Administrator für ein Mitglied vornahm, wird stattdessen automatisch bestätigt.
+- **Zeit auf einem Projekt** wartet auf ein Ja eines Inhabers oder Administrators, bis Sie die Regel ändern; solange sie wartet, zählt sie in keiner Summe des Projekts. Soll sie sofort zählen, öffnen Sie [Workspace](app:/workspace-settings), tippen Sie auf **Betrieb** → **Einstellungswerte** und schalten Sie **Zeit der Mitglieder wartet auf ein Ja** aus.
 
 **Siehe auch:** [Freigaberegeln, Bereich für Bereich](help:user.validation.overview) · [Wer validieren darf](help:user.validation.who-may) · [Automatisch validieren](help:user.validation.auto-validate-admin)
 
@@ -328,6 +329,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 
 **Gut zu wissen**
 
+- Wer fragt, wird nicht mitgezählt. Mit einem Inhaber und einem Administrator ist eine Regel, die zwei verlangt, unterbesetzt: Fragt der Administrator, bleibt nur der Inhaber.
 - Der Editor selbst sagt **Nicht genügend berechtigte Validierer.**, wenn eine Zahl die verfügbaren Personen deutlich übersteigt. Er fängt nicht jeden Fall ab.
 - Ein einzelner Inhaber entscheidet die eigene Anfrage, wo die Regel eine Person verlangt: Sie bietet **Selbst entscheiden** an. Eine Regel, die zwei verlangt, bleibt, wie sie ist, und wartet: Fügen Sie einen Administrator hinzu oder verringern Sie die Zahl.
 - Einen Administrator zu pausieren oder zu entfernen kann eine Regel unterbesetzt zurücklassen. Zählen Sie nach jeder Änderung des Teams neu.

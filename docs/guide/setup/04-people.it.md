@@ -239,7 +239,7 @@ Vuole scegliere, atto per atto, se una seconda persona debba essere d’accordo.
 |---|---|---|
 | **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso | L’importo non conta sull’estratto conto di nessuno. |
 | **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione**, un **Check-in in ritardo a un corso** dopo la chiusura delle presenze, un **Sostituto per una sessione** chiesto da un insegnante | Il posto resta com’era. |
-| **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi | La persona conserva l’accesso che ha adesso. |
+| **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi, il **Tempo su un progetto** registrato da un membro | La persona conserva l’accesso che ha adesso. |
 
 Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un qualsiasi amministratore o proprietario. **Regola predefinita** è la regola che tutte le altre ereditano. Un ambito che apre e salva diventa **Personalizzata**.
 
@@ -269,6 +269,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 - Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario o che il proprietario sia l’unica persona a poter decidere. Allora decide lui, e viene registrato.
 - Ogni decisione è registrata: chi, quando, su che cosa.
 - Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.
+- Il **Tempo su un progetto** attende il sì di un proprietario o di un amministratore finché Lei non cambia la sua regola; mentre attende, non conta in nessun totale del progetto. Perché conti subito, apra [Spazio di lavoro](app:/workspace-settings), tocchi **Attività** → **Valori delle impostazioni** e disattivi **Il tempo dei membri attende un sì**.
 
 **Vedi anche:** [Regole di convalida, ambito per ambito](help:user.validation.overview) · [Chi può convalidare](help:user.validation.who-may) · [Convalida automatica](help:user.validation.auto-validate-admin)
 
@@ -328,6 +329,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 
 **Da sapere**
 
+- Chi chiede non viene contato. Con un proprietario e un amministratore, una regola che ne chiede due resta scoperta: quando chiede l’amministratore, resta solo il proprietario.
 - L’editor stesso dice **Validatori idonei insufficienti.** quando un conteggio supera chiaramente le persone disponibili. Non intercetta tutti i casi.
 - Un proprietario solo decide la propria richiesta quando la regola chiede una persona: offre **Decidere da sé**. Una regola che ne chiede due resta com’è e attende: aggiunga un amministratore, oppure riduca il numero.
 - Mettere in pausa o rimuovere un amministratore può lasciare una regola scoperta. Ricontei dopo ogni cambio di squadra.

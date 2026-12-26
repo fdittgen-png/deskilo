@@ -217,7 +217,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 - **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
 - **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
-- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe. L'interruttore **Tempo dei membri**, in [Funzionalità](app:/features), è a parte: con esso i membri del team di un progetto [registrano da sé le proprie ore](help:user.invoicing.project-time).
 - **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
 - **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
 - **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.
