@@ -271,7 +271,9 @@ insert into asked values
   (8, 'invoice', pg_temp.event(553)), (9, 'remove', pg_temp.event(516)), (10, 'list', '{}'), (11, 'overview', pg_temp.event(551)),
   (12, 'create', pg_temp.event(409)), (13, 'update', pg_temp.event(401));
 do $$ begin perform pg_temp.act_as(3); end $$;
-select is(pg_temp.got(op, data), 'P0001 admins may not issue invoices here', op || ' is refused to a member on the team whom the event names') from asked order by o;
+-- adding and removing time asks for a right of its own
+select is(pg_temp.got(op, data), case when op in ('add', 'remove') then 'DKN01 {"reason": "right"}' else 'P0001 admins may not issue invoices here' end,
+  op || ' is refused to a member on the team whom the event names') from asked order by o;
 do $$ begin perform pg_temp.act_as(7); end $$;
 select is(pg_temp.got(op, data), 'P0001 admins may not issue invoices here', op || ' is refused to a member of another team') from asked where o <= 3 order by o;
 do $$ begin perform pg_temp.act_as(6); end $$;

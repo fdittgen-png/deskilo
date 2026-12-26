@@ -217,7 +217,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 
 - **Devis** : une offre devient une facture une fois acceptée par le client.
 - **Commandes clients** : ce qu'un client a commandé est livré et facturé en une ou plusieurs fois.
-- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons.
+- **Projets** : une prestation commandée est suivie du début à la fin, avec des tâches et des jalons. L'interrupteur **Temps des membres**, sous [Fonctionnalités](app:/features), s'active en même temps : les membres de l'équipe d'un projet [saisissent eux-mêmes leurs heures](help:user.invoicing.project-time).
 - **Vente en caisse** : vous vendez au comptoir, avec tickets, espèces et clôture de la journée.
 - **Abonnements sur facture** : l'abonnement est facturé d'avance, et l'usage au-delà en fin de mois.
 - **Relances de paiement** : les factures impayées sont relancées par e-mail, selon un calendrier.

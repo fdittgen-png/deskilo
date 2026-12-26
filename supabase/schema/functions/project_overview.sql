@@ -25,7 +25,7 @@ begin
    cross join lateral (select case when x.kind='Time' then round(x.minutes/60.0,6) else coalesce(x.quantity,1) end qty) q
    left join public.project_entry_state(w,p.id) s on s.entry=x.id
    left join public.standalone_invoice_drafts d on d.workspace_id=w and d.id=x.invoice
-   where x.workspace_id=w and x.project=p.id
+   where x.workspace_id=w and x.project=p.id and x.review is null
  ), ordered as materialized (
   -- the revision in force: an open change leaves it as it was, and a closed rest made one of what was delivered
   select o.id,coalesce(public.kpi_invoice_net(r.frozen#>'{totals,vat_totals}'),(r.frozen#>>'{totals,total_cents}')::bigint) net,

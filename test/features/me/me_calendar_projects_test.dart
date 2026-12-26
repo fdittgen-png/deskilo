@@ -286,7 +286,7 @@ void main() {
     expect([for (final i in items) i.key], ['project:event']);
   });
 
-  test('in the Demo Bruno finds the projects of the business he owns, and Ada, who has no part in it, none', () async {
+  test('in the Demo Bruno finds the projects of the business he owns, and Ada, who has no part in it, only her own', () async {
     Future<List<MeCalendarItem>> read(DemoPersona persona) async {
       final fixture = DemoFixture.build()..becomePersona(persona);
       final container = ProviderContainer(overrides: demoOverrides(fixture));
@@ -303,7 +303,8 @@ void main() {
     final found = await read(DemoPersona.member);
     expect({for (final i in found) i.projectDate}, containsAll([MeProjectDate.first, MeProjectDate.entry]));
     expect(found.map((i) => i.title), contains('Vineyard website'));
-    expect(await read(DemoPersona.owner), isEmpty);
+    expect({for (final i in await read(DemoPersona.owner)) i.title}, everyElement(isNot(contains('Vineyard'))));
+    expect({for (final i in await read(DemoPersona.owner)) i.title}, contains('Open house'), reason: 'the project she leads');
   });
 
   test('in the Demo Ada finds the class she organises beside its two teachers, by the id its roster has', () async {

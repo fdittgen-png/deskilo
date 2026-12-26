@@ -368,6 +368,23 @@ Deno.test("a test side says so before every line, in the reader's language", asy
   }
 });
 
+Deno.test("a member's time that waits rings like any request: no project, no words, no length and no name", async () => {
+  const rows = tables();
+  Object.assign(rows.events[0], {
+    type: "project_time",
+    action: "submitted",
+    status: "pending",
+    payload: { project: "SENTINEL-AMOUNT-4242", description: "SENTINEL-MESSAGE-BODY", day: "2026-05-12", minutes: 95 },
+  });
+  const { sent } = await run({ event_id: "ev-1" }, true, 202, rows);
+  assert(sent.length > 0);
+  assertNoSentinel(sent);
+  for (const { message } of sent) {
+    const { body } = message.notification as { body: string };
+    assert(!/project|2026|95/i.test(body), body);
+  }
+});
+
 Deno.test("an unknown kind still rings, with the generic update line", () => {
   assertEquals(notificationText("some_future_kind", "es"), {
     title: "DesKilo",

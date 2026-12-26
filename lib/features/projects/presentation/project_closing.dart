@@ -46,8 +46,18 @@ class _ProjectClosingButtonState extends ConsumerState<ProjectClosingButton> {
     await _change('close', (w) async => open = await ref.read(projectActionsProvider).close(w, widget.project.id));
     final left = open;
     if (left == null || !mounted) return;
+    if (left.ready + left.inReview == 0) return _sayWaiting(left);
     if (await _askToInvoice(context, left) && mounted) widget.onInvoice();
   }
+
+  /// Says that nothing but time of members keeps the project open, and that it is decided first.
+  Future<void> _sayWaiting(ProjectOpenWork left) => showAppDialog<void>(
+    context: context,
+    builder: (context) => ProjectClosingDialog(
+      title: context.l10n.projectsStaysOpen,
+      body: context.l10n.projectOpenTime(left.awaiting),
+    ),
+  );
 
   /// Opens the project again.
   Future<void> _reopen() =>
@@ -115,7 +125,10 @@ Future<bool> _askToInvoice(BuildContext context, ProjectOpenWork open) {
   return _ask(
     context,
     title: l10n.projectsStaysOpen,
-    body: l10n.projectsOpenWork(open.ready, open.inReview),
+    body: [
+      l10n.projectsOpenWork(open.ready, open.inReview),
+      if (open.awaiting > 0) l10n.projectOpenTime(open.awaiting),
+    ].join('\n\n'),
     confirmKey: const ValueKey('project-close-invoice'),
     confirm: l10n.projectsInvoice,
   );
@@ -136,21 +149,25 @@ Future<bool> _ask(
   return yes ?? false;
 }
 
-/// What is asked or said while a project is being closed: a [title], a [body], the way on named [confirm], and Cancel.
+/// What is asked or said while a project is being closed: a [title], a [body], the way on named [confirm], and Cancel;
+/// without a way on, only the button that closes the words.
 @visibleForTesting
 class ProjectClosingDialog extends StatelessWidget {
   const ProjectClosingDialog({
     super.key,
     required this.title,
     required this.body,
-    required this.confirm,
-    required this.confirmKey,
+    this.confirm,
+    this.confirmKey,
   });
 
-  final String title, body, confirm;
+  final String title, body;
+
+  /// The button that agrees; null when there is nothing to agree to.
+  final String? confirm;
 
   /// The key of the button that agrees.
-  final Key confirmKey;
+  final Key? confirmKey;
 
   @override
   Widget build(BuildContext context) => AlertDialog(
@@ -161,9 +178,10 @@ class ProjectClosingDialog extends StatelessWidget {
       TextButton(
         key: const ValueKey('project-close-cancel'),
         onPressed: () => Navigator.pop(context, false),
-        child: Text(context.l10n.commonCancel),
+        child: Text(confirm == null ? context.l10n.commonClose : context.l10n.commonCancel),
       ),
-      FilledButton(key: confirmKey, onPressed: () => Navigator.pop(context, true), child: Text(confirm)),
+      if (confirm case final agrees?)
+        FilledButton(key: confirmKey, onPressed: () => Navigator.pop(context, true), child: Text(agrees)),
     ],
   );
 }

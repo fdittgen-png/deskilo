@@ -134,9 +134,10 @@ void main() {
     expect(find.byKey(const ValueKey('standalone-line-2-description')), findsNothing);
 
     final book = await tester.runAsync(() => container.read(projectBookProvider(w).future));
-    expect(book!.entries.map((e) => e.invoice).toSet(), hasLength(1), reason: 'both entries name the one draft');
-    expect(book.entries.first.invoice, isNotNull);
-    expect(projectInvoiceable(book.entries), isEmpty, reason: 'nothing is invoiced twice');
+    final own = book!.entriesOf('p-1'); // the Demo has a project of its own
+    expect(own.map((e) => e.invoice).toSet(), hasLength(1), reason: 'both entries name the one draft');
+    expect(own.first.invoice, isNotNull);
+    expect(projectInvoiceable(own), isEmpty, reason: 'nothing is invoiced twice');
   });
 
   testWidgets('a refused invoice is said, and nothing opens', (tester) async {

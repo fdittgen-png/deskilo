@@ -193,7 +193,7 @@ create temporary table before as select pg_temp.time(531, 404) a, pg_temp.time(5
   pg_temp.time(534, 404, jsonb_build_object('supplier', pg_temp.u(601), 'cost_net', 50)) d,
   pg_temp.time(535, 404, '{"kind": "Event", "at_time": "2026-03-10T09:00:00+01", "sell": null}') e;
 do $$ begin perform pg_temp.invoice(404, 903, '{531}'); end $$;
-select is(pg_temp.turn('close', 404), pg_temp.refused('project', 'open_work', '{"ready": 3, "in_review": 1}'), 'a project with open work is not closed; how much there is, is said');
+select is(pg_temp.turn('close', 404), pg_temp.refused('project', 'open_work', '{"ready": 3, "in_review": 1, "awaiting": 0}'), 'a project with open work is not closed; how much there is, is said');
 do $$ begin
   perform pg_temp.billable(n, 404, false) from generate_series(532, 534) n;
   perform pg_temp.issued(531);
@@ -225,9 +225,9 @@ create function pg_temp.doors(n int, more jsonb default '{"aal": "aal2"}') retur
   select concat_ws(' ', left(pg_temp.sale(543, 405, '{"quantity": 2}' || pg_temp.item(801)), 5), left(pg_temp.billable(541, 405, false), 5),
     left(pg_temp.turn('close', 404), 5), left(pg_temp.turn('reopen', 404), 5));
 $f$;
-select is(pg_temp.doors(3), 'P0001 P0001 P0001 P0001', 'who sees the finances and may not invoice is refused');
-select is(pg_temp.doors(4), 'P0001 P0001 P0001 P0001', 'so is a member who works on the project');
-select is(pg_temp.doors(5), 'P0001 P0001 P0001 P0001', 'so is the owner of another business');
+select is(pg_temp.doors(3), 'DKN01 P0001 P0001 P0001', 'who sees the finances and may not invoice is refused');
+select is(pg_temp.doors(4), 'DKN01 P0001 P0001 P0001', 'so is a member who works on the project');
+select is(pg_temp.doors(5), 'DKN01 P0001 P0001 P0001', 'so is the owner of another business');
 select is(pg_temp.doors(1, '{"aal": "aal2", "client_id": "assistant"}'), 'DKN01 DKN01 DKN01 DKN01', 'so is an assistant');
 select ok((pg_temp.entry(543)).id is null and (pg_temp.entry(541)).billable and (pg_temp.project(404)).closed_on is not null, 'none of them wrote anything');
 do $$ begin perform pg_temp.act_as(2); end $$;

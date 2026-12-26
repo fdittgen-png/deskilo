@@ -10,8 +10,8 @@ import 'package:deskilo/features/events/domain/rule_reach.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Decider _m(String id, {bool owner = false, bool admin = false}) =>
-    (id: id, isOwner: owner, isAdmin: admin);
+Decider _m(String id, {bool owner = false, bool admin = false, bool asks = true}) =>
+    (id: id, isOwner: owner, isAdmin: admin, asks: asks);
 
 /// The active members: the page hands in no one who has left.
 final _people = [
@@ -28,6 +28,8 @@ ValidationPolicy _rule({
   bool admins = true,
   List<String> listed = const [],
   bool ownerRequired = false,
+  bool ownerSelf = false,
+  bool sequential = false,
 }) => ValidationPolicy(
   workspaceId: 'ws-1',
   eventType: 'payment',
@@ -35,6 +37,8 @@ ValidationPolicy _rule({
   adminsMayValidate: admins,
   eligibleAdminIds: listed,
   ownerRequired: ownerRequired,
+  ownerMaySelfValidate: ownerSelf,
+  sequential: sequential,
   validatorScope: scope,
 );
 
@@ -70,8 +74,30 @@ void main() {
   });
 
   test('short only when it asks for more than can decide', () {
-    expect(ruleIsShort(_rule(required: 3), _people), isFalse);
+    expect(ruleIsShort(_rule(required: 2), _people), isFalse);
     expect(ruleIsShort(_rule(required: 4), _people), isTrue);
+  });
+
+  test('whoever asks is not counted: the request of the only decider finds nobody', () {
+    final listed = _rule(scope: 'listed', listed: ['member-1']);
+    final one = [_m('owner', owner: true), _m('member-1'), _m('member-2')];
+    expect(ruleIsShort(_rule(required: 3), _people), isTrue, reason: 'one of the three may ask');
+    expect(ruleIsShort(_rule(required: 2), one), isTrue, reason: 'the owner is the only decider');
+    expect(ruleIsShort(listed, one), isFalse, reason: 'the owner decides for the listed one, who decides for the owner');
+    expect((decidersUnder(listed, one), fewestDeciders(listed, one)), (2, 1));
+    expect(ruleIsShort(_rule(), [_m('admin-a', admin: true)]), isTrue, reason: 'their own request finds nobody');
+    expect(ruleIsShort(_rule(), [_m('admin-a', admin: true, asks: false)]), isFalse, reason: 'who never asks');
+  });
+
+  test('an owner whom one yes satisfies decides alone, and one who may validate their own counts for one', () {
+    final alone = [_m('owner', owner: true), _m('member-1')];
+    expect(ruleIsShort(_rule(), alone), isFalse);
+    final two = [_m('owner', owner: true), _m('admin-a', admin: true)];
+    expect(ruleIsShort(_rule(required: 2), two), isTrue);
+    expect(ruleIsShort(_rule(required: 2, ownerSelf: true), two), isTrue, reason: 'the administrator may ask too');
+    final owners = [_m('owner', owner: true), _m('owner-b', owner: true)];
+    expect(ruleIsShort(_rule(required: 2, ownerSelf: true), owners), isFalse);
+    expect(ruleIsShort(_rule(required: 2, ownerSelf: true, sequential: true), owners), isTrue);
   });
 
   test('who decides now: whoever the rule names, and only the owners where it asks for the yes of one', () {

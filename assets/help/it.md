@@ -1393,17 +1393,18 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 
 1. Apra [Eventi](app:/events).
 2. Trovi la richiesta sotto **Da decidere**.
-3. Tocchi **Accetta**, oppure la croce rossa per **Rifiuta**.
+3. Tocchi **Accetta**. Oppure tocchi la croce rossa, scriva un **Motivo (facoltativo)** e tocchi **Rifiuta**.
 
 **Da sapere**
 
+- **Il motivo di un rifiuto** si può dare per ogni tipo di richiesta, e può restare vuoto. Chi ha chiesto lo legge accanto alla richiesta, come tutte le altre persone che possono vedere quella richiesta.
 - Quando un amministratore fa qualcosa per Lei (prenota un posto, registra un suo pagamento), resta in sospeso finché non conferma. Ciò che fa per sé non ha mai bisogno della sua conferma.
 - Nessuno conferma la propria richiesta: attende un'altra persona, oppure l'eccezione prevista dalla regola. L'unica altra eccezione: un proprietario che è l'unica persona a poter decidere la decide ([regole di convalida](help:user.validation.overview)).
 - La Sua richiesta in attesa dice che cosa è stato proposto e **In attesa di:** con i nomi. Se mostra **Ritira**, può riprenderla finché non è decisa: non cambia nulla e nessuno viene più interpellato. Una prenotazione o una spesa si riprende dove è stata fatta; annullando una prenotazione si ritira anche la sua richiesta.
 - Se Lei è il proprietario e nessun altro può decidere, la richiesta offre **Decidere da sé**, e l'elenco di ciò che La attende la mostra. La decisione viene registrata come presa da soli. Una persona invitata che non è ancora entrata, un membro in pausa e un membro senza accesso non contano. Appena una seconda persona può decidere, la Sua prossima richiesta la aspetta.
 - Su un lato di prova che non è mai stato reale, il proprietario decide la propria richiesta anche se un'altra persona potrebbe farlo: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Una prenotazione, un pagamento, un servizio o la rimozione di una registrazione d'uso che Lei inserisce per una persona con un account attende quella persona, anche se è in pausa o se n'è andata. La richiesta lo dice, e Lei può riprenderla.
-- Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione o un addebito scade invece.
+- Dopo sette giorni senza risposta, un atto che crea o modifica qualcosa (un amministratore che prenota per Lei, ad esempio) viene confermato automaticamente; un'eliminazione, un addebito o il tempo di un membro su un progetto scade invece.
 - Una riga può mostrare un avanzamento come « 1/2 convalide » quando la regola ne richiede diverse.
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events) · [Validazioni richieste](help:user.validation.required-count)
@@ -8530,6 +8531,11 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
 - **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore e il progetto sono già scelti.
+- **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](help:user.invoicing.project-time). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa un membro non può registrare tempo; una nuova tariffa vale solo per il tempo registrato da allora in poi.
+- **Il tempo in attesa.** Nella scheda **Lavoro**, **In attesa di una decisione** elenca il tempo dei membri che nessuno ha ancora accettato o che è stato loro restituito. Non conta in nessun totale e non arriva su nessuna fattura. Finché c'è tempo in attesa, il progetto non si può chiudere: chi può decidere lo accetta o lo rifiuta in [Eventi](app:/events).
+
+![](assets/help/images/user-invoicing-project-waiting.it.b2f8d7b70.jpg)
+
 - Scrivere un tempo come lo si dice: «2 g», «7,5 h», «1:30» o «90 min». Un giorno vale otto ore, e il campo mostra come lo ha letto, per esempio «2 giorni = 16 h». Un numero da solo indica le ore.
 - Quando il lavoro è svolto da un libero professionista, scegliere il fornitore e inserire il **Costo IVA esclusa / h** accanto al prezzo. Il campo parte da quanto quel fornitore ha chiesto l'ultima volta in questo progetto, altrimenti in un altro.
 - **Scegliere il lavoro per una fattura.** Toccare **Fatturare tempo e vendite** in alto nella panoramica. Tutto ciò che è pronto fino a oggi è spuntato, al massimo 100 righe; il lavoro di un giorno successivo sta sotto **Previsto per dopo**, senza spunta, e un evento pianificato non viene proposto. Sotto si trovano il **Totale senza IVA** di quanto è spuntato e la **Data della prestazione**, l'ultimo giorno spuntato. **Creare la bozza** apre la bozza; verificarla ed emetterla come ogni fattura.
@@ -8549,6 +8555,30 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - **Quando nel frattempo qualcun altro ha modificato il progetto.** Le modifiche a campi diversi valgono entrambe. Se avete modificato lo stesso campo, il modulo lo nomina e non salva nulla. Toccare di nuovo **Salva** perché valga quanto inserito, oppure **Ricarica il progetto** per vedere com'è ora; quanto inserito va allora perso.
 
 **Vedi anche:** [Emettere una fattura](help:user.invoicing.new-invoice)
+
+### Registrare il Suo tempo su un progetto
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Ha lavorato a un progetto e le Sue ore devono contare per esso. Le registra Lei e vede se sono state accettate. La pagina non Le mostra né tariffe né clienti.
+
+![](assets/help/images/user-invoicing-project-time.it.b2f8d7b70.jpg)
+
+**Passaggi**
+
+1. Apra [Tempo](app:/time) nel menu e tocchi **Registra tempo**.
+2. Scelga il **Progetto**. Se è in un solo team, è già scelto.
+3. Inserisca il **Giorno** e la **Durata**, per esempio «2 h» o «1:30». **Ora di inizio (facoltativa)** conserva l'ora in cui ha cominciato.
+4. Dica in **Che cosa ha fatto?** qual era il lavoro, poi tocchi **Salva**.
+
+**Da sapere**
+
+- **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
+- **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
+- **Accettato**, il tempo conta per il progetto e Lei non può più modificarlo. Se la Sua attività non chiede alcuna decisione, il Suo tempo è accettato appena lo salva.
+
+**Vedi anche:** [Accettare o rifiutare una richiesta](help:user.collaborate.accept) · [Seguire un progetto cliente](help:user.invoicing.projects)
 
 ### Pianificare un progetto
 
@@ -10575,7 +10605,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 
 - **Preventivi**: un'offerta diventa una fattura quando il cliente la accetta.
 - **Ordini clienti**: quanto un cliente ha ordinato viene consegnato e fatturato in una o più volte.
-- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe.
+- **Progetti**: un servizio ordinato è seguito dall'inizio alla fine, con attività e tappe. L'interruttore **Tempo dei membri**, in [Funzionalità](app:/features), si attiva insieme: i membri del team di un progetto [registrano da sé le proprie ore](help:user.invoicing.project-time).
 - **Vendita alla cassa**: Lei vende al banco, con scontrini, contanti e chiusura della giornata.
 - **Abbonamenti in fattura**: l'abbonamento è fatturato in anticipo, l'uso oltre l'abbonamento a fine mese.
 - **Solleciti di pagamento**: le fatture non pagate sono sollecitate per e-mail, secondo un calendario.
@@ -11160,7 +11190,7 @@ Vuole scegliere, atto per atto, se una seconda persona debba essere d’accordo.
 
 | Gruppo | Ambiti, in parole semplici | Durante l’attesa |
 |---|---|---|
-| **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso | L’importo non conta sull’estratto conto di nessuno. |
+| **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso, il **Tempo su un progetto** registrato da un membro | L’importo non conta sull’estratto conto di nessuno. |
 | **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione**, un **Check-in in ritardo a un corso** dopo la chiusura delle presenze, un **Sostituto per una sessione** chiesto da un insegnante | Il posto resta com’era. |
 | **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi | La persona conserva l’accesso che ha adesso. |
 
@@ -11192,6 +11222,7 @@ Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un q
 - Nessuno convalida un proprio atto. Attende qualcun altro, a meno che non sia attiva l’eccezione del proprietario o che il proprietario sia l’unica persona a poter decidere. Allora decide lui, e viene registrato.
 - Ogni decisione è registrata: chi, quando, su che cosa.
 - Una richiesta a cui nessuno risponde scade dopo sette giorni, con una verifica alla prossima apertura di Eventi da parte di chiunque. Un atto che un amministratore ha compiuto per un membro viene invece confermato automaticamente.
+- Il **Tempo su un progetto** attende il sì di un proprietario o di un amministratore finché Lei non cambia la sua regola; mentre attende, non conta in nessun totale del progetto. Perché conti subito, apra [Spazio di lavoro](app:/workspace-settings), tocchi **Attività** → **Valori delle impostazioni** e disattivi **Il tempo dei membri attende un sì**.
 
 **Vedi anche:** [Regole di convalida, ambito per ambito](help:user.validation.overview) · [Chi può convalidare](help:user.validation.who-may) · [Convalida automatica](help:user.validation.auto-validate-admin)
 
@@ -11249,6 +11280,7 @@ Vuole essere certo che ogni richiesta per cui crea una regola possa ricevere una
 
 **Da sapere**
 
+- Chi chiede non viene contato. Con un proprietario e un amministratore, una regola che ne chiede due resta scoperta: quando chiede l’amministratore, resta solo il proprietario.
 - L’editor stesso dice **Validatori idonei insufficienti.** quando un conteggio supera chiaramente le persone disponibili. Non intercetta tutti i casi.
 - Un proprietario solo decide la propria richiesta quando la regola chiede una persona: offre **Decidere da sé**. Una regola che ne chiede due resta com’è e attende: aggiunga un amministratore, oppure riduca il numero.
 - Mettere in pausa o rimuovere un amministratore può lasciare una regola scoperta. Ricontei dopo ogni cambio di squadra.

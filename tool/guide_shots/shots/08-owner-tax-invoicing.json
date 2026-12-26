@@ -1351,6 +1351,50 @@
     390,
     1034
    ]
+  },
+  {
+   "id": "user-invoicing-project-time",
+   "fresh": true,
+   "persona": "member",
+   "view": "phone",
+   "shows": "a member's page Time: one time that waits for a decision, one that came back with the reason, one that was accepted, and their event",
+   "full": false,
+   "steps": [
+    {
+     "viewport": [
+      390,
+      640
+     ]
+    },
+    {
+     "hash": "#/time",
+     "wait": 5000
+    }
+   ]
+  },
+  {
+   "id": "user-invoicing-project-waiting",
+   "fresh": true,
+   "persona": "owner",
+   "view": "phone",
+   "shows": "the tab Work of a project: the time of a member that waits for a decision, and the one returned to them",
+   "full": false,
+   "steps": [
+    {
+     "viewport": [
+      390,
+      800
+     ]
+    },
+    {
+     "hash": "#/money/projects/studio-project-open-house",
+     "wait": 5000
+    },
+    {
+     "click": "@projectsTabWork",
+     "wait": 2500
+    }
+   ]
   }
  ]
 }

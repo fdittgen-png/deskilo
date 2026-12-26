@@ -2,7 +2,7 @@
 //
 // The approval rules a request type has of its own, on the approvals step
 // of the setup guide: each one with how many approvals it waits for and
-// how many people can give them, counted as the server counts them. A
+// how many people can give them when one of them asks, counted as the server counts them. A
 // rule that asks for more is called out, because its requests are never
 // decided and the server keeps the step open until it is changed in the
 // rule editor, which the step opens. Nothing here edits a rule.
@@ -15,6 +15,7 @@ import '../../domain/rule_reach.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../event_labels.dart';
+import '../rule_deciders_text.dart';
 
 class SetupApprovalsOwnRules extends StatelessWidget {
   const SetupApprovalsOwnRules({
@@ -84,10 +85,7 @@ class _RuleLine extends StatelessWidget {
       title: Text(eventTypeLabel(l10n, EventType.fromDb(type))),
       subtitle: Text(
         short
-            ? l10n.setupApprovalsRuleShort(
-                rule.requiredCount,
-                decidersUnder(rule, members),
-              )
+            ? ruleShortText(l10n, rule, members)
             : l10n.setupApprovalsRuleReach(
                 rule.requiredCount,
                 decidersUnder(rule, members),

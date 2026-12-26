@@ -102,6 +102,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('pending-decisions-section-event-reject-invpay-1')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('decline-send')));
+    await tester.pumpAndSettle();
     expect(
       find.text('This payment cannot be rejected: the credit it left already pays invoice INV-7. Undo that first.'),
       findsOneWidget,

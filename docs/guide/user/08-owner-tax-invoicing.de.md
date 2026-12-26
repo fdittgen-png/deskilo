@@ -1141,6 +1141,11 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
 - **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
 - Im Tab **Team** nehmen Sie mit **Ins Team aufnehmen** ein Mitglied oder einen Lieferanten auf, mit der Aufgabe im Projekt. Ein Lieferant bekommt dadurch kein Konto. Wer bestellen darf, beginnt auf der Karte eines Lieferanten eine **Neue Bestellung**; der Lieferant und das Projekt sind schon gewählt.
+- **Der Satz eines Mitglieds.** Solange **Zeit der Mitglieder** eingeschaltet ist, [erfassen die Mitglieder des Teams ihre Zeit selbst](help:user.invoicing.project-time). Im Tab **Team** legen Sie mit **Satz festlegen** fest, zu welchem Preis eine Stunde von ihnen berechnet wird. Ohne Satz kann ein Mitglied keine Zeit erfassen; ein neuer Satz gilt nur für Zeit, die danach erfasst wird.
+- **Zeit, die wartet.** Im Tab **Arbeit** steht unter **Wartet auf eine Entscheidung** die Zeit von Mitgliedern, die noch niemand angenommen hat oder die an sie zurückging. Sie zählt in keiner Summe und kommt auf keine Rechnung. Solange Zeit wartet, lässt sich das Projekt nicht abschließen: Wer entscheiden darf, nimmt sie unter [Ereignisse](app:/events) an oder lehnt sie ab.
+
+<p><img src="images/user-invoicing-project-waiting.de.jpg" width="280"></p>
+
 - Geben Sie eine Zeit so ein, wie Sie sie sagen: „2 T“, „7,5 h“, „1:30“ oder „90 min“. Ein Tag hat acht Stunden, und das Feld zeigt, wie es gelesen wurde, zum Beispiel „2 Tage = 16 h“. Eine Zahl allein sind Stunden.
 - Macht eine freie Mitarbeiterin oder ein freier Mitarbeiter die Arbeit, wählen Sie den Lieferanten und geben Sie neben Ihrem Preis die **Kosten ohne MwSt. / h** ein. Vorgeschlagen wird, was dieser Lieferant zuletzt in diesem Projekt verlangt hat, sonst in einem anderen.
 - **Die Arbeit für eine Rechnung auswählen.** Tippen Sie oben in der Übersicht auf **Zeit und Verkäufe abrechnen**. Alles, was bis heute bereit ist, ist angehakt, höchstens 100 Zeilen; Arbeit mit einem späteren Tag steht ohne Häkchen unter **Für später geplant**, und ein geplanter Termin wird nicht angeboten. Darunter stehen die **Summe vor MwSt.** des Angehakten und das **Leistungsdatum**, der letzte angehakte Tag. **Entwurf erstellen** öffnet den Entwurf; prüfen Sie ihn und stellen Sie ihn aus wie jede Rechnung.
@@ -1160,6 +1165,31 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - **Wenn inzwischen jemand anderes das Projekt geändert hat.** Änderungen an verschiedenen Feldern gelten beide. Haben Sie beide dasselbe Feld geändert, nennt das Formular es und speichert nichts. Tippen Sie noch einmal auf **Speichern**, damit Ihre Eingaben gelten, oder auf **Projekt neu laden**, um den jetzigen Stand zu sehen; Ihre Eingaben sind dann weg.
 
 **Siehe auch:** [Eine Rechnung ausstellen](help:user.invoicing.new-invoice)
+
+<!-- anchor: user.invoicing.project-time -->
+### Ihre Zeit auf einem Projekt erfassen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Sie haben an einem Projekt gearbeitet, und Ihre Stunden sollen dafür zählen. Sie erfassen sie selbst und sehen, ob sie angenommen wurden. Die Seite zeigt Ihnen keinen Satz und keinen Kunden.
+
+<p><img src="images/user-invoicing-project-time.de.jpg" width="280"></p>
+
+**Schritte**
+
+1. Öffnen Sie im Menü [Zeit](app:/time) und tippen Sie auf **Zeit erfassen**.
+2. Wählen Sie das **Projekt**. Sind Sie nur in einem Team, ist es schon gewählt.
+3. Geben Sie den **Tag** und die **Dauer** ein, zum Beispiel „2 h“ oder „1:30“. **Startzeit (optional)** hält fest, wann Sie begonnen haben.
+4. Schreiben Sie unter **Was haben Sie getan?**, was die Arbeit war, und tippen Sie auf **Speichern**.
+
+**Gut zu wissen**
+
+- **Wer erfassen kann.** **Zeit** steht im Menü, solange **Zeit der Mitglieder** unter [Funktionen](app:/features) eingeschaltet ist, für alle mit dem Recht **Eigene Zeit auf Projekten erfassen**. Das Formular bietet die offenen Projekte an, deren Team Sie nennt. Sagt es, dass Ihr Satz fehlt, fragen Sie die Person, die das Projekt betreut.
+- **Was das Formular ablehnt.** Einen Tag, der erst kommt, einen Tag außerhalb der Projektdaten und mehr als 24 Stunden in einem Eintrag. Es sagt das am Feld, bevor etwas gesendet wird.
+- **Bis sie angenommen ist.** Unter **Meine Zeit** steht **Wartet auf eine Entscheidung**; mit **Zurücknehmen** holen Sie sie zurück. Auch eine abgelehnte Zeit und eine, auf die sieben Tage lang niemand antwortet, kommt zu Ihnen zurück: Dort steht **Zählt noch nicht: berichtigen oder entfernen**, mit dem Grund, wenn einer angegeben wurde. Tippen Sie auf **Berichtigen und erneut senden** oder auf **Entfernen**: Bis dahin zählt sie nicht.
+- **Angenommen** heißt: Die Zeit zählt für das Projekt, und Sie können sie nicht mehr ändern. Verlangt Ihr Betrieb keine Entscheidung, ist Ihre Zeit angenommen, sobald Sie sie speichern.
+
+**Siehe auch:** [Eine Anfrage annehmen oder ablehnen](help:user.collaborate.accept) · [Ein Kundenprojekt führen](help:user.invoicing.projects)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Ein Projekt planen
