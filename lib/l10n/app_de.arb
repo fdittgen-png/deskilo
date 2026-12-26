@@ -31043,6 +31043,11 @@
       }
     }
   },
+  "setupGoalCanAppointment": "Sie können den ersten Termin annehmen.",
+  "setupGoalCanClass": "Sie können die erste Kursbuchung annehmen.",
+  "setupGoalCanFee": "Sie können den ersten Mitgliedsbeitrag berechnen.",
+  "setupGoalCanInvoice": "Sie können Ihre erste Rechnung schreiben.",
+  "setupGoalCanPlace": "Sie können die erste Buchung annehmen.",
   "setupGoalChange": "Ändern",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -31051,6 +31056,7 @@
   "setupGoalOpenCalendar": "Kalender öffnen",
   "setupGoalOpenPlan": "Plan öffnen",
   "setupGoalReady": "Alles ist bereit",
+  "setupGoalUnchecked": "Konnte nicht geprüft werden",
   "setupGrowBooksAccrual": "Erträge zählen bei der Rechnungsstellung.",
   "setupGrowBooksCash": "Erträge zählen bei Zahlungseingang.",
   "setupGrowBooksCurrency": "Beträge werden in {currency} geführt.",
@@ -31145,6 +31151,22 @@
   "setupKioskNone": "Noch kein Kiosk-Konto.",
   "setupKioskPick": "Konto für das Tablet",
   "setupKioskSaveFailed": "Der Kiosk konnte nicht eingerichtet werden. Versuchen Sie es erneut.",
+  "setupLacksClass": "Es gibt noch keinen Kurstermin, der gebucht werden kann.",
+  "setupLacksCustomer": "Es gibt noch keinen Kunden.",
+  "setupLacksFee": "Noch keine Mitgliedschaft hat einen Beitrag.",
+  "setupLacksFreeTime": "Es ist kein freier Termin buchbar.",
+  "setupLacksHours": "Noch niemand hat Arbeitszeiten.",
+  "setupLacksIdentity": "Ihre Anschrift oder Ihre Unternehmensnummer fehlt.",
+  "setupLacksOpenDay": "Es ist kein geöffneter Tag buchbar.",
+  "setupLacksPayingMember": "Noch niemand hat eine Mitgliedschaft mit Beitrag.",
+  "setupLacksPlace": "Es ist kein Platz buchbar.",
+  "setupLacksPlaceInClass": "Alle Kurstermine sind ausgebucht.",
+  "setupLacksPrice": "Es fehlt ein Preis.",
+  "setupLacksRoom": "Es fehlt ein Raum.",
+  "setupLacksService": "Es wird noch keine Leistung als Termin angeboten.",
+  "setupLacksTeacher": "Für den nächsten Kurs fehlt die Lehrkraft.",
+  "setupLacksVat": "Die Frage zur Umsatzsteuer ist noch offen.",
+  "setupLacksWhoOffers": "Noch niemand bietet diese Leistung an.",
   "setupLaunchAnswers": "Ihre Antworten",
   "@setupLaunchAnswers": {
     "description": "#2876 setup launch: setupLaunchAnswers"

@@ -585,7 +585,9 @@ The setup guide leads your business to its first goal: the first invoice, the fi
 3. The next step stands on a card. Tap **Continue**, fill in the page and save.
 4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
 5. Do the other step of the goal. The line now says "1 of 2 done".
-6. When the card says **Everything is ready**, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+6. When the card says **You can take your first booking.** or the same about your invoice or your fee, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+
+The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
 *The first goal of each kind of business*
 

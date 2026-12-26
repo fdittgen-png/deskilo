@@ -37,7 +37,8 @@ final _errorBranch = RegExp(
 /// [RecordsFailed] words a denial as the read state does, #4097).
 final _sharedView = RegExp(
   r'ReadFailureBanner|AsyncReadBody|ReadsAnswer|StockReadFailed|'
-  r'RecordsFailed|RecordsState\.failed',
+  // the setup's wraps the banner, under the line that nothing was checked
+  r'RecordsFailed|RecordsState\.failed|SetupReadFailed',
 );
 
 /// An error branch that is no view of a failed read, said with its reason

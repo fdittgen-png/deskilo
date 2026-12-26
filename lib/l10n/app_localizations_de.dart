@@ -59594,6 +59594,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get setupGoalCanAppointment =>
+      'Sie können den ersten Termin annehmen.';
+
+  @override
+  String get setupGoalCanClass => 'Sie können die erste Kursbuchung annehmen.';
+
+  @override
+  String get setupGoalCanFee =>
+      'Sie können den ersten Mitgliedsbeitrag berechnen.';
+
+  @override
+  String get setupGoalCanInvoice => 'Sie können Ihre erste Rechnung schreiben.';
+
+  @override
+  String get setupGoalCanPlace => 'Sie können die erste Buchung annehmen.';
+
+  @override
   String get setupGoalChange => 'Ändern';
 
   @override
@@ -59607,6 +59624,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupGoalReady => 'Alles ist bereit';
+
+  @override
+  String get setupGoalUnchecked => 'Konnte nicht geprüft werden';
 
   @override
   String get setupGrowBooksAccrual =>
@@ -59972,6 +59992,58 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get setupKioskSaveFailed =>
       'Der Kiosk konnte nicht eingerichtet werden. Versuchen Sie es erneut.';
+
+  @override
+  String get setupLacksClass =>
+      'Es gibt noch keinen Kurstermin, der gebucht werden kann.';
+
+  @override
+  String get setupLacksCustomer => 'Es gibt noch keinen Kunden.';
+
+  @override
+  String get setupLacksFee => 'Noch keine Mitgliedschaft hat einen Beitrag.';
+
+  @override
+  String get setupLacksFreeTime => 'Es ist kein freier Termin buchbar.';
+
+  @override
+  String get setupLacksHours => 'Noch niemand hat Arbeitszeiten.';
+
+  @override
+  String get setupLacksIdentity =>
+      'Ihre Anschrift oder Ihre Unternehmensnummer fehlt.';
+
+  @override
+  String get setupLacksOpenDay => 'Es ist kein geöffneter Tag buchbar.';
+
+  @override
+  String get setupLacksPayingMember =>
+      'Noch niemand hat eine Mitgliedschaft mit Beitrag.';
+
+  @override
+  String get setupLacksPlace => 'Es ist kein Platz buchbar.';
+
+  @override
+  String get setupLacksPlaceInClass => 'Alle Kurstermine sind ausgebucht.';
+
+  @override
+  String get setupLacksPrice => 'Es fehlt ein Preis.';
+
+  @override
+  String get setupLacksRoom => 'Es fehlt ein Raum.';
+
+  @override
+  String get setupLacksService =>
+      'Es wird noch keine Leistung als Termin angeboten.';
+
+  @override
+  String get setupLacksTeacher => 'Für den nächsten Kurs fehlt die Lehrkraft.';
+
+  @override
+  String get setupLacksVat => 'Die Frage zur Umsatzsteuer ist noch offen.';
+
+  @override
+  String get setupLacksWhoOffers => 'Noch niemand bietet diese Leistung an.';
 
   @override
   String get setupLaunchAnswers => 'Ihre Antworten';
