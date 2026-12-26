@@ -11,6 +11,9 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000
 set local role authenticated;
 select set_config('t.src', public.create_workspace('Regional src', 'DE', 'EUR', 'Europe/Berlin', 'dev', false, null)::text, true);
 select set_config('t.dst', public.create_workspace('Regional dst', 'CH', 'CHF', 'Europe/Zurich', 'dev', false, null)::text, true);
+reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('t.src')::uuid;
+set local role authenticated;
 select set_config('t.tpl', public.save_workspace_as_template(current_setting('t.src')::uuid, 'regional_src', 'Regional src')::text, true);
 select public.apply_workspace_template(current_setting('t.dst')::uuid, current_setting('t.tpl')::uuid, null);
 reset role;

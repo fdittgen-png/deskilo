@@ -22,6 +22,7 @@ begin
   if v_res.member_id <> v_member.id then
     raise exception 'only your own reservation';
   end if;
+  perform public.require_feature(v_res.workspace_id, 'deletionRequests');
   if v_res.status not in ('reserved','checked_in','completed') then
     raise exception 'nothing to delete';
   end if;

@@ -98,7 +98,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 -- ── the founder ──
 do $$ begin
   perform pg_temp.found(1, 'studio', '{"placeBooking": false, "sessions": true}', true);
-  perform pg_temp.found(1, 'shop', '{"placeBooking": false, "goodsSales": true}');
+  perform pg_temp.found(1, 'shop', '{"placeBooking": false, "goodsSales": true, "environmentPairs": true}');
   perform pg_temp.found(1, 'freelancer', '{"placeBooking": false, "invoicing": true}');
   perform pg_temp.found(1, 'cowork', '{"placeBooking": true}');
   -- its places

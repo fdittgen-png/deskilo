@@ -13,11 +13,15 @@ import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestException;
 
 import '../demo_names.dart';
+import 'demo_workspace_domain.dart';
 
 /// In-memory [FloorPlanRepository] (fakes over mocks).
 class FakeFloorPlanRepository implements FloorPlanRepository {
   @override
   Future<void> invalidateCache() async {}
+
+  /// Refuses while a function of the business is off; the Demo wires it, a test that wires none has every function.
+  void Function(WorkspaceFeature feature)? requireFunction;
 
   final levels = <Level>[];
   final offices = <Office>[];
@@ -74,6 +78,7 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
 
   @override
   Future<void> setLevelSite(String levelId, String? siteId) async {
+    if (siteId != null) requireFunction?.call(WorkspaceFeature.multiSite);
     levelSites[levelId] = siteId;
     final i = levels.indexWhere((l) => l.id == levelId);
     if (i >= 0) levels[i] = levels[i].copyWith(siteId: siteId);

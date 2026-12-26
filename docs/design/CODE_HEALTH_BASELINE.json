@@ -647,7 +647,7 @@
 
       "visits": 3,
 
-      "workspace": 289
+      "workspace": 288
     }
   },
   "functions": [
@@ -658,10 +658,10 @@
     {"id":"lib/core/cache/cached_fetch.dart#cachedFetch({required CacheStore cache,required String key,required Duration ttl,required CacheReadMode mode,required Future<Object?> Function() fetchRaw,required T Function(Object? payload) parse,bool Function(Object? payload)? cacheable})","cog":21,"cyc":14,"len":91,"params":7},
     {"id":"lib/core/demo/data/book_profile_repository.dart#FakeBookProfileRepository.saveBookMapping({required String workspaceId,required String issuerSiteId,required BookRole role,required String accountId,required DateTime effectiveFrom,required int expectedRevision,String? qualifier})","cog":6,"cyc":8,"len":36,"params":7},
     {"id":"lib/core/demo/data/booking_right_reservations.dart#RightsCheckedReservationRepository.create({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime startsAt,required DateTime endsAt,bool checkIn,String? requestId})","cog":1,"cyc":2,"len":25,"params":9},
-    {"id":"lib/core/demo/data/booking_right_reservations.dart#RightsCheckedReservationRepository.createSeries({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime firstStart,required DateTime firstEnd,required SeriesPattern pattern,required DateTime until})","cog":1,"cyc":2,"len":25,"params":9},
+    {"id":"lib/core/demo/data/booking_right_reservations.dart#RightsCheckedReservationRepository.createSeries({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime firstStart,required DateTime firstEnd,required SeriesPattern pattern,required DateTime until})","cog":0,"cyc":1,"len":25,"params":9},
     {"id":"lib/core/demo/data/booking_right_reservations.dart#RightsCheckedReservationRepository.kioskAct({required String workspaceId,required String badgeToken,required String action,String? seatId,String? levelId,DateTime? startsAt,DateTime? endsAt})","cog":3,"cyc":4,"len":27,"params":7},
     {"id":"lib/core/demo/data/fake_workspace_identity.dart#FakeWorkspaceIdentity.setLegalIdentity(String workspaceId,{required String vatRegime,required String vatId,required String legalId,required String taxExemptionReason,required String street,required String city,required String postalCode,required String vatAccount,required Map<String, Object?> invoiceLegal})","cog":1,"cyc":2,"len":30,"params":10},
-    {"id":"lib/core/demo/data/fake_workspace_templates.dart#FakeWorkspaceTemplates.saveWorkspaceAsTemplate(String workspaceId,{required String key,required String name,String description,TemplateVisibility visibility,List<String> tags,List<String>? groups,String? requestId})","cog":10,"cyc":8,"len":49,"params":8},
+    {"id":"lib/core/demo/data/fake_workspace_templates.dart#FakeWorkspaceTemplates.saveWorkspaceAsTemplate(String workspaceId,{required String key,required String name,String description,TemplateVisibility visibility,List<String> tags,List<String>? groups,String? requestId})","cog":7,"cyc":7,"len":47,"params":8},
     {"id":"lib/core/demo/data/finance_kpi_repository.dart#DemoFinanceKpiRepository.summary(String workspaceId,{required String fromMonth,required String toMonth})","cog":26,"cyc":25,"len":74,"params":3},
     {"id":"lib/core/demo/data/guest_pass_repository.dart#FakeGuestPassRepository.saveOffer(String workspaceId,{String? id,required String name,required GuestPassUnit unit,required int priceCents,String? vatRateId,bool active})","cog":4,"cyc":6,"len":26,"params":7},
     {"id":"lib/core/demo/data/mcp_admin_repository.dart#FakeMcpAdminRepository.savePolicy({required String workspaceId,required int expectedRevision,required String mutationId,required bool enabled,required Set<String> operations,required String targetCeiling,required Set<String> optionalFields})","cog":1,"cyc":2,"len":41,"params":7},

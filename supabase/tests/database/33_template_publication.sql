@@ -27,6 +27,9 @@ select set_config('deskilo.pub.ws',
   public.create_workspace('Publisher', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 select public.apply_workspace_template(current_setting('deskilo.pub.ws')::uuid,
   (select id from public.workspace_templates where key = 'tiny'));
+reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('deskilo.pub.ws')::uuid;
+select pg_temp.act_as('00000000-0000-4000-8000-0000000012e1');
 select set_config('deskilo.pub.all',
   public.template_publication_preview(current_setting('deskilo.pub.ws')::uuid)::text, true);
 

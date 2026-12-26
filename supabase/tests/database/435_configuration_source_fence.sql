@@ -47,6 +47,8 @@ select set_config('deskilo.fence.' || k,
                ('paris_prod', 'FR', 'EUR', 'Europe/Paris', 'prod')) v(k, c, cur, tz, env);
 reset role;
 
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = pg_temp.ws('paris');
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"environmentPairs": true, "deployments": true}' where id = pg_temp.ws('paris_prod');
 -- test data written as the server: what Paris sells, and the rules it keeps
 insert into public.vat_rates (workspace_id, label, percent, category, is_default, active)
 values (pg_temp.ws('paris'), 'TVA 20 % fence', 20, 'S', false, true);

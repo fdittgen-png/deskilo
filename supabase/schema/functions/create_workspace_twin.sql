@@ -14,6 +14,7 @@ begin
   if not public.is_owner_of(p_workspace_id) then
     raise exception 'only owners may create the twin' using errcode = 'DKN01';
   end if;
+  perform public.require_feature(p_workspace_id, 'environmentPairs');
   select * into v_ws from public.workspaces where id = p_workspace_id;
   if public.workspace_twin_id(p_workspace_id) is not null then
     raise exception 'this workspace already has its twin' using errcode = 'DKN02', detail = 'twin_exists';
