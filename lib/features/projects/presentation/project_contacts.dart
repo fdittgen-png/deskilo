@@ -108,5 +108,5 @@ class ProjectEntryActions {
   final ValueChanged<ProjectEntry>? order;
 
   /// Says whether anybody is billed for a time or a sale; null on a closed project, which takes no change.
-  final void Function(ProjectEntry entry, bool billable)? setBillable;
+  final void Function(ProjectEntry entry, {required bool billable})? setBillable;
 }

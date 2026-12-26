@@ -482,7 +482,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
         },
         setBillable: project.closed
             ? null
-            : (e, on) => _onEvent(w, 'billable', (acts) => acts.setBillable(w, e, billable: on)),
+            : (e, {required billable}) => _onEvent(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)),
         order: orders ? (e) => PurchaseOrderSheet(context, ref).open(workspaceId: w, supplierId: e.supplier) : null,
       ),
     );
