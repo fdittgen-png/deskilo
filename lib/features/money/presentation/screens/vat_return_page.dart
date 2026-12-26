@@ -25,6 +25,7 @@ import '../../domain/vat_return_documents.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
 import '../../providers/vat_declaration_providers.dart';
+import '../widgets/till_sales_left_out_section.dart';
 import '../widgets/vat_left_out_section.dart';
 
 /// The return [declarationId] at its address.
@@ -65,10 +66,23 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
         ),
       ),
       AsyncData(value: final r?) => _Boxes(
-        leading: VatLeftOutSection(
-          workspaceId: ref.watch(invoicingBusinessProvider).id,
-          start: r.declaration.periodStart,
-          end: r.declaration.periodEnd,
+        leading: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TillSalesLeftOutSection(
+              period: (
+                workspaceId: ref.watch(invoicingBusinessProvider).id,
+                from: r.declaration.periodStart,
+                to: r.declaration.periodEnd,
+                issuerSiteId: null,
+              ),
+            ),
+            VatLeftOutSection(
+              workspaceId: ref.watch(invoicingBusinessProvider).id,
+              start: r.declaration.periodStart,
+              end: r.declaration.periodEnd,
+            ),
+          ],
         ),
         boxes: r.boxes,
         chosen: _chosen,
@@ -103,7 +117,7 @@ class _Boxes extends StatelessWidget {
     required this.currency,
   });
 
-  /// What stands above the boxes: the bills the return leaves out.
+  /// What stands above the boxes: the sales at the till and the bills the return leaves out.
   final Widget leading;
   final List<VatBoxDocuments> boxes;
   final ValueNotifier<String?> chosen;

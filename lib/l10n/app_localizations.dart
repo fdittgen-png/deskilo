@@ -107246,6 +107246,12 @@ abstract class AppLocalizations {
   /// **'Confirm the sale'**
   String get tillConfirmSale;
 
+  /// After the sentence about the sales at the till that are missing: the corrections of sales that are missing too, with the amount they took back; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} correction at the till, which took back {amount}, is not in here.} other{{count} corrections at the till, which took back {amount} in total, are not in here.}}'**
+  String tillCorrectionsLeftOut(int count, String amount);
+
   /// #4583: the basket's and the cell's action that opens the customer picker while no customer is named
   ///
   /// In en, this message translates to:
@@ -110120,6 +110126,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ring up an item first.'**
   String get tillRingUpFirst;
+
+  /// Beside a VAT return, an accounting export, a sales report or the check of a period: the sales at the till these figures do not hold, with their total in one currency; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} sale at the till, {amount} in total, is not in here.} other{{count} sales at the till, {amount} in total, are not in here.}}'**
+  String tillSalesLeftOut(int count, String amount);
+
+  /// Button beside the number of missing sales: opens the page with the reports of the closed days of the till
+  ///
+  /// In en, this message translates to:
+  /// **'Open the day reports'**
+  String get tillSalesLeftOutOpen;
+
+  /// Shown while the sales at the till of the period are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Counting the sales at the till…'**
+  String get tillSalesLeftOutReading;
+
+  /// Shown when the sales at the till of the period could not be counted; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read, so how many are missing in here is not known.'**
+  String get tillSalesLeftOutUnread;
 
   /// #4366 the till
   ///

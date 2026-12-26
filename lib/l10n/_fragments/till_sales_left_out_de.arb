@@ -1,0 +1,8 @@
+{
+  "@@locale": "de",
+  "tillSalesLeftOut": "{count, plural, one{{count} Verkauf an der Kasse über {amount} ist hier nicht enthalten.} other{{count} Verkäufe an der Kasse, zusammen {amount}, sind hier nicht enthalten.}}",
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} Korrektur an der Kasse, die {amount} zurücknahm, ist hier nicht enthalten.} other{{count} Korrekturen an der Kasse, die zusammen {amount} zurücknahmen, sind hier nicht enthalten.}}",
+  "tillSalesLeftOutReading": "Die Verkäufe an der Kasse werden gezählt…",
+  "tillSalesLeftOutUnread": "Die Verkäufe an der Kasse konnten nicht gelesen werden. Wie viele hier fehlen, ist nicht bekannt.",
+  "tillSalesLeftOutOpen": "Tagesberichte öffnen"
+}
