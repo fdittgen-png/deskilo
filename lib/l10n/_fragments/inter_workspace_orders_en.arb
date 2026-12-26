@@ -213,5 +213,286 @@
   "counterpartSendHintSeveral": "Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.",
   "@counterpartSendHintSeveral": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses"
+  },
+  "counterpartProposalsTitle": "Sent by linked businesses",
+  "@counterpartProposalsTitle": {
+    "description": "the heading above what linked businesses have sent and nobody has answered, on top of the list of orders"
+  },
+  "counterpartNet": "{amount} net",
+  "@counterpartNet": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNetTotal": "Net total: {amount}",
+  "@counterpartNetTotal": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartValidUntil": "Valid until {date}",
+  "@counterpartValidUntil": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartOwnVat": "All amounts are net. Your own VAT comes in your own document.",
+  "@counterpartOwnVat": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartLineTimes": "{quantity} × {price}",
+  "@counterpartLineTimes": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; one line: its quantity with the unit, times its price",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartVersions": "Versions",
+  "@counterpartVersions": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent"
+  },
+  "counterpartVersionOf": "Version {version}, {date}: {amount} net",
+  "@counterpartVersionOf": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSentBackByUs": "Sent back: {reason}",
+  "@counterpartSentBackByUs": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent; the reason this business gave",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartLineAdded": "Line added: {line}",
+  "@counterpartLineAdded": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartLineRemoved": "Line removed: {line}",
+  "@counterpartLineRemoved": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartQuantityChanged": "{line}: quantity {now}, was {before}",
+  "@counterpartQuantityChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartPriceChanged": "{line}: price {now}, was {before}",
+  "@counterpartPriceChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWordsChanged": "Line now called {now}, was {before}",
+  "@counterpartWordsChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartLineChanged": "{line}: details changed",
+  "@counterpartLineChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent; for a line whose quantity, price and words are the same",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWantedChanged": "Wanted on {now}, was {before}",
+  "@counterpartWantedChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartValidChanged": "Valid until {now}, was {before}",
+  "@counterpartValidChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartTotalChanged": "Net total {now}, was {before}",
+  "@counterpartTotalChanged": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNoDay": "(no day)",
+  "@counterpartNoDay": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent; stands in place of a date"
+  },
+  "counterpartSameTerms": "The same terms as before",
+  "@counterpartSameTerms": {
+    "description": "what changed between two versions of a quote or an order that a linked business sent"
+  },
+  "counterpartAccept": "Accept",
+  "@counterpartAccept": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartAcceptBuys": "Makes your purchase order over {amount} net and tells {business}.",
+  "@counterpartAcceptBuys": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAcceptSells": "Makes a draft of a sales order and tells {business}.",
+  "@counterpartAcceptSells": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; what the button Accept does",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAskChange": "Ask for a change",
+  "@counterpartAskChange": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartSendBack": "Send back",
+  "@counterpartSendBack": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartReasonHint": "{business} reads your reason and can send a new version.",
+  "@counterpartReasonHint": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartReason": "What should change",
+  "@counterpartReason": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; the field for the reason"
+  },
+  "counterpartReasonMissing": "Write what should change.",
+  "@counterpartReasonMissing": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartReturned": "Sent back to {business}.",
+  "@counterpartReturned": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartOrderMade": "Accepted. Your order is made.",
+  "@counterpartOrderMade": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartNewVersion": "{business} sent a new version while this was open. It stands here now. Nothing was answered yet.",
+  "@counterpartNewVersion": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartBeingChanged": "{business} is changing this. It comes again as a new version.",
+  "@counterpartBeingChanged": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSeeTerms": "See what was agreed",
+  "@counterpartSeeTerms": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses; opens what the other business sent"
+  },
+  "counterpartSalesOrderMade": "Accepted. The draft of your sales order is made.",
+  "@counterpartSalesOrderMade": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartOpenSalesOrder": "Open my sales order",
+  "@counterpartOpenSalesOrder": {
+    "description": "a quote or an order that a linked business sent to this one, waiting for an answer; opens the sales order it became"
   }
 }

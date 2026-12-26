@@ -12541,6 +12541,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterSaleWaitingTitle => 'Waiting for a card answer';
 
   @override
+  String get counterpartAccept => 'Accept';
+
+  @override
+  String counterpartAcceptBuys(String amount, String business) {
+    return 'Makes your purchase order over $amount net and tells $business.';
+  }
+
+  @override
+  String counterpartAcceptSells(String business) {
+    return 'Makes a draft of a sales order and tells $business.';
+  }
+
+  @override
   String counterpartAccepted(String business) {
     return '$business accepted this.';
   }
@@ -12548,6 +12561,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String counterpartAcceptedQuote(String business) {
     return '$business accepted this quote. Make your sales order from it when you are ready.';
+  }
+
+  @override
+  String get counterpartAskChange => 'Ask for a change';
+
+  @override
+  String counterpartBeingChanged(String business) {
+    return '$business is changing this. It comes again as a new version.';
   }
 
   @override
@@ -12566,8 +12587,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterpartLineAdded(String line) {
+    return 'Line added: $line';
+  }
+
+  @override
+  String counterpartLineChanged(String line) {
+    return '$line: details changed';
+  }
+
+  @override
+  String counterpartLineRemoved(String line) {
+    return 'Line removed: $line';
+  }
+
+  @override
+  String counterpartLineTimes(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
   String counterpartMadeFrom(String reference, String business) {
     return 'Made from $reference of $business.';
+  }
+
+  @override
+  String counterpartNet(String amount) {
+    return '$amount net';
+  }
+
+  @override
+  String counterpartNetTotal(String amount) {
+    return 'Net total: $amount';
+  }
+
+  @override
+  String counterpartNewVersion(String business) {
+    return '$business sent a new version while this was open. It stands here now. Nothing was answered yet.';
   }
 
   @override
@@ -12576,10 +12632,62 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterpartNoDay => '(no day)';
+
+  @override
   String get counterpartOpenOrder => 'Open my order';
 
   @override
+  String get counterpartOpenSalesOrder => 'Open my sales order';
+
+  @override
+  String get counterpartOrderMade => 'Accepted. Your order is made.';
+
+  @override
+  String get counterpartOwnVat =>
+      'All amounts are net. Your own VAT comes in your own document.';
+
+  @override
+  String counterpartPriceChanged(String line, String now, String before) {
+    return '$line: price $now, was $before';
+  }
+
+  @override
+  String get counterpartProposalsTitle => 'Sent by linked businesses';
+
+  @override
+  String counterpartQuantityChanged(String line, String now, String before) {
+    return '$line: quantity $now, was $before';
+  }
+
+  @override
+  String get counterpartReason => 'What should change';
+
+  @override
+  String counterpartReasonHint(String business) {
+    return '$business reads your reason and can send a new version.';
+  }
+
+  @override
+  String get counterpartReasonMissing => 'Write what should change.';
+
+  @override
   String get counterpartRefused => 'This was not done. Nothing changed.';
+
+  @override
+  String counterpartReturned(String business) {
+    return 'Sent back to $business.';
+  }
+
+  @override
+  String get counterpartSalesOrderMade =>
+      'Accepted. The draft of your sales order is made.';
+
+  @override
+  String get counterpartSameTerms => 'The same terms as before';
+
+  @override
+  String get counterpartSeeTerms => 'See what was agreed';
 
   @override
   String counterpartSend(String business) {
@@ -12588,6 +12696,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get counterpartSendAgain => 'Send again';
+
+  @override
+  String get counterpartSendBack => 'Send back';
 
   @override
   String counterpartSendHint(String business) {
@@ -12607,6 +12718,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterpartSentBackByUs(String reason) {
+    return 'Sent back: $reason';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'With $business';
   }
@@ -12615,12 +12731,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterpartTitleSeveral => 'With a linked business';
 
   @override
+  String counterpartTotalChanged(String now, String before) {
+    return 'Net total $now, was $before';
+  }
+
+  @override
   String get counterpartUnreached =>
       'No answer came. Press again: nothing is done twice.';
 
   @override
+  String counterpartValidChanged(String now, String before) {
+    return 'Valid until $now, was $before';
+  }
+
+  @override
+  String counterpartValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String counterpartVersionOf(String version, String date, String amount) {
+    return 'Version $version, $date: $amount net';
+  }
+
+  @override
+  String get counterpartVersions => 'Versions';
+
+  @override
   String counterpartWaits(String business, String date, String version) {
     return 'Waits for $business since $date, version $version.';
+  }
+
+  @override
+  String counterpartWantedChanged(String now, String before) {
+    return 'Wanted on $now, was $before';
+  }
+
+  @override
+  String counterpartWordsChanged(String now, String before) {
+    return 'Line now called $now, was $before';
   }
 
   @override

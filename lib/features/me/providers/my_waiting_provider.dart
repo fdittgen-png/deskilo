@@ -21,4 +21,4 @@ final myWaitingProvider = FutureProvider.autoDispose<List<BusinessWaiting>>((ref
   if (ref.watch(currentAccountIdProvider) == null) return const [];
   ref.onDispose(onReturnToForeground(ref.invalidateSelf));
   return ref.watch(myWaitingPortProvider).read();
-}, retry: meReadRetry);
+}, retry: meReadRetry, name: 'myWaitingProvider');

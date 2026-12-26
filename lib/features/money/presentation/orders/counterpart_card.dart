@@ -2,6 +2,8 @@
 //
 // Where a quote, a sales order or a purchase order stands with the linked business it is for: not sent there, waiting,
 // accepted, sent back, or its link ended. One state at a time, and at most one button for each business it can go to.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +22,7 @@ import '../../providers/counterpart_providers.dart';
 import '../screens/money_view_data.dart';
 import '../widgets/billing_party_link_texts.dart';
 import 'counterpart_answer.dart';
+import 'counterpart_proposal_sheet.dart';
 
 /// The card of one document. Nothing without the feature, without the right to write the document, or while its
 /// customer or supplier is no linked business and it was never shared.
@@ -92,7 +95,7 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
         .read(counterpartCommandProvider)
         .propose(widget.workspaceId, widget.kind, widget.documentId, partnerId: partnerId, revision: revision);
     if (!mounted) return;
-    readCounterpartsAgain(ref);
+    unawaited(readCounterpartsAgain(ref));
     setState(() {
       _busy = false;
       _said = counterpartSaid(context.l10n, outcome);
@@ -148,6 +151,19 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
                   child: Text(send),
                 ),
               ],
+            if (row != null && row.received) ...[
+              const SizedBox(height: AppSpacing.sm),
+              TextButton(
+                key: const ValueKey('counterpart-terms'),
+                onPressed: () => showCounterpartProposal(
+                  context,
+                  workspaceId: widget.workspaceId,
+                  proposal: row,
+                  onItsOrder: true,
+                ),
+                child: Text(l10n.counterpartSeeTerms),
+              ),
+            ],
           ],
         ),
       ),

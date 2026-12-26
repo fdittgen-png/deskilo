@@ -20,8 +20,10 @@ import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
+import '../orders/counterpart_proposals.dart';
 import '../widgets/purchase_labels.dart';
 import '../widgets/purchase_order_record.dart';
 
@@ -55,7 +57,11 @@ class PurchaseOrdersDesk extends ConsumerWidget {
       id: 'purchase-orders',
       paneStore: ref.watch(paneWidthStoreProvider),
       listMin: listMinWidth,
-      list: _list(context, ref),
+      list: CounterpartProposals(
+        workspaceId: workspaceId,
+        side: CounterpartSide.buyer,
+        child: _list(context, ref),
+      ),
       selected: recordBesideList(context) ? id : null,
       onClose: () => context.go(_ordersPath),
       onMove: (id) => moveToRecord(context, _orderPath, id),

@@ -31,11 +31,13 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/view_toggle.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart' show QuoteTotals;
 import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../orders/counterpart_proposals.dart';
 import '../orders/order_backlog_view.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
@@ -83,7 +85,11 @@ class CustomerOrdersScreen extends ConsumerWidget {
               builder: (context, id) => ListDetailScaffold(
                 id: 'customer-orders',
                 paneStore: ref.watch(paneWidthStoreProvider),
-                list: _Body(workspaceId: workspace.id, customerId: customerId),
+                list: CounterpartProposals(
+                  workspaceId: workspace.id,
+                  side: CounterpartSide.seller,
+                  child: _Body(workspaceId: workspace.id, customerId: customerId),
+                ),
                 selected: recordBesideList(context) ? id : null,
                 onClose: () => closeRecord(context, Routes.moneyOrders),
                 onMove: (id) => moveToRecord(context, Routes.moneyOrders, id),

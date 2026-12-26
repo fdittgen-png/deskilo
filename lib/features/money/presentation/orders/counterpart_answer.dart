@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What follows an answer about an order two linked businesses share: its words, and what is read again.
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
@@ -19,5 +17,6 @@ String? counterpartSaid(AppLocalizations l10n, CommandOutcome<Object?> outcome) 
 };
 
 /// Reads the shared orders, the documents and both lists again: an answer changes a document of either kind.
-void readCounterpartsAgain(WidgetRef ref) =>
-    unawaited(savedTo(ref, const ['customer_quotes', 'customer_orders', 'purchase_orders']));
+/// Ends when what is on the screen has answered.
+Future<void> readCounterpartsAgain(WidgetRef ref) =>
+    savedTo(ref, const ['customer_quotes', 'customer_orders', 'purchase_orders']);

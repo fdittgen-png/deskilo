@@ -12638,6 +12638,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get counterSaleWaitingTitle => 'In attesa della risposta della carta';
 
   @override
+  String get counterpartAccept => 'Accetta';
+
+  @override
+  String counterpartAcceptBuys(String amount, String business) {
+    return 'Crea il Suo ordine di acquisto per $amount netti e avvisa $business.';
+  }
+
+  @override
+  String counterpartAcceptSells(String business) {
+    return 'Crea la bozza di un ordine di vendita e avvisa $business.';
+  }
+
+  @override
   String counterpartAccepted(String business) {
     return '$business ha accettato.';
   }
@@ -12645,6 +12658,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String counterpartAcceptedQuote(String business) {
     return '$business ha accettato questo preventivo. Ne crei il Suo ordine di vendita quando vuole.';
+  }
+
+  @override
+  String get counterpartAskChange => 'Chiedi una modifica';
+
+  @override
+  String counterpartBeingChanged(String business) {
+    return '$business lo sta modificando. Tornerà come nuova versione.';
   }
 
   @override
@@ -12663,8 +12684,43 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterpartLineAdded(String line) {
+    return 'Riga aggiunta: $line';
+  }
+
+  @override
+  String counterpartLineChanged(String line) {
+    return '$line: dettagli modificati';
+  }
+
+  @override
+  String counterpartLineRemoved(String line) {
+    return 'Riga rimossa: $line';
+  }
+
+  @override
+  String counterpartLineTimes(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
   String counterpartMadeFrom(String reference, String business) {
     return 'Creato da $reference di $business.';
+  }
+
+  @override
+  String counterpartNet(String amount) {
+    return '$amount netti';
+  }
+
+  @override
+  String counterpartNetTotal(String amount) {
+    return 'Totale netto: $amount';
+  }
+
+  @override
+  String counterpartNewVersion(String business) {
+    return '$business ha inviato una nuova versione mentre questo era aperto. Ora è qui. Non è stato ancora risposto nulla.';
   }
 
   @override
@@ -12673,10 +12729,62 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get counterpartNoDay => '(nessun giorno)';
+
+  @override
   String get counterpartOpenOrder => 'Apri il mio ordine';
 
   @override
+  String get counterpartOpenSalesOrder => 'Apri il mio ordine di vendita';
+
+  @override
+  String get counterpartOrderMade => 'Accettato. Il Suo ordine è creato.';
+
+  @override
+  String get counterpartOwnVat =>
+      'Tutti gli importi sono netti. La Sua IVA compare nel Suo documento.';
+
+  @override
+  String counterpartPriceChanged(String line, String now, String before) {
+    return '$line: prezzo $now, prima $before';
+  }
+
+  @override
+  String get counterpartProposalsTitle => 'Inviato da aziende collegate';
+
+  @override
+  String counterpartQuantityChanged(String line, String now, String before) {
+    return '$line: quantità $now, prima $before';
+  }
+
+  @override
+  String get counterpartReason => 'Che cosa deve cambiare';
+
+  @override
+  String counterpartReasonHint(String business) {
+    return '$business legge il Suo motivo e può inviare una nuova versione.';
+  }
+
+  @override
+  String get counterpartReasonMissing => 'Scriva che cosa deve cambiare.';
+
+  @override
   String get counterpartRefused => 'Non è stato fatto. Nulla è cambiato.';
+
+  @override
+  String counterpartReturned(String business) {
+    return 'Rimandato a $business.';
+  }
+
+  @override
+  String get counterpartSalesOrderMade =>
+      'Accettato. La bozza del Suo ordine di vendita è creata.';
+
+  @override
+  String get counterpartSameTerms => 'Le stesse condizioni di prima';
+
+  @override
+  String get counterpartSeeTerms => 'Vedi quanto concordato';
 
   @override
   String counterpartSend(String business) {
@@ -12685,6 +12793,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get counterpartSendAgain => 'Invia di nuovo';
+
+  @override
+  String get counterpartSendBack => 'Rimanda indietro';
 
   @override
   String counterpartSendHint(String business) {
@@ -12704,6 +12815,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterpartSentBackByUs(String reason) {
+    return 'Rimandato indietro: $reason';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'Con $business';
   }
@@ -12712,12 +12828,45 @@ class AppLocalizationsIt extends AppLocalizations {
   String get counterpartTitleSeveral => 'Con un’azienda collegata';
 
   @override
+  String counterpartTotalChanged(String now, String before) {
+    return 'Totale netto $now, prima $before';
+  }
+
+  @override
   String get counterpartUnreached =>
       'Non è arrivata alcuna risposta. Prema di nuovo: nulla viene fatto due volte.';
 
   @override
+  String counterpartValidChanged(String now, String before) {
+    return 'Valido fino al $now, prima $before';
+  }
+
+  @override
+  String counterpartValidUntil(String date) {
+    return 'Valido fino al $date';
+  }
+
+  @override
+  String counterpartVersionOf(String version, String date, String amount) {
+    return 'Versione $version, $date: $amount netti';
+  }
+
+  @override
+  String get counterpartVersions => 'Versioni';
+
+  @override
   String counterpartWaits(String business, String date, String version) {
     return 'In attesa di $business dal $date, versione $version.';
+  }
+
+  @override
+  String counterpartWantedChanged(String now, String before) {
+    return 'Richiesto per il $now, prima $before';
+  }
+
+  @override
+  String counterpartWordsChanged(String now, String before) {
+    return 'La riga ora si chiama $now, prima $before';
   }
 
   @override
