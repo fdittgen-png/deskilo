@@ -22411,14 +22411,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureSurfaceSettingsHint => 'Cómo está configurado el espacio.';
 
   @override
+  String get featureSwitchOffBack =>
+      'Todo vuelve a estar ahí cuando lo active de nuevo.';
+
+  @override
+  String featureSwitchOffGoesWith(String features) {
+    return 'Se desactiva también: $features';
+  }
+
+  @override
+  String featureSwitchOffRecords(String feature, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registros',
+      one: '$count registro',
+    );
+    return '$feature: $_temp0';
+  }
+
+  @override
+  String get featureSwitchOffStays => 'Se conserva';
+
+  @override
   String featureSwitchOffTitle(String feature) {
     return '¿Desactivar $feature?';
   }
 
   @override
-  String featureSwitchOffWaits(String features) {
-    return 'Estas siguen activadas pero esperan a que vuelva a activarse: $features.';
+  String featureSwitchOffUncounted(String feature) {
+    return '$feature: lo registrado se conserva';
   }
+
+  @override
+  String get featureSwitchOffUnread =>
+      'Lo registrado se conserva. No se ha podido leer cuánto es.';
 
   @override
   String featureSwitchOnNeeds(String features, String needs, int count) {

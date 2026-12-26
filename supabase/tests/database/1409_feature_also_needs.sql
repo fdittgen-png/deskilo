@@ -37,7 +37,7 @@ select is(public.feature_effective_in(pg_temp.with_all('sessionPasses') || '{"se
 select is((select string_agg(e.feature_key || ':' || array_to_string(e.also_needs, '+'), ' ' order by e.feature_key collate "C")
              from public.feature_registry_entries e where e.also_needs is not null),
   'customerItemCodes:stockManagement customerQuotes:billingCustomers salesOrders:standaloneInvoicing '
-  || 'serviceFulfilment:standaloneInvoicing sessionPasses:invoiceCreditNotes+standaloneInvoicing stockReceiving:purchaseOrders+purchases',
+  || 'serviceFulfilment:standaloneInvoicing sessionPasses:invoiceCreditNotes+standaloneInvoicing spaceRental:moneyTab stockReceiving:purchaseOrders+purchases',
   'the functions with needs');
 select is((select count(*)::int from public.feature_registry_entries e cross join lateral unnest(array_append(e.also_needs, e.parent)) n(key)
             where e.also_needs is not null and n.key is not null
@@ -329,7 +329,7 @@ recordingPrivacy c5bfb  regionalFormats efc73  reminderEmail 22c84  reportDesign
 reportTexts 20c24  richMessageRefs bcc3d  roleAssignment 2ed4c  roleManagement befee  salesOrders 22c30  salesTax 248b8  scheduledExpenses 2feb4
 seatDayTimeline fcf72  seriesBooking 9ff7f  serviceCategories 28ab5  serviceFulfilment 20cb4  services 2ceb5  sessionAppointments 2cea1
 sessionFreelanceFees 28ea1  sessionNotices 08ea0  sessionPasses 20420  sessionRequests 20aa0  sessionRoomHire 0cea0  sessionRoomReservations 0cea0
-sessions 2cea1  settlementFold 22c38  setupGuide fbeee  singleRoomLevelNames feb7a  spaceInquiries ffbf1  spaceQrCodes faf6a  spaceRental ba93a
+sessions 2cea1  settlementFold 22c38  setupGuide fbeee  singleRoomLevelNames feb7a  spaceInquiries ffbf1  spaceQrCodes faf6a  spaceRental ba938
 standaloneInvoicing 20cbc  stockCountReasons 24c34  stockCounts 2cc35  stockCycleCounts 20c34  stockExpiryReport 28cb5  stockHandlingUnits 2ccb5
 stockItemGroups 2ccb5  stockLabels 2cca5  stockLots 2cc24  stockManagement 2ccb5  stockReceiving 28834  stockReorder 2ccb5  stockReturns 28ca5
 stockScanning 2cca4  stockTagReads 24c31  stockTags 24c31  stockTakeOut 2cc35  subscriptionInvoices 26c3c  supplierContacts 24e30

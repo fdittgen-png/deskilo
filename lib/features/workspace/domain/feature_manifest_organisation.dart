@@ -69,6 +69,8 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         surface: FeatureSurface.reserve,
         tier: FeatureTier.platform,
         requires: WorkspaceFeature.placeBooking,
+        // the rent is seen and invoiced on the pages of money
+        alsoNeeds: {WorkspaceFeature.moneyTab},
         defaultOn: false,
         since: 1110,
       ),
