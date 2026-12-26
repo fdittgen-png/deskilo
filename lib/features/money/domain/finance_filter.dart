@@ -5,7 +5,7 @@
 // period is the year a document was issued, on the calendar of the business that issued it (never
 // the device's: the same document reads the same year on every phone); the
 // type is an invoice or a credit note, by the same rule the workspace's
-// documents follow (a negative face value). No filter invents a deadline
+// documents follow (`isCreditNoteTotal`). No filter invents a deadline
 // or a state the server did not derive.
 import 'package:meta/meta.dart';
 

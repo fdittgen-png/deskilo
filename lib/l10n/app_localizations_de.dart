@@ -397,6 +397,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountCredit => 'Guthaben auf dem Konto';
 
   @override
+  String get accountCreditNoteIssued => 'Gutschrift ausgestellt';
+
+  @override
+  String get accountCreditNoteVoided => 'Gutschrift storniert';
+
+  @override
   String get accountImputationHint =>
       'Ihr Guthaben kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen der Zahlungen an.';
 

@@ -205,16 +205,17 @@ class _BilledCardState extends ConsumerState<_BilledCard> {
             hue: hue,
             face: MeFace.sign(i.isCreditNote ? Icons.undo_rounded : Icons.receipt_long_outlined, hue: hue),
             corner: FinanceAmount(
-              i.state.owed ? i.remainingCents : i.totalCents,
+              i.shownCents,
               currency: i.currency,
               id: i.id,
               hides: hides,
             ),
             lines: [
               Text(
-                i.state.owed && i.dueOn != null
+                // a credit note says where it stands, not a day to pay by
+                i.isOpen && !i.isCreditNote && i.dueOn != null
                     ? financeDueText(l10n, i, dates.format(i.dueOn!), now)
-                    : financePaymentStateText(l10n, i),
+                    : financePaymentStateText(l10n, i) ?? l10n.financesTypeCreditNote,
                 style: i.overdueAt(now) ? TextStyle(color: t.states.danger).meSelected : null,
               ),
               // #5212 — the reference to quote, with its copy action.

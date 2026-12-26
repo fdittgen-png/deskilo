@@ -536,6 +536,14 @@
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
   },
+  "accountCreditNoteIssued": "Credit note issued",
+  "@accountCreditNoteIssued": {
+    "description": "The state of a credit note in a person's own activity: it was issued"
+  },
+  "accountCreditNoteVoided": "Credit note voided",
+  "@accountCreditNoteVoided": {
+    "description": "The state of a credit note in a person's own activity: it was voided"
+  },
   "accountImputationHint": "Your credit can settle open invoices — the workspace applies it when matching payments.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"

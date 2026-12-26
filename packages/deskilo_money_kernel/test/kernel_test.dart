@@ -15,4 +15,12 @@ void main() {
     final reader = JsonReader({'n': 3}, context: 'kernel');
     expect(reader.integer('n'), 3);
   });
+
+  test('a credit note gives money back, or comes to zero and names the invoice it credits', () {
+    expect(isCreditNoteTotal(-1, creditsInvoice: false), isTrue);
+    expect(isCreditNoteTotal(-1, creditsInvoice: true), isTrue);
+    expect(isCreditNoteTotal(0, creditsInvoice: true), isTrue);
+    expect(isCreditNoteTotal(0, creditsInvoice: false), isFalse, reason: 'an invoice of zero');
+    expect(isCreditNoteTotal(1, creditsInvoice: true), isFalse);
+  });
 }
