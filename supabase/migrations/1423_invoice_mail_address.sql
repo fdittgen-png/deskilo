@@ -71,7 +71,7 @@ begin
   v_def := pg_temp.anchor_replace(v_def, $o$    'sends', coalesce((select jsonb_agg($o$,
     $n$    'address_problem', coalesce(v_customer ->> 'problem', ''),
     'sends', coalesce((select jsonb_agg($n$);
-  if v_def is null then raise exception '1424: an anchor of invoice_email_state_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1423: an anchor of invoice_email_state_v1 is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the reminder of one invoice
@@ -83,7 +83,7 @@ begin
   v_recipient := v_customer ->> 'address';$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$      else '' end);$o$, $n$      else '' end,
     'address_problem', coalesce(v_customer ->> 'problem', ''));$n$);
-  if v_def is null then raise exception '1424: an anchor of reminder_email_target_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1423: an anchor of reminder_email_target_v1 is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
   -- the list of reminders
@@ -94,8 +94,8 @@ begin
   v_def := pg_temp.anchor_replace(v_def, $o$      cross join lateral (select public.invoice_customer_email(i.id) as email) x$o$,
     $n$      cross join lateral (select a.found ->> 'address' as email, a.found ->> 'problem' as problem
                             from (select public.invoice_customer_address(i.id) as found) a) x$n$);
-  if v_def is null then raise exception '1424: an anchor of reminder_email_targets_v1 is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1423: an anchor of reminder_email_targets_v1 is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end $do$;
 
-select public.set_deskilo_schema_version(1424);
+select public.set_deskilo_schema_version(1423);
