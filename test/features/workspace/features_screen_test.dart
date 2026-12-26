@@ -144,7 +144,8 @@ void main() {
     // customerItemCodes: asked for.
     // interWorkspaceOrders: asked for, at both businesses.
     // projectTime: asked for.
-    expect(onCount, featureManifest.length - 117);
+    // stockRecipes: asked for.
+    expect(onCount, featureManifest.length - 118);
   });
 
   testWidgets(

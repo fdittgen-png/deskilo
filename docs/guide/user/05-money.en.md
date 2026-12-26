@@ -1789,6 +1789,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
+- **Made of**, where the business uses it: the components of a dish or a kit, and how many can still be made. **Edit components** changes them. Read [What an item is made of](help:user.money.stock.composition).
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
 
 **Good to know**
@@ -1799,6 +1800,35 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - After a save the page shows the new value at once, and so does the list.
 
 **See also:** [The item registry](help:user.money.stock.registry) · [Item groups](help:user.money.stock.groups)
+
+<!-- anchor: user.money.stock.composition -->
+### What an item is made of
+
+**Audience:** Administrator · Owner
+
+You sell something you put together yourself, a dish or a gift set, and want to know how many you can still make from what is in stock.
+
+Open the item in **Stock → Items** (this needs the *What an item is made of* feature). The card **Made of** lists its components.
+
+1. Choose **Edit components** and pick the first **Component**. Enter the **Quantity** that goes into one unit of the item, its **Unit** and the **Waste (%)**.
+2. **Add a component** adds the next one, **Remove this component** takes one out.
+3. Save. The card shows the components and, for example, **Enough for 14**.
+
+- **Quantity and unit.** You may use every unit the component can be converted from, for example grams of a flour kept in kilos.
+- **Waste** is what is lost on the way. It is added on top of the quantity: 0.25 kg with 2 % waste takes 0.255 kg.
+- **Enough for** is worked out from what lies in your own places, waste included. The component that runs out first decides. Only people who may see the stock read it. When a unit can no longer be converted, the card says so instead of showing a number.
+- **Variants.** A variant without components of its own is made **As for the whole item**. **Edit components** under the variant gives it its own.
+- **Items made of items.** A component may be made of others itself: items may be nested up to five levels, and each component stands once in a list.
+- **No stock of its own.** An item made of others is not kept in stock. While there is some, the form refuses the components and says how much is there: use it up or count it out first. Once the last component is taken out, the item is an ordinary one again.
+
+**Good to know**
+
+- Selling such an item does not take its components out of stock yet.
+- Saved components are never overwritten: each save is a new list that counts from its day.
+- Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
+- When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.
+
+**See also:** [An item's page](help:user.money.stock.item) · [The item registry](help:user.money.stock.registry)
 
 <!-- anchor: user.money.stock.item-form -->
 ### New item and Edit item

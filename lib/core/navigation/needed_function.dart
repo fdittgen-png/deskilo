@@ -15,6 +15,9 @@ enum NeededFunction {
 
   /// The expenses, which the suppliers belong to.
   expenses,
+
+  /// The booking of places.
+  placeBooking,
 }
 
 /// Builds the button; [ready] says whether its function is on, and the button is inactive while it is not.

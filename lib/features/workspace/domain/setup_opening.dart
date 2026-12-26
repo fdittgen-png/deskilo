@@ -15,8 +15,9 @@ typedef SetupOpening = ({SetupAnswers answers, Map<String, SetupAnswerSource> so
 /// never said one).
 ///
 /// Where a feature stands for a question, that feature decides, whatever was [saved]: an answer from last month does not
-/// deny what the business does today. A confirmed VAT regime ([vatRegistered], null while none is confirmed) answers
-/// `vat_registered` from the record.
+/// deny what the business does today. A question the [saved] journey holds no answer to is still open: it gets the usual
+/// answer of the kind like in a business that never saved one, and is nobody's no. A confirmed VAT regime
+/// ([vatRegistered], null while none is confirmed) answers `vat_registered` from the record.
 SetupOpening setupOpeningOf({
   required SetupJourney? saved,
   required Set<WorkspaceFeature> stored,
@@ -27,10 +28,11 @@ SetupOpening setupOpeningOf({
   final yes = <String>{};
   final sources = <String, SetupAnswerSource>{};
   for (final q in setupQuestionTable) {
+    final said = saved != null && saved.holds(q.id) ? saved : null;
     final (answer, source) = switch (q) {
       _ when q.id == 'vat_registered' && vatRegistered != null => (vatRegistered, SetupAnswerSource.record),
-      _ when q.standsFor != null => _asStored(q, saved, today: q.isDoneBy(stored, country: country)),
-      _ when saved != null => (saved.answers[q.id], saved.provenance.answerSource(q.id)),
+      _ when q.standsFor != null => _asStored(q, said, today: q.isDoneBy(stored, country: country)),
+      _ when said != null => (said.answers[q.id], said.provenance.answerSource(q.id)),
       _ when kinds != null && q.usualYes.any(kinds.contains) => (true, SetupAnswerSource.kind),
       _ => (false, null),
     };

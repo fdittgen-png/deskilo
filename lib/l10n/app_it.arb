@@ -7540,6 +7540,10 @@
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCoffeeSet": "Set regalo caffè",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
+  },
   "demoNameDepotReserve": "Riserva del deposito",
   "@demoNameDepotReserve": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -10975,6 +10979,17 @@
   "featureCarnetsTitle": "Carnet",
   "featureChangeUnconfirmed": "La modifica è stata inviata, ma non è stato possibile ricaricare le funzionalità per confermarla. Riapra la schermata per vedere lo stato.",
   "featureChangedMeanwhile": "Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla. Controlli l'elenco e riprovi.",
+  "featureChoiceAssistantAccess": "{state, select, on{Attivata a mano nella pagina dell’accesso degli assistenti il {date}} other{Disattivata a mano nella pagina dell’accesso degli assistenti il {date}}}",
+  "featureChoiceByHand": "{state, select, on{Attivata a mano il {date}} other{Disattivata a mano il {date}}}",
+  "featureChoiceConfiguration": "{state, select, on{Arrivata con la configurazione {name}, versione {version}, il {date}} other{Disattivata con la configurazione {name}, versione {version}, il {date}}}",
+  "featureChoiceCreation": "{state, select, on{Attivata alla creazione dell’attività il {date}} other{Disattivata alla creazione dell’attività il {date}}}",
+  "featureChoiceDeployment": "{state, select, on{Arrivata con l’installazione il {date}} other{Disattivata con l’installazione il {date}}}",
+  "featureChoiceFile": "{state, select, on{Attivata con un file di configurazione il {date}} other{Disattivata con un file di configurazione il {date}}}",
+  "featureChoiceKind": "{state, select, on{Arrivata con il tipo di attività {kind} il {date}} other{Disattivata con il tipo di attività {kind} il {date}}}",
+  "featureChoiceNamed": "{line}, da {person}",
+  "featureChoicePublicPage": "{state, select, on{Attivata a mano nella pagina «Profilo pubblico» il {date}} other{Disattivata a mano nella pagina «Profilo pubblico» il {date}}}",
+  "featureChoiceSetup": "{state, select, on{Attivata con la configurazione iniziale il {date}} other{Disattivata con la configurazione iniziale il {date}}}",
+  "featureChoiceSetupAssistant": "{state, select, on{Attivata con la configurazione iniziale tramite un assistente il {date}} other{Disattivata con la configurazione iniziale tramite un assistente il {date}}}",
   "featureClientRecordsDesc": "La scheda di un cliente: note conservate in versioni mai sovrascritte, e i consensi che il cliente ha dato. Un professionista legge la scheda di un cliente intorno ai suoi appuntamenti con quel cliente, o quando l’amministratore delle schede glielo assegna; le note segnate come sensibili sono lette solo dal loro autore, da un professionista assegnato e dall’amministratore. Ogni lettura viene registrata.",
   "featureClientRecordsTitle": "Schede clienti",
   "featureCoOwner": "Comproprietari",
@@ -11781,6 +11796,8 @@
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
   },
+  "featureStockRecipesDesc": "Un piatto o un kit indica i suoi componenti, con quantità e scarto, e la pagina dell'articolo dice quanti se ne possono ancora fare con la giacenza.",
+  "featureStockRecipesTitle": "Di cosa è fatto un articolo",
   "featureStockReorderDesc": "Impostate un minimo per articolo e sede: la casella segnala quando la giacenza lo raggiunge e un elenco di riordino propone cosa ordinare. Disattivato: nessun punto, nessun avviso, nessun elenco; il registro non cambia.",
   "@featureStockReorderDesc": {
     "description": "#4294 feature description"
@@ -16163,6 +16180,22 @@
     "description": "#3587 list view: one line per customer"
   },
   "invoicingYouOwe": "Lei deve {amount}",
+  "itemCompositionAdd": "Aggiungi un componente",
+  "itemCompositionAsItem": "Come per tutto l'articolo",
+  "itemCompositionEdit": "Modifica i componenti",
+  "itemCompositionEmptied": "Salvato senza componenti, torna a essere un articolo ordinario, con una giacenza propria.",
+  "itemCompositionEnough": "Basta per {quantity}",
+  "itemCompositionEnoughUnknown": "Non si può dire quanti se ne possono fare: l'unità di un componente non è più convertibile. Modifichi i componenti.",
+  "itemCompositionNone": "Nessun componente: questo articolo è tenuto esso stesso in giacenza.",
+  "itemCompositionPart": "Componente",
+  "itemCompositionPer": "Quantità per 1 {unit}",
+  "itemCompositionReadAgain": "Rileggi i componenti",
+  "itemCompositionRemove": "Rimuovi questo componente",
+  "itemCompositionStale": "I componenti sono stati salvati nel frattempo. Quanto ha scritto è ancora qui; se li rilegge, viene sostituito da ciò che è stato salvato.",
+  "itemCompositionTitle": "Fatto di",
+  "itemCompositionWaste": "Scarto (%)",
+  "itemCompositionWasteOnTop": "{quantity}, più {percent} di scarto",
+  "itemCompositionWhole": "Tutto l'articolo",
   "itemGroupAssignNone": "Nessun gruppo",
   "itemGroupAssignTitle": "Gruppo di {item}",
   "itemGroupClose": "Chiudi",
@@ -27880,6 +27913,7 @@
   "searchWordsFunctionSessions": "orario, yoga, palestra, insegnante, istruttore",
   "searchWordsFunctionSpaceRental": "affittare una sala, affittare, noleggiare",
   "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti",
+  "searchWordsFunctionStockRecipes": "ricetta, ingredienti, distinta base, kit, confezione, piatto, menù, componenti, porzioni",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
   "searchWordsFunctionSupplyExpenses": "scontrino, ricevuta, rimborso",
@@ -33395,6 +33429,18 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionChoose": "Scelga un componente.",
+  "stockReasonCompositionDepth": "Con questo componente gli articoli sarebbero annidati troppo in profondità. Indichi qui invece i suoi componenti.",
+  "stockReasonCompositionHasStock": "Questo articolo ha una giacenza propria, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima la sua giacenza, poi indichi i componenti.",
+  "stockReasonCompositionHeld": "{quantity} di questo articolo sono in giacenza, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima questa giacenza, poi indichi i componenti.",
+  "stockReasonCompositionInsideItself": "Un articolo non può essere fatto di sé stesso, e questo componente è o contiene l'articolo. Ne scelga un altro.",
+  "stockReasonCompositionLevels": "Gli articoli possono essere annidati fino a {levels} livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.",
+  "stockReasonCompositionQuantity": "La quantità deve essere superiore a zero.",
+  "stockReasonCompositionService": "Un servizio non ha giacenza e non può essere un componente. Scelga una merce.",
+  "stockReasonCompositionTwice": "Questo componente è nella lista due volte. Metta le due quantità in una sola riga.",
+  "stockReasonCompositionUnitFactor": "Questa unità non si converte nell'unità in cui è tenuto il componente. Scelga un'altra unità o aggiunga la conversione al componente.",
+  "stockReasonCompositionVariant": "Questo componente ha varianti: ne scelga una.",
+  "stockReasonCompositionWaste": "Lo scarto è una percentuale da 0 a meno di 100.",
   "stockReasonConversionSameUnit": "Una conversione richiede due unità diverse.",
   "@stockReasonConversionSameUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"

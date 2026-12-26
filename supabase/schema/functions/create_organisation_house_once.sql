@@ -77,8 +77,7 @@ begin
       v_flags := v_flags || jsonb_build_object(v_flag.key, v_flag.value);
     end if;
   end loop;
-  update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb) || v_flags
-   where id = v_house;
+  perform public.feature_flags_write(v_house, public.feature_flags_without_marks(v_flags), null, '{"source": "creation"}'::jsonb);
 
   -- the head's configuration, fenced
   v_cfg := public.export_workspace_configuration(v_head.id);

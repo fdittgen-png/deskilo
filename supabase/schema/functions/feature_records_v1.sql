@@ -38,6 +38,7 @@ begin
         when 'stock_item' then $r$r.stockable$r$
         when 'plain_service' then $r$not r.stockable$r$
         when 'named_lot' then $r$(r.lot_code <> '' or r.expires_on is not null)$r$
+        when 'first_revision' then $r$r.revision = 1$r$
         when 'member_time' then $r$r.kind = 'Time' and r.worker is not null$r$
         when 'taken_out' then $r$r.reason in ('consumption', 'loss')$r$
         when 'kept_customer' then $r$not exists (select 1 from public.members m where m.id = r.member_id and m.one_time)$r$

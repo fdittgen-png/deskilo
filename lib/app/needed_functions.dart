@@ -18,6 +18,7 @@ class SwitchedFunctions implements NeededFunctions {
   static WorkspaceFeature featureOf(NeededFunction function) => switch (function) {
     NeededFunction.customerInvoices => WorkspaceFeature.standaloneInvoicing,
     NeededFunction.expenses => WorkspaceFeature.supplyExpenses,
+    NeededFunction.placeBooking => WorkspaceFeature.placeBooking,
   };
 
   @override

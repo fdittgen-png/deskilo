@@ -14973,6 +14973,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameCoffeeBeans => 'Café en grains';
 
   @override
+  String get demoNameCoffeeSet => 'Coffret café';
+
+  @override
   String get demoNameDepotReserve => 'Réserve du dépôt';
 
   @override
@@ -21096,6 +21099,108 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les fonctionnalités ont changé entre-temps, rien n\'a donc été enregistré. Vérifiez la liste et recommencez.';
 
   @override
+  String featureChoiceAssistantAccess(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Activée à la main sur la page de l’accès des assistants le $date',
+      'other':
+          'Désactivée à la main sur la page de l’accès des assistants le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceByHand(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Activée à la main le $date',
+      'other': 'Désactivée à la main le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceConfiguration(
+    String state,
+    String name,
+    String version,
+    String date,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Venue avec la configuration $name, version $version, le $date',
+      'other':
+          'Désactivée avec la configuration $name, version $version, le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceCreation(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Activée à la création de l’entreprise le $date',
+      'other': 'Désactivée à la création de l’entreprise le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceDeployment(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Venue avec l’installation le $date',
+      'other': 'Désactivée avec l’installation le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceFile(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Activée avec un fichier de configuration le $date',
+      'other': 'Désactivée avec un fichier de configuration le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceKind(String state, String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Venue avec le type d’activité $kind le $date',
+      'other': 'Désactivée avec le type d’activité $kind le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceNamed(String line, String person) {
+    return '$line, par $person';
+  }
+
+  @override
+  String featureChoicePublicPage(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Activée à la main sur la page « Profil public » le $date',
+      'other': 'Désactivée à la main sur la page « Profil public » le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceSetup(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Activée avec la mise en place le $date',
+      'other': 'Désactivée avec la mise en place le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceSetupAssistant(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Activée avec la mise en place par un assistant le $date',
+      'other': 'Désactivée avec la mise en place par un assistant le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get featureClientRecordsDesc =>
       'Le dossier client d’un client : des notes conservées en versions jamais écrasées, et les consentements que le client a donnés. Un praticien lit le dossier d’un client autour de ses rendez-vous avec ce client, ou quand l’administrateur des dossiers le lui attribue ; les notes marquées sensibles ne sont lues que par leur auteur, un praticien attribué et l’administrateur. Chaque lecture est enregistrée.';
 
@@ -22414,6 +22519,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureStockReceivingTitle => 'Réception en stock';
+
+  @override
+  String get featureStockRecipesDesc =>
+      'Un plat ou un lot nomme ses composants, avec quantité et perte, et la page de l\'article dit combien on peut encore en faire avec le stock.';
+
+  @override
+  String get featureStockRecipesTitle => 'De quoi un article est fait';
 
   @override
   String get featureStockReorderDesc =>
@@ -30027,6 +30139,64 @@ class AppLocalizationsFr extends AppLocalizations {
   String invoicingYouOwe(String amount) {
     return 'Vous devez $amount';
   }
+
+  @override
+  String get itemCompositionAdd => 'Ajouter un composant';
+
+  @override
+  String get itemCompositionAsItem => 'Comme pour tout l\'article';
+
+  @override
+  String get itemCompositionEdit => 'Modifier les composants';
+
+  @override
+  String get itemCompositionEmptied =>
+      'Enregistré sans composants, il redevient un article ordinaire, avec son propre stock.';
+
+  @override
+  String itemCompositionEnough(String quantity) {
+    return 'Suffit pour $quantity';
+  }
+
+  @override
+  String get itemCompositionEnoughUnknown =>
+      'Impossible de dire combien on peut en faire : l\'unité d\'un composant n\'est plus convertible. Modifiez les composants.';
+
+  @override
+  String get itemCompositionNone =>
+      'Aucun composant : cet article est lui-même tenu en stock.';
+
+  @override
+  String get itemCompositionPart => 'Composant';
+
+  @override
+  String itemCompositionPer(String unit) {
+    return 'Quantités pour 1 $unit';
+  }
+
+  @override
+  String get itemCompositionReadAgain => 'Relire les composants';
+
+  @override
+  String get itemCompositionRemove => 'Retirer ce composant';
+
+  @override
+  String get itemCompositionStale =>
+      'Les composants ont été enregistrés entre-temps. Votre saisie est toujours là ; si vous relisez, elle est remplacée par ce qui a été enregistré.';
+
+  @override
+  String get itemCompositionTitle => 'Composé de';
+
+  @override
+  String get itemCompositionWaste => 'Perte (%)';
+
+  @override
+  String itemCompositionWasteOnTop(String quantity, String percent) {
+    return '$quantity, plus $percent de perte';
+  }
+
+  @override
+  String get itemCompositionWhole => 'Tout l\'article';
 
   @override
   String get itemGroupAssignNone => 'Aucun groupe';
@@ -52817,6 +52987,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'inventaire, entrepôt, produits';
 
   @override
+  String get searchWordsFunctionStockRecipes =>
+      'recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions';
+
+  @override
   String get searchWordsFunctionStockReorder => 'rupture, réassort';
 
   @override
@@ -64291,6 +64465,55 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockReasonCombinationDuplicate =>
       'Deux variantes ont la même combinaison.';
+
+  @override
+  String get stockReasonCompositionChoose => 'Choisissez un composant.';
+
+  @override
+  String get stockReasonCompositionDepth =>
+      'Avec ce composant, les articles seraient imbriqués trop profondément. Nommez plutôt ici ses propres composants.';
+
+  @override
+  String get stockReasonCompositionHasStock =>
+      'Cet article a son propre stock, et un article composé n\'est jamais stocké. Écoulez ou sortez d\'abord son stock, puis nommez les composants.';
+
+  @override
+  String stockReasonCompositionHeld(String quantity) {
+    return '$quantity de cet article sont en stock, et un article composé n\'est jamais stocké. Écoulez ou sortez d\'abord ce stock, puis nommez les composants.';
+  }
+
+  @override
+  String get stockReasonCompositionInsideItself =>
+      'Un article ne peut pas être composé de lui-même, et ce composant est ou contient l\'article. Choisissez-en un autre.';
+
+  @override
+  String stockReasonCompositionLevels(String levels) {
+    return 'Les articles peuvent être imbriqués sur $levels niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.';
+  }
+
+  @override
+  String get stockReasonCompositionQuantity =>
+      'La quantité doit être supérieure à zéro.';
+
+  @override
+  String get stockReasonCompositionService =>
+      'Une prestation n\'a pas de stock et ne peut pas être un composant. Choisissez une marchandise.';
+
+  @override
+  String get stockReasonCompositionTwice =>
+      'Ce composant figure deux fois dans la liste. Mettez les deux quantités sur une seule ligne.';
+
+  @override
+  String get stockReasonCompositionUnitFactor =>
+      'Cette unité ne se convertit pas dans l\'unité de stock du composant. Choisissez une autre unité ou ajoutez la conversion au composant.';
+
+  @override
+  String get stockReasonCompositionVariant =>
+      'Ce composant a des variantes : choisissez-en une.';
+
+  @override
+  String get stockReasonCompositionWaste =>
+      'La perte est un pourcentage de 0 à moins de 100.';
 
   @override
   String get stockReasonConversionSameUnit =>

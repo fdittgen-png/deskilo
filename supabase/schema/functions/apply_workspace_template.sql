@@ -85,11 +85,14 @@ begin
       end loop;
     end loop;
     -- #4028: the template's prices and rates are its owner business's
+    perform set_config('deskilo.choice_source', jsonb_build_object('source', 'saved_configuration', 'key', v_tpl.key,
+      'name', v_tpl.name, 'version', v_tpl.template_version)::text, true);
     v_imported := public.import_workspace_configuration(p_workspace_id,
       jsonb_build_object('workspace', v_ws || coalesce(
         (select jsonb_build_object('currency_code', o.currency_code, 'country_code', o.country_code)
            from public.workspaces o where o.id = v_tpl.owner_workspace_id), '{}'::jsonb),
         'tables', v_tables), 'merge');
+    perform set_config('deskilo.choice_source', '', true);
   end if;
 
   if 'floor_plan' = any (v_selected) then

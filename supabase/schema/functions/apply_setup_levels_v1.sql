@@ -17,7 +17,7 @@ begin
   end if;
   begin
     if p_flags is not null and p_flags <> '{}'::jsonb then
-      perform public.set_feature_flags(p_workspace_id, p_flags, p_expected);
+      perform public.feature_flags_write(p_workspace_id, p_flags, p_expected, '{"source": "setup"}'::jsonb, p_request_id);
     end if;
     v_saved := public.setup_journey_write(p_workspace_id, p_answers, p_levels, p_expected_version, p_request_id,
                                           coalesce(p_answer_sources, '{}'::jsonb), coalesce(p_level_sources, '{}'::jsonb),

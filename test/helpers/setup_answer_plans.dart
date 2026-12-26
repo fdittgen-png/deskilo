@@ -103,6 +103,7 @@ const Map<KnownBusinessKind, Set<String>> usualSetupFeatures = {
     'stockHandlingUnits', 'counterOfflineCash', 'counterTillLayout', 'counterReceiptPrinter',
     'counterEmbeddedTerminal', 'counterCashReasons', 'stockLabels', 'counterStockOnKeys',
     'tillCategories', 'stockCountReasons', 'counterTagSales', 'goodsDelivery',
+    'stockRecipes', // a shop that keeps goods also packs sets of them: it comes with the addition for the stock
     'counterIscaFr',
   },
   KnownBusinessKind.service: {..._everyKind, ..._vat, ..._page, 'purchaseOrders', 'projectSchedule', 'projectTime'},
