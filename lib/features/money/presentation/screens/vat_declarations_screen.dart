@@ -47,6 +47,7 @@ import '../vat_register_actions.dart';
 import '../vat_report_actions.dart';
 import '../vat_tax_point_labels.dart';
 import '../widgets/hmrc_submit_sheet.dart';
+import '../widgets/till_sales_left_out_section.dart';
 import '../widgets/vat_declaration_card.dart';
 import '../widgets/vat_declaration_period_field.dart';
 import '../widgets/vat_filing_coverage_notice.dart';
@@ -449,6 +450,7 @@ class _VatDeclarationsScreenState
                 const SizedBox(height: AppSpacing.sm),
                 // New declaration: period + generate.
                 _periodRow(l10n, periods, period),
+                TillSalesLeftOutSection(period: (workspaceId: workspace?.id ?? '', from: period.start, to: period.end, issuerSiteId: null)),
                 ..._exportButtons(context, period),
                 VatCountryRegisters(
                   start: period.start,

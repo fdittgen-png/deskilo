@@ -8621,6 +8621,8 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung. Wer die Finanzen lesen darf, öffnet die Seite, liest die Erklärungen und exportiert ihre Dateien; nur der Eigentümer erstellt und reicht eine Erklärung ein.
 
+Was Sie an der Kasse verkaufen, steht noch nicht in den Zahlen der Meldung. Die Seite sagt, wie viele Verkäufe und Korrekturen des Zeitraums fehlen und wie hoch ihre Summe ist; **Tagesberichte öffnen** zeigt die Zahlen für Ihre Bücher.
+
 <p><img src="images/user-money-vat-declaration.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
@@ -9588,6 +9590,8 @@ Die Software Ihrer Steuerberatung kennt Ihre Journale unter eigenen Codes, und j
 
 Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
+Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie eine Datei wählen, sagt die App, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; auch im Ordner für Ihr Steuerbüro steht es. Die Zahlen für die Bücher stehen im Tagesbericht.
+
 <p><img src="images/user-invoicing-accounting-export.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
@@ -9613,6 +9617,8 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Bevor Zahlen an Ihre Buchhaltung gehen, sehen Sie, ob ein Zeitraum aufgeht: was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden.
+
+Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Ergebnis steht, auch wenn alles aufgeht, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; die Zahlen für die Bücher stehen im Tagesbericht.
 
 **Schritte**
 

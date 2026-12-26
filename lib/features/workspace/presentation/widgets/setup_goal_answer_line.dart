@@ -94,8 +94,16 @@ class SetupGoalAnswerLine extends ConsumerWidget {
         return _mayAddCustomer(ref)
             ? TextButton(
                 key: const ValueKey('setup-goal-repair'),
-                onPressed: () => unawaited(_addCustomer(context)),
+                onPressed: () => unawaited(_repairOn(context, Routes.moneyCustomers)),
                 child: Text(l10n.billingCustomersTitle),
+              )
+            : null;
+      case SetupGoalLacks(piece: SetupGoalPiece.noProject || SetupGoalPiece.noOpenProject):
+        return _mayOpenProjects(ref)
+            ? TextButton(
+                key: const ValueKey('setup-goal-repair'),
+                onPressed: () => unawaited(_repairOn(context, Routes.moneyProjects)),
+                child: Text(l10n.projectsMenu),
               )
             : null;
       case SetupGoalLacks():
@@ -121,10 +129,15 @@ class SetupGoalAnswerLine extends ConsumerWidget {
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.billingCustomers) &&
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBillingCustomers);
 
-  /// Opens the customers, and asks again once the person is back.
-  Future<void> _addCustomer(BuildContext context) async {
+  /// Whether the reader can make and open projects: they issue invoices, and standalone invoicing is on.
+  static bool _mayOpenProjects(WidgetRef ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing) &&
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
+
+  /// Opens [page], where the missing piece is made, and asks again once the person is back.
+  Future<void> _repairOn(BuildContext context, String page) async {
     final container = ProviderScope.containerOf(context, listen: false);
-    await context.push(Routes.moneyCustomers);
+    await context.push(page);
     if (context.mounted) readSetupAgain(container, workspaceId);
   }
 }

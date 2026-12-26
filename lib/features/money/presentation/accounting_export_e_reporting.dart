@@ -3,22 +3,19 @@
 // The French e-reporting file of one accounting export run (#2358): the month
 // of the latest invoice, transactions on the invoice date, payments on
 // receipts (the French default) unless the workspace opted for the débits.
-import '../../../core/time/workspace_time.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../application/jurisdiction/installed_vat_filings.dart';
 import '../domain/fr_ereporting.dart';
 import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
+import 'accounting_export_till_sales.dart';
 import 'fr_ereporting_blocked_text.dart';
 import 'vat_report_actions.dart';
 
 extension EReportingAccountingExports on AccountingExportRun {
   Future<void> frEReportingExport() async {
-    final last = invoices
-        .map((i) => i.issuedAt)
-        .reduce((a, b) => a.isAfter(b) ? a : b);
-    final month = WorkspaceTime.dateOf(last);
+    final month = salesReportMonth(invoices);
     await runGuarded(
       context,
       domain: 'money',
@@ -26,8 +23,8 @@ extension EReportingAccountingExports on AccountingExportRun {
       action: () async {
         final report = frEReport(
           exported,
-          start: DateTime(month.year, month.month),
-          end: DateTime(month.year, month.month + 1, 0),
+          start: month.from,
+          end: month.to,
           reference: taxReference,
           dayOf: workspaceDayOf,
           matches: matches,

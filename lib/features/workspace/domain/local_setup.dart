@@ -94,6 +94,10 @@ abstract interface class LocalSetupRepository {
   /// (`workspace_setup_status`, 0539).
   Future<SetupStatus> setupStatus(String workspaceId);
 
+  /// Stores [goal] as what [workspaceId] wants to have done first; null for no goal in the guide any more. Throws
+  /// [SetupGoalOff] when the server offers that goal no longer.
+  Future<void> chooseFirstGoal(String workspaceId, SetupGoal? goal);
+
   /// 0545 — marks the guide's step [step] done when the server cannot
   /// verify it, else sets the optional step aside for later. The server
   /// refuses a required step it verifies and one with nothing left to do.

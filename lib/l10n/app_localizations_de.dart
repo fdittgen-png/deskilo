@@ -53202,6 +53202,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'früher kommen, zu früh, ankommen';
 
   @override
+  String get searchWordsSettingBusinessFirstGoal =>
+      'erstes ziel, einrichtung, loslegen, womit anfangen';
+
+  @override
   String get searchWordsSettingCalendarHours =>
       'öffnungszeiten, tagesbeginn, uhrzeit';
 
@@ -57048,6 +57052,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionWalkInSubmit => 'Hinzufügen und erfassen';
 
   @override
+  String get settingChoiceBusinessFirstGoalNone => 'Kein Ziel mehr';
+
+  @override
+  String get settingChoiceBusinessFirstGoalSuggested =>
+      'Was zur Art des Betriebs passt';
+
+  @override
   String get settingChoiceCalendarAskBeforeAlways => 'Immer';
 
   @override
@@ -57369,6 +57380,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintBookingWalkUpWindowMinutes =>
       'Dauer des Aufenthalts, der spontan mit Ausweis oder Raumcode auf einem Minutenraster gebucht wird.';
+
+  @override
+  String get settingHintBusinessFirstGoal =>
+      'Womit die Einrichtung Sie führt, zum Beispiel zur ersten Rechnung oder zum ersten Angebot. Ein Ziel, dessen Funktion aus ist, wartet; bis dahin gilt der Vorschlag.';
 
   @override
   String get settingHintBusinessKind =>
@@ -58203,6 +58218,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelBookingWalkUpWindowMinutes =>
       'Ein spontaner Aufenthalt dauert';
+
+  @override
+  String get settingLabelBusinessFirstGoal => 'Was zuerst geschehen soll';
 
   @override
   String get settingLabelBusinessKind => 'Art des Geschäfts';
@@ -59677,6 +59695,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupFirstGoalInvoice => 'Verschicken Sie Ihre erste Rechnung';
 
   @override
+  String get setupFirstGoalQuote => 'Verschicken Sie Ihr erstes Angebot';
+
+  @override
+  String get setupFirstGoalTime => 'Erfassen Sie Ihre erste Arbeitszeit';
+
+  @override
   String setupGoalBannerLine(String goal, String progress) {
     return '$goal: $progress';
   }
@@ -59709,10 +59733,66 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGoalCanPlace => 'Sie können die erste Buchung annehmen.';
 
   @override
+  String get setupGoalCanQuote => 'Sie können Ihr erstes Angebot verschicken.';
+
+  @override
+  String get setupGoalCanTime => 'Sie können Ihre erste Arbeitszeit erfassen.';
+
+  @override
   String get setupGoalChange => 'Ändern';
 
   @override
   String get setupGoalChargeFees => 'Beiträge berechnen';
+
+  @override
+  String get setupGoalChoiceFailed =>
+      'Ihre Auswahl wurde nicht gespeichert. Es gilt weiter, was vorher galt.';
+
+  @override
+  String get setupGoalChoiceOff =>
+      'Diese Funktion ist inzwischen aus, deshalb hat sich nichts geändert. Wählen Sie etwas anderes.';
+
+  @override
+  String get setupGoalChoose => 'Auswählen';
+
+  @override
+  String get setupGoalHappenedAppointment => 'Ihr erster Termin ist gebucht.';
+
+  @override
+  String get setupGoalHappenedClass => 'Ihre erste Kursbuchung ist da.';
+
+  @override
+  String get setupGoalHappenedFee =>
+      'Der erste Mitgliedsbeitrag ist berechnet.';
+
+  @override
+  String get setupGoalHappenedInvoice => 'Ihre erste Rechnung ist geschrieben.';
+
+  @override
+  String get setupGoalHappenedPlace => 'Ihre erste Platzbuchung ist da.';
+
+  @override
+  String get setupGoalHappenedQuote => 'Ihr erstes Angebot ist verschickt.';
+
+  @override
+  String get setupGoalHappenedTime => 'Ihre erste Arbeitszeit ist erfasst.';
+
+  @override
+  String get setupGoalNameAppointment => 'Nehmen Sie den ersten Termin an';
+
+  @override
+  String get setupGoalNameClass => 'Nehmen Sie die erste Kursbuchung an';
+
+  @override
+  String get setupGoalNamePlace => 'Nehmen Sie die erste Platzbuchung an';
+
+  @override
+  String setupGoalNext(String goal) {
+    return 'Als Nächstes: $goal';
+  }
+
+  @override
+  String get setupGoalNothingMore => 'Nichts weiter';
 
   @override
   String get setupGoalOpenCalendar => 'Kalender öffnen';
@@ -59721,7 +59801,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupGoalOpenPlan => 'Plan öffnen';
 
   @override
+  String get setupGoalQuestion => 'Was möchten Sie zuerst tun?';
+
+  @override
   String get setupGoalReady => 'Alles ist bereit';
+
+  @override
+  String get setupGoalSuggested => 'Vorgeschlagen';
+
+  @override
+  String get setupGoalTake => 'Damit beginnen';
 
   @override
   String get setupGoalUnchecked => 'Konnte nicht geprüft werden';
@@ -60115,6 +60204,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupLacksOpenDay => 'Es ist kein geöffneter Tag buchbar.';
 
   @override
+  String get setupLacksOpenProject =>
+      'Kein Projekt ist offen: Alle sind abgeschlossen oder haben noch nicht begonnen.';
+
+  @override
   String get setupLacksPayingMember =>
       'Noch niemand hat eine Mitgliedschaft mit Beitrag.';
 
@@ -60126,6 +60219,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLacksPrice => 'Es fehlt ein Preis.';
+
+  @override
+  String get setupLacksProject => 'Es gibt noch kein Projekt.';
 
   @override
   String get setupLacksRoom => 'Es fehlt ein Raum.';
@@ -70712,6 +70808,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillConfirmSale => 'Verkauf bestätigen';
 
   @override
+  String tillCorrectionsLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Korrekturen an der Kasse, die zusammen $amount zurücknahmen, sind hier nicht enthalten.',
+      one:
+          '$count Korrektur an der Kasse, die $amount zurücknahm, ist hier nicht enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCustomerAdd => 'Kunden angeben';
 
   @override
@@ -72569,6 +72678,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillRingUpFirst => 'Erfassen Sie zuerst einen Artikel.';
+
+  @override
+  String tillSalesLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Verkäufe an der Kasse, zusammen $amount, sind hier nicht enthalten.',
+      one: '$count Verkauf an der Kasse über $amount ist hier nicht enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillSalesLeftOutOpen => 'Tagesberichte öffnen';
+
+  @override
+  String get tillSalesLeftOutReading =>
+      'Die Verkäufe an der Kasse werden gezählt…';
+
+  @override
+  String get tillSalesLeftOutUnread =>
+      'Die Verkäufe an der Kasse konnten nicht gelesen werden. Wie viele hier fehlen, ist nicht bekannt.';
 
   @override
   String get tillScanLabel => 'Code scannen';
