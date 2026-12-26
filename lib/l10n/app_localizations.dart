@@ -20230,6 +20230,12 @@ abstract class AppLocalizations {
   /// **'Kind of code'**
   String get customerCodeFieldKind;
 
+  /// switch in the form of a customer's code: every unit delivered bears a code of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'A code on each unit'**
+  String get customerCodeFieldPerUnit;
+
   /// switch of a customer's code: documents name this one
   ///
   /// In en, this message translates to:
@@ -20308,6 +20314,18 @@ abstract class AppLocalizations {
   /// **'The code was not saved.'**
   String get customerCodeNotSaved;
 
+  /// what the switch A code on each unit decides
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery then asks for one code for each unit. Only the preferred code can ask for it.'**
+  String get customerCodePerUnitHelp;
+
+  /// after a customer's code on its card: a delivery asks for a code on each unit
+  ///
+  /// In en, this message translates to:
+  /// **'a code on each unit'**
+  String get customerCodePerUnitMark;
+
   /// what the switch Preferred code decides
   ///
   /// In en, this message translates to:
@@ -20343,6 +20361,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A code has 1 to 96 characters.'**
   String get customerCodeReasonLength;
+
+  /// refusal at the switch A code on each unit while the code is not the preferred one; names the switch Preferred code
+  ///
+  /// In en, this message translates to:
+  /// **'Only the preferred code can ask for a code on each unit. Switch “Preferred code” on, or switch this off.'**
+  String get customerCodeReasonNeedsPreferred;
 
   /// refusal at the switch Preferred code when the other code could not be read
   ///

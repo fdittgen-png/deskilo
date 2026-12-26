@@ -18,6 +18,7 @@ CustomerItemCode customerCode(
   CodeVariant? variant,
   String? unit,
   bool preferred = false,
+  bool perUnit = false,
   bool active = true,
 }) => CustomerItemCode(
   id: 'id-$code-$customerId',
@@ -29,6 +30,7 @@ CustomerItemCode customerCode(
   code: code,
   kind: CustomerCodeKind.reference,
   preferred: preferred,
+  perUnit: perUnit,
   active: active,
   revision: 3,
 );

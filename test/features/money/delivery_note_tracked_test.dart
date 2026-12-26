@@ -163,6 +163,22 @@ void main() {
     expect(deliveredGoodsWords(_en, format, const DeliveryFacts(), 'd1'), isEmpty);
   });
 
+  testWidgets('the codes a customer has on each unit stand on no note', (tester) async {
+    final format = (date: (DateTime day) => '${day.day}/${day.month}/${day.year}', quantity: (ExactQuantity left) => left.text);
+    final coded = DeliveryFacts(
+      delivered: _facts.delivered,
+      unitCodes: {'drills': UnitCodesAsked(codesPerUnit: ExactQuantity.parse('1'))},
+      deliveredUnitCodes: const {
+        'drills': [DeliveredUnitCodes(deliveryId: 'd1', codes: ['THEIR-1', 'THEIR-2'])],
+        'milk': [DeliveredUnitCodes(deliveryId: 'd1', codes: ['THEIR-3'])],
+      },
+    );
+    final words = deliveredGoodsWords(_en, format, coded, 'd1');
+    expect(words, deliveredGoodsWords(_en, format, _facts, 'd1'));
+    final printed = await tester.runAsync(() => _printed(words));
+    expect(printed, allOf(contains('Pieces A, B'), isNot(contains('THEIR'))));
+  });
+
   testWidgets('the letter and the bands name them under their line, with the day of the delivery', (tester) async {
     final printed = await tester.runAsync(
       () => _printed(const {'milk': 'Lot L7, expires 31/1/2027: 2 kg', 'drills': 'Pieces A, B'}),

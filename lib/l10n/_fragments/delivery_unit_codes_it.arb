@@ -19,5 +19,9 @@
   "goodsUnitCodesTitle": "Codici delle unità",
   "goodsUnitCodesCopy": "Copia tutto",
   "unitLabelsAsText": "{count, plural, one{1 codice non entra in alcun codice a barre su questa etichetta e viene stampato come testo: {codes}} other{{count} codici non entrano in alcun codice a barre su questa etichetta e vengono stampati come testo: {codes}}}",
-  "unitLabelsSent": "{count, plural, one{1 etichetta inviata alla stampante.} other{{count} etichette inviate alla stampante.}}"
+  "unitLabelsSent": "{count, plural, one{1 etichetta inviata alla stampante.} other{{count} etichette inviate alla stampante.}}",
+  "customerCodeFieldPerUnit": "Un codice su ogni unità",
+  "customerCodePerUnitHelp": "La consegna chiede allora un codice per ogni unità. Solo il codice preferito può chiederlo.",
+  "customerCodePerUnitMark": "un codice su ogni unità",
+  "customerCodeReasonNeedsPreferred": "Solo il codice preferito può chiedere un codice su ogni unità. Attivi «Codice preferito» o disattivi questa opzione."
 }

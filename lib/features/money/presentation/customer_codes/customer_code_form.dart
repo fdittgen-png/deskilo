@@ -60,6 +60,7 @@ class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
   late String? _unit = widget.code?.unit;
   late CustomerCodeKind _kind = widget.code?.kind ?? CustomerCodeKind.reference;
   late bool _preferred = widget.code?.preferred ?? false;
+  late bool _perUnit = widget.code?.perUnit ?? false;
   late bool _active = widget.code?.active ?? true;
 
   /// One per form: a retry of the same save answers once.
@@ -80,6 +81,7 @@ class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
     // a kind this build does not know keeps what the server has
     kind: _kind == CustomerCodeKind.unknown ? null : _kind,
     preferred: _preferred,
+    perUnit: _perUnit,
     active: _active,
   );
 
@@ -90,11 +92,12 @@ class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
           read.sameArticleAs(_draft) &&
           read.code == _code.text.trim() &&
           read.kind == _kind &&
-          read.preferred == _preferred,
+          read.preferred == _preferred &&
+          read.perUnit == _perUnit,
     null => false,
   };
 
-  /// What is missing, before anything is sent.
+  /// What is missing or does not go together, before anything is sent.
   Map<String, String> _missing(AppLocalizations l10n) => {
     if (_customer == null) 'customer_id': l10n.customerCodeRequiredCustomer,
     if (_item == null) 'item_id': l10n.customerCodeRequiredItem,
@@ -102,6 +105,7 @@ class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
       'code': l10n.customerCodeRequiredCode
     else if (_code.text.trim().length > customerCodeLongest)
       'code': customerCodeReasonText(l10n, CustomerCodeReason.codeMalformed, kind: _kind),
+    if (_perUnit && !_preferred) 'per_unit': customerCodeReasonText(l10n, CustomerCodeReason.needsPreferred),
   };
 
   /// Saves the code; null once it is done, else why not. After a refusal the card behind the form shows what the server
@@ -140,6 +144,7 @@ class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
   Set<String> _shown(CustomerItemCodeDraft draft) => {
     'code',
     'preferred',
+    'per_unit',
     if (widget.owner.customerId == null) 'customer_id',
     if (widget.owner.itemId == null) 'item_id',
     if (draft.variantId != null) 'variant_id',
@@ -219,6 +224,15 @@ class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
           onChanged: (on) => _set(refresh, () => _preferred = on),
         ),
         const FieldProblem(fieldKey: 'preferred'),
+        AppSwitchRow(
+          key: const ValueKey('customer-code-per-unit'),
+          title: l10n.customerCodeFieldPerUnit,
+          subtitle: l10n.customerCodePerUnitHelp,
+          value: _perUnit,
+          // what is on can always be switched off, also after the preferred code was
+          onChanged: _preferred || _perUnit ? (on) => _set(refresh, () => _perUnit = on) : null,
+        ),
+        const FieldProblem(fieldKey: 'per_unit'),
         // a new code is in use
         if (widget.code != null)
           AppSwitchRow(

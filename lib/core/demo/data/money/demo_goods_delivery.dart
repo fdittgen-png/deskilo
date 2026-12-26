@@ -18,7 +18,7 @@ import '../../demo_table.dart';
 import '../demo_document_handover.dart' show demoAddressJson;
 import '../demo_money.dart';
 import '../demo_order_delivery.dart';
-import '../demo_orders_domain.dart' show DocumentHandover, HandoverAddress, OrderDelivery;
+import '../demo_orders_domain.dart' show CustomerItemCode, DocumentHandover, HandoverAddress, OrderDelivery;
 import '../demo_stock_ledger.dart' show DemoPromisedLine;
 import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
 import 'demo_deliveries_domain.dart';
@@ -43,6 +43,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   /// Whom an order is for; null for an order this Demo does not hold.
   String? Function(String workspaceId, String orderId) orderCustomer = (_, _) => null;
+
+  /// The code a customer has for the article of a line; it says whether each unit bears one too. Unset, nobody has any.
+  CustomerItemCode? Function(String customerId, DemoDeliveryLine line) customerCode = (_, _) => null;
 
   /// The stock the deliveries take from; unset, nothing is followed and goods leave the main store.
   DemoDeliveryStore? store;
@@ -314,19 +317,20 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     ];
   }
 
-  /// The lines of a document whose units bear the customer's codes, counted in the item's own unit.
+  /// The lines of a document whose units bear the customer's codes, as the customer's code for the line says it today:
+  /// counted in the unit that code is on, else in the item's own.
   Map<String, UnitCodesAsked> _unitCodesAsked(String workspaceId, GoodsDeliverySource source, String sourceId) {
     final customer = source == GoodsDeliverySource.order
         ? orderCustomer(workspaceId, sourceId)
         : _money.invoices.where((i) => i.id == sourceId).firstOrNull?.memberId;
-    if (customer != demoUnitCodedArticle.customerId) return const {};
+    if (customer == null) return const {};
     final one = ExactQuantity.parse('1');
     return {
       for (final l in _stockLines(workspaceId, source, sourceId))
-        if (l.itemId == demoUnitCodedArticle.itemId)
+        if (customerCode(customer, l) case CustomerItemCode(perUnit: true, :final unit, :final article))
           l.lineId: UnitCodesAsked(
-            codesPerUnit: _goods()?.inInventoryUnit(l.itemId, l.unit, one) ?? one,
-            unit: 'piece',
+            codesPerUnit: unit != null ? one : _goods()?.inInventoryUnit(l.itemId, l.unit, one) ?? one,
+            unit: unit ?? article.unit ?? '',
           ),
     };
   }

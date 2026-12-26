@@ -29,6 +29,7 @@ String customerCodeReasonText(
   CustomerCodeReason.codeDuplicate => l10n.customerCodeReasonDuplicate,
   CustomerCodeReason.preferredTwice =>
     preferred == null ? l10n.customerCodeReasonPreferredOther : l10n.customerCodeReasonPreferredTwice(preferred),
+  CustomerCodeReason.needsPreferred => l10n.customerCodeReasonNeedsPreferred,
   CustomerCodeReason.unknownReference => l10n.customerCodeReasonCustomer,
   CustomerCodeReason.itemForeign => l10n.customerCodeReasonItem,
   CustomerCodeReason.variantUnknown => l10n.customerCodeReasonVariant,

@@ -17984,6 +17984,10 @@
   "@customerCodeFieldKind": {
     "description": "field of a customer's code: barcode, RFID tag or article number"
   },
+  "customerCodeFieldPerUnit": "A code on each unit",
+  "@customerCodeFieldPerUnit": {
+    "description": "switch in the form of a customer's code: every unit delivered bears a code of the customer"
+  },
   "customerCodeFieldPreferred": "Preferred code",
   "@customerCodeFieldPreferred": {
     "description": "switch of a customer's code: documents name this one"
@@ -18042,6 +18046,14 @@
   "@customerCodeNotSaved": {
     "description": "a save of a customer's code failed for no known reason"
   },
+  "customerCodePerUnitHelp": "The delivery then asks for one code for each unit. Only the preferred code can ask for it.",
+  "@customerCodePerUnitHelp": {
+    "description": "what the switch A code on each unit decides"
+  },
+  "customerCodePerUnitMark": "a code on each unit",
+  "@customerCodePerUnitMark": {
+    "description": "after a customer's code on its card: a delivery asks for a code on each unit"
+  },
   "customerCodePreferredHelp": "Orders for this customer name it beside the article.",
   "@customerCodePreferredHelp": {
     "description": "what the switch Preferred code decides"
@@ -18065,6 +18077,10 @@
   "customerCodeReasonLength": "A code has 1 to 96 characters.",
   "@customerCodeReasonLength": {
     "description": "refusal at the code field: empty or too long"
+  },
+  "customerCodeReasonNeedsPreferred": "Only the preferred code can ask for a code on each unit. Switch “Preferred code” on, or switch this off.",
+  "@customerCodeReasonNeedsPreferred": {
+    "description": "refusal at the switch A code on each unit while the code is not the preferred one; names the switch Preferred code"
   },
   "customerCodeReasonPreferredOther": "Another code is already the preferred one for this article and unit. Change that one first.",
   "@customerCodeReasonPreferredOther": {

@@ -138,5 +138,21 @@
         "type": "int"
       }
     }
+  },
+  "customerCodeFieldPerUnit": "A code on each unit",
+  "@customerCodeFieldPerUnit": {
+    "description": "switch in the form of a customer's code: every unit delivered bears a code of the customer"
+  },
+  "customerCodePerUnitHelp": "The delivery then asks for one code for each unit. Only the preferred code can ask for it.",
+  "@customerCodePerUnitHelp": {
+    "description": "what the switch A code on each unit decides"
+  },
+  "customerCodePerUnitMark": "a code on each unit",
+  "@customerCodePerUnitMark": {
+    "description": "after a customer's code on its card: a delivery asks for a code on each unit"
+  },
+  "customerCodeReasonNeedsPreferred": "Only the preferred code can ask for a code on each unit. Switch “Preferred code” on, or switch this off.",
+  "@customerCodeReasonNeedsPreferred": {
+    "description": "refusal at the switch A code on each unit while the code is not the preferred one; names the switch Preferred code"
   }
 }

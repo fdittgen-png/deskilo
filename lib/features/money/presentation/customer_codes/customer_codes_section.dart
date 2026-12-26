@@ -115,6 +115,7 @@ class CustomerCodesSection extends ConsumerWidget {
           if (code.unit case final unit?) customerCodeUnitText(l10n, units, unit),
           customerCodeKindText(l10n, code.kind),
           if (code.preferred) l10n.customerCodePreferredMark,
+          if (code.perUnit) l10n.customerCodePerUnitMark,
         ].join(' · '),
       ),
       onTap: editable ? () => showCustomerCodeForm(context, owner: owner, code: code) : null,

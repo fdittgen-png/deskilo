@@ -104,6 +104,37 @@ void main() {
     await expectLater(_save(reader, 'P-3'), throwsA(isA<CustomerCodesDenied>()));
   });
 
+  test('only the preferred code asks for a code on each unit, judged between the two other refusals', () async {
+    final store = DemoCustomerCodeStore();
+    final port = _port(store);
+    Future<({String id, int revision})> save(String code, {required bool preferred, String item = 'mugs', String? unit}) => port.save(
+      _ws,
+      CustomerItemCodeDraft(customerId: _lumi, itemId: item, code: code, unit: unit, preferred: preferred, perUnit: true),
+      requestId: 'per unit $code $preferred $item',
+    );
+    await expectLater(save('P-1', preferred: false), _refused('per_unit', CustomerCodeReason.needsPreferred));
+    final made = await save('P-1', preferred: true);
+    await expectLater(save('P-1', preferred: false, item: 'beans'), _refused('code', CustomerCodeReason.codeDuplicate));
+    await expectLater(save('P-2', preferred: true), _refused('preferred', CustomerCodeReason.preferredTwice));
+
+    // the line's own unit comes before the code without one, as on an order
+    CustomerItemCode? chosen(String unit) => store.forLine(_lumi, itemId: 'mugs', variantId: null, unit: unit);
+    expect((chosen('box')?.code, chosen('box')?.perUnit), ('P-1', true));
+    await port.save(
+      _ws,
+      const CustomerItemCodeDraft(customerId: _lumi, itemId: 'mugs', unit: 'box', code: 'P-BOX', preferred: true),
+      requestId: 'box',
+    );
+    expect((chosen('box')?.code, chosen('box')?.perUnit), ('P-BOX', false));
+    expect(chosen('piece')?.code, 'P-1');
+
+    await port.save(_ws, const CustomerItemCodeDraft.use(active: false), codeId: made.id, expectedRevision: 1, requestId: 'stop');
+    expect((await port.codes(_ws, customerId: _lumi)).firstWhere((c) => c.id == made.id).perUnit, isTrue, reason: 'left out, it stays');
+    expect(chosen('piece'), isNull);
+    store.on = () => false;
+    expect(chosen('box'), isNull);
+  });
+
   test('the Demo\'s stock says which of our own a code is: the article, its unit, a tag, a tag with our number', () async {
     final config = DemoStockConfigCommands(_ws);
     final ledger = DemoStockLedger(_ws, config);

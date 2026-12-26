@@ -145,6 +145,8 @@ Future<void> seedDemoOrderDelivery(
     ..orderLines = orders.linesInForce
     ..orderSince = orders.confirmedSince
     ..orderCustomer = orders.customerOf
+    ..customerCode = ((customerId, line) => demoCustomerCodes(fixture, key)
+        .forLine(customerId, itemId: line.itemId, variantId: line.variantId, unit: line.unit))
     ..orderDelivery = orders.deliveryOf
     ..destinations = orders.destinationsOf
     ..onDelivered = orders.noteDelivered

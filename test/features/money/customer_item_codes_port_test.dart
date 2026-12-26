@@ -21,6 +21,8 @@ void main() {
     expect(_refusal(PgCode.queryCanceled), isNull);
     final twice = _refusal(DkCode.dkg11, '{"field": "preferred", "reason": "preferred_twice"}')! as CustomerCodeRefused;
     expect((twice.field, twice.reason), ('preferred', CustomerCodeReason.preferredTwice));
+    final alone = _refusal(DkCode.dkg11, '{"field": "per_unit", "reason": "needs_preferred"}')! as CustomerCodeRefused;
+    expect((alone.field, alone.reason), ('per_unit', CustomerCodeReason.needsPreferred));
     expect((_refusal(DkCode.dkg11, 'no facts')! as CustomerCodeRefused).reason, CustomerCodeReason.unknown);
   });
 
@@ -47,6 +49,18 @@ void main() {
     ));
     final nothing = CodeMeaning.fromJson(const {'kind': 'unknown', 'matched_by': null, 'code': 'x'});
     expect((nothing.article, nothing.matchedBy), (null, null));
+  });
+
+  test('a code asked for on each unit is read and sent; an answer without the key means no', () {
+    const row = {
+      'id': 'c1', 'customer': {'id': 'm1', 'name': 'Atelier Lumi'},
+      'item': {'id': 'i1', 'name': 'Mugs', 'unit': 'piece', 'active': true},
+      'code': '4711', 'kind': 'barcode', 'preferred': true, 'active': true, 'revision': 3,
+    };
+    expect(CustomerItemCode.fromJson(row).perUnit, isFalse);
+    expect(CustomerItemCode.fromJson(const {...row, 'per_unit': true}).perUnit, isTrue);
+    expect(const CustomerItemCodeDraft(customerId: 'm1', perUnit: true).toJson()['per_unit'], isTrue);
+    expect(const CustomerItemCodeDraft(customerId: 'm1', perUnit: false).toJson()['per_unit'], isFalse);
   });
 
   test('stopping a code sends only that; a whole code says "no variant" and "no unit" too', () {

@@ -241,7 +241,7 @@ void main() {
       await _tap(tester, 'customer-code-save');
       expect(codes.saves.single.sent, {
         'customer_id': 'c-nord', 'item_id': 'i-mugs', 'variant_id': 'v-blue', 'unit': 'box',
-        'code': 'N-9', 'kind': 'barcode', 'preferred': true, 'active': true,
+        'code': 'N-9', 'kind': 'barcode', 'preferred': true, 'per_unit': false, 'active': true,
       });
       expect(_key('customer-code-save'), findsNothing);
       expect(codes.reads, greaterThan(readsBefore), reason: 'the card reads what was saved');

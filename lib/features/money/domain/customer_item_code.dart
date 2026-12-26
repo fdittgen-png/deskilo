@@ -74,6 +74,7 @@ class CustomerItemCode {
     this.variant,
     this.unit,
     this.preferred = false,
+    this.perUnit = false,
     this.active = true,
   });
 
@@ -91,6 +92,7 @@ class CustomerItemCode {
       code: r.string('code'),
       kind: CustomerCodeKind.fromWire(r.stringOrNull('kind')),
       preferred: r.isTrue('preferred'),
+      perUnit: r.isTrue('per_unit'),
       active: r.isTrue('active'),
       revision: r.integer('revision'),
     );
@@ -109,6 +111,9 @@ class CustomerItemCode {
 
   /// Whether documents name this code for its article, variant and unit.
   final bool preferred;
+
+  /// Whether a delivery asks for a code of the customer on each unit; only a preferred code does.
+  final bool perUnit;
 
   /// False for a code no longer used; it stays readable.
   final bool active;
@@ -132,12 +137,13 @@ class CustomerItemCodeDraft {
     this.code,
     this.kind,
     this.preferred,
+    this.perUnit,
     this.active,
   }) : _whole = customerId != null;
 
   /// Stops using a code, or uses it again; nothing else of it is sent, so nobody's change in between is overwritten.
   const CustomerItemCodeDraft.use({required bool this.active})
-    : customerId = null, itemId = null, variantId = null, unit = null, code = null, kind = null, preferred = null, _whole = false;
+    : customerId = null, itemId = null, variantId = null, unit = null, code = null, kind = null, preferred = null, perUnit = null, _whole = false;
 
   final String? customerId;
   final String? itemId;
@@ -146,6 +152,7 @@ class CustomerItemCodeDraft {
   final String? code;
   final CustomerCodeKind? kind;
   final bool? preferred;
+  final bool? perUnit;
   final bool? active;
 
   /// A whole code says "no variant" and "no unit" too; a part of one leaves out what it does not change.
@@ -160,6 +167,7 @@ class CustomerItemCodeDraft {
     'code': ?code,
     'kind': ?kind?.name,
     'preferred': ?preferred,
+    'per_unit': ?perUnit,
     'active': ?active,
   };
 }
@@ -232,6 +240,9 @@ enum CustomerCodeReason {
 
   /// Another code is the preferred one for the same article, variant and unit.
   preferredTwice('preferred_twice'),
+
+  /// A code on each unit is asked for by a code that is not the preferred one.
+  needsPreferred('needs_preferred'),
 
   /// The customer is none of this business, or one put away.
   unknownReference('unknown_reference'),

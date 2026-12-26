@@ -1,16 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The customer's code on each unit in the Demo: which lines ask for them, the check of a delivery in the server's order and
-// with its reasons, and the codes kept on each delivery.
+// The customer's code on each unit in the Demo: the check of a delivery in the server's order and with its reasons, and the
+// codes kept on each delivery.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
 import '../../../codes/dk_code.dart';
 import 'demo_deliveries_domain.dart';
 import 'demo_delivery_store.dart' show demoDeliveryRefused;
-
-/// The article whose units bear a code of the customer, and the customer who asks for it: the mugs of Atelier Lumi, whose
-/// order has some left to deliver.
-const demoUnitCodedArticle = (customerId: 'demo-customer-lumi', itemId: 'demo-item-mugs');
 
 /// The codes on the units of one Demo business's deliveries.
 class DemoUnitCodes {

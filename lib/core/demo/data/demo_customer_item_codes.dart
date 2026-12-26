@@ -36,14 +36,26 @@ class DemoCustomerCodeStore {
 
   /// The preferred code of [line]; null when the customer has none for its article.
   Map<String, Object?>? _ofLine(String customerId, StandaloneLine line) {
+    final code = forLine(customerId, itemId: line.itemId, variantId: line.variantId, unit: line.unitCode);
+    return code == null ? null : {'code': code.code, 'kind': code.kind.name};
+  }
+
+  /// The code a document names for [customerId] on a line of [itemId] in [unit], and the one its delivery asks: the
+  /// preferred code of that unit, else the one without a unit. Null when there is none or the codes are switched off.
+  CustomerItemCode? forLine(
+    String customerId, {
+    required String? itemId,
+    required String? variantId,
+    required String? unit,
+  }) {
+    if (!on()) return null;
     final fits = [
       for (final c in all)
-        if (c.preferred && c.active && c.customerId == customerId && c.article.id == line.itemId &&
-            c.variant?.id == line.variantId && (c.unit == null || c.unit == line.unitCode))
+        if (c.preferred && c.active && c.customerId == customerId && c.article.id == itemId &&
+            c.variant?.id == variantId && (c.unit == null || c.unit == unit))
           c,
     ]..sort((a, b) => (a.unit == null ? 1 : 0).compareTo(b.unit == null ? 1 : 0));
-    final code = fits.firstOrNull;
-    return code == null ? null : {'code': code.code, 'kind': code.kind.name};
+    return fits.firstOrNull;
   }
 }
 
@@ -146,6 +158,7 @@ class DemoCustomerItemCodes implements CustomerItemCodesPort {
       code: _shaped(draft.code ?? old?.code ?? '', kind),
       kind: kind,
       preferred: draft.preferred ?? old?.preferred ?? false,
+      perUnit: draft.perUnit ?? old?.perUnit ?? false,
       active: draft.active ?? old?.active ?? true,
       revision: (old?.revision ?? 0) + 1,
     );
@@ -183,11 +196,15 @@ class DemoCustomerItemCodes implements CustomerItemCodesPort {
     return code;
   }
 
-  /// Refuses [next] when its customer has the code already, or another preferred one for the same article.
+  /// Refuses [next] when its customer has the code already, when it asks for a code on each unit without being the
+  /// preferred one, or when there is another preferred one for the same article.
   void _refuseTwice(CustomerItemCode next) {
     final others = [for (final c in _store.all) if (c.id != next.id && c.customerId == next.customerId) c];
     if (others.any((c) => c.kind == next.kind && c.code == next.code)) {
       throw const CustomerCodeRefused('code', CustomerCodeReason.codeDuplicate);
+    }
+    if (next.perUnit && !next.preferred) {
+      throw const CustomerCodeRefused('per_unit', CustomerCodeReason.needsPreferred);
     }
     final same = others.any(
       (c) =>

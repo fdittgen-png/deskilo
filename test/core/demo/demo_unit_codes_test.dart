@@ -1,15 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo asks for a code of the customer on each mug of Atelier Lumi, checks them as the server does and in its order, and
-// keeps them on the delivery.
+// The Demo asks for a code of the customer on each mug of Atelier Lumi, because Lumi's own code for the mugs does; it checks
+// them as the server does and in its order, and keeps them on the delivery and nowhere else.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/customer_item_code.dart';
+import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
+import 'package:deskilo/features/money/presentation/report_strings_l10n.dart';
+import 'package:deskilo/features/money/providers/customer_item_code_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,9 +24,10 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_journey.dart';
 
-/// A line of [quantity] pieces of [item].
-StandaloneLine _line(String item, String quantity) => StandaloneLine(
-  description: item, quantity: quantity, unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '9',
+/// A line of [quantity] of [item], in pieces or in [metres].
+StandaloneLine _line(String item, String quantity, {bool metres = false}) => StandaloneLine(
+  description: item, quantity: quantity, unitCode: metres ? 'm' : 'piece', unitLabel: metres ? 'm' : 'pc',
+  unEceCode: metres ? 'MTR' : 'C62', unitPrice: '9',
   supply: 'goods', itemId: item,
 );
 
@@ -44,7 +52,7 @@ void main() {
     final port = container.read(goodsDeliveryPortProvider);
     String order(String customer) {
       orders.seedConfirmed(demoFirstSpaceId,
-          subjectId: customer, lines: [_line('demo-item-mugs', '3'), _line('demo-item-cable', '1')], orderedOn: journey.fixture.seededAt);
+          subjectId: customer, lines: [_line('demo-item-mugs', '3'), _line('demo-item-cable', '1', metres: true)], orderedOn: journey.fixture.seededAt);
       return orders.owing(demoFirstSpaceId).last.id;
     }
 
@@ -70,10 +78,35 @@ void main() {
     await expectLater(deliver({mugs: '2'}, {mugs: ['A', 'A']}), _refused(mugs, 2, 'unit_code_twice', '"code":"A"'));
     expect(await port.deliveries(demoFirstSpaceId, GoodsDeliverySource.order, id), isEmpty, reason: 'nothing moved');
 
-    await deliver({mugs: '2'}, {mugs: ['LUMI-2', 'LUMI-1']});
+    await deliver({mugs: '2'}, {mugs: ['THEIRS-2', 'THEIRS-1']});
     final after = await port.facts(demoFirstSpaceId, GoodsDeliverySource.order, id);
     final made = await port.deliveries(demoFirstSpaceId, GoodsDeliverySource.order, id);
-    expect(after.codesOn(made.single.id, mugs), ['LUMI-2', 'LUMI-1']);
+    expect(after.codesOn(made.single.id, mugs), ['THEIRS-2', 'THEIRS-1']);
+
+    // the invoice of the order bears none of them
+    await deliver({mugs: '1', cable: '1'}, {mugs: ['THEIRS-3']});
+    final money = journey.fixture.space(DemoSpaceKey.home).money;
+    final prepared = await orders.prepareInvoice(demoFirstSpaceId, id, serviceDate: money.clock(), dueOn: money.clock());
+    final issued = await orders.invoice(demoFirstSpaceId, id, draftRevision: prepared.draftRevision, requestId: 'invoice');
+    final invoice = money.invoices.singleWhere((i) => i.id == issued.invoiceId);
+    final paper = invoiceReportData(
+      reportStringsOf(AppLocalizationsEn(), formatLocale: 'en'), invoice, reference: ActiveTaxReference.current, proforma: false, copy: false,
+    ).toString();
+    expect(paper, contains('demo-item-mugs'), reason: 'the line is there by its description');
+    expect(paper, isNot(contains('THEIRS-')));
+
+    // the order asks because the customer's code does: switched off there, the next order asks for none
+    final codes = container.read(customerItemCodesPortProvider);
+    final asking = (await codes.codes(demoFirstSpaceId, customerId: 'demo-customer-lumi')).singleWhere((c) => c.perUnit);
+    expect(asking.article.id, 'demo-item-mugs');
+    final next = order('demo-customer-lumi');
+    Future<Iterable<String>> asked() async => (await port.facts(demoFirstSpaceId, GoodsDeliverySource.order, next)).unitCodes.keys;
+    expect(await asked(), hasLength(1));
+    await codes.save(
+      demoFirstSpaceId, const CustomerItemCodeDraft(perUnit: false),
+      codeId: asking.id, expectedRevision: asking.revision, requestId: 'no code on each unit',
+    );
+    expect(await asked(), isEmpty);
 
     final other = order('demo-customer-weiss');
     final free = await port.facts(demoFirstSpaceId, GoodsDeliverySource.order, other);

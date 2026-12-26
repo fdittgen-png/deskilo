@@ -13541,6 +13541,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get customerCodeFieldKind => 'Tipo di codice';
 
   @override
+  String get customerCodeFieldPerUnit => 'Un codice su ogni unità';
+
+  @override
   String get customerCodeFieldPreferred => 'Codice preferito';
 
   @override
@@ -13583,6 +13586,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get customerCodeNotSaved => 'Il codice non è stato salvato.';
 
   @override
+  String get customerCodePerUnitHelp =>
+      'La consegna chiede allora un codice per ogni unità. Solo il codice preferito può chiederlo.';
+
+  @override
+  String get customerCodePerUnitMark => 'un codice su ogni unità';
+
+  @override
   String get customerCodePreferredHelp =>
       'Gli ordini di questo cliente lo riportano accanto all’articolo.';
 
@@ -13603,6 +13613,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get customerCodeReasonLength => 'Un codice ha da 1 a 96 caratteri.';
+
+  @override
+  String get customerCodeReasonNeedsPreferred =>
+      'Solo il codice preferito può chiedere un codice su ogni unità. Attivi «Codice preferito» o disattivi questa opzione.';
 
   @override
   String get customerCodeReasonPreferredOther =>
