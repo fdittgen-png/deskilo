@@ -49,7 +49,10 @@ List<String> plainSheetMentions(
     of(ReportPlaceholder.recoveryIndemnity),
     of(ReportPlaceholder.insurance),
     // the reason of a credit note opens the special mentions
-    creditReason.isNotEmpty && special.startsWith(creditReason) ? special.substring(creditReason.length).trim() : special,
+    if (creditReason.isNotEmpty && special.startsWith(creditReason))
+      special.substring(creditReason.length).trim()
+    else
+      special,
   ].where((line) => line.isNotEmpty).toList();
 }
 

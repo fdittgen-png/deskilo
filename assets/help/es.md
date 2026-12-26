@@ -8457,7 +8457,7 @@ Quiere que sus facturas se parezcan a usted: logotipo, maquetación, redacción.
 - La plantilla cambia solo el PDF. El XML de la factura electrónica nunca se toca.
 - Una factura emitida conserva el original con el que se emitió: una plantilla cambiada después solo cambia las facturas emitidas más tarde. Las imágenes que hacen una factura más grande de lo que puede ser un original impiden conservar su original; use imágenes más pequeñas.
 - Puede hacerlo cualquier persona con permiso para diseñar documentos.
-- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada.
+- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada. Esta imprime bajo los totales las menciones exigidas por la ley, como cuándo se devenga el IVA, las condiciones de pago y los recargos por demora; también lo hacen las facturas agrupadas que se imprimen detrás de una factura.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor)
 
