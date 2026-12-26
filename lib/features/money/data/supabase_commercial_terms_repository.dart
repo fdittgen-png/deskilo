@@ -1,18 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/write_may_be_saved.dart';
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/released_call.dart';
 import '../../../core/data/retry.dart' show newRequestId;
+import '../../../core/data/server_error.dart';
 import '../../../core/data/server_names.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/commercial_terms_repository.dart';
 import '../domain/fee_band.dart';
+import '../domain/item_promotion_row.dart';
 import '../domain/package.dart';
 import '../domain/price_negotiation.dart';
 import '../domain/service_item.dart';
 import '../domain/subscription_levels.dart';
-import 'item_promotion_row.dart';
 
 /// #2591 C4 — the commercial terms, with their own client. The bodies are
 /// the ones that lived in the money repository's part files.
@@ -139,27 +146,64 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     final created = _serviceFromRow((raw! as Map).cast<String, Object?>());
     // #2833 -- the terms its public price is compared by go to the row it made, when the owner stated any
     if (details.offerTerms == ServiceOfferTerms.none) return created;
-    return updateService(created.id, ServiceChange(details: details));
+    return updateService(created, ServiceChange(details: details));
   }
 
+  /// The request ids of the saves whose answer is not known, by what each of them says: the same save again is then the
+  /// same request, while one the server answered is done with.
+  final Map<String, String> _open = {};
+
   @override
-  Future<ServiceItem> updateService(String serviceId, ServiceChange change) async {
-    final row = await _client
-        .from(ServerTable.services)
-        .update({
-          ...?change.details?.toRow(),
-          ...?change.session?.toRow(), // #3630
-          if (change.promotion case final p?) ...itemPromotionRow(p), // #4681
-          'supply_class': ?change.supplyClass?.wire,
-          'name': ?change.name,
-          'price_cents': ?change.priceCents,
-          'active': ?change.active,
-          if (change.vatRateId case final vat?)
-            'vat_rate_id': vat.isEmpty ? null : vat,
-        })
-        .eq('id', serviceId)
-        .select()
-        .single();
+  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async {
+    final values = changedServiceValues(seen, change);
+    if (values.changed.isEmpty) return seen;
+    return callOrReleased(
+      _client,
+      function: 'save_service_v1',
+      call: () => _saveSeen(seen, values),
+      released: () => _writeService(seen.id, values.changed),
+    );
+  }
+
+  /// Saves [values] of [service] where each of them is still what was shown; [ServiceChangedMeanwhile] otherwise.
+  Future<ServiceItem> _saveSeen(ServiceItem service, ServiceValues values) async {
+    final said = jsonEncode([service.id, values.seen, values.changed]);
+    try {
+      final raw = await _client.rpc<Object?>('save_service_v1', params: {
+        'p_workspace_id': service.workspaceId,
+        'p_service_id': service.id,
+        'p_request_id': _open[said] ??= newRequestId(),
+        'p_seen': values.seen,
+        'p_changes': values.changed,
+      });
+      final saved = _serviceFromRow((raw! as Map).cast<String, Object?>());
+      _open.remove(said);
+      return saved;
+    } on Object catch (e, st) {
+      if (!writeMayBeSaved(e)) _open.remove(said);
+      final moved = serverErrorCode(e) == DkCode.dk409
+          ? ServiceChangedMeanwhile.fromDetail(_detail(e), seen: values.seen)
+          : null;
+      Error.throwWithStackTrace(moved ?? e, st);
+    }
+  }
+
+  /// The detail of the server's refusal [error] as it was sent; null when it is none.
+  Object? _detail(Object error) {
+    final text = serverErrorDetails(error);
+    if (text == null) return null;
+    try {
+      return jsonDecode(text);
+    } on FormatException catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.warn, 'money', 'the detail of a refused save could not be read', error: e, stackTrace: st);
+      return null;
+    }
+  }
+
+  /// Writes the changed [columns] of the item [serviceId] themselves: the save of a server that cannot compare yet. The one
+  /// place of the app that writes this table directly.
+  Future<ServiceItem> _writeService(String serviceId, Map<String, Object?> columns) async {
+    final row = await _client.from(ServerTable.services).update(columns).eq('id', serviceId).select().single();
     return _serviceFromRow(row);
   }
 

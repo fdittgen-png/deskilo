@@ -3,8 +3,8 @@
 // #4681 -- an item's promotion runs on the business dates within its days, an open end being no limit; it is what the
 // server's check refuses, as a problem of the draft; a quote or an invoice line picked on a day it runs takes its price.
 import 'package:deskilo/features/money/application/save_service.dart';
-import 'package:deskilo/features/money/data/item_promotion_row.dart';
 import 'package:deskilo/features/money/domain/invoice_services.dart';
+import 'package:deskilo/features/money/domain/item_promotion_row.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 

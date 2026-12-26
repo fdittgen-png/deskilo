@@ -199,6 +199,15 @@ void main() {
         expect(commands.made.single.priceCents, 0, reason: 'a 0 somebody typed is a price');
       });
 
+      testWidgets('a typed 4.50 is sent as four euros fifty', (tester) async {
+        final commands = await _open(tester, size);
+        await tester.enterText(find.byKey(const ValueKey('stock-new-item-name')), 'Oat bar');
+        await tester.enterText(find.byKey(const ValueKey('stock-new-item-price')), '4.50');
+        await _tapSeen(tester, 'stock-new-item-save');
+        final item = commands.made.single;
+        expect((item.priceCents, item.sellable), (450, true));
+      });
+
       testWidgets('an item that is only bought has no price field and is sent without one; on sale again it is asked for', (tester) async {
         final commands = await _open(tester, size);
         await tester.enterText(find.byKey(const ValueKey('stock-new-item-name')), 'Cleaning cloths');

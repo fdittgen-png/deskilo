@@ -49500,6 +49500,101 @@
       }
     }
   },
+  "movedValueActive": "{on, select, yes{active} other{not active}}",
+  "@movedValueActive": {
+    "description": "In movedValueSentence: whether the item is active.",
+    "placeholders": {
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueBy": "Changed by {name} on {date}.",
+  "@movedValueBy": {
+    "description": "After movedValueSentence: who changed the value and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueKeep": "Keep mine",
+  "@movedValueKeep": {
+    "description": "Button: save what the person typed over the value stored now."
+  },
+  "movedValueNone": "empty",
+  "@movedValueNone": {
+    "description": "In movedValueSentence: no value."
+  },
+  "movedValueSentence": "{what} is {now} now, you saw {seen}.",
+  "@movedValueSentence": {
+    "description": "Note under a field: the value stored now and the one the form showed.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueStandardRate": "the standard rate",
+  "@movedValueStandardRate": {
+    "description": "In movedValueSentence: the business's standard VAT rate."
+  },
+  "movedValueSwitch": "{on, select, yes{on} other{off}}",
+  "@movedValueSwitch": {
+    "description": "In movedValueSentence: how a switch stands.",
+    "placeholders": {
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueTake": "Take {value}",
+  "@movedValueTake": {
+    "description": "Button: put the value stored now into the field.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueTakeText": "Take the text stored now",
+  "@movedValueTakeText": {
+    "description": "Button: put the longer text stored now into the field."
+  },
+  "movedValueWhat": "{field, select, name{The name} price_cents{The price} active{The item} vat_rate_id{The VAT rate} description{The description} duration_minutes{The duration in minutes} category_id{The category} other{“{label}”}}",
+  "@movedValueWhat": {
+    "description": "What of an item somebody else changed, as the first words of movedValueSentence.",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValueWhen": "Changed on {date}.",
+  "@movedValueWhen": {
+    "description": "After movedValueSentence, when it is not known who changed it.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movedValuesTitle": "Somebody else changed this in the meantime",
+  "@movedValuesTitle": {
+    "description": "Above the changed values that have no field in this form."
+  },
   "myBadgeTitle": "My badge",
   "@myBadgeTitle": {
     "description": "Shown as a title in my badge tile (workspace)."

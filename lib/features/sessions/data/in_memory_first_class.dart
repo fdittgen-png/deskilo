@@ -109,7 +109,7 @@ class InMemoryFirstClass {
       ),
     );
     await terms.updateService(
-      service.id,
+      service,
       ServiceChange(
         session: ServiceSessionFacts(
           offeredAs: ServiceOffer.klass,
