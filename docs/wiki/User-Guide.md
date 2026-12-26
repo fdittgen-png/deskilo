@@ -3859,7 +3859,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
-**See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
+**See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer) · [An invoice of a linked business](#an-invoice-of-a-linked-business) · [Orders with linked businesses](#orders-with-linked-businesses)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Send an invoice straight to a linked business
@@ -4105,6 +4105,58 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
+
+<!-- anchor: user.money.orders.linked -->
+### Orders with linked businesses
+
+**Audience:** Administrator · Owner
+
+Your customer or your supplier also uses DesKilo, and your quote or order should arrive there without being typed a second time.
+
+The two businesses are linked both ways: one is the customer, the other the supplier (see [Work with a linked business](#work-with-a-linked-business)). Both have switched on **Orders with linked businesses** in [Features](https://fdittgen-png.github.io/deskilo/#/features). For a quote or a sales order you need the right **Issue invoices & match payments**, for a purchase order the right **Capture supplier bills**.
+
+<!-- image: user-money-orders-linked -->
+
+**Steps**
+
+1. Send the quote, confirm the sales order or send the purchase order as ever. Its page then has a card with the name of the linked business.
+2. Choose **Send to … in DesKilo**. If the customer or supplier is linked with several businesses, there is one button for each. The other business reads the terms: the number, the lines with their quantities and net prices, and the days. It reads nothing else of the document.
+3. The card says where the document stands: since when it waits and in which version, that it was accepted, that it was sent back and why, or that the link has ended.
+4. When the document has a new revision, choose **Send the new version**. Until then the other business has the version before.
+
+**Good to know**
+
+- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever.
+- **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
+
+**See also:** [Sent by linked businesses](#sent-by-linked-businesses) · [Work with a linked business](#work-with-a-linked-business) · [Quotes](#quotes)
+
+<!-- anchor: user.money.orders.received -->
+### Sent by linked businesses
+
+**Audience:** Administrator · Owner
+
+A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it.
+
+<!-- image: user-money-orders-received -->
+
+**Steps**
+
+1. Open [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) for what a supplier sent, or [Sales orders](https://fdittgen-png.github.io/deskilo/#/money/orders) for what a customer sent. It stands above the list, under **Sent by linked businesses**, with its net total. If you belong to several businesses, **Needs you** in Me counts it among what is to decide in this one.
+2. Tap it to read the lines, the net total and the days. If it was sent more than once, **Versions** says what each version changed.
+3. Choose **Accept**. Your own document is made: from a quote your purchase order, which already reads **Sent**; from a sales order the draft of a purchase order; from a purchase order the draft of a sales order.
+4. Or choose **Ask for a change** on a quote, **Send back** on an order, and write the reason under **What should change**. The other business reads it and can send a new version.
+
+**Good to know**
+
+- **Who may answer.** Whoever may write the order: with the right **Capture supplier bills** what suppliers sent, with **Issue invoices & match payments** what customers sent. Others do not see it.
+- **Add to my items.** A line of a supplier that is not one of your items yet becomes one with **Add to my items**. The item is not for sale: give it a sales price and switch on **Can be sold** when you want to sell it. If the supplier gives an article code, the next order finds the item by itself. The button is there while **Stock: items, places, deliveries, moves** is on, for whoever may also manage the services and the stock, and not on a line for a service.
+- **A new version while you read.** The page shows it and says so. Nothing is answered until you answer that version.
+- **In the demo,** looking through **The owner**, a quote of Kessler Conseil that was sent twice waits in the purchase orders of Atelier du Marché.
+
+**See also:** [Orders with linked businesses](#orders-with-linked-businesses) · [Record a delivery](#record-a-delivery) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
 
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services

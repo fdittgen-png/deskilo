@@ -871,6 +871,7 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 - Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
 - Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
 - Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](#disattivare-non-cancella-nulla).
+- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](Guida-utente#ordini-con-aziende-collegate).
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](#lordine-in-cui-attivare-le-cose) · [Funzioni che ne richiedono altre](#funzionalità-che-ne-richiedono-altre)
 
@@ -1085,6 +1086,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Gestione IVA** | Aliquote IVA e selettori (Beta). | **Fatture**, regime IVA | Amministratore fatturazione |
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
+| **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 

@@ -169,6 +169,8 @@
   "user.money.invoices.keep-credit": "Den Betrag als Guthaben behalten",
   "user.money.quotes": "Angebote",
   "user.money.orders": "Kundenaufträge",
+  "user.money.orders.linked": "Bestellungen mit verbundenen Betrieben",
+  "user.money.orders.received": "Von verbundenen Betrieben gesendet",
   "user.money.lines.service": "Eine Zeile aus Ihren Leistungen wählen",
   "user.money.goods-delivery": "Waren getrennt von der Rechnung liefern",
   "user.money.engagements": "Leistungsaufträge",

@@ -3859,7 +3859,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
+**Véase también:** [Clientes facturados](#clientes-facturados) · [Acceso por cuenta de un cliente facturado](#acceso-por-cuenta-de-un-cliente-facturado) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada) · [Pedidos con empresas vinculadas](#pedidos-con-empresas-vinculadas)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Enviar una factura directamente a una empresa vinculada
@@ -4105,6 +4105,58 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Cuando el resto ya no llega.** Un pedido confirmado y entregado en parte se puede cerrar: ábralo y elija **Cerrar el resto** en **Más**, con el motivo. El pedido dice entonces **Cerrado · 6 de 8 entregados**, sale de **Pendiente de entrega**, y su factura toma lo que se entregó. Un pedido que ya tiene factura conserva su resto. Si el cliente pagó por adelantado más de lo que cuestan los bienes entregados, la aplicación nombra la diferencia: devuélvala primero.
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido.
+
+<!-- anchor: user.money.orders.linked -->
+### Pedidos con empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Su cliente o su proveedor también usa DesKilo, y su presupuesto o su pedido debe llegar allí sin escribirse por segunda vez.
+
+Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra el proveedor (vea [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada)). Las dos han activado **Pedidos con empresas vinculadas** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features). Para un presupuesto o un pedido de venta necesita el derecho **Emitir facturas y conciliar pagos**; para un pedido de compra, el derecho **Registrar facturas de proveedor**.
+
+<!-- image: user-money-orders-linked -->
+
+**Pasos**
+
+1. Envíe el presupuesto, confirme el pedido de venta o envíe el pedido de compra como siempre. Su página tiene entonces una tarjeta con el nombre de la empresa vinculada.
+2. Elija **Enviar a … en DesKilo**. Si el cliente o el proveedor está vinculado con varias empresas, hay un botón para cada una. La otra empresa lee las condiciones: el número, las líneas con sus cantidades y precios netos, y las fechas. No lee nada más del documento.
+3. La tarjeta dice cómo está el documento: desde cuándo espera y en qué versión, que se ha aceptado, que se ha devuelto y por qué, o que el vínculo ha terminado.
+4. Cuando el documento tenga una nueva versión, elija **Enviar la nueva versión**. Hasta entonces la otra empresa tiene la anterior.
+
+**Conviene saber**
+
+- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre.
+- **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
+- **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
+- **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
+
+**Véase también:** [Enviado por empresas vinculadas](#enviado-por-empresas-vinculadas) · [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Presupuestos](#presupuestos)
+
+<!-- anchor: user.money.orders.received -->
+### Enviado por empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él.
+
+<!-- image: user-money-orders-received -->
+
+**Pasos**
+
+1. Abra [Pedidos de compra](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) para lo que ha enviado un proveedor, o [Pedidos de clientes](https://fdittgen-png.github.io/deskilo/#/money/orders) para lo que ha enviado un cliente. Está encima de la lista, en **Enviado por empresas vinculadas**, con su total neto. Si pertenece a varias empresas, **Le espera** en Yo lo cuenta entre lo que hay por decidir en esta.
+2. Púlselo para leer las líneas, el total neto y las fechas. Si se ha enviado más de una vez, **Versiones** dice qué cambió cada versión.
+3. Elija **Aceptar**. Se crea su propio documento: de un presupuesto, su pedido de compra, que ya figura como **Enviado**; de un pedido de venta, el borrador de un pedido de compra; de un pedido de compra, el borrador de un pedido de venta.
+4. O elija **Pedir un cambio** en un presupuesto, **Devolver** en un pedido, y escriba el motivo en **Qué debe cambiar**. La otra empresa lo lee y puede enviar una nueva versión.
+
+**Conviene saber**
+
+- **Quién puede contestar.** Quien puede escribir el pedido: con el derecho **Registrar facturas de proveedor**, a lo que envían los proveedores; con **Emitir facturas y conciliar pagos**, a lo que envían los clientes. Los demás no lo ven.
+- **Añadir a mis artículos.** Una línea de un proveedor que todavía no es uno de sus artículos lo es con **Añadir a mis artículos**. El artículo no está a la venta: dele un precio de venta y active **Se puede vender** cuando quiera venderlo. Si el proveedor indica un código de artículo, el próximo pedido encuentra el artículo por sí solo. El botón está mientras **Existencias: artículos, ubicaciones, entregas, movimientos** esté activado, para quien también puede gestionar los servicios y las existencias, y no en la línea de un servicio.
+- **Una nueva versión mientras lee.** La página la muestra y lo dice. Nada queda contestado hasta que conteste a esa versión.
+- **En la demo,** con la mirada de **Propietario**, un presupuesto de Kessler Conseil enviado dos veces espera en los pedidos de compra del Atelier du Marché.
+
+**Véase también:** [Pedidos con empresas vinculadas](#pedidos-con-empresas-vinculadas) · [Registrar una entrega](#registrar-una-entrega) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios
