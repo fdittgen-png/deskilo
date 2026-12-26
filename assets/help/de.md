@@ -8511,7 +8511,7 @@ Sie möchten, dass Ihre Rechnungen nach Ihnen aussehen: Logo, Layout, Wortlaut.
 - Die Vorlage ändert nur das PDF. Das XML der E-Rechnung wird nie angetastet.
 - Eine ausgestellte Rechnung behält das Original, mit dem sie ausgestellt wurde: eine später geänderte Vorlage ändert nur die danach ausgestellten Rechnungen. Bilder, die eine Rechnung größer machen, als ein Original sein darf, verhindern, dass ihr Original aufbewahrt wird; verwenden Sie kleinere Bilder.
 - Jede Person mit der Berechtigung, Dokumente zu gestalten, kann das tun.
-- Eine Vorlage, die sich nicht darstellen lässt, blockiert nie ein Dokument: Das eingebaute Layout übernimmt.
+- Eine Vorlage, die sich nicht darstellen lässt, blockiert nie ein Dokument: Das eingebaute Layout übernimmt. Es druckt die gesetzlich vorgeschriebenen Angaben unter die Summen, etwa wann die Umsatzsteuer fällig wird, die Zahlungsbedingungen und die Verzugszinsen; das gilt auch für zusammengefasste Rechnungen, die hinter einer Rechnung gedruckt werden.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor)
 
@@ -10671,6 +10671,8 @@ Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Fin
 | Schalten eine übergeordnete Funktion aus | Löscht die Entscheidungen ihrer untergeordneten Funktionen nicht. Sie bleiben so gespeichert, wie Sie sie gesetzt haben, bewirken aber nichts; die Zeile sagt „Wartet auf die Funktion darüber — schalte sie ein, dann wirkt auch diese wieder“. |
 | Schalten die übergeordnete Funktion wieder ein | Die untergeordneten Funktionen, die an waren, wirken sofort wieder. |
 | Schalten einen ganzen Prozess oder Teilprozess aus, während ihn noch etwas braucht | Lehnt ab und nennt, wer ihn braucht („… wird noch benötigt von: …“), es sei denn, Sie wählen **Trotzdem ausschalten, Einstellungen behalten** oder schalten die abhängigen Funktionen mit aus. |
+
+Manche Schaltflächen brauchen eine zweite Funktion neben der, zu der ihre Seite gehört: **Jetzt abrechnen** in der Reservierung eines gemieteten Raums braucht **Einzelrechnungen**, und **Mietvertrag hinzufügen** braucht **Vorräte aus Ausgaben**. Solange die zweite aus ist, bleibt die Schaltfläche an ihrem Platz, ist aber nicht aktiv, und darunter steht „Braucht die Funktion „Einzelrechnungen“, die ausgeschaltet ist.“ Wer Funktionen schalten darf, findet neben dem Satz **Einschalten**: Die App fragt vorher nach, wo auch die Liste der Schalter fragt, und die Schaltfläche wirkt danach sofort, auf derselben Seite und mit dem, was Sie schon eingegeben haben. Alle anderen lesen, wer sie einschalten kann.
 
 **Gut zu wissen**
 

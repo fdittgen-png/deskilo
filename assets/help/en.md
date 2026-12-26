@@ -8511,7 +8511,7 @@ You want your invoices to look like yours: logo, layout, wording.
 - The template changes the PDF only. The e-invoice XML is never touched.
 - An issued invoice keeps the original it was issued with: a template changed later changes only the invoices issued after it. Pictures that make an invoice larger than an original may be keep its original from being kept; use smaller pictures.
 - Anyone with permission to design documents can do this.
-- A template that does not render never blocks a document: the built-in layout takes over.
+- A template that does not render never blocks a document: the built-in layout takes over. It prints the lines required by law under the totals, such as when the VAT falls due, the payment terms and the late penalties; so do regrouped invoices printed behind an invoice.
 
 **See also:** [The report editor](help:user.money.reports.editor)
 
@@ -10671,6 +10671,8 @@ Many features sit under another one. **Online payments** needs **Money tab**; **
 | Switch a parent off | Does not erase its children's choices. They are stored as you set them, but they do nothing; the row says "Waiting on the feature above — switch that on and this one works again". |
 | Switch the parent on again | The children that were on work again at once. |
 | Switch a whole process or subprocess off while something still needs it | Refuses and names who needs it ("… is still needed by: …"), unless you choose **Switch off anyway, keep their settings** or to switch the dependants off too. |
+
+Some buttons need a second feature besides the one their page belongs to: **Invoice now** in the reservation of a hired room needs **Standalone invoices**, and **Add a lease** needs **Supplies from expenses**. While the second one is off, the button stays where it is, inactive, and under it the app says "Needs Standalone invoices, which is switched off." Whoever may switch features finds **Switch it on** beside the sentence: the app asks first where the list of switches would ask too, and then the button works at once, on the same page and with what you had typed. Everybody else reads who can switch it on.
 
 **Good to know**
 

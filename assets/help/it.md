@@ -8511,7 +8511,7 @@ Vuole che le Sue fatture Le somiglino: logo, impaginazione, testi.
 - Il modello cambia solo il PDF. L'XML della fattura elettronica non viene mai toccato.
 - Una fattura emessa conserva l'originale con cui è stata emessa: un modello cambiato in seguito cambia solo le fatture emesse dopo. Immagini che rendono una fattura più grande di quanto possa essere un originale impediscono di conservarne l'originale; usi immagini più piccole.
 - Chiunque abbia il permesso di progettare i documenti può farlo.
-- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata.
+- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata. Questa stampa sotto i totali le diciture richieste dalla legge, come quando l'IVA diventa esigibile, le condizioni di pagamento e le penali di ritardo; lo stesso vale per le fatture raggruppate stampate dietro una fattura.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor)
 
@@ -10671,6 +10671,8 @@ Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Sch
 | Disattiva una funzionalità madre | Non cancella le scelte delle sue funzionalità figlie. Restano memorizzate come le aveva impostate, ma non fanno nulla; la riga dice «In attesa della funzione qui sopra: attivala e anche questa torna a funzionare». |
 | Riattiva la funzionalità madre | Le figlie che erano attive tornano subito a funzionare. |
 | Disattiva un intero processo o sottoprocesso mentre qualcosa ne ha ancora bisogno | Rifiuta e indica chi ne ha bisogno («… è ancora necessaria per: …»), a meno che non scelga **Disattiva comunque, conserva le impostazioni** o di disattivare anche le dipendenti. |
+
+Alcuni pulsanti richiedono una seconda funzionalità oltre a quella della loro pagina: **Fattura ora**, nella prenotazione di una sala noleggiata, richiede **Fatture singole**, e **Aggiungi un contratto** richiede **Scorte dalle spese**. Finché la seconda è disattivata, il pulsante resta al suo posto, inattivo, e sotto l’app dice: «Richiede la funzione «Fatture singole», che è disattivata.» Chi può attivare le funzionalità trova **Attivare** accanto alla frase: l’app chiede prima conferma dove la chiede anche l’elenco degli interruttori, poi il pulsante funziona subito, sulla stessa pagina e con ciò che aveva già scritto. Gli altri leggono chi può attivarla.
 
 **Da sapere**
 

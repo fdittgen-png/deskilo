@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -75,11 +76,11 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
       message: 'lease notice failed',
       requestId: _requestId,
       errorText: context.l10n.leaseNoticeRefused,
-      action: () async {
+      action: () => writeNeeding(ref, NeededFunction.expenses, () async {
         await ref
             .read(leaseCommandProvider)
             .giveNotice(widget.workspaceId, widget.lease, sent);
-      },
+      }),
     );
     if (ok && mounted) navigator.pop(true);
   }
@@ -141,10 +142,14 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
           onPressed: () => Navigator.of(context).pop(false),
           child: Text(material.cancelButtonLabel),
         ),
-        FilledButton(
-          key: const ValueKey('notice-save'),
-          onPressed: _save,
-          child: Text(l10n.leaseNoticeSave),
+        NeedsFunction(
+          function: NeededFunction.expenses,
+          align: CrossAxisAlignment.end,
+          button: (context, {required ready}) => FilledButton(
+            key: const ValueKey('notice-save'),
+            onPressed: ready ? _save : null,
+            child: Text(l10n.leaseNoticeSave),
+          ),
         ),
       ],
     );

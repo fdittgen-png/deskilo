@@ -219,6 +219,27 @@ void main() {
     expect(listed(), isNot(contains(demoPilatesSpaceId)), reason: 'the studio\'s owner is nobody in Emil\'s business');
   });
 
+  testWidgets('with the invoices to customers switched off in the Demo, Ada switches them on at the button', (tester) async {
+    _size(tester, const Size(390, 844));
+    final outer = await enterDemoStudio(tester);
+    final ada = await pumpDemoStudio(tester, outer);
+    final hired = demoStudioHiredRooms(ada.read(clockProvider).now()).last.details;
+    (ada.read(sessionRoomReservationPortProvider) as InMemorySessionRoomHire).store.charges.remove(hired.reservationId);
+    await ada.read(workspaceRepositoryProvider).setFeatureFlags(demoStudioSpaceId, {'standaloneInvoicing': false});
+    ada.invalidate(myWorkspacesProvider);
+    final day = _wall(hired.startsAt).toIso8601String().substring(0, 10);
+    ada.read(routerProvider).go('${Routes.sessionRoster}?day=$day');
+    await tester.pumpAndSettle();
+    await _tap(tester, _key('roster-scope-all'));
+    await _tap(tester, find.text('Studio A · Emil Brandt'));
+    expect(find.text('Needs Standalone invoices, which is switched off.'), findsOneWidget);
+    await _tap(tester, _key('feature-needed-switch-on-standaloneInvoicing'));
+    await _tap(tester, _key('room-hold-invoice-now'));
+    expect(_key('room-hold-invoice-now'), findsNothing);
+    expect(_key('room-hold-invoice-open'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Ada invoices an open hire now: a real invoice of the Demo stands in the studio\'s books', (tester) async {
     _size(tester, const Size(390, 844));
     final outer = await enterDemoStudio(tester);

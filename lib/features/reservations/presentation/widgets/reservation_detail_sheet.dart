@@ -416,9 +416,10 @@ ReservationDetailActions reservationActionsOf(
 }) => ReservationDetailActions(
   r,
   readGranularity: () => ref.read(bookingGranularityProvider).value,
+  // a repeat books new places, which the server refuses while places are not booked
   seriesAllowed: () => ref
       .read(enabledFeaturesSyncProvider)
-      .contains(WorkspaceFeature.seriesBooking),
+      .containsAll(const [WorkspaceFeature.seriesBooking, WorkspaceFeature.placeBooking]),
   refresh: refresh ?? () => invalidateBookingData(ref),
   bound: bound,
   inPane: inPane,

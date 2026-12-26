@@ -8511,7 +8511,7 @@ Vous voulez que vos factures soient à votre image : logo, mise en page, formula
 - Le modèle ne change que le PDF. Le XML de la facture électronique n'est jamais modifié.
 - Une facture émise garde l'original avec lequel elle a été émise : un modèle modifié ensuite ne change que les factures émises après. Des images qui rendent une facture plus lourde qu'un original ne peut l'être empêchent de conserver son original ; utilisez des images plus légères.
 - Toute personne autorisée à concevoir des documents peut le faire.
-- Un modèle qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais.
+- Un modèle qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Elle imprime sous les totaux les mentions exigées par la loi, comme l'exigibilité de la TVA, les conditions de paiement et les pénalités de retard ; les factures regroupées imprimées derrière une facture aussi.
 
 **Voir aussi:** [L'éditeur de rapports](help:user.money.reports.editor)
 
@@ -10671,6 +10671,8 @@ Beaucoup de fonctionnalités dépendent d’une autre. **Paiements en ligne** n�
 | Désactivez un parent | N’efface pas les choix de ses enfants. Ils sont conservés tels que vous les avez réglés, mais ne font rien ; la ligne indique « En attente de la fonction au-dessus — activez-la et celle-ci fonctionne de nouveau ». |
 | Réactivez le parent | Les enfants qui étaient activés fonctionnent de nouveau aussitôt. |
 | Désactivez un processus ou un sous-processus entier alors que quelque chose en dépend encore | Refuse et nomme qui en a besoin (« … est encore nécessaire à : … »), sauf si vous choisissez **Désactiver quand même, conserver leurs réglages** ou de désactiver aussi les dépendants. |
+
+Certains boutons nécessitent une deuxième fonctionnalité, en plus de celle de leur page : **Facturer maintenant**, dans la réservation d’une salle louée, nécessite **Factures ponctuelles**, et **Ajouter un bail** nécessite **Fournitures via les dépenses**. Tant que la deuxième est désactivée, le bouton reste à sa place, inactif, et l’application indique dessous : « Nécessite la fonction « Factures ponctuelles », qui est désactivée. » Qui peut activer les fonctionnalités trouve **Activer** à côté de la phrase : l’application demande d’abord confirmation là où la liste des interrupteurs la demande aussi, puis le bouton fonctionne aussitôt, sur la même page et avec ce que vous aviez saisi. Les autres lisent qui peut l’activer.
 
 **Bon à savoir**
 

@@ -8511,7 +8511,7 @@ Quiere que sus facturas se parezcan a usted: logotipo, maquetación, redacción.
 - La plantilla cambia solo el PDF. El XML de la factura electrónica nunca se toca.
 - Una factura emitida conserva el original con el que se emitió: una plantilla cambiada después solo cambia las facturas emitidas más tarde. Las imágenes que hacen una factura más grande de lo que puede ser un original impiden conservar su original; use imágenes más pequeñas.
 - Puede hacerlo cualquier persona con permiso para diseñar documentos.
-- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada.
+- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada. Esta imprime bajo los totales las menciones exigidas por la ley, como cuándo se devenga el IVA, las condiciones de pago y los recargos por demora; también lo hacen las facturas agrupadas que se imprimen detrás de una factura.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor)
 
@@ -10671,6 +10671,8 @@ Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanz
 | Desactiva una función de origen | No borra las elecciones de sus dependientes. Se conservan tal como las fijó, pero no hacen nada; la fila dice «Esperando a la función de arriba: actívala y esta vuelve a funcionar». |
 | Vuelve a activar la función de origen | Las dependientes que estaban activadas vuelven a funcionar al instante. |
 | Desactiva un proceso o subproceso entero mientras algo aún lo necesita | Se niega y nombra quién lo necesita («… sigue siendo necesaria para: …»), salvo que elija **Desactivar igualmente, conservar sus ajustes** o desactivar también a los dependientes. |
+
+Algunos botones necesitan una segunda función además de la de su página: **Facturar ahora**, en la reserva de una sala alquilada, necesita **Facturas independientes**, y **Añadir un contrato** necesita **Suministros desde gastos**. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra **Activar** junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla.
 
 **Conviene saber**
 

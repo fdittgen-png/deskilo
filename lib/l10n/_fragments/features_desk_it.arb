@@ -18,5 +18,7 @@
   "featureSwitchOnTitle": "Attivare {feature}?",
   "featureSwitchOnNeeds": "Necessario per {features}: {needs}. {count, plural, one{Verrà attivata {count} funzione.} other{Verranno attivate {count} funzioni.}}",
   "featureNeedSwitchedOff": "Disattivato, ma necessario per {feature}: {needs}. Finché non sceglie, «{feature}» funziona come prima.",
-  "featureComesOnWith": "{feature}: si attiva con {needs}"
+  "featureComesOnWith": "{feature}: si attiva con {needs}",
+  "featureNeededHere": "Richiede la funzione «{function}», che è disattivata.",
+  "featureNeededWho": "Il titolare dell’azienda può attivarla, oppure una persona con il diritto «{right}»."
 }
