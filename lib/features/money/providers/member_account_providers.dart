@@ -69,6 +69,7 @@ Future<MemberAccount> memberAccount(Ref ref, String memberId) => traced(
   'money',
   'member account',
   () => ref.read(memberAccountQueriesProvider).fetchMemberAccount(memberId),
+  source: memberAccountProvider.name,
 );
 
 /// One member's statement for a period ('yyyy-MM').
@@ -80,6 +81,7 @@ Future<Statement?> memberStatement(Ref ref, String memberId, String period) =>
       () => ref
           .read(memberAccountQueriesProvider)
           .fetchStatement(memberId, period),
+      source: memberStatementProvider.name,
     );
 
 /// One member's ledger, newest first — where their PAYMENTS are.
@@ -88,6 +90,7 @@ Future<List<LedgerEntry>> memberLedger(Ref ref, String memberId) => traced(
   'money',
   'member ledger',
   () => ref.read(memberAccountQueriesProvider).fetchLedger(memberId),
+  source: memberLedgerProvider.name,
 );
 
 /// One member's invoices, newest first.

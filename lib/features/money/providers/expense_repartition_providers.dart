@@ -18,5 +18,6 @@ Future<List<ExpenseRepartition>> expenseRepartitions(Ref ref) async {
     'money',
     'expense repartitions',
     () => repository.fetchExpenseRepartitions(workspaceId),
+    source: expenseRepartitionsProvider.name,
   );
 }
