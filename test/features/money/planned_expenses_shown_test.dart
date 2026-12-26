@@ -8,6 +8,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_expense_repository.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
@@ -25,7 +26,7 @@ import '../../lint/joined_reads.dart';
 
 /// A stand-in for the server that knows one planned expense of the member. It
 /// answers a joined read as the server does: several relations and no name is
-/// PGRST201, the joined row stands under the alias or the table, and a filter
+/// a refusal, the joined row stands under the alias or the table, and a filter
 /// has to start with that same word.
 class _ExpenseServer {
   final _relations = ContractRelations.fromContract(File('assets/instance/contract.txt').readAsStringSync());
@@ -56,13 +57,13 @@ class _ExpenseServer {
     });
     expect(request.url.pathSegments.last, 'expense_occurrences');
     reads.add(request.url);
-    if (refuses) return answer(403, {'code': '42501', 'message': 'permission denied'});
+    if (refuses) return answer(403, {'code': PgCode.insufficientPrivilege, 'message': 'permission denied'});
     final query = request.url.queryParameters;
     final join = joinedTables(query['select']!).single;
     final found = _relations.found('expense_occurrences', join);
-    if (found.length > 1) return answer(300, {'code': 'PGRST201', 'message': 'more than one relationship was found'});
-    if (found.isEmpty) return answer(400, {'code': 'PGRST200', 'message': 'no relationship was found'});
-    if (query['${join.key}.origin'] != 'eq.member_outlay') return answer(400, {'code': 'PGRST108', 'message': 'not embedded'});
+    if (found.length > 1) return answer(300, {'message': 'more than one relationship was found'});
+    if (found.isEmpty) return answer(400, {'code': PgCode.pgrstNoRelationship, 'message': 'no relationship was found'});
+    if (query['${join.key}.origin'] != 'eq.member_outlay') return answer(400, {'message': 'the filter names no joined table'});
     return answer(200, [
       {
         'id': 'occ-1',

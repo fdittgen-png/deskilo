@@ -203,7 +203,7 @@ class SupabaseExpenseRepository implements ExpenseRepository {
         // matched to the supplier invoice, so only outlays are confirmed here.
         // Two foreign keys lead to the schedule, and the server refuses a read
         // that leaves it the choice. The one named here carries the business
-        // too; the rows still come under the table's own name.
+        // too. The rows still come under the table's own name.
         .select(
           '*, expense_schedules!expense_occurrences_schedule_id_same_workspace!inner(title, amount_cents, origin)',
         )
