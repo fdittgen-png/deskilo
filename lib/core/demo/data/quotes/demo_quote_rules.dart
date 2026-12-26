@@ -108,6 +108,7 @@ List<String> demoLinesMissing(List<StandaloneLine> lines, {required Set<String> 
     if (l.supply == 'goods' && l.itemId == null) 'line_${i + 1}_item',
     if (l.variantId == null && variantsOpen.contains(l.lineId)) 'line_${i + 1}_variant',
     if (l.unitCode.isEmpty) 'line_${i + 1}_unit',
+    if (!l.sellsIsKnown) 'line_${i + 1}_sells',
   ],
 ];
 

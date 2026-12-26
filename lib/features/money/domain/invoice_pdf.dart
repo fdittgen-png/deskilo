@@ -43,6 +43,7 @@ class InvoicePdfRequest {
     this.qrBillPage,
     this.paymentCode,
     this.paper = Paper.a4,
+    this.mentions = const [],
   });
 
   final Invoice invoice;
@@ -112,6 +113,10 @@ class InvoicePdfRequest {
   /// #3852 — the paper the invoice's sheets are printed on. The payment
   /// part keeps its own A4 page whatever this is.
   final Paper paper;
+
+  /// The lines required by law, ready as text, that the sheet without a design
+  /// prints under its totals. A [report] has its own places for them.
+  final List<String> mentions;
 }
 
 /// Localized strings the invoice PDF prints.
@@ -346,6 +351,9 @@ typedef InvoiceAnnex = ({
   String dateLabel,
   String periodLabel,
   String watermark,
+
+  /// The lines required by law of THIS invoice, as [InvoicePdfRequest.mentions].
+  List<String> mentions,
 });
 
 /// The archive PDF of one invoice: the document metadata (and, for a
@@ -373,6 +381,7 @@ Future<Uint8List> buildInvoicePdf(InvoicePdfRequest request) async {
       dateLabel: annex.dateLabel,
       periodLabel: annex.periodLabel,
       watermarkOverride: annex.watermark,
+      mentions: annex.mentions,
     ).addTo(doc);
   }
   // #3853 — the bytes depend only on the invoice: its issue instant, never

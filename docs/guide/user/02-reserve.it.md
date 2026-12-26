@@ -535,7 +535,7 @@ Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezi
 
 - Tutti nello spazio vedono le prenotazioni in **Posti**, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
 - Con il permesso sulle finanze o sui membri apre il calendario di un altro membro in **Filtri**. Ciò che il server non consente è nominato sopra i giorni e non sembra mai un giorno vuoto.
-- Se emette fatture dalle Vendite, il lavoro di progetto con una data e un'ora, come il tempo registrato, sta nel Calendario e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, ne restano fuori.
+- Il lavoro di progetto sta nel Calendario nel suo giorno e apre il suo progetto: il lavoro con un'ora a quell'ora, un evento senza ora in testa al suo giorno. Se emette fatture dalle Vendite, vede il lavoro di tutta l'azienda. Gli altri membri di un team vedono i propri eventi e tempi, che portano alla pagina **Tempo**.
 - Il Suo spazio può limitare il Calendario alle prenotazioni oppure a un elenco.
 
 **Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Spostare o prolungare una prenotazione nel Calendario](help:user.reserve.calendar-move) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)

@@ -197,6 +197,8 @@
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
   },
+  "accountCreditNoteIssued": "Nota de crédito emitida",
+  "accountCreditNoteVoided": "Nota de crédito anulada",
   "accountImputationHint": "Su crédito puede saldar facturas abiertas: el espacio lo imputa al conciliar los pagos.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
@@ -7540,6 +7542,10 @@
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCoffeeSet": "Set de regalo de café",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
+  },
   "demoNameDepotReserve": "Reserva del depósito",
   "@demoNameDepotReserve": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -10975,6 +10981,17 @@
   "featureCarnetsTitle": "Bonos",
   "featureChangeUnconfirmed": "El cambio se envió, pero no se pudieron recargar las funciones para confirmarlo. Vuelva a abrir la pantalla para ver el estado.",
   "featureChangedMeanwhile": "Las funciones cambiaron mientras tanto, así que no se guardó nada. Revise la lista y vuelva a intentarlo.",
+  "featureChoiceAssistantAccess": "{state, select, on{Activada a mano en la página del acceso de los asistentes el {date}} other{Desactivada a mano en la página del acceso de los asistentes el {date}}}",
+  "featureChoiceByHand": "{state, select, on{Activada a mano el {date}} other{Desactivada a mano el {date}}}",
+  "featureChoiceConfiguration": "{state, select, on{Llegó con la configuración {name}, versión {version}, el {date}} other{Desactivada con la configuración {name}, versión {version}, el {date}}}",
+  "featureChoiceCreation": "{state, select, on{Activada al crear el negocio el {date}} other{Desactivada al crear el negocio el {date}}}",
+  "featureChoiceDeployment": "{state, select, on{Llegó con la instalación el {date}} other{Desactivada con la instalación el {date}}}",
+  "featureChoiceFile": "{state, select, on{Activada con un archivo de configuración el {date}} other{Desactivada con un archivo de configuración el {date}}}",
+  "featureChoiceKind": "{state, select, on{Llegó con el tipo de negocio {kind} el {date}} other{Desactivada con el tipo de negocio {kind} el {date}}}",
+  "featureChoiceNamed": "{line}, por {person}",
+  "featureChoicePublicPage": "{state, select, on{Activada a mano en la página «Perfil público» el {date}} other{Desactivada a mano en la página «Perfil público» el {date}}}",
+  "featureChoiceSetup": "{state, select, on{Activada con la configuración inicial el {date}} other{Desactivada con la configuración inicial el {date}}}",
+  "featureChoiceSetupAssistant": "{state, select, on{Activada con la configuración inicial a través de un asistente el {date}} other{Desactivada con la configuración inicial a través de un asistente el {date}}}",
   "featureClientRecordsDesc": "El expediente de un cliente: notas guardadas en versiones que nunca se sobrescriben, y los consentimientos que el cliente dio. Un profesional lee el expediente de un cliente en torno a sus citas con ese cliente, o cuando el administrador de expedientes se lo asigna; las notas marcadas como sensibles solo las leen su autor, un profesional asignado y el administrador. Cada lectura queda registrada.",
   "featureClientRecordsTitle": "Expedientes de clientes",
   "featureCoOwner": "Copropietarios",
@@ -11781,6 +11798,8 @@
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
   },
+  "featureStockRecipesDesc": "Un plato o un lote indica sus componentes, con cantidad y merma, y la página del artículo dice cuántos se pueden hacer todavía con lo que hay en existencias.",
+  "featureStockRecipesTitle": "De qué se compone un artículo",
   "featureStockReorderDesc": "Fije un mínimo por artículo y sede: la bandeja avisa cuando las existencias lo alcanzan y una lista de reposición propone qué pedir. Desactivado: ningún punto, ninguna alerta ni lista; el libro no se ve afectado.",
   "@featureStockReorderDesc": {
     "description": "#4294 feature description"
@@ -16163,6 +16182,22 @@
     "description": "#3587 list view: one line per customer"
   },
   "invoicingYouOwe": "Usted debe {amount}",
+  "itemCompositionAdd": "Añadir un componente",
+  "itemCompositionAsItem": "Como en todo el artículo",
+  "itemCompositionEdit": "Editar los componentes",
+  "itemCompositionEmptied": "Si se guarda sin componentes, vuelve a ser un artículo corriente, con existencias propias.",
+  "itemCompositionEnough": "Alcanza para {quantity}",
+  "itemCompositionEnoughUnknown": "No se puede decir cuántos se pueden hacer: la unidad de un componente ya no se puede convertir. Edite los componentes.",
+  "itemCompositionNone": "Sin componentes: este artículo se guarda él mismo en existencias.",
+  "itemCompositionPart": "Componente",
+  "itemCompositionPer": "Cantidades para 1 {unit}",
+  "itemCompositionReadAgain": "Volver a leer los componentes",
+  "itemCompositionRemove": "Quitar este componente",
+  "itemCompositionStale": "Los componentes se han guardado mientras tanto. Lo que ha escrito sigue aquí; si vuelve a leerlos, se sustituye por lo guardado.",
+  "itemCompositionTitle": "Se compone de",
+  "itemCompositionWaste": "Merma (%)",
+  "itemCompositionWasteOnTop": "{quantity}, más {percent} de merma",
+  "itemCompositionWhole": "Todo el artículo",
   "itemGroupAssignNone": "Sin grupo",
   "itemGroupAssignTitle": "Grupo de {item}",
   "itemGroupClose": "Cerrar",
@@ -17922,6 +17957,22 @@
   "linePricesUnchecked": "Borrador guardado, pero no se pudieron volver a leer sus precios. Guárdelo de nuevo antes de continuar.",
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "lineSellsGoods": "Bien",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsHelp": "Sin respuesta, la factura no indica ni bienes ni servicios.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "lineSellsQuestion": "¿Bien o servicio?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsService": "Servicio",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
   },
   "lineServiceUnitNotOffered": "El servicio se vende en «{unit}», una unidad que su empresa no ofrece. La línea cuenta piezas.",
   "@lineServiceUnitNotOffered": {
@@ -22743,11 +22794,31 @@
   "projectsAllDocuments": "{count, plural, one{Todos los documentos ({count})} other{Todos los documentos ({count})}}",
   "projectsAllWork": "Todo el trabajo",
   "projectsAlsoChanged": "Entretanto, otra persona ha cambiado: {fields}. No se ha guardado nada; lo que usted escribió sigue aquí.",
+  "projectsAlsoPlanned": "También previsto: {work}, de {from} a {until}",
+  "projectsAlsoPlannedMore": "{more, plural, one{También previsto: {work}, de {from} a {until}, y {more} más} other{También previsto: {work}, de {from} a {until}, y {more} más}}",
   "projectsAmount": "{decimals, plural, =0{Introduzca un importe entero positivo} one{Introduzca un importe positivo con 1 decimal como máximo} other{Introduzca un importe positivo con {decimals} decimales como máximo}}",
   "projectsAmounts": "Importes sin IVA",
   "projectsAssign": "Asignar",
   "projectsAssignTitle": "¿Quién hace «{label}»?",
   "projectsBillable": "Facturable",
+  "projectsBookingCancelled": "La reserva del espacio se ha cancelado",
+  "projectsBookingCheckedIn": "Llegada registrada en el espacio reservado",
+  "projectsBookingCompleted": "El espacio reservado se ha usado",
+  "projectsBookingGone": "La reserva se ha cancelado o ya no existe.",
+  "projectsBookingLink": "Vincular esta reserva a un proyecto",
+  "projectsBookingLinkHere": "Vincular esta reserva al proyecto",
+  "projectsBookingMoved": "{state}. La reserva tiene ahora otro horario.",
+  "projectsBookingNotAllowed": "No puede reservar espacios en esta empresa.",
+  "projectsBookingNotOnTeam": "No forma parte del equipo de este proyecto.",
+  "projectsBookingNotYours": "La reserva es de otra persona.",
+  "projectsBookingOffers": "Reservas sin proyecto",
+  "projectsBookingOpen": "Abrir la reserva",
+  "projectsBookingOutside": "La reserva está fuera de las fechas del proyecto.",
+  "projectsBookingPlace": "Espacio reservado",
+  "projectsBookingReserved": "Hay un espacio reservado",
+  "projectsBookingStays": "La reserva del espacio se mantiene. Solo se cancela en la propia reserva.",
+  "projectsBookingTimes": "El día y el horario vienen de la reserva. Cámbielos allí.",
+  "projectsBookingUndecided": "La reserva aún espera una decisión.",
   "projectsBudget": "Presupuesto",
   "projectsBudgetOf": "de {budget}",
   "projectsBudgetOver": "de {budget}, por encima del presupuesto",
@@ -22868,6 +22939,12 @@
   "projectsRemoveEntry": "Quitar entrada",
   "projectsRemoveEntryTitle": "¿Quitar esta entrada?",
   "projectsRequired": "Obligatorio",
+  "projectsReserve": "Reservar un espacio",
+  "projectsReserveFor": "Para {project}: su reserva será allí un evento.",
+  "projectsReserveKept": "Su reserva es válida, pero aún no está en el proyecto. {reason}",
+  "projectsReserveLeave": "Reservar sin el proyecto",
+  "projectsReserveSeries": "Se han hecho varias reservas. Vincule las que necesite desde el proyecto o la página Tiempo.",
+  "projectsReserveWaits": "La reserva espera una decisión. Cuando sea firme, podrá vincularla desde el proyecto o la página Tiempo.",
   "projectsReviewBill": "Revisar factura del proveedor",
   "projectsReviewInvoice": "Revisar factura",
   "projectsRunsOpen": "En curso, sin fecha de fin",
@@ -27892,12 +27969,13 @@
   "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos",
+  "searchWordsFunctionStockRecipes": "receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionSubscriptionInvoices": "recurrente, cada mes, mensual",
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
   "searchWordsFunctionWorkingHours": "horario de apertura, abierto, cerrado",
   "searchWordsFunctionWorkspaceBranding": "logotipo, aspecto, diseño",
-  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener",
+  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener, reservar una sala para un proyecto, vincular una reserva",
   "searchWordsPageItems": "no está en venta, no se vende, solo se compra, vendo este artículo, compro este artículo, gratis, gratuito, regalo, consumibles",
   "@searchWordsPageItems": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
@@ -30977,6 +31055,11 @@
       }
     }
   },
+  "setupGoalCanAppointment": "Ya puede recibir su primera cita.",
+  "setupGoalCanClass": "Ya puede recibir la primera reserva de una clase.",
+  "setupGoalCanFee": "Ya puede cobrar la primera cuota de socio.",
+  "setupGoalCanInvoice": "Ya puede hacer su primera factura.",
+  "setupGoalCanPlace": "Ya puede recibir su primera reserva.",
   "setupGoalChange": "Cambiar",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -30985,6 +31068,7 @@
   "setupGoalOpenCalendar": "Abrir el calendario",
   "setupGoalOpenPlan": "Abrir el plano",
   "setupGoalReady": "Todo está listo",
+  "setupGoalUnchecked": "No se pudo comprobar",
   "setupGrowBooksAccrual": "Los ingresos cuentan al facturarse.",
   "setupGrowBooksCash": "Los ingresos cuentan al cobrarse.",
   "setupGrowBooksCurrency": "Los importes se llevan en {currency}.",
@@ -31079,6 +31163,22 @@
   "setupKioskNone": "Todavía no hay ninguna cuenta de quiosco.",
   "setupKioskPick": "Cuenta de la tableta",
   "setupKioskSaveFailed": "No se ha podido configurar el quiosco. Inténtelo de nuevo.",
+  "setupLacksClass": "Todavía no hay ninguna clase que se pueda reservar.",
+  "setupLacksCustomer": "Todavía no hay ningún cliente.",
+  "setupLacksFee": "Ninguna membresía tiene cuota todavía.",
+  "setupLacksFreeTime": "No hay ningún hueco libre que se pueda reservar.",
+  "setupLacksHours": "Todavía nadie tiene horario de trabajo.",
+  "setupLacksIdentity": "Falta su dirección o su número de empresa.",
+  "setupLacksOpenDay": "No se puede reservar ningún día de apertura.",
+  "setupLacksPayingMember": "Todavía nadie tiene una membresía con cuota.",
+  "setupLacksPlace": "No se puede reservar ningún puesto.",
+  "setupLacksPlaceInClass": "Todas las clases están completas.",
+  "setupLacksPrice": "Falta un precio.",
+  "setupLacksRoom": "Falta una sala.",
+  "setupLacksService": "Ningún servicio se ofrece con cita.",
+  "setupLacksTeacher": "La próxima clase no tiene profesor.",
+  "setupLacksVat": "La pregunta sobre el IVA sigue abierta.",
+  "setupLacksWhoOffers": "Todavía nadie ofrece este servicio.",
   "setupLaunchAnswers": "Sus respuestas",
   "@setupLaunchAnswers": {
     "description": "#2876 setup launch: setupLaunchAnswers"
@@ -31956,6 +32056,10 @@
   "standaloneFieldRental": "este alquiler no es de este cliente. Quite la línea",
   "standaloneFieldRentalCancelled": "este alquiler se canceló. Quite la línea",
   "standaloneFieldRentalTwice": "este alquiler está también en otra línea. Quite una de las dos",
+  "standaloneFieldSells": "si es un bien o un servicio",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
   "standaloneFieldService": "un servicio del catálogo que está en oferta",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -33407,6 +33511,18 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionChoose": "Elija un componente.",
+  "stockReasonCompositionDepth": "Con este componente los artículos quedarían anidados a demasiada profundidad. Indique aquí sus propios componentes en su lugar.",
+  "stockReasonCompositionHasStock": "Este artículo tiene existencias propias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero sus existencias y después indique los componentes.",
+  "stockReasonCompositionHeld": "Hay {quantity} de este artículo en existencias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero estas existencias y después indique los componentes.",
+  "stockReasonCompositionInsideItself": "Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.",
+  "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.",
+  "stockReasonCompositionQuantity": "La cantidad debe ser superior a cero.",
+  "stockReasonCompositionService": "Un servicio no tiene existencias y no puede ser un componente. Elija una mercancía.",
+  "stockReasonCompositionTwice": "Este componente está dos veces en la lista. Ponga las dos cantidades en una sola línea.",
+  "stockReasonCompositionUnitFactor": "Esta unidad no se puede convertir a la unidad en que se guarda el componente. Elija otra unidad o añada la conversión al componente.",
+  "stockReasonCompositionVariant": "Este componente tiene variantes: elija una.",
+  "stockReasonCompositionWaste": "La merma es un porcentaje de 0 a menos de 100.",
   "stockReasonConversionSameUnit": "Una conversión necesita dos unidades distintas.",
   "@stockReasonConversionSameUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"

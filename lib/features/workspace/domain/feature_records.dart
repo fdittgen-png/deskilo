@@ -53,6 +53,7 @@ const Set<WorkspaceFeature> featuresWithRecords = {
   WorkspaceFeature.stockLots,
   WorkspaceFeature.stockManagement,
   WorkspaceFeature.stockReceiving,
+  WorkspaceFeature.stockRecipes,
   WorkspaceFeature.stockReturns,
   WorkspaceFeature.stockTags,
   WorkspaceFeature.stockTakeOut,

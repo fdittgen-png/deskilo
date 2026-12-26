@@ -27,10 +27,13 @@ begin
   v_pair := case when p_with_twin then gen_random_uuid() else null end;
   insert into public.workspaces
     (name, country_code, currency_code, timezone, created_by, environment,
-     pair_id, feature_flags)
+     pair_id)
   values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
-          auth.uid(), coalesce(p_environment, 'dev'), v_pair, v_flags)
+          auth.uid(), coalesce(p_environment, 'dev'), v_pair)
   returning id into ws_id;
+  if v_flags <> '{}'::jsonb then
+    perform public.feature_flags_write(ws_id, v_flags, null, '{"source": "creation"}'::jsonb);
+  end if;
   -- #5287: a currency withdrawn on or before the new workspace's own day is refused; the creation rolls back.
   perform public.refuse('DKR04', jsonb_build_object('currency', c.code, 'withdrawn_on', c.withdrawn_on),
       format('the currency %s was withdrawn on %s', c.code, c.withdrawn_on))
@@ -47,10 +50,13 @@ begin
     v_other := case when coalesce(p_environment, 'dev') = 'dev' then 'prod' else 'dev' end;
     insert into public.workspaces
       (name, country_code, currency_code, timezone, created_by, environment,
-       pair_id, feature_flags)
+       pair_id)
     values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
-            auth.uid(), v_other, v_pair, v_flags)
+            auth.uid(), v_other, v_pair)
     returning id into twin_id;
+    if v_flags <> '{}'::jsonb then
+      perform public.feature_flags_write(twin_id, v_flags, null, '{"source": "creation"}'::jsonb);
+    end if;
     insert into public.members (workspace_id, user_id, is_admin, is_owner, origin, subscription_pct)
     values (twin_id, auth.uid(), true, true, 'founder', 0);
     update public.members set member_number = public.next_document_number(twin_id, 'member')

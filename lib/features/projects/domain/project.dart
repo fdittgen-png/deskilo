@@ -6,6 +6,8 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 
+import 'project_booking.dart';
+
 /// What one editor files: a project, or one kind of entry on a project.
 enum ProjectKind {
   project('Project'),
@@ -175,6 +177,7 @@ class ProjectEntry {
     this.unit,
     this.item,
     this.variant,
+    this.booking,
   });
 
   final String id, project, label, day;
@@ -204,6 +207,9 @@ class ProjectEntry {
 
   /// The ids of the business's item a sale is of, and of its variant.
   final String? item, variant;
+
+  /// The booking of a place it was made of; null for an entry without one.
+  final ProjectBooking? booking;
 
   /// When it shows on the calendar; null for an entry with no time.
   final DateTime? atTime;
@@ -263,9 +269,14 @@ class ProjectEntry {
 /// Time a member recorded that counts for nothing yet: it waits for a decision, or was [returned] to them.
 typedef ProjectWaitingTime = ({ProjectEntry entry, bool returned});
 
-/// Every project of a workspace and every entry on them, as read.
+/// What a page read of a workspace's projects: the projects, the entries of one of them or of some days, or both.
 class ProjectBook {
-  const ProjectBook({required this.projects, required this.entries, this.waiting = const []});
+  const ProjectBook({
+    this.projects = const [],
+    this.entries = const [],
+    this.waiting = const [],
+    this.lastCosts = const {},
+  });
 
   final List<Project> projects;
 
@@ -274,6 +285,14 @@ class ProjectBook {
 
   /// The members' time that does not count yet: kept apart from [entries], so no total and no invoice ever holds it.
   final List<ProjectWaitingTime> waiting;
+
+  /// What each supplier asked last for an hour before VAT, on any project of the workspace, by the supplier's id. Empty for
+  /// a person who may not see it.
+  final Map<String, ExactDecimal> lastCosts;
+
+  /// These projects with the entries of [work], which was read apart from them.
+  ProjectBook withWork(ProjectBook work) =>
+      ProjectBook(projects: projects, entries: work.entries, waiting: work.waiting, lastCosts: work.lastCosts);
 
   /// The time on [project] that does not count yet, what waits before what was returned.
   List<ProjectWaitingTime> waitingOf(String project) {
@@ -309,7 +328,7 @@ class ProjectBook {
       for (final e in entries)
         if (e.kind == ProjectKind.time && e.supplier == supplier && e.costNet != null) e,
     ]..sort((a, b) => b.day.compareTo(a.day));
-    return (costs.where((e) => e.project == project).firstOrNull ?? costs.firstOrNull)?.costNet;
+    return costs.where((e) => e.project == project).firstOrNull?.costNet ?? lastCosts[supplier];
   }
 
   /// The entries that show on the calendar between [from] and [to] (half-open): the dated work, a recorded time or
@@ -318,6 +337,14 @@ class ProjectBook {
   List<ProjectEntry> timedBetween(DateTime from, DateTime to, {String? recordedBy, String? worker}) => [
     for (final e in entries)
       if (e.atTime case final at? when !at.isBefore(from) && at.isBefore(to))
+        if ((recordedBy == null || e.recordedBy == recordedBy) && (worker == null || e.worker == worker)) e,
+  ];
+
+  /// The planned events without an hour on the days [within] holds, which the calendar shows as whole days; [recordedBy]
+  /// and [worker] narrow them as they do [timedBetween]. Time and sales without an hour are done and stay off.
+  List<ProjectEntry> wholeDays(bool Function(DateTime day) within, {String? recordedBy, String? worker}) => [
+    for (final e in entries)
+      if (e.kind == ProjectKind.event && e.atTime == null && within(DateTime.parse(e.day)))
         if ((recordedBy == null || e.recordedBy == recordedBy) && (worker == null || e.worker == worker)) e,
   ];
 }

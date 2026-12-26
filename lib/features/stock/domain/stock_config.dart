@@ -320,10 +320,17 @@ final class StockConfigStale extends StockConfigFailure {
 /// [reason] (`factorInvalid`, `codeDuplicate`, `locationCycle`, ...), read from
 /// the server's wire name at the data boundary (#4402).
 final class StockConfigRefused extends StockConfigFailure {
-  const StockConfigRefused(this.field, this.reason, {this.holder});
+  const StockConfigRefused(this.field, this.reason, {this.quantity, this.unit, this.levels, this.holder});
 
   final String field;
   final StockRefusal reason;
+
+  /// How much is in stock and in which unit, where that is why it was refused and the person may know it.
+  final ExactQuantity? quantity;
+  final String? unit;
+
+  /// How many levels of components there may be, where the server says so.
+  final int? levels;
 
   /// The item that has the code already, where the refusal is about one and names it.
   final StockCodeHolder? holder;

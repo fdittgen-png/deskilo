@@ -55,6 +55,8 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         unawaited(context.push('${Routes.sessionBooking}?session=$id'));
       case ProjectLink(:final id): // the project's page, where the piece of work stands
         openRecordFrom(context, Routes.moneyProject(id, tab: ProjectTab.work));
+      case MemberTimeLink(): // a member's own work: the page where they record it
+        unawaited(context.push(Routes.memberTime));
       case LedgerLink(:final period):
         // #720 — a payment lands on the Payments face of that month.
         ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.payments);

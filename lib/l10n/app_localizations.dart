@@ -770,6 +770,18 @@ abstract class AppLocalizations {
   /// **'Credit on account'**
   String get accountCredit;
 
+  /// The state of a credit note in a person's own activity: it was issued
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note issued'**
+  String get accountCreditNoteIssued;
+
+  /// The state of a credit note in a person's own activity: it was voided
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note voided'**
+  String get accountCreditNoteVoided;
+
   /// Account card hint shown when credit and open invoices coexist (#512)
   ///
   /// In en, this message translates to:
@@ -22420,6 +22432,12 @@ abstract class AppLocalizations {
   /// **'Coffee beans'**
   String get demoNameCoffeeBeans;
 
+  /// an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee gift set'**
+  String get demoNameCoffeeSet;
+
   /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -32284,6 +32302,77 @@ abstract class AppLocalizations {
   /// **'The features changed meanwhile, so nothing was written. Check the list and switch again.'**
   String get featureChangedMeanwhile;
 
+  /// In the detail of a function: the switch was set on the page that lets assistants in. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on by hand on the page of the assistants’ access on {date}} other{Switched off by hand on the page of the assistants’ access on {date}}}'**
+  String featureChoiceAssistantAccess(String state, String date);
+
+  /// In the detail of a function: a person pressed the switch on Features. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on by hand on {date}} other{Switched off by hand on {date}}}'**
+  String featureChoiceByHand(String state, String date);
+
+  /// In the detail of a function: a saved configuration was applied. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Came with the configuration {name}, version {version}, on {date}} other{Switched off with the configuration {name}, version {version}, on {date}}}'**
+  String featureChoiceConfiguration(
+    String state,
+    String name,
+    String version,
+    String date,
+  );
+
+  /// In the detail of a function: the business was created with this switch. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on when the business was created, on {date}} other{Switched off when the business was created, on {date}}}'**
+  String featureChoiceCreation(String state, String date);
+
+  /// In the detail of a function: the switch came with the installation of the server. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Came with the installation on {date}} other{Switched off with the installation on {date}}}'**
+  String featureChoiceDeployment(String state, String date);
+
+  /// In the detail of a function: the file of a configuration was read in. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on with a configuration file on {date}} other{Switched off with a configuration file on {date}}}'**
+  String featureChoiceFile(String state, String date);
+
+  /// In the detail of a function: the switches of a kind of business were taken over; kind is its name. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Came with the kind of business {kind} on {date}} other{Switched off with the kind of business {kind} on {date}}}'**
+  String featureChoiceKind(String state, String kind, String date);
+
+  /// The line of who chose a switch, followed by the person who set it by hand
+  ///
+  /// In en, this message translates to:
+  /// **'{line}, by {person}'**
+  String featureChoiceNamed(String line, String person);
+
+  /// In the detail of a function: the switch was set on the page of the public profile; the page keeps its name. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on by hand on the page “Public profile” on {date}} other{Switched off by hand on the page “Public profile” on {date}}}'**
+  String featureChoicePublicPage(String state, String date);
+
+  /// In the detail of a function: the setup in the app set the switch. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on with the setup on {date}} other{Switched off with the setup on {date}}}'**
+  String featureChoiceSetup(String state, String date);
+
+  /// In the detail of a function: the setup through an assistant set the switch. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on with the setup through an assistant on {date}} other{Switched off with the setup through an assistant on {date}}}'**
+  String featureChoiceSetupAssistant(String state, String date);
+
   /// #4182 what the feature does
   ///
   /// In en, this message translates to:
@@ -34479,6 +34568,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receiving into stock'**
   String get featureStockReceivingTitle;
+
+  /// what the feature switch stockRecipes does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'A dish or a kit names its components, with quantity and waste, and the item\'s page says how many can still be made from what is in stock.'**
+  String get featureStockRecipesDesc;
+
+  /// the name of the feature switch stockRecipes
+  ///
+  /// In en, this message translates to:
+  /// **'What an item is made of'**
+  String get featureStockRecipesTitle;
 
   /// #4294 feature description
   ///
@@ -45577,6 +45678,102 @@ abstract class AppLocalizations {
   /// **'You owe {amount}'**
   String invoicingYouOwe(String amount);
 
+  /// button in the form that adds a component
+  ///
+  /// In en, this message translates to:
+  /// **'Add a component'**
+  String get itemCompositionAdd;
+
+  /// said for a variant that has no components of its own: those of the item count for it
+  ///
+  /// In en, this message translates to:
+  /// **'As for the whole item'**
+  String get itemCompositionAsItem;
+
+  /// button that opens the form of the components
+  ///
+  /// In en, this message translates to:
+  /// **'Edit components'**
+  String get itemCompositionEdit;
+
+  /// in the form after the last component was taken out: what saving does
+  ///
+  /// In en, this message translates to:
+  /// **'Saved without components, this is an ordinary item again, with stock of its own.'**
+  String get itemCompositionEmptied;
+
+  /// how many of the item can still be made from the components in stock; quantity is a formatted number
+  ///
+  /// In en, this message translates to:
+  /// **'Enough for {quantity}'**
+  String itemCompositionEnough(String quantity);
+
+  /// said instead of 'enough for' when the unit of a component lost its conversion
+  ///
+  /// In en, this message translates to:
+  /// **'How many can be made cannot be said: the unit of a component is no longer convertible. Edit the components.'**
+  String get itemCompositionEnoughUnknown;
+
+  /// said on the item's page while no components are named
+  ///
+  /// In en, this message translates to:
+  /// **'No components: this item is kept in stock itself.'**
+  String get itemCompositionNone;
+
+  /// label of the choice of a component
+  ///
+  /// In en, this message translates to:
+  /// **'Component'**
+  String get itemCompositionPart;
+
+  /// above the components in the form: the quantities are for one unit of the item
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities for 1 {unit}'**
+  String itemCompositionPer(String unit);
+
+  /// button in the form after somebody else changed the components: shows theirs instead of what was typed
+  ///
+  /// In en, this message translates to:
+  /// **'Read the components anew'**
+  String get itemCompositionReadAgain;
+
+  /// button in the form that takes one component out
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this component'**
+  String get itemCompositionRemove;
+
+  /// In the form of an item's components: another save came first; the button beside it reads the components anew
+  ///
+  /// In en, this message translates to:
+  /// **'The components were saved meanwhile. What you typed is still here; reading them anew replaces it with what was saved.'**
+  String get itemCompositionStale;
+
+  /// heading of the card on an item's page that says what the item is made of; also the title of its form
+  ///
+  /// In en, this message translates to:
+  /// **'Made of'**
+  String get itemCompositionTitle;
+
+  /// label of the field for what is lost of a component, in percent, added on top
+  ///
+  /// In en, this message translates to:
+  /// **'Waste (%)'**
+  String get itemCompositionWaste;
+
+  /// beside the quantity of a component: the formatted quantity with its unit, then the formatted percentage lost on top
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}, plus {percent} waste'**
+  String itemCompositionWasteOnTop(String quantity, String percent);
+
+  /// heading over the components that count for every variant without its own
+  ///
+  /// In en, this message translates to:
+  /// **'The whole item'**
+  String get itemCompositionWhole;
+
   /// #4361 G12 item groups: itemGroupAssignNone
   ///
   /// In en, this message translates to:
@@ -49659,6 +49856,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
   String get linePricesUnchecked;
+
+  /// Answer to lineSellsQuestion: the line sells goods
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get lineSellsGoods;
+
+  /// Help under lineSellsQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Without an answer the invoice states neither goods nor services.'**
+  String get lineSellsHelp;
+
+  /// Question on a line typed freely of a quote, an order or an invoice: what the line sells
+  ///
+  /// In en, this message translates to:
+  /// **'Goods or service?'**
+  String get lineSellsQuestion;
+
+  /// Answer to lineSellsQuestion: the line sells a service
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get lineSellsService;
 
   /// Under the unit of a line whose service is sold in a unit the business does not offer
   ///
@@ -66535,6 +66756,23 @@ abstract class AppLocalizations {
   /// **'Meanwhile somebody else changed: {fields}. Nothing was saved; what you typed is still here.'**
   String projectsAlsoChanged(String fields);
 
+  /// Under the hour of an event: project work the person already has at that hour
+  ///
+  /// In en, this message translates to:
+  /// **'Also planned: {work}, {from} to {until}'**
+  String projectsAlsoPlanned(String work, String from, String until);
+
+  /// Under the hour of an event: the first of several pieces of project work the person already has then, and how many more
+  ///
+  /// In en, this message translates to:
+  /// **'{more, plural, one{Also planned: {work}, {from} to {until}, and {more} more} other{Also planned: {work}, {from} to {until}, and {more} more}}'**
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  );
+
   /// Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.
   ///
   /// In en, this message translates to:
@@ -66564,6 +66802,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Billable'**
   String get projectsBillable;
+
+  /// State of an event whose booking was cancelled; the event stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking of the place was cancelled'**
+  String get projectsBookingCancelled;
+
+  /// State of an event whose person is at the reserved place.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at the reserved place'**
+  String get projectsBookingCheckedIn;
+
+  /// State of an event whose reserved place was used and left.
+  ///
+  /// In en, this message translates to:
+  /// **'The reserved place was used'**
+  String get projectsBookingCompleted;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking was cancelled or is no longer there.'**
+  String get projectsBookingGone;
+
+  /// Button on such a booking on the page Time; a choice of projects may follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this booking to a project'**
+  String get projectsBookingLink;
+
+  /// Button on such a booking on the page of one project.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this booking to the project'**
+  String get projectsBookingLinkHere;
+
+  /// Said of an event whose booking has other times than the event; state is what is said of the booking, such as A place is reserved.
+  ///
+  /// In en, this message translates to:
+  /// **'{state}. The booking has other times now.'**
+  String projectsBookingMoved(String state);
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not book places in this business.'**
+  String get projectsBookingNotAllowed;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not on the team of this project.'**
+  String get projectsBookingNotOnTeam;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking belongs to somebody else.'**
+  String get projectsBookingNotYours;
+
+  /// Heading over standing bookings that belong to no project yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings without a project'**
+  String get projectsBookingOffers;
+
+  /// Button that opens the booking an event was made of.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the booking'**
+  String get projectsBookingOpen;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking lies outside the dates of the project.'**
+  String get projectsBookingOutside;
+
+  /// Name of an event made of a booking whose place has no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved place'**
+  String get projectsBookingPlace;
+
+  /// State of an event that was made of a booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'A place is reserved'**
+  String get projectsBookingReserved;
+
+  /// In the question before an event made of a booking is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking of the place stays. It is cancelled only on the booking itself.'**
+  String get projectsBookingStays;
+
+  /// In the form that makes time of an event with a booking: why its day, hour and length cannot be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The day and the times come from the booking. Change them there.'**
+  String get projectsBookingTimes;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking still waits for a decision.'**
+  String get projectsBookingUndecided;
 
   /// A figure of a project: what was done, against its budget.
   ///
@@ -67289,6 +67635,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Required'**
   String get projectsRequired;
+
+  /// Button on a project and on the page Time that opens the booking of a place for the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve space'**
+  String get projectsReserve;
+
+  /// Line above the booking page while a place is booked for a project.
+  ///
+  /// In en, this message translates to:
+  /// **'For {project}: your booking becomes an event there.'**
+  String projectsReserveFor(String project);
+
+  /// Said when the place was booked but the event could not be filed on the project; reason is a whole sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking stands, but it is not on the project yet. {reason}'**
+  String projectsReserveKept(String reason);
+
+  /// Button that books without the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Book without the project'**
+  String get projectsReserveLeave;
+
+  /// Said after booking a repeat for a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Several bookings were made. Link the ones you need from the project or the page Time.'**
+  String get projectsReserveSeries;
+
+  /// Said after booking for a project when the booking awaits a decision.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking waits for a decision. Once it stands, the project and the page Time offer to link it.'**
+  String get projectsReserveWaits;
 
   /// Button that opens the supplier bill made from a project entry.
   ///
@@ -80363,6 +80745,12 @@ abstract class AppLocalizations {
   /// **'inventory, warehouse, products'**
   String get searchWordsFunctionStockManagement;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'recipe, ingredients, bill of materials, BOM, kit, bundle, set, dish, menu, components, portions left'**
+  String get searchWordsFunctionStockRecipes;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Reorder points"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -80396,7 +80784,7 @@ abstract class AppLocalizations {
   /// Time of members on projects: searchWordsMemberTime.
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop'**
+  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking'**
   String get searchWordsMemberTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation
@@ -90256,6 +90644,36 @@ abstract class AppLocalizations {
   /// **'Because your goal is {milestone}.'**
   String setupGoalBecause(String milestone);
 
+  /// Setup: the first appointment can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first appointment.'**
+  String get setupGoalCanAppointment;
+
+  /// Setup: the first booking of a class can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first class booking.'**
+  String get setupGoalCanClass;
+
+  /// Setup: the first membership fee can be charged now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can charge your first membership fee.'**
+  String get setupGoalCanFee;
+
+  /// Setup: the first invoice can be written now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write your first invoice.'**
+  String get setupGoalCanInvoice;
+
+  /// Setup: the first booking of a place can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first booking.'**
+  String get setupGoalCanPlace;
+
   /// #3076 — opens the screen where the space's levels, and so its goal, are chosen.
   ///
   /// In en, this message translates to:
@@ -90285,6 +90703,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything is ready'**
   String get setupGoalReady;
+
+  /// Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be checked'**
+  String get setupGoalUnchecked;
 
   /// #2875 setup grow steps: setupGrowBooksAccrual
   ///
@@ -90849,6 +91273,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The kiosk could not be set up. Try again.'**
   String get setupKioskSaveFailed;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'No coming class can be booked yet.'**
+  String get setupLacksClass;
+
+  /// Setup: what is missing before the first invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no customer yet.'**
+  String get setupLacksCustomer;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'No membership has a fee yet.'**
+  String get setupLacksFee;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No free time can be booked.'**
+  String get setupLacksFreeTime;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has working hours yet.'**
+  String get setupLacksHours;
+
+  /// Setup: what is missing before the first invoice: the seller's address or company number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address or your number is missing.'**
+  String get setupLacksIdentity;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No open day can be booked.'**
+  String get setupLacksOpenDay;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has a membership with a fee yet.'**
+  String get setupLacksPayingMember;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No place can be booked.'**
+  String get setupLacksPlace;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class is full.'**
+  String get setupLacksPlaceInClass;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'A price is missing.'**
+  String get setupLacksPrice;
+
+  /// Setup: what is missing before the first booking of a class or an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'A room is missing.'**
+  String get setupLacksRoom;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No service is offered as an appointment.'**
+  String get setupLacksService;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'The next class has no teacher.'**
+  String get setupLacksTeacher;
+
+  /// Setup: what is missing before the first invoice: whether the business charges VAT is not answered.
+  ///
+  /// In en, this message translates to:
+  /// **'The question about VAT is open.'**
+  String get setupLacksVat;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody offers this service yet.'**
+  String get setupLacksWhoOffers;
 
   /// #2876 setup launch: setupLaunchAnswers
   ///
@@ -94605,6 +95125,12 @@ abstract class AppLocalizations {
   /// **'this rental is on another line too. Remove one of the two'**
   String get standaloneFieldRentalTwice;
 
+  /// A part of a line that is missing or wrong, in the list of what an invoice still needs
+  ///
+  /// In en, this message translates to:
+  /// **'whether it is goods or a service'**
+  String get standaloneFieldSells;
+
   /// #4510 FIN-05 service catalogue as a line source: standaloneFieldService
   ///
   /// In en, this message translates to:
@@ -97820,6 +98346,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two variants have the same combination.'**
   String get stockReasonCombinationDuplicate;
+
+  /// At a line of the components whose item was not chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a component.'**
+  String get stockReasonCompositionChoose;
+
+  /// why a component was refused, when the largest number of levels was not told
+  ///
+  /// In en, this message translates to:
+  /// **'With this component the items would be nested too deep. Name its own components here instead.'**
+  String get stockReasonCompositionDepth;
+
+  /// why components were refused, when the quantity in stock may not be told
+  ///
+  /// In en, this message translates to:
+  /// **'This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.'**
+  String get stockReasonCompositionHasStock;
+
+  /// why components were refused: how much of the item is in stock (the formatted quantity with its unit) and what to do
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.'**
+  String stockReasonCompositionHeld(String quantity);
+
+  /// why a component was refused: it is the item itself or is made of it
+  ///
+  /// In en, this message translates to:
+  /// **'An item cannot be made of itself, and this component is or contains the item. Choose another one.'**
+  String get stockReasonCompositionInsideItself;
+
+  /// why a component was refused: levels is the largest number of levels, told by the server
+  ///
+  /// In en, this message translates to:
+  /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
+  String stockReasonCompositionLevels(String levels);
+
+  /// why the quantity of a component was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity must be above zero.'**
+  String get stockReasonCompositionQuantity;
+
+  /// why a component was refused: it is a service, which has no stock
+  ///
+  /// In en, this message translates to:
+  /// **'A service has no stock and cannot be a component. Choose goods.'**
+  String get stockReasonCompositionService;
+
+  /// why a component was refused: it stands in the list already
+  ///
+  /// In en, this message translates to:
+  /// **'This component stands in the list twice. Put both quantities in one line.'**
+  String get stockReasonCompositionTwice;
+
+  /// why a component was refused: its unit has no conversion to the unit it is stocked in
+  ///
+  /// In en, this message translates to:
+  /// **'This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.'**
+  String get stockReasonCompositionUnitFactor;
+
+  /// At a component that comes in variants, of which none was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'This component has variants: choose one.'**
+  String get stockReasonCompositionVariant;
+
+  /// why the waste of a component was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Waste is a percentage from 0 to below 100.'**
+  String get stockReasonCompositionWaste;
 
   /// #4479 the units of measure: a text under a field the server refused
   ///

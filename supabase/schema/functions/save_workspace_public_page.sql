@@ -64,7 +64,8 @@ begin
  end if;
  insert into public.workspace_public_pages(workspace_id,document,published) values(p_workspace,v_doc,p_published)
  on conflict(workspace_id) do update set document=excluded.document,published=excluded.published;
- update public.workspaces set feature_flags=feature_flags || jsonb_build_object('publicListings',p_published) where id=p_workspace;
+ perform public.feature_flags_write(p_workspace, jsonb_build_object('publicListings', p_published), null,
+  '{"source": "by_hand", "place": "public_page"}'::jsonb);
  if not p_published then delete from public.public_workspace_cards where workspace_id=p_workspace; end if;
  return public.public_workspace_document(p_workspace);
 end;

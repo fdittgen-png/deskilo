@@ -962,7 +962,7 @@ You want your invoices to look like yours: logo, layout, wording.
 - The template changes the PDF only. The e-invoice XML is never touched.
 - An issued invoice keeps the original it was issued with: a template changed later changes only the invoices issued after it. Pictures that make an invoice larger than an original may be keep its original from being kept; use smaller pictures.
 - Anyone with permission to design documents can do this.
-- A template that does not render never blocks a document: the built-in layout takes over.
+- A template that does not render never blocks a document: the built-in layout takes over. It prints the lines required by law under the totals, such as when the VAT falls due, the payment terms and the late penalties; so do regrouped invoices printed behind an invoice.
 
 **See also:** [The report editor](help:user.money.reports.editor)
 
@@ -1167,6 +1167,10 @@ You make a project for a customer, record the work done on it, and see what it s
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](app:/calendar): its project opens on this tab, where that work stands.
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- **Reserve space.** On the tab **Work**, **Reserve space** opens the [booking page](help:user.reserve.book) for the project. Choose the place and the time as always. Once the booking stands, the project shows an event with its day and its times. **Book without the project** makes a booking alone. The button is there while bookings are on and you may make them.
+- **One booking, one event.** An event with a reserved place takes its day and its times from the booking: change them there, with **Open the booking**. If the booking is cancelled, the event stays and says so. If you remove the event, the booking stays. Whoever may not see the booking reads only **A place is reserved**.
+- **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
+- **Already busy?** When you enter an event at an hour at which that person has other work, the form says **Also planned** with that work. It is a hint; you can save all the same.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
 - **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](help:user.invoicing.project-time). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
 - **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](app:/events).
@@ -1219,6 +1223,7 @@ Without a timer, tap **Record time** beside **My time** and fill in the same for
 - **Discard** removes a time you have not saved, for good.
 - **Before you save.** Nobody else sees the time, and it counts for nothing.
 - **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **A room for your work.** **Reserve space** on the page **Time** opens the [booking page](help:user.reserve.book); your booking becomes one of **My assignments**. **Link this booking to a project** does the same for a booking you made before. Time you record from it takes its day and its times from the booking.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
 - **Accepted** time counts for the project, and you can no longer change it. Where your business asks for no decision, your time is accepted as soon as you save it.

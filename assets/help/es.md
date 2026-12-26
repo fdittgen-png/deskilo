@@ -616,7 +616,9 @@ La guía de configuración lleva su empresa a su primer objetivo: la primera fac
 3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
 4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
 5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
-6. Cuando la tarjeta diga **Todo está listo**, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+6. Cuando la tarjeta diga **Ya puede recibir su primera reserva.** o lo mismo sobre su factura o su cuota, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+
+La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
 *El primer objetivo de cada tipo de negocio*
 
@@ -1158,7 +1160,7 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, clases, avi
 
 - Todos en el espacio ven las reservas en **Plazas**, porque el plano muestra la ocupación a todos. Los mensajes y el dinero permanecen privados para usted y para las personas que las reglas del espacio permitan.
 - Con el permiso de finanzas o de miembros, usted abre el calendario de otro miembro en **Filtros**. Lo que el servidor no permite se nombra encima de los días y nunca parece un día vacío.
-- Si usted emite facturas desde Ventas, el trabajo de proyecto con fecha y hora, como el tiempo registrado, figura en el Calendario y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera.
+- El trabajo de proyecto figura en el Calendario en su día y abre su proyecto: el trabajo con hora, a esa hora; un evento sin hora, al principio de su día. Si usted emite facturas desde Ventas, ve el trabajo de toda la empresa. Los demás miembros de un equipo ven sus propios eventos y tiempos, que llevan a la página **Tiempo**.
 - Su espacio puede limitar el Calendario a las reservas o a una lista.
 
 **Véase también:** [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views) · [Mover o alargar una reserva en el Calendario](help:user.reserve.calendar-move) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file)
@@ -3741,6 +3743,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 - Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
 - El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
+- Una empresa francesa que cobra IVA ve **¿Bien o servicio?** en una línea escrita con palabras. Su factura indica entonces si factura bienes, servicios o ambos; mientras una línea quede sin respuesta, no indica nada. Un artículo o un servicio del catálogo y un alquiler lo dicen por sí mismos.
 - La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
 - El precio acordado con un cliente vale también en una factura, aunque la empresa no use ni presupuestos ni pedidos. Si el precio no se puede leer, un precio que usted escribió se queda, y la línea dice **No se pudo leer el precio configurado. Inténtelo de nuevo.**; ningún otro precio ocupa su lugar.
 - El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.
@@ -3790,7 +3793,7 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 - Nunca más de lo facturado. Una línea puede abonarse en varias rectificativas, pero nunca más allá de su cantidad facturada; la rectificativa que toma lo último de una línea toma exactamente lo que queda de su importe.
 - Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, **Saldada: 3559,20 € pagados, 177,60 € acreditados**, y su rectificativa **Descontada de la factura**.
 - Solo se devuelve lo que el cliente pagó de más. **Pagar reembolsos** en **Pendiente** cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces **Usted debe** con el importe.
-- Dónde encontrarla. El filtro **Facturas rectificativas** sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra **Facturado** de su mes. En **Lo que pasó**, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.
+- Dónde encontrarla. El filtro **Facturas rectificativas** sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo, o de 0,00 cuando la mercancía devuelta y su depósito se compensan; reducen la cifra **Facturado** de su mes. En **Lo que pasó**, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.
 - Los productos van adonde usted elija. Para productos dañados se propone **El cliente se los queda**; si no, **De vuelta a su ubicación**. Los que vuelven se registran como devolución del cliente de la rectificativa, nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
 - Qué se imprime. El cliente lee la factura corregida, las líneas abonadas con su IVA y el motivo.
 - Rectificativas desactivadas. **Más** muestra entonces **Emitir una rectificativa (desactivado)**. Púlselo y elija **Activar y continuar**. Para ello necesita el derecho **Editar la configuración del espacio**; sin él, lee quién puede hacerlo.
@@ -4255,6 +4258,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
+- **Se compone de**, donde el negocio lo usa: los componentes de un plato o de un lote, y cuántos se pueden hacer todavía. **Editar los componentes** los cambia. Lea [De qué se compone un artículo](help:user.money.stock.composition).
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
 
 **Conviene saber**
@@ -4265,6 +4269,34 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 
 **Véase también:** [El registro de artículos](help:user.money.stock.registry) · [Grupos de artículos](help:user.money.stock.groups)
+
+### De qué se compone un artículo
+
+**Público:** Administrador/a · Propietario
+
+Vende algo que usted mismo prepara, un plato o un lote de regalo, y quiere saber cuántos puede hacer todavía con lo que hay en existencias.
+
+Abra el artículo en **Stock → Artículos** (requiere la función *De qué se compone un artículo*). La tarjeta **Se compone de** enumera sus componentes.
+
+1. Elija **Editar los componentes** y el primer **Componente**. Indique la **Cantidad** que entra en una unidad del artículo, su **Unidad** y la **Merma (%)**.
+2. **Añadir un componente** añade el siguiente, **Quitar este componente** retira uno.
+3. Guarde. La tarjeta muestra los componentes y, por ejemplo, **Alcanza para 14**.
+
+- **Cantidad y unidad.** Puede usar cualquier unidad desde la que se convierta el componente, por ejemplo gramos de una harina que se guarda en kilos.
+- **La merma** es lo que se pierde por el camino. Se suma a la cantidad: 0,25 kg con un 2 % de merma necesitan 0,255 kg.
+- **Alcanza para** se calcula con lo que hay en sus propias ubicaciones, merma incluida. Decide el componente que se acaba primero. Solo lee este número quien puede ver el stock. Cuando una unidad ya no se puede convertir, la tarjeta lo dice en lugar de mostrar un número.
+- **Variantes.** Una variante sin componentes propios se hace **Como en todo el artículo**. **Editar los componentes** bajo la variante le da los suyos.
+- **Artículos hechos de artículos.** Un componente puede estar compuesto a su vez: los artículos se pueden anidar hasta cinco niveles, y cada componente está una sola vez en una lista.
+- **Sin existencias propias.** Un artículo compuesto no se guarda en existencias. Mientras las haya, el formulario rechaza los componentes y dice cuántas son: agótelas o retírelas primero. Cuando se quita el último componente, vuelve a ser un artículo corriente.
+
+**Conviene saber**
+
+- La venta de un artículo así todavía no retira sus componentes de las existencias.
+- Los componentes guardados nunca se sobrescriben: cada vez que guarda se crea una lista nueva, que rige desde su día.
+- Cambiar los componentes requiere el derecho de gestionar los servicios o el de gestionar el stock. Quien solo puede ver el stock lee la tarjeta, sin el botón.
+- Si otra persona ha guardado los componentes mientras tanto, lo que usted ha escrito sigue en el formulario. **Volver a leer los componentes** muestra los suyos.
+
+**Véase también:** [La página de un artículo](help:user.money.stock.item) · [El registro de artículos](help:user.money.stock.registry)
 
 ### Nuevo artículo y Editar el artículo
 
@@ -4745,6 +4777,7 @@ Pertenece a varios espacios y quiere ver todas sus facturas, pagos y recordatori
 **Conviene saber**
 
 - **Pendiente** pone primero lo vencido y después lo que está por pagar. Dice «Nada que pagar — está al día» cuando no debe nada.
+- **Su saldo a favor** aparece allí al final: las facturas rectificativas que una empresa aún debe devolverle, cada una con lo que queda de ella, y su suma encima de la lista. Una que solo redujo una factura que usted no había pagado está en **Pagadas** y dice **Descontada de la factura**.
 - **Recordatorios** enumera los recordatorios que ha recibido, con su nivel.
 - Desde la misma pantalla se accede al historial completo, al uso y a otros servidores.
 - Una factura aún por pagar muestra **Referencia que indicar**: la referencia impresa en la factura, fijada al emitirla. Cópiela con el botón de copiar e indíquela en su transferencia, para que la empresa encuentre su pago en su extracto. Una factura más antigua, o de un servidor que no la indica, no muestra ninguna.
@@ -8484,7 +8517,7 @@ Quiere que sus facturas se parezcan a usted: logotipo, maquetación, redacción.
 - La plantilla cambia solo el PDF. El XML de la factura electrónica nunca se toca.
 - Una factura emitida conserva el original con el que se emitió: una plantilla cambiada después solo cambia las facturas emitidas más tarde. Las imágenes que hacen una factura más grande de lo que puede ser un original impiden conservar su original; use imágenes más pequeñas.
 - Puede hacerlo cualquier persona con permiso para diseñar documentos.
-- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada.
+- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada. Esta imprime bajo los totales las menciones exigidas por la ley, como cuándo se devenga el IVA, las condiciones de pago y los recargos por demora; también lo hacen las facturas agrupadas que se imprimen detrás de una factura.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor)
 
@@ -8668,6 +8701,10 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](app:/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
+- **Reservar un espacio.** En la pestaña **Trabajo**, **Reservar un espacio** abre la [página de reserva](help:user.reserve.book) para el proyecto. Elija el espacio y el horario como siempre. Cuando la reserva es firme, el proyecto muestra un evento con su día y su horario. **Reservar sin el proyecto** hace solo una reserva. El botón está mientras las reservas estén activadas y usted pueda hacerlas.
+- **Una reserva, un evento.** Un evento con un espacio reservado toma el día y el horario de la reserva: cámbielos allí, con **Abrir la reserva**. Si la reserva se cancela, el evento se queda y lo indica. Si quita el evento, la reserva se mantiene. Quien no puede ver la reserva solo lee **Hay un espacio reservado**.
+- **Una reserva sin proyecto.** Una reserva que esperaba una decisión, o que no pudo entrar en el proyecto, figura en **Reservas sin proyecto**. **Vincular esta reserva al proyecto** crea su evento, una sola vez aunque lo pida varias.
+- **¿Ya ocupado?** Si introduce un evento a una hora en la que esa persona tiene otro trabajo, el formulario indica **También previsto** con ese trabajo. Es un aviso; puede guardar igualmente.
 - En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor y el proyecto ya están elegidos.
 - **La tarifa de un miembro.** Mientras **Tiempo de los miembros** esté activado, los miembros del equipo [registran su propio tiempo](help:user.invoicing.project-time). En la pestaña **Equipo**, **Fijar tarifa** dice a qué precio se factura una hora suya. Sin tarifa, un miembro no puede registrar tiempo; una tarifa nueva vale solo para el tiempo que se registre después.
 - **El tiempo que espera.** En la pestaña **Trabajo**, **A la espera de una decisión** muestra el tiempo de los miembros que nadie ha aceptado todavía o que se les devolvió. No cuenta en ningún total ni llega a ninguna factura. Mientras haya tiempo en espera, el proyecto no se puede cerrar: quien puede decidir lo acepta o lo rechaza en [Eventos](app:/events).
@@ -8719,6 +8756,7 @@ Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el m
 - **Descartar** elimina para siempre un tiempo que no ha guardado.
 - **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
 - **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
+- **Una sala para su trabajo.** **Reservar un espacio** en la página **Tiempo** abre la [página de reserva](help:user.reserve.book); su reserva figura después en **Mis tareas**. **Vincular esta reserva a un proyecto** hace lo mismo con una reserva anterior. El tiempo que registre a partir de ella toma el día y el horario de la reserva.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
 - **Aceptado**, el tiempo cuenta para el proyecto y usted ya no puede cambiarlo. Si su negocio no pide ninguna decisión, su tiempo queda aceptado en cuanto lo guarda.
@@ -10246,6 +10284,8 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 
 La guía de configuración sigue en el menú, en **Configurar el espacio** > **Configurar el espacio**. Nombra el primer objetivo de su empresa y los pasos previos, dos como máximo, con una línea como «1 de 2 hechos». Solo estos hacen falta para empezar. Lo que puede esperar está en **Más tarde** y lo terminado, en **Hecho**. Una vez alcanzado el objetivo, su título desaparece. **Revisar y abrir** muestra qué está listo y qué queda por hacer. Véase [el primer objetivo de cada tipo de negocio](help:user.start.questionnaire).
 
+La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
+
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 
 *Lo que debe existir antes de la primera reserva*
@@ -10645,7 +10685,7 @@ Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanz
 | Vuelve a activar la función de origen | Las dependientes que estaban activadas vuelven a funcionar al instante. |
 | Desactiva un proceso o subproceso entero mientras algo aún lo necesita | Se niega y nombra quién lo necesita («… sigue siendo necesaria para: …»), salvo que elija **Desactivar igualmente, conservar sus ajustes** o desactivar también a los dependientes. |
 
-Algunos botones necesitan una segunda función además de la de su página: **Facturar ahora**, en la reserva de una sala alquilada, necesita **Facturas independientes**, y **Añadir un contrato** necesita **Suministros desde gastos**. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra **Activar** junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla.
+Algunos botones necesitan una segunda función además de la de su página: **Facturar ahora**, en la reserva de una sala alquilada, necesita **Facturas independientes**, y **Añadir un contrato** necesita **Suministros desde gastos**. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra **Activar** junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla. Lo mismo vale para una reserva hecha antes de desactivar **Plazas reservables**: **Cambiar de lugar** y **Quedarse más tiempo** esperan con la frase, y un horario más largo elegido en **Cambiar horario** se guarda en cuanto la función está activada. Un horario más corto y una cancelación funcionan sin ella.
 
 **Conviene saber**
 
@@ -10664,6 +10704,8 @@ Usted quiere poder cambiar de idea más adelante, así que necesita saber qué n
 Desactivar una función detiene lo nuevo. No borra ni un solo registro: facturas, reservas, mensajes, roles y ajustes se quedan donde están, y volver a activar la función los recupera. Lo ya hecho, hecho está: una factura emitida mientras la función estaba activada conserva lo que dice.
 
 El detalle de una función dice en **Cuando está desactivada** qué significa para ella: en la mayoría desaparecen sus páginas y botones, y en algunas el servidor rechaza además todo lo nuevo. Cuando un valor guardado se sigue aplicando, como en **Horario laboral** o **Gestión del IVA**, su fila en la lista lo dice mientras el interruptor esté desactivado.
+
+Bajo **Activada.** o **Desactivada.**, el detalle dice también quién lo eligió y cuándo: «Activada con la configuración inicial el 3 dic 2026», «Llegó con la configuración Yoga studio, versión 2, el 3 dic 2026» o «Desactivada a mano el 5 dic 2026, por Ana Costa». Las otras vías tienen sus propias palabras: el tipo de negocio, la configuración inicial a través de un asistente, un archivo de configuración, la creación del negocio y la instalación. El nombre aparece solo en un cambio a mano, mientras esa persona sea miembro, y solo si usted puede ver a los miembros. La línea falta en un interruptor que nadie ha cambiado desde que el servidor lleva este registro.
 
 Detrás de esto, DesKilo clasifica las acciones de una función conmutable en tres tipos:
 

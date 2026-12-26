@@ -6,9 +6,14 @@
 // that does not say who does it, the work they recorded), and a failed read says so without hiding the rest.
 import 'dart:async';
 
+import 'package:deskilo/app/calendar/my_calendar_entries.dart' show MyEntry;
 import 'package:deskilo/app/projects_calendar.dart';
 import 'package:deskilo/core/calendar/calendar_item.dart';
+import 'package:deskilo/core/time/work_hours.dart';
+import 'package:deskilo/core/time/workspace_calendar.dart';
+import 'package:deskilo/core/ui/board/app_board.dart';
 import 'package:deskilo/features/projects/data/project_repository.dart';
+import 'package:deskilo/features/projects/domain/member_time.dart';
 import 'package:deskilo/features/projects/domain/project.dart' show ProjectDoer;
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -18,6 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schedule_board/schedule_board.dart';
 
 import '../../helpers/board_finders.dart';
 import '../../helpers/fake_calendar_repository.dart';
@@ -46,6 +52,17 @@ Map<String, dynamic> _work(String id, String label, int hour, {String kind = 'Ti
   'created_by_user': ?by,
   if (doer != null) 'worker': doer.member,
 };
+
+/// An event on the day [ahead] days from today, without an hour.
+Map<String, dynamic> _wholeDay(String id, String label, {int ahead = 0, ProjectDoer? doer}) => {
+  ...entry(id, 'Event', label: label),
+  'day': DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day + ahead).toIso8601String().substring(0, 10),
+  if (doer != null) 'worker': doer.member,
+};
+
+/// The board of the calendar on screen.
+ScheduleBoard<Object?> _board(WidgetTester tester) =>
+    tester.widget<ScheduleBoard<Object?>>(find.byWidgetPredicate((w) => w is ScheduleBoard));
 
 /// A door holding the project 'Website' with a dated time (12:00, 90 minutes) and an undated sale of the same day.
 FakeProjectDoor _door() => FakeProjectDoor(
@@ -119,6 +136,84 @@ Future<void> _toggle(WidgetTester tester, CalendarKind kind) async {
 }
 
 void main() {
+  testWidgets('an event without an hour is an all-day item', (tester) async {
+    await _pump(
+      tester,
+      FakeProjectDoor(
+        entries: [_wholeDay('e-1', 'Site visit'), _wholeDay('e-2', 'Later', ahead: 40), entry('t-1', 'Time', label: 'Notes')],
+      ),
+    );
+    final items = _board(tester).items;
+    final visit = items.where((item) => item.title == 'Site visit · Website').single;
+    expect(visit.placement.allDay, isTrue);
+    expect(visit.placement.end.difference(visit.placement.start), const Duration(days: 1));
+    expect(items.where((item) => item.title.startsWith('Later')), isEmpty, reason: 'a day that is not shown');
+    expect(items.where((item) => item.title.startsWith('Notes')), isEmpty, reason: 'recorded time has no day of its own');
+    expect(find.bySemanticsLabel(RegExp('Site visit.*all day', caseSensitive: false)), findsWidgets);
+  });
+
+  testWidgets('a member sees the work they do themselves, once, and is led to their page Time', (tester) async {
+    final door = FakeProjectDoor(entries: [_work('t-9', 'Of somebody else', 11)])
+      ..answers['mine'] = {
+        'projects': [
+          {'id': 'p-1', 'title': 'Website', 'starts': '2026-01-01', 'ends': null, 'closed_on': null},
+        ],
+        'entries': [
+          {..._work('t-1', 'Draft', 12), 'state': 'awaiting'},
+          {..._work('t-2', 'Declined', 14), 'state': 'returned'},
+        ],
+        'events': [
+          {..._wholeDay('e-1', 'Site visit'), 'done_on': null},
+          {..._work('e-2', 'Kick-off', 9, kind: 'Event'), 'done_on': null},
+        ],
+      };
+    await pumpBusinessCalendar(
+      tester,
+      flags: const {'sessions': true, 'invoicing': true, 'standaloneInvoicing': true, 'projectTime': true},
+      size: const Size(390, 1400),
+      query: '?board=mine&view=day',
+      calendar: FakeCalendarRepository()..items.add(_yoga),
+      overrides: [
+        projectCommandProvider.overrideWithValue(door.call),
+        myPermissionsProvider.overrideWithValue(const {WorkspacePermission.recordProjectTime}),
+      ],
+    );
+    final work = _board(tester).items.where((item) => item.title.endsWith('· Website'));
+    expect(work.map((item) => item.title), unorderedEquals(['Draft · Website', 'Kick-off · Website', 'Site visit · Website']));
+    expect(boardEntry('Yoga · Studio 1'), findsWidgets, reason: 'a class at the same hour stands for itself');
+    expect(door.callsOf('dated'), isEmpty, reason: 'the book of the business is not asked for');
+    final page = tester.widget<AppBoard<MyEntry>>(find.byKey(const ValueKey('my-calendar')));
+    final events = eventsOf(page.items!, days: page.controller.range, zone: page.zone, uid: (item) => item.id);
+    expect(events.where((event) => event.allDay), hasLength(1), reason: 'the file says the whole day too');
+    await tester.tap(boardEntry('Kick-off · Website').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('/time'), findsOneWidget);
+  });
+
+  test('a day of 25 hours and a range that ends at midnight hold each event once', () {
+    final paris = WorkspaceCalendar(
+      timezone: 'Europe/Paris',
+      openWeekdays: const [1, 2, 3, 4, 5],
+      workHours: WorkHours.defaults,
+      closures: const [],
+    );
+    const book = MemberTimeBook(
+      tasks: [
+        MemberTask(id: 'sat', project: 'p-1', day: '2026-10-24', minutes: 0, label: 'Saturday'),
+        MemberTask(id: 'sun', project: 'p-1', day: '2026-10-25', minutes: 0, label: 'Sunday'),
+        MemberTask(id: 'mon', project: 'p-1', day: '2026-10-26', minutes: 0, label: 'Monday'),
+      ],
+    );
+    List<String> of(DateTime from, DateTime to) => [
+      for (final item in memberCalendarItems(book, CalendarDays(from, to, paris))) item.title,
+    ];
+    final sunday = DateTime.utc(2026, 10, 24, 22), monday = DateTime.utc(2026, 10, 25, 23);
+    expect(of(sunday, monday), ['Sunday']);
+    expect(of(sunday.subtract(const Duration(days: 1)), sunday), ['Saturday']);
+    expect(of(sunday.subtract(const Duration(days: 1)), monday.add(const Duration(days: 1))), ['Saturday', 'Sunday', 'Monday']);
+    expect(memberCalendarItems(book, CalendarDays(sunday, monday, paris)).single.at, sunday);
+  });
+
   testWidgets('the filters choose the projects like any kind, and the server is never asked for them', (tester) async {
     final calendar = await _pump(tester, _door());
     expect(boardEntry('Yoga · Studio 1'), findsWidgets);
@@ -215,7 +310,7 @@ void main() {
     );
     expect(boardEntry('Yoga · Studio 1'), findsWidgets);
     expect(boardEntry('Draft · Website'), findsNothing);
-    expect(door.callsOf('list'), isEmpty, reason: 'the projects are not even read');
+    expect([...door.callsOf('projects'), ...door.callsOf('dated')], isEmpty, reason: 'the projects are not even read');
     await pressBoardTool(tester, 'filters');
     expect(find.byKey(const ValueKey('calendar-kind-project')), findsNothing);
     expect(find.byKey(const ValueKey('calendar-kind-session')), findsOneWidget);
@@ -224,7 +319,7 @@ void main() {
   testWidgets('a failed read of the projects says so with Try again and keeps the classes; the retry shows the work', (
     tester,
   ) async {
-    final door = _door()..failures['list'] = Exception('down');
+    final door = _door()..failures['dated'] = Exception('down');
     await _pump(tester, door);
     expect(boardEntry('Yoga · Studio 1'), findsWidgets);
     expect(boardEntry('Draft · Website'), findsNothing);
@@ -237,16 +332,29 @@ void main() {
     expect(boardEntry('Draft · Website'), findsWidgets);
   });
 
+  testWidgets('the calendar asks for the work of the days it shows, not for that of a project', (tester) async {
+    final door = _door();
+    await _pump(tester, door);
+    expect(door.callsOf('entries'), isEmpty);
+    expect(door.callsOf('dated'), isNotEmpty);
+    for (final (_, data) in door.callsOf('dated')) {
+      final from = DateTime.parse('${data['from']}'), to = DateTime.parse('${data['to']}');
+      expect(from.isAfter(kTestNow) || to.isBefore(kTestNow), isFalse, reason: 'today is among the days shown');
+      expect(to.difference(from), lessThan(const Duration(days: 62)));
+    }
+  });
+
   test('the dated entries become calendar items of the projects kind: label, project, span and record', () async {
-    final book = await ProjectRepository(_door().call).book(ws);
     final day = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day);
-    final work = projectCalendarItems(book, day, day.add(const Duration(days: 1))).single;
+    final repository = ProjectRepository(_door().call);
+    final book = (await repository.projects(ws)).withWork(await repository.dated(ws, day, day.add(const Duration(days: 2))));
+    final work = projectCalendarItems(book, CalendarDays(day, day.add(const Duration(days: 1)), null)).single;
     expect(work.kind, CalendarKind.project);
     expect(work.kind.group, CalendarKind.session.group, reason: 'coloured as a class is');
     expect(work.title, 'Draft');
     expect(work.body, 'Website');
     expect(work.until!.difference(work.at), const Duration(minutes: 90));
     expect(work.link, isA<ProjectLink>().having((l) => l.id, 'id', 'p-1'));
-    expect(projectCalendarItems(book, day.add(const Duration(days: 1)), day.add(const Duration(days: 2))), isEmpty);
+    expect(projectCalendarItems(book, CalendarDays(day.add(const Duration(days: 1)), day.add(const Duration(days: 2)), null)), isEmpty);
   });
 }

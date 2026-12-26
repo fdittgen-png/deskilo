@@ -34,7 +34,7 @@
   "projectTeamRateSet": "Fijar tarifa",
   "projectTeamRateOf": "Tarifa de {name}",
   "projectTeamRateHelp": "Vale para el tiempo que se registre a partir de ahora. El tiempo ya registrado conserva su tarifa.",
-  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener",
+  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener, reservar una sala para un proyecto, vincular una reserva",
   "projectWaitingHelp": "Este tiempo no cuenta en ningún total hasta que se acepte.",
   "projectTimeReturned": "Devuelto al miembro",
   "eventProjectTimeLine": "{person} trabajó {time} en {project} ({day}): {words}",

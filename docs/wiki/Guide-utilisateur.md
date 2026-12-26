@@ -646,7 +646,9 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
-6. Quand la carte affiche **Tout est prêt**, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour votre facture ou votre cotisation, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+
+Le guide dit aussi si cette première réservation ou facture est vraiment possible. Une phrase comme **Vous pouvez prendre votre première réservation.** signifie que DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
 *Le premier objectif de chaque genre d’activité*
 
@@ -1209,7 +1211,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cour
 
 - Tout le monde dans l'espace voit les réservations dans **Emplacements**, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
 - Avec la permission sur les finances ou sur les membres, vous ouvrez le calendrier d'un autre membre dans **Filtres**. Ce que le serveur n'autorise pas est nommé au-dessus des jours et ne ressemble jamais à un jour vide.
-- Si vous émettez des factures depuis les Ventes, le travail de projet qui porte une date et une heure, comme le temps saisi, figure dans le Calendrier et ouvre son projet. Le travail sans heure, et le projet lui-même, n'y figurent pas.
+- Le travail de projet figure dans le Calendrier à son jour et ouvre son projet : le travail avec une heure à cette heure, un événement sans heure en tête de sa journée. Si vous émettez des factures depuis les Ventes, vous voyez le travail de toute l'entreprise. Les autres membres d'une équipe voient leurs propres événements et temps, qui mènent à la page **Temps**.
 - Votre espace peut limiter le Calendrier aux réservations, ou à une liste.
 
 **Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier) · [Déplacer ou prolonger une réservation dans le Calendrier](#déplacer-ou-prolonger-une-réservation-dans-le-calendrier) · [Enregistrer une réservation dans votre propre calendrier](#enregistrer-une-réservation-dans-votre-propre-calendrier)
@@ -3910,6 +3912,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- Une entreprise française qui facture la TVA voit **Bien ou service ?** sur une ligne écrite en toutes lettres. Sa facture indique alors si elle porte sur des biens, des services ou les deux ; tant qu’une ligne reste sans réponse, elle n’indique rien. Un article ou un service du catalogue et une location le disent d’eux-mêmes.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
 - Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
 - Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
@@ -3961,7 +3964,7 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
-- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
+- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif, ou de 0,00 quand la marchandise rendue et sa consigne s'annulent ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
 - Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
 - Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
 - Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
@@ -4444,6 +4447,7 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
+- **Composé de**, là où l’entreprise s’en sert : les composants d’un plat ou d’un lot, et combien on peut encore en faire. **Modifier les composants** les change. Lisez [De quoi un article est fait](#de-quoi-un-article-est-fait).
 - **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
 
 **Bon à savoir**
@@ -4454,6 +4458,35 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 
 **Voir aussi:** [Le registre des articles](#le-registre-des-articles) · [Groupes d’articles](#groupes-darticles)
+
+<!-- anchor: user.money.stock.composition -->
+### De quoi un article est fait
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez quelque chose que vous assemblez vous-même, un plat ou un coffret cadeau, et vous voulez savoir combien vous pouvez encore en faire avec le stock.
+
+Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un article est fait*). La carte **Composé de** énumère ses composants.
+
+1. Choisissez **Modifier les composants**, puis le premier **Composant**. Saisissez la **Quantité** qui entre dans une unité de l’article, son **Unité** et la **Perte (%)**.
+2. **Ajouter un composant** ajoute le suivant, **Retirer ce composant** en enlève un.
+3. Enregistrez. La carte montre les composants et, par exemple, **Suffit pour 14**.
+
+- **Quantité et unité.** Vous pouvez employer toute unité à partir de laquelle le composant se convertit, par exemple des grammes d’une farine tenue en kilos.
+- **La perte** est ce qui se perd en route. Elle s’ajoute à la quantité : 0,25 kg avec 2 % de perte demandent 0,255 kg.
+- **Suffit pour** est calculé sur ce qui se trouve dans vos propres emplacements, perte comprise. Le composant qui s’épuise le premier décide. Seules les personnes qui peuvent voir le stock lisent ce nombre. Quand une unité n’est plus convertible, la carte le dit au lieu d’afficher un nombre.
+- **Variantes.** Une variante sans composants propres est faite **Comme pour tout l’article**. **Modifier les composants** sous la variante lui en donne.
+- **Des articles faits d’articles.** Un composant peut lui-même être composé : les articles peuvent être imbriqués sur cinq niveaux au plus, et chaque composant figure une seule fois dans une liste.
+- **Pas de stock propre.** Un article composé n’est pas tenu en stock. Tant qu’il en reste, le formulaire refuse les composants et dit combien il y en a : écoulez-le ou sortez-le d’abord. Une fois le dernier composant retiré, c’est de nouveau un article ordinaire.
+
+**Bon à savoir**
+
+- La vente d’un tel article ne sort pas encore ses composants du stock.
+- Des composants enregistrés ne sont jamais écrasés : chaque enregistrement est une nouvelle liste, qui vaut à partir de son jour.
+- Changer les composants demande le droit de gérer les prestations ou celui de gérer le stock. Qui peut seulement voir le stock lit la carte, sans le bouton.
+- Quand quelqu’un d’autre a enregistré les composants entre-temps, votre saisie reste dans le formulaire. **Relire les composants** montre les siens.
+
+**Voir aussi:** [La page d’un article](#la-page-dun-article) · [Le registre des articles](#le-registre-des-articles)
 
 <!-- anchor: user.money.stock.item-form -->
 ### Nouvel article et Modifier l’article
@@ -4970,6 +5003,7 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 **Bon à savoir**
 
 - **À payer** met en premier ce qui est en retard, puis ce qui reste à payer. « Rien à payer — vous êtes à jour » s'affiche quand vous ne devez rien.
+- **Votre avoir** y vient en dernier : les avoirs qu'une entreprise doit encore vous rembourser, chacun avec ce qu'il en reste, et leur somme au-dessus de la liste. Un avoir qui a seulement réduit une facture que vous n'aviez pas payée se trouve sous **Payées** et indique **Déduit de la facture**.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
 - Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
@@ -8907,7 +8941,7 @@ Vous voulez que vos factures soient à votre image : logo, mise en page, formula
 - Le modèle ne change que le PDF. Le XML de la facture électronique n'est jamais modifié.
 - Une facture émise garde l'original avec lequel elle a été émise : un modèle modifié ensuite ne change que les factures émises après. Des images qui rendent une facture plus lourde qu'un original ne peut l'être empêchent de conserver son original ; utilisez des images plus légères.
 - Toute personne autorisée à concevoir des documents peut le faire.
-- Un modèle qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais.
+- Un modèle qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Elle imprime sous les totaux les mentions exigées par la loi, comme l'exigibilité de la TVA, les conditions de paiement et les pénalités de retard ; les factures regroupées imprimées derrière une facture aussi.
 
 **Voir aussi:** [L'éditeur de rapports](#léditeur-de-rapports)
 
@@ -9112,6 +9146,10 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Dans l'onglet **Travail**, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi. Au milieu de votre journée, touchez un travail dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) : son projet s'ouvre sur cet onglet, là où se trouve ce travail.
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
+- **Réserver un espace.** Dans l'onglet **Travail**, **Réserver un espace** ouvre la [page de réservation](#réserver-une-place) pour le projet. Choisissez l'espace et l'horaire comme d'habitude. Dès que la réservation est confirmée, le projet montre un événement avec son jour et ses horaires. **Réserver sans le projet** ne fait qu'une réservation. Le bouton est là tant que les réservations sont activées et que vous pouvez en faire.
+- **Une réservation, un événement.** Un événement avec un espace réservé prend son jour et ses horaires de la réservation : modifiez-les là, avec **Ouvrir la réservation**. Si la réservation est annulée, l'événement reste et le dit. Si vous retirez l'événement, la réservation reste. Qui ne peut pas voir la réservation lit seulement **Un espace est réservé**.
+- **Une réservation sans projet.** Une réservation qui attendait une décision, ou qui n'a pas pu entrer dans le projet, figure sous **Réservations sans projet**. **Lier cette réservation au projet** crée son événement, une seule fois même si vous insistez.
+- **Déjà pris ?** Si vous saisissez un événement à une heure où cette personne a un autre travail, le formulaire indique **Aussi prévu** avec ce travail. C'est une indication ; vous pouvez enregistrer quand même.
 - Dans l'onglet **Équipe**, **Ajouter à l’équipe** fait entrer un membre ou un fournisseur, avec ce qu'il fait. Un fournisseur ne reçoit pas de compte pour autant. Qui peut commander ouvre un **Nouveau bon de commande** depuis la fiche d'un fournisseur de l'équipe ; le fournisseur et le projet sont déjà choisis.
 - **Le tarif d'un membre.** Tant que **Temps des membres** est activé, les membres de l'équipe [saisissent leur temps eux-mêmes](#saisir-votre-temps-sur-un-projet). Dans l'onglet **Équipe**, **Définir le tarif** fixe le prix auquel une de leurs heures est facturée. Sans tarif, un membre ne peut pas saisir de temps ; un nouveau tarif ne vaut que pour le temps saisi ensuite.
 - **Le temps en attente.** Dans l'onglet **Travail**, **En attente d'une décision** liste le temps des membres que personne n'a encore accepté ou qui leur a été renvoyé. Il ne compte dans aucun total et n'arrive sur aucune facture. Tant que du temps attend, le projet ne peut pas être clôturé : qui peut décider l'accepte ou le refuse dans [Événements](https://fdittgen-png.github.io/deskilo/#/events).
@@ -9164,6 +9202,7 @@ Sans chronomètre, touchez **Saisir du temps** à côté de **Mon temps** et rem
 - **Abandonner** retire définitivement un temps que vous n'avez pas enregistré.
 - **Avant d'enregistrer.** Personne d'autre ne voit ce temps, et il ne compte pas.
 - **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
+- **Une salle pour votre travail.** **Réserver un espace** sur la page **Temps** ouvre la [page de réservation](#réserver-une-place) ; votre réservation apparaît ensuite sous **Mes tâches**. **Lier cette réservation à un projet** fait de même pour une réservation antérieure. Le temps que vous en saisissez prend son jour et ses horaires de la réservation.
 - **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
 - **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.
 - **Accepté**, le temps compte pour le projet et vous ne pouvez plus le modifier. Si votre activité ne demande aucune décision, votre temps est accepté dès que vous l'enregistrez.

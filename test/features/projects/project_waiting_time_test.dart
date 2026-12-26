@@ -82,15 +82,11 @@ void main() {
       'id': id, 'project': 'p-1', 'kind': 'Time', 'label': id, 'day': '2026-02-01', 'minutes': 60, 'sell': 50, //
       'worker': 'm-1', 'state': ?state,
     };
-    Object? asked;
-    final book = await ProjectRepository((_, _, data) async {
-      asked = data['states'];
-      return {
-        'projects': <Object?>[],
+    final book = await ProjectRepository(
+      (_, _, _) async => {
         'entries': [row('counts', 'ready'), row('back', 'returned'), row('waits', 'awaiting'), row('old', null)],
-      };
-    }).book('ws-1');
-    expect(asked, isTrue);
+      },
+    ).work('ws-1', 'p-1');
     expect([for (final e in book.entries) e.id], ['counts', 'old']);
     expect([for (final t in book.waitingOf('p-1')) (t.entry.id, t.returned)], [('waits', false), ('back', true)]);
     expect(book.waitingOf('p-2'), isEmpty);

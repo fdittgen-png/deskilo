@@ -146,7 +146,7 @@
   "@projectTeamRateHelp": {
     "description": "Time of members on projects: projectTeamRateHelp."
   },
-  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop",
+  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking",
   "@searchWordsMemberTime": {
     "description": "Time of members on projects: searchWordsMemberTime."
   },

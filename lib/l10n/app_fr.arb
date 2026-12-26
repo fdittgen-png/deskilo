@@ -197,6 +197,8 @@
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
   },
+  "accountCreditNoteIssued": "Avoir émis",
+  "accountCreditNoteVoided": "Avoir annulé",
   "accountImputationHint": "Votre avoir peut solder les factures ouvertes — l'espace l'impute lors du rapprochement des paiements.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
@@ -7540,6 +7542,10 @@
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCoffeeSet": "Coffret café",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
+  },
   "demoNameDepotReserve": "Réserve du dépôt",
   "@demoNameDepotReserve": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -10975,6 +10981,17 @@
   "featureCarnetsTitle": "Carnets",
   "featureChangeUnconfirmed": "La modification a été envoyée, mais les fonctionnalités n'ont pas pu être rechargées pour la confirmer. Rouvrez l'écran pour voir l'état actuel.",
   "featureChangedMeanwhile": "Les fonctionnalités ont changé entre-temps, rien n'a donc été enregistré. Vérifiez la liste et recommencez.",
+  "featureChoiceAssistantAccess": "{state, select, on{Activée à la main sur la page de l’accès des assistants le {date}} other{Désactivée à la main sur la page de l’accès des assistants le {date}}}",
+  "featureChoiceByHand": "{state, select, on{Activée à la main le {date}} other{Désactivée à la main le {date}}}",
+  "featureChoiceConfiguration": "{state, select, on{Venue avec la configuration {name}, version {version}, le {date}} other{Désactivée avec la configuration {name}, version {version}, le {date}}}",
+  "featureChoiceCreation": "{state, select, on{Activée à la création de l’entreprise le {date}} other{Désactivée à la création de l’entreprise le {date}}}",
+  "featureChoiceDeployment": "{state, select, on{Venue avec l’installation le {date}} other{Désactivée avec l’installation le {date}}}",
+  "featureChoiceFile": "{state, select, on{Activée avec un fichier de configuration le {date}} other{Désactivée avec un fichier de configuration le {date}}}",
+  "featureChoiceKind": "{state, select, on{Venue avec le type d’activité {kind} le {date}} other{Désactivée avec le type d’activité {kind} le {date}}}",
+  "featureChoiceNamed": "{line}, par {person}",
+  "featureChoicePublicPage": "{state, select, on{Activée à la main sur la page « Profil public » le {date}} other{Désactivée à la main sur la page « Profil public » le {date}}}",
+  "featureChoiceSetup": "{state, select, on{Activée avec la mise en place le {date}} other{Désactivée avec la mise en place le {date}}}",
+  "featureChoiceSetupAssistant": "{state, select, on{Activée avec la mise en place par un assistant le {date}} other{Désactivée avec la mise en place par un assistant le {date}}}",
   "featureClientRecordsDesc": "Le dossier client d’un client : des notes conservées en versions jamais écrasées, et les consentements que le client a donnés. Un praticien lit le dossier d’un client autour de ses rendez-vous avec ce client, ou quand l’administrateur des dossiers le lui attribue ; les notes marquées sensibles ne sont lues que par leur auteur, un praticien attribué et l’administrateur. Chaque lecture est enregistrée.",
   "featureClientRecordsTitle": "Dossiers clients",
   "featureCoOwner": "Copropriétaires",
@@ -11781,6 +11798,8 @@
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
   },
+  "featureStockRecipesDesc": "Un plat ou un lot nomme ses composants, avec quantité et perte, et la page de l'article dit combien on peut encore en faire avec le stock.",
+  "featureStockRecipesTitle": "De quoi un article est fait",
   "featureStockReorderDesc": "Fixez un minimum par article et par site : la boîte de réception signale quand le stock l’atteint, et une liste de réapprovisionnement propose quoi commander. Désactivé : aucun seuil, aucune alerte, aucune liste ; le registre n’est pas touché.",
   "@featureStockReorderDesc": {
     "description": "#4294 feature description"
@@ -16163,6 +16182,22 @@
     "description": "#3587 list view: one line per customer"
   },
   "invoicingYouOwe": "Vous devez {amount}",
+  "itemCompositionAdd": "Ajouter un composant",
+  "itemCompositionAsItem": "Comme pour tout l'article",
+  "itemCompositionEdit": "Modifier les composants",
+  "itemCompositionEmptied": "Enregistré sans composants, il redevient un article ordinaire, avec son propre stock.",
+  "itemCompositionEnough": "Suffit pour {quantity}",
+  "itemCompositionEnoughUnknown": "Impossible de dire combien on peut en faire : l'unité d'un composant n'est plus convertible. Modifiez les composants.",
+  "itemCompositionNone": "Aucun composant : cet article est lui-même tenu en stock.",
+  "itemCompositionPart": "Composant",
+  "itemCompositionPer": "Quantités pour 1 {unit}",
+  "itemCompositionReadAgain": "Relire les composants",
+  "itemCompositionRemove": "Retirer ce composant",
+  "itemCompositionStale": "Les composants ont été enregistrés entre-temps. Votre saisie est toujours là ; si vous relisez, elle est remplacée par ce qui a été enregistré.",
+  "itemCompositionTitle": "Composé de",
+  "itemCompositionWaste": "Perte (%)",
+  "itemCompositionWasteOnTop": "{quantity}, plus {percent} de perte",
+  "itemCompositionWhole": "Tout l'article",
   "itemGroupAssignNone": "Aucun groupe",
   "itemGroupAssignTitle": "Groupe de {item}",
   "itemGroupClose": "Fermer",
@@ -17922,6 +17957,22 @@
   "linePricesUnchecked": "Brouillon enregistré, mais ses prix n'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.",
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "lineSellsGoods": "Bien",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsHelp": "Sans réponse, la facture n’indique ni biens ni services.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "lineSellsQuestion": "Bien ou service ?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsService": "Prestation de services",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
   },
   "lineServiceUnitNotOffered": "Le service se vend en « {unit} », une unité que votre entreprise ne propose pas. La ligne compte des pièces.",
   "@lineServiceUnitNotOffered": {
@@ -22743,11 +22794,31 @@
   "projectsAllDocuments": "{count, plural, one{Tous les documents ({count})} other{Tous les documents ({count})}}",
   "projectsAllWork": "Tout le travail",
   "projectsAlsoChanged": "Entre-temps, quelqu’un d’autre a modifié : {fields}. Rien n’a été enregistré ; votre saisie est toujours là.",
+  "projectsAlsoPlanned": "Aussi prévu : {work}, de {from} à {until}",
+  "projectsAlsoPlannedMore": "{more, plural, one{Aussi prévu : {work}, de {from} à {until}, et {more} autre} other{Aussi prévu : {work}, de {from} à {until}, et {more} autres}}",
   "projectsAmount": "{decimals, plural, =0{Saisissez un montant entier positif} one{Saisissez un montant positif avec 1 décimale au plus} other{Saisissez un montant positif avec {decimals} décimales au plus}}",
   "projectsAmounts": "Montants HT",
   "projectsAssign": "Attribuer",
   "projectsAssignTitle": "Qui s’occupe de « {label} » ?",
   "projectsBillable": "Facturable",
+  "projectsBookingCancelled": "La réservation de l’espace a été annulée",
+  "projectsBookingCheckedIn": "Arrivée enregistrée à l’espace réservé",
+  "projectsBookingCompleted": "L’espace réservé a été utilisé",
+  "projectsBookingGone": "La réservation a été annulée ou n’existe plus.",
+  "projectsBookingLink": "Lier cette réservation à un projet",
+  "projectsBookingLinkHere": "Lier cette réservation au projet",
+  "projectsBookingMoved": "{state}. La réservation a maintenant d’autres horaires.",
+  "projectsBookingNotAllowed": "Vous ne pouvez pas réserver d’espace dans cette entreprise.",
+  "projectsBookingNotOnTeam": "Vous ne faites pas partie de l’équipe de ce projet.",
+  "projectsBookingNotYours": "La réservation appartient à quelqu’un d’autre.",
+  "projectsBookingOffers": "Réservations sans projet",
+  "projectsBookingOpen": "Ouvrir la réservation",
+  "projectsBookingOutside": "La réservation est en dehors des dates du projet.",
+  "projectsBookingPlace": "Espace réservé",
+  "projectsBookingReserved": "Un espace est réservé",
+  "projectsBookingStays": "La réservation de l’espace reste. Elle ne s’annule que sur la réservation elle-même.",
+  "projectsBookingTimes": "Le jour et les horaires viennent de la réservation. Modifiez-les là.",
+  "projectsBookingUndecided": "La réservation attend encore une décision.",
   "projectsBudget": "Budget",
   "projectsBudgetOf": "sur {budget}",
   "projectsBudgetOver": "sur {budget}, au-delà du budget",
@@ -22868,6 +22939,12 @@
   "projectsRemoveEntry": "Retirer l’entrée",
   "projectsRemoveEntryTitle": "Retirer cette entrée ?",
   "projectsRequired": "Obligatoire",
+  "projectsReserve": "Réserver un espace",
+  "projectsReserveFor": "Pour {project} : votre réservation y devient un événement.",
+  "projectsReserveKept": "Votre réservation est valable, mais elle ne figure pas encore dans le projet. {reason}",
+  "projectsReserveLeave": "Réserver sans le projet",
+  "projectsReserveSeries": "Plusieurs réservations ont été faites. Liez celles qu’il vous faut depuis le projet ou la page Temps.",
+  "projectsReserveWaits": "La réservation attend une décision. Dès qu’elle est confirmée, vous pouvez la lier depuis le projet ou la page Temps.",
   "projectsReviewBill": "Vérifier la facture fournisseur",
   "projectsReviewInvoice": "Vérifier la facture",
   "projectsRunsOpen": "En cours, sans date de fin",
@@ -27892,12 +27969,13 @@
   "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
   "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",
+  "searchWordsFunctionStockRecipes": "recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionSubscriptionInvoices": "récurrent, tous les mois, mensuel",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
   "searchWordsFunctionWorkingHours": "ouverture, fermeture, fermé",
   "searchWordsFunctionWorkspaceBranding": "logo, apparence, charte graphique",
-  "searchWordsMemberTime": "feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter",
+  "searchWordsMemberTime": "feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter, réserver une salle pour un projet, lier une réservation",
   "searchWordsPageItems": "pas à vendre, non vendu, acheté seulement, je vends cet article, j’achète cet article, j'achète, gratuit, offert, cadeau, consommables",
   "@searchWordsPageItems": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
@@ -30977,6 +31055,11 @@
       }
     }
   },
+  "setupGoalCanAppointment": "Vous pouvez prendre votre premier rendez-vous.",
+  "setupGoalCanClass": "Vous pouvez prendre la première réservation d’un cours.",
+  "setupGoalCanFee": "Vous pouvez facturer votre première cotisation.",
+  "setupGoalCanInvoice": "Vous pouvez établir votre première facture.",
+  "setupGoalCanPlace": "Vous pouvez prendre votre première réservation.",
   "setupGoalChange": "Changer",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -30985,6 +31068,7 @@
   "setupGoalOpenCalendar": "Ouvrir le calendrier",
   "setupGoalOpenPlan": "Ouvrir le plan",
   "setupGoalReady": "Tout est prêt",
+  "setupGoalUnchecked": "Impossible de vérifier",
   "setupGrowBooksAccrual": "Les produits comptent à la facturation.",
   "setupGrowBooksCash": "Les produits comptent à l'encaissement.",
   "setupGrowBooksCurrency": "Les montants sont tenus en {currency}.",
@@ -31079,6 +31163,22 @@
   "setupKioskNone": "Aucun compte borne pour l’instant.",
   "setupKioskPick": "Compte de la tablette",
   "setupKioskSaveFailed": "La borne n’a pas pu être configurée. Réessayez.",
+  "setupLacksClass": "Aucun cours à venir ne peut encore être réservé.",
+  "setupLacksCustomer": "Il n’y a pas encore de client.",
+  "setupLacksFee": "Aucune adhésion n’a encore de cotisation.",
+  "setupLacksFreeTime": "Aucun créneau libre ne peut être réservé.",
+  "setupLacksHours": "Personne n’a encore d’horaires de travail.",
+  "setupLacksIdentity": "Il manque votre adresse ou votre numéro d’entreprise.",
+  "setupLacksOpenDay": "Aucun jour d’ouverture ne peut être réservé.",
+  "setupLacksPayingMember": "Personne n’a encore d’adhésion avec cotisation.",
+  "setupLacksPlace": "Aucune place ne peut être réservée.",
+  "setupLacksPlaceInClass": "Tous les cours sont complets.",
+  "setupLacksPrice": "Il manque un prix.",
+  "setupLacksRoom": "Il manque une salle.",
+  "setupLacksService": "Aucune prestation n’est proposée sur rendez-vous.",
+  "setupLacksTeacher": "Le prochain cours n’a pas de professeur.",
+  "setupLacksVat": "La question de la TVA est encore ouverte.",
+  "setupLacksWhoOffers": "Personne ne propose encore cette prestation.",
   "setupLaunchAnswers": "Vos réponses",
   "@setupLaunchAnswers": {
     "description": "#2876 setup launch: setupLaunchAnswers"
@@ -31956,6 +32056,10 @@
   "standaloneFieldRental": "cette location n’est pas celle de ce client. Retirez la ligne",
   "standaloneFieldRentalCancelled": "cette location a été annulée. Retirez la ligne",
   "standaloneFieldRentalTwice": "cette location figure aussi sur une autre ligne. Retirez l’une des deux",
+  "standaloneFieldSells": "s’il s’agit d’un bien ou d’un service",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
   "standaloneFieldService": "un service du catalogue qui est proposé",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -33407,6 +33511,18 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionChoose": "Choisissez un composant.",
+  "stockReasonCompositionDepth": "Avec ce composant, les articles seraient imbriqués trop profondément. Nommez plutôt ici ses propres composants.",
+  "stockReasonCompositionHasStock": "Cet article a son propre stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord son stock, puis nommez les composants.",
+  "stockReasonCompositionHeld": "{quantity} de cet article sont en stock, et un article composé n'est jamais stocké. Écoulez ou sortez d'abord ce stock, puis nommez les composants.",
+  "stockReasonCompositionInsideItself": "Un article ne peut pas être composé de lui-même, et ce composant est ou contient l'article. Choisissez-en un autre.",
+  "stockReasonCompositionLevels": "Les articles peuvent être imbriqués sur {levels} niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.",
+  "stockReasonCompositionQuantity": "La quantité doit être supérieure à zéro.",
+  "stockReasonCompositionService": "Une prestation n'a pas de stock et ne peut pas être un composant. Choisissez une marchandise.",
+  "stockReasonCompositionTwice": "Ce composant figure deux fois dans la liste. Mettez les deux quantités sur une seule ligne.",
+  "stockReasonCompositionUnitFactor": "Cette unité ne se convertit pas dans l'unité de stock du composant. Choisissez une autre unité ou ajoutez la conversion au composant.",
+  "stockReasonCompositionVariant": "Ce composant a des variantes : choisissez-en une.",
+  "stockReasonCompositionWaste": "La perte est un pourcentage de 0 à moins de 100.",
   "stockReasonConversionSameUnit": "Une conversion demande deux unités différentes.",
   "@stockReasonConversionSameUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"

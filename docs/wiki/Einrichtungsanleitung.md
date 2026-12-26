@@ -232,6 +232,8 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 
 Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Bereich konfigurieren**. Er nennt das erste Ziel Ihres Unternehmens und die Schritte davor, höchstens zwei, mit einer Zeile wie „1 von 2 erledigt“. Nur diese sind für den Anfang nötig. Was warten kann, steht unter **Später**, was fertig ist, unter **Erledigt**. Ist das Ziel erreicht, verschwindet seine Überschrift. **Prüfen und live gehen** zeigt, was bereit ist und was noch offen ist. Siehe [das erste Ziel jeder Art von Unternehmen](Benutzerhandbuch#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten).
 
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
+
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 
 *Was vor der ersten Buchung da sein muss*
@@ -646,7 +648,7 @@ Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Fin
 | Schalten die übergeordnete Funktion wieder ein | Die untergeordneten Funktionen, die an waren, wirken sofort wieder. |
 | Schalten einen ganzen Prozess oder Teilprozess aus, während ihn noch etwas braucht | Lehnt ab und nennt, wer ihn braucht („… wird noch benötigt von: …“), es sei denn, Sie wählen **Trotzdem ausschalten, Einstellungen behalten** oder schalten die abhängigen Funktionen mit aus. |
 
-Manche Schaltflächen brauchen eine zweite Funktion neben der, zu der ihre Seite gehört: **Jetzt abrechnen** in der Reservierung eines gemieteten Raums braucht **Einzelrechnungen**, und **Mietvertrag hinzufügen** braucht **Vorräte aus Ausgaben**. Solange die zweite aus ist, bleibt die Schaltfläche an ihrem Platz, ist aber nicht aktiv, und darunter steht „Braucht die Funktion „Einzelrechnungen“, die ausgeschaltet ist.“ Wer Funktionen schalten darf, findet neben dem Satz **Einschalten**: Die App fragt vorher nach, wo auch die Liste der Schalter fragt, und die Schaltfläche wirkt danach sofort, auf derselben Seite und mit dem, was Sie schon eingegeben haben. Alle anderen lesen, wer sie einschalten kann.
+Manche Schaltflächen brauchen eine zweite Funktion neben der, zu der ihre Seite gehört: **Jetzt abrechnen** in der Reservierung eines gemieteten Raums braucht **Einzelrechnungen**, und **Mietvertrag hinzufügen** braucht **Vorräte aus Ausgaben**. Solange die zweite aus ist, bleibt die Schaltfläche an ihrem Platz, ist aber nicht aktiv, und darunter steht „Braucht die Funktion „Einzelrechnungen“, die ausgeschaltet ist.“ Wer Funktionen schalten darf, findet neben dem Satz **Einschalten**: Die App fragt vorher nach, wo auch die Liste der Schalter fragt, und die Schaltfläche wirkt danach sofort, auf derselben Seite und mit dem, was Sie schon eingegeben haben. Alle anderen lesen, wer sie einschalten kann. Dasselbe gilt für eine Reservierung aus der Zeit, bevor **Buchbare Plätze** ausgeschaltet wurde: **Platz ändern** und **Länger bleiben** warten mit dem Satz, und eine längere Zeit unter **Zeit ändern** wird gespeichert, sobald die Funktion an ist. Eine kürzere Zeit und eine Stornierung gehen auch ohne sie.
 
 **Gut zu wissen**
 
@@ -666,6 +668,8 @@ Sie möchten es sich später anders überlegen können und müssen daher wissen,
 Eine Funktion auszuschalten stoppt neue Vorgänge. Es löscht keinen einzigen Datensatz: Rechnungen, Buchungen, Nachrichten, Rollen und Einstellungen bleiben, wo sie sind, und wieder Einschalten bringt sie zurück. Was schon geschehen ist, bleibt geschehen: Eine Rechnung, die ausgestellt wurde, als die Funktion an war, behält ihren Inhalt.
 
 Die Einzelheiten einer Funktion sagen unter **Wenn sie aus ist**, was das für sie heißt: Bei den meisten entfallen ihre Seiten und Schaltflächen, bei einigen lehnt der Server zusätzlich alles Neue ab. Wo ein gespeicherter Wert weiter gilt, wie bei **Arbeitszeiten** oder **USt-Verwaltung**, sagt es ihre Zeile in der Liste, solange der Schalter aus ist.
+
+Unter **Eingeschaltet.** oder **Ausgeschaltet.** sagen die Einzelheiten auch, wer das gewählt hat und wann: „Mit der Einrichtung eingeschaltet am 3. Dez. 2026“, „Mit der Konfiguration Yoga studio, Version 2, gekommen am 3. Dez. 2026“ oder „Von Hand ausgeschaltet am 5. Dez. 2026, durch Ana Costa“. Andere Wege haben eigene Worte: die Art des Geschäfts, die Einrichtung durch einen Assistenten, eine Konfigurationsdatei, das Anlegen des Unternehmens und die Installation. Der Name steht nur bei einer Änderung von Hand da, solange die Person Mitglied ist, und nur, wenn Sie die Mitglieder sehen dürfen. Die Zeile fehlt bei einem Schalter, den niemand geändert hat, seit der Server dies festhält.
 
 Dahinter ordnet DesKilo die Aktionen einer schaltbaren Funktion in drei Arten ein:
 

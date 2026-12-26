@@ -616,7 +616,9 @@ Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der erst
 3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
 4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
 5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
-6. Wenn auf der Karte **Alles ist bereit** steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+6. Wenn auf der Karte **Sie können die erste Buchung annehmen.** oder dasselbe über Ihre Rechnung oder Ihren Beitrag steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
 *Das erste Ziel jeder Art von Unternehmen*
 
@@ -1158,7 +1160,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 - Die Buchungen in **Plätze** sehen alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
 - Mit der Finanz- oder Mitgliederberechtigung öffnen Sie in **Filter** den Kalender eines anderen Mitglieds. Was der Server nicht erlaubt, wird über den Tagen genannt und sieht nie wie ein leerer Tag aus.
-- Stellen Sie Rechnungen im Verkauf aus, steht Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit, im Kalender und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht darin.
+- Projektarbeit steht im Kalender an ihrem Tag und öffnet ihr Projekt: Arbeit mit Uhrzeit zu dieser Uhrzeit, ein Termin ohne Uhrzeit oben am Tag. Wenn Sie Rechnungen im Verkauf ausstellen, sehen Sie die Arbeit des ganzen Unternehmens. Alle anderen im Team sehen ihre eigenen Termine und Zeiten und gelangen von dort auf die Seite **Zeit**.
 - Ihr Space kann den Kalender auf Buchungen oder auf eine Liste beschränken.
 
 **Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views) · [Eine Buchung im Kalender verschieben oder verlängern](help:user.reserve.calendar-move) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)
@@ -3741,6 +3743,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- Ein französischer Betrieb, der Mehrwertsteuer berechnet, sieht bei einer in Worten geschriebenen Zeile **Ware oder Dienstleistung?**. Seine Rechnung nennt dann, ob sie Waren, Dienstleistungen oder beides berechnet; solange eine Zeile ohne Antwort ist, nennt sie nichts. Ein Artikel oder eine Leistung aus dem Katalog und eine Vermietung sagen es von selbst.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
 - Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.
 - Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
@@ -3790,7 +3793,7 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 - Nie mehr als berechnet. Eine Position kann in mehreren Gutschriften gutgeschrieben werden, aber nie über ihre berechnete Menge hinaus; die Gutschrift, die den Rest einer Position nimmt, nimmt genau den Rest ihres Betrags.
 - Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
 - Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
-- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
+- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null, oder mit 0,00, wenn sich zurückgegebene Ware und ihr Pfand aufheben; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
 - Die Ware geht dorthin, wo Sie es wählen. Bei beschädigter Ware ist **Der Kunde behält sie** vorgeschlagen, sonst **Zurück an ihren Lagerort**. Ware, die zurückkommt, wird als Kundenrücknahme der Gutschrift verbucht, nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
 - Was gedruckt wird. Der Kunde liest die korrigierte Rechnung, die gutgeschriebenen Positionen mit ihrer Umsatzsteuer und den Grund.
 - Gutschriften sind ausgeschaltet. **Mehr** zeigt dann **Gutschrift ausstellen (ausgeschaltet)**. Tippen Sie darauf und wählen Sie **Einschalten und fortfahren**. Dafür brauchen Sie das Recht **Workspace-Einstellungen bearbeiten**; ohne dieses Recht lesen Sie, wer es kann.
@@ -4255,6 +4258,7 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
+- **Besteht aus**, wo der Betrieb es nutzt: die Bestandteile eines Gerichts oder eines Sets und wie viele sich noch machen lassen. **Bestandteile bearbeiten** ändert sie. Lesen Sie [Woraus ein Artikel besteht](help:user.money.stock.composition).
 - **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten. Der Preis steht in der Währung der Bestellungen bei diesem Lieferanten, sonst in der Ihres Betriebs; **Andere Währung** ändert sie. Die Liste sagt, was jeder Lieferant verlangt, zum Beispiel **Atelier Plume · AP-204 · 215,00 € je Stück · 5 Tage**. **Diesen Artikel nicht mehr verwenden** gilt sofort, und **Rückgängig** nimmt es zurück: Ein solcher Artikel steht unter **Nicht mehr verwendet**, schlägt weder Preis noch Bestellung vor, und **Diesen Artikel wieder verwenden** holt ihn zurück.
 
 **Gut zu wissen**
@@ -4265,6 +4269,34 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
 
 **Siehe auch:** [Das Artikelregister](help:user.money.stock.registry) · [Artikelgruppen](help:user.money.stock.groups)
+
+### Woraus ein Artikel besteht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Geschenkset, und möchten wissen, wie viele sich aus dem Bestand noch machen lassen.
+
+Öffnen Sie den Artikel unter **Lager → Artikel** (dafür ist die Funktion *Woraus ein Artikel besteht* nötig). Die Karte **Besteht aus** nennt seine Bestandteile.
+
+1. Wählen Sie **Bestandteile bearbeiten** und den ersten **Bestandteil**. Geben Sie die **Menge** ein, die in eine Einheit des Artikels kommt, dazu die **Einheit** und den **Verlust (%)**.
+2. **Bestandteil hinzufügen** fügt den nächsten hinzu, **Diesen Bestandteil entfernen** nimmt einen heraus.
+3. Speichern Sie. Die Karte zeigt die Bestandteile und zum Beispiel **Reicht für 14**.
+
+- **Menge und Einheit.** Sie können jede Einheit verwenden, aus der sich der Bestandteil umrechnen lässt, zum Beispiel Gramm bei einem Mehl, das in Kilo geführt wird.
+- **Verlust** ist, was unterwegs verloren geht. Er kommt zur Menge hinzu: 0,25 kg mit 2 % Verlust brauchen 0,255 kg.
+- **Reicht für** wird aus dem berechnet, was an Ihren eigenen Orten liegt, den Verlust eingerechnet. Der Bestandteil, der zuerst ausgeht, entscheidet. Nur wer das Lager sehen darf, liest diese Zahl. Lässt sich eine Einheit nicht mehr umrechnen, sagt die Karte das statt einer Zahl.
+- **Varianten.** Eine Variante ohne eigene Bestandteile wird **Wie beim ganzen Artikel** gemacht. **Bestandteile bearbeiten** unter der Variante gibt ihr eigene.
+- **Artikel aus Artikeln.** Ein Bestandteil kann selbst aus anderen bestehen: Artikel dürfen bis zu fünf Ebenen tief verschachtelt sein, und jeder Bestandteil steht einmal in einer Liste.
+- **Kein eigener Bestand.** Ein Artikel aus Bestandteilen wird nicht selbst im Bestand geführt. Solange welcher da ist, lehnt das Formular die Bestandteile ab und sagt, wie viel es ist: Brauchen Sie ihn zuerst auf oder buchen Sie ihn aus. Ist der letzte Bestandteil entfernt, ist es wieder ein gewöhnlicher Artikel.
+
+**Gut zu wissen**
+
+- Der Verkauf eines solchen Artikels nimmt seine Bestandteile noch nicht aus dem Bestand.
+- Gespeicherte Bestandteile werden nie überschrieben: Jedes Speichern ergibt eine neue Liste, die ab ihrem Tag gilt.
+- Die Bestandteile zu ändern braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest die Karte ohne die Schaltfläche.
+- Hat jemand anderes die Bestandteile inzwischen gespeichert, bleiben Ihre Eingaben im Formular stehen. **Bestandteile neu lesen** zeigt die gespeicherten.
+
+**Siehe auch:** [Die Seite eines Artikels](help:user.money.stock.item) · [Das Artikelregister](help:user.money.stock.registry)
 
 ### Neuer Artikel und Artikel bearbeiten
 
@@ -4745,6 +4777,7 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 **Gut zu wissen**
 
 - **Ausstehend** zeigt zuerst, was überfällig ist, dann, was zu zahlen ist. Dort steht „Nichts zu zahlen — alles beglichen“, wenn Sie nichts schulden.
+- **Ihr Guthaben** steht dort zuletzt: die Gutschriften, die ein Betrieb Ihnen noch zurückzahlen muss, jede mit dem, was davon offen ist, und ihre Summe über der Liste. Eine Gutschrift, die nur eine noch nicht bezahlte Rechnung gesenkt hat, steht unter **Bezahlt** mit den Worten **Von der Rechnung abgezogen**.
 - **Erinnerungen** listet die erhaltenen Erinnerungen mit ihrer Stufe auf.
 - Vollständiger Verlauf, Nutzung und andere Server sind von demselben Bildschirm aus erreichbar.
 - Eine noch zu zahlende Rechnung zeigt **Anzugebende Referenz**: die Referenz, die auf der Rechnung steht und bei ihrer Ausstellung festgelegt wurde. Kopieren Sie sie mit der Kopierschaltfläche und geben Sie sie bei Ihrer Überweisung an, damit das Unternehmen Ihre Zahlung auf seinem Kontoauszug findet. Eine ältere Rechnung oder eine von einem Server, der sie nicht nennt, zeigt keine.
@@ -8484,7 +8517,7 @@ Sie möchten, dass Ihre Rechnungen nach Ihnen aussehen: Logo, Layout, Wortlaut.
 - Die Vorlage ändert nur das PDF. Das XML der E-Rechnung wird nie angetastet.
 - Eine ausgestellte Rechnung behält das Original, mit dem sie ausgestellt wurde: eine später geänderte Vorlage ändert nur die danach ausgestellten Rechnungen. Bilder, die eine Rechnung größer machen, als ein Original sein darf, verhindern, dass ihr Original aufbewahrt wird; verwenden Sie kleinere Bilder.
 - Jede Person mit der Berechtigung, Dokumente zu gestalten, kann das tun.
-- Eine Vorlage, die sich nicht darstellen lässt, blockiert nie ein Dokument: Das eingebaute Layout übernimmt.
+- Eine Vorlage, die sich nicht darstellen lässt, blockiert nie ein Dokument: Das eingebaute Layout übernimmt. Es druckt die gesetzlich vorgeschriebenen Angaben unter die Summen, etwa wann die Umsatzsteuer fällig wird, die Zahlungsbedingungen und die Verzugszinsen; das gilt auch für zusammengefasste Rechnungen, die hinter einer Rechnung gedruckt werden.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor)
 
@@ -8668,6 +8701,10 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](app:/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
 - **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
 - **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
+- **Platz reservieren.** Im Tab **Arbeit** öffnet **Platz reservieren** die [Buchungsseite](help:user.reserve.book) für das Projekt. Wählen Sie Platz und Zeit wie immer. Sobald die Buchung gilt, zeigt das Projekt einen Termin mit ihrem Tag und ihren Zeiten. **Ohne das Projekt buchen** macht nur eine Buchung. Die Schaltfläche ist da, solange Buchungen eingeschaltet sind und Sie buchen dürfen.
+- **Eine Buchung, ein Termin.** Ein Termin mit reserviertem Platz nimmt Tag und Zeiten aus der Buchung: Ändern Sie sie dort, mit **Buchung öffnen**. Wird die Buchung storniert, bleibt der Termin und sagt es. Entfernen Sie den Termin, bleibt die Buchung. Wer die Buchung nicht sehen darf, liest nur **Ein Platz ist reserviert**.
+- **Eine Buchung ohne Projekt.** Hat eine Buchung auf eine Entscheidung gewartet oder kam sie nicht ins Projekt, steht sie unter **Buchungen ohne Projekt**. **Diese Buchung mit dem Projekt verknüpfen** macht daraus den Termin, einmal, auch wenn Sie öfter tippen.
+- **Schon belegt?** Geben Sie einen Termin zu einer Uhrzeit ein, zu der die Person andere Arbeit hat, zeigt das Formular **Auch geplant** mit dieser Arbeit. Das ist ein Hinweis; Sie können trotzdem speichern.
 - Im Tab **Team** nehmen Sie mit **Ins Team aufnehmen** ein Mitglied oder einen Lieferanten auf, mit der Aufgabe im Projekt. Ein Lieferant bekommt dadurch kein Konto. Wer bestellen darf, beginnt auf der Karte eines Lieferanten eine **Neue Bestellung**; der Lieferant und das Projekt sind schon gewählt.
 - **Der Satz eines Mitglieds.** Solange **Zeit der Mitglieder** eingeschaltet ist, [erfassen die Mitglieder des Teams ihre Zeit selbst](help:user.invoicing.project-time). Im Tab **Team** legen Sie mit **Satz festlegen** fest, zu welchem Preis eine Stunde von ihnen berechnet wird. Ohne Satz kann ein Mitglied keine Zeit erfassen; ein neuer Satz gilt nur für Zeit, die danach erfasst wird.
 - **Zeit, die wartet.** Im Tab **Arbeit** steht unter **Wartet auf eine Entscheidung** die Zeit von Mitgliedern, die noch niemand angenommen hat oder die an sie zurückging. Sie zählt in keiner Summe und kommt auf keine Rechnung. Solange Zeit wartet, lässt sich das Projekt nicht abschließen: Wer entscheiden darf, nimmt sie unter [Ereignisse](app:/events) an oder lehnt sie ab.
@@ -8719,6 +8756,7 @@ Ohne Timer tippen Sie neben **Meine Zeit** auf **Zeit erfassen** und füllen das
 - **Verwerfen** entfernt eine Zeit, die Sie nicht gespeichert haben, endgültig.
 - **Bevor Sie speichern.** Niemand sonst sieht die Zeit, und sie zählt nicht.
 - **Wer erfassen kann.** **Zeit** steht im Menü, solange **Zeit der Mitglieder** unter [Funktionen](app:/features) eingeschaltet ist, für alle mit dem Recht **Eigene Zeit auf Projekten erfassen**. Das Formular bietet die offenen Projekte an, deren Team Sie nennt. Sagt es, dass Ihr Satz fehlt, fragen Sie die Person, die das Projekt betreut.
+- **Ein Raum für Ihre Arbeit.** **Platz reservieren** auf der Seite **Zeit** öffnet die [Buchungsseite](help:user.reserve.book); Ihre Buchung steht danach unter **Meine Aufgaben**. **Diese Buchung mit einem Projekt verknüpfen** macht dasselbe für eine frühere Buchung. Zeit, die Sie daraus erfassen, nimmt Tag und Zeiten aus der Buchung.
 - **Was das Formular ablehnt.** Einen Tag, der erst kommt, einen Tag außerhalb der Projektdaten und mehr als 24 Stunden in einem Eintrag. Es sagt das am Feld, bevor etwas gesendet wird.
 - **Bis sie angenommen ist.** Unter **Meine Zeit** steht **Wartet auf eine Entscheidung**; mit **Zurücknehmen** holen Sie sie zurück. Auch eine abgelehnte Zeit und eine, auf die sieben Tage lang niemand antwortet, kommt zu Ihnen zurück: Dort steht **Zählt noch nicht: berichtigen oder entfernen**, mit dem Grund, wenn einer angegeben wurde. Tippen Sie auf **Berichtigen und erneut senden** oder auf **Entfernen**: Bis dahin zählt sie nicht.
 - **Angenommen** heißt: Die Zeit zählt für das Projekt, und Sie können sie nicht mehr ändern. Verlangt Ihr Betrieb keine Entscheidung, ist Ihre Zeit angenommen, sobald Sie sie speichern.
@@ -10246,6 +10284,8 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 
 Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Bereich konfigurieren**. Er nennt das erste Ziel Ihres Unternehmens und die Schritte davor, höchstens zwei, mit einer Zeile wie „1 von 2 erledigt“. Nur diese sind für den Anfang nötig. Was warten kann, steht unter **Später**, was fertig ist, unter **Erledigt**. Ist das Ziel erreicht, verschwindet seine Überschrift. **Prüfen und live gehen** zeigt, was bereit ist und was noch offen ist. Siehe [das erste Ziel jeder Art von Unternehmen](help:user.start.questionnaire).
 
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
+
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 
 *Was vor der ersten Buchung da sein muss*
@@ -10645,7 +10685,7 @@ Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Fin
 | Schalten die übergeordnete Funktion wieder ein | Die untergeordneten Funktionen, die an waren, wirken sofort wieder. |
 | Schalten einen ganzen Prozess oder Teilprozess aus, während ihn noch etwas braucht | Lehnt ab und nennt, wer ihn braucht („… wird noch benötigt von: …“), es sei denn, Sie wählen **Trotzdem ausschalten, Einstellungen behalten** oder schalten die abhängigen Funktionen mit aus. |
 
-Manche Schaltflächen brauchen eine zweite Funktion neben der, zu der ihre Seite gehört: **Jetzt abrechnen** in der Reservierung eines gemieteten Raums braucht **Einzelrechnungen**, und **Mietvertrag hinzufügen** braucht **Vorräte aus Ausgaben**. Solange die zweite aus ist, bleibt die Schaltfläche an ihrem Platz, ist aber nicht aktiv, und darunter steht „Braucht die Funktion „Einzelrechnungen“, die ausgeschaltet ist.“ Wer Funktionen schalten darf, findet neben dem Satz **Einschalten**: Die App fragt vorher nach, wo auch die Liste der Schalter fragt, und die Schaltfläche wirkt danach sofort, auf derselben Seite und mit dem, was Sie schon eingegeben haben. Alle anderen lesen, wer sie einschalten kann.
+Manche Schaltflächen brauchen eine zweite Funktion neben der, zu der ihre Seite gehört: **Jetzt abrechnen** in der Reservierung eines gemieteten Raums braucht **Einzelrechnungen**, und **Mietvertrag hinzufügen** braucht **Vorräte aus Ausgaben**. Solange die zweite aus ist, bleibt die Schaltfläche an ihrem Platz, ist aber nicht aktiv, und darunter steht „Braucht die Funktion „Einzelrechnungen“, die ausgeschaltet ist.“ Wer Funktionen schalten darf, findet neben dem Satz **Einschalten**: Die App fragt vorher nach, wo auch die Liste der Schalter fragt, und die Schaltfläche wirkt danach sofort, auf derselben Seite und mit dem, was Sie schon eingegeben haben. Alle anderen lesen, wer sie einschalten kann. Dasselbe gilt für eine Reservierung aus der Zeit, bevor **Buchbare Plätze** ausgeschaltet wurde: **Platz ändern** und **Länger bleiben** warten mit dem Satz, und eine längere Zeit unter **Zeit ändern** wird gespeichert, sobald die Funktion an ist. Eine kürzere Zeit und eine Stornierung gehen auch ohne sie.
 
 **Gut zu wissen**
 
@@ -10664,6 +10704,8 @@ Sie möchten es sich später anders überlegen können und müssen daher wissen,
 Eine Funktion auszuschalten stoppt neue Vorgänge. Es löscht keinen einzigen Datensatz: Rechnungen, Buchungen, Nachrichten, Rollen und Einstellungen bleiben, wo sie sind, und wieder Einschalten bringt sie zurück. Was schon geschehen ist, bleibt geschehen: Eine Rechnung, die ausgestellt wurde, als die Funktion an war, behält ihren Inhalt.
 
 Die Einzelheiten einer Funktion sagen unter **Wenn sie aus ist**, was das für sie heißt: Bei den meisten entfallen ihre Seiten und Schaltflächen, bei einigen lehnt der Server zusätzlich alles Neue ab. Wo ein gespeicherter Wert weiter gilt, wie bei **Arbeitszeiten** oder **USt-Verwaltung**, sagt es ihre Zeile in der Liste, solange der Schalter aus ist.
+
+Unter **Eingeschaltet.** oder **Ausgeschaltet.** sagen die Einzelheiten auch, wer das gewählt hat und wann: „Mit der Einrichtung eingeschaltet am 3. Dez. 2026“, „Mit der Konfiguration Yoga studio, Version 2, gekommen am 3. Dez. 2026“ oder „Von Hand ausgeschaltet am 5. Dez. 2026, durch Ana Costa“. Andere Wege haben eigene Worte: die Art des Geschäfts, die Einrichtung durch einen Assistenten, eine Konfigurationsdatei, das Anlegen des Unternehmens und die Installation. Der Name steht nur bei einer Änderung von Hand da, solange die Person Mitglied ist, und nur, wenn Sie die Mitglieder sehen dürfen. Die Zeile fehlt bei einem Schalter, den niemand geändert hat, seit der Server dies festhält.
 
 Dahinter ordnet DesKilo die Aktionen einer schaltbaren Funktion in drei Arten ein:
 

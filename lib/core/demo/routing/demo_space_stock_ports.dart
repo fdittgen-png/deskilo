@@ -133,6 +133,7 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
   stockReversalsProvider.overrideWith((ref) => stocks.of(ref).reversals),
   // #4361 — and keeps item groups: drinks (with hot drinks beneath) and homeware, the syrup keeping its own shelf life.
   itemGroupsProvider.overrideWith((ref) => stocks.of(ref).itemGroups),
+  itemCompositionsProvider.overrideWith((ref) => stocks.of(ref).compositions),
   stockLabelsProvider.overrideWith((ref) => ref.watch(portStockLabelsProvider)),
   // #4434 — and answers where an item is, now and on a past day, from that same ledger.
   stockWhereIsProvider.overrideWith(

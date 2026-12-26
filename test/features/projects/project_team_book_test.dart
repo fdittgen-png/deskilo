@@ -30,7 +30,7 @@ ProjectEntryDraft _event(ProjectDoer? doer) => ProjectEntryDraft(
 );
 
 /// The book of [entries] as the app reads it.
-Future<ProjectBook> _read(List<ProjectRow> entries) => ProjectRepository(FakeProjectDoor(entries: entries).call).book(ws);
+Future<ProjectBook> _read(List<ProjectRow> entries) => openBook(ProjectRepository(FakeProjectDoor(entries: entries).call), ws);
 
 /// The refusal of the server with [code] and [details].
 Refusal _refusal(String code, String details) => Refusal(code: code, message: 'refused', details: details);
@@ -78,7 +78,7 @@ void main() {
     final door = LossyDoor();
     final repository = ProjectRepository(door.call);
     final actions = ProjectActions(repository);
-    Future<ProjectEntry> event() async => (await repository.book(ws)).entriesOf('p-1').single;
+    Future<ProjectEntry> event() async => (await openBook(repository, ws)).entriesOf('p-1').single;
     await door.server(ws, 'create', project());
     await repository.add(ws, _event((member: 'm-1')), converting: false);
 
@@ -106,7 +106,7 @@ void main() {
     final repository = ProjectRepository(door.call);
     await door.server(ws, 'create', project());
     await repository.add(ws, _event((member: 'm-1')), converting: false);
-    final seen = (await repository.book(ws)).entriesOf('p-1').single;
+    final seen = (await openBook(repository, ws)).entriesOf('p-1').single;
     await repository.assign(ws, seen, 'm-2');
     final changed = throwsA(predicate((Object e) => projectEventChanged(e) && !projectEventDone(e) && !projectChanged(e)));
     await expectLater(repository.assign(ws, seen, 'm-3'), changed);

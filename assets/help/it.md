@@ -616,7 +616,9 @@ La guida alla configurazione porta la Sua attività al suo primo obiettivo: la p
 3. Il passo successivo si trova su una scheda. Tocchi **Continua**, compili la pagina e salvi.
 4. Dove la scheda mostra **Valori abituali**, l'app ha scelto ciò che prende la maggior parte delle attività del Suo tipo. Tocchi **Mantieni** per accettare o **Modifica** per indicare i Suoi.
 5. Faccia l'altro passo dell'obiettivo. Ora la riga dice «1 di 2 fatti».
-6. Quando la scheda dice **È tutto pronto**, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+6. Quando la scheda dice **Può ricevere la Sua prima prenotazione.** o la stessa cosa per la fattura o la quota, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+
+La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
 *Il primo obiettivo di ogni tipo di attività*
 
@@ -1158,7 +1160,7 @@ Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezi
 
 - Tutti nello spazio vedono le prenotazioni in **Posti**, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
 - Con il permesso sulle finanze o sui membri apre il calendario di un altro membro in **Filtri**. Ciò che il server non consente è nominato sopra i giorni e non sembra mai un giorno vuoto.
-- Se emette fatture dalle Vendite, il lavoro di progetto con una data e un'ora, come il tempo registrato, sta nel Calendario e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, ne restano fuori.
+- Il lavoro di progetto sta nel Calendario nel suo giorno e apre il suo progetto: il lavoro con un'ora a quell'ora, un evento senza ora in testa al suo giorno. Se emette fatture dalle Vendite, vede il lavoro di tutta l'azienda. Gli altri membri di un team vedono i propri eventi e tempi, che portano alla pagina **Tempo**.
 - Il Suo spazio può limitare il Calendario alle prenotazioni oppure a un elenco.
 
 **Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views) · [Spostare o prolungare una prenotazione nel Calendario](help:user.reserve.calendar-move) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file)
@@ -3741,6 +3743,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 - Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
 - L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
+- Un'azienda francese che applica l'IVA vede **Bene o servizio?** su una riga scritta a parole. La sua fattura indica allora se addebita beni, servizi o entrambi; finché una riga resta senza risposta, non indica nulla. Un articolo o un servizio del catalogo e un noleggio lo dicono da soli.
 - L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
 - Il prezzo concordato con un cliente vale anche su una fattura, anche se l’azienda non usa né preventivi né ordini. Se il prezzo non può essere letto, un prezzo digitato resta, e la riga dice **Impossibile leggere il prezzo configurato. Riprovare.**; nessun altro prezzo prende il suo posto.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
@@ -3790,7 +3793,7 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 - Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
 - Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
 - Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
-- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
+- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero, o di 0,00 quando la merce resa e la sua cauzione si compensano; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
 - La merce va dove sceglie Lei. Per la merce danneggiata è proposto **Il cliente la tiene**, altrimenti **Di nuovo alla sua ubicazione**. La merce che torna è registrata come reso del cliente della nota di credito, mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
 - Che cosa è stampato. Il cliente legge la fattura corretta, le righe accreditate con la loro IVA e il motivo.
 - Note di credito disattivate. **Altro** mostra allora **Emettere una nota di credito (disattivato)**. La tocchi e scelga **Attivare e continuare**. Serve il diritto **Modificare le impostazioni dello spazio**; senza, legge chi può farlo.
@@ -4255,6 +4258,7 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
+- **Fatto di**, dove l’azienda lo usa: i componenti di un piatto o di un kit, e quanti se ne possono ancora fare. **Modifica i componenti** li cambia. Legga [Di cosa è fatto un articolo](help:user.money.stock.composition).
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
 
 **Da sapere**
@@ -4265,6 +4269,34 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 
 **Vedi anche:** [Il registro degli articoli](help:user.money.stock.registry) · [Gruppi di articoli](help:user.money.stock.groups)
+
+### Di cosa è fatto un articolo
+
+**Destinatari:** Amministratore · Proprietario
+
+Vende qualcosa che prepara da sé, un piatto o una confezione regalo, e vuole sapere quanti ne può ancora fare con la giacenza.
+
+Apra l’articolo in **Magazzino → Articoli** (serve la funzione *Di cosa è fatto un articolo*). La scheda **Fatto di** elenca i suoi componenti.
+
+1. Scelga **Modifica i componenti** e il primo **Componente**. Indichi la **Quantità** che entra in una unità dell’articolo, la sua **Unità** e lo **Scarto (%)**.
+2. **Aggiungi un componente** aggiunge il successivo, **Rimuovi questo componente** ne toglie uno.
+3. Salvi. La scheda mostra i componenti e, per esempio, **Basta per 14**.
+
+- **Quantità e unità.** Può usare ogni unità da cui il componente si converte, per esempio i grammi di una farina tenuta in chili.
+- **Lo scarto** è ciò che si perde per strada. Si aggiunge alla quantità: 0,25 kg con il 2 % di scarto richiedono 0,255 kg.
+- **Basta per** è calcolato su ciò che si trova nelle sue posizioni, scarto compreso. Decide il componente che finisce per primo. Legge questo numero solo chi può vedere il magazzino. Quando un’unità non è più convertibile, la scheda lo dice invece di mostrare un numero.
+- **Varianti.** Una variante senza componenti propri è fatta **Come per tutto l’articolo**. **Modifica i componenti** sotto la variante le dà i suoi.
+- **Articoli fatti di articoli.** Un componente può essere a sua volta composto: gli articoli possono essere annidati fino a cinque livelli, e ogni componente sta una sola volta in una lista.
+- **Nessuna giacenza propria.** Un articolo composto non è tenuto in giacenza. Finché ce n’è, il modulo rifiuta i componenti e dice quanta ce n’è: la esaurisca o la scarichi prima. Tolto l’ultimo componente, torna a essere un articolo comune.
+
+**Da sapere**
+
+- La vendita di un articolo simile non toglie ancora i suoi componenti dalla giacenza.
+- I componenti salvati non vengono mai sovrascritti: ogni salvataggio è un nuovo elenco, che vale dal suo giorno.
+- Cambiare i componenti richiede il diritto di gestire i servizi o quello di gestire il magazzino. Chi può solo vedere il magazzino legge la scheda, senza il pulsante.
+- Se nel frattempo qualcun altro ha salvato i componenti, quanto ha scritto resta nel modulo. **Rileggi i componenti** mostra i suoi.
+
+**Vedi anche:** [La pagina di un articolo](help:user.money.stock.item) · [Il registro degli articoli](help:user.money.stock.registry)
 
 ### Nuovo articolo e Modifica l’articolo
 
@@ -4745,6 +4777,7 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 **Da sapere**
 
 - **Da pagare** mette per primo ciò che è scaduto, poi ciò che resta da pagare. Mostra «Niente da pagare — è in regola» quando non deve nulla.
+- **Il suo credito** viene lì per ultimo: le note di credito che un'azienda deve ancora rimborsarLe, ciascuna con quanto ne resta, e la loro somma sopra l'elenco. Una che ha solo ridotto una fattura che Lei non aveva pagato si trova sotto **Pagate** e riporta **Detratta dalla fattura**.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
 - Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.
@@ -8484,7 +8517,7 @@ Vuole che le Sue fatture Le somiglino: logo, impaginazione, testi.
 - Il modello cambia solo il PDF. L'XML della fattura elettronica non viene mai toccato.
 - Una fattura emessa conserva l'originale con cui è stata emessa: un modello cambiato in seguito cambia solo le fatture emesse dopo. Immagini che rendono una fattura più grande di quanto possa essere un originale impediscono di conservarne l'originale; usi immagini più piccole.
 - Chiunque abbia il permesso di progettare i documenti può farlo.
-- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata.
+- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata. Questa stampa sotto i totali le diciture richieste dalla legge, come quando l'IVA diventa esigibile, le condizioni di pagamento e le penali di ritardo; lo stesso vale per le fatture raggruppate stampate dietro una fattura.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor)
 
@@ -8668,6 +8701,10 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - Nella scheda **Lavoro**, toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto. Nel mezzo della Sua giornata, toccare un lavoro nel [Calendario](app:/calendar): il suo progetto si apre in questa scheda, dove si trova quel lavoro.
 - **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
 - **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
+- **Prenota uno spazio.** Nella scheda **Lavoro**, **Prenota uno spazio** apre la [pagina di prenotazione](help:user.reserve.book) per il progetto. Scelga lo spazio e l'orario come sempre. Quando la prenotazione è confermata, il progetto mostra un evento con il suo giorno e i suoi orari. **Prenota senza il progetto** fa solo una prenotazione. Il pulsante c'è finché le prenotazioni sono attive e Lei può farne.
+- **Una prenotazione, un evento.** Un evento con uno spazio prenotato prende il giorno e gli orari dalla prenotazione: li modifichi lì, con **Apri la prenotazione**. Se la prenotazione viene annullata, l'evento resta e lo dice. Se toglie l'evento, la prenotazione resta. Chi non può vedere la prenotazione legge solo **Uno spazio è prenotato**.
+- **Una prenotazione senza progetto.** Una prenotazione che attendeva una decisione, o che non è potuta entrare nel progetto, figura in **Prenotazioni senza progetto**. **Collega questa prenotazione al progetto** crea il suo evento, una volta sola anche se lo chiede più volte.
+- **Già occupato?** Se inserisce un evento a un'ora in cui quella persona ha altro lavoro, il modulo indica **Anche previsto** con quel lavoro. È un avviso; può salvare comunque.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore e il progetto sono già scelti.
 - **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](help:user.invoicing.project-time). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa un membro non può registrare tempo; una nuova tariffa vale solo per il tempo registrato da allora in poi.
 - **Il tempo in attesa.** Nella scheda **Lavoro**, **In attesa di una decisione** elenca il tempo dei membri che nessuno ha ancora accettato o che è stato loro restituito. Non conta in nessun totale e non arriva su nessuna fattura. Finché c'è tempo in attesa, il progetto non si può chiudere: chi può decidere lo accetta o lo rifiuta in [Eventi](app:/events).
@@ -8719,6 +8756,7 @@ Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili
 - **Scarti** rimuove per sempre un tempo che non ha salvato.
 - **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
 - **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Una sala per il Suo lavoro.** **Prenota uno spazio** nella pagina **Tempo** apre la [pagina di prenotazione](help:user.reserve.book); la Sua prenotazione figura poi in **I miei incarichi**. **Collega questa prenotazione a un progetto** fa lo stesso per una prenotazione precedente. Il tempo che ne registra prende il giorno e gli orari dalla prenotazione.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
 - **Accettato**, il tempo conta per il progetto e Lei non può più modificarlo. Se la Sua attività non chiede alcuna decisione, il Suo tempo è accettato appena lo salva.
@@ -10246,6 +10284,8 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 
 La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > **Configurare lo spazio**. Indica il primo obiettivo della Sua attività e i passi che lo precedono, al massimo due, con una riga come «1 di 2 fatti». Solo questi servono per cominciare. Ciò che può aspettare si trova sotto **Più tardi**, ciò che è concluso sotto **Fatto**. Raggiunto l’obiettivo, il suo titolo scompare. **Verifichi e apra** mostra che cosa è pronto e che cosa resta da fare. Veda [il primo obiettivo di ogni tipo di attività](help:user.start.questionnaire).
 
+La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
+
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 
 *Che cosa deve esserci prima della prima prenotazione*
@@ -10645,7 +10685,7 @@ Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Sch
 | Riattiva la funzionalità madre | Le figlie che erano attive tornano subito a funzionare. |
 | Disattiva un intero processo o sottoprocesso mentre qualcosa ne ha ancora bisogno | Rifiuta e indica chi ne ha bisogno («… è ancora necessaria per: …»), a meno che non scelga **Disattiva comunque, conserva le impostazioni** o di disattivare anche le dipendenti. |
 
-Alcuni pulsanti richiedono una seconda funzionalità oltre a quella della loro pagina: **Fattura ora**, nella prenotazione di una sala noleggiata, richiede **Fatture singole**, e **Aggiungi un contratto** richiede **Scorte dalle spese**. Finché la seconda è disattivata, il pulsante resta al suo posto, inattivo, e sotto l’app dice: «Richiede la funzione «Fatture singole», che è disattivata.» Chi può attivare le funzionalità trova **Attivare** accanto alla frase: l’app chiede prima conferma dove la chiede anche l’elenco degli interruttori, poi il pulsante funziona subito, sulla stessa pagina e con ciò che aveva già scritto. Gli altri leggono chi può attivarla.
+Alcuni pulsanti richiedono una seconda funzionalità oltre a quella della loro pagina: **Fattura ora**, nella prenotazione di una sala noleggiata, richiede **Fatture singole**, e **Aggiungi un contratto** richiede **Scorte dalle spese**. Finché la seconda è disattivata, il pulsante resta al suo posto, inattivo, e sotto l’app dice: «Richiede la funzione «Fatture singole», che è disattivata.» Chi può attivare le funzionalità trova **Attivare** accanto alla frase: l’app chiede prima conferma dove la chiede anche l’elenco degli interruttori, poi il pulsante funziona subito, sulla stessa pagina e con ciò che aveva già scritto. Gli altri leggono chi può attivarla. Lo stesso vale per una prenotazione fatta prima di disattivare **Posti prenotabili**: **Cambia posto** e **Restare più a lungo** attendono con la frase, e un orario più lungo scelto in **Modifica orario** viene salvato appena la funzionalità è attiva. Un orario più breve e un annullamento funzionano anche senza.
 
 **Da sapere**
 
@@ -10664,6 +10704,8 @@ Vuole poter cambiare idea in seguito, quindi deve sapere che cosa un interruttor
 Disattivare una funzionalità blocca le nuove operazioni. Non cancella nemmeno un dato: fatture, prenotazioni, messaggi, ruoli e impostazioni restano dove sono, e riattivando la funzionalità tornano disponibili. Ciò che è già stato fatto resta fatto: una fattura emessa mentre la funzionalità era attiva conserva quanto riporta.
 
 Il dettaglio di una funzionalità dice sotto **Quando è disattivata** che cosa significa per essa: per la maggior parte spariscono le sue pagine e i suoi pulsanti, e per alcune il server rifiuta anche ogni novità. Dove un valore salvato continua a valere, come per **Orario di lavoro** o **Gestione IVA**, la sua riga nell’elenco lo dice finché l’interruttore è disattivato.
+
+Sotto **Attivata.** o **Disattivata.** il dettaglio dice anche chi lo ha scelto e quando: «Attivata con la configurazione iniziale il 3 dic 2026», «Arrivata con la configurazione Yoga studio, versione 2, il 3 dic 2026» o «Disattivata a mano il 5 dic 2026, da Ana Costa». Le altre vie hanno parole proprie: il tipo di attività, la configurazione iniziale tramite un assistente, un file di configurazione, la creazione dell’attività e l’installazione. Il nome compare solo per una modifica a mano, finché la persona è membro, e solo se Lei può vedere i membri. La riga manca per un interruttore che nessuno ha cambiato da quando il server tiene questo registro.
 
 Dietro le quinte, DesKilo suddivide le azioni di una funzionalità attivabile in tre tipi:
 

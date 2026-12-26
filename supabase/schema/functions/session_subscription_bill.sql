@@ -26,7 +26,7 @@ begin
           jsonb_build_array(jsonb_build_object(
     'line_id', v_line_id, 'description', (p_sub.product ->> 'name') || ' ' || p_period, 'quantity', '1',
     'unit_price', trim_scale((p_sub.product ->> 'price_minor')::numeric / power(10::numeric, v_digits))::text,
-    'basis', 'gross', 'supply', 'general', 'base_quantity', '1',
+    'basis', 'gross', 'supply', 'general', 'sells', 'service', 'base_quantity', '1',
     'unit', jsonb_build_object('code', 'month', 'label', 'mo', 'un_ece_code', 'MON'))))
   returning * into v_draft;
   v_invoice := public.standalone_invoice_issue_core(p_sub.workspace_id, v_actor, v_draft);

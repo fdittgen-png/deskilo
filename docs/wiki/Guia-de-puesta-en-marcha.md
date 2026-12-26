@@ -232,6 +232,8 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 
 La guía de configuración sigue en el menú, en **Configurar el espacio** > **Configurar el espacio**. Nombra el primer objetivo de su empresa y los pasos previos, dos como máximo, con una línea como «1 de 2 hechos». Solo estos hacen falta para empezar. Lo que puede esperar está en **Más tarde** y lo terminado, en **Hecho**. Una vez alcanzado el objetivo, su título desaparece. **Revisar y abrir** muestra qué está listo y qué queda por hacer. Véase [el primer objetivo de cada tipo de negocio](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
 
+La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
+
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 
 *Lo que debe existir antes de la primera reserva*
@@ -646,7 +648,7 @@ Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanz
 | Vuelve a activar la función de origen | Las dependientes que estaban activadas vuelven a funcionar al instante. |
 | Desactiva un proceso o subproceso entero mientras algo aún lo necesita | Se niega y nombra quién lo necesita («… sigue siendo necesaria para: …»), salvo que elija **Desactivar igualmente, conservar sus ajustes** o desactivar también a los dependientes. |
 
-Algunos botones necesitan una segunda función además de la de su página: **Facturar ahora**, en la reserva de una sala alquilada, necesita **Facturas independientes**, y **Añadir un contrato** necesita **Suministros desde gastos**. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra **Activar** junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla.
+Algunos botones necesitan una segunda función además de la de su página: **Facturar ahora**, en la reserva de una sala alquilada, necesita **Facturas independientes**, y **Añadir un contrato** necesita **Suministros desde gastos**. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra **Activar** junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla. Lo mismo vale para una reserva hecha antes de desactivar **Plazas reservables**: **Cambiar de lugar** y **Quedarse más tiempo** esperan con la frase, y un horario más largo elegido en **Cambiar horario** se guarda en cuanto la función está activada. Un horario más corto y una cancelación funcionan sin ella.
 
 **Conviene saber**
 
@@ -666,6 +668,8 @@ Usted quiere poder cambiar de idea más adelante, así que necesita saber qué n
 Desactivar una función detiene lo nuevo. No borra ni un solo registro: facturas, reservas, mensajes, roles y ajustes se quedan donde están, y volver a activar la función los recupera. Lo ya hecho, hecho está: una factura emitida mientras la función estaba activada conserva lo que dice.
 
 El detalle de una función dice en **Cuando está desactivada** qué significa para ella: en la mayoría desaparecen sus páginas y botones, y en algunas el servidor rechaza además todo lo nuevo. Cuando un valor guardado se sigue aplicando, como en **Horario laboral** o **Gestión del IVA**, su fila en la lista lo dice mientras el interruptor esté desactivado.
+
+Bajo **Activada.** o **Desactivada.**, el detalle dice también quién lo eligió y cuándo: «Activada con la configuración inicial el 3 dic 2026», «Llegó con la configuración Yoga studio, versión 2, el 3 dic 2026» o «Desactivada a mano el 5 dic 2026, por Ana Costa». Las otras vías tienen sus propias palabras: el tipo de negocio, la configuración inicial a través de un asistente, un archivo de configuración, la creación del negocio y la instalación. El nombre aparece solo en un cambio a mano, mientras esa persona sea miembro, y solo si usted puede ver a los miembros. La línea falta en un interruptor que nadie ha cambiado desde que el servidor lleva este registro.
 
 Detrás de esto, DesKilo clasifica las acciones de una función conmutable en tres tipos:
 

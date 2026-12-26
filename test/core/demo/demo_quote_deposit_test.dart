@@ -19,12 +19,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 /// A frozen line of [gross] cents at [percent], as a document in force keeps it.
-Map<String, Object?> _frozen(num percent, int gross, {String supply = 'general'}) => {
+Map<String, Object?> _frozen(num percent, int gross, {String supply = 'general', String? sells}) => {
   'vat_percent': percent,
   'vat_category': 'S',
   'commercial': {
     'line_id': 'l-$percent',
     'supply': supply,
+    'sells': ?sells,
     'amounts': {'gross_minor': '$gross'},
   },
 };
@@ -54,6 +55,15 @@ void main() {
     expect(demoDepositSplit(two, const [], 6765).map((p) => p.cents), [3600, 3165]);
     // 33 % of 225.50 is 74.415, rounded half up to 74.42
     expect(demoDepositSplit(two, const [], 7442).map((p) => p.cents), [3960, 3482]);
+  });
+
+  test('a part of the deposit says goods or service where its lines were answered and agree', () {
+    List<String?> said(List<Map<String, Object?>> lines) => [for (final p in demoDepositSplit(lines, const [], 5000)) p.sells];
+    final goods = _frozen(20, 12000, sells: 'goods');
+    expect(said([goods, _frozen(20, 6000, sells: 'goods')]), ['goods']);
+    expect(said([goods, _frozen(20, 6000, sells: 'service')]), [null]);
+    expect(said([goods, _frozen(20, 6000)]), [null]);
+    expect(said([_frozen(20, 12000, supply: 'property')]), [null], reason: 'nobody was asked');
   });
 
   test('two rates: the deposit and the rest have the VAT of the example at each rate', () async {

@@ -2,6 +2,21 @@
 import 'capability_descriptor.dart';
 import 'legal_form.dart';
 
+/// What an invoice bills, where a country's law asks the document to say it.
+enum OperationCategory {
+  /// Deliveries of goods only.
+  goods,
+
+  /// Supplies of services only.
+  services,
+
+  /// Goods and services.
+  both,
+
+  /// The lines of the invoice do not say it.
+  unknown,
+}
+
 /// What a country's own law needs to know about an invoice to say what it adds
 /// to it. Neutral: no invoice model, no tax reference, no clock.
 class InvoiceMentionContext {
@@ -15,6 +30,7 @@ class InvoiceMentionContext {
     this.sellerVatId = '',
     this.sellerLegalId = '',
     this.qstCharged = false,
+    this.operationCategory = OperationCategory.unknown,
   });
 
   /// Whether the seller charges VAT under the ordinary regime.
@@ -40,6 +56,10 @@ class InvoiceMentionContext {
 
   /// Whether the Quebec sales tax is charged on the document.
   final bool qstCharged;
+
+  /// Whether the document bills goods, services or both; an add-on states nothing where it is not known. Additive: the
+  /// contract stays at version 1.
+  final OperationCategory operationCategory;
 }
 
 /// One country's mentions: the lines its own law adds to an invoice beyond the
@@ -97,6 +117,10 @@ abstract class InvoiceMentionsContribution {
   /// the buyer's legal id (France's SIREN, from the e-invoicing reform).
   /// Additive: the contract stays at version 1.
   bool get requiresDomesticBuyerLegalId => false;
+
+  /// Whether an invoice of this country states if it bills goods, services or both, so that a line which does not say
+  /// it by itself is asked. Additive: the contract stays at version 1.
+  bool get statesGoodsOrServices => false;
 
   /// Whether the national CII profile writes the invoice's frozen payment
   /// clauses as CIUS notes. Additive: the contract stays at version 1.

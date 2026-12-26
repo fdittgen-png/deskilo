@@ -536,6 +536,14 @@
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
   },
+  "accountCreditNoteIssued": "Credit note issued",
+  "@accountCreditNoteIssued": {
+    "description": "The state of a credit note in a person's own activity: it was issued"
+  },
+  "accountCreditNoteVoided": "Credit note voided",
+  "@accountCreditNoteVoided": {
+    "description": "The state of a credit note in a person's own activity: it was voided"
+  },
   "accountImputationHint": "Your credit can settle open invoices — the workspace applies it when matching payments.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
@@ -19993,6 +20001,10 @@
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCoffeeSet": "Coffee gift set",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
+  },
   "demoNameDepotReserve": "Depot reserve",
   "@demoNameDepotReserve": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
@@ -28186,6 +28198,147 @@
   "@featureChangedMeanwhile": {
     "description": "#1851 B feature switch consent: featureChangedMeanwhile"
   },
+  "featureChoiceAssistantAccess": "{state, select, on{Switched on by hand on the page of the assistants’ access on {date}} other{Switched off by hand on the page of the assistants’ access on {date}}}",
+  "@featureChoiceAssistantAccess": {
+    "description": "In the detail of a function: the switch was set on the page that lets assistants in. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceByHand": "{state, select, on{Switched on by hand on {date}} other{Switched off by hand on {date}}}",
+  "@featureChoiceByHand": {
+    "description": "In the detail of a function: a person pressed the switch on Features. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceConfiguration": "{state, select, on{Came with the configuration {name}, version {version}, on {date}} other{Switched off with the configuration {name}, version {version}, on {date}}}",
+  "@featureChoiceConfiguration": {
+    "description": "In the detail of a function: a saved configuration was applied. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceCreation": "{state, select, on{Switched on when the business was created, on {date}} other{Switched off when the business was created, on {date}}}",
+  "@featureChoiceCreation": {
+    "description": "In the detail of a function: the business was created with this switch. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceDeployment": "{state, select, on{Came with the installation on {date}} other{Switched off with the installation on {date}}}",
+  "@featureChoiceDeployment": {
+    "description": "In the detail of a function: the switch came with the installation of the server. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceFile": "{state, select, on{Switched on with a configuration file on {date}} other{Switched off with a configuration file on {date}}}",
+  "@featureChoiceFile": {
+    "description": "In the detail of a function: the file of a configuration was read in. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceKind": "{state, select, on{Came with the kind of business {kind} on {date}} other{Switched off with the kind of business {kind} on {date}}}",
+  "@featureChoiceKind": {
+    "description": "In the detail of a function: the switches of a kind of business were taken over; kind is its name. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceNamed": "{line}, by {person}",
+  "@featureChoiceNamed": {
+    "description": "The line of who chose a switch, followed by the person who set it by hand",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoicePublicPage": "{state, select, on{Switched on by hand on the page “Public profile” on {date}} other{Switched off by hand on the page “Public profile” on {date}}}",
+  "@featureChoicePublicPage": {
+    "description": "In the detail of a function: the switch was set on the page of the public profile; the page keeps its name. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceSetup": "{state, select, on{Switched on with the setup on {date}} other{Switched off with the setup on {date}}}",
+  "@featureChoiceSetup": {
+    "description": "In the detail of a function: the setup in the app set the switch. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceSetupAssistant": "{state, select, on{Switched on with the setup through an assistant on {date}} other{Switched off with the setup through an assistant on {date}}}",
+  "@featureChoiceSetupAssistant": {
+    "description": "In the detail of a function: the setup through an assistant set the switch. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "featureClientRecordsDesc": "A customer's client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer's record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.",
   "@featureClientRecordsDesc": {
     "description": "#4182 what the feature does"
@@ -29732,6 +29885,14 @@
   "featureStockReceivingTitle": "Receiving into stock",
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
+  },
+  "featureStockRecipesDesc": "A dish or a kit names its components, with quantity and waste, and the item's page says how many can still be made from what is in stock.",
+  "@featureStockRecipesDesc": {
+    "description": "what the feature switch stockRecipes does, on the features page"
+  },
+  "featureStockRecipesTitle": "What an item is made of",
+  "@featureStockRecipesTitle": {
+    "description": "the name of the feature switch stockRecipes"
   },
   "featureStockReorderDesc": "Set a minimum per item and site: the inbox says when stock falls to it, and a replenishment list proposes what to order. Off: no point is set, no alert is raised and no list is offered; the ledger is unaffected.",
   "@featureStockReorderDesc": {
@@ -39494,6 +39655,88 @@
       }
     }
   },
+  "itemCompositionAdd": "Add a component",
+  "@itemCompositionAdd": {
+    "description": "button in the form that adds a component"
+  },
+  "itemCompositionAsItem": "As for the whole item",
+  "@itemCompositionAsItem": {
+    "description": "said for a variant that has no components of its own: those of the item count for it"
+  },
+  "itemCompositionEdit": "Edit components",
+  "@itemCompositionEdit": {
+    "description": "button that opens the form of the components"
+  },
+  "itemCompositionEmptied": "Saved without components, this is an ordinary item again, with stock of its own.",
+  "@itemCompositionEmptied": {
+    "description": "in the form after the last component was taken out: what saving does"
+  },
+  "itemCompositionEnough": "Enough for {quantity}",
+  "@itemCompositionEnough": {
+    "description": "how many of the item can still be made from the components in stock; quantity is a formatted number",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCompositionEnoughUnknown": "How many can be made cannot be said: the unit of a component is no longer convertible. Edit the components.",
+  "@itemCompositionEnoughUnknown": {
+    "description": "said instead of 'enough for' when the unit of a component lost its conversion"
+  },
+  "itemCompositionNone": "No components: this item is kept in stock itself.",
+  "@itemCompositionNone": {
+    "description": "said on the item's page while no components are named"
+  },
+  "itemCompositionPart": "Component",
+  "@itemCompositionPart": {
+    "description": "label of the choice of a component"
+  },
+  "itemCompositionPer": "Quantities for 1 {unit}",
+  "@itemCompositionPer": {
+    "description": "above the components in the form: the quantities are for one unit of the item",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCompositionReadAgain": "Read the components anew",
+  "@itemCompositionReadAgain": {
+    "description": "button in the form after somebody else changed the components: shows theirs instead of what was typed"
+  },
+  "itemCompositionRemove": "Remove this component",
+  "@itemCompositionRemove": {
+    "description": "button in the form that takes one component out"
+  },
+  "itemCompositionStale": "The components were saved meanwhile. What you typed is still here; reading them anew replaces it with what was saved.",
+  "@itemCompositionStale": {
+    "description": "In the form of an item's components: another save came first; the button beside it reads the components anew"
+  },
+  "itemCompositionTitle": "Made of",
+  "@itemCompositionTitle": {
+    "description": "heading of the card on an item's page that says what the item is made of; also the title of its form"
+  },
+  "itemCompositionWaste": "Waste (%)",
+  "@itemCompositionWaste": {
+    "description": "label of the field for what is lost of a component, in percent, added on top"
+  },
+  "itemCompositionWasteOnTop": "{quantity}, plus {percent} waste",
+  "@itemCompositionWasteOnTop": {
+    "description": "beside the quantity of a component: the formatted quantity with its unit, then the formatted percentage lost on top",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCompositionWhole": "The whole item",
+  "@itemCompositionWhole": {
+    "description": "heading over the components that count for every variant without its own"
+  },
   "itemGroupAssignNone": "No group",
   "@itemGroupAssignNone": {
     "description": "#4361 G12 item groups: itemGroupAssignNone"
@@ -43144,6 +43387,22 @@
   "linePricesUnchecked": "Draft saved, but its prices could not be read back. Save it again before you go on.",
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
+  "lineSellsGoods": "Goods",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsHelp": "Without an answer the invoice states neither goods nor services.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "lineSellsQuestion": "Goods or service?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsService": "Service",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
   },
   "lineServiceUnitNotOffered": "The service is sold in “{unit}”, a unit your business does not offer. The line counts pieces.",
   "@lineServiceUnitNotOffered": {
@@ -57434,6 +57693,39 @@
       }
     }
   },
+  "projectsAlsoPlanned": "Also planned: {work}, {from} to {until}",
+  "@projectsAlsoPlanned": {
+    "description": "Under the hour of an event: project work the person already has at that hour",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsAlsoPlannedMore": "{more, plural, one{Also planned: {work}, {from} to {until}, and {more} more} other{Also planned: {work}, {from} to {until}, and {more} more}}",
+  "@projectsAlsoPlannedMore": {
+    "description": "Under the hour of an event: the first of several pieces of project work the person already has then, and how many more",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
   "projectsAmount": "{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.",
@@ -57464,6 +57756,83 @@
   "projectsBillable": "Billable",
   "@projectsBillable": {
     "description": "Button on a time or a sale that nobody is billed for: from now on it may go on an invoice."
+  },
+  "projectsBookingCancelled": "The booking of the place was cancelled",
+  "@projectsBookingCancelled": {
+    "description": "State of an event whose booking was cancelled; the event stays."
+  },
+  "projectsBookingCheckedIn": "Checked in at the reserved place",
+  "@projectsBookingCheckedIn": {
+    "description": "State of an event whose person is at the reserved place."
+  },
+  "projectsBookingCompleted": "The reserved place was used",
+  "@projectsBookingCompleted": {
+    "description": "State of an event whose reserved place was used and left."
+  },
+  "projectsBookingGone": "The booking was cancelled or is no longer there.",
+  "@projectsBookingGone": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingLink": "Link this booking to a project",
+  "@projectsBookingLink": {
+    "description": "Button on such a booking on the page Time; a choice of projects may follow."
+  },
+  "projectsBookingLinkHere": "Link this booking to the project",
+  "@projectsBookingLinkHere": {
+    "description": "Button on such a booking on the page of one project."
+  },
+  "projectsBookingMoved": "{state}. The booking has other times now.",
+  "@projectsBookingMoved": {
+    "description": "Said of an event whose booking has other times than the event; state is what is said of the booking, such as A place is reserved.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsBookingNotAllowed": "You may not book places in this business.",
+  "@projectsBookingNotAllowed": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingNotOnTeam": "You are not on the team of this project.",
+  "@projectsBookingNotOnTeam": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingNotYours": "The booking belongs to somebody else.",
+  "@projectsBookingNotYours": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingOffers": "Bookings without a project",
+  "@projectsBookingOffers": {
+    "description": "Heading over standing bookings that belong to no project yet."
+  },
+  "projectsBookingOpen": "Open the booking",
+  "@projectsBookingOpen": {
+    "description": "Button that opens the booking an event was made of."
+  },
+  "projectsBookingOutside": "The booking lies outside the dates of the project.",
+  "@projectsBookingOutside": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingPlace": "Reserved place",
+  "@projectsBookingPlace": {
+    "description": "Name of an event made of a booking whose place has no name."
+  },
+  "projectsBookingReserved": "A place is reserved",
+  "@projectsBookingReserved": {
+    "description": "State of an event that was made of a booking of a place."
+  },
+  "projectsBookingStays": "The booking of the place stays. It is cancelled only on the booking itself.",
+  "@projectsBookingStays": {
+    "description": "In the question before an event made of a booking is removed."
+  },
+  "projectsBookingTimes": "The day and the times come from the booking. Change them there.",
+  "@projectsBookingTimes": {
+    "description": "In the form that makes time of an event with a booking: why its day, hour and length cannot be changed."
+  },
+  "projectsBookingUndecided": "The booking still waits for a decision.",
+  "@projectsBookingUndecided": {
+    "description": "Why a booking was not linked to a project."
   },
   "projectsBudget": "Budget",
   "@projectsBudget": {
@@ -58198,6 +58567,40 @@
   "projectsRequired": "Required",
   "@projectsRequired": {
     "description": "Shown under a project field that must be filled."
+  },
+  "projectsReserve": "Reserve space",
+  "@projectsReserve": {
+    "description": "Button on a project and on the page Time that opens the booking of a place for the project."
+  },
+  "projectsReserveFor": "For {project}: your booking becomes an event there.",
+  "@projectsReserveFor": {
+    "description": "Line above the booking page while a place is booked for a project.",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsReserveKept": "Your booking stands, but it is not on the project yet. {reason}",
+  "@projectsReserveKept": {
+    "description": "Said when the place was booked but the event could not be filed on the project; reason is a whole sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsReserveLeave": "Book without the project",
+  "@projectsReserveLeave": {
+    "description": "Button that books without the project."
+  },
+  "projectsReserveSeries": "Several bookings were made. Link the ones you need from the project or the page Time.",
+  "@projectsReserveSeries": {
+    "description": "Said after booking a repeat for a project."
+  },
+  "projectsReserveWaits": "The booking waits for a decision. Once it stands, the project and the page Time offer to link it.",
+  "@projectsReserveWaits": {
+    "description": "Said after booking for a project when the booking awaits a decision."
   },
   "projectsReviewBill": "Review supplier bill",
   "@projectsReviewBill": {
@@ -69145,6 +69548,10 @@
   "@searchWordsFunctionStockManagement": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionStockRecipes": "recipe, ingredients, bill of materials, BOM, kit, bundle, set, dish, menu, components, portions left",
+  "@searchWordsFunctionStockRecipes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"What an item is made of\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionStockReorder": "low stock, run out",
   "@searchWordsFunctionStockReorder": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Reorder points\"; words a person would type, not a translation"
@@ -69165,7 +69572,7 @@
   "@searchWordsFunctionWorkspaceBranding": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"
   },
-  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop",
+  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking",
   "@searchWordsMemberTime": {
     "description": "Time of members on projects: searchWordsMemberTime."
   },
@@ -77263,6 +77670,26 @@
       }
     }
   },
+  "setupGoalCanAppointment": "You can take your first appointment.",
+  "@setupGoalCanAppointment": {
+    "description": "Setup: the first appointment can be taken now."
+  },
+  "setupGoalCanClass": "You can take your first class booking.",
+  "@setupGoalCanClass": {
+    "description": "Setup: the first booking of a class can be taken now."
+  },
+  "setupGoalCanFee": "You can charge your first membership fee.",
+  "@setupGoalCanFee": {
+    "description": "Setup: the first membership fee can be charged now."
+  },
+  "setupGoalCanInvoice": "You can write your first invoice.",
+  "@setupGoalCanInvoice": {
+    "description": "Setup: the first invoice can be written now."
+  },
+  "setupGoalCanPlace": "You can take your first booking.",
+  "@setupGoalCanPlace": {
+    "description": "Setup: the first booking of a place can be taken now."
+  },
   "setupGoalChange": "Change",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -77282,6 +77709,10 @@
   "setupGoalReady": "Everything is ready",
   "@setupGoalReady": {
     "description": "Card of the setup guide once the steps before the first goal are done."
+  },
+  "setupGoalUnchecked": "Could not be checked",
+  "@setupGoalUnchecked": {
+    "description": "Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again."
   },
   "setupGrowBooksAccrual": "Income counts when it is invoiced.",
   "@setupGrowBooksAccrual": {
@@ -77752,6 +78183,70 @@
   "setupKioskSaveFailed": "The kiosk could not be set up. Try again.",
   "@setupKioskSaveFailed": {
     "description": "#2871 setup run steps: setupKioskSaveFailed"
+  },
+  "setupLacksClass": "No coming class can be booked yet.",
+  "@setupLacksClass": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksCustomer": "There is no customer yet.",
+  "@setupLacksCustomer": {
+    "description": "Setup: what is missing before the first invoice."
+  },
+  "setupLacksFee": "No membership has a fee yet.",
+  "@setupLacksFee": {
+    "description": "Setup: what is missing before the first membership fee."
+  },
+  "setupLacksFreeTime": "No free time can be booked.",
+  "@setupLacksFreeTime": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksHours": "Nobody has working hours yet.",
+  "@setupLacksHours": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksIdentity": "Your address or your number is missing.",
+  "@setupLacksIdentity": {
+    "description": "Setup: what is missing before the first invoice: the seller's address or company number."
+  },
+  "setupLacksOpenDay": "No open day can be booked.",
+  "@setupLacksOpenDay": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksPayingMember": "Nobody has a membership with a fee yet.",
+  "@setupLacksPayingMember": {
+    "description": "Setup: what is missing before the first membership fee."
+  },
+  "setupLacksPlace": "No place can be booked.",
+  "@setupLacksPlace": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksPlaceInClass": "Every class is full.",
+  "@setupLacksPlaceInClass": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksPrice": "A price is missing.",
+  "@setupLacksPrice": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksRoom": "A room is missing.",
+  "@setupLacksRoom": {
+    "description": "Setup: what is missing before the first booking of a class or an appointment."
+  },
+  "setupLacksService": "No service is offered as an appointment.",
+  "@setupLacksService": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksTeacher": "The next class has no teacher.",
+  "@setupLacksTeacher": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksVat": "The question about VAT is open.",
+  "@setupLacksVat": {
+    "description": "Setup: what is missing before the first invoice: whether the business charges VAT is not answered."
+  },
+  "setupLacksWhoOffers": "Nobody offers this service yet.",
+  "@setupLacksWhoOffers": {
+    "description": "Setup: what is missing before the first appointment."
   },
   "setupLaunchAnswers": "Your answers",
   "@setupLaunchAnswers": {
@@ -80734,6 +81229,10 @@
   "@standaloneFieldRentalTwice": {
     "description": "What is wrong with a line, after 'Line 2:': its rental is on the document twice"
   },
+  "standaloneFieldSells": "whether it is goods or a service",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
   "standaloneFieldService": "a service of the catalogue that is on offer",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -83528,6 +84027,64 @@
   "stockReasonCombinationDuplicate": "Two variants have the same combination.",
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
+  },
+  "stockReasonCompositionChoose": "Choose a component.",
+  "@stockReasonCompositionChoose": {
+    "description": "At a line of the components whose item was not chosen"
+  },
+  "stockReasonCompositionDepth": "With this component the items would be nested too deep. Name its own components here instead.",
+  "@stockReasonCompositionDepth": {
+    "description": "why a component was refused, when the largest number of levels was not told"
+  },
+  "stockReasonCompositionHasStock": "This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.",
+  "@stockReasonCompositionHasStock": {
+    "description": "why components were refused, when the quantity in stock may not be told"
+  },
+  "stockReasonCompositionHeld": "{quantity} of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.",
+  "@stockReasonCompositionHeld": {
+    "description": "why components were refused: how much of the item is in stock (the formatted quantity with its unit) and what to do",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReasonCompositionInsideItself": "An item cannot be made of itself, and this component is or contains the item. Choose another one.",
+  "@stockReasonCompositionInsideItself": {
+    "description": "why a component was refused: it is the item itself or is made of it"
+  },
+  "stockReasonCompositionLevels": "Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.",
+  "@stockReasonCompositionLevels": {
+    "description": "why a component was refused: levels is the largest number of levels, told by the server",
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReasonCompositionQuantity": "The quantity must be above zero.",
+  "@stockReasonCompositionQuantity": {
+    "description": "why the quantity of a component was refused"
+  },
+  "stockReasonCompositionService": "A service has no stock and cannot be a component. Choose goods.",
+  "@stockReasonCompositionService": {
+    "description": "why a component was refused: it is a service, which has no stock"
+  },
+  "stockReasonCompositionTwice": "This component stands in the list twice. Put both quantities in one line.",
+  "@stockReasonCompositionTwice": {
+    "description": "why a component was refused: it stands in the list already"
+  },
+  "stockReasonCompositionUnitFactor": "This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.",
+  "@stockReasonCompositionUnitFactor": {
+    "description": "why a component was refused: its unit has no conversion to the unit it is stocked in"
+  },
+  "stockReasonCompositionVariant": "This component has variants: choose one.",
+  "@stockReasonCompositionVariant": {
+    "description": "At a component that comes in variants, of which none was chosen"
+  },
+  "stockReasonCompositionWaste": "Waste is a percentage from 0 to below 100.",
+  "@stockReasonCompositionWaste": {
+    "description": "why the waste of a component was refused"
   },
   "stockReasonConversionSameUnit": "A conversion needs two different units.",
   "@stockReasonConversionSameUnit": {

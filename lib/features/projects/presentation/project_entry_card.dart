@@ -10,30 +10,56 @@ import '../../../core/ui/kit/status_chip.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
+import '../domain/project_booking.dart';
+import '../providers/project_places.dart';
+import 'project_booking_line.dart';
 import 'project_contacts.dart';
 import 'project_entry_line.dart';
 import 'project_people_shown.dart';
 import 'project_team_rate.dart';
 import 'project_words.dart';
 
-/// Asks whether an entry of a project is to be removed; true when the person says so.
-Future<bool> confirmEntryRemoval(BuildContext context) async {
+/// What opens [booking] over a page; null where the reader may not see it or the app has no page for it.
+void Function(BuildContext context)? projectBookingOpener(WidgetRef ref, ProjectBooking? booking) {
+  final places = ref.read(projectPlacesProvider), id = booking?.id;
+  return places == null || id == null ? null : (context) => places.open(context, ref, id);
+}
+
+/// Asks whether an entry of a project is to be removed; true when the person says so. Of an entry made of a [booking] it says
+/// that the booking stays, and leads to it with [open].
+Future<bool> confirmEntryRemoval(
+  BuildContext context, {
+  ProjectBooking? booking,
+  void Function(BuildContext context)? open,
+}) async {
   final l10n = context.l10n;
-  final sure = await showAppDialog<bool>(
+  final answer = await showAppDialog<_Removal>(
     context: context,
     builder: (c) => AlertDialog(
       title: Text(l10n.projectsRemoveEntryTitle),
+      content: booking == null || booking.gone ? null : Text(l10n.projectsBookingStays),
       actions: [
+        if (open != null)
+          TextButton(
+            key: const ValueKey('project-remove-booking'),
+            onPressed: () => Navigator.pop(c, _Removal.booking),
+            child: Text(l10n.projectsBookingOpen),
+          ),
         TextButton(
           key: const ValueKey('project-remove-confirm'),
-          onPressed: () => Navigator.pop(c, true),
+          onPressed: () => Navigator.pop(c, _Removal.remove),
           child: Text(l10n.projectsRemove),
         ),
       ],
     ),
   );
-  return sure ?? false;
+  // opened from the page: the question is gone by the time the booking was read
+  if (answer == _Removal.booking && context.mounted) open?.call(context);
+  return answer == _Removal.remove;
 }
+
+/// What the person answers before an entry is taken out: to take it out, or to look at its booking first.
+enum _Removal { remove, booking }
 
 /// One entry of the open project: what it is, when, what it comes to and who does it (a person on the team: the name and
 /// the role), how far a time or a sale is, and what can be done with it: review the documents made from it, or, while none was made, log it as time,
@@ -100,6 +126,14 @@ class ProjectEntryCard extends ConsumerWidget {
                   tone: _toneOf(state),
                   whole: true,
                 ),
+              ),
+            ),
+          if (e.booking case final booking?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                child: ProjectBookingLine(booking: booking),
               ),
             ),
           // of an entry this app does not know nobody can say what an action would do

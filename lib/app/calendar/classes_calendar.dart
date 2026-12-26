@@ -174,7 +174,7 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
   _Shown _work() {
     final weeks = _board.weeks, zone = widget.board.zone;
     final read = projectsOnCalendar.items(ref, zone.instantOf(weeks.first, 0), zone.instantOf(weeks.last + 1, 0));
-    final work = read.value, items = work == null ? null : ClassEntries.work(work);
+    final work = read.value, items = work == null ? null : ClassEntries.work(work, zone);
     return (
       read: read,
       items: items,
@@ -300,6 +300,8 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
         context.go(CalendarAddress(tab: CalendarTab.places, day: day, period: BoardPeriod.day).location);
       case ProjectWork(item: CalendarItem(link: ProjectLink(:final id))):
         openRecordFrom(context, Routes.moneyProject(id, tab: ProjectTab.work));
+      case ProjectWork(item: CalendarItem(link: MemberTimeLink())):
+        unawaited(context.push(Routes.memberTime));
       case ProjectWork():
     }
   }

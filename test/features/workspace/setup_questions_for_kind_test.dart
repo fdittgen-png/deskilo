@@ -2,7 +2,9 @@
 //
 // The page "What your business does" as each kind of business sees it, on a phone and on a wide screen: only its own
 // questions, in words, and under a yes that cannot come yet what it needs first.
+import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
+import 'package:deskilo/features/workspace/domain/setup_journey.dart';
 import 'package:deskilo/features/workspace/domain/setup_question.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_levels_screen.dart';
@@ -16,6 +18,13 @@ import '../../helpers/setup_answer_plans.dart';
 
 /// The switch of the question [id].
 Finder _question(String id) => find.byKey(ValueKey('setup-question-$id'));
+
+/// A business an assistant set up: its levels are stored, and nobody has answered a question.
+class _LevelsWithoutAnswers extends FakeLocalSetupRepository {
+  @override
+  Future<SetupJourney?> setupJourney(String workspaceId) async =>
+      SetupJourney.fromJson(const {'answers': <String, Object?>{}, 'levels': <String, Object?>{}, 'version': 1});
+}
 
 /// Taps [target] where it stands on the page and lets a fold or a notice take its time.
 Future<void> _tap(WidgetTester tester, Finder target) async {
@@ -32,6 +41,7 @@ Future<void> _open(
   double width, {
   required KnownBusinessKind? kind,
   required Set<WorkspaceFeature> stored,
+  FakeLocalSetupRepository? setup,
 }) async {
   final repo = FakeWorkspaceRepository.withWorkspace(
     featureFlags: {for (final f in WorkspaceFeature.values) f.name: stored.contains(f)},
@@ -41,7 +51,7 @@ Future<void> _open(
     const SetupLevelsScreen(),
     size: Size(width, 900),
     overrides: [
-      ...standardTestOverrides(workspace: repo),
+      ...standardTestOverrides(workspace: repo, localSetup: setup),
       saidBusinessKindsProvider.overrideWith((ref) async => kind == null ? null : {kind}),
     ],
   );
@@ -54,6 +64,21 @@ Future<void> _open(
 void main() {
   for (final width in const [390.0, 1440.0]) {
     group('at ${width.toInt()} px', () {
+      testWidgets('a studio an assistant set up is asked with the usual answers of its kind, marked as proposals', (
+        tester,
+      ) async {
+        await _open(
+          tester,
+          width,
+          kind: KnownBusinessKind.studio,
+          stored: newBusinessOf(KnownBusinessKind.studio),
+          setup: _LevelsWithoutAnswers(),
+        );
+        expect(tester.widget<SwitchListTile>(_question('vat_registered')).value, isTrue);
+        expect(find.text('Suggested by your kind of business: confirm or change it.'), findsWidgets);
+        expect(find.text('Answered before answers said where they came from: confirm or change it.'), findsNothing);
+      });
+
       testWidgets('a shop sees the counter and the stock, and nothing of places, members or a door tablet', (
         tester,
       ) async {

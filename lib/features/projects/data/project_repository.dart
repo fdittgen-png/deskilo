@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The projects of a workspace through `project_work_v1`: the book read, the
-// editor's records filed, an entry billed, removed or its sales draft opened.
+// The projects of a workspace through `project_work_v1`: the book read in
+// parts, the editor's records filed, an entry billed, removed or its sales draft opened.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal, JsonReader;
 
 import '../../../core/data/enum_wire.dart';
@@ -12,9 +12,13 @@ import '../domain/project_dates.dart';
 import '../domain/project_document.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_overview.dart';
+import 'project_booking_row.dart';
 import 'project_command.dart';
 
 const _context = 'project_work_v1';
+
+/// How often a project's entries are read when they change while they are read.
+const _reads = 3;
 
 /// Reads and changes the projects of one workspace through [_run].
 class ProjectRepository {
@@ -31,18 +35,53 @@ class ProjectRepository {
     delays: const [Duration(milliseconds: 1)],
   );
 
-  /// Every project and every entry the person may see.
-  Future<ProjectBook> book(String workspace) async {
-    final r = JsonReader.of(
-      await _run(workspace, 'list', {'states': true}),
-      context: _context,
-    );
-    final entries = r.objects('entries', (e) => (review: _reviewOf(e), entry: _entry(e)));
-    return ProjectBook(
-      projects: r.objects('projects', _project),
-      entries: [for (final e in entries) if (e.review == null) e.entry],
-      waiting: [for (final e in entries) if (e.review case final returned?) (entry: e.entry, returned: returned)],
-    );
+  /// The projects of the workspace, without their entries.
+  Future<ProjectBook> projects(String workspace) async {
+    final r = JsonReader.of(await _run(workspace, 'projects', const {}), context: _context);
+    return ProjectBook(projects: r.objects('projects', _project));
+  }
+
+  /// The entries of [project], those that wait for a decision apart, and what suppliers asked last.
+  Future<ProjectBook> work(String workspace, String project) => _whole(workspace, 'entries', {'project': project});
+
+  /// The entries of all projects with an hour from [from] on and before [to].
+  Future<ProjectBook> dated(String workspace, DateTime from, DateTime to) =>
+      // a server of before does not know the last word, and leaves the events without an hour out
+      _whole(workspace, 'dated', {
+        'from': from.toUtc().toIso8601String(),
+        'to': to.toUtc().toIso8601String(),
+        'whole_days': true,
+      });
+
+  /// All entries the question [op] with [data] has: the server answers them in parts, and says with each how many there are.
+  /// An entry that moved while the parts were read stands once, as it was told last. When the number says that one is
+  /// missing, everything is read again; the last of [_reads] stands as it is.
+  Future<ProjectBook> _whole(String workspace, String op, ProjectRow data) async {
+    for (var read = 1; ; read++) {
+      final told = <String, ({bool? review, ProjectEntry entry})>{};
+      var costs = const <String, ExactDecimal>{};
+      ProjectRow? after;
+      int? total;
+      do {
+        final r = JsonReader.of(await _run(workspace, op, {...data, 'after': ?after}), context: _context);
+        for (final e in r.objects('entries', (e) => (review: _reviewOf(e), entry: _entry(e)))) {
+          told
+            ..remove(e.entry.id)
+            ..[e.entry.id] = e;
+        }
+        if (r.objectOrNull('last_costs') case final asked?) {
+          costs = {for (final supplier in asked.json.keys) supplier: ?_amount(asked, supplier)};
+        }
+        after = r.objectOrNull('next')?.json;
+        total = r.intOrNull('total');
+      } while (after != null);
+      if (total != null && total != told.length && read < _reads) continue;
+      return ProjectBook(
+        entries: [for (final e in told.values) if (e.review == null) e.entry],
+        waiting: [for (final e in told.values) if (e.review case final returned?) (entry: e.entry, returned: returned)],
+        lastCosts: costs,
+      );
+    }
   }
 
   /// Where [project] stands: its hours, its sales by how far they are, what is unpaid, and its costs for who may see them.
@@ -106,6 +145,22 @@ class ProjectRepository {
     'unit': ?d.unit,
     'item': ?d.item,
     'variant': ?d.variant,
+  });
+
+  /// Files the booking [reservation] of a place as an event of [project] called [label], under the new entry id [id]. Its
+  /// day, its hour and its length are the booking's; a booking the project has already makes no second event.
+  Future<void> addBooked(
+    String workspace, {
+    required String id,
+    required String project,
+    required String reservation,
+    required String label,
+  }) => _send(workspace, 'add', {
+    'id': id,
+    'kind': ProjectKind.event.wire,
+    'project': project,
+    'label': label,
+    'reservation': reservation,
   });
 
   /// Makes the sales draft (and the supplier bill) of [entry].
@@ -268,7 +323,6 @@ class ProjectRepository {
     );
   }
 
-  /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.
   /// Whether the time of a member was returned (true) or waits (false); null for an entry that counts.
   static bool? _reviewOf(JsonReader r) => switch (r.stringOrNull('state')) {
     'awaiting' => false,
@@ -276,6 +330,7 @@ class ProjectRepository {
     _ => null,
   };
 
+  /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.
   static ProjectEntry _entry(JsonReader r) {
     final wire = r.string('kind');
     return ProjectEntry(
@@ -302,6 +357,7 @@ class ProjectRepository {
       unit: r.stringOrNull('unit'),
       item: r.stringOrNull('item'),
       variant: r.stringOrNull('variant'),
+      booking: projectBookingOf(r),
     );
   }
 }

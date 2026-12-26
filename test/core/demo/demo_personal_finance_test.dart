@@ -99,7 +99,7 @@ void main() {
         {for (final i in overview.invoices) i.id},
         {
           for (final i in invoices)
-            if (i.status == 'issued' && (i.amountCents ?? 0) > 0) i.id,
+            if (i.status == 'issued') i.id,
         },
       );
       for (final i in overview.invoices) {

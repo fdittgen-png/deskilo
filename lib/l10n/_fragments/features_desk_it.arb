@@ -20,5 +20,16 @@
   "featureNeedSwitchedOff": "Disattivato, ma necessario per {feature}: {needs}. Finché non sceglie, «{feature}» funziona come prima.",
   "featureComesOnWith": "{feature}: si attiva con {needs}",
   "featureNeededHere": "Richiede la funzione «{function}», che è disattivata.",
-  "featureNeededWho": "Il titolare dell’azienda può attivarla, oppure una persona con il diritto «{right}»."
+  "featureNeededWho": "Il titolare dell’azienda può attivarla, oppure una persona con il diritto «{right}».",
+  "featureChoiceByHand": "{state, select, on{Attivata a mano il {date}} other{Disattivata a mano il {date}}}",
+  "featureChoicePublicPage": "{state, select, on{Attivata a mano nella pagina «Profilo pubblico» il {date}} other{Disattivata a mano nella pagina «Profilo pubblico» il {date}}}",
+  "featureChoiceAssistantAccess": "{state, select, on{Attivata a mano nella pagina dell’accesso degli assistenti il {date}} other{Disattivata a mano nella pagina dell’accesso degli assistenti il {date}}}",
+  "featureChoiceKind": "{state, select, on{Arrivata con il tipo di attività {kind} il {date}} other{Disattivata con il tipo di attività {kind} il {date}}}",
+  "featureChoiceSetup": "{state, select, on{Attivata con la configurazione iniziale il {date}} other{Disattivata con la configurazione iniziale il {date}}}",
+  "featureChoiceSetupAssistant": "{state, select, on{Attivata con la configurazione iniziale tramite un assistente il {date}} other{Disattivata con la configurazione iniziale tramite un assistente il {date}}}",
+  "featureChoiceConfiguration": "{state, select, on{Arrivata con la configurazione {name}, versione {version}, il {date}} other{Disattivata con la configurazione {name}, versione {version}, il {date}}}",
+  "featureChoiceFile": "{state, select, on{Attivata con un file di configurazione il {date}} other{Disattivata con un file di configurazione il {date}}}",
+  "featureChoiceCreation": "{state, select, on{Attivata alla creazione dell’attività il {date}} other{Disattivata alla creazione dell’attività il {date}}}",
+  "featureChoiceDeployment": "{state, select, on{Arrivata con l’installazione il {date}} other{Disattivata con l’installazione il {date}}}",
+  "featureChoiceNamed": "{line}, da {person}"
 }

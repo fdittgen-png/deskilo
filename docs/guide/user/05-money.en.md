@@ -1255,6 +1255,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
@@ -1306,7 +1307,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
 - It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
 - Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
-- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero, or 0.00 where goods given back and their deposit cancel out; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods go where you choose. For damaged goods **The customer keeps them** is proposed, otherwise **Back to their place**. Goods that come back are recorded as a customer return of the credit note, never more than is still at the customer: goods already returned through the stock count.
 - What is printed. The customer reads the invoice that is corrected, the credited lines with their VAT, and the reason.
 - Credit notes switched off. **More** then shows **Issue a credit note (switched off)**. Tap it and choose **Switch on and go on**. This takes the right **Edit workspace settings**; without it you read who can do it.
@@ -1789,6 +1790,7 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
+- **Made of**, where the business uses it: the components of a dish or a kit, and how many can still be made. **Edit components** changes them. Read [What an item is made of](help:user.money.stock.composition).
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
 
 **Good to know**
@@ -1799,6 +1801,35 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - After a save the page shows the new value at once, and so does the list.
 
 **See also:** [The item registry](help:user.money.stock.registry) · [Item groups](help:user.money.stock.groups)
+
+<!-- anchor: user.money.stock.composition -->
+### What an item is made of
+
+**Audience:** Administrator · Owner
+
+You sell something you put together yourself, a dish or a gift set, and want to know how many you can still make from what is in stock.
+
+Open the item in **Stock → Items** (this needs the *What an item is made of* feature). The card **Made of** lists its components.
+
+1. Choose **Edit components** and pick the first **Component**. Enter the **Quantity** that goes into one unit of the item, its **Unit** and the **Waste (%)**.
+2. **Add a component** adds the next one, **Remove this component** takes one out.
+3. Save. The card shows the components and, for example, **Enough for 14**.
+
+- **Quantity and unit.** You may use every unit the component can be converted from, for example grams of a flour kept in kilos.
+- **Waste** is what is lost on the way. It is added on top of the quantity: 0.25 kg with 2 % waste takes 0.255 kg.
+- **Enough for** is worked out from what lies in your own places, waste included. The component that runs out first decides. Only people who may see the stock read it. When a unit can no longer be converted, the card says so instead of showing a number.
+- **Variants.** A variant without components of its own is made **As for the whole item**. **Edit components** under the variant gives it its own.
+- **Items made of items.** A component may be made of others itself: items may be nested up to five levels, and each component stands once in a list.
+- **No stock of its own.** An item made of others is not kept in stock. While there is some, the form refuses the components and says how much is there: use it up or count it out first. Once the last component is taken out, the item is an ordinary one again.
+
+**Good to know**
+
+- Selling such an item does not take its components out of stock yet.
+- Saved components are never overwritten: each save is a new list that counts from its day.
+- Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
+- When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.
+
+**See also:** [An item's page](help:user.money.stock.item) · [The item registry](help:user.money.stock.registry)
 
 <!-- anchor: user.money.stock.item-form -->
 ### New item and Edit item
@@ -2315,6 +2346,7 @@ You belong to several spaces and want all your invoices, payments and reminders 
 **Good to know**
 
 - **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
+- **Your credit** stands last there: the credit notes a business still has to pay back to you, each with what is left of it, and their sum above the list. One that only lowered an invoice you had not paid stands under **Paid** and reads **Taken off the invoice**.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.

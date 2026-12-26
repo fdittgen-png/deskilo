@@ -19,6 +19,8 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_rules.dart';
+import 'project_also_planned.dart';
+import 'project_booking_line.dart';
 import 'project_editor_state.dart';
 import 'project_form_fields.dart';
 import 'project_goods_fields.dart';
@@ -49,8 +51,12 @@ List<Widget> projectEditorFields(
     if (kind == ProjectKind.time) _rates(l10n, appFormatOf(context), editor),
     if (kind == ProjectKind.event)
       ProjectDoerFields(editor: editor, onChosen: refresh, above: _projectPicker(l10n, editor, refresh)),
-    if (kind != ProjectKind.partner) _day(context, editor, refresh),
-    if (editor.timed) ..._timeFields(context, editor, refresh),
+    if (editor.request.event case final event? when event.booking != null)
+      ProjectBookedTimes(key: const ValueKey('project-booked-times'), event: event, booking: event.booking!)
+    else ...[
+      if (kind != ProjectKind.partner) _day(context, editor, refresh),
+      if (editor.timed) ..._timeFields(context, editor, refresh),
+    ],
     if (editor.counted) ProjectGoodsFields(key: const ValueKey('project-goods'), editor: editor, onChanged: refresh),
     if (editor.sold)
       FieldPair(
@@ -91,7 +97,7 @@ Widget _cost(AppLocalizations l10n, ProjectEditorState editor) => projectNumberF
 /// The rates used on the project, one tap filling the work type and price.
 Widget _rates(AppLocalizations l10n, AppFormat format, ProjectEditorState editor) => Wrap(
   children: [
-    for (final e in projectRates(editor.request.scope.book.entriesOf(editor.project)))
+    for (final e in projectRates(editor.book.entriesOf(editor.project)))
       if (e.sell case final price?)
         ActionChip(
           key: ValueKey('project-rate-${e.id}'),
@@ -114,7 +120,7 @@ Widget _projectPicker(
   fieldKey: ProjectField.project,
   label: l10n.projectsKindProject,
   value: editor.project,
-  items: [for (final p in editor.request.scope.book.openProjects) (p.id, p.title)],
+  items: [for (final p in editor.book.openProjects) (p.id, p.title)],
   onChanged: (v) {
     editor.project = v;
     refresh();
@@ -142,6 +148,7 @@ List<Widget> _timeFields(
       onChanged: (_) => refresh(),
     ),
     _StartButton(key: const ValueKey('project-start'), editor: editor, onChanged: refresh),
+    ProjectAlsoPlanned(editor: editor),
     const _TimeProblem(),
   ];
 }

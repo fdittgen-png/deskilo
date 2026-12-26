@@ -14,6 +14,7 @@ declare
   v_base_text text := btrim(coalesce(nullif(p_line ->> 'base_quantity', ''), '1'));
   v_basis text := coalesce(p_line ->> 'basis', '');
   v_supply text := coalesce(p_line ->> 'supply', '');
+  v_sells text := nullif(p_line ->> 'sells', '');
   v_desc text := btrim(coalesce(p_line ->> 'description', ''));
   v_unit jsonb := coalesce(p_line -> 'unit', '{}'::jsonb);
   v_unit_code text; v_unit_label text; v_unit_un text;
@@ -42,6 +43,12 @@ begin
   -- goods and every kind this version does not interpret are refused, never
   -- read as a service
   if v_supply not in ('general', 'property') then v_missing := v_missing || (v_pre || 'supply'); end if;
+  -- a catalogue service and a rental are services, whatever was sent; no VAT rule reads this answer
+  if nullif(p_line ->> 'service_id', '') is not null or nullif(p_line ->> 'reservation_charge_id', '') is not null then
+    v_sells := 'service';
+  elsif v_sells not in ('goods', 'service') then
+    v_missing := v_missing || (v_pre || 'sells');
+  end if;
   v_unit_code := btrim(coalesce(v_unit ->> 'code', ''));
   v_unit_label := btrim(coalesce(v_unit ->> 'label', ''));
   v_unit_un := btrim(coalesce(v_unit ->> 'un_ece_code', ''));
@@ -109,6 +116,9 @@ begin
   -- #4510: the line keeps the identity of the catalogue service it was picked from, with what was agreed
   if nullif(p_line ->> 'service_id', '') is not null then
     v_ret := jsonb_set(v_ret, '{line,commercial,service_id}', to_jsonb(p_line ->> 'service_id'));
+  end if;
+  if v_sells is not null then
+    v_ret := jsonb_set(v_ret, '{line,commercial,sells}', to_jsonb(v_sells));
   end if;
   return v_ret;
 end $function$

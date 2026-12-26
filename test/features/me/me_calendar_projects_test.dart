@@ -281,7 +281,7 @@ void main() {
       minutes: 60,
       doer: (member: 'm-2'),
     );
-    final book = ProjectBook(projects: const [], entries: [on(ProjectKind.partner), on(ProjectKind.event)]);
+    final book = ProjectBook(entries: [on(ProjectKind.partner), on(ProjectKind.event)]);
     final items = meProjectItems(book, 'ws-1', 'Studio', DateTime(2026, 5, 11), DateTime(2026, 5, 18));
     expect([for (final i in items) i.key], ['project:event']);
   });
