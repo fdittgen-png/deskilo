@@ -219,6 +219,7 @@ Future<bool> _book(
         context,
         bookingErrorText(l10n, e, l10n.reserveBookingFailed),
         replace: true,
+        wayOut: bookingWayOut(l10n, e),
       );
     }
     return false;

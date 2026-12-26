@@ -18,7 +18,7 @@ void main() {
       () async {
     final repository = FakeWorkspaceRepository();
     final refused =
-        await applyImportedBrandSeed(repository, 'ws-1', '#1f3a5f', check: _real);
+        await applyImportedBrandSeed(repository, 'ws-1', '#1f3a5f', brandingOn: true, check: _real);
     expect(refused, isEmpty);
     expect(repository.brandings['ws-1'], {'seed_color': '#1F3A5F'});
   });
@@ -26,9 +26,16 @@ void main() {
   test('no colour, or something that is not one: nothing written, nothing '
       'to say', () async {
     final repository = FakeWorkspaceRepository();
-    expect(await applyImportedBrandSeed(repository, 'ws-1', null, check: _real), isEmpty);
-    expect(await applyImportedBrandSeed(repository, 'ws-1', 'tomato', check: _real), isEmpty);
-    expect(await applyImportedBrandSeed(repository, 'ws-1', '#12345', check: _real), isEmpty);
+    expect(await applyImportedBrandSeed(repository, 'ws-1', null, brandingOn: true, check: _real), isEmpty);
+    expect(await applyImportedBrandSeed(repository, 'ws-1', 'tomato', brandingOn: true, check: _real), isEmpty);
+    expect(await applyImportedBrandSeed(repository, 'ws-1', '#12345', brandingOn: true, check: _real), isEmpty);
+    expect(repository.brandings, isEmpty);
+  });
+
+  test('a business that uses no colour of its own is given none, readable or not, and nothing is said', () async {
+    final repository = FakeWorkspaceRepository();
+    expect(await applyImportedBrandSeed(repository, 'ws-1', '#1f3a5f', brandingOn: false, check: _real), isEmpty);
+    expect(await applyImportedBrandSeed(repository, 'ws-1', '#1f3a5f', brandingOn: false, check: (_) => ['a on b']), isEmpty);
     expect(repository.brandings, isEmpty);
   });
 
@@ -38,6 +45,7 @@ void main() {
       repository,
       'ws-1',
       '#FACC15',
+      brandingOn: true,
       check: (_) => ['onPrimary on primary', 'outline on surface'],
     );
     expect(refused, 'onPrimary on primary');
@@ -53,7 +61,7 @@ void main() {
     for (final seed in ['#C2410C', '#FACC15', '#1F3A5F', '#6EE7B7']) {
       final repository = FakeWorkspaceRepository();
       expect(
-        await applyImportedBrandSeed(repository, 'ws-1', seed, check: _real),
+        await applyImportedBrandSeed(repository, 'ws-1', seed, brandingOn: true, check: _real),
         isEmpty,
         reason: seed,
       );

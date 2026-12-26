@@ -77,6 +77,7 @@ select public.apply_workspace_template(current_setting('deskilo.ct.dst')::uuid,
   (select id from public.workspace_templates where key = 'tiny'));
 
 reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('deskilo.ct.src')::uuid;
 -- ------------------------------------------------------------ the source
 -- Configuration worth publishing, and next to it everything that must never
 -- travel. Every private value carries the marker K1338X, but the IBAN, which must be a valid one since #4647: it is checked by its value.

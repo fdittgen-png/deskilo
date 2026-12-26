@@ -10,6 +10,7 @@ declare v_id uuid;
 begin
   if not public.has_permission(p_workspace_id, 'manageSites') then raise exception 'admins only' using errcode = 'DKN01'; end if;
   if p_id is null then
+    perform public.require_feature(p_workspace_id, 'multiSite');
     insert into public.sites (workspace_id, name, street, postal_code, city, country_code, legal_id, sort_order, vat_id, tax_exemption_reason, subdivision)
     values (p_workspace_id, btrim(p_name), btrim(coalesce(p_street,'')), btrim(coalesce(p_postal_code,'')), btrim(coalesce(p_city,'')),
             upper(btrim(coalesce(p_country_code,''))), btrim(coalesce(p_legal_id,'')), coalesce(p_sort_order, 0),

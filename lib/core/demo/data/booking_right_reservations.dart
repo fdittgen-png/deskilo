@@ -18,6 +18,7 @@ import '../../../features/workspace/domain/booking_policies.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import 'demo_booking_refusal.dart';
+import 'demo_workspace_domain.dart';
 import 'reservation_repository.dart';
 import 'reservations/demo_reservation_create.dart';
 import 'workspace_repository.dart';
@@ -59,6 +60,25 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
   /// #3293 — whether [memberId] is an active member of the space, the
   /// subject admin_create_reservation_for accepts.
   bool Function(String memberId) isActiveMember = (_) => true;
+
+  /// The refusal while a function of the business is off; the Demo wires it, a test that wires none has every function.
+  PostgrestException? Function(WorkspaceFeature feature)? refusalOf;
+
+  /// The guest a pass is being sold to, who is booked for although booking for others is off: the sale is its own right.
+  String? passGuest;
+
+  /// Throws [refusalOf] a function that is off, in the shape every refusal of a booking has.
+  void _require(WorkspaceFeature feature) {
+    if (refusalOf?.call(feature) case final off?) {
+      throw demoBookingRefusal(message: off.message, code: off.code, details: off.details, cause: off);
+    }
+  }
+
+  /// A repeat asks the right to book first, then its function.
+  void _requireSeries() {
+    if (!mayBook()) throw _refusal;
+    _require(WorkspaceFeature.seriesBooking);
+  }
 
   /// The server's refusal of a booking by someone without the right to book.
   ReservationRefused get _refusal => demoBookingRefusal(
@@ -104,7 +124,7 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     required SeriesPattern pattern,
     required DateTime until,
   }) async {
-    if (!mayBook()) throw _refusal;
+    _requireSeries();
     return super.createSeries(
       workspaceId: workspaceId,
       seatId: seatId,
@@ -116,6 +136,19 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       pattern: pattern,
       until: until,
     );
+  }
+
+  @override
+  Future<SeriesResult> convertToSeries(
+    String reservationId, {
+    required DateTime start,
+    required DateTime end,
+    required SeriesPattern pattern,
+    required DateTime until,
+  }) async {
+    // asked before the booking is given up for its repeats
+    _require(WorkspaceFeature.seriesBooking);
+    return super.convertToSeries(reservationId, start: start, end: end, pattern: pattern, until: until);
   }
 
   @override
@@ -138,6 +171,10 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
         message: 'unknown subject member',
         code: DkCode.dkn04,
       );
+    }
+    // a whole level is assigned under a function of its own
+    if (levelId == null && subjectMemberId != myMemberId && subjectMemberId != passGuest) {
+      _require(WorkspaceFeature.bookForOthers);
     }
     return super.createFor(
       workspaceId: workspaceId,

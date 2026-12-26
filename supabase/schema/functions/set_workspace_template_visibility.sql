@@ -13,6 +13,13 @@ begin
   if p_visibility not in ('private', 'shared', 'public') then
     raise exception 'unknown visibility %', p_visibility;
   end if;
+  if exists (select 1 from public.workspace_templates t
+              where t.id = p_template_id
+                and array_position(array['private', 'shared', 'public'], p_visibility)
+                    > array_position(array['private', 'shared', 'public'], t.visibility)) then
+    perform public.require_feature((select t.owner_workspace_id from public.workspace_templates t where t.id = p_template_id),
+                                   'workspaceLibrary');
+  end if;
   update public.workspace_templates
      set visibility = p_visibility
    where id = p_template_id;
