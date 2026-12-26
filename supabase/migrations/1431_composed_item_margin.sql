@@ -174,4 +174,4 @@ $function$;
 revoke execute on function public.stock_never_moved_v1(uuid) from public, anon;
 grant execute on function public.stock_never_moved_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1429);
+select public.set_deskilo_schema_version(1431);
