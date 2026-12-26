@@ -23,7 +23,7 @@ begin
   mine as (
     select i.id, i.workspace_id, w.name as workspace_name, w.timezone as workspace_timezone,
            -- #4164 -- whose debt it is, and how this account reaches it.
-           i.member_id as financial_subject_id,
+           i.member_id as financial_subject_id, i.credit_of_invoice_id is not null as credits_invoice,
            case when mem.user_id = auth.uid() then 'member' else 'billing_grant' end as access,
            -- #4950 -- whose debt a row read through a grant is, as the seller names the debtor.
            case when mem.user_id = auth.uid() then null
@@ -128,7 +128,7 @@ begin
   )
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', a.id, 'workspace_id', a.workspace_id, 'workspace_name', a.workspace_name,
-           'financial_subject_id', a.financial_subject_id, 'access', a.access, 'billed_as', a.billed_as,
+           'financial_subject_id', a.financial_subject_id, 'credits_invoice', a.credits_invoice, 'access', a.access, 'billed_as', a.billed_as,
            'workspace_timezone', a.workspace_timezone, 'number', a.number,
            'issued_at', a.issued_at, 'period', a.period, 'due_on', a.due_on, 'total_cents', a.total_cents,
            'currency', a.currency, 'paid_cents', a.paid_cents, 'state', a.state,

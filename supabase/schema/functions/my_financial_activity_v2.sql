@@ -22,13 +22,13 @@ begin
         null::integer as minutes,
         case when i.voided_at is not null then 'voided'
           when i.settled_by_invoice_id is not null then 'regrouped' else 'issued' end as status,
-        i.member_id as financial_subject_id
+        i.member_id as financial_subject_id, i.credit_of_invoice_id is not null as credits_invoice
       from public.invoices i join public.members m on m.id=i.member_id
         join public.workspaces w on w.id=i.workspace_id
       where p_kind='invoices' and m.id in (select public.my_finance_subjects())
       union all
       select l.id,l.workspace_id,w.name,l.created_at,''::text,l.description,l.amount_cents,w.currency_code,
-        null::integer,'confirmed'::text,l.member_id
+        null::integer,'confirmed'::text,l.member_id,null::boolean
       from public.ledger_entries l join public.members m on m.id=l.member_id
         join public.workspaces w on w.id=l.workspace_id
       where p_kind='payments' and m.id in (select public.my_finance_subjects()) and l.category='payment' and l.kind='credit'
@@ -36,13 +36,13 @@ begin
       -- Captures appear exactly once, through the settled ledger credit above;
       -- #3925: a reversed one is listed beside it, as the provider reversed it.
       select p.id,p.workspace_id,w.name,coalesce(p.reversed_at,p.created_at),p.reference,p.provider,
-        p.amount_cents,p.currency,null::integer,p.status,p.member_id
+        p.amount_cents,p.currency,null::integer,p.status,p.member_id,null::boolean
       from public.payment_intents p join public.members m on m.id=p.member_id
         join public.workspaces w on w.id=p.workspace_id
       where p_kind='payments' and m.id in (select public.my_finance_subjects()) and p.status in ('created','failed','reversed')
       union all
       select u.id,u.workspace_id,w.name,u.reserved_from,''::text,u.space_label,null::integer,w.currency_code,
-        u.counted_minutes,u.basis,u.member_id
+        u.counted_minutes,u.basis,u.member_id,null::boolean
       from public.usage_records u join public.members m on m.id=u.member_id
         join public.workspaces w on w.id=u.workspace_id
       where p_kind='usage' and m.user_id=auth.uid()
