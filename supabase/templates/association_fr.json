@@ -112,6 +112,7 @@
         "counterTseDe": false,
         "customFields": false,
         "customRoles": true,
+        "customerItemCodes": false,
         "customerQuotes": false,
         "dataAccessLog": false,
         "dataExport": true,

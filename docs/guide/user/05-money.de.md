@@ -980,6 +980,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
 - Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
 - Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
+- In jeder Liste stehen die Karten und Mitgliedschaften des Studios zusammen unter der [Aktivität](help:user.money.service.categories.activity), für die sie gelten, nach den Einträgen des Coworkings. Ebenso stehen sie, wenn eine Karte verkauft oder ein Platz in einem Kurs mit einer Karte gekauft wird.
 
 <!-- anchor: user.money.expense.categories -->
 ### Ausgabenkategorien
@@ -1027,6 +1028,21 @@ Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der ö
 - Im Blatt einer bereits geführten Leistung ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück.
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### Eine Kategorie, die eine Aktivität ist
+
+Ist **Kurse und Termine** eingeschaltet, kann eine Kategorie eine Aktivität sein: etwas, das Sie unterrichten oder behandeln, etwa Yoga, Französisch oder Massage. Tippen Sie auf die Kategorie oder auf **Neue Kategorie**. Unter dem Namen hat ihr Blatt vier Teile. Jeder darf leer bleiben, und was leer ist, bleibt so, wie es im Unternehmen gilt.
+
+- **Art der Aktivität** ist eine der angebotenen Arten, zum Beispiel **Sprachschule** oder **Praxis für Physiotherapie**, und bringt die Wörter dieser Art mit. Mit **Keine: eine Kategorie wie jede andere** bleibt die Kategorie ein Name.
+- **Eigene Wörter** sagen, wie diese Aktivität ihre Kurse nennt, wer sie gibt und wer kommt, in der Sprache, in der die App beim Tippen steht. Ein leeres Feld behält das Wort, das darin steht.
+- **Räume und Lehrkräfte** sagt, wo die Aktivität stattfindet und wer sie gibt. Ist nichts gewählt, sind es **Alle Räume** und **Alle, die ihre Leistungen geben**.
+- **Buchungsregeln** sagt, wann die Buchung öffnet und schließt, bis wann abgesagt wird, was eine späte Absage oder ein Fehlen kostet, wie viele mindestens teilnehmen, wie viele Plätze eine Person bucht und ob es eine Warteliste gibt. Unter jedem Feld steht die Regel des Unternehmens; füllen Sie nur aus, was hier anders ist.
+
+Jede Leistung der Kategorie spricht dann die Wörter ihrer Aktivität: auf der Karte eines Kurses, auf der Buchungsseite, auf der Teilnehmerliste und in den Hinweisen. In einem Unternehmen, das Yoga und Nachhilfe gibt, hat die Nachhilfe eine Nachhilfekraft und Lernende, das Yoga eine Lehrkraft und Teilnehmende. Ein Kurs oder Termin steht nur in den Räumen seiner Aktivität und bei ihren Personen: Eine andere Wahl wird nicht gespeichert, und der Grund steht beim Raum oder bei der Person. Karten stehen zusammen unter der Aktivität, für die sie gelten.
+
+**Siehe auch:** [Karten und Mitgliedschaften](help:user.sessions.products) · [Kursräume](help:user.sessions.rooms) · [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Exportprofile der Buchhaltung
 
@@ -1396,6 +1412,8 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Liefern, dann berechnen.** Das Formular der Lieferung beginnt mit dem Tag und dem Ort, von dem die Waren abgehen, zum Beispiel **Heute · ab MAIN**: eine Lieferung geschieht heute, ab dem Ort, von dem Ihr Betrieb verkauft (eine Einstellung des Betriebs). Sobald alles geliefert ist, stehen die Waren unter **Geliefert** statt unter **Zu liefern**. Sie dürfen auch zuerst berechnen: **Rechnung prüfen** sagt dann unter der vereinbarten Summe, was noch nicht abgegangen ist, zum Beispiel **126 von 126 noch zu liefern**. Das hält Sie nicht auf.
 
+**Ein anderer Tag, ein anderer Ort, Chargen und Stücke.** Tippen Sie auf **Tag oder Ort ändern**, um unter **Geliefert am** eine Lieferung von einem früheren Tag einzutragen, nie vor der Bestätigung des Auftrags, oder um unter **Ab Lagerort** einen anderen Ort zu wählen. Liegen die Waren nur an einem anderen Ort, schlägt das Formular ihn vor; liegen sie an mehreren und nicht am üblichen, fragt es danach. Für Waren, die nach Charge oder Stück für Stück geführt werden, nutzen Sie **Charge oder Stück scannen oder eintippen**: Jeder Code geht an seine Zeile. Eine Charge darf ungenannt bleiben, dann geht die zuerst hinaus, die zuerst abläuft; jedes Stück muss genannt werden. Wird ein Code abgelehnt, sagt das Formular warum und behält, was Sie gescannt haben. Zum Nennen braucht man das Recht, den Bestand zu sehen. **Alles liefern und berechnen** hält bei solchen Stücken an, öffnet dieses Formular und geht danach zur Rechnung weiter. Ist alles geliefert, schlägt die Rechnung den Tag der letzten Lieferung als **Leistungsdatum** vor; Sie können ihn ändern.
+
 **Alles mit einem Druck.** Liegen alle Waren eines angenommenen Angebots oder eines bestätigten Auftrags an dem Ort, von dem Sie verkaufen, heißt die gefüllte Schaltfläche **Alles liefern und berechnen**, die einzelnen Schritte stehen daneben oder unter **Mehr**. Ihr Blatt sagt, was entsteht, zum Beispiel **Auftrag, Lieferung von 3 Positionen heute ab MAIN, Rechnung 3.736,80 € inkl. USt.**; drücken Sie dort die Schaltfläche, oder wählen Sie **Etwas ist anders**, um zu den einzelnen Schritten zurückzukehren. Auftrag, Lieferung und Rechnung behalten je ihre eigene Nummer und ihren Platz im Verlauf, und das Senden der Rechnung bleibt ein eigener Schritt. Geht ein Schritt nicht durch, bleiben die davor bestehen: Das Blatt sagt, was fehlt und warum, und seine Schaltfläche macht den Rest, nie etwas doppelt. Ergäbe die Rechnung einen anderen Betrag als gesagt, wird nichts berechnet, und ihre Prüfung öffnet sich. Die Schaltfläche fehlt, wenn zu wenig auf Lager ist, wenn Ware für einen späteren Tag gewünscht ist oder an mehrere Adressen geht, wenn der Auftrag eine Anzahlung hat, bei einem Rückgabeauftrag, wenn eine Warenposition keinen Artikel nennt oder in einer anderen Einheit steht, als Ihr Lager zählt, und wenn Sie den Bestand nicht sehen dürfen.
 
 **Gesendetes oder Bestätigtes ändern.** Unter **Mehr** öffnet **Ändern** den Editor mit der nächsten Revision, einer Kopie der letzten. Bis diese Revision hinausgeht, sagt die Seite, dass sie ein Entwurf ist und welche Revision der Kunde hat oder gilt, und behält deren Summe, zum Beispiel **Revision 1: 240,00 € inkl. MwSt.** (ohne die letzten Worte, wenn keine MwSt. darin ist). Die gefüllte Schaltfläche heißt **Weiter bearbeiten**; daneben stehen **Revision 2 senden** bei einem Angebot und **Revision 2 bestätigen** bei einem Auftrag. Die Liste zeigt **Revision 2 im Entwurf**.
@@ -1459,7 +1477,7 @@ Sie stellen Waren jetzt in Rechnung und übergeben sie später, auf einmal oder 
 
 Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Das Stornieren der Rechnung oder eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde.
 
-Jede Lieferung druckt ihren **Lieferschein**: der Kunde im Fenster, der Tag, an dem die Waren gingen, die Rechnung oder das Angebot, auf das sie verkauft wurden, jede Zeile mit dem, was diese Lieferung nahm und was davon übrig ist, und kein Preis. In der Demo hat das Referenzunternehmen zwanzig Tassen in Rechnung gestellt und zwölf geliefert: acht sind noch zu liefern.
+Jede Lieferung druckt ihren **Lieferschein**: der Kunde im Fenster, der Tag, an dem die Waren gingen, die Rechnung oder das Angebot, auf das sie verkauft wurden, jede Zeile mit dem, was diese Lieferung nahm und was davon übrig ist, und kein Preis. Unter der Zeile steht eine Charge mit ihrem Ablauftag, ein Stück mit seinem Code; die Liste der **Lieferungen** zeigt dasselbe. In der Demo hat das Referenzunternehmen zwanzig Tassen in Rechnung gestellt und zwölf geliefert: acht sind noch zu liefern.
 
 <!-- anchor: user.money.engagements -->
 ### Leistungsaufträge

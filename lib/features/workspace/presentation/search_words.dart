@@ -69,14 +69,21 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.counterReceipts => l10n.searchWordsFunctionCounterReceipts,
   WorkspaceFeature.counterTillSessions => l10n.searchWordsFunctionCounterTillSessions,
   WorkspaceFeature.customRoles => l10n.searchWordsFunctionCustomRoles,
+  WorkspaceFeature.customerItemCodes => l10n.searchWordsFunctionCustomerItemCodes,
   WorkspaceFeature.customerQuotes => l10n.searchWordsFunctionCustomerQuotes,
   WorkspaceFeature.dataTakeOn => l10n.searchWordsFunctionDataTakeOn,
   WorkspaceFeature.deliveryCharges => l10n.searchWordsFunctionDeliveryCharges,
   WorkspaceFeature.interWorkspaceOrders => l10n.searchWordsFunctionInterWorkspaceOrders,
   WorkspaceFeature.documents => l10n.searchWordsFunctionDocuments,
   WorkspaceFeature.dunning => l10n.searchWordsFunctionDunning,
+  _ => _featureWordsFromE(l10n, f),
+};
+
+/// The everyday words of the functions whose names begin with the letters e to o.
+String? _featureWordsFromE(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.einvoiceCustomerDelivery => l10n.searchWordsFunctionEinvoiceCustomerDelivery,
   WorkspaceFeature.employees => l10n.searchWordsFunctionEmployees,
+  WorkspaceFeature.goodsDelivery => l10n.searchWordsFunctionGoodsDelivery,
   WorkspaceFeature.invoiceCreditNotes => l10n.searchWordsFunctionInvoiceCreditNotes,
   WorkspaceFeature.memberDataExport => l10n.searchWordsFunctionMemberDataExport,
   WorkspaceFeature.multiSite => l10n.searchWordsFunctionMultiSite,

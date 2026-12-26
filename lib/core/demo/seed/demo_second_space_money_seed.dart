@@ -10,12 +10,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/events/domain/event_decision.dart';
 import '../../../features/events/domain/workspace_event.dart';
-import '../../../features/money/domain/service_item.dart';
 import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoTaxReference;
 import '../data/demo_money.dart';
 import '../data/event_repository.dart';
 import 'demo_history_seed.dart' show demoMembershipLine;
+import 'demo_offer_domain.dart';
 import 'demo_second_space_seed.dart';
 
 /// The month's fee of each member who has one, in cents.

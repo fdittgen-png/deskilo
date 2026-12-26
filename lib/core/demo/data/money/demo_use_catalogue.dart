@@ -15,7 +15,8 @@ import '../demo_money.dart';
 import '../demo_till_parts.dart' show demoTillRefused;
 import '../workspace_repository.dart';
 
-/// A studio product as the catalogue lists it: its kind's wire name, counted in sessions.
+/// A studio product as the catalogue lists it: its kind's wire name, counted in sessions, and the categories it is
+/// limited to.
 typedef DemoStudioProduct = ({
   String id,
   String kind,
@@ -27,6 +28,7 @@ typedef DemoStudioProduct = ({
   int? validityDays,
   int? quota,
   String? quotaPeriod,
+  Set<String> categoryIds,
 });
 
 /// The Demo's catalogue for the open space, with [studio] the studio's products of a business.
@@ -40,6 +42,7 @@ Override demoUseCatalogueOverride(
     ],
 );
 
+/// The entry of the studio's product [p].
 CatalogueEntry _studioEntry(DemoStudioProduct p) => CatalogueEntry(
   id: p.id,
   kind: switch (p.kind) {
@@ -58,6 +61,7 @@ CatalogueEntry _studioEntry(DemoStudioProduct p) => CatalogueEntry(
   validityDays: p.validityDays,
   quota: p.quota,
   quotaPeriod: p.quotaPeriod,
+  categoryIds: p.categoryIds,
 );
 
 /// #4718 P4 -- a receipt line as the till hands it over: its id in the till's book, its item and its whole units (null:

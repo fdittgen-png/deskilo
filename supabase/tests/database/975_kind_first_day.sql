@@ -65,6 +65,11 @@ begin
   select * into k from public.business_kinds where code = p_kind;
   -- the usual answer of an association: its members pay a fee, and it invoices the fee
   if p_kind = 'association' then k.feature_profile := k.feature_profile || '{"subscriptionInvoices": true}'; end if;
+  -- both enter a person without an account on their first day: the page that does it belongs to a function their kind
+  -- leaves off, so their owner switches it on first
+  if p_kind in ('association', 'studio') then
+    k.feature_profile := k.feature_profile || '{"membersDirectory": true, "managedProfiles": true}';
+  end if;
   ws := pg_temp.act(p_place, 'business', format('select public.create_workspace_once(%L, %L, %L, ''EUR'', ''Europe/Paris'')::text',
     gen_random_uuid(), 'First day ' || p_place, p_country));
   perform pg_temp.keep(p_place, 'ws', ws);

@@ -192,7 +192,10 @@ const _switches = <WorkspaceFeature>{
   // Bring data from a file: nothing to set up.
   WorkspaceFeature.dataTakeOn,
   // Delivery charges: nothing to set up.
-  WorkspaceFeature.deliveryCharges,};
+  WorkspaceFeature.deliveryCharges,
+  // Customers' own codes: nothing to set up.
+  WorkspaceFeature.customerItemCodes,
+};
 
 Set<WorkspaceFeature> _levelled() => {
   for (final levels in setupLevels.values)

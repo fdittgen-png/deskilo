@@ -16,6 +16,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['save_charge_code_v1'],
     'freight and packing that come onto a quote or an order by themselves',
   ),
+  WorkspaceFeature.customerItemCodes: Refuses(
+    ['customer_item_code_resolve_v1', 'customer_item_codes_v1', 'save_customer_item_code_v1'],
+    'the numbers a customer uses for your articles; a confirmed order keeps those it was given',
+  ),
   WorkspaceFeature.interWorkspaceOrders: Refuses(
     ['propose_counterpart_v1', 'accept_counterpart_v1'],
     'an order proposed to a linked business and accepted there',

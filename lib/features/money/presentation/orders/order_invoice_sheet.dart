@@ -12,11 +12,16 @@ import '../../../../core/realtime/saved_to.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/previewed_document.dart';
 import '../../providers/customer_order_providers.dart';
+import '../../providers/goods_delivery_providers.dart';
 import '../standalone/invoice_from_document_sheet.dart';
 import 'order_text.dart';
 
 /// The invoicing sheet of a confirmed order.
 abstract final class OrderInvoicing {
+  /// Whether every goods line of [order] left in full.
+  static bool _allDelivered(CustomerOrder order) =>
+      order.delivery?.lines.every((line) => line.left.isZero) ?? false;
+
   /// Opens the sheet over [order]; true when the order was invoiced. With [deliveriesOn] its check says what of the goods
   /// is still to deliver. [said] is what the sheet opens with in place of its usual words.
   static Future<bool> show(
@@ -43,6 +48,12 @@ abstract final class OrderInvoicing {
           differs: l10n.orderInvoiceDiffers,
           unreached: l10n.orderUnreached,
         ),
+        // while goods are left to deliver the service is not finished: today is proposed as before
+        suppliedOn: deliveriesOn && _allDelivered(order)
+            ? (ref) async => lastDeliveryDay(
+                await ref.read(goodsDeliveryPortProvider).deliveries(workspaceId, GoodsDeliverySource.order, order.id),
+              )
+            : null,
         prepare: (ref, serviceDate, dueOn) => ref
             .read(customerOrderCommandProvider)
             .prepareInvoice(

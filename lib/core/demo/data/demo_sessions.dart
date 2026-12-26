@@ -226,7 +226,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   demoUseCatalogueOverride(money, (ref, ws) async => [
     for (final p in await ref.read(sessionProductRepositoryProvider).products(ws))
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
-       sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
+       sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name,
+       categoryIds: p.categoryIds),
   ]),
   ..._demoRoomOverrides(money, zone, roomRates),
   ..._demoDeskOverrides(money),
@@ -416,7 +417,13 @@ List<Override> _demoRoomOverrides(
       issue: _roomHireIssuer(money(ref)),
       bills: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
     ),
-  )),
+  )
+    // whom the business employs now, as the practitioners' sheets left it
+    ..employed = (ws, who, at) => switch (ref.read(practitionerEngagementReaderProvider)) {
+      final InMemoryPractitionerEngagements all =>
+        _employs(all.held(ws), who, tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC'))),
+      _ => false,
+    }),
   // what those rooms cost, asked of the same store
   sessionRoomHirePortProvider.overrideWith((ref) => switch (ref.watch(sessionRoomReservationPortProvider)) {
     final SessionRoomHirePort hire => hire,
@@ -486,7 +493,8 @@ IssueRoomHire _roomHireIssuer(DemoMoney money) =>
       ),
     );
 
-/// Those rooms with what they cost, as [hiredOut] says.
+/// Those rooms with what they cost, as [hiredOut] says; whom the business employs, by the engagements the Demo starts with,
+/// pays nothing.
 @visibleForTesting
 InMemorySessionRoomHire demoRoomHire({
   required RoomCaller Function(String workspaceId) caller,
@@ -514,8 +522,13 @@ InMemorySessionRoomHire demoRoomHire({
     now: now,
     issue: hiredOut.issue,
     bills: hiredOut.bills,
+    employed: (ws, who, at) => _employs(demoPractitionerEngagements[ws] ?? const [], who, wall(at)),
   );
 }
+
+/// Whether one of [engagements] makes the practitioner [who] an employee on [day].
+bool _employs(List<PractitionerEngagement> engagements, String who, DateTime day) =>
+    engagements.any((e) => e.practitionerId == who && e.kind == EngagementKind.employee && e.runsOn(day));
 
 /// The practitioner the member [memberId] of the Demo business [workspaceId] is; null when they give no sessions there.
 String? demoPractitionerOf(String workspaceId, String? memberId) => memberId == null
@@ -699,7 +712,8 @@ class DemoDeskStore extends InMemorySessionDeskTasks {
     final days = demoStudioProductOf(sale.kind).days;
     return HeldEntitlement(id: e.id, kind: e.kind, name: e.name, state: HeldState.active, validFrom: from,
         validUntil: DateTime(from.year, from.month, from.day + days - 1), sessions: e.sessions,
-        sessionsLeft: e.sessionsLeft, freezes: e.freezes, usedOn: e.usedOn, uses: e.uses);
+        sessionsLeft: e.sessionsLeft, categoryIds: e.categoryIds, freezes: e.freezes, usedOn: e.usedOn,
+        uses: e.uses);
   }
 
   @override
@@ -820,6 +834,8 @@ InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String>
       held: await _demoRights(ref),
       passesOn: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
     ))
+    ..categoryOf = ((sessionId) =>
+        _demoCategoryOf(books, demoClassesOf(books).book.sessionOf(sessionId)?.serviceId ?? ''))
     // the rosters read this store in turn: they are asked for when a use is given back, not depended on
     ..upcoming = ((sessionId, memberId) => switch (ref.container.read(sessionRosterPortProvider)) {
       final InMemorySessionRoster r => r.sessions.any((s) => s.sessionId == sessionId &&
@@ -2006,9 +2022,15 @@ Future<ClassPrice?> _demoClassPrice(Ref ref, DemoMoney owner, String workspaceId
     currency: workspace?.currencyCode ?? 'EUR',
     vatCharged: charged,
     vatPercent: charged ? owner.vatRates.where((r) => r.isDefault).firstOrNull?.percent : null,
-    covered: held.entitlements.any((e) => e.paysOn(demoDateOf(s.startsAt))),
+    covered: held.entitlements.any(
+      (e) => e.paysFor(demoDateOf(s.startsAt), categoryId: _demoCategoryOf(owner, s.serviceId)),
+    ),
   );
 }
+
+/// The category the service [serviceId] stands in in [owner]'s catalogue, as it is now; null in none.
+String? _demoCategoryOf(DemoMoney owner, String serviceId) =>
+    owner.services.where((s) => s.id == serviceId).map((s) => s.categoryId).where((id) => id.isNotEmpty).firstOrNull;
 
 // The Demo's requests to join a class, as the server keeps them, over the same book of classes the Classes page
 // and Me read: Advanced inversions, joined on request, with one request accepted (Ellie, whose place it booked), one

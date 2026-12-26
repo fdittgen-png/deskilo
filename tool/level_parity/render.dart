@@ -9,7 +9,6 @@
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/domain/workspace_process.dart';
 
 /// The country classes the parity runs in: every country a manifest entry names, one EU member it does not name, one
 /// country outside the EU (a workspace always has a country).
@@ -51,10 +50,7 @@ String renderLevelParityPgtap(String fileName) {
           country: country,
           additions: {for (final a in additions) a: true},
         );
-        // the server's copy of the levels still switches on what the app does not offer yet; until a migration takes it
-        // out there, the file says what the server answers
-        final serverOnly = setupFeatureDelta(change.levels).on.where((f) => notOfferedYet.containsKey(f) && !raw.contains(f));
-        final on = [for (final f in [...change.switchOn, ...serverOnly]) f.dbKey]..sort();
+        final on = [for (final f in change.switchOn) f.dbKey]..sort();
         final off = [for (final f in change.switchOff) f.dbKey]..sort();
         n++;
         checks.writeln(

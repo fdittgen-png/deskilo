@@ -233,6 +233,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.projectSchedule,
   // Delivery charges: asked for.
   WorkspaceFeature.deliveryCharges,
+  // Customers' own codes: asked for.
+  WorkspaceFeature.customerItemCodes,
   // Orders with linked businesses: asked for.
   WorkspaceFeature.interWorkspaceOrders,
 };
@@ -397,6 +399,7 @@ void main() {
       'employees': true,
       'projectSchedule': true,
       'deliveryCharges': true,
+      'customerItemCodes': true,
       'interWorkspaceOrders': true,
     });
 

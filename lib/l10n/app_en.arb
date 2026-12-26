@@ -13033,6 +13033,39 @@
       }
     }
   },
+  "businessActivitiesHint": "Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.",
+  "@businessActivitiesHint": {
+    "description": "the kinds of activity ticked beside the kind of business"
+  },
+  "businessActivitiesNotSaved": "Not saved: {names}. The reason stands beside each one.",
+  "@businessActivitiesNotSaved": {
+    "description": "the kinds of activity ticked beside the kind of business",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "businessActivitiesTitle": "Which activities do you give?",
+  "@businessActivitiesTitle": {
+    "description": "the kinds of activity ticked beside the kind of business"
+  },
+  "businessActivityNameWithKind": "{starter} ({kind})",
+  "@businessActivityNameWithKind": {
+    "description": "the name of a category a kind of activity starts with, with its kind behind it, where another kind has the same name",
+    "placeholders": {
+      "starter": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "businessActivityThere": "Already there",
+  "@businessActivityThere": {
+    "description": "the kinds of activity ticked beside the kind of business"
+  },
   "businessContractCommitmentsIntro": "What the contract expects at each due date and the supplier's bills matched to it. A matched bill replaces its expectation: it never adds a second cost.",
   "@businessContractCommitmentsIntro": {
     "description": "#5203 Intro of the commitments of a contract the business pays itself (telephone, internet, insurance)."
@@ -13237,6 +13270,10 @@
         "type": "String"
       }
     }
+  },
+  "businessKindIsSaved": "The kind of business is saved.",
+  "@businessKindIsSaved": {
+    "description": "the kinds of activity ticked beside the kind of business"
   },
   "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
   "@businessKindKeepPlaces": {
@@ -27136,6 +27173,14 @@
   "@featureCustomRolesTitle": {
     "description": "#1287 custom roles: the feature switch title"
   },
+  "featureCustomerItemCodesDesc": "A customer's own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.",
+  "@featureCustomerItemCodesDesc": {
+    "description": "what the feature switch customerItemCodes does, on the features page"
+  },
+  "featureCustomerItemCodesTitle": "Customers' own codes",
+  "@featureCustomerItemCodesTitle": {
+    "description": "the name of the feature switch customerItemCodes"
+  },
   "featureCustomerQuotesDesc": "Offer a billing customer a price before invoicing it: the lines, how long the offer holds, and the answer you record. An accepted quote becomes that customer's first invoice, once. Nothing is invoiced until you convert it. Asked for, under invoicing.",
   "@featureCustomerQuotesDesc": {
     "description": "a feature in the Features list (#4166)"
@@ -28879,11 +28924,11 @@
   "@featureWhenOffSupplyClassification": {
     "description": "what the feature supplyClassification does when it is off, under \"When it is off\" and in the list of features"
   },
-  "featureWhenOffValidationChain": "The order of validations you stored, and the owner's right to validate their own act, keep applying until you save that rule again; only the choice of them goes.",
+  "featureWhenOffValidationChain": "The order of validations you stored, and the owner's right to validate their own act, keep applying; only the choice of them goes.",
   "@featureWhenOffValidationChain": {
     "description": "what the feature validationChain does when it is off, under \"When it is off\" and in the list of features"
   },
-  "featureWhenOffValidationScopes": "The persons a rule names stay the ones who validate until you save that rule again; only the choice of them goes.",
+  "featureWhenOffValidationScopes": "The persons a rule names stay the ones who validate; only the choice of them goes.",
   "@featureWhenOffValidationScopes": {
     "description": "what the feature validationScopes does when it is off, under \"When it is off\" and in the list of features"
   },
@@ -30544,15 +30589,73 @@
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverChange": "Change day or place",
+  "@goodsDeliverChange": {
+    "description": "Button in the delivery sheet that opens the day and the place of the delivery"
+  },
+  "goodsDeliverDayField": "Delivered on",
+  "@goodsDeliverDayField": {
+    "description": "Date field of the delivery sheet: the day the goods left"
+  },
   "goodsDeliverDone": "Delivered.",
   "@goodsDeliverDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverLineNamed": "The document already names what leaves.",
+  "@goodsDeliverLineNamed": {
+    "description": "Under a line whose document already names its lot or pieces"
   },
   "goodsDeliverLineNow": "Deliver now: {line}",
   "@goodsDeliverLineNow": {
     "description": "the box that takes a line delivered whole into this delivery or leaves it for a later one",
     "placeholders": {
       "line": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLot": "Lot {lot}",
+  "@goodsDeliverLot": {
+    "description": "The code of a lot",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotExpiry": "{goods}, expires {day}",
+  "@goodsDeliverLotExpiry": {
+    "description": "A scanned lot or piece with the day it expires",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotQuantity": "{goods} · quantity",
+  "@goodsDeliverLotQuantity": {
+    "description": "Quantity field of a scanned lot",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverLotsByExpiry": "Without a scan, the lot that expires first leaves.",
+  "@goodsDeliverLotsByExpiry": {
+    "description": "Under a line kept by lots when no lot was scanned"
+  },
+  "goodsDeliverLotsDiffer": "The lots come to {named}, the line delivers {quantity}.",
+  "@goodsDeliverLotsDiffer": {
+    "description": "Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "quantity": {
         "type": "String"
       }
     }
@@ -30582,9 +30685,176 @@
   "@goodsDeliverNothing": {
     "description": "#4561 the goods delivery of an invoice or a quote"
   },
+  "goodsDeliverOnFrom": "{day} · from {place}",
+  "@goodsDeliverOnFrom": {
+    "description": "First line of the delivery sheet once another day was chosen: the day and the place",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickAt": "{line}: {why}",
+  "@goodsDeliverPickAt": {
+    "description": "Refusal of a delivery that names the line and what is wrong with it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickComplete": "{code} is one too many: all pieces of the line are scanned.",
+  "@goodsDeliverPickComplete": {
+    "description": "Problem at the scan field: the line has all its pieces",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickElsewhere": "{code} lies in another place.",
+  "@goodsDeliverPickElsewhere": {
+    "description": "Problem at the scan field: the goods lie in another place than the delivery leaves from",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickExpired": "{code} has expired.",
+  "@goodsDeliverPickExpired": {
+    "description": "The server refused a scanned lot that has expired",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickGone": "{code} is no longer in stock.",
+  "@goodsDeliverPickGone": {
+    "description": "Problem at the scan field: the goods are no longer in stock",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickItemOnly": "{code} names the item, not a lot or a piece.",
+  "@goodsDeliverPickItemOnly": {
+    "description": "Problem at the scan field: the code names an item, no lot and no piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickLiesIn": "{code} lies in {place}, not where this delivery leaves from.",
+  "@goodsDeliverPickLiesIn": {
+    "description": "Problem of scanned goods that lie in another place than the delivery leaves from, with that place",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickNeedsPiece": "{code} is a lot. This item leaves piece by piece: scan each piece.",
+  "@goodsDeliverPickNeedsPiece": {
+    "description": "Problem at the scan field: a lot was scanned for an item kept piece by piece",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickOther": "{code} belongs to an item that is not delivered here.",
+  "@goodsDeliverPickOther": {
+    "description": "Problem at the scan field: the code belongs to an item that is on no line",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickTwice": "{code} is already on the list.",
+  "@goodsDeliverPickTwice": {
+    "description": "Problem at the scan field: the code was scanned before",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPickUnknown": "{code} is not known here.",
+  "@goodsDeliverPickUnknown": {
+    "description": "Problem at the scan field of a delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPieces": "{named} of {needed} pieces scanned",
+  "@goodsDeliverPieces": {
+    "description": "Under a line kept piece by piece: how many of its pieces were scanned",
+    "placeholders": {
+      "named": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesMissing": "Pieces still missing: {missing}. Scan every piece that leaves.",
+  "@goodsDeliverPiecesMissing": {
+    "description": "Problem of a line kept piece by piece whose pieces are not all scanned",
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesNeedStock": "Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.",
+  "@goodsDeliverPiecesNeedStock": {
+    "description": "Sentence of the delivery sheet in place of the scan field, for a person without the right to see the stock"
+  },
+  "goodsDeliverPiecesTooMany": "More pieces are scanned than leave. Take back: {extra}.",
+  "@goodsDeliverPiecesTooMany": {
+    "description": "Problem of a line with more scanned pieces than it delivers",
+    "placeholders": {
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverPiecesWhole": "This quantity is no whole number of pieces.",
+  "@goodsDeliverPiecesWhole": {
+    "description": "Problem of a quantity that is no whole number of pieces"
+  },
+  "goodsDeliverPlaceField": "From",
+  "@goodsDeliverPlaceField": {
+    "description": "Choice of the delivery sheet: the stock place the goods leave from"
+  },
+  "goodsDeliverPlaceMissing": "Choose where the goods leave from: none of them lie in the usual place.",
+  "@goodsDeliverPlaceMissing": {
+    "description": "Problem of the place of a delivery: its goods lie in several places and none of them is the usual one"
+  },
   "goodsDeliverQuantity": "Quantity delivered now",
   "@goodsDeliverQuantity": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverScanField": "Scan or type a lot or a piece",
+  "@goodsDeliverScanField": {
+    "description": "Field of the delivery sheet for the code of a lot or a piece, typed or scanned"
   },
   "goodsDeliverSeveralAddresses": "The lines go to different addresses. Each address gets a delivery of its own.",
   "@goodsDeliverSeveralAddresses": {
@@ -30593,6 +30863,27 @@
   "goodsDeliverSheetTitle": "Deliver goods",
   "@goodsDeliverSheetTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
+  },
+  "goodsDeliverTakeBack": "Take back {goods}",
+  "@goodsDeliverTakeBack": {
+    "description": "Tooltip of the button that takes a scanned lot or piece off the list",
+    "placeholders": {
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverTakenBack": "Not in {place}, so taken back: {goods}",
+  "@goodsDeliverTakenBack": {
+    "description": "Said after the place of a delivery was changed: the scanned goods that do not lie there were taken off the list",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "goods": {
+        "type": "String"
+      }
+    }
   },
   "goodsDeliverToday": "Today",
   "@goodsDeliverToday": {
@@ -30603,6 +30894,39 @@
     "description": "the first line of the delivery sheet: the delivery is made today and the goods leave from this place",
     "placeholders": {
       "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliverWhichLine": "{code} fits several lines. Which one is it for?",
+  "@goodsDeliverWhichLine": {
+    "description": "Asked when a scanned code fits several lines of the delivery",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredOfLot": "{lot}: {goods}",
+  "@goodsDeliveredOfLot": {
+    "description": "What left of one lot on a delivery: the lot with its day of expiry, then its quantity or its pieces",
+    "placeholders": {
+      "lot": {
+        "type": "String"
+      },
+      "goods": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveredPieces": "{count, plural, one{Piece {codes}} other{Pieces {codes}}}",
+  "@goodsDeliveredPieces": {
+    "description": "The pieces that left on a delivery, by the code of each",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "codes": {
         "type": "String"
       }
     }
@@ -30642,6 +30966,19 @@
   "goodsDeliveryRefusalPickCount": "Name exactly as many pieces or lots as this line delivers.",
   "@goodsDeliveryRefusalPickCount": {
     "description": "Refusal of a delivery: the pieces or lots named are not as many as the line delivers"
+  },
+  "goodsDeliveryRefusalPickElsewhere": "A piece named here lies in {place}, not where this delivery leaves from. Deliver from {place}, or scan a piece that lies here.",
+  "@goodsDeliveryRefusalPickElsewhere": {
+    "description": "Refusal of a delivery: a piece named for a line lies in another place, whose code is shown",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsDeliveryRefusalPickExpired": "A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.",
+  "@goodsDeliveryRefusalPickExpired": {
+    "description": "Refusal of a delivery: a lot or a piece named for a line is past its day"
   },
   "goodsDeliveryRefusalPickNoPieces": "This item is not kept piece by piece, so no single piece can be named. Name its lot instead.",
   "@goodsDeliveryRefusalPickNoPieces": {
@@ -60745,6 +61082,24 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "{function} is switched off in this business.",
+  "@refusalFunctionOff": {
+    "description": "the server refused because this function is switched off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalFunctionOffAskOwner": "{function} is switched off in this business. Ask the owner.",
+  "@refusalFunctionOffAskOwner": {
+    "description": "the same, for who may not change functions",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
   "refusalInboxAlreadyHere": "This invoice is already in the inbox.",
   "@refusalInboxAlreadyHere": {
     "description": "an upload by hand of a document that is there"
@@ -65889,6 +66244,14 @@
       }
     }
   },
+  "salesAtOncePieces": "Some goods are kept piece by piece: name the pieces that leave.",
+  "@salesAtOncePieces": {
+    "description": "Why the one press stopped before the delivery: a line is kept piece by piece and its pieces are not named"
+  },
+  "salesAtOnceRest": "Part of the goods is still to be delivered.",
+  "@salesAtOnceRest": {
+    "description": "Why the one press stopped after a delivery entered by hand: part of the goods was left out of it"
+  },
   "salesAtOnceWithVat": "{amount} incl. VAT",
   "@salesAtOnceWithVat": {
     "description": "an invoice total that holds VAT; the amount arrives formatted with its currency",
@@ -66699,6 +67062,10 @@
   "@searchWordsFunctionCustomRoles": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Roles this space defines\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference",
+  "@searchWordsFunctionCustomerItemCodes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionCustomerQuotes": "estimate",
   "@searchWordsFunctionCustomerQuotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
@@ -66726,6 +67093,10 @@
   "searchWordsFunctionEmployees": "staff, salary, wages, payroll, work contract",
   "@searchWordsFunctionEmployees": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionGoodsDelivery": "serial number, batch, hand over goods, dispatch",
+  "@searchWordsFunctionGoodsDelivery": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Goods deliveries\"; words a person would type, not a translation"
   },
   "searchWordsFunctionInterWorkspaceOrders": "linked business, partner order, supplier, customer, quote accepted, shared order",
   "@searchWordsFunctionInterWorkspaceOrders": {
@@ -71224,6 +71595,222 @@
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
     "description": "#3630 the rooms and practitioners editors: sessionSaveFailed"
+  },
+  "sessionStarterAdults": "Adults",
+  "@sessionStarterAdults": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterAdvanced": "Advanced",
+  "@sessionStarterAdvanced": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBaking": "Baking",
+  "@sessionStarterBaking": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBallet": "Ballet",
+  "@sessionStarterBallet": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBallroom": "Ballroom dancing",
+  "@sessionStarterBallroom": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBasics": "Basics",
+  "@sessionStarterBasics": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBeard": "Beard",
+  "@sessionStarterBeard": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBeginners": "Beginners",
+  "@sessionStarterBeginners": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterCareer": "Career",
+  "@sessionStarterCareer": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterCatchingUp": "Catching up",
+  "@sessionStarterCatchingUp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterChildren": "Children",
+  "@sessionStarterChildren": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterClassic": "Classic massage",
+  "@sessionStarterClassic": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterColour": "Colour",
+  "@sessionStarterColour": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterConversation": "Conversation",
+  "@sessionStarterConversation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterCouples": "Couples",
+  "@sessionStarterCouples": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterDrawing": "Drawing",
+  "@sessionStarterDrawing": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterEndurance": "Endurance",
+  "@sessionStarterEndurance": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterExamPreparation": "Exam preparation",
+  "@sessionStarterExamPreparation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterExerciseTherapy": "Exercise therapy",
+  "@sessionStarterExerciseTherapy": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFaceCare": "Face care",
+  "@sessionStarterFaceCare": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFirstAssessment": "First assessment",
+  "@sessionStarterFirstAssessment": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFirstConsultation": "First consultation",
+  "@sessionStarterFirstConsultation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFollowUp": "Follow-up",
+  "@sessionStarterFollowUp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterGroups": "Groups",
+  "@sessionStarterGroups": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterGuitar": "Guitar",
+  "@sessionStarterGuitar": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHairCare": "Hair care",
+  "@sessionStarterHairCare": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHairRemoval": "Hair removal",
+  "@sessionStarterHairRemoval": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHaircut": "Haircut",
+  "@sessionStarterHaircut": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHomeworkHelp": "Homework help",
+  "@sessionStarterHomeworkHelp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterIndividual": "Individual sessions",
+  "@sessionStarterIndividual": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterIntermediate": "Intermediate",
+  "@sessionStarterIntermediate": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterMakeUp": "Make-up",
+  "@sessionStarterMakeUp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterManicure": "Manicure",
+  "@sessionStarterManicure": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterManualTherapy": "Manual therapy",
+  "@sessionStarterManualTherapy": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterMobility": "Mobility",
+  "@sessionStarterMobility": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterModern": "Modern dance",
+  "@sessionStarterModern": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterNailArt": "Nail art",
+  "@sessionStarterNailArt": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPainting": "Painting",
+  "@sessionStarterPainting": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPedicure": "Pedicure",
+  "@sessionStarterPedicure": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPersonal": "Personal growth",
+  "@sessionStarterPersonal": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPiano": "Piano",
+  "@sessionStarterPiano": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPottery": "Pottery",
+  "@sessionStarterPottery": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterRelaxation": "Relaxation",
+  "@sessionStarterRelaxation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterRoadSigns": "Road signs",
+  "@sessionStarterRoadSigns": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSelfDefence": "Self-defence",
+  "@sessionStarterSelfDefence": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSewing": "Sewing",
+  "@sessionStarterSewing": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterShave": "Shave",
+  "@sessionStarterShave": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSinging": "Singing",
+  "@sessionStarterSinging": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSports": "Sports",
+  "@sessionStarterSports": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterStrength": "Strength",
+  "@sessionStarterStrength": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterStyling": "Styling",
+  "@sessionStarterStyling": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterTeams": "Teams",
+  "@sessionStarterTeams": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterWeight": "Weight",
+  "@sessionStarterWeight": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterWorldCuisine": "World cuisine",
+  "@sessionStarterWorldCuisine": {
+    "description": "the name of a category a kind of activity starts with"
   },
   "sessionSubscriptionCancelledFrom": "Cancelled from {date}",
   "@sessionSubscriptionCancelledFrom": {

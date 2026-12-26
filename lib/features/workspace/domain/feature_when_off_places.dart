@@ -8,7 +8,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
     'the decisions on an event, shown in the calendar at the moment they were taken',
   ),
   WorkspaceFeature.seatDayTimeline: ShownNoMore('the part-filled seat on the plan and the timeline of its day'),
-  WorkspaceFeature.badgeSignIn: ShownNoMore('the sign-in with a badge and a PIN on a shared tablet'),
+  WorkspaceFeature.badgeSignIn: Refuses(
+    ['set_badge_auth_enabled'],
+    'the sign-in with a badge and a PIN on a shared tablet',
+  ),
   WorkspaceFeature.singleRoomLevelNames: ShownNoMore(
     "the level's name in place of its only room; the room is named again",
   ),
@@ -30,10 +33,14 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
     ['admin_create_reservation_for', 'move_reservation', 'update_reservation'],
     'the choice of a member when an administrator books a whole level',
   ),
-  WorkspaceFeature.kioskMode: ShownNoMore('the accounts for a wall tablet, their settings and the page of the badges'),
+  WorkspaceFeature.kioskMode: Refuses(
+    ['set_member_kiosk'],
+    'the accounts for a wall tablet, their settings and the page of the badges',
+  ),
   WorkspaceFeature.nfcBadges: KeepsApplying(
     'a card that was given to a member goes on identifying them where a reader types its number; the page of the cards, '
     "the registering of new ones and the tablet's own reading go",
+    functions: ['register_my_nfc_badge', 'register_nfc_badge'],
   ),
   WorkspaceFeature.spaceQrCodes: ShownNoMore('the printed codes of the places and the button that scans one'),
   WorkspaceFeature.autoCheckInOut: ShownNoMore(
@@ -55,7 +62,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
   ),
   WorkspaceFeature.bookingGate: ShownNoMore('the closed days and hours marked before a person chooses a time'),
   WorkspaceFeature.nfcSeatTags: ShownNoMore("the tag field of a seat and the reading of a chair's tag"),
-  WorkspaceFeature.qrBadges: ShownNoMore('the button that issues and prints a badge with a QR code'),
+  WorkspaceFeature.qrBadges: Refuses(
+    ['issue_member_badge', 'issue_my_badge'],
+    'the button that issues and prints a badge with a QR code',
+  ),
   WorkspaceFeature.kioskMemberPhotos: ShownNoMore('the photo of the member on the receipt of the kiosk'),
   WorkspaceFeature.planMemberPhotos: ShownNoMore('the photo of a member on the floor plan; the initial stays'),
   WorkspaceFeature.calendarHub: ShownNoMore(

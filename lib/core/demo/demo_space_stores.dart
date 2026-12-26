@@ -60,6 +60,7 @@ import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
+import 'seed/demo_studio_activities.dart' show demoStudioTutorSupplier;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import 'seed/demo_take_on_seed.dart' show demoPracticeSuppliers;
@@ -179,7 +180,7 @@ DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>
         key,
         seed: (bought) => seedStudioFeeBill(bought, demoStudioHistoryOf(fixture.space(key).money)!),
       )
-        ..buying.suppliers.suppliers.addAll([demoStudioEmilSupplier, demoStudioDaliaSupplier]),
+        ..buying.suppliers.suppliers.addAll([demoStudioEmilSupplier, demoStudioDaliaSupplier, demoStudioTutorSupplier]),
       DemoSpaceKey.pilates => _withPurchases(
         fixture,
         key,

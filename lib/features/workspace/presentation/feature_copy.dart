@@ -235,6 +235,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.projectSchedule => l10n.featureProjectScheduleDesc,
       WorkspaceFeature.dataTakeOn => l10n.featureDataTakeOnDesc,
       WorkspaceFeature.deliveryCharges => l10n.featureDeliveryChargesDesc,
+      WorkspaceFeature.customerItemCodes => l10n.featureCustomerItemCodesDesc,
       WorkspaceFeature.interWorkspaceOrders => l10n.featureInterWorkspaceOrdersDesc,
 };
 

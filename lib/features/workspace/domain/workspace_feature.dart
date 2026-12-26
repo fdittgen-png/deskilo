@@ -476,6 +476,7 @@ enum WorkspaceFeature {
   projectSchedule,
   dataTakeOn,
   deliveryCharges,
+  customerItemCodes,
   interWorkspaceOrders;
 
   /// The key of this feature inside `workspaces.feature_flags`.

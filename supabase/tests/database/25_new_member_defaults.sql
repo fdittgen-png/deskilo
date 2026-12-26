@@ -34,7 +34,9 @@ begin
 
   -- A billing rule some other feature owns, so the keyed writer below
   -- can be seen to preserve it.
-  update public.workspaces set billing_rules = '{"something_else": "kept"}'::jsonb
+  update public.workspaces set billing_rules = '{"something_else": "kept"}'::jsonb,
+      -- a managed profile is made below
+      feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"membersDirectory": true, "managedProfiles": true}'
    where id = ws;
   perform public.set_billing_rule(ws, 'new_member_defaults',
     jsonb_build_object('subscription_pct', 50, 'overage_policy', 'payg'));

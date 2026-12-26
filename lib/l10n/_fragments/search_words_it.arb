@@ -85,5 +85,6 @@
   "searchWordsActionNewItem": "prodotto, merce, referenza",
   "searchWordsActionNewProject": "incarico, commessa, lavoro",
   "searchWordsActionInvite": "nuova persona, collega, squadra",
-  "searchWordsFunctionEinvoiceCustomerDelivery": "ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma"
+  "searchWordsFunctionEinvoiceCustomerDelivery": "ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma",
+  "searchWordsFunctionGoodsDelivery": "numero di serie, partita, spedire, dare la merce"
 }

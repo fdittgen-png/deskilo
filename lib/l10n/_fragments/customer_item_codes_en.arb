@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "featureCustomerItemCodesTitle": "Customers' own codes",
+  "@featureCustomerItemCodesTitle": {
+    "description": "the name of the feature switch customerItemCodes"
+  },
+  "featureCustomerItemCodesDesc": "A customer's own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.",
+  "@featureCustomerItemCodesDesc": {
+    "description": "what the feature switch customerItemCodes does, on the features page"
+  },
+  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference",
+  "@searchWordsFunctionCustomerItemCodes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
+  }
+}

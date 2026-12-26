@@ -4,7 +4,8 @@
 // the coworking's shares, carnets, day packages and guest passes beside the studio's passes and memberships. Each entry
 // says what one use is, how many uses it holds, how long they stay valid and its price, and opens the page that still
 // edits it. #4718 P3 -- an entry with an editor in place (the studio's passes and memberships) is opened, added, offered
-// again or no longer offered here; filtered to sessions, the page is the studio's products page.
+// again or no longer offered here; filtered to sessions, the page is the studio's products page. In each section the
+// studio's entries stand under the activity they are for, after the coworking's.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -22,6 +24,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/passes_by_activity.dart';
 import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
     show
@@ -30,8 +33,10 @@ import '../../providers/bank_statement_providers.dart'
         enabledFeaturesSyncProvider,
         myPermissionsProvider;
 import '../../providers/money_providers.dart' show allServicesProvider;
+import '../../providers/service_category_providers.dart' show serviceCategoriesProvider;
 import '../../providers/use_catalogue_providers.dart';
 import '../catalogue_editor.dart';
+import '../widgets/pass_group_heading.dart';
 import '../widgets/till_key_button.dart';
 
 class UseCatalogueScreen extends ConsumerWidget {
@@ -103,6 +108,7 @@ class UseCatalogueScreen extends ConsumerWidget {
                       onRetry: () =>
                           ref.invalidate(useCatalogueProvider(workspaceId)),
                       data: (all) => _Entries(
+                        workspaceId: workspaceId,
                         all: [
                           for (final e in all)
                             if (!sessionsOnly || e.owner == CatalogueOwner.studio) e,
@@ -172,8 +178,10 @@ String _terms(AppLocalizations l10n, AppFormat format, CatalogueEntry entry) {
   return l10n.labelWithValue(uses, valid);
 }
 
-class _Entries extends StatelessWidget {
+/// The entries in their sections: what is offered by kind, then what is no longer offered.
+class _Entries extends ConsumerWidget {
   const _Entries({
+    required this.workspaceId,
     required this.all,
     required this.inPlace,
     required this.onOpen,
@@ -182,6 +190,7 @@ class _Entries extends StatelessWidget {
     required this.tillKeys,
   });
 
+  final String workspaceId;
   final List<CatalogueEntry> all;
   final CatalogueEditor? inPlace;
   final Future<void> Function(CatalogueEntry entry) onOpen;
@@ -196,6 +205,23 @@ class _Entries extends StatelessWidget {
     if (inPlace?.edits(e) ?? false) return e.active ? () => onOpen(e) : null;
     if (sessionsOnly) return null;
     return () => context.push(_editorOf(e));
+  }
+
+  /// The entries of one section: the coworking's, then the studio's under the activity each is for. In the order they were
+  /// given and under no heading while nothing tells the studio's apart; a heading is not worth an error, so that holds
+  /// while the categories are not read, too.
+  List<PassGroup<CatalogueEntry>> _grouped(WidgetRef ref, List<CatalogueEntry> entries) {
+    final studio = [for (final e in entries) if (e.owner == CatalogueOwner.studio) e];
+    final together = [PassGroup(PassHeading.none, entries)];
+    if (studio.length < 2) return together;
+    final groups = passesByActivity(
+      studio,
+      ref.watch(serviceCategoriesProvider(workspaceId)).settled,
+      (e) => e.categoryIds,
+    );
+    if (groups.length < 2) return together;
+    final coworking = [for (final e in entries) if (e.owner != CatalogueOwner.studio) e];
+    return [if (coworking.isNotEmpty) PassGroup(PassHeading.none, coworking), ...groups];
   }
 
   /// The till key of [e], where it takes one here.
@@ -223,7 +249,7 @@ class _Entries extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final sections = catalogueSections(all);
@@ -274,7 +300,14 @@ class _Entries extends StatelessWidget {
           children: [
             Text(title, style: Theme.of(context).textTheme.titleSmall),
             const FormGap.small(),
-            for (final e in entries) card(e),
+            for (final (i, group) in _grouped(ref, entries).indexed) ...[
+              if (passGroupTitle(l10n, group) case final heading?) ...[
+                if (i > 0) const FormGap.small(),
+                PassGroupHeading(heading, inSection: true),
+                const FormGap.small(),
+              ],
+              for (final e in group.passes) card(e),
+            ],
             const FormGap.large(),
           ],
         );

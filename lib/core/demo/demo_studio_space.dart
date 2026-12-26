@@ -20,6 +20,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioZone, seedStudioRoomHire;
 import 'seed/demo_space_seed.dart' show seedStudioClosures;
+import 'seed/demo_studio_activities.dart' show demoStudioLanguageServices;
 import 'seed/demo_studio_course.dart' show seedStudioCourseInvoice;
 import 'seed/demo_studio_history_money.dart';
 import 'seed/demo_studio_history_seed.dart' show demoStudioHistory;
@@ -66,6 +67,7 @@ class DemoStudioData with DemoOwnStores {
     money.services
       ..clear()
       ..addAll(demoBrightonClasses)
+      ..addAll(demoStudioLanguageServices)
       ..addAll(demoBrightonAppointments)
       ..add(demoBrightonCourse)
       ..add(demoBrightonRoomHire);

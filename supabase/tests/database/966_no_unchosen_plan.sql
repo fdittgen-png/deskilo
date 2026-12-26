@@ -49,9 +49,10 @@ create function pg_temp.owes(n int, p_member uuid, p_months int default 0) retur
     from (select pg_temp.must(n, format('select public.member_statement(%L, %L)::text', p_member,
             to_char(date_trunc('month', public.workspace_today((select workspace_id from public.members where id = p_member)))
                     + make_interval(months => p_months), 'YYYY-MM')))::jsonb as s) x $$;
+-- a business with [p_flags], where the desk may enter a person without an account
 create function pg_temp.found(n int, p_key text, p_flags jsonb, p_twin boolean default false) returns void language sql as $$
   insert into biz values (p_key, pg_temp.must(n, format('select public.create_workspace(%L, ''FR'', ''EUR'', ''Europe/Paris'', ''dev'', %L, %L)',
-    p_key, p_twin, p_flags))::uuid) $$;
+    p_key, p_twin, p_flags || '{"membersDirectory": true, "managedProfiles": true}'))::uuid) $$;
 create function pg_temp.person(n int, p_biz text, p_key text, p_share text default '') returns void language sql as $$
   insert into ppl values (p_key, pg_temp.must(n, format('select public.create_managed_member(%L, %L, ''{}''%s)', pg_temp.b(p_biz),
     jsonb_build_object('first_name', p_key, 'last_name', 'Test'), p_share))::uuid) $$;

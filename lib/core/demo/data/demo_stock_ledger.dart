@@ -86,15 +86,37 @@ List<_Story> get _stories => <_Story>[
   (n: 8, item: _mugs, stored: '6', enteredUnit: 'piece', entered: '6', reason: 'transfer', daysAgo: 0, to: DemoStockPlace.transit, from: DemoStockPlace.main),
   (n: 11, item: _cable, stored: '25', enteredUnit: 'm', entered: '25', reason: 'sale', daysAgo: 1, to: DemoStockPlace.customer, from: DemoStockPlace.main),
   (n: 9, item: _mugs, stored: '2', enteredUnit: 'piece', entered: '2', reason: 'sale', daysAgo: 2, to: DemoStockPlace.customer, from: DemoStockPlace.shelf),
+  // the goods that are followed: the gift baskets piece by piece, the crates of apples by their lot
+  (
+    n: 14, item: _apples, stored: '1', enteredUnit: 'piece', entered: '1', reason: 'receipt',
+    daysAgo: 2, to: DemoStockPlace.back, from: null,
+  ),
   (n: 7, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 3, to: DemoStockPlace.main, from: null),
   (n: 6, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 4, to: DemoStockPlace.main, from: null),
+  (
+    n: 12, item: _basket, stored: '5', enteredUnit: 'piece', entered: '5', reason: 'receipt',
+    daysAgo: 5, to: DemoStockPlace.main, from: null,
+  ),
   (n: 5, item: _syrup, stored: '0.333333', enteredUnit: 'third', entered: '1', reason: 'receipt', daysAgo: 5, to: DemoStockPlace.main, from: null),
   (n: 10, item: _cable, stored: '2000', enteredUnit: 'km', entered: '2', reason: 'receipt', daysAgo: 6, to: DemoStockPlace.main, from: null),
   (n: 4, item: _mugs, stored: '12', enteredUnit: 'piece', entered: '12', reason: 'transfer', daysAgo: 8, to: DemoStockPlace.shelf, from: DemoStockPlace.main),
+  (
+    n: 13, item: _apples, stored: '1', enteredUnit: 'piece', entered: '1', reason: 'receipt',
+    daysAgo: 10, to: DemoStockPlace.shelf, from: null,
+  ),
   (n: 3, item: _mugs, stored: '54', enteredUnit: 'piece', entered: '54', reason: 'receipt', daysAgo: 12, to: DemoStockPlace.main, from: null),
   (n: 2, item: _milk, stored: '24', enteredUnit: 'l', entered: '24', reason: 'receipt', daysAgo: 16, to: DemoStockPlace.main, from: null),
   (n: 1, item: _beans, stored: '12.5', enteredUnit: 'kg', entered: '12.5', reason: 'receipt', daysAgo: 20, to: DemoStockPlace.main, from: null),
 ];
+
+/// The lots of the story's receipts, by the movement's number: those the expiry page names for the same places.
+const _lotOfStory = {12: 'BASKET-1', 13: 'APPLES-OLD', 14: 'APPLES-1'};
+
+/// What leaves on a delivery: [quantity] of an item in its inventory unit, of a lot where one is said, for the line [n].
+typedef DemoLeaving = ({int n, String itemId, ExactQuantity quantity, String? lotId, String? lotCode});
+
+/// A lot of the ledger and the item it is of.
+typedef DemoLedgerLot = ({String itemId, String lotId, String lotCode});
 
 /// The Demo's "today": the story's own fixed day, so the figures never depend
 /// on the machine's calendar.
@@ -129,6 +151,8 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
           quantity: ExactQuantity.parse(s.stored),
           entered: ExactQuantity.parse(s.entered),
           enteredUnit: s.enteredUnit,
+          lotId: switch (_lotOfStory[s.n]) { final code? => 'demo-lot-${code.toLowerCase()}', null => null },
+          lotCode: _lotOfStory[s.n],
           from: s.from ?? DemoStockPlace.supplier,
           to: s.to,
           reason: s.reason,
@@ -169,7 +193,11 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
 
   /// What the opening stock of an item cost, as it was entered: the quantity and its cost in minor units, or null when
   /// nobody knew it. The Demo keeps one cost per item, so a second opening adds to the first.
-  final Map<String, ({ExactQuantity quantity, int? totalMinor})> openingCosts = {};
+  /// The followed goods of the story start with the cost of their receipts.
+  final Map<String, ({ExactQuantity quantity, int? totalMinor})> openingCosts = {
+    _basket.id: (quantity: ExactQuantity.parse('5'), totalMinor: 11000),
+    _apples.id: (quantity: ExactQuantity.parse('2'), totalMinor: 2400),
+  };
 
   /// #4819 -- named in the language the Demo was entered in.
   static List<StockItem> get items => [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable];
@@ -234,6 +262,33 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
       _sell([
         for (final (i, l) in lines.indexed) (n: i + 1, itemId: l.itemId, quantity: l.quantity),
       ], {'goods_delivery': deliveryId});
+
+  /// Takes [goods] out of the place [from] for the customer, one movement each, linked to [causes]. A place that holds less
+  /// of one of them refuses them all and moves nothing.
+  void leave(String from, List<DemoLeaving> goods, Map<String, String> causes) {
+    final wanted = <(String, String?), ExactQuantity>{};
+    for (final g in goods) {
+      final total = (wanted[(g.itemId, g.lotId)] ?? ExactQuantity.zero) + g.quantity;
+      wanted[(g.itemId, g.lotId)] = total;
+      if (itemOf(g.itemId) == null || balance(g.itemId, from, lotId: g.lotId) < total) {
+        throw StockNotEnough('line ${g.n}');
+      }
+    }
+    for (final g in goods) {
+      core.book(DemoStockPost(item: itemOf(g.itemId)!, quantity: g.quantity, from: from, to: DemoStockPlace.customer,
+          reason: 'sale', lotId: g.lotId, lotCode: g.lotCode, causes: causes));
+    }
+  }
+
+  /// Every lot a movement of the ledger names, each once.
+  Iterable<DemoLedgerLot> get lots => {
+    for (final m in movements)
+      if ((m.lotId, m.lotCode) case (final id?, final code?)) (itemId: m.itemId, lotId: id, lotCode: code),
+  };
+
+  /// The places goods can be sold from: every active, real one, by its code.
+  List<StockPlaceConfig> get sellingPlaces =>
+      [for (final p in _config.placeMap.values) if (takesGoods(p.id)) p]..sort((a, b) => a.code.compareTo(b.code));
 
   /// #4811 -- the goods of a counter sale leave the main store (the business's selling place, MAIN, where the Demo's
   /// tills sell from) for the customer, linked to the receipt, as counter_receipt_finalize posts them.

@@ -14,6 +14,7 @@ begin
      or not public.is_conversation_admin(p_conversation_id) then
     raise exception 'only a group admin can add people';
   end if;
+  perform public.require_feature(v_conversation.workspace_id, 'memberNotifications');
   if v_conversation.kind <> 'group' then
     raise exception 'a direct thread has exactly two people';
   end if;

@@ -62,6 +62,10 @@ insert into listed (sig, reason) values
    'whether partial deliveries are allowed to one member of the business, under the rights that read its customers or its orders; members are read only to know the identity is the business''s'),
   ('set_sales_policy_v1(uuid,text,uuid,text,boolean)',
    'allows or stops partial deliveries to one customer of the business, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
+  ('save_customer_item_code_v1(uuid,uuid,integer,uuid,jsonb)',
+   'writes what one customer of the business calls an item, under manageStock and the right to read the customers (billing_customers_readable): a customer-only subject is its purpose, and the row is only locked'),
+  ('customer_item_code_resolve_v1(uuid,uuid,text)',
+   'what a code means on an order for one customer of the business, under issueInvoices: members are read only to know the subject is the business''s, and nothing of the row is told'),
   ('set_customer_group_v1(uuid,uuid,uuid)',
    'puts one customer of the business in a group, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('customer_addresses_v1(uuid,uuid)',
@@ -303,7 +307,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 101, 'the list holds 101 reasoned exceptions');
+select ok((select count(*) from listed) = 103, 'the list holds 103 reasoned exceptions');
 
 select * from finish();
 rollback;

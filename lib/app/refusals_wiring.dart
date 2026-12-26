@@ -14,9 +14,12 @@ import '../features/money/presentation/till_journal_refusal_words.dart';
 import '../features/profile/presentation/app_availability_refusal_words.dart';
 import '../features/sessions/presentation/session_refusal_words.dart';
 import '../features/stock/presentation/stock_refusal_words.dart';
+import '../features/workspace/presentation/feature_off_refusal_words.dart';
 
 /// Registers the refusal words of every feature that owns codes.
 void registerFeatureRefusals() {
+  // before the stock, which words the same code where no function is named
+  FeatureOffRefusal.register();
   registerMoneyRefusals();
   registerGoodsDeliveryRefusals();
   registerTillJournalRefusals();

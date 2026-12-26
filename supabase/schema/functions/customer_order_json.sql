@@ -56,6 +56,8 @@ AS $function$
         'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
         -- how each goods line is tracked, frozen at confirmation
         || public.customer_order_line_tracking(o, r)
+        -- what the customer calls each goods line, frozen at confirmation
+        || public.customer_order_line_customer_code(o, r)
         order by r.revision)
       from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
     'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
