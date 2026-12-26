@@ -226,10 +226,11 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     await _backFromInvoice(w);
   }
 
-  /// Opens a new purchase order for [project] and reads the project again on the way back.
-  Future<void> _order(String w, Project project) async {
+  /// Opens a new purchase order, to [supplier] and for the project [id] when they are named, and reads the project again on
+  /// the way back.
+  Future<void> _order(String w, String? id, {String? supplier}) async {
     if (_busy) return;
-    await PurchaseOrderSheet(context, ref).open(workspaceId: w, projectId: project.id);
+    await PurchaseOrderSheet(context, ref).open(workspaceId: w, supplierId: supplier, projectId: id);
     if (mounted && _space == w) await savedTo(ref, const ['project_entries', 'purchase_orders']);
   }
 
@@ -468,6 +469,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     final scope = ProjectEditorScope(book: book, active: project.id);
     void add(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, scope, project, event: event);
     final features = ref.watch(enabledFeaturesSyncProvider);
+    final orderFor = mayOrderForProject(ref, project) ? project.id : null;
     return ProjectPageActions(
       add: add,
       invoice: () => book.knowsStates ? _choose(w, book, project, contacts) : _invoice(w, project),
@@ -476,7 +478,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
           : null,
       edit: current && !_busy ? () => _edit(w, ProjectKind.project, scope, project, change: true) : null,
       openWork: () => _tabs.animateTo(ProjectTab.work.index),
-      order: mayOrderForProject(ref, project) ? () => _order(w, project) : null,
+      order: orderFor == null ? null : () => _order(w, orderFor),
       entry: ProjectEntryActions(
         logTime: project.closed ? null : (e) => add(ProjectKind.time, event: e),
         bill: project.closed ? null : (e) => _bill(w, e),
@@ -491,7 +493,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
         setBillable: project.closed
             ? null
             : (e, {required billable}) => _onEvent(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)),
-        order: mayOrderFromProject(ref) ? (e) => PurchaseOrderSheet(context, ref).open(workspaceId: w, supplierId: e.supplier) : null,
+        order: mayOrderFromProject(ref) ? (e) => _order(w, orderFor, supplier: e.supplier) : null,
       ),
     );
   }

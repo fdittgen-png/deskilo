@@ -28,13 +28,14 @@ Future<FakeProjectDoor> _open(
   WidgetTester tester, {
   String size = 'phone',
   bool closed = false,
+  List<ProjectRow> team = const [],
   int? schema = purchaseOrderProjectSince,
   Set<WorkspaceFeature> features = _allOn,
   Set<WorkspacePermission> permissions = _buyer,
 }) async {
   final door = FakeProjectDoor(projects: [
     <String, Object?>{...project(), 'closed_on': closed ? '2026-12-01' : null},
-  ])
+  ], entries: team)
     ..answers['documents'] = <String, Object?>{'documents': const <ProjectRow>[]};
   await pumpProjects(
     tester,
@@ -64,6 +65,20 @@ void main() {
       expect(_order, findsOneWidget);
       expect(reads(), before + 2);
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final (what, closed, said) in [
+    ('names the project too', false, 'order-supplier=s-1&project=p-1'),
+    ('of a closed project names the supplier alone', true, 'order-supplier=s-1'),
+  ]) {
+    testWidgets("an order from a supplier's card $what", (tester) async {
+      await _open(tester, closed: closed, team: [entry('s-a', 'Partner', label: 'Print', supplier: 's-1')]);
+      await tester.tap(find.text(en.projectsTabTeam));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('project-entry-order-s-a')));
+      await tester.pumpAndSettle();
+      expect(find.text(said), findsOneWidget);
     });
   }
 
