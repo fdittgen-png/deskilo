@@ -2,7 +2,7 @@
 -- An item made of others where its sale could go wrong unseen: a sale handed over by a till that was offline, a component
 -- whose unit lost its conversion, a variant with a composition of its own, and the margin. Rolled back.
 begin;
-select plan(45);
+select plan(46);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -334,6 +334,8 @@ insert into public.item_variants (id, workspace_id, item_id, canonical) values
   (pg_temp.u(601), pg_temp.u(101), pg_temp.u(311), 'size:l'), (pg_temp.u(602), pg_temp.u(101), pg_temp.u(311), 'size:s'), (pg_temp.u(603), pg_temp.u(101), pg_temp.u(312), 'size:l');
 select pg_temp.made_of(711, 311, 1, pg_temp.today() - 20, '[[304, 1, "piece", 0]]');
 select pg_temp.made_of(712, 311, 1, pg_temp.today() - 20, '[[302, 0.1, "kg", 0], [327, 1, "piece", 0]]', 601);
+select is((select string_agg(distinct right(x ->> 'item_id', 3), ',') from jsonb_array_elements(pg_temp.run_as(pg_temp.u(1), format('select public.stock_never_moved_v1(%L)::text', pg_temp.u(101)))::jsonb) x
+            where right(x ->> 'item_id', 3) in ('311', '312')), '312', 'the opening stock asks for the tea that never moved, not for the juice, which has no stock of its own');
 do $d$ begin perform set_config('r.v', pg_temp.invoice(1101, 311, '1', 601), false); end $d$;
 select is(pg_temp.shelf(), 'Milk 8.34, Bean F2 4, Cup 6, Mug 3, Napkin -3, Bowl -2, Straw 2', 'an invoice of the large juice takes its milk and straw, not the cup of the juice: ' || current_setting('r.v'));
 do $d$ begin perform set_config('r.v', pg_temp.invoice(1102, 311, '1', 602), false); end $d$;

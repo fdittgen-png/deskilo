@@ -12,6 +12,7 @@
 --   * A component bought in another unit than its stock is counted in is converted; a unit that does not convert makes its
 --     cost unknown.
 --   * A plain item reads as before, and so does every key of the answer.
+--   * An item made of others has no stock of its own, so the items whose opening stock is still to be entered leave it out.
 
 -- The definition p_def with the one place p_old written as p_new; null unless it is there exactly once.
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
@@ -150,5 +151,27 @@ begin
   execute v_def;
 end $patch$;
 revoke execute on function public.sold_line_parts(uuid, uuid, uuid, uuid, text, numeric, date, jsonb, boolean) from public, anon, authenticated;
+
+-- the items whose opening stock is still to be entered: not those made of others, which no door lets in
+-- restates 1380
+create or replace function public.stock_never_moved_v1(p_workspace_id uuid)
+returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
+begin
+  perform public.stock_reader(p_workspace_id);
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('item_id', s.id, 'variant_id', v.id,
+             'variant_label', case when v.id is not null then public.stock_variant_label(v.id) end) order by s.name, s.id, v.canonical)
+      from public.services s
+      left join public.item_variants v on v.workspace_id = s.workspace_id and v.item_id = s.id and v.active
+     where s.workspace_id = p_workspace_id and s.stockable and s.active
+       and not exists (select 1 from public.item_composition_in_use(s.id, v.id, public.workspace_today(p_workspace_id)))
+       -- goods that moved without naming a variant may have been any of them
+       and not exists (select 1 from public.stock_movements m
+                        where m.workspace_id = s.workspace_id and m.item_id = s.id
+                          and (v.id is null or m.variant_id is null or m.variant_id = v.id))), '[]'::jsonb);
+end
+$function$;
+revoke execute on function public.stock_never_moved_v1(uuid) from public, anon;
+grant execute on function public.stock_never_moved_v1(uuid) to authenticated;
 
 select public.set_deskilo_schema_version(1429);
