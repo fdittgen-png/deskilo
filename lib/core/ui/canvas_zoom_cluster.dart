@@ -16,6 +16,14 @@ class CanvasZoomCluster extends StatelessWidget {
     this.horizontal = false,
   });
 
+  /// The side of one square button: the Android floor for a touch target.
+  static const double _side = 48;
+
+  /// The room the buttons take: three squares and the two lines between them.
+  static Size sizeOf({required bool horizontal}) => horizontal
+      ? const Size(_side * 3 + 2, _side)
+      : const Size(_side, _side * 3 + 2);
+
   final VoidCallback onIn;
   final VoidCallback onOut;
   final VoidCallback onReset;
@@ -47,8 +55,8 @@ class CanvasZoomCluster extends StatelessWidget {
             // #1235 — 48, the Android floor. These were 40, and a
             // zoom control is exactly the kind of small square target
             // somebody with an unsteady hand misses.
-            width: 48,
-            height: 48,
+            width: _side,
+            height: _side,
             child: Icon(
               icon,
               size: 22,

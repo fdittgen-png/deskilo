@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../motion/motion.dart';
+import 'canvas_fit.dart';
 import 'canvas_scrollbar.dart';
 import 'canvas_zoom_cluster.dart';
 
@@ -33,6 +34,7 @@ class CanvasControls extends StatefulWidget {
     this.fitBounds,
     this.fitKey,
     this.scrollbarsOnlyWhenNeeded = false,
+    this.coveredCorner = Size.zero,
   });
 
   /// Canonical zoom limits and pan margin of every plan canvas (live plan,
@@ -71,6 +73,11 @@ class CanvasControls extends StatefulWidget {
   /// editor keeps both bars, since there the empty canvas is room to draw.
   final bool scrollbarsOnlyWhenNeeded;
 
+  /// The room another control takes in the top right corner of the canvas (the
+  /// floor choice of Reserve). The fit keeps [fitBounds] clear of it, as of the
+  /// zoom buttons, and runs again when it changes.
+  final Size coveredCorner;
+
   @override
   State<CanvasControls> createState() => _CanvasControlsState();
 }
@@ -80,10 +87,14 @@ class _CanvasControlsState extends State<CanvasControls>
   static const double _thickness = 8;
   static const double _minThumb = 24;
 
+  /// How far the zoom buttons stand from the right and the bottom edge.
+  static const double _clusterInset = _thickness + 8;
+
   /// The (fitKey, viewport) the auto-fit last ran for — so it fires once per
   /// level and again on rotation, but not on every rebuild.
   String? _fittedKey;
   Size? _fittedViewport;
+  Size? _fittedCorner;
 
   /// #611 — the zoom buttons and the reset glide the shared transform to
   /// its target instead of jumping. Finite; gestures interrupt it.
@@ -191,24 +202,69 @@ class _CanvasControlsState extends State<CanvasControls>
     }
   }
 
-  /// Scale [bounds] (content px) to fill the viewport with a little breathing
-  /// room, centred — "size the office to the screen". Not clamped to the pan
+  /// Where the zoom buttons stand in [viewport].
+  Rect _clusterRect(Size viewport, {required bool horizontal}) {
+    final size = CanvasZoomCluster.sizeOf(horizontal: horizontal);
+    return Rect.fromLTWH(
+      viewport.width - _clusterInset - size.width,
+      viewport.height - _clusterInset - size.height,
+      size.width,
+      size.height,
+    );
+  }
+
+  /// The scale that shows [bounds] whole in [area] with a little breathing
+  /// room.
+  double _fitScale(Rect bounds, Rect area) {
+    const pad = 0.92;
+    final scale = math.min(
+      area.width / bounds.width,
+      area.height / bounds.height,
+    );
+    // A small plan in a tall viewport fills it: the automatic fit may go
+    // beyond the manual zoom ceiling, which still limits pinching.
+    return (scale * pad).clamp(
+      widget.minScale,
+      widget.maxScale * CanvasControls.autoFitCeilingFactor,
+    );
+  }
+
+  /// The part of [viewport] to fit [bounds] into, clear of the zoom buttons
+  /// and of [CanvasControls.coveredCorner].
+  Rect _fitArea(Rect bounds, Size viewport, {required bool horizontal}) {
+    final corner = widget.coveredCorner;
+    return clearFitArea(viewport, bounds.size, [
+      _clusterRect(viewport, horizontal: horizontal),
+      if (!corner.isEmpty)
+        Rect.fromLTWH(viewport.width - corner.width, 0, corner.width, corner.height),
+    ], (area) => _fitScale(bounds, area));
+  }
+
+  /// Whether the zoom buttons lie side by side. A tall canvas stacks them; a
+  /// short one lays them down (#1183), unless a stack still fits under the
+  /// covered corner and shows the drawing clearly larger, as on a small phone.
+  bool _clusterLies(Size viewport) {
+    if (viewport.height >= _shortCanvas) return false;
+    final bounds = widget.fitBounds;
+    if (bounds == null || bounds.isEmpty) return true;
+    final stacked = _clusterRect(viewport, horizontal: false);
+    if (stacked.top < widget.coveredCorner.height) return true;
+    double scale({required bool horizontal}) =>
+        _fitScale(bounds, _fitArea(bounds, viewport, horizontal: horizontal));
+    return scale(horizontal: false) <= scale(horizontal: true) * 1.1;
+  }
+
+  /// Scale [bounds] (content px) to fill the part of the viewport that no
+  /// control covers, with a little breathing room, centred — "size the office to the screen". Not clamped to the pan
   /// bounds so a small office can sit dead-centre. [animate] glides there
   /// (reset button); the initial auto-fit lands instantly — motion must
   /// explain a change, and "the level appeared" is not one.
   void _applyFit(Rect bounds, Size viewport, {bool animate = false}) {
     if (bounds.width <= 0 || bounds.height <= 0) return;
-    const pad = 0.92;
-    final scale = (viewport.width / bounds.width)
-        .clamp(0.0, viewport.height / bounds.height);
-    // A small plan in a tall viewport fills it: the automatic fit may go
-    // beyond the manual zoom ceiling, which still limits pinching.
-    final fitted = (scale * pad).clamp(
-      widget.minScale,
-      widget.maxScale * CanvasControls.autoFitCeilingFactor,
-    );
-    final topLeft = bounds.center -
-        Offset(viewport.width / 2, viewport.height / 2) / fitted;
+    final area =
+        _fitArea(bounds, viewport, horizontal: _clusterLies(viewport));
+    final fitted = _fitScale(bounds, area);
+    final topLeft = bounds.center - area.center / fitted;
     _applyTransform(
       Matrix4.diagonal3Values(fitted, fitted, 1)
         ..setTranslationRaw(-topLeft.dx * fitted, -topLeft.dy * fitted, 0),
@@ -216,15 +272,21 @@ class _CanvasControlsState extends State<CanvasControls>
     );
   }
 
-  /// Fires the auto-fit once per (fitKey, viewport). Called from build; it
+  /// Fires the auto-fit once per (fitKey, viewport, covered corner). Called from build; it
   /// latches synchronously (no setState) and schedules the transform for the
   /// next frame, when the viewer is laid out.
   void _maybeFit(Size viewport) {
     final bounds = widget.fitBounds;
     if (bounds == null || viewport.isEmpty) return;
-    if (widget.fitKey == _fittedKey && viewport == _fittedViewport) return;
+    final corner = widget.coveredCorner;
+    if (widget.fitKey == _fittedKey &&
+        viewport == _fittedViewport &&
+        corner == _fittedCorner) {
+      return;
+    }
     _fittedKey = widget.fitKey;
     _fittedViewport = viewport;
+    _fittedCorner = corner;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _applyFit(bounds, viewport);
     });
@@ -319,8 +381,8 @@ class _CanvasControlsState extends State<CanvasControls>
                   ),
                 ),
                 Positioned(
-                  right: _thickness + 8,
-                  bottom: _thickness + 8,
+                  right: _clusterInset,
+                  bottom: _clusterInset,
                   child: CanvasZoomCluster(
                     // #1183 — sideways the canvas is about 280 dp tall,
                     // and a 122 dp stack of buttons anchored to the
@@ -329,7 +391,7 @@ class _CanvasControlsState extends State<CanvasControls>
                     // survived, which reads as "this canvas cannot
                     // zoom". Laid out along the long axis instead, all
                     // three fit.
-                    horizontal: viewport.height < _shortCanvas,
+                    horizontal: _clusterLies(viewport),
                     onIn: () => _zoomAround(widget.zoomStep, center, viewport),
                     onOut: () =>
                         _zoomAround(1 / widget.zoomStep, center, viewport),
