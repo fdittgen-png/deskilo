@@ -5346,7 +5346,7 @@ routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_requ
 routine public.billing_access_preview_v1(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bbee23010629
 routine public.billing_access_revoke_v1(p_grant_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:424033b9b914
 routine public.billing_advance_days(p_rules jsonb) -> integer | function | invoker | immutable | exec:service_role | body:7b097330bd38
-routine public.billing_business_run(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:ca957dd0801b
+routine public.billing_business_run(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:9c4e94741a8d
 routine public.billing_customer_archive_v1(p_workspace uuid, p_subject uuid, p_archived boolean, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c185f55070ab
 routine public.billing_customer_becomes_member_v1(p_workspace uuid, p_subject uuid, p_expected_revision integer, p_request_id uuid, p_keep_access boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1a13bd9848a0
 routine public.billing_customer_create_once(p_workspace uuid, p_party jsonb, p_request_id uuid, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:17230f9d7cd3

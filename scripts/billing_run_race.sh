@@ -53,8 +53,8 @@ insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage
 update public.members set joined_at = now() - interval '1 year', subscription_pct = 100 where workspace_id = :'ws';
 delete from public.member_term_changes where workspace_id = :'ws';
 -- the nights since are left out: the month that has begun is due
-insert into public.billing_runs (workspace_id, looked_through, advance_days)
-values (:'ws', public.workspace_today(:'ws') - 40, 0)
+insert into public.billing_runs (workspace_id, looked_through, started_on, advance_days)
+values (:'ws', public.workspace_today(:'ws') - 40, public.workspace_today(:'ws') - 40, 0)
 on conflict (workspace_id) do update set looked_through = excluded.looked_through;
 \echo :ws
 SQL

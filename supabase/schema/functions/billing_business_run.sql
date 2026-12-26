@@ -18,6 +18,7 @@ declare
   v_last text;
   v_advance int;
   v_looked date;
+  v_started date;
   v_due text[];
   v_subscriptions boolean;
   v_usage boolean;
@@ -42,6 +43,7 @@ begin
   -- a business created since has no row yet: its own first day is where it starts
   v_looked := coalesce(v_run.looked_through,
                        (v_ws.created_at at time zone coalesce(nullif(v_ws.timezone, ''), 'UTC'))::date);
+  v_started := coalesce(v_run.started_on, v_looked);
   -- with the days in force now and with those of the last run: a month whose day moved into the past is not lost
   v_due := array(select public.billing_periods_due(v_today, v_advance, v_looked)
                  union
@@ -54,7 +56,9 @@ begin
   v_usage := public.feature_effective_in(v_ws.feature_flags, 'invoicing')
          and public.feature_effective_in(v_ws.feature_flags, 'usageInvoices')
          and coalesce((v_rules ->> 'usage_auto')::boolean, true)
-         and public.invoice_issuing_enabled(p_workspace_id, 'usage');
+         and public.invoice_issuing_enabled(p_workspace_id, 'usage')
+         -- a month that ended before the business started is issued only when somebody who issues invoices starts the run
+         and (auth.uid() is not null or v_first > v_started);
 
   if v_subscriptions or v_usage then
     for v_member in
@@ -103,8 +107,8 @@ begin
     perform public.billing_run_failed(p_workspace_id, 'studio_subscription', sqlstate);
   end;
 
-  insert into public.billing_runs as r (workspace_id, looked_through, advance_days, ran_at, issued, not_issued)
-  values (p_workspace_id, greatest(v_looked, v_today), v_advance, clock_timestamp(), v_n,
+  insert into public.billing_runs as r (workspace_id, looked_through, started_on, advance_days, ran_at, issued, not_issued)
+  values (p_workspace_id, greatest(v_looked, v_today), v_started, v_advance, clock_timestamp(), v_n,
           (select count(*) from public.billing_refusals f
             where f.workspace_id = p_workspace_id and f.member_id is not null
               and f.kind in ('subscription', 'usage', 'studio_subscription')))

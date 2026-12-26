@@ -7,9 +7,11 @@
 --  * voided, paused, back from a pause, joined or let in during the month, switched on in the month, run twice in a night;
 --  * a business that fails, or meets another run, between two others changes nothing for them, and its day does not move;
 --  * the day is that of the business, in Auckland and in New York;
+--  * the use of the month that is over comes at night for a month that ended since the business started, and for an earlier one
+--    only when whoever issues invoices starts the run;
 --  * what was not issued is read by whoever issues invoices, and goes with the person it is about. Rolled back.
 begin;
-select plan(70);
+select plan(77);
 
 -- ── the months due, without a clock ──
 -- The months of 36 that never came up when a run looked every night but the nights left out: p_out nights around the day of
@@ -124,7 +126,7 @@ begin
 end $f$;
 -- the nights since p_day are left out in business p_ws
 create function pg_temp.looked(p_ws int, p_day date) returns void language sql as $f$
-  insert into public.billing_runs (workspace_id, looked_through, advance_days) values (pg_temp.u(p_ws), p_day, 0)
+  insert into public.billing_runs (workspace_id, looked_through, started_on, advance_days) values (pg_temp.u(p_ws), p_day, p_day, 0)
   on conflict (workspace_id) do update set looked_through = excluded.looked_through
 $f$;
 create function pg_temp.invoices(p_member int) returns int language sql as $f$
@@ -280,6 +282,25 @@ select is(pg_temp.run_as(3, format('select (public.export_my_data(%L) #>> ''{inv
 drop trigger synthetic_failure on public.expense_occurrences;
 drop trigger synthetic_collision on public.expense_occurrences;
 select is(public.sweep_expense_schedules() || pg_temp.refusals(101), '2', 'the next run writes both, and nothing is left');
+
+-- ── the use of the month that is over ──
+create function pg_temp.used(p_ws int) returns text language sql as $f$
+  select count(*) || ' ' || count(*) filter (where i.period = to_char(date_trunc('month', public.workspace_today(i.workspace_id)) - interval '1 day', 'YYYY-MM'))
+    from public.invoices i where i.workspace_id = pg_temp.u(p_ws) and i.kind = 'usage'
+$f$;
+update public.workspaces set billing_rules = billing_rules || '{"usage_auto": true, "usage_when_zero": true}' where id in (pg_temp.u(103), pg_temp.u(104));
+select is(pg_temp.night() || ' ' || pg_temp.used(103) || ' ' || pg_temp.used(104), '0 0 0 0 0', 'the night issues no use of a month that ended before the business started');
+select is(pg_temp.run_as(1, format('select public.sweep_billing_invoices(%L)::text', pg_temp.u(103))) || ' ' || pg_temp.used(103), '2 2 2',
+  'whoever issues invoices still has that month issued when they start the run');
+update public.billing_runs set started_on = date_trunc('month', public.workspace_today(workspace_id))::date - 1 where workspace_id = pg_temp.u(104);
+update public.profiles set street = '', city = '', postal_code = '', address = '' where id = pg_temp.u(14);
+select is(pg_temp.night() || ' ' || pg_temp.used(104), '1 1 1', 'a month that ended on the day it started comes at night');
+select is(pg_temp.refusals(104), '242 usage customer_details_missing buyer_address', 'and whoever lacks an address stands in the list');
+update public.profiles set street = '14 Synthetic Street', city = 'Capital', postal_code = '1000' where id = pg_temp.u(14);
+select is(pg_temp.night() || ' ' || pg_temp.used(104), '1 2 2', 'with the address the next night issues it');
+select is(pg_temp.night() || ' ' || pg_temp.used(104) || pg_temp.refusals(104), '0 2 2', 'once');
+select is((select started_on = date_trunc('month', public.workspace_today(workspace_id))::date - 1 from public.billing_runs where workspace_id = pg_temp.u(104)), true,
+  'no run moves the day the business started');
 
 -- ── whoever calls ──
 select is(public.may_view_member_finances(pg_temp.u(202)), false, 'after the run nobody without a session reads the figures of a customer');
