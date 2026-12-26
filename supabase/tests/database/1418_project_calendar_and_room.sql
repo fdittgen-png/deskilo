@@ -1,14 +1,14 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The planned events without an hour on the calendar (1416): 'dated' with "whole_days" answers them on the days of the business
+-- The planned events without an hour on the calendar (1418): 'dated' with "whole_days" answers them on the days of the business
 -- the two moments touch, in parts and each once; recorded time and sales without an hour stay out, and who asks as before is
 -- answered as before. Only who may issue invoices is answered; a member sees their own events by 'mine'.
--- An event made of a booking (1416): the times are the booking's, it is filed once and only when the booking stands, by whose it is
+-- An event made of a booking (1418): the times are the booking's, it is filed once and only when the booking stands, by whose it is
 -- or who manages the bookings; how the booking stands is told on the event, which outlives it. Rolled back.
 begin;
 select plan(43);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-1416' || lpad(n::text, 8, '0'))::uuid;
+  select ('00000000-0000-4000-8000-1418' || lpad(n::text, 8, '0'))::uuid;
 $$;
 -- what person n is answered in business w, or the code of the refusal
 create function pg_temp.got(n int, op text, data jsonb, w int default 101) returns text language plpgsql as $f$
@@ -26,12 +26,12 @@ create function pg_temp.labels(n int, since text, until text, whole boolean defa
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'days1416-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'days1418-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions, vat_regime) values
-  (pg_temp.u(101), 'Days 1416', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "standaloneInvoicing": true, "projectTime": true}',
+  (pg_temp.u(101), 'Days 1418', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"invoicing": true, "standaloneInvoicing": true, "projectTime": true}',
    '{"admin": ["viewFinances"], "co_owner": ["recordProjectTime"]}', 'not_subject'),
-  (pg_temp.u(102), 'Days 1416 elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{"standaloneInvoicing": true}', '{}', 'not_subject');
+  (pg_temp.u(102), 'Days 1418 elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{"standaloneInvoicing": true}', '{}', 'not_subject');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, co_owner, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'none', 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, true, 'none', 'active', '2026-01-01'),
