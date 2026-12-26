@@ -41,6 +41,39 @@ String remainderLineLabel(String service, String number, {required String langua
   return '$head${service.trim()}$middle${number.trim()})';
 }
 
+/// What a deposit on a quote is called after the deposit word, before the quote's number, as the server writes it
+/// (quote_deposit_subject); English is the fallback.
+const _quoteWord = {'fr': 'devis ', 'de': 'Angebot ', 'es': 'presupuesto ', 'it': 'preventivo '};
+
+/// The subject of the deposit asked on the quote [reference] in [language] (as [depositLineLabel] reads it), with the
+/// share when a share was asked: "devis DEV-2026-0001 (30 %)". Used by the Demo, which issues its deposits itself.
+String quoteDepositSubject(String reference, {required String language, num? percent}) {
+  final key = _keyOf(language);
+  final head = '${_quoteWord[key] ?? 'quote '}$reference';
+  if (percent == null) return head;
+  final share = percent == percent.roundToDouble()
+      ? percent.round().toString()
+      : percent.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
+  return '$head (${_quoteWord.containsKey(key) ? share.replaceFirst('.', ',') : share} %)';
+}
+
+/// The line that takes a deposit invoice off a final invoice, before its number, as the server writes it
+/// (deposit_deduction_label): the ordinary word and the arrhes word of each language; English is the fallback.
+const _deduction = {
+  'fr': ("Moins facture d'acompte n° ", "Moins facture d'arrhes n° "),
+  'de': ('Abzüglich Anzahlungsrechnung Nr. ', 'Abzüglich Arrhes-Rechnung Nr. '),
+  'es': ('Menos factura de anticipo n.º ', 'Menos factura de arras n.º '),
+  'it': ('Meno fattura di acconto n. ', 'Meno fattura di caparra n. '),
+};
+
+/// The line of a final invoice that takes the deposit invoice [number] off, in [language]: "Moins facture d'acompte n°
+/// F-0042", with the arrhes word where [arrhes]. Used by the Demo, which issues its final invoices itself.
+String depositDeductionLabel(String number, {required String language, required bool arrhes}) {
+  final (ordinary, consumer) =
+      _deduction[_keyOf(language)] ?? ('Less deposit invoice no. ', 'Less arrhes invoice no. ');
+  return '${arrhes ? consumer : ordinary}$number';
+}
+
 /// The indemnity line of each language, before the service, as the server writes it (indemnity_line_label); English
 /// is the fallback.
 const _indemnity = {

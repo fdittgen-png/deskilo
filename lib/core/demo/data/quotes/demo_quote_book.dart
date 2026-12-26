@@ -7,6 +7,7 @@ import '../../demo_table.dart';
 import '../demo_document_charges.dart';
 import '../demo_document_handover.dart' show DemoDocumentHandover, demoHandoverSent;
 import '../fake_customer_orders.dart' show DemoOrderOfQuote;
+import '../money/demo_standalone_invoice_commands.dart';
 import 'demo_frozen_line.dart';
 import 'demo_quote_records.dart';
 import 'demo_quote_rules.dart';
@@ -102,6 +103,23 @@ class DemoQuoteBook {
     _,
   ) => null;
 
+  /// The lines in force of the confirmed order made from a quote, as typed and as frozen; null without one.
+  ({List<StandaloneLine> lines, List<Map<String, Object?>> frozen})? Function(String workspaceId, String quoteId)
+  inForceOfQuote = (_, _) => null;
+
+  /// What the deposit that stands on [quoteId] says, from the space's money; null without one.
+  Map<String, Object?>? depositOf(String? quoteId) => switch (invoicing) {
+    final DemoStandaloneInvoiceCommands commands => commands.deposits.say(quoteId),
+    _ => null,
+  };
+
+  /// What the space's quotes start with that takes a moment (a deposit invoice issued and paid); unset, nothing.
+  Future<void> Function()? onFirstRead;
+  Future<void>? _started;
+
+  /// Waits until what the quotes start with is there. It runs once, at the first read.
+  Future<void> started() => _started ??= onFirstRead?.call() ?? Future.value();
+
   /// Whether the quote has an order that stands: it is invoiced from its order, never beside it (1120).
   bool hasOrder(String workspaceId, String quoteId) =>
       (orderOf(workspaceId, quoteId)?.status ?? 'cancelled') != 'cancelled';
@@ -165,5 +183,6 @@ class DemoQuoteBook {
     today: now(),
     currency: currency,
     order: orderOf(workspaceId, q.id),
+    deposit: depositOf(q.id),
   );
 }

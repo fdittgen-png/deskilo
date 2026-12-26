@@ -242,12 +242,13 @@ class DemoOrderKind {
 /// The order [o] as `customer_order_v1` answers it, read back through the same reader the real repository uses: the
 /// Demo cannot drift from the shape. [currency] is the business's and [referenceOf] gives another order's number (what a
 /// return order names); [goods] says whether the goods of the order all left, whether some are left past their day, and
-/// what was delivered line by line; [acceptedLines] names the lines of a draft whose price the customer accepted.
+/// what was delivered line by line; [deposit] is what stands on its quote; [acceptedLines] names the lines of a draft whose price the customer accepted.
 CustomerOrder demoOrderView(
   DemoOrderRow o, {
   required String currency,
   required String? Function(String id) referenceOf,
   required ({bool allLeft, bool late, OrderDelivery? delivery}) goods,
+  Map<String, Object?>? deposit,
   List<String> Function(DemoOrderRevision draft)? acceptedLines,
   Map<String, Object?>? Function(String customerId, List<StandaloneLine> lines)? customerCodes,
 }) => CustomerOrder.fromJson({
@@ -256,6 +257,7 @@ CustomerOrder demoOrderView(
   'reference': o.reference,
   'status': o.status.name,
   'origin_quote_id': o.quoteId,
+  'deposit': deposit,
   'origin_quote_reference': o.quoteReference,
   'cancel_reason': o.cancelReason,
   'closed': switch (o.closed) {

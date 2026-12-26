@@ -483,9 +483,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..totalCents = demoFrozenTotal(rev.frozen);
   }
 
+  /// The lines in force of the confirmed order made from [quoteId], as typed and as frozen: what a deposit on the quote
+  /// is a share of. Null without such an order.
+  ({List<StandaloneLine> lines, List<Map<String, Object?>> frozen})? inForceOfQuote(String workspaceId, String quoteId) {
+    final o = _of(workspaceId).where((o) => o.quoteId == quoteId && o.status == OrderStatus.confirmed).firstOrNull;
+    final rev = o?.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
+    return rev == null ? null : (lines: rev.lines, frozen: rev.frozen);
+  }
+
+  /// What the deposit of a quote says, as the quotes of the space know it; unset, no order has one.
+  Map<String, Object?>? Function(String? quoteId) depositOf = (_) => null;
+
   /// The order as `customer_order_v1` answers it (demoOrderView), with what this repository knows of it.
   CustomerOrder _view(DemoOrderRow o) => demoOrderView(
     o,
+    deposit: depositOf(o.quoteId),
     currency: currency,
     referenceOf: _referenceOf,
     goods: _goods(o),
@@ -937,7 +949,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           terms: DocumentTerms(rev.termsProfileId),
           paymentMethod: rev.header[CustomerOrderHeader.paymentMethodKey] as String? ?? '');
       final prepared = await demoPrepareInvoice(
-          commands, workspaceId, draft, (totalCents: rev.totalCents, currency: currency, digestKey: o.id));
+          commands, workspaceId, draft, (totalCents: rev.totalCents, currency: currency, digestKey: o.id),
+          quoteId: o.quoteId);
       o
         ..draft = prepared.draftId
         ..draftRevision = prepared.prep.draftRevision

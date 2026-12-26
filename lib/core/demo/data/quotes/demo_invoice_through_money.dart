@@ -3,6 +3,11 @@
 // #4168 / #4880 -- an accepted quote or a confirmed order becomes its invoice through the space's own money, as the
 // server issues it: the draft of what was accepted saved and previewed against it, then issued from the space's one
 // invoice series (demoDrawNumber), so the invoice is in the register, in the receivables and opens.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
+import '../../../../features/money/domain/quote_deposit.dart';
+import '../money/demo_standalone_invoice_commands.dart';
 import 'demo_quotes_domain.dart';
 
 /// What a quote or an order accepted: its total, its currency and the key its review digest is named by.
@@ -12,21 +17,32 @@ typedef DemoAccepted = ({int totalCents, String currency, String digestKey});
 /// reviewed against (empty: nothing changed).
 typedef DemoPrepared = ({QuoteConversionPrep prep, String draftId, String digest});
 
-/// Saves [draft] in [commands]' money and previews it against [accepted].
+/// Saves [draft] in [commands]' money and previews it against [accepted]. [quoteId] names the quote whose final invoice
+/// it is, so that a paid deposit is taken off; [askedFor] says for what each line asks a deposit.
 Future<DemoPrepared> demoPrepareInvoice(
   StandaloneInvoiceCommands commands,
   String workspaceId,
   StandaloneDraft draft,
-  DemoAccepted accepted,
-) async {
+  DemoAccepted accepted, {
+  String? quoteId,
+  List<String>? askedFor,
+}) async {
   final saved = await commands.saveDraft(workspaceId: workspaceId, draft: draft);
+  final deposits = commands is DemoStandaloneInvoiceCommands ? commands.deposits : null;
+  if (quoteId != null) deposits?.finalOf[saved.draftId] = quoteId;
+  if (askedFor != null) deposits?.askedFor[saved.draftId] = askedFor;
   final preview = await commands.preview(
     workspaceId: workspaceId,
     draftId: saved.draftId,
     revision: saved.revision,
   );
-  final changed =
-      preview.missing.isEmpty && preview.totalCents != accepted.totalCents;
+  final deducted = [
+    for (final l in preview.lines)
+      if (l.deductsDeposit) l,
+  ];
+  // the deposit taken off is no change: the rest is compared with what was accepted less it
+  final expected = deducted.fold(accepted.totalCents, (sum, l) => sum + l.amountCents);
+  final changed = preview.missing.isEmpty && preview.totalCents != expected;
   final digest = changed ? 'demo-${accepted.digestKey}-${preview.totalCents}' : '';
   return (
     prep: QuoteConversionPrep(
@@ -37,6 +53,13 @@ Future<DemoPrepared> demoPrepareInvoice(
       currency: preview.currency.isEmpty ? accepted.currency : preview.currency,
       contextChanged: changed,
       reviewDigest: digest,
+      lines: preview.lines,
+      vatTotals: preview.vatTotals,
+      deducted: deducted,
+      deposit: QuoteDeposit.maybeFromJson(switch (deposits?.say(quoteId)) {
+        final said? => JsonReader.of(said, context: 'the deposit of a Demo quote'),
+        null => null,
+      }),
     ),
     draftId: saved.draftId,
     digest: digest,

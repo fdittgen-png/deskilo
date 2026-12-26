@@ -21,6 +21,7 @@ CustomerQuote demoQuoteView(
   required DateTime today,
   required String currency,
   required DemoOrderOfQuote? order,
+  Map<String, Object?>? deposit,
 }) {
   final current = q.current;
   final d = q.decision;
@@ -29,6 +30,7 @@ CustomerQuote demoQuoteView(
     'subject_id': q.subjectId,
     'reference': q.reference,
     'status': q.status.name,
+    'deposit': deposit,
     'expired':
         q.status == QuoteStatus.sent &&
         (current == null || current.validUntil.isBefore(demoQuoteDay(today))),

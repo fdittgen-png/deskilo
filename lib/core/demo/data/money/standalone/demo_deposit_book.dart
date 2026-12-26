@@ -1,0 +1,284 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The deposits asked on the quotes of one space, over its money: which invoice asked a deposit on which quote, whether
+// it stands and is paid, what the final invoice takes off, and which document keeps which. The Demo's twin of the
+// server's quote_deposit_standing, quote_deposit_json, standalone_invoice_deposit_lines, deposit_deducted_by,
+// credit_note_lacks_deposit_line and credit_note_kept_by.
+import 'dart:math';
+
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+
+import '../../../../documents/deposit_wording.dart';
+import '../../../demo_workspace_context.dart';
+import '../demo_payment_apply.dart';
+import 'demo_standalone_book.dart';
+
+/// One deposit asked on a quote, with the lines of its invoice as they were frozen.
+typedef DemoAskedDeposit = ({
+  String quoteId,
+  String invoiceId,
+  num? percent,
+  int amountCents,
+  DateTime askedOn,
+  List<Map<String, Object?>> lines,
+});
+
+/// Net, tax and gross of some lines, in whole minor units.
+typedef DemoSums = ({int net, int tax, int gross});
+
+/// The amounts of the line snapshot [line].
+DemoSums demoSumsOf(Map<String, Object?> line) {
+  final amounts = (line['commercial']! as Map)['amounts']! as Map;
+  int of(String key) => int.parse(amounts[key]! as String);
+  return (net: of('net_minor'), tax: of('tax_minor'), gross: of('gross_minor'));
+}
+
+/// The deposits of one space's quotes.
+class DemoDepositBook {
+  DemoDepositBook(this._b);
+
+  final DemoStandaloneBook _b;
+
+  /// Every deposit that was issued, the oldest first.
+  final List<DemoAskedDeposit> asked = [];
+
+  /// The quote whose final invoice a draft is, directly or through its order.
+  final Map<String, String> finalOf = {};
+
+  /// What each line of a deposit's draft was asked for, 'goods' or 'service'.
+  final Map<String, List<String>> askedFor = {};
+
+  Invoice? _invoice(String id) => _b.money.invoices.where((i) => i.id == id).firstOrNull;
+
+  /// The credit notes of [invoiceId] that count.
+  Iterable<Invoice> _credits(String invoiceId) =>
+      _b.money.invoices.where((c) => c.creditOfInvoiceId == invoiceId && !c.isVoided);
+
+  /// What credit notes left of [invoice].
+  int _left(Invoice invoice) => _credits(invoice.id).fold(invoice.totalCents, (sum, c) => sum + c.totalCents);
+
+  /// The deposit that stands on [quoteId]: its invoice is neither void nor credited in full. Null without one.
+  DemoAskedDeposit? standing(String? quoteId) => asked.reversed.where((d) {
+    final invoice = d.quoteId == quoteId ? _invoice(d.invoiceId) : null;
+    return invoice != null && !invoice.isVoided && _left(invoice) > 0;
+  }).firstOrNull;
+
+  /// What the quote [quoteId] and its order say about the deposit that stands, by the server's names.
+  Map<String, Object?>? say(String? quoteId) {
+    final d = standing(quoteId);
+    if (d == null) return null;
+    final money = _b.money;
+    final invoice = _invoice(d.invoiceId)!;
+    final credited = invoice.totalCents - _left(invoice);
+    final net = d.lines.fold(0, (sum, l) => sum + demoSumsOf(l).net);
+    final due = max(0, invoice.totalCents - demoSettledCents(money, invoice));
+    return {
+      'invoice_id': d.invoiceId,
+      'number': invoice.number,
+      'percent': d.percent,
+      'amount_minor': d.amountCents,
+      'net_minor': net,
+      'vat_minor': d.amountCents - net,
+      'currency': invoice.currency,
+      'credited_minor': credited,
+      'due_minor': due,
+      'state': switch (due) {
+        <= 0 => 'paid',
+        _ when demoStillDue(money, invoice) <= 0 => 'awaiting_approval',
+        _ when due < d.amountCents - credited => 'partly',
+        _ => 'unpaid',
+      },
+      'asked_on': isoDay(d.askedOn),
+      'due_on': switch (invoice.dueOn) {
+        final day? => isoDay(day),
+        null => null,
+      },
+      'paid_on': due > 0
+          ? null
+          : switch (money.invoiceMatchesStore[d.invoiceId]?.matchedAt) {
+              final day? => isoDay(day),
+              null => null,
+            },
+    };
+  }
+
+  /// Net, tax and gross that the credit notes of [invoiceId] gave back of its line [lineId], below zero for a line above.
+  DemoSums _creditedOf(String invoiceId, String lineId) {
+    var sum = (net: 0, tax: 0, gross: 0);
+    for (final line in _credits(invoiceId).expand((c) => c.lines)) {
+      if (line.commercial case CommercialLineV1(:final creditsLineId, :final amounts) when creditsLineId == lineId) {
+        sum = (
+          net: sum.net + amounts.netMinor,
+          tax: sum.tax + amounts.taxMinor,
+          gross: sum.gross + amounts.grossMinor,
+        );
+      }
+    }
+    return sum;
+  }
+
+  /// The lines of the deposit draft [draftId], each saying that it asks a deposit and for what; other drafts' [lines] stay.
+  List<Map<String, Object?>> marked(String draftId, List<Map<String, Object?>> lines) {
+    final kinds = askedFor[draftId];
+    if (kinds == null || kinds.length != lines.length) return lines;
+    return [
+      for (final (i, l) in lines.indexed)
+        {
+          ...l,
+          'commercial': {
+            ...(l['commercial']! as Map).cast<String, Object?>(),
+            'deposit': {'role': 'asked', 'for': kinds[i]},
+          },
+        },
+    ];
+  }
+
+  /// The lines that take the standing deposit off the final invoice of [draftId], whose own lines are [lines] (null while
+  /// one is incomplete), and what stops it: an unpaid deposit is never taken off, nor one larger than what a rate has.
+  ({List<Map<String, Object?>> lines, List<String> missing}) deduction(
+    String workspaceId,
+    String draftId,
+    List<Map<String, Object?>>? lines,
+  ) {
+    final d = standing(finalOf[draftId]);
+    if (d == null) return (lines: const [], missing: const []);
+    final invoice = _invoice(d.invoiceId)!;
+    if (demoSettledCents(_b.money, invoice) < invoice.totalCents) {
+      return (lines: const [], missing: const ['deposit_unpaid']);
+    }
+    final label = depositDeductionLabel(
+      invoice.number,
+      language: languageOf(workspaceId),
+      arrhes: isArrhes(workspaceId, invoice.memberId),
+    );
+    final off = [
+      for (final l in d.lines)
+        ?_taken(d, l, label),
+    ];
+    if (lines != null && _belowZero([...lines, ...off].map((l) => (l['vat_percent']! as num, '${l['vat_category']}', demoSumsOf(l))))) {
+      return (lines: const [], missing: const ['deposit_exceeds']);
+    }
+    return (lines: off, missing: const []);
+  }
+
+  /// The line [l] of the deposit [d] less what was credited of it, below zero; null when nothing of it is left.
+  Map<String, Object?>? _taken(DemoAskedDeposit d, Map<String, Object?> l, String label) {
+    final commercial = (l['commercial']! as Map).cast<String, Object?>();
+    final whole = demoSumsOf(l);
+    final back = _creditedOf(d.invoiceId, '${commercial['line_id']}');
+    final left = (net: whole.net + back.net, tax: whole.tax + back.tax, gross: whole.gross + back.gross);
+    if (left.gross == 0 && left.net == 0) return null;
+    return {
+      ...l,
+      'label': label,
+      'amount_cents': -left.gross,
+      'commercial': {
+        ...commercial,
+        'line_id': 'deducted-${commercial['line_id']}',
+        'unit_price': {
+          ...(commercial['unit_price']! as Map).cast<String, Object?>(),
+          'amount': (-left.gross / 100).toStringAsFixed(2),
+        },
+        'amounts': {
+          ...(commercial['amounts']! as Map).cast<String, Object?>(),
+          'net_minor': '${-left.net}',
+          'tax_minor': '${-left.tax}',
+          'gross_minor': '${-left.gross}',
+        },
+        'deposit': {
+          'role': 'deducted',
+          'for': (commercial['deposit'] as Map?)?['for'] ?? 'service',
+          'invoice_id': d.invoiceId,
+        },
+      }..remove('description'),
+    };
+  }
+
+  /// Whether the [lines], given as rate, category and amounts, come below zero in one rate and category.
+  bool _belowZero(Iterable<(num, String, DemoSums)> lines) {
+    final sums = <(num, String), ({int net, int gross})>{};
+    for (final (percent, category, s) in lines) {
+      final before = sums[(percent, category)] ?? (net: 0, gross: 0);
+      sums[(percent, category)] = (net: before.net + s.net, gross: before.gross + s.gross);
+    }
+    return sums.values.any((s) => s.net < 0 || s.gross < 0);
+  }
+
+  /// The [lines] of issued documents as [_belowZero] reads them.
+  Iterable<(num, String, DemoSums)> _rated(Iterable<InvoiceLine> lines) sync* {
+    for (final line in lines) {
+      if (line.commercial case CommercialLineV1(:final amounts)) {
+        yield (
+          line.vatPercent,
+          line.vatCategory,
+          (net: amounts.netMinor, tax: amounts.taxMinor, gross: amounts.grossMinor),
+        );
+      }
+    }
+  }
+
+  /// The number of the live invoice other than [except] that takes the deposit invoice [invoiceId] off; null when none
+  /// does, or when credit notes gave that line back whole.
+  String? deductedBy(String invoiceId, {String? except}) {
+    for (final f in _b.money.invoices.reversed) {
+      if (f.isVoided || f.creditOfInvoiceId != null || f.id == except) continue;
+      for (final line in f.lines) {
+        if (line.commercial case CommercialLineV1(:final lineId, :final amounts)
+            when line.deductsDeposit && line.deposit!.invoiceId == invoiceId) {
+          if (amounts.grossMinor + _creditedOf(f.id, lineId).gross < 0) return f.number;
+        }
+      }
+    }
+    return null;
+  }
+
+  /// Whether a credit note of [invoice] with [credited] needs the line that takes the deposit off as well: it would come
+  /// above zero, or the credit notes together would exceed the invoice in a rate.
+  bool lacksLine(Invoice invoice, List<InvoiceLine> credited) {
+    if (!invoice.lines.any((l) => l.deductsDeposit)) return false;
+    if (credited.fold(0, (sum, l) => sum + l.amountCents) > 0) return true;
+    return _belowZero(_rated([...invoice.lines, ..._credits(invoice.id).expand((c) => c.lines), ...credited]));
+  }
+
+  /// The number of the document that keeps the credit note [credit] from being marked void: the final invoice that
+  /// reckoned with it, or what became of the deposit since the credit note gave its line back. Null when none does.
+  String? keptBy(Invoice credit) {
+    final creditedId = credit.creditOfInvoiceId;
+    if (creditedId == null) return null;
+    if (deductedBy(creditedId) case final number?) return number;
+    final source = _invoice(creditedId);
+    if (source == null) return null;
+    final back = {
+      for (final l in credit.lines)
+        if (l.deductsDeposit) l.deposit!.invoiceId,
+    };
+    for (final deposit in back.map(_invoice).nonNulls) {
+      if (deposit.isVoided) return deposit.number;
+      if (deductedBy(deposit.id, except: source.id) case final number?) return number;
+      final taken = source.lines
+          .where((l) => l.deductsDeposit && l.deposit!.invoiceId == deposit.id)
+          .fold(0, (sum, l) => sum - l.amountCents);
+      if (_left(deposit) != taken) return _credits(deposit.id).firstOrNull?.number ?? deposit.number;
+    }
+    final others = _credits(source.id).where((c) => c.id != credit.id).expand((c) => c.lines);
+    return back.isNotEmpty && _belowZero(_rated([...source.lines, ...others])) ? source.number : null;
+  }
+
+  /// The language the business of [workspaceId] writes its documents in, '' when it names none.
+  String languageOf(String workspaceId) => _seller(workspaceId).language;
+
+  /// The country of the business of [workspaceId], '' when it names none.
+  String countryOf(String workspaceId) => _seller(workspaceId).country;
+
+  ({String country, String language}) _seller(String workspaceId) {
+    final w = _b.business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+    return (country: w?.countryCode ?? '', language: w?.defaultLocale ?? '');
+  }
+
+  /// Whether the deposit of [memberId] is "arrhes": a private customer's only, in a country that knows the word.
+  bool isArrhes(String workspaceId, String memberId) =>
+      demoTaxReference().depositIsArrhes(countryOf(workspaceId)) &&
+      _b.tax.customerOf?.call(workspaceId, memberId)?.capacity == 'consumer';
+}
