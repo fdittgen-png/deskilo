@@ -535,7 +535,7 @@ You want everything dated in one place: your bookings, classes, alerts, messages
 
 - Everyone in the space sees the bookings in **Places**, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
 - With the finance or member permission you open another member's calendar in **Filters**. What the server does not allow is named above the days; it never looks like an empty day.
-- If you issue invoices from Sales, project work with a date and an hour, such as recorded time, stands in the Calendar and opens its project. Work without an hour, and the project itself, stay off it.
+- Project work stands in the Calendar on its day and opens its project: work with an hour at that hour, an event without an hour at the head of its day. If you issue invoices from Sales, you see the work of the whole business. Everybody else who is on a team sees their own events and times, and is led to the page **Time**.
 - Your space can keep the Calendar to bookings only, or to a list.
 
 **See also:** [Day, week, month and list in the Calendar](help:user.reserve.calendar-views) · [Move or lengthen a booking in the Calendar](help:user.reserve.calendar-move) · [Save a booking to your own calendar](help:user.reserve.calendar-file)

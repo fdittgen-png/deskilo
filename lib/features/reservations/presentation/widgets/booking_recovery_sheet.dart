@@ -21,6 +21,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/book_seat.dart';
 import '../../application/booking_recovery.dart';
 import '../../domain/booking_intent.dart';
+import '../../providers/booking_made_provider.dart';
 import '../../providers/reservation_providers.dart';
 import 'reference_open.dart';
 
@@ -85,6 +86,7 @@ class _BookingRecoverySheetState extends ConsumerState<BookingRecoverySheet> {
       final booked = await ref.read(bookingRecoveryProvider).resume(_intent);
       if (!mounted) return;
       setState(() => _resumed = booked);
+      ref.read(bookingsMadeProvider.notifier).tell(booked.reservationId);
       ref.invalidate(unresolvedBookingIntentsProvider);
     } on BookingOutcomeUnknown catch (e, st) {
       TraceLogger.instance.log(TraceLevel.info, 'reservations', 'booking_recovery_sheet: BookingOutcomeUnknown handled', error: e, stackTrace: st);

@@ -397,6 +397,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountCredit => 'Avoir disponible';
 
   @override
+  String get accountCreditNoteIssued => 'Avoir émis';
+
+  @override
+  String get accountCreditNoteVoided => 'Avoir annulé';
+
+  @override
   String get accountImputationHint =>
       'Votre avoir peut solder les factures ouvertes — l\'espace l\'impute lors du rapprochement des paiements.';
 
@@ -32800,6 +32806,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Brouillon enregistré, mais ses prix n\'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.';
 
   @override
+  String get lineSellsGoods => 'Bien';
+
+  @override
+  String get lineSellsHelp =>
+      'Sans réponse, la facture n’indique ni biens ni services.';
+
+  @override
+  String get lineSellsQuestion => 'Bien ou service ?';
+
+  @override
+  String get lineSellsService => 'Prestation de services';
+
+  @override
   String lineServiceUnitNotOffered(String unit) {
     return 'Le service se vend en « $unit », une unité que votre entreprise ne propose pas. La ligne compte des pièces.';
   }
@@ -43720,6 +43739,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String projectsAlsoPlanned(String work, String from, String until) {
+    return 'Aussi prévu : $work, de $from à $until';
+  }
+
+  @override
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'Aussi prévu : $work, de $from à $until, et $more autres',
+      one: 'Aussi prévu : $work, de $from à $until, et $more autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsAmount(int decimals) {
     String _temp0 = intl.Intl.pluralLogic(
       decimals,
@@ -43744,6 +43784,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsBillable => 'Facturable';
+
+  @override
+  String get projectsBookingCancelled =>
+      'La réservation de l’espace a été annulée';
+
+  @override
+  String get projectsBookingCheckedIn =>
+      'Arrivée enregistrée à l’espace réservé';
+
+  @override
+  String get projectsBookingCompleted => 'L’espace réservé a été utilisé';
+
+  @override
+  String get projectsBookingGone =>
+      'La réservation a été annulée ou n’existe plus.';
+
+  @override
+  String get projectsBookingLink => 'Lier cette réservation à un projet';
+
+  @override
+  String get projectsBookingLinkHere => 'Lier cette réservation au projet';
+
+  @override
+  String projectsBookingMoved(String state) {
+    return '$state. La réservation a maintenant d’autres horaires.';
+  }
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'Vous ne pouvez pas réserver d’espace dans cette entreprise.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'Vous ne faites pas partie de l’équipe de ce projet.';
+
+  @override
+  String get projectsBookingNotYours =>
+      'La réservation appartient à quelqu’un d’autre.';
+
+  @override
+  String get projectsBookingOffers => 'Réservations sans projet';
+
+  @override
+  String get projectsBookingOpen => 'Ouvrir la réservation';
+
+  @override
+  String get projectsBookingOutside =>
+      'La réservation est en dehors des dates du projet.';
+
+  @override
+  String get projectsBookingPlace => 'Espace réservé';
+
+  @override
+  String get projectsBookingReserved => 'Un espace est réservé';
+
+  @override
+  String get projectsBookingStays =>
+      'La réservation de l’espace reste. Elle ne s’annule que sur la réservation elle-même.';
+
+  @override
+  String get projectsBookingTimes =>
+      'Le jour et les horaires viennent de la réservation. Modifiez-les là.';
+
+  @override
+  String get projectsBookingUndecided =>
+      'La réservation attend encore une décision.';
 
   @override
   String get projectsBudget => 'Budget';
@@ -44279,6 +44385,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Obligatoire';
+
+  @override
+  String get projectsReserve => 'Réserver un espace';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'Pour $project : votre réservation y devient un événement.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'Votre réservation est valable, mais elle ne figure pas encore dans le projet. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Réserver sans le projet';
+
+  @override
+  String get projectsReserveSeries =>
+      'Plusieurs réservations ont été faites. Liez celles qu’il vous faut depuis le projet ou la page Temps.';
+
+  @override
+  String get projectsReserveWaits =>
+      'La réservation attend une décision. Dès qu’elle est confirmée, vous pouvez la lier depuis le projet ou la page Temps.';
 
   @override
   String get projectsReviewBill => 'Vérifier la facture fournisseur';
@@ -53010,7 +53140,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter';
+      'feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter, réserver une salle pour un projet, lier une réservation';
 
   @override
   String get searchWordsPageItems =>
@@ -62282,6 +62412,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get standaloneFieldRentalTwice =>
       'cette location figure aussi sur une autre ligne. Retirez l’une des deux';
+
+  @override
+  String get standaloneFieldSells => 's’il s’agit d’un bien ou d’un service';
 
   @override
   String get standaloneFieldService =>

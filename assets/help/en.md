@@ -1158,7 +1158,7 @@ You want everything dated in one place: your bookings, classes, alerts, messages
 
 - Everyone in the space sees the bookings in **Places**, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
 - With the finance or member permission you open another member's calendar in **Filters**. What the server does not allow is named above the days; it never looks like an empty day.
-- If you issue invoices from Sales, project work with a date and an hour, such as recorded time, stands in the Calendar and opens its project. Work without an hour, and the project itself, stay off it.
+- Project work stands in the Calendar on its day and opens its project: work with an hour at that hour, an event without an hour at the head of its day. If you issue invoices from Sales, you see the work of the whole business. Everybody else who is on a team sees their own events and times, and is led to the page **Time**.
 - Your space can keep the Calendar to bookings only, or to a list.
 
 **See also:** [Day, week, month and list in the Calendar](help:user.reserve.calendar-views) · [Move or lengthen a booking in the Calendar](help:user.reserve.calendar-move) · [Save a booking to your own calendar](help:user.reserve.calendar-file)
@@ -3741,6 +3741,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
@@ -3790,7 +3791,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
 - It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
 - Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
-- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero, or 0.00 where goods given back and their deposit cancel out; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods go where you choose. For damaged goods **The customer keeps them** is proposed, otherwise **Back to their place**. Goods that come back are recorded as a customer return of the credit note, never more than is still at the customer: goods already returned through the stock count.
 - What is printed. The customer reads the invoice that is corrected, the credited lines with their VAT, and the reason.
 - Credit notes switched off. **More** then shows **Issue a credit note (switched off)**. Tap it and choose **Switch on and go on**. This takes the right **Edit workspace settings**; without it you read who can do it.
@@ -4773,6 +4774,7 @@ You belong to several spaces and want all your invoices, payments and reminders 
 **Good to know**
 
 - **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
+- **Your credit** stands last there: the credit notes a business still has to pay back to you, each with what is left of it, and their sum above the list. One that only lowered an invoice you had not paid stands under **Paid** and reads **Taken off the invoice**.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
@@ -8695,6 +8697,10 @@ You make a project for a customer, record the work done on it, and see what it s
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](app:/calendar): its project opens on this tab, where that work stands.
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- **Reserve space.** On the tab **Work**, **Reserve space** opens the [booking page](help:user.reserve.book) for the project. Choose the place and the time as always. Once the booking stands, the project shows an event with its day and its times. **Book without the project** makes a booking alone. The button is there while bookings are on and you may make them.
+- **One booking, one event.** An event with a reserved place takes its day and its times from the booking: change them there, with **Open the booking**. If the booking is cancelled, the event stays and says so. If you remove the event, the booking stays. Whoever may not see the booking reads only **A place is reserved**.
+- **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
+- **Already busy?** When you enter an event at an hour at which that person has other work, the form says **Also planned** with that work. It is a hint; you can save all the same.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
 - **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](help:user.invoicing.project-time). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
 - **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](app:/events).
@@ -8746,6 +8752,7 @@ Without a timer, tap **Record time** beside **My time** and fill in the same for
 - **Discard** removes a time you have not saved, for good.
 - **Before you save.** Nobody else sees the time, and it counts for nothing.
 - **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **A room for your work.** **Reserve space** on the page **Time** opens the [booking page](help:user.reserve.book); your booking becomes one of **My assignments**. **Link this booking to a project** does the same for a booking you made before. Time you record from it takes its day and its times from the booking.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
 - **Accepted** time counts for the project, and you can no longer change it. Where your business asks for no decision, your time is accepted as soon as you save it.

@@ -33,6 +33,9 @@ class FrInvoiceMentions extends InvoiceMentionsContribution {
   bool get requiresDomesticBuyerLegalId => true;
 
   @override
+  bool get statesGoodsOrServices => true;
+
+  @override
   bool get writesNationalCiusNotes => true;
 
   /// SIREN (nine digits) and SIRET (fourteen digits); any other identifier

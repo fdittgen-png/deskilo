@@ -21,12 +21,15 @@ import '../features/members/providers/realtime_invalidations.dart';
 import '../features/money/providers/realtime_invalidations.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
 import '../features/plan/providers/realtime_invalidations.dart';
+import '../features/projects/providers/member_time_providers.dart';
+import '../features/projects/providers/project_providers.dart';
 import '../features/projects/providers/realtime_invalidations.dart';
 import '../features/reservations/providers/realtime_invalidations.dart';
 import '../features/stock/providers/realtime_invalidations.dart';
 import '../features/take_on/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'project_places/standing_bookings.dart';
 
 /// Puts the registry, the plan-cache bust and the active workspace in a
 /// scope's overrides (main.dart, the demo container, the test helper).
@@ -53,6 +56,11 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
   ...moneyInvalidations,
   ...planInvalidations,
   ...projectsInvalidations,
+  // an event shows how far its booking is, and a booking without an event is offered to the projects
+  InvalidationContribution(
+    const ['reservations', 'project_entries'],
+    [standingBookingsProvider, projectWorkProvider, memberTimeProvider],
+  ),
   ...reservationsInvalidations,
   ...stockInvalidations,
   ...takeOnInvalidations,

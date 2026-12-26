@@ -22,6 +22,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../codes/dk_code.dart';
+import '../demo_fixture.dart';
+import '../demo_spaces.dart';
 import 'demo_booking_refusal.dart';
 import 'demo_money.dart';
 import 'event_repository.dart';
@@ -268,3 +270,24 @@ void Function(Reservation, {DateTime? startsAt, DateTime? endsAt}) _refuseUndeci
         );
       }
     };
+
+/// What the Demo knows of the booking [id] of the [workspace] in [visit]: whose and when it is, how far it is in the server's
+/// word, whether it was given up, and whether the request it was made with still waits for a decision. Null for a booking the
+/// workspace does not have.
+({String id, String memberId, DateTime startsAt, DateTime endsAt, String state, bool givenUp, bool undecided})?
+demoBookingFacts(DemoFixture? visit, String workspace, Object? id) {
+  final space = visit?.space(DemoSpaceKey.of(workspace));
+  final r = space?.reservations.reservations.where((r) => r.workspaceId == workspace && r.id == id).firstOrNull;
+  if (space == null || r == null) return null;
+  return (
+    id: r.id,
+    memberId: r.memberId,
+    startsAt: r.startsAt,
+    endsAt: r.endsAt,
+    state: reservationStatusToDb(r.status),
+    givenUp: r.status == ReservationStatus.cancelled || r.status == ReservationStatus.released,
+    undecided: space.events.events.any(
+      (e) => e.reservationId == r.id && e.action == EventAction.created && e.status == EventStatus.pending,
+    ),
+  );
+}

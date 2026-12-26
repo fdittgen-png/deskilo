@@ -4,6 +4,8 @@
 // project, file an entry, turn an event into time, say who does an event and
 // that it is done, bill an entry, say that it is not billable, remove it,
 // open its draft, invoice the project, close it. Each is the server's decision; a refusal is thrown to the caller.
+import '../../../core/ids/request_id.dart';
+import '../../../core/text/text_limits.dart';
 import '../data/project_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
@@ -33,6 +35,21 @@ class ProjectActions {
   /// Files [draft] as the time the scheduled event with its id becomes.
   Future<void> convert(String workspace, ProjectEntryDraft draft) =>
       _repository.add(workspace, draft, converting: true);
+
+  /// Files the standing booking [reservation] of the place [place] as an event of [project]. Asked twice it makes one event:
+  /// the server knows the booking on its project.
+  Future<void> addBooked(
+    String workspace, {
+    required String project,
+    required String reservation,
+    required String place,
+  }) => _repository.addBooked(
+    workspace,
+    id: newRequestId(),
+    project: project,
+    reservation: reservation,
+    label: place.length > TextLimits.projectTimeWords ? place.substring(0, TextLimits.projectTimeWords) : place,
+  );
 
   /// Makes the draft documents of [entry].
   Future<void> bill(String workspace, ProjectEntry entry) =>

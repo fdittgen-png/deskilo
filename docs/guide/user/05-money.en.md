@@ -1255,6 +1255,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
@@ -1306,7 +1307,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
 - It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
 - Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
-- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero, or 0.00 where goods given back and their deposit cancel out; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods go where you choose. For damaged goods **The customer keeps them** is proposed, otherwise **Back to their place**. Goods that come back are recorded as a customer return of the credit note, never more than is still at the customer: goods already returned through the stock count.
 - What is printed. The customer reads the invoice that is corrected, the credited lines with their VAT, and the reason.
 - Credit notes switched off. **More** then shows **Issue a credit note (switched off)**. Tap it and choose **Switch on and go on**. This takes the right **Edit workspace settings**; without it you read who can do it.
@@ -2344,6 +2345,7 @@ You belong to several spaces and want all your invoices, payments and reminders 
 **Good to know**
 
 - **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
+- **Your credit** stands last there: the credit notes a business still has to pay back to you, each with what is left of it, and their sum above the list. One that only lowered an invoice you had not paid stands under **Paid** and reads **Taken off the invoice**.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.

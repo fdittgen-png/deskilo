@@ -10,6 +10,7 @@ import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_entry_card.dart';
 import 'project_people_shown.dart';
+import 'project_places_part.dart';
 import 'project_waiting_time.dart';
 import 'project_words.dart';
 
@@ -101,6 +102,7 @@ class ProjectWorkPart extends StatelessWidget {
                 ),
             ],
           ),
+        if (!shown.project.closed) ProjectPlacesPart(targets: [projectPlaceTarget(shown.project)]),
         ProjectWaitingPart(
           times: shown.waiting,
           nameOf: (e) => shown.people.nameOf(e.doer?.member),

@@ -3,6 +3,7 @@
 // A member's own time on the projects whose team names them: what they recorded and how far it is, the events that are
 // theirs, and the rules a new time has to keep. No price, no customer and nobody else's work is known here.
 import '../../../core/text/text_limits.dart';
+import 'project_booking.dart';
 
 /// How far a time a member recorded is.
 enum MemberTimeState {
@@ -78,6 +79,8 @@ class MemberTask {
     required this.label,
     this.atTime,
     this.doneOn,
+    this.booking,
+    this.removable = false,
   });
 
   final String id, project, day, label;
@@ -86,6 +89,12 @@ class MemberTask {
 
   /// The day it was done; null while it is open.
   final String? doneOn;
+
+  /// The booking of a place it was made of; null for an event without one.
+  final ProjectBooking? booking;
+
+  /// Whether the member may take it out: they made it of their own booking.
+  final bool removable;
 
   /// When it takes place.
   MemberTimeSpan get span => (day: day, at: atTime, minutes: minutes);

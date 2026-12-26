@@ -10,7 +10,7 @@
             "foreignKeys": 1330
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "12effe97ffefb4097571c43a92a1bcba23ad02f05cb3491a18b4941d39527bd1",
+        "checksum": "1d2d1137b2a89662a8ea305869a8aaba0c6689d51390ead6b56f9b6141b170fe",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1413,
+        "schemaMarker": 1415,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -75238,6 +75238,13 @@
                 }
             ],
             "indexes": [
+                {
+                    "name": "project_entries_by_hour",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX project_entries_by_hour ON public.project_entries USING btree (workspace_id, at_time) WHERE (at_time IS NOT NULL)"
+                },
                 {
                     "name": "project_entries_by_item",
                     "valid": true,

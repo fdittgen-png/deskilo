@@ -394,6 +394,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCredit => 'Credit on account';
 
   @override
+  String get accountCreditNoteIssued => 'Credit note issued';
+
+  @override
+  String get accountCreditNoteVoided => 'Credit note voided';
+
+  @override
   String get accountImputationHint =>
       'Your credit can settle open invoices — the workspace applies it when matching payments.';
 
@@ -32449,6 +32455,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Draft saved, but its prices could not be read back. Save it again before you go on.';
 
   @override
+  String get lineSellsGoods => 'Goods';
+
+  @override
+  String get lineSellsHelp =>
+      'Without an answer the invoice states neither goods nor services.';
+
+  @override
+  String get lineSellsQuestion => 'Goods or service?';
+
+  @override
+  String get lineSellsService => 'Service';
+
+  @override
   String lineServiceUnitNotOffered(String unit) {
     return 'The service is sold in “$unit”, a unit your business does not offer. The line counts pieces.';
   }
@@ -43244,6 +43263,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String projectsAlsoPlanned(String work, String from, String until) {
+    return 'Also planned: $work, $from to $until';
+  }
+
+  @override
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'Also planned: $work, $from to $until, and $more more',
+      one: 'Also planned: $work, $from to $until, and $more more',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsAmount(int decimals) {
     String _temp0 = intl.Intl.pluralLogic(
       decimals,
@@ -43268,6 +43308,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsBillable => 'Billable';
+
+  @override
+  String get projectsBookingCancelled =>
+      'The booking of the place was cancelled';
+
+  @override
+  String get projectsBookingCheckedIn => 'Checked in at the reserved place';
+
+  @override
+  String get projectsBookingCompleted => 'The reserved place was used';
+
+  @override
+  String get projectsBookingGone =>
+      'The booking was cancelled or is no longer there.';
+
+  @override
+  String get projectsBookingLink => 'Link this booking to a project';
+
+  @override
+  String get projectsBookingLinkHere => 'Link this booking to the project';
+
+  @override
+  String projectsBookingMoved(String state) {
+    return '$state. The booking has other times now.';
+  }
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'You may not book places in this business.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'You are not on the team of this project.';
+
+  @override
+  String get projectsBookingNotYours => 'The booking belongs to somebody else.';
+
+  @override
+  String get projectsBookingOffers => 'Bookings without a project';
+
+  @override
+  String get projectsBookingOpen => 'Open the booking';
+
+  @override
+  String get projectsBookingOutside =>
+      'The booking lies outside the dates of the project.';
+
+  @override
+  String get projectsBookingPlace => 'Reserved place';
+
+  @override
+  String get projectsBookingReserved => 'A place is reserved';
+
+  @override
+  String get projectsBookingStays =>
+      'The booking of the place stays. It is cancelled only on the booking itself.';
+
+  @override
+  String get projectsBookingTimes =>
+      'The day and the times come from the booking. Change them there.';
+
+  @override
+  String get projectsBookingUndecided =>
+      'The booking still waits for a decision.';
 
   @override
   String get projectsBudget => 'Budget';
@@ -43797,6 +43901,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Required';
+
+  @override
+  String get projectsReserve => 'Reserve space';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'For $project: your booking becomes an event there.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'Your booking stands, but it is not on the project yet. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Book without the project';
+
+  @override
+  String get projectsReserveSeries =>
+      'Several bookings were made. Link the ones you need from the project or the page Time.';
+
+  @override
+  String get projectsReserveWaits =>
+      'The booking waits for a decision. Once it stands, the project and the page Time offer to link it.';
 
   @override
   String get projectsReviewBill => 'Review supplier bill';
@@ -52425,7 +52553,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop';
+      'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking';
 
   @override
   String get searchWordsPageItems =>
@@ -61548,6 +61676,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get standaloneFieldRentalTwice =>
       'this rental is on another line too. Remove one of the two';
+
+  @override
+  String get standaloneFieldSells => 'whether it is goods or a service';
 
   @override
   String get standaloneFieldService =>

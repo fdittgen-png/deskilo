@@ -14,9 +14,10 @@ declare
  since timestamptz := (data->>'from')::timestamptz;
  until timestamptz := (data->>'to')::timestamptz;
  after jsonb := nullif(data->'after','null');
- last_day date;
- last_hour timestamptz;
- last_id uuid;
+ zone_name text := (select coalesce(nullif(x.timezone,''),'UTC') from public.workspaces x where x.id=w);
+ whole_days boolean := coalesce((data->>'whole_days')::boolean,false);
+ first_date date; final_date date;
+ last_day date; last_hour timestamptz; last_id uuid;
  page public.project_entries[];
  in_all int;
  states jsonb := '{}';
@@ -50,13 +51,24 @@ begin
   if until is null then perform public.refuse('DKG11', '{"field": "to", "reason": "missing"}'::jsonb, 'an end is required'); end if;
   if until<=since then perform public.refuse('DKG11', '{"field": "to", "reason": "before_start"}'::jsonb, 'the end lies before the begin'); end if;
   if until>since+longest then perform public.refuse('DKG11', '{"field": "to", "reason": "too_long"}'::jsonb, 'at most 400 days are read at once'); end if;
-  select count(*) into in_all from public.project_entries b where b.workspace_id=w and b.at_time>=since and b.at_time<until and (b.supplier is null or buys);
-  page:=array(select b from public.project_entries b where b.workspace_id=w and b.at_time>=greatest(since,last_hour) and b.at_time<until
-    and (b.supplier is null or buys) and (after is null or (b.at_time,b.id)>(last_hour,last_id))
-   order by b.at_time,b.id limit most+1);
+  -- the days of the business the two moments touch; one that ends at midnight does not touch the day that begins there
+  first_date:=(since at time zone zone_name)::date;
+  final_date:=((until-make_interval(secs => 0.000001)) at time zone zone_name)::date;
+  select (select count(*) from public.project_entries b where b.workspace_id=w and b.at_time>=since and b.at_time<until and (b.supplier is null or buys))
+   +(select count(*) from public.project_entries b where b.workspace_id=w and whole_days and b.kind='Event' and b.at_time is null
+      and b.day between first_date and final_date and (b.supplier is null or buys)) into in_all;
+  -- an event without an hour has its place at the begin of its day
+  page:=array(select d.b from (
+     select b,b.at_time as hour from public.project_entries b where b.workspace_id=w and b.at_time>=greatest(since,last_hour) and b.at_time<until
+      and (b.supplier is null or buys)
+     union all
+     select b,b.day::timestamp at time zone zone_name from public.project_entries b where b.workspace_id=w and whole_days and b.kind='Event' and b.at_time is null
+      and b.day between first_date and final_date and (b.supplier is null or buys)) d
+    where after is null or (d.hour,(d.b).id)>(last_hour,last_id)
+   order by d.hour,(d.b).id limit most+1);
  end if;
  if cardinality(page)>most then
-  next:=jsonb_build_object('at_time',page[most].at_time,'id',page[most].id)||case when op='entries' then jsonb_build_object('day',page[most].day) else '{}' end;
+  next:=jsonb_build_object('at_time',case when op='dated' then coalesce(page[most].at_time,page[most].day::timestamp at time zone zone_name) else page[most].at_time end,'id',page[most].id)||case when op='entries' then jsonb_build_object('day',page[most].day) else '{}' end;
   page:=page[1:most];
  end if;
  -- looked up by its key, not joined: a planner without figures would go through all states for each entry
@@ -68,7 +80,8 @@ begin
     -- an entry whose line was taken out of its draft names no draft
     'invoice',case when s.state is null or s.state not in ('ready','not_billable') then b.invoice end)
    ||case when s.state is null then '{}' else jsonb_build_object('state',s.state) end
-   ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end order by b.ordinality),'[]')
+   ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end
+   ||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end order by b.ordinality),'[]')
   into answer from unnest(page) with ordinality b cross join lateral (select states->>b.id::text state) s;
  return jsonb_build_object('entries',answer,'next',next,'total',in_all)
   -- what each supplier asked last for an hour, on whatever project: a new time of theirs begins with it
