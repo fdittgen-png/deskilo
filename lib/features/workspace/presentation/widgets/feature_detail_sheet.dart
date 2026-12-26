@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
+import '../../providers/workspace_providers.dart';
+import '../feature_choice_words.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
 import '../feature_when_off_copy.dart';
@@ -23,7 +27,8 @@ import '../process_names.dart';
 ///
 /// It says what is true and nothing more: *switched on*, *needed by X*,
 /// *held back: needs Y*. "Selected through process P" is not stored, so
-/// it is not claimed.
+/// it is not claimed. Who set the switch, and on which way, stands in one
+/// line below, where the server has a record of it.
 Future<void> showFeatureDetailSheet(
   BuildContext context, {
   required WorkspaceFeature feature,
@@ -97,6 +102,7 @@ class _FeatureDetailSheet extends StatelessWidget {
                   style: theme.textTheme.bodySmall),
             const SizedBox(height: AppSpacing.sm),
             _WhyLine(feature: feature, raw: raw, effective: effective, withoutNeeds: withoutNeeds),
+            _ChoiceLine(feature: feature, on: raw.contains(feature)),
             const SizedBox(height: AppSpacing.sm),
             _Heading(l10n.featureDetailProvides),
             Text(featureDescription(l10n, feature)),
@@ -212,6 +218,33 @@ class _WhyLine extends StatelessWidget {
         const SizedBox(width: AppSpacing.xs),
         Expanded(child: Text(text)),
       ],
+    );
+  }
+}
+
+/// Who chose the switch, when and on which way; nothing where that is not known.
+class _ChoiceLine extends ConsumerWidget {
+  /// The line for [feature], whose switch stands [on] or off here.
+  const _ChoiceLine({required this.feature, required this.on});
+
+  final WorkspaceFeature feature;
+  final bool on;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final choice = ref.watch(featureChoicesProvider).value?[feature];
+    // another person may have switched it since this page was read: the line would contradict the one above it
+    if (choice == null || choice.on != on) return const SizedBox.shrink();
+    final line = featureChoiceLine(context.l10n, ref.watch(appFormatProvider), choice);
+    if (line == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xs),
+      child: Text(
+        line,
+        key: const ValueKey('feature-detail-choice'),
+        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+      ),
     );
   }
 }

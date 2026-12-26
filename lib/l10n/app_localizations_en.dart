@@ -20853,6 +20853,109 @@ class AppLocalizationsEn extends AppLocalizations {
       'The features changed meanwhile, so nothing was written. Check the list and switch again.';
 
   @override
+  String featureChoiceAssistantAccess(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on':
+          'Switched on by hand on the page of the assistants’ access on $date',
+      'other':
+          'Switched off by hand on the page of the assistants’ access on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceByHand(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Switched on by hand on $date',
+      'other': 'Switched off by hand on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceConfiguration(
+    String state,
+    String name,
+    String version,
+    String date,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Came with the configuration $name, version $version, on $date',
+      'other':
+          'Switched off with the configuration $name, version $version, on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceCreation(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Switched on when the business was created, on $date',
+      'other': 'Switched off when the business was created, on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceDeployment(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Came with the installation on $date',
+      'other': 'Switched off with the installation on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceFile(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Switched on with a configuration file on $date',
+      'other': 'Switched off with a configuration file on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceKind(String state, String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Came with the kind of business $kind on $date',
+      'other': 'Switched off with the kind of business $kind on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceNamed(String line, String person) {
+    return '$line, by $person';
+  }
+
+  @override
+  String featureChoicePublicPage(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Switched on by hand on the page “Public profile” on $date',
+      'other': 'Switched off by hand on the page “Public profile” on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceSetup(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Switched on with the setup on $date',
+      'other': 'Switched off with the setup on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String featureChoiceSetupAssistant(String state, String date) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'on': 'Switched on with the setup through an assistant on $date',
+      'other': 'Switched off with the setup through an assistant on $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get featureClientRecordsDesc =>
       'A customer\'s client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer\'s record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.';
 
