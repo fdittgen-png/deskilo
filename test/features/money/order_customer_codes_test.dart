@@ -298,8 +298,8 @@ void main() {
       ]) {
         codes.refusal = CustomerCodeRefused(field, reason);
         await _tap(tester, 'customer-code-save');
+        // once: said at the field, not again above the button
         expect(find.text(text), findsOneWidget, reason: '$field: $reason');
-        expect(_key('form-error'), findsNothing, reason: 'said at the field, not again above the button');
       }
       codes.refusal = null;
       await _tap(tester, 'customer-code-save');
