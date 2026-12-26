@@ -9905,7 +9905,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessActivitiesHint =>
-      'Seleziona tutto ciò che offri. Ogni scelta diventa una categoria di servizi con parole proprie. Sale, insegnanti e regole di prenotazione si impostano dopo in Categorie di servizi.';
+      'Selezioni tutto ciò che offre. Ogni scelta diventa una categoria di servizi con parole proprie. Sale, insegnanti e regole di prenotazione si impostano dopo in Categorie di servizi.';
 
   @override
   String businessActivitiesNotSaved(String names) {
@@ -9913,7 +9913,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get businessActivitiesTitle => 'Quali corsi e sedute offri?';
+  String get businessActivitiesTitle => 'Quali corsi e sedute offre?';
 
   @override
   String businessActivityNameWithKind(String starter, String kind) {

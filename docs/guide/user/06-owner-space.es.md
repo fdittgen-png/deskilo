@@ -523,7 +523,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 1. Abra [Espacio](app:/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
-3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**. Si el negocio da clases o citas, la ficha pregunta también [¿Qué actividades ofreces?](help:setup.kind.activities)
+3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**. Si el negocio da clases o citas, la ficha pregunta también [¿Qué actividades ofrece?](help:setup.kind.activities)
 
 **Conviene saber**
 

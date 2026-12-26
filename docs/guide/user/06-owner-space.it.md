@@ -523,7 +523,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
-3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offri?](help:setup.kind.activities)
+3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offre?](help:setup.kind.activities)
 
 **Da sapere**
 

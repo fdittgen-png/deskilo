@@ -3536,7 +3536,7 @@ Con **Lezioni e appuntamenti** attivo, una categoria può essere un’attività:
 
 Ogni servizio della categoria parla allora con le parole della sua attività: sulla scheda di una lezione, nella pagina di prenotazione, nell’elenco presenze e negli avvisi. In un’azienda che dà yoga e ripetizioni, le ripetizioni hanno un tutor e degli allievi, lo yoga un insegnante e dei partecipanti. Una lezione o un appuntamento si svolge solo nelle sale della sua attività e con le sue persone: un’altra scelta non viene salvata, e il motivo si legge accanto alla sala o alla persona. I carnet stanno insieme sotto l’attività per cui valgono.
 
-**Vedi anche:** [Carnet e abbonamenti](help:user.sessions.products) · [Sale delle sessioni](help:user.sessions.rooms) · [Quali corsi e sedute offri?](help:setup.kind.activities)
+**Vedi anche:** [Carnet e abbonamenti](help:user.sessions.products) · [Sale delle sessioni](help:user.sessions.rooms) · [Quali corsi e sedute offre?](help:setup.kind.activities)
 
 ### Profili di esportazione contabile
 
@@ -5184,7 +5184,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
-3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offri?](help:setup.kind.activities)
+3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offre?](help:setup.kind.activities)
 
 **Da sapere**
 
@@ -9836,7 +9836,7 @@ La prima domanda della configurazione non riguarda né i piani né le tariffe: �
 
 In questo capitolo:
 - [Che tipo di attività è?](help:setup.kind.choose)
-- [Quali corsi e sedute offri?](help:setup.kind.activities)
+- [Quali corsi e sedute offre?](help:setup.kind.activities)
 - [Ciò che un’attività senza posti non riceve](help:setup.kind.without-places)
 - [Un esempio completo: un ambulatorio senza posti](help:setup.kind.example)
 
@@ -9865,7 +9865,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
-3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Se l’azienda dà lezioni o appuntamenti, sotto gli elenchi si trova [Quali corsi e sedute offri?](help:setup.kind.activities) Poi tocchi **Usa questo**.
+3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Se l’azienda dà lezioni o appuntamenti, sotto gli elenchi si trova [Quali corsi e sedute offre?](help:setup.kind.activities) Poi tocchi **Usa questo**.
 
 **Elenchi da un altro programma?** La guida alla configurazione lo chiede alla fine, quando Lei può importare qualcosa. Da lì si arriva a [Importare dati da un file](app:/settings/master-data/files): i Suoi clienti, i Suoi fornitori e le Sue merci vengono da tabelle, e ogni riga viene controllata prima che sia scritto qualcosa ([come funziona](help:user.money.from-file)). Le fatture che i Suoi clienti non hanno ancora pagato non si importano. Le incassi nel vecchio sistema finché non sono pagate; in DesKilo comincia con un elenco di fatture vuoto.
 
@@ -9883,7 +9883,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
 
-### Quali corsi e sedute offri?
+### Quali corsi e sedute offre?
 
 **Destinatari:** Proprietario · Comproprietario
 
@@ -9891,7 +9891,7 @@ Vuole che l’app parli con le parole di ciò che insegna o cura. Dove **Lezioni
 
 **Passaggi**
 
-1. Sotto i due elenchi, vada a **Quali corsi e sedute offri?** I tipi stanno sotto **Studio**, **Ambulatorio** e **Salone**; quelli del tipo scelto sono già aperti.
+1. Sotto i due elenchi, vada a **Quali corsi e sedute offre?** I tipi stanno sotto **Studio**, **Ambulatorio** e **Salone**; quelli del tipo scelto sono già aperti.
 2. Spunti tutto ciò che offre, per esempio **Scuola di lingue** e **Scuola di musica**.
 3. Sotto un tipo spuntato, spunti le categorie con cui iniziare, come **Principianti** e **Conversazione** (facoltativo).
 4. Tocchi **Usa questo**.

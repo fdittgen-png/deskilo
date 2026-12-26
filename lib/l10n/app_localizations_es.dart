@@ -9891,7 +9891,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get businessActivitiesHint =>
-      'Marca todo lo que ofreces. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.';
+      'Marque todo lo que ofrece. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.';
 
   @override
   String businessActivitiesNotSaved(String names) {
@@ -9899,7 +9899,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get businessActivitiesTitle => '¿Qué actividades ofreces?';
+  String get businessActivitiesTitle => '¿Qué actividades ofrece?';
 
   @override
   String businessActivityNameWithKind(String starter, String kind) {

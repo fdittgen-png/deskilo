@@ -1041,7 +1041,7 @@ Con **Clases y citas** activado, una categoría puede ser una actividad: algo qu
 
 Cada servicio de la categoría habla entonces con las palabras de su actividad: en la tarjeta de una clase, en la página de reserva, en la lista de asistencia y en los avisos. En un negocio que da yoga y clases particulares, las clases particulares tienen un profesor particular y estudiantes, y el yoga un profesor y participantes. Una clase o una cita solo tiene lugar en las salas de su actividad y con sus personas: otra elección no se guarda, y el motivo se lee junto a la sala o la persona. Los bonos están juntos bajo la actividad para la que sirven.
 
-**Véase también:** [Bonos y membresías](help:user.sessions.products) · [Salas de sesiones](help:user.sessions.rooms) · [¿Qué actividades ofreces?](help:setup.kind.activities)
+**Véase también:** [Bonos y membresías](help:user.sessions.products) · [Salas de sesiones](help:user.sessions.rooms) · [¿Qué actividades ofrece?](help:setup.kind.activities)
 
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Perfiles de exportación contable

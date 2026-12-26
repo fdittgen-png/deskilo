@@ -3695,7 +3695,7 @@ Con **Lezioni e appuntamenti** attivo, una categoria può essere un’attività:
 
 Ogni servizio della categoria parla allora con le parole della sua attività: sulla scheda di una lezione, nella pagina di prenotazione, nell’elenco presenze e negli avvisi. In un’azienda che dà yoga e ripetizioni, le ripetizioni hanno un tutor e degli allievi, lo yoga un insegnante e dei partecipanti. Una lezione o un appuntamento si svolge solo nelle sale della sua attività e con le sue persone: un’altra scelta non viene salvata, e il motivo si legge accanto alla sala o alla persona. I carnet stanno insieme sotto l’attività per cui valgono.
 
-**Vedi anche:** [Carnet e abbonamenti](#carnet-e-abbonamenti) · [Sale delle sessioni](#sale-delle-sessioni) · [Quali corsi e sedute offri?](Guida-di-avvio#quali-corsi-e-sedute-offri)
+**Vedi anche:** [Carnet e abbonamenti](#carnet-e-abbonamenti) · [Sale delle sessioni](#sale-delle-sessioni) · [Quali corsi e sedute offre?](Guida-di-avvio#quali-corsi-e-sedute-offre)
 
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Profili di esportazione contabile
@@ -5437,7 +5437,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
-3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offri?](Guida-di-avvio#quali-corsi-e-sedute-offri)
+3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offre?](Guida-di-avvio#quali-corsi-e-sedute-offre)
 
 **Da sapere**
 

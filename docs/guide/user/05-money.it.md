@@ -1041,7 +1041,7 @@ Con **Lezioni e appuntamenti** attivo, una categoria può essere un’attività:
 
 Ogni servizio della categoria parla allora con le parole della sua attività: sulla scheda di una lezione, nella pagina di prenotazione, nell’elenco presenze e negli avvisi. In un’azienda che dà yoga e ripetizioni, le ripetizioni hanno un tutor e degli allievi, lo yoga un insegnante e dei partecipanti. Una lezione o un appuntamento si svolge solo nelle sale della sua attività e con le sue persone: un’altra scelta non viene salvata, e il motivo si legge accanto alla sala o alla persona. I carnet stanno insieme sotto l’attività per cui valgono.
 
-**Vedi anche:** [Carnet e abbonamenti](help:user.sessions.products) · [Sale delle sessioni](help:user.sessions.rooms) · [Quali corsi e sedute offri?](help:setup.kind.activities)
+**Vedi anche:** [Carnet e abbonamenti](help:user.sessions.products) · [Sale delle sessioni](help:user.sessions.rooms) · [Quali corsi e sedute offre?](help:setup.kind.activities)
 
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Profili di esportazione contabile

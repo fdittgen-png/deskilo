@@ -3695,7 +3695,7 @@ Con **Clases y citas** activado, una categoría puede ser una actividad: algo qu
 
 Cada servicio de la categoría habla entonces con las palabras de su actividad: en la tarjeta de una clase, en la página de reserva, en la lista de asistencia y en los avisos. En un negocio que da yoga y clases particulares, las clases particulares tienen un profesor particular y estudiantes, y el yoga un profesor y participantes. Una clase o una cita solo tiene lugar en las salas de su actividad y con sus personas: otra elección no se guarda, y el motivo se lee junto a la sala o la persona. Los bonos están juntos bajo la actividad para la que sirven.
 
-**Véase también:** [Bonos y membresías](#bonos-y-membresías) · [Salas de sesiones](#salas-de-sesiones) · [¿Qué actividades ofreces?](Guia-de-puesta-en-marcha#qué-actividades-ofreces)
+**Véase también:** [Bonos y membresías](#bonos-y-membresías) · [Salas de sesiones](#salas-de-sesiones) · [¿Qué actividades ofrece?](Guia-de-puesta-en-marcha#qué-actividades-ofrece)
 
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Perfiles de exportación contable
@@ -5437,7 +5437,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sección **Negocio**.
 2. Toque **¿Qué tipo de negocio es?**, elija un tipo y, si el negocio es varias cosas, marque otros tipos debajo (opcional).
-3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**. Si el negocio da clases o citas, la ficha pregunta también [¿Qué actividades ofreces?](Guia-de-puesta-en-marcha#qué-actividades-ofreces)
+3. Lea las listas **Se activa** y **Se desactiva**, desmarque lo que no quiera y pulse **Usar esto**. Si el negocio da clases o citas, la ficha pregunta también [¿Qué actividades ofrece?](Guia-de-puesta-en-marcha#qué-actividades-ofrece)
 
 **Conviene saber**
 

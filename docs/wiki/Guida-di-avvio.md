@@ -52,7 +52,7 @@ La prima domanda della configurazione non riguarda né i piani né le tariffe: �
 
 In questo capitolo:
 - [Che tipo di attività è?](#che-tipo-di-attività-è)
-- [Quali corsi e sedute offri?](#quali-corsi-e-sedute-offri)
+- [Quali corsi e sedute offre?](#quali-corsi-e-sedute-offre)
 - [Ciò che un’attività senza posti non riceve](#ciò-che-unattività-senza-posti-non-riceve)
 - [Un esempio completo: un ambulatorio senza posti](#un-esempio-completo-un-ambulatorio-senza-posti)
 
@@ -82,7 +82,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
-3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Se l’azienda dà lezioni o appuntamenti, sotto gli elenchi si trova [Quali corsi e sedute offri?](#quali-corsi-e-sedute-offri) Poi tocchi **Usa questo**.
+3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Se l’azienda dà lezioni o appuntamenti, sotto gli elenchi si trova [Quali corsi e sedute offre?](#quali-corsi-e-sedute-offre) Poi tocchi **Usa questo**.
 
 **Elenchi da un altro programma?** La guida alla configurazione lo chiede alla fine, quando Lei può importare qualcosa. Da lì si arriva a [Importare dati da un file](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files): i Suoi clienti, i Suoi fornitori e le Sue merci vengono da tabelle, e ogni riga viene controllata prima che sia scritto qualcosa ([come funziona](Guida-utente#importare-dati-da-un-file)). Le fatture che i Suoi clienti non hanno ancora pagato non si importano. Le incassi nel vecchio sistema finché non sono pagate; in DesKilo comincia con un elenco di fatture vuoto.
 
@@ -101,7 +101,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](Guida-utente#che-tipo-di-attività-è) · [Attivare o disattivare interi processi](Guida-utente#attivare-o-disattivare-interi-processi)
 
 <!-- anchor: setup.kind.activities -->
-### Quali corsi e sedute offri?
+### Quali corsi e sedute offre?
 
 **Destinatari:** Proprietario · Comproprietario
 
@@ -109,7 +109,7 @@ Vuole che l’app parli con le parole di ciò che insegna o cura. Dove **Lezioni
 
 **Passaggi**
 
-1. Sotto i due elenchi, vada a **Quali corsi e sedute offri?** I tipi stanno sotto **Studio**, **Ambulatorio** e **Salone**; quelli del tipo scelto sono già aperti.
+1. Sotto i due elenchi, vada a **Quali corsi e sedute offre?** I tipi stanno sotto **Studio**, **Ambulatorio** e **Salone**; quelli del tipo scelto sono già aperti.
 2. Spunti tutto ciò che offre, per esempio **Scuola di lingue** e **Scuola di musica**.
 3. Sotto un tipo spuntato, spunti le categorie con cui iniziare, come **Principianti** e **Conversazione** (facoltativo).
 4. Tocchi **Usa questo**.

@@ -52,7 +52,7 @@ La primera pregunta de la configuración no trata de plantas ni de tarifas: es *
 
 En este capítulo:
 - [¿Qué tipo de negocio es?](#qué-tipo-de-negocio-es)
-- [¿Qué actividades ofreces?](#qué-actividades-ofreces)
+- [¿Qué actividades ofrece?](#qué-actividades-ofrece)
 - [Lo que un negocio sin plazas no recibe](#lo-que-un-negocio-sin-plazas-no-recibe)
 - [Un ejemplo completo: una consulta sin plazas](#un-ejemplo-completo-una-consulta-sin-plazas)
 
@@ -82,7 +82,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 
 1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business) o el paso **Nombre, país y zona horaria** de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
-3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Si el negocio da clases o citas, debajo de las listas está [¿Qué actividades ofreces?](#qué-actividades-ofreces) Después pulse **Usar esto**.
+3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Si el negocio da clases o citas, debajo de las listas está [¿Qué actividades ofrece?](#qué-actividades-ofrece) Después pulse **Usar esto**.
 
 **¿Listas de otro programa?** La guía de configuración lo pregunta al final cuando usted puede importar algo. Desde ahí se llega a [Importar datos de un archivo](https://fdittgen-png.github.io/deskilo/#/settings/master-data/files): sus clientes, sus proveedores y sus mercancías vienen de tablas, y cada línea se comprueba antes de que se escriba nada ([cómo funciona](Guia-de-usuario#importar-datos-de-un-archivo)). Las facturas que sus clientes aún no han pagado no se importan. Cóbrelas en el sistema anterior hasta que estén pagadas; en DesKilo empieza con una lista de facturas vacía.
 
@@ -101,7 +101,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La ap
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](Guia-de-usuario#qué-tipo-de-negocio-es) · [Activar o desactivar procesos enteros](Guia-de-usuario#activar-o-desactivar-procesos-enteros)
 
 <!-- anchor: setup.kind.activities -->
-### ¿Qué actividades ofreces?
+### ¿Qué actividades ofrece?
 
 **Público:** Propietario · Copropietario
 
@@ -109,7 +109,7 @@ Quiere que la aplicación hable con las palabras de lo que usted enseña o trata
 
 **Pasos**
 
-1. Debajo de las dos listas, vaya a **¿Qué actividades ofreces?** Los tipos de actividad están en **Estudio**, **Consulta** y **Salón**; los del tipo de negocio elegido ya están abiertos.
+1. Debajo de las dos listas, vaya a **¿Qué actividades ofrece?** Los tipos de actividad están en **Estudio**, **Consulta** y **Salón**; los del tipo de negocio elegido ya están abiertos.
 2. Marque todas las que ofrece, por ejemplo **Escuela de idiomas** y **Escuela de música**.
 3. Debajo de un tipo marcado, marque las categorías con las que quiere empezar, como **Principiantes** y **Conversación** (opcional).
 4. Pulse **Usar esto**.

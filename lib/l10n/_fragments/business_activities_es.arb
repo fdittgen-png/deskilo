@@ -1,7 +1,7 @@
 {
   "@@locale": "es",
-  "businessActivitiesTitle": "¿Qué actividades ofreces?",
-  "businessActivitiesHint": "Marca todo lo que ofreces. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.",
+  "businessActivitiesTitle": "¿Qué actividades ofrece?",
+  "businessActivitiesHint": "Marque todo lo que ofrece. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.",
   "businessActivityThere": "Ya existe",
   "businessActivityNameWithKind": "{starter} ({kind})",
   "businessActivitiesNotSaved": "No guardado: {names}. El motivo aparece junto a cada uno.",
