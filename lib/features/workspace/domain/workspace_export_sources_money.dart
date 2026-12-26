@@ -74,6 +74,7 @@ const List<ExportSource> workspaceOrderExportSources = [
   ExportSource.everyColumn('charge_codes'),
   ExportSource.everyColumn('customer_item_codes'),
   ExportSource.everyColumn('goods_delivery_line_codes'),
+  ExportSource.everyColumn('customer_quote_deposits'),
 ];
 
 /// The files a business brought from another system, and their lines: the key there beside the record made here.

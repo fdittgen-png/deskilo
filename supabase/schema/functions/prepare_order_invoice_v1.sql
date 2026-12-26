@@ -63,11 +63,11 @@ begin
   perform set_config('deskilo.order_invoicing', '', true);
   return jsonb_build_object(
     'draft_id', v_draft.id, 'draft_revision', v_draft.revision, 'order_revision', v_rev.revision,
-    'preview', v_preview,
+    'preview', v_preview, 'deposit', public.quote_deposit_json(v_o.origin_quote_id),
     -- the authoritative difference between what the order froze and what would be issued now
     'accepted_total_cents', v_rev.frozen #>> '{totals,total_cents}',
-    'context_changed', (v_preview #>> '{preview,total_cents}') is distinct from (v_rev.frozen #>> '{totals,total_cents}')
-                       or (v_preview #> '{preview,vat_totals}') is distinct from (v_rev.frozen #> '{totals,vat_totals}'),
+    'context_changed', (v_preview #>> '{preview,total_cents}') is distinct from (public.document_totals_less_deposit(v_rev.frozen -> 'totals', v_preview #> '{preview,lines}') ->> 'total_cents')
+                       or (v_preview #> '{preview,vat_totals}') is distinct from (public.document_totals_less_deposit(v_rev.frozen -> 'totals', v_preview #> '{preview,lines}') -> 'vat_totals'),
     'review_digest', encode(sha256(convert_to(coalesce((v_preview -> 'preview')::text, ''), 'UTF8')), 'hex'));
 end
 $function$

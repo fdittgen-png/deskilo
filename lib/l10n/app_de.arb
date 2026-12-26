@@ -24460,6 +24460,10 @@
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
   "refusalQuantityDecimals": "Zeile {line}: Eine Menge hat höchstens sechs Nachkommastellen.",
+  "refusalQuoteDepositCountry": "Eine Anzahlungsrechnung zu einem Angebot ist im Land Ihres Unternehmens nicht verfügbar. Stellen Sie das Angebot im Ganzen in Rechnung.",
+  "@refusalQuoteDepositCountry": {
+    "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
   "refusalReceiptLineTwice": "Zeile {line} steht zweimal in dieser Lieferung: Erfassen Sie sie nur einmal.",
   "refusalReceiptQuantities": "Zeile {line}: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.",
   "refusalReceiptRejectionReason": "Geben Sie an, warum die Ware der Zeile {line} abgelehnt wird.",

@@ -24460,6 +24460,10 @@
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
   "refusalQuantityDecimals": "Ligne {line} : une quantité a six décimales au plus.",
+  "refusalQuoteDepositCountry": "La facture d'acompte sur un devis n'est pas disponible dans le pays de votre entreprise. Facturez le devis en entier.",
+  "@refusalQuoteDepositCountry": {
+    "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
   "refusalReceiptLineTwice": "La ligne {line} figure deux fois dans cette livraison : saisissez-la une seule fois.",
   "refusalReceiptQuantities": "Ligne {line} : acceptés et refusés ensemble ne dépassent pas ce qui reste à recevoir, et quelque chose doit arriver.",
   "refusalReceiptRejectionReason": "Indiquez pourquoi les marchandises de la ligne {line} sont refusées.",
