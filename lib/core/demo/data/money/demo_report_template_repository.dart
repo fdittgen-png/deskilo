@@ -5,6 +5,7 @@ import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_template_repository.dart';
 
 import '../demo_money.dart';
+import '../demo_workspace_domain.dart';
 
 /// #2591 — the demo's report template and the image library, answered from
 /// one space's in-memory money store ([DemoMoney]); every other port
@@ -19,11 +20,27 @@ class DemoReportTemplates implements ReportTemplateRepository {
     String workspaceId,
   ) async => _m.pdfTemplate;
 
+  /// Every text [template] holds, in whichever document or language. The place of the address stands beside them and is
+  /// written by another page.
+  static Set<String> _words(InvoicePdfTemplate template) {
+    Iterable<String> within(Object? value) => switch (value) {
+      final String text when text.isNotEmpty => [text],
+      final Map<Object?, Object?> map => map.values.expand(within),
+      final List<Object?> list => list.expand(within),
+      _ => const [],
+    };
+    return within({...template.toJson()}..remove(InvoicePdfTemplate.keyAddressWindow)).toSet();
+  }
+
   @override
   Future<void> setInvoicePdfTemplate(
     String workspaceId,
     InvoicePdfTemplate template,
   ) async {
+    if (!_words(_m.pdfTemplate).containsAll(_words(template))) {
+      _m.functions?.require(WorkspaceFeature.invoicePdfTemplate, workspaceId,
+          oneOf: const [WorkspacePermission.designDocuments]);
+    }
     _m.pdfTemplate = template;
   }
 

@@ -25,6 +25,7 @@ import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../seed/demo_studio_course.dart' show demoStudioCoursePriceMinor, demoStudioCourseServiceId;
 import 'demo_bank_domain.dart' show BankEntryToPost;
+import 'demo_feature_gate.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'lease_commitment_repository.dart';
@@ -535,6 +536,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The rates of the businesses made in the Demo, by their id: such a business starts with its own country's, and
   /// leaves those of the business beside it as they are.
   final Map<String, List<VatRate>> vatRatesOfCreated = {};
+
+  /// The functions of the business, asked before something new is written; the Demo wires it once the space is seeded, a
+  /// test that wires none has every function.
+  DemoMoneyFunctions? functions;
 
   /// Gives the business [workspaceId] made in the Demo the [rates] it starts with.
   Future<void> keepRatesOfCreated(String workspaceId, List<VatRate> rates) {

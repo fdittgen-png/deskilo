@@ -154,6 +154,14 @@ class MoneyViewData {
       mayIssueInvoices(ref) || purchasePermissionNames(ref).contains('viewFinances');
   static bool mayManageBillingCustomers(WidgetRef ref) => ref.watch(mayManageBillingCustomersProvider);
 
+  /// Whether the person may add a customer now: the right to, in a business that keeps customers.
+  static bool mayAddBillingCustomer(WidgetRef ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.billingCustomers) &&
+      mayManageBillingCustomers(ref);
+
+  /// Whether the business reminds of what is not paid: only then may the rules of the reminders be changed.
+  static bool remindersOn(WidgetRef ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.dunning);
+
   /// Whether the person may add to the business's own lists: a service category, for one.
   static bool mayChangeSettings(WidgetRef ref) => ref.watch(mayChangeSettingsProvider);
 

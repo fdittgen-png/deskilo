@@ -3,6 +3,7 @@ import 'package:deskilo/features/money/domain/document_numbering.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../demo_money.dart';
+import '../demo_workspace_domain.dart';
 
 /// #4880 -- the period a number of [s] belongs to on [at]: what makes a reset
 /// series start again at 1. Mirrors `number_sequence_period_key` over
@@ -134,6 +135,8 @@ class DemoDocumentNumbering implements DocumentNumbering {
     NumberSequence sequence, {
     int? raiseNextValueTo,
   }) async {
+    _m.functions?.require(WorkspaceFeature.numberSequences, workspaceId,
+        oneOf: const [WorkspacePermission.manageBilling]);
     final current = _seriesOf(_m, sequence.journal);
     if (raiseNextValueTo != null && raiseNextValueTo < current.nextValue) {
       throw StateError('a sequence never goes backwards');

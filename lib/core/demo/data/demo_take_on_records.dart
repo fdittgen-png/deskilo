@@ -237,7 +237,8 @@ class DemoTakeOnRecords implements InMemoryTakeOnRecords {
     final capacity = row.values?['capacity'];
     final party = customers.of(workspaceId).where((p) => p.subjectId == former).firstOrNull;
     if (party == null) {
-      return customers.create(workspaceId, draft, requestId: _request(TakeOnKind.customers, row), capacity: capacity);
+      final requestId = _request(TakeOnKind.customers, row);
+      return customers.createFromFile(workspaceId, draft, requestId: requestId, capacity: capacity);
     }
     final saved = await customers.save(
       workspaceId,

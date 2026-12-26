@@ -72,7 +72,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
     ['bi_export_snapshot_v1'],
     'the workbook of all data and the analyses as a table',
   ),
-  WorkspaceFeature.invoicePdfTemplate: ShownNoMore("the owner's words before and after the lines of an invoice"),
+  WorkspaceFeature.invoicePdfTemplate: Refuses(
+    ['set_invoice_pdf_template'],
+    "the owner's words before and after the lines of an invoice",
+  ),
   WorkspaceFeature.invoiceAddressWindow: ShownNoMore('the place of the recipient where a window envelope shows it'),
   WorkspaceFeature.documents: ShownNoMore('the library of documents and its entry in the menu and in the settings'),
   WorkspaceFeature.regionalFormats: ShownNoMore("the member's own choice of numbers, dates, clock and time zone"),
