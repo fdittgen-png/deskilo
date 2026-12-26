@@ -208,7 +208,8 @@ $fn$;
 revoke execute on function public.customer_statement_items_of(uuid, uuid[], timestamptz) from public, anon, authenticated;
 
 -- What stands on the statement of one customer: the lines above, asked for one.
--- restates 1325
+-- restates 1299
+-- (as 1315 and 1325 patched it; the body moved into the function above)
 create or replace function public.customer_statement_items(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamptz)
 returns table (currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamptz, sort_key text, line jsonb)
 language sql stable security definer set search_path = public as $fn$
