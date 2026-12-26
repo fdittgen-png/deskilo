@@ -1,7 +1,5 @@
-# restates mcp_execute_v1 (1306), mcp_outcome_of (1299) and set_role_permissions (0180, patched by 0195, 0255 and 0745)
-# from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every patch
-# since; against them the change is the refusal DKG01 handed on to the assistant (2 lines and 1 line) and the question
-# whether the roles are switched on (1 line), and its other two refusals with their code. pgTAP 1400 runs each changed line; 51, 259 and 319 keep their answers.
+# restates mcp_execute_v1 (1306) and mcp_outcome_of (1299) from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carry every patch since; against them the change is the refusal DKG01
+# handed on to the assistant (2 lines and 1 line). pgTAP 1400 runs each changed line; 51, 259 and 319 keep their answers.
 mcp_execute_v1@1400
 mcp_outcome_of@1400
-set_role_permissions@1400

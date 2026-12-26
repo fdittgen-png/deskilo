@@ -5,7 +5,7 @@
 -- refusing one answers DKG01 with the key of the switch, a working one still goes through, and somebody without the
 -- right hears that first and learns nothing about the switch.
 begin;
-select plan(107);
+select plan(102);
 
 create temp table door (n int primary key, feature text, name text, who text, call text, works text);
 insert into door (n, feature, name, who, call, works) values
@@ -84,43 +84,37 @@ insert into door (n, feature, name, who, call, works) values
  (25, 'roleManagement', 'request_matrix_permission', 'a1',
   $c$select public.request_matrix_permission('00000000-0000-4000-8000-0000005470b1', 'member', 'makeReservations', true)$c$,
   null),
- (26, 'roleManagement', 'set_role_permissions', 'a1',
-  $c$select public.set_role_permissions('00000000-0000-4000-8000-0000005470b1', 'member', array['makeReservations'])$c$,
-  null),
- (27, 'roleManagement', 'set_role_permission', 'a1',
-  $c$select public.set_role_permission('00000000-0000-4000-8000-0000005470b1', 'member', 'makeReservations', true)$c$,
-  null),
- (28, 'memberNotifications', 'create_group_conversation', 'a1',
+ (26, 'memberNotifications', 'create_group_conversation', 'a1',
   $c$select public.create_group_conversation('00000000-0000-4000-8000-0000005470b1', 'New group', array['00000000-0000-4000-8000-0000005470c2']::uuid[])$c$,
   null),
- (29, 'memberNotifications', 'direct_conversation', 'a1',
+ (27, 'memberNotifications', 'direct_conversation', 'a1',
   $c$select public.direct_conversation('00000000-0000-4000-8000-0000005470b1', '00000000-0000-4000-8000-0000005470c3')$c$,
   null),
- (30, 'memberNotifications', 'direct_conversation', 'a1',
+ (28, 'memberNotifications', 'direct_conversation', 'a1',
   $c$select public.direct_conversation('00000000-0000-4000-8000-0000005470b1', '00000000-0000-4000-8000-0000005470c2')$c$,
   'it only finds the conversation these two have'),
- (31, 'memberNotifications', 'send_conversation_message', 'a1',
+ (29, 'memberNotifications', 'send_conversation_message', 'a1',
   $c$select public.send_conversation_message('00000000-0000-4000-8000-0000005470d2', 'An answer')$c$,
   null),
- (32, 'memberNotifications', 'send_conversation_message_v2', 'a1',
+ (30, 'memberNotifications', 'send_conversation_message_v2', 'a1',
   $c$select public.send_conversation_message_v2('00000000-0000-4000-8000-0000005470d2', 'An answer', '00000000-0000-4000-8000-0000005470f1')$c$,
   null),
- (33, 'memberNotifications', 'add_conversation_participant', 'a1',
+ (31, 'memberNotifications', 'add_conversation_participant', 'a1',
   $c$select public.add_conversation_participant('00000000-0000-4000-8000-0000005470d2', '00000000-0000-4000-8000-0000005470c3')$c$,
   null),
- (34, 'memberNotifications', 'send_member_note', 'a1',
+ (32, 'memberNotifications', 'send_member_note', 'a1',
   $c$select public.send_member_note('00000000-0000-4000-8000-0000005470b1', '00000000-0000-4000-8000-0000005470c2', 'A note')$c$,
   null),
- (35, 'memberNotifications', 'forward_message', 'a1',
+ (33, 'memberNotifications', 'forward_message', 'a1',
   $c$select public.forward_message('account_message', '00000000-0000-4000-8000-0000005470d4', 'conversation', '00000000-0000-4000-8000-0000005470d2')$c$,
   null),
- (36, 'memberNotifications', 'leave_conversation', 'a1',
+ (34, 'memberNotifications', 'leave_conversation', 'a1',
   $c$select public.leave_conversation('00000000-0000-4000-8000-0000005470d2')$c$,
   'it ends a conversation for the one who leaves'),
- (37, 'messageForwarding', 'set_message_forward_lock', 'a1',
+ (35, 'messageForwarding', 'set_message_forward_lock', 'a1',
   $c$select public.set_message_forward_lock('member_note', '00000000-0000-4000-8000-0000005470d3', true)$c$,
   'it protects what its author wrote'),
- (38, 'memberDataExport', 'submit_rights_request', 'a1',
+ (36, 'memberDataExport', 'submit_rights_request', 'a1',
   $c$select public.submit_rights_request('00000000-0000-4000-8000-0000005470b1', 'access', 'All of it')$c$,
   'it is a legal right');
 grant select on door to authenticated;
@@ -226,6 +220,12 @@ select is(array(select r from unnest(array['anon', 'authenticated']) r
 select is(array(select r from unnest(array['anon', 'authenticated']) r
                  where has_function_privilege(r, 'public.managed_access_names_somebody(jsonb)', 'execute')), '{}'::text[],
   'who is named is asked by functions of the server only');
+
+-- the rights of a role are written by the two functions that ask who validates, and by nothing a person can call
+select is(array(select r || ' ' || f from unnest(array['anon', 'authenticated']) r,
+                       unnest(array['public.set_role_permissions(uuid, text, text[])', 'public.set_role_permission(uuid, text, text, boolean)']) f
+                 where has_function_privilege(r, f, 'execute')), '{}'::text[],
+  'the rights of a role are written by functions of the server only');
 
 -- a change of the rights that was asked for while the switch was on is still decided, and applied
 select pg_temp.switch('roleManagement', false);

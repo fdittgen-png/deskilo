@@ -225,51 +225,10 @@ begin
 end
 $patch$;
 
--- set_role_permissions: the same write without the question who decides; only the two above call it. Stated whole from its
--- live definition, which carries what was patched into it since; its other two refusals name
--- their code, as those of one right do.
--- restates 0180
-CREATE OR REPLACE FUNCTION public.set_role_permissions(p_workspace_id uuid, p_role text, p_permissions text[])
- RETURNS void
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_catalog text[] := public.role_permission_catalog();
-  v_perm text;
-begin
-  if not public.has_permission(p_workspace_id, 'manageRoles') then
-    raise exception 'only role managers may edit permissions' using errcode = 'DKN01';
-  end if;
-  perform public.require_feature(p_workspace_id, 'roleManagement');
-  if p_role not in ('co_owner','admin','member') then
-    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
-  end if;
-  foreach v_perm in array coalesce(p_permissions, '{}') loop
-    if not (v_perm = any(v_catalog)) then
-      raise exception 'unknown permission %', v_perm using errcode = 'DKN02', detail = 'permission';
-    end if;
-  end loop;
-  update public.workspaces set role_permissions = jsonb_set(coalesce(role_permissions, '{}'::jsonb), array[p_role], coalesce(to_jsonb(p_permissions), '[]'::jsonb))
-   where id = p_workspace_id;
-end $function$;
-
--- set_role_permission: the same for one right
-do $patch$
-declare
-  v_def text;
-begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_role_permission(uuid, text, text, boolean)'::regprocedure),
-    $o$  if p_role not in ('co_owner','admin','member') then$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'roleManagement');
-  if p_role not in ('co_owner','admin','member') then$n$);
-  if v_def is null then
-    raise exception '1400: the set_role_permission anchor is not found exactly once' using errcode = 'P0001';
-  end if;
-  execute v_def;
-end
-$patch$;
+-- The two functions that write the rights of a role are called by the two above and by nobody else: those ask whether
+-- somebody has to validate the change, and keep it in the history.
+revoke execute on function public.set_role_permissions(uuid, text, text[]) from public, anon, authenticated;
+revoke execute on function public.set_role_permission(uuid, text, text, boolean) from public, anon, authenticated;
 
 -- create_group_conversation: a new group
 do $patch$
@@ -469,7 +428,6 @@ begin
 end;
 $function$;
 revoke execute on function public.mcp_execute_v1(uuid, uuid, text, jsonb, uuid) from public, anon;
-revoke execute on function public.set_role_permissions(uuid, text, text[]) from public, anon;
 
 -- mcp_outcome_of: and says why. Stated whole from its live definition.
 -- restates 1299: 1 of 22 lines change
