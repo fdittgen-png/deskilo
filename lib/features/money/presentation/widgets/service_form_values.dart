@@ -9,6 +9,7 @@ import '../../../../core/failure/item_column.dart';
 import '../../../../core/failure/moved_value.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/app_format.dart';
+import '../../../../core/ui/moved_values.dart';
 import '../../application/save_service.dart';
 import '../../domain/service_item.dart';
 import '../../domain/service_saved_values.dart';
@@ -110,6 +111,21 @@ class ServiceFormValues extends ChangeNotifier {
     );
   }
 
+  /// The columns a save leaves as they are stored although the fields say something else: values the person took over from
+  /// somebody else that have no field on the screen, or that stand behind another choice of the session's fields. The
+  /// dates of a promotion are not among them: without its price it has none, and the server keeps none.
+  Set<String> leftAlone(MovedValues moved) => {...moved.left, ...moved.taken.intersection(_hiddenInSession)};
+
+  /// The columns of the session that its fields do not show as it is offered now.
+  Set<String> get _hiddenInSession {
+    final facts = session.facts;
+    return {
+      if (!facts.offered) ...{'usual_capacity', 'level', 'room_kind', 'delivery'},
+      if (!facts.joinable) 'session_join',
+      if (facts.offeredAs != ServiceOffer.appointment) ...AppointmentTimes.business.toRow().keys,
+    };
+  }
+
   /// Puts [value], stored by somebody else, into its field; everything else typed stays.
   void put(MovedValue value, AppFormat format) {
     final now = value.now;
@@ -138,9 +154,14 @@ class ServiceFormValues extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Shows a group of fields anew with [value] in it and the rest of the group as it was typed.
+  /// The values of the groups taken over so far, by column.
+  final Map<String, Object?> _takenOver = {};
+
+  /// Shows a group of fields anew with [value] in it and the rest of the group as it was typed; where something typed
+  /// cannot be read, as the form was opened with it and with what was taken over since.
   void _putInGroup(MovedValue value, AppFormat format) {
-    final seen = service!;
+    final seen = serviceWithValues(service!, _takenOver);
+    _takenOver[value.column] = value.now;
     final group = serviceWithValues(
       seen.copyWith(
         session: session.facts,

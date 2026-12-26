@@ -232,7 +232,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   /// Sends [draft]: a new service, or what it makes different of the one the form was opened with.
   Future<ServiceItem> _save(ServiceDraft draft) {
     final saver = ref.read(saveServiceProvider);
-    final (told, left) = (_moved.told, _moved.left);
+    final (told, left) = (_moved.told, _held.leftAlone(_moved));
     if (widget.goods) return saver.changeBesideGoods(widget.service!, draft, told: told, left: left);
     return saver.save(
       widget.workspaceId,

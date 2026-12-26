@@ -36,6 +36,9 @@ class MovedValues extends ChangeNotifier {
   /// By column, the values the person was told of and decided about: the next save counts them as seen.
   final Map<String, Object?> told = {};
 
+  /// The columns whose stored value was taken and not decided about otherwise since.
+  Set<String> get taken => Set.unmodifiable(_taken);
+
   /// The columns whose stored value was taken and that have no field on the screen: the next save leaves them alone.
   Set<String> get left => {for (final column in _taken) if (!_places.containsKey(column)) column};
 
