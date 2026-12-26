@@ -67,6 +67,13 @@ begin
   end if;
 
   -- The workspace's own columns: only the keys the file carries change.
+  if v_ws ? 'feature_flags' then
+    perform public.feature_flags_write(p_workspace_id, public.imported_feature_flags(v_ws->'feature_flags'), null,
+      coalesce(nullif(current_setting('deskilo.choice_source', true), '')::jsonb,
+               jsonb_build_object('source', case when coalesce(current_setting('deskilo.deploying', true), '') = ''
+                                                 then 'file' else 'deployment' end)),
+      null, true);
+  end if;
   update public.workspaces w set
     address = case when v_ws ? 'address' then v_ws->>'address' else w.address end,
     street = case when v_ws ? 'street' then v_ws->>'street' else w.street end,
@@ -100,7 +107,6 @@ begin
     invoice_legal = case when v_ws ? 'invoice_legal' then v_ws->'invoice_legal' else w.invoice_legal end,
     role_permissions = case when v_ws ? 'role_permissions' then public.guarded_role_permissions(p_workspace_id, v_ws->'role_permissions', w.role_permissions) else w.role_permissions end,
     invoice_pdf_template = case when v_ws ? 'invoice_pdf_template' then v_ws->'invoice_pdf_template' else w.invoice_pdf_template end,
-    feature_flags = case when v_ws ? 'feature_flags' then public.imported_feature_flags(v_ws->'feature_flags') else w.feature_flags end,
     payment_instructions = case when v_ws ? 'payment_instructions' then v_ws->'payment_instructions' else w.payment_instructions end,
     lexicon = case when v_ws ? 'lexicon' then public.imported_lexicon(w.lexicon, v_ws->'lexicon', p_mode) else w.lexicon end,
     branding = case when v_ws ? 'branding' then public.imported_branding(w.branding, v_ws->'branding', p_mode) else w.branding end

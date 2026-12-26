@@ -28190,6 +28190,147 @@
   "@featureChangedMeanwhile": {
     "description": "#1851 B feature switch consent: featureChangedMeanwhile"
   },
+  "featureChoiceAssistantAccess": "{state, select, on{Switched on by hand on the page of the assistants’ access on {date}} other{Switched off by hand on the page of the assistants’ access on {date}}}",
+  "@featureChoiceAssistantAccess": {
+    "description": "In the detail of a function: the switch was set on the page that lets assistants in. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceByHand": "{state, select, on{Switched on by hand on {date}} other{Switched off by hand on {date}}}",
+  "@featureChoiceByHand": {
+    "description": "In the detail of a function: a person pressed the switch on Features. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceConfiguration": "{state, select, on{Came with the configuration {name}, version {version}, on {date}} other{Switched off with the configuration {name}, version {version}, on {date}}}",
+  "@featureChoiceConfiguration": {
+    "description": "In the detail of a function: a saved configuration was applied. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceCreation": "{state, select, on{Switched on when the business was created, on {date}} other{Switched off when the business was created, on {date}}}",
+  "@featureChoiceCreation": {
+    "description": "In the detail of a function: the business was created with this switch. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceDeployment": "{state, select, on{Came with the installation on {date}} other{Switched off with the installation on {date}}}",
+  "@featureChoiceDeployment": {
+    "description": "In the detail of a function: the switch came with the installation of the server. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceFile": "{state, select, on{Switched on with a configuration file on {date}} other{Switched off with a configuration file on {date}}}",
+  "@featureChoiceFile": {
+    "description": "In the detail of a function: the file of a configuration was read in. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceKind": "{state, select, on{Came with the kind of business {kind} on {date}} other{Switched off with the kind of business {kind} on {date}}}",
+  "@featureChoiceKind": {
+    "description": "In the detail of a function: the switches of a kind of business were taken over; kind is its name. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceNamed": "{line}, by {person}",
+  "@featureChoiceNamed": {
+    "description": "The line of who chose a switch, followed by the person who set it by hand",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoicePublicPage": "{state, select, on{Switched on by hand on the page “Public profile” on {date}} other{Switched off by hand on the page “Public profile” on {date}}}",
+  "@featureChoicePublicPage": {
+    "description": "In the detail of a function: the switch was set on the page of the public profile; the page keeps its name. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceSetup": "{state, select, on{Switched on with the setup on {date}} other{Switched off with the setup on {date}}}",
+  "@featureChoiceSetup": {
+    "description": "In the detail of a function: the setup in the app set the switch. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureChoiceSetupAssistant": "{state, select, on{Switched on with the setup through an assistant on {date}} other{Switched off with the setup through an assistant on {date}}}",
+  "@featureChoiceSetupAssistant": {
+    "description": "In the detail of a function: the setup through an assistant set the switch. state is on or off, date the day",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "featureClientRecordsDesc": "A customer's client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer's record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.",
   "@featureClientRecordsDesc": {
     "description": "#4182 what the feature does"

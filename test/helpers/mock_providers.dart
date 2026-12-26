@@ -242,6 +242,7 @@ import 'fake_reservation_repository.dart';
 import 'fake_vies_repository.dart';
 import 'in_memory_default_level_store.dart';
 import 'in_memory_fakes.dart';
+import 'in_memory_feature_choices.dart';
 import 'in_memory_feature_records.dart';
 import 'memory_recorder_log_backend.dart';
 import 'readiness_only_issue_drafts.dart';
@@ -331,6 +332,8 @@ List<Override> standardTestOverrides({
   SessionTimetableRepository? sessionTimetable,
   // how many records each function has; none unless a test says so
   FeatureRecordsReader? featureRecords,
+  // who chose each switch; nobody is named unless a test says so
+  FeatureChoicesReader? featureChoices,
   // #3633 -- the passes and memberships; none unless a test gives some
   SessionProductRepository? sessionProducts,
   // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
@@ -470,6 +473,7 @@ List<Override> standardTestOverrides({
   final moneyRepo = money ?? DemoMoney();
   return [
     featureRecordsReaderProvider.overrideWithValue(featureRecords ?? InMemoryFeatureRecords()),
+    featureChoicesReaderProvider.overrideWithValue(featureChoices ?? InMemoryFeatureChoices()),
     if (opensOnPlan)
       openingRouteProvider.overrideWith((ref) {
         final asked = platformOpeningRoute();

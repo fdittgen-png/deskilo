@@ -20,5 +20,16 @@
   "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
   "featureComesOnWith": "{feature}: geht mit {needs} an",
   "featureNeededHere": "Braucht die Funktion „{function}“, die ausgeschaltet ist.",
-  "featureNeededWho": "Einschalten kann sie der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“."
+  "featureNeededWho": "Einschalten kann sie der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“.",
+  "featureChoiceByHand": "{state, select, on{Von Hand eingeschaltet am {date}} other{Von Hand ausgeschaltet am {date}}}",
+  "featureChoicePublicPage": "{state, select, on{Von Hand eingeschaltet auf der Seite „Öffentliches Profil“ am {date}} other{Von Hand ausgeschaltet auf der Seite „Öffentliches Profil“ am {date}}}",
+  "featureChoiceAssistantAccess": "{state, select, on{Von Hand eingeschaltet auf der Seite für den Zugang der Assistenten am {date}} other{Von Hand ausgeschaltet auf der Seite für den Zugang der Assistenten am {date}}}",
+  "featureChoiceKind": "{state, select, on{Mit der Art des Geschäfts {kind} gekommen am {date}} other{Mit der Art des Geschäfts {kind} ausgeschaltet am {date}}}",
+  "featureChoiceSetup": "{state, select, on{Mit der Einrichtung eingeschaltet am {date}} other{Mit der Einrichtung ausgeschaltet am {date}}}",
+  "featureChoiceSetupAssistant": "{state, select, on{Mit der Einrichtung durch einen Assistenten eingeschaltet am {date}} other{Mit der Einrichtung durch einen Assistenten ausgeschaltet am {date}}}",
+  "featureChoiceConfiguration": "{state, select, on{Mit der Konfiguration {name}, Version {version}, gekommen am {date}} other{Mit der Konfiguration {name}, Version {version}, ausgeschaltet am {date}}}",
+  "featureChoiceFile": "{state, select, on{Mit einer Konfigurationsdatei eingeschaltet am {date}} other{Mit einer Konfigurationsdatei ausgeschaltet am {date}}}",
+  "featureChoiceCreation": "{state, select, on{Beim Anlegen des Unternehmens eingeschaltet am {date}} other{Beim Anlegen des Unternehmens ausgeschaltet am {date}}}",
+  "featureChoiceDeployment": "{state, select, on{Mit der Installation gekommen am {date}} other{Mit der Installation ausgeschaltet am {date}}}",
+  "featureChoiceNamed": "{line}, durch {person}"
 }

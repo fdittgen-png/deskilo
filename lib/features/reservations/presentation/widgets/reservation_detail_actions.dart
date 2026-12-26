@@ -8,8 +8,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/act_trace.dart';
@@ -40,6 +40,7 @@ import 'rental_invoiced_dialog.dart';
 import 'reservation_detail_sheet.dart';
 import 'reservation_edit_pickers.dart';
 import 'reservation_end_edges.dart';
+import 'reservation_longer_time.dart';
 import 'reservation_place_picker.dart';
 import 'reservation_time_picker.dart';
 import 'series_result_dialog.dart';
@@ -138,6 +139,13 @@ class ReservationDetailActions {
     );
   }
 
+  /// Whether the server refused with [error] because the booking of places was switched off since the page read it. A rental
+  /// on an invoice and a business left meanwhile say another reason themselves.
+  Future<bool> _placesWentOff(WidgetRef ref, Object error) async =>
+      error is! StaleReservationContext &&
+      rentalInvoicedMoveOf(error) == null &&
+      await neededFunctionWentOff(ref, NeededFunction.placeBooking);
+
   /// The question before an action: a phone sheet, or a short task.
   Future<T?> _ask<T>(BuildContext context, WidgetBuilder builder) => inPane
       ? showTask<T>(context, size: TaskSize.short, builder: builder)
@@ -176,7 +184,7 @@ class ReservationDetailActions {
     final repeats = r.seriesId != null && r.memberId == ref.read(myMemberProvider).value?.id;
     final choice = goAhead.asked && !repeats
         ? CancelScope.thisOne
-        : await _askScope(context, repeats: repeats, question: question);
+        : await _ask<CancelScope>(context, (_) => CancelScopeQuestion(question: question, repeats: repeats));
     if (choice == null || !context.mounted) return;
     // the task recorder: the attempt before, its answer after, wherever this sheet was opened from
     final recorded = taskObserver.attempt(BookingActions.cancelReservation);
@@ -217,44 +225,6 @@ class ReservationDetailActions {
       AppSnack.success(context, l10n.reservationCancelledSnack);
     }
     goAhead.cancelled();
-  }
-
-  /// Asks what to cancel: this booking, or when it [repeats] also those after it.
-  Future<CancelScope?> _askScope(BuildContext context, {required bool repeats, required String question}) {
-    final l10n = context.l10n;
-    return _ask<CancelScope>(
-      context,
-      (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(title: Text(question, key: const ValueKey('reservation-cancel-question'))),
-            ListTile(
-              key: const ValueKey(
-                'reservation-detail-sheet-plan-cancel-reservation-button',
-              ),
-              leading: const Icon(Icons.event_busy_outlined),
-              title: Text(
-                repeats ? l10n.calendarCancelOccurrence : l10n.planCancelReservationButton,
-              ),
-              onTap: () => Navigator.of(sheetContext).pop(CancelScope.thisOne),
-            ),
-            if (repeats)
-              ListTile(
-                key: const ValueKey(
-                  'reservation-detail-sheet-calendar-cancel-following',
-                ),
-                leading: const Icon(Icons.fast_forward_outlined),
-                title: Text(l10n.calendarCancelFollowing),
-                onTap: () =>
-                    Navigator.of(sheetContext)
-                        .pop(CancelScope.thisAndFollowing),
-              ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-        ),
-      ),
-    );
   }
 
   // ── edit ──
@@ -310,7 +280,20 @@ class ReservationDetailActions {
       if (!context.mounted) return;
     }
 
-    final picked = window;
+    return _saveTimes(context, ref, window, pattern);
+  }
+
+  /// Gives the booking the time [picked], as a repeat with a [pattern]. A longer time asks for the booking of places first,
+  /// and again when that was switched off while the page was open.
+  Future<void> _saveTimes(BuildContext context, WidgetRef ref, HalfDayWindow picked, SeriesPattern? pattern) async {
+    final l10n = context.l10n;
+    final granularity = _granularity;
+    final longer = takesMoreOfThePlace(reservation, picked);
+    if (longer && !placesAreBooked(ref)) {
+      final go = await _ask<bool>(context, (_) => ReservationLongerTime(window: picked));
+      if (go != true || !context.mounted) return;
+    }
+
     final RescheduleOutcome outcome;
     try {
       // #1394 — with a pattern this is `convert_to_series` (0224): ONE
@@ -322,7 +305,7 @@ class ReservationDetailActions {
       outcome = await _run(
         (repo) => rescheduleReservation(
           repo,
-          r,
+          reservation,
           start: picked.start,
           end: picked.end,
           pattern: pattern,
@@ -342,6 +325,9 @@ class ReservationDetailActions {
         error: e,
         stackTrace: st,
       );
+      if (longer && await _placesWentOff(ref, e)) {
+        return context.mounted ? _saveTimes(context, ref, picked, pattern) : null;
+      }
       if (!context.mounted) return;
       // #574 — the server's own reason (granularity, one-place, quota),
       // not a generic "taken": the edit flow used to swallow it.
@@ -396,7 +382,7 @@ class ReservationDetailActions {
       AppSnack.info(context, l10n.reservationExtendLaterOnly);
       return;
     }
-    await _writeEnd(context, newEnd, granularity);
+    await _writeEnd(context, newEnd, granularity, needsPlaces: ref);
   }
 
   /// #638 — free the rest of the booking: shrink a RUNNING booking's end
@@ -443,11 +429,13 @@ class ReservationDetailActions {
   Future<void> _writeEnd(
     BuildContext context,
     DateTime newEnd,
-    BookingGranularity granularity,
-  ) => _write(
+    BookingGranularity granularity, {
+    WidgetRef? needsPlaces,
+  }) => _write(
     context,
     (repo) => changeReservationEnd(repo, reservation, end: newEnd),
     what: 'end change',
+    needsPlaces: needsPlaces,
     stepMinutes: granularity.stepMinutes,
     done: context.l10n.reservationUpdatedSnack,
   );
@@ -462,6 +450,7 @@ class ReservationDetailActions {
       context,
       (repo) => moveReservationToSeat(repo, reservation, seatId: seatId),
       what: 'move',
+      needsPlaces: ref,
       done: context.l10n.reservationMovedSnack,
     );
   }
@@ -469,12 +458,15 @@ class ReservationDetailActions {
   /// Runs one change [command] ([what] names it in the trace) on the opened
   /// context. A refusal goes through [_changeRefused] like every
   /// neighbouring action ([stepMinutes] the grid it may name); success
-  /// refreshes the screens, pops the sheet and says [done].
+  /// refreshes the screens, pops the sheet and says [done]. A change that
+  /// [needsPlaces] says nothing when these were switched off meanwhile: its
+  /// button has read that again and says so.
   Future<void> _write(
     BuildContext context,
     Future<Object?> Function(ReservationRepository r) command, {
     required String what,
     int? stepMinutes,
+    WidgetRef? needsPlaces,
     required String done,
   }) async {
     try {
@@ -486,6 +478,7 @@ class ReservationDetailActions {
         error: e,
         stackTrace: st,
       );
+      if (needsPlaces != null && await _placesWentOff(needsPlaces, e)) return;
       if (!context.mounted) return;
       return _changeRefused(context, e, stepMinutes: stepMinutes);
     }

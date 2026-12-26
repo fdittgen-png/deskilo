@@ -24,8 +24,8 @@ begin
       message = 'the features changed since they were read: mcpAccess';
   end if;
   if v_before is distinct from p_enabled then
-    update public.workspaces set feature_flags = v_current || jsonb_build_object('mcpAccess', p_enabled)
-     where id = p_workspace_id;
+    perform public.feature_flags_write(p_workspace_id, jsonb_build_object('mcpAccess', p_enabled), null,
+      '{"source": "by_hand", "place": "assistant_access"}'::jsonb);
     insert into public.database_authority_audit (installation_id, action, actor, detail)
     values (public.installation_id(),
             case when p_enabled then 'workspace_mcp_access_on' else 'workspace_mcp_access_off' end,

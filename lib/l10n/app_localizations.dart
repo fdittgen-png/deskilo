@@ -32290,6 +32290,77 @@ abstract class AppLocalizations {
   /// **'The features changed meanwhile, so nothing was written. Check the list and switch again.'**
   String get featureChangedMeanwhile;
 
+  /// In the detail of a function: the switch was set on the page that lets assistants in. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on by hand on the page of the assistants’ access on {date}} other{Switched off by hand on the page of the assistants’ access on {date}}}'**
+  String featureChoiceAssistantAccess(String state, String date);
+
+  /// In the detail of a function: a person pressed the switch on Features. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on by hand on {date}} other{Switched off by hand on {date}}}'**
+  String featureChoiceByHand(String state, String date);
+
+  /// In the detail of a function: a saved configuration was applied. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Came with the configuration {name}, version {version}, on {date}} other{Switched off with the configuration {name}, version {version}, on {date}}}'**
+  String featureChoiceConfiguration(
+    String state,
+    String name,
+    String version,
+    String date,
+  );
+
+  /// In the detail of a function: the business was created with this switch. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on when the business was created, on {date}} other{Switched off when the business was created, on {date}}}'**
+  String featureChoiceCreation(String state, String date);
+
+  /// In the detail of a function: the switch came with the installation of the server. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Came with the installation on {date}} other{Switched off with the installation on {date}}}'**
+  String featureChoiceDeployment(String state, String date);
+
+  /// In the detail of a function: the file of a configuration was read in. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on with a configuration file on {date}} other{Switched off with a configuration file on {date}}}'**
+  String featureChoiceFile(String state, String date);
+
+  /// In the detail of a function: the switches of a kind of business were taken over; kind is its name. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Came with the kind of business {kind} on {date}} other{Switched off with the kind of business {kind} on {date}}}'**
+  String featureChoiceKind(String state, String kind, String date);
+
+  /// The line of who chose a switch, followed by the person who set it by hand
+  ///
+  /// In en, this message translates to:
+  /// **'{line}, by {person}'**
+  String featureChoiceNamed(String line, String person);
+
+  /// In the detail of a function: the switch was set on the page of the public profile; the page keeps its name. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on by hand on the page “Public profile” on {date}} other{Switched off by hand on the page “Public profile” on {date}}}'**
+  String featureChoicePublicPage(String state, String date);
+
+  /// In the detail of a function: the setup in the app set the switch. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on with the setup on {date}} other{Switched off with the setup on {date}}}'**
+  String featureChoiceSetup(String state, String date);
+
+  /// In the detail of a function: the setup through an assistant set the switch. state is on or off, date the day
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, on{Switched on with the setup through an assistant on {date}} other{Switched off with the setup through an assistant on {date}}}'**
+  String featureChoiceSetupAssistant(String state, String date);
+
   /// #4182 what the feature does
   ///
   /// In en, this message translates to:
