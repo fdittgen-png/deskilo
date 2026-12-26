@@ -2653,6 +2653,7 @@ constraint profiles.profiles_whatsapp_check CHECK (((whatsapp = ''::text) OR (wh
 constraint profiles.profiles_whatsapp_typed_check CHECK ((char_length(whatsapp_typed) <= 40))
 constraint profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint project_entries.project_entries_bill_fkey FOREIGN KEY (bill) REFERENCES purchase_documents(id)
+constraint project_entries.project_entries_billable_kind CHECK ((billable OR (kind = ANY (ARRAY['Time'::text, 'Sale'::text]))))
 constraint project_entries.project_entries_check1 CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))
 constraint project_entries.project_entries_check4 CHECK (((kind = ANY (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NULL)))
 constraint project_entries.project_entries_check5 CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost IS NULL)))
@@ -2660,7 +2661,9 @@ constraint project_entries.project_entries_cost_check CHECK ((cost > (0)::numeri
 constraint project_entries.project_entries_cost_net_check CHECK ((cost_net > (0)::numeric))
 constraint project_entries.project_entries_event_done CHECK (((kind = 'Event'::text) OR (done_on IS NULL)))
 constraint project_entries.project_entries_event_supplier CHECK (((kind <> 'Event'::text) OR (supplier IS NULL)))
+constraint project_entries.project_entries_goods_sale CHECK (((kind = 'Sale'::text) OR (num_nonnulls(quantity, unit, item, variant) = 0)))
 constraint project_entries.project_entries_invoice_fkey FOREIGN KEY (invoice) REFERENCES standalone_invoice_drafts(id)
+constraint project_entries.project_entries_item_variant_fkey FOREIGN KEY (item, variant) REFERENCES item_variants(item_id, id)
 constraint project_entries.project_entries_kind_check CHECK ((kind = ANY (ARRAY['Time'::text, 'Sale'::text, 'Purchase'::text, 'Event'::text, 'Partner'::text])))
 constraint project_entries.project_entries_label_check CHECK (((length(TRIM(BOTH FROM label)) >= 1) AND (length(TRIM(BOTH FROM label)) <= 180)))
 constraint project_entries.project_entries_minutes_check CHECK (((minutes >= 1) AND (minutes <= 525600)))
@@ -2675,7 +2678,11 @@ constraint project_entries.project_entries_one_doer CHECK (((supplier IS NULL) O
 constraint project_entries.project_entries_one_partner CHECK (((kind <> 'Partner'::text) OR (supplier IS NOT NULL) OR (worker IS NOT NULL)))
 constraint project_entries.project_entries_pkey PRIMARY KEY (id)
 constraint project_entries.project_entries_purchase_supplier CHECK (((kind <> 'Purchase'::text) OR (supplier IS NOT NULL)))
+constraint project_entries.project_entries_quantity CHECK (((quantity > (0)::numeric) AND (quantity < ('1000000000000'::bigint)::numeric) AND (scale(trim_scale(quantity)) <= 6)))
 constraint project_entries.project_entries_sell_check CHECK ((sell > (0)::numeric))
+constraint project_entries.project_entries_unit CHECK (((char_length(btrim(unit)) >= 1) AND (char_length(btrim(unit)) <= 20)))
+constraint project_entries.project_entries_variant_item CHECK (((variant IS NULL) OR (item IS NOT NULL)))
+constraint project_entries.project_entries_workspace_id_item_fkey FOREIGN KEY (workspace_id, item) REFERENCES services(workspace_id, id)
 constraint project_entries.project_entries_workspace_id_project_fkey FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)
 constraint project_entries.project_entries_workspace_id_worker_fkey FOREIGN KEY (workspace_id, worker) REFERENCES members(workspace_id, id)
 constraint project_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -6842,13 +6849,15 @@ routine public.profile_postal_block(p profiles, p_workspace_country text, p_lang
 routine public.profile_row_readable(p_subject uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:94cb2c4c6d95
 routine public.profiles_auth_locale() -> trigger | function | definer | volatile | exec:service_role | body:7875a9bd8362
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
-routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:a217f3c0ad50
+routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:907daaee8bc7
 routine public.project_book_readable_by(p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:710349739b5f
 routine public.project_draft_answer(w uuid, draft uuid) -> jsonb | function | invoker | stable | exec:service_role | body:d402eb62a42d
-routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:eba3f0393f10
-routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:f3a6cf3ba854
+routine public.project_entry_state(w uuid, only_project uuid) -> TABLE(entry uuid, state text) | function | invoker | stable | exec:service_role | body:1250d36e3a28
+routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:cb42a683e660
+routine public.project_invoice_entries(w uuid, op text, data jsonb, p freelance_projects, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:0f339b66fe43
+routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:e0c4d15b2221
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f934670d9e24
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ce8d543c1891
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3

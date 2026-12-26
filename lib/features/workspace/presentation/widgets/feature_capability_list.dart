@@ -9,6 +9,7 @@ import '../../domain/feature_lifecycle.dart';
 import '../../domain/workspace_feature.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
+import '../feature_when_off_copy.dart';
 import 'feature_tile.dart';
 
 /// The capability list of the Features screen: the surface headings and
@@ -131,6 +132,7 @@ class FeatureCapabilityList extends StatelessWidget {
           featureAssessmentOf(entry.feature, assessments: assessments),
       name: featureName(l10n, entry.feature),
       description: featureDescription(l10n, entry.feature),
+      keptWhileOff: featureKeptWhileOff(l10n, entry.feature, effectiveFeatures(raw)),
       requiresLabel: requires == null
           ? null
           : (l10n.featureRequires(featureName(l10n, requires))),

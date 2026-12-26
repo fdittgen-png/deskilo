@@ -8,6 +8,27 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecima
 import '../../format/decimal_input.dart';
 import 'demo_money.dart';
 import 'money/demo_payment_apply.dart' show demoStillDue;
+import 'money/standalone/demo_standalone_domain.dart' show StandaloneInvoiceCommands;
+
+/// How far a time or a sale is, in the server's words.
+const demoEntryReady = 'ready',
+    demoEntryInReview = 'in_review',
+    demoEntryInvoiced = 'invoiced',
+    demoEntryNotBillable = 'not_billable';
+
+/// How far the entry [e] is by the server's `project_entry_state`; null for one that is neither time nor a sale. It is on
+/// a draft of [sales] as long as its own line stands there. The drafts are asked only when the entry names one.
+String? demoProjectEntryState(Map<String, Object?> e, StandaloneInvoiceCommands Function() sales) {
+  if (e['kind'] != 'Time' && e['kind'] != 'Sale') return null;
+  final open = e['billable'] == false ? demoEntryNotBillable : demoEntryReady;
+  if (e['invoice'] == null) return open;
+  final commands = sales();
+  // drafts that cannot be looked into are taken as holding what was put on them
+  if (commands is! DemoStandaloneInvoiceCommands) return demoEntryInReview;
+  final draft = commands.drafts[e['invoice']], line = e['invoice_line'];
+  if (draft == null || line != null && !draft.draft.lines.any((l) => l.lineId == line)) return open;
+  return draft.invoiceId == null ? demoEntryInReview : demoEntryInvoiced;
+}
 
 /// How far a sale is.
 enum _SaleState { planned, ready, inReview, invoiced, paid, onVoidInvoice }
@@ -34,6 +55,7 @@ Map<String, Object?> demoProjectOverview(
   final done = sold.by.entries.fold<int>(0, (sum, s) => _done.contains(s.key) ? sum + s.value : sum);
   final budget = _minorOf(project['budget'], decimals);
   return {
+    'closed_on': ?project['closed_on'],
     'hours_planned': ?project['hours'],
     'minutes_posted': work
         .where((e) => e['kind'] == 'Time' && !_isPlanned(e, at.today))
@@ -68,11 +90,13 @@ _Sales _salesOf(
   DemoStandaloneInvoiceCommands Function() sales,
 ) {
   final issued = <String, _Issued>{};
-  _SaleState stateOf(Map<String, Object?> e) {
-    final draft = e['invoice'] as String?;
-    if (draft == null) return _isPlanned(e, today) ? _SaleState.planned : _SaleState.ready;
+  // null for work that is not billable: it is no sale
+  _SaleState? stateOf(Map<String, Object?> e) {
+    final state = demoProjectEntryState(e, sales);
+    if (state == demoEntryNotBillable) return null;
+    if (state == demoEntryReady) return _isPlanned(e, today) ? _SaleState.planned : _SaleState.ready;
     final commands = sales();
-    final invoice = commands.drafts[draft]?.invoiceId;
+    final invoice = commands.drafts[e['invoice']]?.invoiceId;
     if (invoice == null) return _SaleState.inReview;
     final standing = issued[invoice] ??= _issued(commands.money, invoice);
     if (!standing.stands) return _SaleState.onVoidInvoice;
@@ -83,7 +107,8 @@ _Sales _salesOf(
   var onVoidInvoice = 0;
   for (final e in work.where((e) => e['kind'] == 'Time' || e['kind'] == 'Sale')) {
     final state = stateOf(e);
-    by[state] = (by[state] ?? 0) + _lineMinor(e, 'sell', decimals);
+    if (state == null) continue;
+    by[state] = (by[state] ?? 0) + demoProjectAmount(e, 'sell', decimals);
     if (state == _SaleState.onVoidInvoice) onVoidInvoice++;
   }
   final unpaid = issued.values.where((i) => i.stands).fold<int>(0, (sum, i) => sum + i.due);
@@ -100,7 +125,7 @@ Map<String, Object?> _costsOf(
   required int? budget,
 }) {
   final spent = work.where((e) => const {'Time', 'Sale', 'Purchase'}.contains(e['kind']) && !_isPlanned(e, today));
-  final cost = spent.fold<int>(0, (sum, e) => sum + _lineMinor(e, 'cost_net', decimals));
+  final cost = spent.fold<int>(0, (sum, e) => sum + demoProjectAmount(e, 'cost_net', decimals));
   final withVat = spent.where((e) => e['cost'] != null).length;
   return {
     'cost_budget': ?budget,
@@ -159,10 +184,13 @@ Map<String, Object?>? _nextEvent(List<Map<String, Object?>> work, ({DateTime now
   };
 }
 
-/// What the entry [e] comes to at its price under [key], in minor units: hours times the price for time, the price
-/// itself for the rest; 0 without one.
-int _lineMinor(Map<String, Object?> e, String key, int decimals) =>
-    _minorOf(e[key], decimals, quantity: e['kind'] == 'Time' ? demoHours(e['minutes']! as int) : '1') ?? 0;
+/// What the entry [e] comes to at its price under [key], in minor units: its quantity times the price; 0 without one.
+int demoProjectAmount(Map<String, Object?> e, String key, int decimals) =>
+    _minorOf(e[key], decimals, quantity: demoProjectQuantity(e)) ?? 0;
+
+/// How much of it the entry [e] is, as its line on a document says: the hours of a time, the quantity of a sale, else one.
+String demoProjectQuantity(Map<String, Object?> e) =>
+    e['kind'] == 'Time' ? _hours(e['minutes']! as int) : '${e['quantity'] ?? 1}';
 
 /// [quantity] times [amount] in minor units, rounded once and half away from zero as the server rounds; null without an
 /// amount. None is negative.
@@ -175,7 +203,7 @@ int? _minorOf(Object? amount, int decimals, {String quantity = '1'}) {
 }
 
 /// [minutes] as hours in decimal text with six places, as the server's `round(minutes / 60.0, 6)`.
-String demoHours(int minutes) {
+String _hours(int minutes) {
   // millionths of an hour in the minutes past the hour: rem / 60 * 10^6, rounded
   final rest = (minutes % 60 * 50000 + 1) ~/ 3;
   return '${minutes ~/ 60}.${rest.toString().padLeft(6, '0')}';

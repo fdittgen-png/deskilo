@@ -4,7 +4,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt. Aus: ein Wert je Satz.",
+  "featureVatRateHistoryDesc": "Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -12,7 +12,7 @@
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund. Aus: nur die automatische Regel.",
+  "featureVatCounterpartyDesc": "Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },

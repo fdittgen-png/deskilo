@@ -66,7 +66,7 @@ class ProjectPageActions {
   final ProjectEntryActions entry;
 }
 
-/// The work of a project: the kinds of entry to add, and every entry with what can be done with it.
+/// The work of a project: the kinds of entry to add while it is open, and every entry with what can be done with it.
 class ProjectWorkPart extends StatelessWidget {
   const ProjectWorkPart({super.key, required this.shown, required this.actions});
 
@@ -79,17 +79,18 @@ class ProjectWorkPart extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: AppSpacing.xs,
-          children: [
-            for (final kind in ProjectKind.added)
-              ActionChip(
-                key: ValueKey('project-add-${kind.name}'),
-                label: Text(l10n.projectsAddKind(projectKindName(l10n, kind))),
-                onPressed: () => actions.add(kind),
-              ),
-          ],
-        ),
+        if (!shown.project.closed)
+          Wrap(
+            spacing: AppSpacing.xs,
+            children: [
+              for (final kind in ProjectKind.added)
+                ActionChip(
+                  key: ValueKey('project-add-${kind.name}'),
+                  label: Text(l10n.projectsAddKind(projectKindName(l10n, kind))),
+                  onPressed: () => actions.add(kind),
+                ),
+            ],
+          ),
         for (final e in projectWork(shown.entries))
           ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), people: shown.people, actions: actions.entry),
       ],
@@ -119,13 +120,15 @@ class ProjectTeamPart extends StatelessWidget {
         if (lead != null) _Person(name: lead, role: l10n.projectsFieldLead),
         for (final e in team.where((e) => e.worker != null).followedBy(team.where((e) => e.worker == null)))
           ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), people: shown.people, actions: actions.entry),
-        const SizedBox(height: AppSpacing.sm),
-        FilledButton.tonalIcon(
-          key: const ValueKey('project-team-add'),
-          onPressed: () => actions.add(ProjectKind.partner),
-          icon: const Icon(Icons.person_add_outlined),
-          label: Text(l10n.projectsAddToTeam),
-        ),
+        if (!project.closed) ...[
+          const SizedBox(height: AppSpacing.sm),
+          FilledButton.tonalIcon(
+            key: const ValueKey('project-team-add'),
+            onPressed: () => actions.add(ProjectKind.partner),
+            icon: const Icon(Icons.person_add_outlined),
+            label: Text(l10n.projectsAddToTeam),
+          ),
+        ],
       ],
     );
   }

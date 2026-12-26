@@ -5,7 +5,14 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 /// A project of the business's project book, as an order names it.
 class OrderProjectChoice {
-  const OrderProjectChoice({required this.id, required this.title, required this.starts, this.customerId, this.ends});
+  const OrderProjectChoice({
+    required this.id,
+    required this.title,
+    required this.starts,
+    this.customerId,
+    this.ends,
+    this.closed = false,
+  });
 
   final String id;
   final String title;
@@ -17,10 +24,13 @@ class OrderProjectChoice {
   final String starts;
   final String? ends;
 
-  /// Whether the project is running on [day]: begun, and not over.
+  /// It takes no new work: an order that names it keeps it, and no other order is offered it.
+  final bool closed;
+
+  /// Whether the project is running on [day]: begun, not over and not closed.
   bool runsOn(DateTime day) {
     final date = isoDay(day);
-    return starts.compareTo(date) <= 0 && (ends == null || ends!.compareTo(date) >= 0);
+    return !closed && starts.compareTo(date) <= 0 && (ends == null || ends!.compareTo(date) >= 0);
   }
 }
 

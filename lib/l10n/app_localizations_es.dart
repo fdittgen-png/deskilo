@@ -20461,6 +20461,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureDetailUsedBy => 'Usada por';
 
   @override
+  String get featureDetailWhenOff => 'Cuando está desactivada';
+
+  @override
   String get featureDocuments => 'Biblioteca de documentos';
 
   @override
@@ -20722,7 +20725,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureManagedProfileAccessDesc =>
-      'Cada perfil gestionado indica quién puede administrarlo: por rol, por personas nombradas o ambos. Desactivado: todo propietario y todo admin puede, como antes. La identidad está protegida en ambos casos, y cada consulta queda registrada para la persona que reciba el perfil.';
+      'Cada perfil gestionado indica quién puede administrarlo: por rol, por personas nombradas o ambos. La identidad está protegida en ambos casos, y cada consulta queda registrada para la persona que reciba el perfil.';
 
   @override
   String get featureManagedProfiles => 'Perfiles gestionados';
@@ -20902,7 +20905,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureMultiSiteDesc =>
-      'Varias direcciones: las plantas se agrupan por sede, cada sede tiene su dirección y su registro, cada socio una sede de referencia, y los documentos nombran la sede a la que se refieren. Desactivado: una sola dirección para todo el espacio.';
+      'Varias direcciones: las plantas se agrupan por sede, cada sede tiene su dirección y su registro, cada socio una sede de referencia, y los documentos nombran la sede a la que se refieren.';
 
   @override
   String get featureNavigationStyle => 'Elección de navegación';
@@ -21254,7 +21257,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureRoleManagementDesc =>
-      'La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos. Desactivada, simplemente aplican los valores por defecto.';
+      'La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos.';
 
   @override
   String get featureSalesOrdersDesc =>
@@ -21683,14 +21686,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureValidationChainDesc =>
-      'Una regla de validación puede pedir sus validaciones una tras otra, cada paso solicitado cuando el anterior ha pasado, y puede permitir que la propiedad —nunca un admin— valide su propio acto. Desactivado: todo se pide a la vez y nadie valida su propio evento.';
+      'Una regla de validación puede pedir sus validaciones una tras otra, cada paso solicitado cuando el anterior ha pasado, y puede permitir que la propiedad —nunca un admin— valide su propio acto.';
 
   @override
   String get featureValidationChainTitle => 'Validaciones encadenadas';
 
   @override
   String get featureValidationScopesDesc =>
-      'Cada regla de validación nombra quién valida: los admins, personas designadas de cualquier rol, o todos los miembros — y cuántos. Desactivado: propietario y admins como antes.';
+      'Cada regla de validación nombra quién valida: los admins, personas designadas de cualquier rol, o todos los miembros — y cuántos.';
 
   @override
   String get featureValidationScopesTitle => 'Validadores por rol o persona';
@@ -21700,7 +21703,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureVatCounterpartyDesc =>
-      'Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso. Desactivado: solo la regla automática.';
+      'Quién es el comprador a efectos de IVA, fijado en cada miembro: IVA nacional, inversión del sujeto pasivo, fuera de la UE o exento con el motivo impreso.';
 
   @override
   String get featureVatDeclarationsDesc =>
@@ -21721,7 +21724,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureVatGroupsDesc =>
-      'Cada tipo de IVA lleva el grupo fiscal de lo que grava — general, intermedio, reducido, superreducido, cero, exento, no sujeto, envase retornable, con impuestos especiales — con la categoría y la mención de exención que el grupo implica. Desactivado: simples porcentajes.';
+      'Cada tipo de IVA lleva el grupo fiscal de lo que grava — general, intermedio, reducido, superreducido, cero, exento, no sujeto, envase retornable, con impuestos especiales — con la categoría y la mención de exención que el grupo implica.';
 
   @override
   String get featureVatManagementDesc =>
@@ -21735,7 +21738,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureVatRateHistoryDesc =>
-      'Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna. Desactivado: un valor por tipo.';
+      'Un tipo es una familia de versiones fechadas: un cambio por ley añade el nuevo valor desde su fecha, el antiguo permanece en toda prestación anterior y nada se reasigna.';
 
   @override
   String get featureVatReport => 'Informe de IVA';
@@ -21767,11 +21770,115 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los miembros comparten su número de WhatsApp en su perfil; un toque en un miembro abre el chat; el enlace del grupo en el directorio. Sin integración de WhatsApp en el servidor.';
 
   @override
+  String get featureWhenOffAdminInvoicing =>
+      'Los admins ya no pueden emitir facturas; el propietario sigue pudiendo. Lo guardado se conserva.';
+
+  @override
+  String get featureWhenOffAutoCheckInOut =>
+      'Ya no se registra ninguna entrada ni salida por sí sola. Lo registrado se conserva.';
+
+  @override
+  String get featureWhenOffBookingPolicies =>
+      'Las reglas guardadas para reservas pasadas, reservas por minutos y salidas se siguen aplicando; solo desaparece su página.';
+
+  @override
+  String get featureWhenOffCaptureProtection =>
+      'Vuelven a ser posibles las capturas de pantalla de una conversación, y nadie recibe aviso.';
+
+  @override
+  String get featureWhenOffCoOwner =>
+      'Un copropietario nombrado conserva los derechos del propietario; solo desaparece la elección de copropietarios.';
+
+  @override
+  String get featureWhenOffDeletionRequests =>
+      'Una solicitud ya hecha sigue esperando su decisión; solo desaparece el botón para solicitudes nuevas.';
+
+  @override
+  String get featureWhenOffManagedProfileAccess =>
+      'Las personas que nombró para administrar un perfil gestionado siguen siendo las únicas que pueden; solo desaparece su elección.';
+
+  @override
+  String get featureWhenOffMemberPaymentTerms =>
+      'Las condiciones de pago guardadas para un miembro siguen fijando cuándo vencen sus facturas; solo desaparecen sus páginas.';
+
+  @override
+  String get featureWhenOffMultiSite =>
+      'Las sedes guardadas permanecen en plantas, miembros y documentos; solo desaparecen sus páginas.';
+
+  @override
+  String get featureWhenOffNfcBadges =>
+      'Una tarjeta que entregó a un miembro lo sigue identificando en un quiosco con un lector de tarjetas conectado. Solo desaparecen la página de las tarjetas, el registro de tarjetas nuevas y la lectura con la propia tableta. Revoque una tarjeta que ya no deba funcionar.';
+
+  @override
+  String get featureWhenOffNumberSequences =>
+      'Los formatos de número guardados se siguen aplicando, salvo que las facturas rectificativas se numeran con las facturas; su página desaparece.';
+
+  @override
+  String get featureWhenOffPaymentReminders =>
+      'Ya no sale ningún recordatorio por sí solo; puede seguir enviando uno a mano. Lo enviado se conserva.';
+
+  @override
+  String get featureWhenOffPersonalInfo =>
+      'Los nombres, direcciones e identificadores que guardaron los miembros se siguen imprimiendo en facturas y cartas; solo desaparece su página.';
+
+  @override
+  String get featureWhenOffPlanDecor =>
+      'Las paredes y los muebles dibujados permanecen en el plano; solo desaparece la herramienta de dibujo.';
+
+  @override
+  String get featureWhenOffPublicHolidays =>
+      'Los festivos adoptados siguen siendo días de cierre; solo desaparece la propuesta de festivos de un año.';
+
+  @override
+  String get featureWhenOffRefuses =>
+      'Sus páginas y botones desaparecen, y no se puede registrar nada nuevo. Lo guardado se conserva.';
+
+  @override
+  String get featureWhenOffRoleManagement =>
+      'Los permisos guardados para cada rol siguen decidiendo quién puede hacer qué; solo desaparece su página.';
+
+  @override
+  String get featureWhenOffShown =>
+      'Sus páginas y botones desaparecen. Lo guardado se conserva.';
+
+  @override
+  String get featureWhenOffSupplyClassification =>
+      'El lugar de prestación guardado en un servicio sigue decidiendo dónde tributa; solo desaparece su elección.';
+
+  @override
+  String get featureWhenOffValidationChain =>
+      'El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando hasta que vuelva a guardar esa regla; solo desaparece su elección.';
+
+  @override
+  String get featureWhenOffValidationScopes =>
+      'Las personas nombradas en una regla siguen siendo quienes validan hasta que vuelva a guardar esa regla; solo desaparece su elección.';
+
+  @override
+  String get featureWhenOffVatCounterparty =>
+      'El tratamiento de IVA guardado para un miembro se sigue aplicando a sus facturas; solo desaparece su elección.';
+
+  @override
+  String get featureWhenOffVatGroups =>
+      'El grupo de IVA guardado en un tipo sigue decidiendo cómo se contabiliza una venta; solo desaparece su elección.';
+
+  @override
+  String get featureWhenOffVatManagement =>
+      'Los tipos de IVA guardados se siguen aplicando a cada factura; solo desaparecen las páginas de tipos y declaraciones.';
+
+  @override
+  String get featureWhenOffVatRateHistory =>
+      'Un valor nuevo guardado para un tipo se sigue aplicando desde su fecha; solo desaparece la edición de estos valores.';
+
+  @override
+  String get featureWhenOffWorkingHours =>
+      'El horario guardado se sigue aplicando a las reservas; solo desaparece su página.';
+
+  @override
   String get featureWorkingHours => 'Horario laboral';
 
   @override
   String get featureWorkingHoursDesc =>
-      'Configura la jornada laboral y ofrece reservas por horas exactas; desactivado se aplican los valores 8:00–17:00.';
+      'Configura la jornada laboral y ofrece reservas por horas exactas.';
 
   @override
   String get featureWorkspaceBrandingDesc =>
@@ -37209,6 +37316,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderPaymentVoid => 'Factura anulada';
 
   @override
+  String get orderProjectClosed =>
+      'Este proyecto está cerrado. El pedido lo conserva.';
+
+  @override
   String orderProjectLine(String title) {
     return 'Proyecto: $title';
   }
@@ -41885,6 +41996,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get projectsBillable => 'Facturable';
+
+  @override
   String get projectsBudget => 'Presupuesto';
 
   @override
@@ -41907,6 +42021,93 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su cambio no se ha guardado. Compruebe las fechas y los precios e inténtelo de nuevo.';
 
   @override
+  String get projectsChoiceAll => 'Todo lo que está listo';
+
+  @override
+  String projectsChoiceBill(String supplier, String amount) {
+    return 'Se preparará 1 factura de $supplier, $amount sin IVA';
+  }
+
+  @override
+  String projectsChoiceBillWithVat(String supplier, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count costes incluyen IVA',
+      one: '1 coste incluye IVA',
+    );
+    return 'Se preparará 1 factura de $supplier, $amount. $_temp0.';
+  }
+
+  @override
+  String projectsChoiceFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas',
+      one: '$count línea',
+    );
+    return 'Una factura tiene como máximo $_temp0. Quite primero una marca.';
+  }
+
+  @override
+  String projectsChoiceInvoiced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entradas ya están facturadas',
+      one: '1 entrada ya está facturada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectsChoiceNotReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entradas ya no se pueden facturar y han perdido su marca.',
+      one: '1 entrada ya no se puede facturar y ha perdido su marca.',
+    );
+    return '$_temp0 Compruebe las líneas.';
+  }
+
+  @override
+  String get projectsChoiceNothing => 'Marque al menos una línea.';
+
+  @override
+  String projectsChoiceOnDraft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Mientras tanto, alguien ha puesto $count entradas en un borrador.',
+      one: 'Mientras tanto, alguien ha puesto 1 entrada en un borrador.',
+    );
+    return '$_temp0 No se ha creado nada. Compruebe las líneas y cree después el borrador.';
+  }
+
+  @override
+  String projectsChoiceOrder(String number) {
+    return 'El pedido $number de este proyecto ya está facturado. No facture dos veces el mismo trabajo.';
+  }
+
+  @override
+  String get projectsChoiceOrdersUnread =>
+      'No se han podido cargar los pedidos de este proyecto. Alguno puede estar ya facturado.';
+
+  @override
+  String projectsChoiceRates(String day) {
+    return 'A partir del $day se aplica otro tipo de IVA. Haga dos facturas: una para el trabajo anterior a ese día y otra para el trabajo desde ese día.';
+  }
+
+  @override
+  String get projectsChoiceRest => 'No en esta factura';
+
+  @override
+  String get projectsChoiceServedLater => 'Este día es posterior a hoy.';
+
+  @override
   String get projectsChooseCategory => 'Elija una categoría';
 
   @override
@@ -41923,6 +42124,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsChooseSupplier => 'Seleccione un proveedor';
+
+  @override
+  String get projectsClose => 'Cerrar proyecto';
+
+  @override
+  String get projectsCloseBody =>
+      'Ya no se podrá añadir ninguna entrada ni facturar nada más. Todo sigue siendo legible, y puede volver a abrir el proyecto en cualquier momento.';
+
+  @override
+  String get projectsCloseTitle => '¿Cerrar este proyecto?';
+
+  @override
+  String get projectsClosedNow =>
+      'Este proyecto está cerrado. No admite trabajo nuevo ni facturas hasta que se vuelva a abrir.';
+
+  @override
+  String projectsClosedOn(String day) {
+    return 'Cerrado el $day';
+  }
 
   @override
   String get projectsColPeriod => 'Periodo';
@@ -42205,6 +42425,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsNobodyYet => 'nadie todavía';
 
   @override
+  String get projectsNotBillable => 'No facturable';
+
+  @override
   String projectsOfPlanned(String planned) {
     return 'de $planned previstas';
   }
@@ -42227,7 +42450,29 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String projectsOpenWork(int ready, int inReview) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready entradas están aún por facturar. ',
+      one: '1 entrada está aún por facturar. ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      inReview,
+      locale: localeName,
+      other: '$inReview entradas están en un borrador o en revisión. ',
+      one: '1 entrada está en un borrador o en revisión. ',
+      zero: '',
+    );
+    return '$_temp0${_temp1}Facture este trabajo o márquelo como no facturable y después cierre el proyecto.';
+  }
+
+  @override
   String get projectsOwnWork => 'Trabajo propio';
+
+  @override
+  String get projectsPerUnit => 'El precio y el coste son por una unidad.';
 
   @override
   String projectsPeriod(String starts, String ends) {
@@ -42297,6 +42542,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String projectsStartsOn(String day) {
     return 'Empieza el $day';
   }
+
+  @override
+  String get projectsStaysOpen => 'El proyecto sigue abierto';
 
   @override
   String get projectsSuppliersLoading => 'Cargando proveedores…';

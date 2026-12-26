@@ -20,6 +20,7 @@ List<String> _command([Map<String, String?> changes = const {}]) {
     '--level': 'money/invoices',
     '--name': 'Throwaway "flag"',
     '--description': "A customer's flag that is thrown away.",
+    '--when-off': "shown:the row of a customer's thrown away flag",
     ...changes,
   };
   return [
@@ -118,6 +119,26 @@ void main() {
     }
   });
 
+  test('what the switch does when it is off stands in the part of its parent, or of its surface', () {
+    const table = '$featureDomain/feature_when_off_';
+    write(_command());
+    expect(read('${table}trade.dart') + read('${table}buying.dart') + read('${table}billing.dart'), contains(
+      '\n  WorkspaceFeature.throwawayFlag: ShownNoMore(\n    "the row of a customer\'s thrown away flag",\n  ),\n};',
+    ));
+    root.deleteSync(recursive: true);
+    root = _copy();
+    write(_command({'--requires': null, '--surface': 'members', '--when-off': 'refuses:save_flag,drop_flag:the page of the flag'}));
+    expect(read('${table}people.dart'), endsWith(
+      "\n  WorkspaceFeature.throwawayFlag: Refuses(\n    ['save_flag', 'drop_flag'],\n    'the page of the flag',\n  ),\n};\n",
+    ));
+    root.deleteSync(recursive: true);
+    root = _copy();
+    write(_command({'--requires': null, '--surface': 'reserve', '--when-off': r'keeps:a stored price of 5 $ goes on'}));
+    expect(read('${table}places.dart'), contains(
+      "WorkspaceFeature.throwawayFlag: KeepsApplying(\n    'a stored price of 5 \\\$ goes on',\n  ),\n};",
+    ));
+  });
+
   test('a second run of the same key is refused and changes nothing', () {
     write(_command());
     final before = _tree(root);
@@ -138,6 +159,11 @@ void main() {
       {'--process': 'billingPayments/noSuch'}: ['billingPayments/noSuch', '--process'],
       {'--process': 'noSuch/invoicing'}: ['noSuch/invoicing', '--process'],
       {'--name': null}: ['--name'],
+      {'--when-off': null}: ['--when-off', 'missing'],
+      {'--when-off': 'hidden:the row of the flag'}: ['--when-off', 'shown:', 'keeps:', 'refuses:'],
+      {'--when-off': 'shown:the row'}: ['--when-off', 'three words'],
+      {'--when-off': 'refuses:the row of the flag'}: ['--when-off', 'functions'],
+      {'--when-off': 'refuses:save_flag'}: ['--when-off', 'three words'],
       {'--name': 'A {brace}'}: ['--name'],
       {'--description': ' '}: ['--description'],
       {'--colour': 'red'}: ['--colour'],

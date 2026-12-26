@@ -12,12 +12,13 @@ import '../../../core/time/business_calendar.dart';
 import '../domain/project.dart';
 import '../domain/project_overview.dart' show ProjectNextEvent;
 import '../domain/project_rules.dart';
+import 'project_closing.dart';
 import 'project_entry_line.dart';
 import 'project_parts.dart';
 import 'project_words.dart';
 
 /// Whom the project is for, how it stands in time, who leads it and what comes [next], with the changes to the project
-/// itself and the two things one does most.
+/// itself, its closing and the two things one does most. A closed project offers neither of the two.
 class ProjectHead extends ConsumerWidget {
   const ProjectHead({super.key, required this.shown, required this.actions, this.next});
 
@@ -61,26 +62,28 @@ class ProjectHead extends ConsumerWidget {
                 icon: const Icon(Icons.view_timeline_outlined),
                 label: Text(l10n.projectScheduleTitle),
               ),
+            ProjectClosingButton(project: project, enabled: actions.edit != null, onInvoice: actions.invoice),
           ],
         ),
-        Wrap(
-          spacing: AppSpacing.sm,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            ActionChip(
-              key: ValueKey('project-add-${ProjectKind.time.name}'),
-              label: Text(l10n.projectsAddKind(l10n.projectsKindTime)),
-              onPressed: () => actions.add(ProjectKind.time),
-            ),
-            if (projectInvoiceable(shown.entries).isNotEmpty)
-              FilledButton.tonalIcon(
-                key: const ValueKey('project-invoice'),
-                onPressed: actions.invoice,
-                icon: const Icon(Icons.receipt_long_outlined),
-                label: Text(l10n.projectsInvoice),
+        if (!project.closed)
+          Wrap(
+            spacing: AppSpacing.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              ActionChip(
+                key: ValueKey('project-add-${ProjectKind.time.name}'),
+                label: Text(l10n.projectsAddKind(l10n.projectsKindTime)),
+                onPressed: () => actions.add(ProjectKind.time),
               ),
-          ],
-        ),
+              if (projectInvoiceable(shown.entries).isNotEmpty)
+                FilledButton.tonalIcon(
+                  key: const ValueKey('project-invoice'),
+                  onPressed: actions.invoice,
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  label: Text(l10n.projectsInvoice),
+                ),
+            ],
+          ),
       ],
     );
   }
