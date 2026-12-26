@@ -137,14 +137,17 @@ Future<void> _open(
   await tester.pumpAndSettle();
 }
 
+/// Presses the control with the key [key] and waits until its page or its sheet stands.
+Future<void> _press(WidgetTester tester, String key) async {
+  await tester.tap(_key(key));
+  await tester.pumpAndSettle();
+}
+
 /// Opens the list of goals and takes [goal] in it.
 Future<void> _choose(WidgetTester tester, String goal) async {
-  await tester.tap(_key('setup-goal-change'));
-  await tester.pumpAndSettle();
-  await tester.tap(_key('setup-goal-choice-$goal'));
-  await tester.pumpAndSettle();
-  await tester.tap(_key('setup-goal-take'));
-  await tester.pumpAndSettle();
+  await _press(tester, 'setup-goal-change');
+  await _press(tester, 'setup-goal-choice-$goal');
+  await _press(tester, 'setup-goal-take');
 }
 
 /// The words of the heading over the goal's steps.
@@ -160,16 +163,14 @@ void main() {
     expect(server.choice, 'quote');
     expect(_heading(tester), 'Send your first quote');
     expect(find.text('You can send your first quote.'), findsOneWidget);
-    await tester.tap(_key('setup-guide-ready-act'));
-    await tester.pumpAndSettle();
+    await _press(tester, 'setup-guide-ready-act');
     expect(find.text('page /money/quotes/new/edit'), findsOneWidget);
   });
 
   testWidgets('the usual goal of the kind is marked, and the list opens on the one that counts', (tester) async {
     final server = _Server()..choice = 'quote';
     await _open(tester, server);
-    await tester.tap(_key('setup-goal-change'));
-    await tester.pumpAndSettle();
+    await _press(tester, 'setup-goal-change');
     expect(
       find.descendant(of: _key('setup-goal-choice-quote'), matching: find.text('Send your first quote')),
       findsOneWidget,
@@ -217,8 +218,7 @@ void main() {
     await _open(tester, _Server()..choice = 'time', projects: [_project('p1'), _project('p2')]);
     expect(_heading(tester), 'Record your first time');
     expect(_key('setup-goal-count'), findsNothing);
-    await tester.tap(_key('setup-guide-ready-act'));
-    await tester.pumpAndSettle();
+    await _press(tester, 'setup-guide-ready-act');
     expect(find.text('page /money/projects'), findsOneWidget);
   });
 
@@ -229,8 +229,7 @@ void main() {
       projects: [_project('p1'), _project('later', starts: '2999-01-01'), _project('over', closedOn: '2020-02-01')],
     );
     expect(find.widgetWithText(FilledButton, 'Record time'), findsOneWidget);
-    await tester.tap(_key('setup-guide-ready-act'));
-    await tester.pumpAndSettle();
+    await _press(tester, 'setup-guide-ready-act');
     expect(find.text('page /money/projects/p1?part=work'), findsOneWidget);
   });
 
@@ -238,8 +237,7 @@ void main() {
     final server = _Server()..choice = 'quote';
     await _open(tester, server);
     final before = server.statusReads;
-    await tester.tap(_key('setup-guide-ready-act'));
-    await tester.pumpAndSettle();
+    await _press(tester, 'setup-guide-ready-act');
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(server.statusReads, before + 1);
@@ -258,8 +256,7 @@ void main() {
     testWidgets('German in large text at ${width.toInt()} px: ${sheet ? 'a sheet' : 'rows in the card'}', (tester) async {
       await _open(tester, _Server(), width: width, scale: 1.3, locale: 'de');
       expect(_key('setup-goal-take'), findsNothing);
-      await tester.tap(_key('setup-goal-change'));
-      await tester.pumpAndSettle();
+      await _press(tester, 'setup-goal-change');
       expect(find.byType(BottomSheet), sheet ? findsOneWidget : findsNothing);
       expect(find.text('Verschicken Sie Ihr erstes Angebot'), findsOneWidget);
       expect(find.text('Vorgeschlagen'), findsOneWidget);
@@ -292,8 +289,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await _open(tester, _Server(), width: 800);
     expect(tester.getSemantics(_key('setup-goal-now')), isSemantics(label: 'Send your first invoice', isLiveRegion: true));
-    await tester.tap(_key('setup-goal-change'));
-    await tester.pumpAndSettle();
+    await _press(tester, 'setup-goal-change');
     expect(
       tester.getSemantics(_key('setup-goal-choice-invoice')),
       isSemantics(isInMutuallyExclusiveGroup: true, isChecked: true),
