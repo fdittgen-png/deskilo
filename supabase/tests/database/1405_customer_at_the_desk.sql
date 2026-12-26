@@ -91,11 +91,11 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
   (pg_temp.u(101), 'Studio Every Customer', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"invoicing": true, "standaloneInvoicing": true, "invoiceCreditNotes": true, "onlinePayments": true, "services": true,
      "sessions": true, "sessionPasses": true, "sessionAppointments": true, "customRoles": true,
-     "workspaceOverview": true}',
+     "workspaceOverview": true, "billingCustomers": true}',
    '{"member": ["makeReservations"], "admin": ["viewRoster", "checkInSessions", "manageReservations"]}',
    'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
    '4 avenue de Castelnau, 34120 Pézenas', 'fr'),
-  (pg_temp.u(102), 'Another studio', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(6), '{"services": true, "sessions": true, "invoicing": true}',
+  (pg_temp.u(102), 'Another studio', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(6), '{"services": true, "sessions": true, "invoicing": true, "billingCustomers": true}',
    '{}', 'vat_registered', '', '', '', '', '', '', 'fr');
 -- its first invoice waits for no answer about VAT, and no approval policy: an invoice is issued at once
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
