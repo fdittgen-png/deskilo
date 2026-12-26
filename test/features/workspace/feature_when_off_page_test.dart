@@ -7,6 +7,7 @@ import 'package:deskilo/features/workspace/presentation/widgets/feature_capabili
 import 'package:deskilo/features/workspace/presentation/widgets/feature_detail_sheet.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/features_table.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/process_change_sheet.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,6 +15,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/features.dart';
+
+final _en = AppLocalizationsEn();
 
 const _shown = 'Its pages and buttons go. What is stored is kept.';
 const _refuses = 'Its pages and buttons go, and nothing new can be recorded. What is stored is kept.';
@@ -67,6 +70,31 @@ void main() {
         });
       }
     }
+
+    testWidgets('customers\' own codes wait for the stock, which their page names, at $wide', (tester) async {
+      const codes = WorkspaceFeature.customerItemCodes;
+      const stock = WorkspaceFeature.stockManagement;
+      final without = {codes, ...requirementChain(codes)}..remove(stock);
+      for (final (raw, why) in [
+        (without, 'held-back'),
+        ({...without, stock, ...requirementChain(stock)}, 'on'),
+      ]) {
+        await pumpApp(
+          tester,
+          _opener((context) => showFeatureDetailSheet(context, feature: codes, raw: raw, onChange: (_) {})),
+          size: size,
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        expect(_key('feature-detail-why-$why'), findsOneWidget);
+        expect(
+          find.text(_en.featureDetailHeldBack(_en.featureStockManagementTitle)),
+          why == 'on' ? findsNothing : findsOneWidget,
+        );
+        expect(_key('feature-detail-requires-stockManagement'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
 
     testWidgets('the list says it only for a feature that is off and keeps applying at $wide', (tester) async {
       Future<void> pump(Set<WorkspaceFeature> raw) => pumpApp(
