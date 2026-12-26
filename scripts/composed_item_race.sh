@@ -35,7 +35,7 @@ reset role;
 commit;
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb)
-         || '{"invoicing": true, "standaloneInvoicing": true, "services": true, "counterReceipts": true, "stockManagement": true, "stockRecipes": true}',
+         || '{"invoicing": true, "standaloneInvoicing": true, "services": true, "counterReceipts": true, "stockManagement": true, "stockTakeOut": true, "stockRecipes": true}',
        vat_regime = 'vat_registered'
  where id = :'ws';
 insert into public.vat_rates (workspace_id, label, percent, category, is_default, group_key)
