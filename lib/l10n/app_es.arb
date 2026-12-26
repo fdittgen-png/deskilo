@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Un proveedor de pagos en línea",
   "localSlotRecommended": "Recomendado",
   "localSlotSite": "Al menos una sede",
+  "mailAddressEnterAction": "Introducir la dirección de correo",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "La dirección {address} no está completa",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "El propio cliente mantiene su dirección de correo, en su cuenta",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "una dirección o la carta adjunta no era válida",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -25195,7 +25212,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "A {recipient}, el correo de contacto del perfil del cliente",
+  "reminderEmailTo": "A {recipient}, la dirección de correo del cliente",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -33517,6 +33534,7 @@
   "stockReasonCompositionHeld": "Hay {quantity} de este artículo en existencias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero estas existencias y después indique los componentes.",
   "stockReasonCompositionInsideItself": "Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.",
   "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.",
+  "stockReasonCompositionNotStocked": "Este artículo se compone de otros y no se guarda en existencias. Elija sus componentes: son ellos los que están en el estante.",
   "stockReasonCompositionQuantity": "La cantidad debe ser superior a cero.",
   "stockReasonCompositionService": "Un servicio no tiene existencias y no puede ser un componente. Elija una mercancía.",
   "stockReasonCompositionTwice": "Este componente está dos veces en la lista. Ponga las dos cantidades en una sola línea.",

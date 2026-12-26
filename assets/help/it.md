@@ -8811,7 +8811,8 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 **Da sapere**
 
-- **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- **Via e-mail** invia la fattura all'indirizzo della scheda di fatturazione del cliente. Se non ne riporta nessuno, va all'indirizzo dell'account del cliente o, per un membro senza account, a quello del profilo che lei tiene per lui. **Invia di nuovo** la invia ancora una volta, all'indirizzo che vi figura in quel momento. I solleciti vanno allo stesso indirizzo. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- Se la pagina dice che il cliente non ha un indirizzo, o che un indirizzo non è completo, **Inserisci l'indirizzo e-mail** apre la scheda in cui si inserisce. Un cliente con un account tiene aggiornato da sé il proprio indirizzo.
 - Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.

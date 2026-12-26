@@ -1,0 +1,10 @@
+# restates six functions whole from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed
+# schema), which carry the earlier patches; against them only the composed line is new: its components, the lock of all
+# items of the document, and the share of each component in a return. pgTAP 909 and 915 run the till, 644, 587 and 670
+# the plain lines of the others.
+counter_goods_return_v1@1424
+counter_receipt_finalize_v1@1424
+deliver_goods_v1@1424
+invoice_credit_goods_return@1424
+standalone_invoice_goods_post@1424
+stock_movements_apply@1424

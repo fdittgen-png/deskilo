@@ -30,5 +30,6 @@
   "stockReasonCompositionLevels": "Les articles peuvent être imbriqués sur {levels} niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.",
   "itemCompositionStale": "Les composants ont été enregistrés entre-temps. Votre saisie est toujours là ; si vous relisez, elle est remplacée par ce qui a été enregistré.",
   "stockReasonCompositionVariant": "Ce composant a des variantes : choisissez-en une.",
-  "stockReasonCompositionChoose": "Choisissez un composant."
+  "stockReasonCompositionChoose": "Choisissez un composant.",
+  "stockReasonCompositionNotStocked": "Cet article est composé d’autres et n’est pas stocké lui-même. Choisissez plutôt ses composants : ce sont eux qui sont en rayon."
 }

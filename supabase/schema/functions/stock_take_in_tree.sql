@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.stock_take_in_tree(p_workspace_id uuid, p_item_id uuid, p_root uuid, p_quantity numeric)
+CREATE OR REPLACE FUNCTION public.stock_take_in_tree(p_workspace_id uuid, p_item_id uuid, p_root uuid, p_quantity numeric, p_variant_id uuid DEFAULT NULL::uuid)
  RETURNS TABLE(location_id uuid, lot_id uuid, quantity numeric)
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -22,7 +22,7 @@ begin
       select bal.lot_id as lot, bal.quantity as q
         from public.stock_balances bal left join public.stock_lots l on l.id = bal.lot_id
        where bal.workspace_id = p_workspace_id and bal.item_id = p_item_id and bal.location_id = r.id
-         and bal.quantity > 0 and bal.variant_id is null
+         and bal.quantity > 0 and bal.variant_id is not distinct from p_variant_id
          and (l.id is null or l.expires_on is null or l.expires_on >= v_today)
        order by (bal.lot_id is not null), l.expires_on nulls last, l.created_datetime
     loop
@@ -39,7 +39,7 @@ begin
     select coalesce(sum(bal.quantity), 0) into v_expired
       from public.stock_balances bal join public.stock_lots l on l.id = bal.lot_id
      where bal.workspace_id = p_workspace_id and bal.item_id = p_item_id and bal.quantity > 0
-       and bal.variant_id is null and l.expires_on < v_today
+       and bal.variant_id is not distinct from p_variant_id and l.expires_on < v_today
        and bal.location_id in (select t.id from public.stock_place_tree(p_workspace_id, p_root) t);
     if v_expired > 0 and v_expired >= v_left then
       raise exception 'what is left in the main store is past its date: % of % are there fit to sell', p_quantity - v_left, p_quantity

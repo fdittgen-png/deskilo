@@ -101,6 +101,7 @@ class InvoiceMailView {
     required this.available,
     this.recipient = '',
     this.reason = InvoiceMailUnavailable.none,
+    this.addressProblem = '',
     this.sends = const [],
   });
 
@@ -110,6 +111,7 @@ class InvoiceMailView {
       available: r.boolOr('available', fallback: false),
       recipient: r.stringOr('recipient'),
       reason: InvoiceMailUnavailable.of(r.stringOr('reason')),
+      addressProblem: r.stringOr('address_problem'),
       sends: r.objects('sends', (row) => InvoiceMailSend.fromJson(row.json)),
     );
   }
@@ -117,6 +119,9 @@ class InvoiceMailView {
   final bool available;
   final String recipient;
   final InvoiceMailUnavailable reason;
+
+  /// What is typed as the customer's address and cannot be one; empty when there is an address, or nothing at all.
+  final String addressProblem;
   final List<InvoiceMailSend> sends;
 
   /// The latest attempt, or null when none was made.

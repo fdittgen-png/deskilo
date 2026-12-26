@@ -33338,6 +33338,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get localSlotSite => 'Au moins un site';
 
   @override
+  String get mailAddressEnterAction => 'Saisir l\'adresse e-mail';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'L\'adresse $address n\'est pas complète';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'Le client tient lui-même son adresse e-mail à jour, dans son propre compte';
+
+  @override
   String get mailRefusalInvalid =>
       'une adresse ou la lettre jointe n\'était pas valide';
 
@@ -49406,7 +49418,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'À $recipient, l\'adresse de contact du profil du client';
+    return 'À $recipient, l\'adresse e-mail du client';
   }
 
   @override
@@ -64768,6 +64780,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String stockReasonCompositionLevels(String levels) {
     return 'Les articles peuvent être imbriqués sur $levels niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.';
   }
+
+  @override
+  String get stockReasonCompositionNotStocked =>
+      'Cet article est composé d’autres et n’est pas stocké lui-même. Choisissez plutôt ses composants : ce sont eux qui sont en rayon.';
 
   @override
   String get stockReasonCompositionQuantity =>

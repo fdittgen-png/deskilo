@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Ein Online-Zahlungsanbieter",
   "localSlotRecommended": "Empfohlen",
   "localSlotSite": "Mindestens ein Standort",
+  "mailAddressEnterAction": "E-Mail-Adresse eintragen",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "Die Adresse {address} ist nicht vollständig",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "Der Kunde pflegt seine E-Mail-Adresse selbst, in seinem eigenen Konto",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "eine Adresse oder der angehängte Brief war ungültig",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -25195,7 +25212,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "An {recipient}, die Kontakt-E-Mail aus dem Profil des Kunden",
+  "reminderEmailTo": "An {recipient}, die E-Mail-Adresse des Kunden",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -33517,6 +33534,7 @@
   "stockReasonCompositionHeld": "{quantity} dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
   "stockReasonCompositionInsideItself": "Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.",
   "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
+  "stockReasonCompositionNotStocked": "Dieser Artikel besteht aus anderen und wird nicht selbst geführt. Wählen Sie stattdessen seine Bestandteile: Sie liegen im Regal.",
   "stockReasonCompositionQuantity": "Die Menge muss über null liegen.",
   "stockReasonCompositionService": "Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.",
   "stockReasonCompositionTwice": "Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.",

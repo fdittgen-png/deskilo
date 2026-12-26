@@ -50649,6 +50649,24 @@ abstract class AppLocalizations {
   /// **'At least one site'**
   String get localSlotSite;
 
+  /// Invoice page: opens the customer's record, where the missing e-mail address is entered
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the e-mail address'**
+  String get mailAddressEnterAction;
+
+  /// Invoices and reminders by e-mail: what is typed as the customer's address cannot be one
+  ///
+  /// In en, this message translates to:
+  /// **'The address {address} is not complete'**
+  String mailAddressIncomplete(String address);
+
+  /// Invoice page: the customer signs in, so nobody else enters their e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'The customer keeps their e-mail address themselves, in their own account'**
+  String get mailAddressOwnAccount;
+
   /// #3774 e-mail refusals: mailRefusalInvalid
   ///
   /// In en, this message translates to:
@@ -75020,7 +75038,7 @@ abstract class AppLocalizations {
   /// #3673 reminders by e-mail: reminderEmailTo
   ///
   /// In en, this message translates to:
-  /// **'To {recipient}, the contact e-mail of the customer\'s profile'**
+  /// **'To {recipient}, the customer\'s e-mail address'**
   String reminderEmailTo(String recipient);
 
   /// #3673 reminders by e-mail: reminderEmailUnconfirmed
@@ -98382,6 +98400,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
   String stockReasonCompositionLevels(String levels);
+
+  /// Why an item made of others was refused where stock is received, counted, moved or taken out
+  ///
+  /// In en, this message translates to:
+  /// **'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.'**
+  String get stockReasonCompositionNotStocked;
 
   /// why the quantity of a component was refused
   ///

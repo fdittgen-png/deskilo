@@ -19,7 +19,12 @@ import 'quotes/quote_text.dart';
 /// The address [real] a mail about [invoice] goes to, as a page shows it: while the app is being filmed the one of the
 /// invented customer. [filming] is asked by the page itself, so that it is drawn again when recording is switched.
 String mailAddressShown(Invoice invoice, String real, {required bool filming}) =>
-    filming ? recordingAccessAccount(invoice.memberId.isEmpty ? invoice.id : invoice.memberId, real) : real;
+    mailAddressOfCustomer(real, customerId: invoice.memberId, invoiceId: invoice.id, filming: filming);
+
+/// The same for a page that holds a line of a list and not the invoice: [customerId] is whose invoice [invoiceId] is, empty
+/// when it names no member. The invented address is the one [mailAddressShown] gives, so the pages agree.
+String mailAddressOfCustomer(String real, {required String customerId, required String invoiceId, required bool filming}) =>
+    filming ? recordingAccessAccount(customerId.isEmpty ? invoiceId : customerId, real) : real;
 
 /// The customer of [invoice] by the name a page shows: while the app is being filmed the invented one, the same as on the
 /// invoice's own page. For a page that holds the invoice as the server sent it.

@@ -41,6 +41,8 @@ begin
        cross join lateral jsonb_array_elements(r.lines) with ordinality x (e, pos)
         left join public.order_goods_left(v_o.id) g on g.line_id = x.e ->> 'line_id'
        where x.e ->> 'supply' = 'goods' and x.e ->> 'quantity' is not null
+         -- a composed item is neither on hand nor bought: nothing is said of it
+         and not exists (select 1 from public.item_composition_in_use(nullif(x.e ->> 'item_id', '')::uuid, nullif(x.e ->> 'variant_id', '')::uuid))
     ), need as (
       -- the need in the unit of the stock, rounded as stock_outlook rounds it; null when the unit cannot be read
       select l.*, s.inventory_unit, round(l.quantity * f.num / f.den, 6) as need

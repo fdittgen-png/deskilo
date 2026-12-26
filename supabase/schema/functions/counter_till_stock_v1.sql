@@ -13,7 +13,7 @@ begin
     perform public.refuse('DKL02', '{"reason": "till"}'::jsonb, 'no such till in this business');
   end if;
   return coalesce((
-    select jsonb_agg(jsonb_build_object('item_id', s.id, 'quantity', coalesce(b.quantity, 0), 'unit', s.inventory_unit) order by s.id)
+    select jsonb_agg(jsonb_build_object('item_id', s.id, 'quantity', case when m.composed then m.enough else coalesce(b.quantity, 0) end, 'unit', s.inventory_unit) order by s.id)
       from public.services s
       left join lateral (
         select sum(x.quantity) as quantity
@@ -23,6 +23,10 @@ begin
          where x.workspace_id = s.workspace_id and x.item_id = s.id and not k.virtual
            -- #4812: goods on the road between sites are on no shelf to sell
            and l.kind <> 'in_transit') b on true
-     where s.workspace_id = p_workspace_id and s.active and s.stockable and public.item_till_shows_stock(s)), '[]'::jsonb);
+      -- a composed item has no stock: the key says how many can be made, and nothing when that cannot be said
+      cross join lateral (select public.item_is_composed(s.id) as composed, case when public.item_is_composed(s.id)
+        and exists (select 1 from public.item_composition_in_use(s.id, null)) then public.item_enough_for(s.id, null) end as enough) m
+     where s.workspace_id = p_workspace_id and s.active
+       and (not m.composed or m.enough is not null) and s.stockable and public.item_till_shows_stock(s)), '[]'::jsonb);
 end;
 $function$

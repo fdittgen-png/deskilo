@@ -33198,6 +33198,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get localSlotSite => 'Al menos una sede';
 
   @override
+  String get mailAddressEnterAction => 'Introducir la dirección de correo';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'La dirección $address no está completa';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'El propio cliente mantiene su dirección de correo, en su cuenta';
+
+  @override
   String get mailRefusalInvalid =>
       'una dirección o la carta adjunta no era válida';
 
@@ -49193,7 +49205,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'A $recipient, el correo de contacto del perfil del cliente';
+    return 'A $recipient, la dirección de correo del cliente';
   }
 
   @override
@@ -64475,6 +64487,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String stockReasonCompositionLevels(String levels) {
     return 'Los artículos se pueden anidar hasta $levels niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.';
   }
+
+  @override
+  String get stockReasonCompositionNotStocked =>
+      'Este artículo se compone de otros y no se guarda en existencias. Elija sus componentes: son ellos los que están en el estante.';
 
   @override
   String get stockReasonCompositionQuantity =>

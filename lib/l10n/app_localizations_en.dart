@@ -32982,6 +32982,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localSlotSite => 'At least one site';
 
   @override
+  String get mailAddressEnterAction => 'Enter the e-mail address';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'The address $address is not complete';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'The customer keeps their e-mail address themselves, in their own account';
+
+  @override
   String get mailRefusalInvalid =>
       'an address or the attached letter was not valid';
 
@@ -48876,7 +48888,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'To $recipient, the contact e-mail of the customer\'s profile';
+    return 'To $recipient, the customer\'s e-mail address';
   }
 
   @override
@@ -63996,6 +64008,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String stockReasonCompositionLevels(String levels) {
     return 'Items may be nested up to $levels levels, and this component would go deeper. Name its own components here instead.';
   }
+
+  @override
+  String get stockReasonCompositionNotStocked =>
+      'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.';
 
   @override
   String get stockReasonCompositionQuantity =>
