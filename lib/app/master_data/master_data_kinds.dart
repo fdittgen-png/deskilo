@@ -341,6 +341,13 @@ enum MasterDataKind {
     sites => l10n.masterDataSitesDesc,
   };
 
+  /// The everyday words that lead to the kind beside its name, separated by commas; empty for a kind found by its name
+  /// alone.
+  String searchWords(AppLocalizations l10n) => switch (this) {
+    deliveryCharges => l10n.searchWordsFunctionDeliveryCharges,
+    _ => '',
+  };
+
   /// Whether this kind's screen opens for someone holding [held] where
   /// [featureOn] answers the business's features: what its route asks. The page of the rental prices also opens to whoever
   /// keeps the lease or the rented floors; they set no price, so its card is for those who do.

@@ -273,6 +273,14 @@ void main() {
     expect(find.byKey(const ValueKey('master-data-no-match')), findsOneWidget);
   });
 
+  testWidgets('the search finds the delivery charges by the words a person says for them', (tester) async {
+    await _open(tester, _sizes.first);
+    await tester.enterText(find.byKey(const ValueKey('master-data-search')), 'Postage');
+    await tester.pumpAndSettle();
+    expect(_card(MasterDataKind.deliveryCharges), findsOneWidget);
+    expect(_card(MasterDataKind.units), findsNothing);
+  });
+
   testWidgets('one column on a phone, three at the desk', (tester) async {
     await _open(tester, _sizes.first);
     final phone = [

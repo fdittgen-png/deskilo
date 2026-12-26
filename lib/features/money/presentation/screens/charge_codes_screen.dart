@@ -40,7 +40,7 @@ class ChargeCodesScreen extends ConsumerWidget {
               onPressed: workspace == null ? null : () => showChargeCodeSheet(context, workspaceId: workspace.id),
             )
           : null,
-      actions: [HelpDot(l10n.documentChargesTitle, anchor: MoneyHelpAnchor.moneyOrders)],
+      actions: [HelpDot(l10n.documentChargesTitle, anchor: MoneyHelpAnchor.moneyDeliveryCharges)],
       table: workspace == null ? const LoadingView() : _ChargeCodesTable(workspaceId: workspace.id, canChange: canChange),
     );
   }

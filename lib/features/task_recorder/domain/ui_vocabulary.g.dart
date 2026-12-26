@@ -1710,6 +1710,7 @@ const Set<String> uiKeys = {
   'demo-farid-released',
   'demo-field-company',
   'demo-field-newsletter',
+  'demo-freight',
   'demo-gate-failed',
   'demo-gate-loading',
   'demo-gate-retry',
