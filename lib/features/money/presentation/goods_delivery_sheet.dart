@@ -67,7 +67,21 @@ Future<bool> showGoodsDeliverySheet(
       ],
     ),
   );
-  if (done && context.mounted) AppSnack.success(context, l10n.goodsDeliverDone);
+  if (done && context.mounted) {
+    final labels = form.labels;
+    AppSnack.success(
+      context,
+      l10n.goodsDeliverDone,
+      action: labels == null
+          ? null
+          : SnackBarAction(
+              label: l10n.printLabelsAction,
+              onPressed: () {
+                if (context.mounted) unawaited(labels(context));
+              },
+            ),
+    );
+  }
   return done;
 }
 
@@ -108,6 +122,19 @@ class _DeliveryForm {
       if (!_made.contains(i))
         for (final r in group.lines) r.lineId: _later.contains(r.lineId) ? '' : fields[r.lineId].text,
   });
+
+  /// Prints a label for each code of the deliveries made; null when they bear none, or where no labels are printed.
+  Future<void> Function(BuildContext context)? labels;
+  final _units = <({String name, String code})>[];
+
+  /// Keeps the codes that left with [extras], so that their labels can be printed from the notice.
+  void _keepLabels(WidgetRef ref, DeliveryExtras extras) {
+    for (final MapEntry(key: line, value: codes) in extras.unitCodes.entries) {
+      _units.addAll([for (final code in codes) (name: _labelOf(line), code: code)]);
+    }
+    final printer = ref.read(unitLabelPrinterProvider);
+    if (printer != null && _units.isNotEmpty) labels = (context) => printer(context, _units);
+  }
 
   /// Lets go of every field.
   void dispose() {
@@ -206,6 +233,7 @@ class _DeliveryForm {
         );
         await (_made.isEmpty ? deliver() : afterFirstWrite(deliver));
         _made.add(i);
+        _keepLabels(ref, extras);
       }
       await saves.readAgain();
       return null;

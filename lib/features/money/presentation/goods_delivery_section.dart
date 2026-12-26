@@ -21,6 +21,7 @@ import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'delivered_goods_words.dart';
+import 'delivered_unit_codes.dart';
 import 'delivery_note_print.dart';
 import 'delivery_tracking_sheet.dart';
 import 'goods_delivery_row.dart';
@@ -172,6 +173,7 @@ class GoodsDeliverySection extends ConsumerWidget {
           key: ValueKey('goods-delivery-${d.id}'),
           delivery: d,
           tracked: _trackedOf(context, l10n, facts.value, d.id),
+          below: deliveredUnitCodes(facts.value, d.id, lines),
           focusNode: rows?.nodeOf(d.id),
           onTrack: canTrack ? () => _track(context, d) : null,
           // #4561 C3 — the note that goes with these goods
