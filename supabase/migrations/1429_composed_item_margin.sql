@@ -151,4 +151,4 @@ begin
 end $patch$;
 revoke execute on function public.sold_line_parts(uuid, uuid, uuid, uuid, text, numeric, date, jsonb, boolean) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1426);
+select public.set_deskilo_schema_version(1429);
