@@ -110,6 +110,9 @@ MonthFigures monthOf(
 enum TodoKind {
   invoiceTheMonth,
 
+  /// What the runs could not issue by themselves and the month does not count: opens the list with the reasons.
+  notIssued,
+
   /// Only when reminders are shared by hand: the queue.
   shareReminders,
   confirmPayments,
@@ -170,10 +173,12 @@ List<Todo> todoOf(
   required ReminderMode mode,
   Set<String> holdsUnassigned = const {},
   int originalsToKeep = 0,
+  int notIssued = 0,
 }) {
   final tallies = {for (final k in TodoKind.values) k: Tally.empty};
   // #3853 — the originals are not about money: a count alone
   tallies[TodoKind.keepOriginals] = Tally(originalsToKeep, const {});
+  tallies[TodoKind.notIssued] = Tally(notIssued, const {});
   // #4860 — a month that nets negative is a credit note: never netted
   // against the months that are invoices.
   var credits = Tally.empty;

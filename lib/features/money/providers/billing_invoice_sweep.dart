@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/trace/traced.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import 'billing_run_overview_providers.dart';
 import 'money_providers.dart';
 
 part 'billing_invoice_sweep.g.dart';
@@ -31,8 +32,13 @@ Future<int> billingInvoiceSweep(Ref ref, String workspaceId) async {
   final me = ref.read(myMemberProvider).value;
   if (me == null || !(me.isAdmin || me.isOwner)) return 0;
   final repository = ref.read(billingRulesRepositoryProvider);
-  return traced('money', 'sweep billing invoices', () async {
-    final raised = community ? await repository.sweepBillingInvoices(workspaceId) : 0;
-    return raised + (studio ? await repository.sweepSessionSubscriptions(workspaceId) : 0);
-  });
+  try {
+    return await traced('money', 'sweep billing invoices', () async {
+      final raised = community ? await repository.sweepBillingInvoices(workspaceId) : 0;
+      return raised + (studio ? await repository.sweepSessionSubscriptions(workspaceId) : 0);
+    });
+  } finally {
+    // a run that failed half way has written down what it could not make too
+    ref.invalidate(billingRunOverviewProvider);
+  }
 }

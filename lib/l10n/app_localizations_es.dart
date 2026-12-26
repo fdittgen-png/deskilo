@@ -8259,6 +8259,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingFeeBands => 'Tramos de tarifas';
 
   @override
+  String get billingFirstOfMonth => 'El primer día del mes';
+
+  @override
+  String billingLastRun(String day, int issued) {
+    String _temp0 = intl.Intl.pluralLogic(
+      issued,
+      locale: localeName,
+      other: '$issued facturas emitidas',
+      one: '1 factura emitida',
+      zero: 'ninguna factura emitida',
+    );
+    return 'Última ejecución el $day: $_temp0';
+  }
+
+  @override
+  String billingLastRunMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count no emitidas',
+      one: '1 no emitida',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get billingLevelKind => 'Tipo';
 
   @override
@@ -8292,6 +8318,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billingNewPackage => 'Nuevo bono';
+
+  @override
+  String get billingNoRunYet => 'La ejecución aún no ha tenido lugar.';
 
   @override
   String get billingOnColumn => 'A la venta';
@@ -29974,6 +30003,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String invoicingTodoNotIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas no se emitieron por sí solas',
+      one: '1 factura no se emitió por sí sola',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingTodoRefunds => 'Pagar reembolsos';
 
   @override
@@ -38086,6 +38126,99 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notFoundTitle => 'Página no encontrada';
+
+  @override
+  String get notIssuedAgain => 'Ejecutar de nuevo';
+
+  @override
+  String get notIssuedApproval => 'La emisión necesita una aprobación.';
+
+  @override
+  String get notIssuedAsk => 'Pedir aprobación';
+
+  @override
+  String get notIssuedBusiness => 'Abrir datos del negocio';
+
+  @override
+  String get notIssuedClosed => 'La emisión de facturas está desactivada.';
+
+  @override
+  String notIssuedConfirm(String month, String name) {
+    return '¿Emitir la factura de $name, $month?';
+  }
+
+  @override
+  String get notIssuedCustomer => 'Abrir cliente';
+
+  @override
+  String get notIssuedEmpty => 'No queda nada por emitir aquí.';
+
+  @override
+  String get notIssuedExpenses => 'Gastos previstos no registrados';
+
+  @override
+  String notIssuedFault(String code) {
+    return 'El servidor tuvo un error ($code).';
+  }
+
+  @override
+  String notIssuedInMonth(String month) {
+    return 'Los clientes de $month están también en el mes por facturar, donde usted las emite juntas.';
+  }
+
+  @override
+  String get notIssuedIssue => 'Emitir';
+
+  @override
+  String get notIssuedKindExpense => 'Gasto previsto';
+
+  @override
+  String get notIssuedKindOther => 'Otra factura';
+
+  @override
+  String get notIssuedKindRoomHire => 'Alquiler de sala';
+
+  @override
+  String get notIssuedKindRun => 'Ejecución del negocio';
+
+  @override
+  String get notIssuedKindStudio => 'Suscripción del estudio';
+
+  @override
+  String get notIssuedKindSubscription => 'Suscripción';
+
+  @override
+  String get notIssuedKindUsage => 'Uso del mes';
+
+  @override
+  String notIssuedMissing(String details) {
+    return 'Falta: $details';
+  }
+
+  @override
+  String get notIssuedOther =>
+      'Esta versión de la aplicación no conoce el motivo.';
+
+  @override
+  String get notIssuedPlanned => 'Abrir gastos previstos';
+
+  @override
+  String notIssuedRefused(String code) {
+    return 'Una regla del negocio lo rechazó ($code).';
+  }
+
+  @override
+  String get notIssuedRuns => 'Ejecuciones que no terminaron';
+
+  @override
+  String get notIssuedShow => 'Ver los motivos';
+
+  @override
+  String get notIssuedTitle => 'No emitidas por sí solas';
+
+  @override
+  String get notIssuedVat =>
+      'El número de IVA del cliente aún no está comprobado.';
 
   @override
   String get noteRefAlert => 'Aviso';

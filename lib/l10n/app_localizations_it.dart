@@ -8272,6 +8272,32 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingFeeBands => 'Fasce tariffarie';
 
   @override
+  String get billingFirstOfMonth => 'Il primo del mese';
+
+  @override
+  String billingLastRun(String day, int issued) {
+    String _temp0 = intl.Intl.pluralLogic(
+      issued,
+      locale: localeName,
+      other: '$issued fatture emesse',
+      one: '1 fattura emessa',
+      zero: 'nessuna fattura emessa',
+    );
+    return 'Ultima esecuzione il $day: $_temp0';
+  }
+
+  @override
+  String billingLastRunMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non emesse',
+      one: '1 non emessa',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get billingLevelKind => 'Tipo';
 
   @override
@@ -8305,6 +8331,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingNewPackage => 'Nuovo pacchetto';
+
+  @override
+  String get billingNoRunYet => 'L’esecuzione non è ancora avvenuta.';
 
   @override
   String get billingOnColumn => 'In vendita';
@@ -30022,6 +30051,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String invoicingTodoNotIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture non sono state emesse da sole',
+      one: '1 fattura non è stata emessa da sola',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingTodoRefunds => 'Pagare i rimborsi';
 
   @override
@@ -38160,6 +38200,99 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notFoundTitle => 'Pagina non trovata';
+
+  @override
+  String get notIssuedAgain => 'Esegui di nuovo';
+
+  @override
+  String get notIssuedApproval => 'L’emissione richiede un’approvazione.';
+
+  @override
+  String get notIssuedAsk => 'Chiedi l’approvazione';
+
+  @override
+  String get notIssuedBusiness => 'Apri dati dell’attività';
+
+  @override
+  String get notIssuedClosed => 'L’emissione di fatture è disattivata.';
+
+  @override
+  String notIssuedConfirm(String month, String name) {
+    return 'Emettere la fattura di $name, $month?';
+  }
+
+  @override
+  String get notIssuedCustomer => 'Apri cliente';
+
+  @override
+  String get notIssuedEmpty => 'Qui non resta nulla da emettere.';
+
+  @override
+  String get notIssuedExpenses => 'Spese previste non registrate';
+
+  @override
+  String notIssuedFault(String code) {
+    return 'Il server ha avuto un errore ($code).';
+  }
+
+  @override
+  String notIssuedInMonth(String month) {
+    return 'I clienti di $month sono anche nel mese da fatturare, dove Lei le emette insieme.';
+  }
+
+  @override
+  String get notIssuedIssue => 'Emetti';
+
+  @override
+  String get notIssuedKindExpense => 'Spesa prevista';
+
+  @override
+  String get notIssuedKindOther => 'Altra fattura';
+
+  @override
+  String get notIssuedKindRoomHire => 'Noleggio sala';
+
+  @override
+  String get notIssuedKindRun => 'Esecuzione dell’attività';
+
+  @override
+  String get notIssuedKindStudio => 'Abbonamento dello studio';
+
+  @override
+  String get notIssuedKindSubscription => 'Abbonamento';
+
+  @override
+  String get notIssuedKindUsage => 'Uso del mese';
+
+  @override
+  String notIssuedMissing(String details) {
+    return 'Manca: $details';
+  }
+
+  @override
+  String get notIssuedOther =>
+      'Questa versione dell’app non conosce il motivo.';
+
+  @override
+  String get notIssuedPlanned => 'Apri spese previste';
+
+  @override
+  String notIssuedRefused(String code) {
+    return 'Una regola dell’attività l’ha rifiutato ($code).';
+  }
+
+  @override
+  String get notIssuedRuns => 'Esecuzioni non riuscite';
+
+  @override
+  String get notIssuedShow => 'Mostra i motivi';
+
+  @override
+  String get notIssuedTitle => 'Non emesse da sole';
+
+  @override
+  String get notIssuedVat =>
+      'La partita IVA del cliente non è ancora verificata.';
 
   @override
   String get noteRefAlert => 'Avviso';

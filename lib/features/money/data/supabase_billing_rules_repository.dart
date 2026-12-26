@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/server_names.dart';
 import '../domain/billing_rules.dart';
 import '../domain/billing_rules_repository.dart';
+import '../domain/billing_run_overview.dart';
 import '../domain/workspace_status.dart';
 
 /// #2591 — the billing rules, the repartition rule and the workspace status,
@@ -87,5 +88,14 @@ class SupabaseBillingRulesRepository implements BillingRulesRepository {
   Future<int> sweepSessionSubscriptions(String workspaceId) async {
     final result = await _client.rpc<num?>('session_subscriptions_bill_due', params: {'p_workspace_id': workspaceId});
     return result?.toInt() ?? 0;
+  }
+
+  @override
+  Future<BillingRunOverview> fetchRunOverview(String workspaceId) async {
+    final result = await _client.rpc<Map<String, dynamic>>(
+      'billing_run_overview_v1',
+      params: {'p_workspace_id': workspaceId},
+    );
+    return BillingRunOverview.fromJson(result);
   }
 }

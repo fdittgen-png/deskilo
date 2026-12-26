@@ -208,11 +208,12 @@ void main() {
         ],
         toInvoice: [(customerId: 'c9', currency: 'EUR', amountMinor: 5000)],
         mode: ReminderMode.byHand,
-        originalsToKeep: 1,
+        originalsToKeep: 1, notIssued: 1,
       );
       expect([for (final t in todo) t.kind], TodoKind.values);
-      expect(todo[1].tally, const Tally(2, {'EUR': 1000, 'CHF': 2000}));
-      expect(todo[4].tally, const Tally(1, {'EUR': 800}));
+      expect(todo[1].tally, const Tally(1, {}));
+      expect(todo[2].tally, const Tally(2, {'EUR': 1000, 'CHF': 2000}));
+      expect(todo[5].tally, const Tally(1, {'EUR': 800}));
       expect(todoOf([_r()], mode: ReminderMode.byHand), isEmpty);
     });
 

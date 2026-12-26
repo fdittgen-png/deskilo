@@ -41,7 +41,9 @@ import '../../../../core/ui/scoped_messenger.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
+import '../../domain/billing_run_overview.dart';
 import '../../domain/dunning.dart';
+import '../../providers/billing_run_overview_providers.dart';
 import '../../providers/customer_rentals_providers.dart';
 import '../../providers/invoice_original_providers.dart';
 import '../../providers/money_providers.dart';
@@ -58,6 +60,7 @@ import 'invoicing_home.dart';
 import 'invoicing_list.dart';
 import 'invoicing_live_pages.dart';
 import 'invoicing_reads.dart';
+import 'not_issued_list.dart';
 
 /// #3773 — the narrowest the invoice list keeps its table (number, customer,
 /// amount, state) without cutting a word, in the five languages: measured on
@@ -263,6 +266,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final reader = ref.watch(invoicingReaderProvider);
     final receivables = reader.read(invoices);
     final rentals = ref.watch(customersWithRentalsDueProvider);
+    final runs = ref.watch(billingRunOverviewProvider);
     // Unknown is not none: while the money not assigned is not read, nobody
     // is known to hold any, and nobody is reminded.
     final money = unassignedMoneyKnown(ref.watch(unassignedMoneyProvider));
@@ -275,6 +279,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final withoutOriginal = ref.watch(invoicesWithoutOriginalProvider).value ?? const <Invoice>[]; // empty-ok: until read, no entry asks to keep originals
     final data = InvoicingHomeData(
       originalsToKeep: withoutOriginal.length,
+      notIssued: _notIssued(runs, overview),
       rentals: rentals.settled ?? const [], // empty-ok: a failed read is the named source `rentals`
       receivables: receivables,
       today: today,
@@ -304,8 +309,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         if (received.hasError) InvoicingSource.payments,
         // #4414 kept: same; #4946 a member whose preview failed leaves the month's list incomplete: named, retried
         if (overview.hasError || _partial(overview)) InvoicingSource.toInvoice,
-        // #4414 kept: the failed source the banner names
-        if (rentals.hasError) InvoicingSource.rentals,
+        ..._failedEntries(rentals, runs),
       },
       holdsUnassigned: holdsUnassigned,
       creditsKnown: creditsKnown,
@@ -347,6 +351,24 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     );
   }
 
+  /// The entries of "To do" that could not be read, each a source the banner names.
+  static Set<InvoicingSource> _failedEntries(AsyncValue<Object?> rentals, AsyncValue<Object?> runs) => {
+    // #4414 kept: the failed source the banner names
+    if (rentals.hasError) InvoicingSource.rentals,
+    // #4414 kept: same
+    if (runs.hasError) InvoicingSource.notIssued,
+  };
+
+  /// How many invoices the runs could not issue, without those the month to invoice already counts.
+  static int _notIssued(AsyncValue<BillingRunOverview> runs, AsyncValue<InvoicingOverview> overview) {
+    final month = overview.settled;
+    return notIssuedBesideMonth(
+      runs.settled?.notIssued ?? const [], // empty-ok: a failed read is the named source `notIssued`
+      monthPeriod: month?.period,
+      monthCustomers: {for (final e in month?.toInvoice ?? const <ToInvoiceEntry>[]) e.memberId},
+    ).length;
+  }
+
   static DateTime _monthOf(String period) {
     final parts = period.split('-');
     return DateTime(int.parse(parts[0]), int.parse(parts[1]));
@@ -362,6 +384,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   /// entry opens its flow, the reminders by hand their queue.
   Future<void> _todo(TodoKind kind, String? period) async {
     if (kind == TodoKind.invoiceTheMonth) await _invoiceTheMonth(period);
+    if (kind == TodoKind.notIssued && mounted) await showNotIssued(context);
     if (kind == TodoKind.keepOriginals) {
       final waiting = await ref.read(invoicesWithoutOriginalProvider.future);
       if (!mounted) return;

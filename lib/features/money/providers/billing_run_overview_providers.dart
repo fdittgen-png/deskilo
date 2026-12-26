@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the runs that issue invoices by themselves did last and could not make, for whoever issues invoices.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../domain/billing_run_overview.dart';
+import 'money_providers.dart';
+import 'money_workspace_seam.dart';
+
+/// The last run and what is missing, read again after each run and each invoice. Nothing is read for a person who may not
+/// issue invoices or while the business does not invoice.
+final billingRunOverviewProvider = FutureProvider.autoDispose<BillingRunOverview>((ref) async {
+  if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicing) ||
+      !ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices)) {
+    return BillingRunOverview.none;
+  }
+  // an invoice made anywhere in the app ends its row
+  ref.watch(invoicesProvider);
+  final repository = ref.watch(billingRulesRepositoryProvider);
+  final workspaceId = await currentWorkspaceId(ref);
+  return workspaceId == null ? BillingRunOverview.none : repository.fetchRunOverview(workspaceId);
+}, retry: (_, _) => null);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/money/domain/billing_rules.dart' show BillingRules;
+import 'package:deskilo/features/money/domain/billing_run_overview.dart' show BillingRunOverview;
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/einvoice_gateway.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
@@ -319,6 +320,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// #802 — when the two automatic invoice runs happen.
   BillingRules billingRules = BillingRules.defaults;
+
+  /// The last run and what the runs could not make.
+  BillingRunOverview runOverview = BillingRunOverview.none;
 
   /// Workspaces passed to [sweepBillingInvoices], in order.
   final List<String> billingSweeps = [];

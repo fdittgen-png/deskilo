@@ -4325,6 +4325,9 @@
   "billingCustomersTitle": "Clientes facturados",
   "billingCustomersUnavailable": "Los clientes facturados aún no están disponibles en esta instalación. No se cambió nada.",
   "billingFeeBands": "Tramos de tarifas",
+  "billingFirstOfMonth": "El primer día del mes",
+  "billingLastRun": "Última ejecución el {day}: {issued, plural, =0{ninguna factura emitida} =1{1 factura emitida} other{{issued} facturas emitidas}}",
+  "billingLastRunMissed": "{count, plural, =1{1 no emitida} other{{count} no emitidas}}",
   "billingLevelKind": "Tipo",
   "billingLevelListed": "Este nivel ya figura en la lista.",
   "billingLevelNotOffered": "No ofrecido",
@@ -4342,6 +4345,7 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingNoRunYet": "La ejecución aún no ha tenido lugar.",
   "billingOnColumn": "A la venta",
   "billingOneFeeHint": "Lo que paga un miembro cada mes.",
   "billingPackageDays": "Días",
@@ -16149,6 +16153,7 @@
       }
     }
   },
+  "invoicingTodoNotIssued": "{count, plural, =1{1 factura no se emitió por sí sola} other{{count} facturas no se emitieron por sí solas}}",
   "invoicingTodoRefunds": "Pagar reembolsos",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"
@@ -20338,6 +20343,33 @@
   "@notFoundTitle": {
     "description": "#4695 the title of the page an unknown address leads to"
   },
+  "notIssuedAgain": "Ejecutar de nuevo",
+  "notIssuedApproval": "La emisión necesita una aprobación.",
+  "notIssuedAsk": "Pedir aprobación",
+  "notIssuedBusiness": "Abrir datos del negocio",
+  "notIssuedClosed": "La emisión de facturas está desactivada.",
+  "notIssuedConfirm": "¿Emitir la factura de {name}, {month}?",
+  "notIssuedCustomer": "Abrir cliente",
+  "notIssuedEmpty": "No queda nada por emitir aquí.",
+  "notIssuedExpenses": "Gastos previstos no registrados",
+  "notIssuedFault": "El servidor tuvo un error ({code}).",
+  "notIssuedInMonth": "Los clientes de {month} están también en el mes por facturar, donde usted las emite juntas.",
+  "notIssuedIssue": "Emitir",
+  "notIssuedKindExpense": "Gasto previsto",
+  "notIssuedKindOther": "Otra factura",
+  "notIssuedKindRoomHire": "Alquiler de sala",
+  "notIssuedKindRun": "Ejecución del negocio",
+  "notIssuedKindStudio": "Suscripción del estudio",
+  "notIssuedKindSubscription": "Suscripción",
+  "notIssuedKindUsage": "Uso del mes",
+  "notIssuedMissing": "Falta: {details}",
+  "notIssuedOther": "Esta versión de la aplicación no conoce el motivo.",
+  "notIssuedPlanned": "Abrir gastos previstos",
+  "notIssuedRefused": "Una regla del negocio lo rechazó ({code}).",
+  "notIssuedRuns": "Ejecuciones que no terminaron",
+  "notIssuedShow": "Ver los motivos",
+  "notIssuedTitle": "No emitidas por sí solas",
+  "notIssuedVat": "El número de IVA del cliente aún no está comprobado.",
   "noteRefAlert": "Aviso",
   "noteRefFilterCount": "{shown} de {total}",
   "noteRefFilterEmpty": "Sin resultados.",

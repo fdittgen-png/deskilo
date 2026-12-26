@@ -430,6 +430,7 @@ String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
       'payOutRefunds' => l10n.attentionPayOutRefunds(item.count),
       'rejectedEInvoices' => l10n.attentionRejectedEInvoices(item.count),
       'issueDrafts' => l10n.attentionIssueDrafts(item.count),
+      'notIssued' => l10n.invoicingTodoNotIssued(item.count),
       'keepOriginals' => l10n.attentionKeepOriginals(item.count),
       'creditNotes' => l10n.attentionIssueCreditNotes(item.count),
       'invoiceRentals' => l10n.attentionInvoiceRentals(item.count),

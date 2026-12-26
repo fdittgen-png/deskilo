@@ -8289,6 +8289,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingFeeBands => 'Gebührenbänder';
 
   @override
+  String get billingFirstOfMonth => 'Am Ersten des Monats';
+
+  @override
+  String billingLastRun(String day, int issued) {
+    String _temp0 = intl.Intl.pluralLogic(
+      issued,
+      locale: localeName,
+      other: '$issued Rechnungen ausgestellt',
+      one: '1 Rechnung ausgestellt',
+      zero: 'keine Rechnung ausgestellt',
+    );
+    return 'Letzter Lauf am $day: $_temp0';
+  }
+
+  @override
+  String billingLastRunMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nicht ausgestellt',
+      one: '1 nicht ausgestellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get billingLevelKind => 'Art';
 
   @override
@@ -8322,6 +8348,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingNewPackage => 'Neues Paket';
+
+  @override
+  String get billingNoRunYet => 'Der Lauf hat noch nicht stattgefunden.';
 
   @override
   String get billingOnColumn => 'Im Verkauf';
@@ -30091,6 +30120,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoicingTodoNotIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen wurden nicht von selbst ausgestellt',
+      one: '1 Rechnung wurde nicht von selbst ausgestellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingTodoRefunds => 'Erstattungen auszahlen';
 
   @override
@@ -38220,6 +38260,98 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notFoundTitle => 'Seite nicht gefunden';
+
+  @override
+  String get notIssuedAgain => 'Erneut starten';
+
+  @override
+  String get notIssuedApproval => 'Das Ausstellen braucht eine Freigabe.';
+
+  @override
+  String get notIssuedAsk => 'Freigabe anfragen';
+
+  @override
+  String get notIssuedBusiness => 'Angaben des Betriebs öffnen';
+
+  @override
+  String get notIssuedClosed =>
+      'Das Ausstellen von Rechnungen ist ausgeschaltet.';
+
+  @override
+  String notIssuedConfirm(String month, String name) {
+    return 'Rechnung für $name, $month, ausstellen?';
+  }
+
+  @override
+  String get notIssuedCustomer => 'Kunde öffnen';
+
+  @override
+  String get notIssuedEmpty => 'Hier ist nichts mehr auszustellen.';
+
+  @override
+  String get notIssuedExpenses => 'Nicht eingetragene geplante Ausgaben';
+
+  @override
+  String notIssuedFault(String code) {
+    return 'Auf dem Server ist ein Fehler aufgetreten ($code).';
+  }
+
+  @override
+  String notIssuedInMonth(String month) {
+    return 'Kunden vom $month stehen auch beim Monat, der abzurechnen ist; dort stellen Sie die Rechnungen gemeinsam aus.';
+  }
+
+  @override
+  String get notIssuedIssue => 'Ausstellen';
+
+  @override
+  String get notIssuedKindExpense => 'Geplante Ausgabe';
+
+  @override
+  String get notIssuedKindOther => 'Andere Rechnung';
+
+  @override
+  String get notIssuedKindRoomHire => 'Raummiete';
+
+  @override
+  String get notIssuedKindRun => 'Lauf des Betriebs';
+
+  @override
+  String get notIssuedKindStudio => 'Studio-Abonnement';
+
+  @override
+  String get notIssuedKindSubscription => 'Abonnement';
+
+  @override
+  String get notIssuedKindUsage => 'Nutzung des Monats';
+
+  @override
+  String notIssuedMissing(String details) {
+    return 'Es fehlt: $details';
+  }
+
+  @override
+  String get notIssuedOther => 'Diese Version der App kennt den Grund nicht.';
+
+  @override
+  String get notIssuedPlanned => 'Geplante Ausgaben öffnen';
+
+  @override
+  String notIssuedRefused(String code) {
+    return 'Eine Regel des Betriebs hat es abgelehnt ($code).';
+  }
+
+  @override
+  String get notIssuedRuns => 'Nicht durchgelaufene Läufe';
+
+  @override
+  String get notIssuedShow => 'Gründe anzeigen';
+
+  @override
+  String get notIssuedTitle => 'Nicht von selbst ausgestellt';
+
+  @override
+  String get notIssuedVat => 'Die USt-IdNr. des Kunden ist noch nicht geprüft.';
 
   @override
   String get noteRefAlert => 'Hinweis';

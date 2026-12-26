@@ -3,6 +3,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/workspace_status_computation.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/billing_rules_repository.dart';
+import 'package:deskilo/features/money/domain/billing_run_overview.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -59,4 +60,28 @@ class DemoBillingRules implements BillingRulesRepository {
   /// #3633 — the Demo's studio holds no monthly subscription yet (its use case comes with the products editor).
   @override
   Future<int> sweepSessionSubscriptions(String workspaceId) async => 0;
+
+  /// The store's overview without the rows whose invoice is there now, as the server leaves them out.
+  @override
+  Future<BillingRunOverview> fetchRunOverview(String workspaceId) async {
+    final kept = _m.runOverview;
+    return BillingRunOverview(
+      lastRun: kept.lastRun,
+      notIssued: [for (final r in kept.notIssued) if (!_issued(r)) r],
+      expenses: kept.expenses,
+      failedRuns: kept.failedRuns,
+    );
+  }
+
+  /// Whether the month of [row] has its invoice: of any state for a subscription, one still valid for the use.
+  bool _issued(NotIssued row) => _m.invoices.any(
+    (i) =>
+        i.memberId == row.memberId &&
+        i.period == row.period &&
+        switch (row.kind) {
+          NotIssuedKind.subscription => i.kind == InvoiceKind.subscription || i.kind == InvoiceKind.full,
+          NotIssuedKind.usage => !i.isVoided && (i.kind == InvoiceKind.usage || i.kind == InvoiceKind.full),
+          _ => false,
+        },
+  );
 }

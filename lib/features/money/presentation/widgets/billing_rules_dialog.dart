@@ -17,7 +17,12 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_rules.dart';
+import '../../domain/billing_run_overview.dart';
+import '../../providers/billing_run_overview_providers.dart';
 import '../../providers/money_providers.dart';
+import '../invoicing/invoicing_home.dart';
+import '../invoicing/invoicing_home_parts.dart';
+import '../invoicing/not_issued_list.dart';
 
 /// Owner dialog for the two automatic invoice runs (#802).
 ///
@@ -87,14 +92,51 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
   /// actually means, computed on the workspace clock for the month
   /// that is coming next.
   String _whenLine(AppLocalizations l10n) {
-    final now = ref.read(clockProvider).now();
-    final nextMonth = DateTime(now.year, now.month + 1);
+    final today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+    var nextMonth = DateTime(today.year, today.month + 1);
+    // the day for the coming month is over: the next one is for the month after
+    if (subscriptionIssueDay(nextMonth, _rules).isBefore(DateTime(today.year, today.month, today.day))) {
+      nextMonth = DateTime(today.year, today.month + 2);
+    }
     final issue = subscriptionIssueDay(nextMonth, _rules);
-    return l10n.billingSubscriptionWhen(
+    final when = l10n.billingSubscriptionWhen(
           appFormatOf(context).dates(DateShape.monthDay).format(issue),
           appFormatOf(context).dates(DateShape.month).format(nextMonth),
         );
+    return _rules.subscriptionAdvanceDays == 0 ? l10n.dotPair(l10n.billingFirstOfMonth, when) : when;
   }
+
+  /// When the last run was, how many it issued and how many not, which opens the list. A failed read is said, with Try
+  /// again, and nothing is said while it is read.
+  Widget _lastRun(AppLocalizations l10n) => switch (ref.watch(billingRunOverviewProvider)) {
+    AsyncError() => InvoicingFailedSource(
+      source: InvoicingSource.notIssued,
+      onRetry: () => ref.invalidate(billingRunOverviewProvider),
+    ),
+    AsyncData(value: BillingRunOverview(lastRun: null)) => Text(
+      l10n.billingNoRunYet,
+      key: const ValueKey('billing-last-run'),
+    ),
+    AsyncData(value: BillingRunOverview(:final lastRun?)) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.billingLastRun(
+            appFormatOf(context).dates(DateShape.monthDay).format(ref.read(businessDateOfProvider)(lastRun.ranAt)),
+            lastRun.issued,
+          ),
+          key: const ValueKey('billing-last-run'),
+        ),
+        if (lastRun.notIssued > 0)
+          TextButton(
+            key: const ValueKey('billing-last-run-missed'),
+            onPressed: () => showNotIssued(context),
+            child: Text(l10n.billingLastRunMissed(lastRun.notIssued)),
+          ),
+      ],
+    ),
+    _ => const SizedBox.shrink(),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -157,6 +199,7 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
+            _lastRun(l10n),
             const Divider(height: 24),
             Text(
               l10n.billingUsageSection,
