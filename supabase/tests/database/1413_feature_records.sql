@@ -2,7 +2,7 @@
 -- What stays stored when a function is switched off: how many records it has, of this business only, for whoever may switch
 -- functions. And the businesses that rent places out while the pages of money, which a rental now needs, are off. Rolled back.
 begin;
-select plan(25);
+select plan(26);
 
 create function pg_temp.u(p_n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0000141' || lpad(p_n::text, 5, '0'))::uuid $f$;
@@ -37,7 +37,7 @@ declare
   c record;
   t text;
 begin
-  foreach t in array array['session_entitlements', 'sessions', 'reservations'] loop
+  foreach t in array array['session_entitlements', 'sessions', 'reservations', 'project_entries'] loop
     execute format('alter table public.%I disable trigger user', t);
     execute format('alter table public.%I enable trigger zz_system_columns_stamp', t);
     for c in select conname from pg_constraint where conrelid = ('public.' || t)::regclass and contype = 'f' loop
@@ -58,6 +58,10 @@ select pg_temp.u(b), pg_temp.u(100 + b), gen_random_uuid(), '{}', '2026-01-01', 
 insert into public.reservations (workspace_id, member_id, office_id, starts_at, ends_at, rented)
 select pg_temp.u(b), pg_temp.u(100 + b), gen_random_uuid(), '2026-03-02 09:00+00', '2026-03-02 11:00+00', r
   from (values (20, true), (21, true), (21, true), (22, false), (23, true)) v(b, r);
+-- one time a member worked, a time without a member, a planned event and a sale
+insert into public.project_entries (id, workspace_id, project, kind, label, day, at_time, minutes, sell, worker)
+select gen_random_uuid(), pg_temp.u(10), gen_random_uuid(), k, k, date '2026-03-02', timestamptz '2026-03-02 09:00+00', 60, s, w
+  from (values ('Time', 50, pg_temp.u(110)), ('Time', 50, null::uuid), ('Event', null, null), ('Sale', 100, null)) v(k, s, w);
 
 -- ── the numbers ──
 do $act$ begin perform pg_temp.act(1); end $act$;
@@ -78,6 +82,8 @@ select is(public.feature_records_v1(pg_temp.u(21), array['spaceRental', 'placeBo
   'a rental is no booking of a member');
 select is(public.feature_records_v1(pg_temp.u(22), array['spaceRental', 'placeBooking']), '[{"feature": "placeBooking", "records": 1}]'::jsonb,
   'and a booking no rental');
+select is(public.feature_records_v1(pg_temp.u(10), array['projectTime']), '[{"feature": "projectTime", "records": 1}]'::jsonb,
+  'the time a member recorded counts, not an event, a sale or a time without a member');
 
 -- ── who is refused ──
 select throws_ok(format('select public.feature_records_v1(%L, array[''sessions'', ''noSuchFunction''])', pg_temp.u(10)), 'DKN02',

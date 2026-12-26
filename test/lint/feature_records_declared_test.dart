@@ -3,6 +3,7 @@
 // Before a function is switched off the app says how many of its records stay stored. The database knows the tables
 // (feature_record_sources); this holds its list against the functions of the app: a new function names its table there, or
 // says below why it has none, so that nobody loses sight of records because a line was forgotten.
+import 'package:deskilo/features/workspace/domain/feature_records.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_sources.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,7 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'export_schema.dart';
 import 'lint_sources.dart';
 
-/// The functions without records of their own, by the reason.
+/// The functions without records of their own, by the reason. Those whose records are left out of the export stand in the
+/// app itself (featuresWithUncountedRecords), because the question before the switch names them.
 const Map<String, Set<String>> _withoutRecords = {
   'shows, sorts or finds records of another function': {
     'calendarTab', 'eventsTab', 'moneyTab', 'seriesBooking', 'bookForOthers', 'adminLevelAssign', 'levelBooking',
@@ -55,10 +57,6 @@ const Map<String, Set<String>> _withoutRecords = {
   'written by the server by itself, not by people': {
     'autoCheckInOut', 'usageRecords', 'dataAccessLog',
   },
-  'its records are left out of the export of the business, each for the reason in workspace_export_coverage_test: what the export does not hand over is not counted either': {
-    'documents', 'messagesHub', 'memberNotifications', 'spaceInquiries', 'placeFeedback', 'bankImport',
-    'clientRecords', 'memberAbsences', 'managedProfiles', 'managedProfileAccess',
-  },
 };
 
 /// One line of the list in the database: a function, the table of its records and the word for the rows that are its own.
@@ -78,7 +76,10 @@ List<_Source> _sources() {
 void main() {
   final sources = _sources();
   final counted = {for (final s in sources) s.feature};
-  final reasoned = [for (final group in _withoutRecords.values) ...group];
+  final reasoned = [
+    for (final group in _withoutRecords.values) ...group,
+    for (final feature in featuresWithUncountedRecords) feature.dbKey,
+  ];
 
   test('every function has its records counted or says why it has none', () {
     expect(sources, isNotEmpty);
@@ -93,6 +94,10 @@ void main() {
     expect({...counted, ...reasoned}.difference(all), isEmpty, reason: 'no function of the app');
     expect(counted.intersection(reasoned.toSet()), isEmpty, reason: 'counted, and said to have none');
     expect(reasoned.length, reasoned.toSet().length, reason: 'a function has one reason');
+  });
+
+  test('the app asks about the functions the database counts, and about no other', () {
+    expect({for (final feature in featuresWithRecords) feature.dbKey}, counted);
   });
 
   test('every table is one of the business and in its export', () {

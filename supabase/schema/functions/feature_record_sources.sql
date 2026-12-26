@@ -33,7 +33,7 @@ AS $function$
     ('priceNegotiations', 'price_negotiations', null),
     ('privacyRecords', 'privacy_data_stores', null),
     ('projectSchedule', 'project_tasks', null),
-    ('projectTime', 'project_entries', null),
+    ('projectTime', 'project_entries', 'member_time'),
     ('purchaseOrders', 'purchase_orders', null),
     ('purchases', 'purchase_documents', null),
     ('salesOrders', 'customer_orders', null),

@@ -66,7 +66,7 @@ returns table (feature_key text, table_name text, only_rows text) language sql i
     ('priceNegotiations', 'price_negotiations', null),
     ('privacyRecords', 'privacy_data_stores', null),
     ('projectSchedule', 'project_tasks', null),
-    ('projectTime', 'project_entries', null),
+    ('projectTime', 'project_entries', 'member_time'),
     ('purchaseOrders', 'purchase_orders', null),
     ('purchases', 'purchase_documents', null),
     ('salesOrders', 'customer_orders', null),
@@ -111,9 +111,7 @@ declare
   v_count bigint;
   v_records bigint;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace, 'manageConfiguration') then
-    raise exception 'only an owner changes the features' using errcode = 'DKN01';
-  end if;
+  perform public.command_actor(p_workspace, 'manageConfiguration', null, 'only an owner changes the features');
   select string_agg(coalesce(k.key, 'null'), ', ') into v_unknown
     from unnest(p_keys) k(key)
    where not exists (select 1 from public.feature_registry_entries e where e.feature_key = k.key);
@@ -136,6 +134,7 @@ begin
         when 'stock_item' then $r$r.stockable$r$
         when 'plain_service' then $r$not r.stockable$r$
         when 'named_lot' then $r$(r.lot_code <> '' or r.expires_on is not null)$r$
+        when 'member_time' then $r$r.kind = 'Time' and r.worker is not null$r$
         when 'taken_out' then $r$r.reason in ('consumption', 'loss')$r$
         when 'kept_customer' then $r$not exists (select 1 from public.members m where m.id = r.member_id and m.one_time)$r$
         when 'one_time_customer' then $r$exists (select 1 from public.members m where m.id = r.member_id and m.one_time)$r$

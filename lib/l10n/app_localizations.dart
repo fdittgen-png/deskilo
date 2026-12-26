@@ -34150,17 +34150,47 @@ abstract class AppLocalizations {
   /// **'How the space itself is set up.'**
   String get featureSurfaceSettingsHint;
 
+  /// Last sentence of the question before a function goes off
+  ///
+  /// In en, this message translates to:
+  /// **'All of it is there again when you switch it on.'**
+  String get featureSwitchOffBack;
+
+  /// The functions that go off with the one being switched off, comma-separated
+  ///
+  /// In en, this message translates to:
+  /// **'Goes with it: {features}'**
+  String featureSwitchOffGoesWith(String features);
+
+  /// One line under Stays stored: a function and how many records it has
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}: {count, plural, one{{count} record} other{{count} records}}'**
+  String featureSwitchOffRecords(String feature, int count);
+
+  /// Heading above the numbers of records that are kept while a function is off
+  ///
+  /// In en, this message translates to:
+  /// **'Stays stored'**
+  String get featureSwitchOffStays;
+
   /// #4876: title of the question before switching off a feature others need
   ///
   /// In en, this message translates to:
   /// **'Switch off {feature}?'**
   String featureSwitchOffTitle(String feature);
 
-  /// #4876: the switched-on features that need the one being switched off, comma-separated
+  /// One line under Stays stored: a function whose records are kept and not counted
   ///
   /// In en, this message translates to:
-  /// **'These stay switched on but wait until it is back on: {features}.'**
-  String featureSwitchOffWaits(String features);
+  /// **'{feature}: what was recorded stays stored'**
+  String featureSwitchOffUncounted(String feature);
+
+  /// Shown instead of the numbers when they could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'What was recorded stays stored. How much could not be read.'**
+  String get featureSwitchOffUnread;
 
   /// What comes on with the functions asked for; count counts all that come on
   ///
