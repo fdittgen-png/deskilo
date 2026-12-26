@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
@@ -323,6 +324,12 @@ void main() {
     await tester.tap(_send);
     await _settle(tester);
     expect(_says('no longer linked both ways'), findsOneWidget);
+  });
+
+  testWidgets('the title of the card opens its section of the guide', (tester) async {
+    await _open(tester, _phone);
+    final help = find.descendant(of: _card, matching: find.byType(HelpDot));
+    expect(tester.widget<HelpDot>(help).anchor, 'user.money.orders.linked');
   });
 
   testWidgets('nothing is offered without the feature, the link or the right', (tester) async {

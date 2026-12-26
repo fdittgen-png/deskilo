@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -84,7 +86,12 @@ class _Waiting extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.md, right: AppSpacing.md),
-            child: Text(l10n.counterpartProposalsTitle, style: Theme.of(context).textTheme.titleSmall),
+            child: Row(
+              children: [
+                Expanded(child: Text(l10n.counterpartProposalsTitle, style: Theme.of(context).textTheme.titleSmall)),
+                HelpDot(l10n.counterpartProposalsTitle, anchor: MoneyHelpAnchor.moneyOrdersReceived),
+              ],
+            ),
           ),
           for (final r in rows)
             ListTile(
