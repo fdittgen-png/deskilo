@@ -259,7 +259,7 @@ void main() {
     // the list of fields above the button grows with every field
     tester.view.physicalSize = Size(tester.view.physicalSize.width, tester.view.physicalSize.height * 1.3);
     addTearDown(tester.view.resetPhysicalSize);
-    await tester.pumpAndSettle();
+    await tester.pump();
 
     await tapInvoicingTool(tester, 'invoice-template-button');
     await tester.tap(find.byKey(const ValueKey('invoice-template-presets')));

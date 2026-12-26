@@ -43531,7 +43531,7 @@ abstract class AppLocalizations {
   /// **'Deposit invoice'**
   String get invoicePdfDeposit;
 
-  /// Title line of the plain deposit invoice; number is its invoice number
+  /// Title line of the plain deposit invoice; the number is the invoice reference, as text
   ///
   /// In en, this message translates to:
   /// **'Deposit invoice {number}'**

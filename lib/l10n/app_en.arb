@@ -37450,7 +37450,7 @@
   },
   "invoicePdfDepositNumber": "Deposit invoice {number}",
   "@invoicePdfDepositNumber": {
-    "description": "Title line of the plain deposit invoice; number is its invoice number",
+    "description": "Title line of the plain deposit invoice; the number is the invoice reference, as text",
     "placeholders": {
       "number": {
         "type": "String"
