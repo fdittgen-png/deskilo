@@ -39,5 +39,8 @@ String? _voidNumber(String details) {
     );
     return null;
   }
-  return said is Map && said['reason'] == 'deposit_deducted' && said['number'] is String ? said['number'] as String : null;
+  return switch (said) {
+    {'reason': 'deposit_deducted', 'number': final String number} => number,
+    _ => null,
+  };
 }
