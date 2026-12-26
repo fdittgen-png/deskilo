@@ -616,7 +616,9 @@ Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der erst
 3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
 4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
 5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
-6. Wenn auf der Karte **Alles ist bereit** steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+6. Wenn auf der Karte **Sie können die erste Buchung annehmen.** oder dasselbe über Ihre Rechnung oder Ihren Beitrag steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
 *Das erste Ziel jeder Art von Unternehmen*
 
@@ -4323,7 +4325,8 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 
 - **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
 - **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
-- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Hat jemand anderes inzwischen die Einheit, den Barcode oder einen Schalter geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Hat jemand anderes inzwischen den Namen, den Preis, den Steuersatz oder die Beschreibung geändert**, wird nichts überschrieben. Das Formular bleibt offen und nennt unter dem Feld, was jetzt gespeichert ist und was Sie gesehen haben. **4,80 € übernehmen** setzt den gespeicherten Wert in das Feld, und Sie speichern wie gewohnt. **Meine Angabe behalten** speichert, was Sie eingegeben haben; das Formular speichert von selbst, sobald keine solche Frage mehr offen ist. Bis dahin wird auch vom Rest des Formulars nichts gespeichert; nur ein Artikel, den Sie aus dem Verkauf nehmen, ist sofort aus dem Verkauf.
 - **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
 - **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
@@ -7422,6 +7425,7 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 **Gut zu wissen**
 
 - Eine Leistung wird nie gelöscht, nur deaktiviert, weil Rechnungen auf sie verweisen.
+- Hat jemand anderes dasselbe Feld einer Leistung geändert, während Sie sie geöffnet hatten, wird nichts überschrieben: Das Formular nennt unter dem Feld, was jetzt gespeichert ist und was Sie gesehen haben, und Sie übernehmen diesen Wert oder behalten Ihren.
 - Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder **Ausverkauft**.
 - Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite. Wählen Sie die Leistung und die Menge; die Schaltfläche nennt den Betrag. Es gilt der laufende Monat; mit **Anderer Monat** gehen Sie zurück.
 - **Auf unserer öffentlichen Seite zeigen**: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.
@@ -10282,6 +10286,8 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in
 
 Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Bereich konfigurieren**. Er nennt das erste Ziel Ihres Unternehmens und die Schritte davor, höchstens zwei, mit einer Zeile wie „1 von 2 erledigt“. Nur diese sind für den Anfang nötig. Was warten kann, steht unter **Später**, was fertig ist, unter **Erledigt**. Ist das Ziel erreicht, verschwindet seine Überschrift. **Prüfen und live gehen** zeigt, was bereit ist und was noch offen ist. Siehe [das erste Ziel jeder Art von Unternehmen](help:user.start.questionnaire).
+
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 

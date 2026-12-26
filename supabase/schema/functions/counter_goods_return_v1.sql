@@ -49,6 +49,8 @@ declare
   v_mine numeric;
   v_all_back jsonb := '{}'::jsonb;
   v_gone text;
+  -- how much of a composed line can still come back, in the line's own unit
+  v_can numeric;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageStock') then
@@ -205,11 +207,18 @@ begin
       select coalesce(sum((x ->> 'quantity')::numeric), 0) into v_before
         from public.stock_returns b, jsonb_array_elements(b.result -> 'sold_lines') x
        where b.workspace_id = p_workspace_id and b.kind = 'customer' and x ->> 'sale_line_id' = w ->> 'sale_line_id';
-      -- the share of each component: what all returns so far bring back less what the earlier ones did, so together they are the sale
+      -- the share of each component: what all returns so far bring back less what the earlier ones did, so together they are
+      -- the sale. A share that is out may round to a hair more than is out: then it is what is out.
+      -- What can still come back of the line is what the scarcest component allows.
       select jsonb_object_agg(c.item_id::text || ':' || coalesce(c.variant_id::text, '-'), greatest(
-               round((v_before + (w ->> 'quantity')::numeric) * c.quantity / v_sold, 6) - round(v_before * c.quantity / v_sold, 6), 0))
-        into v_all_back
-        from (select m.item_id, m.variant_id, sum(m.quantity) as quantity from public.stock_movements m
+               least(round((v_before + (w ->> 'quantity')::numeric) * c.quantity / v_sold, 6) - round(v_before * c.quantity / v_sold, 6),
+                     case when (w ->> 'quantity')::numeric * c.quantity <= c.still_out * v_sold then c.still_out end), 0)),
+             trunc(greatest(min(c.still_out * v_sold / c.quantity), 0), 6)
+        into v_all_back, v_can
+        from (select m.item_id, m.variant_id, sum(m.quantity) as quantity,
+                     sum(m.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r
+                                                 where r.workspace_id = p_workspace_id and r.source_movement_id = m.id), 0)) as still_out
+                from public.stock_movements m
                where m.workspace_id = p_workspace_id and m.counter_receipt_id = v_rec.corrects_receipt_id
                  and m.counter_line_id = (w ->> 'sale_line_id')::uuid and m.reason = 'sale'
                group by m.item_id, m.variant_id) c;
@@ -256,7 +265,7 @@ begin
       select min(b.key) into v_gone from jsonb_each_text(v_all_back) b where b.value::numeric > 0;
       if v_gone is not null then
         raise exception 'these goods are not at the customer any more' using errcode = 'DKL08',
-          detail = jsonb_build_object('line', v_idx, 'reason', 'already_back', 'left', '0')::text;
+          detail = jsonb_build_object('line', v_idx, 'reason', 'already_back', 'left', trim_scale(v_can)::text)::text;
       end if;
     elsif v_need <= 0 or v_left > 0 then
       raise exception 'these goods are not at the customer any more' using errcode = 'DKL08',

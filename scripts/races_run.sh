@@ -69,6 +69,7 @@ scripts/capability_state_race.sh
 scripts/stock_variant_race.sh
 scripts/stock_receipt_race.sh
 scripts/till_last_lot_race.sh
+scripts/composed_item_race.sh
 scripts/till_last_weight_race.sh
 scripts/einvoice_claim_race.sh
 scripts/einvoice_filing_race.sh

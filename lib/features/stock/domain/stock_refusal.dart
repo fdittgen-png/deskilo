@@ -76,6 +76,9 @@ enum StockRefusal {
   nameMalformed('name_malformed'),
   needsSerial('needs_serial'),
   notAMultiple('not_a_multiple'),
+
+  /// A save of an item names a value as seen that it does not change: only a request put together wrongly does.
+  notChanged('not_changed'),
   notOverridable('not_overridable'),
   oneSource('one_source'),
   oneSubject('one_subject'),
@@ -103,6 +106,9 @@ enum StockRefusal {
   registryUnit('registry_unit'),
   required('required'),
   sameSite('same_site'),
+
+  /// A save of an item changes a value without saying what the person saw there: only a request put together wrongly does.
+  seenMissing('seen_missing'),
   siteUnknown('site_unknown'),
   stockOnHand('stock_on_hand'),
   stockWithoutVariant('stock_without_variant'),

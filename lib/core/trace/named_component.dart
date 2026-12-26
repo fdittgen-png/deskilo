@@ -12,7 +12,7 @@ import '../data/server_error.dart';
 import 'trace_logger.dart';
 
 /// The refusals of a sale whose hint is the name of a component.
-const _componentCodes = {DkCode.dkg02, DkCode.dkg03, DkCode.dkg15, DkCode.dki01};
+const _componentCodes = {DkCode.dkg02, DkCode.dkg03, DkCode.dkg15, DkCode.dkg25, DkCode.dkj11, DkCode.dki01};
 
 /// The name of the component [error] was refused for; null when the refusal names none.
 String? namedComponentOf(Object error) {
@@ -30,6 +30,8 @@ String? componentRefusalText(AppLocalizations l10n, Object error) {
   return switch (serverErrorCode(error)) {
     DkCode.dkg02 => l10n.refusalComponentUnit(name),
     DkCode.dkg15 => l10n.refusalComponentExpired(name),
+    // the till and a charge refuse with the first code, a delivery with the second
+    DkCode.dkg25 || DkCode.dkj11 => l10n.refusalComponentPieces(name),
     DkCode.dkg03 when short.expired => l10n.refusalComponentExpired(name),
     DkCode.dkg03 => switch (short) {
       (:final held?, :final asked?, expired: _) => l10n.refusalComponentShortBy(name, held, asked),

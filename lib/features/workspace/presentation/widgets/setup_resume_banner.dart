@@ -18,9 +18,12 @@ import '../../providers/business_kind_providers.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../setup_step_words.dart';
+import 'setup_goal_answer_line.dart';
 
 /// The way back to the setup guide of [workspaceId], in the words of the
-/// guide's own page: the first goal, "1 of 2 done" and the step to do now.
+/// guide's own page: the first goal and whether it can be done, with the way to
+/// what is missing; from a server that does not say it, "1 of 2 done" and the
+/// step to do now.
 class SetupResumeBanner extends ConsumerWidget {
   const SetupResumeBanner({
     super.key,
@@ -40,6 +43,12 @@ class SetupResumeBanner extends ConsumerWidget {
     final goal = plan?.goal;
     if (plan == null || goal == null) return const SizedBox.shrink();
     final title = setupGoalTitle(l10n, goal.goal);
+    final answer = goal.can;
+    final resume = TextButton(
+      key: const ValueKey('setup-resume-open'),
+      onPressed: () => context.push(Routes.setup),
+      child: Text(l10n.setupGuideResume),
+    );
     final progress = setupGoalProgressLine(l10n, goal, plan.next);
     final card = Card(
       key: const ValueKey('setup-resume-banner'),
@@ -50,16 +59,21 @@ class SetupResumeBanner extends ConsumerWidget {
         dense: compact,
         leading: const Icon(Icons.checklist_outlined),
         title: compact ? null : Text(title),
-        subtitle: Text(
-          compact ? l10n.setupGoalBannerLine(title, progress) : progress,
-          maxLines: compact ? 3 : null,
-          overflow: compact ? TextOverflow.ellipsis : null,
-        ),
-        trailing: TextButton(
-          key: const ValueKey('setup-resume-open'),
-          onPressed: () => context.push(Routes.setup),
-          child: Text(l10n.setupGuideResume),
-        ),
+        subtitle: answer == null
+            ? Text(
+                compact ? l10n.setupGoalBannerLine(title, progress) : progress,
+                maxLines: compact ? 3 : null,
+                overflow: compact ? TextOverflow.ellipsis : null,
+              )
+            : SetupGoalAnswerLine(
+                workspaceId: workspaceId,
+                goal: goal.goal,
+                answer: answer,
+                repair: plan.repairs == null ? null : plan.next,
+                lead: compact ? title : null,
+                otherwise: resume,
+              ),
+        trailing: answer == null ? resume : null,
       ),
     );
     // Without its title the compact line still names itself to a reader.

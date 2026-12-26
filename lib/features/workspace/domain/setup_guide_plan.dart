@@ -10,6 +10,7 @@ class SetupGuidePlan {
   const SetupGuidePlan._({
     required this.goal,
     required this.next,
+    required this.repairs,
     required this.beside,
     required this.later,
     required this.done,
@@ -19,7 +20,8 @@ class SetupGuidePlan {
   factory SetupGuidePlan.of(SetupStatus status) {
     final first = status.firstGoal;
     final goal = first == null || first.reached ? null : first;
-    final next = goal == null ? null : _nextOf(goal, status);
+    final repair = goal == null ? null : status.repairStep;
+    final next = goal == null ? null : repair ?? _nextOf(goal, status);
     final ofGoal = {...?goal?.steps.map((s) => s.step), ?next?.step};
     final others = [
       for (final s in status.steps)
@@ -29,6 +31,7 @@ class SetupGuidePlan {
     return SetupGuidePlan._(
       goal: goal,
       next: next,
+      repairs: repair == null ? null : status.stepOfMissing,
       beside: goal == null ? status.nextStep : next,
       later: [...open.where((s) => s.required), ...open.where((s) => !s.required)],
       done: [...others.where((s) => s.settled)],
@@ -40,8 +43,12 @@ class SetupGuidePlan {
   final SetupFirstGoal? goal;
 
   /// The step to do now for [goal]: one of its steps, or the step one of them
-  /// waits for. Null when all of them are settled and without a goal.
+  /// waits for; before them the one that repairs what [goal] lacks. Null when
+  /// all of them are settled and without a goal.
   final SetupStepStatus? next;
+
+  /// The step that repairs what [goal] lacks, while [next] is on the way to it.
+  final SetupStepStatus? repairs;
 
   /// The step a wide window opens beside the list: [next], or without a goal
   /// the next one of the whole guide.
@@ -68,9 +75,11 @@ class SetupGuidePlan {
       if (!s.settled) s,
   ];
 
-  /// The step of [goal] that waits for [next]; null when [next] is itself one.
+  /// The step that waits for [next], one of [goal]'s or [repairs]; null when
+  /// [next] is itself the one.
   SetupStepStatus? get waitsForNext {
     final now = next;
+    if (repairs case final step?) return step.step == now?.step ? null : step;
     if (now == null || goal!.steps.any((s) => s.step == now.step)) return null;
     return goal!.steps.where((s) => !s.settled).firstOrNull;
   }

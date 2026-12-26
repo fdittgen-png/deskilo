@@ -35,6 +35,7 @@
   "refusalComponentShort": "Per questa vendita {component} non basta. Non è stato venduto né prelevato nulla.",
   "refusalComponentExpired": "Di {component} ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.",
   "refusalComponentUnit": "La quantità di {component} non si può più convertire nella sua unità di magazzino. Aggiunga la conversione nella pagina di {component}, poi ripeta la vendita.",
+  "refusalComponentPieces": "{component} è tracciato pezzo per pezzo, e in un articolo composto i suoi pezzi non si possono indicare. Venda {component} su una riga a parte. Non è stato venduto né prelevato nulla.",
   "standaloneFieldOfComponent": "{component} (componente): {fact}",
   "stockReasonCompositionNotStocked": "Questo articolo è composto da altri e non è in giacenza. Scelga i suoi componenti: sono quelli sullo scaffale."
 }

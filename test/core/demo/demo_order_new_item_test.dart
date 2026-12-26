@@ -8,10 +8,18 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/presentation/widgets/line_unit_picker.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/stock/domain/stock_receiving.dart';
+import 'package:deskilo/features/stock/domain/stock_sites.dart';
 import 'package:deskilo/features/stock/presentation/stock_items_toolbar.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierDraft;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,6 +84,32 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a new item from an order can be delivered and put away on its place', (tester) async {
+    final container = await _open(tester, 1440);
+    await _tap(tester, 'purchase-order-item-0');
+    await _tap(tester, 'purchase-order-item-new-0');
+    await tester.enterText(_key('stock-new-item-name'), 'Oat bar');
+    await tester.enterText(_key('stock-new-item-price'), '2.50');
+    await _tap(tester, 'stock-new-item-save');
+    final made = (await container.read(servicesProvider.future)).where((s) => s.name == 'Oat bar').single;
+
+    final suppliers = container.read(supplierRepositoryProvider), orders = container.read(purchaseOrderRepositoryProvider);
+    final supplier = await suppliers.save(demoFirstSpaceId, const SupplierDraft(name: 'Oat mill'));
+    final draft = await orders.save(demoFirstSpaceId, 'r-order', PurchaseOrderDraft(
+      supplierId: supplier,
+      lines: [PurchaseOrderLineDraft(serviceId: made.id, description: 'Oat bar', quantity: 5, unit: 'piece', unitPriceCents: 100)],
+    ));
+    final order = await orders.markSent(demoFirstSpaceId, draft.id, draft.revision, 'r-sent');
+    final place = stockRealPlaces(await container.read(stockPlaceConfigsProvider(demoFirstSpaceId).future)).first;
+    final done = await container.read(stockReceivingCommandsProvider).recordAndPutAway(
+      demoFirstSpaceId,
+      DeliveryDraft(orderId: order.id, orderRevision: order.revision, receivedOn: isoDay(container.read(clockProvider).now()), lines: const [(lineNo: 1, quantity: '5')]),
+      [PutAwayAllocation(lineNo: 1, quantity: '5', locationId: place.id)],
+      'r-put',
+    );
+    expect(done.allocations.single.itemId, made.id);
+  });
 
   testWidgets('the address of the filter "Free of charge" opens the items with it', (tester) async {
     final container = await _open(tester, 1440);

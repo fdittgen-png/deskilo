@@ -121,9 +121,11 @@ begin
                      or (p_mode = 'bridge' and p_links ? 'event_id'))) then
       perform public.stock_config_refuse(format('lines[%s]', v_no - 1), 'malformed');
     end if;
-    -- an item made of others is never stocked, by whichever door; a return brings back what was sold as itself
+    -- an item made of others is never stocked, by whichever door; a return brings back what was sold as itself, and a sale
+    -- made offline before the item was composed sold the item itself: the day of that sale is asked, else today
     if p_mode <> 'return' and exists (select 1 from public.item_composition_in_use(v_item.id,
-         case when e ->> 'variant_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (e ->> 'variant_id')::uuid end)) then
+         case when e ->> 'variant_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (e ->> 'variant_id')::uuid end,
+         public.counter_sale_day(p_workspace_id))) then
       perform public.stock_config_refuse('item_id', 'composition_not_stocked');
     end if;
     -- a counter link is the counter commands' own: the generic door never names one
@@ -300,6 +302,11 @@ begin
     exception when sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25' or sqlstate 'DKG26' then
       -- the piece refusals name their line; anything else passes as it is
       get stacked diagnostics v_sqlstate = returned_sqlstate, v_msg = message_text, v_detail = pg_exception_detail;
+      -- a component whose pieces nobody named, or that are not there, is named itself
+      if v_links ? 'composition_id' then
+        raise exception '%', v_msg using errcode = v_sqlstate, hint = public.item_part_name(v_item.id, v_var),
+          detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
+      end if;
       raise exception '%', v_msg using errcode = v_sqlstate,
         detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
     end;

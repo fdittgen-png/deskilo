@@ -194,6 +194,15 @@
       }
     }
   },
+  "refusalComponentPieces": "{component} is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell {component} on a line of its own. Nothing was sold or taken out of stock.",
+  "@refusalComponentPieces": {
+    "description": "A sale of an item made of others was refused because a component is tracked piece by piece and nobody can name its pieces there",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneFieldOfComponent": "{component} (a component): {fact}",
   "@standaloneFieldOfComponent": {
     "description": "What a line of an invoice lacks, when a component of the item it sells is the cause: the component and the missing fact, as in Milk: enough on hand",

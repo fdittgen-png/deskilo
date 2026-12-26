@@ -2,14 +2,14 @@
 -- An item made of others comes back as what was sold: the components of the sale, never those of today, and part returns
 -- together equal the sale. Rolled back.
 begin;
-select plan(9);
+select plan(16);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
 $f$;
 -- the answer of a statement run as a person, the deferred checks included, or ERR, its code and its detail
 create or replace function pg_temp.run_as(p_user uuid, p_sql text) returns text language plpgsql as $f$
-declare v text; d text;
+declare v text; d text; h text;
 begin
   perform set_config('request.jwt.claims', jsonb_build_object('sub', p_user, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   set local role authenticated;
@@ -18,7 +18,8 @@ begin
     set constraints all immediate;
     set constraints all deferred;
   exception when others then
-    get stacked diagnostics d = pg_exception_detail;
+    get stacked diagnostics d = pg_exception_detail, h = pg_exception_hint;
+    perform set_config('r.hint', coalesce(h, ''), false);
     v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), '') || ' (' || sqlerrm || ')';
   end;
   reset role;
@@ -109,7 +110,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 values (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'composed-915@deskilo.test', '', now(), now(), now());
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Composed goods', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "stockManagement": true, "stockLots": true, "stockReturns": true, "stockTakeOut": true, "stockRecipes": true, "stockCounts": true}', '{"member": ["manageStock"]}');
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "stockManagement": true, "stockLots": true, "stockReturns": true, "stockTakeOut": true, "stockRecipes": true, "stockCounts": true, "stockTags": true}', '{"member": ["manageStock"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active');
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values (pg_temp.u(801), pg_temp.u(101), 'Standard', 20, 'S', true, 'standard');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"'::jsonb);
@@ -123,10 +124,10 @@ insert into public.services (id, workspace_id, name, price_cents, active, invent
   (pg_temp.u(307), pg_temp.u(101), 'Menu', 1500, true, 'piece', 'none', true),
   (pg_temp.u(308), pg_temp.u(101), 'Mug', 500, true, 'piece', 'none', true);
 insert into public.item_units (workspace_id, item_id, unit, factor_num, factor_den) values (pg_temp.u(101), pg_temp.u(306), 'glass', 1, 3);
--- revision p_rev of what an item is made of, valid from a day: p_parts holds item, quantity, unit and waste
-create or replace function pg_temp.made_of(p_id int, p_item int, p_rev int, p_from date, p_parts jsonb) returns void language sql as $f$
+-- revision p_rev of what an item, or its variant, is made of, valid from a day: p_parts holds item, quantity, unit and waste
+create or replace function pg_temp.made_of(p_id int, p_item int, p_rev int, p_from date, p_parts jsonb, p_variant int default null) returns void language sql as $f$
   insert into public.item_compositions (id, workspace_id, item_id, variant_id, revision, valid_from)
-  values (pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(p_item), null, p_rev, p_from);
+  values (pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(p_item), case when p_variant is not null then pg_temp.u(p_variant) end, p_rev, p_from);
   insert into public.item_composition_parts (workspace_id, composition_id, position, component_item_id, component_variant_id, quantity, unit, waste_percent)
   select pg_temp.u(101), pg_temp.u(p_id), (x.o - 1)::int, pg_temp.u((x.e ->> 0)::int), null, (x.e ->> 1)::numeric, x.e ->> 2, (x.e ->> 3)::numeric
     from jsonb_array_elements(p_parts) with ordinality x (e, o);
@@ -168,6 +169,30 @@ select pg_temp.made_of(704, 308, 1, public.workspace_today(pg_temp.u(101)), '[[3
 select is(pg_temp.credit_and_return(1211, pg_temp.rec('r.c'), '2') || '|' || pg_temp.on_hand(308) || ' ' || pg_temp.on_hand(304), 'credited, returned 1|5 10',
   'what was sold before it was composed comes back as itself');
 select is(split_part(pg_temp.take_back(1301, pg_temp.rec('r.correction'), '1'), ' ', 2), 'DKL08', 'more than the correction credits is refused');
+
+-- part of a component came back by the stock door: what is still left of the line is told, and can be taken back
+select is(left(pg_temp.receive(907, 302, '10'), 1), '{', 'more milk is received');
+do $d$ begin
+  perform pg_temp.made_of(708, 307, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[302, 0.3, "kg", 0], [304, 1, "piece", 0]]');
+  perform set_config('r.d', pg_temp.sale(1401, 307, '3'), false);
+end $d$;
+-- 0.9 kg of milk and three cups are out; half a kilo of the milk comes back by the stock door
+select is(pg_temp.stock_back(1411, pg_temp.rec('r.d'), '0.5', 1), '{"kind": ', 'half a kilo of its milk comes back by the stock door');
+select is(pg_temp.credit_and_return(1421, pg_temp.rec('r.d'), '2'), 'credited, return ERR DKL08 {"left": "1.333333", "line": 1, "reason": "already_back"}',
+  'two menus need more milk than is out: what is left of the line is told');
+select is(pg_temp.take_back(1431, pg_temp.rec('r.correction'), '1.333333') like '{%', true, 'and exactly that much is taken back');
+select is(pg_temp.on_hand(302) || ' ' || pg_temp.on_hand(304), '20 8.333333', 'all the milk is back but what no six decimals hold, and the cups by the same share');
+
+-- a variant made of other things than its item
+insert into public.item_variants (id, workspace_id, item_id, canonical) values (pg_temp.u(601), pg_temp.u(101), pg_temp.u(307), 'size:l');
+do $d$ begin
+  perform pg_temp.made_of(709, 307, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[306, 1, "piece", 0]]', 601);
+  perform set_config('r.before', pg_temp.shelf(), false);
+  perform set_config('r.v', pg_temp.sale(1501, 307, '1', format(', "variant_id": "%s"', pg_temp.u(601))), false);
+end $d$;
+select is((select string_agg((m.item_id = pg_temp.u(306)) || ' ' || trim_scale(m.quantity), ',') from public.stock_movements m where m.counter_receipt_id = pg_temp.rec('r.v')
+             and m.composition_id = pg_temp.u(709)) || ' ' || pg_temp.on_hand(306), 'true 1 1', 'the large menu takes the bottle of its own composition: ' || current_setting('r.v'));
+select is(pg_temp.credit_and_return(1511, pg_temp.rec('r.v'), '1') || ' ' || (pg_temp.shelf() = current_setting('r.before')), 'credited, returned 1 true', 'and brings back that bottle, nothing else');
 
 select * from finish();
 rollback;

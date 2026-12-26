@@ -10,9 +10,11 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'known_business_kind.dart';
 import 'setup_first_goal.dart';
+import 'setup_goal_answer.dart';
 import 'workspace_feature.dart';
 
 export 'setup_first_goal.dart' show SetupFirstGoal, SetupGoal;
+export 'setup_goal_answer.dart';
 
 /// A step's state, as the server words it.
 enum SetupStepState {
@@ -179,6 +181,7 @@ class SetupStatus {
             if (s.step == id) s,
       ],
       reached: r.boolOr('reached', fallback: false),
+      can: SetupGoalAnswer.fromJson(r.raw('can')),
     ).withStepsOf(steps);
   }
 
@@ -229,12 +232,27 @@ class SetupStatus {
         s,
   ];
 
-  /// The step that leads to [firstGoal]: the first of its steps nobody has
+  /// The step that repairs what [firstGoal] lacks; null when nothing is
+  /// missing, and for a piece no step of this business repairs.
+  SetupStepStatus? get stepOfMissing => switch (firstGoal?.can) {
+    SetupGoalLacks(:final piece) => steps.where((s) => s.step == piece.step?.wire).firstOrNull,
+    _ => null,
+  };
+
+  /// Where the owner repairs what [firstGoal] lacks: [stepOfMissing], or the
+  /// step that one waits for.
+  SetupStepStatus? get repairStep => switch (stepOfMissing) {
+    final step? => _openFirst(step),
+    null => null,
+  };
+
+  /// The step that leads to [firstGoal]: [repairStep], then the first of its steps nobody has
   /// set yet. Null once the goal is reached or its steps are set; a step the
   /// owner set aside for later is left alone.
   SetupStepStatus? get _nextForGoal {
     final goal = firstGoal;
     if (goal == null || goal.reached) return null;
+    if (repairStep case final repairs?) return repairs;
     for (final s in goal.steps) {
       if (s.settled || s.state == SetupStepState.deferred) continue;
       if (_openFirst(s) case final open?) return open;

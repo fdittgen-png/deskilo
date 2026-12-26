@@ -59,6 +59,17 @@ void main() {
     }
   });
 
+  test('a component tracked piece by piece is named at the till, on a charge and on a delivery', () {
+    final till = _refusal(DkCode.dkg25, '{"line": 1}', hint: 'Mug');
+    expect(tillProblemText(_en, till), _en.refusalComponentPieces('Mug'));
+    expect(knownRefusalText(_en, till), _en.refusalComponentPieces('Mug'));
+    final delivery = _refusal(DkCode.dkj11, '{"line_id": "l-1", "named": "0", "needed": "2"}', hint: 'Mug');
+    expect(knownRefusalText(_en, appFailureFrom(delivery)), _en.refusalComponentPieces('Mug'));
+    // without a component the sentences stay those of the item itself
+    expect(knownRefusalText(_en, _refusal(DkCode.dkg25, null)), _en.refusalStockNamePieces);
+    expect(namedComponentOf(_refusal(DkCode.dkj11, null)), isNull);
+  });
+
   test('an invoice says the component beside the line it stopped, and only there', () {
     String said(String details, {String? hint}) =>
         standaloneMissingSentence(_en, standaloneRefusalKeys(_refusal(DkCode.dki01, details, hint: hint)));

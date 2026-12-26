@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: transforming
+-- apps: additive
 -- Selling an item that is made of others takes its components out of stock, all or none, and a return brings back exactly
 -- what the sale took.
 --   * The composition that counts is the newest one valid on the day of the sale; a till that sold offline sends its day.
@@ -80,7 +81,8 @@ end;
 $function$;
 revoke execute on function public.item_parts_of_one(uuid, uuid, date) from public, anon, authenticated;
 
-CREATE OR REPLACE FUNCTION public.item_parts_of(p_item_id uuid, p_variant_id uuid, p_quantity numeric, p_day date)
+-- What a quantity of an item takes of each component by the revision of a day; the item itself for a plain one.
+CREATE OR REPLACE FUNCTION public.item_parts_on_day(p_item_id uuid, p_variant_id uuid, p_quantity numeric, p_day date)
  RETURNS TABLE(item_id uuid, variant_id uuid, quantity numeric, composition_id uuid, composition_revision integer)
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -95,9 +97,10 @@ $function$;
 create or replace function public.item_parts_of(p_item_id uuid, p_variant_id uuid, p_quantity numeric)
 returns table (item_id uuid, variant_id uuid, quantity numeric, composition_id uuid, composition_revision integer)
 language sql stable security definer set search_path to 'public' as $function$
-  select * from public.item_parts_of(p_item_id, p_variant_id, p_quantity, null::date)
+  select * from public.item_parts_on_day(p_item_id, p_variant_id, p_quantity, null)
 $function$;
-revoke execute on function public.item_parts_of(uuid, uuid, numeric, date) from public, anon, authenticated;
+revoke execute on function public.item_parts_on_day(uuid, uuid, numeric, date) from public, anon, authenticated;
+revoke execute on function public.item_parts_of(uuid, uuid, numeric) from public, anon, authenticated;
 
 -- Whether an item as a whole is made of others: by its own composition, or because each of its variants has one.
 create or replace function public.item_is_composed(p_item_id uuid)
@@ -166,7 +169,7 @@ begin
   end if;
   v_quantity := public.stock_to_inventory(p_item_id, p_unit, p_quantity);
   return query select p.item_id, p.variant_id, p.quantity, p.composition_id
-                 from public.item_parts_of(p_item_id, p_variant_id, v_quantity, p_day) p where p.quantity > 0;
+                 from public.item_parts_on_day(p_item_id, p_variant_id, v_quantity, p_day) p where p.quantity > 0;
 exception when sqlstate 'DKG02' then
   select min(public.item_part_name(m.item_id, m.variant_id)) into v_name
     from public.item_made_of(p_item_id, p_variant_id, p_day) m
@@ -370,9 +373,11 @@ begin
                      or (p_mode = 'bridge' and p_links ? 'event_id'))) then
       perform public.stock_config_refuse(format('lines[%s]', v_no - 1), 'malformed');
     end if;
-    -- an item made of others is never stocked, by whichever door; a return brings back what was sold as itself
+    -- an item made of others is never stocked, by whichever door; a return brings back what was sold as itself, and a sale
+    -- made offline before the item was composed sold the item itself: the day of that sale is asked, else today
     if p_mode <> 'return' and exists (select 1 from public.item_composition_in_use(v_item.id,
-         case when e ->> 'variant_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (e ->> 'variant_id')::uuid end)) then
+         case when e ->> 'variant_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then (e ->> 'variant_id')::uuid end,
+         public.counter_sale_day(p_workspace_id))) then
       perform public.stock_config_refuse('item_id', 'composition_not_stocked');
     end if;\1$n$);
   v_def := pg_temp.place_replace(v_def, $p$(end;\s*end if;\s*)raise;(\s*end;\s*declare\s*v_sqlstate text;)$p$,
@@ -386,6 +391,12 @@ begin
         end;
       end if;
       raise;\2$n$);
+  v_def := pg_temp.place_replace(v_def, $p$(\n\s*)(raise exception '%', v_msg using errcode = v_sqlstate,)$p$,
+    $n$\1-- a component whose pieces nobody named, or that are not there, is named itself
+      if v_links ? 'composition_id' then
+        raise exception '%', v_msg using errcode = v_sqlstate, hint = public.item_part_name(v_item.id, v_var),
+          detail = (coalesce(nullif(v_detail, '')::jsonb, '{}'::jsonb) || jsonb_build_object('line', v_no))::text;
+      end if;\1\2$n$);
   if v_def is null then
     raise exception 'stock_apply_lines: the place to change is not there once' using errcode = 'XX000';
   end if;
@@ -890,7 +901,7 @@ end
 $function$;
 revoke execute on function public.standalone_invoice_goods_post(uuid, uuid, uuid) from public, anon, authenticated;
 
--- restates 1275: 43 of 294 lines change
+-- restates 1275: 55 of 306 lines change
 CREATE OR REPLACE FUNCTION public.deliver_goods_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb, p_request_id uuid, p_day date DEFAULT NULL::date, p_place_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1069,6 +1080,18 @@ begin
     elsif not v_composed and coalesce(jsonb_typeof(v_units), '') <> 'array' and public.goods_delivery_by_piece(p_workspace_id, v_item) then
       perform public.refuse('DKJ11', jsonb_build_object('line_id', v_line_id, 'named', '0',
         'needed', trim_scale(public.stock_to_inventory(v_item.id, v_unit, v_qty))::text), 'name each piece that leaves');
+    elsif v_composed then
+      -- a component tracked piece by piece cannot be named here: the same refusal, with its name
+      for v_other in
+        select c.quantity, public.item_part_name(c.item_id, c.variant_id) as name
+          from public.sold_components(v_item.id, v_var, v_unit, v_qty, v_today) c
+          join public.services s on s.id = c.item_id
+         where public.goods_delivery_by_piece(p_workspace_id, s)
+         order by c.item_id limit 1
+      loop
+        raise exception 'name each piece that leaves' using errcode = 'DKJ11', hint = v_other.name,
+          detail = jsonb_build_object('line_id', v_line_id, 'named', '0', 'needed', trim_scale(v_other.quantity)::text)::text;
+      end loop;
     end if;
     v_lots := case when v_lot is not null then array[v_lot]
                    when v_picked is not null then array(select (x ->> 'lot_id')::uuid from jsonb_array_elements(v_picked) x) end;
@@ -1163,7 +1186,7 @@ begin
     if v_composed then
       -- each component against what the line takes of it
       select w.item_id, coalesce(g.quantity, 0) as named, w.quantity as needed into v_other
-        from public.item_parts_of(v_item.id, v_var, public.stock_to_inventory(v_item.id, v_unit, v_qty), v_today) w
+        from public.item_parts_on_day(v_item.id, v_var, public.stock_to_inventory(v_item.id, v_unit, v_qty), v_today) w
         left join (select (mv ->> 'item_id')::uuid as item_id, nullif(mv ->> 'variant_id', '')::uuid as variant_id,
                           sum((mv ->> 'quantity')::numeric) as quantity
                      from jsonb_array_elements(v_moved) mv group by 1, 2) g
@@ -1323,7 +1346,7 @@ end
 $function$;
 revoke execute on function public.invoice_credit_goods_return(uuid, uuid, uuid, uuid) from public, anon, authenticated;
 
--- restates 1066: 57 of 293 lines change
+-- restates 1066: 66 of 302 lines change
 CREATE OR REPLACE FUNCTION public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1373,6 +1396,8 @@ declare
   v_mine numeric;
   v_all_back jsonb := '{}'::jsonb;
   v_gone text;
+  -- how much of a composed line can still come back, in the line's own unit
+  v_can numeric;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageStock') then
@@ -1529,11 +1554,18 @@ begin
       select coalesce(sum((x ->> 'quantity')::numeric), 0) into v_before
         from public.stock_returns b, jsonb_array_elements(b.result -> 'sold_lines') x
        where b.workspace_id = p_workspace_id and b.kind = 'customer' and x ->> 'sale_line_id' = w ->> 'sale_line_id';
-      -- the share of each component: what all returns so far bring back less what the earlier ones did, so together they are the sale
+      -- the share of each component: what all returns so far bring back less what the earlier ones did, so together they are
+      -- the sale. A share that is out may round to a hair more than is out: then it is what is out.
+      -- What can still come back of the line is what the scarcest component allows.
       select jsonb_object_agg(c.item_id::text || ':' || coalesce(c.variant_id::text, '-'), greatest(
-               round((v_before + (w ->> 'quantity')::numeric) * c.quantity / v_sold, 6) - round(v_before * c.quantity / v_sold, 6), 0))
-        into v_all_back
-        from (select m.item_id, m.variant_id, sum(m.quantity) as quantity from public.stock_movements m
+               least(round((v_before + (w ->> 'quantity')::numeric) * c.quantity / v_sold, 6) - round(v_before * c.quantity / v_sold, 6),
+                     case when (w ->> 'quantity')::numeric * c.quantity <= c.still_out * v_sold then c.still_out end), 0)),
+             trunc(greatest(min(c.still_out * v_sold / c.quantity), 0), 6)
+        into v_all_back, v_can
+        from (select m.item_id, m.variant_id, sum(m.quantity) as quantity,
+                     sum(m.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r
+                                                 where r.workspace_id = p_workspace_id and r.source_movement_id = m.id), 0)) as still_out
+                from public.stock_movements m
                where m.workspace_id = p_workspace_id and m.counter_receipt_id = v_rec.corrects_receipt_id
                  and m.counter_line_id = (w ->> 'sale_line_id')::uuid and m.reason = 'sale'
                group by m.item_id, m.variant_id) c;
@@ -1580,7 +1612,7 @@ begin
       select min(b.key) into v_gone from jsonb_each_text(v_all_back) b where b.value::numeric > 0;
       if v_gone is not null then
         raise exception 'these goods are not at the customer any more' using errcode = 'DKL08',
-          detail = jsonb_build_object('line', v_idx, 'reason', 'already_back', 'left', '0')::text;
+          detail = jsonb_build_object('line', v_idx, 'reason', 'already_back', 'left', trim_scale(v_can)::text)::text;
       end if;
     elsif v_need <= 0 or v_left > 0 then
       raise exception 'these goods are not at the customer any more' using errcode = 'DKL08',
@@ -1858,4 +1890,4 @@ begin
   perform set_config('deskilo.stock_count_edit', '', true);
 end $backfill$;
 
-select public.set_deskilo_schema_version(1423);
+select public.set_deskilo_schema_version(1424);

@@ -57165,6 +57165,78 @@ abstract class AppLocalizations {
   /// **'{free}/{total}'**
   String monthFreeCount(int free, int total);
 
+  /// In movedValueSentence: whether the item is active.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{active} other{not active}}'**
+  String movedValueActive(String on);
+
+  /// After movedValueSentence: who changed the value and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by {name} on {date}.'**
+  String movedValueBy(String name, String date);
+
+  /// Button: save what the person typed over the value stored now.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get movedValueKeep;
+
+  /// In movedValueSentence: no value.
+  ///
+  /// In en, this message translates to:
+  /// **'empty'**
+  String get movedValueNone;
+
+  /// Note under a field: the value stored now and the one the form showed.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} is {now} now, you saw {seen}.'**
+  String movedValueSentence(String what, String now, String seen);
+
+  /// In movedValueSentence: the business's standard VAT rate.
+  ///
+  /// In en, this message translates to:
+  /// **'the standard rate'**
+  String get movedValueStandardRate;
+
+  /// In movedValueSentence: how a switch stands.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{on} other{off}}'**
+  String movedValueSwitch(String on);
+
+  /// Button: put the value stored now into the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {value}'**
+  String movedValueTake(String value);
+
+  /// Button: put the longer text stored now into the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the text stored now'**
+  String get movedValueTakeText;
+
+  /// What of an item somebody else changed, as the first words of movedValueSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, name{The name} price_cents{The price} active{The item} vat_rate_id{The VAT rate} description{The description} duration_minutes{The duration in minutes} category_id{The category} other{“{label}”}}'**
+  String movedValueWhat(String field, String label);
+
+  /// After movedValueSentence, when it is not known who changed it.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {date}.'**
+  String movedValueWhen(String date);
+
+  /// Above the changed values that have no field in this form.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this in the meantime'**
+  String get movedValuesTitle;
+
   /// Shown as a title in my badge tile (workspace).
   ///
   /// In en, this message translates to:
@@ -73072,6 +73144,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too little {component} is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.'**
   String refusalComponentExpired(String component);
+
+  /// A sale of an item made of others was refused because a component is tracked piece by piece and nobody can name its pieces there
+  ///
+  /// In en, this message translates to:
+  /// **'{component} is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell {component} on a line of its own. Nothing was sold or taken out of stock.'**
+  String refusalComponentPieces(String component);
 
   /// A sale of an item made of others was refused because a component is short, when the quantities are not told
   ///
@@ -90596,6 +90674,36 @@ abstract class AppLocalizations {
   /// **'Because your goal is {milestone}.'**
   String setupGoalBecause(String milestone);
 
+  /// Setup: the first appointment can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first appointment.'**
+  String get setupGoalCanAppointment;
+
+  /// Setup: the first booking of a class can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first class booking.'**
+  String get setupGoalCanClass;
+
+  /// Setup: the first membership fee can be charged now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can charge your first membership fee.'**
+  String get setupGoalCanFee;
+
+  /// Setup: the first invoice can be written now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write your first invoice.'**
+  String get setupGoalCanInvoice;
+
+  /// Setup: the first booking of a place can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first booking.'**
+  String get setupGoalCanPlace;
+
   /// #3076 — opens the screen where the space's levels, and so its goal, are chosen.
   ///
   /// In en, this message translates to:
@@ -90625,6 +90733,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything is ready'**
   String get setupGoalReady;
+
+  /// Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be checked'**
+  String get setupGoalUnchecked;
 
   /// #2875 setup grow steps: setupGrowBooksAccrual
   ///
@@ -91189,6 +91303,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The kiosk could not be set up. Try again.'**
   String get setupKioskSaveFailed;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'No coming class can be booked yet.'**
+  String get setupLacksClass;
+
+  /// Setup: what is missing before the first invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no customer yet.'**
+  String get setupLacksCustomer;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'No membership has a fee yet.'**
+  String get setupLacksFee;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No free time can be booked.'**
+  String get setupLacksFreeTime;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has working hours yet.'**
+  String get setupLacksHours;
+
+  /// Setup: what is missing before the first invoice: the seller's address or company number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address or your number is missing.'**
+  String get setupLacksIdentity;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No open day can be booked.'**
+  String get setupLacksOpenDay;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has a membership with a fee yet.'**
+  String get setupLacksPayingMember;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No place can be booked.'**
+  String get setupLacksPlace;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class is full.'**
+  String get setupLacksPlaceInClass;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'A price is missing.'**
+  String get setupLacksPrice;
+
+  /// Setup: what is missing before the first booking of a class or an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'A room is missing.'**
+  String get setupLacksRoom;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No service is offered as an appointment.'**
+  String get setupLacksService;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'The next class has no teacher.'**
+  String get setupLacksTeacher;
+
+  /// Setup: what is missing before the first invoice: whether the business charges VAT is not answered.
+  ///
+  /// In en, this message translates to:
+  /// **'The question about VAT is open.'**
+  String get setupLacksVat;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody offers this service yet.'**
+  String get setupLacksWhoOffers;
 
   /// #2876 setup launch: setupLaunchAnswers
   ///

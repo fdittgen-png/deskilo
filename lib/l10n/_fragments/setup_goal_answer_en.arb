@@ -1,0 +1,90 @@
+{
+  "setupGoalCanInvoice": "You can write your first invoice.",
+  "@setupGoalCanInvoice": {
+    "description": "Setup: the first invoice can be written now."
+  },
+  "setupGoalCanClass": "You can take your first class booking.",
+  "@setupGoalCanClass": {
+    "description": "Setup: the first booking of a class can be taken now."
+  },
+  "setupGoalCanAppointment": "You can take your first appointment.",
+  "@setupGoalCanAppointment": {
+    "description": "Setup: the first appointment can be taken now."
+  },
+  "setupGoalCanPlace": "You can take your first booking.",
+  "@setupGoalCanPlace": {
+    "description": "Setup: the first booking of a place can be taken now."
+  },
+  "setupGoalCanFee": "You can charge your first membership fee.",
+  "@setupGoalCanFee": {
+    "description": "Setup: the first membership fee can be charged now."
+  },
+  "setupGoalUnchecked": "Could not be checked",
+  "@setupGoalUnchecked": {
+    "description": "Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again."
+  },
+  "setupLacksClass": "No coming class can be booked yet.",
+  "@setupLacksClass": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksPlaceInClass": "Every class is full.",
+  "@setupLacksPlaceInClass": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksTeacher": "The next class has no teacher.",
+  "@setupLacksTeacher": {
+    "description": "Setup: what is missing before the first booking of a class."
+  },
+  "setupLacksRoom": "A room is missing.",
+  "@setupLacksRoom": {
+    "description": "Setup: what is missing before the first booking of a class or an appointment."
+  },
+  "setupLacksService": "No service is offered as an appointment.",
+  "@setupLacksService": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksWhoOffers": "Nobody offers this service yet.",
+  "@setupLacksWhoOffers": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksHours": "Nobody has working hours yet.",
+  "@setupLacksHours": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksFreeTime": "No free time can be booked.",
+  "@setupLacksFreeTime": {
+    "description": "Setup: what is missing before the first appointment."
+  },
+  "setupLacksPlace": "No place can be booked.",
+  "@setupLacksPlace": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksOpenDay": "No open day can be booked.",
+  "@setupLacksOpenDay": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksPrice": "A price is missing.",
+  "@setupLacksPrice": {
+    "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksFee": "No membership has a fee yet.",
+  "@setupLacksFee": {
+    "description": "Setup: what is missing before the first membership fee."
+  },
+  "setupLacksPayingMember": "Nobody has a membership with a fee yet.",
+  "@setupLacksPayingMember": {
+    "description": "Setup: what is missing before the first membership fee."
+  },
+  "setupLacksIdentity": "Your address or your number is missing.",
+  "@setupLacksIdentity": {
+    "description": "Setup: what is missing before the first invoice: the seller's address or company number."
+  },
+  "setupLacksVat": "The question about VAT is open.",
+  "@setupLacksVat": {
+    "description": "Setup: what is missing before the first invoice: whether the business charges VAT is not answered."
+  },
+  "setupLacksCustomer": "There is no customer yet.",
+  "@setupLacksCustomer": {
+    "description": "Setup: what is missing before the first invoice."
+  }
+}
