@@ -15,7 +15,7 @@ begin
   end if;
   v_quantity := public.stock_to_inventory(p_item_id, p_unit, p_quantity);
   return query select p.item_id, p.variant_id, p.quantity, p.composition_id
-                 from public.item_parts_of(p_item_id, p_variant_id, v_quantity, p_day) p where p.quantity > 0;
+                 from public.item_parts_on_day(p_item_id, p_variant_id, v_quantity, p_day) p where p.quantity > 0;
 exception when sqlstate 'DKG02' then
   select min(public.item_part_name(m.item_id, m.variant_id)) into v_name
     from public.item_made_of(p_item_id, p_variant_id, p_day) m

@@ -81,7 +81,8 @@ end;
 $function$;
 revoke execute on function public.item_parts_of_one(uuid, uuid, date) from public, anon, authenticated;
 
-CREATE OR REPLACE FUNCTION public.item_parts_of(p_item_id uuid, p_variant_id uuid, p_quantity numeric, p_day date)
+-- What a quantity of an item takes of each component by the revision of a day; the item itself for a plain one.
+CREATE OR REPLACE FUNCTION public.item_parts_on_day(p_item_id uuid, p_variant_id uuid, p_quantity numeric, p_day date)
  RETURNS TABLE(item_id uuid, variant_id uuid, quantity numeric, composition_id uuid, composition_revision integer)
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -96,9 +97,9 @@ $function$;
 create or replace function public.item_parts_of(p_item_id uuid, p_variant_id uuid, p_quantity numeric)
 returns table (item_id uuid, variant_id uuid, quantity numeric, composition_id uuid, composition_revision integer)
 language sql stable security definer set search_path to 'public' as $function$
-  select * from public.item_parts_of(p_item_id, p_variant_id, p_quantity, null::date)
+  select * from public.item_parts_on_day(p_item_id, p_variant_id, p_quantity, null)
 $function$;
-revoke execute on function public.item_parts_of(uuid, uuid, numeric, date) from public, anon, authenticated;
+revoke execute on function public.item_parts_on_day(uuid, uuid, numeric, date) from public, anon, authenticated;
 
 -- Whether an item as a whole is made of others: by its own composition, or because each of its variants has one.
 create or replace function public.item_is_composed(p_item_id uuid)
@@ -167,7 +168,7 @@ begin
   end if;
   v_quantity := public.stock_to_inventory(p_item_id, p_unit, p_quantity);
   return query select p.item_id, p.variant_id, p.quantity, p.composition_id
-                 from public.item_parts_of(p_item_id, p_variant_id, v_quantity, p_day) p where p.quantity > 0;
+                 from public.item_parts_on_day(p_item_id, p_variant_id, v_quantity, p_day) p where p.quantity > 0;
 exception when sqlstate 'DKG02' then
   select min(public.item_part_name(m.item_id, m.variant_id)) into v_name
     from public.item_made_of(p_item_id, p_variant_id, p_day) m
@@ -1184,7 +1185,7 @@ begin
     if v_composed then
       -- each component against what the line takes of it
       select w.item_id, coalesce(g.quantity, 0) as named, w.quantity as needed into v_other
-        from public.item_parts_of(v_item.id, v_var, public.stock_to_inventory(v_item.id, v_unit, v_qty), v_today) w
+        from public.item_parts_on_day(v_item.id, v_var, public.stock_to_inventory(v_item.id, v_unit, v_qty), v_today) w
         left join (select (mv ->> 'item_id')::uuid as item_id, nullif(mv ->> 'variant_id', '')::uuid as variant_id,
                           sum((mv ->> 'quantity')::numeric) as quantity
                      from jsonb_array_elements(v_moved) mv group by 1, 2) g

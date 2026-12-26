@@ -284,7 +284,7 @@ begin
     if v_composed then
       -- each component against what the line takes of it
       select w.item_id, coalesce(g.quantity, 0) as named, w.quantity as needed into v_other
-        from public.item_parts_of(v_item.id, v_var, public.stock_to_inventory(v_item.id, v_unit, v_qty), v_today) w
+        from public.item_parts_on_day(v_item.id, v_var, public.stock_to_inventory(v_item.id, v_unit, v_qty), v_today) w
         left join (select (mv ->> 'item_id')::uuid as item_id, nullif(mv ->> 'variant_id', '')::uuid as variant_id,
                           sum((mv ->> 'quantity')::numeric) as quantity
                      from jsonb_array_elements(v_moved) mv group by 1, 2) g
