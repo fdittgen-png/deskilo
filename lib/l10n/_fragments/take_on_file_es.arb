@@ -10,6 +10,7 @@
   "takeOnRefusedLines": "{count, plural, one{{shown} línea se rechaza} other{{shown} líneas se rechazan}}",
   "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} cliente ya existe} other{{shown} clientes ya existen}}} suppliers{{count, plural, one{{shown} proveedor ya existe} other{{shown} proveedores ya existen}}} items{{count, plural, one{{shown} artículo ya existe} other{{shown} artículos ya existen}}} stock{{count, plural, one{{shown} artículo ya estaba en existencias} other{{shown} artículos ya estaban en existencias}}} other{{count, plural, one{{shown} línea ya existe} other{{shown} líneas ya existen}}}}",
   "takeOnNotYetAfter": "{parts}. Todavía no se ha importado nada.",
+  "takeOnNotForSale": "{count, plural, one{{shown} línea no tiene precio: el artículo se importa como no destinado a la venta ({names}).} other{{shown} líneas no tienen precio: los artículos se importan como no destinados a la venta ({names}).}}",
   "takeOnNotYet": "Todavía no se ha importado nada.",
   "takeOnNothingLost": "Se cortó la conexión, pero no se ha perdido nada. Continúe: sigue donde se detuvo y nada se importa dos veces.",
   "takeOnChooseAgain": "Elegir el archivo de nuevo",

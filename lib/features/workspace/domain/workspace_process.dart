@@ -237,6 +237,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.stockReceiving,
       // #4170 — goods taken out for use or as a loss.
       WorkspaceFeature.stockTakeOut,
+      // what a dish or a kit is made of
+      WorkspaceFeature.stockRecipes,
       // #4172 — bounded returns and corrections of stock movements.
       WorkspaceFeature.stockReturns,
     ]),

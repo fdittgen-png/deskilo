@@ -85,13 +85,15 @@ InvoicePdfStrings invoicePdfStringsOf(
 }
 
 /// #837 — every appended invoice keeps its OWN issue date and period;
-/// only the stamp is about where it went.
+/// only the stamp is about where it went. [mentionsOf] says the lines required
+/// by law of each.
 List<InvoiceAnnex> invoiceAnnexesOf(
   Invoice invoice,
   List<Invoice> annexInvoices,
   DateFormat dateFormat, {
   required AppLocalizations l10n,
   required String localeName,
+  required List<String> Function(Invoice source) mentionsOf,
 }) => [
   for (final source in annexInvoices)
     (
@@ -99,6 +101,7 @@ List<InvoiceAnnex> invoiceAnnexesOf(
       dateLabel: dateFormat.format(source.issuedAt),
       periodLabel: invoicePeriodLabelOf(localeName, source),
       watermark: l10n.invoicePdfSettledIn(invoice.number),
+      mentions: mentionsOf(source),
     ),
 ];
 

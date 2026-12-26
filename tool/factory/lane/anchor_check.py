@@ -7,7 +7,9 @@ files, so an anchor copied from a file always matches there. On the hosted datab
 wrap their lines differently: 1277 looked for several lines of feature_effective_in, was green in CI and was refused
 when its batch was applied.
 
-A finding is an anchor over more than one line on a function last stated in full before OLD_BEFORE. That number is
+A finding is an anchor over more than one line, or one that is a comment line, on a function last stated in full before
+OLD_BEFORE. The comments of the first functions are missing there: 1400 looked for one inside register_my_nfc_badge and was
+refused (26 Dec 2026); none of the 255 other anchors on such functions since 0600 was a comment line alone. That number is
 proven by what was applied: of the migrations 0940 to 1276 many hold such an anchor on functions stated in 0527 and
 later, and the hosted database took every one of them. Run it from the worktree.
 Exit: 0 nothing found, 1 findings, 2 wrong use.
@@ -78,7 +80,15 @@ def main(paths):
         last = stated(number(path))
         own = {name.lower() for name in FULL.findall(text)}
         for name, anchor, line in anchors(text):
-            if name in own or last.get(name, OLD_BEFORE) >= OLD_BEFORE or '\n' not in anchor.strip():
+            if name in own or last.get(name, OLD_BEFORE) >= OLD_BEFORE:
+                continue
+            if re.match(r'--[^\n]*$', anchor.strip()):
+                findings += 1
+                print(f'{path}:{line}: the anchor on {name} is a comment line, and {name} was last stated in full in '
+                      f'{last[name]:04d}: the hosted database may hold it without that comment and refuse the migration. '
+                      'Name a piece of the code (pg_temp.place_replace of 1277 and 1400 takes any line breaks).')
+                continue
+            if '\n' not in anchor.strip():
                 continue
             findings += 1
             print(f'{path}:{line}: the anchor on {name} spans several lines, and {name} was last stated in full in '

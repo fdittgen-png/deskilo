@@ -33,6 +33,8 @@ Never throwStockFailure(PostgrestException e, StackTrace stack, {bool pieces = f
       Error.throwWithStackTrace(StockNotEnough(e.message), stack);
     case DkCode.dkg11:
       Error.throwWithStackTrace(_refused(e.details), stack);
+    case DkCode.dkg33:
+      Error.throwWithStackTrace(const StockConfigRefused('price_cents', StockRefusal.priceMissing), stack);
     case DkCode.dkg22 || DkCode.dkg23 || DkCode.dkg24 || DkCode.dkg04:
       Error.throwWithStackTrace(StockTagRefused(e.code!, _detail(e.details)), stack);
     default:
@@ -40,11 +42,20 @@ Never throwStockFailure(PostgrestException e, StackTrace stack, {bool pieces = f
   }
 }
 
-/// The field and the reason the server wrote as JSON in its detail.
+/// The field and the reason the server wrote as JSON in its detail, and the item that has a code already where it
+/// names one.
 StockConfigRefused _refused(Object? details) {
   try {
     final r = JsonReader.of(jsonDecode('$details'), context: DkCode.dkg11);
-    return StockConfigRefused(r.string('field'), StockRefusal.fromWire(r.string('reason')));
+    final id = r.stringOrNull('item_id'), name = r.stringOrNull('item_name');
+    return StockConfigRefused(
+      r.string('field'),
+      StockRefusal.fromWire(r.string('reason')),
+      quantity: ExactQuantity.tryParse(r.stringOrNull('quantity') ?? '').value,
+      unit: r.stringOrNull('unit'),
+      levels: r.intOrNull('levels'),
+      holder: id == null || name == null ? null : (id: id, name: name),
+    );
   } on Object catch (error, stack) {
     TraceLogger.instance.warn('stock', 'a stock refusal detail was not JSON', error: error, stackTrace: stack);
     return const StockConfigRefused('request', StockRefusal.malformed);

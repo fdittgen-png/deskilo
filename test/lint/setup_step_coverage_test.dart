@@ -68,6 +68,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.stockReceiving,
   // #4170 — taking goods out is asked for on the stock screens, not in the setup guide.
   WorkspaceFeature.stockTakeOut,
+  // what an item is made of is said on the item's page, not in the setup guide
+  WorkspaceFeature.stockRecipes,
   // #4294 — reorder points are asked for on the stock screens, not in the setup guide.
   WorkspaceFeature.stockReorder,
   // #4172 — returns and corrections are asked for on the stock screens, not in the setup guide.

@@ -347,5 +347,6 @@
   "invoiceNewMemberMonth": "Factura del mes de un miembro",
   "@invoiceNewMemberMonth": {
     "description": "Second choice of New invoice: the bill of one month of a member"
-  }
+  },
+  "lineItemNotSold": "Ya no se vende"
 }

@@ -6,6 +6,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -88,15 +89,17 @@ class PremisesLeaseView extends ConsumerWidget {
       children: [
         Text(l10n.leaseIntro, style: Theme.of(context).textTheme.bodySmall),
         if (canManage)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: FilledButton.icon(
+          NeedsFunction(
+            function: NeededFunction.expenses,
+            button: (context, {required ready}) => FilledButton.icon(
               key: const ValueKey('lease-add'),
-              onPressed: () => _open(
-                context,
-                ref,
-                () => showLeaseDialog(context, workspaceId),
-              ),
+              onPressed: ready
+                  ? () => _open(
+                      context,
+                      ref,
+                      () => showLeaseDialog(context, workspaceId),
+                    )
+                  : null,
               icon: const Icon(Icons.add),
               label: Text(l10n.leaseAdd),
             ),
@@ -209,6 +212,36 @@ class _LeaseCard extends StatelessWidget {
   final VoidCallback? onEdit;
   final VoidCallback onCommitments;
 
+  /// Whether the card offers any change of the lease.
+  bool get _changes => [onEdit, onTerm, onSettle, onNotice].any((change) => change != null);
+
+  /// What can be done with the lease: its commitments at any time, and the changes it takes, active while [ready].
+  Widget _buttons(BuildContext context, {required bool ready}) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: AppSpacing.sm,
+      children: [
+        TextButton(
+          key: ValueKey('lease-commitments-${lease.id}'),
+          onPressed: onCommitments,
+          child: Text(l10n.leaseCommitments),
+        ),
+        for (final (key, change, label) in [
+          ('lease-edit', onEdit, l10n.taskWizardEdit),
+          ('lease-term-add', onTerm, l10n.leaseAddTerm),
+          ('lease-settle', onSettle, l10n.leaseSettle),
+          ('lease-notice', onNotice, l10n.leaseGiveNotice),
+        ])
+          if (change != null)
+            TextButton(
+              key: ValueKey('$key-${lease.id}'),
+              onPressed: ready ? change : null,
+              child: Text(label),
+            ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -289,40 +322,11 @@ class _LeaseCard extends StatelessWidget {
               if (lease.occurrencesAfterEnd > 0)
                 Text(l10n.leaseOccurrencesAfter(lease.occurrencesAfterEnd)),
             ],
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                TextButton(
-                  key: ValueKey('lease-commitments-${lease.id}'),
-                  onPressed: onCommitments,
-                  child: Text(l10n.leaseCommitments),
-                ),
-                if (onEdit != null)
-                  TextButton(
-                    key: ValueKey('lease-edit-${lease.id}'),
-                    onPressed: onEdit,
-                    child: Text(l10n.taskWizardEdit),
-                  ),
-                if (onTerm != null)
-                  TextButton(
-                    key: ValueKey('lease-term-add-${lease.id}'),
-                    onPressed: onTerm,
-                    child: Text(l10n.leaseAddTerm),
-                  ),
-                if (onSettle != null)
-                  TextButton(
-                    key: ValueKey('lease-settle-${lease.id}'),
-                    onPressed: onSettle,
-                    child: Text(l10n.leaseSettle),
-                  ),
-                if (onNotice != null)
-                  TextButton(
-                    key: ValueKey('lease-notice-${lease.id}'),
-                    onPressed: onNotice,
-                    child: Text(l10n.leaseGiveNotice),
-                  ),
-              ],
-            ),
+            // reading what is due needs nothing more; only a card that offers a change says what a change needs
+            if (_changes)
+              NeedsFunction(function: NeededFunction.expenses, button: _buttons)
+            else
+              _buttons(context, ready: false),
           ],
         ),
       ),

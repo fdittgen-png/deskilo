@@ -11,4 +11,6 @@ const Map<WorkspaceFeature, String> featureHelpAnchors = {
   WorkspaceFeature.stockManagement: MoneyHelpAnchor.moneyStock,
   // the customers' codes: where they are kept, what finds them and which papers name them
   WorkspaceFeature.customerItemCodes: MoneyHelpAnchor.moneyCustomerCodes,
+  // what an item is made of: the card on its page, its form and what "enough for" counts
+  WorkspaceFeature.stockRecipes: MoneyHelpAnchor.moneyStockComposition,
 };

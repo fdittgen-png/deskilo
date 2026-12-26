@@ -48,6 +48,7 @@ import 'invoice_document_locale.dart';
 import 'invoice_payment_code.dart';
 import 'invoice_pdf_file_options.dart';
 import 'invoice_pdf_file_parts.dart';
+import 'invoice_sheet_mentions.dart';
 import 'invoice_status.dart';
 import 'letter_words.dart';
 import 'period_label.dart';
@@ -302,6 +303,8 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     dateFormat,
     l10n: l10n,
     localeName: language,
+    mentionsOf: (source) => annexMentions(source,
+        front: invoice, options: options, said: said, l10n: l10n, creditReason: strings.creditReason),
   );
   // #2360 — a Swiss seller's invoice ends on the QR-bill its customer pays with.
   final qrPage = await swissQrPageFor(
@@ -316,6 +319,9 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final words = reportStringsOf(l10n, formatLocale: formatLocale);
   final baseFont = await _asset('assets/fonts/Roboto-Regular.ttf');
   final boldFont = await _asset('assets/fonts/Roboto-Bold.ttf');
+  // the plain sheet, where no design renders, says the same of the seller
+  final onSheet = invoice.copyWith(
+      workspaceAddress: invoiceSellerBlock(said, invoice, workspace), issuerName: options.people.issuedBy);
   // What the paper says of the invoice, before any design: the layout and the
   // bands both print into the file and between the legal parts made from it.
   InvoicePdfRequest printedWith(InvoiceReport? report, [Map<String, Uint8List> reportImages = const {}]) => InvoicePdfRequest(
@@ -323,9 +329,8 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     paymentCode: code,
     addressWindow: invoiceAddressWindowOf(options, features),
     paper: paper,
-    // the plain sheet, where no design renders, says the same of the seller
-    invoice: invoice.copyWith(
-      workspaceAddress: invoiceSellerBlock(said, invoice, workspace), issuerName: options.people.issuedBy),
+    invoice: onSheet,
+    mentions: plainSheetMentions(reportData, l10n: l10n, printed: onSheet, creditReason: strings.creditReason),
     balance: options.balance,
     reportImages: reportImages,
     lineText: (line) => invoiceLineTextFor(words, invoice, line,

@@ -430,6 +430,13 @@ defined,public.installation_features,feature_key,public.feature_registry_entries
 defined,public.instance_delegates,granted_by,auth.users,id,instance_delegates_granted_by_fkey,SET NULL,NO ACTION,true
 defined,public.instance_delegates,user_id,auth.users,id,instance_delegates_user_id_fkey,CASCADE,NO ACTION,true
 defined,public.instance_notices,user_id,auth.users,id,instance_notices_user_id_fkey,CASCADE,NO ACTION,true
+defined,public.interworkspace_orders,answered_by,public.members,id,interworkspace_orders_answered_by_fkey,SET NULL,NO ACTION,true
+defined,public.interworkspace_orders,buyer_workspace_id,public.workspaces,id,interworkspace_orders_buyer_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.interworkspace_orders,proposed_by,public.members,id,interworkspace_orders_proposed_by_fkey,SET NULL,NO ACTION,true
+defined,public.interworkspace_orders,purchase_order_id,public.purchase_orders,id,interworkspace_orders_purchase_order_id_fkey,SET NULL,NO ACTION,true
+defined,public.interworkspace_orders,workspace_id,public.workspaces,id,interworkspace_orders_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.interworkspace_orders,workspace_id quote_id,public.customer_quotes,workspace_id id,interworkspace_orders_workspace_id_quote_id_fkey,SET NULL (quote_id),NO ACTION,true
+defined,public.interworkspace_orders,workspace_id sales_order_id,public.customer_orders,workspace_id id,interworkspace_orders_workspace_id_sales_order_id_fkey,SET NULL (sales_order_id),NO ACTION,true
 defined,public.invitations,member_id,public.members,id,invitations_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.invitations,workspace_id,public.workspaces,id,invitations_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.invitations,workspace_id member_id,public.members,workspace_id id,invitations_member_id_same_workspace,CASCADE,NO ACTION,true
@@ -1329,6 +1336,7 @@ inferred,public.financial_command_receipts,event_id,public.events,id,,,,
 inferred,public.financial_command_receipts,invoice_id,public.invoices,id,,,,
 inferred,public.identity_status_assertions,event_id,public.events,id,,,,
 inferred,public.identity_status_outbox,event_id,public.events,id,,,,
+inferred,public.interworkspace_orders,party_link_id,public.party_links,id,,,,
 inferred,public.invoice_match_history,invoice_id,public.invoices,id,,,,
 inferred,public.mcp_usage,event_id,public.events,id,,,,
 inferred,public.mcp_usage,workspace_id,public.workspaces,id,,,,

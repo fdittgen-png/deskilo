@@ -12,6 +12,10 @@ Usage, in the worktree, work committed or not:
   python3 ~/.claude/lane-tools/db.py                 the same with the whole suite, two to three minutes (timeout 10): before a READY.
 It WRITES assets/instance/contract.txt, policies.txt and supabase/schema/functions/ of the worktree when they differ: commit
 them, then run regen.sh as always. --no-write only says so. --snapshots does only this part, without tests.
+The whole run repeats the pgTAP files the branch changes with every call the first of its connection, then at every hour of
+tomorrow, on the six days after, at the turn of the month and on both nights the clock changes (--hours with file numbers does
+it for those). The first: a plan kept from an earlier call hides "record is not assigned yet" from a later one. Why: on 25 Dec 2026 a class placed at
+the current hour met another one at 05:00, and "tomorrow" was a Saturday; every run of everybody was red for that hour.
 "DB GREEN <sha>" of a run on committed work is the READY evidence of an item with SQL; a lane's db-preview is needed only for a race
 script (-f race=<script>): the train repeats the whole database part in CI before it merges anything.
 What it cannot see: two connections at once (locks, races), and the writes attempted on posted
@@ -20,7 +24,7 @@ documents (scripts/posted_documents_check.sh, in the train), what a superuser ma
 bytes (capitals first), in CI and on the hosted server by the language. A test that sorts names says: order by name collate "C".
 Exit: 0 green, 1 red, 75 no verdict. EDIT RULE: write a copy, try it, mv it over this file.
 """
-import glob, hashlib, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time
+import contextlib, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = HERE + '/pg/work.mjs'
@@ -65,6 +69,20 @@ def lock(path, seconds):
             time.sleep(2)
 
 
+@contextlib.contextmanager
+def own_folder():
+    """A folder for one run, 0.7 GB with its database. Python clears it at the end, but not when the run is stopped from
+    outside: seven such folders stood there on 25 Dec 2026 after three hours, 4.7 GB. So each says in the file pid whose it
+    is, and the next run clears those whose program is gone."""
+    for old in glob.glob(tempfile.gettempdir() + '/deskilo-db-*'):
+        try: os.kill(int(open(old + '/pid').read()), 0)
+        except ProcessLookupError: shutil.rmtree(old, ignore_errors=True)
+        except (OSError, ValueError): pass  # in use, or no file: ~/.claude/lead-tools/tmp_tidy.sh takes it after an hour
+    with tempfile.TemporaryDirectory(prefix='deskilo-db-') as tmp:
+        with open(tmp + '/pid', 'w') as f: f.write(str(os.getpid()))
+        yield tmp
+
+
 def base_of(ref):
     """The database of every migration of a commit, built once and kept."""
     tree = git('rev-parse', ref + ':supabase/migrations').strip()
@@ -74,7 +92,7 @@ def base_of(ref):
     if not lock(CACHE + '/build.lock', 240): return None
     try:
         if os.path.isdir(home): return home
-        with tempfile.TemporaryDirectory(prefix='deskilo-db-') as tmp:
+        with own_folder() as tmp:
             with open(tmp + '/a.tar', 'wb') as f: subprocess.run(['git', 'archive', ref, 'supabase/migrations'], stdout=f, check=True)
             subprocess.run(['tar', 'xf', tmp + '/a.tar', '-C', tmp], check=True)
             files = sorted(os.listdir(tmp + '/supabase/migrations'), key=number)
@@ -156,6 +174,54 @@ def tests(data, tmp, files):
     return found
 
 
+def wrong(r, f):
+    """The red checks of one file, and those only CI can answer: the database here has one connection and shows no advisory locks."""
+    locks = [b for b in r['bad'] if 'lock' in b.split('\n')[0] and 'pg_locks' in open(f).read()]
+    return [b for b in r['bad'] if b not in locks], len(locks)
+
+
+def fine(r, f):
+    return not wrong(r, f)[0] and not r['error'] and r['plan'] in (None, r['ran'])
+
+
+def moments(today):
+    """Every hour of tomorrow, ten o'clock on the six days after, the turn of the month and the nights the clock changes, in UTC."""
+    day = datetime.timedelta(days=1); at = lambda d, h: f'{d:%Y-%m-%d}T{h:02d}:20:00Z'
+    first = (today.replace(day=1) + 32 * day).replace(day=1)
+    sunday = lambda y, m: next(d for d in (datetime.date(y, m, 31) - n * day for n in range(7)) if d.weekday() == 6)
+    turns = [d for y in (today.year, today.year + 1) for d in (sunday(y, 3), sunday(y, 10)) if d > today][:2]
+    return ([at(today + day, h) for h in range(24)] + [at(today + n * day, 10) for n in range(2, 8)]
+            + [at(first - day, 22), at(first, 0)] + [at(d - day, 23) for d in turns])
+
+
+def at_other_hours(data, tmp, files):
+    """The branch's own files on a fresh connection, then as if it were each of those moments; at most about four minutes. Returns how many are red."""
+    took = {}
+    try: took = json.load(open(CACHE + '/ms.json'))
+    except (OSError, ValueError): pass
+    when = moments(datetime.datetime.now(datetime.timezone.utc).date())
+    when = when[::1 + sum(took.get(os.path.basename(f), 400) for f in files) * len(when) // 240000]
+    start = time.time(); clone(data, tmp + '/h'); node('hours', tmp + '/h', tmp + '/h.json', ','.join(when), *files)
+    try: found = json.load(open(tmp + '/h.json'))
+    except (OSError, ValueError): print('db: no answer for the other hours'); return 0
+    reds = 0
+    def details(r, f):
+        for b in wrong(r, f)[0][:3]: print('  ' + re.sub(r'\n#?\s*', ' | ', b)[:400])
+        if r['error']: print('  ' + r['error'][:400])
+    for f in files:
+        first = found.get(f, {}).pop('fresh', None)
+        if first and not fine(first, f):
+            reds += 1; print(f"RED {os.path.basename(f)} when every call is the first of its connection (a plan of an earlier call hides it else): ran {first['ran']} of {first['plan']}")
+            details(first, f); continue
+        bad = [(m, r) for m, r in found.get(f, {}).items() if not fine(r, f)]
+        if not bad: continue
+        reds += 1; m, r = bad[0]; hours = ', '.join(m[5:16].replace('T', ' ') for m, _ in bad[:6]) + (' ...' if len(bad) > 6 else '')
+        print(f"RED {os.path.basename(f)} at another hour ({len(bad)} of {len(when)} moments, UTC: {hours}): ran {r['ran']} of {r['plan']}")
+        details(r, f)
+    print(f'db: {len(files)} changed pgTAP file(s) on a fresh connection and at {len(when)} other moments, {reds} red, {time.time() - start:.0f} s')
+    return reds
+
+
 def pack_extensions():
     """The stand-ins for the platform's two extensions as the archive PGlite reads; files only, or it warns about each folder."""
     target = os.environ['PLATFORM_EXT'] = f'{CACHE}/platform_ext.tar.gz'
@@ -197,7 +263,7 @@ def main():
             l = l.split('--')[0]
             if re.search(r"set_config\(\s*'session_replication_role", l): print(f"RED {p}:{i}: the platform refuses set_config('session_replication_role'): use the statement set local session_replication_role"); red += 1
             if re.search(r"refuse\(\s*'DK\d", l): print(f"RED {p}:{i}: refuse() takes lettered codes only: raise exception '...' using errcode = 'DK409' instead"); red += 1
-    with tempfile.TemporaryDirectory(prefix='deskilo-db-') as tmp:
+    with own_folder() as tmp:
         data = tmp + '/data'
         if whole:
             open(tmp + '/list', 'w').write('\n'.join(sorted((f for f in os.listdir('supabase/migrations') if f.endswith('.sql')), key=number)))
@@ -224,15 +290,15 @@ def main():
         try: found = tests(data, tmp, files) if files else {}
         finally:
             if files and not asked: shutil.rmtree(CACHE + '/suite.lock', ignore_errors=True)
+        mine = [f for f in files if f in found and ('--hours' in sys.argv if asked else f in touched)]
+        if mine and all(fine(r, f) for f, r in found.items()): red += at_other_hours(data, tmp, mine)
     missing = [f for f in files if f not in found]
     if missing: print(f'db: {len(missing)} file(s) gave no answer ({os.path.basename(missing[0])}); no verdict'); return 75
     count, reds, undecided = 0, 0, 0
     for f in files:
         r, name = found[f], os.path.basename(f); count += r['ran']
-        # The database here has one connection and shows no advisory locks: what a file asserts about them only CI can answer.
-        locks = [b for b in r['bad'] if 'lock' in b.split('\n')[0] and 'pg_locks' in open(f).read()]; undecided += len(locks)
-        bad = [b for b in r['bad'] if b not in locks]
-        if not bad and not r['error'] and r['plan'] in (None, r['ran']): continue
+        bad, locks = wrong(r, f); undecided += locks
+        if fine(r, f): continue
         reds += 1; print(f"RED {name}: ran {r['ran']} of {r['plan']}")
         for b in bad[:12]: print('  ' + re.sub(r'\n#?\s*', ' | ', b)[:600])
         if r['error']: print('  ' + r['error'][:700])

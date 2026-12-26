@@ -75,14 +75,14 @@ echo "preview: about $total test files on $parts runner(s), and the static gates
 # 22 Dec: 41 of the last 45 red previews were red by such a rule or the analyzer, told after 10 to 20 minutes in CI.
 RULES_CHANGED=$work/changed python3 "$T/rules.py" > "$work/rules" 2>&1 & rules=$!
 first=""
-trap 'kill $rules $first 2>/dev/null; wait $rules $first 2>/dev/null; rm -rf "$work"' EXIT
+trap 'kill $rules $first $([ -n "$first" ] && pgrep -P "$first") 2>/dev/null; wait $rules $first 2>/dev/null; rm -rf "$work"' EXIT
 rules_exit=""; noroom=0
 rules_red() { # waits for the source rules and the inventory tests and says what they found; a second call repeats the answer
   local x n; [ -n "$rules_exit" ] || { wait $rules; rules_exit=$?; }; x=$rules_exit
   if [ $x = 1 ]; then cat "$work/rules"; else grep '^rules:' "$work/rules" | tail -2; fi
   if [ -n "$first" ]; then
     # Red is exit 1 only: a run the memory guard stopped, or one that is still waiting for the lane, is left to CI.
-    for n in $(seq 1 60); do kill -0 "$first" 2>/dev/null || break; sleep 5; done
+    for n in $(seq 1 84); do kill -0 "$first" 2>/dev/null || break; sleep 5; done
     if kill -0 "$first" 2>/dev/null; then echo "preview: the inventory tests found no room on this Mac; CI runs them"; noroom=1
     else
       wait "$first"; n=$?; first=""
@@ -116,9 +116,21 @@ fi
 # After regen.sh: the test tool leaves a folder in the worktree while it runs, which regen.sh would count as a change.
 # A provider changed without a build_runner run has a stale hash, which neither regen.sh nor the source rules see (#5430).
 lists=$( { while read -r f; do case "$f" in (lib/*.dart) grep -q '^@[rR]iverpod' "$f" 2>/dev/null && { echo test/lint/riverpod_hash_test.dart; break; } ;; esac; done < "$work/changed"
-  python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"; cat "$work/words"; } | while read -r p; do [ -e "$p" ] && echo "$p"; done | head -5)
-# shellcheck disable=SC2086 # one word per path
-if [ -n "$lists" ]; then bash "$T/tests.sh" $lists > "$work/first" 2>&1 & first=$!; fi
+  python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"; cat "$work/words"; } | while read -r p; do [ -e "$p" ] && echo "$p"; done | awk '!seen[$0]++')
+# 26 Dec: all of them, five at a time (what the small test lane takes). Until today the sixth and every later list was left
+# out without a word, and two items of one morning lost a whole run in CI to one of those.
+more=$(wc -l <<< "$lists"); [ "$more" -gt 20 ] && { echo "preview: $((more - 20)) further test file(s) of the first tests run in CI only"; lists=$(head -20 <<< "$lists"); }
+if [ -n "$lists" ]; then
+  ( worst=0
+    xargs -n5 <<< "$lists" > "$work/fives"
+    while read -r five <&3; do
+      # shellcheck disable=SC2086 # one word per path
+      bash "$T/tests.sh" $five; n=$?
+      [ $n = 1 ] && worst=1
+      [ $n -gt 1 ] && { [ $worst = 0 ] && worst=$n; break; }   # no room on this Mac: the rest is left to CI
+    done 3< "$work/fives"
+    exit $worst ) > "$work/first" 2>&1 & first=$!
+fi
 if [ -z "$first" ] && ! kill -0 $rules 2>/dev/null && rules_red; then
   echo "preview: red by a source rule; nothing dispatched. Fix them all, commit, run this again" >&2; exit 1
 fi

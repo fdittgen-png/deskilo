@@ -7532,9 +7532,17 @@
   "@demoNameCentralDepot": {
     "description": "#4819 a stock place in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameCleaningCloths": "Putztücher",
+  "@demoNameCleaningCloths": {
+    "description": "An item the Demo's shop uses up and does not sell: cloths to clean with. In the language the Demo was entered in"
+  },
   "demoNameCoffeeBeans": "Kaffeebohnen",
   "@demoNameCoffeeBeans": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameCoffeeSet": "Kaffee-Geschenkset",
+  "@demoNameCoffeeSet": {
+    "description": "an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in"
   },
   "demoNameDepotReserve": "Depotreserve",
   "@demoNameDepotReserve": {
@@ -7587,6 +7595,10 @@
   "demoNameParking": "Parkplätze",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNamePostcards": "Postkarten",
+  "@demoNamePostcards": {
+    "description": "An item the Demo's shop hands out free of charge: picture postcards. In the language the Demo was entered in"
   },
   "demoNameRed": "Rot",
   "@demoNameRed": {
@@ -11407,6 +11419,8 @@
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
   "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
+  "featureNeededHere": "Braucht die Funktion „{function}“, die ausgeschaltet ist.",
+  "featureNeededWho": "Einschalten kann sie der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“.",
   "featureNeedsNewerInstallation": "Diese Installation ist für diese Funktion zu alt. Sie braucht {feature} ab Schema {since}; bitten Sie die Person, die den Server betreibt, ihn zu aktualisieren.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11771,6 +11785,8 @@
   "@featureStockReceivingTitle": {
     "description": "#4171 the name of the receiving into stock feature"
   },
+  "featureStockRecipesDesc": "Ein Gericht oder ein Set nennt seine Bestandteile mit Menge und Verlust, und die Seite des Artikels sagt, wie viele sich aus dem Bestand noch machen lassen.",
+  "featureStockRecipesTitle": "Woraus ein Artikel besteht",
   "featureStockReorderDesc": "Legen Sie je Artikel und Standort einen Mindestbestand fest: Der Posteingang meldet, wenn der Bestand ihn erreicht, und eine Nachschubliste schlägt vor, was zu bestellen ist. Aus: kein Meldebestand, kein Alarm, keine Liste; das Lagerbuch bleibt unberührt.",
   "@featureStockReorderDesc": {
     "description": "#4294 feature description"
@@ -11827,8 +11843,13 @@
   "featureSurfaceReportsHint": "Rechnungen, Abrechnungen und Briefe — und wie sie auf Papier aussehen.",
   "featureSurfaceReserveHint": "Platz buchen, der Grundriss, das Einchecken.",
   "featureSurfaceSettingsHint": "Wie der Raum selbst eingerichtet ist.",
+  "featureSwitchOffBack": "Alles ist wieder da, wenn Sie wieder einschalten.",
+  "featureSwitchOffGoesWith": "Geht mit aus: {features}",
+  "featureSwitchOffRecords": "{feature}: {count, plural, one{{count} Eintrag} other{{count} Einträge}}",
+  "featureSwitchOffStays": "Bleibt gespeichert",
   "featureSwitchOffTitle": "{feature} ausschalten?",
-  "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}.",
+  "featureSwitchOffUncounted": "{feature}: Was erfasst wurde, bleibt gespeichert",
+  "featureSwitchOffUnread": "Was erfasst wurde, bleibt gespeichert. Wie viel es ist, konnte nicht gelesen werden.",
   "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
   "featureSwitchOnTitle": "{feature} einschalten?",
   "featureTaskRecorderDesc": "Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.",
@@ -16148,6 +16169,22 @@
     "description": "#3587 list view: one line per customer"
   },
   "invoicingYouOwe": "Sie schulden {amount}",
+  "itemCompositionAdd": "Bestandteil hinzufügen",
+  "itemCompositionAsItem": "Wie beim ganzen Artikel",
+  "itemCompositionEdit": "Bestandteile bearbeiten",
+  "itemCompositionEmptied": "Ohne Bestandteile gespeichert, ist dies wieder ein gewöhnlicher Artikel mit eigenem Bestand.",
+  "itemCompositionEnough": "Reicht für {quantity}",
+  "itemCompositionEnoughUnknown": "Wie viele sich machen lassen, kann nicht gesagt werden: Die Einheit eines Bestandteils lässt sich nicht mehr umrechnen. Bearbeiten Sie die Bestandteile.",
+  "itemCompositionNone": "Keine Bestandteile: Dieser Artikel wird selbst im Bestand geführt.",
+  "itemCompositionPart": "Bestandteil",
+  "itemCompositionPer": "Mengen für 1 {unit}",
+  "itemCompositionReadAgain": "Bestandteile neu lesen",
+  "itemCompositionRemove": "Diesen Bestandteil entfernen",
+  "itemCompositionStale": "Die Bestandteile wurden inzwischen gespeichert. Ihre Eingaben stehen noch hier; wenn Sie neu lesen, tritt das Gespeicherte an ihre Stelle.",
+  "itemCompositionTitle": "Besteht aus",
+  "itemCompositionWaste": "Verlust (%)",
+  "itemCompositionWasteOnTop": "{quantity}, dazu {percent} Verlust",
+  "itemCompositionWhole": "Der ganze Artikel",
   "itemGroupAssignNone": "Keine Gruppe",
   "itemGroupAssignTitle": "Gruppe von {item}",
   "itemGroupClose": "Schließen",
@@ -16317,6 +16354,8 @@
   "itemGroupsTitle": "Artikelgruppen",
   "itemKindProduct": "Ein Produkt: sein Bestand wird geführt",
   "itemKindService": "Eine Leistung: kein Bestand wird geführt",
+  "itemPriceFree": "Kostenlos",
+  "itemPriceNotSold": "Nicht verkauft",
   "journalBlocked": "Diese Buchungsarten haben noch kein Konto: {roles}.",
   "journalBlockedDocuments": "Diese Belege konnten nicht gebucht werden: {documents}",
   "journalFecMissingRate": "Diese Belege lauten auf eine andere Währung als die Buchführung, und für sie ist kein Wechselkurs erfasst; der FEC wurde nicht erstellt: {documents}",
@@ -17693,6 +17732,8 @@
       }
     }
   },
+  "lineItemNotBought": "Wird nicht mehr eingekauft",
+  "lineItemNotSold": "Wird nicht mehr verkauft",
   "lineLess": "Einzelheiten dieser Position schließen",
   "lineMore": "Mehr zu dieser Position",
   "lineMoreParts": "Teillieferung",
@@ -22712,31 +22753,11 @@
   "projectsAllDocuments": "{count, plural, one{Alle Dokumente ({count})} other{Alle Dokumente ({count})}}",
   "projectsAllWork": "Alle Arbeiten",
   "projectsAlsoChanged": "Inzwischen hat jemand anderes geändert: {fields} – es wurde nichts gespeichert; Ihre Eingaben stehen noch hier.",
-  "projectsAlsoPlanned": "Auch geplant: {work}, {from} bis {until}",
-  "projectsAlsoPlannedMore": "{more, plural, one{Auch geplant: {work}, {from} bis {until}, und {more} weiteres} other{Auch geplant: {work}, {from} bis {until}, und {more} weitere}}",
   "projectsAmount": "{decimals, plural, =0{Geben Sie einen positiven ganzen Betrag ein} one{Geben Sie einen positiven Betrag mit höchstens 1 Nachkommastelle ein} other{Geben Sie einen positiven Betrag mit höchstens {decimals} Nachkommastellen ein}}",
   "projectsAmounts": "Beträge ohne MwSt.",
   "projectsAssign": "Zuweisen",
   "projectsAssignTitle": "Wer macht „{label}“?",
   "projectsBillable": "Berechenbar",
-  "projectsBookingCancelled": "Die Buchung des Platzes wurde storniert",
-  "projectsBookingCheckedIn": "Am reservierten Platz eingecheckt",
-  "projectsBookingCompleted": "Der reservierte Platz wurde genutzt",
-  "projectsBookingGone": "Die Buchung wurde storniert oder ist nicht mehr da.",
-  "projectsBookingLink": "Diese Buchung mit einem Projekt verknüpfen",
-  "projectsBookingLinkHere": "Diese Buchung mit dem Projekt verknüpfen",
-  "projectsBookingMoved": "{state}. Die Buchung hat jetzt andere Zeiten.",
-  "projectsBookingNotAllowed": "Sie dürfen in diesem Betrieb keine Plätze buchen.",
-  "projectsBookingNotOnTeam": "Sie gehören nicht zum Team dieses Projekts.",
-  "projectsBookingNotYours": "Die Buchung gehört jemand anderem.",
-  "projectsBookingOffers": "Buchungen ohne Projekt",
-  "projectsBookingOpen": "Buchung öffnen",
-  "projectsBookingOutside": "Die Buchung liegt außerhalb der Projektdaten.",
-  "projectsBookingPlace": "Reservierter Platz",
-  "projectsBookingReserved": "Ein Platz ist reserviert",
-  "projectsBookingStays": "Die Buchung des Platzes bleibt. Storniert wird sie nur an der Buchung selbst.",
-  "projectsBookingTimes": "Tag und Zeiten kommen aus der Buchung. Ändern Sie sie dort.",
-  "projectsBookingUndecided": "Die Buchung wartet noch auf eine Entscheidung.",
   "projectsBudget": "Budget",
   "projectsBudgetOf": "von {budget}",
   "projectsBudgetOver": "von {budget}, über dem Budget",
@@ -22857,12 +22878,6 @@
   "projectsRemoveEntry": "Eintrag entfernen",
   "projectsRemoveEntryTitle": "Diesen Eintrag entfernen?",
   "projectsRequired": "Erforderlich",
-  "projectsReserve": "Platz reservieren",
-  "projectsReserveFor": "Für {project}: Ihre Buchung wird dort ein Termin.",
-  "projectsReserveKept": "Ihre Buchung gilt, steht aber noch nicht im Projekt. {reason}",
-  "projectsReserveLeave": "Ohne das Projekt buchen",
-  "projectsReserveSeries": "Es wurden mehrere Buchungen gemacht. Verknüpfen Sie die passenden im Projekt oder auf der Seite Zeit.",
-  "projectsReserveWaits": "Die Buchung wartet auf eine Entscheidung. Sobald sie gilt, können Sie sie im Projekt oder auf der Seite Zeit verknüpfen.",
   "projectsReviewBill": "Lieferantenrechnung prüfen",
   "projectsReviewInvoice": "Rechnung prüfen",
   "projectsRunsOpen": "Läuft, offenes Ende",
@@ -23136,6 +23151,7 @@
     "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
   },
   "purchaseOrderItem": "Katalogartikel",
+  "purchaseOrderItemsNotBought": "{count, plural, one{{count} Artikel wird nicht eingekauft} other{{count} Artikel werden nicht eingekauft}}",
   "purchaseOrderLastPaid": "Zuletzt bezahlt: {amount} am {date}",
   "@purchaseOrderLastPaid": {
     "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
@@ -27886,12 +27902,17 @@
   "searchWordsFunctionSessions": "stundenplan, unterricht, yoga, training, lehrkraft, kursleitung",
   "searchWordsFunctionSpaceRental": "raum mieten, saal",
   "searchWordsFunctionStockManagement": "inventar, inventur, produkte",
+  "searchWordsFunctionStockRecipes": "Rezept, Rezeptur, Zutaten, Stückliste, Set, Bündel, Gericht, Menü, Bestandteile, Portionen",
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
   "searchWordsFunctionSubscriptionInvoices": "monatlich, wiederkehrend, jeden monat",
   "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
   "searchWordsFunctionWorkingHours": "öffnungszeiten, geschlossen, geöffnet",
   "searchWordsFunctionWorkspaceBranding": "logo, aussehen, design",
-  "searchWordsMemberTime": "Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden, Timer, Stoppuhr, Start und Stopp, Raum für ein Projekt reservieren, Buchung verknüpfen",
+  "searchWordsMemberTime": "Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden, Timer, Stoppuhr, Start und Stopp",
+  "searchWordsPageItems": "nicht zu verkaufen, unverkäuflich, nur einkaufen, ich verkaufe das, ich kaufe das ein, kostenlos, gratis, geschenk, zugabe, verbrauchsmaterial",
+  "@searchWordsPageItems": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
+  },
   "searchWordsSettingBookingCheckInLeewayMinutes": "früher kommen, zu früh, ankommen",
   "searchWordsSettingCalendarHours": "öffnungszeiten, tagesbeginn, uhrzeit",
   "searchWordsSettingCalendarWeekdays": "wochenende, samstag, sonntag",
@@ -32605,10 +32626,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditInventoryUnitFixed": "Festgelegt: der Bestand hat sich in dieser Einheit bereits bewegt.",
-  "@stockEditInventoryUnitFixed": {
-    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
-  },
   "stockEditItemTitle": "Lagereinstellungen von {item}",
   "@stockEditItemTitle": {
     "placeholders": {
@@ -32622,7 +32639,7 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditPurchasable": "Kann eingekauft werden",
+  "stockEditPurchasable": "Ich kaufe das ein",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32642,7 +32659,7 @@
   "@stockEditSave": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditSellable": "Kann verkauft werden",
+  "stockEditSellable": "Ich verkaufe das",
   "@stockEditSellable": {
     "description": "#4169 the stock editors: a label or message"
   },
@@ -32820,6 +32837,8 @@
   "stockItemAddTitle": "Artikel hinzufügen",
   "stockItemAttentionLow": "Niedriger Bestand",
   "stockItemAttentionNoPrice": "Kein Preis",
+  "stockItemCodeCheckHint": "Die letzte Ziffer passt nicht zu den anderen. Prüfen Sie den Code oder speichern Sie ihn so.",
+  "stockItemCodeTakenBy": "„{name}“ hat diesen Code bereits.",
   "stockItemEditDetails": "Artikel bearbeiten",
   "stockItemEditGroup": "Gruppe ändern",
   "stockItemEditHome": "Festen Lagerort ändern",
@@ -32832,20 +32851,21 @@
   "stockItemFactVat": "MwSt.",
   "stockItemFilterAll": "Alle Artikel",
   "stockItemFilterNoHome": "Ohne festen Lagerort",
+  "stockItemFixedOnceMoved": "Kann nicht mehr geändert werden, sobald sich der Bestand bewegt hat.",
   "stockItemFormBeforeVat": "{net} ohne MwSt. · MwSt. {rate}",
   "stockItemFormMoved": "Jemand anderes hat diesen Artikel inzwischen geändert. Gespeichert ist jetzt: {stored}. Prüfen Sie die Felder und speichern Sie noch einmal.",
   "stockItemFormPartly": "Gespeichert: {saved}. Nicht gespeichert: {open}. {reason}",
   "stockItemFormPriceVat": "Preis inkl. MwSt.",
   "stockItemFormServiceSettings": "Kategorie, Aktion und öffentliche Seite",
   "stockItemFormServicesBy": "Name, Preis, Steuersatz und Beschreibung ändert, wer die Berechtigung „{permission}“ hat.",
-  "stockItemFormStockBy": "Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „{permission}“ hat.",
+  "stockItemFormStockBy": "Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „{permission}“ hat.",
   "stockItemNewBarcode": "Barcode (optional)",
   "stockItemNewHome": "Heimatort (optional)",
   "stockItemNewName": "Name",
   "stockItemNewNameRequired": "Geben Sie dem Artikel einen Namen.",
   "stockItemNewNoHome": "Noch keiner",
   "stockItemNewOption": "Neuen Artikel anlegen",
-  "stockItemNewPriceInvalid": "Geben Sie einen Preis ein oder lassen Sie das Feld leer.",
+  "stockItemNewPriceInvalid": "Das ist kein Preis. Geben Sie einen wie 4,50 ein, oder 0, wenn der Artikel kostenlos ist.",
   "stockItemNewTitle": "Neuer Artikel",
   "stockItemNewUnit": "Gezählt in",
   "stockItemNoGroup": "In keiner Gruppe",
@@ -32856,14 +32876,18 @@
   "stockItemPartItem": "der neue Artikel",
   "stockItemPartSaleUnit": "Verkaufseinheit",
   "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
-  "stockItemPartSettings": "Einheit und Barcode",
+  "stockItemPartSettings": "Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen",
   "stockItemPlacesTitle": "Wo er liegt",
+  "stockItemPriceAsk": "Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.",
   "stockItemSectionGroupTags": "Gruppe und Tags",
   "stockItemSectionOverview": "Übersicht",
   "stockItemSectionStock": "Bestand",
   "stockItemSectionSuppliers": "Lieferantenartikel",
   "stockItemSectionVariants": "Varianten",
   "stockItemSeeWhere": "Alle Orte ansehen",
+  "stockItemSellInDetails": "Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.",
+  "stockItemTrackingStays": "Der Bestand bewegt sich seit dem {date}, deshalb bleibt die Verfolgung.",
+  "stockItemUnitStays": "Der Bestand bewegt sich seit dem {date}, deshalb bleibt die Einheit.",
   "stockItemsEmpty": "Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
@@ -33394,6 +33418,18 @@
   "@stockReasonCombinationDuplicate": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
+  "stockReasonCompositionChoose": "Wählen Sie einen Bestandteil aus.",
+  "stockReasonCompositionDepth": "Mit diesem Bestandteil wären die Artikel zu tief verschachtelt. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
+  "stockReasonCompositionHasStock": "Dieser Artikel hat eigenen Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie seinen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
+  "stockReasonCompositionHeld": "{quantity} dieses Artikels sind im Bestand, und ein Artikel aus Bestandteilen wird nie selbst geführt. Brauchen Sie diesen Bestand zuerst auf oder buchen Sie ihn aus, dann nennen Sie die Bestandteile.",
+  "stockReasonCompositionInsideItself": "Ein Artikel kann nicht aus sich selbst bestehen, und dieser Bestandteil ist oder enthält den Artikel. Wählen Sie einen anderen.",
+  "stockReasonCompositionLevels": "Artikel dürfen bis zu {levels} Ebenen tief verschachtelt sein, und dieser Bestandteil ginge tiefer. Nennen Sie hier stattdessen dessen eigene Bestandteile.",
+  "stockReasonCompositionQuantity": "Die Menge muss über null liegen.",
+  "stockReasonCompositionService": "Eine Leistung hat keinen Bestand und kann kein Bestandteil sein. Wählen Sie eine Ware.",
+  "stockReasonCompositionTwice": "Dieser Bestandteil steht zweimal in der Liste. Fassen Sie beide Mengen in einer Zeile zusammen.",
+  "stockReasonCompositionUnitFactor": "Diese Einheit lässt sich nicht in die Einheit umrechnen, in der der Bestandteil geführt wird. Wählen Sie eine andere Einheit oder ergänzen Sie die Umrechnung beim Bestandteil.",
+  "stockReasonCompositionVariant": "Dieser Bestandteil hat Varianten: Wählen Sie eine aus.",
+  "stockReasonCompositionWaste": "Der Verlust ist ein Prozentsatz von 0 bis unter 100.",
   "stockReasonConversionSameUnit": "Eine Umrechnung braucht zwei verschiedene Einheiten.",
   "@stockReasonConversionSameUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"
@@ -35005,6 +35041,7 @@
   "takeOnNoLines": "Unter den Überschriften der Spalten steht keine Zeile. Schreiben Sie je Eintrag eine Zeile, speichern Sie die Datei und wählen Sie sie noch einmal.",
   "takeOnNoLinesSheets": "Das erste Blatt hat keine Zeile unter den Überschriften, und nur das erste wird gelesen. Schieben Sie das richtige Blatt nach vorn, speichern Sie die Datei und wählen Sie sie noch einmal. Diese Blätter enthalten etwas:",
   "takeOnNoTable": "Diese Datei ist keine Tabelle. Speichern Sie Ihre Tabelle als Excel-Datei (.xlsx) oder als CSV und wählen Sie diese Datei.",
+  "takeOnNotForSale": "{count, plural, one{{shown} Zeile hat keinen Preis: Der Artikel wird als nicht verkäuflich übernommen ({names}).} other{{shown} Zeilen haben keinen Preis: Die Artikel werden als nicht verkäuflich übernommen ({names}).}}",
   "takeOnNotReached": "Die Verbindung ist abgebrochen. Versuchen Sie es noch einmal: Es geht dort weiter, wo es aufgehört hat, und nichts wird doppelt übernommen.",
   "takeOnNotYet": "Es ist noch nichts übernommen.",
   "takeOnNotYetAfter": "{parts}. Es ist noch nichts übernommen.",

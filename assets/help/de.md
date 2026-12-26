@@ -4131,6 +4131,8 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 
 **Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
 
+**Artikel ohne Preis.** Eine Zeile mit leerem Preis wird als nicht verkäuflich übernommen. Das Ergebnis sagt, wie viele es sind, und nennt die ersten. Schreiben Sie 0 für das, was kostenlos ist. Möchten Sie einen solchen Artikel später verkaufen, öffnen Sie ihn, wählen **Artikel bearbeiten** und schalten **Ich verkaufe das** ein: Das Formular fragt nach dem Preis.
+
 **Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
 
 **Eine Datei zurücknehmen.** Öffnen Sie die Datei unter **Bisherige Dateien** und wählen Sie **Mehr** → **Diese Datei zurücknehmen**. Die App fragt **Diese Datei zurücknehmen?** und sagt, was geschieht. Wählen Sie **Zurücknehmen** oder **So lassen**. Kunden und Lieferanten kommen ins Archiv, Artikel werden ausgeschaltet, und Mengen verlassen das Lager wieder mit einer eigenen Bewegung. Es wird nichts gelöscht, und dieselbe Datei kann wieder übernommen werden. Solange einer der Einträge verwendet wird, zum Beispiel ein Kunde mit einer Rechnung, wird die Datei nicht zurückgenommen, und die Seite listet auf, was im Weg steht.
@@ -4217,6 +4219,7 @@ Sie möchten eine Liste, die für jeden Artikel und jede Variante sagt, was es i
 Öffnen Sie **Lager → Artikel**. Jeder Artikel zeigt seinen Namen, seinen Preis, den Bestand und seinen festen Lagerort, und ein Abzeichen, wenn dem Artikel etwas fehlt: *Niedriger Bestand* oder *Kein Preis*. Auf einem Telefon ist jeder Artikel eine Karte; auf einem quer gehaltenen Tablet oder einem Computer stehen die Artikel in einer Tabelle mit den Spalten **Name**, **Preis inkl. MwSt.**, **MwSt.**, **Bestand**, **Fester Lagerort**, **Gruppe** und **Status**, sortiert per Klick auf **Name**, **Preis inkl. MwSt.** oder **Bestand**. Ein Betrieb, der keine MwSt. berechnet, sieht **Preis** und keine Spalte **MwSt.** Ein Klick auf einen Artikel öffnet ihn, um alles über ihn zu sehen und zu ändern ([Die Seite eines Artikels](help:user.money.stock.item)); Sie können auch direkt in der Liste handeln ([Einen Artikel aus der Liste bearbeiten](help:user.money.stock.actions)).
 
 - **Filtern** Sie nach einem Lagerort, um zu sehen, was dort und darunter eingelagert ist, oder wählen Sie den Chip *Ohne festen Lagerort*, um zu sehen, was keinen hat. Der Chip erscheint nur, solange Sie mehr als einen Ort haben, ebenso das graue *Kein fester Lagerort* bei einem Artikel: Es ist keine Warnung.
+- **Nicht verkauft und kostenlos.** Ein Artikel, den Sie nicht verkaufen, zeigt **Nicht verkauft** statt eines Preises. Der Chip *Kostenlos* behält die aktiven Artikel, die Sie zum Preis von 0 verkaufen; *Alle Artikel* bringt die anderen zurück.
 - **Suchen** Sie nach Name, Barcode oder Adresse. Einen Barcode in die Suche eingeben oder scannen und bestätigen öffnet diesen Artikel.
 - Lange Listen werden seitenweise geladen: Wählen Sie *Mehr anzeigen*.
 - Solange es keinen Artikel gibt, sagt die Seite *Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.* und bietet **Artikel hinzufügen** an.
@@ -4248,19 +4251,12 @@ Sie möchten alles über einen Artikel an einem Ort sehen und jeden Teil dort ä
 
 Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel** an: Er öffnet sich als eigene Seite. Auf einem quer gehaltenen Tablet oder einem Computer klicken Sie auf seine Zeile oder drücken auf ihr die Eingabetaste: Er öffnet sich neben der Liste, die ihre Suche, Filter und das Häkchen behält. Die Adresse nennt den geöffneten Artikel: Ein Link oder erneutes Laden öffnet denselben, und Zurück schließt ihn. Jeder Teil der Seite hat seine eigene Aktion, benannt nach dem, was sie ändert:
 
-- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Artikel bearbeiten** öffnet das Formular mit demselben Namen.
+- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Artikel bearbeiten** öffnet [das Formular mit demselben Namen](help:user.money.stock.item-form).
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
+- **Besteht aus**, wo der Betrieb es nutzt: die Bestandteile eines Gerichts oder eines Sets und wie viele sich noch machen lassen. **Bestandteile bearbeiten** ändert sie. Lesen Sie [Woraus ein Artikel besteht](help:user.money.stock.composition).
 - **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten. Der Preis steht in der Währung der Bestellungen bei diesem Lieferanten, sonst in der Ihres Betriebs; **Andere Währung** ändert sie. Die Liste sagt, was jeder Lieferant verlangt, zum Beispiel **Atelier Plume · AP-204 · 215,00 € je Stück · 5 Tage**. **Diesen Artikel nicht mehr verwenden** gilt sofort, und **Rückgängig** nimmt es zurück: Ein solcher Artikel steht unter **Nicht mehr verwendet**, schlägt weder Preis noch Bestellung vor, und **Diesen Artikel wieder verwenden** holt ihn zurück.
-
-**Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
-
-- **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
-- **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
-- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
-- **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
-- **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
 **Gut zu wissen**
 
@@ -4270,6 +4266,64 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
 
 **Siehe auch:** [Das Artikelregister](help:user.money.stock.registry) · [Artikelgruppen](help:user.money.stock.groups)
+
+### Woraus ein Artikel besteht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Geschenkset, und möchten wissen, wie viele sich aus dem Bestand noch machen lassen.
+
+Öffnen Sie den Artikel unter **Lager → Artikel** (dafür ist die Funktion *Woraus ein Artikel besteht* nötig). Die Karte **Besteht aus** nennt seine Bestandteile.
+
+1. Wählen Sie **Bestandteile bearbeiten** und den ersten **Bestandteil**. Geben Sie die **Menge** ein, die in eine Einheit des Artikels kommt, dazu die **Einheit** und den **Verlust (%)**.
+2. **Bestandteil hinzufügen** fügt den nächsten hinzu, **Diesen Bestandteil entfernen** nimmt einen heraus.
+3. Speichern Sie. Die Karte zeigt die Bestandteile und zum Beispiel **Reicht für 14**.
+
+- **Menge und Einheit.** Sie können jede Einheit verwenden, aus der sich der Bestandteil umrechnen lässt, zum Beispiel Gramm bei einem Mehl, das in Kilo geführt wird.
+- **Verlust** ist, was unterwegs verloren geht. Er kommt zur Menge hinzu: 0,25 kg mit 2 % Verlust brauchen 0,255 kg.
+- **Reicht für** wird aus dem berechnet, was an Ihren eigenen Orten liegt, den Verlust eingerechnet. Der Bestandteil, der zuerst ausgeht, entscheidet. Nur wer das Lager sehen darf, liest diese Zahl. Lässt sich eine Einheit nicht mehr umrechnen, sagt die Karte das statt einer Zahl.
+- **Varianten.** Eine Variante ohne eigene Bestandteile wird **Wie beim ganzen Artikel** gemacht. **Bestandteile bearbeiten** unter der Variante gibt ihr eigene.
+- **Artikel aus Artikeln.** Ein Bestandteil kann selbst aus anderen bestehen: Artikel dürfen bis zu fünf Ebenen tief verschachtelt sein, und jeder Bestandteil steht einmal in einer Liste.
+- **Kein eigener Bestand.** Ein Artikel aus Bestandteilen wird nicht selbst im Bestand geführt. Solange welcher da ist, lehnt das Formular die Bestandteile ab und sagt, wie viel es ist: Brauchen Sie ihn zuerst auf oder buchen Sie ihn aus. Ist der letzte Bestandteil entfernt, ist es wieder ein gewöhnlicher Artikel.
+
+**Gut zu wissen**
+
+- Der Verkauf eines solchen Artikels nimmt seine Bestandteile noch nicht aus dem Bestand.
+- Gespeicherte Bestandteile werden nie überschrieben: Jedes Speichern ergibt eine neue Liste, die ab ihrem Tag gilt.
+- Die Bestandteile zu ändern braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest die Karte ohne die Schaltfläche.
+- Hat jemand anderes die Bestandteile inzwischen gespeichert, bleiben Ihre Eingaben im Formular stehen. **Bestandteile neu lesen** zeigt die gespeicherten.
+
+**Siehe auch:** [Die Seite eines Artikels](help:user.money.stock.item) · [Das Artikelregister](help:user.money.stock.registry)
+
+### Neuer Artikel und Artikel bearbeiten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkaufen, einkaufen oder beides.
+
+**Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, danach, ob Sie den Artikel verkaufen und einkaufen, nach dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
+
+**Wofür der Artikel da ist.** Zwei Schalter sagen es; bei einem neuen Artikel sind beide an.
+
+- **Ich verkaufe das** bietet den Artikel in einer Rechnung, einem Angebot und einem Auftrag an, und an der Kasse. Schalten Sie es aus für das, was Sie selbst verbrauchen: Das Formular fragt dann nach keinem Preis, und die Liste sagt **Nicht verkauft**. Ein früherer Preis bleibt erhalten und steht wieder da, wenn Sie den Schalter einschalten.
+- **Ich kaufe das ein** bietet den Artikel in einer Bestellung und in einer Lieferantenrechnung an.
+- Eine Zeile, die den Artikel schon hat, behält ihn und sagt **Wird nicht mehr verkauft** oder **Wird nicht mehr eingekauft**. An dem, was Sie geschrieben haben, ändert sich nichts.
+
+**Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.
+
+**Was bleibt, wie es ist.** Sobald sich der Bestand bewegt hat, können Sie nicht mehr ändern, worin der Artikel gezählt wird, und auch seine Nachverfolgung nicht. Das Formular und **Einheiten, Codes und Verfolgung bearbeiten** sagen, seit wann.
+
+**Ein Code, der schon vergeben ist.** Hat ein anderer Artikel den Code bereits, nennt das Formular diesen Artikel. **Öffnen** zeigt ihn über Ihrem Formular, das behält, was Sie eingegeben haben.
+
+**Aus einer Bestellung.** Die Liste **Katalogartikel** einer Zeile endet mit **Neuer Artikel**, das dieses Formular öffnet, und **Neue Leistung** für das, was Sie nicht im Bestand führen. Ihre Rolle entscheidet, was davon Sie sehen. Was Sie anlegen, steht sofort in der Zeile. Fehlt ein Artikel in der Liste, ist sein Schalter **Ich kaufe das ein** aus: Die Bestellung sagt unter ihren Zeilen, wie viele Artikel nicht eingekauft werden, und **Artikel** führt Sie zu ihnen.
+
+- **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
+- **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
+- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
+- **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
+
+**Siehe auch:** [Die Seite eines Artikels](help:user.money.stock.item) · [Das Artikelregister](help:user.money.stock.registry)
 
 ### Artikelgruppen
 
@@ -8457,7 +8511,7 @@ Sie möchten, dass Ihre Rechnungen nach Ihnen aussehen: Logo, Layout, Wortlaut.
 - Die Vorlage ändert nur das PDF. Das XML der E-Rechnung wird nie angetastet.
 - Eine ausgestellte Rechnung behält das Original, mit dem sie ausgestellt wurde: eine später geänderte Vorlage ändert nur die danach ausgestellten Rechnungen. Bilder, die eine Rechnung größer machen, als ein Original sein darf, verhindern, dass ihr Original aufbewahrt wird; verwenden Sie kleinere Bilder.
 - Jede Person mit der Berechtigung, Dokumente zu gestalten, kann das tun.
-- Eine Vorlage, die sich nicht darstellen lässt, blockiert nie ein Dokument: Das eingebaute Layout übernimmt.
+- Eine Vorlage, die sich nicht darstellen lässt, blockiert nie ein Dokument: Das eingebaute Layout übernimmt. Es druckt die gesetzlich vorgeschriebenen Angaben unter die Summen, etwa wann die Umsatzsteuer fällig wird, die Zahlungsbedingungen und die Verzugszinsen; das gilt auch für zusammengefasste Rechnungen, die hinter einer Rechnung gedruckt werden.
 
 **Siehe auch:** [Der Berichtseditor](help:user.money.reports.editor)
 
@@ -10623,6 +10677,8 @@ Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Fin
 | Schalten die übergeordnete Funktion wieder ein | Die untergeordneten Funktionen, die an waren, wirken sofort wieder. |
 | Schalten einen ganzen Prozess oder Teilprozess aus, während ihn noch etwas braucht | Lehnt ab und nennt, wer ihn braucht („… wird noch benötigt von: …“), es sei denn, Sie wählen **Trotzdem ausschalten, Einstellungen behalten** oder schalten die abhängigen Funktionen mit aus. |
 
+Manche Schaltflächen brauchen eine zweite Funktion neben der, zu der ihre Seite gehört: **Jetzt abrechnen** in der Reservierung eines gemieteten Raums braucht **Einzelrechnungen**, und **Mietvertrag hinzufügen** braucht **Vorräte aus Ausgaben**. Solange die zweite aus ist, bleibt die Schaltfläche an ihrem Platz, ist aber nicht aktiv, und darunter steht „Braucht die Funktion „Einzelrechnungen“, die ausgeschaltet ist.“ Wer Funktionen schalten darf, findet neben dem Satz **Einschalten**: Die App fragt vorher nach, wo auch die Liste der Schalter fragt, und die Schaltfläche wirkt danach sofort, auf derselben Seite und mit dem, was Sie schon eingegeben haben. Alle anderen lesen, wer sie einschalten kann.
+
 **Gut zu wissen**
 
 - Eine untergeordnete Funktion, die an ist, aber auf ihre übergeordnete wartet, lässt ihren Prozess **Braucht Aufmerksamkeit** anzeigen. Das ist der eine Zustand, in dem ein Schalter und die App sich widersprechen; ein Blick lohnt sich. Siehe [Eine Funktion sicher einschalten](help:setup.features.safely).
@@ -10689,6 +10745,7 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 - Nur Funktionen mit **Alpha** fragen. Funktionen mit **Beta** tragen ein kleines Zeichen neben dem Namen und gehen sofort an.
 - Um mehrere Funktionen auf einmal einzuschalten, tippen Sie auf der Seite Funktionen auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Was sie brauchen, kommt mit. Hat inzwischen jemand die Funktionen geändert, wird nichts umgeschaltet, und die App sagt es.
+- Beim Ausschalten fragt die App einmal, sobald etwas mit ausgeht oder etwas bleibt: **Geht mit aus** nennt die anderen Funktionen, die aufhören, **Bleibt gespeichert** sagt, wie viele Einträge jede hat. Nichts wird gelöscht: Alles ist wieder da, wenn Sie wieder einschalten. Bei Funktionen wie Dokumenten oder Nachrichten sagt die Frage ohne Zahl, dass gespeichert bleibt, was erfasst wurde. Lassen sich die Zahlen nicht lesen, sagt die Frage das, und Sie können trotzdem ausschalten.
 - Zu den Beta-Funktionen gehören zum Zeitpunkt dieses Textes **Rechnungen**, **Online-Zahlungen**, **USt-Verwaltung**, **Mehrfachkarten**, **Gemeinsame Ausgaben**, **Nutzungssätze**, **Buchungsregeln**, **Serienbuchung**, **Buchungsprüfung**, **Lösch-Anträge für Buchungen**, **Finanzen in vier Ansichten**, **Vorräte aus Ausgaben**, **Prüfer nach Rolle oder Person**, **Verkettete Freigaben**, **Auto-Check-in/-out am Tagesende**, **Datenexport (Excel)**, **E-Rechnungszustellung an Kunden** und **Der Demobereich**. Lesen Sie die Grenzen jeder Funktion mit **Mehr**, bevor Sie sich bei Geld darauf verlassen.
 - Einige davon gehören zum Kern und sind in einem neuen Space schon an. Sie starten ohne die Frage eingeschaltet; sie erscheint erst, wenn Sie eine davon wieder einschalten.
 - **Reife** grenzt die Liste auf eine Stufe ein; so sehen Sie schnell alles Experimentelle, das Ihr Space schon nutzt.

@@ -5,7 +5,12 @@
   "featuresColState": "An oder aus",
   "featuresColDepends": "Hängt ab von",
   "featureSwitchOffTitle": "{feature} ausschalten?",
-  "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}.",
+  "featureSwitchOffGoesWith": "Geht mit aus: {features}",
+  "featureSwitchOffStays": "Bleibt gespeichert",
+  "featureSwitchOffRecords": "{feature}: {count, plural, one{{count} Eintrag} other{{count} Einträge}}",
+  "featureSwitchOffUncounted": "{feature}: Was erfasst wurde, bleibt gespeichert",
+  "featureSwitchOffBack": "Alles ist wieder da, wenn Sie wieder einschalten.",
+  "featureSwitchOffUnread": "Was erfasst wurde, bleibt gespeichert. Wie viel es ist, konnte nicht gelesen werden.",
   "featuresTogetherTitle": "Zusammen einschalten",
   "featuresTogetherIntro": "Kreuzen Sie die Funktionen an, die Sie möchten. Was sie brauchen, kommt mit.",
   "featuresTogetherNone": "Alle Funktionen, die dieser Betrieb nutzen kann, sind an.",
@@ -13,5 +18,7 @@
   "featureSwitchOnTitle": "{feature} einschalten?",
   "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
   "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
-  "featureComesOnWith": "{feature}: geht mit {needs} an"
+  "featureComesOnWith": "{feature}: geht mit {needs} an",
+  "featureNeededHere": "Braucht die Funktion „{function}“, die ausgeschaltet ist.",
+  "featureNeededWho": "Einschalten kann sie der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“."
 }

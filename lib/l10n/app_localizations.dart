@@ -22408,11 +22408,23 @@ abstract class AppLocalizations {
   /// **'Central depot'**
   String get demoNameCentralDepot;
 
+  /// An item the Demo's shop uses up and does not sell: cloths to clean with. In the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning cloths'**
+  String get demoNameCleaningCloths;
+
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Coffee beans'**
   String get demoNameCoffeeBeans;
+
+  /// an item the Demo sells, two mugs packed with coffee beans, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee gift set'**
+  String get demoNameCoffeeSet;
 
   /// #4819 a stock place in the Demo's data, in the language the Demo was entered in
   ///
@@ -22491,6 +22503,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// An item the Demo's shop hands out free of charge: picture postcards. In the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Postcards'**
+  String get demoNamePostcards;
 
   /// #4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in
   ///
@@ -33490,6 +33508,18 @@ abstract class AppLocalizations {
   /// **'Switched off, but needed for {feature}: {needs}. Until you choose, “{feature}” works as before.'**
   String featureNeedSwitchedOff(String feature, String needs);
 
+  /// Under a button that is not active because a second function it needs is off; the button Switch it on may follow
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {function}, which is switched off.'**
+  String featureNeededHere(String function);
+
+  /// Follows featureNeededHere for a person who may not switch functions; right is the name of that right
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of the business can switch it on, or a person with the right “{right}”.'**
+  String featureNeededWho(String right);
+
   /// #3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs
   ///
   /// In en, this message translates to:
@@ -34456,6 +34486,18 @@ abstract class AppLocalizations {
   /// **'Receiving into stock'**
   String get featureStockReceivingTitle;
 
+  /// what the feature switch stockRecipes does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'A dish or a kit names its components, with quantity and waste, and the item\'s page says how many can still be made from what is in stock.'**
+  String get featureStockRecipesDesc;
+
+  /// the name of the feature switch stockRecipes
+  ///
+  /// In en, this message translates to:
+  /// **'What an item is made of'**
+  String get featureStockRecipesTitle;
+
   /// #4294 feature description
   ///
   /// In en, this message translates to:
@@ -34648,17 +34690,47 @@ abstract class AppLocalizations {
   /// **'How the space itself is set up.'**
   String get featureSurfaceSettingsHint;
 
+  /// Last sentence of the question before a function goes off
+  ///
+  /// In en, this message translates to:
+  /// **'All of it is there again when you switch it on.'**
+  String get featureSwitchOffBack;
+
+  /// The functions that go off with the one being switched off, comma-separated
+  ///
+  /// In en, this message translates to:
+  /// **'Goes with it: {features}'**
+  String featureSwitchOffGoesWith(String features);
+
+  /// One line under Stays stored: a function and how many records it has
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}: {count, plural, one{{count} record} other{{count} records}}'**
+  String featureSwitchOffRecords(String feature, int count);
+
+  /// Heading above the numbers of records that are kept while a function is off
+  ///
+  /// In en, this message translates to:
+  /// **'Stays stored'**
+  String get featureSwitchOffStays;
+
   /// #4876: title of the question before switching off a feature others need
   ///
   /// In en, this message translates to:
   /// **'Switch off {feature}?'**
   String featureSwitchOffTitle(String feature);
 
-  /// #4876: the switched-on features that need the one being switched off, comma-separated
+  /// One line under Stays stored: a function whose records are kept and not counted
   ///
   /// In en, this message translates to:
-  /// **'These stay switched on but wait until it is back on: {features}.'**
-  String featureSwitchOffWaits(String features);
+  /// **'{feature}: what was recorded stays stored'**
+  String featureSwitchOffUncounted(String feature);
+
+  /// Shown instead of the numbers when they could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'What was recorded stays stored. How much could not be read.'**
+  String get featureSwitchOffUnread;
 
   /// What comes on with the functions asked for; count counts all that come on
   ///
@@ -45523,6 +45595,102 @@ abstract class AppLocalizations {
   /// **'You owe {amount}'**
   String invoicingYouOwe(String amount);
 
+  /// button in the form that adds a component
+  ///
+  /// In en, this message translates to:
+  /// **'Add a component'**
+  String get itemCompositionAdd;
+
+  /// said for a variant that has no components of its own: those of the item count for it
+  ///
+  /// In en, this message translates to:
+  /// **'As for the whole item'**
+  String get itemCompositionAsItem;
+
+  /// button that opens the form of the components
+  ///
+  /// In en, this message translates to:
+  /// **'Edit components'**
+  String get itemCompositionEdit;
+
+  /// in the form after the last component was taken out: what saving does
+  ///
+  /// In en, this message translates to:
+  /// **'Saved without components, this is an ordinary item again, with stock of its own.'**
+  String get itemCompositionEmptied;
+
+  /// how many of the item can still be made from the components in stock; quantity is a formatted number
+  ///
+  /// In en, this message translates to:
+  /// **'Enough for {quantity}'**
+  String itemCompositionEnough(String quantity);
+
+  /// said instead of 'enough for' when the unit of a component lost its conversion
+  ///
+  /// In en, this message translates to:
+  /// **'How many can be made cannot be said: the unit of a component is no longer convertible. Edit the components.'**
+  String get itemCompositionEnoughUnknown;
+
+  /// said on the item's page while no components are named
+  ///
+  /// In en, this message translates to:
+  /// **'No components: this item is kept in stock itself.'**
+  String get itemCompositionNone;
+
+  /// label of the choice of a component
+  ///
+  /// In en, this message translates to:
+  /// **'Component'**
+  String get itemCompositionPart;
+
+  /// above the components in the form: the quantities are for one unit of the item
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities for 1 {unit}'**
+  String itemCompositionPer(String unit);
+
+  /// button in the form after somebody else changed the components: shows theirs instead of what was typed
+  ///
+  /// In en, this message translates to:
+  /// **'Read the components anew'**
+  String get itemCompositionReadAgain;
+
+  /// button in the form that takes one component out
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this component'**
+  String get itemCompositionRemove;
+
+  /// In the form of an item's components: another save came first; the button beside it reads the components anew
+  ///
+  /// In en, this message translates to:
+  /// **'The components were saved meanwhile. What you typed is still here; reading them anew replaces it with what was saved.'**
+  String get itemCompositionStale;
+
+  /// heading of the card on an item's page that says what the item is made of; also the title of its form
+  ///
+  /// In en, this message translates to:
+  /// **'Made of'**
+  String get itemCompositionTitle;
+
+  /// label of the field for what is lost of a component, in percent, added on top
+  ///
+  /// In en, this message translates to:
+  /// **'Waste (%)'**
+  String get itemCompositionWaste;
+
+  /// beside the quantity of a component: the formatted quantity with its unit, then the formatted percentage lost on top
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity}, plus {percent} waste'**
+  String itemCompositionWasteOnTop(String quantity, String percent);
+
+  /// heading over the components that count for every variant without its own
+  ///
+  /// In en, this message translates to:
+  /// **'The whole item'**
+  String get itemCompositionWhole;
+
   /// #4361 G12 item groups: itemGroupAssignNone
   ///
   /// In en, this message translates to:
@@ -46006,6 +46174,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A service: no stock is managed'**
   String get itemKindService;
+
+  /// The price of an item that costs nothing, in a list, a choice, on its page and as a filter of the items; a document shows the amount
+  ///
+  /// In en, this message translates to:
+  /// **'Free of charge'**
+  String get itemPriceFree;
+
+  /// In the place of the price of an item the business does not sell
+  ///
+  /// In en, this message translates to:
+  /// **'Not sold'**
+  String get itemPriceNotSold;
 
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
@@ -49371,6 +49551,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {quote}'**
   String lineFromQuoteOnly(String quote);
+
+  /// Under the item of a line of a purchase order or a supplier's bill being typed: the line keeps it, new lines are not offered it
+  ///
+  /// In en, this message translates to:
+  /// **'No longer bought'**
+  String get lineItemNotBought;
+
+  /// Under the item or service of a line of a draft invoice, quote or order, or of a project sale: the line keeps it, new lines are not offered it
+  ///
+  /// In en, this message translates to:
+  /// **'No longer sold'**
+  String get lineItemNotSold;
 
   /// The same button while the part is open.
   ///
@@ -68380,6 +68572,12 @@ abstract class AppLocalizations {
   /// **'Catalogue item'**
   String get purchaseOrderItem;
 
+  /// Under the lines of a purchase order: goods whose switch "I buy this" is off are not offered; beside it stands the way to the items
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item is not bought} other{{count} items are not bought}}'**
+  String purchaseOrderItemsNotBought(int count);
+
   /// Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)
   ///
   /// In en, this message translates to:
@@ -80368,6 +80566,12 @@ abstract class AppLocalizations {
   /// **'inventory, warehouse, products'**
   String get searchWordsFunctionStockManagement;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'recipe, ingredients, bill of materials, BOM, kit, bundle, set, dish, menu, components, portions left'**
+  String get searchWordsFunctionStockRecipes;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Reorder points"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -80403,6 +80607,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking'**
   String get searchWordsMemberTime;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies'**
+  String get searchWordsPageItems;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
   ///
@@ -96152,12 +96362,6 @@ abstract class AppLocalizations {
   /// **'Inventory unit'**
   String get stockEditInventoryUnitChoice;
 
-  /// The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change
-  ///
-  /// In en, this message translates to:
-  /// **'Fixed: the stock has already moved in this unit.'**
-  String get stockEditInventoryUnitFixed;
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -96173,7 +96377,7 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Can be bought'**
+  /// **'I buy this'**
   String get stockEditPurchasable;
 
   /// The label of the purchase unit picker in an item's stock editor: the unit a purchase of the item starts in
@@ -96203,7 +96407,7 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Can be sold'**
+  /// **'I sell this'**
   String get stockEditSellable;
 
   /// #4169 the stock editors: a label of the lots and expiry tracking
@@ -96536,6 +96740,18 @@ abstract class AppLocalizations {
   /// **'No price'**
   String get stockItemAttentionNoPrice;
 
+  /// A hint under a barcode of 8, 12, 13 or 14 digits whose check digit is wrong; it can be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The last digit does not fit the others. Check the code, or save it as it is.'**
+  String get stockItemCodeCheckHint;
+
+  /// A barcode was refused because another item, {name}, has it
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” already has this code.'**
+  String stockItemCodeTakenBy(String name);
+
   /// #4470 Stock items: tooltip of the button that opens the service editor for the item
   ///
   /// In en, this message translates to:
@@ -96608,6 +96824,12 @@ abstract class AppLocalizations {
   /// **'Without a home place'**
   String get stockItemFilterNoHome;
 
+  /// Under the unit and the tracking of an item whose stock has never moved: the first movement fixes them
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be changed once stock has moved.'**
+  String get stockItemFixedOnceMoved;
+
   /// Under the price of an item: what it is before VAT, and the rate
   ///
   /// In en, this message translates to:
@@ -96647,7 +96869,7 @@ abstract class AppLocalizations {
   /// Who changes the fields of an item the reader may not change
   ///
   /// In en, this message translates to:
-  /// **'Unit, barcode, home place and sale unit are changed by someone with the permission “{permission}”.'**
+  /// **'Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “{permission}”.'**
   String stockItemFormStockBy(String permission);
 
   /// #4350 a new item from the Stock page
@@ -96689,7 +96911,7 @@ abstract class AppLocalizations {
   /// #4350 a new item from the Stock page
   ///
   /// In en, this message translates to:
-  /// **'Enter a price, or leave it empty.'**
+  /// **'This is not a price. Enter one like 4.50, or 0 if it is free.'**
   String get stockItemNewPriceInvalid;
 
   /// #4350 a new item from the Stock page
@@ -96755,7 +96977,7 @@ abstract class AppLocalizations {
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
-  /// **'unit and barcode'**
+  /// **'unit, barcode, and whether you sell or buy it'**
   String get stockItemPartSettings;
 
   /// #4480 the page of one stock item: a line or a message
@@ -96763,6 +96985,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where it is'**
   String get stockItemPlacesTitle;
+
+  /// An item that is sold was sent without a price: nothing typed is a question, a typed 0 is free of charge
+  ///
+  /// In en, this message translates to:
+  /// **'What does it cost? Enter 0 if it is free.'**
+  String get stockItemPriceAsk;
 
   /// #4480 the page of one stock item: the title of one of its sections
   ///
@@ -96799,6 +97027,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See every place'**
   String get stockItemSeeWhere;
+
+  /// Under the switch "I sell this" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price
+  ///
+  /// In en, this message translates to:
+  /// **'Switch it on in the details of the item, where its price is asked for.'**
+  String get stockItemSellInDetails;
+
+  /// Under how the goods of an item are told apart (lots, expiry), which can no longer be changed; {date} is the day of the first movement of its stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stock has moved since {date}, so the tracking stays.'**
+  String stockItemTrackingStays(String date);
+
+  /// Under the unit of an item that can no longer be changed; {date} is the day of the first movement of its stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stock has moved since {date}, so the unit stays.'**
+  String stockItemUnitStays(String date);
 
   /// the stock pages and group (#4299)
   ///
@@ -97783,6 +98029,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two variants have the same combination.'**
   String get stockReasonCombinationDuplicate;
+
+  /// At a line of the components whose item was not chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a component.'**
+  String get stockReasonCompositionChoose;
+
+  /// why a component was refused, when the largest number of levels was not told
+  ///
+  /// In en, this message translates to:
+  /// **'With this component the items would be nested too deep. Name its own components here instead.'**
+  String get stockReasonCompositionDepth;
+
+  /// why components were refused, when the quantity in stock may not be told
+  ///
+  /// In en, this message translates to:
+  /// **'This item has stock of its own, and an item made of others is never stocked. Use up or count out its stock first, then name the components.'**
+  String get stockReasonCompositionHasStock;
+
+  /// why components were refused: how much of the item is in stock (the formatted quantity with its unit) and what to do
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} of this item are in stock, and an item made of others is never stocked. Use up or count out this stock first, then name the components.'**
+  String stockReasonCompositionHeld(String quantity);
+
+  /// why a component was refused: it is the item itself or is made of it
+  ///
+  /// In en, this message translates to:
+  /// **'An item cannot be made of itself, and this component is or contains the item. Choose another one.'**
+  String get stockReasonCompositionInsideItself;
+
+  /// why a component was refused: levels is the largest number of levels, told by the server
+  ///
+  /// In en, this message translates to:
+  /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
+  String stockReasonCompositionLevels(String levels);
+
+  /// why the quantity of a component was refused
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity must be above zero.'**
+  String get stockReasonCompositionQuantity;
+
+  /// why a component was refused: it is a service, which has no stock
+  ///
+  /// In en, this message translates to:
+  /// **'A service has no stock and cannot be a component. Choose goods.'**
+  String get stockReasonCompositionService;
+
+  /// why a component was refused: it stands in the list already
+  ///
+  /// In en, this message translates to:
+  /// **'This component stands in the list twice. Put both quantities in one line.'**
+  String get stockReasonCompositionTwice;
+
+  /// why a component was refused: its unit has no conversion to the unit it is stocked in
+  ///
+  /// In en, this message translates to:
+  /// **'This unit cannot be converted into the unit the component is kept in. Choose another unit, or add the conversion to the component.'**
+  String get stockReasonCompositionUnitFactor;
+
+  /// At a component that comes in variants, of which none was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'This component has variants: choose one.'**
+  String get stockReasonCompositionVariant;
+
+  /// why the waste of a component was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Waste is a percentage from 0 to below 100.'**
+  String get stockReasonCompositionWaste;
 
   /// #4479 the units of measure: a text under a field the server refused
   ///
@@ -102034,6 +102352,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.'**
   String get takeOnNoTable;
+
+  /// The check before a file of items is added: accepted lines without a price; names holds up to three of them, with an ellipsis when there are more
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} line has no price: it comes in as not for sale ({names}).} other{{shown} lines have no price: they come in as not for sale ({names}).}}'**
+  String takeOnNotForSale(int count, String shown, String names);
 
   /// the server was not reached or its answer was lost while a file was handed over, checked or added
   ///

@@ -5,12 +5,11 @@
 // ledger holds. A home place is advice kept here: naming one moves nothing in the ledger. The
 // rules are the server's: only a real, active place of the business is a home, the filters keep
 // what is homed in a place or below it, and a page is bounded and continues from its cursor.
-import 'package:deskilo/features/stock/domain/stock_config.dart';
-import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
 
 class DemoStockRegistry implements StockRegistry {
@@ -33,6 +32,9 @@ class DemoStockRegistry implements StockRegistry {
     'demo-item-bottle': ('2000000000251', 25, '10'),
     // #4442 -- the installation cable, priced and costed per metre
     'demo-item-cable': ('2000000000268', 135, '62'),
+    // the cloths are not sold and have no price to show; the postcards are free of charge
+    'demo-item-cloths': ('2000000000275', 0, '45'),
+    'demo-item-postcards': ('2000000000282', 0, '8'),
   };
 
   Future<List<StockPlaceConfig>> _places() => _config.places(_workspaceId);

@@ -4315,6 +4315,8 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 
 **Las líneas rechazadas.** Cada una dice por qué, por ejemplo porque falta un nombre o porque un número aparece dos veces. Las demás líneas se pueden importar sin ella. **Guardar las líneas rechazadas** le da una tabla solo con esas líneas, cada una con su fila en el archivo y el motivo. Corríjalas en esa tabla e impórtela como cualquier otra.
 
+**Artículos sin precio.** Una línea con el precio vacío se importa como artículo no destinado a la venta. El resultado dice cuántos hay y nombra los primeros. Escriba 0 para lo que es gratuito. Para vender más tarde un artículo así, ábralo, elija **Editar el artículo** y active **Vendo este artículo**: el formulario pide el precio.
+
 **Números antiguos y nuevos.** Cuando se han importado clientes, proveedores o artículos, **Guardar los números antiguos y nuevos** le da una tabla con el número en el sistema anterior junto al número actual. En un artículo es el código de barras.
 
 **Anular la importación de un archivo.** Abra el archivo en **Archivos importados hasta ahora** y elija **Más** → **Anular la importación de este archivo**. La aplicación pregunta **¿Anular la importación de este archivo?** y dice qué ocurre. Elija **Anular la importación** o **Dejarlo como está**. Los clientes y los proveedores quedan archivados, los artículos quedan desactivados y las cantidades vuelven a salir de las existencias con un movimiento propio. No se elimina nada, y el mismo archivo se puede importar de nuevo. Mientras una de las fichas esté en uso, por ejemplo un cliente que tiene una factura, la importación no se anula, y la página enumera lo que lo impide.
@@ -4404,6 +4406,7 @@ Quiere una sola lista que diga, de cada artículo y variante, qué es, cuánto c
 Abra **Existencias → Artículos**. Cada artículo muestra su nombre, su precio, lo que hay disponible y su ubicación habitual, y una insignia cuando al artículo le falta algo: *Existencias bajas* o *Sin precio*. En un teléfono cada artículo es una tarjeta; en una tableta en horizontal o un ordenador los artículos forman una tabla con las columnas **Nombre**, **Precio con IVA**, **IVA**, **En existencias**, **Ubicación habitual**, **Grupo** y **Estado**, ordenada con un clic en **Nombre**, **Precio con IVA** o **En existencias**. Un negocio que no cobra IVA ve **Precio** y ninguna columna **IVA**. Un solo clic en un artículo lo abre, para verlo y cambiarlo todo ([La página de un artículo](#la-página-de-un-artículo)); también puede actuar desde la lista ([Actuar sobre un artículo desde la lista](#actuar-sobre-un-artículo-desde-la-lista)).
 
 - **Filtre** por una ubicación para ver lo que tiene allí y en las ubicaciones de debajo, o elija el chip *Sin ubicación habitual* para ver lo que no tiene ninguna. El chip aparece solo mientras tiene más de una ubicación, igual que el *Sin ubicación habitual* en gris de un artículo: no es una advertencia.
+- **No se vende y gratuito.** Un artículo que usted no vende muestra **No se vende** en lugar de un precio. El chip *Gratuito* deja los artículos activos que vende a un precio de 0; *Todos los artículos* devuelve los demás.
 - **Busque** por nombre, código de barras o dirección. Escribir o escanear un código de barras en la búsqueda y confirmar abre ese artículo.
 - Las listas largas se cargan por páginas: elija *Mostrar más*.
 - Mientras no hay ningún artículo, la página dice *Todavía no hay artículos. Añada lo que vende o mantiene en existencias.* y ofrece **Añadir un artículo**.
@@ -4437,19 +4440,12 @@ Quiere todo lo de un artículo en un solo sitio, y cambiar cada parte donde la l
 
 En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga clic en su línea o pulse Intro sobre ella: se abre junto a la lista, que conserva su búsqueda, sus filtros y la marca. La dirección nombra el artículo abierto: un enlace o una recarga abre el mismo, y volver atrás lo cierra. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
 
-- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar el artículo** abre el formulario del mismo nombre.
+- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar el artículo** abre [el formulario del mismo nombre](#nuevo-artículo-y-editar-el-artículo).
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
+- **Se compone de**, donde el negocio lo usa: los componentes de un plato o de un lote, y cuántos se pueden hacer todavía. **Editar los componentes** los cambia. Lea [De qué se compone un artículo](#de-qué-se-compone-un-artículo).
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
-
-**Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
-
-- **Más** muestra la **Descripción** y la **Unidad de venta**, que sigue a la unidad hasta que usted elija otra. En un artículo existente, **Categoría, promoción y página pública** abre el resto encima del formulario: lo que ha escrito se queda y se guarda con el formulario.
-- **Si solo se guardó una parte**, el formulario sigue abierto e indica qué está guardado, qué no y por qué. Guarde de nuevo: solo se envía el resto.
-- **Si otra persona cambió el artículo mientras tanto**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
-- **Si no se pueden leer los tipos de IVA o las ubicaciones**, el formulario lo dice y ofrece **Reintentar**.
-- **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
 
 **Conviene saber**
 
@@ -4459,6 +4455,66 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 
 **Véase también:** [El registro de artículos](#el-registro-de-artículos) · [Grupos de artículos](#grupos-de-artículos)
+
+<!-- anchor: user.money.stock.composition -->
+### De qué se compone un artículo
+
+**Público:** Administrador/a · Propietario
+
+Vende algo que usted mismo prepara, un plato o un lote de regalo, y quiere saber cuántos puede hacer todavía con lo que hay en existencias.
+
+Abra el artículo en **Stock → Artículos** (requiere la función *De qué se compone un artículo*). La tarjeta **Se compone de** enumera sus componentes.
+
+1. Elija **Editar los componentes** y el primer **Componente**. Indique la **Cantidad** que entra en una unidad del artículo, su **Unidad** y la **Merma (%)**.
+2. **Añadir un componente** añade el siguiente, **Quitar este componente** retira uno.
+3. Guarde. La tarjeta muestra los componentes y, por ejemplo, **Alcanza para 14**.
+
+- **Cantidad y unidad.** Puede usar cualquier unidad desde la que se convierta el componente, por ejemplo gramos de una harina que se guarda en kilos.
+- **La merma** es lo que se pierde por el camino. Se suma a la cantidad: 0,25 kg con un 2 % de merma necesitan 0,255 kg.
+- **Alcanza para** se calcula con lo que hay en sus propias ubicaciones, merma incluida. Decide el componente que se acaba primero. Solo lee este número quien puede ver el stock. Cuando una unidad ya no se puede convertir, la tarjeta lo dice en lugar de mostrar un número.
+- **Variantes.** Una variante sin componentes propios se hace **Como en todo el artículo**. **Editar los componentes** bajo la variante le da los suyos.
+- **Artículos hechos de artículos.** Un componente puede estar compuesto a su vez: los artículos se pueden anidar hasta cinco niveles, y cada componente está una sola vez en una lista.
+- **Sin existencias propias.** Un artículo compuesto no se guarda en existencias. Mientras las haya, el formulario rechaza los componentes y dice cuántas son: agótelas o retírelas primero. Cuando se quita el último componente, vuelve a ser un artículo corriente.
+
+**Conviene saber**
+
+- La venta de un artículo así todavía no retira sus componentes de las existencias.
+- Los componentes guardados nunca se sobrescriben: cada vez que guarda se crea una lista nueva, que rige desde su día.
+- Cambiar los componentes requiere el derecho de gestionar los servicios o el de gestionar el stock. Quien solo puede ver el stock lee la tarjeta, sin el botón.
+- Si otra persona ha guardado los componentes mientras tanto, lo que usted ha escrito sigue en el formulario. **Volver a leer los componentes** muestra los suyos.
+
+**Véase también:** [La página de un artículo](#la-página-de-un-artículo) · [El registro de artículos](#el-registro-de-artículos)
+
+<!-- anchor: user.money.stock.item-form -->
+### Nuevo artículo y Editar el artículo
+
+**Público:** Administrador/a · Propietario
+
+Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o ambas cosas.
+
+**Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, si usted vende y compra el artículo, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
+
+**Para qué es el artículo.** Dos interruptores lo dicen; en un artículo nuevo, ambos están activados.
+
+- **Vendo este artículo** lo ofrece en una factura, un presupuesto y un pedido de cliente, y en la caja. Desactívelo para lo que usted mismo consume: el formulario no pide entonces ningún precio y la lista dice **No se vende**. Un precio anterior se conserva y vuelve a aparecer cuando lo activa.
+- **Compro este artículo** lo ofrece en un pedido de compra y en una factura de proveedor.
+- Una línea que ya tiene el artículo lo conserva y dice **Ya no se vende** o **Ya no se compra**. Nada de lo que ha escrito cambia.
+
+**El precio.** Un artículo que usted vende necesita uno. Si lo deja vacío, el formulario pregunta: *¿Cuánto cuesta? Introduzca 0 si es gratuito.* Con 0, el artículo es gratuito: la lista, la página del artículo, la caja y su página pública dicen **Gratuito**. Una factura, un presupuesto y un recibo muestran el importe.
+
+**Lo que ya no cambia.** Una vez que el stock se ha movido, ya no puede cambiar la unidad en que se cuenta el artículo ni su seguimiento. El formulario y **Editar unidades, códigos y seguimiento** dicen desde cuándo.
+
+**Un código que ya se usa.** Si otro artículo ya tiene el código, el formulario nombra ese artículo. **Abrirlo** lo muestra encima de su formulario, que conserva lo que ha escrito.
+
+**Desde un pedido de compra.** La lista **Artículo del catálogo** de una línea termina con **Nuevo artículo**, que abre este formulario, y **Nuevo servicio**, para lo que no guarda en existencias. Su rol decide cuáles ve. Lo que crea queda enseguida en la línea. Si falta un artículo en la lista, su interruptor **Compro este artículo** está desactivado: el pedido dice debajo de sus líneas cuántos artículos no se compran, y **Artículos** le lleva a ellos.
+
+- **Más** muestra la **Descripción** y la **Unidad de venta**, que sigue a la unidad hasta que usted elija otra. En un artículo existente, **Categoría, promoción y página pública** abre el resto encima del formulario: lo que ha escrito se queda y se guarda con el formulario.
+- **Si solo se guardó una parte**, el formulario sigue abierto e indica qué está guardado, qué no y por qué. Guarde de nuevo: solo se envía el resto.
+- **Si otra persona cambió el artículo mientras tanto**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
+- **Si no se pueden leer los tipos de IVA o las ubicaciones**, el formulario lo dice y ofrece **Reintentar**.
+- **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
+
+**Véase también:** [La página de un artículo](#la-página-de-un-artículo) · [El registro de artículos](#el-registro-de-artículos)
 
 <!-- anchor: user.money.stock.groups -->
 ### Grupos de artículos
@@ -8879,7 +8935,7 @@ Quiere que sus facturas se parezcan a usted: logotipo, maquetación, redacción.
 - La plantilla cambia solo el PDF. El XML de la factura electrónica nunca se toca.
 - Una factura emitida conserva el original con el que se emitió: una plantilla cambiada después solo cambia las facturas emitidas más tarde. Las imágenes que hacen una factura más grande de lo que puede ser un original impiden conservar su original; use imágenes más pequeñas.
 - Puede hacerlo cualquier persona con permiso para diseñar documentos.
-- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada.
+- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada. Esta imprime bajo los totales las menciones exigidas por la ley, como cuándo se devenga el IVA, las condiciones de pago y los recargos por demora; también lo hacen las facturas agrupadas que se imprimen detrás de una factura.
 
 **Véase también:** [El editor de informes](#el-editor-de-informes)
 

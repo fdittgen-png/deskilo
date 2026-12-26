@@ -4131,6 +4131,8 @@ You come from another program and want your customers, suppliers and goods here 
 
 **Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
 
+**Items without a price.** A line whose price is empty comes in as not for sale. The result says how many there are and names the first ones. Write 0 for what is free of charge. To sell such an item later, open it, choose **Edit item** and switch on **I sell this**: the form asks for the price.
+
 **Old and new numbers.** When customers, suppliers or items have been added, **Save old and new numbers** gives you a table with the number in the old system beside the number now. For an item it is the barcode.
 
 **Take a file back.** Open the file under **Files brought so far**, then choose **More** → **Take this file back**. The app asks **Take this file back?** and says what happens. Choose **Take back**, or **Leave it as it is**. Customers and suppliers go to the archive, items are switched off, and quantities leave the shelves again by a movement of their own. Nothing is deleted, and the same file can be brought again. While one of the records is in use, for example a customer who has an invoice, the file is not taken back, and the page lists what is in the way.
@@ -4217,6 +4219,7 @@ You want one list that says, for every item and variant, what it is, what it cos
 Open **Stock → Items**. Each item shows its name, its price, what is on hand and its home place, and a badge when the item needs something: *Low stock* or *No price*. On a phone each item is a card; on a tablet held sideways or a computer the items are a table with the columns **Name**, **Price incl. VAT**, **VAT**, **On hand**, **Home place**, **Group** and **Status**, sorted by a click on **Name**, **Price incl. VAT** or **On hand**. A business that charges no VAT sees **Price** and no column **VAT**. One click on an item opens it, to see and change everything about it ([An item's page](help:user.money.stock.item)); you can also act on it from the list ([Acting on an item from the list](help:user.money.stock.actions)).
 
 - **Filter** by a place to see what is homed in it and in the places below it, or choose the chip *Without a home place* to see what has none. The chip appears only while you have more than one place, and so does the grey *No home place* on an item: it is no warning.
+- **Not sold and free of charge.** An item you do not sell shows **Not sold** in place of a price. The chip *Free of charge* keeps the active items you sell at a price of 0; *All items* brings the others back.
 - **Search** by name, barcode or address. Typing or scanning a barcode into the search and confirming opens that item.
 - Long lists load by pages: choose *Show more*.
 - While there is no item, the page says *No items yet. Add what you sell or keep in stock.* and offers **Add an item**.
@@ -4248,19 +4251,12 @@ You want everything about one item in one place, and to change each part where y
 
 Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, click its line or press Enter on it: it opens beside the list, which keeps its search, filters and tick. The address names the item that is open: a link or a reload opens the same one, and going back closes it. Each part of the page has its own action, named for what it changes:
 
-- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit item** opens the form of the same name.
+- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit item** opens [the form of the same name](help:user.money.stock.item-form).
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
+- **Made of**, where the business uses it: the components of a dish or a kit, and how many can still be made. **Edit components** changes them. Read [What an item is made of](help:user.money.stock.composition).
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
-
-**New item** and **Edit item** are one form. It asks the name, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
-
-- **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
-- **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
-- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
-- **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
-- **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
 **Good to know**
 
@@ -4270,6 +4266,64 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - After a save the page shows the new value at once, and so does the list.
 
 **See also:** [The item registry](help:user.money.stock.registry) · [Item groups](help:user.money.stock.groups)
+
+### What an item is made of
+
+**Audience:** Administrator · Owner
+
+You sell something you put together yourself, a dish or a gift set, and want to know how many you can still make from what is in stock.
+
+Open the item in **Stock → Items** (this needs the *What an item is made of* feature). The card **Made of** lists its components.
+
+1. Choose **Edit components** and pick the first **Component**. Enter the **Quantity** that goes into one unit of the item, its **Unit** and the **Waste (%)**.
+2. **Add a component** adds the next one, **Remove this component** takes one out.
+3. Save. The card shows the components and, for example, **Enough for 14**.
+
+- **Quantity and unit.** You may use every unit the component can be converted from, for example grams of a flour kept in kilos.
+- **Waste** is what is lost on the way. It is added on top of the quantity: 0.25 kg with 2 % waste takes 0.255 kg.
+- **Enough for** is worked out from what lies in your own places, waste included. The component that runs out first decides. Only people who may see the stock read it. When a unit can no longer be converted, the card says so instead of showing a number.
+- **Variants.** A variant without components of its own is made **As for the whole item**. **Edit components** under the variant gives it its own.
+- **Items made of items.** A component may be made of others itself: items may be nested up to five levels, and each component stands once in a list.
+- **No stock of its own.** An item made of others is not kept in stock. While there is some, the form refuses the components and says how much is there: use it up or count it out first. Once the last component is taken out, the item is an ordinary one again.
+
+**Good to know**
+
+- Selling such an item does not take its components out of stock yet.
+- Saved components are never overwritten: each save is a new list that counts from its day.
+- Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
+- When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.
+
+**See also:** [An item's page](help:user.money.stock.item) · [The item registry](help:user.money.stock.registry)
+
+### New item and Edit item
+
+**Audience:** Administrator · Owner
+
+You want to say what an item is, what it costs, and whether you sell it, buy it or both.
+
+**New item** and **Edit item** are one form. It asks the name, whether you sell and buy the item, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
+
+**What the item is for.** Two switches say it, and a new item starts with both on.
+
+- **I sell this** offers the item on an invoice, a quote and an order, and in the till. Switch it off for what you use up yourself: the form asks no price then, and the list says **Not sold**. A price from before is kept and is there again when you switch it on.
+- **I buy this** offers the item on a purchase order and on a supplier bill.
+- A line that has the item already keeps it and says **No longer sold** or **No longer bought**. Nothing you have written changes.
+
+**The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.
+
+**What stays as it is.** Once stock has moved, you can no longer change what the item is counted in, nor its tracking. The form and **Edit units, codes and tracking** say since when.
+
+**A code that is in use.** When another item has the code already, the form names that item. **Open it** shows it over your form, which keeps what you typed.
+
+**From a purchase order.** The list **Catalogue item** of a line ends with **New item**, which opens this form, and **New service** for what you do not keep in stock. Your role decides which of them you see. What you make stands on the line at once. If an item is missing from the list, its switch **I buy this** is off: the order says under its lines how many items are not bought, and **Items** takes you to them.
+
+- **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
+- **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
+- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
+- **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
+
+**See also:** [An item's page](help:user.money.stock.item) · [The item registry](help:user.money.stock.registry)
 
 ### Item groups
 
@@ -8457,7 +8511,7 @@ You want your invoices to look like yours: logo, layout, wording.
 - The template changes the PDF only. The e-invoice XML is never touched.
 - An issued invoice keeps the original it was issued with: a template changed later changes only the invoices issued after it. Pictures that make an invoice larger than an original may be keep its original from being kept; use smaller pictures.
 - Anyone with permission to design documents can do this.
-- A template that does not render never blocks a document: the built-in layout takes over.
+- A template that does not render never blocks a document: the built-in layout takes over. It prints the lines required by law under the totals, such as when the VAT falls due, the payment terms and the late penalties; so do regrouped invoices printed behind an invoice.
 
 **See also:** [The report editor](help:user.money.reports.editor)
 
@@ -10623,6 +10677,8 @@ Many features sit under another one. **Online payments** needs **Money tab**; **
 | Switch the parent on again | The children that were on work again at once. |
 | Switch a whole process or subprocess off while something still needs it | Refuses and names who needs it ("… is still needed by: …"), unless you choose **Switch off anyway, keep their settings** or to switch the dependants off too. |
 
+Some buttons need a second feature besides the one their page belongs to: **Invoice now** in the reservation of a hired room needs **Standalone invoices**, and **Add a lease** needs **Supplies from expenses**. While the second one is off, the button stays where it is, inactive, and under it the app says "Needs Standalone invoices, which is switched off." Whoever may switch features finds **Switch it on** beside the sentence: the app asks first where the list of switches would ask too, and then the button works at once, on the same page and with what you had typed. Everybody else reads who can switch it on.
+
 **Good to know**
 
 - A child that is on but waits for its parent makes its process show **Needs attention**. That is the one state in which a switch and the app disagree, so it is worth a look. See [Switch a feature on safely](help:setup.features.safely).
@@ -10689,6 +10745,7 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 - Only **Alpha** features ask. **Beta** features carry a small mark beside their name and come on at once.
 - To switch several features on in one go, tap **Switch on together** on the page Features, tick them and tap **Switch on**. What they need comes on with them. If somebody changed the features meanwhile, nothing is switched and the app says so.
+- Switching a feature off asks once as soon as something goes with it or something is kept: **Goes with it** names the other features that stop, **Stays stored** says how many records each of them has. Nothing is deleted: all of it is there again when you switch it on. For features such as documents or messages the question says that what was recorded stays stored, without a number. Where the numbers cannot be read, the question says so and you can switch off all the same.
 - Beta features at the time of writing include **Invoices**, **Online payments**, **VAT management**, **Carnets**, **Shared expenses**, **Usage records**, **Booking policies**, **Series booking**, **Booking gate**, **Booking deletion requests**, **Finances in four faces**, **Supplies from expenses**, **Validators by role or person**, **Chained validations**, **Auto check-in/out at day end**, **Data export (Excel)**, **E-invoice delivery to customers** and **Demo workspace**. Read each feature's limits with **More** before you rely on it for money.
 - Several of these are Core and already on in a new space. They start on without the question; it appears only when you switch one back on.
 - **Maturity** narrows the list to one stage, which is a quick way to see everything experimental that your space already uses.

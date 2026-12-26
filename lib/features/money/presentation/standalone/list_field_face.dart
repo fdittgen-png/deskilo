@@ -12,6 +12,7 @@ class ListFieldFace extends StatelessWidget {
     required this.text,
     required this.onTap,
     this.error,
+    this.helper,
     this.focusNode,
   });
 
@@ -22,6 +23,9 @@ class ListFieldFace extends StatelessWidget {
 
   /// What is wrong with the choice; null when nothing is.
   final String? error;
+
+  /// What is to be known of the choice; null for nothing.
+  final String? helper;
 
   /// The node a form moves the focus to when this field holds its first problem.
   final FocusNode? focusNode;
@@ -40,6 +44,7 @@ class ListFieldFace extends StatelessWidget {
           labelText: label,
           hintText: hint,
           errorText: error,
+          helperText: helper,
           enabled: onTap != null,
           suffixIcon: const Icon(Icons.arrow_drop_down),
         ),

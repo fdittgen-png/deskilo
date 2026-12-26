@@ -12,6 +12,7 @@ import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, clientRecordsOfferedProvider, clientRecordsOpenerProvider, featureSheetsProvider,
         memberProfileOpenerProvider, settingEditOpenerProvider;
+import '../core/navigation/needed_function.dart' show neededFunctionsProvider;
 import '../core/navigation/note_money_records.dart';
 import '../core/state/keeps_shown_people.dart';
 import '../core/state/settled_value.dart';
@@ -86,6 +87,7 @@ import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
 import 'item_customer_codes.dart';
 import 'member_time_deciders.dart';
+import 'needed_functions.dart';
 import 'project_places/project_places_wiring.dart';
 import 'received_invoices_wiring.dart';
 import 'shell/start_page_menu.dart';
@@ -147,6 +149,8 @@ final List<Override> featureSheetsFromApp = [
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
+  // A button whose work needs a second function says which one while it is off (money and the studio never import the switch).
+  neededFunctionsProvider.overrideWithValue(const SwitchedFunctions()),
   // Credit notes met while they are off are switched on from the invoice.
   creditNotesSwitchOnProvider.overrideWithValue(switchCreditNotesOn),
   // The places credited goods can be put at (money never imports the stock).
@@ -226,6 +230,15 @@ final List<Override> featureSheetsFromApp = [
             onServiceSettings: onServiceSettings,
           ),
   ),
+  // a new item from an order to a supplier is made in the same form; the server asks for both rights
+  newGoodsFormProvider.overrideWith((ref) {
+    final held = ref.watch(myPermissionsProvider);
+    return ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement) &&
+            held.contains(WorkspacePermission.manageStock) &&
+            held.contains(WorkspacePermission.manageServices)
+        ? (context, page, {required workspaceId}) => StockItemForms.openNew(context, page, workspaceId)
+        : null;
+  }),
   serviceSaleUnitSaverProvider.overrideWith(
     (ref) => ({required workspaceId, required serviceId, required unit}) async {
       final commands = ref.read(stockConfigCommandsProvider);

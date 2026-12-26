@@ -6,6 +6,7 @@ import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/item_price.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -198,7 +199,7 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
     hint: l10n.consumptionChooseService,
     label: l10n.eventTypeServiceCharge,
     items: [
-      for (final item in widget.services) (item, _serviceLabel(l10n, item, widget.currency.formatMinor(_unitOf(item)))),
+      for (final item in widget.services) (item, _serviceLabel(l10n, item, ItemPrice.cell(l10n, _unitOf(item), widget.currency.formatMinor))),
     ],
     // #731 — an empty shelf cannot be consumed.
     isEnabled: (item) => servesQuantity(item, 1),

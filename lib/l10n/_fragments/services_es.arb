@@ -2,6 +2,8 @@
   "@@locale": "es",
   "servicesTitle": "Servicios",
   "servicesEmpty": "Aún no hay servicios.",
+  "itemPriceFree": "Gratuito",
+  "itemPriceNotSold": "No se vende",
   "servicesNew": "Nuevo servicio",
   "servicesEdit": "Editar servicio",
   "servicesName": "Nombre",

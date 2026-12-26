@@ -23,6 +23,7 @@ This page states the READ side and the CONFIGURATION side (the items' stock meta
 | dimension, value | a dimension of the business (Colour) and one of its allowed values (Red); a value is deactivated, never deleted | `item_dimensions`, `item_dimension_values` (workspace, id) |
 | variant | one value per dimension for one item, unique per item by its canonical combination; it shares the item's inventory unit and supply nature | `item_variants` (item, canonical) |
 | supplier article mapping | a supplier's article reference, with an item, a variant and one of the item's package units, saved explicitly | `supplier_item_mappings` (supplier, article reference) |
+| composition | what one inventory unit of an item, or of one of its variants, is made of | `item_compositions` (item, variant or none, revision) |
 | frozen factor | the factor a movement was entered with, kept on the movement | `stock_movements.entered_factor_num/den` |
 | page | at most 200 rows of one read, with whether anything follows | none: it is a view, not a record |
 | cursor | the position after the last row of a page: the keys of that row and a version | none: sent back unchanged, valid for the filters it was made with |
@@ -94,6 +95,21 @@ Every finalized stock effect goes through ONE internal function (`stock_apply_li
 | How is a lost response recovered? | by the request id: the same id with the same body answers what it answered (no second effect), another body is refused, and `stock_command_outcome_v1` reads what a command of this family (transfer, load, receive, consumption, loss) answered for the CALLER'S OWN request, with the feature the command itself asks for, without running it again |
 
 Evidence: `supabase/tests/database/495_stock_paths.sql` (the generic reason matrix and the system in-transit place; a replenishment inside a site, exact and fractional and converted by a carton's factor; between sites only through transit; all-line rollback and no clipping; the legacy bridge taking exactly from the place inside MAIN and refusing when short; the negative policy for an untracked item and never a lot; consumption and loss with replay, a different body refused, expired lots and the proposal; stockTakeOut off; a transfer loaded, received in part, retried and received in full with the sum unchanged at each step; one source place; the outcome of a request; the count refused and off/on again changing nothing; the member who only sees the stock, the delegated session, another business and the ledger off), `scripts/stock_transfer_race.sh` (opposing multi-item transfers never deadlock; the last stock is taken once).
+
+## What an item is made of
+
+Behind `stockRecipes` (under `stockTakeOut`, off by default). Saved with `manageServices` or `manageStock`; read by them and with `viewStock`.
+
+| question | answer |
+|---|---|
+| What is a composition? | the components of one inventory unit of an item, or of one of its variants: item, variant, quantity, unit and waste in percent, added on top of the quantity. A variant without one of its own is made by the item's |
+| What is a revision? | each save of `save_item_composition_v1` writes the next one, valid from its day. A revision is frozen: neither it nor its parts are ever changed or deleted, a change is a new revision, and one without parts makes the item an ordinary one again. The save names the revision it was made from; one that is no longer the newest is refused (DKG10), and a repeated request id answers with the revision it wrote |
+| What may a component be? | goods of the same business, each item and variant once in a list, with a variant where the goods have variants, in a unit that converts to its inventory unit; never the item itself, at any depth. The number of levels is limited by `item_composition_levels_max` |
+| Has a composed item stock? | no: while its own places hold some, a composition is refused, with the quantity for whoever may see the stock |
+| How many can be made? | `item_compositions_v1` takes the item apart down to goods with stock, over every level and with the waste, and compares with what the business's real places hold; the scarcest decides. Said only with `viewStock` or `manageStock`; null when a unit lost its factor, never a guess |
+| Does it move stock? | not yet: a sale of a composed item leaves its components in stock |
+
+Evidence: `supabase/tests/database/905_item_composition.sql` (the rules on the server), `test/features/stock/item_composition_page_test.dart` (the card and the form at 390 and 1440: every refusal at its line, an older revision, a lost answer), `test/core/demo/demo_item_composition_test.dart` (the Demo).
 
 ## Reorder points, low-stock alerts and the replenishment list
 

@@ -3,12 +3,18 @@
   "stockItemFormBeforeVat": "{net} sin IVA · IVA {rate}",
   "stockItemFormServiceSettings": "Categoría, promoción y página pública",
   "stockItemFormServicesBy": "El nombre, el precio, el tipo de IVA y la descripción los cambia quien tiene el permiso «{permission}».",
-  "stockItemFormStockBy": "La unidad, el código de barras, la ubicación y la unidad de venta los cambia quien tiene el permiso «{permission}».",
+  "stockItemFormStockBy": "La unidad, el código de barras, la ubicación, la unidad de venta y si se vende o se compra los cambia quien tiene el permiso «{permission}».",
   "stockItemFormMoved": "Otra persona cambió este artículo mientras tanto. Guardado ahora: {stored}. Compruebe los campos y guarde de nuevo.",
   "stockItemFormPartly": "Guardado: {saved}. Sin guardar: {open}. {reason}",
   "stockItemPartItem": "el artículo nuevo",
   "stockItemPartService": "nombre, precio, tipo de IVA y descripción",
-  "stockItemPartSettings": "unidad y código de barras",
+  "stockItemPartSettings": "unidad, código de barras y si se vende o se compra",
   "stockItemPartSaleUnit": "unidad de venta",
-  "stockItemPartHome": "ubicación"
+  "stockItemPartHome": "ubicación",
+  "stockItemFixedOnceMoved": "No se puede cambiar una vez que el stock se ha movido.",
+  "stockItemUnitStays": "El stock se ha movido desde el {date}, por eso la unidad se mantiene.",
+  "stockItemTrackingStays": "El stock se ha movido desde el {date}, por eso el seguimiento se mantiene.",
+  "stockItemCodeTakenBy": "«{name}» ya tiene este código.",
+  "stockItemCodeCheckHint": "La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.",
+  "stockItemSellInDetails": "Actívelo en los detalles del artículo, donde se pide el precio."
 }

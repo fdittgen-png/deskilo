@@ -59,13 +59,23 @@ StockItem get _bottle =>
 const _shirt = StockItem(id: 'demo-item-shirt', name: 'T-shirt', unit: 'piece');
 // #4362 -- a gift basket, each piece tagged one by one, and a crate of apples, one tag per crate.
 StockItem get _basket => StockItem(id: 'demo-item-basket', name: DemoNames.of(DemoName.giftBasket), unit: 'piece');
+// A set the shop packs from its mugs and beans: it has no stock of its own.
+StockItem get _coffeeSet => StockItem(
+  id: DemoStockLedger.coffeeSetId,
+  name: DemoNames.of(DemoName.coffeeSet),
+  unit: 'piece',
+);
 StockItem get _apples => StockItem(id: 'demo-item-apples', name: DemoNames.of(DemoName.applesCrate), unit: 'piece');
 // #4442 -- installation cable: bought by the km, counted and sold by the metre through the business's km-to-m conversion.
 StockItem get _cable => StockItem(id: 'demo-item-cable', name: DemoNames.of(DemoName.installationCable), unit: 'm');
 
+/// What the shop uses up itself: bought, never sold.
+StockItem get _cloths => StockItem(id: 'demo-item-cloths', name: DemoNames.of(DemoName.cleaningCloths), unit: 'piece');
+/// What the shop hands out for nothing: sold at a price of 0.
+StockItem get _postcards => StockItem(id: 'demo-item-postcards', name: DemoNames.of(DemoName.postcards), unit: 'piece');
+
 /// #4487 -- the Demo's one deposit item: the glass bottle of its syrup.
 const _bottleDeposit = 'demo-item-bottle';
-
 
 /// One movement of the Demo's story: the item, what was stored and entered,
 /// the reason, how long ago, where to, and from where (a supplier when none).
@@ -105,6 +115,15 @@ List<_Story> get _stories => <_Story>[
     daysAgo: 10, to: DemoStockPlace.shelf, from: null,
   ),
   (n: 3, item: _mugs, stored: '54', enteredUnit: 'piece', entered: '54', reason: 'receipt', daysAgo: 12, to: DemoStockPlace.main, from: null),
+  // both lie in the depot, where no journey and no count of the Demo goes
+  (
+    n: 16, item: _postcards, stored: '150', enteredUnit: 'piece', entered: '150', reason: 'receipt', daysAgo: 14,
+    to: DemoStockPlace.depotBack, from: null,
+  ),
+  (
+    n: 15, item: _cloths, stored: '24', enteredUnit: 'piece', entered: '24', reason: 'receipt', daysAgo: 15,
+    to: DemoStockPlace.depotBack, from: null,
+  ),
   (n: 2, item: _milk, stored: '24', enteredUnit: 'l', entered: '24', reason: 'receipt', daysAgo: 16, to: DemoStockPlace.main, from: null),
   (n: 1, item: _beans, stored: '12.5', enteredUnit: 'kg', entered: '12.5', reason: 'receipt', daysAgo: 20, to: DemoStockPlace.main, from: null),
 ];
@@ -200,7 +219,13 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   };
 
   /// #4819 -- named in the language the Demo was entered in.
-  static List<StockItem> get items => [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable];
+  static List<StockItem> get items => [
+    _beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable, _cloths, _postcards, //
+    _coffeeSet,
+  ];
+
+  /// The item the Demo makes of others.
+  static const coffeeSetId = 'demo-item-coffee-set';
 
   /// #4350 -- the services turned into items in this session.
   final DemoStockCandidates? candidates;
@@ -214,6 +239,18 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   List<StockMovementRow> get movements => core.movements;
   List<StockTransfer> get openTransfers => core.openTransfers;
   StockItem? itemOf(String id) => core.itemOf(id);
+
+  /// Whether the item [id] is sold, by its stock settings.
+  bool isSold(String id) => _config.isSold(id);
+
+  /// The name of the item [id]; null when it is none of the business's.
+  String? nameOf(String id) => itemOf(id)?.name;
+
+  /// When the stock of the item [id] first moved; null while it never has.
+  DateTime? movedSince(String id) => [
+    for (final m in movements)
+      if (m.itemId == id) m.occurredAt,
+  ].fold(null, (first, at) => first == null || at.isBefore(first) ? at : first);
   ExactQuantity balance(String itemId, String place, {String? lotId}) => core.balance(itemId, place, lotId: lotId);
 
   /// The places with their kind and whether they are virtual, by id.
