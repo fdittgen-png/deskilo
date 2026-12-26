@@ -19,6 +19,18 @@ begin
 end;
 $f$;
 
+-- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
+-- Installations hold older functions with other line breaks and comments than these files, so a place is named by the
+-- words of its code.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
+
 -- upsert_site: a new site; the one that is there is still corrected
 do $patch$
 declare
@@ -40,14 +52,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_level_site(uuid, uuid)'::regprocedure),
-    $o$  if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then$o$,
-    $n$  if p_site_id is not null then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_level_site(uuid, uuid)'::regprocedure),
+    $p$if\s+p_site_id\s+is\s+not\s+null\s+and\s+not\s+exists\s+\(\s*select\s+1\s+from\s+public\.sites\s+where\s+id\s+=\s+p_site_id\s+and\s+workspace_id\s+=\s+v_ws\s*\)\s+then\M$p$,
+    $n$if p_site_id is not null then
     perform public.require_feature(v_ws, 'multiSite');
   end if;
   if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then$n$);
   if v_def is null then
-    raise exception '1402: the set_level_site anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the set_level_site place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -58,14 +70,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_member_home_site(uuid, uuid)'::regprocedure),
-    $o$  if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then$o$,
-    $n$  if p_site_id is not null then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_member_home_site(uuid, uuid)'::regprocedure),
+    $p$if\s+p_site_id\s+is\s+not\s+null\s+and\s+not\s+exists\s+\(\s*select\s+1\s+from\s+public\.sites\s+where\s+id\s+=\s+p_site_id\s+and\s+workspace_id\s+=\s+v_ws\s*\)\s+then\M$p$,
+    $n$if p_site_id is not null then
     perform public.require_feature(v_ws, 'multiSite');
   end if;
   if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then$n$);
   if v_def is null then
-    raise exception '1402: the set_member_home_site anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the set_member_home_site place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -76,14 +88,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_workspace_lexicon_term(uuid, text, text, text)'::regprocedure),
-    $o$  if p_locale not in ('en','fr','de','es','it') then$o$,
-    $n$  if p_text is not null then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_workspace_lexicon_term(uuid, text, text, text)'::regprocedure),
+    $p$if\s+p_locale\s+not\s+in\s+\(\s*'en',\s*'fr',\s*'de',\s*'es',\s*'it'\s*\)\s+then\M$p$,
+    $n$if p_text is not null then
     perform public.require_feature(p_workspace_id, 'workspaceVocabulary');
   end if;
   if p_locale not in ('en','fr','de','es','it') then$n$);
   if v_def is null then
-    raise exception '1402: the set_workspace_lexicon_term anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the set_workspace_lexicon_term place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -156,12 +168,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.save_workspace_as_template(uuid, text, text, text, text, text[], text[])'::regprocedure),
-    $o$  if p_visibility not in ('private', 'shared', 'public') then$o$,
-    $n$  perform public.require_feature(p_workspace_id, 'workspaceLibrary');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.save_workspace_as_template(uuid, text, text, text, text, text[], text[])'::regprocedure),
+    $p$if\s+p_visibility\s+not\s+in\s+\(\s*'private',\s*'shared',\s*'public'\s*\)\s+then\M$p$,
+    $n$perform public.require_feature(p_workspace_id, 'workspaceLibrary');
   if p_visibility not in ('private', 'shared', 'public') then$n$);
   if v_def is null then
-    raise exception '1402: the save_workspace_as_template anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the save_workspace_as_template place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -172,13 +184,13 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.grant_workspace_template(uuid, text)'::regprocedure),
-    $o$  v_email := lower(trim(coalesce(p_email, '')));$o$,
-    $n$  perform public.require_feature((select t.owner_workspace_id from public.workspace_templates t where t.id = p_template_id),
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.grant_workspace_template(uuid, text)'::regprocedure),
+    $p$v_email\s+:=\s+lower\(\s*trim\(\s*coalesce\(\s*p_email,\s*''\s*\)\s*\)\s*\);$p$,
+    $n$perform public.require_feature((select t.owner_workspace_id from public.workspace_templates t where t.id = p_template_id),
                                  'workspaceLibrary');
   v_email := lower(trim(coalesce(p_email, '')));$n$);
   if v_def is null then
-    raise exception '1402: the grant_workspace_template anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the grant_workspace_template place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -189,9 +201,9 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_workspace_template_visibility(uuid, text)'::regprocedure),
-    $o$  update public.workspace_templates$o$,
-    $n$  if exists (select 1 from public.workspace_templates t
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_workspace_template_visibility(uuid, text)'::regprocedure),
+    $p$update\s+public\.workspace_templates\M$p$,
+    $n$if exists (select 1 from public.workspace_templates t
               where t.id = p_template_id
                 and array_position(array['private', 'shared', 'public'], p_visibility)
                     > array_position(array['private', 'shared', 'public'], t.visibility)) then
@@ -200,7 +212,7 @@ begin
   end if;
   update public.workspace_templates$n$);
   if v_def is null then
-    raise exception '1402: the set_workspace_template_visibility anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the set_workspace_template_visibility place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -227,12 +239,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.convert_to_series(uuid, text, timestamp with time zone, timestamp with time zone, timestamp with time zone)'::regprocedure),
-    $o$  if v_res.status <> 'reserved' then$o$,
-    $n$  perform public.require_feature(v_res.workspace_id, 'seriesBooking');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.convert_to_series(uuid, text, timestamp with time zone, timestamp with time zone, timestamp with time zone)'::regprocedure),
+    $p$if\s+v_res\.status\s+<>\s+'reserved'\s+then\M$p$,
+    $n$perform public.require_feature(v_res.workspace_id, 'seriesBooking');
   if v_res.status <> 'reserved' then$n$);
   if v_def is null then
-    raise exception '1402: the convert_to_series anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the convert_to_series place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -297,12 +309,12 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.request_reservation_deletion(uuid, text)'::regprocedure),
-    $o$  if v_res.status not in ('reserved','checked_in','completed') then$o$,
-    $n$  perform public.require_feature(v_res.workspace_id, 'deletionRequests');
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.request_reservation_deletion(uuid, text)'::regprocedure),
+    $p$if\s+v_res\.status\s+not\s+in\s+\(\s*'reserved',\s*'checked_in',\s*'completed'\s*\)\s+then\M$p$,
+    $n$perform public.require_feature(v_res.workspace_id, 'deletionRequests');
   if v_res.status not in ('reserved','checked_in','completed') then$n$);
   if v_def is null then
-    raise exception '1402: the request_reservation_deletion anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the request_reservation_deletion place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -313,14 +325,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_member_level_permission(uuid, boolean)'::regprocedure),
-    $o$  if v_actor.id = v_subject.id then$o$,
-    $n$  if p_allowed then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_member_level_permission(uuid, boolean)'::regprocedure),
+    $p$if\s+v_actor\.id\s+=\s+v_subject\.id\s+then\M$p$,
+    $n$if p_allowed then
     perform public.require_feature(v_subject.workspace_id, 'levelBooking');
   end if;
   if v_actor.id = v_subject.id then$n$);
   if v_def is null then
-    raise exception '1402: the set_member_level_permission anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the set_member_level_permission place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -333,9 +345,9 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.set_booking_rule(uuid, text, jsonb)'::regprocedure),
-    $o$  if p_key !~ '^[a-z][a-z0-9_]{0,63}$' then$o$,
-    $n$  if p_key in ('allow_past_bookings', 'admin_check_out', 'legend_profile', 'outside_hours_mode', 'simultaneous_reservations',
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.set_booking_rule(uuid, text, jsonb)'::regprocedure),
+    $p$if\s+p_key\s+!\~\s+'\^\[a-z\]\[a-z0-9_\]\{0,63\}\$'\s+then\M$p$,
+    $n$if p_key in ('allow_past_bookings', 'admin_check_out', 'legend_profile', 'outside_hours_mode', 'simultaneous_reservations',
                'advance_horizon_days', 'max_series_days', 'min_duration_minutes', 'max_duration_minutes') then
     perform public.require_feature(p_workspace_id, 'bookingPolicies');
   elsif p_key in ('work_start_minutes', 'half_boundary_minutes', 'work_end_minutes', 'half_day_hours', 'full_day_hours') then
@@ -343,7 +355,7 @@ begin
   end if;
   if p_key !~ '^[a-z][a-z0-9_]{0,63}$' then$n$);
   if v_def is null then
-    raise exception '1402: the set_booking_rule anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the set_booking_rule place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -354,14 +366,14 @@ do $patch$
 declare
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.generate_closure_days(uuid, text, integer, boolean)'::regprocedure),
-    $o$  select coalesce(array_agg(distinct i.period), '{}')$o$,
-    $n$  if p_apply then
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.generate_closure_days(uuid, text, integer, boolean)'::regprocedure),
+    $p$select\s+coalesce\(\s*array_agg\(\s*distinct\s+i\.period\s*\),\s*'\{\}'\s*\)$p$,
+    $n$if p_apply then
     perform public.require_feature(p_workspace_id, 'publicHolidays');
   end if;
   select coalesce(array_agg(distinct i.period), '{}')$n$);
   if v_def is null then
-    raise exception '1402: the generate_closure_days anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1402: the generate_closure_days place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
