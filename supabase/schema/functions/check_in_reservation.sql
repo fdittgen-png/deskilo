@@ -74,7 +74,7 @@ begin
     where r.member_id = v_res.member_id
       and r.id <> v_res.id
       and r.status = 'checked_in'
-      and r.ends_at > now()
+      and r.ends_at > now() and not r.rented and not v_res.rented
   ) >= public.member_simultaneous_allowance(v_res.member_id) then
     -- the client pins this substring
     raise exception 'already checked in elsewhere' using errcode = 'DKK20';

@@ -4,7 +4,7 @@
 -- business are refused. The rent is on an invoice of its own, with the member's name and address, or on their month's invoice,
 -- never on both. A rental uses up none of the member's plan or open bookings.
 begin;
-select plan(63);
+select plan(67);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005570' || lpad(n::text, 4, '0'))::uuid;
@@ -274,6 +274,37 @@ select is(pg_temp.asked(pg_temp.u(406)), 'true', 'the renter may ask to delete a
 select is(pg_temp.state(pg_temp.u(406)) || (select ' ' || e.status::text from public.events e where e.type = 'reservation_delete'
             and e.payload ->> 'reservation_id' = pg_temp.u(406)::text), 'completed pending', 'and the business decides, whatever is decided by itself');
 select is(pg_temp.asked(pg_temp.u(407)) || pg_temp.state(pg_temp.u(407)), 'truecancelled', 'a booking of their own is deleted at once, as set');
+
+-- ── a rental is not where the person sits ──────────────────────────────────────────────────────────────────────────
+-- the hall runs for somebody's evening while they work at their own seat: neither stands in the way of the other
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
+  (pg_temp.u(312), pg_temp.u(101), pg_temp.u(301), 'Studio', 20, 0, 10, 10), (pg_temp.u(313), pg_temp.u(101), pg_temp.u(301), 'Cellar', 40, 0, 10, 10),
+  (pg_temp.u(314), pg_temp.u(101), pg_temp.u(301), 'Attic', 60, 0, 10, 10);
+insert into public.desks (id, workspace_id, office_id, name, x, y, w, h) values
+  (pg_temp.u(322), pg_temp.u(101), pg_temp.u(312), 'Bench', 0, 0, 5, 5);
+insert into public.seats (id, workspace_id, desk_id, name, x, y) values
+  (pg_temp.u(332), pg_temp.u(101), pg_temp.u(322), 'B1', 1, 1), (pg_temp.u(333), pg_temp.u(101), pg_temp.u(322), 'B2', 2, 1);
+insert into public.reservations (id, workspace_id, member_id, office_id, seat_id, starts_at, ends_at, status, rented, rental_unit) values
+  (pg_temp.u(411), pg_temp.u(101), pg_temp.u(203), pg_temp.u(311), null, now() - interval '10 minutes', now() + interval '2 hours', 'checked_in', true, 'hour'),
+  (pg_temp.u(412), pg_temp.u(101), pg_temp.u(203), null, pg_temp.u(332), now() - interval '10 minutes', now() + interval '2 minutes', 'reserved', false, null),
+  (pg_temp.u(413), pg_temp.u(101), pg_temp.u(203), null, pg_temp.u(332), now() + interval '2 minutes', now() + interval '1 hour', 'reserved', false, null),
+  (pg_temp.u(414), pg_temp.u(101), pg_temp.u(203), pg_temp.u(313), null, now() - interval '10 minutes', now() + interval '1 hour', 'reserved', true, 'hour'),
+  (pg_temp.u(415), pg_temp.u(101), pg_temp.u(202), pg_temp.u(314), null, now() - interval '10 minutes', now() + interval '1 hour', 'checked_in', true, 'hour'),
+  (pg_temp.u(416), pg_temp.u(101), pg_temp.u(202), null, pg_temp.u(333), now() - interval '10 minutes', now() + interval '1 hour', 'reserved', false, null);
+update public.workspaces set role_permissions = role_permissions || '{"admin": ["makeReservations"]}' where id = pg_temp.u(101);
+-- open on every day of the week, and nothing left running by the lines above
+update public.workspaces set booking_rules = booking_rules || '{"open_weekdays": [1, 2, 3, 4, 5, 6, 7]}' where id = pg_temp.u(101);
+update public.reservations set status = 'cancelled' where status = 'checked_in' and starts_at > now();
+insert into public.member_badges (workspace_id, member_id, token_hash) values
+  (pg_temp.u(101), pg_temp.u(202), public.badge_token_hash('RENT-202'));
+create function pg_temp.check_in(p_id int) returns text language sql as $$
+  select left(pg_temp.q(3, format('select public.check_in_reservation(%L)::text', pg_temp.u(p_id))), 9) || ' ' || pg_temp.state(pg_temp.u(p_id));
+$$;
+select is(pg_temp.check_in(412), ' checked_in', 'the hall they rent keeps nobody from their own seat');
+select is(pg_temp.check_in(413), 'ERR DKK20 reserved', 'two seats at a time stay refused');
+select is(pg_temp.check_in(414), ' checked_in', 'and at their own seat they check in to a hall they rent');
+select is(left(pg_temp.q(6, format('select public.kiosk_act(%L, %L, %L, %L, now(), now() + interval ''1 hour'')::text', pg_temp.u(101), 'RENT-202',
+            'check_in', pg_temp.u(333))), 9) || pg_temp.state(pg_temp.u(416)), '{"action"checked_in', 'the kiosk says the same');
 
 -- ── customers for invoices switched off ─────────────────────────────────────────────────────────────────────────────
 update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": false}' where id = pg_temp.u(101);

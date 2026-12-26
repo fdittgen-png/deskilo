@@ -16,7 +16,8 @@
 --   * A rental is no use of a member's plan: it takes no half day, no pass and no open booking, for it is paid by itself.
 --   * The person who rents does not change its times, cancel it or make it a repeat: what was agreed is changed and ended by
 --     the business (DKK46). They may ask for it to be deleted, and the business decides.
---   * Coming before the rent begins changes no rent.
+--   * Coming before the rent begins changes no rent. A rental is not where the person sits: it keeps nobody from checking in
+--     to a seat of their own, nor the seat from the rental.
 --   * What is still to be invoiced names a member as it names a customer.
 
 -- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
@@ -354,6 +355,29 @@ begin
     raise exception '1407: the request_reservation_deletion place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
+end
+$patch$;
+
+-- A check-in asks whether the person is somewhere else. A place rented out says nothing about where they sit: it neither
+-- counts there nor is it held back by a seat of their own, as with the bookings of one period (enforce_one_place). The kiosk
+-- asks it twice, for a floor and for a seat.
+do $patch$
+declare
+  v_def text;
+  v_place record;
+begin
+  for v_place in
+    select * from (values
+      ('public.check_in_reservation(uuid)'::regprocedure, $p$r\.status\s*=\s*'checked_in'\s+and\s+r\.ends_at\s*>\s*now\(\)$p$, 'r', 1),
+      ('public.kiosk_act(uuid, text, text, uuid, timestamptz, timestamptz, uuid)'::regprocedure,
+       $p$r2\.status\s*=\s*'checked_in'\s+and\s+r2\.ends_at\s*>\s*now\(\)$p$, 'r2', 2)) x (fn, pattern, alias, times)
+  loop
+    v_def := pg_get_functiondef(v_place.fn);
+    if (select count(*) from regexp_matches(v_def, v_place.pattern, 'gi')) is distinct from v_place.times then
+      raise exception '1407: the check-in elsewhere is not found as often as expected in %', v_place.fn using errcode = 'P0001';
+    end if;
+    execute regexp_replace(v_def, v_place.pattern, format('\& and not %s.rented and not v_res.rented', v_place.alias), 'gi');
+  end loop;
 end
 $patch$;
 
