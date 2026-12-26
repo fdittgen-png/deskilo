@@ -64,6 +64,10 @@ abstract final class MoneyHelpAnchor {
   /// The codes customers give the articles: where they are kept, what finds them and which papers name them.
   static const moneyCustomerCodes = 'user.money.customer-codes';
 
+  /// The card of a quote or an order that goes to a linked business, and what linked businesses sent.
+  static const moneyOrdersLinked = 'user.money.orders.linked';
+  static const moneyOrdersReceived = 'user.money.orders.received';
+
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';
   static const moneyEngagements = 'user.money.engagements';
@@ -76,6 +80,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyStockValue = 'user.money.stock.value';
   static const moneyStockRegistry = 'user.money.stock.registry';
   static const moneyStockItem = 'user.money.stock.item';
+
+  /// The one form for a new item and for the change of one: what is sold and bought, the price, the codes.
+  static const moneyStockItemForm = 'user.money.stock.item-form';
 
   /// #4483 — acting on an item from the list: the phone's chips, the desk's toolbar.
   static const moneyStockActions = 'user.money.stock.actions';

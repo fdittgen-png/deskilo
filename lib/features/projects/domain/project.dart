@@ -263,9 +263,14 @@ class ProjectEntry {
 /// Time a member recorded that counts for nothing yet: it waits for a decision, or was [returned] to them.
 typedef ProjectWaitingTime = ({ProjectEntry entry, bool returned});
 
-/// Every project of a workspace and every entry on them, as read.
+/// What a page read of a workspace's projects: the projects, the entries of one of them or of some days, or both.
 class ProjectBook {
-  const ProjectBook({required this.projects, required this.entries, this.waiting = const []});
+  const ProjectBook({
+    this.projects = const [],
+    this.entries = const [],
+    this.waiting = const [],
+    this.lastCosts = const {},
+  });
 
   final List<Project> projects;
 
@@ -274,6 +279,14 @@ class ProjectBook {
 
   /// The members' time that does not count yet: kept apart from [entries], so no total and no invoice ever holds it.
   final List<ProjectWaitingTime> waiting;
+
+  /// What each supplier asked last for an hour before VAT, on any project of the workspace, by the supplier's id. Empty for
+  /// a person who may not see it.
+  final Map<String, ExactDecimal> lastCosts;
+
+  /// These projects with the entries of [work], which was read apart from them.
+  ProjectBook withWork(ProjectBook work) =>
+      ProjectBook(projects: projects, entries: work.entries, waiting: work.waiting, lastCosts: work.lastCosts);
 
   /// The time on [project] that does not count yet, what waits before what was returned.
   List<ProjectWaitingTime> waitingOf(String project) {
@@ -309,7 +322,7 @@ class ProjectBook {
       for (final e in entries)
         if (e.kind == ProjectKind.time && e.supplier == supplier && e.costNet != null) e,
     ]..sort((a, b) => b.day.compareTo(a.day));
-    return (costs.where((e) => e.project == project).firstOrNull ?? costs.firstOrNull)?.costNet;
+    return costs.where((e) => e.project == project).firstOrNull?.costNet ?? lastCosts[supplier];
   }
 
   /// The entries that show on the calendar between [from] and [to] (half-open): the dated work, a recorded time or

@@ -853,6 +853,7 @@
 </tr>
 </tbody>
 </table>
+<p>Algunos botones necesitan una segunda función además de la de su página: <strong>Facturar ahora</strong>, en la reserva de una sala alquilada, necesita <strong>Facturas independientes</strong>, y <strong>Añadir un contrato</strong> necesita <strong>Suministros desde gastos</strong>. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra <strong>Activar</strong> junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla.</p>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Una función dependiente que está activada pero espera a su función de origen hace que su proceso muestre <strong>Requiere atención</strong>. Es el único estado en que un interruptor y la aplicación no coinciden, así que merece una mirada. Véase <a href="#active-una-funci%C3%B3n-con-seguridad">Active una función con seguridad</a>.</li>
@@ -939,6 +940,7 @@
 <ul>
 <li>Solo preguntan las funciones <strong>Alfa</strong>. Las funciones <strong>Beta</strong> llevan una pequeña marca junto a su nombre y se activan enseguida.</li>
 <li>Para activar varias funciones de una vez, pulse <strong>Activar juntas</strong> en la página Funciones, márquelas y pulse <strong>Activar</strong>. Lo que necesitan se activa con ellas. Si alguien cambió las funciones entretanto, no se activa nada y la aplicación lo dice.</li>
+<li>Al desactivar una función, la aplicación pregunta una vez en cuanto algo se desactiva con ella o algo se conserva: <strong>Se desactiva también</strong> nombra las demás funciones que se detienen, <strong>Se conserva</strong> dice cuántos registros tiene cada una. No se borra nada: todo vuelve a estar ahí cuando la active de nuevo. En funciones como los documentos o los mensajes, la pregunta dice sin número que lo registrado se conserva. Si no se pueden leer los números, la pregunta lo dice y puede desactivar igualmente.</li>
 <li>Entre las funciones Beta en el momento de escribir esto figuran <strong>Facturas</strong>, <strong>Pagos en línea</strong>, <strong>Gestión del IVA</strong>, <strong>Bonos</strong>, <strong>Gastos compartidos</strong>, <strong>Registros de uso</strong>, <strong>Políticas de reserva</strong>, <strong>Reserva en serie</strong>, <strong>Guarda de reserva</strong>, <strong>Solicitudes de eliminación de reservas</strong>, <strong>Finanzas en cuatro vistas</strong>, <strong>Suministros desde gastos</strong>, <strong>Validadores por rol o persona</strong>, <strong>Validaciones encadenadas</strong>, <strong>Entrada/salida automática al final del día</strong>, <strong>Exportación de datos (Excel)</strong>, <strong>Entrega de facturas al cliente</strong> y el espacio de demostración. Lea los límites de cada función con <strong>Más</strong> antes de apoyarse en ella para el dinero.</li>
 <li>Varias de ellas son Esenciales y ya están activadas en un espacio nuevo. Arrancan activadas sin la pregunta; solo aparece cuando usted vuelve a activar una.</li>
 <li><strong>Madurez</strong> limita la lista a una fase, lo que permite ver rápidamente todo lo experimental que su espacio ya utiliza.</li>
@@ -1143,6 +1145,7 @@
 <li>Una empresa que ha activado las existencias pero aún no tiene ubicación ni artículo ve <strong>Añadir su primera ubicación</strong> y <strong>Añadir su primer artículo</strong> en la página Existencias.</li>
 <li>Desactivar una función no borra nada: lo registrado se conserva y se puede leer de nuevo.</li>
 <li>Pruébelo primero en la demostración, donde la tienda ya lleva existencias. Vea <a href="#setup.features.off">Desactivar no borra nada</a>.</li>
+<li><strong>Pedidos con empresas vinculadas.</strong> Cuando un cliente o proveedor suyo es una empresa vinculada, los presupuestos y pedidos van y vienen sin escribirse dos veces. Las dos empresas activan <strong>Pedidos con empresas vinculadas</strong>. El vendedor necesita además <strong>Pedidos de clientes</strong>, y <strong>Presupuestos de clientes</strong> para los presupuestos; el comprador, <strong>Compras</strong> y <strong>Pedir a los proveedores</strong>. Puede contestar quien puede escribir el pedido. Vea <a href="es.html#user.money.orders.linked">Pedidos con empresas vinculadas</a>.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#setup.features.order">El orden para activar las funciones</a> · <a href="#setup.features.dependencies">Funciones que necesitan otras</a></p>
 </div></article><article class="section" id="setup.features.order" data-roles="owner coowner"><header><h3>El orden para activar las cosas <a class="permalink" href="#setup.features.order" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-coowner">Copropietario</span></div></header><div class="body"><p>Usted quiere evitar el día en que todo está activado y nada funciona. Vaya proceso a proceso y mire cada uno desde el lado de un miembro antes de pasar al siguiente.</p>
@@ -1824,6 +1827,12 @@
 <td>Un tratamiento del IVA más fino.</td>
 <td><strong>Gestión del IVA</strong></td>
 <td>Administrador/a de facturación</td>
+</tr>
+<tr>
+<td><strong>Pedidos con empresas vinculadas</strong></td>
+<td>Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta).</td>
+<td><strong>Pedidos de clientes</strong> en el vendedor, <strong>Pedir a los proveedores</strong> en el comprador, un vínculo entre ambos</td>
+<td>Propietario</td>
 </tr>
 </tbody>
 </table>

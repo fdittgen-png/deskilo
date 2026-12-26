@@ -118,6 +118,7 @@ Future<void> _open(
         (ref, _) async => const [
           InvoiceGoodsItem(id: 'i-beans', name: 'Beans', unit: 'kg'),
           InvoiceGoodsItem(id: 'i-mugs', name: 'Mugs', unit: 'piece'),
+          InvoiceGoodsItem(id: 'i-cloths', name: 'Cleaning cloths', unit: 'piece', sellable: false),
         ],
       ),
       itemOrderUnitsProvider.overrideWith(
@@ -265,6 +266,10 @@ void main() {
       final codes = _codes()
         ..meanings.addAll({
           'GONE': const CodeMeaning(code: 'GONE', matchedBy: CodeMatch.ownCode, article: CodeArticle(id: 'i-x', name: 'Lamp')),
+          // read with the stock, but "I sell this" is off
+          'OFF': const CodeMeaning(
+            code: 'OFF', matchedBy: CodeMatch.ownCode, article: CodeArticle(id: 'i-cloths', name: 'Cleaning cloths', unit: 'piece'),
+          ),
           'DOWN': StateError('down'),
         });
       final draft = _forLumi();
@@ -272,6 +277,7 @@ void main() {
       for (final (code, said) in [
         ('X-1', _en.customerCodeScanUnknown('X-1')),
         ('GONE', _en.customerCodeScanNotSold('Lamp')),
+        ('OFF', _en.customerCodeScanNotSold('Cleaning cloths')),
         ('DOWN', _en.customerCodeScanFailed),
       ]) {
         await _scan(tester, code);

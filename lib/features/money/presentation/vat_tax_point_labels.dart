@@ -14,11 +14,11 @@ AppLocalizations vatWords(AppLocalizations l10n) =>
     l10n;
 
 /// The rule, as an owner reads it.
-String _vatTaxPointRuleLabel(AppLocalizations l10n, VatTaxPointRule rule) {
+String _vatTaxPointRuleLabel(AppLocalizations l10n, VatTaxPointRule rule, {required bool goodsApart}) {
   final words = vatWords(l10n);
   return switch (rule) {
     VatTaxPointRule.invoiceDate => words.vatExigibilityInvoice,
-    VatTaxPointRule.receipt => words.vatExigibilityPayment,
+    VatTaxPointRule.receipt => goodsApart ? words.vatExigibilityPaymentGoodsApart : words.vatExigibilityPayment,
     VatTaxPointRule.servicePeriod => words.vatTaxPointServicePeriod,
     VatTaxPointRule.earlierOf => words.vatTaxPointEarlierOf,
   };
@@ -28,18 +28,19 @@ String _vatTaxPointRuleLabel(AppLocalizations l10n, VatTaxPointRule rule) {
 String vatTaxPointOptionLabel(
   AppLocalizations l10n,
   VatTaxPointPolicy policy,
-  VatTaxPointOption option,
-) {
-  final rule = _vatTaxPointRuleLabel(l10n, policy.ruleOf(option));
+  VatTaxPointOption option, {
+  bool goodsApart = false,
+}) {
+  final rule = _vatTaxPointRuleLabel(l10n, policy.ruleOf(option), goodsApart: goodsApart);
   if (option != VatTaxPointOption.standard) return rule;
   return vatWords(l10n).vatTaxPointLegalDefault(rule);
 }
 
 /// The sentence naming the basis a period is declared on.
-String vatTaxPointBasisNote(AppLocalizations l10n, VatTaxPointBasis basis) {
+String vatTaxPointBasisNote(AppLocalizations l10n, VatTaxPointBasis basis, {bool goodsApart = false}) {
   final words = vatWords(l10n);
   return switch (basis.rule) {
-    VatTaxPointRule.receipt => words.vatDeclarationBasisPayment,
+    VatTaxPointRule.receipt => goodsApart ? words.vatDeclarationBasisPaymentGoodsApart : words.vatDeclarationBasisPayment,
     VatTaxPointRule.invoiceDate => words.vatDeclarationBasisInvoice,
     VatTaxPointRule.servicePeriod => words.vatDeclarationBasisServicePeriod,
     VatTaxPointRule.earlierOf => words.vatDeclarationBasisEarlierOf,

@@ -24,10 +24,6 @@
   "@stockEditUseGroupUnit": {
     "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
-  "stockEditInventoryUnitFixed": "Fija: el stock ya se ha movido en esta unidad.",
-  "@stockEditInventoryUnitFixed": {
-    "description": "The note under the inventory unit in an item's stock editor once the stock has moved: the unit can no longer change"
-  },
   "servicesSaleUnit": "Unidad de venta",
   "@servicesSaleUnit": {
     "description": "#4546 the unit a service is sold in, in its editor"

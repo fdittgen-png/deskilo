@@ -102,7 +102,7 @@ class ProjectWorkerOffer {
 
   /// Who is on the project already: its lead, its team, and who does its entries.
   Iterable<String> get _onProject {
-    final book = _editor.request.scope.book;
+    final book = _editor.book;
     final entries = book.entriesOf(_editor.project);
     return [
       ?book.project(_editor.project)?.lead,

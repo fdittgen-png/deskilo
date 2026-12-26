@@ -294,7 +294,11 @@ List<ServiceItem> demoShopServices(String workspaceId) => [
   for (final i in DemoStockLedger.items)
     if (DemoStockRegistry.catalogue[i.id] case final c?)
       // stock managed: products (#4547), priced in the catalogue the till reads, listed under Stock, not among the services
-      ServiceItem(id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true, stockable: true),
+      ServiceItem(
+        id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true, stockable: true,
+        // one table of services on the server: the switch the item starts with stands here too
+        sellable: i.id != 'demo-item-cloths',
+      ),
 ];
 
 /// What waits of a price deal ends with its request [e]: it applies when

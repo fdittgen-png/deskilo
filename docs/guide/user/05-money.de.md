@@ -1207,7 +1207,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
 
-**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
+**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Kontozugang für einen Rechnungskunden](help:user.money.customers.access) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked) · [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
@@ -1535,6 +1535,58 @@ Ihr Kunde bestellt mit den Nummern, die er selbst verwendet. Sie möchten Ihren 
 
 **Siehe auch:** [Angebote](help:user.money.quotes) · [Kundenaufträge](help:user.money.orders) · [Waren getrennt von der Rechnung liefern](help:user.money.goods-delivery)
 
+<!-- anchor: user.money.orders.linked -->
+### Bestellungen mit verbundenen Betrieben
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihr Kunde oder Ihr Lieferant nutzt ebenfalls DesKilo, und Ihr Angebot, Ihr Auftrag oder Ihre Bestellung soll dort ankommen, ohne noch einmal eingegeben zu werden.
+
+Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere der Lieferant (siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link)). Beide haben **Bestellungen mit verbundenen Betrieben** unter [Funktionen](app:/features) eingeschaltet. Für ein Angebot oder einen Auftrag brauchen Sie das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, für eine Bestellung das Recht **Lieferantenrechnungen erfassen**.
+
+<!-- image: user-money-orders-linked -->
+
+**Schritte**
+
+1. Senden Sie das Angebot, bestätigen Sie den Auftrag oder senden Sie die Bestellung wie immer. Die Seite hat dann eine Karte mit dem Namen des verbundenen Betriebs.
+2. Wählen Sie **An … in DesKilo senden**. Ist der Kunde oder Lieferant mit mehreren Betrieben verknüpft, gibt es für jeden eine Schaltfläche. Der andere Betrieb liest die Bedingungen: die Nummer, die Positionen mit Mengen und Nettopreisen und die Tage. Sonst liest er nichts von dem Dokument.
+3. Die Karte sagt, wo das Dokument steht: seit wann es wartet und in welcher Fassung, dass es angenommen wurde, dass es zurückgesendet wurde und warum, oder dass die Verknüpfung beendet ist.
+4. Hat das Dokument eine neue Fassung, wählen Sie **Neue Fassung senden**. Bis dahin hat der andere Betrieb die vorige.
+
+**Gut zu wissen**
+
+- **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**.
+- **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
+- **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
+- **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
+
+**Siehe auch:** [Von verbundenen Betrieben gesendet](help:user.money.orders.received) · [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Angebote](help:user.money.quotes)
+
+<!-- anchor: user.money.orders.received -->
+### Von verbundenen Betrieben gesendet
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verbundener Lieferant hat Ihnen ein Angebot oder einen Auftrag gesendet, oder ein verbundener Kunde hat bei Ihnen bestellt. Sie lesen es, antworten, und Ihr eigener Beleg entsteht daraus.
+
+<!-- image: user-money-orders-received -->
+
+**Schritte**
+
+1. Öffnen Sie [Bestellungen](app:/money/purchase-orders) für das, was ein Lieferant gesendet hat, oder [Kundenaufträge](app:/money/orders) für das, was ein Kunde gesendet hat. Es steht über der Liste unter **Von verbundenen Betrieben gesendet**, mit der Nettosumme. Gehören Sie zu mehreren Betrieben, zählt **Wartet auf Sie** in Ich es zu dem, was in diesem Betrieb zu entscheiden ist.
+2. Tippen Sie darauf, um die Positionen, die Nettosumme und die Tage zu lesen. Wurde es mehr als einmal gesendet, sagt **Fassungen**, was jede Fassung geändert hat.
+3. Wählen Sie **Annehmen**. Ihr eigenes Dokument entsteht: aus einem Angebot Ihre Bestellung, die schon als **Gesendet** geführt wird; aus einem Auftrag der Entwurf einer Bestellung; aus einer Bestellung der Entwurf eines Auftrags.
+4. Oder wählen Sie bei einem Angebot **Um Änderung bitten**, sonst **Zurücksenden**, und schreiben Sie den Grund unter **Was sich ändern soll**. Der andere Betrieb liest ihn und kann eine neue Fassung senden.
+
+**Gut zu wissen**
+
+- **Wer antworten darf.** Wer den Beleg schreiben darf: mit dem Recht **Lieferantenrechnungen erfassen** auf das, was Lieferanten senden, mit **Rechnungen ausstellen & Zahlungen zuordnen** auf das, was Kunden senden. Andere sehen es nicht.
+- **Zu meinen Artikeln hinzufügen.** Eine Position eines Lieferanten, die noch keiner Ihrer Artikel ist, wird es mit **Zu meinen Artikeln hinzufügen**. Der Artikel steht nicht zum Verkauf: Geben Sie ihm einen Verkaufspreis und schalten Sie **Kann verkauft werden** ein, wenn Sie ihn verkaufen möchten. Nennt der Lieferant eine Artikelnummer, findet die nächste Bestellung den Artikel von selbst. Die Schaltfläche gibt es, solange **Lager: Artikel, Orte, Lieferungen, Bewegungen** eingeschaltet ist, für alle, die auch die Leistungen und das Lager verwalten dürfen, und nicht bei einer Leistung.
+- **Eine neue Fassung, während Sie lesen.** Die Seite zeigt sie und sagt es. Nichts ist beantwortet, bis Sie diese Fassung beantworten.
+- **In der Demo** wartet, mit dem Blick von **Inhaber**, ein zweimal gesendetes Angebot von Kessler Conseil bei den Bestellungen des Atelier du Marché.
+
+**Siehe auch:** [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked) · [Eine Lieferung erfassen](help:user.money.purchases.delivery) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
+
 <!-- anchor: user.money.lines.service -->
 ### Eine Zeile aus Ihren Leistungen wählen
 
@@ -1607,6 +1659,8 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 **Die Vorlage.** Ihre erste Zeile benennt die Spalten; lassen Sie sie, wie sie ist. Die zwei Zeilen darunter beginnen mit # und werden nicht gelesen: die Titel in Ihrer Sprache und ein Beispiel. Schreiben Sie Ihre eigenen Zeilen darunter.
 
 **Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
+
+**Artikel ohne Preis.** Eine Zeile mit leerem Preis wird als nicht verkäuflich übernommen. Das Ergebnis sagt, wie viele es sind, und nennt die ersten. Schreiben Sie 0 für das, was kostenlos ist. Möchten Sie einen solchen Artikel später verkaufen, öffnen Sie ihn, wählen **Artikel bearbeiten** und schalten **Ich verkaufe das** ein: Das Formular fragt nach dem Preis.
 
 **Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
 
@@ -1697,6 +1751,7 @@ Sie möchten eine Liste, die für jeden Artikel und jede Variante sagt, was es i
 Öffnen Sie **Lager → Artikel**. Jeder Artikel zeigt seinen Namen, seinen Preis, den Bestand und seinen festen Lagerort, und ein Abzeichen, wenn dem Artikel etwas fehlt: *Niedriger Bestand* oder *Kein Preis*. Auf einem Telefon ist jeder Artikel eine Karte; auf einem quer gehaltenen Tablet oder einem Computer stehen die Artikel in einer Tabelle mit den Spalten **Name**, **Preis inkl. MwSt.**, **MwSt.**, **Bestand**, **Fester Lagerort**, **Gruppe** und **Status**, sortiert per Klick auf **Name**, **Preis inkl. MwSt.** oder **Bestand**. Ein Betrieb, der keine MwSt. berechnet, sieht **Preis** und keine Spalte **MwSt.** Ein Klick auf einen Artikel öffnet ihn, um alles über ihn zu sehen und zu ändern ([Die Seite eines Artikels](help:user.money.stock.item)); Sie können auch direkt in der Liste handeln ([Einen Artikel aus der Liste bearbeiten](help:user.money.stock.actions)).
 
 - **Filtern** Sie nach einem Lagerort, um zu sehen, was dort und darunter eingelagert ist, oder wählen Sie den Chip *Ohne festen Lagerort*, um zu sehen, was keinen hat. Der Chip erscheint nur, solange Sie mehr als einen Ort haben, ebenso das graue *Kein fester Lagerort* bei einem Artikel: Es ist keine Warnung.
+- **Nicht verkauft und kostenlos.** Ein Artikel, den Sie nicht verkaufen, zeigt **Nicht verkauft** statt eines Preises. Der Chip *Kostenlos* behält die aktiven Artikel, die Sie zum Preis von 0 verkaufen; *Alle Artikel* bringt die anderen zurück.
 - **Suchen** Sie nach Name, Barcode oder Adresse. Einen Barcode in die Suche eingeben oder scannen und bestätigen öffnet diesen Artikel.
 - Lange Listen werden seitenweise geladen: Wählen Sie *Mehr anzeigen*.
 - Solange es keinen Artikel gibt, sagt die Seite *Noch keine Artikel. Fügen Sie hinzu, was Sie verkaufen oder auf Lager halten.* und bietet **Artikel hinzufügen** an.
@@ -1730,19 +1785,11 @@ Sie möchten alles über einen Artikel an einem Ort sehen und jeden Teil dort ä
 
 Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel** an: Er öffnet sich als eigene Seite. Auf einem quer gehaltenen Tablet oder einem Computer klicken Sie auf seine Zeile oder drücken auf ihr die Eingabetaste: Er öffnet sich neben der Liste, die ihre Suche, Filter und das Häkchen behält. Die Adresse nennt den geöffneten Artikel: Ein Link oder erneutes Laden öffnet denselben, und Zurück schließt ihn. Jeder Teil der Seite hat seine eigene Aktion, benannt nach dem, was sie ändert:
 
-- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Artikel bearbeiten** öffnet das Formular mit demselben Namen.
+- **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Artikel bearbeiten** öffnet [das Formular mit demselben Namen](help:user.money.stock.item-form).
 - **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
 - **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
 - **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
 - **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten. Der Preis steht in der Währung der Bestellungen bei diesem Lieferanten, sonst in der Ihres Betriebs; **Andere Währung** ändert sie. Die Liste sagt, was jeder Lieferant verlangt, zum Beispiel **Atelier Plume · AP-204 · 215,00 € je Stück · 5 Tage**. **Diesen Artikel nicht mehr verwenden** gilt sofort, und **Rückgängig** nimmt es zurück: Ein solcher Artikel steht unter **Nicht mehr verwendet**, schlägt weder Preis noch Bestellung vor, und **Diesen Artikel wieder verwenden** holt ihn zurück.
-
-**Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
-
-- **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
-- **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
-- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
-- **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
-- **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
 **Gut zu wissen**
 
@@ -1752,6 +1799,37 @@ Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel*
 - Nach dem Speichern zeigt die Seite den neuen Wert sofort, die Liste ebenso.
 
 **Siehe auch:** [Das Artikelregister](help:user.money.stock.registry) · [Artikelgruppen](help:user.money.stock.groups)
+
+<!-- anchor: user.money.stock.item-form -->
+### Neuer Artikel und Artikel bearbeiten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkaufen, einkaufen oder beides.
+
+**Neuer Artikel** und **Artikel bearbeiten** sind ein Formular. Es fragt nach dem Namen, danach, ob Sie den Artikel verkaufen und einkaufen, nach dem **Preis inkl. MwSt.** mit dem **Steuersatz** daneben, worin der Artikel **gezählt** wird, dem Barcode und dem Heimatort. Unter dem Preis steht, was vor der Steuer bleibt, schon während Sie tippen; ein Unternehmen, das keine MwSt. berechnet, sieht einen Preis und keinen Satz. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels und, wenn es nur einen Ort gibt, mit diesem.
+
+**Wofür der Artikel da ist.** Zwei Schalter sagen es; bei einem neuen Artikel sind beide an.
+
+- **Ich verkaufe das** bietet den Artikel in einer Rechnung, einem Angebot und einem Auftrag an, und an der Kasse. Schalten Sie es aus für das, was Sie selbst verbrauchen: Das Formular fragt dann nach keinem Preis, und die Liste sagt **Nicht verkauft**. Ein früherer Preis bleibt erhalten und steht wieder da, wenn Sie den Schalter einschalten.
+- **Ich kaufe das ein** bietet den Artikel in einer Bestellung und in einer Lieferantenrechnung an.
+- Eine Zeile, die den Artikel schon hat, behält ihn und sagt **Wird nicht mehr verkauft** oder **Wird nicht mehr eingekauft**. An dem, was Sie geschrieben haben, ändert sich nichts.
+
+**Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.
+
+**Was bleibt, wie es ist.** Sobald sich der Bestand bewegt hat, können Sie nicht mehr ändern, worin der Artikel gezählt wird, und auch seine Nachverfolgung nicht. Das Formular und **Einheiten, Codes und Verfolgung bearbeiten** sagen, seit wann.
+
+**Ein Code, der schon vergeben ist.** Hat ein anderer Artikel den Code bereits, nennt das Formular diesen Artikel. **Öffnen** zeigt ihn über Ihrem Formular, das behält, was Sie eingegeben haben.
+
+**Aus einer Bestellung.** Die Liste **Katalogartikel** einer Zeile endet mit **Neuer Artikel**, das dieses Formular öffnet, und **Neue Leistung** für das, was Sie nicht im Bestand führen. Ihre Rolle entscheidet, was davon Sie sehen. Was Sie anlegen, steht sofort in der Zeile. Fehlt ein Artikel in der Liste, ist sein Schalter **Ich kaufe das ein** aus: Die Bestellung sagt unter ihren Zeilen, wie viele Artikel nicht eingekauft werden, und **Artikel** führt Sie zu ihnen.
+
+- **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
+- **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
+- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
+- **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
+
+**Siehe auch:** [Die Seite eines Artikels](help:user.money.stock.item) · [Das Artikelregister](help:user.money.stock.registry)
 
 <!-- anchor: user.money.stock.groups -->
 ### Artikelgruppen

@@ -126,7 +126,8 @@ select is(pg_temp.save_item(1, 301, 3, 510, '{"inventory_unit": "kg"}') like 'ER
 select is(pg_temp.save_item(1, 301, 3, 512, '{"units": [{"unit": "carton", "factor_num": 10, "factor_den": 1}], "codes": [{"code": "BEAN-1", "kind": "own"}, {"code": "4006381333931", "kind": "gtin", "unit": "carton"}]}'),
   jsonb_build_object('item_id', pg_temp.u(301), 'revision', 4, 'replayed', false)::text, 'an own code and a valid GTIN on a package unit are saved');
 select is(pg_temp.save_item(1, 302, 2, 513, '{"units": [{"unit": "glass", "factor_num": 1, "factor_den": 5}], "codes": [{"code": "BEAN-1", "kind": "own"}]}'),
-  'ERR DKG11 {"field": "codes[0].code", "reason": "code_duplicate"}', 'a code another item of the business has is refused');
+  'ERR DKG11 {"field": "codes[0].code", "reason": "code_duplicate", "item_id": "00000000-0000-4000-8000-000000000301", "item_name": "Beans"}',
+  'a code another item of the business has is refused, with that item');
 select is(pg_temp.save_item(3, 303, 1, 514, '{"codes": [{"code": "BEAN-1", "kind": "own"}]}', 102),
   jsonb_build_object('item_id', pg_temp.u(303), 'revision', 2, 'replayed', false)::text, 'the same code in another business does not collide');
 select is(pg_temp.save_item(1, 302, 2, 515, '{"units": [{"unit": "glass", "factor_num": 1, "factor_den": 5}], "codes": [{"code": "1234567", "kind": "gtin"}]}'),

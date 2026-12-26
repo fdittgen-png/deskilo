@@ -10,7 +10,8 @@ import 'project_schedule_providers.dart';
 
 /// The reads of the projects feature that show each table.
 final projectsInvalidations = [
-  InvalidationContribution(const ['freelance_projects', 'project_entries'], [projectBookProvider]),
+  InvalidationContribution(const ['freelance_projects'], [projectListProvider]),
+  InvalidationContribution(const ['project_entries'], [projectWorkProvider, projectDatedWorkProvider]),
   // a decision on a member's time is an event: the member's page follows it, and so does the project it counts for
   InvalidationContribution(const ['freelance_projects', 'project_entries', 'events'], [memberTimeProvider]),
   // an invoice issued, voided, credited or paid moves the sales on and changes what is unpaid; an order, a purchase order

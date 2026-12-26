@@ -5,10 +5,12 @@
 // group's. The inventory unit is shown fixed, with its reason, once the stock has moved.
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/group_unit_defaults.dart';
 import '../domain/stock_config.dart';
+import 'stock_item_form_fields.dart';
 import 'stock_unit_picker.dart';
 
 /// What the editor holds of the sale and purchase unit while it is open; [change] says what a save has to write.
@@ -68,7 +70,7 @@ class ItemUnitsDraft {
         key: const ValueKey('stock-item-inventory-unit'),
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.stockEditInventoryUnit),
-        subtitle: config.hasMovements ? Text(l10n.stockEditInventoryUnitFixed, style: Theme.of(context).textTheme.bodySmall) : null,
+        subtitle: Text(stockUnitFixedText(l10n, appFormatOf(context), config.movedSince), style: Theme.of(context).textTheme.bodySmall),
         trailing: Text(config.inventoryUnit),
       ),
     ];

@@ -3862,7 +3862,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
 
-**See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
+**See also:** [Billing customers](#billing-customers) · [Account access for a billing customer](#account-access-for-a-billing-customer) · [An invoice of a linked business](#an-invoice-of-a-linked-business) · [Orders with linked businesses](#orders-with-linked-businesses)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Send an invoice straight to a linked business
@@ -4190,6 +4190,58 @@ Your customer orders by the numbers they use themselves. You want to find your a
 
 **See also:** [Quotes](#quotes) · [Sales orders](#sales-orders) · [Deliver goods apart from the invoice](#deliver-goods-apart-from-the-invoice)
 
+<!-- anchor: user.money.orders.linked -->
+### Orders with linked businesses
+
+**Audience:** Administrator · Owner
+
+Your customer or your supplier also uses DesKilo, and your quote or order should arrive there without being typed a second time.
+
+The two businesses are linked both ways: one is the customer, the other the supplier (see [Work with a linked business](#work-with-a-linked-business)). Both have switched on **Orders with linked businesses** in [Features](https://fdittgen-png.github.io/deskilo/#/features). For a quote or a sales order you need the right **Issue invoices & match payments**, for a purchase order the right **Capture supplier bills**.
+
+<!-- image: user-money-orders-linked -->
+
+**Steps**
+
+1. Send the quote, confirm the sales order or send the purchase order as ever. Its page then has a card with the name of the linked business.
+2. Choose **Send to … in DesKilo**. If the customer or supplier is linked with several businesses, there is one button for each. The other business reads the terms: the number, the lines with their quantities and net prices, and the days. It reads nothing else of the document.
+3. The card says where the document stands: since when it waits and in which version, that it was accepted, that it was sent back and why, or that the link has ended.
+4. When the document has a new revision, choose **Send the new version**. Until then the other business has the version before.
+
+**Good to know**
+
+- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever.
+- **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
+
+**See also:** [Sent by linked businesses](#sent-by-linked-businesses) · [Work with a linked business](#work-with-a-linked-business) · [Quotes](#quotes)
+
+<!-- anchor: user.money.orders.received -->
+### Sent by linked businesses
+
+**Audience:** Administrator · Owner
+
+A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it.
+
+<!-- image: user-money-orders-received -->
+
+**Steps**
+
+1. Open [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) for what a supplier sent, or [Sales orders](https://fdittgen-png.github.io/deskilo/#/money/orders) for what a customer sent. It stands above the list, under **Sent by linked businesses**, with its net total. If you belong to several businesses, **Needs you** in Me counts it among what is to decide in this one.
+2. Tap it to read the lines, the net total and the days. If it was sent more than once, **Versions** says what each version changed.
+3. Choose **Accept**. Your own document is made: from a quote your purchase order, which already reads **Sent**; from a sales order the draft of a purchase order; from a purchase order the draft of a sales order.
+4. Or choose **Ask for a change** on a quote, **Send back** on an order, and write the reason under **What should change**. The other business reads it and can send a new version.
+
+**Good to know**
+
+- **Who may answer.** Whoever may write the order: with the right **Capture supplier bills** what suppliers sent, with **Issue invoices & match payments** what customers sent. Others do not see it.
+- **Add to my items.** A line of a supplier that is not one of your items yet becomes one with **Add to my items**. The item is not for sale: give it a sales price and switch on **Can be sold** when you want to sell it. If the supplier gives an article code, the next order finds the item by itself. The button is there while **Stock: items, places, deliveries, moves** is on, for whoever may also manage the services and the stock, and not on a line for a service.
+- **A new version while you read.** The page shows it and says so. Nothing is answered until you answer that version.
+- **In the demo,** looking through **The owner**, a quote of Kessler Conseil that was sent twice waits in the purchase orders of Atelier du Marché.
+
+**See also:** [Orders with linked businesses](#orders-with-linked-businesses) · [Record a delivery](#record-a-delivery) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
+
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services
 
@@ -4262,6 +4314,8 @@ You come from another program and want your customers, suppliers and goods here 
 **The template.** Its first row names the columns; leave it as it is. The two rows below it begin with # and are not read: the titles in your language, and an example. Write your own lines below them.
 
 **Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
+
+**Items without a price.** A line whose price is empty comes in as not for sale. The result says how many there are and names the first ones. Write 0 for what is free of charge. To sell such an item later, open it, choose **Edit item** and switch on **I sell this**: the form asks for the price.
 
 **Old and new numbers.** When customers, suppliers or items have been added, **Save old and new numbers** gives you a table with the number in the old system beside the number now. For an item it is the barcode.
 
@@ -4352,6 +4406,7 @@ You want one list that says, for every item and variant, what it is, what it cos
 Open **Stock → Items**. Each item shows its name, its price, what is on hand and its home place, and a badge when the item needs something: *Low stock* or *No price*. On a phone each item is a card; on a tablet held sideways or a computer the items are a table with the columns **Name**, **Price incl. VAT**, **VAT**, **On hand**, **Home place**, **Group** and **Status**, sorted by a click on **Name**, **Price incl. VAT** or **On hand**. A business that charges no VAT sees **Price** and no column **VAT**. One click on an item opens it, to see and change everything about it ([An item's page](#an-items-page)); you can also act on it from the list ([Acting on an item from the list](#acting-on-an-item-from-the-list)).
 
 - **Filter** by a place to see what is homed in it and in the places below it, or choose the chip *Without a home place* to see what has none. The chip appears only while you have more than one place, and so does the grey *No home place* on an item: it is no warning.
+- **Not sold and free of charge.** An item you do not sell shows **Not sold** in place of a price. The chip *Free of charge* keeps the active items you sell at a price of 0; *All items* brings the others back.
 - **Search** by name, barcode or address. Typing or scanning a barcode into the search and confirming opens that item.
 - Long lists load by pages: choose *Show more*.
 - While there is no item, the page says *No items yet. Add what you sell or keep in stock.* and offers **Add an item**.
@@ -4385,19 +4440,11 @@ You want everything about one item in one place, and to change each part where y
 
 Tap an item's card in **Stock → Items** on a phone: it opens as a page of its own. On a tablet held sideways or a computer, click its line or press Enter on it: it opens beside the list, which keeps its search, filters and tick. The address names the item that is open: a link or a reload opens the same one, and going back closes it. Each part of the page has its own action, named for what it changes:
 
-- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit item** opens the form of the same name.
+- **Overview**: the price, the VAT, the unit, the barcode and the last known cost. **Edit item** opens [the form of the same name](#new-item-and-edit-item).
 - **Stock**: what is on hand and the home place, of the item or of each variant, and **Where it is**: the first places that hold it (**See every place** lists them all). **Change home place** says where the item belongs: its aisle, shelf or bin. It is advice for putting away, counting and picking: stock may sit elsewhere, and changing it moves nothing. **Edit units, codes and tracking** opens the item's stock settings.
 - **Group and tags**, where the business uses them: the group the item is in. **Change group** moves it and shows where each setting comes from; **Edit tags** binds or retires its tags.
 - **Variants**: the variants on sale, with their own prices. **Edit variants** adds or changes them.
 - **Supplier items**: the supplier articles that name this item. **Edit supplier items** maps another one. An article that names no unit of its own follows the unit its item's group buys it in; the picker's first choice, **From the item's group**, is the way back to the group. **What to order** and the draft order made from it buy in that unit, in whole units. The price stands in the currency of the supplier's orders, else in your business's own; **Other currency** changes it. The list says what each supplier charges, for example **Atelier Plume · AP-204 · €215.00 per piece · 5 days**. **Stop using this article** takes effect at once, and **Undo** takes it back: a stopped article stands under **No longer used**, proposes no price and no order, and **Use this article again** brings it back.
-
-**New item** and **Edit item** are one form. It asks the name, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
-
-- **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
-- **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
-- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
-- **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
-- **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
 **Good to know**
 
@@ -4407,6 +4454,37 @@ Tap an item's card in **Stock → Items** on a phone: it opens as a page of its 
 - After a save the page shows the new value at once, and so does the list.
 
 **See also:** [The item registry](#the-item-registry) · [Item groups](#item-groups)
+
+<!-- anchor: user.money.stock.item-form -->
+### New item and Edit item
+
+**Audience:** Administrator · Owner
+
+You want to say what an item is, what it costs, and whether you sell it, buy it or both.
+
+**New item** and **Edit item** are one form. It asks the name, whether you sell and buy the item, the **Price incl. VAT** with the **VAT rate** beside it, what the item is **Counted in**, its barcode and its home place. Under the price stands what is left before VAT, worked out as you type; a business that charges no VAT sees a price and no rate. A new item starts with the rate of the item made last, and with the only place where there is just one.
+
+**What the item is for.** Two switches say it, and a new item starts with both on.
+
+- **I sell this** offers the item on an invoice, a quote and an order, and in the till. Switch it off for what you use up yourself: the form asks no price then, and the list says **Not sold**. A price from before is kept and is there again when you switch it on.
+- **I buy this** offers the item on a purchase order and on a supplier bill.
+- A line that has the item already keeps it and says **No longer sold** or **No longer bought**. Nothing you have written changes.
+
+**The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.
+
+**What stays as it is.** Once stock has moved, you can no longer change what the item is counted in, nor its tracking. The form and **Edit units, codes and tracking** say since when.
+
+**A code that is in use.** When another item has the code already, the form names that item. **Open it** shows it over your form, which keeps what you typed.
+
+**From a purchase order.** The list **Catalogue item** of a line ends with **New item**, which opens this form, and **New service** for what you do not keep in stock. Your role decides which of them you see. What you make stands on the line at once. If an item is missing from the list, its switch **I buy this** is off: the order says under its lines how many items are not bought, and **Items** takes you to them.
+
+- **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
+- **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
+- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
+- **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
+
+**See also:** [An item's page](#an-items-page) · [The item registry](#the-item-registry)
 
 <!-- anchor: user.money.stock.groups -->
 ### Item groups
@@ -8263,11 +8341,38 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 
 - The legal rule for services: on receipts in France; the month the service is performed in Germany and Spain, advance payments when received; the invoice or the payment, whichever comes first, in Italy, the United Kingdom and Canada; the invoice in Switzerland.
 - On receipts, an invoice paid in instalments falls into as many periods as it had payments. A credit note counts when it is issued (on receipts, when refunded), never in the period of the invoice it corrects.
-- The choice is printed on every invoice and drives the [VAT declaration](#preparing-the-vat-return), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows receipts, and its owner is told once.
+- The choice is printed on every invoice and drives the [VAT declaration](#preparing-the-vat-return), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows payments for services and deliveries for goods, and its owner is told once.
 - Which option applies to you is a tax question for your accountant.
 - An invoice keeps the rule it printed: one issued on receipts waits for the money, one that printed the option for the debits is due when issued, whatever the space chooses later.
 
-**See also:** [Preparing the VAT return](#preparing-the-vat-return)
+**See also:** [Preparing the VAT return](#preparing-the-vat-return) · [Goods and services in France](#goods-and-services-in-france)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Goods and services in France
+
+**Audience:** Owner
+
+You sell goods and services in France and want to know in which month the VAT of each falls due. They follow two different days, also when one invoice holds both:
+
+- Goods: with their delivery, even while the invoice is unpaid.
+- Services: when they are paid. A payment of part of the invoice counts for the services by their share of it.
+- A deposit: when it is paid, also for goods.
+
+**Steps**
+
+1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity). In **VAT falls due**, keep **Services when paid, goods on delivery**. If you opted for the debits, choose **On invoices (accrual)**: goods and services then have one day, that of the invoice.
+2. Invoice goods and services as you like, apart or together.
+3. Open [VAT declaration](https://fdittgen-png.github.io/deskilo/#/vat-declarations) and prepare the month: it holds the goods delivered in it and the money received for services.
+
+For example, an invoice of December holds €600.00 of goods and €600.00 of services, VAT of 20 % included, and half of it is paid in January. The VAT due is €100.00 in December, for the goods, and €50.00 in January, for half of the services. The last €50.00 follow with the rest of the money.
+
+**Good to know**
+
+- The invoice says it in French. With services only: "TVA acquittée sur les encaissements." With goods and services: "TVA sur les prestations de services acquittée sur les encaissements." With goods only, it says nothing about the day.
+- An invoice issued before this rule keeps the one it printed. A credit note follows the invoice it credits.
+- The rule follows the official French texts (CGI, art. 269, 2). No professional has confirmed it yet: have your accountant confirm it for your business.
+
+**See also:** [When VAT falls due](#when-vat-falls-due) · [Preparing the VAT return](#preparing-the-vat-return)
 
 <!-- anchor: user.money.vat.account -->
 ### VAT account
@@ -8801,7 +8906,7 @@ You want your invoices to look like yours: logo, layout, wording.
 - The template changes the PDF only. The e-invoice XML is never touched.
 - An issued invoice keeps the original it was issued with: a template changed later changes only the invoices issued after it. Pictures that make an invoice larger than an original may be keep its original from being kept; use smaller pictures.
 - Anyone with permission to design documents can do this.
-- A template that does not render never blocks a document: the built-in layout takes over.
+- A template that does not render never blocks a document: the built-in layout takes over. It prints the lines required by law under the totals, such as when the VAT falls due, the payment terms and the late penalties; so do regrouped invoices printed behind an invoice.
 
 **See also:** [The report editor](#the-report-editor)
 

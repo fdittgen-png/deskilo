@@ -12,6 +12,7 @@ import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, clientRecordsOfferedProvider, clientRecordsOpenerProvider, featureSheetsProvider,
         memberProfileOpenerProvider, settingEditOpenerProvider;
+import '../core/navigation/needed_function.dart' show neededFunctionsProvider;
 import '../core/navigation/note_money_records.dart';
 import '../core/state/keeps_shown_people.dart';
 import '../core/state/settled_value.dart';
@@ -54,7 +55,7 @@ import '../features/money/providers/standalone_invoice_providers.dart' show invo
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
-import '../features/projects/providers/project_providers.dart' show projectBookProvider;
+import '../features/projects/providers/project_providers.dart' show projectListProvider;
 import '../features/stock/application/save_agreed_article.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
@@ -86,6 +87,7 @@ import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
 import 'item_customer_codes.dart';
 import 'member_time_deciders.dart';
+import 'needed_functions.dart';
 import 'received_invoices_wiring.dart';
 import 'shell/start_page_menu.dart';
 import 'stock_expiry_print.dart';
@@ -145,6 +147,8 @@ final List<Override> featureSheetsFromApp = [
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
+  // A button whose work needs a second function says which one while it is off (money and the studio never import the switch).
+  neededFunctionsProvider.overrideWithValue(const SwitchedFunctions()),
   // Credit notes met while they are off are switched on from the invoice.
   creditNotesSwitchOnProvider.overrideWithValue(switchCreditNotesOn),
   // The places credited goods can be put at (money never imports the stock).
@@ -224,6 +228,15 @@ final List<Override> featureSheetsFromApp = [
             onServiceSettings: onServiceSettings,
           ),
   ),
+  // a new item from an order to a supplier is made in the same form; the server asks for both rights
+  newGoodsFormProvider.overrideWith((ref) {
+    final held = ref.watch(myPermissionsProvider);
+    return ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement) &&
+            held.contains(WorkspacePermission.manageStock) &&
+            held.contains(WorkspacePermission.manageServices)
+        ? (context, page, {required workspaceId}) => StockItemForms.openNew(context, page, workspaceId)
+        : null;
+  }),
   serviceSaleUnitSaverProvider.overrideWith(
     (ref) => ({required workspaceId, required serviceId, required unit}) async {
       final commands = ref.read(stockConfigCommandsProvider);
@@ -270,12 +283,12 @@ final List<Override> featureSheetsFromApp = [
       return true;
     };
   }),
-  // The projects a project order may name: the project book's (money never imports the projects).
+  // The projects a project order may name: the project list's (money never imports the projects).
   orderProjectChoicesProvider.overrideWith((ref, workspaceId) async {
     // a failure is handed on at once: the book's own next tries would hold its future back
-    final read = ref.watch(projectBookProvider(workspaceId));
+    final read = ref.watch(projectListProvider(workspaceId));
     if (read.error case final error?) Error.throwWithStackTrace(error, read.stackTrace ?? StackTrace.empty);
-    final book = await ref.watch(projectBookProvider(workspaceId).future);
+    final book = await ref.watch(projectListProvider(workspaceId).future);
     return [
       for (final p in book.projects)
         OrderProjectChoice(
@@ -289,7 +302,7 @@ final List<Override> featureSheetsFromApp = [
     ];
   }),
   orderServerSchemaProvider.overrideWith((ref) => ref.watch(currentWorkspaceSchemaProvider)),
-  orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectBookProvider(workspaceId))),
+  orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectListProvider(workspaceId))),
   // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
   itemRatesInForceProvider.overrideWith((ref, workspaceId) async {
     if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return const {};

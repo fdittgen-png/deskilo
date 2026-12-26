@@ -161,8 +161,9 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-/// The app of [business] open before whoever holds [permissions].
-Future<void> _start(WidgetTester tester, _Business business, Size size, Set<WorkspacePermission> permissions) async {
+/// The app of [business] open before whoever holds [permissions]. Every function is on, unless a [workspace] brings its own.
+Future<void> _start(WidgetTester tester, _Business business, Size size, Set<WorkspacePermission> permissions,
+    {FakeWorkspaceRepository? workspace}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -170,6 +171,7 @@ Future<void> _start(WidgetTester tester, _Business business, Size size, Set<Work
   await tester.pumpWidget(ProviderScope(
     overrides: [
       ...standardTestOverrides(
+        workspace: workspace ?? _withInvoices(invoices: true),
         money: business.money,
         sessionRoomReservations: business.port,
         sessionResources: InMemorySessionResources(offered: (_, _) async => true, practitioners: const {
@@ -178,7 +180,7 @@ Future<void> _start(WidgetTester tester, _Business business, Size size, Set<Work
       ),
       billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()
         ..seed('ws-1', const BillingParty(subjectId: 'c-yoga', revision: 1, draft: BillingPartyDraft(company: 'Brandt Yoga')))),
-      enabledFeaturesSyncProvider.overrideWithValue(_features),
+      if (workspace == null) enabledFeaturesSyncProvider.overrideWithValue(_features),
       // like every member they may book a place, so the app opens on the plan, where the menu is
       myPermissionsProvider.overrideWithValue({WorkspacePermission.makeReservations, ...permissions}),
       // a phone's browser: the menu is the drawer
@@ -190,8 +192,9 @@ Future<void> _start(WidgetTester tester, _Business business, Size size, Set<Work
 }
 
 /// The reservation of [business] open before whoever holds [permissions]: Emil on his own page, Ada on the roster.
-Future<void> _open(WidgetTester tester, _Business business, Size size, Set<WorkspacePermission> permissions) async {
-  await _start(tester, business, size, permissions);
+Future<void> _open(WidgetTester tester, _Business business, Size size, Set<WorkspacePermission> permissions,
+    {FakeWorkspaceRepository? workspace}) async {
+  await _start(tester, business, size, permissions, workspace: workspace);
   final own = business.caller.practitionerId != null;
   final day = business.startsAt.toIso8601String().substring(0, 10);
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first))
@@ -200,6 +203,11 @@ Future<void> _open(WidgetTester tester, _Business business, Size size, Set<Works
   if (!own) await _tap(tester, find.textContaining('Treatment room ·'));
   expect(_key('room-hold-sheet'), findsOneWidget);
 }
+
+/// A business with every function, and the invoices to customers [invoices].
+FakeWorkspaceRepository _withInvoices({required bool invoices}) => FakeWorkspaceRepository.withWorkspace(
+  featureFlags: {for (final f in _features) f.dbKey: true, WorkspaceFeature.standaloneInvoicing.dbKey: invoices},
+);
 
 /// The page of the rooms reserved on the day of [business], reached from the menu.
 Future<void> _findRooms(WidgetTester tester, _Business business) async {
@@ -352,6 +360,31 @@ void main() {
         business.lacks = null;
         await _tap(tester, _key('room-hold-invoice-now'));
         expect(business.money.invoices, hasLength(1));
+      });
+
+      testWidgets('with the invoices to customers off the button says so, and invoices after switching them on', (tester) async {
+        final business = _Business(_emil, customers: _linked);
+        final workspace = _withInvoices(invoices: false);
+        await _open(tester, business, size, {..._invoices, WorkspacePermission.manageConfiguration}, workspace: workspace);
+        expect(find.text('Needs Standalone invoices, which is switched off.'), findsOneWidget);
+        expect(tester.widget<ButtonStyleButton>(_key('room-hold-invoice-now')).enabled, isFalse);
+        await _tap(tester, _key('feature-needed-switch-on-standaloneInvoicing'));
+        expect(workspace.flagWrites.single, {'standaloneInvoicing': true});
+        await _tap(tester, _key('room-hold-invoice-now'));
+        expect(business.money.invoices, hasLength(1));
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('invoices to customers switched off meanwhile: the sentence comes instead of an error', (tester) async {
+        final business = _Business(_emil, customers: _linked)..lacks = 'invoice_feature_disabled';
+        final workspace = _withInvoices(invoices: true);
+        await _open(tester, business, size, _invoices, workspace: workspace);
+        await workspace.setFeatureFlags('ws-1', {'standaloneInvoicing': false});
+        await _tap(tester, _key('room-hold-invoice-now'));
+        expect(find.textContaining('The owner of the business can switch it on'), findsOneWidget);
+        expect(_key('room-hold-invoice-problem'), findsNothing);
+        expect(_key('feature-needed-switch-on-standaloneInvoicing'), findsNothing);
+        expect(business.money.invoices, isEmpty);
       });
 
       testWidgets('before the room was used there is no invoice to make', (tester) async {

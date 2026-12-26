@@ -302,7 +302,9 @@ class DemoTakeOnRecords implements InMemoryTakeOnRecords {
     final barcode = _value(row, 'barcode');
     final draft = NewStockItemDraft(
       name: _value(row, 'name'),
-      priceCents: _value(row, 'price').isEmpty ? 0 : _minor(_amount(row, 'price'), _one),
+      // without a price it is not on sale, as the server takes it
+      priceCents: _value(row, 'price').isEmpty ? null : _minor(_amount(row, 'price'), _one),
+      sellable: _value(row, 'price').isNotEmpty,
       inventoryUnit: _value(row, 'unit').isEmpty ? 'piece' : _value(row, 'unit'),
       vatRateId: [
         for (final rate in stores.vatRates)
@@ -322,7 +324,7 @@ class DemoTakeOnRecords implements InMemoryTakeOnRecords {
       known.id,
       on: true,
       name: draft.name,
-      priceCents: draft.priceCents,
+      priceCents: draft.priceCents ?? 0,
       vatRateId: draft.vatRateId,
     );
     _candidates(goods)?.switchItem(known.id, on: true, name: draft.name);

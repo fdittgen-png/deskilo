@@ -126,7 +126,7 @@ Future<ProviderContainer> _app(WidgetTester tester, Size size) async {
         supplierRepositoryProvider.overrideWithValue(FakeSupplierRepository()),
         stockQueriesProvider.overrideWithValue(_NoItems()),
         projectCommandProvider.overrideWithValue(
-          (w, op, data) async => op != 'list' ? const {} : const {'projects': <Object>[], 'entries': <Object>[]},
+          (w, op, data) async => op != 'projects' ? const {} : const {'projects': <Object>[], 'entries': <Object>[]},
         ),
       ],
       child: const DeskiloApp(),

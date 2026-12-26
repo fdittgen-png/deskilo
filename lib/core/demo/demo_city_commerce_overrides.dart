@@ -9,6 +9,7 @@ import '../../features/money/providers/book_period_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart';
 import '../../features/money/providers/business_receivables_providers.dart';
 import '../../features/money/providers/charge_code_providers.dart';
+import '../../features/money/providers/counterpart_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
@@ -56,6 +57,7 @@ import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
+import 'demo_space_stores.dart' show DemoSpaceStores;
 import 'routing/demo_routing_features.dart'
     show
         InMemoryCustomerContacts,
@@ -71,6 +73,7 @@ import 'routing/demo_routing_features.dart'
         personalBillingAccessRepositoryProvider;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
+import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;
 import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
@@ -168,6 +171,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         now: () => ref.read(clockProvider).now(),
       ),
     ),
+    // a quote or an order of a linked business is proposed and answered between the two
+    counterpartRepositoryProvider.overrideWith((ref) => demoCounterparts(fixture)),
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
@@ -235,6 +240,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       },
     ),
     ..._contractOverrides(fixture, contracts),
+    featureRecordsReaderProvider.overrideWith((ref) => _DemoFeatureRecords(ref, fixture)),
     ..._kpiOverrides(fixture, buying, orderSpaces),
     ...demoBookFigureOverrides(fixture, buying, figures),
   ];
@@ -371,4 +377,63 @@ Future<List<({String currency, int minor})>> demoOpenPayables(Ref ref, String wo
 Future<int> demoOpenQuotes(Ref ref, String workspaceId) async {
   final all = await ref.read(customerQuoteRepositoryProvider).quotes(workspaceId);
   return all.where((q) => q.status == .sent && !q.expired).length;
+}
+
+/// Counts the records of a function from the Demo's own stores, by the same rules as the server: a rental is no booking of
+/// a member, a customer met once no customer on file.
+///
+/// The classes of the Demo are worked out from its timetable and its till, stock and passes start anew with each visit, so
+/// their functions are not in this table and no number is said for them.
+class _DemoFeatureRecords implements FeatureRecordsReader {
+  /// Reads through [_ref] from what the open business of the Demo holds, and from the stores of [_fixture].
+  _DemoFeatureRecords(this._ref, this._fixture);
+
+  final Ref _ref;
+  final DemoFixture _fixture;
+
+  /// The stores of the business that is open.
+  DemoSpaceStores get _stores => _fixture.stores.at(demoOpenSpace(_ref));
+
+  /// How the records of each function are counted in the business it is asked about.
+  late final Map<WorkspaceFeature, Future<int> Function(String workspaceId)> _counts = {
+    WorkspaceFeature.assetRegister: (id) => _length(_ref.read(workspaceAssetRepositoryProvider).fetchAssets(id)),
+    WorkspaceFeature.billingCustomers: (id) => _length(_stores.billingCustomers.fetch(id)),
+    WorkspaceFeature.customerQuotes: (id) => _length(_ref.read(customerQuoteRepositoryProvider).quotes(id)),
+    WorkspaceFeature.externalRooms: (id) => _length(_ref.read(roomRentalRepositoryProvider).fetchPlans(id)),
+    WorkspaceFeature.guestPasses: (id) => _length(_stores.guestPasses.repository.passesSold(id)),
+    WorkspaceFeature.oneTimeCustomers: (id) async {
+      final customers = _stores.billingCustomers;
+      return await _length(customers.fetch(id, includeOneTime: true)) - await _length(customers.fetch(id));
+    },
+    WorkspaceFeature.placeBooking: (id) => _bookings(id, rented: false),
+    WorkspaceFeature.premisesLease: (id) => _length(_ref.read(premisesLeaseRepositoryProvider).fetchLeases(id)),
+    WorkspaceFeature.purchaseOrders: (id) => _length(_stores.orders.fetchOrders(id)),
+    WorkspaceFeature.purchases: (id) => _length(_stores.buying.purchases.fetchPurchases(id)),
+    WorkspaceFeature.salesOrders: (id) async {
+      final list = await _ref.read(customerOrderRepositoryProvider).orders(id);
+      return list.orders.length;
+    },
+    WorkspaceFeature.serviceFulfilment: (id) =>
+        _length(_ref.read(serviceFulfilmentRepositoryProvider).fulfilments(id)),
+    WorkspaceFeature.spaceRental: (id) => _bookings(id, rented: true),
+  };
+
+  /// How many rows [read] has.
+  Future<int> _length(Future<List<Object?>> read) async => (await read).length;
+
+  /// The bookings of the business, those rented out or the others.
+  Future<int> _bookings(String workspaceId, {required bool rented}) async =>
+      (await _fixture.space(demoOpenSpace(_ref)).reservations.fetchAllForExport(workspaceId))
+          .where((booking) => booking.rented == rented)
+          .length;
+
+  @override
+  Future<Map<WorkspaceFeature, int>> count(String workspaceId, Set<WorkspaceFeature> features) async {
+    final counted = <WorkspaceFeature, int>{};
+    for (final feature in features) {
+      final number = await _counts[feature]?.call(workspaceId) ?? 0;
+      if (number > 0) counted[feature] = number;
+    }
+    return counted;
+  }
 }

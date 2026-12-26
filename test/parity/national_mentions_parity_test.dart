@@ -8,6 +8,7 @@
 // with `UPDATE_PARITY_GOLDENS=1`, never under CI.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime;
+import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show OperationCategory;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/national_mentions.dart';
@@ -24,6 +25,7 @@ List<String> _mentions(
   String vatId = '',
   String legalId = '',
   bool qst = false,
+  OperationCategory category = OperationCategory.unknown,
 }) => nationalInvoiceMentions(
   sellerCountry: country,
   regime: regime,
@@ -35,6 +37,7 @@ List<String> _mentions(
   sellerVatId: vatId,
   sellerLegalId: legalId,
   qstCharged: qst,
+  category: category,
   reference: ActiveTaxReference.current,
 );
 
@@ -109,10 +112,11 @@ void main() {
           'lowercase country': _mentions('es', correction: true, rectifies: 'F-1'),
         }),
         'fr.txt': _page({
-          'registered': _mentions('FR'),
-          'exempt': _mentions('FR', regime: VatRegime.exempt),
-          'not subject': _mentions('FR', regime: VatRegime.notSubject),
-          'lowercase country': _mentions('fr'),
+          for (final category in OperationCategory.values)
+            'registered, ${category.name}': _mentions('FR', category: category),
+          'exempt': _mentions('FR', regime: VatRegime.exempt, category: OperationCategory.services),
+          'not subject': _mentions('FR', regime: VatRegime.notSubject, category: OperationCategory.services),
+          'lowercase country': _mentions('fr', category: OperationCategory.services),
         }),
         'ca.txt': _page({
           'registered, vat number': _mentions('CA', vatId: '123456789rt0001'),

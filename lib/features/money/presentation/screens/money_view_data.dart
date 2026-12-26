@@ -198,6 +198,12 @@ class MoneyViewData {
   /// Whether the person may add an item or a service to the catalogue.
   static bool mayManageServices(WidgetRef ref) => ref.watch(mayManageServicesProvider);
 
+  /// Whether the business keeps goods in stock, whatever the person may do with them.
+  static bool keepsStock(WidgetRef ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement);
+
+  /// Whether the person finds the goods of the business under Stock: the feature is on, and they may see or change them.
+  static bool maySeeItems(WidgetRef ref) => keepsStock(ref) && ref.watch(maySeeStockProvider);
+
   /// Whether the person may add a supplier.
   static bool mayManagePurchases(WidgetRef ref) => ref.watch(mayManagePurchasesProvider);
 
@@ -237,6 +243,9 @@ class MoneyViewData {
 
   /// #4623 SO2 — sales orders: an accepted quote becomes an order.
   bool get salesOrdersOn => features.contains(WorkspaceFeature.salesOrders);
+
+  /// Quotes and orders go to linked businesses, and theirs come here.
+  bool get linkedOrdersOn => features.contains(WorkspaceFeature.interWorkspaceOrders);
 
   /// One-time customers: an order may be written for a customer met once, entered on the order itself.
   bool get oneTimeCustomersOn => features.contains(WorkspaceFeature.oneTimeCustomers);

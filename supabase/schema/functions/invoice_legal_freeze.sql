@@ -11,7 +11,7 @@ begin
     new.legal_snapshot := public.invoice_legal_snapshot(
       new.workspace_id, new.member_id, new.parties);
     -- #5295: the dated rules the issue read, named, with the days that chose them
-    new.legal_snapshot := public.invoice_legal_snapshot_ruled(new);
+    new.legal_snapshot := public.invoice_legal_snapshot_credited(new); new.legal_snapshot := public.invoice_legal_snapshot_ruled(new);
   end if;
   return new;
 end;

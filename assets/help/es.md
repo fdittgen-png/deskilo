@@ -3695,7 +3695,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
 - Cualquiera de las partes termina el vínculo con **Terminar el vínculo**. Entonces dejan de estar disponibles sus datos, los mensajes desde la ficha y la lista de lo alquilado. Sus fichas y documentos se conservan.
 
-**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Acceso por cuenta de un cliente facturado](help:user.money.customers.access) · [Una factura de una empresa vinculada](help:user.money.purchases.linked) · [Pedidos con empresas vinculadas](help:user.money.orders.linked)
 
 ### Enviar una factura directamente a una empresa vinculada
 
@@ -4012,6 +4012,56 @@ Su cliente pide con los números que usa él mismo. Usted quiere encontrar su ar
 
 **Véase también:** [Presupuestos](help:user.money.quotes) · [Pedidos de clientes](help:user.money.orders) · [Entregar mercancías aparte de la factura](help:user.money.goods-delivery)
 
+### Pedidos con empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Su cliente o su proveedor también usa DesKilo, y su presupuesto o su pedido debe llegar allí sin escribirse por segunda vez.
+
+Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra el proveedor (vea [Trabajar con una empresa vinculada](help:user.money.customers.link)). Las dos han activado **Pedidos con empresas vinculadas** en [Funciones](app:/features). Para un presupuesto o un pedido de venta necesita el derecho **Emitir facturas y conciliar pagos**; para un pedido de compra, el derecho **Registrar facturas de proveedor**.
+
+<!-- image: user-money-orders-linked -->
+
+**Pasos**
+
+1. Envíe el presupuesto, confirme el pedido de venta o envíe el pedido de compra como siempre. Su página tiene entonces una tarjeta con el nombre de la empresa vinculada.
+2. Elija **Enviar a … en DesKilo**. Si el cliente o el proveedor está vinculado con varias empresas, hay un botón para cada una. La otra empresa lee las condiciones: el número, las líneas con sus cantidades y precios netos, y las fechas. No lee nada más del documento.
+3. La tarjeta dice cómo está el documento: desde cuándo espera y en qué versión, que se ha aceptado, que se ha devuelto y por qué, o que el vínculo ha terminado.
+4. Cuando el documento tenga una nueva versión, elija **Enviar la nueva versión**. Hasta entonces la otra empresa tiene la anterior.
+
+**Conviene saber**
+
+- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre.
+- **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
+- **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
+- **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
+
+**Véase también:** [Enviado por empresas vinculadas](help:user.money.orders.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Presupuestos](help:user.money.quotes)
+
+### Enviado por empresas vinculadas
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él.
+
+<!-- image: user-money-orders-received -->
+
+**Pasos**
+
+1. Abra [Pedidos de compra](app:/money/purchase-orders) para lo que ha enviado un proveedor, o [Pedidos de clientes](app:/money/orders) para lo que ha enviado un cliente. Está encima de la lista, en **Enviado por empresas vinculadas**, con su total neto. Si pertenece a varias empresas, **Le espera** en Yo lo cuenta entre lo que hay por decidir en esta.
+2. Púlselo para leer las líneas, el total neto y las fechas. Si se ha enviado más de una vez, **Versiones** dice qué cambió cada versión.
+3. Elija **Aceptar**. Se crea su propio documento: de un presupuesto, su pedido de compra, que ya figura como **Enviado**; de un pedido de venta, el borrador de un pedido de compra; de un pedido de compra, el borrador de un pedido de venta.
+4. O elija **Pedir un cambio** en un presupuesto, **Devolver** en un pedido, y escriba el motivo en **Qué debe cambiar**. La otra empresa lo lee y puede enviar una nueva versión.
+
+**Conviene saber**
+
+- **Quién puede contestar.** Quien puede escribir el pedido: con el derecho **Registrar facturas de proveedor**, a lo que envían los proveedores; con **Emitir facturas y conciliar pagos**, a lo que envían los clientes. Los demás no lo ven.
+- **Añadir a mis artículos.** Una línea de un proveedor que todavía no es uno de sus artículos lo es con **Añadir a mis artículos**. El artículo no está a la venta: dele un precio de venta y active **Se puede vender** cuando quiera venderlo. Si el proveedor indica un código de artículo, el próximo pedido encuentra el artículo por sí solo. El botón está mientras **Existencias: artículos, ubicaciones, entregas, movimientos** esté activado, para quien también puede gestionar los servicios y las existencias, y no en la línea de un servicio.
+- **Una nueva versión mientras lee.** La página la muestra y lo dice. Nada queda contestado hasta que conteste a esa versión.
+- **En la demo,** con la mirada de **Propietario**, un presupuesto de Kessler Conseil enviado dos veces espera en los pedidos de compra del Atelier du Marché.
+
+**Véase también:** [Pedidos con empresas vinculadas](help:user.money.orders.linked) · [Registrar una entrega](help:user.money.purchases.delivery) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
+
 ### Elegir una línea entre sus servicios
 
 **Público:** Administrador/a · Propietario
@@ -4080,6 +4130,8 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 **La plantilla.** Su primera fila nombra las columnas; déjela como está. Las dos filas siguientes empiezan por # y no se leen: los títulos en su idioma y un ejemplo. Escriba sus propias líneas debajo.
 
 **Las líneas rechazadas.** Cada una dice por qué, por ejemplo porque falta un nombre o porque un número aparece dos veces. Las demás líneas se pueden importar sin ella. **Guardar las líneas rechazadas** le da una tabla solo con esas líneas, cada una con su fila en el archivo y el motivo. Corríjalas en esa tabla e impórtela como cualquier otra.
+
+**Artículos sin precio.** Una línea con el precio vacío se importa como artículo no destinado a la venta. El resultado dice cuántos hay y nombra los primeros. Escriba 0 para lo que es gratuito. Para vender más tarde un artículo así, ábralo, elija **Editar el artículo** y active **Vendo este artículo**: el formulario pide el precio.
 
 **Números antiguos y nuevos.** Cuando se han importado clientes, proveedores o artículos, **Guardar los números antiguos y nuevos** le da una tabla con el número en el sistema anterior junto al número actual. En un artículo es el código de barras.
 
@@ -4167,6 +4219,7 @@ Quiere una sola lista que diga, de cada artículo y variante, qué es, cuánto c
 Abra **Existencias → Artículos**. Cada artículo muestra su nombre, su precio, lo que hay disponible y su ubicación habitual, y una insignia cuando al artículo le falta algo: *Existencias bajas* o *Sin precio*. En un teléfono cada artículo es una tarjeta; en una tableta en horizontal o un ordenador los artículos forman una tabla con las columnas **Nombre**, **Precio con IVA**, **IVA**, **En existencias**, **Ubicación habitual**, **Grupo** y **Estado**, ordenada con un clic en **Nombre**, **Precio con IVA** o **En existencias**. Un negocio que no cobra IVA ve **Precio** y ninguna columna **IVA**. Un solo clic en un artículo lo abre, para verlo y cambiarlo todo ([La página de un artículo](help:user.money.stock.item)); también puede actuar desde la lista ([Actuar sobre un artículo desde la lista](help:user.money.stock.actions)).
 
 - **Filtre** por una ubicación para ver lo que tiene allí y en las ubicaciones de debajo, o elija el chip *Sin ubicación habitual* para ver lo que no tiene ninguna. El chip aparece solo mientras tiene más de una ubicación, igual que el *Sin ubicación habitual* en gris de un artículo: no es una advertencia.
+- **No se vende y gratuito.** Un artículo que usted no vende muestra **No se vende** en lugar de un precio. El chip *Gratuito* deja los artículos activos que vende a un precio de 0; *Todos los artículos* devuelve los demás.
 - **Busque** por nombre, código de barras o dirección. Escribir o escanear un código de barras en la búsqueda y confirmar abre ese artículo.
 - Las listas largas se cargan por páginas: elija *Mostrar más*.
 - Mientras no hay ningún artículo, la página dice *Todavía no hay artículos. Añada lo que vende o mantiene en existencias.* y ofrece **Añadir un artículo**.
@@ -4198,19 +4251,11 @@ Quiere todo lo de un artículo en un solo sitio, y cambiar cada parte donde la l
 
 En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga clic en su línea o pulse Intro sobre ella: se abre junto a la lista, que conserva su búsqueda, sus filtros y la marca. La dirección nombra el artículo abierto: un enlace o una recarga abre el mismo, y volver atrás lo cierra. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
 
-- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar el artículo** abre el formulario del mismo nombre.
+- **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar el artículo** abre [el formulario del mismo nombre](help:user.money.stock.item-form).
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
-
-**Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
-
-- **Más** muestra la **Descripción** y la **Unidad de venta**, que sigue a la unidad hasta que usted elija otra. En un artículo existente, **Categoría, promoción y página pública** abre el resto encima del formulario: lo que ha escrito se queda y se guarda con el formulario.
-- **Si solo se guardó una parte**, el formulario sigue abierto e indica qué está guardado, qué no y por qué. Guarde de nuevo: solo se envía el resto.
-- **Si otra persona cambió el artículo mientras tanto**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
-- **Si no se pueden leer los tipos de IVA o las ubicaciones**, el formulario lo dice y ofrece **Reintentar**.
-- **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
 
 **Conviene saber**
 
@@ -4220,6 +4265,36 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 
 **Véase también:** [El registro de artículos](help:user.money.stock.registry) · [Grupos de artículos](help:user.money.stock.groups)
+
+### Nuevo artículo y Editar el artículo
+
+**Público:** Administrador/a · Propietario
+
+Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o ambas cosas.
+
+**Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, si usted vende y compra el artículo, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
+
+**Para qué es el artículo.** Dos interruptores lo dicen; en un artículo nuevo, ambos están activados.
+
+- **Vendo este artículo** lo ofrece en una factura, un presupuesto y un pedido de cliente, y en la caja. Desactívelo para lo que usted mismo consume: el formulario no pide entonces ningún precio y la lista dice **No se vende**. Un precio anterior se conserva y vuelve a aparecer cuando lo activa.
+- **Compro este artículo** lo ofrece en un pedido de compra y en una factura de proveedor.
+- Una línea que ya tiene el artículo lo conserva y dice **Ya no se vende** o **Ya no se compra**. Nada de lo que ha escrito cambia.
+
+**El precio.** Un artículo que usted vende necesita uno. Si lo deja vacío, el formulario pregunta: *¿Cuánto cuesta? Introduzca 0 si es gratuito.* Con 0, el artículo es gratuito: la lista, la página del artículo, la caja y su página pública dicen **Gratuito**. Una factura, un presupuesto y un recibo muestran el importe.
+
+**Lo que ya no cambia.** Una vez que el stock se ha movido, ya no puede cambiar la unidad en que se cuenta el artículo ni su seguimiento. El formulario y **Editar unidades, códigos y seguimiento** dicen desde cuándo.
+
+**Un código que ya se usa.** Si otro artículo ya tiene el código, el formulario nombra ese artículo. **Abrirlo** lo muestra encima de su formulario, que conserva lo que ha escrito.
+
+**Desde un pedido de compra.** La lista **Artículo del catálogo** de una línea termina con **Nuevo artículo**, que abre este formulario, y **Nuevo servicio**, para lo que no guarda en existencias. Su rol decide cuáles ve. Lo que crea queda enseguida en la línea. Si falta un artículo en la lista, su interruptor **Compro este artículo** está desactivado: el pedido dice debajo de sus líneas cuántos artículos no se compran, y **Artículos** le lleva a ellos.
+
+- **Más** muestra la **Descripción** y la **Unidad de venta**, que sigue a la unidad hasta que usted elija otra. En un artículo existente, **Categoría, promoción y página pública** abre el resto encima del formulario: lo que ha escrito se queda y se guarda con el formulario.
+- **Si solo se guardó una parte**, el formulario sigue abierto e indica qué está guardado, qué no y por qué. Guarde de nuevo: solo se envía el resto.
+- **Si otra persona cambió el artículo mientras tanto**, el formulario indica lo que está guardado ahora. Un campo que usted no ha tocado toma el valor nuevo. Compruebe los campos y guarde de nuevo.
+- **Si no se pueden leer los tipos de IVA o las ubicaciones**, el formulario lo dice y ofrece **Reintentar**.
+- **Quién puede cambiar qué.** El nombre, el precio, el tipo y la descripción requieren el derecho a gestionar los servicios; lo demás, el derecho a gestionar las existencias. Lo que usted no puede cambiar aparece en gris, con el derecho que hace falta.
+
+**Véase también:** [La página de un artículo](help:user.money.stock.item) · [El registro de artículos](help:user.money.stock.registry)
 
 ### Grupos de artículos
 
@@ -7871,7 +7946,33 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 - Qué opción le corresponde es una cuestión fiscal para su gestor.
 - Una factura conserva la regla que imprimió: emitida según cobros, espera al pago; con la opción por el devengo a la emisión, es exigible al emitirse, elija lo que elija después el espacio.
 
-**Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration)
+**Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [Bienes y servicios en Francia](help:user.money.vat.due-goods)
+
+### Bienes y servicios en Francia
+
+**Público:** Propietario
+
+Usted vende bienes y servicios en Francia y quiere saber en qué mes se devenga el IVA de cada uno. Siguen dos días distintos, también cuando una factura contiene ambos:
+
+- Bienes: con su entrega, aunque la factura no esté pagada.
+- Servicios: con su cobro. El pago de una parte de la factura cuenta para los servicios según su proporción en ella.
+- Un anticipo: con su cobro, también para bienes.
+
+**Pasos**
+
+1. Abra [Identidad legal y facturación electrónica](app:/legal-identity). En **Devengo del IVA**, conserve **Servicios con el cobro, bienes con la entrega**. Si usted optó por los débitos, elija **Con la factura (criterio general)**: bienes y servicios tienen entonces un solo día, el de la factura.
+2. Facture los bienes y los servicios como prefiera, por separado o juntos.
+3. Abra [Declaración de IVA](app:/vat-declarations) y prepare la del mes: contiene los bienes entregados en él y el dinero cobrado por servicios.
+
+Por ejemplo, una factura de diciembre contiene 600,00 € de bienes y 600,00 € de servicios, con el IVA del 20 % incluido, y la mitad se paga en enero. El IVA devengado es de 100,00 € en diciembre, por los bienes, y de 50,00 € en enero, por la mitad de los servicios. Los últimos 50,00 € siguen con el resto del dinero.
+
+**Conviene saber**
+
+- La factura lo dice en francés. Solo con servicios: «TVA acquittée sur les encaissements.» Con bienes y servicios: «TVA sur les prestations de services acquittée sur les encaissements.» Solo con bienes, no dice nada del día.
+- Una factura emitida antes de esta regla conserva la que imprimió. Una nota de crédito sigue a la factura que abona.
+- La regla sigue los textos oficiales franceses (CGI, art. 269, 2). Ningún profesional la ha confirmado todavía: pida a su gestor que la confirme para su empresa.
+
+**Véase también:** [Cuándo se devenga el IVA](help:user.money.vat.due) · [Preparar la declaración del IVA](help:user.money.vat.declaration)
 
 ### Cuenta de IVA
 
@@ -8382,7 +8483,7 @@ Quiere que sus facturas se parezcan a usted: logotipo, maquetación, redacción.
 - La plantilla cambia solo el PDF. El XML de la factura electrónica nunca se toca.
 - Una factura emitida conserva el original con el que se emitió: una plantilla cambiada después solo cambia las facturas emitidas más tarde. Las imágenes que hacen una factura más grande de lo que puede ser un original impiden conservar su original; use imágenes más pequeñas.
 - Puede hacerlo cualquier persona con permiso para diseñar documentos.
-- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada.
+- Una plantilla que no se genera nunca bloquea un documento: entra en juego la maquetación integrada. Esta imprime bajo los totales las menciones exigidas por la ley, como cuándo se devenga el IVA, las condiciones de pago y los recargos por demora; también lo hacen las facturas agrupadas que se imprimen detrás de una factura.
 
 **Véase también:** [El editor de informes](help:user.money.reports.editor)
 
@@ -10543,6 +10644,8 @@ Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanz
 | Vuelve a activar la función de origen | Las dependientes que estaban activadas vuelven a funcionar al instante. |
 | Desactiva un proceso o subproceso entero mientras algo aún lo necesita | Se niega y nombra quién lo necesita («… sigue siendo necesaria para: …»), salvo que elija **Desactivar igualmente, conservar sus ajustes** o desactivar también a los dependientes. |
 
+Algunos botones necesitan una segunda función además de la de su página: **Facturar ahora**, en la reserva de una sala alquilada, necesita **Facturas independientes**, y **Añadir un contrato** necesita **Suministros desde gastos**. Mientras la segunda está desactivada, el botón sigue en su sitio, inactivo, y debajo la aplicación dice: «Necesita la función «Facturas independientes», que está desactivada.» Quien puede activar funciones encuentra **Activar** junto a la frase: la aplicación pregunta antes donde también lo hace la lista de interruptores, y después el botón funciona al instante, en la misma página y con lo que usted ya había escrito. Los demás leen quién puede activarla.
+
 **Conviene saber**
 
 - Una función dependiente que está activada pero espera a su función de origen hace que su proceso muestre **Requiere atención**. Es el único estado en que un interruptor y la aplicación no coinciden, así que merece una mirada. Véase [Active una función con seguridad](help:setup.features.safely).
@@ -10609,6 +10712,7 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 - Solo preguntan las funciones **Alfa**. Las funciones **Beta** llevan una pequeña marca junto a su nombre y se activan enseguida.
 - Para activar varias funciones de una vez, pulse **Activar juntas** en la página Funciones, márquelas y pulse **Activar**. Lo que necesitan se activa con ellas. Si alguien cambió las funciones entretanto, no se activa nada y la aplicación lo dice.
+- Al desactivar una función, la aplicación pregunta una vez en cuanto algo se desactiva con ella o algo se conserva: **Se desactiva también** nombra las demás funciones que se detienen, **Se conserva** dice cuántos registros tiene cada una. No se borra nada: todo vuelve a estar ahí cuando la active de nuevo. En funciones como los documentos o los mensajes, la pregunta dice sin número que lo registrado se conserva. Si no se pueden leer los números, la pregunta lo dice y puede desactivar igualmente.
 - Entre las funciones Beta en el momento de escribir esto figuran **Facturas**, **Pagos en línea**, **Gestión del IVA**, **Bonos**, **Gastos compartidos**, **Registros de uso**, **Políticas de reserva**, **Reserva en serie**, **Guarda de reserva**, **Solicitudes de eliminación de reservas**, **Finanzas en cuatro vistas**, **Suministros desde gastos**, **Validadores por rol o persona**, **Validaciones encadenadas**, **Entrada/salida automática al final del día**, **Exportación de datos (Excel)**, **Entrega de facturas al cliente** y el espacio de demostración. Lea los límites de cada función con **Más** antes de apoyarse en ella para el dinero.
 - Varias de ellas son Esenciales y ya están activadas en un espacio nuevo. Arrancan activadas sin la pregunta; solo aparece cuando usted vuelve a activar una.
 - **Madurez** limita la lista a una fase, lo que permite ver rápidamente todo lo experimental que su espacio ya utiliza.
@@ -10760,6 +10864,7 @@ Después reciba una entrega, mueva mercancías a una estantería y saque una: la
 - Una empresa que ha activado las existencias pero aún no tiene ubicación ni artículo ve **Añadir su primera ubicación** y **Añadir su primer artículo** en la página Existencias.
 - Desactivar una función no borra nada: lo registrado se conserva y se puede leer de nuevo.
 - Pruébelo primero en la demostración, donde la tienda ya lleva existencias. Vea [Desactivar no borra nada](help:setup.features.off).
+- **Pedidos con empresas vinculadas.** Cuando un cliente o proveedor suyo es una empresa vinculada, los presupuestos y pedidos van y vienen sin escribirse dos veces. Las dos empresas activan **Pedidos con empresas vinculadas**. El vendedor necesita además **Pedidos de clientes**, y **Presupuestos de clientes** para los presupuestos; el comprador, **Compras** y **Pedir a los proveedores**. Puede contestar quien puede escribir el pedido. Vea [Pedidos con empresas vinculadas](help:user.money.orders.linked).
 
 **Véase también:** [El orden para activar las funciones](help:setup.features.order) · [Funciones que necesitan otras](help:setup.features.dependencies)
 
@@ -10970,6 +11075,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Gestión del IVA** | Tipos de IVA y selectores (Beta). | **Facturas**, régimen de IVA | Administrador/a de facturación |
 | **Declaraciones de IVA** | La declaración periódica. | **Gestión del IVA** | Administrador/a de facturación |
 | **Grupos de IVA**, **Versiones de los tipos de IVA**, **IVA según el cliente** | Un tratamiento del IVA más fino. | **Gestión del IVA** | Administrador/a de facturación |
+| **Pedidos con empresas vinculadas** | Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta). | **Pedidos de clientes** en el vendedor, **Pedir a los proveedores** en el comprador, un vínculo entre ambos | Propietario |
 
 *Documentos e información, Operaciones, Integraciones*
 

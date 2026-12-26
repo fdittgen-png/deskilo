@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 476,
-            "columns": 7695,
+            "tables": 477,
+            "columns": 7726,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1323
+            "foreignKeys": 1330
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "3b08d2a5ede70de71de3074a314c363564c52eca6e775f3295b8abba5c09428e",
+        "checksum": "12effe97ffefb4097571c43a92a1bcba23ad02f05cb3491a18b4941d39527bd1",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1407,
+        "schemaMarker": 1413,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -18981,7 +18981,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -32518,7 +32518,7 @@
                 {
                     "name": "recorded_by_member_id",
                     "type": "uuid",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 9
                 },
                 {
@@ -32636,15 +32636,17 @@
                     "definition": "UNIQUE (quote_id)"
                 },
                 {
-                    "name": "customer_quote_decisions_recorded_by_issuer_check",
+                    "name": "customer_quote_decisions_recorder_check",
                     "type": "check",
                     "columns": [
-                        "recorded_by_issuer"
+                        "recorded_by_issuer",
+                        "source",
+                        "recorded_by_member_id"
                     ],
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (recorded_by_issuer)"
+                    "definition": "CHECK (((recorded_by_issuer = (source <> 'linked_business'::text)) AND (recorded_by_issuer = (recorded_by_member_id IS NOT NULL))))"
                 },
                 {
                     "name": "customer_quote_decisions_source_check",
@@ -32655,7 +32657,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((source = ANY (ARRAY['received_outside_app'::text, 'verbal'::text, 'email'::text, 'other'::text])))"
+                    "definition": "CHECK ((source = ANY (ARRAY['received_outside_app'::text, 'verbal'::text, 'email'::text, 'other'::text, 'linked_business'::text])))"
                 },
                 {
                     "name": "customer_quote_decisions_workspace_id_quote_id_fkey",
@@ -40523,6 +40525,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 11
+                },
+                {
+                    "name": "also_needs",
+                    "type": "text[]",
+                    "comment": "The functions this one needs beside its parent: it is off while one of them is off.",
+                    "notNull": false,
+                    "position": 12
                 }
             ],
             "indexes": [
@@ -40535,6 +40544,18 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "feature_registry_entries_also_needs",
+                    "type": "check",
+                    "columns": [
+                        "also_needs",
+                        "feature_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((also_needs IS NULL) OR ((cardinality(also_needs) > 0) AND (array_position(also_needs, NULL::text) IS NULL) AND (feature_key <> ALL (also_needs)))))"
+                },
                 {
                     "name": "feature_registry_entries_check",
                     "type": "check",
@@ -45934,6 +45955,613 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "interworkspace_orders",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "buyer_workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "billing_link_id",
+                    "type": "uuid",
+                    "comment": "The seller's link to its customer (billing_party_links) at the proposal; the order reads as ended once it is no longer confirmed.",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "party_link_id",
+                    "type": "uuid",
+                    "comment": "The buyer's link to its supplier (party_links) at the proposal; the order reads as ended once it is no longer confirmed.",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "origin",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "quote_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "sales_order_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "purchase_order_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "default": "'proposed'::text",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "sync_state",
+                    "type": "text",
+                    "default": "'in_sync'::text",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "version",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "document_revision",
+                    "type": "integer",
+                    "comment": "The revision of the proposed document that the payload states.",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "payload",
+                    "type": "jsonb",
+                    "comment": "The terms and all the other side reads: reference, issued_on, valid_until, wanted_on, currency, net_cents and lines (id, description, quantity, unit, unit_price_cents, article_code, service).",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "digest",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "history",
+                    "type": "jsonb",
+                    "comment": "The earlier versions, oldest first: version, revision, payload, digest, proposed_at and the reason they were sent back for.",
+                    "default": "'[]'::jsonb",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "proposed_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "proposed_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "proposed_request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 19
+                },
+                {
+                    "name": "answered_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "answered_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "answered_request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 23
+                },
+                {
+                    "name": "items",
+                    "type": "jsonb",
+                    "comment": "The items the buyer made from lines, by the line's id: item_id and what the line named then. Read by the buyer's side alone.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 24
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 25
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 26
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 27
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 28
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 29
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 30
+                }
+            ],
+            "comment": "One order of two linked businesses: workspace_id sells, buyer_workspace_id buys, each with its own document. The two never change. Written and read through functions alone.",
+            "indexes": [
+                {
+                    "name": "interworkspace_orders_buyer_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX interworkspace_orders_buyer_idx ON public.interworkspace_orders USING btree (buyer_workspace_id, state)"
+                },
+                {
+                    "name": "interworkspace_orders_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_orders_pkey ON public.interworkspace_orders USING btree (id)"
+                },
+                {
+                    "name": "interworkspace_orders_purchase_order_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_orders_purchase_order_key ON public.interworkspace_orders USING btree (purchase_order_id) WHERE (state <> 'ended'::text)"
+                },
+                {
+                    "name": "interworkspace_orders_purchase_order_pair_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_orders_purchase_order_pair_key ON public.interworkspace_orders USING btree (purchase_order_id, workspace_id)"
+                },
+                {
+                    "name": "interworkspace_orders_quote_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_orders_quote_key ON public.interworkspace_orders USING btree (quote_id) WHERE (state <> 'ended'::text)"
+                },
+                {
+                    "name": "interworkspace_orders_quote_pair_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_orders_quote_pair_key ON public.interworkspace_orders USING btree (quote_id, buyer_workspace_id)"
+                },
+                {
+                    "name": "interworkspace_orders_sales_order_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_orders_sales_order_key ON public.interworkspace_orders USING btree (sales_order_id) WHERE (state <> 'ended'::text)"
+                },
+                {
+                    "name": "interworkspace_orders_sales_order_pair_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_orders_sales_order_pair_key ON public.interworkspace_orders USING btree (sales_order_id, buyer_workspace_id)"
+                },
+                {
+                    "name": "interworkspace_orders_seller_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX interworkspace_orders_seller_idx ON public.interworkspace_orders USING btree (workspace_id, state)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "interworkspace_orders_answered_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "answered_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (answered_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_orders_buyer_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "buyer_workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (buyer_workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_orders_check",
+                    "type": "check",
+                    "columns": [
+                        "buyer_workspace_id",
+                        "workspace_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((buyer_workspace_id <> workspace_id))"
+                },
+                {
+                    "name": "interworkspace_orders_check1",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'ended'::text) OR ((state = 'refused'::text) = (reason <> ''::text))))"
+                },
+                {
+                    "name": "interworkspace_orders_check2",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "answered_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'ended'::text) OR ((state = 'proposed'::text) = (answered_at IS NULL))))"
+                },
+                {
+                    "name": "interworkspace_orders_document_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "document_revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((document_revision >= 1))"
+                },
+                {
+                    "name": "interworkspace_orders_history_check",
+                    "type": "check",
+                    "columns": [
+                        "history"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(history) = 'array'::text))"
+                },
+                {
+                    "name": "interworkspace_orders_items_check",
+                    "type": "check",
+                    "columns": [
+                        "items"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(items) = 'object'::text))"
+                },
+                {
+                    "name": "interworkspace_orders_origin_check",
+                    "type": "check",
+                    "columns": [
+                        "origin"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((origin = ANY (ARRAY['quote'::text, 'sales_order'::text, 'purchase_order'::text])))"
+                },
+                {
+                    "name": "interworkspace_orders_payload_check",
+                    "type": "check",
+                    "columns": [
+                        "payload"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(payload) = 'object'::text))"
+                },
+                {
+                    "name": "interworkspace_orders_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "interworkspace_orders_proposed_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "proposed_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (proposed_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_orders_purchase_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "purchase_order_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (purchase_order_id) REFERENCES purchase_orders(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "purchase_orders",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_orders_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(reason) <= 500))"
+                },
+                {
+                    "name": "interworkspace_orders_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['proposed'::text, 'linked'::text, 'refused'::text, 'ended'::text])))"
+                },
+                {
+                    "name": "interworkspace_orders_sync_state_check",
+                    "type": "check",
+                    "columns": [
+                        "sync_state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((sync_state = 'in_sync'::text))"
+                },
+                {
+                    "name": "interworkspace_orders_version_check",
+                    "type": "check",
+                    "columns": [
+                        "version"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((version >= 1))"
+                },
+                {
+                    "name": "interworkspace_orders_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_orders_workspace_id_quote_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "quote_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, quote_id) REFERENCES customer_quotes(workspace_id, id) ON DELETE SET NULL (quote_id)",
+                    "references": {
+                        "table": "customer_quotes",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "quote_id"
+                    ]
+                },
+                {
+                    "name": "interworkspace_orders_workspace_id_sales_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "sales_order_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, sales_order_id) REFERENCES customer_orders(workspace_id, id) ON DELETE SET NULL (sales_order_id)",
+                    "references": {
+                        "table": "customer_orders",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "sales_order_id"
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
                 }
             ]
         },
@@ -62892,7 +63520,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = 'customer'::text)))"
+                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text]))))"
                 },
                 {
                     "name": "members_home_site_id_fkey",
@@ -81409,7 +82037,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((sent_via = ANY (ARRAY['print'::text, 'email'::text])))"
+                    "definition": "CHECK ((sent_via = ANY (ARRAY['print'::text, 'email'::text, 'linked'::text])))"
                 },
                 {
                     "name": "purchase_orders_state_check",

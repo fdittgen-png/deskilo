@@ -345,6 +345,7 @@ enum MasterDataKind {
   /// alone.
   String searchWords(AppLocalizations l10n) => switch (this) {
     deliveryCharges => l10n.searchWordsFunctionDeliveryCharges,
+    items => l10n.searchWordsPageItems,
     _ => '',
   };
 

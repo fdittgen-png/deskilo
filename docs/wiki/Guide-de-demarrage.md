@@ -646,6 +646,8 @@ Beaucoup de fonctionnalités dépendent d’une autre. **Paiements en ligne** n�
 | Réactivez le parent | Les enfants qui étaient activés fonctionnent de nouveau aussitôt. |
 | Désactivez un processus ou un sous-processus entier alors que quelque chose en dépend encore | Refuse et nomme qui en a besoin (« … est encore nécessaire à : … »), sauf si vous choisissez **Désactiver quand même, conserver leurs réglages** ou de désactiver aussi les dépendants. |
 
+Certains boutons nécessitent une deuxième fonctionnalité, en plus de celle de leur page : **Facturer maintenant**, dans la réservation d’une salle louée, nécessite **Factures ponctuelles**, et **Ajouter un bail** nécessite **Fournitures via les dépenses**. Tant que la deuxième est désactivée, le bouton reste à sa place, inactif, et l’application indique dessous : « Nécessite la fonction « Factures ponctuelles », qui est désactivée. » Qui peut activer les fonctionnalités trouve **Activer** à côté de la phrase : l’application demande d’abord confirmation là où la liste des interrupteurs la demande aussi, puis le bouton fonctionne aussitôt, sur la même page et avec ce que vous aviez saisi. Les autres lisent qui peut l’activer.
+
 **Bon à savoir**
 
 - Un enfant activé qui attend son parent fait afficher **À examiner** sur son processus. C’est le seul état où un interrupteur et l’application ne sont pas d’accord : il mérite un coup d’œil. Voir [Activer une fonctionnalité en sécurité](#activer-une-fonctionnalité-en-sécurité).
@@ -714,6 +716,7 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 - Seules les fonctionnalités **Alpha** demandent. Les fonctionnalités **Bêta** portent une petite marque à côté de leur nom et s’activent aussitôt.
 - Pour activer plusieurs fonctionnalités d’un coup, touchez **Activer ensemble** sur la page Fonctions, cochez-les et touchez **Activer**. Ce dont elles ont besoin s’active avec elles. Si quelqu’un a modifié les fonctions entre-temps, rien ne change et l’application le dit.
+- Quand vous désactivez une fonction, l’application demande une fois dès que quelque chose s’arrête avec elle ou reste enregistré : **Désactivé en même temps** nomme les autres fonctions qui s’arrêtent, **Reste enregistré** dit combien d’enregistrements chacune possède. Rien n’est supprimé : tout est de nouveau là quand vous réactivez. Pour des fonctions comme les documents ou les messages, la question dit sans nombre que ce qui a été saisi reste enregistré. Si les nombres ne peuvent pas être lus, la question le dit et vous pouvez désactiver quand même.
 - Parmi les fonctionnalités bêta, à l’heure où nous écrivons : **Factures**, **Paiements en ligne**, **Gestion de la TVA**, **Carnets**, **Dépenses partagées**, **Relevés d'usage**, **Règles de réservation**, **Réservation en série**, **Garde-fou de réservation**, **Demandes de suppression de réservation**, **Finances en quatre volets**, **Fournitures via les dépenses**, **Validateurs par rôle ou par personne**, **Validations enchaînées**, **Arrivée/départ auto en fin de journée**, **Export des données (Excel)**, **Remise des factures au client** et **L'espace de démonstration**. Lisez les limites de chaque fonctionnalité avec **Plus** avant de vous y fier pour de l’argent.
 - Plusieurs d’entre elles sont de niveau Essentiel et déjà activées dans un nouvel espace. Elles démarrent activées, sans la question ; elle n’apparaît que si vous en réactivez une.
 - **Maturité** réduit la liste à un seul stade : c’est un moyen rapide de voir tout ce qui est expérimental et que votre espace utilise déjà.
@@ -871,6 +874,7 @@ Recevez ensuite une livraison, déplacez des marchandises vers une étagère et 
 - Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
 - Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
 - Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](#désactiver-ne-supprime-rien).
+- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](Guide-utilisateur#commandes-avec-des-entreprises-liées).
 
 **Voir aussi :** [L’ordre pour activer les fonctions](#lordre-dactivation) · [Des fonctions qui en demandent d’autres](#les-fonctionnalités-qui-en-nécessitent-dautres)
 
@@ -1085,6 +1089,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Gestion de la TVA** | Les taux de TVA et leurs sélecteurs (Bêta). | **Factures**, régime de TVA | Administrateur·rice facturation |
 | **Déclarations de TVA** | La déclaration périodique. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Groupes de TVA**, **Versions des taux de TVA**, **TVA selon le client** | Un traitement plus fin de la TVA. | **Gestion de la TVA** | Administrateur·rice facturation |
+| **Commandes avec des entreprises liées** | Un devis ou une commande va à une entreprise liée, qui l’accepte et a sa propre commande (Bêta). | **Commandes clients** chez le vendeur, **Commander auprès des fournisseurs** chez l’acheteur, un lien entre les deux | Propriétaire |
 
 *Documents et informations, Exploitation, Intégrations*
 

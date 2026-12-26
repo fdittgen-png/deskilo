@@ -3862,7 +3862,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
 
-**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
+**Vedere anche:** [Clienti fatturati](#clienti-fatturati) · [Accesso con account per un cliente fatturato](#accesso-con-account-per-un-cliente-fatturato) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata) · [Ordini con aziende collegate](#ordini-con-aziende-collegate)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Inviare una fattura direttamente a un’azienda collegata
@@ -4190,6 +4190,58 @@ Il Suo cliente ordina con i numeri che usa lui stesso. Lei vuole trovare il Suo 
 
 **Vedi anche:** [Preventivi](#preventivi) · [Ordini clienti](#ordini-clienti) · [Consegnare le merci a parte dalla fattura](#consegnare-le-merci-a-parte-dalla-fattura)
 
+<!-- anchor: user.money.orders.linked -->
+### Ordini con aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Anche il Suo cliente o il Suo fornitore usa DesKilo, e il Suo preventivo o il Suo ordine deve arrivare lì senza essere scritto una seconda volta.
+
+Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’altra il fornitore (veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata)). Entrambe hanno attivato **Ordini con aziende collegate** in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features). Per un preventivo o un ordine di vendita Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un ordine di acquisto il diritto **Registrare le fatture dei fornitori**.
+
+<!-- image: user-money-orders-linked -->
+
+**Passaggi**
+
+1. Invii il preventivo, confermi l’ordine di vendita o invii l’ordine di acquisto come sempre. La sua pagina ha allora una scheda con il nome dell’azienda collegata.
+2. Scelga **Invia a … in DesKilo**. Se il cliente o il fornitore è collegato a più aziende, c’è un pulsante per ciascuna. L’altra azienda legge le condizioni: il numero, le righe con quantità e prezzi netti, e le date. Non legge altro del documento.
+3. La scheda dice a che punto è il documento: da quando attende e in quale versione, che è stato accettato, che è stato rimandato indietro e perché, oppure che il collegamento è terminato.
+4. Quando il documento ha una nuova versione, scelga **Invia la nuova versione**. Fino ad allora l’altra azienda ha la versione precedente.
+
+**Da sapere**
+
+- **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre.
+- **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
+- **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
+
+**Vedi anche:** [Inviato da aziende collegate](#inviato-da-aziende-collegate) · [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Preventivi](#preventivi)
+
+<!-- anchor: user.money.orders.received -->
+### Inviato da aziende collegate
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un cliente collegato ha ordinato da Lei. Lei legge, risponde, e da lì nasce il Suo ordine.
+
+<!-- image: user-money-orders-received -->
+
+**Passaggi**
+
+1. Apra [Ordini di acquisto](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) per ciò che ha inviato un fornitore, oppure [Ordini clienti](https://fdittgen-png.github.io/deskilo/#/money/orders) per ciò che ha inviato un cliente. Si trova sopra l’elenco, sotto **Inviato da aziende collegate**, con il totale netto. Se fa parte di più aziende, **La aspetta** in Io lo conta tra ciò che c’è da decidere in questa.
+2. Lo tocchi per leggere le righe, il totale netto e le date. Se è stato inviato più di una volta, **Versioni** dice che cosa ha cambiato ogni versione.
+3. Scelga **Accetta**. Nasce il Suo documento: da un preventivo il Suo ordine di acquisto, che risulta già **Inviato**; da un ordine di vendita la bozza di un ordine di acquisto; da un ordine di acquisto la bozza di un ordine di vendita.
+4. Oppure scelga **Chiedi una modifica** per un preventivo, **Rimanda indietro** per un ordine, e scriva il motivo sotto **Che cosa deve cambiare**. L’altra azienda lo legge e può inviare una nuova versione.
+
+**Da sapere**
+
+- **Chi può rispondere.** Chi può scrivere l’ordine: con il diritto **Registrare le fatture dei fornitori** a ciò che inviano i fornitori, con **Emettere fatture e riconciliare pagamenti** a ciò che inviano i clienti. Gli altri non lo vedono.
+- **Aggiungi ai miei articoli.** Una riga di un fornitore che non è ancora un Suo articolo lo diventa con **Aggiungi ai miei articoli**. L’articolo non è in vendita: gli dia un prezzo di vendita e attivi **Può essere venduto** quando vuole venderlo. Se il fornitore indica un codice articolo, il prossimo ordine trova l’articolo da solo. Il pulsante c’è finché **Magazzino: articoli, posizioni, consegne, movimenti** è attivo, per chi può anche gestire i servizi e il magazzino, e non sulla riga di un servizio.
+- **Una nuova versione mentre legge.** La pagina la mostra e lo dice. Nulla è risposto finché non risponde a quella versione.
+- **Nella demo,** con lo sguardo di **Proprietario**, un preventivo di Kessler Conseil inviato due volte attende tra gli ordini di acquisto dell’Atelier du Marché.
+
+**Vedi anche:** [Ordini con aziende collegate](#ordini-con-aziende-collegate) · [Registrare una consegna](#registrare-una-consegna) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
+
 <!-- anchor: user.money.lines.service -->
 ### Scegliere una riga tra i propri servizi
 
@@ -4262,6 +4314,8 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 **Il modello.** La prima riga dà il nome alle colonne; la lasci com’è. Le due righe seguenti cominciano con # e non vengono lette: i titoli nella Sua lingua e un esempio. Scriva le Sue righe sotto di esse.
 
 **Le righe rifiutate.** Ognuna dice perché, per esempio perché manca un nome o perché un numero compare due volte. Le altre righe si possono importare senza di essa. **Salva le righe rifiutate** Le dà una tabella con queste sole righe, ognuna con la sua riga nel file e il motivo. Le corregga in quella tabella e la importi come ogni altra.
+
+**Articoli senza prezzo.** Una riga con il prezzo vuoto viene importata come articolo non in vendita. Il risultato dice quanti sono e nomina i primi. Scriva 0 per ciò che è gratuito. Per vendere più tardi un articolo del genere, lo apra, scelga **Modifica l’articolo** e attivi **Vendo questo articolo**: il modulo chiede il prezzo.
 
 **Numeri vecchi e nuovi.** Quando clienti, fornitori o articoli sono stati importati, **Salva i numeri vecchi e nuovi** Le dà una tabella con il numero nel vecchio sistema accanto al numero attuale. Per un articolo è il codice a barre.
 
@@ -4352,6 +4406,7 @@ Lei vuole un’unica lista che dica, per ogni articolo e variante, che cos’è,
 Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, il suo prezzo, ciò che è disponibile e la sua ubicazione abituale, e un contrassegno quando all’articolo manca qualcosa: *Scorta bassa* o *Senza prezzo*. Su un telefono ogni articolo è una scheda; su un tablet tenuto in orizzontale o su un computer gli articoli formano una tabella con le colonne **Nome**, **Prezzo IVA inclusa**, **IVA**, **Disponibile**, **Ubicazione abituale**, **Gruppo** e **Stato**, ordinata con un clic su **Nome**, **Prezzo IVA inclusa** o **Disponibile**. Un’attività che non applica l’IVA vede **Prezzo** e nessuna colonna **IVA**. Un solo clic su un articolo lo apre, per vedere e modificare tutto ([La pagina di un articolo](#la-pagina-di-un-articolo)); può anche agire dalla lista ([Agire su un articolo dalla lista](#agire-su-un-articolo-dalla-lista)).
 
 - **Filtri** per un’ubicazione per vedere ciò che vi è sistemato e nelle ubicazioni sottostanti, oppure scelga il chip *Senza ubicazione abituale* per vedere ciò che non ne ha. Il chip compare solo finché ha più di una posizione, come il *Nessuna ubicazione abituale* in grigio su un articolo: non è un avviso.
+- **Non in vendita e gratuito.** Un articolo che Lei non vende mostra **Non in vendita** al posto di un prezzo. Il chip *Gratuito* tiene gli articoli attivi che vende al prezzo di 0; *Tutti gli articoli* riporta gli altri.
 - **Cerchi** per nome, codice a barre o indirizzo. Digitare o scansionare un codice a barre nella ricerca e confermare apre quell’articolo.
 - Le liste lunghe si caricano a pagine: scelga *Mostra altri*.
 - Finché non c’è alcun articolo, la pagina dice *Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.* e offre **Aggiungi un articolo**.
@@ -4385,19 +4440,11 @@ Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogn
 
 Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia clic sulla sua riga o prema Invio su di essa: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la spunta. L’indirizzo nomina l’articolo aperto: un collegamento o un ricaricamento apre lo stesso, e tornare indietro lo chiude. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
 
-- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica l’articolo** apre il modulo con lo stesso nome.
+- **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica l’articolo** apre [il modulo con lo stesso nome](#nuovo-articolo-e-modifica-larticolo).
 - **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
 - **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
 - **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
-
-**Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
-
-- **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
-- **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
-- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
-- **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
-- **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
 **Da sapere**
 
@@ -4407,6 +4454,37 @@ Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: s
 - Dopo un salvataggio la pagina mostra subito il nuovo valore, e così la lista.
 
 **Vedi anche:** [Il registro degli articoli](#il-registro-degli-articoli) · [Gruppi di articoli](#gruppi-di-articoli)
+
+<!-- anchor: user.money.stock.item-form -->
+### Nuovo articolo e Modifica l’articolo
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista o entrambe le cose.
+
+**Nuovo articolo** e **Modifica l’articolo** sono un unico modulo. Chiede il nome, se Lei vende e acquista l’articolo, il **Prezzo IVA inclusa** con l’**Aliquota IVA** accanto, l’unità in cui l’articolo è **contato**, il codice a barre e la posizione abituale. Sotto il prezzo c’è quanto resta prima dell’IVA, calcolato mentre scrive; un’azienda che non applica l’IVA vede un prezzo e nessuna aliquota. Un nuovo articolo parte dall’aliquota dell’ultimo articolo creato e, se c’è una sola posizione, da quella.
+
+**A che cosa serve l’articolo.** Lo dicono due interruttori; in un nuovo articolo sono entrambi attivi.
+
+- **Vendo questo articolo** lo propone in una fattura, in un preventivo e in un ordine cliente, e alla cassa. Lo disattivi per ciò che consuma Lei: il modulo non chiede allora alcun prezzo e la lista dice **Non in vendita**. Un prezzo precedente resta conservato e ricompare quando lo riattiva.
+- **Acquisto questo articolo** lo propone in un ordine di acquisto e in una fattura fornitore.
+- Una riga che ha già l’articolo lo mantiene e dice **Non più venduto** o **Non più acquistato**. Nulla di ciò che ha scritto cambia.
+
+**Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
+
+**Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo e **Modifica unità, codici e tracciamento** dicono da quando.
+
+**Un codice già in uso.** Se un altro articolo ha già il codice, il modulo nomina quell’articolo. **Apra** lo mostra sopra il Suo modulo, che mantiene ciò che ha scritto.
+
+**Da un ordine di acquisto.** L’elenco **Articolo del catalogo** di una riga termina con **Nuovo articolo**, che apre questo modulo, e **Nuovo servizio**, per ciò che non tiene a magazzino. Il Suo ruolo decide quali vede. Ciò che crea compare subito nella riga. Se nell’elenco manca un articolo, il suo interruttore **Acquisto questo articolo** è disattivato: l’ordine dice sotto le righe quanti articoli non vengono acquistati, e **Articoli** La porta da loro.
+
+- **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
+- **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
+- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
+- **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
+
+**Vedi anche:** [La pagina di un articolo](#la-pagina-di-un-articolo) · [Il registro degli articoli](#il-registro-degli-articoli)
 
 <!-- anchor: user.money.stock.groups -->
 ### Gruppi di articoli
@@ -8267,7 +8345,34 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 - Quale opzione si applichi a Lei è una questione fiscale per il Suo commercialista.
 - Una fattura conserva la regola che ha stampato: emessa per cassa, attende il pagamento; con l'opzione per l'emissione è esigibile all'emissione, qualunque cosa lo spazio scelga in seguito.
 
-**Vedi anche:** [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva)
+**Vedi anche:** [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva) · [Beni e servizi in Francia](#beni-e-servizi-in-francia)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Beni e servizi in Francia
+
+**Destinatari:** Proprietario
+
+Lei vende beni e servizi in Francia e vuole sapere in quale mese diventa esigibile l'IVA di ciascuno. Seguono due giorni diversi, anche quando una fattura contiene entrambi:
+
+- I beni: alla loro consegna, anche se la fattura non è pagata.
+- I servizi: al loro incasso. Il pagamento di una parte della fattura conta per i servizi secondo la loro quota.
+- Un acconto: al suo incasso, anche per i beni.
+
+**Passaggi**
+
+1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity). In **Esigibilità dell’IVA**, mantenga **Servizi all'incasso, beni alla consegna**. Se Lei ha optato per i débits, scelga **Alla fattura (criterio ordinario)**: beni e servizi hanno allora un solo giorno, quello della fattura.
+2. Fatturi beni e servizi come preferisce, separati o insieme.
+3. Apra [Dichiarazione IVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations) e prepari quella del mese: contiene i beni consegnati nel mese e il denaro ricevuto per i servizi.
+
+Per esempio, una fattura di dicembre contiene 600,00 € di beni e 600,00 € di servizi, IVA del 20 % compresa, e la metà è pagata in gennaio. L'IVA dovuta è di 100,00 € in dicembre, per i beni, e di 50,00 € in gennaio, per la metà dei servizi. Gli ultimi 50,00 € seguono con il resto del denaro.
+
+**Da sapere**
+
+- La fattura lo dice in francese. Con soli servizi: «TVA acquittée sur les encaissements.» Con beni e servizi: «TVA sur les prestations de services acquittée sur les encaissements.» Con soli beni, non dice nulla del giorno.
+- Una fattura emessa prima di questa regola conserva quella che ha stampato. Una nota di credito segue la fattura che accredita.
+- La regola segue i testi ufficiali francesi (CGI, art. 269, 2). Nessun professionista l'ha ancora confermata: la faccia confermare dal Suo commercialista per la Sua impresa.
+
+**Vedi anche:** [Quando l'IVA diventa esigibile](#quando-liva-diventa-esigibile) · [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva)
 
 <!-- anchor: user.money.vat.account -->
 ### Conto IVA
@@ -8801,7 +8906,7 @@ Vuole che le Sue fatture Le somiglino: logo, impaginazione, testi.
 - Il modello cambia solo il PDF. L'XML della fattura elettronica non viene mai toccato.
 - Una fattura emessa conserva l'originale con cui è stata emessa: un modello cambiato in seguito cambia solo le fatture emesse dopo. Immagini che rendono una fattura più grande di quanto possa essere un originale impediscono di conservarne l'originale; usi immagini più piccole.
 - Chiunque abbia il permesso di progettare i documenti può farlo.
-- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata.
+- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata. Questa stampa sotto i totali le diciture richieste dalla legge, come quando l'IVA diventa esigibile, le condizioni di pagamento e le penali di ritardo; lo stesso vale per le fatture raggruppate stampate dietro una fattura.
 
 **Vedi anche:** [L'editor dei report](#leditor-dei-report)
 

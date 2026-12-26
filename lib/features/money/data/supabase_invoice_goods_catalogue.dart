@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4433 -- the items a business keeps in stock and has on sale, read for the invoice composer.
+// #4433 -- the active items a business keeps in stock, read for the invoice composer.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -15,7 +15,7 @@ class SupabaseInvoiceGoodsCatalogue implements InvoiceGoodsCatalogue {
   @override
   Future<List<InvoiceGoodsItem>> items(String workspaceId) async {
     final rows = await fetchAllPages(table: ServerTable.services, build: () => _client.from(ServerTable.services)
-        .select('id, name, inventory_unit, tracking')
+        .select('id, name, inventory_unit, tracking, sellable')
         .eq('workspace_id', workspaceId)
         .eq('stockable', true)
         .eq('active', true)

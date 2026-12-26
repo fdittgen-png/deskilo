@@ -12714,6 +12714,261 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterSaleWaitingTitle => 'Waiting for a card answer';
 
   @override
+  String get counterpartAccept => 'Accept';
+
+  @override
+  String counterpartAcceptBuys(String amount, String business) {
+    return 'Makes your purchase order over $amount net and tells $business.';
+  }
+
+  @override
+  String counterpartAcceptSells(String business) {
+    return 'Makes a draft of a sales order and tells $business.';
+  }
+
+  @override
+  String counterpartAccepted(String business) {
+    return '$business accepted this.';
+  }
+
+  @override
+  String counterpartAcceptedQuote(String business) {
+    return '$business accepted this quote. Make your sales order from it when you are ready.';
+  }
+
+  @override
+  String get counterpartAddItem => 'Add to my items';
+
+  @override
+  String get counterpartAskChange => 'Ask for a change';
+
+  @override
+  String counterpartBeingChanged(String business) {
+    return '$business is changing this. It comes again as a new version.';
+  }
+
+  @override
+  String counterpartChangeOrder(String business) {
+    return 'Settle this with $business, then send it again.';
+  }
+
+  @override
+  String counterpartChangeQuote(String business) {
+    return 'Change the quote and send the new revision. Then send it to $business again.';
+  }
+
+  @override
+  String counterpartEnded(String business) {
+    return 'The link with $business has ended. This document stays as it is.';
+  }
+
+  @override
+  String get counterpartInItems => 'In your items';
+
+  @override
+  String counterpartIsItem(String item) {
+    return 'Your item: $item';
+  }
+
+  @override
+  String get counterpartItemAsSent =>
+      'The order that was sent keeps its line as it is. The item is there from now on.';
+
+  @override
+  String get counterpartItemLineChanged =>
+      'Your draft order was changed since. Add the item to its line there yourself.';
+
+  @override
+  String counterpartLineAdded(String line) {
+    return 'Line added: $line';
+  }
+
+  @override
+  String counterpartLineChanged(String line) {
+    return '$line: details changed';
+  }
+
+  @override
+  String counterpartLineRemoved(String line) {
+    return 'Line removed: $line';
+  }
+
+  @override
+  String counterpartLineTimes(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String counterpartMadeFrom(String reference, String business) {
+    return 'Made from $reference of $business.';
+  }
+
+  @override
+  String counterpartNet(String amount) {
+    return '$amount net';
+  }
+
+  @override
+  String counterpartNetTotal(String amount) {
+    return 'Net total: $amount';
+  }
+
+  @override
+  String counterpartNewVersion(String business) {
+    return '$business sent a new version while this was open. It stands here now. Nothing was answered yet.';
+  }
+
+  @override
+  String counterpartNewer(String business) {
+    return '$business still has the version before this one.';
+  }
+
+  @override
+  String get counterpartNoCode =>
+      'The supplier gives no article code: the next order will not find this item by itself.';
+
+  @override
+  String get counterpartNoDay => '(no day)';
+
+  @override
+  String get counterpartOpenOrder => 'Open my order';
+
+  @override
+  String get counterpartOpenSalesOrder => 'Open my sales order';
+
+  @override
+  String get counterpartOrderMade => 'Accepted. Your order is made.';
+
+  @override
+  String get counterpartOwnVat =>
+      'All amounts are net. Your own VAT comes in your own document.';
+
+  @override
+  String counterpartPriceChanged(String line, String now, String before) {
+    return '$line: price $now, was $before';
+  }
+
+  @override
+  String get counterpartProposalsTitle => 'Sent by linked businesses';
+
+  @override
+  String counterpartQuantityChanged(String line, String now, String before) {
+    return '$line: quantity $now, was $before';
+  }
+
+  @override
+  String get counterpartReason => 'What should change';
+
+  @override
+  String counterpartReasonHint(String business) {
+    return '$business reads your reason and can send a new version.';
+  }
+
+  @override
+  String get counterpartReasonMissing => 'Write what should change.';
+
+  @override
+  String get counterpartRefused => 'This was not done. Nothing changed.';
+
+  @override
+  String counterpartReturned(String business) {
+    return 'Sent back to $business.';
+  }
+
+  @override
+  String get counterpartSalesOrderMade =>
+      'Accepted. The draft of your sales order is made.';
+
+  @override
+  String get counterpartSameTerms => 'The same terms as before';
+
+  @override
+  String get counterpartSeeTerms => 'See what was agreed';
+
+  @override
+  String counterpartSend(String business) {
+    return 'Send to $business in DesKilo';
+  }
+
+  @override
+  String get counterpartSendAgain => 'Send again';
+
+  @override
+  String get counterpartSendBack => 'Send back';
+
+  @override
+  String counterpartSendHint(String business) {
+    return '$business reads the terms and answers in its own DesKilo. Nothing is typed twice.';
+  }
+
+  @override
+  String get counterpartSendHintSeveral =>
+      'Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.';
+
+  @override
+  String get counterpartSendNew => 'Send the new version';
+
+  @override
+  String counterpartSentBack(String business, String reason) {
+    return '$business sent this back: $reason';
+  }
+
+  @override
+  String counterpartSentBackByUs(String reason) {
+    return 'Sent back: $reason';
+  }
+
+  @override
+  String counterpartTitle(String business) {
+    return 'With $business';
+  }
+
+  @override
+  String get counterpartTitleSeveral => 'With a linked business';
+
+  @override
+  String counterpartTotalChanged(String now, String before) {
+    return 'Net total $now, was $before';
+  }
+
+  @override
+  String get counterpartUnreached =>
+      'No answer came. Press again: nothing is done twice.';
+
+  @override
+  String counterpartValidChanged(String now, String before) {
+    return 'Valid until $now, was $before';
+  }
+
+  @override
+  String counterpartValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String counterpartVersionOf(String version, String date, String amount) {
+    return 'Version $version, $date: $amount net';
+  }
+
+  @override
+  String get counterpartVersions => 'Versions';
+
+  @override
+  String counterpartWaits(String business, String date, String version) {
+    return 'Waits for $business since $date, version $version.';
+  }
+
+  @override
+  String counterpartWantedChanged(String now, String before) {
+    return 'Wanted on $now, was $before';
+  }
+
+  @override
+  String counterpartWordsChanged(String now, String before) {
+    return 'Line now called $now, was $before';
+  }
+
+  @override
   String countryChangeBody(String country, String features) {
     return 'In $country these features are not available and stop working: $features. Their switches are kept: they return if you change the country back.';
   }
@@ -14563,6 +14818,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameCentralDepot => 'Central depot';
 
   @override
+  String get demoNameCleaningCloths => 'Cleaning cloths';
+
+  @override
   String get demoNameCoffeeBeans => 'Coffee beans';
 
   @override
@@ -14603,6 +14861,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parking';
+
+  @override
+  String get demoNamePostcards => 'Postcards';
 
   @override
   String get demoNameRed => 'Red';
@@ -21000,6 +21261,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Off: nothing new starts. This server could not confirm that what is already open stays answerable, so do not count on it.';
 
   @override
+  String get featureInterWorkspaceOrdersDesc =>
+      'Send a quote or an order to a business you are linked with. It accepts, and its own order is made from yours: nothing is typed twice. Both businesses switch this on.';
+
+  @override
+  String get featureInterWorkspaceOrdersTitle =>
+      'Orders with linked businesses';
+
+  @override
   String get featureInvoiceAddressWindow => 'Envelope address window';
 
   @override
@@ -21306,6 +21575,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String featureNeedSwitchedOff(String feature, String needs) {
     return 'Switched off, but needed for $feature: $needs. Until you choose, “$feature” works as before.';
+  }
+
+  @override
+  String featureNeededHere(String function) {
+    return 'Needs $function, which is switched off.';
+  }
+
+  @override
+  String featureNeededWho(String right) {
+    return 'The owner of the business can switch it on, or a person with the right “$right”.';
   }
 
   @override
@@ -22002,14 +22281,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureSurfaceSettingsHint => 'How the space itself is set up.';
 
   @override
+  String get featureSwitchOffBack =>
+      'All of it is there again when you switch it on.';
+
+  @override
+  String featureSwitchOffGoesWith(String features) {
+    return 'Goes with it: $features';
+  }
+
+  @override
+  String featureSwitchOffRecords(String feature, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '$count record',
+    );
+    return '$feature: $_temp0';
+  }
+
+  @override
+  String get featureSwitchOffStays => 'Stays stored';
+
+  @override
   String featureSwitchOffTitle(String feature) {
     return 'Switch off $feature?';
   }
 
   @override
-  String featureSwitchOffWaits(String features) {
-    return 'These stay switched on but wait until it is back on: $features.';
+  String featureSwitchOffUncounted(String feature) {
+    return '$feature: what was recorded stays stored';
   }
+
+  @override
+  String get featureSwitchOffUnread =>
+      'What was recorded stays stored. How much could not be read.';
 
   @override
   String featureSwitchOnNeeds(String features, String needs, int count) {
@@ -29701,6 +30007,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemKindService => 'A service: no stock is managed';
 
   @override
+  String get itemPriceFree => 'Free of charge';
+
+  @override
+  String get itemPriceNotSold => 'Not sold';
+
+  @override
   String journalBlocked(String roles) {
     return 'These kinds of entry have no account yet: $roles.';
   }
@@ -31828,6 +32140,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get lineItemNotBought => 'No longer bought';
+
+  @override
+  String get lineItemNotSold => 'No longer sold';
+
+  @override
   String get lineLess => 'Close the details of this line';
 
   @override
@@ -32317,6 +32635,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkedInvoicesTitle => 'Invoices from linked businesses';
+
+  @override
+  String get linkedOrderRefusedAnswered =>
+      'This proposal was already answered.';
+
+  @override
+  String get linkedOrderRefusedCopy =>
+      'A copy of a business exchanges no orders with a live one.';
+
+  @override
+  String get linkedOrderRefusedCurrency =>
+      'The two businesses do not use the same currency.';
+
+  @override
+  String get linkedOrderRefusedDocument =>
+      'The lines of this document cannot be handed over as they are.';
+
+  @override
+  String get linkedOrderRefusedFeature =>
+      'Orders with linked businesses are not switched on at both businesses, with the orders they need.';
+
+  @override
+  String linkedOrderRefusedLinePrice(String line) {
+    return 'Line $line has no price in whole cents that gives its total. Change its price or quantity, then propose it again.';
+  }
+
+  @override
+  String get linkedOrderRefusedNoLink =>
+      'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.';
+
+  @override
+  String get linkedOrderRefusedService =>
+      'This line is a service. It needs no item in your stock.';
+
+  @override
+  String get linkedOrderRefusedStale =>
+      'This was changed since you opened it. Open it again and look at the current version.';
 
   @override
   String get linkedRentalsNoCharge => 'no charge yet';
@@ -43980,6 +44335,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderItem => 'Catalogue item';
 
   @override
+  String purchaseOrderItemsNotBought(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are not bought',
+      one: '$count item is not bought',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String purchaseOrderLastPaid(String amount, String date) {
     return 'Last paid $amount on $date';
   }
@@ -44203,6 +44569,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseOrderSendUnconfirmed =>
       'No confirmed answer came back. Check with the supplier before sending again.';
+
+  @override
+  String get purchaseOrderSentLinked =>
+      'Ordered through the link with this supplier';
 
   @override
   String purchaseOrderSentTo(String recipient) {
@@ -45139,6 +45509,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String quoteDecisionByIssuer(String date, String source) {
     return 'Recorded by you, as the issuer: $source, on $date. It is your record of the answer, not the customer\'s signature.';
+  }
+
+  @override
+  String quoteDecisionByLinkedBusiness(String date) {
+    return 'Accepted by the linked business in its own DesKilo, on $date.';
   }
 
   @override
@@ -51788,6 +52163,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'serial number, batch, hand over goods, dispatch';
 
   @override
+  String get searchWordsFunctionInterWorkspaceOrders =>
+      'linked business, partner order, supplier, customer, quote accepted, shared order';
+
+  @override
   String get searchWordsFunctionInvoiceCreditNotes =>
       'refund, cancel an invoice';
 
@@ -51878,6 +52257,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsMemberTime =>
       'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop';
+
+  @override
+  String get searchWordsPageItems =>
+      'not for sale, not sold, only bought, I sell this, I buy this, free, free of charge, gift, giveaway, supplies';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
@@ -62093,10 +62476,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Inventory unit';
 
   @override
-  String get stockEditInventoryUnitFixed =>
-      'Fixed: the stock has already moved in this unit.';
-
-  @override
   String stockEditItemTitle(String item) {
     return 'Stock settings of $item';
   }
@@ -62106,7 +62485,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your role may look at the stock but not change it.';
 
   @override
-  String get stockEditPurchasable => 'Can be bought';
+  String get stockEditPurchasable => 'I buy this';
 
   @override
   String get stockEditPurchaseUnit => 'Purchase unit';
@@ -62121,7 +62500,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditSave => 'Save';
 
   @override
-  String get stockEditSellable => 'Can be sold';
+  String get stockEditSellable => 'I sell this';
 
   @override
   String get stockEditShelfLife => 'Shelf life (days)';
@@ -62310,6 +62689,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'No price';
 
   @override
+  String get stockItemCodeCheckHint =>
+      'The last digit does not fit the others. Check the code, or save it as it is.';
+
+  @override
+  String stockItemCodeTakenBy(String name) {
+    return '“$name” already has this code.';
+  }
+
+  @override
   String get stockItemEditDetails => 'Edit item';
 
   @override
@@ -62346,6 +62734,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemFilterNoHome => 'Without a home place';
 
   @override
+  String get stockItemFixedOnceMoved =>
+      'Cannot be changed once stock has moved.';
+
+  @override
   String stockItemFormBeforeVat(String net, String rate) {
     return '$net before VAT · VAT $rate';
   }
@@ -62374,7 +62766,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stockItemFormStockBy(String permission) {
-    return 'Unit, barcode, home place and sale unit are changed by someone with the permission “$permission”.';
+    return 'Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “$permission”.';
   }
 
   @override
@@ -62396,7 +62788,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemNewOption => 'Create a new item';
 
   @override
-  String get stockItemNewPriceInvalid => 'Enter a price, or leave it empty.';
+  String get stockItemNewPriceInvalid =>
+      'This is not a price. Enter one like 4.50, or 0 if it is free.';
 
   @override
   String get stockItemNewTitle => 'New item';
@@ -62429,10 +62822,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemPartService => 'name, price, VAT rate and description';
 
   @override
-  String get stockItemPartSettings => 'unit and barcode';
+  String get stockItemPartSettings =>
+      'unit, barcode, and whether you sell or buy it';
 
   @override
   String get stockItemPlacesTitle => 'Where it is';
+
+  @override
+  String get stockItemPriceAsk => 'What does it cost? Enter 0 if it is free.';
 
   @override
   String get stockItemSectionGroupTags => 'Group and tags';
@@ -62451,6 +62848,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'See every place';
+
+  @override
+  String get stockItemSellInDetails =>
+      'Switch it on in the details of the item, where its price is asked for.';
+
+  @override
+  String stockItemTrackingStays(String date) {
+    return 'Stock has moved since $date, so the tracking stays.';
+  }
+
+  @override
+  String stockItemUnitStays(String date) {
+    return 'Stock has moved since $date, so the unit stays.';
+  }
 
   @override
   String get stockItemsEmpty =>
@@ -66158,6 +66569,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get takeOnNoTable =>
       'This file is not a table. Save your table as an Excel workbook (.xlsx) or as CSV and choose that file.';
+
+  @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown lines have no price: they come in as not for sale ($names).',
+      one: '$shown line has no price: it comes in as not for sale ($names).',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get takeOnNotReached =>
@@ -72838,6 +73261,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Basis: receipts (VAT on payments received during the period).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Basis: services when paid (VAT on payments received during the period), goods on delivery.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Basis: service period (VAT in the month the service was performed; advance payments in the month received).';
 
@@ -72862,8 +73289,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatExigibilityPayment => 'On receipts (cash)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Services when paid, goods on delivery';
+
+  @override
   String get vatExigibilitySubtitle =>
       'The legal default depends on your country: receipts in France, the month of the service in Germany and Spain, invoice or payment whichever comes first in Italy, the United Kingdom and Canada, the invoice in Switzerland. It decides what a period declares and is printed on every invoice.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'In France the VAT on services falls due when they are paid, or on the invoice if you opted for the debits. The VAT on goods you sell falls due on delivery, even while the invoice is unpaid. Your choice is about services; it applies to new invoices and is printed on them.';
 
   @override
   String get vatExigibilityTitle => 'VAT falls due';
@@ -73179,7 +73614,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'Services in France are taxed on receipts unless the business opted for the debits. This space never chose, so its declarations now follow receipts. If you opted for the debits, choose it under Legal identity & e-invoicing.';
+      'In France the VAT on services falls due when they are paid, unless the business opted for the debits; the VAT on goods falls due when they are delivered. This space never chose, so its declarations follow payments for services and deliveries for goods. If you opted for the debits, choose it under Legal identity & e-invoicing.';
 
   @override
   String get vatTaxPointServicePeriod =>

@@ -360,9 +360,7 @@ void main() {
     expect(filed['minutes'], 1);
   });
 
-  testWidgets('a scheduled event needs a project, and a start time where the server knows no event without one', (
-    tester,
-  ) async {
+  testWidgets('a scheduled event needs a project; its hour may be left out', (tester) async {
     final door = FakeProjectDoor(entries: [entry('e-1', 'Time')]);
     await pumpProjects(tester, door);
     await _tap(tester, 'projects-schedule-event');
@@ -371,7 +369,7 @@ void main() {
     await _type(tester, 'minutes', '30 min');
     await _tap(tester, 'project-editor-save');
     expect(find.text(en.projectsChooseProject), findsOneWidget);
-    expect(find.byKey(const ValueKey('project-time-problem')), findsOneWidget);
+    expect(find.byKey(const ValueKey('project-time-problem')), findsNothing);
     expect(door.callsOf('add'), isEmpty);
   });
 
@@ -550,8 +548,8 @@ class _KeepingDoor extends FakeProjectDoor {
     final answer = await super.call(w, op, data);
     // the amount comes typed and is kept as a number
     if (op == 'update') projects.single.addAll({...data, 'budget': num.tryParse('${data['budget']}')});
-    if (op == 'list' && callsOf('update').isNotEmpty) await held?.future;
-    return op == 'list' ? {...answer, 'projects': [for (final p in projects) {...p}]} : answer;
+    if (op == 'projects' && callsOf('update').isNotEmpty) await held?.future;
+    return op == 'projects' ? {...answer, 'projects': [for (final p in projects) {...p}]} : answer;
   }
 }
 

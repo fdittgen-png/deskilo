@@ -192,7 +192,7 @@ Future<_App> _pump(
         purchaseOrderRepositoryProvider.overrideWithValue(purchases),
         stockQueriesProvider.overrideWithValue(_Items()),
         projectCommandProvider.overrideWithValue(
-          (w, op, data) async => op != 'list'
+          (w, op, data) async => op != 'projects'
               ? const {}
               : const {
                   'projects': [

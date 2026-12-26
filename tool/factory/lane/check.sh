@@ -13,9 +13,10 @@
 # "CHECK GREEN <sha>" is the READY evidence of an item that
 # gets a merge run of its own (a migration, or WIDE): it needs no lint preview. An item that merges without a merge run
 # still needs preview.sh. Not covered: build_runner output (the codegen gate of the merge run checks it).
-# This Mac runs one long test list at a time. When somebody has that slot or waits for it, or the list is longer than 450
-# files, 3 and 4 go to CI instead of into the queue: the answer is then "CHECK IN CI <sha>" with a LINT-PREVIEW run, and
-# that run, once green, is the same evidence.
+# 3 and 4 run in CI (25 Dec): the answer is then "CHECK IN CI <sha>" with a LINT-PREVIEW run, and that run, once green, is
+# the same evidence. Here they held 4.5 to 7 GB for about 14 minutes, 14 times a day, and no other session could run a test
+# meanwhile. Only when GitHub is not there: CHECK_LOCAL_FILES=450 before the command runs lists up to that length here,
+# as long as nobody has the long test slot or waits for it.
 # The source rules run here all the same, on plain Dart and without that slot (rules.py, started by preview.sh): a red one
 # is told after two to three minutes and the CI run is stopped.
 # Exit: 0 green; 1 red; 2 wrong use; 4 generated files were rebuilt: commit them and run it again; 6 in CI;
@@ -114,11 +115,11 @@ picks=$( { python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"
 grep -q '^supabase/migrations/' "$work/changed" && picks=$(grep -v '^test/tool/project_scale_test.dart$' <<< "$picks")
 # shellcheck disable=SC2086 # one word per path
 files=$(find test/lint test/i18n $picks -name '*_test.dart' | sort -u | wc -l | tr -d ' ')
-if [[ "$files" -gt ${CHECK_LOCAL_FILES:-450} ]] || busy; then
+if [[ "$files" -gt ${CHECK_LOCAL_FILES:-0} ]] || busy; then
   if [[ ${#red[@]} -gt 0 ]]; then
     printf 'CHECK RED %s:' "${sha:0:10}"; printf ' [%s]' "${red[@]}"; echo '; the analyzer and the tests have not run'; exit 1
   fi
-  echo "check: $files test files, and the long test slot of this Mac is $(busy && echo taken || echo free): the analyzer and the tests run in CI"
+  echo "check: $files test files: the analyzer and the tests run in CI"
   PREVIEW_NOREGEN=1 PREVIEW_FORCE=1 bash "$T/preview.sh" "$int" || { echo "CHECK RED ${sha:0:10}: [what preview.sh names above]"; exit 1; }
   suite_said
   [[ ${#red[@]} -gt 0 ]] && { echo "CHECK RED ${sha:0:10}: [database]; the LINT-PREVIEW above says the rest"; exit 1; }

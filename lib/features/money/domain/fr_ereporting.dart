@@ -230,6 +230,9 @@ class FrEReport {
 /// [basis].onReceipts is whether the seller's VAT on services falls due on
 /// receipt (the French default; false after the option for the débits),
 /// which is what makes the payment data owed.
+///
+/// Every invoice is read by its one rule, without the day it froze for its
+/// goods ([_byOneRule]).
 FrEReport frEReport(
   Iterable<Invoice> invoices, {
   required DateTime start,
@@ -241,9 +244,10 @@ FrEReport frEReport(
   required EReportingBasis basis,
   String currency = 'EUR',
 }) {
-  final byId = {for (final i in invoices) i.id: i};
+  final issued = invoices.map(_byOneRule).toList();
+  final byId = {for (final i in issued) i.id: i};
   final sorted = sortFrInvoices(
-    invoices,
+    issued,
     basis.homeCountry,
     _PeriodReach(
       start: start,
@@ -256,19 +260,11 @@ FrEReport frEReport(
     onReceipts: basis.onReceipts,
   );
   FrBuyerKind? kindOf(String id) => sorted.classes[id];
-  final unresolved = sorted.unresolved;
   // #4163 -- goods-bearing documents report their frozen lines; the others
   // keep the tax-point ledger (and, on receipts, are the only ones owed
   // payment data: goods fall due on delivery).
   final plain = sorted.plain;
-  final sales = frSales(
-    sorted,
-    byId,
-    reference: reference,
-    dayOf: dayOf,
-    start: start,
-    end: end,
-  );
+  final sales = frSales(sorted, byId, reference: reference, dayOf: dayOf, start: start, end: end);
   final b2cSales = <(DateTime, String, double), FrTransaction>{};
   final intlSales = <FrTransaction>[];
   for (final a in sales) {
@@ -317,7 +313,7 @@ FrEReport frEReport(
       : (b2c: <FrPayment>[], international: <FrPayment>[]);
 
   return FrEReport(
-    unresolved: unresolved,
+    unresolved: sorted.unresolved,
     start: start,
     end: end,
     currency: currency,
@@ -331,6 +327,13 @@ FrEReport frEReport(
       ..sort((a, b) => _byDayThenNumber(a.on, b.on, a.invoiceNumber, b.invoiceNumber)),
   );
 }
+
+/// [invoice] without the day it froze for its goods. The report dates goods by
+/// the day on their line and asks the ledger about services and money only; with
+/// that day the ledger would answer with a delivery where money is asked for.
+Invoice _byOneRule(Invoice invoice) => !invoice.datesGoodsApart
+    ? invoice
+    : invoice.copyWith(legalSnapshot: {...?invoice.legalSnapshot}..remove(goodsExigibilityKey));
 
 /// Day first, then the higher rate first.
 int _byDayThenRate(DateTime a, DateTime b, double ratea, double rateb) {

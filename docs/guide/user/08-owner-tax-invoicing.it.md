@@ -401,7 +401,34 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 - Quale opzione si applichi a Lei è una questione fiscale per il Suo commercialista.
 - Una fattura conserva la regola che ha stampato: emessa per cassa, attende il pagamento; con l'opzione per l'emissione è esigibile all'emissione, qualunque cosa lo spazio scelga in seguito.
 
-**Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration)
+**Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Beni e servizi in Francia](help:user.money.vat.due-goods)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Beni e servizi in Francia
+
+**Destinatari:** Proprietario
+
+Lei vende beni e servizi in Francia e vuole sapere in quale mese diventa esigibile l'IVA di ciascuno. Seguono due giorni diversi, anche quando una fattura contiene entrambi:
+
+- I beni: alla loro consegna, anche se la fattura non è pagata.
+- I servizi: al loro incasso. Il pagamento di una parte della fattura conta per i servizi secondo la loro quota.
+- Un acconto: al suo incasso, anche per i beni.
+
+**Passaggi**
+
+1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity). In **Esigibilità dell’IVA**, mantenga **Servizi all'incasso, beni alla consegna**. Se Lei ha optato per i débits, scelga **Alla fattura (criterio ordinario)**: beni e servizi hanno allora un solo giorno, quello della fattura.
+2. Fatturi beni e servizi come preferisce, separati o insieme.
+3. Apra [Dichiarazione IVA](app:/vat-declarations) e prepari quella del mese: contiene i beni consegnati nel mese e il denaro ricevuto per i servizi.
+
+Per esempio, una fattura di dicembre contiene 600,00 € di beni e 600,00 € di servizi, IVA del 20 % compresa, e la metà è pagata in gennaio. L'IVA dovuta è di 100,00 € in dicembre, per i beni, e di 50,00 € in gennaio, per la metà dei servizi. Gli ultimi 50,00 € seguono con il resto del denaro.
+
+**Da sapere**
+
+- La fattura lo dice in francese. Con soli servizi: «TVA acquittée sur les encaissements.» Con beni e servizi: «TVA sur les prestations de services acquittée sur les encaissements.» Con soli beni, non dice nulla del giorno.
+- Una fattura emessa prima di questa regola conserva quella che ha stampato. Una nota di credito segue la fattura che accredita.
+- La regola segue i testi ufficiali francesi (CGI, art. 269, 2). Nessun professionista l'ha ancora confermata: la faccia confermare dal Suo commercialista per la Sua impresa.
+
+**Vedi anche:** [Quando l'IVA diventa esigibile](help:user.money.vat.due) · [Preparare la dichiarazione IVA](help:user.money.vat.declaration)
 
 <!-- anchor: user.money.vat.account -->
 ### Conto IVA
@@ -935,7 +962,7 @@ Vuole che le Sue fatture Le somiglino: logo, impaginazione, testi.
 - Il modello cambia solo il PDF. L'XML della fattura elettronica non viene mai toccato.
 - Una fattura emessa conserva l'originale con cui è stata emessa: un modello cambiato in seguito cambia solo le fatture emesse dopo. Immagini che rendono una fattura più grande di quanto possa essere un originale impediscono di conservarne l'originale; usi immagini più piccole.
 - Chiunque abbia il permesso di progettare i documenti può farlo.
-- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata.
+- Un modello che non si riesce a generare non blocca mai un documento: subentra l'impaginazione integrata. Questa stampa sotto i totali le diciture richieste dalla legge, come quando l'IVA diventa esigibile, le condizioni di pagamento e le penali di ritardo; lo stesso vale per le fatture raggruppate stampate dietro una fattura.
 
 **Vedi anche:** [L'editor dei report](help:user.money.reports.editor)
 

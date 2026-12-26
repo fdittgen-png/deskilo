@@ -19,6 +19,7 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
 import '../../money/domain/invoice_goods.dart';
+import '../../money/domain/item_offer.dart';
 import '../../money/domain/line_price.dart' show LinePriceQuestion;
 import '../../money/domain/line_variant.dart';
 import '../../money/presentation/standalone/line_unit_text.dart' show freeLineUnitName;
@@ -110,14 +111,21 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
     );
   }
 
-  /// The items of the stock as [read]: nothing where the person may not read them or there is none.
+  /// The items of the stock that are sold, as [read]: nothing where the person may not read them or there is none. One
+  /// the sale has already stays, and says that it is no longer sold.
   Widget _items(BuildContext context, WidgetRef ref, AsyncValue<List<InvoiceGoodsItem>> read) => switch (read) {
-    AsyncValue(:final value?) when value.isNotEmpty => AppDropdownField<String?>(
+    AsyncValue(:final value?) when ItemOffer.toSell(value).isNotEmpty || ItemOffer.leftSale(value, editor.goods.item) => AppDropdownField<String?>(
       key: const ValueKey('project-field-item'),
       fieldKey: ProjectField.item,
       label: context.l10n.standaloneInvoiceLineGoods,
       value: editor.goods.item,
-      items: [(null, context.l10n.standaloneInvoiceLineNoGoods), for (final item in value) (item.id, item.name)],
+      helper: ItemOffer.leftSale(value, editor.goods.item) ? context.l10n.lineItemNotSold : null,
+      items: [
+        (null, context.l10n.standaloneInvoiceLineNoGoods),
+        if (ItemOffer.leftSale(value, editor.goods.item))
+          (editor.goods.item, value.where((i) => i.id == editor.goods.item).firstOrNull?.name ?? context.l10n.lineItemNotSold),
+        for (final item in ItemOffer.toSell(value)) (item.id, item.name),
+      ],
       onChanged: (id) {
         final picked = value.where((item) => item.id == id).firstOrNull;
         editor.sell(id: picked?.id, name: picked?.name, unit: picked?.unit);
@@ -188,7 +196,7 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
               itemId: item,
               unit: goods.unit ?? '',
               variantId: goods.variant,
-              memberId: editor.request.scope.book.project(editor.project)?.customer,
+              memberId: editor.book.project(editor.project)?.customer,
               onDate: editor.day,
             ),
           );
@@ -211,7 +219,7 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
     if (!ref.read(businessChargesVatProvider)) return gross;
     final own = ref.read(itemRatesInForceProvider(_workspace).future);
     final List<VatRate> rates = await ref.read(vatRatesProvider.future);
-    final id = (await own)[item]?.sale ?? editor.request.scope.book.project(editor.project)?.vatRateId;
+    final id = (await own)[item]?.sale ?? editor.book.project(editor.project)?.vatRateId;
     final rate = rates.firstWhere((r) => id == null ? r.isDefault : r.id == id);
     return projectNetOf(gross, projectAmount(rate.percent), editor.decimals);
   }

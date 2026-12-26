@@ -52,10 +52,15 @@ const Map<String, String> _asksForBoth = {
   'bi_export_snapshot_v1': 'the kind of file decides which one is asked',
   'counter_till_drawer_transport_set_v1': 'the drawer hangs on the printer or on the terminal',
   'counter_till_save_v3': 'the drawer hangs on the printer or on the terminal',
+  'interworkspace_pair':
+      'the seller is asked for its sales orders and quotes, the buyer for its purchase orders: no business needs both',
+  'interworkspace_rights':
+      'selling, buying and adding an item are three rights in one answer, each with its own functions',
   'match_purchase_commitments_v1':
       'a purchase meets a lease, a rented room or a recurring cost: one of the three is enough',
   'order_line_price_v1': 'a price is asked for by an order, a quote or an invoice: one of the three is enough',
   'period_check_exports': 'either way the books leave the app',
+  'propose_counterpart_v1': 'the kind of document decides: a quote needs the sales orders, a purchase order does not',
   'record_book_export_v1': 'either way the books leave the app',
   'resource_kind_enabled': 'the kind of place decides which one is asked',
   'save_business_mail_sender_v1': 'the address is used by orders, reminders and invoices: one of the three is enough',
@@ -66,12 +71,11 @@ const Map<String, String> _asksForBoth = {
   // the second one is needed for this work, but the first does other work without it: a need would switch that off
   'change_business_contract_v1': 'recurring costs work without purchases, only their contracts do not',
   'save_business_contract_v1': 'recurring costs work without purchases, only their contracts do not',
-  'create_series': 'a booking made before places were switched off can still be made a series',
+  'create_series': 'the app offers no repeat while places are not booked; a series of before stays and can be cancelled',
   'lease_actor': 'the figures, the calendar and the bank go on reading a lease while the expenses are off',
   'sell_credit': 'half-days already bought stay on the account while places are not booked',
   'session_room_hire_on':
-      'the price a teacher pays for a room is agreed without an invoice, only its billing needs one',
-  'space_rental_gate': 'the bookings and prices of rentals are kept while the pages of money are off, only a new one is refused',
+      'a class still reserves its room without invoices; the price and the billing of the room wait for them',
 };
 
 final _comment = RegExp(r'--[^\n]*');

@@ -3695,7 +3695,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
 
-**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Accès par compte d'un client facturé](help:user.money.customers.access) · [Une facture d’une entreprise liée](help:user.money.purchases.linked) · [Commandes avec des entreprises liées](help:user.money.orders.linked)
 
 ### Envoyer une facture directement à une entreprise liée
 
@@ -4012,6 +4012,56 @@ Votre client commande avec les numéros qu’il utilise lui-même. Vous voulez r
 
 **Voir aussi:** [Devis](help:user.money.quotes) · [Commandes clients](help:user.money.orders) · [Livrer les marchandises à part de la facture](help:user.money.goods-delivery)
 
+### Commandes avec des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client ou votre fournisseur utilise aussi DesKilo, et votre devis ou votre commande doit y arriver sans être saisi une deuxième fois.
+
+Les deux entreprises sont liées dans les deux sens : l’une est le client, l’autre le fournisseur (voir [Travailler avec une entreprise liée](help:user.money.customers.link)). Toutes deux ont activé **Commandes avec des entreprises liées** dans [Fonctionnalités](app:/features). Pour un devis ou une commande client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un bon de commande, le droit **Saisir les factures fournisseur**.
+
+<!-- image: user-money-orders-linked -->
+
+**Étapes**
+
+1. Envoyez le devis, confirmez la commande client ou envoyez le bon de commande comme toujours. Sa page porte alors une carte au nom de l’entreprise liée.
+2. Choisissez **Envoyer à … dans DesKilo**. Si le client ou le fournisseur est lié à plusieurs entreprises, il y a un bouton pour chacune. L’autre entreprise lit les conditions : le numéro, les lignes avec leurs quantités et leurs prix hors taxes, et les dates. Elle ne lit rien d’autre du document.
+3. La carte dit où en est le document : depuis quand il attend et dans quelle version, qu’il a été accepté, qu’il a été renvoyé et pourquoi, ou que le lien a pris fin.
+4. Quand le document a une nouvelle version, choisissez **Envoyer la nouvelle version**. Jusque-là, l’autre entreprise a la version précédente.
+
+**Bon à savoir**
+
+- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours.
+- **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
+- **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
+- **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
+
+**Voir aussi:** [Envoyé par des entreprises liées](help:user.money.orders.received) · [Travailler avec une entreprise liée](help:user.money.customers.link) · [Devis](help:user.money.quotes)
+
+### Envoyé par des entreprises liées
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là.
+
+<!-- image: user-money-orders-received -->
+
+**Étapes**
+
+1. Ouvrez [Bons de commande](app:/money/purchase-orders) pour ce qu’un fournisseur a envoyé, ou [Commandes clients](app:/money/orders) pour ce qu’un client a envoyé. Cela figure au-dessus de la liste, sous **Envoyé par des entreprises liées**, avec le total hors taxes. Si vous faites partie de plusieurs entreprises, **Vous attend** dans Moi le compte parmi ce qui est à décider dans celle-ci.
+2. Touchez-le pour lire les lignes, le total hors taxes et les dates. S’il a été envoyé plus d’une fois, **Versions envoyées** dit ce que chaque version a changé.
+3. Choisissez **Accepter**. Votre propre document est créé : à partir d’un devis, votre bon de commande, déjà marqué **Envoyée** ; à partir d’une commande client, le brouillon d’un bon de commande ; à partir d’un bon de commande, le brouillon d’une commande client.
+4. Ou choisissez **Demander une modification** pour un devis, **Renvoyer** pour une commande, et écrivez le motif sous **Ce qui doit changer**. L’autre entreprise le lit et peut envoyer une nouvelle version.
+
+**Bon à savoir**
+
+- **Qui peut répondre.** Qui peut écrire la commande : avec le droit **Saisir les factures fournisseur**, à ce que les fournisseurs envoient ; avec **Émettre les factures et rapprocher les paiements**, à ce que les clients envoient. Les autres ne le voient pas.
+- **Ajouter à mes articles.** Une ligne d’un fournisseur qui n’est pas encore un de vos articles le devient avec **Ajouter à mes articles**. L’article n’est pas en vente : donnez-lui un prix de vente et activez **Peut être vendu** quand vous voulez le vendre. Si le fournisseur donne un code article, la prochaine commande trouve l’article d’elle-même. Le bouton est là tant que **Stock : articles, emplacements, livraisons, mouvements** est activé, pour qui peut aussi gérer les services et le stock, et pas sur la ligne d’une prestation.
+- **Une nouvelle version pendant votre lecture.** La page l’affiche et le dit. Rien n’est répondu tant que vous n’avez pas répondu à cette version.
+- **Dans la démo,** avec le regard **Le propriétaire**, un devis de Kessler Conseil envoyé deux fois attend dans les bons de commande de l’Atelier du Marché.
+
+**Voir aussi:** [Commandes avec des entreprises liées](help:user.money.orders.linked) · [Enregistrer une livraison](help:user.money.purchases.delivery) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
+
 ### Choisir une ligne parmi vos services
 
 **Public:** Administrateur·rice · Propriétaire
@@ -4080,6 +4130,8 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 **Le modèle.** Sa première ligne nomme les colonnes ; laissez-la telle quelle. Les deux lignes suivantes commencent par # et ne sont pas lues : les titres dans votre langue, et un exemple. Écrivez vos propres lignes en dessous.
 
 **Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
+
+**Les articles sans prix.** Une ligne dont le prix est vide est importée comme article non vendu. Le résultat dit combien il y en a et nomme les premiers. Écrivez 0 pour ce qui est gratuit. Pour vendre un tel article plus tard, ouvrez-le, choisissez **Modifier l’article** et activez **Je vends cet article** : le formulaire demande le prix.
 
 **Anciens et nouveaux numéros.** Quand des clients, des fournisseurs ou des articles sont importés, **Enregistrer les anciens et nouveaux numéros** vous donne un tableau avec le numéro dans l’ancien système à côté du numéro actuel. Pour un article, c’est le code-barres.
 
@@ -4167,6 +4219,7 @@ Vous voulez une seule liste qui dise, pour chaque article et chaque variante, ce
 Ouvrez **Stock → Articles**. Chaque article montre son nom, son prix, ce qui est en stock et son emplacement de rangement, et un badge quand l’article attend quelque chose : *Stock bas* ou *Sans prix*. Sur un téléphone, chaque article est une carte ; sur une tablette tenue à l’horizontale ou un ordinateur, les articles forment un tableau aux colonnes **Nom**, **Prix TTC**, **TVA**, **En stock**, **Emplacement de rangement**, **Groupe** et **Statut**, trié d’un clic sur **Nom**, **Prix TTC** ou **En stock**. Une entreprise qui ne facture pas de TVA voit **Prix** et aucune colonne **TVA**. Un seul clic sur un article l’ouvre, pour tout voir et tout modifier ([La page d’un article](help:user.money.stock.item)) ; vous pouvez aussi agir depuis la liste ([Agir sur un article depuis la liste](help:user.money.stock.actions)).
 
 - **Filtrez** par un emplacement pour voir ce qui y est rangé et dans les emplacements en dessous, ou choisissez la puce *Sans emplacement de rangement* pour voir ce qui n’en a pas. La puce n’apparaît que tant que vous avez plus d’un emplacement, tout comme le *Pas d’emplacement de rangement* en gris sur un article : ce n’est pas un avertissement.
+- **Non vendu et gratuit.** Un article que vous ne vendez pas affiche **Non vendu** à la place d’un prix. La puce *Gratuit* garde les articles actifs que vous vendez au prix de 0 ; *Tous les articles* ramène les autres.
 - **Recherchez** par nom, code-barres ou adresse. Saisir ou scanner un code-barres dans la recherche et valider ouvre cet article.
 - Les longues listes se chargent par pages : choisissez *Afficher plus*.
 - Tant qu’il n’y a aucun article, la page dit *Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.* et propose **Ajouter un article**.
@@ -4198,19 +4251,11 @@ Vous voulez tout ce qui concerne un article au même endroit, et modifier chaque
 
 Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** : il s’ouvre comme une page à part. Sur une tablette tenue à l’horizontale ou un ordinateur, cliquez sur sa ligne ou appuyez sur Entrée : il s’ouvre à côté de la liste, qui garde sa recherche, ses filtres et la coche. L’adresse nomme l’article ouvert : un lien ou un rechargement ouvre le même, et revenir en arrière le ferme. Chaque partie de la page a sa propre action, nommée d’après ce qu’elle modifie :
 
-- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier l’article** ouvre le formulaire du même nom.
+- **Aperçu** : le prix, la TVA, l’unité, le code-barres et le dernier coût connu. **Modifier l’article** ouvre [le formulaire du même nom](help:user.money.stock.item-form).
 - **Stock** : ce qui est en stock et l’emplacement de rangement, de l’article ou de chaque variante, et **Où il se trouve** : les premiers emplacements qui le contiennent (**Voir tous les emplacements** les montre tous). **Changer l’emplacement de rangement** dit où l’article est rangé : son allée, son étagère ou son bac. C’est un conseil pour le rangement, l’inventaire et le prélèvement : le stock peut être ailleurs, et le changer ne déplace rien. **Modifier les unités, les codes et le suivi** ouvre les réglages du stock de l’article.
 - **Groupe et puces**, là où l’entreprise les utilise : le groupe de l’article. **Changer de groupe** le déplace et montre d’où vient chaque réglage ; **Modifier les puces** lie ou retire ses puces.
 - **Variantes** : les variantes en vente, avec leurs propres prix. **Modifier les variantes** en ajoute ou les change.
 - **Articles fournisseur** : les articles de fournisseurs qui désignent cet article. **Modifier les articles fournisseur** en associe un autre. Un article qui ne nomme pas d'unité propre suit l'unité dans laquelle le groupe de son article l'achète ; le premier choix de la liste, **Du groupe de l'article**, ramène au groupe. **Que commander** et la commande brouillon qui en est tirée achètent dans cette unité, en unités entières. Le prix est dans la devise des commandes à ce fournisseur, sinon dans celle de votre entreprise ; **Autre devise** la change. La liste dit ce que demande chaque fournisseur, par exemple **Atelier Plume · AP-204 · 215,00 € par pièce · 5 jours**. **Ne plus utiliser cet article** prend effet aussitôt, et **Annuler** revient en arrière : un article arrêté figure sous **Plus utilisés**, ne propose ni prix ni commande, et **Utiliser de nouveau cet article** le remet en usage.
-
-**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
-
-- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
-- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
-- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
-- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
-- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
 **Bon à savoir**
 
@@ -4220,6 +4265,36 @@ Sur un téléphone, touchez la carte d’un article dans **Stock → Articles** 
 - Après un enregistrement, la page montre aussitôt la nouvelle valeur, la liste aussi.
 
 **Voir aussi:** [Le registre des articles](help:user.money.stock.registry) · [Groupes d’articles](help:user.money.stock.groups)
+
+### Nouvel article et Modifier l’article
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez, l’achetez ou les deux.
+
+**Nouvel article** et **Modifier l’article** sont un seul formulaire. Il demande le nom, si vous vendez et achetez l’article, le **Prix TTC** avec le **Taux de TVA** à côté, l’unité dans laquelle l’article est **compté**, son code-barres et son emplacement d’origine. Sous le prix figure ce qui reste hors TVA, calculé pendant la saisie ; une entreprise qui ne facture pas de TVA voit un prix et aucun taux. Un nouvel article commence avec le taux du dernier article créé et, s’il n’y a qu’un emplacement, avec celui-ci.
+
+**À quoi sert l’article.** Deux interrupteurs le disent ; pour un nouvel article, les deux sont activés.
+
+- **Je vends cet article** le propose sur une facture, un devis et une commande client, et à la caisse. Désactivez-le pour ce que vous consommez vous-même : le formulaire ne demande alors aucun prix, et la liste indique **Non vendu**. Un prix déjà saisi est conservé et réapparaît quand vous le réactivez.
+- **J’achète cet article** le propose sur un bon de commande et sur une facture fournisseur.
+- Une ligne qui contient déjà l’article le garde et indique **N’est plus vendu** ou **N’est plus acheté**. Rien de ce que vous avez écrit ne change.
+
+**Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
+
+**Ce qui ne change plus.** Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire et **Modifier les unités, les codes et le suivi** disent depuis quand.
+
+**Un code déjà utilisé.** Si un autre article a déjà ce code, le formulaire nomme cet article. **L’ouvrir** l’affiche par-dessus votre formulaire, qui garde ce que vous avez saisi.
+
+**Depuis un bon de commande.** La liste **Article du catalogue** d’une ligne se termine par **Nouvel article**, qui ouvre ce formulaire, et **Nouveau service**, pour ce que vous ne gardez pas en stock. Votre rôle décide de ce que vous voyez. Ce que vous créez figure aussitôt sur la ligne. S’il manque un article dans la liste, son interrupteur **J’achète cet article** est désactivé : le bon indique sous ses lignes combien d’articles ne sont pas achetés, et **Articles** vous y mène.
+
+- **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
+- **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
+- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
+- **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
+
+**Voir aussi:** [La page d’un article](help:user.money.stock.item) · [Le registre des articles](help:user.money.stock.registry)
 
 ### Groupes d’articles
 
@@ -7867,11 +7942,37 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 
 - La règle légale pour les prestations de services : les encaissements en France ; le mois où la prestation est exécutée en Allemagne et en Espagne, les acomptes à leur encaissement ; la facture ou le paiement, au premier des deux, en Italie, au Royaume-Uni et au Canada ; la facture en Suisse.
 - Sur les encaissements, une facture payée en plusieurs fois tombe dans autant de périodes que de paiements. Un avoir compte à son émission (sur les encaissements, à son remboursement), jamais dans la période de la facture qu'il corrige.
-- Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](help:user.money.vat.declaration), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements, et son propriétaire en est averti une fois.
+- Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](help:user.money.vat.declaration), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements pour les services et les livraisons pour les biens, et son propriétaire en est averti une fois.
 - L'option qui vous concerne est une question fiscale pour votre comptable.
 - Une facture garde la règle qu'elle a imprimée : émise sur les encaissements, elle attend le paiement ; portant l'option pour les débits, elle est exigible dès son émission, quel que soit le choix ultérieur de l'espace.
 
-**Voir aussi:** [Préparer la déclaration de TVA](help:user.money.vat.declaration)
+**Voir aussi:** [Préparer la déclaration de TVA](help:user.money.vat.declaration) · [Biens et services en France](help:user.money.vat.due-goods)
+
+### Biens et services en France
+
+**Public:** Propriétaire
+
+Vous vendez des biens et des services en France et vous voulez savoir quel mois la TVA de chacun devient exigible. Ils suivent deux jours différents, même quand une facture contient les deux :
+
+- Les biens : à leur livraison, même si la facture n'est pas payée.
+- Les services : à leur encaissement. Le paiement d'une partie de la facture compte pour les services selon leur part dans celle-ci.
+- Un acompte : à son encaissement, même pour des biens.
+
+**Étapes**
+
+1. Ouvrez [Identité légale et facturation électronique](app:/legal-identity). Dans **Exigibilité de la TVA**, gardez **Services à l'encaissement, biens à la livraison**. Si vous avez opté pour les débits, choisissez **Sur les débits (à la facture)** : biens et services ont alors un seul jour, celui de la facture.
+2. Facturez les biens et les services comme vous le souhaitez, séparément ou ensemble.
+3. Ouvrez [Déclaration de TVA](app:/vat-declarations) et préparez celle du mois : elle contient les biens livrés dans le mois et l'argent reçu pour les services.
+
+Par exemple, une facture de décembre contient 600,00 € de biens et 600,00 € de services, TVA de 20 % comprise, et la moitié est payée en janvier. La TVA due est de 100,00 € en décembre, pour les biens, et de 50,00 € en janvier, pour la moitié des services. Les derniers 50,00 € suivent avec le reste de l'argent.
+
+**Bon à savoir**
+
+- La facture le dit. Avec des services seulement : « TVA acquittée sur les encaissements. » Avec des biens et des services : « TVA sur les prestations de services acquittée sur les encaissements. » Avec des biens seulement, elle ne dit rien du jour.
+- Une facture émise avant cette règle garde celle qu'elle a imprimée. Un avoir suit la facture qu'il crédite.
+- La règle suit les textes officiels (CGI, art. 269, 2). Aucun professionnel ne l'a encore confirmée : faites-la confirmer par votre comptable pour votre entreprise.
+
+**Voir aussi:** [Exigibilité de la TVA](help:user.money.vat.due) · [Préparer la déclaration de TVA](help:user.money.vat.declaration)
 
 ### Compte de TVA
 
@@ -8382,7 +8483,7 @@ Vous voulez que vos factures soient à votre image : logo, mise en page, formula
 - Le modèle ne change que le PDF. Le XML de la facture électronique n'est jamais modifié.
 - Une facture émise garde l'original avec lequel elle a été émise : un modèle modifié ensuite ne change que les factures émises après. Des images qui rendent une facture plus lourde qu'un original ne peut l'être empêchent de conserver son original ; utilisez des images plus légères.
 - Toute personne autorisée à concevoir des documents peut le faire.
-- Un modèle qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais.
+- Un modèle qui ne s'affiche pas ne bloque jamais un document : la mise en page intégrée prend le relais. Elle imprime sous les totaux les mentions exigées par la loi, comme l'exigibilité de la TVA, les conditions de paiement et les pénalités de retard ; les factures regroupées imprimées derrière une facture aussi.
 
 **Voir aussi:** [L'éditeur de rapports](help:user.money.reports.editor)
 
@@ -10543,6 +10644,8 @@ Beaucoup de fonctionnalités dépendent d’une autre. **Paiements en ligne** n�
 | Réactivez le parent | Les enfants qui étaient activés fonctionnent de nouveau aussitôt. |
 | Désactivez un processus ou un sous-processus entier alors que quelque chose en dépend encore | Refuse et nomme qui en a besoin (« … est encore nécessaire à : … »), sauf si vous choisissez **Désactiver quand même, conserver leurs réglages** ou de désactiver aussi les dépendants. |
 
+Certains boutons nécessitent une deuxième fonctionnalité, en plus de celle de leur page : **Facturer maintenant**, dans la réservation d’une salle louée, nécessite **Factures ponctuelles**, et **Ajouter un bail** nécessite **Fournitures via les dépenses**. Tant que la deuxième est désactivée, le bouton reste à sa place, inactif, et l’application indique dessous : « Nécessite la fonction « Factures ponctuelles », qui est désactivée. » Qui peut activer les fonctionnalités trouve **Activer** à côté de la phrase : l’application demande d’abord confirmation là où la liste des interrupteurs la demande aussi, puis le bouton fonctionne aussitôt, sur la même page et avec ce que vous aviez saisi. Les autres lisent qui peut l’activer.
+
 **Bon à savoir**
 
 - Un enfant activé qui attend son parent fait afficher **À examiner** sur son processus. C’est le seul état où un interrupteur et l’application ne sont pas d’accord : il mérite un coup d’œil. Voir [Activer une fonctionnalité en sécurité](help:setup.features.safely).
@@ -10609,6 +10712,7 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 - Seules les fonctionnalités **Alpha** demandent. Les fonctionnalités **Bêta** portent une petite marque à côté de leur nom et s’activent aussitôt.
 - Pour activer plusieurs fonctionnalités d’un coup, touchez **Activer ensemble** sur la page Fonctions, cochez-les et touchez **Activer**. Ce dont elles ont besoin s’active avec elles. Si quelqu’un a modifié les fonctions entre-temps, rien ne change et l’application le dit.
+- Quand vous désactivez une fonction, l’application demande une fois dès que quelque chose s’arrête avec elle ou reste enregistré : **Désactivé en même temps** nomme les autres fonctions qui s’arrêtent, **Reste enregistré** dit combien d’enregistrements chacune possède. Rien n’est supprimé : tout est de nouveau là quand vous réactivez. Pour des fonctions comme les documents ou les messages, la question dit sans nombre que ce qui a été saisi reste enregistré. Si les nombres ne peuvent pas être lus, la question le dit et vous pouvez désactiver quand même.
 - Parmi les fonctionnalités bêta, à l’heure où nous écrivons : **Factures**, **Paiements en ligne**, **Gestion de la TVA**, **Carnets**, **Dépenses partagées**, **Relevés d'usage**, **Règles de réservation**, **Réservation en série**, **Garde-fou de réservation**, **Demandes de suppression de réservation**, **Finances en quatre volets**, **Fournitures via les dépenses**, **Validateurs par rôle ou par personne**, **Validations enchaînées**, **Arrivée/départ auto en fin de journée**, **Export des données (Excel)**, **Remise des factures au client** et **L'espace de démonstration**. Lisez les limites de chaque fonctionnalité avec **Plus** avant de vous y fier pour de l’argent.
 - Plusieurs d’entre elles sont de niveau Essentiel et déjà activées dans un nouvel espace. Elles démarrent activées, sans la question ; elle n’apparaît que si vous en réactivez une.
 - **Maturité** réduit la liste à un seul stade : c’est un moyen rapide de voir tout ce qui est expérimental et que votre espace utilise déjà.
@@ -10760,6 +10864,7 @@ Recevez ensuite une livraison, déplacez des marchandises vers une étagère et 
 - Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
 - Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
 - Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](help:setup.features.off).
+- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](help:user.money.orders.linked).
 
 **Voir aussi :** [L’ordre pour activer les fonctions](help:setup.features.order) · [Des fonctions qui en demandent d’autres](help:setup.features.dependencies)
 
@@ -10970,6 +11075,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Gestion de la TVA** | Les taux de TVA et leurs sélecteurs (Bêta). | **Factures**, régime de TVA | Administrateur·rice facturation |
 | **Déclarations de TVA** | La déclaration périodique. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Groupes de TVA**, **Versions des taux de TVA**, **TVA selon le client** | Un traitement plus fin de la TVA. | **Gestion de la TVA** | Administrateur·rice facturation |
+| **Commandes avec des entreprises liées** | Un devis ou une commande va à une entreprise liée, qui l’accepte et a sa propre commande (Bêta). | **Commandes clients** chez le vendeur, **Commander auprès des fournisseurs** chez l’acheteur, un lien entre les deux | Propriétaire |
 
 *Documents et informations, Exploitation, Intégrations*
 

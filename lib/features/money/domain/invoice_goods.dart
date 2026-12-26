@@ -11,6 +11,7 @@ class InvoiceGoodsItem {
     required this.name,
     required this.unit,
     this.byPiece = false,
+    this.sellable = true,
   });
 
   factory InvoiceGoodsItem.fromJson(Object? json) {
@@ -20,6 +21,7 @@ class InvoiceGoodsItem {
       name: r.stringOr('name'),
       unit: r.stringOr('inventory_unit'),
       byPiece: r.stringOr('tracking') == 'serial',
+      sellable: r.boolOr('sellable', fallback: true),
     );
   }
 
@@ -31,9 +33,12 @@ class InvoiceGoodsItem {
 
   /// Whether each piece is tracked by its own tag: a line then names the pieces it sells.
   final bool byPiece;
+
+  /// Whether the business sells it; one that is not sold is read as well, for the lines and codes that hold it already.
+  final bool sellable;
 }
 
-/// Reads the items a business keeps in stock and has on sale.
+/// Reads the active items a business keeps in stock, sold or not: what a new line is offered is decided by ItemOffer.
 abstract interface class InvoiceGoodsCatalogue {
   Future<List<InvoiceGoodsItem>> items(String workspaceId);
 }

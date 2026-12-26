@@ -18,3 +18,9 @@ typedef GoodsFormOpener = Future<bool> Function(
 
 /// Null while the business keeps no stock.
 final goodsFormOpenerProvider = Provider<GoodsFormOpener?>((ref) => null);
+
+/// Opens the form for goods on a new item; the id of the item it made, null when the form was left.
+typedef NewGoodsForm = Future<String?> Function(BuildContext context, WidgetRef ref, {required String workspaceId});
+
+/// Null while the business keeps no stock, and for whoever may not make an item kept in stock.
+final newGoodsFormProvider = Provider<NewGoodsForm?>((ref) => null);

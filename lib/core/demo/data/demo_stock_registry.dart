@@ -33,6 +33,9 @@ class DemoStockRegistry implements StockRegistry {
     'demo-item-bottle': ('2000000000251', 25, '10'),
     // #4442 -- the installation cable, priced and costed per metre
     'demo-item-cable': ('2000000000268', 135, '62'),
+    // the cloths are not sold and have no price to show; the postcards are free of charge
+    'demo-item-cloths': ('2000000000275', 0, '45'),
+    'demo-item-postcards': ('2000000000282', 0, '8'),
   };
 
   Future<List<StockPlaceConfig>> _places() => _config.places(_workspaceId);

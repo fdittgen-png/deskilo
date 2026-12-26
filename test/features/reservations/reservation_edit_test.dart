@@ -8,13 +8,18 @@
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/plan/domain/half_day_windows.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/reference_open.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_reservation_repository.dart';
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
 import '../../helpers/reserve_view.dart';
 import '../../helpers/screens/reserve_hub.dart' show pumpHub;
-import '../../helpers/test_clock.dart';
 
 Reservation _mine(
   DateTime day, {
@@ -62,6 +67,12 @@ Future<void> openDetail(WidgetTester tester) async {
   await pickReserveView(tester, 'day');
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('timeline-block-res-own')));
+  await tester.pumpAndSettle();
+}
+
+/// Presses [finder] and lets the page answer.
+Future<void> _press(WidgetTester tester, Finder finder) async {
+  await tester.tap(finder);
   await tester.pumpAndSettle();
 }
 
@@ -178,8 +189,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('edit-window-am')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('edit-repeat-weekly')));
-    await tester.pumpAndSettle();
+    await _press(tester, find.byKey(const ValueKey('edit-repeat-weekly')));
 
     // The original single is cancelled and a weekly series now exists.
     final series =
@@ -191,6 +201,53 @@ void main() {
           .status,
       ReservationStatus.cancelled,
     );
+  });
+
+  testWidgets('while places are not booked, a booking of before may be shortened and no repeat is offered, which the server '
+      'would refuse', (tester) async {
+    WorkspaceTime.install('Europe/Berlin');
+    final repo = FakeReservationRepository()
+      ..reservations.add(
+        Reservation(
+          id: 'res-own',
+          workspaceId: 'ws-1',
+          seatId: 'seat-4',
+          memberId: 'member-1',
+          startsAt: HalfDayWindows.fullDay(_seedDay).start,
+          endsAt: HalfDayWindows.fullDay(_seedDay).end,
+          status: ReservationStatus.reserved,
+        ),
+      );
+    final business = FakeWorkspaceRepository.withWorkspace(featureFlags: {'placeBooking': false, 'seriesBooking': true})
+      ..bookingGranularities['ws-1'] = BookingGranularity.halfDay;
+    // the plan is not there without places: the calendar and a note open the booking by its id
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: Consumer(
+          builder: (context, ref, _) {
+            // the calendar reads the step of the bookings before anything is opened from it, and a change is sent only
+            // under a business that is read
+            ref
+              ..watch(bookingGranularityProvider)
+              ..watch(workspaceContextProvider);
+            return TextButton(
+              onPressed: () => openReservationById(context, ref, 'res-own'),
+              child: const Text('open'),
+            );
+          },
+        ),
+      ),
+      overrides: standardTestOverrides(workspace: business, reservations: repo),
+    );
+    await _press(tester, find.text('open'));
+
+    await _press(tester, find.byKey(const ValueKey('reservation-edit')));
+    await _press(tester, find.byKey(const ValueKey('edit-window-am')));
+
+    expect(find.byKey(const ValueKey('edit-repeat-weekly')), findsNothing);
+    expect(repo.reservations.single.endsAt, HalfDayWindows.morning(_seedDay).end);
+    expect(repo.reservations.single.status, ReservationStatus.reserved);
   });
 
   testWidgets('a checked-in booking stays read-only in the sheet',

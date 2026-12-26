@@ -175,7 +175,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     var closed = false;
     final done = await _guarded('bill', () => repo.bill(w, entry), onFailure: (e) => closed = projectClosed(e));
     if (!(done || closed) || !mounted) return;
-    await savedTo(ref, const ['project_entries', 'purchase_documents']);
+    await savedTo(ref, [if (closed) 'freelance_projects', 'project_entries', 'purchase_documents']);
   });
 
   /// Runs [act] on an entry and reads the project and its figures again, also when somebody else was faster.
@@ -301,7 +301,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     ProjectEntry? event,
     bool change = false,
   }) async {
-    if (_busy || _space != w || !ref.read(projectBookProvider(w)).isCurrent) return;
+    if (_busy || _space != w || !ref.read(openProjectBookProvider((workspaceId: w, project: widget.projectId))).isCurrent) return;
     final today = projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: w,
@@ -319,7 +319,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     _followAddress();
     final l10n = context.l10n;
     final w = ref.watch(currentWorkspaceProvider).value?.id;
-    final read = w == null ? null : ref.watch(projectBookProvider(w));
+    final read = w == null ? null : ref.watch(openProjectBookProvider((workspaceId: w, project: widget.projectId)));
     // #4414 kept: the bar names what was read; the failure is drawn by AsyncReadBody
     final project = read == null || read.hasError ? null : read.value?.project(widget.projectId);
     final title = project?.title ?? l10n.projectsKindProject;
@@ -377,7 +377,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
         if (_busy && read.isCurrent) const LinearProgressIndicator(),
         AsyncReadBody<ProjectBook>.part(
           value: read,
-          onRetry: () => ref.invalidate(projectBookProvider(w)),
+          onRetry: () => readOpenProjectAgain(ref, key),
           retryKey: const ValueKey('projects-retry'),
           refusal: (error) => classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
           data: (book) => _content(w, book, tab, current: read.isCurrent, figures: figures),

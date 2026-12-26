@@ -108,6 +108,8 @@ class _VatDeclarationsScreenState
         workspace?.countryCode ?? '',
         reference: reference,
       ),
+      goodsApart: vatGoodsTaxPoint(workspace?.countryCode ?? '',
+          asOf: isoDay(ref.read(clockProvider).now()), reference: reference) != null,
     );
   }
 

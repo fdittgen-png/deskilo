@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -115,11 +116,11 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
       message: 'lease term failed',
       requestId: _requestId,
       errorText: context.l10n.leaseTermRefused,
-      action: () async {
+      action: () => writeNeeding(ref, NeededFunction.expenses, () async {
         await ref
             .read(leaseCommandProvider)
             .addTerm(widget.workspaceId, widget.lease, sent);
-      },
+      }),
     );
     if (ok && mounted) navigator.pop(true);
   }
@@ -205,10 +206,14 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
           onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(material.cancelButtonLabel),
         ),
-        FilledButton(
-          key: const ValueKey('term-save'),
-          onPressed: _save,
-          child: Text(l10n.leaseTermSave),
+        NeedsFunction(
+          function: NeededFunction.expenses,
+          align: CrossAxisAlignment.end,
+          button: (context, {required ready}) => FilledButton(
+            key: const ValueKey('term-save'),
+            onPressed: ready ? _save : null,
+            child: Text(l10n.leaseTermSave),
+          ),
         ),
       ],
     );

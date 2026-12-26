@@ -7,15 +7,6 @@ CREATE OR REPLACE FUNCTION public.invoice_member_matches_at(p_workspace_id uuid,
  SET search_path TO 'public'
 AS $function$
 begin
-  return query select (jsonb_populate_record(null::public.invoice_matches, h.image)).*
-    from (select distinct on (x.invoice_id) x.*
-            from (select distinct on (s.subject_id) s.*
-                    from public.invoice_match_history s
-                   where s.workspace_id = p_workspace_id and s.subject = 'match' and s.at < p_cutoff
-                     and s.invoice_id = any (array(select i.id from public.invoices i
-                                                    where i.workspace_id = p_workspace_id and i.member_id = p_member_id))
-                   order by s.subject_id, s.at desc, s.seq desc) x
-           where x.op <> 'delete'
-           order by x.invoice_id, x.at desc, x.seq desc) h;
+  return query select * from public.invoice_members_matches_at(p_workspace_id, array[p_member_id], p_cutoff);
 end
 $function$

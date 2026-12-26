@@ -853,6 +853,7 @@
 </tr>
 </tbody>
 </table>
+<p>Some buttons need a second feature besides the one their page belongs to: <strong>Invoice now</strong> in the reservation of a hired room needs <strong>Standalone invoices</strong>, and <strong>Add a lease</strong> needs <strong>Supplies from expenses</strong>. While the second one is off, the button stays where it is, inactive, and under it the app says &quot;Needs Standalone invoices, which is switched off.&quot; Whoever may switch features finds <strong>Switch it on</strong> beside the sentence: the app asks first where the list of switches would ask too, and then the button works at once, on the same page and with what you had typed. Everybody else reads who can switch it on.</p>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A child that is on but waits for its parent makes its process show <strong>Needs attention</strong>. That is the one state in which a switch and the app disagree, so it is worth a look. See <a href="#setup.features.safely">Switch a feature on safely</a>.</li>
@@ -939,6 +940,7 @@
 <ul>
 <li>Only <strong>Alpha</strong> features ask. <strong>Beta</strong> features carry a small mark beside their name and come on at once.</li>
 <li>To switch several features on in one go, tap <strong>Switch on together</strong> on the page Features, tick them and tap <strong>Switch on</strong>. What they need comes on with them. If somebody changed the features meanwhile, nothing is switched and the app says so.</li>
+<li>Switching a feature off asks once as soon as something goes with it or something is kept: <strong>Goes with it</strong> names the other features that stop, <strong>Stays stored</strong> says how many records each of them has. Nothing is deleted: all of it is there again when you switch it on. For features such as documents or messages the question says that what was recorded stays stored, without a number. Where the numbers cannot be read, the question says so and you can switch off all the same.</li>
 <li>Beta features at the time of writing include <strong>Invoices</strong>, <strong>Online payments</strong>, <strong>VAT management</strong>, <strong>Carnets</strong>, <strong>Shared expenses</strong>, <strong>Usage records</strong>, <strong>Booking policies</strong>, <strong>Series booking</strong>, <strong>Booking gate</strong>, <strong>Booking deletion requests</strong>, <strong>Finances in four faces</strong>, <strong>Supplies from expenses</strong>, <strong>Validators by role or person</strong>, <strong>Chained validations</strong>, <strong>Auto check-in/out at day end</strong>, <strong>Data export (Excel)</strong>, <strong>E-invoice delivery to customers</strong> and <strong>Demo workspace</strong>. Read each feature's limits with <strong>More</strong> before you rely on it for money.</li>
 <li>Several of these are Core and already on in a new space. They start on without the question; it appears only when you switch one back on.</li>
 <li><strong>Maturity</strong> narrows the list to one stage, which is a quick way to see everything experimental that your space already uses.</li>
@@ -1143,6 +1145,7 @@
 <li>A business that has switched the goods ledger on but has no place or item yet is shown <strong>Add your first place</strong> and <strong>Add your first item</strong> on the Stock page.</li>
 <li>Switching a function off deletes nothing: what was recorded stays and can be read again.</li>
 <li>Try it first in the Demo, where the shop keeps stock already. See <a href="#setup.features.off">Switching off deletes nothing</a>.</li>
+<li><strong>Orders with linked businesses.</strong> When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on <strong>Orders with linked businesses</strong>. The seller also needs <strong>Sales orders</strong>, and <strong>Customer quotes</strong> for quotes; the buyer <strong>Purchases</strong> and <strong>Order from suppliers</strong>. Whoever may write the order may answer. See <a href="en.html#user.money.orders.linked">Orders with linked businesses</a>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#setup.features.order">The order to switch things on</a> · <a href="#setup.features.dependencies">Features that need other features</a></p>
 </div></article><article class="section" id="setup.features.order" data-roles="owner coowner"><header><h3>The order to switch things on <a class="permalink" href="#setup.features.order" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>You want to avoid the day on which everything is on and nothing works. Go one process at a time, and look at each from a member's side before you move on.</p>
@@ -1824,6 +1827,12 @@
 <td>Finer VAT handling.</td>
 <td><strong>VAT management</strong></td>
 <td>Billing administrator</td>
+</tr>
+<tr>
+<td><strong>Orders with linked businesses</strong></td>
+<td>A quote or an order goes to a linked business, which accepts it and has its own order (Beta).</td>
+<td><strong>Sales orders</strong> at the seller, <strong>Order from suppliers</strong> at the buyer, a link between the two</td>
+<td>Owner</td>
 </tr>
 </tbody>
 </table>

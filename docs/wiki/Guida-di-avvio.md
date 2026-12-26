@@ -646,6 +646,8 @@ Molte funzionalità dipendono da un’altra. **Pagamenti online** richiede **Sch
 | Riattiva la funzionalità madre | Le figlie che erano attive tornano subito a funzionare. |
 | Disattiva un intero processo o sottoprocesso mentre qualcosa ne ha ancora bisogno | Rifiuta e indica chi ne ha bisogno («… è ancora necessaria per: …»), a meno che non scelga **Disattiva comunque, conserva le impostazioni** o di disattivare anche le dipendenti. |
 
+Alcuni pulsanti richiedono una seconda funzionalità oltre a quella della loro pagina: **Fattura ora**, nella prenotazione di una sala noleggiata, richiede **Fatture singole**, e **Aggiungi un contratto** richiede **Scorte dalle spese**. Finché la seconda è disattivata, il pulsante resta al suo posto, inattivo, e sotto l’app dice: «Richiede la funzione «Fatture singole», che è disattivata.» Chi può attivare le funzionalità trova **Attivare** accanto alla frase: l’app chiede prima conferma dove la chiede anche l’elenco degli interruttori, poi il pulsante funziona subito, sulla stessa pagina e con ciò che aveva già scritto. Gli altri leggono chi può attivarla.
+
 **Da sapere**
 
 - Una figlia attiva che attende la funzionalità madre fa comparire nel suo processo la dicitura **Richiede attenzione**. È l’unico stato in cui un interruttore e l’app non concordano, quindi vale la pena dargli un’occhiata. Veda [Attivare una funzionalità in sicurezza](#attivare-una-funzionalità-in-sicurezza).
@@ -714,6 +716,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 - Solo le funzionalità **Alfa** fanno domande. Le funzionalità **Beta** portano un piccolo segno accanto al nome e si attivano subito.
 - Per attivare più funzionalità in una volta, tocchi **Attiva insieme** nella pagina Funzioni, le spunti e tocchi **Attiva**. Ciò di cui hanno bisogno si attiva con loro. Se nel frattempo qualcuno ha cambiato le funzioni, non si attiva nulla e l’app lo dice.
+- Quando disattiva una funzione, l’app chiede una volta appena qualcosa si ferma con essa o qualcosa resta: **Si disattiva anche** nomina le altre funzioni che si fermano, **Resta memorizzato** dice quante registrazioni ha ciascuna. Non si cancella nulla: tutto torna disponibile quando riattiva la funzione. Per funzioni come i documenti o i messaggi, la domanda dice senza numero che ciò che è stato registrato resta memorizzato. Se i numeri non si possono leggere, la domanda lo dice e può disattivare comunque.
 - Al momento in cui scriviamo, tra le funzionalità Beta ci sono **Fatture**, **Pagamenti online**, **Gestione IVA**, **Carnet**, **Spese condivise**, **Rilevamenti di utilizzo**, **Regole di prenotazione**, **Prenotazione in serie**, **Controllo prenotazione**, **Richieste di eliminazione prenotazioni**, **Finanze in quattro viste**, **Scorte dalle spese**, **Convalidatori per ruolo o persona**, **Convalide concatenate**, **Check-in/out automatico a fine giornata**, **Esportazione dati (Excel)**, **Recapito delle fatture al cliente** e lo spazio dimostrativo. Legga i limiti di ciascuna funzionalità con **Altro** prima di farci affidamento per il denaro.
 - Molte di queste sono Essenziali e già attive in un nuovo spazio. Partono attive senza la domanda; la domanda compare solo quando ne riattiva una.
 - **Maturità** restringe l’elenco a uno stadio, un modo rapido per vedere tutto ciò che è sperimentale e che il suo spazio già usa.
@@ -871,6 +874,7 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 - Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
 - Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
 - Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](#disattivare-non-cancella-nulla).
+- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](Guida-utente#ordini-con-aziende-collegate).
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](#lordine-in-cui-attivare-le-cose) · [Funzioni che ne richiedono altre](#funzionalità-che-ne-richiedono-altre)
 
@@ -1085,6 +1089,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Gestione IVA** | Aliquote IVA e selettori (Beta). | **Fatture**, regime IVA | Amministratore fatturazione |
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
+| **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 
