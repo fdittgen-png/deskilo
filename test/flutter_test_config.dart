@@ -19,6 +19,7 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/memory_steps.dart';
 import 'helpers/provider_log.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
@@ -44,6 +45,12 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // #4413 — the features' refusal words, as main.dart registers them.
   registerFeatureRefusals();
   // Without this the app of every test stays in memory until the last test of the process has ended.
-  tearDown(ProviderLog.open().empty);
+  final log = ProviderLog.open();
+  final memory = MemorySteps();
+  tearDown(() {
+    log.empty();
+    // after the log is empty, so that the size is what the test leaves behind
+    memory.afterTest();
+  });
   await testMain();
 }
