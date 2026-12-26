@@ -24933,6 +24933,12 @@ abstract class AppLocalizations {
   /// **'No places saved on this device yet.'**
   String get discoveryNoSaved;
 
+  /// Discover: one line above the places of this installation when the list of the other installations could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Places of other installations are missing at the moment.'**
+  String get discoveryOwnOnly;
+
   /// Shown as a tooltip in saved place button (directory).
   ///
   /// In en, this message translates to:
@@ -68187,6 +68193,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Public profile'**
   String get publicProfileTitle;
+
+  /// A public page whose read the installation refused; beside it stands Try again. No administrator of a workspace can change it.
+  ///
+  /// In en, this message translates to:
+  /// **'This installation does not answer this question at the moment.'**
+  String get publicReadRefused;
 
   /// #3615 outcome: the document was approved
   ///

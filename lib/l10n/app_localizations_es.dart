@@ -16565,6 +16565,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no hay lugares guardados en este dispositivo.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Faltan por el momento los lugares de otras instalaciones.';
+
+  @override
   String get discoveryRemoveBookmark => 'Quitar de guardados';
 
   @override
@@ -44616,6 +44620,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicProfileTitle => 'Perfil público';
+
+  @override
+  String get publicReadRefused =>
+      'Esta instalación no responde a esta pregunta en este momento.';
 
   @override
   String get purchaseApprovalApplied => 'Aprobado';

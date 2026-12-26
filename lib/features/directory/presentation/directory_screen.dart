@@ -33,6 +33,7 @@ import 'discovery_nothing.dart';
 import 'discovery_notices.dart';
 import 'discovery_split.dart';
 import 'map_disclosure_dialog.dart';
+import 'public_read_refusal.dart';
 import 'public_workspace_view.dart';
 
 class DirectoryScreen extends ConsumerStatefulWidget {
@@ -236,7 +237,13 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
     ],
   );
 
-  void _askAgain() => ref.invalidate(_provider);
+  /// Every source is asked again, and before them where the directory is: a
+  /// declaration that could be read by now must not stay refused.
+  void _askAgain() {
+    ref
+      ..invalidate(directoryHomeProvider)
+      ..invalidate(_provider);
+  }
 
   /// The directory could not be listed: one line with its Retry over the
   /// start of Discover, never a message on a blank page. A server that names
@@ -244,23 +251,19 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
   /// instead. A retry reads the declaration again, so a corrected one is seen.
   Widget _failure(Object error) {
     final l10n = context.l10n;
-    void retry() {
-      ref.invalidate(directoryHomeProvider);
-      _askAgain();
-    }
-
     return error is PersonalHomeUnavailable
         ? MeNotice(
             key: const ValueKey('directory-home-unavailable'),
             text: l10n.directoryHomeUnavailable,
             action: l10n.commonRetry,
             actionKey: const ValueKey('directory-home-retry'),
-            onAction: retry,
+            onAction: _askAgain,
           )
         : ReadFailureBanner(
             key: const ValueKey('directory-portal-directory-unavailable-2'),
             error: error,
-            onRetry: retry,
+            refusal: publicReadRefusal(l10n, error),
+            onRetry: _askAgain,
           );
   }
 

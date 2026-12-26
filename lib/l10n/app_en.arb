@@ -22116,6 +22116,10 @@
   "@discoveryNoSaved": {
     "description": "Shown as a text in discovery list view (directory)."
   },
+  "discoveryOwnOnly": "Places of other installations are missing at the moment.",
+  "@discoveryOwnOnly": {
+    "description": "Discover: one line above the places of this installation when the list of the other installations could not be read."
+  },
   "discoveryRemoveBookmark": "Remove bookmark",
   "@discoveryRemoveBookmark": {
     "description": "Shown as a tooltip in saved place button (directory)."
@@ -59022,6 +59026,10 @@
   "publicProfileTitle": "Public profile",
   "@publicProfileTitle": {
     "description": "Shown as the title in public profile tile (me), and 1 other place."
+  },
+  "publicReadRefused": "This installation does not answer this question at the moment.",
+  "@publicReadRefused": {
+    "description": "A public page whose read the installation refused; beside it stands Try again. No administrator of a workspace can change it."
   },
   "purchaseApprovalApplied": "Approved",
   "@purchaseApprovalApplied": {

@@ -16645,6 +16645,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun lieu enregistré sur cet appareil pour l’instant.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Les lieux d’autres installations manquent pour le moment.';
+
+  @override
   String get discoveryRemoveBookmark => 'Retirer l’enregistrement';
 
   @override
@@ -44820,6 +44824,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publicProfileTitle => 'Profil public';
+
+  @override
+  String get publicReadRefused =>
+      'Cette installation ne répond pas à cette question pour le moment.';
 
   @override
   String get purchaseApprovalApplied => 'Approuvé';

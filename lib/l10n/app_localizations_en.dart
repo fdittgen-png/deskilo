@@ -16465,6 +16465,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoveryNoSaved => 'No places saved on this device yet.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Places of other installations are missing at the moment.';
+
+  @override
   String get discoveryRemoveBookmark => 'Remove bookmark';
 
   @override
@@ -44329,6 +44333,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicProfileTitle => 'Public profile';
+
+  @override
+  String get publicReadRefused =>
+      'This installation does not answer this question at the moment.';
 
   @override
   String get purchaseApprovalApplied => 'Approved';

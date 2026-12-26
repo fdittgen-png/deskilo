@@ -28,5 +28,13 @@
         "type": "int"
       }
     }
+  },
+  "discoveryOwnOnly": "Places of other installations are missing at the moment.",
+  "@discoveryOwnOnly": {
+    "description": "Discover: one line above the places of this installation when the list of the other installations could not be read."
+  },
+  "publicReadRefused": "This installation does not answer this question at the moment.",
+  "@publicReadRefused": {
+    "description": "A public page whose read the installation refused; beside it stands Try again. No administrator of a workspace can change it."
   }
 }

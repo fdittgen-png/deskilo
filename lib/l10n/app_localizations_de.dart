@@ -16628,6 +16628,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Auf diesem Gerät ist noch kein Ort gespeichert.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Orte anderer Installationen fehlen im Moment.';
+
+  @override
   String get discoveryRemoveBookmark => 'Lesezeichen entfernen';
 
   @override
@@ -44772,6 +44776,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicProfileTitle => 'Öffentliches Profil';
+
+  @override
+  String get publicReadRefused =>
+      'Diese Installation beantwortet diese Frage im Moment nicht.';
 
   @override
   String get purchaseApprovalApplied => 'Freigegeben';

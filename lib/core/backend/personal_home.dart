@@ -122,6 +122,13 @@ Future<PersonalHomeDeclaration> readPersonalHomeDeclaration(
   }
 }
 
+/// Whether [error], thrown by [readPersonalHomeDeclaration], says that the
+/// installation refuses the read: it answered, and a read right is missing
+/// there. No network, a time limit and a server fault are not that.
+bool isDeclarationRefused(Object error) =>
+    error is PostgrestException &&
+    error.code == PgCode.insufficientPrivilege;
+
 /// Where the directory source list lives for an installation with
 /// [declaration], whose own endpoint is [self]. [reference] is the hosted
 /// reference deployment, today's directory for everything that declared
