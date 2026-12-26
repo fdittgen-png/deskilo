@@ -65,4 +65,4 @@ comment on function public.till_sales_left_out_v1(uuid, date, date, uuid) is
   'The sales and corrections at the till of a period, counted and added up for each currency: what the books and the returns made from invoices leave out.';
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1424);
+select public.set_deskilo_schema_version(1425);

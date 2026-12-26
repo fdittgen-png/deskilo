@@ -6,7 +6,7 @@
 --   30 November in UTC (already December in Utrecht, so inside), a draft, and an invoice paid at the till.
 --   Leiden (102): sales before and after the business changed its currency. Delft (103): no till.
 begin;
-select plan(19);
+select plan(20);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -83,6 +83,8 @@ select throws_ok($$ select * from public.till_sales_left_out_v1(pg_temp.u(101), 
 
 select pg_temp.who(2);
 select throws_ok($$ select * from public.till_sales_left_out_v1(pg_temp.u(101), '2026-12-01', '2026-12-31') $$, 'DKN01', null, 'a member without the finances may not read it');
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["exportData"]}' where id = pg_temp.u(101);
+select is(pg_temp.told(101, '2026-12-01', '2026-12-31'), 'EUR 5 18770 1 970', 'who may only take the figures out reads it too');
 select pg_temp.who(3);
 select throws_ok($$ select * from public.till_sales_left_out_v1(pg_temp.u(101), '2026-12-01', '2026-12-31') $$, 'DKN01', null, 'nor may who has left');
 select pg_temp.who(4);

@@ -87,6 +87,7 @@ void main() {
 
       testWidgets('keeps the line without the button where the till has no day reports', (tester) async {
         await _pump(tester, _Reader([_euro]), width, days: false);
+        expect(find.byType(Text), findsNothing, reason: 'a business without a till hears nothing of a count');
         await tester.pumpAndSettle();
         expect(find.textContaining('40 sales at the till'), findsOneWidget);
         expect(find.byKey(open), findsNothing);

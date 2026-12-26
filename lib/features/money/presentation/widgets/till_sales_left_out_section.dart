@@ -35,7 +35,7 @@ List<String> tillSalesLeftOutSentences(
 ];
 
 /// The sales at the till that [period] leaves out. Nothing where there are none; while they are read, and when they cannot
-/// be read, it says that instead of standing empty.
+/// be read, it says that instead of standing empty. A business without a till is not told that its sales are being counted.
 class TillSalesLeftOutSection extends ConsumerWidget {
   const TillSalesLeftOutSection({required this.period, this.heading, super.key});
 
@@ -67,6 +67,7 @@ class TillSalesLeftOutSection extends ConsumerWidget {
     }
     final left = read.settled;
     if (left == null) {
+      if (!featureOn(ref.watch(enabledFeatureKeysProvider), _tillSessions, byDefault: false)) return const SizedBox.shrink();
       return _framed(context, const ValueKey('till-sales-left-out-reading'), [Text(l10n.tillSalesLeftOutReading)]);
     }
     if (left.isEmpty) return const SizedBox.shrink();
