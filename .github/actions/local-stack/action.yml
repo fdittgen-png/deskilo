@@ -73,23 +73,24 @@ runs:
         WORKDIR: ${{ inputs.workdir }}
       # 13 Dec: a runner's Docker networking sometimes fails while the stack starts ("failed to set up container
       # networking", a port already in use). That is the runner, not the code: retry the start up to 3 times,
-      # removing the half-made containers and network between tries. Any other failure (a migration that does
-      # not apply) fails at once, never retried.
+      # removing the half-made containers and network between tries. 26 Dec: the image registry answered 503 for a
+      # quarter of a minute, longer than the tries of the CLI itself; that is not the code either. Any other failure
+      # (a migration that does not apply, a pull the registry refuses) fails at once, never retried.
       run: |
         for try in 1 2 3; do
           if supabase start ${WORKDIR:+--workdir "$WORKDIR"} 2>&1 | tee "$RUNNER_TEMP/stack-start.log"; [ "${PIPESTATUS[0]}" = 0 ]; then
             exit 0
           fi
-          if ! grep -qE 'failed to set up container networking|driver failed programming external connectivity|address already in use|port is already allocated' "$RUNNER_TEMP/stack-start.log"; then
-            echo "::error::local stack: supabase start failed for a reason that is not the runner's networking; not retried"
+          if ! grep -qE 'failed to set up container networking|driver failed programming external connectivity|address already in use|port is already allocated|unexpected status from [A-Z]+ request to https://ghcr\.io/[^ ]*: 5[0-9][0-9] ' "$RUNNER_TEMP/stack-start.log"; then
+            echo "::error::local stack: supabase start failed for a reason that is neither the runner's networking nor an outage of the image registry; not retried"
             exit 1
           fi
-          echo "::warning::local stack: Docker networking failed on start (try $try of 3); cleaning up and retrying"
+          echo "::warning::local stack: Docker networking or the image registry failed on start (try $try of 3); cleaning up and retrying"
           supabase stop --no-backup ${WORKDIR:+--workdir "$WORKDIR"} >/dev/null 2>&1 || true
           docker network prune -f >/dev/null 2>&1 || true
           sleep $((try * 10))
         done
-        echo "::error::local stack: Docker networking failed on start 3 times"
+        echo "::error::local stack: Docker networking or the image registry failed on start 3 times"
         exit 1
     # #3144 — the proof the registry was honoured: no Supabase image of this
     # stack was pulled from Docker Hub or ECR Public.
