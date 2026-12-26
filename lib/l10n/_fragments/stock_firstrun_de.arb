@@ -17,5 +17,6 @@
   "stockItemNewHome": "Heimatort (optional)",
   "stockItemNewNoHome": "Noch keiner",
   "stockItemNewNameRequired": "Geben Sie dem Artikel einen Namen.",
+  "stockItemPriceAsk": "Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.",
   "stockItemNewPriceInvalid": "Geben Sie einen Preis ein oder lassen Sie das Feld leer."
 }

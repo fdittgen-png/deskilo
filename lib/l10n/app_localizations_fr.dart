@@ -63005,6 +63005,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemPlacesTitle => 'Où il se trouve';
 
   @override
+  String get stockItemPriceAsk =>
+      'Combien coûte-t-il ? Saisissez 0 s’il est gratuit.';
+
+  @override
   String get stockItemSectionGroupTags => 'Groupe et puces';
 
   @override

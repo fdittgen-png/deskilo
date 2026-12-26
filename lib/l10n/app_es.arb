@@ -32714,6 +32714,7 @@
   "stockItemPartService": "nombre, precio, tipo de IVA y descripción",
   "stockItemPartSettings": "unidad y código de barras",
   "stockItemPlacesTitle": "Dónde está",
+  "stockItemPriceAsk": "¿Cuánto cuesta? Introduzca 0 si es gratuito.",
   "stockItemSectionGroupTags": "Grupo y etiquetas",
   "stockItemSectionOverview": "Resumen",
   "stockItemSectionStock": "Existencias",

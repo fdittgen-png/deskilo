@@ -24078,6 +24078,7 @@ const Set<String> uiLabelKeys = {
   'stockItemPartService',
   'stockItemPartSettings',
   'stockItemPlacesTitle',
+  'stockItemPriceAsk',
   'stockItemSectionGroupTags',
   'stockItemSectionOverview',
   'stockItemSectionStock',

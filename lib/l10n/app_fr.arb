@@ -32714,6 +32714,7 @@
   "stockItemPartService": "nom, prix, taux de TVA et description",
   "stockItemPartSettings": "unité et code-barres",
   "stockItemPlacesTitle": "Où il se trouve",
+  "stockItemPriceAsk": "Combien coûte-t-il ? Saisissez 0 s’il est gratuit.",
   "stockItemSectionGroupTags": "Groupe et puces",
   "stockItemSectionOverview": "Aperçu",
   "stockItemSectionStock": "Stock",

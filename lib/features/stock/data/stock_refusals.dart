@@ -33,6 +33,8 @@ Never throwStockFailure(PostgrestException e, StackTrace stack, {bool pieces = f
       Error.throwWithStackTrace(StockNotEnough(e.message), stack);
     case DkCode.dkg11:
       Error.throwWithStackTrace(_refused(e.details), stack);
+    case DkCode.dkg33:
+      Error.throwWithStackTrace(const StockConfigRefused('price_cents', StockRefusal.priceMissing), stack);
     case DkCode.dkg22 || DkCode.dkg23 || DkCode.dkg24 || DkCode.dkg04:
       Error.throwWithStackTrace(StockTagRefused(e.code!, _detail(e.details)), stack);
     default:

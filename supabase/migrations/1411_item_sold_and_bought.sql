@@ -110,6 +110,8 @@ begin
 end;
 $function$;
 
+revoke execute on function public.create_stock_item_v1(uuid, uuid, jsonb) from public, anon;
+
 -- ── a code in use names its item ────────────────────────────────────────────────────────────────────────────
 do $patch$
 declare
@@ -211,6 +213,10 @@ AS $function$
                    where r.batch_id = b.id and r.verdict = 'accepted' and r.data is not null
                      and btrim(coalesce(r.data ->> 'price', '')) = '') x) end;
 $function$;
+
+revoke execute on function public.take_on_write_item(public.take_on_rows) from public, anon;
+revoke execute on function public.take_on_bring_item(public.take_on_rows, uuid) from public, anon;
+revoke execute on function public.take_on_answer(uuid) from public, anon;
 
 -- ── what is bought today ────────────────────────────────────────────────────────────────────────────────────
 do $step$

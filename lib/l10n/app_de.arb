@@ -32714,6 +32714,7 @@
   "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
   "stockItemPartSettings": "Einheit und Barcode",
   "stockItemPlacesTitle": "Wo er liegt",
+  "stockItemPriceAsk": "Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.",
   "stockItemSectionGroupTags": "Gruppe und Tags",
   "stockItemSectionOverview": "Übersicht",
   "stockItemSectionStock": "Bestand",

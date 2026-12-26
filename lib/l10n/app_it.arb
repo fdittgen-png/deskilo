@@ -32714,6 +32714,7 @@
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
   "stockItemPartSettings": "unità e codice a barre",
   "stockItemPlacesTitle": "Dove si trova",
+  "stockItemPriceAsk": "Quanto costa? Inserisca 0 se è gratuito.",
   "stockItemSectionGroupTags": "Gruppo e tag",
   "stockItemSectionOverview": "Panoramica",
   "stockItemSectionStock": "Magazzino",

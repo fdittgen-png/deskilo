@@ -78,6 +78,7 @@ abstract final class DkCode {
   static const dkg30 = 'DKG30';
   static const dkg31 = 'DKG31';
   static const dkg32 = 'DKG32';
+  static const dkg33 = 'DKG33';
   static const dkgzz = 'DKGZZ';
   static const dkh01 = 'DKH01';
   static const dkh02 = 'DKH02';

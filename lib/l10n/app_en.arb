@@ -81665,6 +81665,10 @@
   "@stockItemPlacesTitle": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
+  "stockItemPriceAsk": "What does it cost? Enter 0 if it is free.",
+  "@stockItemPriceAsk": {
+    "description": "An item that is sold was sent without a price: nothing typed is a question, a typed 0 is free of charge"
+  },
   "stockItemSectionGroupTags": "Group and tags",
   "@stockItemSectionGroupTags": {
     "description": "#4480 the page of one stock item: the title of one of its sections"

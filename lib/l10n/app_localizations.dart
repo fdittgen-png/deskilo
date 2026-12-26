@@ -95895,6 +95895,12 @@ abstract class AppLocalizations {
   /// **'Where it is'**
   String get stockItemPlacesTitle;
 
+  /// An item that is sold was sent without a price: nothing typed is a question, a typed 0 is free of charge
+  ///
+  /// In en, this message translates to:
+  /// **'What does it cost? Enter 0 if it is free.'**
+  String get stockItemPriceAsk;
+
   /// #4480 the page of one stock item: the title of one of its sections
   ///
   /// In en, this message translates to:

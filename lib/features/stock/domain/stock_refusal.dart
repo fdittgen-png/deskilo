@@ -85,6 +85,7 @@ enum StockRefusal {
   needsPreferred('needs_preferred'),
   priceNeedsCurrency('price_needs_currency'),
   priceInvalid('price_invalid'),
+  priceMissing('price_missing'),
   quantityAndTarget('quantity_and_target'),
   quantityInvalid('quantity_invalid'),
   reasonPlaces('reason_places'),

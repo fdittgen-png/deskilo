@@ -583,6 +583,7 @@ Map<String, _Getter> _part0() => {
   'stockExpiryAny': (l) => l.stockExpiryAny,
   'stockFirstRunTitle': (l) => l.stockFirstRunTitle,
   'stockItemPlacesTitle': (l) => l.stockItemPlacesTitle,
+  'stockItemPriceAsk': (l) => l.stockItemPriceAsk,
   'stockMappingUnitFollowsHelp': (l) => l.stockMappingUnitFollowsHelp,
   'stockPlaceKindZone': (l) => l.stockPlaceKindZone,
   'stockPlacesLabelsNone': (l) => l.stockPlacesLabelsNone,

@@ -62720,6 +62720,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemPlacesTitle => 'Dónde está';
 
   @override
+  String get stockItemPriceAsk =>
+      '¿Cuánto cuesta? Introduzca 0 si es gratuito.';
+
+  @override
   String get stockItemSectionGroupTags => 'Grupo y etiquetas';
 
   @override

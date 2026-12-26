@@ -111,6 +111,7 @@ String _reasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason
   StockRefusal.pointTwice => l10n.stockReasonPointTwice,
   StockRefusal.priceNeedsCurrency => l10n.stockReasonPriceNeedsCurrency,
   StockRefusal.priceInvalid => l10n.stockReasonPriceInvalid,
+  StockRefusal.priceMissing => l10n.stockItemPriceAsk,
   StockRefusal.quantityAndTarget => l10n.stockReasonQuantityAndTarget,
   StockRefusal.quantityInvalid => l10n.stockReasonQuantityInvalid,
   StockRefusal.reasonPlaces => l10n.stockReasonReasonPlaces,

@@ -1,0 +1,6 @@
+# restates take_on_answer and take_on_write_item (1381, patched by 1382) from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carry the patches; against them the change is that a line without a
+# price comes in as not for sale, and that the answer about a file of items says how many there are. pgTAP 1380, 1381
+# and 1411 run both.
+take_on_answer@1411
+take_on_write_item@1411
