@@ -74,7 +74,7 @@ BookingOffers bookingOffers(
   final cancels = ownBookingRemovalOf(ref, r) == OwnBookingRemoval.cancel;
   final changes = (mine || manages) && !r.rented;
   final kept = rentalKeptByBusiness(
-    r,
+    rented: r.rented,
     manages: manages,
     // the right by its name: the bookings read it without the enum of the rights
     managesBilling: ref.watch(myPermissionsProvider).any((p) => p.name == 'manageBilling'),

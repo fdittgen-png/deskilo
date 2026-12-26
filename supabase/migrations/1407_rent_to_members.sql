@@ -19,6 +19,7 @@
 --   * Coming before the rent begins changes no rent. A rental is not where the person sits: it keeps nobody from checking in
 --     to a seat of their own, nor the seat from the rental.
 --   * What is still to be invoiced names a member as it names a customer.
+--   * The list of the person's own bookings says which of them is rented (one key more in a row).
 
 -- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
 create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
@@ -378,6 +379,21 @@ begin
     end if;
     execute regexp_replace(v_def, v_place.pattern, format('\& and not %s.rented and not v_res.rented', v_place.alias), 'gi');
   end loop;
+end
+$patch$;
+
+-- The person's own bookings, as their page under Me lists them: each row says whether the place is rented out to them, so that
+-- the page offers no cancelling of it. The list is read the earliest first and the latest first, so it stands there twice.
+-- Nothing else differs; an app of the last release does not read the new key.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.my_reservations_page_v1(timestamptz, timestamptz, uuid, text, timestamptz, uuid)'::regprocedure);
+  v_pattern constant text := $p$r\.checked_in_at,\s*r\.checked_out_at(?=\s+from\s+public\.reservations\s+r\M)$p$;
+begin
+  if (select count(*) from regexp_matches(v_def, v_pattern, 'gi')) is distinct from 2 then
+    raise exception '1407: the rows of my_reservations_page_v1 are not found exactly twice' using errcode = 'P0001';
+  end if;
+  execute regexp_replace(v_def, v_pattern, '\&, r.rented', 'gi');
 end
 $patch$;
 

@@ -8,6 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../codes/dk_code.dart';
 import '../trace/trace_logger.dart';
 import 'data/demo_booking_refusal.dart';
+import 'data/demo_feature_gate.dart';
 import 'data/demo_rental_charges.dart';
 import 'data/demo_rentals_domain.dart';
 import 'data/demo_workspace_domain.dart';
@@ -129,10 +130,16 @@ DemoRentalBooks _booksOf(DemoFixture fixture, DemoSpaceKey key) => (
 );
 
 /// Whether [customerId] may rent in [key]'s space, as the server decides: whoever is on record there, a billing customer
-/// that is not archived or a member who is active or paused, and never a kiosk.
+/// that is not archived or a member who is active or paused, and never a kiosk. Throws for a billing customer while the
+/// function that keeps them is off.
 bool _rents(DemoFixture fixture, DemoSpaceKey key, String workspaceId, String customerId) {
   final billed = fixture.stores.at(key).billingCustomers.of(workspaceId).where((c) => c.subjectId == customerId);
-  if (billed.isNotEmpty) return !billed.first.archived;
+  if (billed.isNotEmpty) {
+    if (billed.first.archived) return false;
+    final functions = DemoMoneyFunctions(fixture.space(key).workspaces);
+    if (!functions.isOn(WorkspaceFeature.billingCustomers, workspaceId)) throw rentalCustomersOff;
+    return true;
+  }
   return workspaceId == key.id && fixture.space(key).workspaces.isOnRecord(customerId);
 }
 

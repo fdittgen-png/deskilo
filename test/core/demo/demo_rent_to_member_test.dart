@@ -4,12 +4,18 @@
 // not an archived customer, nobody of another business; and whoever rents does not cancel it.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_rentals.dart';
+import 'package:deskilo/core/demo/demo_space_routing.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
+import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
+import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -76,5 +82,31 @@ void main() {
     f.workspaces.myMember = f.workspaces.myMember.copyWith(isOwner: true, isAdmin: true);
     await bookings.cancel(mine);
     expect(bookings.reservations.where((r) => r.id == mine && r.isActive), isEmpty, reason: 'the business ends it');
+  });
+
+  test('while customers for invoices are off, a billing customer is refused and a member is not', () async {
+    final f = DemoFixture.build();
+    final member = f.workspaces.otherMembers.firstWhere((m) => m.status == MemberStatus.active && !m.isKiosk);
+    final spaces = f.workspaces.workspaces;
+    final at = spaces.indexWhere((w) => w.id == _space);
+    spaces[at] = spaces[at].copyWith(
+      featureFlags: {...spaces[at].featureFlags, WorkspaceFeature.billingCustomers.dbKey: false},
+    );
+    await expectLater(_rent(f, 'demo-customer-lumi'), _refused(DkCode.dkk40));
+    await expectLater(_rent(f, 'nobody-here'), _refused(DkCode.dkk39), reason: 'who they are is asked first');
+    expect(await _rent(f, member.id, days: 1), isNotEmpty);
+  });
+
+  test('the own bookings under Me say which one is rented', () async {
+    final f = DemoFixture.build();
+    final rented = await _rent(f, f.workspaces.myMember.id);
+    final container = ProviderContainer(overrides: demoOverrides(f));
+    addTearDown(container.dispose);
+    final page = await container.read(myReservationsRepositoryProvider).page(
+      const MyReservationsSource(installationId: kDemoInstallationId, workspaceIds: []),
+      MyReservationsQuery(from: DateTime.utc(2026), to: DateTime.utc(2028), direction: MyReservationsDirection.descending),
+    );
+    expect({for (final i in page.items) if (i.rented) i.id}, {rented});
+    expect(page.items.where((i) => !i.rented), isNotEmpty);
   });
 }

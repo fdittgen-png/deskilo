@@ -4,7 +4,7 @@
 -- business are refused. The rent is on an invoice of its own, with the member's name and address, or on their month's invoice,
 -- never on both. A rental uses up none of the member's plan or open bookings.
 begin;
-select plan(67);
+select plan(70);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005570' || lpad(n::text, 4, '0'))::uuid;
@@ -305,6 +305,20 @@ select is(pg_temp.check_in(413), 'ERR DKK20 reserved', 'two seats at a time stay
 select is(pg_temp.check_in(414), ' checked_in', 'and at their own seat they check in to a hall they rent');
 select is(left(pg_temp.q(6, format('select public.kiosk_act(%L, %L, %L, %L, now(), now() + interval ''1 hour'')::text', pg_temp.u(101), 'RENT-202',
             'check_in', pg_temp.u(333))), 9) || pg_temp.state(pg_temp.u(416)), '{"action"checked_in', 'the kiosk says the same');
+
+-- ── the list of the person's own bookings says which is rented ─────────────────────────────────────────────────────
+create function pg_temp.mine(p_direction text) returns jsonb language sql as $$
+  select pg_temp.q(3, format('select public.my_reservations_page_v1(%L, %L, null, %L)::text', '2032-06-16 00:00+02', '2032-06-18 00:00+02',
+    p_direction))::jsonb -> 'items';
+$$;
+create function pg_temp.said(p_direction text) returns text language sql as $$
+  select string_agg((i ->> 'id' = pg_temp.u(404)::text)::text || ' ' || coalesce(i ->> 'rented', 'nothing'), ', ' order by n)
+    from jsonb_array_elements(pg_temp.mine(p_direction)) with ordinality t(i, n);
+$$;
+select is(pg_temp.said('asc'), 'false false, false false, true true', 'the earliest first: two bookings of their own are no rental, the rented seat is one');
+select is(pg_temp.said('desc'), 'true true, false false, false false', 'and the latest first the same');
+select is((select jsonb_agg(distinct jsonb_typeof(i -> 'rented')) from jsonb_array_elements(pg_temp.mine('asc') || pg_temp.mine('desc')) i),
+  '["boolean"]'::jsonb, 'as a yes or a no in every row');
 
 -- ── customers for invoices switched off ─────────────────────────────────────────────────────────────────────────────
 update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": false}' where id = pg_temp.u(101);

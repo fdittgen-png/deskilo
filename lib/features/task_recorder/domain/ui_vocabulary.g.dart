@@ -9017,6 +9017,7 @@ const List<String> uiKeyPatterns = [
   'my-reservation-cancel-{}',
   'my-reservation-checkin-{}',
   'my-reservation-failed-{}',
+  'my-reservation-rented-{}',
   'my-reservation-row-{}-{}',
   'my-reservation-status-{}',
   'my-reservation-times-{}',

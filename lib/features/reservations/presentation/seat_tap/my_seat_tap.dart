@@ -46,7 +46,7 @@ Future<void> openMySeat(
   );
   final removal = ownBookingRemovalOf(ref, mine); // #2328
   final kept = rentalKeptByBusiness(
-    mine,
+    rented: mine.rented,
     manages: ref.read(actsForReservationsProvider),
     // the right by its name: the bookings read it without the enum of the rights
     managesBilling: ref.read(myPermissionsProvider).any((p) => p.name == 'manageBilling'),

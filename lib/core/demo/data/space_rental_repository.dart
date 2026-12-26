@@ -25,6 +25,10 @@ const rentalCustomerUnknown = PostgrestException(
   code: DkCode.dkk39,
   details: 'space_rental_customer_unknown',
 );
+const rentalCustomersOff = PostgrestException(
+  message: 'customers for invoices are not switched on',
+  code: DkCode.dkk40,
+);
 const rentalWithoutPrice = PostgrestException(
   message: 'the place has no rental price for this length',
   code: DkCode.dkk38,
