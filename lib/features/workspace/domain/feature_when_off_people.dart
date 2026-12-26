@@ -65,7 +65,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffPeople = {
     ['forward_message'],
     'the action that forwards a message into another conversation',
   ),
-  WorkspaceFeature.captureProtection: ShownNoMore('the block on screenshots of a conversation and the notice of one'),
+  WorkspaceFeature.captureProtection: ShownNoMore(
+    'the block on screenshots of a conversation and the notice of one',
+    ownSentence: true,
+  ),
   WorkspaceFeature.roleAssignment: ShownNoMore("the roles on a member's page and the page of what one can do here"),
   WorkspaceFeature.guestParticipation: Refuses(
     ['decide_guest_visit', 'request_guest_visit'],

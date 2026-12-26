@@ -639,6 +639,8 @@ Sie möchten es sich später anders überlegen können und müssen daher wissen,
 
 Eine Funktion auszuschalten stoppt neue Vorgänge. Es löscht keinen einzigen Datensatz: Rechnungen, Buchungen, Nachrichten, Rollen und Einstellungen bleiben, wo sie sind, und wieder Einschalten bringt sie zurück. Was schon geschehen ist, bleibt geschehen: Eine Rechnung, die ausgestellt wurde, als die Funktion an war, behält ihren Inhalt.
 
+Die Einzelheiten einer Funktion sagen unter **Wenn sie aus ist**, was das für sie heißt: Bei den meisten entfallen ihre Seiten und Schaltflächen, bei einigen lehnt der Server zusätzlich alles Neue ab. Wo ein gespeicherter Wert weiter gilt, wie bei **Arbeitszeiten** oder **USt-Verwaltung**, sagt es ihre Zeile in der Liste, solange der Schalter aus ist.
+
 Dahinter ordnet DesKilo die Aktionen einer schaltbaren Funktion in drei Arten ein:
 
 | Art | Was der Schalter damit macht | Beispiel |

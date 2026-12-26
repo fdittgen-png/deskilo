@@ -22,10 +22,11 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
     'the pages of the retention policies and the data stores',
   ),
   WorkspaceFeature.validationScopes: KeepsApplying(
-    'the persons stored in a rule go on being the ones who validate; only the choice of them goes',
+    'the persons stored in a rule go on being the ones who validate until the rule is saved again; the choice of them '
+    'goes',
   ),
   WorkspaceFeature.validationChain: KeepsApplying(
-    'a stored order of validations goes on being followed; only the choice of it goes',
+    'a stored order of validations goes on being followed until the rule is saved again; the choice of it goes',
   ),
   WorkspaceFeature.reportDesignExchange: ShownNoMore("the file that carries a report's design out and in"),
   WorkspaceFeature.reportLayouts: ShownNoMore(

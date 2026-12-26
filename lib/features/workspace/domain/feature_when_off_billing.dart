@@ -25,6 +25,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   WorkspaceFeature.financeFaces: ShownNoMore('the four faces of my finances; they read as one column'),
   WorkspaceFeature.paymentReminders: ShownNoMore(
     'the daily reminders that go out by themselves; a person still sends one by hand',
+    ownSentence: true,
   ),
   WorkspaceFeature.expenseCategories: Refuses(
     ['expense_category_retire_v1', 'expense_category_save_v1'],
@@ -32,7 +33,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
   ),
   WorkspaceFeature.usageRecords: ShownNoMore('the record of each counted booking and the page that lists them'),
   WorkspaceFeature.numberSequences: KeepsApplying(
-    'the stored prefixes, digits and restarts go on numbering each document; only the page that edits them goes',
+    'the stored prefixes, digits and restarts go on numbering each document, but a credit note takes the series of the '
+    'invoices; the page that edits them goes',
   ),
   WorkspaceFeature.workspaceStatus: Refuses(
     ['kpi_customer_quality', 'kpi_sales_quality'],
@@ -83,7 +85,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['business_receivables_page_v1', 'business_receivables_summary_v1', 'create_invoice', 'kpi_open_receivables'],
     'the invoices with their archive, and every page that builds on them',
   ),
-  WorkspaceFeature.adminInvoicing: ShownNoMore('the right of an administrator to issue invoices; the owner keeps it'),
+  WorkspaceFeature.adminInvoicing: ShownNoMore(
+    'the right of an administrator to issue invoices; the owner keeps it',
+    ownSentence: true,
+  ),
   WorkspaceFeature.dunning: ShownNoMore(
     'the levels of a late invoice, their letters and the mark that a reminder is due',
   ),
@@ -167,8 +172,9 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['submit_expense'],
     'the VAT rate and the deductible share on an expense',
   ),
-  WorkspaceFeature.salesTax: ShownNoMore(
-    "the sales tax of the United States on a new invoice and a member's exemption certificates",
+  WorkspaceFeature.salesTax: Refuses(
+    ['create_invoice'],
+    "the invoices of a business in a country with a sales tax, and a member's exemption certificates",
   ),
   WorkspaceFeature.accountingPeriods: Refuses(
     ['close_book_period_v1', 'reopen_book_period_v1'],

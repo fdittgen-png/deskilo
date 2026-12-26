@@ -10904,6 +10904,7 @@
   "featureDetailRequires": "Benötigt",
   "featureDetailTechnical": "Technische Details",
   "featureDetailUsedBy": "Verwendet von",
+  "featureDetailWhenOff": "Wenn sie aus ist",
   "featureDocuments": "Dokumentbibliothek",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -11065,7 +11066,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Jedes verwaltete Profil nennt, wer es verwalten darf — nach Rolle, nach benannten Personen oder beides. Aus: jeder Inhaber und jeder Admin darf, wie bisher. Die Identität selbst ist in beiden Fällen geschützt, und jeder Zugriff wird für die Person festgehalten, die das Profil übernimmt.",
+  "featureManagedProfileAccessDesc": "Jedes verwaltete Profil nennt, wer es verwalten darf — nach Rolle, nach benannten Personen oder beides. Die Identität selbst ist in beiden Fällen geschützt, und jeder Zugriff wird für die Person festgehalten, die das Profil übernimmt.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -11189,7 +11190,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Mehrere Adressen: Ebenen werden nach Standort gruppiert, jeder Standort hat eigene Adresse und Registrierung, jedes Mitglied einen Heimatstandort, und Belege nennen den betroffenen Standort. Aus: eine Adresse für den ganzen Arbeitsbereich.",
+  "featureMultiSiteDesc": "Mehrere Adressen: Ebenen werden nach Standort gruppiert, jeder Standort hat eigene Adresse und Registrierung, jedes Mitglied einen Heimatstandort, und Belege nennen den betroffenen Standort.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -11415,7 +11416,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen. Aus: Es gelten einfach die Standardwerte.",
+  "featureRoleManagementDesc": "Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -11658,15 +11659,15 @@
   },
   "featureUseCatalogueDesc": "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt. Eingeschaltet nutzt eine Buchung über den Monatsanteil hinaus die Karten des Mitglieds, die zuerst ablaufenden zuerst, und eine Stornierung gibt die Nutzungen zurück.",
   "featureUseCatalogueTitle": "Katalog der Mitgliedschaften und Karten",
-  "featureValidationChainDesc": "Eine Freigaberegel kann ihre Freigaben nacheinander einholen — jede Stufe erst, wenn die vorige durch ist — und kann der Inhaberin oder dem Inhaber, nie einem Admin, die Freigabe der eigenen Handlung erlauben. Aus: alles wird auf einmal angefragt, und niemand gibt das Eigene frei.",
+  "featureValidationChainDesc": "Eine Freigaberegel kann ihre Freigaben nacheinander einholen — jede Stufe erst, wenn die vorige durch ist — und kann der Inhaberin oder dem Inhaber, nie einem Admin, die Freigabe der eigenen Handlung erlauben.",
   "featureValidationChainTitle": "Verkettete Freigaben",
-  "featureValidationScopesDesc": "Jede Prüfregel nennt, wer prüft: die Admins, benannte Personen jeder Rolle oder alle Mitglieder — und wie viele. Aus: Inhaber und Admins wie bisher.",
+  "featureValidationScopesDesc": "Jede Prüfregel nennt, wer prüft: die Admins, benannte Personen jeder Rolle oder alle Mitglieder — und wie viele.",
   "featureValidationScopesTitle": "Prüfer nach Rolle oder Person",
   "featureVatCounterparty": "USt nach Kunde",
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund. Aus: nur die automatische Regel.",
+  "featureVatCounterpartyDesc": "Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -11690,7 +11691,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Jeder USt-Satz trägt die steuerliche Gruppe dessen, was er besteuert — Regel-, Zwischen-, ermäßigter, stark ermäßigter, Null-Satz, steuerfrei, nicht steuerbar, Pfand, verbrauchsteuerpflichtig — mit der Kategorie und dem Befreiungsvermerk, den die Gruppe impliziert. Aus: bloße Prozentsätze.",
+  "featureVatGroupsDesc": "Jeder USt-Satz trägt die steuerliche Gruppe dessen, was er besteuert — Regel-, Zwischen-, ermäßigter, stark ermäßigter, Null-Satz, steuerfrei, nicht steuerbar, Pfand, verbrauchsteuerpflichtig — mit der Kategorie und dem Befreiungsvermerk, den die Gruppe impliziert.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -11706,7 +11707,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt. Aus: ein Wert je Satz.",
+  "featureVatRateHistoryDesc": "Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -11730,8 +11731,34 @@
   },
   "featureWhatsappIntegration": "WhatsApp-Integration",
   "featureWhatsappIntegrationDesc": "Mitglieder teilen ihre WhatsApp-Nummer im Profil; ein Tipp auf ein Mitglied öffnet den Chat; der Gruppenlink im Verzeichnis. Keine serverseitige WhatsApp-Integration.",
+  "featureWhenOffAdminInvoicing": "Admins dürfen keine Rechnungen mehr ausstellen; der Inhaber darf es weiterhin. Was gespeichert ist, bleibt erhalten.",
+  "featureWhenOffAutoCheckInOut": "Niemand wird mehr von selbst ein- oder ausgecheckt. Was erfasst ist, bleibt erhalten.",
+  "featureWhenOffBookingPolicies": "Die gespeicherten Regeln für vergangene Buchungen, minutengenaue Buchungen und Check-outs gelten weiter; nur die Seite dafür entfällt.",
+  "featureWhenOffCaptureProtection": "Bildschirmfotos einer Unterhaltung sind wieder möglich, und niemand erfährt davon.",
+  "featureWhenOffCoOwner": "Ernannte Mit-Inhaber behalten die Rechte des Inhabers; nur die Auswahl der Mit-Inhaber entfällt.",
+  "featureWhenOffDeletionRequests": "Ein bereits gestellter Antrag wartet weiter auf seine Entscheidung; nur die Schaltfläche für neue Anträge entfällt.",
+  "featureWhenOffManagedProfileAccess": "Wen Sie als Verwalter eines verwalteten Profils benannt haben, der bleibt der Einzige, der es darf; nur die Auswahl entfällt.",
+  "featureWhenOffMemberPaymentTerms": "Die für ein Mitglied gespeicherten Zahlungsbedingungen bestimmen weiter, wann seine Rechnungen fällig sind; nur die Seiten dafür entfallen.",
+  "featureWhenOffMultiSite": "Die gespeicherten Standorte bleiben an Ebenen, Mitgliedern und Belegen stehen; nur die Seiten dafür entfallen.",
+  "featureWhenOffNfcBadges": "Eine Karte, die Sie einem Mitglied gegeben haben, weist es an einem Kiosk mit angeschlossenem Kartenleser weiterhin aus. Nur die Seite für Karten, das Registrieren neuer Karten und das Lesen durch das Tablet selbst entfallen. Widerrufen Sie eine Karte, die nicht mehr gelten soll.",
+  "featureWhenOffNumberSequences": "Die gespeicherten Nummernformate gelten weiter, nur werden Gutschriften mit den Rechnungen nummeriert; die Seite dafür entfällt.",
+  "featureWhenOffPaymentReminders": "Keine Mahnung geht mehr von selbst hinaus; von Hand senden Sie weiterhin eine. Was gesendet wurde, bleibt erhalten.",
+  "featureWhenOffPersonalInfo": "Namen, Anschriften und Kennungen, die Mitglieder gespeichert haben, werden weiter auf Rechnungen und Briefe gedruckt; nur die Seite dafür entfällt.",
+  "featureWhenOffPlanDecor": "Die gezeichneten Wände und Möbel bleiben auf dem Plan; nur das Werkzeug zum Zeichnen entfällt.",
+  "featureWhenOffPublicHolidays": "Die übernommenen Feiertage bleiben Schließtage; nur der Vorschlag der Feiertage eines Jahres entfällt.",
+  "featureWhenOffRefuses": "Ihre Seiten und Schaltflächen entfallen, und nichts Neues kann erfasst werden. Was gespeichert ist, bleibt erhalten.",
+  "featureWhenOffRoleManagement": "Die je Rolle gespeicherten Berechtigungen entscheiden weiter, wer was darf; nur die Seite dafür entfällt.",
+  "featureWhenOffShown": "Ihre Seiten und Schaltflächen entfallen. Was gespeichert ist, bleibt erhalten.",
+  "featureWhenOffSupplyClassification": "Der an einer Leistung gespeicherte Leistungsort bestimmt weiter, wo sie besteuert wird; nur seine Auswahl entfällt.",
+  "featureWhenOffValidationChain": "Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.",
+  "featureWhenOffValidationScopes": "Die in einer Regel benannten Personen prüfen weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.",
+  "featureWhenOffVatCounterparty": "Die für ein Mitglied gespeicherte USt-Behandlung gilt weiter für seine Rechnungen; nur ihre Auswahl entfällt.",
+  "featureWhenOffVatGroups": "Die an einem Satz gespeicherte USt-Gruppe entscheidet weiter, wie ein Verkauf verbucht wird; nur ihre Auswahl entfällt.",
+  "featureWhenOffVatManagement": "Die gespeicherten USt-Sätze gelten weiter für jede Rechnung; nur die Seiten für Sätze und Voranmeldungen entfallen.",
+  "featureWhenOffVatRateHistory": "Ein gespeicherter neuer Wert eines Satzes gilt weiterhin ab seinem Datum; nur das Bearbeiten dieser Werte entfällt.",
+  "featureWhenOffWorkingHours": "Die gespeicherten Arbeitszeiten gelten weiter für Buchungen; nur die Seite dafür entfällt.",
   "featureWorkingHours": "Arbeitszeiten",
-  "featureWorkingHoursDesc": "Arbeitstag konfigurieren und Buchung nach exakten Uhrzeiten anbieten; aus = Standard 8–17 Uhr.",
+  "featureWorkingHoursDesc": "Arbeitstag konfigurieren und Buchung nach exakten Uhrzeiten anbieten.",
   "featureWorkspaceBrandingDesc": "Der Arbeitsbereich wählt eine Markenfarbe, aus der die App ihr helles und dunkles Thema ableitet, sowie die Füllfarben seiner Räume. Eine Farbe, die die App unlesbar machen würde, wird mit Begründung abgelehnt; die Palette des Produkts bleibt der Standard.",
   "@featureWorkspaceBrandingDesc": {
     "description": "#1289 workspace branding: the feature switch description"

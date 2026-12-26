@@ -20528,6 +20528,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureDetailUsedBy => 'Verwendet von';
 
   @override
+  String get featureDetailWhenOff => 'Wenn sie aus ist';
+
+  @override
   String get featureDocuments => 'Dokumentbibliothek';
 
   @override
@@ -20790,7 +20793,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureManagedProfileAccessDesc =>
-      'Jedes verwaltete Profil nennt, wer es verwalten darf — nach Rolle, nach benannten Personen oder beides. Aus: jeder Inhaber und jeder Admin darf, wie bisher. Die Identität selbst ist in beiden Fällen geschützt, und jeder Zugriff wird für die Person festgehalten, die das Profil übernimmt.';
+      'Jedes verwaltete Profil nennt, wer es verwalten darf — nach Rolle, nach benannten Personen oder beides. Die Identität selbst ist in beiden Fällen geschützt, und jeder Zugriff wird für die Person festgehalten, die das Profil übernimmt.';
 
   @override
   String get featureManagedProfiles => 'Verwaltete Profile';
@@ -20972,7 +20975,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureMultiSiteDesc =>
-      'Mehrere Adressen: Ebenen werden nach Standort gruppiert, jeder Standort hat eigene Adresse und Registrierung, jedes Mitglied einen Heimatstandort, und Belege nennen den betroffenen Standort. Aus: eine Adresse für den ganzen Arbeitsbereich.';
+      'Mehrere Adressen: Ebenen werden nach Standort gruppiert, jeder Standort hat eigene Adresse und Registrierung, jedes Mitglied einen Heimatstandort, und Belege nennen den betroffenen Standort.';
 
   @override
   String get featureNavigationStyle => 'Navigationswahl';
@@ -21321,7 +21324,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureRoleManagementDesc =>
-      'Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen. Aus: Es gelten einfach die Standardwerte.';
+      'Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen.';
 
   @override
   String get featureSalesOrdersDesc =>
@@ -21751,14 +21754,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureValidationChainDesc =>
-      'Eine Freigaberegel kann ihre Freigaben nacheinander einholen — jede Stufe erst, wenn die vorige durch ist — und kann der Inhaberin oder dem Inhaber, nie einem Admin, die Freigabe der eigenen Handlung erlauben. Aus: alles wird auf einmal angefragt, und niemand gibt das Eigene frei.';
+      'Eine Freigaberegel kann ihre Freigaben nacheinander einholen — jede Stufe erst, wenn die vorige durch ist — und kann der Inhaberin oder dem Inhaber, nie einem Admin, die Freigabe der eigenen Handlung erlauben.';
 
   @override
   String get featureValidationChainTitle => 'Verkettete Freigaben';
 
   @override
   String get featureValidationScopesDesc =>
-      'Jede Prüfregel nennt, wer prüft: die Admins, benannte Personen jeder Rolle oder alle Mitglieder — und wie viele. Aus: Inhaber und Admins wie bisher.';
+      'Jede Prüfregel nennt, wer prüft: die Admins, benannte Personen jeder Rolle oder alle Mitglieder — und wie viele.';
 
   @override
   String get featureValidationScopesTitle => 'Prüfer nach Rolle oder Person';
@@ -21768,7 +21771,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureVatCounterpartyDesc =>
-      'Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund. Aus: nur die automatische Regel.';
+      'Wer der Käufer für die USt ist, je Mitglied: Inlands-USt, Steuerschuldnerschaft des Empfängers, außerhalb der EU oder befreit mit gedrucktem Grund.';
 
   @override
   String get featureVatDeclarationsDesc =>
@@ -21790,7 +21793,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureVatGroupsDesc =>
-      'Jeder USt-Satz trägt die steuerliche Gruppe dessen, was er besteuert — Regel-, Zwischen-, ermäßigter, stark ermäßigter, Null-Satz, steuerfrei, nicht steuerbar, Pfand, verbrauchsteuerpflichtig — mit der Kategorie und dem Befreiungsvermerk, den die Gruppe impliziert. Aus: bloße Prozentsätze.';
+      'Jeder USt-Satz trägt die steuerliche Gruppe dessen, was er besteuert — Regel-, Zwischen-, ermäßigter, stark ermäßigter, Null-Satz, steuerfrei, nicht steuerbar, Pfand, verbrauchsteuerpflichtig — mit der Kategorie und dem Befreiungsvermerk, den die Gruppe impliziert.';
 
   @override
   String get featureVatManagementDesc =>
@@ -21804,7 +21807,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureVatRateHistoryDesc =>
-      'Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt. Aus: ein Wert je Satz.';
+      'Ein Satz ist eine Familie datierter Versionen: eine Änderung per Gesetz fügt den neuen Wert ab seinem Datum hinzu, der alte bleibt auf jeder Leistung davor, nichts wird umgehängt.';
 
   @override
   String get featureVatReport => 'MwSt-Bericht';
@@ -21835,11 +21838,115 @@ class AppLocalizationsDe extends AppLocalizations {
       'Mitglieder teilen ihre WhatsApp-Nummer im Profil; ein Tipp auf ein Mitglied öffnet den Chat; der Gruppenlink im Verzeichnis. Keine serverseitige WhatsApp-Integration.';
 
   @override
+  String get featureWhenOffAdminInvoicing =>
+      'Admins dürfen keine Rechnungen mehr ausstellen; der Inhaber darf es weiterhin. Was gespeichert ist, bleibt erhalten.';
+
+  @override
+  String get featureWhenOffAutoCheckInOut =>
+      'Niemand wird mehr von selbst ein- oder ausgecheckt. Was erfasst ist, bleibt erhalten.';
+
+  @override
+  String get featureWhenOffBookingPolicies =>
+      'Die gespeicherten Regeln für vergangene Buchungen, minutengenaue Buchungen und Check-outs gelten weiter; nur die Seite dafür entfällt.';
+
+  @override
+  String get featureWhenOffCaptureProtection =>
+      'Bildschirmfotos einer Unterhaltung sind wieder möglich, und niemand erfährt davon.';
+
+  @override
+  String get featureWhenOffCoOwner =>
+      'Ernannte Mit-Inhaber behalten die Rechte des Inhabers; nur die Auswahl der Mit-Inhaber entfällt.';
+
+  @override
+  String get featureWhenOffDeletionRequests =>
+      'Ein bereits gestellter Antrag wartet weiter auf seine Entscheidung; nur die Schaltfläche für neue Anträge entfällt.';
+
+  @override
+  String get featureWhenOffManagedProfileAccess =>
+      'Wen Sie als Verwalter eines verwalteten Profils benannt haben, der bleibt der Einzige, der es darf; nur die Auswahl entfällt.';
+
+  @override
+  String get featureWhenOffMemberPaymentTerms =>
+      'Die für ein Mitglied gespeicherten Zahlungsbedingungen bestimmen weiter, wann seine Rechnungen fällig sind; nur die Seiten dafür entfallen.';
+
+  @override
+  String get featureWhenOffMultiSite =>
+      'Die gespeicherten Standorte bleiben an Ebenen, Mitgliedern und Belegen stehen; nur die Seiten dafür entfallen.';
+
+  @override
+  String get featureWhenOffNfcBadges =>
+      'Eine Karte, die Sie einem Mitglied gegeben haben, weist es an einem Kiosk mit angeschlossenem Kartenleser weiterhin aus. Nur die Seite für Karten, das Registrieren neuer Karten und das Lesen durch das Tablet selbst entfallen. Widerrufen Sie eine Karte, die nicht mehr gelten soll.';
+
+  @override
+  String get featureWhenOffNumberSequences =>
+      'Die gespeicherten Nummernformate gelten weiter, nur werden Gutschriften mit den Rechnungen nummeriert; die Seite dafür entfällt.';
+
+  @override
+  String get featureWhenOffPaymentReminders =>
+      'Keine Mahnung geht mehr von selbst hinaus; von Hand senden Sie weiterhin eine. Was gesendet wurde, bleibt erhalten.';
+
+  @override
+  String get featureWhenOffPersonalInfo =>
+      'Namen, Anschriften und Kennungen, die Mitglieder gespeichert haben, werden weiter auf Rechnungen und Briefe gedruckt; nur die Seite dafür entfällt.';
+
+  @override
+  String get featureWhenOffPlanDecor =>
+      'Die gezeichneten Wände und Möbel bleiben auf dem Plan; nur das Werkzeug zum Zeichnen entfällt.';
+
+  @override
+  String get featureWhenOffPublicHolidays =>
+      'Die übernommenen Feiertage bleiben Schließtage; nur der Vorschlag der Feiertage eines Jahres entfällt.';
+
+  @override
+  String get featureWhenOffRefuses =>
+      'Ihre Seiten und Schaltflächen entfallen, und nichts Neues kann erfasst werden. Was gespeichert ist, bleibt erhalten.';
+
+  @override
+  String get featureWhenOffRoleManagement =>
+      'Die je Rolle gespeicherten Berechtigungen entscheiden weiter, wer was darf; nur die Seite dafür entfällt.';
+
+  @override
+  String get featureWhenOffShown =>
+      'Ihre Seiten und Schaltflächen entfallen. Was gespeichert ist, bleibt erhalten.';
+
+  @override
+  String get featureWhenOffSupplyClassification =>
+      'Der an einer Leistung gespeicherte Leistungsort bestimmt weiter, wo sie besteuert wird; nur seine Auswahl entfällt.';
+
+  @override
+  String get featureWhenOffValidationChain =>
+      'Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+
+  @override
+  String get featureWhenOffValidationScopes =>
+      'Die in einer Regel benannten Personen prüfen weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+
+  @override
+  String get featureWhenOffVatCounterparty =>
+      'Die für ein Mitglied gespeicherte USt-Behandlung gilt weiter für seine Rechnungen; nur ihre Auswahl entfällt.';
+
+  @override
+  String get featureWhenOffVatGroups =>
+      'Die an einem Satz gespeicherte USt-Gruppe entscheidet weiter, wie ein Verkauf verbucht wird; nur ihre Auswahl entfällt.';
+
+  @override
+  String get featureWhenOffVatManagement =>
+      'Die gespeicherten USt-Sätze gelten weiter für jede Rechnung; nur die Seiten für Sätze und Voranmeldungen entfallen.';
+
+  @override
+  String get featureWhenOffVatRateHistory =>
+      'Ein gespeicherter neuer Wert eines Satzes gilt weiterhin ab seinem Datum; nur das Bearbeiten dieser Werte entfällt.';
+
+  @override
+  String get featureWhenOffWorkingHours =>
+      'Die gespeicherten Arbeitszeiten gelten weiter für Buchungen; nur die Seite dafür entfällt.';
+
+  @override
   String get featureWorkingHours => 'Arbeitszeiten';
 
   @override
   String get featureWorkingHoursDesc =>
-      'Arbeitstag konfigurieren und Buchung nach exakten Uhrzeiten anbieten; aus = Standard 8–17 Uhr.';
+      'Arbeitstag konfigurieren und Buchung nach exakten Uhrzeiten anbieten.';
 
   @override
   String get featureWorkspaceBrandingDesc =>

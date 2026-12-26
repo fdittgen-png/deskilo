@@ -7,6 +7,8 @@ import 'dart:io';
 
 import 'package:deskilo/features/workspace/domain/feature_when_off.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/presentation/feature_when_off_copy.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
@@ -47,7 +49,7 @@ const _asksBy =
 /// The files that list, name or propose the switches: a mention there is no gate.
 final _registry = RegExp(
   r'(^lib/l10n/|^lib/core/demo/(seed|data)/|\.g\.dart$|\.freezed\.dart$|workspace/domain/(levels/|setup_|business_|template_|feature_|'
-  r'workspace_feature|workspace_process|platform_default|installation_features)|/feature_(copy|names|lifecycle)|/search_words|'
+  r'workspace_feature|workspace_process|platform_default|installation_features)|/feature_(copy|names|lifecycle|when_off)|/search_words|'
   r'widgets/(feature|setup)_|enabled_feature_keys)',
 );
 
@@ -167,6 +169,26 @@ void main() {
         if (_textFault(feature.name, off.what) case final fault?) '${feature.name}: $fault',
     ];
     expect(wrong, isEmpty);
+  });
+
+  test('a switch that keeps applying, or has nothing on a page, has its own sentence, and no other has one', () {
+    final l10n = AppLocalizationsEn();
+    final written = {
+      for (final f in whenOffTable.keys)
+        if (ownWhenOffSentence(l10n, f) != null) f,
+    };
+    final unseen = {
+      for (final MapEntry(key: f, value: off) in whenOffTable.entries)
+        if (off is ShownNoMore && off.ownSentence) f,
+    };
+    final keeps = {
+      for (final MapEntry(key: f, value: off) in whenOffTable.entries)
+        if (off is KeepsApplying) f,
+    };
+    expect(keeps.union(unseen).difference(written), isEmpty, reason: 'these have no sentence of their own');
+    expect(written.difference(keeps.union(unseen)), isEmpty, reason: 'these are described by a general sentence');
+    // the general sentence is right for nearly every switch; a sixth exception asks whether it still is
+    expect(unseen.length, lessThanOrEqualTo(5));
   });
 
   group('the rules find what they are for', () {

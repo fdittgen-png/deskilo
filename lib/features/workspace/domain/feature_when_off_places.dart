@@ -32,10 +32,14 @@ const Map<WorkspaceFeature, WhenOff> whenOffPlaces = {
   ),
   WorkspaceFeature.kioskMode: ShownNoMore('the accounts for a wall tablet, their settings and the page of the badges'),
   WorkspaceFeature.nfcBadges: KeepsApplying(
-    'a card that was given to a member goes on identifying them at a kiosk; only the page of the cards goes',
+    'a card that was given to a member goes on identifying them where a reader types its number; the page of the cards, '
+    "the registering of new ones and the tablet's own reading go",
   ),
   WorkspaceFeature.spaceQrCodes: ShownNoMore('the printed codes of the places and the button that scans one'),
-  WorkspaceFeature.autoCheckInOut: ShownNoMore('the nightly completion of bookings nobody checked in or out'),
+  WorkspaceFeature.autoCheckInOut: ShownNoMore(
+    'the nightly completion of bookings nobody checked in or out',
+    ownSentence: true,
+  ),
   WorkspaceFeature.workingHours: KeepsApplying(
     'the stored hours go on applying to bookings and reports; only the page that edits them goes',
   ),

@@ -10384,6 +10384,8 @@ You want to change your mind later, so you need to know what a switch does not t
 
 Switching a feature off stops new business. It does not delete a single record: invoices, bookings, messages, roles and settings stay where they are, and switching the feature on again brings them back. Something already done stays done: an invoice issued while the feature was on keeps what it says.
 
+The details of a feature say under **When it is off** what that means for it: for most, its pages and buttons go, and for some the server also refuses anything new. Where a value you stored keeps applying, as with **Working hours** or **VAT management**, its row in the list says so for as long as the switch is off.
+
 Behind this, DesKilo sorts the actions of a switchable feature into three kinds:
 
 | Kind | What the switch does to it | Example |

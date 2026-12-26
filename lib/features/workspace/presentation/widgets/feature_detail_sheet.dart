@@ -8,10 +8,12 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
+import '../feature_when_off_copy.dart';
 import '../process_names.dart';
 
 /// #1328 — one capability, explained: where it sits, what it provides,
-/// what it requires, what uses it, and why it is on or off right now.
+/// what happens when it is off, what it requires, what uses it, and why
+/// it is on or off right now.
 ///
 /// Read-only. Every relationship shown is read from the registry
 /// (`requirementChain`, `dependentFeatures`, the process registry) at
@@ -103,6 +105,8 @@ class _FeatureDetailSheet extends StatelessWidget {
                       ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
               ),
+            _Heading(l10n.featureDetailWhenOff),
+            Text(featureWhenOff(l10n, feature), key: const ValueKey('feature-detail-when-off')),
             _Relation(
               keyName: 'requires',
               title: l10n.featureDetailRequires,

@@ -12,7 +12,11 @@ sealed class WhenOff {
 /// Only what the app shows goes; the server does as before.
 final class ShownNoMore extends WhenOff {
   /// [what] names the thing that goes.
-  const ShownNoMore(super.what);
+  const ShownNoMore(super.what, {this.ownSentence = false});
+
+  /// Whether an owner reads a sentence written for this switch: it has no page or button that could go, so the general
+  /// one would be wrong.
+  final bool ownSentence;
 }
 
 /// A stored rule or value goes on working although nobody can edit it any more.
