@@ -1,5 +1,5 @@
 # restates record_service_charge (0362) from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
 # schema), which carries what the patches since have changed: the refusal code of the right and the negotiated price with
 # the group's rate. Against the snapshot the change is the question whether services are on, a code for each refusal and
-# the business's own day. pgTAP 1403 runs it both ways, 147, 410, 488, 495 and 930 record charges as before.
-record_service_charge@1403
+# the business's own day. pgTAP 1404 runs it both ways, 147, 410, 488, 495 and 930 record charges as before.
+record_service_charge@1404
