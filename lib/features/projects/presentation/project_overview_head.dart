@@ -82,6 +82,13 @@ class ProjectHead extends ConsumerWidget {
                   icon: const Icon(Icons.receipt_long_outlined),
                   label: Text(l10n.projectsInvoice),
                 ),
+              if (actions.order case final order?)
+                TextButton.icon(
+                  key: const ValueKey('project-order'),
+                  onPressed: order,
+                  icon: const Icon(Icons.local_shipping_outlined),
+                  label: Text(l10n.stockEmptyOrder),
+                ),
             ],
           ),
       ],

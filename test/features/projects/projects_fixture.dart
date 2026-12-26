@@ -196,6 +196,7 @@ Future<void> pumpProjects(
         builder: (_, s) => Text('invoice-${s.pathParameters['id']}'),
       ),
       GoRoute(path: '/money/orders/:id', builder: (_, s) => Text('customer-order-${s.pathParameters['id']}')),
+      GoRoute(path: '/money/purchase-orders/order/:id', builder: (_, s) => Text('purchase-order-${s.pathParameters['id']}')),
       GoRoute(path: '/money/purchase-orders/new', builder: (_, s) => Text('order-${s.uri.query}')),
       // the purchases as the app draws them: on a large window the list draws the open bill, the bill's page nothing
       GoRoute(

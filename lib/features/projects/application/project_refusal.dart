@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../../../core/cache/read_failure.dart' show refusesTheReader;
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
@@ -245,6 +246,15 @@ bool projectGone(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.project, reason: 'unknown', digits: _, entries: _) => true,
   _ => false,
 };
+
+/// Whether [error] says that there are no documents of the project for this person: the right to them is missing, the
+/// project is gone, or the server is one of before. That one does not know the question and looks for an entry of the
+/// project instead.
+bool projectDocumentsClosed(Object error) =>
+    refusesTheReader(error) ||
+    serverErrorCode(error) == DkCode.dkn01 ||
+    projectGone(error) ||
+    projectEntryGone(error);
 
 /// The server's refusal of a change to a project that is no longer there, for one the app itself finds missing.
 const unknownProject = Refusal(

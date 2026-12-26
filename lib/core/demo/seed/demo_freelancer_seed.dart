@@ -6,7 +6,8 @@
 // on top, as the kind sheet applies it. It sells to four customers who need no
 // account (a business with no VAT number, a person, a business that is also a
 // practice of the Demo, and the Demo's reference business), keeps one quote the customer accepted, two invoices
-// beside the one the journey issues from that quote, and owes a printer.
+// beside the one the journey issues from that quote, and owes a printer. Its project, a website, was ordered at a fixed
+// price that is invoiced and paid (A4, EUR 1,800.00), and the printer's bill follows a purchase order of that project.
 //
 // The figures are fixed so the journey can reconcile them. The quote (revision
 // 2): 1.5 h of consulting at EUR 90.00 net and a EUR 400.00 training = EUR 535.00
@@ -29,10 +30,13 @@ import '../../time/calendar_days.dart';
 import '../data/business_kind_repository.dart';
 import '../data/demo_customers_domain.dart';
 import '../data/demo_money.dart';
+import '../data/demo_orders_domain.dart' show OrderType;
 import '../data/fake_billing_customers.dart';
 import '../data/fake_billing_party_links.dart';
+import '../data/fake_customer_orders.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/fake_service_fulfilments.dart';
+import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
 import '../data/supplier_repository.dart';
 import '../data/workspace_repository.dart';
@@ -57,13 +61,26 @@ const demoKesslerLindnerId = 'kessler-customer-lindner';
 /// The country of the business and of the customers near it.
 const _country = 'FR';
 
+/// The project of the business: the website of the Domaine des Aires.
+const demoKesslerProjectId = 'kessler-project-website';
+
+/// The customer the project is for.
+const _airesId = 'kessler-customer-aires';
+
+/// The number of the invoice of the project's order, and how many days ago it was issued.
+const _websiteInvoice = 'KC-2026-0004', _websiteInvoiceDaysAgo = 5;
+
+/// The supplier's bill, the purchase order it follows, and what was ordered.
+const _printerBillId = 'kessler-bill-printer', _printerOrderId = 'kessler-order-printer';
+const _printed = 'Printing, workshop handouts';
+
 /// The customer that is the Demo's reference business, linked to it.
 const _atelierCustomerId = 'kessler-customer-atelier';
 
 /// The customers, none of them with an account here.
 const _customers = <BillingParty>[
   BillingParty(
-    subjectId: 'kessler-customer-aires',
+    subjectId: _airesId,
     revision: 1,
     capacity: 'business',
     draft: BillingPartyDraft(
@@ -141,6 +158,9 @@ Map<String, bool> _flags() {
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
     WorkspaceFeature.projectSchedule.dbKey: true,
+    // its project is sold and supplied by orders
+    WorkspaceFeature.salesOrders.dbKey: true,
+    WorkspaceFeature.purchaseOrders.dbKey: true,
   };
 }
 
@@ -245,7 +265,7 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
     ..invoicing = invoicing
     ..seedSent(
       demoFreelancerSpaceId,
-      subjectId: 'kessler-customer-aires',
+      subjectId: _airesId,
       lines: const [_lesson],
       extras: (notes: '', amendments: const [[_lesson, _training]]),
       issuedOn: issued,
@@ -258,8 +278,64 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
     );
 }
 
-/// Two invoices the business already issued, A2 (EUR 60.00, nothing paid) and
-/// A3 (EUR 108.00, paid in full), each a single net line at 20 %.
+/// Takes the order of the project's website into [orders], at a fixed price: confirmed on the day the project began, and
+/// invoiced by the invoice [seedFreelancerInvoices] issues.
+void seedFreelancerOrder(FakeCustomerOrderRepository orders, DateTime now) {
+  final today = DateTime(now.year, now.month, now.day);
+  orders
+    ..seedConfirmed(
+      demoFreelancerSpaceId,
+      subjectId: _airesId,
+      lines: const [
+        StandaloneLine(
+          description: 'Website, fixed price',
+          quantity: '1',
+          unitCode: 'unit',
+          unitLabel: 'unit',
+          unEceCode: 'C62',
+          unitPrice: '1500',
+        ),
+      ],
+      orderedOn: addCalendarDays(today, -14),
+      kind: const DemoOrderKind(type: OrderType.project, projectId: demoKesslerProjectId),
+    )
+    ..seedInvoicedLast(demoFreelancerSpaceId, _websiteInvoice, paidMinor: 180000);
+}
+
+/// Files the purchase order the printer's bill follows into [orders]: a hundred handouts for the project, all delivered.
+void seedFreelancerPurchaseOrder(FakePurchaseOrderRepository orders, DateTime now) {
+  final sent = addCalendarDays(now, -8);
+  orders.orders.add(
+    PurchaseOrder(
+      id: _printerOrderId,
+      reference: '${sent.year}-0001',
+      supplierId: demoKesslerPrinter.id,
+      supplierName: demoKesslerPrinter.name,
+      state: PurchaseOrderState.received,
+      currency: orders.currency,
+      revision: 1,
+      createdAt: sent,
+      sentAt: sent,
+      sentVia: 'print',
+      projectId: demoKesslerProjectId,
+      lines: [
+        PurchaseOrderLine(
+          lineNo: 1,
+          description: _printed,
+          quantity: 100,
+          unit: 'piece',
+          unitPriceCents: 100,
+          vatRatePercent: 20,
+          receivedQuantity: orderQuantityOf(100),
+        ),
+      ],
+    ),
+  );
+  orders.billOrders[_printerBillId] = _printerOrderId;
+}
+
+/// The invoices the business already issued, each a single net line at 20 %: A2 (EUR 60.00, nothing paid), A3
+/// (EUR 108.00) and A4 (EUR 1,800.00), the one of the project's order; both are paid in full.
 void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   // the business's one rate: what its invoices and the quote's conversion read
   money.vatRates = const [VatRate(id: 'kessler-vat-20', label: 'Standard', percent: 20, isDefault: true)];
@@ -336,6 +412,15 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
     daysAgo: demoLindnerInvoiceDaysAgo,
     paid: true,
   );
+  issue(
+    'invoice-$_websiteInvoice',
+    _websiteInvoice,
+    _airesId,
+    'Website, fixed price',
+    150000,
+    daysAgo: _websiteInvoiceDaysAgo,
+    paid: true,
+  );
   // Chiara declared her payment of the EUR 60.00 invoice; Bruno has not
   // confirmed it yet: a pending payment event of hers (what the invoicing home
   // counts "to confirm") and the claim on the invoice it names (0797), so it is
@@ -364,7 +449,7 @@ void seedFreelancerPurchases(FakeSupplierRepository suppliers, FakePurchaseRepos
   purchases.addApprovedBill(
     PurchaseDetail(
       summary: PurchaseSummary(
-        id: 'kessler-bill-printer',
+        id: _printerBillId,
         kind: PurchaseKind.bill,
         state: PurchaseState.draft,
         category: 'Printing',
@@ -377,7 +462,7 @@ void seedFreelancerPurchases(FakeSupplierRepository suppliers, FakePurchaseRepos
       lines: const [
         PurchaseLine(
           lineNo: 1,
-          description: 'Printing, workshop handouts',
+          description: _printed,
           grossCents: 12000,
           netCents: 10000,
           taxCents: 2000,

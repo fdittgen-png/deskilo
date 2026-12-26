@@ -15,6 +15,7 @@ import '../../../../core/ui/form_kit.dart';
 import 'new_supplier.dart';
 import 'purchase_order_form.dart';
 import 'purchase_order_lines_editor.dart';
+import 'purchase_order_project.dart';
 
 /// The fields of [form].
 class PurchaseOrderFields extends ConsumerWidget {
@@ -56,6 +57,7 @@ class PurchaseOrderFields extends ConsumerWidget {
             )
           else
             for (final (i, d) in details.indexed) ...[if (i > 0) const FormGap(), d],
+          PurchaseOrderProjectField(project: form.project, workspaceId: form.workspaceId, refresh: refresh),
           const FormGap(),
           PurchaseOrderLinesEditor(form: form, asTable: wide, refresh: refresh),
         ],

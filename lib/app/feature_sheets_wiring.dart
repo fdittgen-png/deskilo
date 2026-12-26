@@ -39,7 +39,8 @@ import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
-import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider, orderProjectsReadAgainProvider;
+import '../features/money/providers/customer_order_providers.dart'
+    show orderProjectChoicesProvider, orderProjectsReadAgainProvider, orderServerSchemaProvider;
 import '../features/money/providers/expense_category_providers.dart';
 import '../features/money/providers/goods_form_provider.dart';
 import '../features/money/providers/item_rates_provider.dart';
@@ -76,6 +77,7 @@ import '../features/workspace/providers/business_kind_providers.dart' show place
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
@@ -273,6 +275,7 @@ final List<Override> featureSheetsFromApp = [
         ),
     ];
   }),
+  orderServerSchemaProvider.overrideWith((ref) => ref.watch(currentWorkspaceSchemaProvider)),
   orderProjectsReadAgainProvider.overrideWith((ref) => (workspaceId) => ref.invalidate(projectBookProvider(workspaceId))),
   // #4479 — the VAT rates an item is under, its own or its group's (money never imports the stock).
   itemRatesInForceProvider.overrideWith((ref, workspaceId) async {

@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecima
 
 import '../../format/decimal_input.dart';
 import 'demo_money.dart';
+import 'demo_project_documents.dart' show DemoProjectBooks;
 import 'money/demo_payment_apply.dart' show demoStillDue;
 import 'money/standalone/demo_standalone_domain.dart' show StandaloneInvoiceCommands;
 
@@ -37,21 +38,24 @@ enum _SaleState { planned, ready, inReview, invoiced, paid, onVoidInvoice }
 typedef _Issued = ({bool stands, int due});
 
 /// The sales of a project in minor units by how far they are, how many entries are on an invoice that stands no longer,
-/// and what is due on those that do.
-typedef _Sales = ({Map<_SaleState, int> by, int onVoidInvoice, int unpaid});
+/// and what is due on those that do; [invoices] are the ids of all of them.
+typedef _Sales = ({Map<_SaleState, int> by, int onVoidInvoice, int unpaid, Set<String> invoices});
 
 /// The figures of the [project] with the entries [work], as the server answers them. [at] is now, and the day it is in
-/// the business; amounts have [decimals] decimals. The drafts are asked of [sales] only when an entry is on one. The
-/// costs and the margin are named only to a person who manages purchases ([buys]).
+/// the business; amounts have [decimals] decimals. The drafts are asked of [books] only when an entry is on one; the
+/// orders and bills they hold are in the figures too. The costs and the margin are named only to a person who manages
+/// purchases ([buys]).
 Map<String, Object?> demoProjectOverview(
   Map<String, Object?> project,
   List<Map<String, Object?>> work, {
   required ({DateTime now, String today}) at,
   required int decimals,
-  required DemoStandaloneInvoiceCommands Function() sales,
+  required DemoProjectBooks books,
   required bool buys,
 }) {
-  final sold = _salesOf(work, at.today, decimals, sales);
+  final sold = _salesOf(work, at.today, decimals, books.sales);
+  final (:orders, unpaid: due, :elsewhere) = books.orderFigures(sold.invoices);
+  final bills = books.billFigures(), other = elsewhere + bills.elsewhere;
   final done = sold.by.entries.fold<int>(0, (sum, s) => _done.contains(s.key) ? sum + s.value : sum);
   final budget = _minorOf(project['budget'], decimals);
   return {
@@ -70,9 +74,19 @@ Map<String, Object?> demoProjectOverview(
       'paid': sold.by[_SaleState.paid] ?? 0,
     },
     if (sold.onVoidInvoice > 0) 'on_void_invoice': sold.onVoidInvoice,
-    'unpaid': sold.unpaid,
+    'unpaid': sold.unpaid + due,
+    'orders': ?orders,
+    if (other > 0) 'in_other_currency': other,
     'next': ?_nextEvent(work, at),
-    if (buys) ..._costsOf(work, at.today, decimals, done: done, budget: _minorOf(project['cost_budget'], decimals)),
+    if (buys)
+      ..._costsOf(
+        work,
+        at.today,
+        decimals,
+        done: done + (orders?['invoiced'] ?? 0),
+        budget: _minorOf(project['cost_budget'], decimals),
+        bills: bills,
+      ),
   };
 }
 
@@ -112,21 +126,22 @@ _Sales _salesOf(
     if (state == _SaleState.onVoidInvoice) onVoidInvoice++;
   }
   final unpaid = issued.values.where((i) => i.stands).fold<int>(0, (sum, i) => sum + i.due);
-  return (by: by, onVoidInvoice: onVoidInvoice, unpaid: unpaid);
+  return (by: by, onVoidInvoice: onVoidInvoice, unpaid: unpaid, invoices: issued.keys.toSet());
 }
 
-/// What [work] cost up to [today] against its [budget], and the margin it leaves of the sales [done]. A cost typed with
-/// VAT is counted and stands in no sum; while there is one, no margin is named.
+/// What [work] cost up to [today] against its [budget], and the margin it leaves of the sales [done]; [bills] are the bills
+/// that no work names. A cost typed with VAT is counted and stands in no sum; while there is one, no margin is named.
 Map<String, Object?> _costsOf(
   List<Map<String, Object?>> work,
   String today,
   int decimals, {
   required int done,
   required int? budget,
+  required ({int net, int withVat, int elsewhere}) bills,
 }) {
   final spent = work.where((e) => const {'Time', 'Sale', 'Purchase'}.contains(e['kind']) && !_isPlanned(e, today));
-  final cost = spent.fold<int>(0, (sum, e) => sum + demoProjectAmount(e, 'cost_net', decimals));
-  final withVat = spent.where((e) => e['cost'] != null).length;
+  final cost = spent.fold<int>(bills.net, (sum, e) => sum + demoProjectAmount(e, 'cost_net', decimals));
+  final withVat = spent.where((e) => e['cost'] != null).length + bills.withVat;
   return {
     'cost_budget': ?budget,
     'cost': cost,
