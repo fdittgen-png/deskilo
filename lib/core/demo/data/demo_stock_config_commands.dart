@@ -210,7 +210,8 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     if (old == null) throw const StockConfigRefused('item_id', StockRefusal.itemForeign);
     if (old.revision != config.revision) throw const StockConfigStale();
     // The first movement fixed the tracking of the shop's goods.
-    if (config.tracking != old.tracking && (old.hasMovements || _withHistory.contains(config.itemId))) throw const StockConfigInUse();
+    final moved = old.hasMovements || _withHistory.contains(config.itemId);
+    if (config.tracking != old.tracking && moved) throw const StockConfigInUse();
     final problems = checkStockItem(units: config.units, codes: config.codes);
     if (problems.isNotEmpty) {
       final first = problems.entries.first;
@@ -270,7 +271,11 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     final holder = _items.values.where((i) => i.itemId != except && i.codes.any((c) => c.code == code)).firstOrNull;
     if (holder == null) return;
     final name = goods?.nameOf(holder.itemId);
-    throw StockConfigRefused(field, StockRefusal.codeDuplicate, holder: name == null ? null : (id: holder.itemId, name: name));
+    throw StockConfigRefused(
+      field,
+      StockRefusal.codeDuplicate,
+      holder: name == null ? null : (id: holder.itemId, name: name),
+    );
   }
 
   /// #4402 -- what a new item needs beside its stock settings: a service of the Demo's catalogue and a home in its
@@ -289,13 +294,16 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     if (!_mine(workspaceId) || steps == null) throw const StockConfigRefused('request', StockRefusal.malformed);
     if (_made[requestId] case final done?) return (id: done.id, revision: done.revision, replayed: true);
     // the server makes the three in one transaction: what it would refuse is refused before anything is made
-    if (draft.sellable && draft.priceCents == null) throw const StockConfigRefused('price_cents', StockRefusal.priceMissing);
+    if (draft.sellable && draft.priceCents == null) {
+      throw const StockConfigRefused('price_cents', StockRefusal.priceMissing);
+    }
     if (draft.barcode case final code?) _refuseTaken(code, stockCodeField(0, 'code'));
     if (draft.homeLocationId case final home?) {
       final place = _places[home];
       if (place == null || place.virtual || !place.active) throw const StockConfigRefused('home_location_id', StockRefusal.homeInvalid);
     }
-    final id = await steps.service(draft.name, draft.sellable ? draft.priceCents! : 0, draft.vatRateId, '$requestId:service');
+    final price = draft.sellable ? draft.priceCents! : 0;
+    final id = await steps.service(draft.name, price, draft.vatRateId, '$requestId:service');
     final saved = await saveItem(
       workspaceId,
       StockItemConfig(
@@ -325,7 +333,11 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
           purchasable: true, sellable: draft.sellable,
           inventoryUnit: old.inventoryUnit, tracking: old.tracking,
           shelfLifeDays: old.shelfLifeDays, units: old.units,
-          codes: newCode ? [for (final c in old.codes) if (c.unit != null) c, StockCodeDraft(code: added, kind: 'own')] : old.codes,
+          codes: [
+            for (final c in old.codes)
+              if (!newCode || c.unit != null) c,
+            if (newCode) StockCodeDraft(code: added, kind: 'own'),
+          ],
           ownSale: old.ownSale, ownPurchase: old.ownPurchase,
           ownReceive: old.ownReceive, movedSince: old.movedSince,
         ),
