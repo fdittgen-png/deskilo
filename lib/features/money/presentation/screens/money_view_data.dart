@@ -200,6 +200,9 @@ class MoneyViewData {
   /// #4623 SO2 — sales orders: an accepted quote becomes an order.
   bool get salesOrdersOn => features.contains(WorkspaceFeature.salesOrders);
 
+  /// Quotes and orders go to linked businesses, and theirs come here.
+  bool get linkedOrdersOn => features.contains(WorkspaceFeature.interWorkspaceOrders);
+
   /// One-time customers: an order may be written for a customer met once, entered on the order itself.
   bool get oneTimeCustomersOn => features.contains(WorkspaceFeature.oneTimeCustomers);
 

@@ -35,20 +35,26 @@ enum CounterpartState {
   refused,
 
   /// The link between the businesses has ended; the documents stay.
-  ended;
+  ended,
 
-  /// The state the server names [wire]; one this app does not know offers nothing, as an ended one.
-  static CounterpartState of(String wire) => values.asNameMap()[wire] ?? ended;
+  /// A state of a newer server: nothing is offered.
+  unknown;
+
+  /// The state the server names [wire].
+  static CounterpartState of(String wire) => values.asNameMap()[wire] ?? unknown;
 }
 
 /// Whether a line of a proposal has an item at the business that received it.
 enum CounterpartLineItem {
   mapped,
   service,
-  unmapped;
+  unmapped,
 
-  /// The answer the server names [wire]; an unknown one offers nothing, as a service.
-  static CounterpartLineItem of(String wire) => values.asNameMap()[wire] ?? service;
+  /// An answer of a newer server: nothing is offered.
+  unknown;
+
+  /// The answer the server names [wire].
+  static CounterpartLineItem of(String wire) => values.asNameMap()[wire] ?? unknown;
 }
 
 /// One line of the shared terms.

@@ -6,6 +6,7 @@ import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
+import 'counterpart_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
 import 'einvoice_inbox_providers.dart';
@@ -123,6 +124,8 @@ final moneyInvalidations = [
     [purchaseOrdersProvider, purchaseOrderReceiptsProvider, purchaseOrderSendsProvider],
   ),
   InvalidationContribution(const ['customer_quotes'], [customerQuotesProvider, customerQuoteProvider]),
+  // what two linked businesses share stands or falls with the document it was made from
+  InvalidationContribution(const ['customer_quotes', 'customer_orders', 'purchase_orders'], [counterpartsProvider]),
   // A delivery moves its order: the order, the list and what is left to deliver change together.
   InvalidationContribution(
     const ['customer_orders', 'goods_deliveries'],

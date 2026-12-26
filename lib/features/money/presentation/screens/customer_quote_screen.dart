@@ -35,6 +35,7 @@ import '../../../../core/ui/kit/record_actions.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_quote_commands.dart';
 import '../../domain/business_link.dart';
+import '../../domain/counterpart.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
 import '../../domain/delivery_destination.dart';
@@ -47,6 +48,7 @@ import '../../providers/customer_quote_providers.dart';
 import '../../providers/goods_delivery_providers.dart';
 import '../goods_delivery_section.dart';
 import '../orders/all_at_once_sheet.dart';
+import '../orders/counterpart_card.dart';
 import '../orders/order_text.dart';
 import '../orders/sales_contribution_section.dart';
 import '../quote_print.dart';
@@ -437,6 +439,13 @@ class _Content extends ConsumerWidget {
           next: canIssue
               ? null
               : quoteSteps(quote, ordersOn: MoneyViewData.gates(ref).salesOrdersOn).where((s) => s.writes).firstOrNull,
+        ),
+        CounterpartCard(
+          workspaceId: workspaceId,
+          kind: CounterpartKind.quote,
+          documentId: quote.id,
+          partyId: quote.subjectId,
+          revision: quote.status == QuoteStatus.sent && quote.draft == null ? quote.current?.revision : null,
         ),
         if (shown != null) ...[
           const SizedBox(height: AppSpacing.md),

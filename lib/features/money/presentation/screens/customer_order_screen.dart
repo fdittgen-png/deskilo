@@ -34,6 +34,7 @@ import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_order_commands.dart';
 import '../../application/deliver_and_invoice.dart';
 import '../../domain/business_link.dart';
+import '../../domain/counterpart.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/goods_delivery.dart';
 import '../../domain/order_next_step.dart';
@@ -46,6 +47,7 @@ import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
 import '../orders/all_at_once_sheet.dart';
 import '../orders/close_rest_sheet.dart';
+import '../orders/counterpart_card.dart';
 import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
 import '../orders/order_delivery_sheet.dart';
@@ -407,6 +409,13 @@ class _Content extends ConsumerWidget {
             deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
             // without the right to issue nothing can be pressed: the page says what comes next and who can
             mayAct: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+          ),
+          CounterpartCard(
+            workspaceId: workspaceId,
+            kind: CounterpartKind.salesOrder,
+            documentId: order.id,
+            partyId: order.subjectId,
+            revision: order.status == OrderStatus.confirmed && order.movesGoods ? order.current?.revision : null,
           ),
           // what came in before the invoice, and its assignment once there is one
           OrderAdvanceCard(

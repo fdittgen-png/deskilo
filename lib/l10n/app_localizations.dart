@@ -18760,6 +18760,108 @@ abstract class AppLocalizations {
   /// **'Waiting for a card answer'**
   String get counterSaleWaitingTitle;
 
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} accepted this.'**
+  String counterpartAccepted(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} accepted this quote. Make your sales order from it when you are ready.'**
+  String counterpartAcceptedQuote(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Settle this with {business}, then send it again.'**
+  String counterpartChangeOrder(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Change the quote and send the new revision. Then send it to {business} again.'**
+  String counterpartChangeQuote(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'The link with {business} has ended. This document stays as it is.'**
+  String counterpartEnded(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Made from {reference} of {business}.'**
+  String counterpartMadeFrom(String reference, String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} still has the version before this one.'**
+  String counterpartNewer(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Open my order'**
+  String get counterpartOpenOrder;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'This was not done. Nothing changed.'**
+  String get counterpartRefused;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {business} in DesKilo'**
+  String counterpartSend(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get counterpartSendAgain;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads the terms and answers in its own DesKilo. Nothing is typed twice.'**
+  String counterpartSendHint(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Send the new version'**
+  String get counterpartSendNew;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} sent this back: {reason}'**
+  String counterpartSentBack(String business, String reason);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'With {business}'**
+  String counterpartTitle(String business);
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Press again: nothing is done twice.'**
+  String get counterpartUnreached;
+
+  /// the card of an order shared with a linked business, on its quote, sales order or purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for {business} since {date}, version {version}.'**
+  String counterpartWaits(String business, String date, String version);
+
   /// #2454 country change
   ///
   /// In en, this message translates to:

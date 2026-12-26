@@ -16710,6 +16710,146 @@
   "@counterSaleWaitingTitle": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
   },
+  "counterpartAccepted": "{business} accepted this.",
+  "@counterpartAccepted": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAcceptedQuote": "{business} accepted this quote. Make your sales order from it when you are ready.",
+  "@counterpartAcceptedQuote": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartChangeOrder": "Settle this with {business}, then send it again.",
+  "@counterpartChangeOrder": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartChangeQuote": "Change the quote and send the new revision. Then send it to {business} again.",
+  "@counterpartChangeQuote": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartEnded": "The link with {business} has ended. This document stays as it is.",
+  "@counterpartEnded": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartMadeFrom": "Made from {reference} of {business}.",
+  "@counterpartMadeFrom": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartNewer": "{business} still has the version before this one.",
+  "@counterpartNewer": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartOpenOrder": "Open my order",
+  "@counterpartOpenOrder": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartRefused": "This was not done. Nothing changed.",
+  "@counterpartRefused": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartSend": "Send to {business} in DesKilo",
+  "@counterpartSend": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSendAgain": "Send again",
+  "@counterpartSendAgain": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartSendHint": "{business} reads the terms and answers in its own DesKilo. Nothing is typed twice.",
+  "@counterpartSendHint": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSendNew": "Send the new version",
+  "@counterpartSendNew": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartSentBack": "{business} sent this back: {reason}",
+  "@counterpartSentBack": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartTitle": "With {business}",
+  "@counterpartTitle": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartUnreached": "No answer came. Press again: nothing is done twice.",
+  "@counterpartUnreached": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartWaits": "Waits for {business} since {date}, version {version}.",
+  "@counterpartWaits": {
+    "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "countryChangeBody": "In {country} these features are not available and stop working: {features}. Their switches are kept: they return if you change the country back.",
   "@countryChangeBody": {
     "description": "#2454 country change",

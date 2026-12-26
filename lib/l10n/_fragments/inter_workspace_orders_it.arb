@@ -13,5 +13,22 @@
   "linkedOrderRefusedAnswered": "Questa proposta ha già ricevuto una risposta.",
   "linkedOrderRefusedService": "Questa riga è un servizio. Non ha bisogno di un articolo in magazzino.",
   "quoteDecisionByLinkedBusiness": "Accettato dall’impresa collegata nel suo DesKilo, il {date}.",
-  "purchaseOrderSentLinked": "Ordinato tramite il collegamento con questo fornitore"
+  "purchaseOrderSentLinked": "Ordinato tramite il collegamento con questo fornitore",
+  "counterpartTitle": "Con {business}",
+  "counterpartSend": "Invia a {business} in DesKilo",
+  "counterpartSendHint": "{business} legge le condizioni e risponde nel proprio DesKilo. Nulla viene inserito due volte.",
+  "counterpartWaits": "In attesa di {business} dal {date}, versione {version}.",
+  "counterpartNewer": "{business} ha ancora la versione precedente.",
+  "counterpartSendNew": "Invia la nuova versione",
+  "counterpartSendAgain": "Invia di nuovo",
+  "counterpartAccepted": "{business} ha accettato.",
+  "counterpartAcceptedQuote": "{business} ha accettato questo preventivo. Ne crei il Suo ordine di vendita quando vuole.",
+  "counterpartMadeFrom": "Creato da {reference} di {business}.",
+  "counterpartSentBack": "{business} lo ha rimandato indietro: {reason}",
+  "counterpartChangeQuote": "Modifichi il preventivo e invii la nuova versione. Poi lo invii di nuovo a {business}.",
+  "counterpartChangeOrder": "Lo chiarisca con {business}, poi lo invii di nuovo.",
+  "counterpartEnded": "Il collegamento con {business} è terminato. Questo documento resta com’è.",
+  "counterpartOpenOrder": "Apri il mio ordine",
+  "counterpartUnreached": "Non è arrivata alcuna risposta. Prema di nuovo: nulla viene fatto due volte.",
+  "counterpartRefused": "Non è stato fatto. Nulla è cambiato."
 }

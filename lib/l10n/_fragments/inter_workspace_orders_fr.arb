@@ -13,5 +13,22 @@
   "linkedOrderRefusedAnswered": "Cette proposition a déjà reçu une réponse.",
   "linkedOrderRefusedService": "Cette ligne est une prestation. Elle n’a pas besoin d’article dans votre stock.",
   "quoteDecisionByLinkedBusiness": "Accepté par l’entreprise liée dans son propre DesKilo, le {date}.",
-  "purchaseOrderSentLinked": "Commandé par le lien avec ce fournisseur"
+  "purchaseOrderSentLinked": "Commandé par le lien avec ce fournisseur",
+  "counterpartTitle": "Avec {business}",
+  "counterpartSend": "Envoyer à {business} dans DesKilo",
+  "counterpartSendHint": "{business} lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois.",
+  "counterpartWaits": "En attente de {business} depuis le {date}, version {version}.",
+  "counterpartNewer": "{business} a encore la version précédente.",
+  "counterpartSendNew": "Envoyer la nouvelle version",
+  "counterpartSendAgain": "Envoyer à nouveau",
+  "counterpartAccepted": "{business} a accepté.",
+  "counterpartAcceptedQuote": "{business} a accepté ce devis. Créez-en votre commande client quand vous êtes prêt.",
+  "counterpartMadeFrom": "Créé à partir de {reference} de {business}.",
+  "counterpartSentBack": "{business} a renvoyé ce document : {reason}",
+  "counterpartChangeQuote": "Modifiez le devis et envoyez la nouvelle version. Envoyez-le ensuite à nouveau à {business}.",
+  "counterpartChangeOrder": "Réglez ce point avec {business}, puis envoyez à nouveau.",
+  "counterpartEnded": "Le lien avec {business} a pris fin. Ce document reste tel quel.",
+  "counterpartOpenOrder": "Ouvrir ma commande",
+  "counterpartUnreached": "Aucune réponse n’est arrivée. Appuyez à nouveau : rien n’est fait deux fois.",
+  "counterpartRefused": "Cela n’a pas été fait. Rien n’a changé."
 }

@@ -12541,6 +12541,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterSaleWaitingTitle => 'Waiting for a card answer';
 
   @override
+  String counterpartAccepted(String business) {
+    return '$business accepted this.';
+  }
+
+  @override
+  String counterpartAcceptedQuote(String business) {
+    return '$business accepted this quote. Make your sales order from it when you are ready.';
+  }
+
+  @override
+  String counterpartChangeOrder(String business) {
+    return 'Settle this with $business, then send it again.';
+  }
+
+  @override
+  String counterpartChangeQuote(String business) {
+    return 'Change the quote and send the new revision. Then send it to $business again.';
+  }
+
+  @override
+  String counterpartEnded(String business) {
+    return 'The link with $business has ended. This document stays as it is.';
+  }
+
+  @override
+  String counterpartMadeFrom(String reference, String business) {
+    return 'Made from $reference of $business.';
+  }
+
+  @override
+  String counterpartNewer(String business) {
+    return '$business still has the version before this one.';
+  }
+
+  @override
+  String get counterpartOpenOrder => 'Open my order';
+
+  @override
+  String get counterpartRefused => 'This was not done. Nothing changed.';
+
+  @override
+  String counterpartSend(String business) {
+    return 'Send to $business in DesKilo';
+  }
+
+  @override
+  String get counterpartSendAgain => 'Send again';
+
+  @override
+  String counterpartSendHint(String business) {
+    return '$business reads the terms and answers in its own DesKilo. Nothing is typed twice.';
+  }
+
+  @override
+  String get counterpartSendNew => 'Send the new version';
+
+  @override
+  String counterpartSentBack(String business, String reason) {
+    return '$business sent this back: $reason';
+  }
+
+  @override
+  String counterpartTitle(String business) {
+    return 'With $business';
+  }
+
+  @override
+  String get counterpartUnreached =>
+      'No answer came. Press again: nothing is done twice.';
+
+  @override
+  String counterpartWaits(String business, String date, String version) {
+    return 'Waits for $business since $date, version $version.';
+  }
+
+  @override
   String countryChangeBody(String country, String features) {
     return 'In $country these features are not available and stop working: $features. Their switches are kept: they return if you change the country back.';
   }

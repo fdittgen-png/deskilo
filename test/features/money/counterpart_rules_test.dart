@@ -28,7 +28,7 @@ FakeCounterpartRepository _proposed(List<String> made) => FakeCounterpartReposit
     made.add(request);
     return (kind: CounterpartKind.purchaseOrder, documentId: 'order-${made.length}');
   },
-)..seed(seller: 'seller', buyer: 'buyer', kind: CounterpartKind.quote, documentId: 'q1', terms: _terms([_mats]));
+)..seed(between: (seller: 'seller', buyer: 'buyer'), kind: CounterpartKind.quote, documentId: 'q1', terms: _terms([_mats]));
 
 /// Loses the answer to the first acceptance after it was carried out.
 class _LosesFirstAnswer implements CounterpartRepository {
@@ -106,7 +106,7 @@ void main() {
     final commands = CounterpartCommands(fake);
     final older = (await fake.of('buyer'))!.single;
     fake.seed(
-      seller: 'seller', buyer: 'buyer', kind: CounterpartKind.quote, documentId: 'q1', revision: 2,
+      between: (seller: 'seller', buyer: 'buyer'), kind: CounterpartKind.quote, documentId: 'q1', revision: 2,
       terms: _terms([_fewer]),
     );
     expect(_detail(await commands.accept('buyer', older)), 'stale');

@@ -13,5 +13,22 @@
   "linkedOrderRefusedAnswered": "Dieser Vorschlag wurde bereits beantwortet.",
   "linkedOrderRefusedService": "Diese Position ist eine Leistung. Sie braucht keinen Artikel in Ihrem Lager.",
   "quoteDecisionByLinkedBusiness": "Vom verknüpften Unternehmen in seinem eigenen DesKilo angenommen, am {date}.",
-  "purchaseOrderSentLinked": "Über die Verknüpfung mit diesem Lieferanten bestellt"
+  "purchaseOrderSentLinked": "Über die Verknüpfung mit diesem Lieferanten bestellt",
+  "counterpartTitle": "Mit {business}",
+  "counterpartSend": "An {business} in DesKilo senden",
+  "counterpartSendHint": "{business} liest die Bedingungen und antwortet im eigenen DesKilo. Nichts wird doppelt erfasst.",
+  "counterpartWaits": "Wartet seit {date} auf {business}, Fassung {version}.",
+  "counterpartNewer": "{business} hat noch die vorige Fassung.",
+  "counterpartSendNew": "Neue Fassung senden",
+  "counterpartSendAgain": "Erneut senden",
+  "counterpartAccepted": "{business} hat das angenommen.",
+  "counterpartAcceptedQuote": "{business} hat dieses Angebot angenommen. Erstellen Sie daraus Ihren Auftrag, sobald Sie bereit sind.",
+  "counterpartMadeFrom": "Erstellt aus {reference} von {business}.",
+  "counterpartSentBack": "{business} hat das zurückgesendet: {reason}",
+  "counterpartChangeQuote": "Ändern Sie das Angebot und senden Sie die neue Fassung. Senden Sie es danach erneut an {business}.",
+  "counterpartChangeOrder": "Klären Sie das mit {business} und senden Sie es dann erneut.",
+  "counterpartEnded": "Die Verknüpfung mit {business} ist beendet. Dieses Dokument bleibt, wie es ist.",
+  "counterpartOpenOrder": "Meine Bestellung öffnen",
+  "counterpartUnreached": "Es kam keine Antwort. Drücken Sie noch einmal: Nichts wird doppelt ausgeführt.",
+  "counterpartRefused": "Das wurde nicht ausgeführt. Nichts hat sich geändert."
 }

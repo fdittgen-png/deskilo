@@ -20,4 +20,5 @@ final counterpartCommandProvider = Provider<CounterpartCommands>(
 final counterpartsProvider = FutureProvider.autoDispose.family<List<Counterpart>?, String>(
   (ref, workspaceId) => ref.watch(counterpartRepositoryProvider).of(workspaceId),
   retry: (_, _) => null,
+  name: 'counterpartsProvider',
 );

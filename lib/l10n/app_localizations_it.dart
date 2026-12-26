@@ -12638,6 +12638,82 @@ class AppLocalizationsIt extends AppLocalizations {
   String get counterSaleWaitingTitle => 'In attesa della risposta della carta';
 
   @override
+  String counterpartAccepted(String business) {
+    return '$business ha accettato.';
+  }
+
+  @override
+  String counterpartAcceptedQuote(String business) {
+    return '$business ha accettato questo preventivo. Ne crei il Suo ordine di vendita quando vuole.';
+  }
+
+  @override
+  String counterpartChangeOrder(String business) {
+    return 'Lo chiarisca con $business, poi lo invii di nuovo.';
+  }
+
+  @override
+  String counterpartChangeQuote(String business) {
+    return 'Modifichi il preventivo e invii la nuova versione. Poi lo invii di nuovo a $business.';
+  }
+
+  @override
+  String counterpartEnded(String business) {
+    return 'Il collegamento con $business è terminato. Questo documento resta com’è.';
+  }
+
+  @override
+  String counterpartMadeFrom(String reference, String business) {
+    return 'Creato da $reference di $business.';
+  }
+
+  @override
+  String counterpartNewer(String business) {
+    return '$business ha ancora la versione precedente.';
+  }
+
+  @override
+  String get counterpartOpenOrder => 'Apri il mio ordine';
+
+  @override
+  String get counterpartRefused => 'Non è stato fatto. Nulla è cambiato.';
+
+  @override
+  String counterpartSend(String business) {
+    return 'Invia a $business in DesKilo';
+  }
+
+  @override
+  String get counterpartSendAgain => 'Invia di nuovo';
+
+  @override
+  String counterpartSendHint(String business) {
+    return '$business legge le condizioni e risponde nel proprio DesKilo. Nulla viene inserito due volte.';
+  }
+
+  @override
+  String get counterpartSendNew => 'Invia la nuova versione';
+
+  @override
+  String counterpartSentBack(String business, String reason) {
+    return '$business lo ha rimandato indietro: $reason';
+  }
+
+  @override
+  String counterpartTitle(String business) {
+    return 'Con $business';
+  }
+
+  @override
+  String get counterpartUnreached =>
+      'Non è arrivata alcuna risposta. Prema di nuovo: nulla viene fatto due volte.';
+
+  @override
+  String counterpartWaits(String business, String date, String version) {
+    return 'In attesa di $business dal $date, versione $version.';
+  }
+
+  @override
   String countryChangeBody(String country, String features) {
     return 'In $country queste funzionalità non sono disponibili e smettono di funzionare: $features. I loro interruttori vengono conservati: tornano se reimposta il paese.';
   }

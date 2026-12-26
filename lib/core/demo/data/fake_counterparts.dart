@@ -38,17 +38,15 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// Puts a proposal of [documentId] between two businesses, as its sender proposed it; its id.
   String seed({
-    required String seller,
-    required String buyer,
+    required ({String seller, String buyer}) between,
     required CounterpartKind kind,
     required String documentId,
     required CounterpartTerms terms,
     int revision = 1,
-    DateTime? at,
     Set<String> services = const {},
   }) {
     final row = _rows.where((r) => r.origin == kind && r.documents[kind] == documentId).firstOrNull;
-    final version = CounterpartVersion(version: (row?.versions.length ?? 0) + 1, terms: terms, proposedAt: at ?? clock());
+    final version = CounterpartVersion(version: (row?.versions.length ?? 0) + 1, terms: terms, proposedAt: clock());
     if (row != null) {
       row
         ..versions.add(version)
@@ -56,7 +54,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
         ..state = CounterpartState.proposed;
       return row.id;
     }
-    final made = _Shared('counterpart-${_rows.length + 1}', seller, buyer, kind, services)
+    final made = _Shared('counterpart-${_rows.length + 1}', between.seller, between.buyer, kind, services)
       ..documents[kind] = documentId
       ..revision = revision
       ..versions.add(version);
@@ -125,8 +123,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
     if (row?.state == CounterpartState.linked) throw _refused(DkCode.dkq20, 'answered');
     if (row != null && row.state == CounterpartState.proposed && row.revision == revision) return;
     seed(
-      seller: document.seller,
-      buyer: document.buyer,
+      between: (seller: document.seller, buyer: document.buyer),
       kind: kind,
       documentId: documentId,
       terms: document.terms,
@@ -142,7 +139,8 @@ class FakeCounterpartRepository implements CounterpartRepository {
     required String requestId,
   }) async {
     final (row, seen) = _received(workspaceId, id);
-    final kind = row.origin == CounterpartKind.purchaseOrder ? CounterpartKind.salesOrder : CounterpartKind.purchaseOrder;
+    final bought = row.origin == CounterpartKind.purchaseOrder;
+    final kind = bought ? CounterpartKind.salesOrder : CounterpartKind.purchaseOrder;
     if (row.state == CounterpartState.linked && seen.version == version) {
       return (kind: kind, documentId: row.documents[kind]!);
     }

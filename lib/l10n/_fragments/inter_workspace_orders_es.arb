@@ -13,5 +13,22 @@
   "linkedOrderRefusedAnswered": "Esta propuesta ya tiene respuesta.",
   "linkedOrderRefusedService": "Esta línea es un servicio. No necesita un artículo en sus existencias.",
   "quoteDecisionByLinkedBusiness": "Aceptado por la empresa vinculada en su propio DesKilo, el {date}.",
-  "purchaseOrderSentLinked": "Pedido a través del vínculo con este proveedor"
+  "purchaseOrderSentLinked": "Pedido a través del vínculo con este proveedor",
+  "counterpartTitle": "Con {business}",
+  "counterpartSend": "Enviar a {business} en DesKilo",
+  "counterpartSendHint": "{business} lee las condiciones y responde en su propio DesKilo. Nada se escribe dos veces.",
+  "counterpartWaits": "Espera a {business} desde el {date}, versión {version}.",
+  "counterpartNewer": "{business} tiene todavía la versión anterior.",
+  "counterpartSendNew": "Enviar la nueva versión",
+  "counterpartSendAgain": "Enviar de nuevo",
+  "counterpartAccepted": "{business} lo ha aceptado.",
+  "counterpartAcceptedQuote": "{business} ha aceptado este presupuesto. Cree con él su pedido de venta cuando quiera.",
+  "counterpartMadeFrom": "Creado a partir de {reference} de {business}.",
+  "counterpartSentBack": "{business} lo ha devuelto: {reason}",
+  "counterpartChangeQuote": "Cambie el presupuesto y envíe la nueva versión. Después, envíelo de nuevo a {business}.",
+  "counterpartChangeOrder": "Acuérdelo con {business} y envíelo de nuevo.",
+  "counterpartEnded": "El vínculo con {business} ha terminado. Este documento queda como está.",
+  "counterpartOpenOrder": "Abrir mi pedido",
+  "counterpartUnreached": "No llegó ninguna respuesta. Pulse de nuevo: nada se hace dos veces.",
+  "counterpartRefused": "No se ha hecho. Nada ha cambiado."
 }

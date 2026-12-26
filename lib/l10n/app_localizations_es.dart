@@ -12620,6 +12620,82 @@ class AppLocalizationsEs extends AppLocalizations {
       'A la espera de una respuesta de tarjeta';
 
   @override
+  String counterpartAccepted(String business) {
+    return '$business lo ha aceptado.';
+  }
+
+  @override
+  String counterpartAcceptedQuote(String business) {
+    return '$business ha aceptado este presupuesto. Cree con él su pedido de venta cuando quiera.';
+  }
+
+  @override
+  String counterpartChangeOrder(String business) {
+    return 'Acuérdelo con $business y envíelo de nuevo.';
+  }
+
+  @override
+  String counterpartChangeQuote(String business) {
+    return 'Cambie el presupuesto y envíe la nueva versión. Después, envíelo de nuevo a $business.';
+  }
+
+  @override
+  String counterpartEnded(String business) {
+    return 'El vínculo con $business ha terminado. Este documento queda como está.';
+  }
+
+  @override
+  String counterpartMadeFrom(String reference, String business) {
+    return 'Creado a partir de $reference de $business.';
+  }
+
+  @override
+  String counterpartNewer(String business) {
+    return '$business tiene todavía la versión anterior.';
+  }
+
+  @override
+  String get counterpartOpenOrder => 'Abrir mi pedido';
+
+  @override
+  String get counterpartRefused => 'No se ha hecho. Nada ha cambiado.';
+
+  @override
+  String counterpartSend(String business) {
+    return 'Enviar a $business en DesKilo';
+  }
+
+  @override
+  String get counterpartSendAgain => 'Enviar de nuevo';
+
+  @override
+  String counterpartSendHint(String business) {
+    return '$business lee las condiciones y responde en su propio DesKilo. Nada se escribe dos veces.';
+  }
+
+  @override
+  String get counterpartSendNew => 'Enviar la nueva versión';
+
+  @override
+  String counterpartSentBack(String business, String reason) {
+    return '$business lo ha devuelto: $reason';
+  }
+
+  @override
+  String counterpartTitle(String business) {
+    return 'Con $business';
+  }
+
+  @override
+  String get counterpartUnreached =>
+      'No llegó ninguna respuesta. Pulse de nuevo: nada se hace dos veces.';
+
+  @override
+  String counterpartWaits(String business, String date, String version) {
+    return 'Espera a $business desde el $date, versión $version.';
+  }
+
+  @override
   String countryChangeBody(String country, String features) {
     return 'En $country estas funciones no están disponibles y dejan de funcionar: $features. Sus interruptores se conservan: vuelven si restablece el país.';
   }

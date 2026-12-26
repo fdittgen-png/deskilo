@@ -31,6 +31,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/business_link.dart';
+import '../../domain/counterpart.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/seller_address.dart';
@@ -38,6 +39,7 @@ import '../../providers/agreed_articles_provider.dart' show agreedArticlesProvid
 import '../../providers/purchase_order_providers.dart';
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../orders/close_rest_sheet.dart';
+import '../orders/counterpart_card.dart';
 import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
 import 'linked_business_write.dart';
@@ -147,6 +149,13 @@ class PurchaseOrderRecord extends ConsumerWidget {
               workspaceId: w.id,
               canWrite: canWrite,
               letterhead: (name: w.name, data: sellerLetterhead(w)),
+            ),
+            CounterpartCard(
+              workspaceId: w.id,
+              kind: CounterpartKind.purchaseOrder,
+              documentId: o.id,
+              partyId: o.supplierId,
+              revision: o.state == PurchaseOrderState.sent ? o.revision : null,
             ),
           ],
         ),
