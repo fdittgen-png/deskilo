@@ -68,6 +68,14 @@
   "@demoNameInstallationCable": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameCleaningCloths": "Panni per la pulizia",
+  "@demoNameCleaningCloths": {
+    "description": "An item the Demo's shop uses up and does not sell: cloths to clean with. In the language the Demo was entered in"
+  },
+  "demoNamePostcards": "Cartoline",
+  "@demoNamePostcards": {
+    "description": "An item the Demo's shop hands out free of charge: picture postcards. In the language the Demo was entered in"
+  },
   "demoNameTenClassCard": "Carnet 10 lezioni",
   "@demoNameTenClassCard": {
     "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"

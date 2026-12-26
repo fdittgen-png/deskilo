@@ -14957,6 +14957,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameCentralDepot => 'Zentrallager';
 
   @override
+  String get demoNameCleaningCloths => 'Putztücher';
+
+  @override
   String get demoNameCoffeeBeans => 'Kaffeebohnen';
 
   @override
@@ -15000,6 +15003,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parkplätze';
+
+  @override
+  String get demoNamePostcards => 'Postkarten';
 
   @override
   String get demoNameRed => 'Rot';
@@ -30367,6 +30373,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemKindService => 'Eine Leistung: kein Bestand wird geführt';
 
   @override
+  String get itemPriceFree => 'Kostenlos';
+
+  @override
+  String get itemPriceNotSold => 'Nicht verkauft';
+
+  @override
   String journalBlocked(String roles) {
     return 'Diese Buchungsarten haben noch kein Konto: $roles.';
   }
@@ -32506,6 +32518,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String lineFromQuoteOnly(String quote) {
     return 'Aus Angebot $quote';
   }
+
+  @override
+  String get lineItemNotBought => 'Wird nicht mehr eingekauft';
+
+  @override
+  String get lineItemNotSold => 'Wird nicht mehr verkauft';
 
   @override
   String get lineLess => 'Einzelheiten dieser Position schließen';
@@ -44813,6 +44831,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderItem => 'Katalogartikel';
 
   @override
+  String purchaseOrderItemsNotBought(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel werden nicht eingekauft',
+      one: '$count Artikel wird nicht eingekauft',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String purchaseOrderLastPaid(String amount, String date) {
     return 'Zuletzt bezahlt: $amount am $date';
   }
@@ -52818,6 +52847,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsMemberTime =>
       'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden, Timer, Stoppuhr, Start und Stopp';
+
+  @override
+  String get searchWordsPageItems =>
+      'nicht zu verkaufen, unverkäuflich, nur einkaufen, ich verkaufe das, ich kaufe das ein, kostenlos, gratis, geschenk, zugabe, verbrauchsmaterial';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -63149,10 +63182,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Lagereinheit';
 
   @override
-  String get stockEditInventoryUnitFixed =>
-      'Festgelegt: der Bestand hat sich in dieser Einheit bereits bewegt.';
-
-  @override
   String stockEditItemTitle(String item) {
     return 'Lagereinstellungen von $item';
   }
@@ -63162,7 +63191,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Rolle darf den Bestand ansehen, aber nicht ändern.';
 
   @override
-  String get stockEditPurchasable => 'Kann eingekauft werden';
+  String get stockEditPurchasable => 'Ich kaufe das ein';
 
   @override
   String get stockEditPurchaseUnit => 'Einkaufseinheit';
@@ -63177,7 +63206,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditSave => 'Speichern';
 
   @override
-  String get stockEditSellable => 'Kann verkauft werden';
+  String get stockEditSellable => 'Ich verkaufe das';
 
   @override
   String get stockEditShelfLife => 'Haltbarkeit (Tage)';
@@ -63367,6 +63396,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Kein Preis';
 
   @override
+  String get stockItemCodeCheckHint =>
+      'Die letzte Ziffer passt nicht zu den anderen. Prüfen Sie den Code oder speichern Sie ihn so.';
+
+  @override
+  String stockItemCodeTakenBy(String name) {
+    return '„$name“ hat diesen Code bereits.';
+  }
+
+  @override
   String get stockItemEditDetails => 'Artikel bearbeiten';
 
   @override
@@ -63404,6 +63442,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemFilterNoHome => 'Ohne festen Lagerort';
 
   @override
+  String get stockItemFixedOnceMoved =>
+      'Kann nicht mehr geändert werden, sobald sich der Bestand bewegt hat.';
+
+  @override
   String stockItemFormBeforeVat(String net, String rate) {
     return '$net ohne MwSt. · MwSt. $rate';
   }
@@ -63432,7 +63474,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String stockItemFormStockBy(String permission) {
-    return 'Einheit, Barcode, Heimatort und Verkaufseinheit ändert, wer die Berechtigung „$permission“ hat.';
+    return 'Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „$permission“ hat.';
   }
 
   @override
@@ -63455,7 +63497,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemNewPriceInvalid =>
-      'Geben Sie einen Preis ein oder lassen Sie das Feld leer.';
+      'Das ist kein Preis. Geben Sie einen wie 4,50 ein, oder 0, wenn der Artikel kostenlos ist.';
 
   @override
   String get stockItemNewTitle => 'Neuer Artikel';
@@ -63489,10 +63531,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemPartService => 'Name, Preis, Steuersatz und Beschreibung';
 
   @override
-  String get stockItemPartSettings => 'Einheit und Barcode';
+  String get stockItemPartSettings =>
+      'Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen';
 
   @override
   String get stockItemPlacesTitle => 'Wo er liegt';
+
+  @override
+  String get stockItemPriceAsk =>
+      'Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.';
 
   @override
   String get stockItemSectionGroupTags => 'Gruppe und Tags';
@@ -63511,6 +63558,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'Alle Orte ansehen';
+
+  @override
+  String get stockItemSellInDetails =>
+      'Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.';
+
+  @override
+  String stockItemTrackingStays(String date) {
+    return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Verfolgung.';
+  }
+
+  @override
+  String stockItemUnitStays(String date) {
+    return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Einheit.';
+  }
 
   @override
   String get stockItemsEmpty =>
@@ -67317,6 +67378,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get takeOnNoTable =>
       'Diese Datei ist keine Tabelle. Speichern Sie Ihre Tabelle als Excel-Datei (.xlsx) oder als CSV und wählen Sie diese Datei.';
+
+  @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown Zeilen haben keinen Preis: Die Artikel werden als nicht verkäuflich übernommen ($names).',
+      one:
+          '$shown Zeile hat keinen Preis: Der Artikel wird als nicht verkäuflich übernommen ($names).',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get takeOnNotReached =>

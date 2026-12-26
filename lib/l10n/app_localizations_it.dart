@@ -14921,6 +14921,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameCentralDepot => 'Deposito centrale';
 
   @override
+  String get demoNameCleaningCloths => 'Panni per la pulizia';
+
+  @override
   String get demoNameCoffeeBeans => 'Caffè in grani';
 
   @override
@@ -14964,6 +14967,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get demoNameParking => 'Parcheggio';
+
+  @override
+  String get demoNamePostcards => 'Cartoline';
 
   @override
   String get demoNameRed => 'Rosso';
@@ -30300,6 +30306,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itemKindService => 'Un servizio: nessuna giacenza è gestita';
 
   @override
+  String get itemPriceFree => 'Gratuito';
+
+  @override
+  String get itemPriceNotSold => 'Non in vendita';
+
+  @override
   String journalBlocked(String roles) {
     return 'Questi tipi di scrittura non hanno ancora un conto: $roles.';
   }
@@ -32440,6 +32452,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String lineFromQuoteOnly(String quote) {
     return 'Dal preventivo $quote';
   }
+
+  @override
+  String get lineItemNotBought => 'Non più acquistato';
+
+  @override
+  String get lineItemNotSold => 'Non più venduto';
 
   @override
   String get lineLess => 'Chiudere i dettagli di questa riga';
@@ -44737,6 +44755,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderItem => 'Articolo del catalogo';
 
   @override
+  String purchaseOrderItemsNotBought(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articoli non vengono acquistati',
+      one: '$count articolo non viene acquistato',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String purchaseOrderLastPaid(String amount, String date) {
     return 'Ultimo prezzo pagato: $amount il $date';
   }
@@ -52728,6 +52757,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsMemberTime =>
       'foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare';
+
+  @override
+  String get searchWordsPageItems =>
+      'non in vendita, solo acquistato, vendo questo articolo, acquisto questo articolo, gratis, gratuito, omaggio, regalo, materiale di consumo';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
@@ -63048,10 +63081,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Unità di magazzino';
 
   @override
-  String get stockEditInventoryUnitFixed =>
-      'Fissa: la giacenza si è già mossa in questa unità.';
-
-  @override
   String stockEditItemTitle(String item) {
     return 'Impostazioni di magazzino di $item';
   }
@@ -63061,7 +63090,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il ruolo consente di vedere il magazzino ma non di modificarlo.';
 
   @override
-  String get stockEditPurchasable => 'Può essere acquistato';
+  String get stockEditPurchasable => 'Acquisto questo articolo';
 
   @override
   String get stockEditPurchaseUnit => 'Unità di acquisto';
@@ -63076,7 +63105,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockEditSave => 'Salvare';
 
   @override
-  String get stockEditSellable => 'Può essere venduto';
+  String get stockEditSellable => 'Vendo questo articolo';
 
   @override
   String get stockEditShelfLife => 'Durata di conservazione (giorni)';
@@ -63267,6 +63296,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemAttentionNoPrice => 'Senza prezzo';
 
   @override
+  String get stockItemCodeCheckHint =>
+      'L’ultima cifra non corrisponde alle altre. Controlli il codice o lo salvi così com’è.';
+
+  @override
+  String stockItemCodeTakenBy(String name) {
+    return '«$name» ha già questo codice.';
+  }
+
+  @override
   String get stockItemEditDetails => 'Modifica l’articolo';
 
   @override
@@ -63303,6 +63341,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemFilterNoHome => 'Senza ubicazione abituale';
 
   @override
+  String get stockItemFixedOnceMoved =>
+      'Non si può più cambiare dopo il primo movimento di magazzino.';
+
+  @override
   String stockItemFormBeforeVat(String net, String rate) {
     return '$net IVA esclusa · IVA $rate';
   }
@@ -63331,7 +63373,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String stockItemFormStockBy(String permission) {
-    return 'Unità, codice a barre, ubicazione e unità di vendita sono modificati da chi ha il permesso «$permission».';
+    return 'Unità, codice a barre, ubicazione, unità di vendita e se l’articolo si vende o si acquista sono modificati da chi ha il permesso «$permission».';
   }
 
   @override
@@ -63353,7 +63395,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemNewOption => 'Crea un nuovo articolo';
 
   @override
-  String get stockItemNewPriceInvalid => 'Inserisca un prezzo o lasci vuoto.';
+  String get stockItemNewPriceInvalid =>
+      'Questo non è un prezzo. Ne inserisca uno come 4,50, oppure 0 se è gratuito.';
 
   @override
   String get stockItemNewTitle => 'Nuovo articolo';
@@ -63387,10 +63430,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemPartService => 'nome, prezzo, aliquota IVA e descrizione';
 
   @override
-  String get stockItemPartSettings => 'unità e codice a barre';
+  String get stockItemPartSettings =>
+      'unità, codice a barre e se si vende o si acquista';
 
   @override
   String get stockItemPlacesTitle => 'Dove si trova';
+
+  @override
+  String get stockItemPriceAsk => 'Quanto costa? Inserisca 0 se è gratuito.';
 
   @override
   String get stockItemSectionGroupTags => 'Gruppo e tag';
@@ -63409,6 +63456,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'Tutte le ubicazioni';
+
+  @override
+  String get stockItemSellInDetails =>
+      'Lo attivi nei dettagli dell’articolo, dove viene chiesto il prezzo.';
+
+  @override
+  String stockItemTrackingStays(String date) {
+    return 'La giacenza si è mossa dal $date, perciò il tracciamento resta lo stesso.';
+  }
+
+  @override
+  String stockItemUnitStays(String date) {
+    return 'La giacenza si è mossa dal $date, perciò l’unità resta la stessa.';
+  }
 
   @override
   String get stockItemsEmpty =>
@@ -67196,6 +67257,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get takeOnNoTable =>
       'Questo file non è una tabella. Salvi la Sua tabella come cartella di Excel (.xlsx) o come CSV e scelga quel file.';
+
+  @override
+  String takeOnNotForSale(int count, String shown, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown righe non hanno un prezzo: gli articoli vengono importati come non in vendita ($names).',
+      one:
+          '$shown riga non ha un prezzo: l’articolo viene importato come non in vendita ($names).',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get takeOnNotReached =>

@@ -12,6 +12,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../domain/item_offer.dart';
 import '../../providers/money_providers.dart';
 import 'line_unit_picker.dart';
 import 'purchase_bill_lines.dart' show billLineKey;
@@ -81,11 +82,18 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
     );
     if (standIn != null) return standIn;
     final items = itemsRead.requireValue;
+    final gone = ItemOffer.leftPurchase(items, itemId);
     final itemField = AppDropdownField<String?>(
       key: ValueKey(billLineKey('purchase-item', widget.index)),
       label: l10n.purchasesItem,
       value: itemId,
-      items: [(null, l10n.purchasesNoItem), for (final i in items) (i.id, i.name)],
+      helper: gone ? l10n.lineItemNotBought : null,
+      items: [
+        (null, l10n.purchasesNoItem),
+        // the item the line has already stays its choice, also when it is no longer bought
+        if (gone) (itemId, items.where((i) => i.id == itemId).firstOrNull?.name ?? l10n.lineItemNotBought),
+        for (final i in ItemOffer.toBuy(items)) (i.id, i.name),
+      ],
       onChanged: (v) => widget.entry.value = (itemId: v, quantity: quantity, unit: unit),
     );
     return Column(

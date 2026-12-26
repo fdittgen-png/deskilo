@@ -28,6 +28,9 @@ const double _searchWidth = 280;
 /// The widest the selected item's name stands in the toolbar before it ends in an ellipsis.
 const double _selectedNameWidth = 280;
 
+/// Which items the list keeps: all of them, those without a home place, or those sold free of charge.
+enum StockItemsKeep { all, noHome, free }
+
 /// The search, the place and, where there is more than one place, "all" or "without a home place".
 class StockItemsFilters extends StatelessWidget {
   const StockItemsFilters({
@@ -36,12 +39,12 @@ class StockItemsFilters extends StatelessWidget {
     required this.places,
     required this.separator,
     required this.place,
-    required this.noHome,
+    required this.keep,
     required this.offersNoHome,
     required this.onQuery,
     required this.onSubmitted,
     required this.onPlace,
-    required this.onNoHome,
+    required this.onKeep,
     this.wide = false,
   });
 
@@ -51,14 +54,16 @@ class StockItemsFilters extends StatelessWidget {
   final List<StockPlaceConfig> places;
   final String separator;
   final String? place;
-  final bool noHome;
+
+  /// Which of the items the list keeps.
+  final StockItemsKeep keep;
 
   /// Whether "Without a home place" is offered: with one place no item needs a home.
   final bool offersNoHome;
   final ValueChanged<String> onQuery;
   final ValueChanged<String> onSubmitted;
   final ValueChanged<String?> onPlace;
-  final ValueChanged<bool> onNoHome;
+  final ValueChanged<StockItemsKeep> onKeep;
 
   /// In the desk's toolbar: one row that wraps, the search at its own width.
   final bool wide;
@@ -90,25 +95,31 @@ class StockItemsFilters extends StatelessWidget {
             ]..sort((a, b) => a.addressPath.compareTo(b.addressPath)))
               (p.id, p.addressPath.split(stockAddressJoint).join(separator)),
           ],
-          onChanged: noHome ? null : onPlace,
+          onChanged: keep == StockItemsKeep.noHome ? null : onPlace,
         ),
       ),
-      if (offersNoHome) FilterChips<bool>(
+      FilterChips<StockItemsKeep>(
         key: const ValueKey('stock-registry-home-filter'),
         options: [
           (
-            value: false,
+            value: StockItemsKeep.all,
             label: l10n.stockItemFilterAll,
             key: const ValueKey('stock-registry-all'),
           ),
+          if (offersNoHome)
+            (
+              value: StockItemsKeep.noHome,
+              label: l10n.stockItemFilterNoHome,
+              key: const ValueKey('stock-registry-no-home'),
+            ),
           (
-            value: true,
-            label: l10n.stockItemFilterNoHome,
-            key: const ValueKey('stock-registry-no-home'),
+            value: StockItemsKeep.free,
+            label: l10n.itemPriceFree,
+            key: const ValueKey('stock-registry-free'),
           ),
         ],
-        selected: noHome,
-        onSelected: onNoHome,
+        selected: keep,
+        onSelected: onKeep,
       ),
     ];
     if (wide) {

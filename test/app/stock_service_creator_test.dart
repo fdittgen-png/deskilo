@@ -31,7 +31,7 @@ class _Commands implements StockConfigCommands {
 
   @override
   Future<StockSaved> createItem(String workspaceId, NewStockItemDraft item, String requestId) async {
-    money.services.add(ServiceItem(id: 'i-new', workspaceId: 'ws-1', name: item.name, priceCents: item.priceCents, active: true, stockable: true));
+    money.services.add(ServiceItem(id: 'i-new', workspaceId: 'ws-1', name: item.name, priceCents: item.priceCents ?? 0, active: true, stockable: true));
     return (id: 'i-new', revision: 1, replayed: false);
   }
 

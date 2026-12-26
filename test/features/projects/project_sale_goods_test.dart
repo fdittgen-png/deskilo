@@ -22,18 +22,20 @@ import 'package:deskilo/features/stock/providers/stock_providers.dart' show stoc
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'projects_fixture.dart';
 
 /// The stock: a chair and a lamp, and the lamp has two variants.
 class _Stock implements InvoiceGoodsCatalogue {
-  const _Stock();
+  /// Whether the chair is sold; the lamp always is.
+  bool sellsChairs = true;
 
   @override
-  Future<List<InvoiceGoodsItem>> items(String workspaceId) async => const [
-    InvoiceGoodsItem(id: 'chair', name: 'Oak chair', unit: 'piece'),
-    InvoiceGoodsItem(id: 'lamp', name: 'Lamp', unit: 'piece'),
+  Future<List<InvoiceGoodsItem>> items(String workspaceId) async => [
+    InvoiceGoodsItem(id: 'chair', name: 'Oak chair', unit: 'piece', sellable: sellsChairs),
+    const InvoiceGoodsItem(id: 'lamp', name: 'Lamp', unit: 'piece'),
   ];
 }
 
@@ -76,6 +78,7 @@ Future<void> _open(
   _Prices? prices,
   bool stock = true,
   bool chargesVat = true,
+  _Stock? goods,
 }) async {
   await pumpProjects(
     tester,
@@ -84,7 +87,7 @@ Future<void> _open(
     size: size,
     features: {WorkspaceFeature.standaloneInvoicing, if (stock) WorkspaceFeature.stockManagement},
     more: [
-      invoiceGoodsCatalogueProvider.overrideWithValue(const _Stock()),
+      invoiceGoodsCatalogueProvider.overrideWithValue(goods ?? _Stock()),
       businessChargesVatProvider.overrideWithValue(chargesVat),
       linePriceReaderProvider.overrideWithValue(prices ?? _Prices()),
       vatRatesProvider.overrideWith(
@@ -211,6 +214,23 @@ void main() {
     await _open(tester, FakeProjectDoor(), chargesVat: false);
     await _pick(tester, 'project-field-item', 'Oak chair');
     expect(_held(tester, 'sell'), '144');
+  });
+
+  testWidgets('an item taken off sale while the form is open stays on it and says so, and is not offered again', (tester) async {
+    final goods = _Stock();
+    await _open(tester, FakeProjectDoor(), goods: goods);
+    await _pick(tester, 'project-field-item', 'Oak chair');
+    expect(find.text(en.lineItemNotSold), findsNothing);
+    goods.sellsChairs = false;
+    ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('project-field-item')))).invalidate(invoiceGoodsItemsProvider);
+    await settle(tester);
+    expect(find.text(en.lineItemNotSold), findsOneWidget);
+    expect(find.text('Oak chair'), findsWidgets);
+    await _pick(tester, 'project-field-item', 'Lamp');
+    expect(find.text(en.lineItemNotSold), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('project-field-item')));
+    await settle(tester);
+    expect(find.text('Oak chair'), findsNothing);
   });
 
   testWidgets('without stock a sale has a quantity and a unit; left empty nothing is sent of them', (tester) async {

@@ -169,9 +169,7 @@ class StockItemView extends ConsumerWidget {
           facts: [
             StockItemFact(
               label: prices.label(l10n),
-              value: price == null
-                  ? l10n.stockItemAttentionNoPrice
-                  : format.money(price),
+              value: prices.price(context, main, cents: price),
             ),
             if (vat != null)
               StockItemFact(label: l10n.stockItemFactVat, value: vat),

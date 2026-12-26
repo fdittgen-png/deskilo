@@ -227,6 +227,12 @@ final mayManagePurchasesProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases),
 );
 
+/// Whether the person may see the goods of the active workspace, or change them.
+final maySeeStockProvider = Provider<bool>((ref) {
+  final held = ref.watch(myPermissionsProvider);
+  return held.contains(WorkspacePermission.viewStock) || held.contains(WorkspacePermission.manageStock);
+});
+
 /// Whether the person may manage the catalogue of items and services in the active workspace.
 final mayManageServicesProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageServices),
