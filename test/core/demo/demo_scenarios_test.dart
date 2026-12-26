@@ -158,6 +158,7 @@ import 'package:deskilo/features/workspace/domain/member_badge.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -2768,8 +2769,10 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     _owner,
     'Ada adds the packing of the business to an order, and the order keeps it as a charge',
     (w) async {
-      final container = ProviderContainer(overrides: demoOverrides(w.f));
+      final container = ProviderContainer(overrides: demoOverrides(w.f))..listen(currentWorkspaceProvider, (_, _) {});
       try {
+        // the space first: what it has switched on decides whether a charge may stand
+        await container.read(currentWorkspaceProvider.future);
         final codes = await container.read(chargeCodesProvider(demoFirstSpaceId).future);
         final packing = codes.singleWhere((c) => !c.auto);
         final customer = (await container.read(billingCustomerRepositoryProvider).fetch(demoFirstSpaceId)).first;

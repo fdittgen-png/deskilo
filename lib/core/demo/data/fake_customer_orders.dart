@@ -15,6 +15,7 @@ import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
+import 'demo_document_charges.dart';
 import 'demo_document_dates.dart';
 import 'demo_document_handover.dart';
 import 'demo_line_prices.dart';
@@ -124,7 +125,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// How the goods of the space's documents change hands; unset (the widget tests), a header is kept as it is sent.
   DemoDocumentHandover? handover;
 
-  /// How the goods of an accepted quote change hands, which its order takes over; unset, the quote says nothing of it.
+  /// The delivery charges of the space's documents; unset (the widget tests), a charge is kept as it is sent.
+  DemoDocumentCharges? charges;
+
+  /// How the goods of an accepted quote change hands and which charges it does without, which its order takes over; unset,
+  /// the quote says nothing of it.
   Map<String, Object?> Function(String workspaceId, String quoteId) handoverOfQuote = (_, _) => const {};
 
   /// The header a save of [o] leaves on [rev]: what was sent ([sent]) merged key by key, a new order's defaults under it,
@@ -150,6 +155,15 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ...wire,
     };
     return handover?.stored(workspaceId, o.subjectId, merged, refuse: _refuseHandover) ?? merged;
+  }
+
+  /// The lines a save of [o] keeps of the [priced] ones, its delivery charges made anew: goods that come back bring none.
+  Future<List<StandaloneLine>> _charged(DemoOrderRow o, DemoChargedDocument document, List<StandaloneLine> priced) async {
+    final rules = charges;
+    if (rules == null || o.kind.type == OrderType.returnOrder) return priced;
+    final refused = rules.refused(document, priced);
+    if (refused.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: refused);
+    return _withIds(await rules.kept(document, priced, currency: currency));
   }
 
   /// The refusal of a header that says what it may not of the handover.
@@ -318,6 +332,20 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..revisions.add(DemoOrderRevision(1, orderedOn, _withIds(lines)));
     _of(workspaceId).add(o);
     _story.note(o.id, OrderEventKind.created, revision: 1);
+  }
+
+  /// The last order of [workspaceId], seeded as a draft and then delivered to the customer's default delivery address, as
+  /// [rules] take it, with [charge] after its lines.
+  void seedChargedLast(String workspaceId, DemoDocumentHandover rules, StandaloneLine charge) {
+    final o = _of(workspaceId).last;
+    o.revisions.last
+      ..header = rules.stored(
+        workspaceId,
+        o.subjectId,
+        {DocumentHandover.modeKey: DeliveryMode.delivered.wire},
+        refuse: _refuseHandover,
+      )
+      ..lines = [...o.revisions.last.lines, ..._withIds([charge])];
   }
 
   /// Seeds a confirmed order (revision 1) for [subjectId], taken on [orderedOn], with the day it is wanted by, the
@@ -549,12 +577,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency, discount: discount),
     );
     final variantsOpen = await demoVariantsOpen(linePrices, workspaceId, priced);
+    final lines = await _charged(o, (workspaceId: workspaceId, subjectId: o.subjectId, header: header, stored: rev.lines), priced);
     rev
       ..orderedOn = on
       ..requestedOn = wanted
       ..buyerReference = input.buyerReference
       ..notes = input.notes
-      ..lines = priced
+      ..lines = lines
       ..variantsOpen = variantsOpen
       // as the server: a line keeps the quote line it came from by its identity
       ..keepOrigins();

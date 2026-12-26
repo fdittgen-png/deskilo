@@ -70,6 +70,11 @@ class FakeSalesPolicyRepository implements SalesPolicyRepository {
   @override
   Future<PartialDelivery> deliveryCharges(String workspaceId, SalesPolicyScope scope, String? id) async {
     _check();
+    return holdsCharges(workspaceId, scope, id);
+  }
+
+  /// What holds for the delivery charges of the group or the customer [id] of [workspaceId], or for the business.
+  PartialDelivery holdsCharges(String workspaceId, SalesPolicyScope scope, String? id) {
     final group = scope == SalesPolicyScope.customer && id != null ? groupIdOf(workspaceId, id) : id;
     // each level reads what holds above it, never that level's own word as if it were its own
     PartialDelivery below(PartialDelivery held, SalesPolicySource source, {required bool? own}) =>
