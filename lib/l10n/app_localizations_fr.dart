@@ -20436,6 +20436,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureCustomRolesTitle => 'Rôles définis par cet espace';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'Les codes propres à un client trouvent vos articles dans un devis ou une commande, et figurent sur ce que le client reçoit. Vos propres codes et étiquettes passent d’abord. Les articles doivent être tenus en stock.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Codes des clients';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Proposez un prix à un client facturé avant de le facturer : les lignes, la durée de validité de l\'offre et la réponse que vous enregistrez. Un devis accepté devient la première facture de ce client, une seule fois. Rien n\'est facturé avant que vous le convertissiez. À activer, sous la facturation.';
 
@@ -51293,6 +51300,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'droits, autorisations';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'référence client, numéro d’article du client, code-barres du client, correspondance';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'estimation, proposition';

@@ -20375,6 +20375,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureCustomRolesTitle => 'Ruoli definiti da questo spazio';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'I codici propri di un cliente trovano gli articoli in un preventivo o in un ordine e compaiono su ciò che il cliente riceve. I codici e le etichette dell’attività vengono prima. Gli articoli devono essere tenuti a magazzino.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Codici dei clienti';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Proponete un prezzo a un cliente fatturato prima di fatturarlo: le righe, per quanto tempo vale l\'offerta e la risposta che registrate. Un preventivo accettato diventa, una sola volta, la prima fattura di quel cliente. Non si fattura nulla finché non lo convertite. Su richiesta, sotto la fatturazione.';
 
@@ -51154,6 +51161,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'diritti, chi può';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'codice articolo del cliente, riferimento cliente, codice a barre del cliente';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'stima, proposta';

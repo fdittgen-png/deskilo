@@ -10842,6 +10842,8 @@
   "@featureCustomRolesTitle": {
     "description": "#1287 custom roles: the feature switch title"
   },
+  "featureCustomerItemCodesDesc": "I codici propri di un cliente trovano gli articoli in un preventivo o in un ordine e compaiono su ciò che il cliente riceve. I codici e le etichette dell’attività vengono prima. Gli articoli devono essere tenuti a magazzino.",
+  "featureCustomerItemCodesTitle": "Codici dei clienti",
   "featureCustomerQuotesDesc": "Proponete un prezzo a un cliente fatturato prima di fatturarlo: le righe, per quanto tempo vale l'offerta e la risposta che registrate. Un preventivo accettato diventa, una sola volta, la prima fattura di quel cliente. Non si fattura nulla finché non lo convertite. Su richiesta, sotto la fatturazione.",
   "featureCustomerQuotesTitle": "Preventivi ai clienti",
   "featureDataAccessLogDesc": "Ogni membro vede chi ha consultato le sue finanze e quando (scritto dal server, mai aggirabile). Disattivato: la riga è nascosta, il registro resta.",
@@ -27493,6 +27495,7 @@
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",
   "searchWordsFunctionCustomRoles": "diritti, chi può",
+  "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente",
   "searchWordsFunctionCustomerQuotes": "stima, proposta",
   "searchWordsFunctionDataTakeOn": "importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma",
   "@searchWordsFunctionDataTakeOn": {
