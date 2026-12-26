@@ -141,17 +141,17 @@ $f$;
 create or replace function pg_temp.shelf() returns text language sql as $f$
   select concat_ws(' ', pg_temp.on_hand(302), pg_temp.lots(303), pg_temp.on_hand(304), pg_temp.on_hand(306))
 $f$;
-select is(concat_ws(' ', left(pg_temp.receive(901, 302, '10'), 1), left(pg_temp.receive(902, 303, '10', 'F2', current_date + 60), 1),
-    left(pg_temp.receive(903, 303, '3', 'F1', current_date + 30), 1), left(pg_temp.receive(904, 304, '10'), 1), left(pg_temp.receive(905, 306, '2'), 1),
+select is(concat_ws(' ', left(pg_temp.receive(901, 302, '10'), 1), left(pg_temp.receive(902, 303, '10', 'F2', public.workspace_today(pg_temp.u(101)) + 60), 1),
+    left(pg_temp.receive(903, 303, '3', 'F1', public.workspace_today(pg_temp.u(101)) + 30), 1), left(pg_temp.receive(904, 304, '10'), 1), left(pg_temp.receive(905, 306, '2'), 1),
     left(pg_temp.receive(906, 308, '5'), 1), pg_temp.shelf()),
   '{ { { { { { 10 F1:3,F2:10 10 2', 'fixture: milk, two lots of beans, cups and bottles are received');
-select pg_temp.made_of(701, 301, 1, current_date - 20, '[[302, 0.2, "kg", 10], [303, 2, "piece", 0]]');
-select pg_temp.made_of(702, 305, 1, current_date - 20, '[[306, 1, "glass", 0]]');
+select pg_temp.made_of(701, 301, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[302, 0.2, "kg", 10], [303, 2, "piece", 0]]');
+select pg_temp.made_of(702, 305, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[306, 1, "glass", 0]]');
 
 
 do $d$ begin perform set_config('r.a', pg_temp.sale(1001, 301, '5'), false); end $d$;
 select is(pg_temp.shelf(), '8.9 F2:3 10 2', 'five dishes take their milk with the waste, and the beans first to expire first: ' || current_setting('r.a'));
-select pg_temp.made_of(703, 301, 2, current_date, '[[304, 1, "piece", 0]]');
+select pg_temp.made_of(703, 301, 2, public.workspace_today(pg_temp.u(101)), '[[304, 1, "piece", 0]]');
 select is(pg_temp.credit_and_return(1011, pg_temp.rec('r.a'), '2') || '|' || pg_temp.shelf(), 'credited, returned 3|9.34 F1:3,F2:4 10 2',
   'the dish is made of a cup by now: two of the dishes sold bring back milk and beans, by the same share');
 select is(pg_temp.credit_and_return(1021, pg_temp.rec('r.a'), '3') || '|' || pg_temp.shelf(), 'credited, returned 2|10 F1:3,F2:10 10 2',
@@ -164,7 +164,7 @@ select is(pg_temp.credit_and_return(1111, pg_temp.rec('r.b'), '1') || ' ' || pg_
 select is((select sum(r.quantity) - 1 from public.stock_reversals r join public.stock_movements m on m.id = r.source_movement_id
             where m.counter_receipt_id = pg_temp.rec('r.b')), 0::numeric, 'and the three returns together are the sale');
 do $d$ begin perform set_config('r.c', pg_temp.sale(1201, 308, '2'), false); end $d$;
-select pg_temp.made_of(704, 308, 1, current_date, '[[304, 1, "piece", 0]]');
+select pg_temp.made_of(704, 308, 1, public.workspace_today(pg_temp.u(101)), '[[304, 1, "piece", 0]]');
 select is(pg_temp.credit_and_return(1211, pg_temp.rec('r.c'), '2') || '|' || pg_temp.on_hand(308) || ' ' || pg_temp.on_hand(304), 'credited, returned 1|5 10',
   'what was sold before it was composed comes back as itself');
 select is(split_part(pg_temp.take_back(1301, pg_temp.rec('r.correction'), '1'), ' ', 2), 'DKL08', 'more than the correction credits is refused');

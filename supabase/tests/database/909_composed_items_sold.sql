@@ -140,12 +140,12 @@ $f$;
 create or replace function pg_temp.shelf() returns text language sql as $f$
   select concat_ws(' ', pg_temp.on_hand(302), pg_temp.lots(303), pg_temp.on_hand(304), pg_temp.on_hand(306))
 $f$;
-select is(concat_ws(' ', left(pg_temp.receive(901, 302, '10'), 1), left(pg_temp.receive(902, 303, '10', 'F2', current_date + 60), 1),
-    left(pg_temp.receive(903, 303, '3', 'F1', current_date + 30), 1), left(pg_temp.receive(904, 304, '10'), 1), left(pg_temp.receive(905, 306, '2'), 1),
+select is(concat_ws(' ', left(pg_temp.receive(901, 302, '10'), 1), left(pg_temp.receive(902, 303, '10', 'F2', public.workspace_today(pg_temp.u(101)) + 60), 1),
+    left(pg_temp.receive(903, 303, '3', 'F1', public.workspace_today(pg_temp.u(101)) + 30), 1), left(pg_temp.receive(904, 304, '10'), 1), left(pg_temp.receive(905, 306, '2'), 1),
     left(pg_temp.receive(906, 308, '5'), 1), pg_temp.shelf()),
   '{ { { { { { 10 F1:3,F2:10 10 2', 'fixture: milk, two lots of beans, cups and bottles are received');
-select pg_temp.made_of(701, 301, 1, current_date - 20, '[[302, 0.2, "kg", 10], [303, 2, "piece", 0]]');
-select pg_temp.made_of(702, 305, 1, current_date - 20, '[[306, 1, "glass", 0]]');
+select pg_temp.made_of(701, 301, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[302, 0.2, "kg", 10], [303, 2, "piece", 0]]');
+select pg_temp.made_of(702, 305, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[306, 1, "glass", 0]]');
 
 
 -- the charge of a quantity to a member, confirmed: ok, or the code, reason and component of the refusal
@@ -181,16 +181,16 @@ select is(pg_temp.short_of(301, '2'), 'DKG03 Bean', 'the refusal names the compo
 select is(pg_temp.charge(301, 2) || ' ' || pg_temp.shelf(), 'DKG03 Bean 8.9 F2:3 10 2', 'a charge is refused the same way, and names it');
 update public.events set status = 'rejected' where workspace_id = pg_temp.u(101) and type = 'service_charge' and status <> 'confirmed';
 select is(pg_temp.charge(301, 1) || ' ' || pg_temp.shelf(), 'ok 8.68 F2:1 10 2', 'a confirmed charge takes the components');
-select is(left(pg_temp.receive(911, 303, '9', 'F3', current_date + 90), 1), '{', 'nine more beans are received');
-select pg_temp.made_of(705, 307, 1, current_date - 20, '[[301, 1, "piece", 0], [304, 1, "piece", 0]]');
+select is(left(pg_temp.receive(911, 303, '9', 'F3', public.workspace_today(pg_temp.u(101)) + 90), 1), '{', 'nine more beans are received');
+select pg_temp.made_of(705, 307, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[301, 1, "piece", 0], [304, 1, "piece", 0]]');
 do $d$ begin perform set_config('r.m', pg_temp.sale(1021, 307, '1'), false); end $d$;
 select is(pg_temp.shelf(), '8.46 F3:8 9 2', 'a menu of a dish and a cup takes the goods of both levels: ' || current_setting('r.m'));
 do $d$ begin perform pg_temp.sale(1031, 305, '1'); perform pg_temp.sale(1041, 305, '1'); perform pg_temp.sale(1051, 305, '1'); end $d$;
 select is(pg_temp.on_hand(306), '1.000001', 'a third of a bottle three times');
-select pg_temp.made_of(703, 301, 2, current_date, '[[304, 1, "piece", 0]]');
+select pg_temp.made_of(703, 301, 2, public.workspace_today(pg_temp.u(101)), '[[304, 1, "piece", 0]]');
 do $d$ begin
   perform set_config('deskilo.counter_offline_sync', 'on', true);
-  perform set_config('deskilo.counter_offline_day', (current_date - 3)::text, true);
+  perform set_config('deskilo.counter_offline_day', (public.workspace_today(pg_temp.u(101)) - 3)::text, true);
   perform set_config('r.o', pg_temp.sale(1061, 301, '1'), false);
   perform set_config('deskilo.counter_offline_sync', 'off', true);
 end $d$;
