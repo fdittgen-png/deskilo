@@ -74,6 +74,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyStockRegistry = 'user.money.stock.registry';
   static const moneyStockItem = 'user.money.stock.item';
 
+  /// The card with the components of an item, and how many can still be made.
+  static const moneyStockComposition = 'user.money.stock.composition';
+
   /// #4483 — acting on an item from the list: the phone's chips, the desk's toolbar.
   static const moneyStockActions = 'user.money.stock.actions';
   static const moneyStockGroups = 'user.money.stock.groups';

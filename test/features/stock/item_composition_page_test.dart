@@ -2,6 +2,8 @@
 //
 // The card "Made of" on an item's page and its form, on a phone and at the desk: what a person writes stands on the page,
 // what the server refuses is said in words at its line, and nothing typed is lost to another save or a lost answer.
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +33,7 @@ void main() {
         final server = ServerCompositions();
         await openWine(tester, width, server);
         expect(onCard(_en.itemCompositionNone), findsOneWidget);
+        expect(tester.widget<HelpDot>(find.descendant(of: compositionCard, matching: find.byType(HelpDot))).anchor, MoneyHelpAnchor.moneyStockComposition);
         await tapItemAction(tester, 'item-composition-edit');
         await choose(tester, 'parts[0].item_id', 'Sugar');
         await typeInto(tester, 'parts[0].quantity', '0.2');

@@ -181,6 +181,7 @@
   "user.money.stock.registry": "Das Artikelregister",
   "user.money.stock.actions": "Einen Artikel aus der Liste bearbeiten",
   "user.money.stock.item": "Die Seite eines Artikels",
+  "user.money.stock.composition": "Woraus ein Artikel besteht",
   "user.money.stock.groups": "Artikelgruppen",
   "user.money.stock.labels": "Regaletiketten und Preisschilder",
   "user.money.stock.scanning": "Mit einem Scanner arbeiten",

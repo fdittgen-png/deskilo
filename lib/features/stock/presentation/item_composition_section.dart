@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
@@ -51,6 +52,7 @@ class ItemCompositionSection extends ConsumerWidget {
     return StockItemSection(
       key: const ValueKey('stock-item-section-composition'),
       title: l10n.itemCompositionTitle,
+      helpAnchor: MoneyHelpAnchor.moneyStockComposition,
       lines: [
         if (read.error case final error? when all == null)
           StockReadFailed(keyName: 'item-composition', error: error, onRetry: () => ref.invalidate(itemCompositionListProvider(key)))

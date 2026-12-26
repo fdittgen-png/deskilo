@@ -1701,6 +1701,7 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
 - **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
 - **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
+- **Se compone de**, donde el negocio lo usa: los componentes de un plato o de un lote, y cuántos se pueden hacer todavía. **Editar los componentes** los cambia. Lea [De qué se compone un artículo](help:user.money.stock.composition).
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
 
 **Nuevo artículo** y **Editar el artículo** son un mismo formulario. Pide el nombre, el **Precio con IVA** con el **Tipo de IVA** al lado, la unidad en que se **cuenta** el artículo, su código de barras y su ubicación habitual. Debajo del precio figura lo que queda antes del IVA, calculado mientras escribe; una empresa que no cobra IVA ve un precio y ningún tipo. Un artículo nuevo empieza con el tipo del último artículo creado y, si solo hay una ubicación, con esa.
@@ -1719,6 +1720,35 @@ En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículo
 - Tras guardar, la página muestra el nuevo valor enseguida, y la lista también.
 
 **Véase también:** [El registro de artículos](help:user.money.stock.registry) · [Grupos de artículos](help:user.money.stock.groups)
+
+<!-- anchor: user.money.stock.composition -->
+### De qué se compone un artículo
+
+**Público:** Administrador/a · Propietario
+
+Vende algo que usted mismo prepara, un plato o un lote de regalo, y quiere saber cuántos puede hacer todavía con lo que hay en existencias.
+
+Abra el artículo en **Stock → Artículos** (requiere la función *De qué se compone un artículo*). La tarjeta **Se compone de** enumera sus componentes.
+
+1. Elija **Editar los componentes** y el primer **Componente**. Indique la **Cantidad** que entra en una unidad del artículo, su **Unidad** y la **Merma (%)**.
+2. **Añadir un componente** añade el siguiente, **Quitar este componente** retira uno.
+3. Guarde. La tarjeta muestra los componentes y, por ejemplo, **Alcanza para 14**.
+
+- **Cantidad y unidad.** Puede usar cualquier unidad desde la que se convierta el componente, por ejemplo gramos de una harina que se guarda en kilos.
+- **La merma** es lo que se pierde por el camino. Se suma a la cantidad: 0,25 kg con un 2 % de merma necesitan 0,255 kg.
+- **Alcanza para** se calcula con lo que hay en sus propias ubicaciones, merma incluida. Decide el componente que se acaba primero. Solo lee este número quien puede ver el stock. Cuando una unidad ya no se puede convertir, la tarjeta lo dice en lugar de mostrar un número.
+- **Variantes.** Una variante sin componentes propios se hace **Como en todo el artículo**. **Editar los componentes** bajo la variante le da los suyos.
+- **Artículos hechos de artículos.** Un componente puede estar compuesto a su vez: los artículos se pueden anidar hasta cinco niveles, y cada componente está una sola vez en una lista.
+- **Sin existencias propias.** Un artículo compuesto no se guarda en existencias. Mientras las haya, el formulario rechaza los componentes y dice cuántas son: agótelas o retírelas primero. Cuando se quita el último componente, vuelve a ser un artículo corriente.
+
+**Conviene saber**
+
+- La venta de un artículo así todavía no retira sus componentes de las existencias.
+- Los componentes guardados nunca se sobrescriben: cada vez que guarda se crea una lista nueva, que rige desde su día.
+- Cambiar los componentes requiere el derecho de gestionar los servicios o el de gestionar el stock. Quien solo puede ver el stock lee la tarjeta, sin el botón.
+- Si otra persona ha guardado los componentes mientras tanto, lo que usted ha escrito sigue en el formulario. **Volver a leer los componentes** muestra los suyos.
+
+**Véase también:** [La página de un artículo](help:user.money.stock.item) · [El registro de artículos](help:user.money.stock.registry)
 
 <!-- anchor: user.money.stock.groups -->
 ### Grupos de artículos
