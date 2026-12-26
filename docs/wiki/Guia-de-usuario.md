@@ -4039,6 +4039,8 @@ El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de f
 
 **Números de línea.** Cada línea de un presupuesto o de un pedido de cliente tiene un número de cuatro cifras como máximo, y las líneas van en el orden de sus números. Un documento nuevo numera sus líneas 0010, 0020, 0030; una línea añadida al final toma el último número más 10. Las flechas junto al número de una línea la suben o la bajan: toma un número entre sus nuevas vecinas (la mitad del primero arriba del todo) y las demás líneas conservan el suyo. Solo cuando no queda ningún número libre ahí, las líneas siguientes avanzan uno, hasta el siguiente hueco, y una nota nombra las líneas cambiadas. Puede escribir un número usted mismo, tal como lo quiera (007 sigue siendo 007): solo cifras, de 1 a 9999, y ninguno que ya tenga otra línea (007 y 0007 son el mismo número). **Renumerar las líneas** devuelve cada línea a 0010, 0020, …. Un pedido hecho a partir de un presupuesto conserva sus números, y el presupuesto y la confirmación del pedido impresos los muestran. El hueco de 10 es su ajuste **Las líneas de presupuestos y pedidos se numeran en pasos de**, en los ajustes del espacio.
 
+Cuando su cliente pide con sus propios números, estos le llevan al artículo: véase [Códigos de los clientes](#códigos-de-los-clientes).
+
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
 
 <!-- anchor: user.money.orders -->
@@ -4106,7 +4108,7 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 
 **Cuando el resto ya no llega.** Un pedido confirmado y entregado en parte se puede cerrar: ábralo y elija **Cerrar el resto** en **Más**, con el motivo. El pedido dice entonces **Cerrado · 6 de 8 entregados**, sale de **Pendiente de entrega**, y su factura toma lo que se entregó. Un pedido que ya tiene factura conserva su resto. Si el cliente pagó por adelantado más de lo que cuestan los bienes entregados, la aplicación nombra la diferencia: devuélvala primero.
 
-**La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido.
+**La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido. La confirmación lleva también el código que su cliente da a un artículo: véase [Códigos de los clientes](#códigos-de-los-clientes).
 
 <!-- anchor: user.money.delivery-charges -->
 ### Gastos de entrega
@@ -4130,6 +4132,29 @@ Usted quiere el transporte, el embalaje o la manipulación en sus presupuestos y
 - Cuando cambia o desactiva un gasto que se añade solo, un borrador lo recoge la próxima vez que se guarda. El añadido a mano conserva su importe. Un pedido confirmado conserva los gastos con los que se confirmó hasta que lo modifique.
 
 **Véase también:** [Presupuestos](#presupuestos) · [Pedidos de clientes](#pedidos-de-clientes)
+
+<!-- anchor: user.money.customer-codes -->
+### Códigos de los clientes
+
+**Público:** Administrador/a · Propietario
+
+Su cliente pide con los números que usa él mismo. Usted quiere encontrar su artículo por ese número, y que su cliente lo lea en lo que recibe.
+
+**Pasos**
+
+1. Active **Códigos de los clientes** en **Funciones**. La función necesita los clientes facturados y las existencias.
+2. Abra un cliente en [Clientes facturados](https://fdittgen-png.github.io/deskilo/#/money/customers) y toque **Añadir un código** en **Códigos propios**. O abra un artículo en [Artículos](https://fdittgen-png.github.io/deskilo/#/stock/items): los mismos códigos figuran allí en **Códigos de los clientes**.
+3. Elija el **Artículo** y el **Tipo de código**, introduzca el **Código** y, si está en una caja y no en la pieza, la **Unidad que lleva el código**. Active **Código preferido** en el que su cliente debe leer.
+4. En un presupuesto o un pedido, elija el cliente y use **Escanee o escriba un código** encima de las líneas. El artículo pasa a una línea, y debajo del campo se lee de quién era el código. La lista de artículos también lo encuentra por el código del cliente.
+
+**Conviene saber**
+
+- Sus propios códigos y etiquetas van primero. Cuando un código corresponde a más de un artículo, usted elige cuál. Un artículo que ya está en una línea se le muestra, y no se cambia nada.
+- El pedido, su confirmación y el albarán nombran el código preferido debajo de la línea, por ejemplo **Su artículo: LUMI-MUG**. Un código para la unidad de la línea va antes que uno sin unidad. Una línea sin código preferido no dice nada, y una factura nunca nombra ninguno.
+- Un pedido confirmado conserva los códigos con los que se confirmó, también si los cambia después. Mientras la función está desactivada ningún documento nombra un código; los códigos se conservan.
+- Quien puede ver los clientes facturados ve los códigos. Para añadirlos y cambiarlos hace falta también **Entrar y sacar mercancías del almacén**. Un código que ya no quiere no se borra: desactive **En uso**, y ya no encuentra nada.
+
+**Véase también:** [Presupuestos](#presupuestos) · [Pedidos de clientes](#pedidos-de-clientes) · [Entregar mercancías aparte de la factura](#entregar-mercancías-aparte-de-la-factura)
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios
@@ -4156,7 +4181,7 @@ Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o l
 
 Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Anular la factura o abonar una línea solo devuelve lo entregado.
 
-Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. Bajo la línea figuran un lote con su día de caducidad y una pieza con su código; la lista de **Entregas** muestra lo mismo. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar.
+Cada entrega imprime su **Albarán**: el cliente en la ventanilla, el día en que salieron las mercancías, la factura o el presupuesto sobre el que se vendieron, cada línea con lo que tomó esta entrega y lo que queda de ella, y ningún precio. Bajo la línea figuran un lote con su día de caducidad y una pieza con su código; la lista de **Entregas** muestra lo mismo. En la demo, la empresa de referencia facturó veinte tazas y entregó doce: quedan ocho por entregar. El albarán de un pedido de cliente lleva también el código que su cliente da a un artículo: véase [Códigos de los clientes](#códigos-de-los-clientes).
 
 <!-- anchor: user.money.engagements -->
 ### Servicios en curso

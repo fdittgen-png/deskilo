@@ -1385,6 +1385,8 @@ La durée pendant laquelle un nouveau devis reste valable quand vous n’indique
 
 **Numéros de ligne.** Chaque ligne d'un devis ou d'une commande client porte un numéro de quatre chiffres au plus, et les lignes se suivent dans l'ordre de leurs numéros. Un nouveau document numérote ses lignes 0010, 0020, 0030 ; une ligne ajoutée à la fin prend le dernier numéro plus 10. Les flèches à côté du numéro d'une ligne la montent ou la descendent : elle prend un numéro entre ses nouvelles voisines (la moitié du premier tout en haut) et les autres lignes gardent le leur. Seulement quand aucun numéro n'y est libre, les lignes suivantes avancent d'un, jusqu'au prochain écart, et une note nomme les lignes modifiées. Vous pouvez saisir un numéro vous-même, écrit comme vous le voulez (007 reste 007) : des chiffres uniquement, de 1 à 9999, et aucun numéro qu'une autre ligne porte déjà (007 et 0007 sont le même numéro). **Renuméroter les lignes** remet chaque ligne à 0010, 0020, …. Une commande faite d'un devis garde les numéros du devis, et le devis et la confirmation de commande imprimés les montrent. L'écart de 10 est votre réglage **Les lignes des devis et commandes sont numérotées par pas de**, dans les paramètres de l'espace.
 
+Quand votre client commande avec ses propres numéros, ils vous mènent à l’article : voir [Codes des clients](help:user.money.customer-codes).
+
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
 
 <!-- anchor: user.money.orders -->
@@ -1452,7 +1454,7 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 
 **Quand le reste ne viendra pas.** Une commande confirmée et livrée en partie peut être soldée : ouvrez-la et choisissez **Solder le reste** sous **Plus**, avec le motif. La commande indique alors **Soldée · 6 sur 8 livrés**, quitte **Reste à livrer**, et sa facture reprend ce qui a été livré. Une commande qui a déjà une facture garde son reste. Si le client a versé d'avance plus que le prix des biens livrés, l'application nomme la différence : remboursez-la d'abord.
 
-**La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe. Quand un prix est inférieur au prix catalogue, celui-ci figure à côté, avec le pourcentage déduit s'il y en a un. S'il y a une remise sur la commande, elle est imprimée sous les dates de la commande.
+**La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe. Quand un prix est inférieur au prix catalogue, celui-ci figure à côté, avec le pourcentage déduit s'il y en a un. S'il y a une remise sur la commande, elle est imprimée sous les dates de la commande. La confirmation porte aussi le code que votre client donne à un article : voir [Codes des clients](help:user.money.customer-codes).
 
 <!-- anchor: user.money.delivery-charges -->
 ### Frais de livraison
@@ -1476,6 +1478,29 @@ Vous voulez le port, l’emballage ou la manutention sur vos devis et vos comman
 - Quand vous modifiez ou désactivez des frais qui s’ajoutent tout seuls, un brouillon en tient compte au prochain enregistrement. Ceux ajoutés à la main gardent leur montant. Une commande confirmée garde ceux avec lesquels elle a été confirmée jusqu’à ce que vous la modifiiez.
 
 **Voir aussi:** [Devis](help:user.money.quotes) · [Commandes clients](help:user.money.orders)
+
+<!-- anchor: user.money.customer-codes -->
+### Codes des clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre client commande avec les numéros qu’il utilise lui-même. Vous voulez retrouver votre article par un tel numéro, et que votre client le lise sur ce qu’il reçoit.
+
+**Étapes**
+
+1. Activez **Codes des clients** dans **Fonctionnalités**. La fonction a besoin des clients facturés et du stock.
+2. Ouvrez un client dans [Clients facturés](app:/money/customers) et touchez **Ajouter un code** sous **Codes propres**. Ou ouvrez un article dans [Articles](app:/stock/items) : les mêmes codes y figurent sous **Codes des clients**.
+3. Choisissez l’**Article** et le **Type de code**, saisissez le **Code** et, s’il figure sur un carton et non sur la pièce, l’**Unité qui porte le code**. Activez **Code préféré** pour celui que votre client doit lire.
+4. Dans un devis ou une commande, choisissez le client et utilisez **Scannez ou saisissez un code** au-dessus des lignes. L’article vient sur une ligne, et sous le champ se lit à qui est ce code. La liste des articles le trouve aussi par le code du client.
+
+**Bon à savoir**
+
+- Vos propres codes et étiquettes passent d’abord. Quand un code désigne plusieurs articles, vous choisissez lequel. Un article qui figure déjà sur une ligne vous est montré, et rien n’est modifié.
+- La commande, sa confirmation et le bon de livraison nomment le code préféré sous la ligne, par exemple **Votre article : LUMI-MUG**. Un code pour l’unité de la ligne passe avant un code sans unité. Une ligne sans code préféré ne dit rien, et une facture n’en nomme jamais.
+- Une commande confirmée garde les codes avec lesquels elle a été confirmée, même si vous les modifiez ensuite. Tant que la fonction est désactivée, aucun document ne nomme de code ; les codes sont conservés.
+- Qui peut voir les clients facturés voit les codes. Pour en ajouter ou en modifier, il faut aussi **Entrer et sortir des marchandises du stock**. Un code dont vous ne voulez plus n’est pas supprimé : désactivez **Utilisé**, et il ne trouve plus rien.
+
+**Voir aussi:** [Devis](help:user.money.quotes) · [Commandes clients](help:user.money.orders) · [Livrer les marchandises à part de la facture](help:user.money.goods-delivery)
 
 <!-- anchor: user.money.lines.service -->
 ### Choisir une ligne parmi vos services
@@ -1502,7 +1527,7 @@ Vous facturez des marchandises maintenant et les remettez plus tard, en une fois
 
 Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Annuler la facture ou avoir une ligne ne fait revenir que ce qui a été livré.
 
-Chaque livraison imprime son **Bon de livraison** : le client dans la fenêtre, le jour où les marchandises sont parties, la facture ou le devis sur lequel elles ont été vendues, chaque ligne avec ce que cette livraison a pris et ce qui en reste, et aucun prix. Sous la ligne figurent un lot avec son jour d’expiration, une pièce avec son code ; la liste des **Livraisons** montre la même chose. Dans la démo, l'entreprise de référence a facturé vingt tasses et en a livré douze : huit restent à livrer.
+Chaque livraison imprime son **Bon de livraison** : le client dans la fenêtre, le jour où les marchandises sont parties, la facture ou le devis sur lequel elles ont été vendues, chaque ligne avec ce que cette livraison a pris et ce qui en reste, et aucun prix. Sous la ligne figurent un lot avec son jour d’expiration, une pièce avec son code ; la liste des **Livraisons** montre la même chose. Dans la démo, l'entreprise de référence a facturé vingt tasses et en a livré douze : huit restent à livrer. Le bon de livraison d’une commande client porte aussi le code que votre client donne à un article : voir [Codes des clients](help:user.money.customer-codes).
 
 <!-- anchor: user.money.engagements -->
 ### Prestations suivies

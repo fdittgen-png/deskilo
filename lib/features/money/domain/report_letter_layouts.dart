@@ -117,7 +117,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
       <col w="18%" align="right"/>
       <row bold="true"><cell>$description</cell><cell>$colQty</cell><cell>$colUnit</cell><cell>$colTotal</cell></row>
       {% for line in lines %}
-      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}${_lineDays(kindId, s)}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}${_listPriceBeside(kindId, s)}</cell><cell>{{ line.amount }}</cell></row>${kindId == 'order' ? _yourArticleRow(s, columns: 4) : ''}
+      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}${_lineDays(kindId, s)}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}${_listPriceBeside(kindId, s)}</cell><cell>{{ line.amount }}</cell></row>${_orderArticleRow(kindId, s)}
       {% endfor %}
     </table>''';
   const simpleLines = '''
@@ -337,6 +337,9 @@ String _lineDays(String kindId, LetterStrings s) => kindId != 'order'
 String _yourArticleRow(LetterStrings s, {required int columns}) =>
     '{% if line.your_article != nil and line.your_article != "" %}'
     '<row><cell>${_esc(s.yourArticle)} {{ line.your_article }}</cell>${'<cell></cell>' * (columns - 1)}</row>{% endif %}';
+
+/// The customer's own code under a line of an order. Nothing in any other kind that shares the table of lines.
+String _orderArticleRow(String kindId, LetterStrings s) => kindId == 'order' ? _yourArticleRow(s, columns: 4) : '';
 
 /// The two columns of a totals table: the label and its amount.
 const _valueColumns = '''

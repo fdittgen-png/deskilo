@@ -3865,6 +3865,8 @@ Per quanto tempo un nuovo preventivo resta valido quando non indica una data di 
 
 **Numeri di riga.** Ogni riga di un preventivo o di un ordine cliente ha un numero di al massimo quattro cifre, e le righe seguono l'ordine dei loro numeri. Un nuovo documento numera le righe 0010, 0020, 0030; una riga aggiunta in fondo prende l'ultimo numero più 10. Le frecce accanto al numero di una riga la spostano su o giù: prende un numero tra le sue nuove vicine (la metà del primo in cima) e le altre righe tengono il loro. Solo quando lì non resta alcun numero libero, le righe seguenti avanzano di uno, fino al prossimo spazio, e una nota indica le righe cambiate. Può scrivere un numero da sé, come lo vuole (007 resta 007): solo cifre, da 1 a 9999, e nessuno che un'altra riga abbia già (007 e 0007 sono lo stesso numero). **Rinumera le righe** riporta ogni riga a 0010, 0020, …. Un ordine fatto da un preventivo tiene i numeri del preventivo, e il preventivo e la conferma d'ordine stampati li mostrano. Lo scarto di 10 è la sua impostazione **Le righe di preventivi e ordini sono numerate a passi di**, nelle impostazioni dello spazio.
 
+Quando il Suo cliente ordina con i propri numeri, questi La portano all’articolo: veda [Codici dei clienti](help:user.money.customer-codes).
+
 Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
 
 ### Ordini clienti
@@ -3931,7 +3933,7 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 
 **Quando il resto non arriva più.** Un ordine confermato e consegnato in parte si può chiudere: lo apra e scelga **Chiudi il resto** sotto **Altro**, con il motivo. L'ordine dice allora **Chiuso · 6 di 8 consegnati**, lascia **Ancora da consegnare**, e la sua fattura prende ciò che è stato consegnato. Un ordine che ha già una fattura conserva il suo resto. Se il cliente ha pagato in anticipo più di quanto costano i beni consegnati, l'app nomina la differenza: la rimborsi prima.
 
-**La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine.
+**La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine. La conferma riporta anche il codice che il Suo cliente dà a un articolo: veda [Codici dei clienti](help:user.money.customer-codes).
 
 ### Spese di consegna
 
@@ -3954,6 +3956,28 @@ Lei vuole il trasporto, l’imballaggio o la movimentazione sui Suoi preventivi 
 - Quando cambia o disattiva una spesa che si aggiunge da sola, una bozza ne tiene conto al prossimo salvataggio. Quella aggiunta a mano conserva il suo importo. Un ordine confermato conserva le spese con cui è stato confermato finché non lo modifica.
 
 **Vedi anche:** [Preventivi](help:user.money.quotes) · [Ordini clienti](help:user.money.orders)
+
+### Codici dei clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+Il Suo cliente ordina con i numeri che usa lui stesso. Lei vuole trovare il Suo articolo con quel numero, e che il cliente lo legga su ciò che riceve.
+
+**Passaggi**
+
+1. Attivi **Codici dei clienti** in **Funzionalità**. La funzione richiede i clienti fatturati e il magazzino.
+2. Apra un cliente in [Clienti fatturati](app:/money/customers) e tocchi **Aggiungere un codice** sotto **Codici propri**. Oppure apra un articolo in [Articoli](app:/stock/items): gli stessi codici si trovano lì sotto **Codici dei clienti**.
+3. Scelga l’**Articolo** e il **Tipo di codice**, inserisca il **Codice** e, se sta su una scatola e non sul pezzo, l’**Unità che porta il codice**. Attivi **Codice preferito** per quello che il cliente deve leggere.
+4. In un preventivo o in un ordine, scelga il cliente e usi **Scansioni o digiti un codice** sopra le righe. L’articolo passa su una riga, e sotto il campo si legge di chi era il codice. Anche l’elenco degli articoli lo trova con il codice del cliente.
+
+**Da sapere**
+
+- I Suoi codici e le Sue etichette vengono prima. Quando un codice indica più di un articolo, sceglie Lei quale. Un articolo che è già su una riga Le viene mostrato, e nulla viene modificato.
+- L’ordine, la sua conferma e il documento di trasporto riportano il codice preferito sotto la riga, per esempio **Suo articolo: LUMI-MUG**. Un codice per l’unità della riga viene prima di uno senza unità. Una riga senza codice preferito non dice nulla, e una fattura non ne riporta mai.
+- Un ordine confermato conserva i codici con cui è stato confermato, anche se poi li modifica. Finché la funzione è disattivata nessun documento riporta un codice; i codici restano salvati.
+- Chi può vedere i clienti fatturati vede i codici. Per aggiungerli e modificarli serve anche **Movimentare la merce in entrata e in uscita**. Un codice che non vuole più non viene eliminato: disattivi **In uso**, e non trova più nulla.
+
+**Vedi anche:** [Preventivi](help:user.money.quotes) · [Ordini clienti](help:user.money.orders) · [Consegnare le merci a parte dalla fattura](help:user.money.goods-delivery)
 
 ### Scegliere una riga tra i propri servizi
 
@@ -3978,7 +4002,7 @@ Fatturate le merci ora e le consegnate più tardi, in una volta o in parti, oppu
 
 Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Annullare la fattura o stornare una riga riporta solo ciò che è stato consegnato.
 
-Ogni consegna stampa il suo **Documento di trasporto**: il cliente nella finestra, il giorno in cui le merci sono partite, la fattura o il preventivo su cui sono state vendute, ogni riga con ciò che questa consegna ha preso e ciò che ne resta, e nessun prezzo. Sotto la riga stanno un lotto con il suo giorno di scadenza e un pezzo con il suo codice; l’elenco delle **Consegne** mostra lo stesso. Nella demo, l'attività di riferimento ha fatturato venti tazze e ne ha consegnate dodici: otto restano da consegnare.
+Ogni consegna stampa il suo **Documento di trasporto**: il cliente nella finestra, il giorno in cui le merci sono partite, la fattura o il preventivo su cui sono state vendute, ogni riga con ciò che questa consegna ha preso e ciò che ne resta, e nessun prezzo. Sotto la riga stanno un lotto con il suo giorno di scadenza e un pezzo con il suo codice; l’elenco delle **Consegne** mostra lo stesso. Nella demo, l'attività di riferimento ha fatturato venti tazze e ne ha consegnate dodici: otto restano da consegnare. Il documento di trasporto di un ordine cliente riporta anche il codice che il Suo cliente dà a un articolo: veda [Codici dei clienti](help:user.money.customer-codes).
 
 ### Servizi in corso
 

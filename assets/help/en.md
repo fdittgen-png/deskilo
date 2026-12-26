@@ -3865,6 +3865,8 @@ How long a new quote stays valid when you state no end date, and the longest val
 
 **Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Lines of quotes and orders are numbered in steps of**, in the workspace settings.
 
+When your customer orders by their own numbers, you find the article by them: see [Customers' own codes](help:user.money.customer-codes).
+
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
 
 ### Sales orders
@@ -3931,7 +3933,7 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
 
-**The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
+**The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates. The confirmation also names what your customer calls an article: see [Customers' own codes](help:user.money.customer-codes).
 
 ### Delivery charges
 
@@ -3954,6 +3956,28 @@ You want freight, packing or handling on your quotes and orders, with the right 
 - When you change or switch off a charge that comes by itself, a draft takes that over the next time it is saved. One added by hand keeps its amount. A confirmed order keeps what it was confirmed with until you amend it.
 
 **See also:** [Quotes](help:user.money.quotes) · [Sales orders](help:user.money.orders)
+
+### Customers' own codes
+
+**Audience:** Administrator · Owner
+
+Your customer orders by the numbers they use themselves. You want to find your article by such a number, and your customer to read it on what they receive.
+
+**Steps**
+
+1. Switch on **Customers' own codes** in **Features**. It needs the billing customers and the stock.
+2. Open a customer in [Billing customers](app:/money/customers) and tap **Add a code** under **Own codes**. Or open an article in [Items](app:/stock/items): the same codes stand there under **Customers' codes**.
+3. Choose the **Article** and the **Kind of code**, enter the **Code** and, when it stands on a box and not on the piece, the **Unit the code is on**. Switch on **Preferred code** for the one your customer should read.
+4. In a quote or an order, choose the customer and use **Scan or type a code** above the lines. The article comes onto a line, and under the field stands whose code it was. The list of articles finds it by the customer's code too.
+
+**Good to know**
+
+- Your own codes and tags come first. When a code stands for more than one article, you choose which. An article that is on a line already is shown to you, and nothing is changed.
+- The order, its confirmation and the delivery note name the preferred code under the line, for example **Your article: LUMI-MUG**. A code for the unit of the line goes before one without a unit. A line without a preferred code says nothing, and an invoice never names one.
+- A confirmed order keeps the codes it was confirmed with, also when you change them afterwards. While the function is off no document names a code; the codes are kept.
+- Whoever may see the billing customers sees the codes. Adding and changing them also takes **Move goods in and out of stock**. A code you no longer want is not deleted: switch off **In use**, and it finds nothing any more.
+
+**See also:** [Quotes](help:user.money.quotes) · [Sales orders](help:user.money.orders) · [Deliver goods apart from the invoice](help:user.money.goods-delivery)
 
 ### Picking a line from your services
 
@@ -3978,7 +4002,7 @@ You invoice goods now and hand them over later, all at once or in parts, or you 
 
 With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Voiding the invoice or crediting a line brings back only what was delivered.
 
-Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. A lot is printed under its line with its day of expiry, a piece with its code; the list of **Deliveries** shows the same. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver.
+Each delivery prints its **Delivery note**: the customer in the window, the day the goods left, the invoice or quote they were sold on, each line with what this delivery took and what is left of it, and no price. A lot is printed under its line with its day of expiry, a piece with its code; the list of **Deliveries** shows the same. In the Demo, the reference business invoiced twenty mugs and delivered twelve: eight are left to deliver. The delivery note of a sales order also names what your customer calls an article: see [Customers' own codes](help:user.money.customer-codes).
 
 ### Service engagements
 

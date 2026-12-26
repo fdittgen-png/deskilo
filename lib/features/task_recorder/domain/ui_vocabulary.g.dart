@@ -9086,6 +9086,7 @@ const List<String> uiKeyPatterns = [
   'order-line-{}-price-source',
   'order-line-{}-wanted-by',
   'order-line-{}-wanted-by-field',
+  'order-line-{}-your-article',
   'order-line-{}-{}',
   'order-line-{}-{}-field',
   'order-record-{}',

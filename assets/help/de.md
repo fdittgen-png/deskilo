@@ -3865,6 +3865,8 @@ Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und 
 
 **Positionsnummern.** Jede Position eines Angebots oder Kundenauftrags hat eine Nummer mit höchstens vier Ziffern, und die Positionen stehen in der Reihenfolge ihrer Nummern. Ein neues Dokument nummeriert seine Positionen 0010, 0020, 0030; eine am Ende hinzugefügte Position erhält die letzte Nummer plus 10. Die Pfeile neben der Nummer einer Position verschieben sie nach oben oder unten: Sie erhält eine Nummer zwischen ihren neuen Nachbarn (ganz oben die Hälfte der ersten) und die anderen Positionen behalten ihre. Nur wenn dort keine Nummer frei ist, rücken die folgenden Positionen um eins auf, bis zur nächsten Lücke, und ein Hinweis nennt die geänderten Positionen. Sie können eine Nummer selbst eingeben, so geschrieben, wie Sie sie wollen (007 bleibt 007): nur Ziffern, von 1 bis 9999, und keine, die eine andere Position schon hat (007 und 0007 sind dieselbe Nummer). **Positionen neu nummerieren** setzt jede Position auf 0010, 0020, … zurück. Ein aus einem Angebot erstellter Auftrag behält die Nummern des Angebots, und das gedruckte Angebot und die Auftragsbestätigung zeigen sie. Der Abstand von 10 ist Ihre Einstellung **Positionen von Angeboten und Aufträgen zählen in Schritten von** in den Arbeitsbereichseinstellungen.
 
+Bestellt Ihr Kunde mit seinen eigenen Nummern, finden Sie den Artikel darüber: siehe [Codes der Kunden](help:user.money.customer-codes).
+
 Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ein Angebot mit eigener Referenz und Gültigkeit, dem Kunden, den Positionen und dem, was sie ergeben, so wie beim Senden festgeschrieben (netto, Umsatzsteuer je Satz und Gesamtbetrag). Es ist nie eine Rechnung und trägt keine Rechnungsnummer. Sie können es ansehen, speichern oder teilen.
 
 ### Kundenaufträge
@@ -3931,7 +3933,7 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 
 **Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
 
-**Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags.
+**Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags. Die Bestätigung nennt auch den Code, den Ihr Kunde für einen Artikel verwendet: siehe [Codes der Kunden](help:user.money.customer-codes).
 
 ### Lieferkosten
 
@@ -3954,6 +3956,28 @@ Sie möchten Fracht, Verpackung oder Handling auf Ihren Angeboten und Aufträgen
 - Ändern Sie Lieferkosten, die von selbst kommen, oder schalten Sie sie aus, übernimmt ein Entwurf das beim nächsten Speichern. Von Hand hinzugefügte behalten ihren Betrag. Ein bestätigter Auftrag behält, womit er bestätigt wurde, bis Sie ihn ändern.
 
 **Siehe auch:** [Angebote](help:user.money.quotes) · [Kundenaufträge](help:user.money.orders)
+
+### Codes der Kunden
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihr Kunde bestellt mit den Nummern, die er selbst verwendet. Sie möchten Ihren Artikel über eine solche Nummer finden, und Ihr Kunde soll sie auf dem lesen, was er erhält.
+
+**Schritte**
+
+1. Schalten Sie **Codes der Kunden** unter **Funktionen** ein. Die Funktion braucht die Rechnungskunden und das Lager.
+2. Öffnen Sie einen Kunden unter [Rechnungskunden](app:/money/customers) und tippen Sie unter **Eigene Codes** auf **Code hinzufügen**. Oder öffnen Sie einen Artikel unter [Artikel](app:/stock/items): Dort stehen dieselben Codes unter **Codes der Kunden**.
+3. Wählen Sie den **Artikel** und die **Art des Codes**, geben Sie den **Code** ein und, wenn er auf einem Karton und nicht auf dem Stück steht, die **Einheit, auf der der Code steht**. Schalten Sie **Bevorzugter Code** bei dem ein, den Ihr Kunde lesen soll.
+4. Wählen Sie in einem Angebot oder Auftrag den Kunden und nutzen Sie **Code scannen oder eingeben** über den Zeilen. Der Artikel kommt auf eine Zeile, und unter dem Feld steht, wessen Code es war. Auch die Liste der Artikel findet ihn über den Code des Kunden.
+
+**Gut zu wissen**
+
+- Ihre eigenen Codes und Etiketten gehen vor. Steht ein Code für mehr als einen Artikel, wählen Sie, welcher gemeint ist. Ein Artikel, der schon in einer Zeile steht, wird Ihnen gezeigt, und nichts wird geändert.
+- Der Auftrag, seine Bestätigung und der Lieferschein nennen den bevorzugten Code unter der Zeile, zum Beispiel **Ihr Artikel: LUMI-MUG**. Ein Code für die Einheit der Zeile geht einem ohne Einheit vor. Eine Zeile ohne bevorzugten Code sagt nichts, und eine Rechnung nennt nie einen.
+- Ein bestätigter Auftrag behält die Codes, mit denen er bestätigt wurde, auch wenn Sie sie danach ändern. Solange die Funktion aus ist, nennt kein Dokument einen Code; die Codes bleiben gespeichert.
+- Wer die Rechnungskunden sehen darf, sieht die Codes. Zum Hinzufügen und Ändern braucht es auch **Waren ein- und auslagern**. Ein Code, den Sie nicht mehr wollen, wird nicht gelöscht: Schalten Sie **Wird verwendet** aus, und er findet nichts mehr.
+
+**Siehe auch:** [Angebote](help:user.money.quotes) · [Kundenaufträge](help:user.money.orders) · [Waren getrennt von der Rechnung liefern](help:user.money.goods-delivery)
 
 ### Eine Zeile aus Ihren Leistungen wählen
 
@@ -3978,7 +4002,7 @@ Sie stellen Waren jetzt in Rechnung und übergeben sie später, auf einmal oder 
 
 Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Das Stornieren der Rechnung oder eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde.
 
-Jede Lieferung druckt ihren **Lieferschein**: der Kunde im Fenster, der Tag, an dem die Waren gingen, die Rechnung oder das Angebot, auf das sie verkauft wurden, jede Zeile mit dem, was diese Lieferung nahm und was davon übrig ist, und kein Preis. Unter der Zeile steht eine Charge mit ihrem Ablauftag, ein Stück mit seinem Code; die Liste der **Lieferungen** zeigt dasselbe. In der Demo hat das Referenzunternehmen zwanzig Tassen in Rechnung gestellt und zwölf geliefert: acht sind noch zu liefern.
+Jede Lieferung druckt ihren **Lieferschein**: der Kunde im Fenster, der Tag, an dem die Waren gingen, die Rechnung oder das Angebot, auf das sie verkauft wurden, jede Zeile mit dem, was diese Lieferung nahm und was davon übrig ist, und kein Preis. Unter der Zeile steht eine Charge mit ihrem Ablauftag, ein Stück mit seinem Code; die Liste der **Lieferungen** zeigt dasselbe. In der Demo hat das Referenzunternehmen zwanzig Tassen in Rechnung gestellt und zwölf geliefert: acht sind noch zu liefern. Der Lieferschein eines Kundenauftrags nennt auch den Code, den Ihr Kunde für einen Artikel verwendet: siehe [Codes der Kunden](help:user.money.customer-codes).
 
 ### Leistungsaufträge
 
