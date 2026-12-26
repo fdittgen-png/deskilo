@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_item_compositions.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
+import 'package:deskilo/core/demo/data/demo_sold_parts.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_expiry.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ids.dart';
@@ -106,6 +107,16 @@ class _Shop {
   }
 }
 
+/// Everything is made of beans, in a unit nobody converts any more.
+class _Unread implements DemoMadeOf {
+  @override
+  bool composed(String itemId, {DateTime? day}) => true;
+
+  @override
+  ({List<DemoPart> parts, String? unread}) partsOf(String itemId, ExactQuantity quantity, DateTime day) =>
+      (parts: const [], unread: _beans);
+}
+
 TillLine _line(String item, String quantity, {String unit = 'piece'}) =>
     TillLine(itemId: item, name: item, quantity: quantity, unit: unit);
 
@@ -144,6 +155,17 @@ void main() {
 
     await shop.ledger.sellOnCharge('evt-2', _set, 1);
     expect(shop.held(_mugs), (_q(mugs) - _q('2')).text, reason: 'a confirmed charge takes the components too');
+  });
+
+  test('a component whose unit has no conversion any more refuses the sale by its name', () async {
+    final shop = _Shop();
+    shop.ledger.madeOf = _Unread();
+    await expectLater(
+      shop.ring('u', [_line(_set, '1')]),
+      throwsA(isA<PostgrestException>()
+          .having((e) => e.code, 'code', DkCode.dkg02)
+          .having(namedComponentOf, 'component', shop.ledger.nameOf(_beans))),
+    );
   });
 
   test('two lines that need the same component are counted together', () async {
@@ -275,8 +297,8 @@ void main() {
     final day = shop.today;
     shop.today = day.add(const Duration(days: 2));
     await shop.compose(_set, 1, {_beans: ('1', 'kg')});
-    expect(shop.made.partsOf(_set, _q('1'), day).map((p) => p.itemId), [_beans, _mugs]);
-    expect(shop.made.partsOf(_set, _q('1'), shop.today).map((p) => p.itemId), [_beans]);
+    expect(shop.made.partsOf(_set, _q('1'), day).parts.map((p) => p.itemId), [_beans, _mugs]);
+    expect(shop.made.partsOf(_set, _q('1'), shop.today).parts.map((p) => p.itemId), [_beans]);
     shop.today = day;
     await shop.ledger.sellOnInvoice('one', [(n: 1, itemId: _set, quantity: _q('1'))]);
     shop.today = day.add(const Duration(days: 2));

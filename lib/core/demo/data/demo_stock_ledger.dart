@@ -343,17 +343,25 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   }
 
   /// What the sold [line] takes at [from] beside the goods already [taken]: a plain item itself, a composed one its
-  /// components of today. Lots leave first expiring first, one past its day never, and loose goods after them. Throws the
-  /// refusal of a component that is short; a plain item that is short answers what is missing in `left`.
-  ({List<DemoLeaving> goods, ExactQuantity left}) choose(
+  /// components of today. Lots leave first expiring first, one past its day never, and loose goods after them. A component
+  /// that is short answers its `refusal`, a plain item that is short what is missing in `left`.
+  ({List<DemoLeaving> goods, ExactQuantity left, PostgrestException? refusal}) choose(
     String from,
     DemoCounterGoodsLine line,
     Iterable<DemoLeaving> taken, {
     bool atTill = false,
   }) {
     final day = DateTime(today.year, today.month, today.day);
-    final parts = madeOf?.partsOf(line.itemId, line.quantity, day) ??
-        [(itemId: line.itemId, variantId: null, quantity: line.quantity, revision: null)];
+    final made = madeOf?.partsOf(line.itemId, line.quantity, day);
+    if (made?.unread case final unread?) {
+      final refusal = PostgrestException(
+        message: 'no conversion for the unit of a component',
+        code: DkCode.dkg02,
+        hint: nameOf(unread) ?? unread,
+      );
+      return (goods: const [], left: ExactQuantity.zero, refusal: refusal);
+    }
+    final parts = made?.parts ?? [(itemId: line.itemId, variantId: null, quantity: line.quantity, revision: null)];
     final goods = <DemoLeaving>[];
     var short = ExactQuantity.zero;
     for (final p in parts) {
@@ -364,10 +372,11 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
         short = part.left;
         continue;
       }
-      throw _short(p.itemId, p.variantId, from, p.quantity - part.left, p.quantity,
+      final refusal = _short(p.itemId, p.variantId, from, p.quantity - part.left, p.quantity,
           expired: atTill ? part.expired : null);
+      return (goods: const [], left: part.left, refusal: refusal);
     }
-    return (goods: goods, left: short);
+    return (goods: goods, left: short, refusal: null);
   }
 
   /// What the part [p] of the line [n] takes at [from] on [day] beside the goods already [taken], what is missing of it, and
@@ -474,12 +483,13 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   /// the ledger does not keep moves nothing; a shelf that holds less moves nothing either, and says so in the trace.
   Future<void> sellOnCharge(String eventId, String itemId, int quantity) async {
     if (!sells(itemId) || quantity < 1) return;
+    final asked = ExactQuantity.parse('$quantity');
+    if (shortLine([(itemId: itemId, quantity: asked)])?.component case final refusal?) {
+      TraceLogger.instance.warn('stock', 'a consumption whose component is short moves nothing', error: refusal);
+      return;
+    }
     try {
-      await _sell([(n: 1, itemId: itemId, quantity: ExactQuantity.parse('$quantity'))], {'event': eventId});
-    } on PostgrestException catch (e, st) {
-      if (e.code != DkCode.dkg03 && e.code != DkCode.dkg02) rethrow;
-      TraceLogger.instance.warn('stock', 'a consumption whose component is short moves nothing',
-          error: e, stackTrace: st);
+      await _sell([(n: 1, itemId: itemId, quantity: asked)], {'event': eventId});
     } on StockNotEnough catch (e, st) {
       TraceLogger.instance.warn('stock', 'a consumption the shelf cannot serve moves nothing',
           error: e, stackTrace: st);
@@ -497,6 +507,7 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     for (final l in lines) {
       if (itemOf(l.itemId) == null) throw StockNotEnough('line ${l.n}');
       final chosen = choose(DemoStockPlace.main, l, goods, atTill: atTill);
+      if (chosen.refusal case final refusal?) throw refusal;
       if (chosen.left > ExactQuantity.zero) throw StockNotEnough('line ${l.n}');
       goods.addAll(chosen.goods);
     }
@@ -549,15 +560,10 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     final goods = <DemoLeaving>[];
     for (final (i, l) in lines.indexed) {
       if (itemOf(l.itemId) == null) return (line: i, component: null);
-      try {
-        final asked = (n: i + 1, itemId: l.itemId, quantity: l.quantity);
-        final chosen = choose(DemoStockPlace.main, asked, goods, atTill: atTill);
-        if (chosen.left > ExactQuantity.zero) return (line: i, component: null);
-        goods.addAll(chosen.goods);
-      } on PostgrestException catch (e, st) {
-        TraceLogger.instance.warn('stock', 'a component of a sale is short', error: e, stackTrace: st);
-        return (line: i, component: e);
-      }
+      final asked = (n: i + 1, itemId: l.itemId, quantity: l.quantity);
+      final chosen = choose(DemoStockPlace.main, asked, goods, atTill: atTill);
+      if (chosen.refusal != null || chosen.left > ExactQuantity.zero) return (line: i, component: chosen.refusal);
+      goods.addAll(chosen.goods);
     }
     return null;
   }

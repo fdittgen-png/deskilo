@@ -257,23 +257,20 @@ class DemoItemCompositions implements ItemCompositions, DemoMadeOf {
   bool composed(String itemId, {DateTime? day}) => _inUse((itemId, null), day) != null;
 
   @override
-  List<DemoPart> partsOf(String itemId, ExactQuantity quantity, DateTime day) {
+  ({List<DemoPart> parts, String? unread}) partsOf(String itemId, ExactQuantity quantity, DateTime day) {
     final made = _inUse((itemId, null), day);
-    if (made == null) return [(itemId: itemId, variantId: null, quantity: quantity, revision: null)];
+    if (made == null) {
+      return (parts: [(itemId: itemId, variantId: null, quantity: quantity, revision: null)], unread: null);
+    }
     final needs = <_Goods, _Fraction>{};
     final unread = _takeApart((itemId, null), (quantity.micro, _million), needs, day);
-    if (unread != null) {
-      throw PostgrestException(
-        message: 'no conversion for the unit of a component',
-        code: DkCode.dkg02,
-        hint: _ledger.nameOf(unread) ?? unread,
-      );
-    }
-    return [
+    if (unread != null) return (parts: const [], unread: unread);
+    final parts = <DemoPart>[
       for (final MapEntry(key: (item, variant), value: (num, den)) in needs.entries)
         if (_rounded(num, den) case final micro when micro > BigInt.zero)
           (itemId: item, variantId: variant, quantity: ExactQuantity.fromMicro(micro), revision: made.revision),
     ]..sort((a, b) => a.itemId.compareTo(b.itemId));
+    return (parts: parts, unread: null);
   }
 
   /// The millionths in [num] / [den], half up.

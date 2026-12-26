@@ -119,7 +119,7 @@ class DemoDeliveryStore {
   /// Whether something of [itemId] is at [place]: of an item made of others, something of each component.
   bool _heldAt(String itemId, String place) {
     final parts = _ledger.madeOf?.partsOf(itemId, ExactQuantity.parse('1'), _ledger.today);
-    final items = parts == null ? [itemId] : [for (final p in parts) p.itemId];
+    final items = parts == null ? [itemId] : [for (final p in parts.parts) p.itemId];
     return items.every((id) => _ledger.core.held(id, place) > ExactQuantity.zero);
   }
 
@@ -241,6 +241,7 @@ class _Taking {
   void _byExpiry(int n, DemoDeliveryLine line, ExactQuantity needed) {
     final asked = (n: n, itemId: line.itemId, quantity: needed);
     final chosen = _store._ledger.choose(_from, asked, [for (final p in parts) p.goods]);
+    if (chosen.refusal case final refusal?) throw refusal;
     for (final g in chosen.goods) {
       parts.add((lineId: line.lineId, tag: null, goods: g));
     }

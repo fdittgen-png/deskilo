@@ -19,8 +19,9 @@ abstract interface class DemoMadeOf {
   bool composed(String itemId, {DateTime? day});
 
   /// What [quantity] of [itemId] takes on [day]: the item itself for a plain one, else its components over all levels,
-  /// rounded to six decimals, without those that come to nothing.
-  List<DemoPart> partsOf(String itemId, ExactQuantity quantity, DateTime day);
+  /// rounded to six decimals, without those that come to nothing. With a component whose unit has no conversion any more
+  /// it has no parts and names that component as `unread`.
+  ({List<DemoPart> parts, String? unread}) partsOf(String itemId, ExactQuantity quantity, DateTime day);
 }
 
 /// A sold line the stock cannot serve: its index, and the refusal that names the component when one is short.
