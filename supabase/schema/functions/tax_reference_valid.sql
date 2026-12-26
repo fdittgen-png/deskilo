@@ -61,11 +61,12 @@ begin
                   and (p_value ->> 'charge_cents') ~ '^[1-9][0-9]*$')), false);
     when 'tax_point' then
       if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['standard', 'invoice_option', 'cash_option', 'cash_backstop'])) then return false; end if;
+                  where k <> all (array['standard', 'invoice_option', 'cash_option', 'cash_backstop', 'goods'])) then return false; end if;
       return coalesce((p_value ->> 'standard') = any (array['invoice', 'receipt', 'service_period', 'earlier_of'])
          and jsonb_typeof(p_value -> 'invoice_option') = 'boolean'
          and jsonb_typeof(p_value -> 'cash_option') = 'boolean'
-         and (p_value ->> 'cash_backstop') = any (array['none', 'end_of_following_year', 'one_year_after_issue']), false);
+         and (p_value ->> 'cash_backstop') = any (array['none', 'end_of_following_year', 'one_year_after_issue'])
+         and (not p_value ? 'goods' or p_value -> 'goods' = '"delivery"'::jsonb), false);
     when 'mandate' then
       if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['duty', 'from'])) then return false; end if;
       if (p_value ->> 'duty') <> all (array['receive_all', 'issue_large', 'issue_all', 'e_reporting', 'invoice_records'])

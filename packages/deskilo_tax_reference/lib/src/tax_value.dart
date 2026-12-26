@@ -67,6 +67,7 @@ sealed class TaxValue {
           invoiceOption: r.boolOr('invoice_option', fallback: false),
           cashOption: r.boolOr('cash_option', fallback: true),
           cashBackstop: r.stringOr('cash_backstop', 'none'),
+          goods: r.stringOr('goods', ''),
         ),
       TaxDomain.mandate => MandateValue(
           duty: r.string('duty'),
@@ -257,18 +258,25 @@ class ThresholdValue extends TaxValue {
 /// `tax_point`: {standard, invoice_option, cash_option, cash_backstop} --
 /// [standard] is `invoice`, `receipt`, `service_period` or `earlier_of`;
 /// [cashBackstop] `none`, `end_of_following_year` or `one_year_after_issue`.
+/// `goods: "delivery"` is there only where goods sold are dated apart from
+/// services; a country without it has one rule for both.
 class TaxPointValue extends TaxValue {
   const TaxPointValue({
     required this.standard,
     this.invoiceOption = false,
     this.cashOption = true,
     this.cashBackstop = 'none',
+    this.goods = '',
   });
 
   final String standard;
   final bool invoiceOption;
   final bool cashOption;
   final String cashBackstop;
+
+  /// When the tax on goods sold falls due: `delivery`, or empty for the rule
+  /// of [standard].
+  final String goods;
 
   @override
   TaxDomain get domain => TaxDomain.taxPoint;
@@ -279,6 +287,7 @@ class TaxPointValue extends TaxValue {
         'invoice_option': invoiceOption,
         'cash_option': cashOption,
         'cash_backstop': cashBackstop,
+        if (goods.isNotEmpty) 'goods': goods,
       };
 }
 

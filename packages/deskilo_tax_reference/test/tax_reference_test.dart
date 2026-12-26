@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #3401 -- the data model stands alone: a set resolves a row by date and its
 // revision changes with the rows. The detailed tests stay in the application.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:test/test.dart';
 
@@ -63,5 +64,15 @@ void main() {
     ]);
     expect(set.rows.single.value, isA<WithdrawalPeriodValue>());
     expect(set.rows.single.value.toJson(), value);
+  });
+
+  test('the day the tax on goods falls due is written only where a country dates goods apart', () {
+    const apart = TaxPointValue(standard: 'receipt', invoiceOption: true, cashOption: false, goods: 'delivery');
+    const one = TaxPointValue(standard: 'receipt', invoiceOption: true, cashOption: false);
+    expect(apart.toJson()['goods'], 'delivery');
+    expect(one.toJson().containsKey('goods'), isFalse);
+    final read = TaxValue.parse(TaxDomain.taxPoint, JsonReader(apart.toJson(), context: 'tax_reference'));
+    expect((read as TaxPointValue).goods, 'delivery');
+    expect((TaxValue.parse(TaxDomain.taxPoint, JsonReader(one.toJson(), context: 'tax_reference')) as TaxPointValue).goods, isEmpty);
   });
 }
