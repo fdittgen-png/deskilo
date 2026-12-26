@@ -13033,6 +13033,39 @@
       }
     }
   },
+  "businessActivitiesHint": "Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.",
+  "@businessActivitiesHint": {
+    "description": "the kinds of activity ticked beside the kind of business"
+  },
+  "businessActivitiesNotSaved": "Not saved: {names}. The reason stands beside each one.",
+  "@businessActivitiesNotSaved": {
+    "description": "the kinds of activity ticked beside the kind of business",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "businessActivitiesTitle": "Which activities do you give?",
+  "@businessActivitiesTitle": {
+    "description": "the kinds of activity ticked beside the kind of business"
+  },
+  "businessActivityNameWithKind": "{starter} ({kind})",
+  "@businessActivityNameWithKind": {
+    "description": "the name of a category a kind of activity starts with, with its kind behind it, where another kind has the same name",
+    "placeholders": {
+      "starter": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "businessActivityThere": "Already there",
+  "@businessActivityThere": {
+    "description": "the kinds of activity ticked beside the kind of business"
+  },
   "businessContractCommitmentsIntro": "What the contract expects at each due date and the supplier's bills matched to it. A matched bill replaces its expectation: it never adds a second cost.",
   "@businessContractCommitmentsIntro": {
     "description": "#5203 Intro of the commitments of a contract the business pays itself (telephone, internet, insurance)."
@@ -13237,6 +13270,10 @@
         "type": "String"
       }
     }
+  },
+  "businessKindIsSaved": "The kind of business is saved.",
+  "@businessKindIsSaved": {
+    "description": "the kinds of activity ticked beside the kind of business"
   },
   "businessKindKeepPlaces": "{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}",
   "@businessKindKeepPlaces": {
@@ -71491,6 +71528,222 @@
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
     "description": "#3630 the rooms and practitioners editors: sessionSaveFailed"
+  },
+  "sessionStarterAdults": "Adults",
+  "@sessionStarterAdults": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterAdvanced": "Advanced",
+  "@sessionStarterAdvanced": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBaking": "Baking",
+  "@sessionStarterBaking": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBallet": "Ballet",
+  "@sessionStarterBallet": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBallroom": "Ballroom dancing",
+  "@sessionStarterBallroom": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBasics": "Basics",
+  "@sessionStarterBasics": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBeard": "Beard",
+  "@sessionStarterBeard": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterBeginners": "Beginners",
+  "@sessionStarterBeginners": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterCareer": "Career",
+  "@sessionStarterCareer": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterCatchingUp": "Catching up",
+  "@sessionStarterCatchingUp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterChildren": "Children",
+  "@sessionStarterChildren": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterClassic": "Classic massage",
+  "@sessionStarterClassic": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterColour": "Colour",
+  "@sessionStarterColour": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterConversation": "Conversation",
+  "@sessionStarterConversation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterCouples": "Couples",
+  "@sessionStarterCouples": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterDrawing": "Drawing",
+  "@sessionStarterDrawing": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterEndurance": "Endurance",
+  "@sessionStarterEndurance": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterExamPreparation": "Exam preparation",
+  "@sessionStarterExamPreparation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterExerciseTherapy": "Exercise therapy",
+  "@sessionStarterExerciseTherapy": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFaceCare": "Face care",
+  "@sessionStarterFaceCare": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFirstAssessment": "First assessment",
+  "@sessionStarterFirstAssessment": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFirstConsultation": "First consultation",
+  "@sessionStarterFirstConsultation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterFollowUp": "Follow-up",
+  "@sessionStarterFollowUp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterGroups": "Groups",
+  "@sessionStarterGroups": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterGuitar": "Guitar",
+  "@sessionStarterGuitar": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHairCare": "Hair care",
+  "@sessionStarterHairCare": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHairRemoval": "Hair removal",
+  "@sessionStarterHairRemoval": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHaircut": "Haircut",
+  "@sessionStarterHaircut": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterHomeworkHelp": "Homework help",
+  "@sessionStarterHomeworkHelp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterIndividual": "Individual sessions",
+  "@sessionStarterIndividual": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterIntermediate": "Intermediate",
+  "@sessionStarterIntermediate": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterMakeUp": "Make-up",
+  "@sessionStarterMakeUp": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterManicure": "Manicure",
+  "@sessionStarterManicure": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterManualTherapy": "Manual therapy",
+  "@sessionStarterManualTherapy": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterMobility": "Mobility",
+  "@sessionStarterMobility": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterModern": "Modern dance",
+  "@sessionStarterModern": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterNailArt": "Nail art",
+  "@sessionStarterNailArt": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPainting": "Painting",
+  "@sessionStarterPainting": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPedicure": "Pedicure",
+  "@sessionStarterPedicure": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPersonal": "Personal growth",
+  "@sessionStarterPersonal": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPiano": "Piano",
+  "@sessionStarterPiano": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterPottery": "Pottery",
+  "@sessionStarterPottery": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterRelaxation": "Relaxation",
+  "@sessionStarterRelaxation": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterRoadSigns": "Road signs",
+  "@sessionStarterRoadSigns": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSelfDefence": "Self-defence",
+  "@sessionStarterSelfDefence": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSewing": "Sewing",
+  "@sessionStarterSewing": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterShave": "Shave",
+  "@sessionStarterShave": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSinging": "Singing",
+  "@sessionStarterSinging": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterSports": "Sports",
+  "@sessionStarterSports": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterStrength": "Strength",
+  "@sessionStarterStrength": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterStyling": "Styling",
+  "@sessionStarterStyling": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterTeams": "Teams",
+  "@sessionStarterTeams": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterWeight": "Weight",
+  "@sessionStarterWeight": {
+    "description": "the name of a category a kind of activity starts with"
+  },
+  "sessionStarterWorldCuisine": "World cuisine",
+  "@sessionStarterWorldCuisine": {
+    "description": "the name of a category a kind of activity starts with"
   },
   "sessionSubscriptionCancelledFrom": "Cancelled from {date}",
   "@sessionSubscriptionCancelledFrom": {

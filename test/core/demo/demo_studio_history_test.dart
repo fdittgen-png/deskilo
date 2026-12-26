@@ -18,7 +18,8 @@ import 'package:deskilo/core/demo/seed/demo_course_features.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours, demoStudioMovedFriday;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' 
     show demoSessionProducts, demoSessionTimetable, demoStudioHeldBy, demoStudioKindOf, demoStudioUseId;
-import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseEntryId;
+import 'package:deskilo/core/demo/seed/demo_studio_activities.dart' show demoStudioFrenchClassId;
+import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseServiceId;
 import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
@@ -314,8 +315,9 @@ void main() {
       test('gives every class of the timetable on every open day, and no other', () {
         final entries = {
           for (final e in demoSessionTimetable(today)[demoStudioSpaceId]!)
-            // nobody had asked for the class on request before the days that come
-            if (e.id != demoStudioCourseEntryId && e.serviceId != demoInversionsServiceId) e.weekday: e,
+            // nobody had asked for the class on request before the days that come, and the French is still to start
+            if (!const {demoStudioCourseServiceId, demoInversionsServiceId, demoStudioFrenchClassId}.contains(e.serviceId))
+              e.weekday: e,
         };
         expect(entries, hasLength(5));
         final open = [

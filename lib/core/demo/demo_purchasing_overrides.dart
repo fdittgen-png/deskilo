@@ -14,13 +14,14 @@ import 'data/demo_take_on_domain.dart' show InMemoryTakeOnRepository, takeOnExam
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
 import 'demo_fixture.dart';
-import 'demo_space_ids.dart' show demoFreelancerSpaceId;
+import 'demo_space_ids.dart' show demoFreelancerSpaceId, demoStudioSpaceId;
 import 'demo_space_pick.dart';
 import 'routing/demo_decision_facts.dart';
 import 'routing/demo_routing_features.dart'
     show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
 import 'routing/demo_take_on.dart';
 import 'seed/demo_purchase_seed.dart';
+import 'seed/demo_studio_activities.dart' show demoStudioActivities;
 
 /// The space whose approvals are asked for; Leipzig has none to give.
 String _approvalSpace(Ref ref) => switch (demoOpenSpace(ref)) {
@@ -58,6 +59,7 @@ List<Override> demoPurchasingOverrides(
       return InMemoryServiceCategories.starter(
         id,
         id == demoFreelancerSpaceId ? const ['Consulting', 'Workshops', 'Training'] : const ['Desks', 'Rooms', 'Events'],
+        activities: id == demoStudioSpaceId ? demoStudioActivities : const [],
       );
     }),
     // #4532 -- the business's accounting export profiles, kept in memory

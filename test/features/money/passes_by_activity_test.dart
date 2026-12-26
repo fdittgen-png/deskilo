@@ -2,8 +2,8 @@
 //
 // The passes of a business under the activity they are for: the order of the groups, a pass for several activities, for
 // everything or for a category that is none, a retired activity, and the cases in which nothing stands over the list.
+import 'package:deskilo/features/money/domain/passes_by_activity.dart';
 import 'package:deskilo/features/money/domain/service_category.dart';
-import 'package:deskilo/features/sessions/domain/passes_by_activity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A category called [id]; an activity with the kind [variant].

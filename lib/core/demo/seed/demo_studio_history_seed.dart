@@ -18,7 +18,8 @@ import 'demo_class_bookings.dart' show demoInversionsServiceId, demoSessionIdOf;
 import 'demo_course_features.dart' show TimetableEntry;
 import 'demo_session_facts.dart' show demoSessionCancelHours, demoStudioMovedFriday, demoStudioMovedSaturday;
 import 'demo_session_seed.dart' show demoSessionProducts, demoSessionTimetable;
-import 'demo_studio_course.dart' show demoStudioCourseEntryId;
+import 'demo_studio_activities.dart' show demoStudioFrenchClassId;
+import 'demo_studio_course.dart' show demoStudioCourseServiceId;
 
 /// The currency of everything the studio sells.
 const _currency = 'GBP';
@@ -619,8 +620,10 @@ class _HistoryBuilder {
   DemoStudioHistory build() {
     final entries = {
       for (final e in demoSessionTimetable(today)[demoStudioSpaceId]!)
-        // the class on request began last month and has had nobody yet: its first place is one of the coming days
-        if (e.id != demoStudioCourseEntryId && e.serviceId != demoInversionsServiceId) e.weekday: e,
+        // the class on request began last month and has had nobody yet: its first place is one of the coming days; the
+        // French is still to start
+        if (!const {demoStudioCourseServiceId, demoInversionsServiceId, demoStudioFrenchClassId}.contains(e.serviceId))
+          e.weekday: e,
     };
     final closed = {for (final c in demoStudioClosedDays(today)) _number(c.day)};
     // named as the walk of the timetable names it, so that last week's classes are the same ones on every page
