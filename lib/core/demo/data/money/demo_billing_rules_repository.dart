@@ -268,7 +268,13 @@ class DemoBillingRun {
   }
 
   /// Keeps one row per customer, month and kind, with the reason of the last try.
-  void _keep(DemoBilledCustomer member, String period, NotIssuedKind what, NotIssuedReason reason, List<String> detail) {
+  void _keep(
+    DemoBilledCustomer member,
+    String period,
+    NotIssuedKind what,
+    NotIssuedReason reason,
+    List<String> detail,
+  ) {
     final row = NotIssued(
       memberId: member.id,
       name: source?.name(member.id) ?? '',
