@@ -23,6 +23,7 @@ import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/backend/personal_home.dart';
 import 'package:deskilo/core/backend/personal_home_providers.dart';
+import 'package:deskilo/core/cache/read_retry.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/discovery_paging.dart';
@@ -145,6 +146,8 @@ const _personalHome = {
 
 ProviderContainer _container(_Network network) {
   final c = ProviderContainer(
+    // the app's own rule: the default of the package tries a refusal ten times, for 38 seconds
+    retry: readRetry,
     overrides: [
       personalClientProvider.overrideWithValue(network.client()),
       publicTransportProvider.overrideWithValue(network.transport),
