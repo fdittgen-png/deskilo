@@ -262,32 +262,50 @@ class RecordsQuery {
   );
 }
 
+/// How well a row answers what is typed, where a list says so itself: the lowest first, null for a row that is not found.
+typedef RecordRank<T> = int? Function(T row, String typed);
+
+/// The place of [row] among the rows [typed] finds: what [rankOf] says, else 0 where [searchText] holds the typed text;
+/// null when it is not found.
+int? _rankOf<T>(T row, String typed, {required String Function(T row) searchText, RecordRank<T>? rankOf}) {
+  final text = typed.trim();
+  if (text.isEmpty) return 0;
+  if (rankOf != null) return rankOf(row, text);
+  return foldForSearch(searchText(row)).contains(foldForSearch(text)) ? 0 : null;
+}
+
 /// The rows [query] keeps of [rows], in its order. [searchText] is what a
-/// typed text is looked for in.
+/// typed text is looked for in; [rankOf], where a list gives it, decides
+/// instead which rows are found and which of them come first.
 List<T> queryRows<T>(
   List<T> rows,
   RecordsQuery query, {
   required String Function(T row) searchText,
+  RecordRank<T>? rankOf,
   required List<RecordChip<T>> chips,
   required List<RecordColumn<T>> columns,
 }) {
-  final needle = foldForSearch(query.text.trim());
   final chip = chips.where((c) => c.id == query.chip).firstOrNull;
-  final kept = [
-    for (final r in rows)
-      if ((needle.isEmpty || foldForSearch(searchText(r)).contains(needle)) &&
-          (chip == null || chip.keeps(r)))
-        r,
-  ];
+  final kept = <T>[];
+  final ranks = <int>[];
+  for (final r in rows) {
+    if (chip != null && !chip.keeps(r)) continue;
+    final rank = _rankOf(r, query.text, searchText: searchText, rankOf: rankOf);
+    if (rank == null) continue;
+    kept.add(r);
+    ranks.add(rank);
+  }
   final sortBy = columns
       .where((c) => c.id == query.sortColumn && c.sortKey != null)
       .firstOrNull
       ?.sortKey;
-  if (sortBy != null) {
-    // Stable: equal keys keep the order the rows came in.
+  if (sortBy != null || ranks.any((rank) => rank != 0)) {
+    // Stable: equal keys keep the order the rows came in. The rank goes before the column, whichever way that is sorted.
     final indexed = [for (final (i, r) in kept.indexed) (i, r)]
       ..sort((a, b) {
-        final c = sortBy(a.$2).compareTo(sortBy(b.$2));
+        final rank = ranks[a.$1].compareTo(ranks[b.$1]);
+        if (rank != 0) return rank;
+        final c = sortBy == null ? 0 : sortBy(a.$2).compareTo(sortBy(b.$2));
         final order = query.ascending ? c : -c;
         return order != 0 ? order : a.$1.compareTo(b.$1);
       });
@@ -301,15 +319,15 @@ Map<String, int> chipCounts<T>(
   List<T> rows,
   String text, {
   required String Function(T row) searchText,
+  RecordRank<T>? rankOf,
   required List<RecordChip<T>> chips,
 }) {
-  final needle = foldForSearch(text.trim());
   final matching = [
     for (final r in rows)
-      if (needle.isEmpty || foldForSearch(searchText(r)).contains(needle)) r,
+      if (_rankOf(r, text, searchText: searchText, rankOf: rankOf) != null) r,
   ];
   // a source's own count holds for the whole list; typed text narrows the rows, which are counted then
-  return {for (final c in chips) c.id: (needle.isEmpty ? c.total : null) ?? matching.where(c.keeps).length};
+  return {for (final c in chips) c.id: (text.trim().isEmpty ? c.total : null) ?? matching.where(c.keeps).length};
 }
 
 /// What a total adds up: the rows shown, or the selection.

@@ -16,8 +16,9 @@ import '../core/navigation/routes.dart';
 import '../core/trace/refusal_action.dart';
 import '../core/ui/app_snack.dart';
 import '../features/workspace/domain/workspace_feature.dart';
-import '../features/workspace/presentation/feature_names.dart';
+import '../features/workspace/presentation/feature_off_refusal_words.dart';
 import '../features/workspace/presentation/screens/features_screen.dart';
+import '../features/workspace/presentation/widgets/switched_off_notice.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_roles_providers.dart';
 import '../l10n/app_localizations.dart';
@@ -41,13 +42,7 @@ String closedPageText(
   if (closed.reason == RouteRefusal.notOpen || feature == null) {
     return l10n.closedPageNotOpen;
   }
-  final name = featureName(l10n, feature);
-  return switch (business) {
-    null when askOwner => l10n.closedPageFunctionOffAskOwner(name),
-    null => l10n.closedPageFunctionOff(name),
-    _ when askOwner => l10n.closedPageFunctionOffInAskOwner(name, business),
-    _ => l10n.closedPageFunctionOffIn(name, business),
-  };
+  return functionOffText(l10n, feature, business: business, askOwner: askOwner);
 }
 
 /// The reason a redirect refused the last page asked for, until it is said.
@@ -99,11 +94,13 @@ class _ClosedPageNoticeHostState extends ConsumerState<ClosedPageNoticeHost> {
   void initState() {
     super.initState();
     _notices.addListener(_held);
+    FeatureOffRefusal.readWith(_factsOf);
   }
 
   @override
   void dispose() {
     _notices.removeListener(_held);
+    FeatureOffRefusal.stopReadingWith(_factsOf);
     super.dispose();
   }
 
@@ -123,27 +120,22 @@ class _ClosedPageNoticeHostState extends ConsumerState<ClosedPageNoticeHost> {
     if (held == null) return;
     final l10n = at.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
-    final feature = switch (held.feature) {
-      // A function stored on beneath one that is off reads "On" in Features:
-      // the one to switch on is the one it needs.
-      final off? when workspace != null => switchKeepingOff(
-        resolveEnabledFeatures(workspace.featureFlags),
-        off,
-      ),
-      final off => off,
+    final facts = switch (held.feature) {
+      final off? => _factsOf(off),
+      null => null,
     };
+    final feature = facts?.toSwitchOn;
     final business = workspace?.name.trim() ?? '';
-    final maySwitchOn = mayOpen(Routes.features, ref.read(myPermissionsProvider));
     AppSnack.info(
       at,
       closedPageText(
         l10n,
         (reason: held.reason, feature: feature),
         business: business.isEmpty ? null : business,
-        askOwner: !maySwitchOn && _rightsRead,
+        askOwner: facts?.askOwner ?? false,
       ),
       replace: true,
-      wayOut: feature == null || !maySwitchOn
+      wayOut: feature == null || !facts!.may
           ? null
           : RefusalAction.open(
               l10n.closedPageSwitchOn,
@@ -152,11 +144,25 @@ class _ClosedPageNoticeHostState extends ConsumerState<ClosedPageNoticeHost> {
     );
   }
 
+  /// Who may switch [off] on, and which function that is: one stored on
+  /// beneath another that is off reads "On" in Features, and the one to switch
+  /// on is the one it needs.
+  FeatureOffFacts _factsOf(WorkspaceFeature off) {
+    final workspace = ref.read(currentWorkspaceProvider).value;
+    final may = mayOpen(Routes.features, ref.read(myPermissionsProvider));
+    return (
+      toSwitchOn: workspace == null ? off : switchKeepingOff(resolveEnabledFeatures(workspace.featureFlags), off),
+      may: may,
+      askOwner: !may && _rightsRead,
+    );
+  }
+
   /// Whether the person's rights are known: until then nobody holds any, and
   /// an owner would be told to ask the owner.
-  bool get _rightsRead =>
-      ref.read(myMemberProvider).value != null &&
-      !ref.read(workspaceRoleAssignmentsProvider).isLoading;
+  bool get _rightsRead => rightsRead(
+    memberRead: ref.read(myMemberProvider).value != null,
+    rolesLoading: ref.read(workspaceRoleAssignmentsProvider).isLoading,
+  );
 
   @override
   Widget build(BuildContext context) => widget.child;

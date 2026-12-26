@@ -205,7 +205,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matrice centrale ruolo→permesso: il proprietario decide quale permesso spetta a quale ruolo; gli altri leggono i propri. Disattivata, valgono semplicemente i valori predefiniti.",
+  "featureRoleManagementDesc": "La matrice centrale ruolo→permesso: il proprietario decide quale permesso spetta a quale ruolo; gli altri leggono i propri.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },

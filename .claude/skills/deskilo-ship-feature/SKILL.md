@@ -49,7 +49,7 @@ those files own (#5035):
 ```sh
 dart run tool/new_feature.dart <key> --part records [--requires salesOrders] --surface money \
   --process billingPayments/invoicing --level money/invoices --name "…" --description "…" \
-  [--default-on] [--migration supabase/migrations/NNNN_name.sql]
+  --when-off "shown:…"|"keeps:…"|"refuses:fn1,fn2:…" [--default-on] [--migration supabase/migrations/NNNN_name.sql]
 ```
 
 It checks every argument before it writes: a refusal (exit 2) names the wrong one and nothing was written. The flag is
@@ -77,6 +77,7 @@ off by default and declared beta. Without `--migration` it prints the statements
 - `workspace_feature.dart`: the value, at the end of the enum.
 - `feature_manifest_<part>.dart`: what the flag requires, its default, and the migration that registers it (`since:`).
 - `feature_names.dart` and `feature_copy.dart`: its name and its description, both from the ARB fragments.
+- `feature_when_off_<part>.dart`: what goes, stays or is refused when it is off (`--when-off`); a `keeps:` flag also needs its own sentence ×5.
 - `workspace_process.dart`: the subprocess it belongs to; `levels/`: the setup level that lists it.
 - `feature_lifecycle.dart` (#1850): unreviewed until a review names evidence ids from
   `docs/product/capabilities.json`; maturity never gates anything. A removed flag's key moves to

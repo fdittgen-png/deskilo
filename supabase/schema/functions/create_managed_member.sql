@@ -15,6 +15,10 @@ begin
   if not public.has_permission(p_workspace_id, 'manageMembers') then
     raise exception 'only admins may add managed profiles' using errcode = 'DKN01';
   end if;
+  perform public.require_feature(p_workspace_id, 'managedProfiles');
+  if public.managed_access_names_somebody(p_access) then
+    perform public.require_feature(p_workspace_id, 'managedProfileAccess');
+  end if;
   if v_share < 0 or v_share > 100 then
     raise exception 'pct out of range' using errcode = 'DKN02', detail = 'share';
   end if;

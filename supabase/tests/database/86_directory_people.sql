@@ -9,9 +9,9 @@ select ('00000000-0000-4000-8000-0000001791' || suffix)::uuid,
   '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
   suffix || '@directory.deskilo.test', '', now(), now(), now()
 from unnest(array['a1','a2','a3']) suffix;
-insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment)
+insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags)
 select ('00000000-0000-4000-8000-0000001791' || suffix)::uuid,
-  'Directory fixture','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000001791a1','dev'
+  'Directory fixture','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000001791a1','dev','{"membersDirectory": true, "managedProfiles": true}'
 from unnest(array['b1','b2']) suffix;
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin)
 values ('00000000-0000-4000-8000-0000001791c1','00000000-0000-4000-8000-0000001791b1','00000000-0000-4000-8000-0000001791a1',true,true),

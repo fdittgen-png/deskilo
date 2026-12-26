@@ -16,8 +16,9 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_schema_providers.dart';
-import '../feature_copy.dart';
 import '../feature_names.dart';
+import '../feature_row_text.dart';
+import '../start_features.dart';
 import '../widgets/feature_capability_list.dart';
 import '../widgets/feature_maturity_badge.dart';
 import '../widgets/feature_switch_flow.dart';
@@ -136,22 +137,17 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
     // headings and the empty state can both ask "did anything survive".
     // #4875 -- the features the processes count, no more.
     final hidden = notSelectableIn(workspace?.countryCode, raw, asked: widget.asked);
+    final start = watchStartFeatures(ref, workspace);
     final (:rows, :changedCount) = featureSwitchRows(
       featureManifest.values.where((e) => !hidden.containsKey(e.feature)),
-      raw: raw,
+      changed: (entry) => featureChanged(entry, raw: raw, start: start),
       query: _query,
       changedOnly: _changedOnly,
       maturityMatches: (entry) => featureMaturityFilterMatches(
         _maturity,
         featureAssessmentOf(entry.feature, assessments: widget.assessments),
       ),
-      textOf: (entry) => (
-        name: featureName(l10n, entry.feature),
-        description: featureDescription(l10n, entry.feature),
-        requires: entry.requires == null
-            ? null
-            : l10n.featureRequires(featureName(l10n, entry.requires!)),
-      ),
+      textOf: (entry) => featureRowText(l10n, entry),
     );
 
     final desk =
@@ -206,6 +202,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                       child: FeaturesTable(
                         key: const ValueKey('features-table'),
                         raw: raw,
+                        start: start,
                         assessments: widget.assessments,
                         query: _search.text,
                         onQuery: _keepSearch,
@@ -239,6 +236,8 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                       country: workspace.countryCode,
                       schema: ref.watch(currentWorkspaceSchemaProvider),
                       assessments: widget.assessments,
+                      // the best answer to a typed word comes first, wherever it shows up
+                      surfaceHeadings: _query.isEmpty,
                       // Hidden while filtering: somebody who typed a name
                       // is past being introduced. The list takes the
                       // answer, not the filter state — "is the owner

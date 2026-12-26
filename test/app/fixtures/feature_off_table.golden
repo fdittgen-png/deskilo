@@ -1,0 +1,1344 @@
+calendarTab:
+  page closes: /calendar -> /workspace-overview
+  page closes: /events -> /messages
+  page opens: /messages
+  menu goes: drawer-tab-1
+  menu goes: drawer-session-planner
+  menu comes: drawer-nav-messages
+  menu comes: drawer-events
+  search goes: page:drawer-tab-1
+  search goes: page:drawer-session-planner
+  search comes: page:drawer-nav-messages
+  search comes: page:drawer-events
+eventsTab:
+  page closes: /events -> /messages
+  page opens: /messages
+  menu comes: drawer-nav-messages
+  search comes: page:drawer-nav-messages
+moneyTab:
+  page closes: /absences/sessions -> /workspace-overview
+  page closes: /accessories -> /workspace-overview
+  page closes: /accounting/connected -> /workspace-overview
+  page closes: /bi/classes -> /bi
+  page closes: /bi/passes -> /bi
+  page closes: /billing -> /workspace-overview
+  page closes: /einvoice-config -> /workspace-overview
+  page closes: /invoice-register -> /workspace-overview
+  page closes: /invoices -> /workspace-overview
+  page closes: /invoices/:id -> /workspace-overview
+  page closes: /invoices/customer/:id -> /workspace-overview
+  page closes: /invoices/to-match/:id -> /workspace-overview
+  page closes: /invoicing/standalone/new -> /workspace-overview
+  page closes: /invoicing/wizard -> /workspace-overview
+  page closes: /legal-identity -> /workspace-overview
+  page closes: /members/plans -> /members
+  page closes: /members/plans/:id -> /members
+  page closes: /money -> /workspace-overview
+  page closes: /money/accounting -> /workspace-overview
+  page closes: /money/accounting-export-profiles -> /workspace-overview
+  page closes: /money/accounting/chart -> /workspace-overview
+  page closes: /money/accounting/exports -> /workspace-overview
+  page closes: /money/bank -> /workspace-overview
+  page closes: /money/bank-accounts -> /workspace-overview
+  page closes: /money/cash -> /workspace-overview
+  page closes: /money/catalogue -> /workspace-overview
+  page closes: /money/customer-groups -> /workspace-overview
+  page closes: /money/customers -> /workspace-overview
+  page closes: /money/engagements -> /workspace-overview
+  page closes: /money/engagements/:id -> /workspace-overview
+  page closes: /money/fee-statements -> /workspace-overview
+  page closes: /money/fee-statements/:supplierId -> /workspace-overview
+  page closes: /money/guest-passes -> /workspace-overview
+  page closes: /money/orders -> /workspace-overview
+  page closes: /money/orders/:id -> /workspace-overview
+  page closes: /money/orders/:id/edit -> /workspace-overview
+  page closes: /money/payment-term-profiles -> /workspace-overview
+  page closes: /money/payments -> /workspace-overview
+  page closes: /money/projects -> /workspace-overview
+  page closes: /money/projects/:id -> /workspace-overview
+  page closes: /money/projects/:id/schedule -> /workspace-overview
+  page closes: /money/purchase-orders -> /workspace-overview
+  page closes: /money/purchase-orders/:id/edit -> /workspace-overview
+  page closes: /money/purchase-orders/new -> /workspace-overview
+  page closes: /money/purchase-orders/order/:id -> /workspace-overview
+  page closes: /money/purchases -> /workspace-overview
+  page closes: /money/purchases/approvals -> /workspace-overview
+  page closes: /money/purchases/doc/:id -> /workspace-overview
+  page closes: /money/quotes -> /workspace-overview
+  page closes: /money/quotes/:id -> /workspace-overview
+  page closes: /money/quotes/:id/edit -> /workspace-overview
+  page closes: /money/recurring-costs -> /workspace-overview
+  page closes: /money/recurring-costs/:id -> /workspace-overview
+  page closes: /money/repartition -> /workspace-overview
+  page closes: /money/repartition-wizard -> /workspace-overview
+  page closes: /money/sales -> /workspace-overview
+  page closes: /money/service-categories -> /workspace-overview
+  page closes: /money/settlement -> /workspace-overview
+  page closes: /money/status -> /workspace-overview
+  page closes: /money/supplier-contact-roles -> /workspace-overview
+  page closes: /money/suppliers -> /workspace-overview
+  page closes: /money/suppliers/:id -> /workspace-overview
+  page closes: /money/vat-filing-profiles -> /workspace-overview
+  page closes: /payment-config -> /workspace-overview
+  page closes: /payment-methods -> /workspace-overview
+  page closes: /projects -> /workspace-overview
+  page closes: /report-editor -> /workspace-overview
+  page closes: /services -> /workspace-overview
+  page closes: /sessions/appointment -> /workspace-overview
+  page closes: /sessions/appointment/client -> /workspace-overview
+  page closes: /sessions/book -> /workspace-overview
+  page closes: /sessions/customers -> /workspace-overview
+  page closes: /sessions/held -> /workspace-overview
+  page closes: /sessions/my-fees -> /workspace-overview
+  page closes: /sessions/my-rooms -> /workspace-overview
+  page closes: /sessions/practitioners -> /workspace-overview
+  page closes: /sessions/products -> /workspace-overview
+  page closes: /sessions/rooms -> /workspace-overview
+  page closes: /sessions/roster -> /workspace-overview
+  page closes: /sessions/roster/:sessionId -> /workspace-overview
+  page closes: /sessions/timetable -> /workspace-overview
+  page closes: /settings/devices -> /settings
+  page closes: /settings/master-data/files -> /settings/master-data
+  page closes: /settings/master-data/files/:id -> /settings/master-data
+  page closes: /settings/number-sequences -> /settings
+  page closes: /settings/payment-terms -> /settings
+  page closes: /stock -> /reserve
+  page closes: /stock/counts -> /reserve
+  page closes: /stock/cycle-counts -> /reserve
+  page closes: /stock/cycle-counts/:taskId -> /reserve
+  page closes: /stock/expiry -> /reserve
+  page closes: /stock/groups -> /reserve
+  page closes: /stock/items -> /reserve
+  page closes: /stock/items/:itemId -> /reserve
+  page closes: /stock/movements -> /reserve
+  page closes: /stock/movements/:id -> /reserve
+  page closes: /stock/opening -> /reserve
+  page closes: /stock/places -> /reserve
+  page closes: /stock/reorder -> /reserve
+  page closes: /stock/settings -> /reserve
+  page closes: /stock/transfers -> /reserve
+  page closes: /stock/units -> /reserve
+  page closes: /stock/value -> /reserve
+  page closes: /stock/where/:itemId -> /reserve
+  page closes: /suppliers -> /workspace-overview
+  page closes: /till -> /workspace-overview
+  page closes: /till/categories -> /workspace-overview
+  page closes: /till/day -> /workspace-overview
+  page closes: /till/drawer -> /workspace-overview
+  page closes: /till/journal -> /workspace-overview
+  page closes: /till/layout/:tillId -> /workspace-overview
+  page closes: /till/reasons -> /workspace-overview
+  page closes: /till/receipts -> /workspace-overview
+  page closes: /vat -> /workspace-overview
+  page closes: /vat-declarations -> /workspace-overview
+  page closes: /vat-declarations/:id -> /workspace-overview
+  menu goes: drawer-session-timetable
+  menu goes: drawer-till
+  menu goes: drawer-nav-classes
+  menu goes: drawer-tab-3
+  menu goes: drawer-reports-finance
+  menu goes: drawer-reports-templates
+  menu goes: drawer-session-roster
+  menu goes: drawer-session-my-rooms
+  menu goes: drawer-session-customers
+  menu goes: drawer-session-planner
+  menu goes: drawer-session-rooms
+  menu goes: drawer-session-practitioners
+  menu goes: drawer-session-products
+  menu goes: drawer-quotes
+  menu goes: drawer-orders
+  menu goes: drawer-projects
+  menu goes: drawer-invoices
+  menu goes: drawer-till-drawer
+  menu goes: drawer-engagements
+  menu goes: drawer-guest-passes
+  menu goes: drawer-billing-customers
+  menu goes: drawer-invoice-register
+  menu goes: drawer-services
+  menu goes: drawer-accessories
+  menu goes: drawer-billing
+  menu goes: drawer-payment-methods
+  menu goes: drawer-payment-config
+  menu goes: drawer-purchases
+  menu goes: drawer-purchase-orders
+  menu goes: drawer-purchase-approvals
+  menu goes: drawer-suppliers
+  menu goes: drawer-recurring-costs
+  menu goes: drawer-fee-statements
+  menu goes: drawer-stock
+  menu goes: drawer-stock-transfers
+  menu goes: drawer-stock-counts
+  menu goes: drawer-stock-cycle-counts
+  menu goes: drawer-stock-reorder
+  menu goes: drawer-stock-items
+  menu goes: drawer-stock-value
+  menu goes: drawer-stock-expiry
+  menu goes: drawer-stock-places
+  menu goes: drawer-stock-units
+  menu goes: drawer-stock-groups
+  menu goes: drawer-stock-settings
+  menu goes: drawer-cash-in-out
+  menu goes: drawer-accounting
+  menu goes: drawer-vat-declarations
+  menu goes: drawer-accounting-export
+  menu goes: drawer-vat
+  menu goes: drawer-book-chart
+  menu goes: drawer-legal-identity
+  settings goes: settings-payment-terms
+  settings goes: settings-workspace-sections-billing-title
+  settings goes: settings-workspace-sections-services-title
+  settings goes: settings-workspace-sections-accessories-title
+  settings goes: settings-billing-reports
+  settings goes: settings-number-sequences
+  settings goes: settings-payment-methods
+  settings goes: settings-workspace-sections-pay-config-title
+  settings goes: master-data-vatRates
+  settings goes: master-data-items
+  settings goes: master-data-itemGroups
+  settings goes: master-data-services
+  settings goes: master-data-sessionProducts
+  settings goes: master-data-dayPackages
+  settings goes: master-data-carnets
+  settings goes: master-data-feeBands
+  settings goes: master-data-useCatalogue
+  settings goes: master-data-places
+  settings goes: master-data-tills
+  settings goes: master-data-cashReasons
+  settings goes: master-data-tillCategories
+  settings goes: master-data-devices
+  settings goes: master-data-sessionRooms
+  settings goes: master-data-spaceRentalFees
+  settings goes: master-data-suppliers
+  settings goes: master-data-supplierContactRoles
+  settings goes: master-data-customers
+  settings goes: master-data-customerGroups
+  settings goes: master-data-serviceCategories
+  settings goes: master-data-accountingExportProfiles
+  settings goes: master-data-vatFilingProfiles
+  settings goes: master-data-paymentTermProfiles
+  settings goes: master-data-numberSequences
+  settings goes: master-data-bankAccounts
+  settings goes: master-data-chartOfAccounts
+  settings goes: master-data-sessionPractitioners
+  settings goes: master-data-sessionTimetable
+  search goes: page:drawer-session-timetable
+  search goes: page:drawer-till
+  search goes: page:drawer-nav-classes
+  search goes: page:drawer-tab-3
+  search goes: page:drawer-reports-finance
+  search goes: page:drawer-reports-templates
+  search goes: page:drawer-session-roster
+  search goes: page:drawer-session-my-rooms
+  search goes: page:drawer-session-customers
+  search goes: page:drawer-session-planner
+  search goes: page:drawer-session-rooms
+  search goes: page:drawer-session-practitioners
+  search goes: page:drawer-session-products
+  search goes: page:drawer-quotes
+  search goes: page:drawer-orders
+  search goes: page:drawer-projects
+  search goes: page:drawer-invoices
+  search goes: page:drawer-till-drawer
+  search goes: page:drawer-engagements
+  search goes: page:drawer-guest-passes
+  search goes: page:drawer-billing-customers
+  search goes: page:drawer-invoice-register
+  search goes: page:drawer-services
+  search goes: page:drawer-accessories
+  search goes: page:drawer-billing
+  search goes: page:drawer-payment-methods
+  search goes: page:drawer-payment-config
+  search goes: page:drawer-purchases
+  search goes: page:drawer-purchase-orders
+  search goes: page:drawer-purchase-approvals
+  search goes: page:drawer-suppliers
+  search goes: page:drawer-recurring-costs
+  search goes: page:drawer-fee-statements
+  search goes: page:drawer-stock
+  search goes: page:drawer-stock-movements
+  search goes: page:drawer-stock-transfers
+  search goes: page:drawer-stock-counts
+  search goes: page:drawer-stock-cycle-counts
+  search goes: page:drawer-stock-reorder
+  search goes: page:drawer-stock-items
+  search goes: page:drawer-stock-value
+  search goes: page:drawer-stock-expiry
+  search goes: page:drawer-stock-places
+  search goes: page:drawer-stock-units
+  search goes: page:drawer-stock-groups
+  search goes: page:drawer-stock-settings
+  search goes: page:drawer-cash-in-out
+  search goes: page:drawer-accounting
+  search goes: page:drawer-vat-declarations
+  search goes: page:drawer-accounting-export
+  search goes: page:drawer-vat
+  search goes: page:drawer-book-chart
+  search goes: page:drawer-legal-identity
+  search goes: page:take-on
+  search goes: action:new-invoice
+  search goes: action:new-quote
+  search goes: action:new-order
+  search goes: action:new-purchase
+  search goes: action:new-purchase-order
+  search goes: action:new-recurring-cost
+  search goes: action:new-customer
+  search goes: action:new-supplier
+  search goes: action:new-item
+  search goes: action:new-project
+  search goes: the records of invoices
+  search goes: the records of customers
+  search goes: the records of suppliers
+  search goes: the records of quote
+  search goes: the records of order
+  search goes: the records of purchase-order
+  search goes: the records of item
+  search goes: the records of project
+services:
+  page closes: /absences/sessions -> /workspace-overview
+  page closes: /bi/classes -> /bi
+  page closes: /bi/passes -> /bi
+  page closes: /money/fee-statements -> /workspace-overview
+  page closes: /money/fee-statements/:supplierId -> /workspace-overview
+  page closes: /money/service-categories -> /money
+  page closes: /money/supplier-contact-roles -> /money
+  page closes: /services -> /workspace-overview
+  page closes: /sessions/appointment -> /workspace-overview
+  page closes: /sessions/appointment/client -> /workspace-overview
+  page closes: /sessions/book -> /workspace-overview
+  page closes: /sessions/customers -> /workspace-overview
+  page closes: /sessions/held -> /workspace-overview
+  page closes: /sessions/my-fees -> /workspace-overview
+  page closes: /sessions/my-rooms -> /workspace-overview
+  page closes: /sessions/practitioners -> /workspace-overview
+  page closes: /sessions/products -> /workspace-overview
+  page closes: /sessions/rooms -> /workspace-overview
+  page closes: /sessions/roster -> /workspace-overview
+  page closes: /sessions/roster/:sessionId -> /workspace-overview
+  page closes: /sessions/timetable -> /workspace-overview
+  page closes: /stock -> /reserve
+  page closes: /stock/counts -> /reserve
+  page closes: /stock/cycle-counts -> /reserve
+  page closes: /stock/cycle-counts/:taskId -> /reserve
+  page closes: /stock/expiry -> /reserve
+  page closes: /stock/groups -> /reserve
+  page closes: /stock/items -> /reserve
+  page closes: /stock/items/:itemId -> /reserve
+  page closes: /stock/movements -> /reserve
+  page closes: /stock/movements/:id -> /reserve
+  page closes: /stock/opening -> /reserve
+  page closes: /stock/places -> /reserve
+  page closes: /stock/reorder -> /reserve
+  page closes: /stock/settings -> /reserve
+  page closes: /stock/transfers -> /reserve
+  page closes: /stock/units -> /reserve
+  page closes: /stock/value -> /reserve
+  page closes: /stock/where/:itemId -> /reserve
+  menu goes: drawer-session-timetable
+  menu goes: drawer-nav-classes
+  menu goes: drawer-session-roster
+  menu goes: drawer-session-my-rooms
+  menu goes: drawer-session-customers
+  menu goes: drawer-session-planner
+  menu goes: drawer-session-rooms
+  menu goes: drawer-session-practitioners
+  menu goes: drawer-session-products
+  menu goes: drawer-services
+  menu goes: drawer-fee-statements
+  menu goes: drawer-stock
+  menu goes: drawer-stock-transfers
+  menu goes: drawer-stock-counts
+  menu goes: drawer-stock-cycle-counts
+  menu goes: drawer-stock-reorder
+  menu goes: drawer-stock-items
+  menu goes: drawer-stock-value
+  menu goes: drawer-stock-expiry
+  menu goes: drawer-stock-places
+  menu goes: drawer-stock-units
+  menu goes: drawer-stock-groups
+  menu goes: drawer-stock-settings
+  settings goes: settings-workspace-sections-services-title
+  settings goes: master-data-items
+  settings goes: master-data-itemGroups
+  settings goes: master-data-services
+  settings goes: master-data-sessionProducts
+  settings goes: master-data-places
+  settings goes: master-data-sessionRooms
+  settings goes: master-data-supplierContactRoles
+  settings goes: master-data-serviceCategories
+  settings goes: master-data-sessionPractitioners
+  settings goes: master-data-sessionTimetable
+  search goes: page:drawer-session-timetable
+  search goes: page:drawer-nav-classes
+  search goes: page:drawer-session-roster
+  search goes: page:drawer-session-my-rooms
+  search goes: page:drawer-session-customers
+  search goes: page:drawer-session-planner
+  search goes: page:drawer-session-rooms
+  search goes: page:drawer-session-practitioners
+  search goes: page:drawer-session-products
+  search goes: page:drawer-services
+  search goes: page:drawer-fee-statements
+  search goes: page:drawer-stock
+  search goes: page:drawer-stock-movements
+  search goes: page:drawer-stock-transfers
+  search goes: page:drawer-stock-counts
+  search goes: page:drawer-stock-cycle-counts
+  search goes: page:drawer-stock-reorder
+  search goes: page:drawer-stock-items
+  search goes: page:drawer-stock-value
+  search goes: page:drawer-stock-expiry
+  search goes: page:drawer-stock-places
+  search goes: page:drawer-stock-units
+  search goes: page:drawer-stock-groups
+  search goes: page:drawer-stock-settings
+  search goes: action:new-item
+  search goes: the records of item
+accessorySupplements:
+  page closes: /accessories -> /workspace-overview
+  menu goes: drawer-accessories
+  settings goes: settings-workspace-sections-accessories-title
+  search goes: page:drawer-accessories
+onlinePayments:
+  page closes: /payment-config -> /workspace-overview
+  menu goes: drawer-payment-config
+  settings goes: settings-workspace-sections-pay-config-title
+  search goes: page:drawer-payment-config
+pdfExport:
+  (nothing seen)
+seriesBooking:
+  (nothing seen)
+bookForOthers:
+  (nothing seen)
+pushNotifications:
+  (nothing seen)
+adminSeatBlocking:
+  (nothing seen)
+levelBooking:
+  (nothing seen)
+adminLevelAssign:
+  (nothing seen)
+kioskMode:
+  page closes: /badge-kiosks -> /workspace-overview
+  page closes: /nfc-config -> /workspace-overview
+  menu goes: drawer-nfc-config
+  settings goes: settings-workspace-sections-nfc-config-title
+  search goes: page:drawer-nfc-config
+nfcBadges:
+  page closes: /nfc-config -> /workspace-overview
+  menu goes: drawer-nfc-config
+  settings goes: settings-workspace-sections-nfc-config-title
+  search goes: page:drawer-nfc-config
+membersDirectory:
+  page closes: /directory -> /workspace-overview
+  page closes: /member/:memberId -> /workspace-overview
+  page closes: /members/managed -> /members
+  menu goes: drawer-tab-2
+  search goes: page:drawer-tab-2
+  search goes: the records of members
+whatsappIntegration:
+  (nothing seen)
+spaceQrCodes:
+  (nothing seen)
+coOwner:
+  (nothing seen)
+invoicing:
+  page closes: /accounting/connected -> /money/accounting
+  page closes: /einvoice-config -> /money
+  page closes: /invoice-register -> /money
+  page closes: /invoices -> /money
+  page closes: /invoices/:id -> /money
+  page closes: /invoices/customer/:id -> /money
+  page closes: /invoices/to-match/:id -> /money
+  page closes: /invoicing/standalone/new -> /money
+  page closes: /invoicing/wizard -> /money
+  page closes: /legal-identity -> /money
+  page closes: /money/accounting-export-profiles -> /money
+  page closes: /money/accounting/chart -> /money
+  page closes: /money/accounting/exports -> /money
+  page closes: /money/bank -> /money
+  page closes: /money/bank-accounts -> /money
+  page closes: /money/cash -> /money/purchases
+  page closes: /money/customer-groups -> /money
+  page closes: /money/customers -> /money
+  page closes: /money/engagements -> /money
+  page closes: /money/engagements/:id -> /money
+  page closes: /money/guest-passes -> /money
+  page closes: /money/orders -> /money
+  page closes: /money/orders/:id -> /money
+  page closes: /money/orders/:id/edit -> /money
+  page closes: /money/payment-term-profiles -> /money
+  page closes: /money/projects -> /money
+  page closes: /money/projects/:id -> /money
+  page closes: /money/projects/:id/schedule -> /money
+  page closes: /money/quotes -> /money
+  page closes: /money/quotes/:id -> /money
+  page closes: /money/quotes/:id/edit -> /money
+  page closes: /money/repartition -> /money
+  page closes: /money/repartition-wizard -> /money
+  page closes: /money/sales -> /money
+  page closes: /money/settlement -> /money
+  page closes: /money/status -> /money
+  page closes: /money/vat-filing-profiles -> /money
+  page closes: /projects -> /money
+  page closes: /report-editor -> /money
+  page closes: /settings/devices -> /settings
+  page closes: /settings/number-sequences -> /settings
+  page closes: /settings/payment-terms -> /settings
+  page closes: /till -> /money
+  page closes: /till/categories -> /money
+  page closes: /till/day -> /money
+  page closes: /till/drawer -> /money
+  page closes: /till/journal -> /money
+  page closes: /till/layout/:tillId -> /money
+  page closes: /till/reasons -> /money
+  page closes: /till/receipts -> /money
+  page closes: /vat -> /money
+  page closes: /vat-declarations -> /money
+  page closes: /vat-declarations/:id -> /money
+  menu goes: drawer-till
+  menu goes: drawer-reports-finance
+  menu goes: drawer-reports-templates
+  menu goes: drawer-quotes
+  menu goes: drawer-orders
+  menu goes: drawer-projects
+  menu goes: drawer-invoices
+  menu goes: drawer-till-drawer
+  menu goes: drawer-engagements
+  menu goes: drawer-guest-passes
+  menu goes: drawer-billing-customers
+  menu goes: drawer-invoice-register
+  menu goes: drawer-cash-in-out
+  menu goes: drawer-vat-declarations
+  menu goes: drawer-accounting-export
+  menu goes: drawer-vat
+  menu goes: drawer-book-chart
+  menu goes: drawer-legal-identity
+  settings goes: settings-payment-terms
+  settings goes: settings-billing-reports
+  settings goes: settings-number-sequences
+  settings goes: master-data-vatRates
+  settings goes: master-data-carnets
+  settings goes: master-data-tills
+  settings goes: master-data-cashReasons
+  settings goes: master-data-tillCategories
+  settings goes: master-data-devices
+  settings goes: master-data-customers
+  settings goes: master-data-customerGroups
+  settings goes: master-data-accountingExportProfiles
+  settings goes: master-data-vatFilingProfiles
+  settings goes: master-data-paymentTermProfiles
+  settings goes: master-data-numberSequences
+  settings goes: master-data-bankAccounts
+  settings goes: master-data-chartOfAccounts
+  search goes: page:drawer-till
+  search goes: page:drawer-reports-finance
+  search goes: page:drawer-reports-templates
+  search goes: page:drawer-quotes
+  search goes: page:drawer-orders
+  search goes: page:drawer-projects
+  search goes: page:drawer-invoices
+  search goes: page:drawer-till-drawer
+  search goes: page:drawer-engagements
+  search goes: page:drawer-guest-passes
+  search goes: page:drawer-billing-customers
+  search goes: page:drawer-invoice-register
+  search goes: page:drawer-cash-in-out
+  search goes: page:drawer-vat-declarations
+  search goes: page:drawer-accounting-export
+  search goes: page:drawer-vat
+  search goes: page:drawer-book-chart
+  search goes: page:drawer-legal-identity
+  search goes: action:new-invoice
+  search goes: action:new-quote
+  search goes: action:new-order
+  search goes: action:new-customer
+  search goes: action:new-project
+  search goes: the records of invoices
+  search goes: the records of customers
+  search goes: the records of quote
+  search goes: the records of order
+  search goes: the records of project
+adminInvoicing:
+  (nothing seen)
+autoCheckInOut:
+  (nothing seen)
+dataExport:
+  (nothing seen)
+workingHours:
+  (nothing seen)
+invoicePdfTemplate:
+  page closes: /report-editor -> /money
+  menu goes: drawer-reports-templates
+  search goes: page:drawer-reports-templates
+invoiceAddressWindow:
+  (nothing seen)
+memberNotifications:
+  page closes: /conversation/:conversationId -> /workspace-overview
+  page closes: /res/:id -> /workspace-overview
+  page closes: /space/:kind/:id -> /workspace-overview
+  search goes: the records of bookings
+documents:
+  page closes: /documents -> /workspace-overview
+  menu goes: drawer-documents
+  settings goes: settings-documents
+  search goes: page:drawer-documents
+dunning:
+  (nothing seen)
+memberReports:
+  (nothing seen)
+deletionRequests:
+  (nothing seen)
+roleManagement:
+  page closes: /roles -> /workspace-overview
+  page closes: /settings/what-you-can-do -> /settings
+  menu goes: drawer-roles
+  settings goes: settings-what-you-can-do
+  settings goes: settings-roles
+  search goes: page:drawer-roles
+vatManagement:
+  page closes: /money/vat-filing-profiles -> /money
+  page closes: /vat -> /money
+  page closes: /vat-declarations -> /money
+  page closes: /vat-declarations/:id -> /money
+  menu goes: drawer-vat-declarations
+  menu goes: drawer-vat
+  settings goes: master-data-vatRates
+  settings goes: master-data-vatFilingProfiles
+  search goes: page:drawer-vat-declarations
+  search goes: page:drawer-vat
+vatDeclarations:
+  page closes: /money/vat-filing-profiles -> /money
+  page closes: /vat-declarations -> /money
+  page closes: /vat-declarations/:id -> /money
+  menu goes: drawer-vat-declarations
+  settings goes: master-data-vatFilingProfiles
+  search goes: page:drawer-vat-declarations
+einvoiceCustomerDelivery:
+  (nothing seen)
+planObjectDelete:
+  (nothing seen)
+notificationGrouping:
+  (nothing seen)
+bookingPolicies:
+  (nothing seen)
+nfcSeatTags:
+  (nothing seen)
+qrBadges:
+  (nothing seen)
+kioskMemberPhotos:
+  (nothing seen)
+formHelpHints:
+  (nothing seen)
+uiAnimations:
+  (nothing seen)
+planMemberPhotos:
+  (nothing seen)
+badgeSignIn:
+  (nothing seen)
+regionalFormats:
+  page closes: /formats -> /settings
+  settings goes: regional-formats
+calendarHub:
+  page closes: /events -> /messages
+  page opens: /messages
+  menu comes: drawer-nav-messages
+  menu comes: drawer-events
+  search comes: page:drawer-nav-messages
+  search comes: page:drawer-events
+dataAccessLog:
+  (nothing seen)
+memberDataExport:
+  page closes: /members/privacy -> /settings
+  page closes: /members/privacy/:id -> /settings
+  page closes: /settings/data-stores -> /settings/master-data
+  page closes: /settings/retention-policies -> /settings/master-data
+  settings goes: master-data-retentionPolicies
+  settings goes: master-data-dataStores
+financeFaces:
+  (nothing seen)
+paymentReminders:
+  (nothing seen)
+supplyExpenses:
+  page closes: /money/supplier-contact-roles -> /money
+  settings goes: master-data-supplierContactRoles
+validationScopes:
+  (nothing seen)
+validationChain:
+  (nothing seen)
+richMessageRefs:
+  (nothing seen)
+calendarValidations:
+  (nothing seen)
+usageRecords:
+  (nothing seen)
+reportDesignExchange:
+  (nothing seen)
+reportLayouts:
+  (nothing seen)
+personalInfo:
+  page closes: /settings/personal-info -> /settings
+managedProfiles:
+  page closes: /members/managed -> /members
+managedProfileAccess:
+  (nothing seen)
+numberSequences:
+  page closes: /settings/number-sequences -> /settings
+  settings goes: settings-number-sequences
+  settings goes: master-data-numberSequences
+workspaceStatus:
+  page closes: /money/cash -> /money/purchases
+  page closes: /money/status -> /money
+  menu goes: drawer-cash-in-out
+  search goes: page:drawer-cash-in-out
+expenseRepartitionWizard:
+  page closes: /money/repartition-wizard -> /money
+multiSite:
+  page closes: /settings/sites -> /settings
+  settings goes: settings-sites
+  settings goes: master-data-sites
+vatGroups:
+  (nothing seen)
+vatRateHistory:
+  (nothing seen)
+vatCounterparty:
+  (nothing seen)
+environmentPairs:
+  page closes: /deployment -> /settings
+  settings goes: settings-deployment
+  settings goes: workspace-create-twin
+deployments:
+  page closes: /deployment -> /settings
+  settings goes: settings-deployment
+seatDayTimeline:
+  (nothing seen)
+memberPaymentTerms:
+  page closes: /settings/payment-terms -> /settings
+  settings goes: settings-payment-terms
+reportTexts:
+  (nothing seen)
+usageReport:
+  (nothing seen)
+vatReport:
+  (nothing seen)
+letterStandard:
+  (nothing seen)
+priceNegotiations:
+  (nothing seen)
+scheduledExpenses:
+  page closes: /money/recurring-costs -> /money
+  page closes: /money/recurring-costs/:id -> /money
+  menu goes: drawer-recurring-costs
+  search goes: page:drawer-recurring-costs
+  search goes: action:new-recurring-cost
+uniqueMonograms:
+  (nothing seen)
+messageGestures:
+  (nothing seen)
+subscriptionInvoices:
+  (nothing seen)
+usageInvoices:
+  (nothing seen)
+invoiceSettlement:
+  page closes: /money/settlement -> /money
+invoiceJourney:
+  (nothing seen)
+bookingGate:
+  (nothing seen)
+calendarViews:
+  (nothing seen)
+messagesHub:
+  (nothing seen)
+reportDesigner:
+  page closes: /report-editor -> /money
+memberPage:
+  page closes: /member/:memberId -> /directory
+  search goes: the records of members
+invoicingWizard:
+  page closes: /invoicing/wizard -> /money
+expenseRepartition:
+  page closes: /money/repartition -> /money
+  page closes: /money/repartition-wizard -> /money
+settlementFold:
+  (nothing seen)
+configurationTransfer:
+  (nothing seen)
+navigationStyle:
+  settings goes: settings-navigation
+demoMode:
+  (nothing seen)
+instanceWizard:
+  page closes: /server/new-instance -> /server
+memberOrigin:
+  (nothing seen)
+memberEnvironments:
+  (nothing seen)
+workspaceLibrary:
+  page closes: /library -> /workspace-settings
+singleRoomLevelNames:
+  (nothing seen)
+publicHolidays:
+  (nothing seen)
+workspaceVocabulary:
+  page closes: /settings/wording -> /settings
+carnets:
+  settings goes: master-data-carnets
+workspaceBranding:
+  page closes: /settings/colours -> /settings
+customRoles:
+  page closes: /settings/roles-of-this-space -> /settings
+customFields:
+  page closes: /settings/questions -> /settings
+decisionSurface:
+  page closes: /attention -> /workspace-overview
+  menu goes: drawer-attention
+  search goes: page:drawer-attention
+recordingPrivacy:
+  (nothing seen)
+memberAccountMenu:
+  (nothing seen)
+mcpAccess:
+  page closes: /assistants/connect -> /assistants
+calendarFileExport:
+  (nothing seen)
+memberGettingStarted:
+  (nothing seen)
+placeFeedback:
+  (nothing seen)
+publicListings:
+  (nothing seen)
+spaceInquiries:
+  (nothing seen)
+messageForwarding:
+  (nothing seen)
+captureProtection:
+  (nothing seen)
+holidayImport:
+  (nothing seen)
+capacityKpi:
+  page closes: /reservations/period -> /workspace-overview
+accountingBook:
+  page closes: /accounting/connected -> /money/accounting
+  page closes: /money/accounting-export-profiles -> /money
+  page closes: /money/accounting/chart -> /money
+  page closes: /money/accounting/exports -> /money
+  menu goes: drawer-book-chart
+  settings goes: master-data-accountingExportProfiles
+  settings goes: master-data-chartOfAccounts
+  search goes: page:drawer-book-chart
+roleAssignment:
+  page closes: /settings/what-you-can-do -> /settings
+  settings goes: settings-what-you-can-do
+taskRecorder:
+  page closes: /business-task-wizard -> /settings
+  menu goes: drawer-task-wizard
+  search goes: page:drawer-task-wizard
+guestParticipation:
+  (nothing seen)
+messageMentions:
+  (nothing seen)
+supplyClassification:
+  (nothing seen)
+viesVerification:
+  (nothing seen)
+recapitulativeStatement:
+  (nothing seen)
+inputVat:
+  (nothing seen)
+configurableSettings:
+  page closes: /installation/settings -> /me/spaces
+  page closes: /settings/values -> /settings
+salesTax:
+  (nothing seen)
+meetingRooms:
+  (nothing seen)
+parking:
+  (nothing seen)
+webMcp:
+  (nothing seen)
+purchases:
+  page closes: /money/fee-statements -> /workspace-overview
+  page closes: /money/fee-statements/:supplierId -> /workspace-overview
+  page closes: /money/purchase-orders -> /money
+  page closes: /money/purchase-orders/:id/edit -> /money
+  page closes: /money/purchase-orders/new -> /money
+  page closes: /money/purchase-orders/order/:id -> /money
+  page closes: /money/purchases -> /money
+  page closes: /money/purchases/approvals -> /money
+  page closes: /money/purchases/doc/:id -> /money
+  page closes: /money/recurring-costs -> /money
+  page closes: /money/recurring-costs/:id -> /money
+  menu goes: drawer-purchases
+  menu goes: drawer-purchase-orders
+  menu goes: drawer-purchase-approvals
+  menu goes: drawer-recurring-costs
+  menu goes: drawer-fee-statements
+  search goes: page:drawer-purchases
+  search goes: page:drawer-purchase-orders
+  search goes: page:drawer-purchase-approvals
+  search goes: page:drawer-recurring-costs
+  search goes: page:drawer-fee-statements
+  search goes: action:new-purchase
+  search goes: action:new-purchase-order
+  search goes: action:new-recurring-cost
+  search goes: the records of purchase-order
+premisesLease:
+  (nothing seen)
+assetRegister:
+  (nothing seen)
+externalRooms:
+  (nothing seen)
+accountingPeriods:
+  page closes: /money/accounting/exports -> /money
+biReportDesigner:
+  page closes: /bi/report/:id -> /bi
+purchaseAnalytics:
+  (nothing seen)
+workspaceOverview:
+  page closes: /app-update -> /calendar
+  page closes: /auth -> /calendar
+  page closes: /bi/classes -> /bi
+  page closes: /bi/passes -> /bi
+  page closes: /consent -> /calendar
+  page closes: /kiosk -> /calendar
+  page closes: /kiosk-gate -> /calendar
+  page closes: /pending -> /calendar
+  page closes: /server-update -> /calendar
+  page closes: /workspace-overview -> /calendar
+  menu goes: drawer-nav-overview
+  search goes: page:drawer-nav-overview
+setupGuide:
+  page closes: /setup -> /workspace-settings
+  page closes: /setup/launch -> /workspace-settings
+  page closes: /setup/levels -> /workspace-settings
+  page closes: /setup/step/:id -> /workspace-settings
+  menu changes: drawer-setup-guide -> /workspace-settings
+  settings changes: settings-configure-workspace -> /workspace-settings
+  search changes: page:drawer-setup-guide -> /workspace-settings
+dataReport:
+  (nothing seen)
+personalShell:
+  (no business switches it)
+foreignCurrencyPurchases:
+  (nothing seen)
+accountingConnectors:
+  page closes: /accounting/connected -> /money/accounting
+  page closes: /money/accounting-export-profiles -> /money
+  settings goes: master-data-accountingExportProfiles
+bankImport:
+  page closes: /money/bank -> /money
+  page closes: /money/bank-accounts -> /money
+  settings goes: master-data-bankAccounts
+planDecor:
+  (nothing seen)
+mtdSubmission:
+  (nothing seen)
+purchaseOrders:
+  page closes: /money/purchase-orders -> /money
+  page closes: /money/purchase-orders/:id/edit -> /money
+  page closes: /money/purchase-orders/new -> /money
+  page closes: /money/purchase-orders/order/:id -> /money
+  menu goes: drawer-purchase-orders
+  search goes: page:drawer-purchase-orders
+  search goes: action:new-purchase-order
+  search goes: the records of purchase-order
+guestPasses:
+  page closes: /money/guest-passes -> /money
+  menu goes: drawer-guest-passes
+  search goes: page:drawer-guest-passes
+placeBooking:
+  page closes: /accessories -> /workspace-overview
+  page closes: /availability -> /workspace-overview
+  page closes: /editor -> /workspace-overview
+  page closes: /editor/level/:levelId -> /workspace-overview
+  page closes: /money/guest-passes -> /money
+  page closes: /plan -> /workspace-overview
+  page closes: /reservations/period -> /workspace-overview
+  page closes: /reserve -> /workspace-overview
+  menu goes: drawer-reserve
+  menu goes: drawer-tab-2
+  menu goes: drawer-guest-passes
+  menu goes: drawer-accessories
+  menu goes: drawer-availability
+  menu comes: drawer-nav-directory
+  settings goes: settings-workspace-sections-availability-title
+  settings goes: settings-workspace-sections-accessories-title
+  settings goes: master-data-carnets
+  search goes: page:drawer-reserve
+  search goes: page:drawer-tab-2
+  search goes: page:drawer-guest-passes
+  search goes: page:drawer-accessories
+  search goes: page:drawer-availability
+  search comes: page:drawer-nav-directory
+  search comes: report:overview
+  search goes: the records of places
+  search goes: the records of bookings
+reminderEmail:
+  (nothing seen)
+invoiceEmail:
+  (nothing seen)
+kioskEnrolment:
+  page closes: /badge-kiosks -> /workspace-overview
+quickSearch:
+  (nothing seen)
+stockManagement:
+  page closes: /stock -> /reserve
+  page closes: /stock/counts -> /reserve
+  page closes: /stock/cycle-counts -> /reserve
+  page closes: /stock/cycle-counts/:taskId -> /reserve
+  page closes: /stock/expiry -> /reserve
+  page closes: /stock/groups -> /reserve
+  page closes: /stock/items -> /reserve
+  page closes: /stock/items/:itemId -> /reserve
+  page closes: /stock/movements -> /reserve
+  page closes: /stock/movements/:id -> /reserve
+  page closes: /stock/opening -> /reserve
+  page closes: /stock/places -> /reserve
+  page closes: /stock/reorder -> /reserve
+  page closes: /stock/settings -> /reserve
+  page closes: /stock/transfers -> /reserve
+  page closes: /stock/units -> /reserve
+  page closes: /stock/value -> /reserve
+  page closes: /stock/where/:itemId -> /reserve
+  menu goes: drawer-stock
+  menu goes: drawer-stock-transfers
+  menu goes: drawer-stock-counts
+  menu goes: drawer-stock-cycle-counts
+  menu goes: drawer-stock-reorder
+  menu goes: drawer-stock-items
+  menu goes: drawer-stock-value
+  menu goes: drawer-stock-expiry
+  menu goes: drawer-stock-places
+  menu goes: drawer-stock-units
+  menu goes: drawer-stock-groups
+  menu goes: drawer-stock-settings
+  settings goes: master-data-items
+  settings goes: master-data-itemGroups
+  settings goes: master-data-places
+  search goes: page:drawer-stock
+  search goes: page:drawer-stock-movements
+  search goes: page:drawer-stock-transfers
+  search goes: page:drawer-stock-counts
+  search goes: page:drawer-stock-cycle-counts
+  search goes: page:drawer-stock-reorder
+  search goes: page:drawer-stock-items
+  search goes: page:drawer-stock-value
+  search goes: page:drawer-stock-expiry
+  search goes: page:drawer-stock-places
+  search goes: page:drawer-stock-units
+  search goes: page:drawer-stock-groups
+  search goes: page:drawer-stock-settings
+  search goes: action:new-item
+  search goes: the records of item
+organisation:
+  (nothing seen)
+expenseCategories:
+  page closes: /money/expense-categories -> /money
+  settings goes: master-data-expenseCategories
+standaloneInvoicing:
+  page closes: /invoicing/standalone/new -> /money
+  page closes: /money/projects -> /money
+  page closes: /money/projects/:id -> /money
+  page closes: /money/projects/:id/schedule -> /money
+  page closes: /money/quotes -> /money
+  page closes: /money/quotes/:id -> /money
+  page closes: /money/quotes/:id/edit -> /money
+  page closes: /projects -> /money
+  page closes: /settings/devices -> /settings
+  page closes: /till -> /money
+  page closes: /till/categories -> /money
+  page closes: /till/day -> /money
+  page closes: /till/drawer -> /money
+  page closes: /till/journal -> /money
+  page closes: /till/layout/:tillId -> /money
+  page closes: /till/reasons -> /money
+  page closes: /till/receipts -> /money
+  menu goes: drawer-till
+  menu goes: drawer-quotes
+  menu goes: drawer-projects
+  menu goes: drawer-till-drawer
+  settings goes: master-data-tills
+  settings goes: master-data-cashReasons
+  settings goes: master-data-tillCategories
+  settings goes: master-data-devices
+  search goes: page:drawer-till
+  search goes: page:drawer-quotes
+  search goes: page:drawer-projects
+  search goes: page:drawer-till-drawer
+  search goes: action:new-quote
+  search goes: action:new-project
+  search goes: the records of quote
+  search goes: the records of project
+billingCustomers:
+  page closes: /money/customer-groups -> /money
+  page closes: /money/customers -> /money
+  page closes: /money/engagements -> /money
+  page closes: /money/engagements/:id -> /money
+  page closes: /money/orders -> /money
+  page closes: /money/orders/:id -> /money
+  page closes: /money/orders/:id/edit -> /money
+  menu goes: drawer-orders
+  menu goes: drawer-engagements
+  menu goes: drawer-billing-customers
+  settings goes: master-data-customers
+  settings goes: master-data-customerGroups
+  search goes: page:drawer-orders
+  search goes: page:drawer-engagements
+  search goes: page:drawer-billing-customers
+  search goes: action:new-order
+  search goes: action:new-customer
+  search goes: the records of order
+customerQuotes:
+  page closes: /money/quotes -> /money
+  page closes: /money/quotes/:id -> /money
+  page closes: /money/quotes/:id/edit -> /money
+  menu goes: drawer-quotes
+  search goes: page:drawer-quotes
+  search goes: action:new-quote
+  search goes: the records of quote
+stockLots:
+  (nothing seen)
+stockReceiving:
+  (nothing seen)
+stockTakeOut:
+  (nothing seen)
+serviceFulfilment:
+  page closes: /money/engagements -> /money
+  page closes: /money/engagements/:id -> /money
+  menu goes: drawer-engagements
+  search goes: page:drawer-engagements
+stockReorder:
+  page closes: /stock/reorder -> /reserve
+  menu goes: drawer-stock-reorder
+  search goes: page:drawer-stock-reorder
+stockReturns:
+  (nothing seen)
+stockCounts:
+  page closes: /stock/counts -> /reserve
+  page closes: /stock/cycle-counts -> /reserve
+  page closes: /stock/cycle-counts/:taskId -> /reserve
+  menu goes: drawer-stock-counts
+  menu goes: drawer-stock-cycle-counts
+  search goes: page:drawer-stock-counts
+  search goes: page:drawer-stock-cycle-counts
+stockCycleCounts:
+  page closes: /stock/cycle-counts -> /reserve
+  page closes: /stock/cycle-counts/:taskId -> /reserve
+  menu goes: drawer-stock-cycle-counts
+  search goes: page:drawer-stock-cycle-counts
+stockItemGroups:
+  page closes: /stock/groups -> /reserve
+  menu goes: drawer-stock-groups
+  settings goes: master-data-itemGroups
+  search goes: page:drawer-stock-groups
+stockTags:
+  (nothing seen)
+stockScanning:
+  (nothing seen)
+counterReceipts:
+  page closes: /settings/devices -> /settings
+  page closes: /till -> /money
+  page closes: /till/categories -> /money
+  page closes: /till/day -> /money
+  page closes: /till/drawer -> /money
+  page closes: /till/journal -> /money
+  page closes: /till/layout/:tillId -> /money
+  page closes: /till/reasons -> /money
+  page closes: /till/receipts -> /money
+  menu goes: drawer-till
+  menu goes: drawer-till-drawer
+  settings goes: master-data-tills
+  settings goes: master-data-cashReasons
+  settings goes: master-data-tillCategories
+  settings goes: master-data-devices
+  search goes: page:drawer-till
+  search goes: page:drawer-till-drawer
+counterTillSessions:
+  page closes: /settings/devices -> /settings
+  page closes: /till/categories -> /till
+  page closes: /till/day -> /till
+  page closes: /till/drawer -> /till
+  page closes: /till/journal -> /till
+  page closes: /till/layout/:tillId -> /till
+  page closes: /till/reasons -> /till
+  menu goes: drawer-till-drawer
+  settings goes: master-data-tills
+  settings goes: master-data-cashReasons
+  settings goes: master-data-tillCategories
+  settings goes: master-data-devices
+  search goes: page:drawer-till-drawer
+stockTagReads:
+  (nothing seen)
+stockExpiryReport:
+  page closes: /stock/expiry -> /reserve
+  menu goes: drawer-stock-expiry
+  search goes: page:drawer-stock-expiry
+stockHandlingUnits:
+  page closes: /stock/units -> /reserve
+  menu goes: drawer-stock-units
+  search goes: page:drawer-stock-units
+counterOfflineCash:
+  (nothing seen)
+unitsOfMeasure:
+  (nothing seen)
+counterTillLayout:
+  page closes: /till/layout/:tillId -> /till/drawer
+counterReceiptPrinter:
+  (nothing seen)
+counterEmbeddedTerminal:
+  page closes: /settings/devices -> /settings
+  settings goes: master-data-devices
+counterCashReasons:
+  page closes: /till/reasons -> /till/drawer
+  settings goes: master-data-cashReasons
+supplierContacts:
+  page closes: /money/supplier-contact-roles -> /money
+  settings goes: master-data-supplierContactRoles
+stockLabels:
+  (nothing seen)
+counterStockOnKeys:
+  (nothing seen)
+paymentTermProfiles:
+  page closes: /money/payment-term-profiles -> /money
+  settings goes: master-data-paymentTermProfiles
+serviceCategories:
+  page closes: /money/service-categories -> /money
+  settings goes: master-data-serviceCategories
+tillCategories:
+  page closes: /till/categories -> /till/drawer
+  settings goes: master-data-tillCategories
+stockCountReasons:
+  (nothing seen)
+accountingExportProfiles:
+  page closes: /money/accounting-export-profiles -> /money
+  settings goes: master-data-accountingExportProfiles
+privacyRecords:
+  page closes: /settings/data-stores -> /settings/master-data
+  page closes: /settings/retention-policies -> /settings/master-data
+  settings goes: master-data-retentionPolicies
+  settings goes: master-data-dataStores
+vatFilingProfiles:
+  page closes: /money/vat-filing-profiles -> /money
+  settings goes: master-data-vatFilingProfiles
+invoiceCreditNotes:
+  (nothing seen)
+sessions:
+  page closes: /absences/sessions -> /workspace-overview
+  page closes: /bi/classes -> /bi
+  page closes: /bi/passes -> /bi
+  page closes: /money/fee-statements -> /workspace-overview
+  page closes: /money/fee-statements/:supplierId -> /workspace-overview
+  page closes: /sessions/appointment -> /workspace-overview
+  page closes: /sessions/appointment/client -> /workspace-overview
+  page closes: /sessions/book -> /workspace-overview
+  page closes: /sessions/customers -> /workspace-overview
+  page closes: /sessions/held -> /workspace-overview
+  page closes: /sessions/my-fees -> /workspace-overview
+  page closes: /sessions/my-rooms -> /workspace-overview
+  page closes: /sessions/practitioners -> /workspace-overview
+  page closes: /sessions/products -> /workspace-overview
+  page closes: /sessions/rooms -> /workspace-overview
+  page closes: /sessions/roster -> /workspace-overview
+  page closes: /sessions/roster/:sessionId -> /workspace-overview
+  page closes: /sessions/timetable -> /workspace-overview
+  menu goes: drawer-session-timetable
+  menu goes: drawer-nav-classes
+  menu goes: drawer-session-roster
+  menu goes: drawer-session-my-rooms
+  menu goes: drawer-session-customers
+  menu goes: drawer-session-planner
+  menu goes: drawer-session-rooms
+  menu goes: drawer-session-practitioners
+  menu goes: drawer-session-products
+  menu goes: drawer-fee-statements
+  settings goes: master-data-sessionProducts
+  settings goes: master-data-sessionRooms
+  settings goes: master-data-sessionPractitioners
+  settings goes: master-data-sessionTimetable
+  search goes: page:drawer-session-timetable
+  search goes: page:drawer-nav-classes
+  search goes: page:drawer-session-roster
+  search goes: page:drawer-session-my-rooms
+  search goes: page:drawer-session-customers
+  search goes: page:drawer-session-planner
+  search goes: page:drawer-session-rooms
+  search goes: page:drawer-session-practitioners
+  search goes: page:drawer-session-products
+  search goes: page:drawer-fee-statements
+counterTagSales:
+  (nothing seen)
+goodsDelivery:
+  (nothing seen)
+counterTseDe:
+  (nothing seen)
+counterIscaFr:
+  page closes: /till/journal -> /till/drawer
+sessionPasses:
+  page closes: /bi/passes -> /bi
+  page closes: /sessions/held -> /workspace-overview
+  page closes: /sessions/products -> /workspace-overview
+  menu goes: drawer-session-products
+  settings goes: master-data-sessionProducts
+  search goes: page:drawer-session-products
+mainActivitiesOrder:
+  settings goes: settings-first-activity
+businessesSummary:
+  page closes: /businesses -> /workspace-overview
+promotions:
+  (nothing seen)
+spaceRental:
+  (nothing seen)
+salesOrders:
+  page closes: /money/orders -> /money
+  page closes: /money/orders/:id -> /money
+  page closes: /money/orders/:id/edit -> /money
+  menu goes: drawer-orders
+  search goes: page:drawer-orders
+  search goes: action:new-order
+  search goes: the records of order
+useCatalogue:
+  page closes: /money/catalogue -> /money
+  settings goes: master-data-useCatalogue
+performanceTraces:
+  (nothing seen)
+availabilitySearch:
+  (no business switches it)
+sessionNotices:
+  (nothing seen)
+sessionAppointments:
+  page closes: /sessions/appointment -> /workspace-overview
+clientRecords:
+  page closes: /members/client-records/disposal -> /workspace-overview
+oneTimeCustomers:
+  (nothing seen)
+sessionRequests:
+  (nothing seen)
+sessionRoomReservations:
+  menu goes: drawer-session-my-rooms
+  search goes: page:drawer-session-my-rooms
+sessionRoomHire:
+  (nothing seen)
+sessionFreelanceFees:
+  page closes: /money/fee-statements -> /workspace-overview
+  page closes: /money/fee-statements/:supplierId -> /workspace-overview
+  page closes: /sessions/my-fees -> /workspace-overview
+  menu goes: drawer-fee-statements
+  search goes: page:drawer-fee-statements
+memberAbsences:
+  page closes: /absences/:absenceId -> /workspace-overview
+  page closes: /absences/mine -> /workspace-overview
+  page closes: /absences/sessions -> /workspace-overview
+employees:
+  page closes: /members/employees -> /workspace-overview
+  page closes: /members/employees/:id -> /workspace-overview
+  menu goes: drawer-employees
+  search goes: page:drawer-employees
+projectSchedule:
+  page closes: /money/projects/:id/schedule -> /money/projects
+dataTakeOn:
+  page closes: /settings/master-data/files -> /settings/master-data
+  page closes: /settings/master-data/files/:id -> /settings/master-data
+  search goes: page:take-on
+deliveryCharges:
+  (nothing seen)
+customerItemCodes:
+  (nothing seen)

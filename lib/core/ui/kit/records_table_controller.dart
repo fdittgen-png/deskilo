@@ -27,12 +27,14 @@ class RecordsController<T> extends ChangeNotifier {
     required this._query,
     required this.keyOf,
     required this._searchText,
+    this._rankOf,
     required this._chips,
     required this._columns,
   });
 
   final String Function(T row) keyOf;
   String Function(T row) _searchText;
+  RecordRank<T>? _rankOf;
   List<RecordChip<T>> _chips;
   List<RecordColumn<T>> _columns;
   List<T> _rows = const [];
@@ -70,6 +72,9 @@ class RecordsController<T> extends ChangeNotifier {
   /// (names, addresses) can arrive after the rows.
   String Function(T row) get searchText => _searchText;
 
+  /// How well a row answers what is typed, where the page says so itself.
+  RecordRank<T>? get rankOf => _rankOf;
+
   /// Every row the table holds, and its chips (#4858: the toolbar counts).
   List<T> get rows => _rows;
   List<RecordChip<T>> get chips => _chips;
@@ -79,6 +84,7 @@ class RecordsController<T> extends ChangeNotifier {
     _rows,
     _query,
     searchText: _searchText,
+    rankOf: _rankOf,
     chips: _chips,
     columns: _columns,
   );
@@ -97,11 +103,13 @@ class RecordsController<T> extends ChangeNotifier {
   void rowsChanged(
     List<T> rows, {
     String Function(T row)? searchText,
+    RecordRank<T>? rankOf,
     required List<RecordChip<T>> chips,
     required List<RecordColumn<T>> columns,
   }) {
     _rows = rows;
     _searchText = searchText ?? _searchText;
+    _rankOf = rankOf ?? _rankOf;
     _chips = chips;
     _columns = columns;
     _reconcile(said: true);

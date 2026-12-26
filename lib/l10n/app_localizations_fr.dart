@@ -20436,6 +20436,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureCustomRolesTitle => 'Rôles définis par cet espace';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'Les codes propres à un client trouvent vos articles dans un devis ou une commande, et figurent sur ce que le client reçoit. Vos propres codes et étiquettes passent d’abord. Les articles doivent être tenus en stock.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Codes des clients';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Proposez un prix à un client facturé avant de le facturer : les lignes, la durée de validité de l\'offre et la réponse que vous enregistrez. Un devis accepté devient la première facture de ce client, une seule fois. Rien n\'est facturé avant que vous le convertissiez. À activer, sous la facturation.';
 
@@ -20547,6 +20554,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureDetailUsedBy => 'Utilisée par';
+
+  @override
+  String get featureDetailWhenOff => 'Quand elle est désactivée';
 
   @override
   String get featureDocuments => 'Bibliothèque de documents';
@@ -20811,7 +20821,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureManagedProfileAccessDesc =>
-      'Chaque profil géré indique qui peut l\'administrer — par rôle, par personnes nommées, ou les deux. Désactivé : tout propriétaire et tout admin le peuvent, comme avant. L\'identité elle-même est protégée dans les deux cas, et chaque consultation est consignée pour la personne qui reprendra le profil.';
+      'Chaque profil géré indique qui peut l\'administrer — par rôle, par personnes nommées, ou les deux. L\'identité elle-même est protégée dans les deux cas, et chaque consultation est consignée pour la personne qui reprendra le profil.';
 
   @override
   String get featureManagedProfiles => 'Profils gérés';
@@ -20993,7 +21003,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureMultiSiteDesc =>
-      'Plusieurs adresses : les étages sont regroupés par site, chaque site a son adresse et son SIRET, chaque adhérent un site de rattachement, et les documents nomment le site concerné. Désactivé : une seule adresse pour l\'espace.';
+      'Plusieurs adresses : les étages sont regroupés par site, chaque site a son adresse et son SIRET, chaque adhérent un site de rattachement, et les documents nomment le site concerné.';
 
   @override
   String get featureNavigationStyle => 'Choix de la navigation';
@@ -21347,7 +21357,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureRoleManagementDesc =>
-      'La matrice centrale rôle→permission : le propriétaire décide quelle permission revient à quel rôle ; les autres consultent les leurs. Désactivée, les valeurs par défaut s\'appliquent simplement.';
+      'La matrice centrale rôle→permission : le propriétaire décide quelle permission revient à quel rôle ; les autres consultent les leurs.';
 
   @override
   String get featureSalesOrdersDesc =>
@@ -21779,14 +21789,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureValidationChainDesc =>
-      'Une règle de validation peut demander ses validations l\'une après l\'autre, chaque étape sollicitée une fois la précédente passée, et peut autoriser le propriétaire — jamais un admin — à valider son propre acte. Désactivé : tout est demandé d\'un coup et personne ne valide son propre événement.';
+      'Une règle de validation peut demander ses validations l\'une après l\'autre, chaque étape sollicitée une fois la précédente passée, et peut autoriser le propriétaire — jamais un admin — à valider son propre acte.';
 
   @override
   String get featureValidationChainTitle => 'Validations enchaînées';
 
   @override
   String get featureValidationScopesDesc =>
-      'Chaque règle de validation nomme qui valide : les admins, des personnes désignées quel que soit leur rôle, ou tous les membres — et combien. Désactivé : propriétaire et admins comme avant.';
+      'Chaque règle de validation nomme qui valide : les admins, des personnes désignées quel que soit leur rôle, ou tous les membres — et combien.';
 
   @override
   String get featureValidationScopesTitle =>
@@ -21797,7 +21807,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureVatCounterpartyDesc =>
-      'Qui est l\'acheteur pour la TVA, réglé sur chaque membre : TVA nationale, autoliquidation, hors UE, ou exonéré avec le motif imprimé. Désactivé : la règle automatique seule.';
+      'Qui est l\'acheteur pour la TVA, réglé sur chaque membre : TVA nationale, autoliquidation, hors UE, ou exonéré avec le motif imprimé.';
 
   @override
   String get featureVatDeclarationsDesc =>
@@ -21818,7 +21828,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureVatGroupsDesc =>
-      'Chaque taux de TVA porte le groupe fiscal de ce qu\'il taxe — normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, consigne remboursable, produit à accises — avec la catégorie et la mention d\'exonération que le groupe implique. Désactivé : de simples pourcentages.';
+      'Chaque taux de TVA porte le groupe fiscal de ce qu\'il taxe — normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, consigne remboursable, produit à accises — avec la catégorie et la mention d\'exonération que le groupe implique.';
 
   @override
   String get featureVatManagementDesc =>
@@ -21832,7 +21842,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureVatRateHistoryDesc =>
-      'Un taux est une famille de versions datées : un changement par la loi ajoute la nouvelle valeur à sa date, l\'ancienne reste sur toute prestation antérieure, rien n\'est repointé. Désactivé : une valeur par taux.';
+      'Un taux est une famille de versions datées : un changement par la loi ajoute la nouvelle valeur à sa date, l\'ancienne reste sur toute prestation antérieure, rien n\'est repointé.';
 
   @override
   String get featureVatReport => 'Rapport de TVA';
@@ -21864,11 +21874,115 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les membres partagent leur numéro WhatsApp sur leur profil ; un geste sur un membre ouvre la discussion ; le lien du groupe dans l\'annuaire. Aucune intégration WhatsApp côté serveur.';
 
   @override
+  String get featureWhenOffAdminInvoicing =>
+      'Les admins ne peuvent plus émettre de factures ; le propriétaire le peut toujours. Ce qui est enregistré est conservé.';
+
+  @override
+  String get featureWhenOffAutoCheckInOut =>
+      'Plus aucune arrivée ni aucun départ n\'est enregistré tout seul. Ce qui est enregistré est conservé.';
+
+  @override
+  String get featureWhenOffBookingPolicies =>
+      'Les règles enregistrées pour les réservations passées, les réservations à la minute et les départs continuent de s\'appliquer ; seule leur page disparaît.';
+
+  @override
+  String get featureWhenOffCaptureProtection =>
+      'Les captures d\'écran d\'une conversation redeviennent possibles, et personne n\'en est averti.';
+
+  @override
+  String get featureWhenOffCoOwner =>
+      'Un copropriétaire nommé garde les droits du propriétaire ; seul le choix des copropriétaires disparaît.';
+
+  @override
+  String get featureWhenOffDeletionRequests =>
+      'Une demande déjà faite attend toujours sa décision ; seul le bouton des nouvelles demandes disparaît.';
+
+  @override
+  String get featureWhenOffManagedProfileAccess =>
+      'Les personnes désignées pour administrer un profil géré restent les seules à le pouvoir ; seul leur choix disparaît.';
+
+  @override
+  String get featureWhenOffMemberPaymentTerms =>
+      'Les conditions de paiement enregistrées pour un membre continuent de fixer l\'échéance de ses factures ; seules leurs pages disparaissent.';
+
+  @override
+  String get featureWhenOffMultiSite =>
+      'Les sites enregistrés restent sur les étages, les membres et les documents ; seules leurs pages disparaissent.';
+
+  @override
+  String get featureWhenOffNfcBadges =>
+      'Une carte remise à un membre l\'identifie encore à une borne munie d\'un lecteur de cartes. Seuls la page des cartes, l\'enregistrement de nouvelles cartes et la lecture par la tablette elle-même disparaissent. Révoquez une carte qui ne doit plus fonctionner.';
+
+  @override
+  String get featureWhenOffNumberSequences =>
+      'Les formats de numéro enregistrés continuent de s\'appliquer, sauf que les avoirs sont numérotés avec les factures ; leur page disparaît.';
+
+  @override
+  String get featureWhenOffPaymentReminders =>
+      'Plus aucune relance ne part toute seule ; vous pouvez toujours en envoyer une à la main. Ce qui a été envoyé est conservé.';
+
+  @override
+  String get featureWhenOffPersonalInfo =>
+      'Les noms, adresses et identifiants légaux enregistrés par les membres restent imprimés sur les factures et les courriers ; seule leur page disparaît.';
+
+  @override
+  String get featureWhenOffPlanDecor =>
+      'Les murs et les meubles dessinés restent sur le plan ; seul l\'outil de dessin disparaît.';
+
+  @override
+  String get featureWhenOffPublicHolidays =>
+      'Les jours fériés repris restent des jours de fermeture ; seule la proposition des jours fériés d\'une année disparaît.';
+
+  @override
+  String get featureWhenOffRefuses =>
+      'Ses pages et ses boutons disparaissent, et rien de nouveau ne peut être saisi. Ce qui est enregistré est conservé.';
+
+  @override
+  String get featureWhenOffRoleManagement =>
+      'Les permissions enregistrées pour chaque rôle continuent de décider qui peut faire quoi ; seule leur page disparaît.';
+
+  @override
+  String get featureWhenOffShown =>
+      'Ses pages et ses boutons disparaissent. Ce qui est enregistré est conservé.';
+
+  @override
+  String get featureWhenOffSupplyClassification =>
+      'Le lieu de prestation enregistré pour un service continue de décider où il est taxé ; seul son choix disparaît.';
+
+  @override
+  String get featureWhenOffValidationChain =>
+      'L\'ordre des validations enregistré et le droit du propriétaire de valider son propre acte continuent de s\'appliquer ; seul leur choix disparaît.';
+
+  @override
+  String get featureWhenOffValidationScopes =>
+      'Les personnes nommées dans une règle restent celles qui valident ; seul leur choix disparaît.';
+
+  @override
+  String get featureWhenOffVatCounterparty =>
+      'Le traitement de TVA enregistré pour un membre continue de s\'appliquer à ses factures ; seul son choix disparaît.';
+
+  @override
+  String get featureWhenOffVatGroups =>
+      'Le groupe de TVA enregistré sur un taux continue de décider comment une vente est comptabilisée ; seul son choix disparaît.';
+
+  @override
+  String get featureWhenOffVatManagement =>
+      'Les taux de TVA enregistrés continuent de s\'appliquer à chaque facture ; seules les pages des taux et des déclarations disparaissent.';
+
+  @override
+  String get featureWhenOffVatRateHistory =>
+      'Une nouvelle valeur enregistrée pour un taux s\'applique toujours à partir de sa date ; seule la modification de ces valeurs disparaît.';
+
+  @override
+  String get featureWhenOffWorkingHours =>
+      'Les horaires enregistrés continuent de s\'appliquer aux réservations ; seule leur page disparaît.';
+
+  @override
   String get featureWorkingHours => 'Horaires de travail';
 
   @override
   String get featureWorkingHoursDesc =>
-      'Configurer la journée de travail et proposer la réservation à l\'heure exacte ; désactivé, les valeurs par défaut 8h–17h s\'appliquent.';
+      'Configurer la journée de travail et proposer la réservation à l\'heure exacte.';
 
   @override
   String get featureWorkspaceBrandingDesc =>
@@ -34621,6 +34735,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les unités dans lesquelles vos articles, devis et factures sont mesurés, et leurs conversions : 1 km = 1000 m. Les unités de base sont toujours là ; ajoutez les vôtres, par exemple un touret de câble de 50 m.';
 
   @override
+  String get measureUnitsIntroBuiltIn =>
+      'Les unités dans lesquelles vos articles, devis et factures sont mesurés, et leurs conversions : 1 km = 1000 m. Les unités de base sont toujours là.';
+
+  @override
   String get measureUnitsSubtitle => 'Vos propres unités et leurs conversions';
 
   @override
@@ -46273,6 +46391,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'La TVA de cette dépense n’est pas acceptée : choisissez un taux de TVA de cette entreprise et saisissez la TVA facturée par un fournisseur à l’étranger uniquement comme taux et montant de son document.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return 'La fonction « $function » est désactivée dans cette entreprise.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La fonction « $function » est désactivée dans cette entreprise. Demandez au propriétaire.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'Cette facture est déjà dans la boîte.';
 
   @override
@@ -51058,6 +51186,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'droits, autorisations';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'référence client, numéro d’article du client, code-barres du client, correspondance';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'estimation, proposition';
@@ -58089,7 +58221,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites, accueillir des invités et fermer les jours fériés.';
+      'Vous pourrez proposer salles de réunion, parkings et niveaux entiers, gérer plusieurs sites et fermer les jours fériés.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

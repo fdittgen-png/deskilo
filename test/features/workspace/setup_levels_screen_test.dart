@@ -189,6 +189,9 @@ void main() {
       tester.widget<Text>(find.byKey(const ValueKey('setup-levels-on'))).data,
       'Your business gets:',
     );
+    // the app has no page for it yet, so the level neither names nor switches it on
+    expect(expected.switchOn, isNot(contains(WorkspaceFeature.guestParticipation)));
+    expect(find.byKey(const ValueKey('setup-levels-switch-guestParticipation')), findsNothing);
   });
 
   testWidgets('switching off asks first, and a no writes nothing', (

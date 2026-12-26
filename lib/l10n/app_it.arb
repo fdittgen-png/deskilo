@@ -10842,6 +10842,8 @@
   "@featureCustomRolesTitle": {
     "description": "#1287 custom roles: the feature switch title"
   },
+  "featureCustomerItemCodesDesc": "I codici propri di un cliente trovano gli articoli in un preventivo o in un ordine e compaiono su ciò che il cliente riceve. I codici e le etichette dell’attività vengono prima. Gli articoli devono essere tenuti a magazzino.",
+  "featureCustomerItemCodesTitle": "Codici dei clienti",
   "featureCustomerQuotesDesc": "Proponete un prezzo a un cliente fatturato prima di fatturarlo: le righe, per quanto tempo vale l'offerta e la risposta che registrate. Un preventivo accettato diventa, una sola volta, la prima fattura di quel cliente. Non si fattura nulla finché non lo convertite. Su richiesta, sotto la fatturazione.",
   "featureCustomerQuotesTitle": "Preventivi ai clienti",
   "featureDataAccessLogDesc": "Ogni membro vede chi ha consultato le sue finanze e quando (scritto dal server, mai aggirabile). Disattivato: la riga è nascosta, il registro resta.",
@@ -10904,6 +10906,7 @@
   "featureDetailRequires": "Richiede",
   "featureDetailTechnical": "Dettagli tecnici",
   "featureDetailUsedBy": "Usata da",
+  "featureDetailWhenOff": "Quando è disattivata",
   "featureDocuments": "Biblioteca documenti",
   "@featureDocuments": {
     "description": "Workspace document library (#500)"
@@ -11065,7 +11068,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Ogni profilo gestito indica chi può amministrarlo — per ruolo, per persone indicate, o entrambi. Disattivato: ogni proprietario e ogni admin può, come prima. L'identità è protetta in entrambi i casi, e ogni consultazione è registrata per la persona che riprenderà il profilo.",
+  "featureManagedProfileAccessDesc": "Ogni profilo gestito indica chi può amministrarlo — per ruolo, per persone indicate, o entrambi. L'identità è protetta in entrambi i casi, e ogni consultazione è registrata per la persona che riprenderà il profilo.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -11189,7 +11192,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Più indirizzi: i piani sono raggruppati per sede, ogni sede ha il proprio indirizzo e la propria registrazione, ogni socio una sede di riferimento, e i documenti indicano la sede interessata. Disattivato: un solo indirizzo per tutto lo spazio.",
+  "featureMultiSiteDesc": "Più indirizzi: i piani sono raggruppati per sede, ogni sede ha il proprio indirizzo e la propria registrazione, ogni socio una sede di riferimento, e i documenti indicano la sede interessata.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -11415,7 +11418,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matrice centrale ruolo→permesso: il proprietario decide quale permesso spetta a quale ruolo; gli altri leggono i propri. Disattivata, valgono semplicemente i valori predefiniti.",
+  "featureRoleManagementDesc": "La matrice centrale ruolo→permesso: il proprietario decide quale permesso spetta a quale ruolo; gli altri leggono i propri.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -11658,15 +11661,15 @@
   },
   "featureUseCatalogueDesc": "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi.",
   "featureUseCatalogueTitle": "Catalogo di abbonamenti e carnet",
-  "featureValidationChainDesc": "Una regola di convalida può chiedere le sue convalide una dopo l'altra, ogni passo richiesto quando il precedente è passato, e può consentire alla proprietà — mai a un admin — di convalidare il proprio atto. Disattivato: tutto è chiesto in una volta e nessuno convalida il proprio evento.",
+  "featureValidationChainDesc": "Una regola di convalida può chiedere le sue convalide una dopo l'altra, ogni passo richiesto quando il precedente è passato, e può consentire alla proprietà — mai a un admin — di convalidare il proprio atto.",
   "featureValidationChainTitle": "Convalide concatenate",
-  "featureValidationScopesDesc": "Ogni regola di convalida indica chi convalida: gli admin, persone designate di qualsiasi ruolo, o tutti i membri — e quanti. Disattivato: proprietario e admin come prima.",
+  "featureValidationScopesDesc": "Ogni regola di convalida indica chi convalida: gli admin, persone designate di qualsiasi ruolo, o tutti i membri — e quanti.",
   "featureValidationScopesTitle": "Convalidatori per ruolo o persona",
   "featureVatCounterparty": "IVA secondo il cliente",
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Chi è l'acquirente ai fini IVA, impostato su ogni membro: IVA nazionale, inversione contabile, fuori UE o esente con il motivo stampato. Disattivato: solo la regola automatica.",
+  "featureVatCounterpartyDesc": "Chi è l'acquirente ai fini IVA, impostato su ogni membro: IVA nazionale, inversione contabile, fuori UE o esente con il motivo stampato.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -11690,7 +11693,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Ogni aliquota IVA porta il gruppo fiscale di ciò che tassa — ordinaria, intermedia, ridotta, super-ridotta, zero, esente, non soggetta, cauzione rimborsabile, con accise — con la categoria e la dicitura di esenzione che il gruppo implica. Disattivato: semplici percentuali.",
+  "featureVatGroupsDesc": "Ogni aliquota IVA porta il gruppo fiscale di ciò che tassa — ordinaria, intermedia, ridotta, super-ridotta, zero, esente, non soggetta, cauzione rimborsabile, con accise — con la categoria e la dicitura di esenzione che il gruppo implica.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -11706,7 +11709,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "Un'aliquota è una famiglia di versioni datate: una modifica per legge aggiunge il nuovo valore dalla sua data, il vecchio resta su ogni prestazione precedente e nulla viene riassegnato. Disattivato: un valore per aliquota.",
+  "featureVatRateHistoryDesc": "Un'aliquota è una famiglia di versioni datate: una modifica per legge aggiunge il nuovo valore dalla sua data, il vecchio resta su ogni prestazione precedente e nulla viene riassegnato.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -11730,8 +11733,34 @@
   },
   "featureWhatsappIntegration": "Integrazione WhatsApp",
   "featureWhatsappIntegrationDesc": "I membri condividono il loro numero WhatsApp nel profilo; un tocco su un membro apre la chat; il link del gruppo nella rubrica. Nessuna integrazione WhatsApp lato server.",
+  "featureWhenOffAdminInvoicing": "Gli admin non possono più emettere fatture; il proprietario può ancora. Ciò che è salvato resta.",
+  "featureWhenOffAutoCheckInOut": "Nessun check-in o check-out avviene più da solo. Ciò che è registrato resta.",
+  "featureWhenOffBookingPolicies": "Le regole salvate per le prenotazioni passate, quelle al minuto e i check-out continuano a valere; sparisce solo la loro pagina.",
+  "featureWhenOffCaptureProtection": "Gli screenshot di una conversazione tornano possibili e nessuno ne viene avvisato.",
+  "featureWhenOffCoOwner": "Un comproprietario nominato conserva i diritti del proprietario; sparisce solo la scelta dei comproprietari.",
+  "featureWhenOffDeletionRequests": "Una richiesta già fatta attende ancora la sua decisione; sparisce solo il pulsante per le nuove richieste.",
+  "featureWhenOffManagedProfileAccess": "Chi è stato indicato per amministrare un profilo gestito resta il solo a poterlo fare; sparisce solo la sua scelta.",
+  "featureWhenOffMemberPaymentTerms": "Le condizioni di pagamento salvate per un membro continuano a stabilire quando scadono le sue fatture; spariscono solo le loro pagine.",
+  "featureWhenOffMultiSite": "Le sedi salvate restano su piani, membri e documenti; spariscono solo le loro pagine.",
+  "featureWhenOffNfcBadges": "Una tessera data a un membro lo identifica ancora a un chiosco con un lettore di tessere collegato. Spariscono solo la pagina delle tessere, la registrazione di nuove tessere e la lettura con il tablet stesso. Revochi una tessera che non deve più funzionare.",
+  "featureWhenOffNumberSequences": "I formati di numerazione salvati continuano a valere, salvo che le note di credito sono numerate con le fatture; la loro pagina sparisce.",
+  "featureWhenOffPaymentReminders": "Nessun sollecito parte più da solo; può sempre inviarne uno a mano. Ciò che è stato inviato resta.",
+  "featureWhenOffPersonalInfo": "I nomi, gli indirizzi e gli identificativi salvati dai membri continuano a essere stampati su fatture e lettere; sparisce solo la loro pagina.",
+  "featureWhenOffPlanDecor": "Le pareti e i mobili disegnati restano sulla pianta; sparisce solo lo strumento che li disegna.",
+  "featureWhenOffPublicHolidays": "Le festività acquisite restano giorni di chiusura; sparisce solo la proposta delle festività di un anno.",
+  "featureWhenOffRefuses": "Le sue pagine e i suoi pulsanti spariscono e non si può registrare nulla di nuovo. Ciò che è salvato resta.",
+  "featureWhenOffRoleManagement": "I permessi salvati per ogni ruolo continuano a decidere chi può fare cosa; sparisce solo la loro pagina.",
+  "featureWhenOffShown": "Le sue pagine e i suoi pulsanti spariscono. Ciò che è salvato resta.",
+  "featureWhenOffSupplyClassification": "Il luogo della prestazione salvato per un servizio continua a decidere dove è tassato; sparisce solo la sua scelta.",
+  "featureWhenOffValidationChain": "L'ordine delle convalide salvato e il diritto del proprietario di convalidare il proprio atto continuano a valere; sparisce solo la loro scelta.",
+  "featureWhenOffValidationScopes": "Le persone indicate in una regola restano quelle che convalidano; sparisce solo la loro scelta.",
+  "featureWhenOffVatCounterparty": "Il trattamento IVA salvato per un membro continua a valere per le sue fatture; sparisce solo la sua scelta.",
+  "featureWhenOffVatGroups": "Il gruppo IVA salvato su un'aliquota continua a decidere come si registra una vendita; sparisce solo la sua scelta.",
+  "featureWhenOffVatManagement": "Le aliquote IVA salvate continuano a valere per ogni fattura; spariscono solo le pagine delle aliquote e delle dichiarazioni.",
+  "featureWhenOffVatRateHistory": "Un nuovo valore salvato per un'aliquota vale ancora dalla sua data; sparisce solo la modifica di questi valori.",
+  "featureWhenOffWorkingHours": "L'orario salvato continua a valere per le prenotazioni; sparisce solo la sua pagina.",
   "featureWorkingHours": "Orario di lavoro",
-  "featureWorkingHoursDesc": "Configuri la giornata lavorativa e offra prenotazioni a orari esatti; disattivato valgono i valori 8:00–17:00.",
+  "featureWorkingHoursDesc": "Configuri la giornata lavorativa e offra prenotazioni a orari esatti.",
   "featureWorkspaceBrandingDesc": "Lo spazio sceglie un colore del marchio da cui l’app deriva i temi chiaro e scuro, e i colori di riempimento delle sue sale. Un colore che renderebbe l’app illeggibile viene rifiutato con la motivazione; la palette del prodotto resta quella predefinita.",
   "@featureWorkspaceBrandingDesc": {
     "description": "#1289 workspace branding: the feature switch description"
@@ -18793,6 +18822,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "Le unità in cui sono misurati i suoi articoli, preventivi e fatture, e come si convertono: 1 km = 1000 m. Le unità di base ci sono sempre.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Le sue unità e le loro conversioni",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"
@@ -23987,6 +24020,8 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "La funzione «{function}» è disattivata in questa attività.",
+  "refusalFunctionOffAskOwner": "La funzione «{function}» è disattivata in questa attività. Chieda al proprietario.",
   "refusalInboxAlreadyHere": "Questa fattura è già nella casella.",
   "refusalMainStoreExpired": "Il magazzino principale contiene solo {held} dei {asked} richiesti da questa vendita che siano vendibili: il resto è scaduto. Nulla è stato prelevato e la vendita non è stata confermata.",
   "@refusalMainStoreExpired": {
@@ -27203,6 +27238,7 @@
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",
   "searchWordsFunctionCustomRoles": "diritti, chi può",
+  "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente",
   "searchWordsFunctionCustomerQuotes": "stima, proposta",
   "searchWordsFunctionDataTakeOn": "importare, importazione, csv, excel, foglio di calcolo, passaggio, migrazione, cambiare programma",
   "@searchWordsFunctionDataTakeOn": {
@@ -30471,7 +30507,7 @@
   "setupLevelOutcomeAssistantOn": "Potrà lasciare che un assistente di Sua scelta agisca per Lei, e registrare attività che guidino gli altri.",
   "setupLevelOutcomeBookingsMeasured": "Potrà registrare gli arrivi con badge, codice QR o un tablet all'ingresso e vedere quanto è pieno lo spazio.",
   "setupLevelOutcomeBookingsNone": "Potrà gestire la Sua attività senza posti prenotabili.",
-  "setupLevelOutcomeBookingsResources": "Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi, accogliere ospiti e chiudere nei giorni festivi.",
+  "setupLevelOutcomeBookingsResources": "Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi e chiudere nei giorni festivi.",
   "setupLevelOutcomeBookingsSimple": "Potrà far prenotare ai membri scrivanie e sale sulla Sua planimetria, entro i Suoi orari e le Sue regole di prenotazione, anche in serie o per un'altra persona.",
   "setupLevelOutcomeCommunityBasic": "Potrà tenere un elenco dei membri con i loro ruoli, condividere un calendario e inviare messaggi e notifiche.",
   "setupLevelOutcomeCommunityOrganised": "Potrà condividere la titolarità, definire ruoli e campi propri, gestire profili per altri e far approvare le richieste per fasi.",

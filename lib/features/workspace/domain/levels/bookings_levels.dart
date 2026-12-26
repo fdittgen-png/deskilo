@@ -35,6 +35,8 @@ const List<SetupLevel> bookingsLevels = [
     'resources',
     features: {
       // #3550 — place features a new space starts without.
+      // not offered yet (notOfferedYet says why), so choosing the level does not switch it on; it stays in the table
+      // because a lower level still switches it off
       WorkspaceFeature.guestParticipation,
       WorkspaceFeature.planMemberPhotos,
       WorkspaceFeature.levelBooking,

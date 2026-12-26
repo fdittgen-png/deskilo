@@ -27136,6 +27136,14 @@
   "@featureCustomRolesTitle": {
     "description": "#1287 custom roles: the feature switch title"
   },
+  "featureCustomerItemCodesDesc": "A customer's own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.",
+  "@featureCustomerItemCodesDesc": {
+    "description": "what the feature switch customerItemCodes does, on the features page"
+  },
+  "featureCustomerItemCodesTitle": "Customers' own codes",
+  "@featureCustomerItemCodesTitle": {
+    "description": "the name of the feature switch customerItemCodes"
+  },
   "featureCustomerQuotesDesc": "Offer a billing customer a price before invoicing it: the lines, how long the offer holds, and the answer you record. An accepted quote becomes that customer's first invoice, once. Nothing is invoiced until you convert it. Asked for, under invoicing.",
   "@featureCustomerQuotesDesc": {
     "description": "a feature in the Features list (#4166)"
@@ -27278,6 +27286,10 @@
   "featureDetailUsedBy": "Used by",
   "@featureDetailUsedBy": {
     "description": "#1328 the read-only capability detail"
+  },
+  "featureDetailWhenOff": "When it is off",
+  "@featureDetailWhenOff": {
+    "description": "heading on the sheet of one feature: what follows says what happens when it is off"
   },
   "featureDocuments": "Document library",
   "@featureDocuments": {
@@ -27575,7 +27587,7 @@
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
   },
-  "featureManagedProfileAccessDesc": "Each managed profile says who may administer it — by role, by named people, or both. Off: every owner and admin may, as before. The identity itself is protected either way, and every read is written down for the person who takes the profile over.",
+  "featureManagedProfileAccessDesc": "Each managed profile says who may administer it — by role, by named people, or both. The identity itself is protected either way, and every read is written down for the person who takes the profile over.",
   "@featureManagedProfileAccessDesc": {
     "description": "#914 managed profile access: description"
   },
@@ -27791,7 +27803,7 @@
   "@featureMultiSite": {
     "description": "#945 sites: featureMultiSite"
   },
-  "featureMultiSiteDesc": "Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern. Off: one address for the whole workspace.",
+  "featureMultiSiteDesc": "Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern.",
   "@featureMultiSiteDesc": {
     "description": "#945 sites: featureMultiSiteDesc"
   },
@@ -28205,7 +28217,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.",
+  "featureRoleManagementDesc": "The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
@@ -28695,7 +28707,7 @@
   "@featureUseCatalogueTitle": {
     "description": "#4718: the name of the feature that shows the one catalogue of passes and memberships."
   },
-  "featureValidationChainDesc": "A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act. Off: every validation is asked at once and nobody validates their own event.",
+  "featureValidationChainDesc": "A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act.",
   "@featureValidationChainDesc": {
     "description": "#840 - feature description"
   },
@@ -28703,7 +28715,7 @@
   "@featureValidationChainTitle": {
     "description": "#840 - feature title"
   },
-  "featureValidationScopesDesc": "Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many. Off: owner and admins as before.",
+  "featureValidationScopesDesc": "Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many.",
   "@featureValidationScopesDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -28715,7 +28727,7 @@
   "@featureVatCounterparty": {
     "description": "#985 VAT versions and counterparty: featureVatCounterparty"
   },
-  "featureVatCounterpartyDesc": "Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason. Off: the automatic rule only.",
+  "featureVatCounterpartyDesc": "Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason.",
   "@featureVatCounterpartyDesc": {
     "description": "#985 VAT versions and counterparty: featureVatCounterpartyDesc"
   },
@@ -28739,7 +28751,7 @@
   "@featureVatGroups": {
     "description": "#947 VAT groups: featureVatGroups"
   },
-  "featureVatGroupsDesc": "Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies. Off: bare percentages.",
+  "featureVatGroupsDesc": "Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies.",
   "@featureVatGroupsDesc": {
     "description": "#947 VAT groups: featureVatGroupsDesc"
   },
@@ -28755,7 +28767,7 @@
   "@featureVatRateHistory": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistory"
   },
-  "featureVatRateHistoryDesc": "A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed. Off: one value per rate.",
+  "featureVatRateHistoryDesc": "A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed.",
   "@featureVatRateHistoryDesc": {
     "description": "#985 VAT versions and counterparty: featureVatRateHistoryDesc"
   },
@@ -28791,11 +28803,115 @@
   "@featureWhatsappIntegrationDesc": {
     "description": "Subtitle of the WhatsApp feature toggle"
   },
+  "featureWhenOffAdminInvoicing": "Administrators may no longer issue invoices; the owner still can. What is stored is kept.",
+  "@featureWhenOffAdminInvoicing": {
+    "description": "what the feature adminInvoicing does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffAutoCheckInOut": "Nobody is checked in or out by itself any more. What is recorded is kept.",
+  "@featureWhenOffAutoCheckInOut": {
+    "description": "what the feature autoCheckInOut does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffBookingPolicies": "The rules you stored for past bookings, bookings by the minute and check-outs keep applying; only the page for them goes.",
+  "@featureWhenOffBookingPolicies": {
+    "description": "what the feature bookingPolicies does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffCaptureProtection": "Screenshots of a conversation are possible again, and nobody is told about them.",
+  "@featureWhenOffCaptureProtection": {
+    "description": "what the feature captureProtection does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffCoOwner": "A co-owner you appointed keeps the owner's rights; only the choice of co-owners goes.",
+  "@featureWhenOffCoOwner": {
+    "description": "what the feature coOwner does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffDeletionRequests": "A request that was already made still waits for its decision; only the button for new requests goes.",
+  "@featureWhenOffDeletionRequests": {
+    "description": "what the feature deletionRequests does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffManagedProfileAccess": "Whoever you named to administer a managed profile stays the only one who may; only the choice of them goes.",
+  "@featureWhenOffManagedProfileAccess": {
+    "description": "what the feature managedProfileAccess does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffMemberPaymentTerms": "The payment terms you stored for a member keep deciding when their invoices are due; only the pages for them go.",
+  "@featureWhenOffMemberPaymentTerms": {
+    "description": "what the feature memberPaymentTerms does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffMultiSite": "The sites you stored stay on levels, members and documents; only the pages for them go.",
+  "@featureWhenOffMultiSite": {
+    "description": "what the feature multiSite does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffNfcBadges": "A card you gave to a member still identifies them at a kiosk with a connected card reader. Only the page for cards, the registering of new cards and the tablet's own reading go. Revoke a card that must no longer work.",
+  "@featureWhenOffNfcBadges": {
+    "description": "what the feature nfcBadges does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffNumberSequences": "The number formats you stored keep applying, except that credit notes are numbered with the invoices; the page for them goes.",
+  "@featureWhenOffNumberSequences": {
+    "description": "what the feature numberSequences does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPaymentReminders": "No reminder goes out by itself any more; you still send one by hand. What was sent is kept.",
+  "@featureWhenOffPaymentReminders": {
+    "description": "what the feature paymentReminders does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPersonalInfo": "The names, addresses and legal ids that members stored keep being printed on invoices and letters; only the page for them goes.",
+  "@featureWhenOffPersonalInfo": {
+    "description": "what the feature personalInfo does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPlanDecor": "The walls and furniture you drew stay on the plan; only the tool that draws them goes.",
+  "@featureWhenOffPlanDecor": {
+    "description": "what the feature planDecor does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPublicHolidays": "The holidays you took over stay closed days; only the proposal of a year's holidays goes.",
+  "@featureWhenOffPublicHolidays": {
+    "description": "what the feature publicHolidays does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffRefuses": "Its pages and buttons go, and nothing new can be recorded. What is stored is kept.",
+  "@featureWhenOffRefuses": {
+    "description": "under \"When it is off\": a feature whose server also refuses anything new"
+  },
+  "featureWhenOffRoleManagement": "The permissions you stored for each role keep deciding who may do what; only the page for them goes.",
+  "@featureWhenOffRoleManagement": {
+    "description": "what the feature roleManagement does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffShown": "Its pages and buttons go. What is stored is kept.",
+  "@featureWhenOffShown": {
+    "description": "under \"When it is off\": a feature of which only the pages and buttons go"
+  },
+  "featureWhenOffSupplyClassification": "The place of supply you stored for a service keeps deciding where it is taxed; only the choice of it goes.",
+  "@featureWhenOffSupplyClassification": {
+    "description": "what the feature supplyClassification does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffValidationChain": "The order of validations you stored, and the owner's right to validate their own act, keep applying; only the choice of them goes.",
+  "@featureWhenOffValidationChain": {
+    "description": "what the feature validationChain does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffValidationScopes": "The persons a rule names stay the ones who validate; only the choice of them goes.",
+  "@featureWhenOffValidationScopes": {
+    "description": "what the feature validationScopes does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatCounterparty": "The VAT treatment you stored for a member keeps applying to their invoices; only the choice of it goes.",
+  "@featureWhenOffVatCounterparty": {
+    "description": "what the feature vatCounterparty does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatGroups": "The VAT group you stored on a rate keeps deciding how a sale is posted; only the choice of it goes.",
+  "@featureWhenOffVatGroups": {
+    "description": "what the feature vatGroups does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatManagement": "The VAT rates you stored keep applying to every invoice; only the pages for rates and returns go.",
+  "@featureWhenOffVatManagement": {
+    "description": "what the feature vatManagement does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatRateHistory": "A new value you stored for a rate still applies from its date; only the editor of these values goes.",
+  "@featureWhenOffVatRateHistory": {
+    "description": "what the feature vatRateHistory does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffWorkingHours": "The hours you stored keep applying to bookings; only the page for them goes.",
+  "@featureWhenOffWorkingHours": {
+    "description": "what the feature workingHours does when it is off, under \"When it is off\" and in the list of features"
+  },
   "featureWorkingHours": "Working hours",
   "@featureWorkingHours": {
     "description": "Shown as a text in feature names (workspace)."
   },
-  "featureWorkingHoursDesc": "Configure the working day and offer exact-hours booking; off keeps the 8:00–17:00 defaults.",
+  "featureWorkingHoursDesc": "Configure the working day and offer exact-hours booking.",
   "@featureWorkingHoursDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -45516,6 +45632,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Your own units and how they convert",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"
@@ -60637,6 +60757,24 @@
   "@refusalExpenseVat": {
     "description": "#4479 (0994) DKV02: the VAT treatment of an expense is refused"
   },
+  "refusalFunctionOff": "{function} is switched off in this business.",
+  "@refusalFunctionOff": {
+    "description": "the server refused because this function is switched off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalFunctionOffAskOwner": "{function} is switched off in this business. Ask the owner.",
+  "@refusalFunctionOffAskOwner": {
+    "description": "the same, for who may not change functions",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
   "refusalInboxAlreadyHere": "This invoice is already in the inbox.",
   "@refusalInboxAlreadyHere": {
     "description": "an upload by hand of a document that is there"
@@ -66590,6 +66728,10 @@
   "searchWordsFunctionCustomRoles": "rights, who may",
   "@searchWordsFunctionCustomRoles": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Roles this space defines\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference",
+  "@searchWordsFunctionCustomerItemCodes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
   },
   "searchWordsFunctionCustomerQuotes": "estimate",
   "@searchWordsFunctionCustomerQuotes": {
@@ -75288,7 +75430,7 @@
   "@setupLevelOutcomeBookingsNone": {
     "description": "#3283 the setup review: what the level bookings_none lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeBookingsResources": "You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.",
+  "setupLevelOutcomeBookingsResources": "You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.",
   "@setupLevelOutcomeBookingsResources": {
     "description": "#3283 the setup review: what the level bookings_resources lets the business do, one truthful sentence."
   },

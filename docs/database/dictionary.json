@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 468,
-            "columns": 7569,
+            "tables": 473,
+            "columns": 7639,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1293
+            "foreignKeys": 1308
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "a5f14591884325301ead4f85eaedfb0c4282c82ddae335a4d781979231fdcf89",
+        "checksum": "4aedbcd80296dcac5c5314a8256dab9d7afd30f9a4232ca2b5cb35a614de577b",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1391,
+        "schemaMarker": 1397,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -15323,6 +15323,326 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "charge_codes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "label",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "vat_mode",
+                    "type": "text",
+                    "comment": "follow: the charge takes the rates of the lines it goes with; own_rate: the rate of vat_rate_id.",
+                    "default": "'follow'::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "vat_rate_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "auto",
+                    "type": "text",
+                    "comment": "per_order: one charge on every quote and order that is delivered; none: only where somebody types it.",
+                    "default": "'none'::text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "amount_minor",
+                    "type": "bigint",
+                    "comment": "The amount before VAT, in the minor units of the business's currency.",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "free_from_minor",
+                    "type": "bigint",
+                    "comment": "The net of the goods from which the automatic charge is not made; empty: it is always made.",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "active",
+                    "type": "boolean",
+                    "default": "true",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                }
+            ],
+            "comment": "The charges a business adds to its quotes and orders: freight, packing, handling.",
+            "indexes": [
+                {
+                    "name": "charge_codes_code",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX charge_codes_code ON public.charge_codes USING btree (workspace_id, lower(code))"
+                },
+                {
+                    "name": "charge_codes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX charge_codes_pkey ON public.charge_codes USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "charge_codes_amount_minor_check",
+                    "type": "check",
+                    "columns": [
+                        "amount_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((amount_minor >= 1) AND (amount_minor <= 2000000000)))"
+                },
+                {
+                    "name": "charge_codes_auto_amount",
+                    "type": "check",
+                    "columns": [
+                        "auto",
+                        "amount_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((auto = 'none'::text) OR (amount_minor IS NOT NULL)))"
+                },
+                {
+                    "name": "charge_codes_auto_check",
+                    "type": "check",
+                    "columns": [
+                        "auto"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((auto = ANY (ARRAY['none'::text, 'per_order'::text])))"
+                },
+                {
+                    "name": "charge_codes_code_check",
+                    "type": "check",
+                    "columns": [
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((code = btrim(code)) AND ((char_length(code) >= 1) AND (char_length(code) <= 20))))"
+                },
+                {
+                    "name": "charge_codes_free_from_minor_check",
+                    "type": "check",
+                    "columns": [
+                        "free_from_minor"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((free_from_minor >= 1) AND (free_from_minor <= 2000000000)))"
+                },
+                {
+                    "name": "charge_codes_label_check",
+                    "type": "check",
+                    "columns": [
+                        "label"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((label = btrim(label)) AND ((char_length(label) >= 1) AND (char_length(label) <= 80))))"
+                },
+                {
+                    "name": "charge_codes_own_rate",
+                    "type": "check",
+                    "columns": [
+                        "vat_mode",
+                        "vat_rate_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((vat_mode = 'own_rate'::text) = (vat_rate_id IS NOT NULL)))"
+                },
+                {
+                    "name": "charge_codes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "charge_codes_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((revision >= 1))"
+                },
+                {
+                    "name": "charge_codes_vat_mode_check",
+                    "type": "check",
+                    "columns": [
+                        "vat_mode"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((vat_mode = ANY (ARRAY['follow'::text, 'own_rate'::text])))"
+                },
+                {
+                    "name": "charge_codes_vat_rate_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "vat_rate_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (vat_rate_id) REFERENCES vat_rates(id)",
+                    "references": {
+                        "table": "vat_rates",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "charge_codes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
                 }
             ]
         },
@@ -40936,6 +41256,20 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "delivered_on",
+                    "type": "date",
+                    "comment": "The day the goods left, as the delivery says it; empty on a delivery from before, whose day is that of delivered_at.",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "request_digest",
+                    "type": "text",
+                    "comment": "What the request asked for: the same request id with other contents is refused. Empty on a delivery from before.",
+                    "notNull": false,
+                    "position": 21
                 }
             ],
             "indexes": [
@@ -73255,6 +73589,20 @@
                     "type": "numeric(14,4)",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "worker",
+                    "type": "uuid",
+                    "comment": "The member of the business who does the work, or who is on the team; being named gives no right.",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "done_on",
+                    "type": "date",
+                    "comment": "The day an event was done; empty while it is open.",
+                    "notNull": false,
+                    "position": 22
                 }
             ],
             "indexes": [
@@ -73264,6 +73612,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX project_entries_by_project ON public.project_entries USING btree (workspace_id, project)"
+                },
+                {
+                    "name": "project_entries_by_worker",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX project_entries_by_worker ON public.project_entries USING btree (workspace_id, worker) WHERE (worker IS NOT NULL)"
                 },
                 {
                     "name": "project_entries_pkey",
@@ -73298,18 +73653,6 @@
                     ]
                 },
                 {
-                    "name": "project_entries_check",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "supplier"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Purchase'::text])) OR (supplier IS NOT NULL)))"
-                },
-                {
                     "name": "project_entries_check1",
                     "type": "check",
                     "columns": [
@@ -73320,19 +73663,6 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))"
-                },
-                {
-                    "name": "project_entries_check3",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "at_time",
-                        "supplier"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind <> 'Event'::text) OR ((at_time IS NOT NULL) AND (supplier IS NULL))))"
                 },
                 {
                     "name": "project_entries_check4",
@@ -73379,6 +73709,30 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((cost_net > (0)::numeric))"
+                },
+                {
+                    "name": "project_entries_event_done",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "done_on"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind = 'Event'::text) OR (done_on IS NULL)))"
+                },
+                {
+                    "name": "project_entries_event_supplier",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "supplier"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> 'Event'::text) OR (supplier IS NULL)))"
                 },
                 {
                     "name": "project_entries_invoice_fkey",
@@ -73449,6 +73803,18 @@
                     "definition": "CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))"
                 },
                 {
+                    "name": "project_entries_no_worker",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> ALL (ARRAY['Sale'::text, 'Purchase'::text])) OR (worker IS NULL)))"
+                },
+                {
                     "name": "project_entries_one_cost",
                     "type": "check",
                     "columns": [
@@ -73463,6 +73829,31 @@
                     "definition": "CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR (num_nonnulls(cost, cost_net) =\nCASE\n    WHEN (supplier IS NULL) THEN 0\n    ELSE 1\nEND)))"
                 },
                 {
+                    "name": "project_entries_one_doer",
+                    "type": "check",
+                    "columns": [
+                        "supplier",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((supplier IS NULL) OR (worker IS NULL)))"
+                },
+                {
+                    "name": "project_entries_one_partner",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "supplier",
+                        "worker"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> 'Partner'::text) OR (supplier IS NOT NULL) OR (worker IS NOT NULL)))"
+                },
+                {
                     "name": "project_entries_pkey",
                     "type": "primary key",
                     "columns": [
@@ -73472,6 +73863,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "project_entries_purchase_supplier",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "supplier"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> 'Purchase'::text) OR (supplier IS NOT NULL)))"
                 },
                 {
                     "name": "project_entries_sell_check",
@@ -73500,6 +73903,31 @@
                     "definition": "FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)",
                     "references": {
                         "table": "freelance_projects",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "project_entries_workspace_id_worker_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "worker"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, worker) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
                         "schema": "public",
                         "columns": [
                             "workspace_id",
@@ -89038,6 +89466,84 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 13
+                },
+                {
+                    "name": "variant",
+                    "type": "text",
+                    "comment": "Which kind of activity this category is; empty: a category like any other",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "words",
+                    "type": "jsonb",
+                    "comment": "The words of this activity by language and key, before those of its kind and of the business",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "session_opens_days",
+                    "type": "integer",
+                    "comment": "How many days ahead booking opens, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "session_closes_minutes",
+                    "type": "integer",
+                    "comment": "How many minutes before the start booking closes, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "session_cancel_hours",
+                    "type": "integer",
+                    "comment": "How many hours before the start a booking can still be cancelled in time, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "session_late_cost",
+                    "type": "text",
+                    "comment": "What a late cancellation costs, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "session_no_show_cost",
+                    "type": "text",
+                    "comment": "What not coming costs, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "session_min_participants",
+                    "type": "integer",
+                    "comment": "How many people a class needs to take place, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "session_max_places",
+                    "type": "integer",
+                    "comment": "How many places one person books, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "session_waiting_list",
+                    "type": "boolean",
+                    "comment": "Whether a full class has a waiting list, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "session_promote_until_minutes",
+                    "type": "integer",
+                    "comment": "Until how many minutes before the start a place is passed on from the waiting list, for the services of this activity; empty: the rule of the business",
+                    "notNull": false,
+                    "position": 24
                 }
             ],
             "indexes": [
@@ -89056,11 +89562,25 @@
                     "definition": "CREATE UNIQUE INDEX service_categories_pkey ON public.service_categories USING btree (id)"
                 },
                 {
+                    "name": "service_categories_variant",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX service_categories_variant ON public.service_categories USING btree (variant) WHERE (variant IS NOT NULL)"
+                },
+                {
                     "name": "service_categories_workspace_id_code_key",
                     "valid": true,
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX service_categories_workspace_id_code_key ON public.service_categories USING btree (workspace_id, code)"
+                },
+                {
+                    "name": "service_categories_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX service_categories_workspace_id_id_key ON public.service_categories USING btree (workspace_id, id)"
                 }
             ],
             "constraints": [
@@ -89110,6 +89630,94 @@
                     "definition": "PRIMARY KEY (id)"
                 },
                 {
+                    "name": "service_categories_session_cancel_hours_check",
+                    "type": "check",
+                    "columns": [
+                        "session_cancel_hours"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_cancel_hours >= 0) AND (session_cancel_hours <= 720)))"
+                },
+                {
+                    "name": "service_categories_session_closes_minutes_check",
+                    "type": "check",
+                    "columns": [
+                        "session_closes_minutes"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_closes_minutes >= 0) AND (session_closes_minutes <= 10080)))"
+                },
+                {
+                    "name": "service_categories_session_late_cost_check",
+                    "type": "check",
+                    "columns": [
+                        "session_late_cost"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((session_late_cost = ANY (ARRAY['credit'::text, 'nothing'::text])))"
+                },
+                {
+                    "name": "service_categories_session_max_places_check",
+                    "type": "check",
+                    "columns": [
+                        "session_max_places"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_max_places >= 0) AND (session_max_places <= 100)))"
+                },
+                {
+                    "name": "service_categories_session_min_participants_check",
+                    "type": "check",
+                    "columns": [
+                        "session_min_participants"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_min_participants >= 0) AND (session_min_participants <= 1000)))"
+                },
+                {
+                    "name": "service_categories_session_no_show_cost_check",
+                    "type": "check",
+                    "columns": [
+                        "session_no_show_cost"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((session_no_show_cost = ANY (ARRAY['credit'::text, 'nothing'::text])))"
+                },
+                {
+                    "name": "service_categories_session_opens_days_check",
+                    "type": "check",
+                    "columns": [
+                        "session_opens_days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_opens_days >= 0) AND (session_opens_days <= 365)))"
+                },
+                {
+                    "name": "service_categories_session_promote_until_minutes_check",
+                    "type": "check",
+                    "columns": [
+                        "session_promote_until_minutes"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((session_promote_until_minutes >= 0) AND (session_promote_until_minutes <= 10080)))"
+                },
+                {
                     "name": "service_categories_sort_order_check",
                     "type": "check",
                     "columns": [
@@ -89119,6 +89727,40 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((sort_order >= 0) AND (sort_order <= 100000)))"
+                },
+                {
+                    "name": "service_categories_variant_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "variant"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (variant) REFERENCES session_variants(code)",
+                    "references": {
+                        "table": "session_variants",
+                        "schema": "public",
+                        "columns": [
+                            "code"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "service_categories_words_check",
+                    "type": "check",
+                    "columns": [
+                        "words"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(words) = 'object'::text))"
                 },
                 {
                     "name": "service_categories_workspace_id_code_key",
@@ -89149,6 +89791,402 @@
                         "table": "workspaces",
                         "schema": "public",
                         "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "service_categories_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "service_category_practitioners",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "category_id",
+                    "type": "uuid",
+                    "comment": "The category of services that is the activity",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "practitioner_id",
+                    "type": "uuid",
+                    "comment": "One of its teachers",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "Who teaches in an activity; an activity without a row is given by everybody who gives its services. Written by service_category_save_v1 only.",
+            "indexes": [
+                {
+                    "name": "service_category_practitioners_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX service_category_practitioners_pkey ON public.service_category_practitioners USING btree (category_id, practitioner_id)"
+                },
+                {
+                    "name": "service_category_practitioners_practitioner",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX service_category_practitioners_practitioner ON public.service_category_practitioners USING btree (workspace_id, practitioner_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "service_category_practitioner_workspace_id_practitioner_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "practitioner_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_practitioners",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "service_category_practitioners_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "category_id",
+                        "practitioner_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (category_id, practitioner_id)"
+                },
+                {
+                    "name": "service_category_practitioners_workspace_id_category_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "category_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, category_id) REFERENCES service_categories(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "service_categories",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "service_category_practitioners_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "service_category_rooms",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "category_id",
+                    "type": "uuid",
+                    "comment": "The category of services that is the activity",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "room_id",
+                    "type": "uuid",
+                    "comment": "One of its rooms",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "The rooms an activity takes place in; an activity without a row takes every room of the business. Written by service_category_save_v1 only.",
+            "indexes": [
+                {
+                    "name": "service_category_rooms_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX service_category_rooms_pkey ON public.service_category_rooms USING btree (category_id, room_id)"
+                },
+                {
+                    "name": "service_category_rooms_room",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX service_category_rooms_room ON public.service_category_rooms USING btree (workspace_id, room_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "service_category_rooms_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "category_id",
+                        "room_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (category_id, room_id)"
+                },
+                {
+                    "name": "service_category_rooms_workspace_id_category_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "category_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, category_id) REFERENCES service_categories(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "service_categories",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "service_category_rooms_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "service_category_rooms_workspace_id_room_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "room_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, room_id) REFERENCES session_rooms(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_rooms",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
                             "id"
                         ]
                     },
@@ -100687,6 +101725,205 @@
         },
         {
             "kind": "table",
+            "name": "session_practitioner_engagement_hours",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "engagement_id",
+                    "type": "uuid",
+                    "comment": "The engagement",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "weekday",
+                    "type": "integer",
+                    "comment": "The day of the week, 1 for Monday to 7 for Sunday",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "starts",
+                    "type": "time without time zone",
+                    "comment": "From when on that day",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "ends",
+                    "type": "time without time zone",
+                    "comment": "Until when on that day",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "comment": "The week an engagement of a practitioner is for; an engagement without a row has the practitioner's own week",
+            "indexes": [
+                {
+                    "name": "session_practitioner_engagement_hours_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_practitioner_engagement_hours_pkey ON public.session_practitioner_engagement_hours USING btree (engagement_id, weekday, starts, ends)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_practitioner_engagemen_workspace_id_engagement_id_fkey4",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "engagement_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_practitioner_engagements",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_practitioner_engagement_hours_check",
+                    "type": "check",
+                    "columns": [
+                        "starts",
+                        "ends"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((starts < ends))"
+                },
+                {
+                    "name": "session_practitioner_engagement_hours_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "engagement_id",
+                        "weekday",
+                        "starts",
+                        "ends"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (engagement_id, weekday, starts, ends)"
+                },
+                {
+                    "name": "session_practitioner_engagement_hours_weekday_check",
+                    "type": "check",
+                    "columns": [
+                        "weekday"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((weekday >= 1) AND (weekday <= 7)))"
+                },
+                {
+                    "name": "session_practitioner_engagement_hours_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "session_practitioner_engagement_members",
             "schema": "public",
             "columns": [
@@ -100839,6 +102076,198 @@
                     "definition": "FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE",
                     "references": {
                         "table": "session_practitioner_engagements",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_practitioner_engagement_rooms",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "engagement_id",
+                    "type": "uuid",
+                    "comment": "The engagement",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "room_id",
+                    "type": "uuid",
+                    "comment": "One of its rooms",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "The rooms an engagement of a practitioner is for; an engagement without a row is for every room",
+            "indexes": [
+                {
+                    "name": "session_practitioner_engagement_rooms_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_practitioner_engagement_rooms_pkey ON public.session_practitioner_engagement_rooms USING btree (engagement_id, room_id)"
+                },
+                {
+                    "name": "session_practitioner_engagement_rooms_room",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_practitioner_engagement_rooms_room ON public.session_practitioner_engagement_rooms USING btree (workspace_id, room_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_practitioner_engagemen_workspace_id_engagement_id_fkey3",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "engagement_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_practitioner_engagements",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_practitioner_engagement_rooms_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "engagement_id",
+                        "room_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (engagement_id, room_id)"
+                },
+                {
+                    "name": "session_practitioner_engagement_rooms_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_practitioner_engagement_rooms_workspace_id_room_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "room_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, room_id) REFERENCES session_rooms(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "session_rooms",
                         "schema": "public",
                         "columns": [
                             "workspace_id",

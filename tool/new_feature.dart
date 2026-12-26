@@ -4,7 +4,11 @@
 //
 //   dart run tool/new_feature.dart <key> --part records [--requires salesOrders] --surface money \
 //     --process billingPayments/invoicing --level money/invoices --name "…" --description "…" \
+//     --when-off "shown:…" | "keeps:…" | "refuses:function,function:…" \
 //     [--default-on] [--migration supabase/migrations/NNNN_name.sql]
+//
+// --when-off says, for a developer, what the switch does when it is off: only what is shown goes, a stored value keeps
+// applying, or the server refuses these functions.
 //
 // Every argument is checked before the first write. The flag is off by default and declared beta. What the command
 // cannot decide (the Demo scenario, the translations, the routes, the server's gate) it prints at the end. It runs no
@@ -150,6 +154,10 @@ String _leftToDo(FeatureRequest request, String statements) {
       '6. The migration: put these statements in it, and its number as `since:` in the manifest entry.\n\n$statements'
     else
       '6. The schema files under supabase/schema and the instance contract: copy them from the database run.',
+    if (request.whenOff.needsSentence)
+      '7. The sentence an owner reads while the switch is off, because its stored values keep applying: a key\n'
+          '   ${request.arbKey.replaceFirst('feature', 'featureWhenOff')} in lib/l10n/_fragments/feature_when_off_*.arb and its line in ownWhenOffSentence\n'
+          '   (lib/features/workspace/presentation/feature_when_off_copy.dart). feature_when_off_test.dart is red until then.',
   ];
   return '\n${sections.join('\n\n')}';
 }

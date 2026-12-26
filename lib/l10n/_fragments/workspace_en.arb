@@ -516,7 +516,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.",
+  "featureRoleManagementDesc": "The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },

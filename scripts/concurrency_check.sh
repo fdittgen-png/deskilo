@@ -311,7 +311,7 @@ fi
 # Two rights of one role switched at the same moment, two connections, while
 # nothing is stored for the role yet. B waits for A's row lock and then starts
 # from what A stored, so both new rights and the usual ones are there after.
-grant_admin() { printf "select public.set_role_permission('%s', 'admin', '%s', true);" "$WS" "$1"; }
+grant_admin() { printf "select public.request_matrix_permission('%s', 'admin', '%s', true);" "$WS" "$1"; }
 psql "$DB_URL" -qX -v ON_ERROR_STOP=1 \
   -c "begin; $ACT $(grant_admin viewStock) select pg_sleep(3); commit;" >/dev/null 2>&1 &
 first_right=$!

@@ -205,7 +205,7 @@
   "@featureRoleManagement": {
     "description": "Feature name (#513)"
   },
-  "featureRoleManagementDesc": "La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos. Desactivada, simplemente aplican los valores por defecto.",
+  "featureRoleManagementDesc": "La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos.",
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },

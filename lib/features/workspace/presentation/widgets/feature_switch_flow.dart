@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/observe/command_outcome.dart';
 import '../../../../core/observe/task_ids.dart';
 import '../../../../core/observe/task_observer.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -25,6 +26,7 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../feature_names.dart';
+import '../feature_when_off_copy.dart';
 import 'feature_maturity_badge.dart';
 import 'feature_opt_in_dialog.dart';
 
@@ -152,7 +154,7 @@ List<WorkspaceFeature> _waitingOn(WorkspaceFeature feature, Set<WorkspaceFeature
     ];
 
 /// #4876 -- before [feature] goes off, the switched-on features that need it
-/// are named, and the owner decides; true when nothing waits or they confirm.
+/// are named, with what keeps applying of all of them, and the owner decides; true when nothing waits or they confirm.
 Future<bool> _confirmWaiting(
   BuildContext context,
   WorkspaceFeature feature,
@@ -162,12 +164,28 @@ Future<bool> _confirmWaiting(
   if (waiting.isEmpty) return true;
   final l10n = context.l10n;
   final names = waiting.map((f) => featureName(l10n, f)).join(', ');
+  final keeps = [
+    for (final f in [feature, ...waiting])
+      if (featureKeptWhileOff(l10n, f, const {}) case final kept?) (name: featureName(l10n, f), sentence: kept),
+  ];
   final yes = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('feature-switch-off-dialog'),
+      scrollable: true,
       title: Text(l10n.featureSwitchOffTitle(featureName(l10n, feature))),
-      content: Text(l10n.featureSwitchOffWaits(names)),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.sm,
+        children: [
+          Text(l10n.featureSwitchOffWaits(names)),
+          for (final k in keeps) ...[
+            Text(k.name, style: Theme.of(context).textTheme.titleSmall),
+            Text(k.sentence),
+          ],
+        ],
+      ),
       actions: [
         TextButton(
           key: const ValueKey('feature-switch-off-cancel'),

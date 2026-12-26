@@ -639,6 +639,8 @@ You want to change your mind later, so you need to know what a switch does not t
 
 Switching a feature off stops new business. It does not delete a single record: invoices, bookings, messages, roles and settings stay where they are, and switching the feature on again brings them back. Something already done stays done: an invoice issued while the feature was on keeps what it says.
 
+The details of a feature say under **When it is off** what that means for it: for most, its pages and buttons go, and for some the server also refuses anything new. Where a value you stored keeps applying, as with **Working hours** or **VAT management**, its row in the list says so for as long as the switch is off.
+
 Behind this, DesKilo sorts the actions of a switchable feature into three kinds:
 
 | Kind | What the switch does to it | Example |
@@ -913,7 +915,7 @@ Other things a feature can wait for are not on this screen. A feature can be on 
 **Good to know**
 
 - If somebody else changed the features while you were looking, the app writes nothing and says so: "The features changed meanwhile, so nothing was written." Look at the list again and switch again.
-- **Changed** counts the switches that differ from the registry default. On a new space it already shows a number (the Platform features that start off), so it is not a count of your own changes.
+- **Changed** counts the switches that differ from what a new business of your kind starts with. In a new space it is 0.
 - Nobody but an owner or co-owner can write features. The server checks again at the moment of writing.
 
 **See also:** [Switch whole processes on or off](User-Guide#switch-whole-processes-on-or-off) · [A feature switch](User-Guide#a-feature-switch)
@@ -971,7 +973,6 @@ You want one place that says, for the main features, what members get, what it n
 | **Personal information** | Name, address, phone and ids that letters print. | | Members |
 | **Managed profiles** | Members without an account, booked and invoiced for. | **Members directory** | Administrator |
 | **Member page** | One page per member. | **Members directory** | Nobody |
-| **Guest visits** | A person who is not a member can ask to visit. | | Whoever admits visits |
 | **Kiosk mode** | A wall tablet locked to the live plan. | A tablet and a kiosk member | Owner |
 | **RFID / NFC badges** | Check in by tapping a card. | **Kiosk mode**, Android with NFC, issued badges | Owner |
 | **QR badges** | Printable QR badge cards. | **Kiosk mode** | Owner |

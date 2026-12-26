@@ -47,6 +47,7 @@ class RecordsTable<T> extends StatefulWidget {
     required this.keyOf,
     required this.columns,
     required this.searchText,
+    this.rankOf,
     this.nameOf,
     required this.onOpen,
     required this.cardBuilder,
@@ -72,8 +73,7 @@ class RecordsTable<T> extends StatefulWidget {
     super.key,
   });
 
-  /// The filter field's own key and hint, where a page names its search;
-  /// the table's otherwise.
+  /// The filter field's own key and hint, where a page names its search; the table's otherwise.
   final Key? filterKey;
   final String? filterHint;
 
@@ -81,8 +81,7 @@ class RecordsTable<T> extends StatefulWidget {
   /// window keeps it for that, and for the table after it.
   final ValueChanged<String>? onFiltered;
 
-  /// #3614 — told the keys of the rows shown, in their order, each time
-  /// they are drawn: a record beside the table moves along them.
+  /// #3614 — told the keys of the rows shown, in their order, each time drawn: a record beside the table moves along them.
   final ValueChanged<List<String>>? onShown;
 
   /// The query the table opens with (its default sort).
@@ -92,23 +91,23 @@ class RecordsTable<T> extends StatefulWidget {
   final String tableId;
   final List<T> rows;
 
-  /// A stable key: qualified by source and workspace where rows come from
-  /// several of them.
+  /// A stable key: qualified by source and workspace where rows come from several of them.
   final String Function(T row) keyOf;
   final List<RecordColumn<T>> columns;
   final String Function(T row) searchText;
 
-  /// How a row is called ("Credit notes"), so that its menu says whose
-  /// actions it holds; every table with row actions gives it.
+  /// Which rows a typed text finds and which of them come first, in place of [searchText].
+  final RecordRank<T>? rankOf;
+
+  /// How a row is called ("Credit notes"): its menu says whose actions it holds. Every table with row actions gives it.
   final String Function(T row)? nameOf;
   final void Function(T row) onOpen;
 
   /// A row as a card, on a phone: the same data.
   final Widget Function(BuildContext context, T row) cardBuilder;
 
-  /// #4951 — the row's own act on its card (book, cancel…), under its words
-  /// and outside the card's merged words, so a screen reader reaches it as
-  /// its own button rather than as part of the card's tap.
+  /// #4951 — the row's own act on its card (book, cancel…), under its words and outside the card's merged words, so a
+  /// screen reader reaches it as its own button rather than as part of the card's tap.
   final Widget Function(BuildContext context, T row)? cardAction;
 
   /// What an empty table says: one sentence and one action.
@@ -142,7 +141,6 @@ class RecordsTable<T> extends StatefulWidget {
 
   /// Where the hidden columns are kept; by default the device's preferences.
   final PrefsStringStore? columnStore;
-
   @override
   State<RecordsTable<T>> createState() => _RecordsTableState<T>();
 }
@@ -152,6 +150,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     query: widget.initialQuery,
     keyOf: widget.keyOf,
     searchText: widget.searchText,
+    rankOf: widget.rankOf,
     chips: widget.chips,
     columns: widget.columns,
   )..rowsChanged(widget.rows, chips: widget.chips, columns: widget.columns);
@@ -206,6 +205,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       _c.rowsChanged(
         widget.rows,
         searchText: widget.searchText,
+        rankOf: widget.rankOf,
         chips: widget.chips,
         columns: widget.columns,
       );

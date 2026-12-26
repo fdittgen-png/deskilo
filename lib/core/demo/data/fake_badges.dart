@@ -8,6 +8,8 @@ import 'package:deskilo/features/workspace/domain/badge_repository.dart';
 import 'package:deskilo/features/workspace/domain/member_badge.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 import 'fixture_clock.dart';
 
@@ -21,6 +23,13 @@ mixin FakeBadges on FakeWorkspaceState implements BadgeRepository {
     String memberId, {
     String label = '',
   }) async {
+    demoRequireFeature(this, WorkspaceFeature.qrBadges,
+        workspaceId: workspaceId, right: WorkspacePermission.operateKiosk);
+    return _issue(workspaceId, memberId, label);
+  }
+
+  /// Gives [memberId] a badge with a code.
+  IssuedBadge _issue(String workspaceId, String memberId, String label) {
     final n = badges.length + 1;
     badges.add(
       MemberBadge(
@@ -41,6 +50,13 @@ mixin FakeBadges on FakeWorkspaceState implements BadgeRepository {
     required String uid,
     String label = '',
   }) async {
+    demoRequireFeature(this, WorkspaceFeature.nfcBadges,
+        workspaceId: workspaceId, right: WorkspacePermission.operateKiosk);
+    _register(workspaceId, memberId, uid: uid, label: label);
+  }
+
+  /// Keeps the card [uid] as [memberId]'s.
+  void _register(String workspaceId, String memberId, {required String uid, required String label}) {
     // Duplicate-tag path (register_nfc_badge's pinned refusal, 0046).
     if (badges.any((b) => b.label == 'uid:$uid' && b.isActive)) {
       throw const PostgrestException(message: 'tag already registered');
@@ -67,16 +83,21 @@ mixin FakeBadges on FakeWorkspaceState implements BadgeRepository {
   }
 
   /// (0053) Self-service paths — the fake reuses the admin bodies with
-  /// the caller's own member id.
+  /// the caller's own member id; no right is asked for one's own badge.
   @override
-  Future<IssuedBadge> issueMyBadge(String workspaceId, {String label = ''}) =>
-      issueMemberBadge(workspaceId, myMember.id, label: label);
+  Future<IssuedBadge> issueMyBadge(String workspaceId, {String label = ''}) async {
+    demoRequireFeature(this, WorkspaceFeature.qrBadges, workspaceId: workspaceId);
+    return _issue(workspaceId, myMember.id, label);
+  }
   @override
   Future<void> registerMyNfcBadge(
     String workspaceId, {
     required String uid,
     String label = '',
-  }) => registerNfcBadge(workspaceId, myMember.id, uid: uid, label: label);
+  }) async {
+    demoRequireFeature(this, WorkspaceFeature.nfcBadges, workspaceId: workspaceId);
+    _register(workspaceId, myMember.id, uid: uid, label: label);
+  }
   @override
   Future<void> revokeMyBadge(String badgeId) => revokeMemberBadge(badgeId);
   @override

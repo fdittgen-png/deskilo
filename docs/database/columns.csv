@@ -824,6 +824,23 @@ public,cash_denominations,table,7,company_id,uuid,false,,,,false,,
 public,cash_denominations,table,8,site_id,uuid,false,,,,false,,
 public,cash_denominations,table,9,created_by_user,uuid,false,,,,false,,
 public,cash_denominations,table,10,modified_by_user,uuid,false,,,,false,,
+public,charge_codes,table,1,id,uuid,true,gen_random_uuid(),,,true,,
+public,charge_codes,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
+public,charge_codes,table,3,code,text,true,,,,false,,
+public,charge_codes,table,4,label,text,true,,,,false,,
+public,charge_codes,table,5,vat_mode,text,true,'follow'::text,,,false,,follow: the charge takes the rates of the lines it goes with; own_rate: the rate of vat_rate_id.
+public,charge_codes,table,6,vat_rate_id,uuid,false,,,,false,public.vat_rates.id,
+public,charge_codes,table,7,auto,text,true,'none'::text,,,false,,per_order: one charge on every quote and order that is delivered; none: only where somebody types it.
+public,charge_codes,table,8,amount_minor,bigint,false,,,,false,,"The amount before VAT, in the minor units of the business's currency."
+public,charge_codes,table,9,free_from_minor,bigint,false,,,,false,,The net of the goods from which the automatic charge is not made; empty: it is always made.
+public,charge_codes,table,10,active,boolean,true,true,,,false,,
+public,charge_codes,table,11,revision,integer,true,1,,,false,,
+public,charge_codes,table,12,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,charge_codes,table,13,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,charge_codes,table,14,company_id,uuid,false,,,,false,,
+public,charge_codes,table,15,site_id,uuid,false,,,,false,,
+public,charge_codes,table,16,created_by_user,uuid,false,,,,false,,
+public,charge_codes,table,17,modified_by_user,uuid,false,,,,false,,
 public,charging_stations,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,charging_stations,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,charging_stations,table,3,seat_id,uuid,true,,,,false,public.seats.id,
@@ -2306,6 +2323,8 @@ public,goods_deliveries,table,16,carrier_name,text,false,,,,false,,
 public,goods_deliveries,table,17,tracking_code,text,false,,,,false,,
 public,goods_deliveries,table,18,tracked_at,timestamp with time zone,false,,,,false,,
 public,goods_deliveries,table,19,tracked_by_member_id,uuid,false,,,,false,,
+public,goods_deliveries,table,20,delivered_on,date,false,,,,false,,"The day the goods left, as the delivery says it; empty on a delivery from before, whose day is that of delivered_at."
+public,goods_deliveries,table,21,request_digest,text,false,,,,false,,What the request asked for: the same request id with other contents is refused. Empty on a delivery from before.
 public,goods_delivery_lines,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,goods_delivery_lines,table,2,workspace_id,uuid,true,,,,false,public.goods_deliveries.workspace_id,
 public,goods_delivery_lines,table,3,delivery_id,uuid,true,,,,false,public.goods_deliveries.id,
@@ -4244,7 +4263,7 @@ public,profiles,table,38,week_start,text,true,'locale'::text,,,false,,
 public,profiles,table,39,whatsapp_typed,text,true,''::text,,,false,,#3650: the WhatsApp number as its owner typed it; whatsapp is its validated international form.
 public,profiles,table,40,subdivision,text,true,''::text,,,false,,#3649 -- the region of the person's address: the code of the country's subdivision
 public,project_entries,table,1,id,uuid,true,,,,true,,
-public,project_entries,table,2,workspace_id,uuid,true,,,,false,public.freelance_projects.workspace_id,
+public,project_entries,table,2,workspace_id,uuid,true,,,,false,public.freelance_projects.workspace_id; public.members.workspace_id,
 public,project_entries,table,3,project,uuid,true,,,,false,public.freelance_projects.id,
 public,project_entries,table,4,kind,text,true,,,,false,,
 public,project_entries,table,5,label,text,true,,,,false,,
@@ -4263,6 +4282,8 @@ public,project_entries,table,17,site_id,uuid,false,,,,false,,
 public,project_entries,table,18,created_by_user,uuid,false,,,,false,,
 public,project_entries,table,19,modified_by_user,uuid,false,,,,false,,
 public,project_entries,table,20,cost_net,"numeric(14,4)",false,,,,false,,
+public,project_entries,table,21,worker,uuid,false,,,,false,public.members.id,"The member of the business who does the work, or who is on the team; being named gives no right."
+public,project_entries,table,22,done_on,date,false,,,,false,,The day an event was done; empty while it is open.
 public,project_task_links,table,1,workspace_id,uuid,true,,,,false,public.project_tasks.workspace_id; public.project_tasks.workspace_id,
 public,project_task_links,table,2,project,uuid,true,,,,false,public.project_tasks.project; public.project_tasks.project,
 public,project_task_links,table,3,from_task,uuid,true,,,,true,public.project_tasks.id,
@@ -5135,6 +5156,35 @@ public,service_categories,table,10,company_id,uuid,false,,,,false,,
 public,service_categories,table,11,site_id,uuid,false,,,,false,,
 public,service_categories,table,12,created_by_user,uuid,false,,,,false,,
 public,service_categories,table,13,modified_by_user,uuid,false,,,,false,,
+public,service_categories,table,14,variant,text,false,,,,false,public.session_variants.code,Which kind of activity this category is; empty: a category like any other
+public,service_categories,table,15,words,jsonb,true,'{}'::jsonb,,,false,,"The words of this activity by language and key, before those of its kind and of the business"
+public,service_categories,table,16,session_opens_days,integer,false,,,,false,,"How many days ahead booking opens, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,17,session_closes_minutes,integer,false,,,,false,,"How many minutes before the start booking closes, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,18,session_cancel_hours,integer,false,,,,false,,"How many hours before the start a booking can still be cancelled in time, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,19,session_late_cost,text,false,,,,false,,"What a late cancellation costs, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,20,session_no_show_cost,text,false,,,,false,,"What not coming costs, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,21,session_min_participants,integer,false,,,,false,,"How many people a class needs to take place, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,22,session_max_places,integer,false,,,,false,,"How many places one person books, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,23,session_waiting_list,boolean,false,,,,false,,"Whether a full class has a waiting list, for the services of this activity; empty: the rule of the business"
+public,service_categories,table,24,session_promote_until_minutes,integer,false,,,,false,,"Until how many minutes before the start a place is passed on from the waiting list, for the services of this activity; empty: the rule of the business"
+public,service_category_practitioners,table,1,category_id,uuid,true,,,,true,public.service_categories.id,The category of services that is the activity
+public,service_category_practitioners,table,2,workspace_id,uuid,true,,,,false,public.session_practitioners.workspace_id; public.service_categories.workspace_id; public.workspaces.id,
+public,service_category_practitioners,table,3,practitioner_id,uuid,true,,,,true,public.session_practitioners.id,One of its teachers
+public,service_category_practitioners,table,4,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,service_category_practitioners,table,5,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,service_category_practitioners,table,6,company_id,uuid,false,,,,false,,
+public,service_category_practitioners,table,7,site_id,uuid,false,,,,false,,
+public,service_category_practitioners,table,8,created_by_user,uuid,false,,,,false,,
+public,service_category_practitioners,table,9,modified_by_user,uuid,false,,,,false,,
+public,service_category_rooms,table,1,category_id,uuid,true,,,,true,public.service_categories.id,The category of services that is the activity
+public,service_category_rooms,table,2,workspace_id,uuid,true,,,,false,public.service_categories.workspace_id; public.workspaces.id; public.session_rooms.workspace_id,
+public,service_category_rooms,table,3,room_id,uuid,true,,,,true,public.session_rooms.id,One of its rooms
+public,service_category_rooms,table,4,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,service_category_rooms,table,5,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,service_category_rooms,table,6,company_id,uuid,false,,,,false,,
+public,service_category_rooms,table,7,site_id,uuid,false,,,,false,,
+public,service_category_rooms,table,8,created_by_user,uuid,false,,,,false,,
+public,service_category_rooms,table,9,modified_by_user,uuid,false,,,,false,,
 public,service_fulfilment_invoice_links,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,service_fulfilment_invoice_links,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.service_fulfilments.workspace_id,
 public,service_fulfilment_invoice_links,table,3,fulfilment_id,uuid,true,,,,false,public.service_fulfilments.id,
@@ -5696,6 +5746,17 @@ public,session_practitioner_billing_customers,table,7,company_id,uuid,false,,,,f
 public,session_practitioner_billing_customers,table,8,site_id,uuid,false,,,,false,,
 public,session_practitioner_billing_customers,table,9,created_by_user,uuid,false,,,,false,,
 public,session_practitioner_billing_customers,table,10,modified_by_user,uuid,false,,,,false,,
+public,session_practitioner_engagement_hours,table,1,engagement_id,uuid,true,,,,true,public.session_practitioner_engagements.id,The engagement
+public,session_practitioner_engagement_hours,table,2,workspace_id,uuid,true,,,,false,public.session_practitioner_engagements.workspace_id; public.workspaces.id,
+public,session_practitioner_engagement_hours,table,3,weekday,integer,true,,,,true,,"The day of the week, 1 for Monday to 7 for Sunday"
+public,session_practitioner_engagement_hours,table,4,starts,time without time zone,true,,,,true,,From when on that day
+public,session_practitioner_engagement_hours,table,5,ends,time without time zone,true,,,,true,,Until when on that day
+public,session_practitioner_engagement_hours,table,6,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,session_practitioner_engagement_hours,table,7,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,session_practitioner_engagement_hours,table,8,company_id,uuid,false,,,,false,,
+public,session_practitioner_engagement_hours,table,9,site_id,uuid,false,,,,false,,
+public,session_practitioner_engagement_hours,table,10,created_by_user,uuid,false,,,,false,,
+public,session_practitioner_engagement_hours,table,11,modified_by_user,uuid,false,,,,false,,
 public,session_practitioner_engagement_members,table,1,engagement_id,uuid,true,,,,true,public.session_practitioner_engagements.id,
 public,session_practitioner_engagement_members,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.workspaces.id; public.session_practitioner_engagements.workspace_id,
 public,session_practitioner_engagement_members,table,3,member_id,uuid,true,,,,false,public.members.id,
@@ -5705,6 +5766,15 @@ public,session_practitioner_engagement_members,table,6,company_id,uuid,false,,,,
 public,session_practitioner_engagement_members,table,7,site_id,uuid,false,,,,false,,
 public,session_practitioner_engagement_members,table,8,created_by_user,uuid,false,,,,false,,
 public,session_practitioner_engagement_members,table,9,modified_by_user,uuid,false,,,,false,,
+public,session_practitioner_engagement_rooms,table,1,engagement_id,uuid,true,,,,true,public.session_practitioner_engagements.id,The engagement
+public,session_practitioner_engagement_rooms,table,2,workspace_id,uuid,true,,,,false,public.session_practitioner_engagements.workspace_id; public.workspaces.id; public.session_rooms.workspace_id,
+public,session_practitioner_engagement_rooms,table,3,room_id,uuid,true,,,,true,public.session_rooms.id,One of its rooms
+public,session_practitioner_engagement_rooms,table,4,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,session_practitioner_engagement_rooms,table,5,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,session_practitioner_engagement_rooms,table,6,company_id,uuid,false,,,,false,,
+public,session_practitioner_engagement_rooms,table,7,site_id,uuid,false,,,,false,,
+public,session_practitioner_engagement_rooms,table,8,created_by_user,uuid,false,,,,false,,
+public,session_practitioner_engagement_rooms,table,9,modified_by_user,uuid,false,,,,false,,
 public,session_practitioner_engagement_services,table,1,engagement_id,uuid,true,,,,true,public.session_practitioner_engagements.id,
 public,session_practitioner_engagement_services,table,2,workspace_id,uuid,true,,,,false,public.session_practitioner_engagements.workspace_id; public.services.workspace_id; public.workspaces.id,
 public,session_practitioner_engagement_services,table,3,service_id,uuid,true,,,,true,public.services.id,

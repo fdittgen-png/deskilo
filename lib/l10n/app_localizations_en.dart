@@ -20200,6 +20200,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCustomRolesTitle => 'Roles this space defines';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'A customer\'s own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Customers\' own codes';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Offer a billing customer a price before invoicing it: the lines, how long the offer holds, and the answer you record. An accepted quote becomes that customer\'s first invoice, once. Nothing is invoiced until you convert it. Asked for, under invoicing.';
 
@@ -20310,6 +20317,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureDetailUsedBy => 'Used by';
+
+  @override
+  String get featureDetailWhenOff => 'When it is off';
 
   @override
   String get featureDocuments => 'Document library';
@@ -20573,7 +20583,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureManagedProfileAccessDesc =>
-      'Each managed profile says who may administer it — by role, by named people, or both. Off: every owner and admin may, as before. The identity itself is protected either way, and every read is written down for the person who takes the profile over.';
+      'Each managed profile says who may administer it — by role, by named people, or both. The identity itself is protected either way, and every read is written down for the person who takes the profile over.';
 
   @override
   String get featureManagedProfiles => 'Managed profiles';
@@ -20753,7 +20763,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureMultiSiteDesc =>
-      'Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern. Off: one address for the whole workspace.';
+      'Several addresses: levels are grouped by site, each site has its own address and registration, each member a home site, and documents name the site they concern.';
 
   @override
   String get featureNavigationStyle => 'Navigation choice';
@@ -21099,7 +21109,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureRoleManagementDesc =>
-      'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.';
+      'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own.';
 
   @override
   String get featureSalesOrdersDesc =>
@@ -21526,14 +21536,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureValidationChainDesc =>
-      'A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act. Off: every validation is asked at once and nobody validates their own event.';
+      'A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act.';
 
   @override
   String get featureValidationChainTitle => 'Chained validations';
 
   @override
   String get featureValidationScopesDesc =>
-      'Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many. Off: owner and admins as before.';
+      'Each validation rule names who validates: the admins, listed persons of any role, or every member — plus how many.';
 
   @override
   String get featureValidationScopesTitle => 'Validators by role or person';
@@ -21543,7 +21553,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureVatCounterpartyDesc =>
-      'Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason. Off: the automatic rule only.';
+      'Who the buyer is for VAT, set on each member: domestic VAT, reverse charge, outside the EU, or exempt with a printed reason.';
 
   @override
   String get featureVatDeclarationsDesc =>
@@ -21564,7 +21574,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureVatGroupsDesc =>
-      'Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies. Off: bare percentages.';
+      'Each VAT rate carries the fiscal group of what it taxes — standard, intermediate, reduced, super-reduced, zero, exempt, not subject, refundable deposit, excise-bearing — with the category and the exemption reason the group implies.';
 
   @override
   String get featureVatManagementDesc =>
@@ -21578,7 +21588,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureVatRateHistoryDesc =>
-      'A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed. Off: one value per rate.';
+      'A rate is a family of dated versions: a change by law adds the new value from its date, the old value stays on every supply before it, and nothing is re-pointed.';
 
   @override
   String get featureVatReport => 'VAT report';
@@ -21609,11 +21619,115 @@ class AppLocalizationsEn extends AppLocalizations {
       'Members share their WhatsApp number on their profile; one tap on a member opens a chat with it; the community group link in the directory. No server-side WhatsApp integration.';
 
   @override
+  String get featureWhenOffAdminInvoicing =>
+      'Administrators may no longer issue invoices; the owner still can. What is stored is kept.';
+
+  @override
+  String get featureWhenOffAutoCheckInOut =>
+      'Nobody is checked in or out by itself any more. What is recorded is kept.';
+
+  @override
+  String get featureWhenOffBookingPolicies =>
+      'The rules you stored for past bookings, bookings by the minute and check-outs keep applying; only the page for them goes.';
+
+  @override
+  String get featureWhenOffCaptureProtection =>
+      'Screenshots of a conversation are possible again, and nobody is told about them.';
+
+  @override
+  String get featureWhenOffCoOwner =>
+      'A co-owner you appointed keeps the owner\'s rights; only the choice of co-owners goes.';
+
+  @override
+  String get featureWhenOffDeletionRequests =>
+      'A request that was already made still waits for its decision; only the button for new requests goes.';
+
+  @override
+  String get featureWhenOffManagedProfileAccess =>
+      'Whoever you named to administer a managed profile stays the only one who may; only the choice of them goes.';
+
+  @override
+  String get featureWhenOffMemberPaymentTerms =>
+      'The payment terms you stored for a member keep deciding when their invoices are due; only the pages for them go.';
+
+  @override
+  String get featureWhenOffMultiSite =>
+      'The sites you stored stay on levels, members and documents; only the pages for them go.';
+
+  @override
+  String get featureWhenOffNfcBadges =>
+      'A card you gave to a member still identifies them at a kiosk with a connected card reader. Only the page for cards, the registering of new cards and the tablet\'s own reading go. Revoke a card that must no longer work.';
+
+  @override
+  String get featureWhenOffNumberSequences =>
+      'The number formats you stored keep applying, except that credit notes are numbered with the invoices; the page for them goes.';
+
+  @override
+  String get featureWhenOffPaymentReminders =>
+      'No reminder goes out by itself any more; you still send one by hand. What was sent is kept.';
+
+  @override
+  String get featureWhenOffPersonalInfo =>
+      'The names, addresses and legal ids that members stored keep being printed on invoices and letters; only the page for them goes.';
+
+  @override
+  String get featureWhenOffPlanDecor =>
+      'The walls and furniture you drew stay on the plan; only the tool that draws them goes.';
+
+  @override
+  String get featureWhenOffPublicHolidays =>
+      'The holidays you took over stay closed days; only the proposal of a year\'s holidays goes.';
+
+  @override
+  String get featureWhenOffRefuses =>
+      'Its pages and buttons go, and nothing new can be recorded. What is stored is kept.';
+
+  @override
+  String get featureWhenOffRoleManagement =>
+      'The permissions you stored for each role keep deciding who may do what; only the page for them goes.';
+
+  @override
+  String get featureWhenOffShown =>
+      'Its pages and buttons go. What is stored is kept.';
+
+  @override
+  String get featureWhenOffSupplyClassification =>
+      'The place of supply you stored for a service keeps deciding where it is taxed; only the choice of it goes.';
+
+  @override
+  String get featureWhenOffValidationChain =>
+      'The order of validations you stored, and the owner\'s right to validate their own act, keep applying; only the choice of them goes.';
+
+  @override
+  String get featureWhenOffValidationScopes =>
+      'The persons a rule names stay the ones who validate; only the choice of them goes.';
+
+  @override
+  String get featureWhenOffVatCounterparty =>
+      'The VAT treatment you stored for a member keeps applying to their invoices; only the choice of it goes.';
+
+  @override
+  String get featureWhenOffVatGroups =>
+      'The VAT group you stored on a rate keeps deciding how a sale is posted; only the choice of it goes.';
+
+  @override
+  String get featureWhenOffVatManagement =>
+      'The VAT rates you stored keep applying to every invoice; only the pages for rates and returns go.';
+
+  @override
+  String get featureWhenOffVatRateHistory =>
+      'A new value you stored for a rate still applies from its date; only the editor of these values goes.';
+
+  @override
+  String get featureWhenOffWorkingHours =>
+      'The hours you stored keep applying to bookings; only the page for them goes.';
+
+  @override
   String get featureWorkingHours => 'Working hours';
 
   @override
   String get featureWorkingHoursDesc =>
-      'Configure the working day and offer exact-hours booking; off keeps the 8:00–17:00 defaults.';
+      'Configure the working day and offer exact-hours booking.';
 
   @override
   String get featureWorkspaceBrandingDesc =>
@@ -34227,6 +34341,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there; add your own, such as a cable drum of 50 m.';
 
   @override
+  String get measureUnitsIntroBuiltIn =>
+      'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.';
+
+  @override
   String get measureUnitsSubtitle => 'Your own units and how they convert';
 
   @override
@@ -45761,6 +45879,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return '$function is switched off in this business.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return '$function is switched off in this business. Ask the owner.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'This invoice is already in the inbox.';
 
   @override
@@ -50489,6 +50617,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'rights, who may';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'customer part number, customer sku, article number, their barcode, cross reference';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'estimate';
@@ -57397,7 +57529,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.';
+      'You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

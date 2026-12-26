@@ -1,0 +1,111 @@
+{
+  "@@locale": "en",
+  "featureDetailWhenOff": "When it is off",
+  "@featureDetailWhenOff": {
+    "description": "heading on the sheet of one feature: what follows says what happens when it is off"
+  },
+  "featureWhenOffShown": "Its pages and buttons go. What is stored is kept.",
+  "@featureWhenOffShown": {
+    "description": "under \"When it is off\": a feature of which only the pages and buttons go"
+  },
+  "featureWhenOffRefuses": "Its pages and buttons go, and nothing new can be recorded. What is stored is kept.",
+  "@featureWhenOffRefuses": {
+    "description": "under \"When it is off\": a feature whose server also refuses anything new"
+  },
+  "featureWhenOffNfcBadges": "A card you gave to a member still identifies them at a kiosk with a connected card reader. Only the page for cards, the registering of new cards and the tablet's own reading go. Revoke a card that must no longer work.",
+  "@featureWhenOffNfcBadges": {
+    "description": "what the feature nfcBadges does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffWorkingHours": "The hours you stored keep applying to bookings; only the page for them goes.",
+  "@featureWhenOffWorkingHours": {
+    "description": "what the feature workingHours does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffBookingPolicies": "The rules you stored for past bookings, bookings by the minute and check-outs keep applying; only the page for them goes.",
+  "@featureWhenOffBookingPolicies": {
+    "description": "what the feature bookingPolicies does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffDeletionRequests": "A request that was already made still waits for its decision; only the button for new requests goes.",
+  "@featureWhenOffDeletionRequests": {
+    "description": "what the feature deletionRequests does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPlanDecor": "The walls and furniture you drew stay on the plan; only the tool that draws them goes.",
+  "@featureWhenOffPlanDecor": {
+    "description": "what the feature planDecor does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPersonalInfo": "The names, addresses and legal ids that members stored keep being printed on invoices and letters; only the page for them goes.",
+  "@featureWhenOffPersonalInfo": {
+    "description": "what the feature personalInfo does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffManagedProfileAccess": "Whoever you named to administer a managed profile stays the only one who may; only the choice of them goes.",
+  "@featureWhenOffManagedProfileAccess": {
+    "description": "what the feature managedProfileAccess does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffCoOwner": "A co-owner you appointed keeps the owner's rights; only the choice of co-owners goes.",
+  "@featureWhenOffCoOwner": {
+    "description": "what the feature coOwner does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffRoleManagement": "The permissions you stored for each role keep deciding who may do what; only the page for them goes.",
+  "@featureWhenOffRoleManagement": {
+    "description": "what the feature roleManagement does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffValidationScopes": "The persons a rule names stay the ones who validate; only the choice of them goes.",
+  "@featureWhenOffValidationScopes": {
+    "description": "what the feature validationScopes does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffValidationChain": "The order of validations you stored, and the owner's right to validate their own act, keep applying; only the choice of them goes.",
+  "@featureWhenOffValidationChain": {
+    "description": "what the feature validationChain does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffMultiSite": "The sites you stored stay on levels, members and documents; only the pages for them go.",
+  "@featureWhenOffMultiSite": {
+    "description": "what the feature multiSite does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPublicHolidays": "The holidays you took over stay closed days; only the proposal of a year's holidays goes.",
+  "@featureWhenOffPublicHolidays": {
+    "description": "what the feature publicHolidays does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffNumberSequences": "The number formats you stored keep applying, except that credit notes are numbered with the invoices; the page for them goes.",
+  "@featureWhenOffNumberSequences": {
+    "description": "what the feature numberSequences does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatGroups": "The VAT group you stored on a rate keeps deciding how a sale is posted; only the choice of it goes.",
+  "@featureWhenOffVatGroups": {
+    "description": "what the feature vatGroups does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatRateHistory": "A new value you stored for a rate still applies from its date; only the editor of these values goes.",
+  "@featureWhenOffVatRateHistory": {
+    "description": "what the feature vatRateHistory does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatCounterparty": "The VAT treatment you stored for a member keeps applying to their invoices; only the choice of it goes.",
+  "@featureWhenOffVatCounterparty": {
+    "description": "what the feature vatCounterparty does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffMemberPaymentTerms": "The payment terms you stored for a member keep deciding when their invoices are due; only the pages for them go.",
+  "@featureWhenOffMemberPaymentTerms": {
+    "description": "what the feature memberPaymentTerms does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffVatManagement": "The VAT rates you stored keep applying to every invoice; only the pages for rates and returns go.",
+  "@featureWhenOffVatManagement": {
+    "description": "what the feature vatManagement does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffSupplyClassification": "The place of supply you stored for a service keeps deciding where it is taxed; only the choice of it goes.",
+  "@featureWhenOffSupplyClassification": {
+    "description": "what the feature supplyClassification does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffAutoCheckInOut": "Nobody is checked in or out by itself any more. What is recorded is kept.",
+  "@featureWhenOffAutoCheckInOut": {
+    "description": "what the feature autoCheckInOut does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffPaymentReminders": "No reminder goes out by itself any more; you still send one by hand. What was sent is kept.",
+  "@featureWhenOffPaymentReminders": {
+    "description": "what the feature paymentReminders does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffCaptureProtection": "Screenshots of a conversation are possible again, and nobody is told about them.",
+  "@featureWhenOffCaptureProtection": {
+    "description": "what the feature captureProtection does when it is off, under \"When it is off\" and in the list of features"
+  },
+  "featureWhenOffAdminInvoicing": "Administrators may no longer issue invoices; the owner still can. What is stored is kept.",
+  "@featureWhenOffAdminInvoicing": {
+    "description": "what the feature adminInvoicing does when it is off, under \"When it is off\" and in the list of features"
+  }
+}
