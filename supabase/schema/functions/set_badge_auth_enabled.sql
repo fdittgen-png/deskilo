@@ -16,6 +16,9 @@ begin
       and b.revoked_at is null
   ) into v_owned;
   if not v_owned then raise exception 'not your badge'; end if;
+  if p_enabled then
+    perform public.require_feature((select b.workspace_id from public.member_badges b where b.id = p_badge_id), 'badgeSignIn');
+  end if;
   -- Arming a badge without a PIN would be exactly the "UID is the
   -- password" design this feature exists to avoid.
   if p_enabled and not public.has_badge_pin() then

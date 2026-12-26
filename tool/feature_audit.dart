@@ -21,6 +21,7 @@
 //                                           argument (help tips, routes, tabs)
 // Server gate spellings, in `supabase/migrations/*.sql`:
 //   feature_effective(<ws>, 'key')          and feature_effective_in(<flags>, 'key')
+//   require_feature(<ws>, 'key')            refuses where the function is off
 // The LATEST definition of each function wins (an older body no longer
 // exists); policy statements outside a function body are read from every file.
 //
@@ -702,7 +703,7 @@ bool isSurface(String path) => !RegExp(
 
 /// The keys a SQL text gates on.
 final RegExp _serverGate = RegExp(
-  r"feature_effective(?:_in)?\s*\([^;]*?,\s*'([A-Za-z0-9_]+)'\s*\)",
+  r"(?:feature_effective(?:_in)?|require_feature)\s*\([^;]*?,\s*'([A-Za-z0-9_]+)'\s*\)",
 );
 
 /// function name + argument text -> keys, from the LATEST definition of each

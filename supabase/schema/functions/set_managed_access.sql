@@ -16,6 +16,9 @@ begin
           or public.can_manage_managed_profile(p_member_id)) then
     raise exception 'not allowed to manage this profile' using errcode = 'DKN01';
   end if;
+  if public.managed_access_names_somebody(p_access) then
+    perform public.require_feature(v_member.workspace_id, 'managedProfileAccess');
+  end if;
   update public.members set managed_access = coalesce(p_access, '{}'::jsonb)
    where id = p_member_id;
   insert into public.data_access_log

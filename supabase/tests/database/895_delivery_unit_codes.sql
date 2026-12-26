@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The customer's code on each unit (1401): a preferred code may ask that every unit delivered bears a code of its own. A
+-- The customer's code on each unit (1402): a preferred code may ask that every unit delivered bears a code of its own. A
 -- delivery then names as many codes as units, each once, and nothing moves without them. The codes stay on their delivery,
 -- are never codes or tags of the business, and are read with the order. Before the first call of each function the session
 -- forgets its plans, so that the call runs as on a new connection. Rolled back.

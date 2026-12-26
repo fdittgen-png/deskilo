@@ -38,6 +38,7 @@ begin
     end if;
   end if;
 
+  perform public.require_feature(p_workspace_id, 'memberNotifications');
   insert into public.member_notes
       (workspace_id, from_member_id, to_member_id, body)
     values (p_workspace_id, v_sender.id, p_to_member_id, btrim(p_body))

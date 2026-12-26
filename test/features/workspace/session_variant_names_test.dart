@@ -22,6 +22,22 @@ void main() {
     });
   }
 
+  for (final language in ['en', 'fr', 'de', 'es', 'it']) {
+    test('in $language a kind and each category it starts with has a name a category can bear, none twice under a kind', () async {
+      final l10n = await AppLocalizations.delegate.load(Locale(language));
+      for (final MapEntry(key: code, value: variant) in sessionVariants.entries) {
+        final names = [
+          sessionVariantName(l10n, code),
+          for (final starter in variant.starterCategories) starterCategoryName(l10n, starter),
+        ];
+        expect(names, everyElement(allOf(isNotNull, isNotEmpty)), reason: '$code: $names');
+        // the longest name a category can have
+        expect(names.map((n) => n!.length), everyElement(lessThanOrEqualTo(40)), reason: '$code: $names');
+        expect(names.map((n) => n!.toLowerCase()).toSet(), hasLength(names.length), reason: '$code: $names');
+      }
+    });
+  }
+
   test('the list offers each active kind once: studio, practice and salon, each before the kinds like it', () async {
     final l10n = await AppLocalizations.delegate.load(const Locale('en'));
     final choices = sessionVariantChoices(l10n);

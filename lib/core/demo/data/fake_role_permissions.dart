@@ -5,10 +5,11 @@
 import 'dart:async';
 
 import 'package:deskilo/features/workspace/domain/role_permission_repository.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeRolePermissions on FakeWorkspaceState
@@ -29,6 +30,7 @@ mixin FakeRolePermissions on FakeWorkspaceState
       throw const PostgrestException(
           message: 'only role managers may edit permissions', code: DkCode.dkn01);
     }
+    demoRequireFeature(this, WorkspaceFeature.roleManagement, workspaceId: workspaceId);
     final i = workspaces.indexWhere((w) => w.id == workspaceId);
     if (i < 0) return;
     workspaces[i] = workspaces[i].copyWith(
@@ -53,6 +55,7 @@ mixin FakeRolePermissions on FakeWorkspaceState
       throw const PostgrestException(
           message: 'only role managers may edit permissions', code: DkCode.dkn01);
     }
+    demoRequireFeature(this, WorkspaceFeature.roleManagement, workspaceId: workspaceId);
     final i = workspaces.indexWhere((w) => w.id == workspaceId);
     if (i < 0) return;
     // rolePermissions is Map<String, dynamic>; strict-casts (#1060)

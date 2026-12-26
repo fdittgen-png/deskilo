@@ -41,6 +41,7 @@ class CatalogueEntry {
     this.quotaPeriod,
     this.priceByBand = false,
     this.catalogueItemId,
+    this.categoryIds,
   });
 
   /// A row of `session_entitlement_products`; null for a kind or unit this app does not know.
@@ -72,6 +73,7 @@ class CatalogueEntry {
       quotaPeriod: r.stringOrNull('quota_period'),
       priceByBand: r.stringOr('fee_rule', 'price') == 'share_band',
       catalogueItemId: r.stringOrNull('catalogue_item_id'),
+      categoryIds: r.raw('category_ids') == null ? null : r.strings('category_ids').toSet(),
     );
   }
 
@@ -110,7 +112,11 @@ class CatalogueEntry {
     quotaPeriod: quotaPeriod,
     priceByBand: priceByBand,
     catalogueItemId: itemId,
+    categoryIds: categoryIds,
   );
+
+  /// The service categories its uses are limited to, by id: empty for everything, null when it is not known.
+  final Set<String>? categoryIds;
 
   final String id;
   final UseKind kind;

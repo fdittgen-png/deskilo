@@ -21,12 +21,13 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/domain/passes_by_activity.dart';
+import '../../money/presentation/widgets/pass_group_heading.dart';
 import '../../money/providers/service_category_providers.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../application/session_refusal_reads.dart' show saleNeedsInvoices;
 import '../domain/class_price.dart';
-import '../domain/passes_by_activity.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
 import '../providers/session_desk_customer_providers.dart';
@@ -37,7 +38,6 @@ import 'class_price_words.dart';
 import 'session_client_picker.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
-import 'widgets/pass_group_heading.dart';
 
 /// Opens the sale in [workspaceId], to [customer] when it was opened from one; true when a pass was sold.
 Future<bool> showSellPassSheet(BuildContext context, {required String workspaceId, DeskCustomer? customer}) async =>

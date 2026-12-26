@@ -6,10 +6,9 @@
 
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_repository.dart';
 
+import 'demo_workspace_domain.dart';
 import 'fake_badges.dart';
 import 'fake_booking_rules.dart';
 import 'fake_conversations.dart';

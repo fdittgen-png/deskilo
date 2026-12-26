@@ -10,9 +10,12 @@ import 'dart:convert';
 
 import 'setup_levels.dart';
 import 'workspace_feature.dart';
+import 'workspace_process.dart';
 
 /// The levels and presets as JSON: processes in guide order, levels lowest
-/// first, each level's features in registry order by their stored key.
+/// first, each level's features in registry order by their stored key. What no
+/// level switches on yet ([notOfferedYet]) stands under `ends`: a lower level
+/// still switches it off where a business has it on, as in the app.
 Map<String, Object?> _setupLevelCatalogue() => {
   'processes': [
     for (final process in SetupProcess.values)
@@ -25,8 +28,13 @@ Map<String, Object?> _setupLevelCatalogue() => {
               // the level's own features only, as in the app; the additions stand beside the levels
               'features': [
                 for (final f in WorkspaceFeature.values)
-                  if (level.features.contains(f)) f.dbKey,
+                  if (level.features.contains(f) && !notOfferedYet.containsKey(f)) f.dbKey,
               ],
+              if (level.features.any(notOfferedYet.containsKey))
+                'ends': [
+                  for (final f in WorkspaceFeature.values)
+                    if (level.features.contains(f) && notOfferedYet.containsKey(f)) f.dbKey,
+                ],
               'needs': [
                 for (final MapEntry(key: needed, value: minimum)
                     in level.needs.entries)

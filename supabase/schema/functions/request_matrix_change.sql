@@ -10,6 +10,7 @@ declare v_actor public.members; v_id uuid; v_payload jsonb; v_before jsonb;
 begin
   v_actor := public.my_active_member(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageRoles') then raise exception 'only role managers may edit permissions' using errcode = 'DKN01'; end if;
+  perform public.require_feature(p_workspace_id, 'roleManagement');
   select role_permissions -> p_role into v_before from public.workspaces where id = p_workspace_id;
   v_payload := jsonb_build_object('role', p_role, 'before', coalesce(v_before, 'null'::jsonb), 'after', to_jsonb(p_permissions));
   if public.validation_requires(p_workspace_id, 'matrix_change', 0) then
