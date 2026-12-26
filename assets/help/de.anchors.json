@@ -168,6 +168,7 @@
   "user.money.invoices.pay-back": "Eine Gutschrift zurückzahlen",
   "user.money.invoices.keep-credit": "Den Betrag als Guthaben behalten",
   "user.money.quotes": "Angebote",
+  "user.money.quotes.deposit": "Anzahlung auf ein Angebot",
   "user.money.orders": "Kundenaufträge",
   "user.money.delivery-charges": "Lieferkosten",
   "user.money.customer-codes": "Codes der Kunden",

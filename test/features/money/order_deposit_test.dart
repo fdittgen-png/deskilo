@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
@@ -15,7 +16,6 @@ import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
-import 'package:deskilo/features/workspace/presentation/feature_names.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -193,6 +193,8 @@ void main() {
       await business.show(tester, width);
       await _tap(tester, 'order-more');
       await _tap(tester, 'order-ask-deposit');
+      final help = tester.widget<HelpDot>(find.descendant(of: find.byKey(const ValueKey('quote-deposit-front')), matching: find.byType(HelpDot)));
+      expect(help.anchor, 'user.money.quotes.deposit');
       await _tap(tester, 'quote-deposit-check');
       await _tap(tester, 'quote-deposit-issue');
       await _close(tester, 'quote-deposit-done');
@@ -249,14 +251,16 @@ void main() {
     );
     await _tap(tester, 'quote-deposit-check');
     final said = tester.widget<Text>(find.byKey(const ValueKey('quote-deposit-said'))).data;
-    expect(said, _en.refusalFunctionOff(featureName(_en, WorkspaceFeature.standaloneInvoicing)));
+    expect(said, _en.quoteFeatureOff, reason: 'quotes are off with them, and the server says that');
     expect(find.byKey(const ValueKey('quote-deposit-issue')), findsNothing);
   });
 
-  testWidgets('while standalone invoices are off the hint offers no deposit', (tester) async {
-    final business = await _Business.open(tester, without: WorkspaceFeature.standaloneInvoicing);
-    await business.show(tester, 1440);
-    expect(find.byKey(const ValueKey('order-record-payment')), findsOneWidget);
-    await _expectNotOffered(tester);
-  });
+  for (final off in [WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.customerQuotes]) {
+    testWidgets('while ${off.name} is off neither the hint nor More offers a deposit', (tester) async {
+      final business = await _Business.open(tester, without: off);
+      await business.show(tester, 1440);
+      expect(find.byKey(const ValueKey('order-record-payment')), findsOneWidget);
+      await _expectNotOffered(tester);
+    });
+  }
 }

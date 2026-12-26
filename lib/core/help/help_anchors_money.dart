@@ -53,6 +53,9 @@ abstract final class MoneyHelpAnchor {
 
   /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
+
+  /// The deposit asked on an accepted quote: its own invoice, what the quote says of it, and the rest.
+  static const moneyQuoteDeposit = 'user.money.quotes.deposit';
   static const moneyOrders = 'user.money.orders'; // #4623 — the sales orders: taken, confirmed, amended, never an invoice
 
   /// The freight, packing and handling of quotes and orders: their list, and how they come onto a document.
