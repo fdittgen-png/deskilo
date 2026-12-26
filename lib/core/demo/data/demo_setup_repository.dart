@@ -145,7 +145,7 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
       steps: status.steps,
       milestones: status.milestones,
       firstGoal: first.answered(
-        demoGoalAnswer(first.goal, (
+        _goalAnswer(first.goal, (
           id: workspaceId,
           money: sources.money,
           members: _activeMembers(workspaceId, sources),
@@ -180,12 +180,12 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
 
 // Whether the first goal can be done: the pieces the server names (`setup_goal_ready`), in its order.
 
-/// What [demoGoalAnswer] reads of the space [id]: its [money], its active
+/// What [_goalAnswer] reads of the space [id]: its [money], its active
 /// [members], and the steps of its guide that are [ready].
-typedef DemoGoalFacts = ({String id, DemoMoney money, List<Member> members, Set<String> ready, bool asksVat});
+typedef _GoalFacts = ({String id, DemoMoney money, List<Member> members, Set<String> ready, bool asksVat});
 
 /// Whether [goal] can be done in the space of [facts], or the piece it lacks.
-SetupGoalAnswer demoGoalAnswer(SetupGoal goal, DemoGoalFacts facts) {
+SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
   final lacks = switch (goal) {
     SetupGoal.classBooking => _classLacks(facts),
     SetupGoal.appointment => _appointmentLacks(facts),
@@ -214,7 +214,7 @@ SetupGoalPiece? _firstOf(List<(SetupGoalPiece, bool)> checks) {
 
 /// What the class lacks that comes furthest, as the server picks it. A class
 /// repeats every week, so one with places has a coming date with a free one.
-SetupGoalPiece? _classLacks(DemoGoalFacts facts) {
+SetupGoalPiece? _classLacks(_GoalFacts facts) {
   final teachers = {
     for (final p in [...?demoSessionPractitioners[facts.id]])
       if (!p.retired) p.id,
@@ -244,7 +244,7 @@ SetupGoalPiece? _classLacks(DemoGoalFacts facts) {
 
 /// What stands between a client and an appointment. Hours are weekly, so who
 /// has some has a free time in one of the coming weeks.
-SetupGoalPiece? _appointmentLacks(DemoGoalFacts facts) {
+SetupGoalPiece? _appointmentLacks(_GoalFacts facts) {
   final offered = {
     for (final s in facts.money.services)
       if (s.workspaceId == facts.id && s.active && s.session.byAppointment) s.id,
@@ -261,7 +261,7 @@ SetupGoalPiece? _appointmentLacks(DemoGoalFacts facts) {
 }
 
 /// A membership with a fee, and somebody besides the owner who is on it.
-SetupGoalPiece? _feeLacks(DemoGoalFacts facts) {
+SetupGoalPiece? _feeLacks(_GoalFacts facts) {
   final bands = [
     for (final b in facts.money.feeBands)
       if (b.workspaceId == facts.id && b.feeCents > 0) b,
