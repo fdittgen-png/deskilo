@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- What an item is made of (1410): a revision is written, never changed; what cannot be a composition is refused by name; and
+-- What an item is made of: a revision is written, never changed; what cannot be a composition is refused by name; and
 -- item_parts_of takes a quantity apart into goods with stock. Rolled back.
 begin;
 select plan(58);
