@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import 'commercial_deposit.dart';
 import 'invoice.dart';
 import 'invoice_line_commercial.dart';
 import 'invoice_structured_line.dart';
@@ -23,6 +24,7 @@ class EInvoiceInput {
     required this.paymentReferenceRules,
     required this.nationalRules,
     this.preceding,
+    this.deposits = const [],
     this.creditedLineNote,
   });
 
@@ -58,6 +60,11 @@ class EInvoiceInput {
   /// (`creditOfInvoiceId`) is never built without it.
   final PrecedingInvoice? preceding;
 
+  /// BG-3 of a final invoice: the deposit invoices its lines take off
+  /// ([InvoiceDeposit.deductedInvoiceIds]). Kept apart from [preceding], which
+  /// makes a document a correction in the national forms.
+  final List<PrecedingInvoice> deposits;
+
   /// #4162 -- the localized BT-127 note a credit-note line carries, naming the
   /// line of [preceding] it credits by its position there ("Credits line 2 of
   /// invoice F-2026-0042"). Asked only for a commercial credit-note line.
@@ -78,7 +85,7 @@ class PrecedingInvoice {
     issuedAt: original.issuedAt,
     lineIds: [
       for (final line in original.lines)
-        if (line.amountCents > 0) line.commercialLineId ?? '',
+        if (line.amountCents > 0 || line.deductsDeposit) line.commercialLineId ?? '',
     ],
   );
 
@@ -89,7 +96,8 @@ class PrecedingInvoice {
   final DateTime issuedAt;
 
   /// #4162 -- the commercial line ids of the invoice's stated lines, in the
-  /// order its structured invoice numbers them (BT-126: its positive lines);
+  /// order its structured invoice numbers them (BT-126: its positive lines
+  /// and those that take a deposit off);
   /// '' for a legacy line.
   final List<String> lineIds;
 }
@@ -101,6 +109,23 @@ void refuseCreditNoteWithoutPreceding(EInvoiceInput input) {
   if (input.invoice.creditOfInvoiceId != null && input.preceding == null) {
     throw ArgumentError('a credit note cites the invoice it credits (BG-3)');
   }
+}
+
+/// A final invoice names every deposit invoice it takes off (BG-3): built
+/// without one of them it fails loudly, as a credit note does without the
+/// invoice it credits.
+void refuseDeductionWithoutDeposit(EInvoiceInput input) {
+  if (input.invoice.deductedInvoiceIds.length != input.deposits.length) {
+    throw ArgumentError('a final invoice cites the deposit invoices it takes off (BG-3)');
+  }
+}
+
+/// BT-3, the type of the document: 381 a credit note, 384 a replacement, 386 a
+/// deposit invoice where the profile [knowsDeposit], else 380.
+String invoiceTypeCodeOf(Invoice invoice, {required bool knowsDeposit}) {
+  if (invoice.isCreditNote) return '381';
+  if (invoice.replacesNumber.isNotEmpty) return '384';
+  return knowsDeposit && invoice.isDepositInvoice ? '386' : '380';
 }
 
 /// #4162 -- the BT-127 note of a credit-note line: the line of the preceding

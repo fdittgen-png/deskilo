@@ -29,9 +29,11 @@ InvoicePdfStrings invoicePdfStringsOf(
       : words.invoicePdfVoidedOn(dateFormat.format(voidedAt));
   return InvoicePdfStrings(
     // #508 — a NEGATIVE document is titled as the credit note it is.
-    invoiceTitle: invoice.totalCents < 0
-        ? (words.invoicePdfCreditNote)
-        : (words.invoicePdfTitle),
+    invoiceTitle: invoice.isCreditNote
+        ? words.invoicePdfCreditNote
+        : invoice.isDepositInvoice
+        ? words.invoicePdfDeposit
+        : words.invoicePdfTitle,
     issuedOn: words.invoicePdfIssuedOn,
     issuedBy: words.invoicePdfIssuedBy,
     billedTo: words.invoicePdfBilledTo,
@@ -60,8 +62,10 @@ InvoicePdfStrings invoicePdfStringsOf(
     activity: words.invoicePdfActivity,
     reserved: words.invoicePdfReserved,
     page: words.invoicePdfPage,
-    titleNumbered: invoice.totalCents < 0
+    titleNumbered: invoice.isCreditNote
         ? words.billCreditNoteCard('{value}')
+        : invoice.isDepositInvoice
+        ? words.invoicePdfDepositNumber('{value}')
         : words.billInvoiceCard('{value}'),
     issuedOnDated: words.invoicePdfIssuedOnDate('{value}'),
     issuedByNamed: words.invoicePdfIssuedByName('{value}'),

@@ -29,6 +29,7 @@ class LetterStrings {
     this.page = 'Page',
     this.records = 'What was consumed',
     this.creditNote = 'Credit note',
+    this.depositInvoice = 'Deposit invoice',
     this.replaces = 'Replaces',
     this.net = 'Net',
     this.vat = 'VAT',
@@ -62,7 +63,7 @@ class LetterStrings {
       sites,
       reminder, issuedOn, dueOn, orderRef, serviceRef, description, qty, unitPrice, total,
       paymentsLabel,
-      balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
+      balance, regards, page, records, creditNote, depositInvoice, replaces, net, vat, vatNumber,
       purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
       // #4623 — the order confirmation
       order, orderedOn, wantedBy, shipsOn, listPrice, orderDiscount, fromQuote,

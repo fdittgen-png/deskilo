@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:xml/xml.dart';
 
+import '../../helpers/deposit_einvoice_samples.dart';
 import '../../helpers/einvoice_samples.dart';
 /// A VAT-registered French space invoicing a French company: 20 % on a
 /// subscription and on two overage days, paid by transfer within 30 days.
@@ -333,7 +334,8 @@ final _paidSamples = {
 };
 
 /// #4162 — the measured-line samples, validated beside the format ones.
-const _measuredSamples = {
+final _measuredSamples = {
+  for (final name in ['deposit', 'deposit-final', 'deposit-credit-note', 'deposit-credit-note-zero']) ...['en16931-ubl-$name.xml', 'en16931-cii-$name.xml'],
   'en16931-ubl-measured.xml',
   'en16931-cii-measured.xml',
   'en16931-ubl-credit-note.xml',
@@ -765,6 +767,10 @@ Future<Map<String, Uint8List>> _samples() async {
     'en16931-cii-measured.xml': utf8.encode(buildInvoiceCii(measuredInput())),
     'en16931-ubl-credit-note.xml': utf8.encode(buildInvoiceUbl(creditNoteInput())),
     'en16931-cii-credit-note.xml': utf8.encode(buildInvoiceCii(creditNoteInput())),
+    for (final MapEntry(key: name, value: input) in depositEinvoiceSamples(seller: _seller, buyer: _buyer).entries) ...{
+      'en16931-ubl-$name.xml': utf8.encode(buildInvoiceUbl(input)),
+      'en16931-cii-$name.xml': utf8.encode(buildInvoiceCii(input)),
+    },
     'peppol-bis.xml': utf8.encode(
       profiled(
         UblProfile.peppolBis,

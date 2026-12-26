@@ -357,8 +357,10 @@ sealed class Invoice with _$Invoice implements SystemStamped {
 
   /// #894 — a document that gives money back: the month's credits
   /// outweigh its charges (#508's avoir). EN 16931 types it 381, and
-  /// the VAT it carries is the VAT it reverses.
-  bool get isCreditNote => totalCents < 0;
+  /// the VAT it carries is the VAT it reverses. The credit note of an
+  /// invoice stays one at a total of zero: goods given back together with
+  /// the line that took their deposit off can cancel out.
+  bool get isCreditNote => totalCents < 0 || (totalCents == 0 && creditOfInvoiceId != null);
 
   /// #910 — who the document is addressed to, for every surface that
   /// names the client.
