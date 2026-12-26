@@ -61,10 +61,10 @@ bool _notRead(BuildContext context) {
 
 /// Opens the form for goods.
 abstract final class StockItemForms {
-  /// Opens it for a new item; true when it was made.
-  static Future<bool> openNew(BuildContext context, WidgetRef ref, String workspaceId) async {
+  /// Opens it for a new item; the id of the one that was made, null when the form was left.
+  static Future<String?> openNew(BuildContext context, WidgetRef ref, String workspaceId) async {
     final services = ref.read(stockServiceCreatorProvider);
-    if (services == null) return false;
+    if (services == null) return null;
     return guardRead(
       domain: 'stock',
       message: 'the form of a new item could not read what it needs',
@@ -78,10 +78,11 @@ abstract final class StockItemForms {
           read: () => services.lastItemRate(workspaceId),
           fallback: (_) => null,
         );
-        if (!context.mounted) return false;
+        if (!context.mounted) return null;
+        final saves = _saves(ref, services, workspaceId);
         final made = await StockItemForm.show(
           context,
-          _saves(ref, services, workspaceId),
+          saves,
           StockItemFormSetup(
             vat: lists.vat,
             places: lists.places,
@@ -95,9 +96,12 @@ abstract final class StockItemForms {
           onOpenItem: _holderOf(context, ref, workspaceId),
         );
         if (made && context.mounted) await savedTo(ref, const ['services']);
-        return made;
+        return made ? saves.itemId : null;
       },
-      fallback: (_) => _notRead(context),
+      fallback: (_) {
+        _notRead(context);
+        return null;
+      },
     );
   }
 

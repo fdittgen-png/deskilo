@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_new_item.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/item_offer.dart';
+import '../../providers/goods_form_provider.dart';
 import '../../providers/money_providers.dart' show servicesProvider;
 import '../../providers/supplier_billed_provider.dart';
 import '../screens/money_view_data.dart';
@@ -33,13 +34,15 @@ class PurchaseOrderLineFields {
   /// The value that stands for a line of free text: an id is never empty.
   static const _freeText = '';
 
-  /// The catalogue items that are bought, or free text; the last choice makes a new item. The item the line has already
-  /// stays, and says when it is no longer bought.
+  /// The catalogue items that are bought, or free text; the last choice makes a new item, and a service beside it where a
+  /// new item is goods. The item the line has already stays, and says when it is no longer bought.
   Widget item(BuildContext context) => Consumer(
     builder: (context, ref, _) {
       final l10n = context.l10n;
       final held = form.itemIds[index];
       final gone = ItemOffer.leftPurchase(form.items, held);
+      final makes = MoneyViewData.mayManageServices(ref);
+      final goods = ref.watch(newGoodsFormProvider);
       return DropdownWithNew(
         dropdownKey: ValueKey('purchase-order-item-$index'),
         newKey: ValueKey('purchase-order-item-new-$index'),
@@ -53,7 +56,14 @@ class PurchaseOrderLineFields {
           for (final item in ItemOffer.toBuy(form.items)) (item.id, item.name),
         ],
         newLabel: l10n.stockItemNewTitle,
-        onNew: MoneyViewData.mayManageServices(ref) ? () => _newItem(context, ref) : null,
+        onNew: makes ? () => _newItem(context, ref, goods ?? _newService) : null,
+        second: makes && goods != null
+            ? (
+                label: l10n.servicesNew,
+                key: ValueKey('purchase-order-service-new-$index'),
+                onNew: () => _newItem(context, ref, _newService),
+              )
+            : null,
         onChanged: (id) => unawaited(form.chooseItem(context, ref, index, id == _freeText ? null : id, refresh)),
       );
     },
@@ -65,9 +75,13 @@ class PurchaseOrderLineFields {
     return form.items.where((i) => i.id == id).firstOrNull?.name ?? (said.isEmpty ? null : said);
   }
 
-  /// Makes a new item and puts it on the line.
-  Future<void> _newItem(BuildContext context, WidgetRef ref) async {
-    final id = await ServiceEditor.open(context, ref, workspaceId: form.workspaceId);
+  /// Opens the form for a new service; the id of what it made.
+  static Future<String?> _newService(BuildContext context, WidgetRef ref, {required String workspaceId}) =>
+      ServiceEditor.open(context, ref, workspaceId: workspaceId);
+
+  /// Makes a new item in the form [open] and puts it on the line; a form that is left changes nothing.
+  Future<void> _newItem(BuildContext context, WidgetRef ref, NewGoodsForm open) async {
+    final id = await open(context, ref, workspaceId: form.workspaceId);
     if (id == null || !context.mounted) return;
     form.items = await ref.read(servicesProvider.future);
     if (context.mounted) await form.chooseItem(context, ref, index, id, refresh);

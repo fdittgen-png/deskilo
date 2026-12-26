@@ -222,6 +222,15 @@ final List<Override> featureSheetsFromApp = [
             onServiceSettings: onServiceSettings,
           ),
   ),
+  // a new item from an order to a supplier is made in the same form; the server asks for both rights
+  newGoodsFormProvider.overrideWith((ref) {
+    final held = ref.watch(myPermissionsProvider);
+    return ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement) &&
+            held.contains(WorkspacePermission.manageStock) &&
+            held.contains(WorkspacePermission.manageServices)
+        ? (context, page, {required workspaceId}) => StockItemForms.openNew(context, page, workspaceId)
+        : null;
+  }),
   serviceSaleUnitSaverProvider.overrideWith(
     (ref) => ({required workspaceId, required serviceId, required unit}) async {
       final commands = ref.read(stockConfigCommandsProvider);

@@ -9445,6 +9445,7 @@ const List<String> uiKeyPatterns = [
   'purchase-order-remember-{}',
   'purchase-order-remove-{}',
   'purchase-order-sent-{}',
+  'purchase-order-service-new-{}',
   'purchase-order-state-{}',
   'purchase-order-total-{}',
   'purchase-order-unit-{}',

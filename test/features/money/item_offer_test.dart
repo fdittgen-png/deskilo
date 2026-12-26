@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/presentation/standalone/standalone_line_f
 import 'package:deskilo/features/money/presentation/widgets/purchase_item_fields.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_form.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_lines_editor.dart';
+import 'package:deskilo/features/money/providers/goods_form_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart' show ServiceItemCatalogue;
@@ -23,6 +24,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
@@ -53,13 +55,15 @@ Future<void> _frames(WidgetTester tester) async {
   }
 }
 
-/// Shows what [child] builds, with larger letters, in [locale]; [held] is what the person may do.
+/// Shows what [child] builds, with larger letters, in [locale]; [held] is what the person may do, [goods] the form for new
+/// goods where stock is kept.
 Future<void> _show(
   WidgetTester tester,
   Widget Function(VoidCallback refresh) child, {
   Size size = const Size(390, 844),
   String locale = 'en',
   Set<WorkspacePermission> held = const {},
+  NewGoodsForm? goods,
 }) async {
   await pumpApp(
     tester,
@@ -73,6 +77,7 @@ Future<void> _show(
     textScale: 1.3,
     overrides: [
       servicesProvider.overrideWith((ref) async => _items),
+      newGoodsFormProvider.overrideWithValue(goods),
       myPermissionsProvider.overrideWithValue(held),
       enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement}),
       enabledFeatureKeysProvider.overrideWithValue({WorkspaceFeature.stockManagement.name, WorkspaceFeature.purchaseAnalytics.name}),
@@ -194,6 +199,23 @@ void main() {
     expect(find.text('Beer'), findsWidgets);
     expect(find.text('Printing'), findsWidgets, reason: 'a service is offered as before');
     expect(find.text('Own mug'), findsNothing);
+  });
+
+  testWidgets('an order offers new items to whoever may make them only, and goods where stock is kept', (tester) async {
+    Future<String?> leave(BuildContext context, WidgetRef ref, {required String workspaceId}) async => null;
+    for (final (held, goods, item, service) in [
+      (const <WorkspacePermission>{}, leave, findsNothing, findsNothing),
+      (const {WorkspacePermission.manageServices}, null, findsWidgets, findsNothing),
+      (const {WorkspacePermission.manageServices}, leave, findsWidgets, findsWidgets),
+    ]) {
+      final form = _order(null);
+      await _show(tester, (refresh) => PurchaseOrderLinesEditor(form: form, asTable: false, refresh: refresh), held: held, goods: goods);
+      await tester.tap(_key('purchase-order-item-0'));
+      await _frames(tester);
+      expect(_key('purchase-order-item-new-0'), item);
+      expect(_key('purchase-order-service-new-0'), service);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('a line of a supplier\'s bill keeps an item that is no longer bought and says so', (tester) async {
