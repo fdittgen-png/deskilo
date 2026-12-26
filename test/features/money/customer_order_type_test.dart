@@ -74,7 +74,11 @@ Future<void> _settle(WidgetTester tester) async {
 Future<({FakeCustomerOrderRepository orders, String workspaceId, ProviderContainer container})> _open(
   WidgetTester tester,
   Widget screen, {
-  Set<WorkspaceFeature> features = const {WorkspaceFeature.salesOrders, WorkspaceFeature.goodsDelivery},
+  Set<WorkspaceFeature> features = const {
+    WorkspaceFeature.standaloneInvoicing,
+    WorkspaceFeature.salesOrders,
+    WorkspaceFeature.goodsDelivery,
+  },
 }) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
@@ -185,7 +189,12 @@ void main() {
   });
 
   testWidgets('the type picker hides the project order while the project book is off', (tester) async {
-    await _open(tester, const CustomerOrderEditorScreen(orderId: newOrderId));
+    // orders without invoices: a business that worked so before the need was known, and has no project book
+    await _open(
+      tester,
+      const CustomerOrderEditorScreen(orderId: newOrderId),
+      features: const {WorkspaceFeature.salesOrders, WorkspaceFeature.goodsDelivery},
+    );
     expect(await _offeredTypes(tester), [OrderType.sales, OrderType.returnOrder, OrderType.retail]);
   });
 

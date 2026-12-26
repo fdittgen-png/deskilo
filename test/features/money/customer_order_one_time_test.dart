@@ -40,7 +40,7 @@ const _lumi = BillingParty(
   draft: BillingPartyDraft(company: 'Atelier Lumi', city: 'Pezenas', countryCode: 'FR'),
 );
 
-const _on = {WorkspaceFeature.salesOrders, WorkspaceFeature.oneTimeCustomers};
+const _on = {WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.salesOrders, WorkspaceFeature.oneTimeCustomers};
 
 /// Customers whose reads a test holds back or lets fail.
 class _SlowCustomers extends FakeBillingCustomerRepository {
@@ -221,7 +221,7 @@ void main() {
     await _open(
       tester,
       const CustomerOrderEditorScreen(orderId: newOrderId),
-      features: const {WorkspaceFeature.salesOrders},
+      features: const {WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.salesOrders},
     );
     expect(find.byKey(const ValueKey('order-one-time-switch')), findsNothing);
     expect(find.byKey(const ValueKey('order-customer')), findsOneWidget);

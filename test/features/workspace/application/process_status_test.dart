@@ -58,6 +58,8 @@ void main() {
         (feature: WorkspaceFeature.moneyTab, processKey: 'billingPayments'),
         // a counter receipt is a standalone invoice (CS1, #4184): billing's, and off until switched on
         (feature: WorkspaceFeature.standaloneInvoicing, processKey: 'billingPayments'),
+        // and a pass that is given back is credited
+        (feature: WorkspaceFeature.invoiceCreditNotes, processKey: 'billingPayments'),
       ],
       reason:
           'invoicing is still stored on, so it is not named: switching '

@@ -70,6 +70,15 @@ class SetupLevelPreview extends StatelessWidget {
                 ),
               const SizedBox(height: AppSpacing.sm),
             ],
+            // Not folded: a function that was chosen and stays off is what nobody expects.
+            for (final MapEntry(key: f, value: needs) in change.waiting.entries)
+              Padding(
+                key: ValueKey('setup-levels-waits-${f.name}'),
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                child: Text(
+                  l10n.featureComesOnWith(featureName(l10n, f), needs.map((n) => featureName(l10n, n)).join(', ')),
+                ),
+              ),
             // #3283 — the exact switches, folded: the sentences above say
             // what changes, the details are one tap away.
             if (!change.isEmpty)
@@ -80,13 +89,13 @@ class SetupLevelPreview extends StatelessWidget {
                 expandedCrossAxisAlignment: CrossAxisAlignment.start,
                 title: Text(l10n.setupChoicesSummary(change.flags.length)),
                 children: [
-                  if (change.switchOn.isNotEmpty)
+                  if (change.comesOn.isNotEmpty)
                     ...outcomes(
                       l10n.setupLevelsSwitchOn,
-                      change.switchOn,
+                      change.comesOn,
                       const ValueKey('setup-levels-on'),
                     ),
-                  if (setupStepsFor(change.switchOn) case final steps
+                  if (setupStepsFor(change.comesOn) case final steps
                       when steps.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.sm),
                     Text(

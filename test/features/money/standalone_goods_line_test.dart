@@ -122,7 +122,7 @@ Future<_Prices> _openInvoice(
   Size size = const Size(900, 2400),
   ({bool exempt, String wording})? noVat,
   StandaloneLine? draft,
-  Set<String> features = const {'standaloneInvoicing', 'stockManagement', 'customerQuotes'},
+  Set<String> features = const {'billingCustomers', 'standaloneInvoicing', 'stockManagement', 'customerQuotes'},
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;

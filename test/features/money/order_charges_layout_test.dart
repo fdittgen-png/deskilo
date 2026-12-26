@@ -55,7 +55,7 @@ void main() {
           // stopped, so that the sentence stands beside the charges
           orderHeader: const CustomerOrderHeader({'policies': {'delivery_charges': false}}),
           extra: [
-            enabledFeatureKeysProvider.overrideWithValue({'customerQuotes', 'salesOrders', 'deliveryCharges'}),
+            enabledFeatureKeysProvider.overrideWithValue({'standaloneInvoicing', 'billingCustomers', 'customerQuotes', 'salesOrders', 'deliveryCharges'}),
             chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes.starter()),
             vatRatesProvider.overrideWith((ref) async => documentRates),
           ],

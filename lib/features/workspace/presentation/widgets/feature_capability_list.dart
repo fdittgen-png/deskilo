@@ -9,6 +9,7 @@ import '../../domain/feature_lifecycle.dart';
 import '../../domain/workspace_feature.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
+import '../feature_row_text.dart';
 import '../feature_when_off_copy.dart';
 import 'feature_tile.dart';
 
@@ -32,6 +33,7 @@ class FeatureCapabilityList extends StatelessWidget {
     super.key,
     required this.rows,
     required this.raw,
+    this.withoutNeeds = const {},
     required this.showHint,
     required this.onChanged,
     this.assessments = featureAssessments,
@@ -49,6 +51,9 @@ class FeatureCapabilityList extends StatelessWidget {
   /// must survive its parent being switched off, and its switch must
   /// show that saved choice, greyed out.
   final Set<WorkspaceFeature> raw;
+
+  /// The functions whose needs are not asked in this business (`needsLeftOut`).
+  final Set<WorkspaceFeature> withoutNeeds;
 
   /// Whether to show the contextual how-to above the list. False while
   /// filtering: somebody who typed a name is past being introduced.
@@ -120,7 +125,8 @@ class FeatureCapabilityList extends StatelessWidget {
   }
 
   Widget _tile(AppLocalizations l10n, FeatureManifestEntry entry) {
-    final requires = entry.requires;
+    final missing = alsoEnabledWith(raw: raw, feature: entry.feature, withoutNeeds: withoutNeeds);
+    final standsOn = featureStandsOnNames(l10n, entry);
     final schemaNote = featureSchemaNote(l10n, entry.feature, schema);
     final available =
         featureAvailableIn(entry.availableIn, country) && schemaNote == null;
@@ -132,18 +138,14 @@ class FeatureCapabilityList extends StatelessWidget {
           featureAssessmentOf(entry.feature, assessments: assessments),
       name: featureName(l10n, entry.feature),
       description: featureDescription(l10n, entry.feature),
-      keptWhileOff: featureKeptWhileOff(l10n, entry.feature, effectiveFeatures(raw)),
-      requiresLabel: requires == null
-          ? null
-          : (l10n.featureRequires(featureName(l10n, requires))),
+      keptWhileOff: featureKeptWhileOff(l10n, entry.feature, effectiveFeatures(raw, withoutNeeds: withoutNeeds)),
+      requiresLabel: standsOn.isEmpty ? null : l10n.featureRequires(standsOn),
       value: raw.contains(entry.feature),
       // #800 — every switch is live. A child no longer waits for its
       // parent: turning it on brings the parent with it, which is what
       // an owner means by "switch this on".
-      inactive: requires != null && !effectiveFeatures(raw).contains(requires),
-      alsoEnables: alsoEnabledWith(raw: raw, feature: entry.feature)
-          .map((f) => featureName(l10n, f))
-          .toList(),
+      inactive: missing.isNotEmpty,
+      alsoEnables: [for (final f in missing) featureName(l10n, f)],
       // #3300 — a feature the space's country does not offer is never
       // offered for activation; a stored ON keeps its value and can be
       // turned off.

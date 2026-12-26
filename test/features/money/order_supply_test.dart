@@ -187,6 +187,7 @@ Future<(_Orders, _Reorder)> _open(
         ...rights,
       }),
       enabledFeaturesSyncProvider.overrideWithValue({
+        WorkspaceFeature.standaloneInvoicing,
         WorkspaceFeature.salesOrders,
         WorkspaceFeature.stockManagement,
         if (reorder) WorkspaceFeature.stockReorder,

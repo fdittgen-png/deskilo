@@ -10777,7 +10777,6 @@
   "featureAdminLevelAssignDesc": "Les admins attribuent des réservations de niveau aux membres. Le propriétaire le peut toujours.",
   "featureAdminSeatBlocking": "Les admins peuvent bloquer des places",
   "featureAdminSeatBlockingDesc": "Les admins marquent des places comme non réservables pour maintenance. Le propriétaire le peut toujours.",
-  "featureAlsoEnabled": "Également activé : {features}",
   "featureAlsoEnables": "Activer ceci active aussi {features}",
   "featureAssetRegisterDesc": "Les équipements durables que l'espace achète, tenus à part des achats courants : chaque acquisition est un candidat jusqu'à ce que la personne qui gère la comptabilité décide si elle est immobilisée ou passée en charge, et à quelle date elle est entrée en service. Désactivé : les achats restent tels quels et aucun équipement n'est enregistré.",
   "@featureAssetRegisterDesc": {
@@ -10880,6 +10879,7 @@
   "featureClientRecordsTitle": "Dossiers clients",
   "featureCoOwner": "Copropriétaires",
   "featureCoOwnerDesc": "Nommer des copropriétaires : permissions de propriétaire immédiates (actif) ou succession en attente (passif).",
+  "featureComesOnWith": "{feature} : s’active avec {needs}",
   "featureConfigurableSettingsDesc": "Limites, délais et valeurs par défaut que l'on modifie dans l'application sans attendre une version : l'opérateur fixe les valeurs par défaut, les administrateurs d'un espace les leurs.",
   "@featureConfigurableSettingsDesc": {
     "description": "#2484 settings: Feature description."
@@ -11312,6 +11312,7 @@
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
+  "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
   "featureNeedsNewerInstallation": "Cette installation est trop ancienne pour cette fonction. Elle a besoin de {feature} à partir du schéma {since} ; demandez à la personne qui gère le serveur de le mettre à jour.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11734,6 +11735,8 @@
   "featureSurfaceSettingsHint": "La configuration de l'espace lui-même.",
   "featureSwitchOffTitle": "Désactiver {feature} ?",
   "featureSwitchOffWaits": "Ces fonctionnalités restent activées mais attendent son retour : {features}.",
+  "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
+  "featureSwitchOnTitle": "Activer {feature} ?",
   "featureTaskRecorderDesc": "Permet d'enregistrer les étapes d'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d'exporter un fichier sans aucune valeur saisie. Rien n'est envoyé. Désactivé : personne n'enregistre ici.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"

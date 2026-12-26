@@ -14,23 +14,31 @@ import '../features/workspace/presentation/widgets/feature_switch_flow.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 
 /// Asks whether to switch credit notes on and does it, with what they need:
-/// true once they are on. Someone who may not is told who can.
+/// true once they are on. Someone who may not is told who can. There is one
+/// question: where other functions come on as well, the switch asks it itself
+/// and names them.
 Future<bool> switchCreditNotesOn(BuildContext context, WidgetRef ref) async {
   final allowed = ref
       .read(myPermissionsProvider)
       .contains(WorkspacePermission.workspaceSettings);
-  final yes = await showAppDialog<bool>(
-    context: context,
-    builder: (context) => _SwitchOnDialog(allowed: allowed),
-  );
-  if (yes != true || !context.mounted) return false;
   final workspace = ref.read(currentWorkspaceProvider).value;
+  final bringsOthers = workspace != null &&
+      alsoEnabledWith(
+        raw: resolveEnabledFeatures(workspace.featureFlags),
+        feature: WorkspaceFeature.invoiceCreditNotes,
+      ).isNotEmpty;
+  if (!allowed || !bringsOthers) {
+    final yes = await showAppDialog<bool>(
+      context: context,
+      builder: (context) => _SwitchOnDialog(allowed: allowed),
+    );
+    if (yes != true || !context.mounted) return false;
+  }
   if (workspace == null) return false;
   await switchWorkspaceFeature(
     context,
     ref,
     workspace: workspace,
-    enabled: resolveEnabledFeatures(workspace.featureFlags),
     feature: WorkspaceFeature.invoiceCreditNotes,
     value: true,
   );

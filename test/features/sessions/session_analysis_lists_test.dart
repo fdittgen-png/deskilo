@@ -98,7 +98,7 @@ Future<void> _untilFailed(WidgetTester tester) async {
   }
 }
 
-const _features = {WorkspaceFeature.workspaceOverview, WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses};
+const _features = {WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.invoiceCreditNotes, WorkspaceFeature.workspaceOverview, WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses};
 
 /// Where the address [path] ends for whoever has [features] and [permissions].
 Future<String> _land(

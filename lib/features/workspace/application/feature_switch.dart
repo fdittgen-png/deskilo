@@ -63,26 +63,28 @@ bool _needsOptIn(WorkspaceFeature f) => featureNeedsOptIn(f);
 
 /// The plan for switching [feature] to [value] over the [raw] stored set.
 /// [needsOptIn] says which features ask for consent (#1851 A's rule; a
-/// test hands in its own).
+/// test hands in its own). The needs of the functions in [withoutNeeds]
+/// are left out ([needsLeftOut]).
 FeatureSwitchPlan planFeatureSwitch({
   required Set<WorkspaceFeature> raw,
   required WorkspaceFeature feature,
   required bool value,
   bool Function(WorkspaceFeature) needsOptIn = _needsOptIn,
+  Set<WorkspaceFeature> withoutNeeds = const {},
 }) {
-  final delta = featureFlagsToggleDelta(feature: feature, value: value);
+  final delta = featureFlagsToggleDelta(feature: feature, value: value, withoutNeeds: withoutNeeds);
   final changes = {
     for (final e in delta.entries)
       if (raw.contains(e.key) != e.value) e.key: e.value,
   };
   final alsoOn = value
-      ? alsoEnabledWith(raw: raw, feature: feature)
+      ? alsoEnabledWith(raw: raw, feature: feature, withoutNeeds: withoutNeeds)
       : const <WorkspaceFeature>[];
   final waiting = value
       ? const <WorkspaceFeature>[]
       : [
-          for (final f in WorkspaceFeature.values)
-            if (raw.contains(f) && requirementChain(f).contains(feature)) f,
+          for (final f in dependentFeatures(feature, withoutNeeds: withoutNeeds))
+            if (raw.contains(f)) f,
         ];
   return FeatureSwitchPlan(
     feature: feature,
@@ -107,9 +109,11 @@ FeatureSwitchPlan planFeaturesTogether({
   required Set<WorkspaceFeature> raw,
   required List<WorkspaceFeature> features,
   bool Function(WorkspaceFeature) needsOptIn = _needsOptIn,
+  Set<WorkspaceFeature> withoutNeeds = const {},
 }) {
   final plans = [
-    for (final f in features) planFeatureSwitch(raw: raw, feature: f, value: true, needsOptIn: needsOptIn),
+    for (final f in features)
+      planFeatureSwitch(raw: raw, feature: f, value: true, needsOptIn: needsOptIn, withoutNeeds: withoutNeeds),
   ];
   return FeatureSwitchPlan(
     feature: features.first,

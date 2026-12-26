@@ -36,6 +36,7 @@ const _line = StandaloneLine(
 
 const _allRights = {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances};
 const _allFeatures = {
+  WorkspaceFeature.billingCustomers,
   WorkspaceFeature.invoicing,
   WorkspaceFeature.standaloneInvoicing,
   WorkspaceFeature.salesOrders,
@@ -226,7 +227,7 @@ void main() {
   });
 
   testWidgets('a part whose feature is off is not there', (tester) async {
-    await _open(tester, features: const {WorkspaceFeature.customerQuotes});
+    await _open(tester, features: const {WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.billingCustomers, WorkspaceFeature.customerQuotes});
     expect(_key('customer-figure-owes'), findsNothing);
     expect(_key('customer-figure-orders'), findsNothing);
     await _press(tester, 'customer-new');

@@ -58,7 +58,8 @@ enum FeatureTier {
 
 /// Registry entry of one toggleable feature (mirrors tankstellen's
 /// manifest). [requires] expresses the feature HIERARCHY: a feature is
-/// only EFFECTIVE while its whole prerequisite chain is enabled — the
+/// only EFFECTIVE while its whole prerequisite chain is enabled, the needs
+/// of [alsoNeeds] with it — the
 /// Features screen renders children indented under their parent and
 /// [effectiveFeatures] drops orphans, so switching a parent off takes
 /// its whole subtree out of the app without erasing the owner's stored

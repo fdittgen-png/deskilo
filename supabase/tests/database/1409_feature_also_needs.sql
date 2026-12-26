@@ -4,7 +4,7 @@
 -- under a mark that keeps the function on until the answer; a function without records is off with its need. The mark is the
 -- state of one business: no file, template, twin, house or copy carries it, and no caller writes it. Rolled back.
 begin;
-select plan(56);
+select plan(58);
 
 create function pg_temp.u(p_n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-0000547' || lpad(p_n::text, 5, '0'))::uuid $f$;
@@ -295,6 +295,61 @@ select is((select string_agg(k.code || ': ' || pg_temp.lacks(k.feature_profile),
 select is((select string_agg(t.key || ': ' || pg_temp.lacks(t.configuration -> 'workspace' -> 'feature_flags'), '; ' order by t.key collate "C")
              from public.workspace_templates t where t.owner_workspace_id is null),
   null, 'and so does every ready-made template');
+
+-- ── the app and the server agree ──
+-- 20 sets of switches, a coin for every function and every mark: the first digit of the md5 of "set:key". Beside each function
+-- the sets it is on in, a bit for each. The app works the same table out from its own registry and reads it here
+-- (test/features/workspace/feature_also_needs_test.dart, which prints the lines anew when they have to change).
+create temporary table agreed on commit drop as
+  select m[1] as key, m[2] as sets from regexp_matches($agreed$
+accessorySupplements 24e3c  accountingBook 26cb8  accountingConnectors 248b0  accountingExportProfiles 248b0  accountingPeriods 26cb8
+adminInvoicing 22cbc  adminLevelAssign b2f38  adminSeatBlocking f6f78  assetRegister 2ea2c  autoCheckInOut 2cf78  availabilitySearch 7fdff
+badgeSignIn 7acb7  bankImport 26c98  biReportDesigner fdeff  billingCustomers 22cb4  bookForOthers 6bffe  bookingGate 3cb79  bookingPolicies bcbfb
+businessesSummary bbdfc  calendarFileExport bbf7f  calendarHub 3aeba  calendarTab 3eeba  calendarValidations 3aeba  calendarViews 2acba
+capacityKpi bed7a  captureProtection 3ce3c  carnets 268b4  clientRecords feffe  coOwner fbf3f  configurableSettings b5fff  configurationTransfer 65ebe
+counterCashReasons 20c10  counterEmbeddedTerminal 20c80  counterIscaFr 20c90  counterOfflineCash 20c10  counterReceiptPrinter 20c90
+counterReceipts 20c90  counterStockOnKeys 20c90  counterTagSales 20c10  counterTillLayout 20c90  counterTillSessions 20c90  counterTseDe 20890
+customFields ebfde  customRoles faffa  customerItemCodes 22cb4  customerQuotes 20c94  dataAccessLog 2fe3c  dataExport edffe  dataReport 65cf2
+dataTakeOn b7c3a  decisionSurface 3ff3f  deletionRequests fb7fb  deliveryCharges 22c30  demoMode 5ffe6  deployments 3dc7b  documents b4d7f
+dunning 22cac  einvoiceCustomerDelivery 22cb8  employees 7ffbc  environmentPairs 3dc7f  eventsTab fbff9  expenseCategories b3fd7
+expenseRepartition 22c3c  expenseRepartitionWizard 2283c  externalRooms 32f30  financeFaces 2ddbc  foreignCurrencyPurchases 2eabd  formHelpHints 3eebd
+goodsDelivery 2cc25  guestParticipation 7eb72  guestPasses 268bc  holidayImport 2febf  inputVat 20430  instanceWizard 7bcb7
+invoiceAddressWindow 26c3c  invoiceCreditNotes 20c3c  invoiceEmail 20c34  invoiceJourney 268b8  invoicePdfTemplate 26c24  invoiceSettlement 22cb8
+invoicing 26cbc  invoicingWizard 22cbc  kioskEnrolment 66ebd  kioskMemberPhotos 7fe34  kioskMode 7febf  letterStandard 00824  levelBooking b2f38
+mainActivitiesOrder df7bb  managedProfileAccess 3c8b4  managedProfiles 3cdb6  mcpAccess fcfbd  meetingRooms 78f38  memberAbsences f7f7d
+memberAccountMenu fbfb4  memberDataExport ffe7e  memberEnvironments 39c7a  memberGettingStarted 3dfff  memberNotifications bcebd  memberOrigin 6cd2c
+memberPage 1cc30  memberPaymentTerms 24cbc  memberReports 265bd  membersDirectory 7cfbe  messageForwarding 3cc28  messageGestures 7efff
+messageMentions 38ea5  messagesHub f8f3f  moneyTab 2ffbd  mtdSubmission 24c30  multiSite f7f36  navigationStyle fff2f  nfcBadges 7bebf
+nfcSeatTags fed7a  notificationGrouping a98e8  numberSequences 268bc  oneTimeCustomers 22830  onlinePayments 2efbc  organisation b4ffd  parking bed3a
+paymentReminders 228a4  paymentTermProfiles 24cbc  pdfExport b7dfc  performanceTraces ffff4  personalInfo 73e77  personalShell 7ff3f
+placeBooking fef7a  placeFeedback 9ef7a  planDecor ace38  planMemberPhotos 9ef3a  planObjectDelete bef3a  premisesLease 2fe24  priceNegotiations 2fd2d
+privacyRecords b5e3a  projectSchedule 20cbc  projectTime 20cbc  promotions 2ce25  publicHolidays ffebf  publicListings fbffd  purchaseAnalytics 2ea3d
+purchaseOrders 2e8bc  purchases 2eabd  pushNotifications 7febf  qrBadges 3be2f  quickSearch efffb  recapitulativeStatement 24c30
+recordingPrivacy c5bfb  regionalFormats efc73  reminderEmail 22c84  reportDesignExchange 24c24  reportDesigner 24c24  reportLayouts 20824
+reportTexts 20c24  richMessageRefs bcc3d  roleAssignment 2ed4c  roleManagement befee  salesOrders 22c30  salesTax 248b8  scheduledExpenses 2feb4
+seatDayTimeline fcf72  seriesBooking 9ff7f  serviceCategories 28ab5  serviceFulfilment 20cb4  services 2ceb5  sessionAppointments 2cea1
+sessionFreelanceFees 28ea1  sessionNotices 08ea0  sessionPasses 20420  sessionRequests 20aa0  sessionRoomHire 0cea0  sessionRoomReservations 0cea0
+sessions 2cea1  settlementFold 22c38  setupGuide fbeee  singleRoomLevelNames feb7a  spaceInquiries ffbf1  spaceQrCodes faf6a  spaceRental ba93a
+standaloneInvoicing 20cbc  stockCountReasons 24c34  stockCounts 2cc35  stockCycleCounts 20c34  stockExpiryReport 28cb5  stockHandlingUnits 2ccb5
+stockItemGroups 2ccb5  stockLabels 2cca5  stockLots 2cc24  stockManagement 2ccb5  stockReceiving 28834  stockReorder 2ccb5  stockReturns 28ca5
+stockScanning 2cca4  stockTagReads 24c31  stockTags 24c31  stockTakeOut 2cc35  subscriptionInvoices 26c3c  supplierContacts 24e30
+supplyClassification 24c34  supplyExpenses 2ceb4  taskRecorder fffbf  tillCategories 20c90  uiAnimations febbc  uniqueMonograms 3f7f6
+unitsOfMeasure 7fcf4  usageInvoices 22c9c  usageRecords 22cb8  usageReport 22cb8  useCatalogue 28eb1  validationChain f7eff  validationScopes fdaff
+vatCounterparty 26c34  vatDeclarations 24c30  vatFilingProfiles 24c30  vatGroups 26834  vatManagement 26c34  vatRateHistory 22834  vatReport 24c10
+viesVerification 24c34  webMcp 7cdbd  whatsappIntegration 3cd3a  workingHours fbaff  workspaceBranding 9fd7f  workspaceLibrary 7bff3
+workspaceOverview d4bbe  workspaceStatus 26c38  workspaceVocabulary 7cfaf
+$agreed$, '(\w+) ([0-9a-f]{5})', 'g') m;
+create temporary table switches on commit drop as
+  select s.n, (select jsonb_object_agg(k.key, ('x' || left(md5(s.n || ':' || k.key), 1))::bit(4)::int < k.chances)
+                 from (select e.feature_key as key, 10 + s.n % 6 as chances from public.feature_registry_entries e
+                       union all select e.feature_key || 'WithoutNeeds', 4 from public.feature_registry_entries e) k) as flags
+    from generate_series(0, 19) s(n);
+select cmp_ok((select count(*)::int from agreed), '>=', 225, 'every function of the registry is compared');
+select is((select string_agg(a.key || ' ' || o.sets, ', ' order by a.key collate "C") from agreed a
+             cross join lateral (select lpad(to_hex(coalesce(sum((1 << s.n)) filter (where public.feature_effective_in(s.flags, a.key)), 0)), 5, '0') as sets
+                                   from switches s) o
+            where o.sets <> a.sets),
+  null, 'the app and the server have the same functions on for each of 20 sets of switches');
 
 select * from finish();
 rollback;
