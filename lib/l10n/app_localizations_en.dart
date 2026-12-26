@@ -21689,11 +21689,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'The order of validations you stored, and the owner\'s right to validate their own act, keep applying until you save that rule again; only the choice of them goes.';
+      'The order of validations you stored, and the owner\'s right to validate their own act, keep applying; only the choice of them goes.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'The persons a rule names stay the ones who validate until you save that rule again; only the choice of them goes.';
+      'The persons a rule names stay the ones who validate; only the choice of them goes.';
 
   @override
   String get featureWhenOffVatCounterparty =>

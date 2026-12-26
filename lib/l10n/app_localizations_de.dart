@@ -21915,11 +21915,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+      'Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter; nur ihre Auswahl entfällt.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Die in einer Regel benannten Personen prüfen weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+      'Die in einer Regel benannten Personen prüfen weiter; nur ihre Auswahl entfällt.';
 
   @override
   String get featureWhenOffVatCounterparty =>

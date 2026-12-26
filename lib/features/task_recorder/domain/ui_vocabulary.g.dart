@@ -4763,6 +4763,7 @@ const Set<String> uiKeys = {
   'policy-editor-sheet-validation-admins-may',
   'policy-editor-sheet-validation-all-admins',
   'policy-editor-sheet-validation-owner-required',
+  'policy-kept-choices',
   'policy-outside-hours',
   'policy-outside-hours-charged',
   'policy-outside-hours-free',

@@ -21879,11 +21879,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'L\'ordine delle convalide salvato e il diritto del proprietario di convalidare il proprio atto continuano a valere finché non salva di nuovo quella regola; sparisce solo la loro scelta.';
+      'L\'ordine delle convalide salvato e il diritto del proprietario di convalidare il proprio atto continuano a valere; sparisce solo la loro scelta.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Le persone indicate in una regola restano quelle che convalidano finché non salva di nuovo quella regola; sparisce solo la loro scelta.';
+      'Le persone indicate in una regola restano quelle che convalidano; sparisce solo la loro scelta.';
 
   @override
   String get featureWhenOffVatCounterparty =>

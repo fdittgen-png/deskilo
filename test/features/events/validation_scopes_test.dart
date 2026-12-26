@@ -103,4 +103,109 @@ void main() {
     expect(events.policies.single.validatorScope, 'members');
     expect(events.policies.single.eligibleAdminIds, isEmpty);
   });
+
+  // What is switched off is hidden, not deleted: a rule that is saved for another reason keeps it.
+  group('a rule saved while a function is off keeps what is hidden', () {
+    const noScopes = {'validationScopes': false};
+    const noChain = {'validationChain': false};
+    ValidationPolicy paymentRule({
+      String scope = 'listed',
+      List<String> ids = const ['member-2', 'member-3'],
+      int count = 1,
+      bool ownerSelf = false,
+      bool sequential = false,
+      int minAmount = 0,
+    }) =>
+        _policy(scope, ids: ids).copyWith(
+          eventType: 'payment',
+          requiredCount: count,
+          ownerMaySelfValidate: ownerSelf,
+          sequential: sequential,
+          minAmountCents: minAmount,
+        );
+
+    /// Opens the rule for payments, asks for [more] validations and saves.
+    Future<ValidationPolicy> raiseCountAndSave(WidgetTester tester, ValidationPolicy rule, Map<String, dynamic> flags,
+        {int more = 1}) async {
+      final events = await pumpValidationSettings(
+        tester,
+        policies: [rule],
+        otherMembers: [admin('member-2'), plain('member-3')],
+        featureFlags: flags,
+      );
+      await tester.tap(find.text('Payment'));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < more; i++) {
+        await tester.tap(find.byKey(const ValueKey('policy-editor-sheet-a11y-increase')));
+        await tester.pump();
+      }
+      await tester.tap(find.byKey(const ValueKey('policy-editor-sheet-save')));
+      await tester.pumpAndSettle();
+      return events.policies.single;
+    }
+
+    testWidgets('the two persons a rule names', (tester) async {
+      final stored = await raiseCountAndSave(tester, paymentRule(), noScopes);
+      expect(stored.requiredCount, 2);
+      expect(stored.validatorScope, 'listed');
+      expect(stored.eligibleAdminIds, ['member-2', 'member-3']);
+    });
+
+    testWidgets('a person who left stays named, but is not counted', (tester) async {
+      final rule = paymentRule(ids: ['member-3', 'member-9']);
+      final stored = await raiseCountAndSave(tester, rule, noScopes);
+      expect(stored.requiredCount, 2);
+      expect(stored.eligibleAdminIds, ['member-3', 'member-9']);
+    });
+
+    testWidgets('more validations than the named persons can give are refused', (tester) async {
+      // the owner, the one named person and the person concerned: three, not the four asked for
+      final stored = await raiseCountAndSave(tester, paymentRule(ids: ['member-3']), noScopes, more: 3);
+      expect(stored.requiredCount, 1, reason: 'nothing is saved');
+      expect(find.text('Not enough eligible validators.'), findsOneWidget);
+    });
+
+    testWidgets('both named persons count, whatever their role', (tester) async {
+      final stored = await raiseCountAndSave(tester, paymentRule(), noScopes, more: 3);
+      expect(stored.requiredCount, 4);
+    });
+
+    testWidgets('every member, as the rule says', (tester) async {
+      final stored = await raiseCountAndSave(tester, paymentRule(scope: 'members', ids: const []), noScopes);
+      expect(stored.validatorScope, 'members');
+      expect(stored.eligibleAdminIds, isEmpty);
+    });
+
+    testWidgets('the order, the exception of the owner and the amount', (tester) async {
+      final rule = paymentRule(scope: 'admins', ids: const [], ownerSelf: true, sequential: true, minAmount: 5000);
+      final stored = await raiseCountAndSave(tester, rule, noChain);
+      expect(stored.requiredCount, 2);
+      expect(stored.sequential, isTrue);
+      expect(stored.ownerMaySelfValidate, isTrue);
+      expect(stored.minAmountCents, 5000);
+    });
+
+    testWidgets('the editor says as text what is stored, without a field for it', (tester) async {
+      await pumpValidationSettings(
+        tester,
+        policies: [paymentRule(ownerSelf: true, sequential: true, minAmount: 5000)],
+        otherMembers: [admin('member-2'), plain('member-3')],
+        featureFlags: {...noScopes, ...noChain},
+      );
+      await tester.tap(find.text('Payment'));
+      await tester.pumpAndSettle();
+      final said = find.byKey(const ValueKey('policy-kept-choices'));
+      Finder line(String text) => find.descendant(of: said, matching: find.textContaining(text));
+      expect(line('Ana, Bo'), findsOneWidget);
+      expect(line('One after another'), findsOneWidget);
+      expect(line('The owner may validate their own'), findsOneWidget);
+      expect(line('50'), findsOneWidget);
+      expect(find.byKey(const ValueKey('validation-scope')), findsNothing);
+      expect(find.byKey(const ValueKey('policy-editor-sheet-validation-admins-may')), findsNothing,
+          reason: 'the administrators do not decide this rule');
+      expect(find.byKey(const Key('validation-sequential')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('policy-editor-sheet-cancel')));
+      await tester.pumpAndSettle();
+    });
+  });
 }
