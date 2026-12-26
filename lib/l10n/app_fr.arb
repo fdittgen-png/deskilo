@@ -11415,6 +11415,8 @@
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
   "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
+  "featureNeededHere": "Nécessite la fonction « {function} », qui est désactivée.",
+  "featureNeededWho": "Le propriétaire de l’entreprise peut l’activer, ou une personne ayant le droit « {right} ».",
   "featureNeedsNewerInstallation": "Cette installation est trop ancienne pour cette fonction. Elle a besoin de {feature} à partir du schéma {since} ; demandez à la personne qui gère le serveur de le mettre à jour.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11835,8 +11837,13 @@
   "featureSurfaceReportsHint": "Factures, relevés et courriers, et leur allure sur le papier.",
   "featureSurfaceReserveHint": "Réserver une place, le plan, l'arrivée.",
   "featureSurfaceSettingsHint": "La configuration de l'espace lui-même.",
+  "featureSwitchOffBack": "Tout est de nouveau là quand vous réactivez.",
+  "featureSwitchOffGoesWith": "Désactivé en même temps : {features}",
+  "featureSwitchOffRecords": "{feature} : {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
+  "featureSwitchOffStays": "Reste enregistré",
   "featureSwitchOffTitle": "Désactiver {feature} ?",
-  "featureSwitchOffWaits": "Ces fonctionnalités restent activées mais attendent son retour : {features}.",
+  "featureSwitchOffUncounted": "{feature} : ce qui a été saisi reste enregistré",
+  "featureSwitchOffUnread": "Ce qui a été saisi reste enregistré. La quantité n'a pas pu être lue.",
   "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
   "featureSwitchOnTitle": "Activer {feature} ?",
   "featureTaskRecorderDesc": "Permet d'enregistrer les étapes d'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d'exporter un fichier sans aucune valeur saisie. Rien n'est envoyé. Désactivé : personne n'enregistre ici.",

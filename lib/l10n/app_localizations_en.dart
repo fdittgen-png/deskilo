@@ -21572,6 +21572,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String featureNeededHere(String function) {
+    return 'Needs $function, which is switched off.';
+  }
+
+  @override
+  String featureNeededWho(String right) {
+    return 'The owner of the business can switch it on, or a person with the right “$right”.';
+  }
+
+  @override
   String featureNeedsNewerInstallation(String feature, String since) {
     return 'This installation is too old for this feature. It needs $feature from schema $since; ask whoever runs the server to update it.';
   }
@@ -22265,14 +22275,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureSurfaceSettingsHint => 'How the space itself is set up.';
 
   @override
+  String get featureSwitchOffBack =>
+      'All of it is there again when you switch it on.';
+
+  @override
+  String featureSwitchOffGoesWith(String features) {
+    return 'Goes with it: $features';
+  }
+
+  @override
+  String featureSwitchOffRecords(String feature, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '$count record',
+    );
+    return '$feature: $_temp0';
+  }
+
+  @override
+  String get featureSwitchOffStays => 'Stays stored';
+
+  @override
   String featureSwitchOffTitle(String feature) {
     return 'Switch off $feature?';
   }
 
   @override
-  String featureSwitchOffWaits(String features) {
-    return 'These stay switched on but wait until it is back on: $features.';
+  String featureSwitchOffUncounted(String feature) {
+    return '$feature: what was recorded stays stored';
   }
+
+  @override
+  String get featureSwitchOffUnread =>
+      'What was recorded stays stored. How much could not be read.';
 
   @override
   String featureSwitchOnNeeds(String features, String needs, int count) {

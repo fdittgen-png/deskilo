@@ -15,7 +15,7 @@ argument-hint: "Dev2 | Dev3 | Dev4"
 2. A new worktree from the newest int, locked, because a branch without commits looks finished to the cleanup. At most 3 per lane, none under 14 GB free disk:
 ```bash
 cd ~/orgcowrk && git fetch -q origin
-git worktree add -b BRANCH ~/deskilo-wt/NAME origin/int/v3-rNEWEST && git worktree lock ~/deskilo-wt/NAME
+git worktree add -b BRANCH ~/deskilo-wt/NAME.noindex origin/int/v3-rNEWEST && git worktree lock ~/deskilo-wt/NAME.noindex
 ```
    Unlock it when its item has merged.
 3. An agent writes the item (brief below); the lane session briefs, reviews, checks and hands in.
@@ -26,6 +26,8 @@ git worktree add -b BRANCH ~/deskilo-wt/NAME origin/int/v3-rNEWEST && git worktr
 |---|---|---|
 | migration, or over 500 picked test files | `check.sh` (10 min) | `CHECK GREEN sha`, or the run it names once green |
 | everything else | `preview.sh` | that run, green |
+
+   Int merged in after that check was green: `python3 ~/.claude/lane-tools/rules.py` once on the merged commit, and `rules green on SHA` in the READY note.
 
 6. READY, one push per green sha. Without a migration only `refs/ready/BRANCH`; with one, the lowest free number in the same push:
 ```bash

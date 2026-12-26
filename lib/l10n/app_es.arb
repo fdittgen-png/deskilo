@@ -11415,6 +11415,8 @@
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
   "featureNeedSwitchedOff": "Desactivado, pero necesario para {feature}: {needs}. Hasta que elija, «{feature}» funciona como antes.",
+  "featureNeededHere": "Necesita la función «{function}», que está desactivada.",
+  "featureNeededWho": "El propietario de la empresa puede activarla, o una persona con el derecho «{right}».",
   "featureNeedsNewerInstallation": "Esta instalación es demasiado antigua para esta función. Necesita {feature} desde el esquema {since}; pida a quien gestiona el servidor que la actualice.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11835,8 +11837,13 @@
   "featureSurfaceReportsHint": "Facturas, extractos y cartas, y su aspecto en papel.",
   "featureSurfaceReserveHint": "Reservar un puesto, el plano, la llegada.",
   "featureSurfaceSettingsHint": "Cómo está configurado el espacio.",
+  "featureSwitchOffBack": "Todo vuelve a estar ahí cuando lo active de nuevo.",
+  "featureSwitchOffGoesWith": "Se desactiva también: {features}",
+  "featureSwitchOffRecords": "{feature}: {count, plural, one{{count} registro} other{{count} registros}}",
+  "featureSwitchOffStays": "Se conserva",
   "featureSwitchOffTitle": "¿Desactivar {feature}?",
-  "featureSwitchOffWaits": "Estas siguen activadas pero esperan a que vuelva a activarse: {features}.",
+  "featureSwitchOffUncounted": "{feature}: lo registrado se conserva",
+  "featureSwitchOffUnread": "Lo registrado se conserva. No se ha podido leer cuánto es.",
   "featureSwitchOnNeeds": "Necesario para {features}: {needs}. {count, plural, one{Se activará {count} función.} other{Se activarán {count} funciones.}}",
   "featureSwitchOnTitle": "¿Activar {feature}?",
   "featureTaskRecorderDesc": "Permite grabar los pasos de una tarea en las pantallas de este espacio, en el propio dispositivo, revisarlos y exportar un archivo sin ningún valor escrito. No se envía nada. Desactivado: nadie graba aquí.",

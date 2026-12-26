@@ -11415,6 +11415,8 @@
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
   "featureNeedSwitchedOff": "Disattivato, ma necessario per {feature}: {needs}. Finché non sceglie, «{feature}» funziona come prima.",
+  "featureNeededHere": "Richiede la funzione «{function}», che è disattivata.",
+  "featureNeededWho": "Il titolare dell’azienda può attivarla, oppure una persona con il diritto «{right}».",
   "featureNeedsNewerInstallation": "Questa installazione è troppo vecchia per questa funzione. Richiede {feature} dallo schema {since}; chieda a chi gestisce il server di aggiornarla.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11835,8 +11837,13 @@
   "featureSurfaceReportsHint": "Fatture, estratti conto e lettere, e come appaiono su carta.",
   "featureSurfaceReserveHint": "Prenotare un posto, la pianta, l'arrivo.",
   "featureSurfaceSettingsHint": "Come è configurato lo spazio stesso.",
+  "featureSwitchOffBack": "Tutto torna disponibile quando riattiva la funzione.",
+  "featureSwitchOffGoesWith": "Si disattiva anche: {features}",
+  "featureSwitchOffRecords": "{feature}: {count, plural, one{{count} registrazione} other{{count} registrazioni}}",
+  "featureSwitchOffStays": "Resta memorizzato",
   "featureSwitchOffTitle": "Disattivare {feature}?",
-  "featureSwitchOffWaits": "Queste restano attive ma attendono che torni attiva: {features}.",
+  "featureSwitchOffUncounted": "{feature}: ciò che è stato registrato resta memorizzato",
+  "featureSwitchOffUnread": "Ciò che è stato registrato resta memorizzato. Non è stato possibile leggere quanto.",
   "featureSwitchOnNeeds": "Necessario per {features}: {needs}. {count, plural, one{Verrà attivata {count} funzione.} other{Verranno attivate {count} funzioni.}}",
   "featureSwitchOnTitle": "Attivare {feature}?",
   "featureTaskRecorderDesc": "Consente di registrare i passaggi di un'attività sulle schermate di questo spazio, sul proprio dispositivo, rivederli ed esportare un file senza alcun valore digitato. Nulla viene inviato. Disattivato: qui nessuno registra.",

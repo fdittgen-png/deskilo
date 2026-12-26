@@ -25,14 +25,47 @@
       }
     }
   },
-  "featureSwitchOffWaits": "These stay switched on but wait until it is back on: {features}.",
-  "@featureSwitchOffWaits": {
-    "description": "#4876: the switched-on features that need the one being switched off, comma-separated",
+  "featureSwitchOffGoesWith": "Goes with it: {features}",
+  "@featureSwitchOffGoesWith": {
+    "description": "The functions that go off with the one being switched off, comma-separated",
     "placeholders": {
       "features": {
         "type": "String"
       }
     }
+  },
+  "featureSwitchOffStays": "Stays stored",
+  "@featureSwitchOffStays": {
+    "description": "Heading above the numbers of records that are kept while a function is off"
+  },
+  "featureSwitchOffRecords": "{feature}: {count, plural, one{{count} record} other{{count} records}}",
+  "@featureSwitchOffRecords": {
+    "description": "One line under Stays stored: a function and how many records it has",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featureSwitchOffUncounted": "{feature}: what was recorded stays stored",
+  "@featureSwitchOffUncounted": {
+    "description": "One line under Stays stored: a function whose records are kept and not counted",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "featureSwitchOffBack": "All of it is there again when you switch it on.",
+  "@featureSwitchOffBack": {
+    "description": "Last sentence of the question before a function goes off"
+  },
+  "featureSwitchOffUnread": "What was recorded stays stored. How much could not be read.",
+  "@featureSwitchOffUnread": {
+    "description": "Shown instead of the numbers when they could not be read"
   },
   "featuresTogetherTitle": "Switch on together",
   "@featuresTogetherTitle": {
@@ -94,6 +127,24 @@
         "type": "String"
       },
       "needs": {
+        "type": "String"
+      }
+    }
+  },
+  "featureNeededHere": "Needs {function}, which is switched off.",
+  "@featureNeededHere": {
+    "description": "Under a button that is not active because a second function it needs is off; the button Switch it on may follow",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "featureNeededWho": "The owner of the business can switch it on, or a person with the right “{right}”.",
+  "@featureNeededWho": {
+    "description": "Follows featureNeededHere for a person who may not switch functions; right is the name of that right",
+    "placeholders": {
+      "right": {
         "type": "String"
       }
     }

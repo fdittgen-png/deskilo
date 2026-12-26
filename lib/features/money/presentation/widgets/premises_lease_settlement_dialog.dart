@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -81,12 +82,12 @@ class _SettlementDialogState extends ConsumerState<_SettlementDialog> {
       message: 'lease settlement failed',
       requestId: _requestId,
       errorText: context.l10n.leaseSettleRefused,
-      action: () async {
+      action: () => writeNeeding(ref, NeededFunction.expenses, () async {
         final done = await ref
             .read(leaseCommandProvider)
             .settle(widget.workspaceId, widget.lease, sent, today);
         if (done == null) setState(() => _invalid = true);
-      },
+      }),
     );
     if (ok && !_invalid && mounted) navigator.pop(true);
   }
@@ -158,10 +159,14 @@ class _SettlementDialogState extends ConsumerState<_SettlementDialog> {
           onPressed: () => Navigator.of(context).pop(false),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
-        FilledButton(
-          key: const ValueKey('settle-save'),
-          onPressed: _save,
-          child: Text(l10n.leaseSettleSave),
+        NeedsFunction(
+          function: NeededFunction.expenses,
+          align: CrossAxisAlignment.end,
+          button: (context, {required ready}) => FilledButton(
+            key: const ValueKey('settle-save'),
+            onPressed: ready ? _save : null,
+            child: Text(l10n.leaseSettleSave),
+          ),
         ),
       ],
     );

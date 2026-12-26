@@ -5,7 +5,12 @@
   "featuresColState": "Activée ou non",
   "featuresColDepends": "Dépend de",
   "featureSwitchOffTitle": "Désactiver {feature} ?",
-  "featureSwitchOffWaits": "Ces fonctionnalités restent activées mais attendent son retour : {features}.",
+  "featureSwitchOffGoesWith": "Désactivé en même temps : {features}",
+  "featureSwitchOffStays": "Reste enregistré",
+  "featureSwitchOffRecords": "{feature} : {count, plural, one{{count} enregistrement} other{{count} enregistrements}}",
+  "featureSwitchOffUncounted": "{feature} : ce qui a été saisi reste enregistré",
+  "featureSwitchOffBack": "Tout est de nouveau là quand vous réactivez.",
+  "featureSwitchOffUnread": "Ce qui a été saisi reste enregistré. La quantité n'a pas pu être lue.",
   "featuresTogetherTitle": "Activer ensemble",
   "featuresTogetherIntro": "Cochez les fonctions souhaitées. Ce dont elles ont besoin s’active avec elles.",
   "featuresTogetherNone": "Toutes les fonctions que cette activité peut utiliser sont activées.",
@@ -13,5 +18,7 @@
   "featureSwitchOnTitle": "Activer {feature} ?",
   "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
   "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
-  "featureComesOnWith": "{feature} : s’active avec {needs}"
+  "featureComesOnWith": "{feature} : s’active avec {needs}",
+  "featureNeededHere": "Nécessite la fonction « {function} », qui est désactivée.",
+  "featureNeededWho": "Le propriétaire de l’entreprise peut l’activer, ou une personne ayant le droit « {right} »."
 }

@@ -108,6 +108,8 @@ Many features sit under another one. **Online payments** needs **Money tab**; **
 | Switch the parent on again | The children that were on work again at once. |
 | Switch a whole process or subprocess off while something still needs it | Refuses and names who needs it ("… is still needed by: …"), unless you choose **Switch off anyway, keep their settings** or to switch the dependants off too. |
 
+Some buttons need a second feature besides the one their page belongs to: **Invoice now** in the reservation of a hired room needs **Standalone invoices**, and **Add a lease** needs **Supplies from expenses**. While the second one is off, the button stays where it is, inactive, and under it the app says "Needs Standalone invoices, which is switched off." Whoever may switch features finds **Switch it on** beside the sentence: the app asks first where the list of switches would ask too, and then the button works at once, on the same page and with what you had typed. Everybody else reads who can switch it on.
+
 **Good to know**
 
 - A child that is on but waits for its parent makes its process show **Needs attention**. That is the one state in which a switch and the app disagree, so it is worth a look. See [Switch a feature on safely](help:setup.features.safely).
@@ -176,6 +178,7 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 - Only **Alpha** features ask. **Beta** features carry a small mark beside their name and come on at once.
 - To switch several features on in one go, tap **Switch on together** on the page Features, tick them and tap **Switch on**. What they need comes on with them. If somebody changed the features meanwhile, nothing is switched and the app says so.
+- Switching a feature off asks once as soon as something goes with it or something is kept: **Goes with it** names the other features that stop, **Stays stored** says how many records each of them has. Nothing is deleted: all of it is there again when you switch it on. For features such as documents or messages the question says that what was recorded stays stored, without a number. Where the numbers cannot be read, the question says so and you can switch off all the same.
 - Beta features at the time of writing include **Invoices**, **Online payments**, **VAT management**, **Carnets**, **Shared expenses**, **Usage records**, **Booking policies**, **Series booking**, **Booking gate**, **Booking deletion requests**, **Finances in four faces**, **Supplies from expenses**, **Validators by role or person**, **Chained validations**, **Auto check-in/out at day end**, **Data export (Excel)**, **E-invoice delivery to customers** and **Demo workspace**. Read each feature's limits with **More** before you rely on it for money.
 - Several of these are Core and already on in a new space. They start on without the question; it appears only when you switch one back on.
 - **Maturity** narrows the list to one stage, which is a quick way to see everything experimental that your space already uses.

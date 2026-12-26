@@ -44,6 +44,8 @@ const List<String> _seamMarkers = [
 const Map<String, String> _exempt = {
   'lib/app/finance_hosts_wiring.dart':
       'captures only the member id for an owned command; renders no personal fields',
+  'lib/core/demo/demo_city_commerce_overrides.dart':
+      'counts the leases, assets and orders of the Demo; answers with numbers, no name',
   'lib/core/demo/demo_finance_commands.dart':
       'captures only the synthetic member id for a Demo command; renders no personal fields',
   'lib/features/money/application/einvoice_purchase_draft.dart':

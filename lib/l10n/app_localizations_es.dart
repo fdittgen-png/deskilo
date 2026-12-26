@@ -21716,6 +21716,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String featureNeededHere(String function) {
+    return 'Necesita la función «$function», que está desactivada.';
+  }
+
+  @override
+  String featureNeededWho(String right) {
+    return 'El propietario de la empresa puede activarla, o una persona con el derecho «$right».';
+  }
+
+  @override
   String featureNeedsNewerInstallation(String feature, String since) {
     return 'Esta instalación es demasiado antigua para esta función. Necesita $feature desde el esquema $since; pida a quien gestiona el servidor que la actualice.';
   }
@@ -22417,14 +22427,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureSurfaceSettingsHint => 'Cómo está configurado el espacio.';
 
   @override
+  String get featureSwitchOffBack =>
+      'Todo vuelve a estar ahí cuando lo active de nuevo.';
+
+  @override
+  String featureSwitchOffGoesWith(String features) {
+    return 'Se desactiva también: $features';
+  }
+
+  @override
+  String featureSwitchOffRecords(String feature, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registros',
+      one: '$count registro',
+    );
+    return '$feature: $_temp0';
+  }
+
+  @override
+  String get featureSwitchOffStays => 'Se conserva';
+
+  @override
   String featureSwitchOffTitle(String feature) {
     return '¿Desactivar $feature?';
   }
 
   @override
-  String featureSwitchOffWaits(String features) {
-    return 'Estas siguen activadas pero esperan a que vuelva a activarse: $features.';
+  String featureSwitchOffUncounted(String feature) {
+    return '$feature: lo registrado se conserva';
   }
+
+  @override
+  String get featureSwitchOffUnread =>
+      'Lo registrado se conserva. No se ha podido leer cuánto es.';
 
   @override
   String featureSwitchOnNeeds(String features, String needs, int count) {

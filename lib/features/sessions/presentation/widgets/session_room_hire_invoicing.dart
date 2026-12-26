@@ -12,6 +12,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/needed_function.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -141,11 +142,16 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
     };
     return [
       const FormGap(),
-      FilledButton.icon(
-        key: const ValueKey('room-hold-invoice-now'),
-        icon: const Icon(Icons.receipt_long_outlined),
-        onPressed: _busy ? null : _invoiceNow,
-        label: Text(l10n.sessionRoomHireInvoiceNow),
+      // the hire is owed all the same; only its invoice needs the invoices to customers
+      NeedsFunction(
+        function: NeededFunction.customerInvoices,
+        align: CrossAxisAlignment.stretch,
+        button: (context, {required ready}) => FilledButton.icon(
+          key: const ValueKey('room-hold-invoice-now'),
+          icon: const Icon(Icons.receipt_long_outlined),
+          onPressed: _busy || !ready ? null : _invoiceNow,
+          label: Text(l10n.sessionRoomHireInvoiceNow),
+        ),
       ),
       Text(l10n.sessionRoomHireInvoiceNowHint, style: Theme.of(context).textTheme.bodySmall),
       if (problem != null)
@@ -178,7 +184,9 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
       case CommandDone(:final value):
         issued = value;
       case CommandRefused(:final refusal):
-        problem = _refusedWords(l10n, refusal);
+        // switched off meanwhile: the button says so itself, and an error beside it would say it twice
+        final off = mounted && await neededFunctionWentOff(ref, NeededFunction.customerInvoices);
+        problem = off ? null : _refusedWords(l10n, refusal);
       case CommandUnreached():
         if (!mounted) return;
         issued = await showCommandUnknownDialog<StandaloneIssued>(

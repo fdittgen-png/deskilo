@@ -13,24 +13,23 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/observe/command_outcome.dart';
 import '../../../../core/observe/task_ids.dart';
 import '../../../../core/observe/task_observer.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../application/feature_switch.dart';
 import '../../domain/feature_flags_write.dart';
 import '../../domain/feature_lifecycle.dart';
 import '../../domain/feature_operation.dart';
+import '../../domain/feature_records.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_schema_providers.dart';
 import '../feature_names.dart';
-import '../feature_when_off_copy.dart';
 import 'feature_maturity_badge.dart';
 import 'feature_needs_dialog.dart';
 import 'feature_opt_in_dialog.dart';
+import 'feature_switch_off_question.dart';
 
 /// Switches [feature] to [value] for [workspace]: asks what has to be asked, writes it, and says what became of it.
 /// [assessments] decide which features ask for consent, the app's own unless a caller holds others.
@@ -65,18 +64,27 @@ Future<void> switchWorkspaceFeature(
     withoutNeeds: settlesNeeds ? leftOut.difference({feature}) : leftOut,
   );
   final l10n = context.l10n;
-  // Without a question nothing is awaited: the attempt has to be noted before the recorder looks whether the tap
-  // was already told by its own screen, or the same press stands twice in the recording.
-  final asks = plan.needsConsent.isNotEmpty || plan.waiting.isNotEmpty || (!settlesNeeds && plan.alsoOn.isNotEmpty);
-  if (asks && !await _asked(context, plan, assessments)) {
-    return;
-  }
-  if (!context.mounted) return;
-  // #1884 — the task recorder notes the attempt, then the real result.
-  final recorded = taskObserver.attempt(WorkspaceActions.switchFeature,
+  // #1884 — the task recorder notes the attempt, then the real result. Without a question it is noted before anything is
+  // awaited: the recorder looks right after the tap whether its own screen told of it, or the same press stands twice in
+  // the recording. A switch that goes off reads first what stays stored, and only then is it known whether it asks.
+  final asks =
+      plan.needsConsent.isNotEmpty ||
+      plan.waiting.isNotEmpty ||
+      (!settlesNeeds && plan.alsoOn.isNotEmpty) ||
+      (!value && !plan.isNoOp && featuresWithUncountedRecords.contains(feature));
+  TaskAttempt? attempt() => taskObserver.attempt(WorkspaceActions.switchFeature,
     target: feature.name,
     payload: {'switch_to': value ? 'on' : 'off'},
   );
+  var recorded = asks ? null : attempt();
+  if (value) {
+    if (asks && !await _asked(context, plan, assessments)) return;
+  } else if (!plan.isNoOp && !await _askedOff(context, ref.read(featureRecordsReaderProvider), workspace, plan)) {
+    recorded?.resolve(SettingOutcomes.notSaved, payload: const {'refusal': 'declined'});
+    return;
+  }
+  if (!context.mounted) return;
+  if (asks) recorded = attempt();
   try {
     await applyFeatureSwitch(ref, workspace: workspace, plan: plan);
   } on FeatureFlagsConflict catch (e, st) {
@@ -142,60 +150,29 @@ Future<void> switchWorkspaceFeature(
   recorded?.resolve(SettingOutcomes.saved);
 }
 
-/// #4876 -- before the feature of [plan] goes off, the switched-on features that need it
-/// are named, with what keeps applying of all of them, and the owner decides; true when they confirm.
-Future<bool> _confirmWaiting(BuildContext context, FeatureSwitchPlan plan) async {
+/// Whether the feature of [plan] may go off: asked once, with what goes with it and how many records stay stored, as soon as
+/// there is either. Without any of it there is no question and the answer is yes.
+Future<bool> _askedOff(
+  BuildContext context,
+  FeatureRecordsReader reader,
+  Workspace workspace,
+  FeatureSwitchPlan plan,
+) async {
   final FeatureSwitchPlan(:feature, :waiting) = plan;
-  final l10n = context.l10n;
-  final names = waiting.map((f) => featureName(l10n, f)).join(', ');
-  final keeps = [
-    for (final f in [feature, ...waiting])
-      if (featureKeptWhileOff(l10n, f, const {}) case final kept?) (name: featureName(l10n, f), sentence: kept),
-  ];
-  final yes = await showAppDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      key: const ValueKey('feature-switch-off-dialog'),
-      scrollable: true,
-      title: Text(l10n.featureSwitchOffTitle(featureName(l10n, feature))),
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.sm,
-        children: [
-          Text(l10n.featureSwitchOffWaits(names)),
-          for (final k in keeps) ...[
-            Text(k.name, style: Theme.of(context).textTheme.titleSmall),
-            Text(k.sentence),
-          ],
-        ],
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('feature-switch-off-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          key: const ValueKey('feature-switch-off-confirm'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.processSwitchOff),
-        ),
-      ],
-    ),
-  );
-  return yes ?? false;
+  final records = await readFeatureRecords(reader, workspace.id, [feature, ...waiting]);
+  final uncounted = featuresWithUncountedRecords.contains(feature);
+  if (waiting.isEmpty && !uncounted && records != null && records.isEmpty) return true;
+  if (!context.mounted) return false;
+  return confirmFeatureOff(context, feature: feature, waiting: waiting, records: records);
 }
 
-/// The one question a switch asks before it writes: #4876 the switched-on features that wait when it goes off, #1851 B
-/// the experimental features that need a yes, with all that comes along named in it, or else what comes along alone.
+/// The one question before a switch goes on: #1851 B the experimental features that need a yes, with all that comes along named in it, or else what comes along alone.
 /// True when the person said yes.
 Future<bool> _asked(
   BuildContext context,
   FeatureSwitchPlan plan,
   Map<WorkspaceFeature, FeatureAssessment> assessments,
 ) async {
-  if (!plan.value) return _confirmWaiting(context, plan);
   if (plan.needsConsent.isEmpty) return confirmFeaturesNeeded(context, features: [plan.feature], needs: plan.alsoOn);
   final l10n = context.l10n;
   final yes = await confirmExperimentalOptIn(
