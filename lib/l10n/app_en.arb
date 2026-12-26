@@ -12757,6 +12757,10 @@
       }
     }
   },
+  "bookingRentedByBusiness": "This booking is a rented space. The business that rents it out changes or ends it.",
+  "@bookingRentedByBusiness": {
+    "description": "On a rented space seen by whoever rents it, in place of the buttons, and the refusal DKK46 when they try to cancel it"
+  },
   "bookingRentedFloorClosed": "This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.",
   "@bookingRentedFloorClosed": {
     "description": "Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking"
@@ -20001,6 +20005,14 @@
   "deskCustomerBookingsNone": "No session bookings yet.",
   "@deskCustomerBookingsNone": {
     "description": "the customer's pane: the bookings tab when the customer has no session booking"
+  },
+  "deskCustomerDetails": "Address and tax details",
+  "@deskCustomerDetails": {
+    "description": "On a customer of the desk: opens the form with their address and tax number"
+  },
+  "deskCustomerDetailsOwn": "This person has an account and keeps their address and tax number in their own profile.",
+  "@deskCustomerDetailsOwn": {
+    "description": "In place of that form, for a customer with an account"
   },
   "deskCustomerTabHolds": "What they hold",
   "@deskCustomerTabHolds": {
@@ -29028,7 +29040,7 @@
   "@featureSpaceQrCodesDesc": {
     "description": "Subtitle of the space-QR feature toggle"
   },
-  "featureSpaceRentalDesc": "Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.",
+  "featureSpaceRentalDesc": "Rent a level, an office, a table or a seat of your business to a customer or a member, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to them.",
   "@featureSpaceRentalDesc": {
     "description": "#4690 renting out a space"
   },
@@ -79162,7 +79174,7 @@
   "@spaceRentalChoosePlace": {
     "description": "Problem under the place field of the rent-out form when nothing is chosen"
   },
-  "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
+  "spaceRentalCustomerGone": "This person is archived or no longer on record here.",
   "@spaceRentalCustomerGone": {
     "description": "#4690 renting out a space"
   },
@@ -79399,7 +79411,7 @@
   "@spaceRentalOwnFloor": {
     "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
   },
-  "spaceRentalPageHint": "Rent a place, a floor or a whole site to a customer, and see the price before you confirm.",
+  "spaceRentalPageHint": "Rent a place, a floor or a whole site to a customer or a member, and see the price before you confirm.",
   "@spaceRentalPageHint": {
     "description": "Page of renting out: what its Rent out button does"
   },

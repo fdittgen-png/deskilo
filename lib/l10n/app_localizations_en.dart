@@ -9597,6 +9597,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedByBusiness =>
+      'This booking is a rented space. The business that rents it out changes or ends it.';
+
+  @override
   String get bookingRentedFloorClosed =>
       'This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.';
 
@@ -14895,6 +14899,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deskCustomerBookingsNone => 'No session bookings yet.';
+
+  @override
+  String get deskCustomerDetails => 'Address and tax details';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'This person has an account and keeps their address and tax number in their own profile.';
 
   @override
   String get deskCustomerTabHolds => 'What they hold';
@@ -21701,7 +21712,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.';
+      'Rent a level, an office, a table or a seat of your business to a customer or a member, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to them.';
 
   @override
   String get featureSpaceRentalTitle => 'Renting out spaces';
@@ -60333,7 +60344,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'This customer is archived or no longer a billing customer.';
+      'This person is archived or no longer on record here.';
 
   @override
   String spaceRentalDates(int count) {
@@ -60490,7 +60501,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.';
+      'Rent a place, a floor or a whole site to a customer or a member, and see the price before you confirm.';
 
   @override
   String get spaceRentalPageTitle => 'Rooms and rentals';

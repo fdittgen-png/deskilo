@@ -9699,6 +9699,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedByBusiness =>
+      'Cette réservation est un espace loué. L\'entreprise qui le loue la modifie ou y met fin.';
+
+  @override
   String get bookingRentedFloorClosed =>
       'Ce lieu se trouve à un étage que l\'entreprise loue et n\'est pas ouvert à cette réservation. Choisissez un autre lieu ou un autre moment.';
 
@@ -15051,6 +15055,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get deskCustomerBookingsNone =>
       'Aucune réservation de séance pour l\'instant.';
+
+  @override
+  String get deskCustomerDetails => 'Adresse et informations fiscales';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil.';
 
   @override
   String get deskCustomerTabHolds => 'Détient';
@@ -21956,7 +21967,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client.';
+      'Louez un niveau, un bureau, une table ou une place de votre entreprise à un client ou à un membre, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, lui est facturé.';
 
   @override
   String get featureSpaceRentalTitle => 'Location d’espaces';
@@ -61065,7 +61076,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'Ce client est archivé ou n’est plus un client facturé.';
+      'Cette personne est archivée ou n’est plus enregistrée ici.';
 
   @override
   String spaceRentalDates(int count) {
@@ -61223,7 +61234,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Louez un espace, un étage ou un site entier à un client et voyez le prix avant de confirmer.';
+      'Louez un espace, un étage ou un site entier à un client ou à un membre et voyez le prix avant de confirmer.';
 
   @override
   String get spaceRentalPageTitle => 'Espaces et locations';

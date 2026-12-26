@@ -14353,6 +14353,12 @@ abstract class AppLocalizations {
   /// **'{space} · {from} – {to}'**
   String bookingRecoveryWindow(String space, String from, String to);
 
+  /// On a rented space seen by whoever rents it, in place of the buttons, and the refusal DKK46 when they try to cancel it
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is a rented space. The business that rents it out changes or ends it.'**
+  String get bookingRentedByBusiness;
+
   /// Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking
   ///
   /// In en, this message translates to:
@@ -22639,6 +22645,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No session bookings yet.'**
   String get deskCustomerBookingsNone;
+
+  /// On a customer of the desk: opens the form with their address and tax number
+  ///
+  /// In en, this message translates to:
+  /// **'Address and tax details'**
+  String get deskCustomerDetails;
+
+  /// In place of that form, for a customer with an account
+  ///
+  /// In en, this message translates to:
+  /// **'This person has an account and keeps their address and tax number in their own profile.'**
+  String get deskCustomerDetailsOwn;
 
   /// the customer's pane: the tab of what the customer holds (passes, memberships)
   ///
@@ -33793,7 +33811,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.'**
+  /// **'Rent a level, an office, a table or a seat of your business to a customer or a member, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to them.'**
   String get featureSpaceRentalDesc;
 
   /// #4690 renting out a space
@@ -92964,7 +92982,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'This customer is archived or no longer a billing customer.'**
+  /// **'This person is archived or no longer on record here.'**
   String get spaceRentalCustomerGone;
 
   /// How many dates of a repeated rental are booked, before their price
@@ -93186,7 +93204,7 @@ abstract class AppLocalizations {
   /// Page of renting out: what its Rent out button does
   ///
   /// In en, this message translates to:
-  /// **'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.'**
+  /// **'Rent a place, a floor or a whole site to a customer or a member, and see the price before you confirm.'**
   String get spaceRentalPageHint;
 
   /// Title of the page of what the business rents out and what it rents, and its menu entry

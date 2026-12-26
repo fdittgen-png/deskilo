@@ -82,7 +82,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     "a member's own prices; the tariff applies again",
   ),
   WorkspaceFeature.moneyTab: Refuses(
-    ['replace_fee_bands'],
+    ['replace_fee_bands', 'site_rental_book_v1', 'space_rental_book_series_v1', 'space_rental_book_v2'],
     'every page of money, for the business and for its members',
   ),
   WorkspaceFeature.accessorySupplements: ShownNoMore(

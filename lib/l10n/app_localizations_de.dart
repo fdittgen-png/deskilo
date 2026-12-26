@@ -9696,6 +9696,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedByBusiness =>
+      'Diese Buchung ist ein gemieteter Raum. Das vermietende Unternehmen ändert oder beendet sie.';
+
+  @override
   String get bookingRentedFloorClosed =>
       'Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit.';
 
@@ -15040,6 +15044,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deskCustomerBookingsNone => 'Noch keine Buchungen von Terminen.';
+
+  @override
+  String get deskCustomerDetails => 'Adresse und Steuerangaben';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'Diese Person hat ein Konto und pflegt Adresse und Steuernummer im eigenen Profil.';
 
   @override
   String get deskCustomerTabHolds => 'Bestand';
@@ -21929,7 +21940,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet.';
+      'Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Kunden oder ein Mitglied, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dieser Person berechnet.';
 
   @override
   String get featureSpaceRentalTitle => 'Vermietung von Räumen';
@@ -60960,7 +60971,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.';
+      'Diese Person ist archiviert oder hier nicht mehr erfasst.';
 
   @override
   String spaceRentalDates(int count) {
@@ -61118,7 +61129,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden und sehen Sie den Preis, bevor Sie bestätigen.';
+      'Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden oder ein Mitglied und sehen Sie den Preis, bevor Sie bestätigen.';
 
   @override
   String get spaceRentalPageTitle => 'Räume und Vermietung';

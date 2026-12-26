@@ -28,6 +28,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/my_reservations.dart';
 import '../../domain/my_reservations_composition.dart';
+import '../../domain/own_booking_removal.dart';
 import '../../domain/reservation.dart';
 import '../../providers/reservation_providers.dart';
 import '../booking_error_text.dart';
@@ -97,6 +98,10 @@ class _Facts {
 
   /// Whether it is still to come, so that it can be given back.
   bool get open => item.status == ReservationStatus.reserved && item.endsAt.isAfter(now);
+
+  /// Whether the business alone ends it: a place rented out to the person. This list is read from many businesses without
+  /// the person's rights in each, so here they are the one who rents, also where they work at the desk.
+  bool get kept => open && rentalKeptByBusiness(rented: item.rented, manages: false, managesBilling: false);
 
   bool get canCheckIn => open && DateUtils.isSameDay(entry.day, entry.wall(now));
 
@@ -204,6 +209,7 @@ class _MyReservationCardState extends ConsumerState<MyReservationCard> with _Act
           MeStandingWords(facts.stands, key: ValueKey('my-reservation-status-${item.id}'), standing: facts.standing),
           if (zone != null)
             Text(l10n.myReservationsTimesIn(zone), key: ValueKey('my-reservation-zone-${item.id}')),
+          if (facts.kept) Text(l10n.bookingRentedByBusiness, key: ValueKey('my-reservation-rented-${item.id}')),
           if (refused case (final act, final why))
             MeLineProblem(
               _actionWords(l10n, why),
@@ -330,7 +336,7 @@ class _ViewSheetState extends ConsumerState<_ViewSheet> with _Acting {
       face: MeFace.sign(myReservationKindIcon(facts.item.placeKind), hue: facts.hue),
       closeKey: const ValueKey('my-reservation-sheet-close'),
       reading: read.connectionState != ConnectionState.done,
-      button: gone == null && facts.open ? _acts(l10n, facts) : null,
+      button: gone == null && facts.open && (facts.canCheckIn || !facts.kept) ? _acts(l10n, facts) : null,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
         child: Column(
@@ -381,6 +387,7 @@ class _ViewSheetState extends ConsumerState<_ViewSheet> with _Acting {
         facts.stands,
         color: facts.standing == MeStanding.here ? t.states.success : null,
       ),
+      if (facts.kept) MeFact(Icons.info_outline, l10n.bookingRentedByBusiness),
       if (item.checkedInAt case final at?) MeFact(Icons.login_rounded, l10n.myReservationsCheckedInAt(facts.at(at))),
       if (item.checkedOutAt case final at?) MeFact(Icons.logout_rounded, l10n.myReservationsCheckedOutAt(facts.at(at))),
     ];
@@ -397,11 +404,12 @@ class _ViewSheetState extends ConsumerState<_ViewSheet> with _Acting {
           onPressed: busy ? null : () => _do(_Act.checkIn),
           child: Text(l10n.myReservationsCheckIn),
         ),
-      OutlinedButton(
-        key: ValueKey('my-reservation-cancel-${entry.item.id}'),
-        onPressed: busy ? null : () => unawaited(_cancel(facts)),
-        child: Text(l10n.myReservationsCancel),
-      ),
+      if (!facts.kept)
+        OutlinedButton(
+          key: ValueKey('my-reservation-cancel-${entry.item.id}'),
+          onPressed: busy ? null : () => unawaited(_cancel(facts)),
+          child: Text(l10n.myReservationsCancel),
+        ),
     ],
   );
 }

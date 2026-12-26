@@ -12,6 +12,7 @@ declare
   local_start timestamp; local_end timestamp;
   d date;
 begin
+  if r.rented then return false; end if;
   v_mode := coalesce(rules->>'outside_hours_mode', 'charged');
   ws_start := coalesce((rules->>'work_start_minutes')::int, 480);
   ws_bound := coalesce((rules->>'half_boundary_minutes')::int, 720);
@@ -37,6 +38,7 @@ begin
     select 1 from public.reservations r2
     where r2.member_id = r.member_id
       and r2.id is distinct from r.id
+      and not r2.rented
       and r2.status in ('reserved','checked_in','completed')
       and (r2.starts_at at time zone tz)
             < d::timestamp + make_interval(mins => ws_end)

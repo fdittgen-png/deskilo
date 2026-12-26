@@ -152,8 +152,8 @@ select pg_temp.act_as(pg_temp.u(1));
 select is((select e - 'starts_at' - 'ends_at' from jsonb_array_elements(current_setting('t.all')::jsonb -> 'items') e where e ->> 'id' = pg_temp.r(5)::text),
   jsonb_build_object('id', pg_temp.r(5), 'workspace_id', '00000000-0000-4000-8000-00002553c002', 'workspace_name', 'Two',
     'place_kind', 'office', 'place_id', '00000000-0000-4000-8000-00002553f002', 'place_label', 'Besprechungsraum',
-    'status', 'reserved', 'checked_in_at', null, 'checked_out_at', null),
-  'S14 a whole-room booking names its room, workspace and status, nothing else');
+    'status', 'reserved', 'checked_in_at', null, 'checked_out_at', null, 'rented', false),
+  'S14 a whole-room booking names its room, workspace and status and whether it is rented, nothing else');
 select is((select e ->> 'place_kind' || '/' || (e ->> 'place_label') || '/' || (e ->> 'status')
   from jsonb_array_elements(current_setting('t.all')::jsonb -> 'items') e where e ->> 'id' = pg_temp.r(10)::text),
   'seat/A1/cancelled', 'S15 a cancelled seat booking is listed as cancelled: no active-only filter');

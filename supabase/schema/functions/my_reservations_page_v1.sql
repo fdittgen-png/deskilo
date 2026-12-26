@@ -53,7 +53,7 @@ begin
                     else 'level' end as place_kind,
                coalesce(r.seat_id, r.desk_id, r.office_id, r.level_id) as place_id,
                coalesce(nullif(s.name, ''), nullif(d.name, ''), o.name, l.name, r.space_label, '') as place_label,
-               r.starts_at, r.ends_at, r.status, r.checked_in_at, r.checked_out_at
+               r.starts_at, r.ends_at, r.status, r.checked_in_at, r.checked_out_at, r.rented
           from public.reservations r
           join public.members m on m.id = r.member_id and m.workspace_id = r.workspace_id
           join public.workspaces w on w.id = r.workspace_id
@@ -78,7 +78,7 @@ begin
                     else 'level' end as place_kind,
                coalesce(r.seat_id, r.desk_id, r.office_id, r.level_id) as place_id,
                coalesce(nullif(s.name, ''), nullif(d.name, ''), o.name, l.name, r.space_label, '') as place_label,
-               r.starts_at, r.ends_at, r.status, r.checked_in_at, r.checked_out_at
+               r.starts_at, r.ends_at, r.status, r.checked_in_at, r.checked_out_at, r.rented
           from public.reservations r
           join public.members m on m.id = r.member_id and m.workspace_id = r.workspace_id
           join public.workspaces w on w.id = r.workspace_id

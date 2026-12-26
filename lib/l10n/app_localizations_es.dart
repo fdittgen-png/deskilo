@@ -9661,6 +9661,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedByBusiness =>
+      'Esta reserva es un espacio alquilado. La empresa que lo alquila la modifica o le pone fin.';
+
+  @override
   String get bookingRentedFloorClosed =>
       'Este lugar está en una planta que la empresa alquila y no está abierto a esta reserva. Elija otro lugar u otro momento.';
 
@@ -14982,6 +14986,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deskCustomerBookingsNone => 'Todavía no hay reservas de sesiones.';
+
+  @override
+  String get deskCustomerDetails => 'Dirección y datos fiscales';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'Esta persona tiene una cuenta y mantiene su dirección y su número fiscal en su propio perfil.';
 
   @override
   String get deskCustomerTabHolds => 'Lo que tiene';
@@ -21854,7 +21865,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Alquila una planta, una oficina, una mesa o un puesto de su empresa a un cliente facturado, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se cobra al cliente.';
+      'Alquila una planta, una oficina, una mesa o un puesto de su empresa a un cliente o a un miembro, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se le cobra.';
 
   @override
   String get featureSpaceRentalTitle => 'Alquiler de espacios';
@@ -60781,7 +60792,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'Este cliente está archivado o ya no es un cliente de facturación.';
+      'Esta persona está archivada o ya no está registrada aquí.';
 
   @override
   String spaceRentalDates(int count) {
@@ -60939,7 +60950,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Alquile un espacio, una planta o una sede completa a un cliente y vea el precio antes de confirmar.';
+      'Alquile un espacio, una planta o una sede completa a un cliente o a un miembro y vea el precio antes de confirmar.';
 
   @override
   String get spaceRentalPageTitle => 'Espacios y alquileres';
