@@ -7,6 +7,7 @@ import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_item_code.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
+import 'package:deskilo/features/money/presentation/customer_codes/customer_code_form.dart';
 import 'package:deskilo/features/money/presentation/customer_codes/customer_codes_section.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -250,6 +251,7 @@ void main() {
       final codes = FakeCustomerCodes();
       await _pump(tester, _card(_ofLumi), codes);
       await _tap(tester, 'customer-code-add');
+      expect(find.byType(CustomerCodeForm), findsOneWidget);
       expect(_key('customer-code-customer'), findsNothing);
       await _choose(tester, 'customer-code-item', 'Mugs');
       await _choose(tester, 'customer-code-unit', 'box');

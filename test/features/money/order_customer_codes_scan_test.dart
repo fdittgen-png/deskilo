@@ -7,6 +7,7 @@ import 'package:deskilo/features/money/domain/customer_item_code.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_composer.dart';
+import 'package:deskilo/features/money/presentation/standalone/line_goods_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/numbered_lines.dart';
 import 'package:deskilo/features/money/providers/customer_item_code_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
@@ -102,6 +103,18 @@ Future<void> _open(
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
+/// Presses the control [key] and waits for what it opens or does.
+Future<void> _press(WidgetTester tester, String key) async {
+  await tester.tap(_key(key));
+  await tester.pumpAndSettle();
+}
+
+/// Searches the open list of articles for [text].
+Future<void> _search(WidgetTester tester, String text) async {
+  await tester.enterText(_key('line-goods-search'), text);
+  await tester.pumpAndSettle();
+}
+
 /// Reads [code] as a keyboard reader does: the characters, then Enter.
 Future<void> _scan(WidgetTester tester, String code) async {
   await tester.enterText(_key('order-code'), code);
@@ -134,15 +147,13 @@ void main() {
       for (final (customer, found, hidden) in [('c-lumi', 'i-mugs', 'i-beans'), ('c-nord', 'i-beans', 'i-mugs')]) {
         final draft = CommercialDocumentDraft()..subject = customer;
         await _open(tester, draft, _codes());
-        await tester.tap(_key('standalone-line-0-goods'));
-        await tester.pumpAndSettle();
-        await tester.enterText(_key('line-goods-search'), 'art-1');
-        await tester.pumpAndSettle();
+        await _press(tester, 'standalone-line-0-goods');
+        expect(find.byType(LineGoodsList), findsOneWidget);
+        await _search(tester, 'art-1');
         expect(_key('line-goods-$found'), findsOneWidget);
         expect(_key('line-goods-$hidden'), findsNothing);
         expect(find.descendant(of: _key('line-goods-$found'), matching: find.text('ART-1')), findsOneWidget);
-        await tester.tap(_key('line-goods-$found'));
-        await tester.pumpAndSettle();
+        await _press(tester, 'line-goods-$found');
         expect(draft.lines.single.itemId, found);
         await tester.pumpWidget(const SizedBox());
       }
@@ -151,13 +162,10 @@ void main() {
     testWidgets('without a customer it finds by name only; a code no longer used finds nothing', (tester) async {
       for (final (customer, code) in [(null, 'ART-1'), ('c-lumi', 'OLD-1')]) {
         await _open(tester, CommercialDocumentDraft()..subject = customer, _codes());
-        await tester.tap(_key('standalone-line-0-goods'));
-        await tester.pumpAndSettle();
-        await tester.enterText(_key('line-goods-search'), code);
-        await tester.pumpAndSettle();
+        await _press(tester, 'standalone-line-0-goods');
+        await _search(tester, code);
         expect(find.text(_en.customerCodeSearchNone), findsOneWidget);
-        await tester.enterText(_key('line-goods-search'), 'mug');
-        await tester.pumpAndSettle();
+        await _search(tester, 'mug');
         expect(_key('line-goods-i-mugs'), findsOneWidget);
         await tester.pumpWidget(const SizedBox());
       }
@@ -235,8 +243,7 @@ void main() {
       expect(find.text(_en.customerCodeScanTwo('GIFT')), findsOneWidget);
       expect(draft.lines.single.isUntouched, isTrue, reason: 'nothing is chosen for the person');
       expect(find.descendant(of: _key('order-code-choice-0'), matching: find.text('Beans')), findsOneWidget);
-      await tester.tap(_key('order-code-choice-1'));
-      await tester.pumpAndSettle();
+      await _press(tester, 'order-code-choice-1');
       expect(_lines(draft), [('i-mugs', null, 'box', '1')]);
       expect(_key('order-code-two'), findsNothing);
       expect(_typed(tester), isEmpty);

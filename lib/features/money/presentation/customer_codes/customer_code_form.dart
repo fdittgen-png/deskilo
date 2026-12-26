@@ -35,21 +35,21 @@ Future<void> showCustomerCodeForm(BuildContext context, {required CustomerCodesK
     showTask<bool>(
       context,
       size: TaskSize.standard,
-      builder: (_) => _CustomerCodeForm(owner: owner, code: code),
+      builder: (_) => CustomerCodeForm(owner: owner, code: code),
     );
 
 /// The form while it is open.
-class _CustomerCodeForm extends ConsumerStatefulWidget {
-  const _CustomerCodeForm({required this.owner, required this.code});
+class CustomerCodeForm extends ConsumerStatefulWidget {
+  const CustomerCodeForm({super.key, required this.owner, required this.code});
 
   final CustomerCodesKey owner;
   final CustomerItemCode? code;
 
   @override
-  ConsumerState<_CustomerCodeForm> createState() => _CustomerCodeFormState();
+  ConsumerState<CustomerCodeForm> createState() => _CustomerCodeFormState();
 }
 
-class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
+class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
   late final CustomerItemCodesPort _port = ref.read(customerItemCodesPortProvider);
   late final SavedTables _saves = SavedTables(ref, const ['customer_item_codes']);
   late final TextEditingController _code = TextEditingController(text: widget.code?.code);
@@ -252,7 +252,7 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
         items: items,
         onChanged: (id) => _set(refresh, () => _customer = id),
       ),
-      ..._unread(read, () => ref.invalidate(billingCustomersProvider(_workspace))),
+      ..._unread(read, onRetry: () => ref.invalidate(billingCustomersProvider(_workspace))),
     ];
   }
 
@@ -277,7 +277,7 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
           _item = id;
         }),
       ),
-      ..._unread(read, () => ref.invalidate(invoiceGoodsItemsProvider(_workspace))),
+      ..._unread(read, onRetry: () => ref.invalidate(invoiceGoodsItemsProvider(_workspace))),
     ];
   }
 
@@ -303,7 +303,7 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
           items: items,
           onChanged: (id) => _set(refresh, () => _variant = id),
         ),
-      ..._unread(read, () => ref.invalidate(itemVariantsProvider), under: offered.isNotEmpty || kept != null),
+      ..._unread(read, onRetry: () => ref.invalidate(itemVariantsProvider), under: offered.isNotEmpty || kept != null),
     ];
   }
 
@@ -328,7 +328,7 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
         ),
       ..._unread(
         read,
-        () => refreshItemUnits(ref, workspaceId: _workspace, itemId: _item!),
+        onRetry: () => refreshItemUnits(ref, workspaceId: _workspace, itemId: _item!),
         under: packs.isNotEmpty,
       ),
     ];
@@ -336,7 +336,7 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
 
   /// The gap under a field, after a word about its choices where they could not be read; without a field ([under] is
   /// false) only that word.
-  List<Widget> _unread(AsyncValue<Object?> read, VoidCallback onRetry, {bool under = true}) {
+  List<Widget> _unread(AsyncValue<Object?> read, {required VoidCallback onRetry, bool under = true}) {
     final error = read.isLoading ? null : read.error;
     return [
       if (error != null) ReadFailureBanner(error: error, onRetry: onRetry),

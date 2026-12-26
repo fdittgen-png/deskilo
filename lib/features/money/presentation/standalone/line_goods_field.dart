@@ -47,7 +47,7 @@ class LineGoodsField extends StatelessWidget {
     final picked = await showTask<({String? id})>(
       context,
       size: TaskSize.short,
-      builder: (_) => _LineGoodsList(goods: goods, codes: codes, chosenId: chosenId),
+      builder: (_) => LineGoodsList(goods: goods, codes: codes, chosenId: chosenId),
     );
     if (picked != null && picked.id != chosenId && context.mounted) onChosen?.call(picked.id);
   }
@@ -69,18 +69,18 @@ class LineGoodsField extends StatelessWidget {
 }
 
 /// The open list: the search, "nothing from stock", and the articles, each with the customer's codes under its name.
-class _LineGoodsList extends StatefulWidget {
-  const _LineGoodsList({required this.goods, required this.codes, required this.chosenId});
+class LineGoodsList extends StatefulWidget {
+  const LineGoodsList({super.key, required this.goods, required this.codes, required this.chosenId});
 
   final List<InvoiceGoodsItem> goods;
   final CodesByArticle codes;
   final String? chosenId;
 
   @override
-  State<_LineGoodsList> createState() => _LineGoodsListState();
+  State<LineGoodsList> createState() => _LineGoodsListState();
 }
 
-class _LineGoodsListState extends State<_LineGoodsList> {
+class _LineGoodsListState extends State<LineGoodsList> {
   final _search = TextEditingController();
 
   @override
