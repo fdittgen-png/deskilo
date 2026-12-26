@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../codes/dk_code.dart';
 import '../data/server_error.dart';
+import 'named_component.dart';
 
 /// Why a sale was refused for its lots.
 enum LotsRefusalReason { expired, notEnough }
@@ -17,6 +18,8 @@ enum LotsRefusalReason { expired, notEnough }
 ({LotsRefusalReason reason, String held, String asked, String expired})?
 lotsRefusalOf(Object error) {
   if (serverErrorCode(error) != DkCode.dkg03) return null;
+  // the lots are those of a component: the sentence that names it says it
+  if (namedComponentOf(error) != null) return null;
   final raw = serverErrorDetails(error);
   if (raw == null) return null;
   try {

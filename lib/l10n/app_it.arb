@@ -24621,6 +24621,10 @@
   "refusalClassOwnNameMissing": "Il Suo account non ha ancora un nome. Lo inserisca nel profilo e salvi di nuovo.",
   "refusalClassTeacherUnknown": "Questa persona non tiene più lezioni qui. Ne scelga un'altra.",
   "refusalClassWeekdays": "Scelga ogni giorno della settimana una sola volta.",
+  "refusalComponentExpired": "Di {component} ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.",
+  "refusalComponentShort": "Per questa vendita {component} non basta. Non è stato venduto né prelevato nulla.",
+  "refusalComponentShortBy": "{component} non basta: ce ne sono {held}, ne servono {asked}. Non è stato venduto né prelevato nulla.",
+  "refusalComponentUnit": "La quantità di {component} non si può più convertire nella sua unità di magazzino. Aggiunga la conversione nella pagina di {component}, poi ripeta la vendita.",
   "refusalCounterCashEntry": "Questa registrazione di contante non è accettata: il motivo non è nell'elenco, l'importo supera il Suo limite, oppure i conteggi non tornano.",
   "refusalCounterChanged": "Questo scontrino è cambiato nel frattempo: lo riapra.",
   "refusalCounterCorrectionBeyond": "Una correzione non può superare ciò che resta della riga originale.",
@@ -32007,6 +32011,7 @@
   "@standaloneFieldLot": {
     "description": "#4433 goods sold on an invoice: standaloneFieldLot"
   },
+  "standaloneFieldOfComponent": "{component} (componente): {fact}",
   "standaloneFieldPieces": "le etichette dei pezzi, come codici di etichetta",
   "@standaloneFieldPieces": {
     "description": "#4433 goods sold on an invoice: standaloneFieldPieces"
@@ -33483,6 +33488,7 @@
   "stockReasonCompositionHeld": "{quantity} di questo articolo sono in giacenza, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima questa giacenza, poi indichi i componenti.",
   "stockReasonCompositionInsideItself": "Un articolo non può essere fatto di sé stesso, e questo componente è o contiene l'articolo. Ne scelga un altro.",
   "stockReasonCompositionLevels": "Gli articoli possono essere annidati fino a {levels} livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.",
+  "stockReasonCompositionNotStocked": "Questo articolo è composto da altri e non è in giacenza. Scelga i suoi componenti: sono quelli sullo scaffale.",
   "stockReasonCompositionQuantity": "La quantità deve essere superiore a zero.",
   "stockReasonCompositionService": "Un servizio non ha giacenza e non può essere un componente. Scelga una merce.",
   "stockReasonCompositionTwice": "Questo componente è nella lista due volte. Metta le due quantità in una sola riga.",

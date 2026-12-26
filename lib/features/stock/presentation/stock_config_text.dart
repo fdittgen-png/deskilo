@@ -52,6 +52,7 @@ String _reasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason
   StockRefusal.compositionTwice => l10n.stockReasonCompositionTwice,
   StockRefusal.compositionHasStock => l10n.stockReasonCompositionHasStock,
   StockRefusal.compositionInsideItself => l10n.stockReasonCompositionInsideItself,
+  StockRefusal.compositionNotStocked => l10n.stockReasonCompositionNotStocked,
   StockRefusal.compositionQuantity => l10n.stockReasonCompositionQuantity,
   StockRefusal.compositionService => l10n.stockReasonCompositionService,
   StockRefusal.compositionUnitFactor => l10n.stockReasonCompositionUnitFactor,

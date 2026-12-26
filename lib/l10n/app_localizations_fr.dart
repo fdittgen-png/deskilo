@@ -47955,6 +47955,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez chaque jour de la semaine une seule fois.';
 
   @override
+  String refusalComponentExpired(String component) {
+    return 'Il reste trop peu de $component non périmé, et ce qui est périmé n’est jamais vendu. Rien n’a été vendu ni sorti du stock.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'Il n’y a pas assez de $component pour cette vente. Rien n’a été vendu ni sorti du stock.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return 'Pas assez de $component : il y en a $held, il en faut $asked. Rien n’a été vendu ni sorti du stock.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'La quantité de $component ne peut plus être convertie dans son unité de stock. Ajoutez la conversion sur la page de $component, puis refaites la vente.';
+  }
+
+  @override
   String get refusalCounterCashEntry =>
       'Cette écriture d\'espèces n\'est pas acceptée : le motif n\'est pas dans la liste, le montant dépasse votre limite, ou les nombres ne correspondent pas.';
 
@@ -62391,6 +62411,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get standaloneFieldLot => 'un lot de cet article';
 
   @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (composant) : $fact';
+  }
+
+  @override
   String get standaloneFieldPieces =>
       'les étiquettes des pièces, en codes d’étiquette';
 
@@ -64623,6 +64648,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String stockReasonCompositionLevels(String levels) {
     return 'Les articles peuvent être imbriqués sur $levels niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.';
   }
+
+  @override
+  String get stockReasonCompositionNotStocked =>
+      'Cet article est composé d’autres et n’est pas stocké lui-même. Choisissez plutôt ses composants : ce sont eux qui sont en rayon.';
 
   @override
   String get stockReasonCompositionQuantity =>

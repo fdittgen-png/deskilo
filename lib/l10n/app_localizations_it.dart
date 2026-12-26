@@ -47828,6 +47828,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scelga ogni giorno della settimana una sola volta.';
 
   @override
+  String refusalComponentExpired(String component) {
+    return 'Di $component ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'Per questa vendita $component non basta. Non è stato venduto né prelevato nulla.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return '$component non basta: ce ne sono $held, ne servono $asked. Non è stato venduto né prelevato nulla.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'La quantità di $component non si può più convertire nella sua unità di magazzino. Aggiunga la conversione nella pagina di $component, poi ripeta la vendita.';
+  }
+
+  @override
   String get refusalCounterCashEntry =>
       'Questa registrazione di contante non è accettata: il motivo non è nell\'elenco, l\'importo supera il Suo limite, oppure i conteggi non tornano.';
 
@@ -62204,6 +62224,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standaloneFieldLot => 'un lotto di questo articolo';
 
   @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (componente): $fact';
+  }
+
+  @override
   String get standaloneFieldPieces =>
       'le etichette dei pezzi, come codici di etichetta';
 
@@ -64426,6 +64451,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String stockReasonCompositionLevels(String levels) {
     return 'Gli articoli possono essere annidati fino a $levels livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.';
   }
+
+  @override
+  String get stockReasonCompositionNotStocked =>
+      'Questo articolo è composto da altri e non è in giacenza. Scelga i suoi componenti: sono quelli sullo scaffale.';
 
   @override
   String get stockReasonCompositionQuantity =>

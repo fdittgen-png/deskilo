@@ -30,5 +30,11 @@
   "stockReasonCompositionLevels": "Les articles peuvent être imbriqués sur {levels} niveaux au plus, et ce composant irait plus loin. Nommez plutôt ici ses propres composants.",
   "itemCompositionStale": "Les composants ont été enregistrés entre-temps. Votre saisie est toujours là ; si vous relisez, elle est remplacée par ce qui a été enregistré.",
   "stockReasonCompositionVariant": "Ce composant a des variantes : choisissez-en une.",
-  "stockReasonCompositionChoose": "Choisissez un composant."
+  "stockReasonCompositionChoose": "Choisissez un composant.",
+  "refusalComponentShortBy": "Pas assez de {component} : il y en a {held}, il en faut {asked}. Rien n’a été vendu ni sorti du stock.",
+  "refusalComponentShort": "Il n’y a pas assez de {component} pour cette vente. Rien n’a été vendu ni sorti du stock.",
+  "refusalComponentExpired": "Il reste trop peu de {component} non périmé, et ce qui est périmé n’est jamais vendu. Rien n’a été vendu ni sorti du stock.",
+  "refusalComponentUnit": "La quantité de {component} ne peut plus être convertie dans son unité de stock. Ajoutez la conversion sur la page de {component}, puis refaites la vente.",
+  "standaloneFieldOfComponent": "{component} (composant) : {fact}",
+  "stockReasonCompositionNotStocked": "Cet article est composé d’autres et n’est pas stocké lui-même. Choisissez plutôt ses composants : ce sont eux qui sont en rayon."
 }
