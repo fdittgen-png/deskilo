@@ -5,6 +5,7 @@
 // tablet and a desk width, with larger letters and in German too.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
+import 'package:deskilo/features/money/domain/invoice_services.dart';
 import 'package:deskilo/features/money/domain/item_offer.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
@@ -16,6 +17,7 @@ import 'package:deskilo/features/money/presentation/widgets/purchase_order_form.
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_lines_editor.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
+import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart' show ServiceItemCatalogue;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -30,8 +32,9 @@ const _bar = InvoiceGoodsItem(id: 'bar', name: 'Oat bar', unit: 'piece');
 const _cloths = InvoiceGoodsItem(id: 'cloths', name: 'Cleaning cloths', unit: 'piece', sellable: false);
 
 /// An item of the catalogue; goods unless [goods] is off.
-ServiceItem _item(String id, String name, {bool goods = true, bool active = true, bool bought = true}) =>
-    ServiceItem(id: id, workspaceId: 'ws', name: name, priceCents: 900, active: active, stockable: goods, purchasable: bought);
+ServiceItem _item(String id, String name, {bool goods = true, bool active = true, bool bought = true, bool sold = true}) => ServiceItem(
+  id: id, workspaceId: 'ws', name: name, priceCents: 900, active: active, stockable: goods, purchasable: bought, sellable: sold,
+);
 
 final _items = [
   _item('beer', 'Beer'),
@@ -83,8 +86,9 @@ Future<void> _show(
 }
 
 /// A line of a draft that has the article [id]; [codes] shows the article as a quote or an order does.
-Widget _saleLine(StandaloneLineForm form, VoidCallback refresh, {bool enabled = true, CodesByArticle? codes}) => StandaloneLineEditor(
+Widget _saleLine(StandaloneLineForm form, VoidCallback refresh, {bool enabled = true, CodesByArticle? codes, List<InvoiceService> services = const []}) => StandaloneLineEditor(
   index: 0,
+  services: services,
   form: form..more.value = true,
   rates: const [],
   goods: const [_bar, _cloths],
@@ -123,6 +127,13 @@ void main() {
     expect(ItemOffer.leftPurchase(const [], 'mug'), isFalse);
   });
 
+  test('a service is offered for sale as long as it is active, whatever its switches say', () async {
+    final printing = _item('print', 'Printing', goods: false, sold: false);
+    expect((ItemOffer.sells(printing), ItemOffer.sells(_item('mug', 'Own mug', sold: false))), (true, false));
+    final offered = await ServiceItemCatalogue((_) async => [printing, _item('old', 'Old', goods: false, active: false)]).services('ws');
+    expect([for (final s in offered) s.id], ['print']);
+  });
+
   test('the read of an item says whether it is sold; a server that does not say it sells it', () {
     expect(InvoiceGoodsItem.fromJson(const {'id': 'a', 'name': 'A', 'inventory_unit': 'piece', 'sellable': false}).sellable, isFalse);
     expect(InvoiceGoodsItem.fromJson(const {'id': 'a', 'name': 'A', 'inventory_unit': 'piece'}).sellable, isTrue);
@@ -157,6 +168,19 @@ void main() {
     addTearDown(form.dispose);
     await _show(tester, (refresh) => _saleLine(form, refresh, enabled: false));
     expect(find.text(l.lineItemNotSold), findsNothing);
+  });
+
+  testWidgets('a line keeps a service that is not active any more, and says so while it can be changed', (tester) async {
+    final l = await AppLocalizations.delegate.load(const Locale('en'));
+    const offered = [InvoiceService(id: 'print', name: 'Printing', priceCents: 900)];
+    for (final (enabled, notes) in [(true, findsOneWidget), (false, findsNothing)]) {
+      final form = StandaloneLineForm()..pick(const InvoiceService(id: 'old', name: 'Binding', priceCents: 500), priceText: '5');
+      addTearDown(form.dispose);
+      await _show(tester, (refresh) => _saleLine(form, refresh, enabled: enabled, services: offered));
+      expect(find.text('Binding'), findsWidgets);
+      expect(find.text(l.lineItemNotSold), notes);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('a purchase order offers what is bought; the way to the items is there for whoever may see them', (tester) async {
@@ -204,6 +228,11 @@ void main() {
       expect(find.text(l.lineItemNotBought), findsOneWidget);
       expect(find.text('Own mug'), findsWidgets);
       expect(tester.getSize(_key('purchase-order-not-bought-items')).height, greaterThanOrEqualTo(48));
+      // the sentence starts where "Add a line" starts; the button narrows its own space with larger letters, by a few points
+      expect(
+        tester.getTopLeft(find.text(l.purchaseOrderItemsNotBought(2))).dx,
+        moreOrLessEquals(tester.getTopLeft(find.descendant(of: _key('purchase-order-add-line'), matching: find.byIcon(Icons.add))).dx, epsilon: 4),
+      );
       expect(tester.takeException(), isNull);
     });
   }

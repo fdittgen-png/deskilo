@@ -70,7 +70,11 @@ class PurchaseOrderNotBought extends ConsumerWidget {
       spacing: AppSpacing.sm,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(context.l10n.purchaseOrderItemsNotBought(count), style: Theme.of(context).textTheme.bodySmall),
+        // starts where the sign of "Add a line" above it starts
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+          child: Text(context.l10n.purchaseOrderItemsNotBought(count), style: Theme.of(context).textTheme.bodySmall),
+        ),
         if (MoneyViewData.maySeeItems(ref))
           TextButton(
             key: const ValueKey('purchase-order-not-bought-items'),

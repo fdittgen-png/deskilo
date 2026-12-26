@@ -11,6 +11,7 @@ import '../data/supabase_invoice_service_catalogue.dart';
 import '../data/supabase_standalone_invoice_commands.dart';
 import '../domain/invoice_goods.dart';
 import '../domain/invoice_services.dart';
+import '../domain/item_offer.dart';
 import '../domain/service_item.dart';
 import '../domain/standalone_invoice.dart';
 import 'business_day_provider.dart';
@@ -51,7 +52,7 @@ class ServiceItemCatalogue implements InvoiceServiceCatalogue {
   @override
   Future<List<InvoiceService>> services(String workspaceId) async => [
     for (final s in await _read(workspaceId))
-      if (s.active && s.sellable && s.stock == null)
+      if (ItemOffer.sells(s) && s.stock == null)
         InvoiceService(
           id: s.id,
           name: s.name,

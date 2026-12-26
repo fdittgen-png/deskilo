@@ -4,10 +4,18 @@
 // an order, a project sale, a purchase order and a supplier's bill asks here. What stands on a line already is not
 // touched by it: the line keeps its item and only says that it is no longer offered.
 import 'invoice_goods.dart';
+import 'invoice_services.dart';
 import 'service_item.dart';
 
-/// The one rule of what is offered for sale and for purchase.
+/// The one rule of what is offered for sale and for purchase. The switches "I sell this" and "I buy this" belong to goods
+/// kept in stock: a service is offered to both as long as it is active.
 abstract final class ItemOffer {
+  /// Whether [item] is one the business sells: a service always, goods while "I sell this" is on.
+  static bool isSold(ServiceItem item) => !item.stockable || item.sellable;
+
+  /// Whether [item] of the catalogue may be put on a new line of a sale.
+  static bool sells(ServiceItem item) => item.active && isSold(item);
+
   /// Those of [goods] (the active items kept in stock) that the business sells.
   static List<InvoiceGoodsItem> toSell(Iterable<InvoiceGoodsItem> goods) => [
     for (final g in goods)
@@ -18,8 +26,12 @@ abstract final class ItemOffer {
   static bool leftSale(Iterable<InvoiceGoodsItem> goods, String? id) =>
       id != null && goods.isNotEmpty && !goods.any((g) => g.id == id && g.sellable);
 
-  /// Those of [items] that may be put on an order to a supplier or on a supplier's bill. The switch "I buy this" belongs
-  /// to goods; a service is offered as long as it is active.
+  /// Whether the service [id] of a line is not offered any more, by the active [services] that were read; false while none
+  /// were read.
+  static bool leftServices(Iterable<InvoiceService> services, String? id) =>
+      id != null && services.isNotEmpty && !services.any((s) => s.id == id);
+
+  /// Those of [items] that may be put on an order to a supplier or on a supplier's bill.
   static List<ServiceItem> toBuy(Iterable<ServiceItem> items) => [
     for (final i in items)
       if (i.active && !_notBought(i)) i,
