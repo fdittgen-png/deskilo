@@ -5472,7 +5472,8 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 - Schalten Sie eine Funktion ein, erscheint jeder Teil von ihr: der Tab, die Schaltfläche, der Link. Schalten Sie sie aus, bleibt nichts davon übrig, nicht einmal ein gespeicherter Link.
 - Eine Funktion, die eine andere braucht, steht darunter mit **Benötigt** und sagt „Wartet auf die Funktion darüber“, solange die übergeordnete aus ist. Ihre eigene Wahl bleibt erhalten.
-- Eine Funktion einzuschalten kann auch einschalten, was sie braucht. Die App sagt es Ihnen.
+- Eine Funktion einzuschalten kann auch einschalten, was sie braucht, selbst wenn das an anderer Stelle der Liste steht. Eine einzige Frage nennt vorher alles, und ein Ja schaltet es ein.
+- Braucht eine Funktion, mit der Sie arbeiten, eine andere, die ausgeschaltet wurde, bietet eine Zeile auf dieser Seite an, diese einzuschalten oder auch die Funktion auszuschalten. Bis Sie wählen, arbeitet alles wie bisher.
 - Eine Funktion in **Alpha** fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen. Eine Funktion in **Beta** trägt ein kleines Zeichen und geht sofort an.
 - Um mehrere auf einmal einzuschalten, tippen Sie auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Alle gehen in einem Schritt an, mit dem, was sie brauchen, oder keine.
 - Was bereits geschehen ist, bleibt geschehen. Eine Rechnung, die bei eingeschalteter Funktion ausgestellt wurde, behält ihren Inhalt.

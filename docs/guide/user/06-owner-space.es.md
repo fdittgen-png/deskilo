@@ -503,7 +503,8 @@ Usted quiere activar o desactivar una sola función.
 
 - Active una función y aparece cada parte de ella: la pestaña, el botón, el enlace. Desactívela y no queda ninguna, ni siquiera un enlace guardado.
 - Una función que necesita otra queda bajo ella con **Requiere** y dice **Esperando a la función de arriba: actívela y esta vuelve a funcionar.** mientras la principal está desactivada. Su propia elección se conserva.
-- Activar una función también puede activar lo que necesita. La app se lo indica.
+- Activar una función también puede activar lo que necesita, aunque esté en otro lugar de la lista. Una sola pregunta lo nombra todo antes, y un sí lo activa.
+- Si una función con la que trabaja necesita otra que se desactivó, una línea de esta página propone activarla o desactivar también la función. Hasta que elija, todo funciona como antes.
 - Una función en **Alfa** le pide confirmar primero: puede cambiar y tiene límites conocidos. Una función **Beta** lleva una pequeña marca y se activa enseguida.
 - Para activar varias de una vez, pulse **Activar juntas**, márquelas y pulse **Activar**. Todas se activan en un paso, con lo que necesitan, o ninguna.
 - Lo que ya está hecho se queda hecho. Una factura emitida mientras una función estaba activada conserva lo que dice.

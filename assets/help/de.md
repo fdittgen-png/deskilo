@@ -5218,7 +5218,8 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 - Schalten Sie eine Funktion ein, erscheint jeder Teil von ihr: der Tab, die Schaltfläche, der Link. Schalten Sie sie aus, bleibt nichts davon übrig, nicht einmal ein gespeicherter Link.
 - Eine Funktion, die eine andere braucht, steht darunter mit **Benötigt** und sagt „Wartet auf die Funktion darüber“, solange die übergeordnete aus ist. Ihre eigene Wahl bleibt erhalten.
-- Eine Funktion einzuschalten kann auch einschalten, was sie braucht. Die App sagt es Ihnen.
+- Eine Funktion einzuschalten kann auch einschalten, was sie braucht, selbst wenn das an anderer Stelle der Liste steht. Eine einzige Frage nennt vorher alles, und ein Ja schaltet es ein.
+- Braucht eine Funktion, mit der Sie arbeiten, eine andere, die ausgeschaltet wurde, bietet eine Zeile auf dieser Seite an, diese einzuschalten oder auch die Funktion auszuschalten. Bis Sie wählen, arbeitet alles wie bisher.
 - Eine Funktion in **Alpha** fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen. Eine Funktion in **Beta** trägt ein kleines Zeichen und geht sofort an.
 - Um mehrere auf einmal einzuschalten, tippen Sie auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Alle gehen in einem Schritt an, mit dem, was sie brauchen, oder keine.
 - Was bereits geschehen ist, bleibt geschehen. Eine Rechnung, die bei eingeschalteter Funktion ausgestellt wurde, behält ihren Inhalt.
@@ -10090,7 +10091,7 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 **Gut zu wissen**
 
 - Ein neuer Space startet mit einer sinnvollen Auswahl eingeschalteter Funktionen; Sie müssen nicht über jede einzeln entscheiden. Eine Funktion auszuschalten stoppt nur neue Vorgänge und löscht nichts.
-- Braucht eine Funktion eine andere, schaltet sie diese mit ein, und der Bildschirm nennt, was dazugekommen ist. Siehe [Ein Funktionsschalter](help:user.features.switch).
+- Braucht eine Funktion eine andere, schaltet sie diese mit ein, nach einer Frage, die alles nennt, was angeht. Siehe [Ein Funktionsschalter](help:user.features.switch).
 - Funktionen mit dem Vermerk Alpha fragen beim Einschalten nach Ihrer Zustimmung. Funktionen in der Beta tragen ein kleines Zeichen und fragen nicht.
 
 **Siehe auch:** [Funktionen ein- und ausschalten](help:user.features.processes)
@@ -10489,7 +10490,7 @@ Alles andere gehört zur Plattform und ist aus: Kiosk und Badges, mehrere Stando
 
 Sie möchten etwas einschalten und sicher sein, dass es funktioniert, oder etwas ausschalten, ohne zu zerstören, was daran hängt.
 
-Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Finanzen-Tab**; **Mahnwesen** braucht **Rechnungen**; **Automatische Zahlungserinnerungen** braucht **Mahnwesen**; **USt-Voranmeldungen** braucht **USt-Verwaltung**, die wiederum **Rechnungen** braucht. In der Liste **Schalter** zeigt eine Funktion, die eine andere braucht, **Benötigt** gefolgt vom Namen ihrer übergeordneten Funktion.
+Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Finanzen-Tab**; **Mahnwesen** braucht **Rechnungen**; **Automatische Zahlungserinnerungen** braucht **Mahnwesen**; **USt-Voranmeldungen** braucht **USt-Verwaltung**, die wiederum **Rechnungen** braucht. In der Liste **Schalter** zeigt eine Funktion, die eine andere braucht, **Benötigt** gefolgt von den Namen dessen, was sie braucht.
 
 *Was die App tut*
 
@@ -12168,7 +12169,7 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 
 | Schutz | Was er erkennt | Wo Sie es sehen |
 |---|---|---|
-| Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ihre übergeordnete ein und erfährt, was dazugekommen ist. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
+| Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ein, was sie braucht, nach einer Frage, die alles nennt. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
 | Ein zurückgehaltener Prozess | Eine Funktion, die an ist, aber auf etwas wartet, das aus ist. | **Funktionen**, Ansicht **Prozesse**: der Zustand **Braucht Aufmerksamkeit** und sein Filter-Chip |
 | Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](app:/workspace-settings?section=business) |
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |
