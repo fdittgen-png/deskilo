@@ -21710,6 +21710,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String featureNeededHere(String function) {
+    return 'Necesita la función «$function», que está desactivada.';
+  }
+
+  @override
+  String featureNeededWho(String right) {
+    return 'El propietario de la empresa puede activarla, o una persona con el derecho «$right».';
+  }
+
+  @override
   String featureNeedsNewerInstallation(String feature, String since) {
     return 'Esta instalación es demasiado antigua para esta función. Necesita $feature desde el esquema $since; pida a quien gestiona el servidor que la actualice.';
   }

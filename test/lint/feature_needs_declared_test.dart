@@ -71,11 +71,11 @@ const Map<String, String> _asksForBoth = {
   // the second one is needed for this work, but the first does other work without it: a need would switch that off
   'change_business_contract_v1': 'recurring costs work without purchases, only their contracts do not',
   'save_business_contract_v1': 'recurring costs work without purchases, only their contracts do not',
-  'create_series': 'a booking made before places were switched off can still be made a series',
+  'create_series': 'the app offers no repeat while places are not booked; a series of before stays and can be cancelled',
   'lease_actor': 'the figures, the calendar and the bank go on reading a lease while the expenses are off',
   'sell_credit': 'half-days already bought stay on the account while places are not booked',
   'session_room_hire_on':
-      'the price a teacher pays for a room is agreed without an invoice, only its billing needs one',
+      'a class still reserves its room without invoices; the price and the billing of the room wait for them',
 };
 
 final _comment = RegExp(r'--[^\n]*');
