@@ -25,7 +25,7 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     testWidgets('the task opens its own movements and is returned to (${size.width.toInt()})', (tester) async {
-      final (_, container, router) = await openDemoSpaceAsOwner(tester, space: 'pezenas', persona: 'owner', size: size);
+      final (_, container, router) = await openDemoSpaceAsOwner(tester, space: 'pezenas', size: size);
       final keep = container.listen(attentionProvider, (_, _) {});
       addTearDown(keep.close);
       router.go(Routes.attention);

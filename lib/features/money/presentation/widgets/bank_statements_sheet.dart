@@ -108,7 +108,7 @@ class BankStatementsView extends ConsumerWidget {
                         workspaceId: workspaceId,
                         statement: s,
                         selected: s.id == selectedId,
-                        onTap: () => onPage ? onOpen!(s.id) : _open(context, s),
+                        onOpen: () => onPage ? onOpen!(s.id) : _open(context, s),
                       ),
                   ],
                 ),

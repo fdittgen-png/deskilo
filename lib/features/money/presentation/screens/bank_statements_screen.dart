@@ -27,7 +27,6 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/domain/workspace.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/purchase.dart' show purchaseManagePermission;
 import '../../providers/bank_statement_providers.dart';
@@ -115,7 +114,8 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
         _workDecided = false;
         _chosen = null;
       });
-      ref.invalidate(bankStatementsProvider(id));
+      // the page shows a failure of this read itself
+      ref.refresh(bankStatementsProvider(id).future).ignore();
       _work = ref.listenManual(bankStatementsProvider(id), (_, next) {
         if (next.isCurrent) _decideWork(id, next.requireValue);
       }, fireImmediately: true);
@@ -166,8 +166,9 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
     final matching = widget.matching;
     if (matching && _workOf != workspace.id) return Scaffold(appBar: bar, body: const LoadingView());
     final read = ref.watch(bankStatementsProvider(workspace.id));
-    // Nothing is said of the work before it was read for this visit; a failure is, with its try again.
-    if (matching && !_workDecided && !read.hasError) return Scaffold(appBar: bar, body: const LoadingView());
+    // Nothing is said of the work before it was read for this visit.
+    final waits = matching && !_workDecided && !read.hasError; // #4414 kept: the list shows the failure
+    if (waits) return Scaffold(appBar: bar, body: const LoadingView());
     final statements = read.value ?? const <StoredBankStatement>[]; // empty-ok: nothing read yet, nothing to open
     final chosen = statements.where((s) => s.id == _chosen).firstOrNull;
     return Scaffold(
@@ -177,7 +178,12 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
           builder: (context, room) {
             // content-fit: the statements and the movements each keep a readable column
             final beside = room.maxWidth >= _besideFrom;
-            final list = _statements(workspace, canMatch: canMatch, canReconcile: canReconcile, selectedId: chosen?.id);
+            final list = _statements(
+              (id: workspace.id, currency: workspace.currencyCode),
+              canMatch: canMatch,
+              canReconcile: canReconcile,
+              selectedId: chosen?.id,
+            );
             final movements = chosen == null
                 ? null
                 : BankLinesView(
@@ -230,23 +236,23 @@ class _BankStatementsScreenState extends ConsumerState<BankStatementsScreen> {
     );
   }
 
-  /// The statements of [workspace]: those with work first when the page was asked for it, else under the import.
+  /// The statements of the business [of], which keeps its books in that currency: those with work first when the page was asked for it, else under the import.
   Widget _statements(
-    Workspace workspace, {
+    ({String id, String currency}) of, {
     required bool canMatch,
     required bool canReconcile,
     required String? selectedId,
   }) => widget.matching
       ? BankWorkView(
-          workspaceId: workspace.id,
-          currency: workspace.currencyCode,
+          workspaceId: of.id,
+          currency: of.currency,
           canMatch: canMatch,
           onOpen: _choose,
           selectedId: selectedId,
         )
       : BankStatementsView(
-          workspaceId: workspace.id,
-          currency: workspace.currencyCode,
+          workspaceId: of.id,
+          currency: of.currency,
           canMatch: canMatch,
           canReconcile: canReconcile,
           onOpen: _choose,

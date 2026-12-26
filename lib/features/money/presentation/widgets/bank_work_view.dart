@@ -101,7 +101,7 @@ class BankWorkView extends ConsumerWidget {
     workspaceId: workspaceId,
     statement: s,
     selected: s.id == selectedId,
-    onTap: () => onOpen(s.id),
+    onOpen: () => onOpen(s.id),
   );
 }
 
@@ -137,7 +137,7 @@ class BankWorkNext extends StatelessWidget {
     final l10n = context.l10n;
     final following = next;
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.xl, AppSpacing.xl, AppSpacing.xl, 0),
+      padding: const EdgeInsetsDirectional.only(start: AppSpacing.xl, top: AppSpacing.xl, end: AppSpacing.xl),
       child: Semantics(
         liveRegion: true,
         child: following == null && !leftOut

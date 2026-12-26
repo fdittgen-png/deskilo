@@ -27,7 +27,7 @@ class BankStatementRow extends ConsumerWidget {
     required this.workspaceId,
     required this.statement,
     required this.selected,
-    required this.onTap,
+    required this.onOpen,
     super.key,
   });
 
@@ -38,7 +38,7 @@ class BankStatementRow extends ConsumerWidget {
   final bool selected;
 
   /// Opens its movements.
-  final VoidCallback onTap;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,7 +68,7 @@ class BankStatementRow extends ConsumerWidget {
           const Icon(Icons.chevron_right),
         ],
       ),
-      onTap: onTap,
+      onTap: onOpen,
     );
   }
 
