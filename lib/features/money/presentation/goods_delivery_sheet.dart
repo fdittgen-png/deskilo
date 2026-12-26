@@ -17,6 +17,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart' show SameIntent;
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -117,7 +118,7 @@ class _DeliveryForm {
   };
 
   /// What the document's facts say, nothing while they are not read.
-  DeliveryFacts _facts(WidgetRef ref) => ref.read(goodsDeliveryFactsProvider(document)).value ?? const DeliveryFacts(); // empty-ok: the server decides without them
+  DeliveryFacts _facts(WidgetRef ref) => ref.read(goodsDeliveryFactsProvider(document)).settled ?? const DeliveryFacts(); // empty-ok: the server decides without them
 
   /// The lines this delivery takes out; all that are open while nothing is typed, so that the place stays said meanwhile.
   Iterable<String> get _leaving {
@@ -199,7 +200,7 @@ class _DeliveryForm {
   /// The day and the place, the scan field when a line is tracked, then every line's fields; under the address they go to
   /// when there are several.
   List<Widget> allFields(BuildContext context, WidgetRef ref, AppLocalizations l10n, VoidCallback refresh) {
-    final facts = ref.watch(goodsDeliveryFactsProvider(document)).value ?? const DeliveryFacts(); // empty-ok: the sheet of an untracked delivery
+    final facts = ref.watch(goodsDeliveryFactsProvider(document)).settled ?? const DeliveryFacts(); // empty-ok: the sheet of an untracked delivery
     final scanner = ref.watch(deliveryScannerProvider);
     final tracked = scanner == null ? const <String, LineTracking>{} : _tracked(facts);
     final sent = outcome.lines;
