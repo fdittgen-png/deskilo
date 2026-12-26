@@ -84,7 +84,14 @@ List<String> movedServiceValues(ServiceItem stored, ServiceValues values) {
 
 /// [service] with [values] stored in their columns, for a store kept in memory.
 ServiceItem serviceWithValues(ServiceItem service, Map<String, Object?> values) {
-  final row = {...serviceSavedValues(service), ...values};
+  final held = serviceSavedValues(service);
+  final row = {
+    // a value only a newer server knows stays one: no app reads this code either
+    for (final column in serviceSavedColumns)
+      if (!held.containsKey(column)) column: '?',
+    ...held,
+    ...values,
+  };
   return service.copyWith(
     name: row['name']! as String,
     priceCents: row['price_cents']! as int,

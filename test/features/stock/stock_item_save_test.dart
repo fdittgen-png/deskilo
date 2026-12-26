@@ -2,6 +2,7 @@
 //
 // Saving a change of an item: only what changed is sent, a refusal after a part went through leaves the rest to the
 // next press, and an answer that got lost makes nothing twice.
+import 'package:deskilo/core/data/moved_value.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
@@ -102,6 +103,14 @@ void main() {
     s.log.clear();
     await save.save(values);
     expect([for (final l in s.log) l.split(' ').first], ['settings', 'home']);
+  });
+
+  test('a price somebody else changed meanwhile: nothing of the settings and the place is sent either', () async {
+    final s = _Server()..fails['service'] = const StockServiceMoved([MovedValue(column: 'price_cents', seen: 500, now: 550)]);
+    final save = _save(s);
+    await expectLater(save.save(_values(price: 600, barcode: 'A-2', home: 'p-1')), throwsA(isA<StockServiceMoved>()));
+    expect([for (final l in s.log) l.split(' ').first], ['service']);
+    expect(save.saved, isEmpty);
   });
 
   test('off sale alone sends the settings and leaves the stored price', () async {

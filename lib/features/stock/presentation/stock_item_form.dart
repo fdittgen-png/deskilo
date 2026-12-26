@@ -195,7 +195,11 @@ class _ItemFormDraft {
       problem: (e) {
         final partly = save.saved.isNotEmpty;
         final moved = save.moved;
-        final reason = moved != null ? _takeOver(l10n, moved) : stockProblemText(l10n, e, notDone: partly ? '' : null);
+        final reason = moved != null
+            ? _takeOver(l10n, moved)
+            : e is StockServiceMoved
+            ? l10n.refusalChangedMeanwhile
+            : stockProblemText(l10n, e, notDone: partly ? '' : null);
         final field = _refusedField(e);
         final open = save.open(values);
         if (!partly || open.isEmpty) {

@@ -5,17 +5,19 @@
 // supply, and what the service says about itself — a description, how long
 // it takes, its category (the workspace's existing categories proposed) and
 // whether it is shown on the public page.
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/format/cents.dart';
+import '../../../../core/data/moved_value.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/ids/request_id.dart' show newRequestId;
+import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -25,19 +27,24 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/moved_values.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/save_service.dart';
 import '../../domain/service_item.dart';
+import '../../domain/service_saved_values.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
         readyWorkspaceContextProvider;
-import '../../providers/credit_providers.dart' show spaceChargesVatProvider, spaceCurrencyProvider;
+import '../../providers/credit_providers.dart' show spaceCurrencyProvider;
 import '../../providers/goods_form_provider.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart' show serviceSaleUnitSaverProvider;
-import '../vat_price_label.dart';
 import 'service_choice_fields.dart';
+import 'service_form_values.dart';
+import 'service_moved_words.dart';
 import 'service_offer_terms_fields.dart';
+import 'service_own_words_fields.dart';
 import 'service_promotion_fields.dart';
 import 'service_session_fields.dart';
 import 'vat_rate_field.dart';
@@ -46,7 +53,7 @@ import 'vat_rate_field.dart';
 abstract final class ServiceEditor {
   /// Edits [service], or creates one when it is null, in the current
   /// workspace; its category is picked among the business's own (#4529).
-  /// Answers the id of what was saved; null when the sheet was left or refused.
+  /// Answers the id of what was saved; null when the sheet was left. A refused save leaves it open with what was typed.
   /// A service whose stock is kept is changed in the form for goods; [besideGoods] opens the sheet for the rest of it
   /// ([openBesideGoods]).
   static Future<String?> open(
@@ -69,12 +76,10 @@ abstract final class ServiceEditor {
       return changed ? service.id : saved;
     }
     final l10n = context.l10n;
-    // #4376 — one request id per sheet: a retry of the same save is the same request.
-    final requestId = newRequestId();
     // #4546 -- the sale unit picked in the sheet; null while it is left as read
     final saleUnit = ValueNotifier<String?>(null);
     // #3614 — a standard task: a side panel beside the table at the desk.
-    final draft = await showTask<ServiceDraft>(
+    final saved = await showTask<ServiceItem>(
       context,
       size: TaskSize.standard,
       builder: (context) => _ServiceSheet(
@@ -86,28 +91,10 @@ abstract final class ServiceEditor {
     );
     final picked = saleUnit.value;
     saleUnit.dispose();
-    if (draft == null || !context.mounted) return null;
-    ServiceItem? saved;
-    // #3552 — one write, from here and from the setup guide's step alike.
-    if (!await runGuarded(
-      context,
-      domain: 'money',
-      message: 'service save failed',
-      requestId: requestId,
-      errorText: l10n.servicesSaveFailed,
-      action: () async {
-        final saver = ref.read(saveServiceProvider);
-        saved = besideGoods
-            ? await saver.changeBesideGoods(service!, draft)
-            : await saver.save(workspaceId, draft, seen: service, requestId: requestId);
-      },
-    )) {
-      return null;
-    }
+    if (saved == null || !context.mounted) return null;
     final saver = ref.read(serviceSaleUnitSaverProvider);
     final id = service?.id;
     if (picked != null && saver != null && id != null) {
-      if (!context.mounted) return saved?.id;
       await runGuarded(
         context,
         domain: 'money',
@@ -117,7 +104,7 @@ abstract final class ServiceEditor {
       );
     }
     await savedTo(ref, const ['services']);
-    return saved?.id;
+    return saved.id;
   }
 
   /// What the form for goods does not hold of the service [serviceId]: its category, its promotion, the public page and
@@ -143,16 +130,6 @@ abstract final class ServiceEditor {
   }
 }
 
-/// The duration typed into the field: null when blank, else the minutes;
-/// [isMinutes] is false when it is not a whole number (its range is the
-/// domain's: serviceProblems).
-({int? minutes, bool isMinutes}) _parseDuration(String text) {
-  final t = text.trim();
-  if (t.isEmpty) return (minutes: null, isMinutes: true);
-  final n = int.tryParse(t);
-  return (minutes: n, isMinutes: n != null);
-}
-
 /// The fields of a service; for [goods] only those the form for goods does not hold.
 class _ServiceSheet extends ConsumerStatefulWidget {
   const _ServiceSheet({this.service, required this.workspaceId, required this.saleUnit, this.goods = false});
@@ -175,109 +152,103 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     return localizedCountryName(context.l10n, country);
   }
 
-  late final TextEditingController _name;
-  late final TextEditingController _price;
-  late final TextEditingController _description;
-  late final TextEditingController _duration;
-  late final ValueNotifier<({String id, String label})> _category;
-  late bool _active;
-  late bool _public;
-  late String _vatRateId;
-  late SupplyClass _supplyClass;
-  // #3630 -- how it is offered as a session, while the sessions are on
-  late final ServiceSessionDraft _sessionDraft;
-  // #4681 -- its promotion, while the promotions are on
-  late final ServicePromotionDraft _promotionDraft;
-  late final ServiceOfferTermsDraft _termsDraft; // #2833
+  /// What the fields hold.
+  late final ServiceFormValues _held = ServiceFormValues(
+    widget.service,
+    // #3864 — a new service starts from the business's own switches.
+    supplyClass: widget.service?.supplyClass ?? newServiceSupplyClassIn(ref),
+  );
+
   /// #3552 — each problem under its own field.
   Set<ServiceProblem> _problems = const {};
 
-  @override
-  void initState() {
-    super.initState();
-    final service = widget.service;
-    _name = TextEditingController(text: service?.name ?? '');
-    _price = TextEditingController(
-      text: service == null ? '' : centsToMajor(service.priceCents),
-    );
-    _description = TextEditingController(text: service?.description ?? '');
-    _duration = TextEditingController(
-      text: service?.durationMinutes?.toString() ?? '',
-    );
-    _category = ValueNotifier((id: service?.categoryId ?? '', label: service?.category ?? ''));
-    _active = service?.active ?? true;
-    _public = service?.isPublic ?? false;
-    _vatRateId = service?.vatRateId ?? '';
-    // #3864 — a new service starts from the business's own switches.
-    _supplyClass = service?.supplyClass ?? newServiceSupplyClassIn(ref);
-    _sessionDraft = ServiceSessionDraft(service?.session ?? ServiceSessionFacts.none);
-    final promotion = service?.promotion ?? ItemPromotion.none;
-    _promotionDraft = ServicePromotionDraft(
-      promotion,
-      priceText: promotion.priceCents == null ? '' : centsToMajor(promotion.priceCents!),
-    );
-    final terms = service?.offerTerms ?? ServiceOfferTerms.none;
-    _termsDraft = ServiceOfferTermsDraft(
-      terms,
-      feesText: terms.feesCents == null ? '' : centsToMajor(terms.feesCents!),
-    );
-  }
+  /// What somebody else changed since the form was opened, found when it was saved.
+  late final _moved = MovedValues(put: (value) => setState(() => _held.put(value, appFormatOf(context))), again: () => unawaited(_submit()));
+
+  /// The request a new service is made under: the same words again after a lost answer make it once.
+  final _intent = SameIntent();
+
+  /// Why the last save did not go through; null when nothing is to be said.
+  String? _refused;
+  bool _saving = false;
 
   bool get _promotionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);
 
   bool get _sessionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions);
 
-  /// What the sheet says of the session columns; null while the sessions are off (the row keeps its own).
-  ServiceSessionFacts? get _session => _sessionsOn && !widget.goods ? _sessionDraft.facts : null;
-
   @override
   void dispose() {
-    _name.dispose();
-    _price.dispose();
-    _description.dispose();
-    _duration.dispose();
-    _category.dispose();
-    _sessionDraft.dispose();
-    _promotionDraft.dispose();
-    _termsDraft.dispose();
+    _held.dispose();
+    _moved.dispose();
     super.dispose();
   }
 
-  void _submit() {
-    final duration = _parseDuration(_duration.text);
-    // #4681 -- null while the promotions are off: the row keeps its own
-    final promotion = _promotionsOn ? _promotionDraft.promotion(appFormatOf(context)) : null;
-    final terms = _termsDraft.terms(appFormatOf(context));
-    final draft = ServiceDraft(
-      name: _name.text,
+  /// Saves what the form holds when it can be saved, and closes the form once it is.
+  Future<void> _submit() async {
+    if (_saving) return;
+    final draft = _held.draft(
+      appFormatOf(context),
+      promotions: _promotionsOn,
+      sessions: _sessionsOn && !widget.goods,
       // for goods the price is not asked here: the promotion is held against the stored one
-      priceCents: widget.goods
-          ? widget.service!.priceCents
-          : _price.text.trim().isEmpty
-          ? null
-          : appFormatOf(context).parseMinor(_price.text),
-      active: _active,
-      vatRateId: _vatRateId,
-      supplyClass: _supplyClass,
-      durationIsMinutes: duration.isMinutes,
-      details: ServiceDetails(
-        description: _description.text,
-        durationMinutes: duration.minutes,
-        category: _category.value.label,
-        categoryId: _category.value.id,
-        isPublic: _public,
-        // #2833 -- kept as they were when a number typed is not one (the problem is shown, nothing is sent)
-        offerTerms: terms ?? widget.service?.offerTerms ?? ServiceOfferTerms.none,
-      ),
-      session: _session,
-      promotion: promotion,
-      promotionIsPrice: !_promotionsOn || promotion != null,
-      offerTermsAreNumbers: terms != null,
+      storedPrice: widget.goods ? widget.service!.priceCents : null,
     );
     final problems = serviceProblems(draft);
-    setState(() => _problems = problems);
-    if (problems.isEmpty) Navigator.of(context).pop(draft);
+    setState(() {
+      _problems = problems;
+      _refused = null;
+      _saving = problems.isEmpty;
+    });
+    if (problems.isNotEmpty) return;
+    final l10n = context.l10n;
+    ServiceItem? saved;
+    List<MovedValue>? moved;
+    // #3552 — one write, from the services screen and from the setup guide's step alike.
+    final refused = await guardSave(
+      domain: 'money',
+      message: 'service save failed',
+      action: () async => saved = await _save(draft),
+      problem: (error) {
+        if (error case ServiceChangedMeanwhile(:final values) when values.isNotEmpty) {
+          moved = values;
+          return '';
+        }
+        return guardedFailureText(l10n, error, otherwise: l10n.servicesSaveFailed);
+      },
+    );
+    if (!mounted) return;
+    setState(() {
+      _saving = false;
+      _refused = moved == null ? refused : null;
+    });
+    if (moved case final values?) _moved.refused(values);
+    if (refused == null) Navigator.of(context).pop(saved);
   }
+
+  /// Sends [draft]: a new service, or what it makes different of the one the form was opened with.
+  Future<ServiceItem> _save(ServiceDraft draft) {
+    final saver = ref.read(saveServiceProvider);
+    final (told, left) = (_moved.told, _moved.left);
+    if (widget.goods) return saver.changeBesideGoods(widget.service!, draft, told: told, left: left);
+    return saver.save(
+      widget.workspaceId,
+      draft,
+      seen: widget.service,
+      told: told,
+      left: left,
+      requestId: _intent.idFor('${[draft.name, draft.priceCents, draft.vatRateId, draft.supplyClass, draft.details.toRow()]}'),
+    );
+  }
+
+  /// The words of the note about [value].
+  MovedValueWords _movedWords(MovedValue value) => serviceMovedValueWords(
+    context.l10n,
+    appFormatOf(context),
+    value,
+    seen: widget.service!,
+    rates: ref.read(vatRatesProvider).value ?? const [], // empty-ok: a rate not read is said by the server's label
+    currency: ref.read(spaceCurrencyProvider),
+  );
 
   /// The VAT rate, as read: a failed read is said, with Try again, and
   /// nothing can be saved without it; never a missing field.
@@ -285,8 +256,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     AsyncData(:final value) => VatRateField(
       key: const ValueKey('services-vat-rate-field'),
       rates: value,
-      value: _vatRateId,
-      onChanged: (id) => setState(() => _vatRateId = id),
+      value: _held.vatRateId,
+      onChanged: (id) => setState(() => _held.vatRateId = id),
     ),
     AsyncError(:final error) => ReadFailureBanner(
       key: const ValueKey('services-vat-rates-failed'),
@@ -296,56 +267,96 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _ => const LinearProgressIndicator(),
   };
 
-  /// What the service says about itself: its name, its price, its description and how long it takes.
-  List<Widget> _ownWords(AppLocalizations l10n) => [
-    AppTextField(
-      key: const ValueKey('services-name'),
-      controller: _name,
-      label: l10n.servicesName,
-      error: _problems.contains(ServiceProblem.name)
-          ? l10n.fieldProblemRequired
-          : null,
-      autofocus: widget.service == null,
-      maxLength: ServiceLimits.nameMaxLength,
-    ),
-    AppAmountField(
-      key: const ValueKey('services-price'),
-      controller: _price,
-      label: l10n.servicesPrice,
-      error: _problems.contains(ServiceProblem.price)
-          ? l10n.fieldProblemNotANumber
-          : null,
-      // The business's own currency, named as the package form names it; nothing stands there while it is unread.
-      currency: ref.watch(spaceCurrencyProvider) ?? '',
-      allowNegative: false,
-      // #537 — kill the net-or-gross ambiguity at the input.
-      helper: priceVatHint(l10n, chargesVat: ref.watch(spaceChargesVatProvider)),
-    ),
-    const FormGap(),
-    AppTextField(
-      key: const ValueKey('services-description'),
-      controller: _description,
-      label: l10n.servicesDescription,
-      maxLines: 3,
-      maxLength: ServiceLimits.descriptionMaxLength,
-    ),
-    AppTextField(
-      key: const ValueKey('services-duration'),
-      controller: _duration,
-      label: l10n.servicesDuration,
-      helper: l10n.servicesDurationHint,
-      error: _problems.contains(ServiceProblem.duration)
-          ? l10n.servicesDurationRange(
-              '${ServiceLimits.minMinutes}',
-              '${ServiceLimits.maxMinutes}',
-            )
-          : _problems.contains(ServiceProblem.offeredWithoutDuration)
-          ? l10n.servicesOfferedNeedsDuration
-          : null,
-      keyboardType: TextInputType.number,
-    ),
-    const FormGap(),
-  ];
+  /// What the service is beside its own words: how it is sold and offered, what the public page says, its tax and whether
+  /// it is active.
+  List<Widget> _settings(
+    AppLocalizations l10n,
+    Set<WorkspaceFeature> features,
+    AsyncValue<List<VatRate>> rates,
+    ServiceOffer? first,
+  ) {
+    final goods = widget.goods;
+    return [
+      if (widget.service != null && !goods)
+        ServiceSaleUnitField(
+          key: const ValueKey('services-sale-unit-field'),
+          workspaceId: widget.workspaceId,
+          serviceId: widget.service!.id,
+          picked: widget.saleUnit,
+        ),
+      if (!goods && features.contains(WorkspaceFeature.sessions))
+        MovedValuePlace(
+          columns: serviceSessionColumns,
+          child: ServiceSessionFields(
+            key: const ValueKey('services-session-fields'),
+            draft: _held.session,
+            workspaceId: widget.workspaceId,
+            capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
+            // #3641 -- the business kind's way of offering a session comes first
+            first: first,
+            appointmentTimes: features.contains(WorkspaceFeature.sessionAppointments),
+            joinModes: features.contains(WorkspaceFeature.sessionRequests),
+            timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
+            depositUnavailableIn: _depositUnavailableIn(context),
+          ),
+        ),
+      if (features.contains(WorkspaceFeature.promotions))
+        MovedValuePlace(
+          columns: servicePromotionColumns,
+          child: ServicePromotionFields(
+            key: const ValueKey('services-promotion-fields'),
+            draft: _held.promotion,
+            priceProblem: _problems.contains(ServiceProblem.promotionPrice),
+            datesProblem: _problems.contains(ServiceProblem.promotionDates),
+          ),
+        ),
+      MovedValuePlace(
+        columns: const {'is_public'},
+        child: AppSwitchRow(
+          key: const ValueKey('services-public'),
+          title: l10n.servicesPublic,
+          value: _held.isPublic,
+          onChanged: (v) => setState(() => _held.isPublic = v),
+        ),
+      ),
+      // #2833 -- what the public price is compared by, while the service is public
+      if (_held.isPublic)
+        MovedValuePlace(
+          columns: serviceOfferTermsColumns,
+          child: ServiceOfferTermsFields(
+            key: const ValueKey('services-offer-terms'),
+            draft: _held.terms,
+            feesProblem: _problems.contains(ServiceProblem.offerTerms),
+          ),
+        ),
+      if (!goods) ...[
+        const FormGap(),
+        // The price stays what the member pays; the rate only decides
+        // how much of it is tax.
+        MovedValuePlace(columns: const {'vat_rate_id'}, child: _vat(rates)),
+        // #2354 — the place of supply: a desk is taxed where it stands.
+        const FormGap(),
+        MovedValuePlace(
+          columns: const {'supply_class'},
+          child: SupplyClassMore(
+            key: const ValueKey('services-supply-more'),
+            value: _held.supplyClass,
+            onChanged: (supply) => setState(() => _held.supplyClass = supply),
+          ),
+        ),
+      ],
+      if (widget.service != null)
+        MovedValuePlace(
+          columns: const {'active'},
+          child: AppSwitchRow(
+            key: const ValueKey('services-active'),
+            title: l10n.servicesActive,
+            value: _held.active,
+            onChanged: (v) => setState(() => _held.active = v),
+          ),
+        ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -357,7 +368,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     // a new service is proposed as its kind of business offers most; the kind may be read after the sheet opened
     if (widget.service == null && features.contains(WorkspaceFeature.sessions)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _sessionDraft.propose(first);
+        if (mounted) _held.session.propose(first);
       });
     }
     return Padding(
@@ -368,7 +379,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
         bottom: MediaQuery.of(context).viewInsets.bottom + AppSpacing.xl,
       ),
       child: SingleChildScrollView(
-        child: Column(
+        child: MovedValuesScope(values: _moved, words: _movedWords, child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -389,82 +400,41 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             ),
             if (goods) Text(l10n.stockItemFormServiceSettings, style: Theme.of(context).textTheme.bodySmall),
             const FormGap(),
-            if (!goods) ..._ownWords(l10n),
-            ServiceCategoryField(
-              key: const ValueKey('services-category-field'),
-              workspaceId: widget.workspaceId,
-              held: widget.service,
-              category: _category,
-            ),
-            if (widget.service != null && !goods)
-              ServiceSaleUnitField(
-                key: const ValueKey('services-sale-unit-field'),
+            if (!goods)
+              ServiceOwnWordsFields(
+                name: _held.name,
+                price: _held.price,
+                description: _held.description,
+                duration: _held.duration,
+                problems: _problems,
+                isNew: widget.service == null,
+              ),
+            MovedValuePlace(
+              columns: const {'category_id'},
+              child: ServiceCategoryField(
+                key: const ValueKey('services-category-field'),
                 workspaceId: widget.workspaceId,
-                serviceId: widget.service!.id,
-                picked: widget.saleUnit,
+                held: widget.service,
+                category: _held.category,
               ),
-            if (!goods && features.contains(WorkspaceFeature.sessions))
-              ServiceSessionFields(
-                key: const ValueKey('services-session-fields'),
-                draft: _sessionDraft,
-                workspaceId: widget.workspaceId,
-                capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
-                // #3641 -- the business kind's way of offering a session comes first
-                first: first,
-                appointmentTimes: features.contains(WorkspaceFeature.sessionAppointments),
-                joinModes: features.contains(WorkspaceFeature.sessionRequests),
-                timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
-                depositUnavailableIn: _depositUnavailableIn(context),
-              ),
-            if (features.contains(WorkspaceFeature.promotions))
-              ServicePromotionFields(
-                key: const ValueKey('services-promotion-fields'),
-                draft: _promotionDraft,
-                priceProblem: _problems.contains(ServiceProblem.promotionPrice),
-                datesProblem: _problems.contains(ServiceProblem.promotionDates),
-              ),
-            AppSwitchRow(
-              key: const ValueKey('services-public'),
-              title: l10n.servicesPublic,
-              value: _public,
-              onChanged: (v) => setState(() => _public = v),
             ),
-            // #2833 -- what the public price is compared by, while the service is public
-            if (_public)
-              ServiceOfferTermsFields(
-                key: const ValueKey('services-offer-terms'),
-                draft: _termsDraft,
-                feesProblem: _problems.contains(ServiceProblem.offerTerms),
-              ),
-            if (!goods) ...[
-              const FormGap(),
-              // The price stays what the member pays; the rate only decides
-              // how much of it is tax.
-              _vat(rates),
-              // #2354 — the place of supply: a desk is taxed where it stands.
-              const FormGap(),
-              SupplyClassMore(
-                key: const ValueKey('services-supply-more'),
-                value: _supplyClass,
-                onChanged: (supply) => setState(() => _supplyClass = supply),
-              ),
-            ],
-            if (widget.service != null)
-              AppSwitchRow(
-                key: const ValueKey('services-active'),
-                title: l10n.servicesActive,
-                value: _active,
-                onChanged: (v) => setState(() => _active = v),
-              ),
+            ..._settings(l10n, features, rates, first),
             const FormGap(),
+            if (_refused case final refused?) ...[
+              Semantics(
+                liveRegion: true,
+                child: InlineBanner(key: const ValueKey('services-refused'), icon: Icons.error_outline, text: refused),
+              ),
+              const FormGap(),
+            ],
             FilledButton(
               key: const ValueKey('services-save'),
               // Saved only with the VAT rates read, where they are asked.
-              onPressed: goods || rates.hasValue ? _submit : null,
+              onPressed: !_saving && (goods || rates.hasValue) ? _submit : null,
               child: Text(l10n.commonSave),
             ),
           ],
-        ),
+        )),
       ),
     );
   }
