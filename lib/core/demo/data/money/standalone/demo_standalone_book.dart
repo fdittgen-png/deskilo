@@ -91,14 +91,15 @@ class DemoStandaloneBook {
   };
 
   /// The legal facts an invoice [workspaceId] issues to [memberId] now freezes, with the [terms] its draft names.
-  Map<String, Object?>? frozenFacts(String workspaceId, String memberId, {Map<String, Object?>? terms}) => demoFrozenFacts(
-    business,
-    workspaceId,
-    memberId: memberId,
-    today: today,
-    customer: tax.customerOf?.call(workspaceId, memberId),
-    terms: terms,
-  );
+  Map<String, Object?>? frozenFacts(String workspaceId, String memberId, {Map<String, Object?>? terms}) =>
+      demoFrozenFacts(
+        business,
+        workspaceId,
+        memberId: memberId,
+        today: today,
+        customer: tax.customerOf?.call(workspaceId, memberId),
+        terms: terms,
+      );
 
   PostgrestException refused(String detail) => PostgrestException(
     message: 'invoice_essentials_missing',
