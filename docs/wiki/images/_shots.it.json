@@ -868,14 +868,14 @@
   {
    "id": "user-invoicing-project-desk",
    "lang": "it",
-   "file": "user-invoicing-project-desk.it.b74cb7135.jpg",
+   "file": "user-invoicing-project-desk.it.b6547715b.jpg",
    "parts": [],
    "persona": "member",
    "view": "desktop",
-   "build": "74cb7135",
+   "build": "6547715b",
    "version": "1.0.3+4",
-   "taken": "2026-12-25",
-   "shows": "the same project beside the list of projects in a wide window"
+   "taken": "2026-12-26",
+   "shows": "the same project beside the list of projects in a wide window, down to its documents"
   },
   {
    "id": "user-invoicing-project-more",
@@ -892,14 +892,14 @@
   {
    "id": "user-invoicing-project-overview",
    "lang": "it",
-   "file": "user-invoicing-project-overview.it.b74cb7135.jpg",
+   "file": "user-invoicing-project-overview.it.b6547715b.jpg",
    "parts": [],
    "persona": "member",
    "view": "phone",
-   "build": "74cb7135",
+   "build": "6547715b",
    "version": "1.0.3+4",
-   "taken": "2026-12-25",
-   "shows": "the overview of a freelancer's project on a phone: customer, next event, the five figures and the sales by how far they are"
+   "taken": "2026-12-26",
+   "shows": "the overview of a freelancer's project on a phone: customer, next event, the buttons New purchase order and Close project, the figures with the sales orders, the amounts, and the documents down to the oldest, its sales order"
   },
   {
    "id": "user-invoicing-register",

@@ -38,6 +38,8 @@ import '../../providers/purchase_order_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../widgets/purchase_order_fields.dart';
 import '../widgets/purchase_order_form.dart';
+import '../widgets/purchase_order_project.dart';
+import '../widgets/purchase_order_refusals.dart';
 import '../widgets/purchase_order_totals.dart';
 import '../widgets/remember_agreed_articles.dart';
 import '../widgets/supplier_order_defaults.dart';
@@ -46,15 +48,18 @@ import 'money_view_data.dart';
 /// Where the page goes when it is closed with nothing behind it.
 const String _ordersAddress = '/money/purchase-orders';
 
-/// The page of a new order, to [supplierId] when one is named, or of the draft [orderId].
+/// The page of a new order, to [supplierId] and for [projectId] when they are named, or of the draft [orderId].
 class PurchaseOrderPage extends ConsumerStatefulWidget {
-  const PurchaseOrderPage({this.orderId, this.supplierId, super.key});
+  const PurchaseOrderPage({this.orderId, this.supplierId, this.projectId, super.key});
 
   /// The draft to edit; null starts a new order.
   final String? orderId;
 
   /// The supplier a new order starts with; one the picker does not offer chooses nobody.
   final String? supplierId;
+
+  /// The project a new order starts with, for who may choose one; the server refuses one it does not take.
+  final String? projectId;
 
   @override
   ConsumerState<PurchaseOrderPage> createState() => _PurchaseOrderPageState();
@@ -66,6 +71,9 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
   /// replaces what was typed.
   PurchaseOrderForm? _form;
   var _suppliers = const <Supplier>[];
+
+  /// Why the server took the order of the last press not; null when it did, or when no press was refused.
+  Object? _refusal;
 
   /// The draft is gone, or no longer a draft: back to the list.
   void _leave() => WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -188,7 +196,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         workspaceId: workspaceId,
       );
       if (order != null) _readArticles(order.id);
-      if (order == null) _startWith(widget.supplierId);
+      if (order == null) _startNew(_form!);
     }
     final form = _form!;
     final locale = appFormatOf(context).locale;
@@ -205,6 +213,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         submitKey: const ValueKey('purchase-order-save'),
         summary: summary,
         validate: () => form.errors(l10n, locale),
+        refusedFields: () => _refusedFields(l10n),
         alternatives: [
           (
             label: l10n.purchaseOrderAlreadyHere,
@@ -218,7 +227,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
               onSubmit: () => _saveAndSend(form, workspaceId, locale),
             ),
         ],
-        onSubmit: () async => await _save(form, workspaceId, locale) == null ? l10n.purchaseOrderRefused : null,
+        onSubmit: () async => await _save(form, workspaceId, locale) == null ? _refusedText(l10n) : null,
         builder: (context, refresh) {
           form.watch(ref);
           return [
@@ -232,6 +241,13 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         },
       ),
     );
+  }
+
+  /// Starts the new order of [form] with the project and the supplier the address names.
+  void _startNew(PurchaseOrderForm form) {
+    // without the field nobody could take the project off again
+    if (mayReadOrderProjects(ref) && keepsOrderProject(ref)) form.project.id = widget.projectId;
+    _startWith(widget.supplierId);
   }
 
   /// Chooses [supplierId] in the new order as a choice by hand does, once its form is shown.
@@ -273,17 +289,37 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     final agreement = form.agreement(locale);
     final requestId = form.requestFor(draft);
     PurchaseOrder? saved;
+    _refusal = null;
     await runGuarded(
       context,
       domain: 'money',
       message: 'purchase order save failed',
       requestId: requestId,
       errorText: context.l10n.purchaseOrderRefused,
-      action: () async => saved = await ref.read(purchaseOrderCommandsProvider).save(workspaceId, requestId, draft),
+      action: () async {
+        try {
+          saved = await ref.read(purchaseOrderCommandsProvider).save(workspaceId, requestId, draft);
+        } on Object catch (e, st) {
+          _refusal = e;
+          Error.throwWithStackTrace(e, st);
+        }
+      },
     );
     if (saved case final order? when mounted) ref.read(agreedArticlesProvider.notifier).keep(order.id, agreement);
     return saved;
   }
+
+  /// The problems of the last refusal under the fields it names.
+  FieldErrors _refusedFields(AppLocalizations l10n) => switch (_refusal) {
+    final refusal? => purchaseOrderRefusedFields(l10n, refusal),
+    null => const {},
+  };
+
+  /// What the form says above its buttons when the server took the order not and names no field.
+  String _refusedText(AppLocalizations l10n) => switch (_refusal) {
+    final refusal? when purchaseOrderOvertaken(refusal) => l10n.refusalChangedMeanwhile,
+    _ => l10n.purchaseOrderRefused,
+  };
 
   /// The order is saved and marked as sent, without a mail, and its page follows; for goods that are [alreadyHere] that page opens
   /// the form of the delivery. Once the order is saved the person goes to its page whatever comes next, so it is never made a
@@ -292,7 +328,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     final l10n = context.l10n;
     final router = GoRouter.of(context);
     final order = await _save(form, workspaceId, locale);
-    if (order == null) return l10n.purchaseOrderRefused;
+    if (order == null) return _refusedText(l10n);
     if (!mounted) return null;
     final requestId = newRequestId();
     Object? refusal;

@@ -45,7 +45,7 @@ class _Door extends FakeProjectDoor {
 
   @override
   Future<ProjectRow> call(String w, String op, ProjectRow data) async {
-    if (closedMeanwhile && op != 'list' && op != 'overview') projects.first['closed_on'] = '2026-12-19';
+    if (closedMeanwhile && op != 'list' && op != 'overview' && op != 'documents') projects.first['closed_on'] = '2026-12-19';
     final answer = await super.call(w, op, data);
     if (op == 'close_project') projects.first['closed_on'] ??= '2026-12-21';
     if (op == 'reopen_project') projects.first['closed_on'] = null;
