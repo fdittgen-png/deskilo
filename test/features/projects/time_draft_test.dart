@@ -48,8 +48,7 @@ void main() {
 
   group('how long it took', () {
     /// One draft from [start] to [stop].
-    TimeDraft one(DateTime start, DateTime stop) =>
-        const TimeDrafts().start('a', start).stop(stop).unsaved.single;
+    TimeDraft one(DateTime start, DateTime stop) => const TimeDrafts().start('a', start).stop(stop).unsaved.single;
 
     test('started 23:40, stopped 00:25, one draft of 45 minutes on the day of the start', () {
       final drafts = const TimeDrafts().start('a', at(12, 28, 23, 40)).stop(at(12, 29, 0, 25));
@@ -153,7 +152,10 @@ void main() {
     test('what the server has goes from the newest state, whatever another window wrote meanwhile', () async {
       final a = TimeDraftKeeper(store), b = TimeDraftKeeper(store);
       await a.update((d) => d.start('a', nine).stop(eleven));
-      await Future.wait([a.update((d) => d.without({'a'})), b.update((d) => d.start('b', eleven))]);
+      await Future.wait([
+        a.update((d) => d.without({'a'})),
+        b.update((d) => d.start('b', eleven)),
+      ]);
       final left = (await a.read()).drafts;
       expect((left.running?.id, left.unsaved.length), ('b', 0));
     });
@@ -183,7 +185,10 @@ void main() {
       ('no text of ours', 'not ours'),
       ('of a later version', '{"v":2,"drafts":[]}'),
       ('with one draft twice', '{"v":1,"drafts":[${_draft('a')},${_draft('a')}]}'),
-      ('with two that run', '{"v":1,"drafts":[{"id":"a","start":"2026-12-28T09:00:00Z"},{"id":"b","start":"2026-12-28T09:00:00Z"}]}'),
+      (
+        'with two that run',
+        '{"v":1,"drafts":[{"id":"a","start":"2026-12-28T09:00:00Z"},{"id":"b","start":"2026-12-28T09:00:00Z"}]}',
+      ),
       ('with a start that is no moment', '{"v":1,"drafts":[{"id":"a","start":"soon"}]}'),
     ]) {
       test('a state $name is not written over; beginning again is a decision', () async {

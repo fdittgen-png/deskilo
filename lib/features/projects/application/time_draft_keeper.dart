@@ -68,7 +68,9 @@ class TimeDraftKeeper {
     final drafts = act(seen.drafts);
     if (identical(drafts, seen.drafts)) return (kept: seen, done: true);
     final raw = timeDraftsToText(drafts);
-    return await _write(seen.raw, raw) ? (kept: (raw: raw, drafts: drafts), done: true) : (kept: await read(), done: false);
+    return await _write(seen.raw, raw)
+        ? (kept: (raw: raw, drafts: drafts), done: true)
+        : (kept: await read(), done: false);
   }
 
   /// Makes [act] on whatever the device holds, for what is true whoever wrote last: the server has a time, or refused it.

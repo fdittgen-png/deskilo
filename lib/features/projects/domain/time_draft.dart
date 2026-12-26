@@ -68,7 +68,10 @@ class TimeDrafts {
   TimeDrafts stop(DateTime now) => switch (running) {
     null => this,
     final ran => TimeDrafts(
-      unsaved: [ran._with(project: ran.project, label: ran.label, stop: now.toUtc()), ...unsaved],
+      unsaved: [
+        ran._with(project: ran.project, label: ran.label, stop: now.toUtc()),
+        ...unsaved,
+      ],
     ),
   };
 

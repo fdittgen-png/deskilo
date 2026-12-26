@@ -35966,6 +35966,68 @@ class AppLocalizationsDe extends AppLocalizations {
   String get memberTimeWork => 'Was haben Sie getan?';
 
   @override
+  String get memberTimerAgain => 'Mit leerem Timer beginnen';
+
+  @override
+  String get memberTimerAgainWhy =>
+      'Zeiten auf diesem Gerät, die nicht gespeichert wurden, sind dann verloren.';
+
+  @override
+  String get memberTimerClockBack =>
+      'Die Uhr dieses Geräts wurde zurückgestellt. Geben Sie an, wie lange es gedauert hat.';
+
+  @override
+  String get memberTimerContinue => 'Fortsetzen';
+
+  @override
+  String get memberTimerDescribe => 'Projekt und Arbeit angeben';
+
+  @override
+  String get memberTimerDiscardAsk => 'Diese Zeit verwerfen?';
+
+  @override
+  String get memberTimerDiscardWhy =>
+      'Sie wurde nicht gespeichert und lässt sich nicht zurückholen.';
+
+  @override
+  String get memberTimerElsewhere =>
+      'Der Timer wurde in einem anderen Fenster geändert. So steht er jetzt.';
+
+  @override
+  String get memberTimerFinish => 'Fertigstellen';
+
+  @override
+  String get memberTimerHere =>
+      'Der Timer läuft nur auf diesem Gerät. Er läuft weiter, während die App geschlossen ist.';
+
+  @override
+  String get memberTimerNotKept =>
+      'Dieses Gerät konnte den Timer nicht speichern. Es wurde nichts geändert. Schaffen Sie Platz und versuchen Sie es dann erneut.';
+
+  @override
+  String memberTimerRuns(String time) {
+    return 'Der Timer läuft: $time';
+  }
+
+  @override
+  String get memberTimerSilent =>
+      'Der Speicher dieses Geräts antwortet nicht. Der Timer ist nicht verloren.';
+
+  @override
+  String get memberTimerTitle => 'Timer';
+
+  @override
+  String get memberTimerUnreadable =>
+      'Der Timer auf diesem Gerät ist nicht lesbar. Vielleicht hat ihn eine neuere Version der App gespeichert.';
+
+  @override
+  String get memberTimerUnsaved => 'Noch nicht gespeichert';
+
+  @override
+  String get memberTimerWaits =>
+      'Das Speichern braucht die Verbindung. Bis dahin bleiben Ihre Zeiten auf diesem Gerät.';
+
+  @override
   String get memberUnmakeKiosk => 'Kiosk zu Mitglied zurücksetzen';
 
   @override
@@ -52101,7 +52163,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden';
+      'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden, Timer, Stoppuhr, Start und Stopp';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

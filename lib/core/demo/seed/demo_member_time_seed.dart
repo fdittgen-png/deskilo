@@ -3,7 +3,6 @@
 // The Demo's project with a team: the open house of the Studio. Ada looks after it, Bruno recorded three times on it, one
 // accepted, one waiting and one declined with the reason, and Chiara has no rate yet.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
-import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../data/demo_member_time.dart';
 import '../data/event_repository.dart';
@@ -11,7 +10,6 @@ import '../demo_clock.dart';
 import '../demo_persona.dart';
 
 /// The open house, by its id.
-@visibleForTesting
 const demoOpenHouseId = 'studio-project-open-house';
 
 /// The project of the open house, over the day [now] falls on.

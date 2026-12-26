@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ConsumerWidget, WidgetRef;
 
+import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/decision_waits_labels.dart';
@@ -14,6 +15,7 @@ import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/task_session.dart' show TaskSession;
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
@@ -21,29 +23,36 @@ import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/member_time_actions.dart';
 import '../application/member_time_refusal.dart';
+import '../application/time_draft_keeper.dart';
 import '../domain/member_time.dart';
 import '../domain/project_dates.dart';
 import '../domain/project_time.dart';
+import '../domain/time_draft.dart';
 import '../providers/member_time_providers.dart';
+import '../providers/time_draft_providers.dart';
 import 'member_time_words.dart';
+import 'member_timer_changes.dart';
 import 'project_time_words.dart';
 import 'project_words.dart';
 
 /// The tables a member's own time is written to: the entry, and the request that asks for its decision.
 const memberTimeTables = ['project_entries', 'events'];
 
-/// Opens the form on [book], for new time or for [again], a time that came back. [today] is the day it is in the business,
-/// and [calendar] its clock.
+/// The day it is in the business, and its clock.
+typedef MemberTimeClock = ({DateTime today, WorkspaceCalendar? calendar});
+
+/// Opens the form on [book], for new time, for [again], a time that came back, or for [timed], what the timer measured. The
+/// draft goes once the server has it.
 Future<void> openMemberTime(
   BuildContext context, {
   required String workspaceId,
   required MemberTimeBook book,
-  required DateTime today,
-  required WorkspaceCalendar? calendar,
+  required MemberTimeClock clock,
   MemberTime? again,
+  TimeDraft? timed,
 }) async {
   final l10n = context.l10n, save = MaterialLocalizations.of(context).saveButtonLabel;
-  final editor = _MemberTimeEditor(book, again, today: today, calendar: calendar);
+  final editor = _MemberTimeEditor(book, clock, again: again, timed: timed);
   await showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
@@ -60,10 +69,11 @@ Future<void> openMemberTime(
 }
 
 /// Files what [editor] holds. Null once the server has it; else what to say in the form.
-Future<String?> _file(WidgetRef ref, String workspaceId, _MemberTimeEditor editor) {
-  final l10n = ref.context.l10n;
+Future<String?> _file(WidgetRef ref, String workspaceId, _MemberTimeEditor editor) async {
+  final l10n = ref.context.l10n, timer = ref.read(timeDraftsProvider(workspaceId).notifier);
   editor.refused = const {};
-  return guardSave(
+  String? refusal;
+  final said = await guardSave(
     domain: 'projects',
     message: 'member time save failed',
     requestId: editor.filing.id,
@@ -72,35 +82,124 @@ Future<String?> _file(WidgetRef ref, String workspaceId, _MemberTimeEditor edito
       if (memberTimeRefused(e) case (final field, final problem)) {
         editor.refused = {field.name: memberTimeProblemText(l10n, field, problem)};
       }
-      return memberTimeFailureText(l10n, e);
+      final words = memberTimeFailureText(l10n, e);
+      // an answer that did not come refused nothing
+      if (!writeMayBeSaved(e)) refusal = editor.refused.values.firstOrNull ?? words;
+      return words;
     },
     action: () => ref.read(memberTimeActionsProvider).save(workspaceId, editor.draft, editor.filing),
   );
+  if (editor.timed != null) await _keepUp(timer, editor.filing.id, saved: said == null, refusal: refusal);
+  return said;
+}
+
+/// Lets the draft [id] of the timer follow what came of its Save: it goes once it is [saved], and keeps the words of a
+/// [refusal]. A device that cannot do it now is no failure of the Save: the draft is recognized when the page is read.
+Future<void> _keepUp(TimeDraftsNotifier timer, String id, {required bool saved, required String? refusal}) async {
+  if (!saved && refusal == null) return;
+  try {
+    await timer.settle((d) => saved ? d.without({id}) : d.refused(id, refusal!));
+  } on TimeDraftRefusal catch (e, st) {
+    TraceLogger.instance.warn('projects', 'the draft did not follow its save', error: e, stackTrace: st);
+  }
+}
+
+/// Asks for which project the timer [draft] runs and what is done; both may stay open until it is saved.
+Future<void> openTimerWords(
+  BuildContext context, {
+  required String workspaceId,
+  required MemberTimeBook book,
+  required TimeDraft draft,
+}) async {
+  final l10n = context.l10n, save = MaterialLocalizations.of(context).saveButtonLabel;
+  final editor = _MemberTimeEditor(book, (today: draft.start, calendar: null), timed: draft);
+  await showScopedFormSheet(
+    context,
+    (ref) => AppFormSheet(
+      title: l10n.memberTimerDescribe,
+      submitLabel: save,
+      submitKey: const ValueKey('member-timer-described'),
+      onDispose: editor.fields.dispose,
+      validate: () => const {},
+      onSubmit: () => _describe(ref, workspaceId, draft, editor),
+      builder: (context, refresh) => [
+        if (book.open.isNotEmpty) ...[_projectField(context, editor, refresh), const FormGap()],
+        _workField(context, editor),
+      ],
+    ),
+  );
+}
+
+/// Keeps what [editor] says of the timer [draft] on the device. Null once it is kept; else what to say in the form.
+Future<String?> _describe(WidgetRef ref, String workspaceId, TimeDraft draft, _MemberTimeEditor editor) async {
+  final l10n = ref.context.l10n;
+  var done = true;
+  final said = await guardSave(
+    domain: 'projects',
+    message: 'timer describe failed',
+    problem: (e) => timerFailureText(l10n, e),
+    action: () async => done = await ref
+        .read(timeDraftsProvider(workspaceId).notifier)
+        .change(
+          (d) => d.describe(
+            draft.id,
+            project: editor.projectId ?? draft.project,
+            label: editor.fields.text(MemberTimeField.label.name),
+          ),
+        ),
+  );
+  return done ? said : l10n.memberTimerElsewhere;
 }
 
 /// What is typed so far.
 class _MemberTimeEditor {
-  _MemberTimeEditor(this.book, MemberTime? again, {required this.today, required this.calendar})
-    : filing = again == null ? MemberTimeFiling.fresh() : MemberTimeFiling.of(again),
+  /// The editor of new time, or of what [again] or [timed] says already.
+  _MemberTimeEditor(this.book, this.clock, {MemberTime? again, this.timed})
+    : filing = switch ((again, timed)) {
+        (final again?, _) => MemberTimeFiling.of(again),
+        (_, final timed?) => MemberTimeFiling.timed(timed.id),
+        _ => MemberTimeFiling.fresh(),
+      },
       isNew = again == null,
-      fields = FormControllers({
-        MemberTimeField.minutes.name: again == null ? '' : projectTimeInput(again.minutes),
-        MemberTimeField.label.name: again?.label ?? '',
-      }),
-      day = again == null ? today : DateTime.parse(again.day),
-      // the only project there is needs no choice
-      projectId = again?.project ?? (book.open.length == 1 ? book.open.single.id : null) {
-    if (again?.atTime case final start?) at = TimeOfDay.fromDateTime(projectWall(calendar, start));
+      projectId = again?.project ?? _openProject(book, timed?.project),
+      fields = FormControllers({MemberTimeField.minutes.name: '', MemberTimeField.label.name: ''}) {
+    fields[MemberTimeField.label.name].text = again?.label ?? timed?.label ?? '';
+    final span = again?.span ?? timed?.span(calendar);
+    if (span == null) {
+      day = clock.today;
+      return;
+    }
+    day = DateTime.parse(span.day);
+    if (!lengthUnknown) fields[MemberTimeField.minutes.name].text = projectTimeInput(span.minutes);
+    _given = _toTheMinute(span.at);
+    if (_given case final start?) at = TimeOfDay.fromDateTime(projectWall(calendar, start));
   }
+
+  /// The project [id] where it takes time still, or the only one that does: it needs no choice.
+  static String? _openProject(MemberTimeBook book, String? id) =>
+      (book.open.where((p) => p.id == id).firstOrNull ?? (book.open.length == 1 ? book.open.single : null))?.id;
+
+  /// [at] without its seconds: the form knows hours and minutes.
+  static DateTime? _toTheMinute(DateTime? at) =>
+      at?.subtract(Duration(seconds: at.second, milliseconds: at.millisecond, microseconds: at.microsecond));
 
   final MemberTimeBook book;
   final MemberTimeFiling filing;
 
   /// Whether it is new time: what came back stays on its project.
   final bool isNew;
-  final DateTime today;
-  final WorkspaceCalendar? calendar;
+
+  /// What the timer measured; its draft on the device follows what comes of Save.
+  final TimeDraft? timed;
+
+  /// Whether it was timed with a clock that was set back: how long it took is asked.
+  bool get lengthUnknown => timed?.lengthUnknown ?? false;
+  final MemberTimeClock clock;
   final FormControllers fields;
+
+  /// The moment it is said to have begun when the form opens. Kept beside the hour, for the night the clocks go back has one
+  /// hour twice.
+  DateTime? _given;
   DateTime? day;
   TimeOfDay? at;
   String? projectId;
@@ -108,14 +207,18 @@ class _MemberTimeEditor {
   /// What the server refused at the last press, by field.
   FieldErrors refused = const {};
 
+  WorkspaceCalendar? get calendar => clock.calendar;
+
   /// The length typed, in minutes; null while it is none.
   int? get minutes => readProjectMinutes(fields.text(MemberTimeField.minutes.name));
 
   /// The moment the work began; null where no hour is chosen.
-  DateTime? get start => switch ((day, at)) {
-    (final day?, final at?) => projectAt(calendar, day, at.hour, at.minute),
-    _ => null,
-  };
+  DateTime? get start {
+    final day = this.day, at = this.at, given = _given;
+    if (day == null || at == null) return null;
+    final asked = DateTime(day.year, day.month, day.day, at.hour, at.minute);
+    return given != null && projectWall(calendar, given) == asked ? given : projectAt(calendar, day, at.hour, at.minute);
+  }
 
   /// Whether the hour chosen is on the clock of the day: where the clocks go forward one is left out.
   bool get _hourExists => switch ((day, at, start)) {
@@ -144,7 +247,7 @@ class _MemberTimeEditor {
       label: fields.text(MemberTimeField.label.name),
     );
     return {
-      for (final MapEntry(key: field, value: problem) in memberTimeProblems(input, today: projectDay(today)).entries)
+      for (final MapEntry(key: field, value: problem) in memberTimeProblems(input, today: projectDay(clock.today)).entries)
         field.name: memberTimeProblemText(l10n, field, problem),
     };
   }
@@ -162,23 +265,9 @@ class _MemberTimeEditor {
 
 /// The form's fields over [editor]; [refresh] draws them again after a choice.
 List<Widget> _fields(BuildContext context, _MemberTimeEditor editor, VoidCallback refresh) {
-  final l10n = context.l10n;
-  final offered = [
-    for (final p in editor.book.projects)
-      if (editor.isNew ? p.open : p.id == editor.projectId) (p.id, p.title),
-  ];
+  final l10n = context.l10n, length = editor.fields.text(MemberTimeField.minutes.name);
   return [
-    AppDropdownField<String>(
-      key: const ValueKey('member-time-project'),
-      fieldKey: MemberTimeField.project.name,
-      label: l10n.projectsKindProject,
-      value: editor.projectId,
-      items: offered,
-      onChanged: (id) {
-        editor.projectId = id;
-        refresh();
-      },
-    ),
+    _projectField(context, editor, refresh),
     const FormGap(),
     AppDateField(
       key: const ValueKey('member-time-day'),
@@ -199,22 +288,46 @@ List<Widget> _fields(BuildContext context, _MemberTimeEditor editor, VoidCallbac
       controller: editor.fields[MemberTimeField.minutes.name],
       fieldKey: MemberTimeField.minutes.name,
       label: l10n.projectsFieldDuration,
-      helper: projectTimeReading(l10n, appFormatOf(context), editor.fields.text(MemberTimeField.minutes.name)),
+      helper: editor.lengthUnknown && length.trim().isEmpty
+          ? l10n.memberTimerClockBack
+          : projectTimeReading(l10n, appFormatOf(context), length),
       onChanged: (_) => refresh(),
     ),
     const FormGap(),
-    AppTextField(
-      key: const ValueKey('member-time-label'),
-      controller: editor.fields[MemberTimeField.label.name],
-      fieldKey: MemberTimeField.label.name,
-      label: l10n.memberTimeWork,
-      maxLength: TextLimits.projectTimeWords,
-      maxLines: null,
-      textCapitalization: TextCapitalization.sentences,
-    ),
+    _workField(context, editor),
     const _Deciders(),
   ];
 }
+
+/// The project of [editor], chosen among those that take time.
+Widget _projectField(BuildContext context, _MemberTimeEditor editor, VoidCallback refresh) {
+  final offered = [
+    for (final p in editor.book.projects)
+      if (editor.isNew ? p.open : p.id == editor.projectId) (p.id, p.title),
+  ];
+  return AppDropdownField<String>(
+    key: const ValueKey('member-time-project'),
+    fieldKey: MemberTimeField.project.name,
+    label: context.l10n.projectsKindProject,
+    value: editor.projectId,
+    items: offered,
+    onChanged: (id) {
+      editor.projectId = id;
+      refresh();
+    },
+  );
+}
+
+/// What was done, in the words of the person.
+Widget _workField(BuildContext context, _MemberTimeEditor editor) => AppTextField(
+  key: const ValueKey('member-time-label'),
+  controller: editor.fields[MemberTimeField.label.name],
+  fieldKey: MemberTimeField.label.name,
+  label: context.l10n.memberTimeWork,
+  maxLength: TextLimits.projectTimeWords,
+  maxLines: null,
+  textCapitalization: TextCapitalization.sentences,
+);
 
 /// Under the fields: who can decide the time once it is sent. Nothing where it counts at once or the rule is not read.
 class _Deciders extends ConsumerWidget {

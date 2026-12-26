@@ -35907,6 +35907,68 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberTimeWork => 'Che cosa ha fatto?';
 
   @override
+  String get memberTimerAgain => 'Inizi con un cronometro vuoto';
+
+  @override
+  String get memberTimerAgainWhy =>
+      'I tempi su questo dispositivo che non sono stati salvati andranno persi.';
+
+  @override
+  String get memberTimerClockBack =>
+      'L’orologio di questo dispositivo è stato spostato indietro. Indichi la durata.';
+
+  @override
+  String get memberTimerContinue => 'Continui';
+
+  @override
+  String get memberTimerDescribe => 'Indichi progetto e lavoro';
+
+  @override
+  String get memberTimerDiscardAsk => 'Scartare questo tempo?';
+
+  @override
+  String get memberTimerDiscardWhy =>
+      'Non è stato salvato e non si può recuperare.';
+
+  @override
+  String get memberTimerElsewhere =>
+      'Il cronometro è stato modificato in un’altra finestra. Ecco come sta ora.';
+
+  @override
+  String get memberTimerFinish => 'Completi';
+
+  @override
+  String get memberTimerHere =>
+      'Il cronometro funziona solo su questo dispositivo. Continua anche con l’app chiusa.';
+
+  @override
+  String get memberTimerNotKept =>
+      'Questo dispositivo non ha potuto conservare il cronometro. Non è cambiato nulla. Liberi spazio, poi riprovi.';
+
+  @override
+  String memberTimerRuns(String time) {
+    return 'Il cronometro è in corso: $time';
+  }
+
+  @override
+  String get memberTimerSilent =>
+      'La memoria di questo dispositivo non risponde. Il cronometro non è perso.';
+
+  @override
+  String get memberTimerTitle => 'Cronometro';
+
+  @override
+  String get memberTimerUnreadable =>
+      'Il cronometro su questo dispositivo non è leggibile. Forse lo ha salvato una versione più recente dell’app.';
+
+  @override
+  String get memberTimerUnsaved => 'Non ancora salvato';
+
+  @override
+  String get memberTimerWaits =>
+      'Per salvare serve la connessione. Fino ad allora i Suoi tempi restano su questo dispositivo.';
+
+  @override
   String get memberUnmakeKiosk => 'Riporta il chiosco a membro';
 
   @override
@@ -52014,7 +52076,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'foglio ore, ore lavorate, registrare ore, le mie ore';
+      'foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

@@ -268,17 +268,20 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
           _EraseQuestion(spaceName: workspace.name, preview: preview),
     );
     if (confirmed != true || !mounted) return;
+    final server = ref.read(calendarRepositoryProvider), eraseHere = prepareDeviceErasure(ref, workspace.id);
     final ok = await runGuarded(
       context,
       domain: 'privacy',
       message: 'erase my membership failed',
       errorText: l10n.workspaceGenericError,
-      action: () =>
-          ref.read(calendarRepositoryProvider).eraseMyMembership(workspace.id),
+      // the device follows the server at once, whether or not the page is still open by then
+      action: () async {
+        await server.eraseMyMembership(workspace.id);
+        await eraseHere();
+      },
     );
     if (!ok || !mounted) return;
     AppSnack.success(context, l10n.privacyErasedIn(workspace.name));
-    await eraseFromDevice(ref, workspace.id);
     await signOutAndForget(ref);
     if (mounted) context.go(Routes.auth);
   }

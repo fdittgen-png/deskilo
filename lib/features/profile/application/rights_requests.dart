@@ -68,12 +68,21 @@ Future<ErasurePreview?> previewErasureOrNull(
   }
 }
 
-/// Takes the person's work in the erased business [workspaceId] out of this device. The data is gone from the server by now,
-/// so a device that cannot do it leaves a line and holds nobody up.
-Future<void> eraseFromDevice(WidgetRef ref, String workspaceId) async {
+/// Prepares taking the person's work in the business [workspaceId] out of this device, for when the server has erased their
+/// data there. What it needs is read now, while the page lives. A device that cannot do it leaves a line and holds nobody up.
+ErasureOnDevice prepareDeviceErasure(WidgetRef ref, String workspaceId) {
+  final ErasureOnDevice? erase;
   try {
-    await ref.read(erasureOnDeviceProvider)?.call(ref, workspaceId);
+    erase = ref.read(erasureOnDeviceProvider(workspaceId));
   } on Object catch (e, st) {
-    TraceLogger.instance.warn('privacy', 'the device kept work of an erased membership', error: e, stackTrace: st);
+    TraceLogger.instance.warn('privacy', 'nothing on the device could be prepared to go', error: e, stackTrace: st);
+    return () async {};
   }
+  return () async {
+    try {
+      await erase?.call();
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('privacy', 'the device kept work of an erased membership', error: e, stackTrace: st);
+    }
+  };
 }

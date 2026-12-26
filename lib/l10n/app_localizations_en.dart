@@ -35599,6 +35599,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberTimeWork => 'What did you do?';
 
   @override
+  String get memberTimerAgain => 'Begin with an empty timer';
+
+  @override
+  String get memberTimerAgainWhy =>
+      'Times on this device that were not saved are then lost.';
+
+  @override
+  String get memberTimerClockBack =>
+      'The clock of this device was set back. Enter how long it took.';
+
+  @override
+  String get memberTimerContinue => 'Continue';
+
+  @override
+  String get memberTimerDescribe => 'Enter project and work';
+
+  @override
+  String get memberTimerDiscardAsk => 'Discard this time?';
+
+  @override
+  String get memberTimerDiscardWhy =>
+      'It was not saved and cannot be brought back.';
+
+  @override
+  String get memberTimerElsewhere =>
+      'The timer was changed in another window. This is how it stands now.';
+
+  @override
+  String get memberTimerFinish => 'Finish';
+
+  @override
+  String get memberTimerHere =>
+      'The timer runs on this device only. It goes on while the app is closed.';
+
+  @override
+  String get memberTimerNotKept =>
+      'This device could not keep the timer. Nothing was changed. Free some space, then try again.';
+
+  @override
+  String memberTimerRuns(String time) {
+    return 'The timer runs: $time';
+  }
+
+  @override
+  String get memberTimerSilent =>
+      'The storage of this device does not answer. The timer is not lost.';
+
+  @override
+  String get memberTimerTitle => 'Timer';
+
+  @override
+  String get memberTimerUnreadable =>
+      'The timer on this device cannot be read. A newer version of the app may have kept it.';
+
+  @override
+  String get memberTimerUnsaved => 'Not saved yet';
+
+  @override
+  String get memberTimerWaits =>
+      'Saving needs the connection. Until then your times stay on this device.';
+
+  @override
   String get memberUnmakeKiosk => 'Revert kiosk to member';
 
   @override
@@ -51567,7 +51629,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'timesheet, hours worked, record hours, my hours';
+      'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';

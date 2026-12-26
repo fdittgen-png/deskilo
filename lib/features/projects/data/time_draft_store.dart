@@ -43,7 +43,10 @@ String timeDraftsToText(TimeDrafts drafts) => jsonEncode({
 TimeDrafts timeDraftsFromText(String text) {
   if (jsonDecode(text) case {'v': _version, 'drafts': final List<Object?> rows}) {
     final all = [for (final row in rows) _draftOf(row)];
-    final running = [for (final d in all) if (d.stop == null) d];
+    final running = [
+      for (final d in all)
+        if (d.stop == null) d,
+    ];
     if (running.length > 1 || all.map((d) => d.id).toSet().length < all.length) {
       throw const FormatException('drafts that contradict each other');
     }

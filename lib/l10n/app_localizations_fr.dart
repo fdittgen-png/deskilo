@@ -36005,6 +36005,68 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memberTimeWork => 'Qu’avez-vous fait ?';
 
   @override
+  String get memberTimerAgain => 'Repartir d’un chronomètre vide';
+
+  @override
+  String get memberTimerAgainWhy =>
+      'Les temps de cet appareil qui n’ont pas été enregistrés seront perdus.';
+
+  @override
+  String get memberTimerClockBack =>
+      'L’horloge de cet appareil a été retardée. Indiquez la durée.';
+
+  @override
+  String get memberTimerContinue => 'Reprendre';
+
+  @override
+  String get memberTimerDescribe => 'Indiquer le projet et le travail';
+
+  @override
+  String get memberTimerDiscardAsk => 'Abandonner ce temps ?';
+
+  @override
+  String get memberTimerDiscardWhy =>
+      'Il n’a pas été enregistré et ne pourra pas être récupéré.';
+
+  @override
+  String get memberTimerElsewhere =>
+      'Le chronomètre a été modifié dans une autre fenêtre. Voici où il en est.';
+
+  @override
+  String get memberTimerFinish => 'Compléter';
+
+  @override
+  String get memberTimerHere =>
+      'Le chronomètre fonctionne sur cet appareil seulement. Il continue quand l’application est fermée.';
+
+  @override
+  String get memberTimerNotKept =>
+      'Cet appareil n’a pas pu conserver le chronomètre. Rien n’a été modifié. Libérez de l’espace, puis réessayez.';
+
+  @override
+  String memberTimerRuns(String time) {
+    return 'Le chronomètre tourne : $time';
+  }
+
+  @override
+  String get memberTimerSilent =>
+      'La mémoire de cet appareil ne répond pas. Le chronomètre n’est pas perdu.';
+
+  @override
+  String get memberTimerTitle => 'Chronomètre';
+
+  @override
+  String get memberTimerUnreadable =>
+      'Le chronomètre de cet appareil est illisible. Une version plus récente de l’application l’a peut-être enregistré.';
+
+  @override
+  String get memberTimerUnsaved => 'Pas encore enregistré';
+
+  @override
+  String get memberTimerWaits =>
+      'L’enregistrement nécessite la connexion. D’ici là, vos temps restent sur cet appareil.';
+
+  @override
   String get memberUnmakeKiosk => 'Rétablir comme membre';
 
   @override
@@ -52154,7 +52216,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'feuille de temps, heures travaillées, saisir des heures, mes heures';
+      'feuille de temps, heures travaillées, saisir des heures, mes heures, chronomètre, minuteur, démarrer et arrêter';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

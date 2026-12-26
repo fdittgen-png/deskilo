@@ -12,9 +12,12 @@ typedef ErasureBeside = Future<ErasurePreview> Function(WidgetRef ref, String wo
 /// Null where no feature keeps anything beside the server's preview.
 final erasureBesideProvider = Provider<ErasureBeside?>((_) => null, name: 'erasureBesideProvider');
 
-/// Takes out what the features keep on this device of the person's work in the business [workspaceId], once their data there
-/// is erased. Called while the person is still signed in: what is kept is kept under their account.
-typedef ErasureOnDevice = Future<void> Function(WidgetRef ref, String workspaceId);
+/// Takes out what the features keep on this device of the person's work in one business. It is prepared for the account that
+/// is signed in and runs without asking anything more: the page may be closed by the time the server has erased.
+typedef ErasureOnDevice = Future<void> Function();
 
-/// Null where no feature keeps anything on the device.
-final erasureOnDeviceProvider = Provider<ErasureOnDevice?>((_) => null, name: 'erasureOnDeviceProvider');
+/// The [ErasureOnDevice] of a business; null where no feature keeps anything on the device.
+final erasureOnDeviceProvider = Provider.family<ErasureOnDevice?, String>(
+  (_, workspaceId) => null,
+  name: 'erasureOnDeviceProvider',
+);

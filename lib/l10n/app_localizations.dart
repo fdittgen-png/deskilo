@@ -55114,6 +55114,108 @@ abstract class AppLocalizations {
   /// **'What did you do?'**
   String get memberTimeWork;
 
+  /// Drops the unreadable timer, after a question
+  ///
+  /// In en, this message translates to:
+  /// **'Begin with an empty timer'**
+  String get memberTimerAgain;
+
+  /// Under the question before an unreadable timer is dropped
+  ///
+  /// In en, this message translates to:
+  /// **'Times on this device that were not saved are then lost.'**
+  String get memberTimerAgainWhy;
+
+  /// Help of the length in the form when the device cannot know it
+  ///
+  /// In en, this message translates to:
+  /// **'The clock of this device was set back. Enter how long it took.'**
+  String get memberTimerClockBack;
+
+  /// Starts the timer again with the project and the words of a time or an event
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get memberTimerContinue;
+
+  /// Says what the running timer is for
+  ///
+  /// In en, this message translates to:
+  /// **'Enter project and work'**
+  String get memberTimerDescribe;
+
+  /// Question before a timed work is discarded
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this time?'**
+  String get memberTimerDiscardAsk;
+
+  /// Under the question before a timed work is discarded
+  ///
+  /// In en, this message translates to:
+  /// **'It was not saved and cannot be brought back.'**
+  String get memberTimerDiscardWhy;
+
+  /// Another window of the app changed the timer meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'The timer was changed in another window. This is how it stands now.'**
+  String get memberTimerElsewhere;
+
+  /// Opens the form with a timed work, to correct and save it
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get memberTimerFinish;
+
+  /// Under the running timer: where it runs
+  ///
+  /// In en, this message translates to:
+  /// **'The timer runs on this device only. It goes on while the app is closed.'**
+  String get memberTimerHere;
+
+  /// The storage of the device refused a change of the timer
+  ///
+  /// In en, this message translates to:
+  /// **'This device could not keep the timer. Nothing was changed. Free some space, then try again.'**
+  String get memberTimerNotKept;
+
+  /// Said to a screen reader once in place of the running seconds
+  ///
+  /// In en, this message translates to:
+  /// **'The timer runs: {time}'**
+  String memberTimerRuns(String time);
+
+  /// The timer could not be read from the device; Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'The storage of this device does not answer. The timer is not lost.'**
+  String get memberTimerSilent;
+
+  /// The part of the page Time with the timer that runs and the times not saved yet
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get memberTimerTitle;
+
+  /// What the device holds of the timer is damaged or of a later version
+  ///
+  /// In en, this message translates to:
+  /// **'The timer on this device cannot be read. A newer version of the app may have kept it.'**
+  String get memberTimerUnreadable;
+
+  /// State of a time that was timed and not saved
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get memberTimerUnsaved;
+
+  /// Why Finish is not offered while the projects could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Saving needs the connection. Until then your times stay on this device.'**
+  String get memberTimerWaits;
+
   /// Owner action reverting a kiosk account to a regular member
   ///
   /// In en, this message translates to:
@@ -79346,7 +79448,7 @@ abstract class AppLocalizations {
   /// Time of members on projects: searchWordsMemberTime.
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours worked, record hours, my hours'**
+  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop'**
   String get searchWordsMemberTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
