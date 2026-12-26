@@ -412,25 +412,25 @@ class FinanceOverview {
   FinanceOverview development(Set<String> devWorkspaceIds) =>
       where((i) => devWorkspaceIds.contains(i.networkId));
 
+  /// The documents still open, the first due first.
   List<FinanceInvoice> get outstanding => [
         for (final i in invoices)
-          if (i.state.owed) i,
+          if (i.isOpen) i,
       ]..sort((a, b) => (a.dueOn ?? a.issuedAt).compareTo(b.dueOn ?? b.issuedAt));
 
+  /// The settled documents: paid, refunded, closed, or a credit note taken off its invoice.
   List<FinanceInvoice> get paid => [
         for (final i in invoices)
-          if (!i.state.owed) i,
+          if (!i.isOpen) i,
       ];
 
-  /// What I still have to pay: never a credit note not used yet (money due
-  /// TO me, #3599) nor what I paid that is being validated (#3682, #3877).
+  /// What I still have to pay: never a credit note (money due TO me, #3599) nor what I paid that is being validated (#3682, #3877).
   List<FinanceInvoice> get payable => [
         for (final i in outstanding)
           if (!i.isCreditNote && i.toPay) i,
       ];
 
-  /// #3682 — from a host without the server's figures, an invoice awaiting
-  /// validation is paid whole on my side and owed nowhere.
+  /// #3682 — from a host without the server's figures, an invoice awaiting validation is paid whole on my side and owed nowhere.
   bool _validatingWhole(FinanceInvoice i) =>
       i.stillDueCents == null && !i.isCreditNote && i.state == FinanceState.awaitingValidation;
 
@@ -440,9 +440,9 @@ class FinanceOverview {
           if (!i.isCreditNote && i.beingValidatedCents > 0) (i.currency, i.beingValidatedCents),
       ]);
 
-  /// What remains open with each business, per currency: its invoices to
-  /// pay less its own credit notes not used yet. A credit lowers what I pay
-  /// the business that issued it, never another one's — one payee.
+  /// What remains open with each business, per currency: its invoices to pay less what it has to pay back on its credit notes.
+  /// A credit lowers what I pay the business that issued it, never another one's — one payee. A credit note that only
+  /// lowered an invoice is in what that one still owes.
   Map<(String, String), int> get _openByPayee {
     final out = <(String, String), int>{};
     for (final i in outstanding.where((i) => !_validatingWhole(i))) {
@@ -470,8 +470,8 @@ class FinanceOverview {
   /// business's own credit taken off its own invoices only.
   Map<String, int> get owedByCurrency => _openByCurrency(1);
 
-  /// What businesses still hold for me per currency: the credit notes not
-  /// used yet, beyond what I owe the business that issued them.
+  /// What businesses still hold for me per currency: what is to be paid back
+  /// on their credit notes, beyond what I owe the business that issued them.
   Map<String, int> get inMyFavourByCurrency => _openByCurrency(-1);
 
   /// The currencies in which an invoice of mine is past its due day.

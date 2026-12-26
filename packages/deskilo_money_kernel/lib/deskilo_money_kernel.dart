@@ -8,6 +8,7 @@ export 'src/book_profile.dart';
 export 'src/book_role.dart';
 export 'src/cash_denominations.dart';
 export 'src/courtesy.dart';
+export 'src/credit_note_rule.dart';
 export 'src/currencies.dart';
 export 'src/date_text.dart';
 export 'src/euro_format.dart';

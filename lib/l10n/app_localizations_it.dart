@@ -395,6 +395,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountCredit => 'Credito disponibile';
 
   @override
+  String get accountCreditNoteIssued => 'Nota di credito emessa';
+
+  @override
+  String get accountCreditNoteVoided => 'Nota di credito annullata';
+
+  @override
   String get accountImputationHint =>
       'Il suo credito può saldare le fatture aperte: lo spazio lo imputa durante la riconciliazione dei pagamenti.';
 
@@ -43619,6 +43625,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String projectsAlsoPlanned(String work, String from, String until) {
+    return 'Anche previsto: $work, dalle $from alle $until';
+  }
+
+  @override
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'Anche previsto: $work, dalle $from alle $until, e altri $more',
+      one: 'Anche previsto: $work, dalle $from alle $until, e $more altro',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsAmount(int decimals) {
     String _temp0 = intl.Intl.pluralLogic(
       decimals,
@@ -43643,6 +43670,73 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsBillable => 'Fatturabile';
+
+  @override
+  String get projectsBookingCancelled =>
+      'La prenotazione dello spazio è stata annullata';
+
+  @override
+  String get projectsBookingCheckedIn =>
+      'Arrivo registrato nello spazio prenotato';
+
+  @override
+  String get projectsBookingCompleted => 'Lo spazio prenotato è stato usato';
+
+  @override
+  String get projectsBookingGone =>
+      'La prenotazione è stata annullata o non esiste più.';
+
+  @override
+  String get projectsBookingLink => 'Collega questa prenotazione a un progetto';
+
+  @override
+  String get projectsBookingLinkHere =>
+      'Collega questa prenotazione al progetto';
+
+  @override
+  String projectsBookingMoved(String state) {
+    return '$state. La prenotazione ha ora altri orari.';
+  }
+
+  @override
+  String get projectsBookingNotAllowed =>
+      'Non può prenotare spazi in questa azienda.';
+
+  @override
+  String get projectsBookingNotOnTeam =>
+      'Non fa parte del team di questo progetto.';
+
+  @override
+  String get projectsBookingNotYours =>
+      'La prenotazione è di un’altra persona.';
+
+  @override
+  String get projectsBookingOffers => 'Prenotazioni senza progetto';
+
+  @override
+  String get projectsBookingOpen => 'Apri la prenotazione';
+
+  @override
+  String get projectsBookingOutside =>
+      'La prenotazione è fuori dalle date del progetto.';
+
+  @override
+  String get projectsBookingPlace => 'Spazio prenotato';
+
+  @override
+  String get projectsBookingReserved => 'Uno spazio è prenotato';
+
+  @override
+  String get projectsBookingStays =>
+      'La prenotazione dello spazio resta. Si annulla solo dalla prenotazione stessa.';
+
+  @override
+  String get projectsBookingTimes =>
+      'Il giorno e gli orari vengono dalla prenotazione. Li modifichi lì.';
+
+  @override
+  String get projectsBookingUndecided =>
+      'La prenotazione attende ancora una decisione.';
 
   @override
   String get projectsBudget => 'Budget';
@@ -44174,6 +44268,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsRequired => 'Obbligatorio';
+
+  @override
+  String get projectsReserve => 'Prenota uno spazio';
+
+  @override
+  String projectsReserveFor(String project) {
+    return 'Per $project: la prenotazione diventa lì un evento.';
+  }
+
+  @override
+  String projectsReserveKept(String reason) {
+    return 'La prenotazione è valida, ma non è ancora nel progetto. $reason';
+  }
+
+  @override
+  String get projectsReserveLeave => 'Prenota senza il progetto';
+
+  @override
+  String get projectsReserveSeries =>
+      'Sono state fatte più prenotazioni. Colleghi quelle che servono dal progetto o dalla pagina Tempo.';
+
+  @override
+  String get projectsReserveWaits =>
+      'La prenotazione attende una decisione. Quando è confermata, può collegarla dal progetto o dalla pagina Tempo.';
 
   @override
   String get projectsReviewBill => 'Controllare la fattura del fornitore';
@@ -52884,7 +53002,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsMemberTime =>
-      'foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare';
+      'foglio ore, ore lavorate, registrare ore, le mie ore, cronometro, timer, avviare e fermare, prenotare una sala per un progetto, collegare una prenotazione';
 
   @override
   String get searchWordsPageItems =>

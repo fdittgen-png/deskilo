@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1413</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1415</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
 <tr><th>Counts</th><td>0 enums, 0 views, 477 tables, 7726 columns, 0 domains, 0 partitions, 1330 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>12effe97ffefb4097571c43a92a1bcba23ad02f05cb3491a18b4941d39527bd1</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>1d2d1137b2a89662a8ea305869a8aaba0c6689d51390ead6b56f9b6141b170fe</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -12945,6 +12945,7 @@ END)))</code></td></tr>
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>project_entries_by_hour</code></td><td><code>CREATE INDEX project_entries_by_hour ON public.project_entries USING btree (workspace_id, at_time) WHERE (at_time IS NOT NULL)</code></td></tr>
 <tr><td><code>project_entries_by_item</code></td><td><code>CREATE INDEX project_entries_by_item ON public.project_entries USING btree (workspace_id, item) WHERE (item IS NOT NULL)</code></td></tr>
 <tr><td><code>project_entries_by_project</code></td><td><code>CREATE INDEX project_entries_by_project ON public.project_entries USING btree (workspace_id, project)</code></td></tr>
 <tr><td><code>project_entries_by_worker</code></td><td><code>CREATE INDEX project_entries_by_worker ON public.project_entries USING btree (workspace_id, worker) WHERE (worker IS NOT NULL)</code></td></tr>

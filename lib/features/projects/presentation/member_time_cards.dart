@@ -15,6 +15,7 @@ import '../../../core/ui/kit/status_chip.dart';
 import '../application/member_time_actions.dart';
 import '../domain/member_time.dart';
 import '../providers/member_time_providers.dart';
+import 'member_task_booking.dart';
 import 'member_time_form.dart' show memberTimeTables;
 import 'member_time_words.dart';
 import 'project_entry_card.dart' show confirmEntryRemoval;
@@ -150,7 +151,7 @@ class MemberTaskCard extends ConsumerWidget {
     return Card(
       key: ValueKey('member-task-${task.id}'),
       child: ListTile(
-        isThreeLine: onContinue != null,
+        isThreeLine: onContinue != null || task.booking != null,
         leading: Icon(done == null ? Icons.event_outlined : Icons.event_available_outlined),
         title: Text(task.label),
         subtitle: Column(
@@ -162,6 +163,7 @@ class MemberTaskCard extends ConsumerWidget {
                 if (done != null) l10n.projectsDoneOn(format.date(DateTime.parse(done))),
               ].join('\n'),
             ),
+            if (task.booking case final booking?) MemberTaskBooking(task: task, booking: booking),
             if (onContinue != null)
               TextButton(
                 key: ValueKey('member-task-continue-${task.id}'),

@@ -64,6 +64,9 @@ enum RefusedField {
   /// The action itself, which the entry does not take.
   action('op'),
 
+  /// The booking an event is made of.
+  reservation('reservation'),
+
   /// Anything else: the general words say it.
   unknown('');
 
@@ -244,6 +247,49 @@ bool projectWorkerGone(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.worker, reason: 'unknown', digits: _, entries: _) => true,
   _ => false,
 };
+
+/// Why a booking became no event of its project.
+enum ProjectBookingRefusal {
+  /// Somebody decides about it still.
+  undecided(RefusedField.reservation, {'undecided'}),
+
+  /// It was cancelled.
+  cancelled(RefusedField.reservation, {'cancelled'}),
+
+  /// It is no booking of this business any more.
+  gone(RefusedField.reservation, {'unknown'}),
+
+  /// It belongs to somebody else.
+  notTheirs(null, {'booking'}),
+
+  /// The business books no places, or the person may not.
+  mayNotBook(null, {'feature', 'right'}),
+
+  /// The person is not on the team of the project.
+  notOnTeam(null, {'team'}),
+
+  /// It lies before the project begins or after it ends.
+  outsideProject(RefusedField.day, {'outside_project'}),
+
+  /// The project takes no new work.
+  closed(RefusedField.project, {'closed'});
+
+  const ProjectBookingRefusal(this.field, this.wires);
+
+  /// The field the server names; null where it refuses the person and not a field.
+  final RefusedField? field;
+
+  /// The server's names of the reason.
+  final Set<String> wires;
+
+  /// What [error] refused; null for any other failure.
+  static ProjectBookingRefusal? of(Object error) {
+    final refused = projectRefusalOf(error), person = serverErrorCode(error) == DkCode.dkn01;
+    if (!person && refused == null) return null;
+    final reason = person ? _detailOf(error)?.stringOrNull('reason') : refused!.reason;
+    return values.where((v) => v.field == (person ? null : refused!.field) && v.wires.contains(reason)).firstOrNull;
+  }
+}
 
 /// Whether [error] says that the project is no longer there.
 bool projectGone(Object error) => switch (projectRefusalOf(error)) {

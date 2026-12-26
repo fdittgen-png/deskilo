@@ -6,6 +6,8 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 
+import 'project_booking.dart';
+
 /// What one editor files: a project, or one kind of entry on a project.
 enum ProjectKind {
   project('Project'),
@@ -175,6 +177,7 @@ class ProjectEntry {
     this.unit,
     this.item,
     this.variant,
+    this.booking,
   });
 
   final String id, project, label, day;
@@ -204,6 +207,9 @@ class ProjectEntry {
 
   /// The ids of the business's item a sale is of, and of its variant.
   final String? item, variant;
+
+  /// The booking of a place it was made of; null for an entry without one.
+  final ProjectBooking? booking;
 
   /// When it shows on the calendar; null for an entry with no time.
   final DateTime? atTime;
@@ -331,6 +337,14 @@ class ProjectBook {
   List<ProjectEntry> timedBetween(DateTime from, DateTime to, {String? recordedBy, String? worker}) => [
     for (final e in entries)
       if (e.atTime case final at? when !at.isBefore(from) && at.isBefore(to))
+        if ((recordedBy == null || e.recordedBy == recordedBy) && (worker == null || e.worker == worker)) e,
+  ];
+
+  /// The planned events without an hour on the days [within] holds, which the calendar shows as whole days; [recordedBy]
+  /// and [worker] narrow them as they do [timedBetween]. Time and sales without an hour are done and stay off.
+  List<ProjectEntry> wholeDays(bool Function(DateTime day) within, {String? recordedBy, String? worker}) => [
+    for (final e in entries)
+      if (e.kind == ProjectKind.event && e.atTime == null && within(DateTime.parse(e.day)))
         if ((recordedBy == null || e.recordedBy == recordedBy) && (worker == null || e.worker == worker)) e,
   ];
 }

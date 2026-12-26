@@ -82,6 +82,7 @@ class AccountActivity {
     this.amountCents,
     this.minutes,
     this.financialSubjectId,
+    this.creditsInvoice = false,
   });
   final String id,
       workspaceId,
@@ -109,14 +110,27 @@ class AccountActivity {
     amountCents: amountCents,
     minutes: minutes,
     financialSubjectId: financialSubjectId,
+    creditsInvoice: creditsInvoice,
   );
 
   /// #4164 B2 (0911) — the financial subject the row belongs to (the
   /// seller-local `members.id`); null from a host that does not name it.
   final String? financialSubjectId;
 
+  /// Whether the document names an invoice it credits (1419); false for a
+  /// payment, for a usage and from a host that does not answer it.
+  final bool creditsInvoice;
+
   final DateTime occurredAt;
   final int? amountCents, minutes;
+
+  /// Whether the row is a credit note, by the one rule the documents follow.
+  /// Only a document can be one: a payment that was reversed is none.
+  bool get isCreditNote => switch (state) {
+    ActivityStatus.issued || ActivityStatus.voided || ActivityStatus.regrouped =>
+      isCreditNoteTotal(amountCents ?? 0, creditsInvoice: creditsInvoice),
+    _ => false,
+  };
 
   /// [status] decoded.
   ActivityStatus get state => ActivityStatus.fromWire(status);
@@ -137,6 +151,7 @@ class AccountActivity {
       amountCents: r.intOrNull('amount_cents'),
       minutes: r.intOrNull('minutes'),
       financialSubjectId: r.stringOrNull('financial_subject_id'),
+      creditsInvoice: r.boolOr('credits_invoice', fallback: false),
     );
   }
 }

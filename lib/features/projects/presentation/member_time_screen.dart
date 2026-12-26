@@ -24,6 +24,7 @@ import 'member_time_cards.dart';
 import 'member_time_form.dart';
 import 'member_timer.dart';
 import 'member_timer_changes.dart';
+import 'project_places_part.dart';
 import 'project_words.dart';
 
 /// A member's own time in the current workspace.
@@ -144,6 +145,7 @@ class MemberTimeScreen extends ConsumerWidget {
             onContinue: again(time.project, time.label),
           ),
       ],
+      ProjectPlacesPart(fromTime: true, targets: [for (final p in book.open) memberPlaceTarget(p)]),
       if (book.tasks.isNotEmpty) ...[
         _Heading(l10n.memberTimeTasks),
         for (final task in book.openFirst)
