@@ -2,7 +2,7 @@
 -- What an item is made of: a revision is written, never changed; what cannot be a composition is refused by name; and
 -- item_parts_of takes a quantity apart into goods with stock. Rolled back.
 begin;
-select plan(58);
+select plan(60);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009052' || lpad(n::text, 4, '0'))::uuid;
@@ -230,6 +230,12 @@ do $f$ begin perform pg_temp.switch('stockRecipes', false); end $f$;
 select is(pg_temp.told(pg_temp.save(1, 401, 5, 71, jsonb_build_array(pg_temp.part(402, '1', 'kg')))), 'DKG01 stockRecipes', 'switched off, saving is refused');
 select is(pg_temp.enough(1, 405), 'DKG01 stockRecipes', 'and so is reading');
 select is((select count(*)::int from public.item_compositions where item_id = pg_temp.u(405)), 1, 'what was written stays');
+select is(pg_temp.run_as(1, format('select public.feature_records_v1(%L, array[''stockRecipes''])', pg_temp.u(101)))::jsonb,
+  jsonb_build_array(jsonb_build_object('feature', 'stockRecipes', 'records',
+    (select count(distinct (item_id, variant_id)) from public.item_compositions where workspace_id = pg_temp.u(101)))),
+  'and the question before the switch says how many stay: each composition once, however often it was changed');
+select is(pg_temp.run_as(4, format('select public.feature_records_v1(%L, array[''stockRecipes''])', pg_temp.u(102)))::jsonb, '[]'::jsonb,
+  'another business has none of them');
 
 select * from finish();
 rollback;

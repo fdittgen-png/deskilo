@@ -462,4 +462,35 @@ $fn$;
 revoke execute on function public.save_item_composition_v1(uuid, uuid, uuid, integer, uuid, jsonb) from public, anon;
 grant execute on function public.save_item_composition_v1(uuid, uuid, uuid, integer, uuid, jsonb) to authenticated, service_role;
 
+-- ── what stays stored when the function is switched off ─────────────────────────────────────────────────────────────
+-- Replaces the one place of a function's text that [p_pattern] finds; null when there is none, or more than one.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
+
+-- The compositions are records of the function: the question before it is switched off says how many stay. Each counts once,
+-- however often it was changed, by its first revision.
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.feature_record_sources()'::regprocedure),
+    $p$\('stockReceiving',\s*'stock_receipt_allocations',\s*null(::text)?\),$p$,
+    $n$\&
+    ('stockRecipes', 'item_compositions', 'first_revision'),$n$);
+  if v_def is null then raise exception 'feature_record_sources: the line of stockReceiving is not there once'; end if;
+  execute v_def;
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.feature_records_v1(uuid, text[])'::regprocedure),
+    $p$when 'named_lot' then [^\n]*$p$,
+    $n$\&
+        when 'first_revision' then $r$r.revision = 1$r$$n$);
+  if v_def is null then raise exception 'feature_records_v1: the rows of a named lot are not there once'; end if;
+  execute v_def;
+end $patch$;
+
 select public.set_deskilo_schema_version(1414);

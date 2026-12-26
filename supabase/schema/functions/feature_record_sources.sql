@@ -56,6 +56,7 @@ AS $function$
     ('stockLots', 'stock_lots', 'named_lot'),
     ('stockManagement', 'services', 'stock_item'),
     ('stockReceiving', 'stock_receipt_allocations', null),
+    ('stockRecipes', 'item_compositions', 'first_revision'),
     ('stockReturns', 'stock_returns', null),
     ('stockTags', 'stock_tags', null),
     ('stockTakeOut', 'stock_movements', 'taken_out'),
