@@ -59,7 +59,7 @@ revoke execute on function public.project_entry_booking(uuid, uuid, timestamptz,
 comment on function public.project_entry_booking(uuid, uuid, timestamptz, int) is
  'How the booking an entry of the projects names stands, and whether it has other times by now; its id only to whose it is and to who manages the bookings.';
 
--- restates 1415
+-- restates 1415: 22 of 87 lines change
 create or replace function public.project_book_part(w uuid, op text, data jsonb)
  returns jsonb language plpgsql stable set search_path to 'public'
 as $function$
