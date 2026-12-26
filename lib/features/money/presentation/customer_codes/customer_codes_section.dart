@@ -44,11 +44,11 @@ class CustomerCodesSection extends ConsumerWidget {
       children: [
         if (titled) ...[
           const FormGap(),
-          HelpDotTitle(
-            l10n.customerCodesOwnTitle,
-            l10n.customerCodesOwnTitle,
-            anchor: MoneyHelpAnchor.moneyCustomerCodes,
-            style: Theme.of(context).textTheme.titleSmall,
+          Row(
+            children: [
+              Expanded(child: Text(l10n.customerCodesOwnTitle, style: Theme.of(context).textTheme.titleSmall)),
+              HelpDot(l10n.customerCodesOwnTitle, anchor: MoneyHelpAnchor.moneyCustomerCodes),
+            ],
           ),
           const FormGap.small(),
         ],

@@ -176,7 +176,11 @@ Finder _key(String key) => find.byKey(ValueKey(key));
 
 /// Opens the page of a confirmed order of mugs and bowls with one delivery, for a person who reads English in a business
 /// that writes in French. [before] changes the codes once the order was confirmed.
-Future<void> _open(WidgetTester tester, _Codes codes, {VoidCallback? before, Size size = const Size(900, 2400)}) async {
+Future<void> _open(WidgetTester tester, _Codes codes, {
+  VoidCallback? before,
+  Size size = const Size(900, 2400),
+  double? textScale,
+}) async {
   final business = FakeWorkspaceRepository.withWorkspace();
   business.workspaces[0] = business.workspaces[0].copyWith(countryCode: 'FR', defaultLocale: 'fr');
   final orders = FakeCustomerOrderRepository(clock: () => _now)
@@ -199,6 +203,7 @@ Future<void> _open(WidgetTester tester, _Codes codes, {VoidCallback? before, Siz
     tester,
     const CustomerOrderScreen(orderId: 'order-1'),
     size: size,
+    textScale: textScale,
     overrides: [
       ...standardTestOverrides(workspace: business),
       customerOrderRepositoryProvider.overrideWithValue(orders),
@@ -302,15 +307,18 @@ void main() {
   });
 
   for (final width in [390.0, 768.0, 1280.0]) {
-    testWidgets('the line holds a long code at $width px', (tester) async {
+    testWidgets('the line holds a long code at $width px, in large type too', (tester) async {
       final long = 'LUMI-${'X' * 91}';
       final codes = _Codes()
         ..today = {
           'mugs': {'code': long, 'kind': 'reference'},
         };
-      await _open(tester, codes, size: Size(width, 2400));
-      expect(tester.takeException(), isNull);
-      expect(tester.getRect(find.text(_en.orderLineYourArticle(long))).right, lessThanOrEqualTo(width));
+      for (final scale in [1.0, 1.3]) {
+        await _open(tester, codes, size: Size(width, 2400), textScale: scale);
+        expect(tester.takeException(), isNull);
+        expect(tester.getRect(find.text(_en.orderLineYourArticle(long))).right, lessThanOrEqualTo(width));
+        await tester.pumpWidget(const SizedBox());
+      }
     });
   }
 }

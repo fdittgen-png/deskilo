@@ -36,8 +36,8 @@ class DeliveryWhenWhere {
   String? placeProblem(AppLocalizations l10n, DeliveryFacts facts, Iterable<String> lineIds) =>
       facts.mustChoose(lineIds) && placeFor(facts, lineIds) == null ? l10n.goodsDeliverPlaceMissing : null;
 
-  /// The button that opens the fields; it names the place only among several [choices].
-  Widget _changeButton(AppLocalizations l10n, List<DeliveryPlace> choices, VoidCallback refresh) => Align(
+  /// The button that opens the fields; it names the place only where there are [several] to choose from.
+  Widget _changeButton(AppLocalizations l10n, VoidCallback refresh, {required bool several}) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: TextButton(
       key: const ValueKey('goods-deliver-change'),
@@ -45,7 +45,7 @@ class DeliveryWhenWhere {
         _open = true;
         refresh();
       },
-      child: Text(choices.length > 1 ? l10n.goodsDeliverChange : l10n.goodsDeliverChangeDay),
+      child: Text(several ? l10n.goodsDeliverChange : l10n.goodsDeliverChangeDay),
     ),
   );
 
@@ -76,7 +76,7 @@ class DeliveryWhenWhere {
       }, key: const ValueKey('goods-deliver-when-where')),
       if (facts.today case final today?)
         if (!_open && !asks)
-          _changeButton(l10n, choices, refresh)
+          _changeButton(l10n, refresh, several: choices.length > 1)
         else ...[
           const FormGap(),
           AppDateField(

@@ -85,7 +85,8 @@ void main() {
           size: size,
         );
         await tester.tap(find.text('open'));
-        await tester.pumpAndSettle();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400)); // the sheet is up
         expect(_key('feature-detail-why-$why'), findsOneWidget);
         expect(
           find.text(_en.featureDetailHeldBack(_en.featureStockManagementTitle)),
