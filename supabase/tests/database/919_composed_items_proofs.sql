@@ -2,7 +2,7 @@
 -- An item made of others where its sale could go wrong unseen: a sale handed over by a till that was offline, a component
 -- whose unit lost its conversion, a variant with a composition of its own, and the margin. Rolled back.
 begin;
-select plan(37);
+select plan(45);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -69,7 +69,7 @@ create or replace function pg_temp.osale(p_seq int, p_after interval, p_item int
     from public.services s where s.id = pg_temp.u(p_item)
 $f$;
 -- the till hands its queue over: per sale its number, state and reason, and 'again' when it was answered from the first time
-create or replace function pg_temp.handover(variadic p_sales jsonb[]) returns text language plpgsql as $f$
+create or replace function pg_temp.handover(p_sales jsonb[]) returns text language plpgsql as $f$
 declare v text;
 begin
   v := pg_temp.run_as(pg_temp.u(1), format('select public.counter_offline_sync_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), current_setting('t.session'),
@@ -172,11 +172,11 @@ begin
   return case when v like '{%' then 'ok' else v end;
 end $f$;
 -- a bill of one item, approved: the quantity in the unit it was bought in, for a price without tax
-create or replace function pg_temp.bought(p_req int, p_item int, p_qty numeric, p_unit text, p_cents int) returns text language plpgsql as $f$
+create or replace function pg_temp.bought(p_req int, p_item int, p_qty numeric, p_unit text, p_cents int, p_on date default pg_temp.today()) returns text language plpgsql as $f$
 declare v text; v_id uuid;
 begin
   v := pg_temp.run_as(pg_temp.u(1), format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(p_req),
-    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u(401), 'original_reference', 'B-' || p_req, 'original_date', pg_temp.today(), 'received_on', pg_temp.today(),
+    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u(401), 'original_reference', 'B-' || p_req, 'original_date', p_on, 'received_on', p_on,
       'payer_kind', 'unpaid', 'lines', jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', p_cents, 'net_cents', p_cents, 'tax_cents', 0,
         'service_id', pg_temp.u(p_item), 'quantity', p_qty, 'unit', p_unit)))));
   if v not like '{%' then return v; end if;
@@ -248,35 +248,35 @@ select pg_temp.made_of(704, 307, 1, pg_temp.today() - 20, '[[302, 0.5, "kg", 0],
 -- ── 1. a sale made offline and handed over later ──
 -- Two dishes sold an hour before the midnight on which the dish changed, one sold half an hour after it, in one handover.
 -- The second is still the day before in UTC: only the day of the business tells them apart.
-select is(pg_temp.handover(pg_temp.osale(1, '-1 hour', 301, 2), pg_temp.osale(2, '30 minutes', 301, 1)), '1 accepted, 2 accepted', 'the till hands over a dish sold before its composition changed and one sold after');
+select is(pg_temp.handover(array[pg_temp.osale(1, '-1 hour', 301, 2), pg_temp.osale(2, '30 minutes', 301, 1)]), '1 accepted, 2 accepted', 'the till hands over a dish sold before its composition changed and one sold after');
 select is(pg_temp.shelf(), 'Milk 9.56, Bean F2 9, Cup 9, Mug 5, Napkin 1',
   'the first two take the milk and beans they were made of that day, the third the cup of the new day; the dish itself never moves');
 select is(pg_temp.moved(1) || '|' || pg_temp.moved(2), 'Milk 0.44 701, Bean 3 701, Bean 1 701|Cup 1 702', 'each movement names the composition of the day of its sale');
 -- The same handover once more, as after a lost answer: the same receipts, and no gram less on the shelf.
-select is(pg_temp.handover(pg_temp.osale(1, '-1 hour', 301, 2), pg_temp.osale(2, '30 minutes', 301, 1)) || '|' || pg_temp.shelf(),
+select is(pg_temp.handover(array[pg_temp.osale(1, '-1 hour', 301, 2), pg_temp.osale(2, '30 minutes', 301, 1)]) || '|' || pg_temp.shelf(),
   '1 accepted again, 2 accepted again|Milk 9.56, Bean F2 9, Cup 9, Mug 5, Napkin 1', 'the same handover sent twice moves the stock once');
 
 -- A mug was sold as a mug an hour before it was first made of others: the mugs leave, no cup does.
-select is(pg_temp.handover(pg_temp.osale(3, '-1 hour', 305, 2)) || '|' || pg_temp.shelf(), '3 accepted|Milk 9.56, Bean F2 9, Cup 9, Mug 3, Napkin 1',
+select is(pg_temp.handover(array[pg_temp.osale(3, '-1 hour', 305, 2)]) || '|' || pg_temp.shelf(), '3 accepted|Milk 9.56, Bean F2 9, Cup 9, Mug 3, Napkin 1',
   'an item composed only after its offline sale leaves itself, as it was sold');
 select is(pg_temp.moved(3), 'Mug 2 itself', 'and its movement names no composition');
-select is(pg_temp.handover(pg_temp.osale(4, '30 minutes', 305, 1)) || '|' || pg_temp.shelf(), '4 accepted|Milk 9.56, Bean F2 9, Cup 8, Mug 3, Napkin 1',
+select is(pg_temp.handover(array[pg_temp.osale(4, '30 minutes', 305, 1)]) || '|' || pg_temp.shelf(), '4 accepted|Milk 9.56, Bean F2 9, Cup 8, Mug 3, Napkin 1',
   'one sold half an hour after that midnight takes a cup, though mugs are still there');
 
 -- Two napkins sold with one there, and a lunch that needs two: the plain item shows what the handover does with a shortage.
 -- The lunch has all its milk and beans, which come before the napkins: they would be gone if it left halfway.
-select is(pg_temp.handover(pg_temp.osale(5, '-1 hour', 306, 2), pg_temp.osale(6, '-1 hour', 307, 1), pg_temp.osale(7, '-1 hour', 301, 1)),
+select is(pg_temp.handover(array[pg_temp.osale(5, '-1 hour', 306, 2), pg_temp.osale(6, '-1 hour', 307, 1), pg_temp.osale(7, '-1 hour', 301, 1)]),
   '5 refused refused:DKG03, 6 refused refused:DKG03, 7 accepted', 'a short component refuses its sale as a short plain item does; the next sale goes on');
 select is(pg_temp.shelf(), 'Milk 9.34, Bean F2 7, Cup 8, Mug 3, Napkin 1', 'only the dish after them took its milk and beans: of the refused lunch nothing left halfway');
 select is(pg_temp.moved(5) || '|' || pg_temp.moved(6), 'nothing|nothing', 'and neither refused sale wrote a movement');
 -- The missing napkins arrive and the queue is sent again: a refusal stays the answer, for the plain item and for the lunch.
-select is(left(pg_temp.receive(907, 306, '9'), 1) || '|' || pg_temp.handover(pg_temp.osale(5, '-1 hour', 306, 2), pg_temp.osale(6, '-1 hour', 307, 1), pg_temp.osale(7, '-1 hour', 301, 1))
+select is(left(pg_temp.receive(907, 306, '9'), 1) || '|' || pg_temp.handover(array[pg_temp.osale(5, '-1 hour', 306, 2), pg_temp.osale(6, '-1 hour', 307, 1), pg_temp.osale(7, '-1 hour', 301, 1)])
     || '|' || pg_temp.shelf(),
   '{|5 refused refused:DKG03 again, 6 refused refused:DKG03 again, 7 accepted again|Milk 9.34, Bean F2 7, Cup 8, Mug 3, Napkin 10',
   'sent again after the napkins came, both stay refused and nothing moves');
 -- A business that sells below zero does so for a component too, and never for a lot.
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'stock.allow_negative', 'true'::jsonb);
-select is(pg_temp.handover(pg_temp.osale(8, '-1 hour', 306, 11), pg_temp.osale(9, '-1 hour', 307, 1), pg_temp.osale(10, '-1 hour', 307, 2)) || '|' || pg_temp.shelf(),
+select is(pg_temp.handover(array[pg_temp.osale(8, '-1 hour', 306, 11), pg_temp.osale(9, '-1 hour', 307, 1), pg_temp.osale(10, '-1 hour', 307, 2)]) || '|' || pg_temp.shelf(),
   '8 accepted, 9 accepted, 10 refused refused:DKG03|Milk 8.84, Bean F2 4, Cup 8, Mug 3, Napkin -3',
   'where stock may go below zero the napkins of a lunch do as napkins sold alone do, but beans in lots never');
 -- The bowl is composed through the command, which wants none on hand; the bowls sold offline before that are still sent.
@@ -284,7 +284,7 @@ do $d$ begin
   perform set_config('r.bowl', pg_temp.run_as(pg_temp.u(1), format('select public.save_item_composition_v1(%L, %L, null, 0, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(308), pg_temp.u(981),
     jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(304), 'quantity', '1', 'unit', 'piece', 'waste_percent', '0')))), false);
 end $d$;
-select is(left(current_setting('r.bowl'), 1) || ' ' || pg_temp.handover(pg_temp.osale(11, '-1 hour', 308, 2)) || '|' || pg_temp.shelf(), '{ 11 accepted|Milk 8.84, Bean F2 4, Cup 8, Mug 3, Napkin -3, Bowl -2',
+select is(left(current_setting('r.bowl'), 1) || ' ' || pg_temp.handover(array[pg_temp.osale(11, '-1 hour', 308, 2)]) || '|' || pg_temp.shelf(), '{ 11 accepted|Milk 8.84, Bean F2 4, Cup 8, Mug 3, Napkin -3, Bowl -2',
   'bowls sold offline before the composition was saved leave as bowls, below zero as any item here: ' || current_setting('r.bowl'));
 update public.setting_values set value = 'false'::jsonb where workspace_id = pg_temp.u(101) and key = 'stock.allow_negative';
 
@@ -318,7 +318,7 @@ select is(pg_temp.invoice(1015, 309, '1') || '|' || pg_temp.invoice(1016, 310, '
   'an invoice is refused at the unit of its line, and names the milk');
 select is(pg_temp.charge(309, 1), 'DKG02 Milk', 'so is a charge');
 update public.events set status = 'rejected' where workspace_id = pg_temp.u(101) and type = 'service_charge' and status <> 'confirmed';
-select is(pg_temp.handover(pg_temp.osale(12, '-1 hour', 309, 1)), '12 refused refused:DKG02', 'and a soup sold offline before that');
+select is(pg_temp.handover(array[pg_temp.osale(12, '-1 hour', 309, 1)]), '12 refused refused:DKG02', 'and a soup sold offline before that');
 select is(pg_temp.shelf(), 'Milk 8.44, Bean F2 4, Cup 6, Mug 3, Napkin -3, Bowl -2', 'nothing moved, not even the cup, which has its unit');
 select is((select count(*) from public.counter_receipts where workspace_id = pg_temp.u(101) and source_ref in ('k-1011', 'k-1013') and (state <> 'draft' or number is not null))
     + (select count(*) from public.invoices i where i.workspace_id = pg_temp.u(101) and i.id not in (pg_temp.id('r.inv'), pg_temp.id('r.later')))
@@ -352,11 +352,17 @@ select is((select string_agg(distinct right(composition_id::text, 3), ',') from 
 -- A charge has no field for a variant: an item sold in variants is refused, as a plain one is, and nothing moves.
 select is(pg_temp.charge(311, 1) || '|' || pg_temp.shelf(), 'DKG12|Milk 8.14, Bean F2 4, Cup 5, Mug 3, Napkin -3, Bowl -2', 'a charge cannot say which juice: it is refused and nothing moves');
 update public.events set status = 'rejected' where workspace_id = pg_temp.u(101) and type = 'service_charge' and status <> 'confirmed';
+-- The queue of a till that was offline names none either. A plain item in variants is refused there; a composed one sells by
+-- the composition of the item, never by that of one of its variants.
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values (pg_temp.u(328), pg_temp.u(101), 'Shirt', 600, true, 'piece', 'none', true);
+insert into public.item_variants (id, workspace_id, item_id, canonical) values (pg_temp.u(604), pg_temp.u(101), pg_temp.u(328), 'size:l');
+select is(pg_temp.handover(array[pg_temp.osale(13, '-1 hour', 328, 1), pg_temp.osale(14, '-1 hour', 311, 1)]) || '|' || pg_temp.shelf(),
+  '13 refused refused:DKG12, 14 accepted|Milk 8.14, Bean F2 4, Cup 4, Mug 3, Napkin -3, Bowl -2', 'a shirt sold offline without its size is refused; a juice takes the cup of the item');
 -- Once its variant is no longer sold the item is charged as itself, by its own composition and never the variant's.
 select pg_temp.made_of(713, 312, 1, pg_temp.today() - 20, '[[304, 1, "piece", 0]]');
 select pg_temp.made_of(714, 312, 1, pg_temp.today() - 20, '[[302, 0.1, "kg", 0]]', 603);
 update public.item_variants set active = false where id = pg_temp.u(603);
-select is(pg_temp.charge(312, 1) || '|' || pg_temp.shelf(), 'ok|Milk 8.14, Bean F2 4, Cup 4, Mug 3, Napkin -3, Bowl -2', 'a charge of a tea whose variant is retired takes the cup of the tea');
+select is(pg_temp.charge(312, 1) || '|' || pg_temp.shelf(), 'ok|Milk 8.14, Bean F2 4, Cup 3, Mug 3, Napkin -3, Bowl -2', 'a charge of a tea whose variant is retired takes the cup of the tea');
 
 -- ── 4. the margin when the cost of the components is known ──
 -- A cake is half a kilo of flour and three eggs. Its flour cost 50 a kilo, two of its eggs 50 each and the others 30. A pie
@@ -398,6 +404,43 @@ select is(pg_temp.deliver('quote', pg_temp.id('r.egg'), '1', 1205) || '|' || pg_
 update public.workspaces set feature_flags = feature_flags - 'goodsDelivery' where id = pg_temp.u(101);
 do $d$ begin perform set_config('r.cake', pg_temp.accepted(313, '2'), false); end $d$;
 select is(pg_temp.convert(pg_temp.id('r.cake'), 1206) || '|' || pg_temp.earns(pg_temp.id('r.cake')), 'ok|net 2000 cost 230 earns 1770 complete', 'on an invoice the cost is that of what left with it: a kilo of flour and six eggs at 30');
+
+-- The item figures cost a charged item by what was paid for it on the bills. A tart was once bought ready made at 10 and
+-- sold as itself; since today it is baked here, from butter bought by the gram and plums. A crumble was bought at 10 too,
+-- but the oats it is made of now never were.
+insert into public.suppliers (id, workspace_id, supplier_number, name, status) values (pg_temp.u(401), pg_temp.u(101), 'S-1', 'Kitchen Co', 'active');
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values
+  (pg_temp.u(315), pg_temp.u(101), 'Tart', 1200, true, 'piece', 'none', true), (pg_temp.u(324), pg_temp.u(101), 'Butter', 60, true, 'kg', 'none', true),
+  (pg_temp.u(325), pg_temp.u(101), 'Plum', 60, true, 'piece', 'none', true), (pg_temp.u(316), pg_temp.u(101), 'Crumble', 1200, true, 'piece', 'none', true),
+  (pg_temp.u(326), pg_temp.u(101), 'Oat', 60, true, 'piece', 'none', true);
+do $d$ begin
+  perform pg_temp.run_as(pg_temp.u(1), format('select public.unit_conversion_save_v1(%L, %L, ''{"from_unit": "kg", "to_unit": "g", "factor_num": "1000", "factor_den": "1"}''::jsonb)::text', pg_temp.u(101), pg_temp.u(1207)));
+  perform set_config('r.bills', concat_ws(' ', pg_temp.bought(2001, 315, 10, 'piece', 100), pg_temp.bought(2002, 324, 2000, 'g', 1600), pg_temp.bought(2003, 325, 10, 'piece', 300),
+    pg_temp.bought(2004, 316, 10, 'piece', 100)), false);
+  perform pg_temp.receive(921, 315, '1');
+  perform pg_temp.receive(922, 324, '10');
+  perform pg_temp.receive(923, 325, '20');
+  perform pg_temp.receive(924, 326, '20');
+end $d$;
+select is(current_setting('r.bills'), 'approved approved approved approved', 'fixture: the bills of tarts, butter, plums and crumbles are approved');
+select is(pg_temp.charge(315, 1) || '|' || pg_temp.figures(315), 'ok|units 1 net 1000 cost 10 margin 990', 'a tart bought ready made and charged costs what was paid for it');
+do $d$ begin
+  perform set_config('r.tart', pg_temp.run_as(pg_temp.u(1), format('select public.save_item_composition_v1(%L, %L, null, 0, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(315), pg_temp.u(982), jsonb_build_array(
+    jsonb_build_object('item_id', pg_temp.u(324), 'quantity', '0.25', 'unit', 'kg', 'waste_percent', '0'), jsonb_build_object('item_id', pg_temp.u(325), 'quantity', '3', 'unit', 'piece', 'waste_percent', '0')))), false);
+end $d$;
+select pg_temp.made_of(724, 316, 1, pg_temp.today(), '[[325, 1, "piece", 0], [326, 1, "piece", 0]]');
+select is(left(current_setting('r.tart'), 1) || ' ' || pg_temp.charge(315, 2) || '|' || pg_temp.figures(315), '{ ok|units 3 net 3000 cost 590 margin 2410',
+  'two baked here cost their butter, 200 each, and their plums, 90 each, beside the one bought');
+select is(pg_temp.charge(316, 1) || '|' || pg_temp.figures(316), 'ok|units 1 net 1000 cost unknown margin unknown', 'a crumble whose oats were never bought has no known margin, though crumbles once were');
+-- Dearer butter was bought the day before: the average counts both bills, the last price only today's.
+do $d$ begin perform set_config('r.bills', pg_temp.bought(2005, 324, 2000, 'g', 4000, pg_temp.today() - 1), false); end $d$;
+select is(current_setting('r.bills') || '|' || pg_temp.figures(315), 'approved|units 3 net 3000 cost 890 margin 2110', 'by the average a tart takes butter at 1400 a kilo');
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'purchase.item_cost_method', '"last"'::jsonb);
+select is(pg_temp.figures(315), 'units 3 net 3000 cost 590 margin 2410', 'by the last price at 800');
+update public.setting_values set value = '"average"'::jsonb where workspace_id = pg_temp.u(101) and key = 'purchase.item_cost_method';
+-- Plums bought by the litre: nothing says how many plums a litre is, so nobody knows what one costs.
+do $d$ begin perform set_config('r.bills', pg_temp.bought(2006, 325, 1, 'l', 50), false); end $d$;
+select is(current_setting('r.bills') || '|' || pg_temp.figures(315), 'approved|units 3 net 3000 cost unknown margin unknown', 'a component bought in a unit that does not convert has no cost, and the tart no margin');
 
 select * from finish();
 rollback;
