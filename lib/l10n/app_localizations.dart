@@ -57502,6 +57502,12 @@ abstract class AppLocalizations {
   /// **'Invoice cancelled'**
   String get orderPaymentVoid;
 
+  /// Under the project of an order when that project was closed since.
+  ///
+  /// In en, this message translates to:
+  /// **'This project is closed. The order keeps it.'**
+  String get orderProjectClosed;
+
   /// on a project order's page: the project it is for
   ///
   /// In en, this message translates to:
@@ -64489,6 +64495,12 @@ abstract class AppLocalizations {
   /// **'Who does {label}?'**
   String projectsAssignTitle(String label);
 
+  /// Button on a time or a sale that nobody is billed for: from now on it may go on an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Billable'**
+  String get projectsBillable;
+
   /// A figure of a project: what was done, against its budget.
   ///
   /// In en, this message translates to:
@@ -64518,6 +64530,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your change was not saved. Check the dates and the prices, then try again.'**
   String get projectsChangeRefused;
+
+  /// Tick above the work of a project that is chosen for an invoice: ticks all of it or none.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything that is ready'**
+  String get projectsChoiceAll;
+
+  /// Beside the tick that also makes the bills of the suppliers whose work is on the invoice; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'1 bill of {supplier}, {amount} before VAT, will be prepared'**
+  String projectsChoiceBill(String supplier, String amount);
+
+  /// As projectsChoiceBill, for a supplier with costs from before that hold their VAT: the amount arrives formatted and is then not one before VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'1 bill of {supplier}, {amount}, will be prepared. {count, plural, one{1 cost includes VAT} other{{count} costs include VAT}}.'**
+  String projectsChoiceBillWithVat(String supplier, String amount, int count);
+
+  /// Said when one more line is ticked than an invoice has room for.
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice holds at most {count, plural, one{{count} line} other{{count} lines}}. Remove a tick first.'**
+  String projectsChoiceFull(int count);
+
+  /// Under the choice of the work for an invoice: how many entries are on an issued invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry is already invoiced} other{{count} entries are already invoiced}}'**
+  String projectsChoiceInvoiced(int count);
+
+  /// Said in the choice of the work for an invoice when ticked work changed meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry can no longer be invoiced and lost its tick.} other{{count} entries can no longer be invoiced and lost their ticks.}} Check the lines.'**
+  String projectsChoiceNotReady(int count);
+
+  /// Said when the draft is asked for and no work is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick at least one line.'**
+  String get projectsChoiceNothing;
+
+  /// The server refused the draft because somebody else was faster; the lines show how they stand now.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Somebody put 1 entry on a draft meanwhile.} other{Somebody put {count} entries on a draft meanwhile.}} Nothing was created. Check the lines, then create the draft.'**
+  String projectsChoiceOnDraft(int count);
+
+  /// Notice above the choice of the work for an invoice; the number is the reference of the order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} of this project is already invoiced. Do not invoice the same work twice.'**
+  String projectsChoiceOrder(String number);
+
+  /// Notice above the choice of the work for an invoice, with Try again; it stops nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'The orders of this project could not be loaded. One of them may already be invoiced.'**
+  String get projectsChoiceOrdersUnread;
+
+  /// The server refused one invoice for days with two VAT rates.
+  ///
+  /// In en, this message translates to:
+  /// **'Another VAT rate counts from {day}. Make two invoices: one for the work before that day, one for the work from that day on.'**
+  String projectsChoiceRates(String day);
+
+  /// Heading over the work of a project that cannot be chosen for the invoice; each line says why.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this invoice'**
+  String get projectsChoiceRest;
+
+  /// Under the service date of the invoice that is being put together.
+  ///
+  /// In en, this message translates to:
+  /// **'This day lies after today.'**
+  String get projectsChoiceServedLater;
 
   /// Under the category of a project that holds a name from before which is none of the categories of the business; the field shows that name.
   ///
@@ -64554,6 +64644,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a supplier'**
   String get projectsChooseSupplier;
+
+  /// Button in the head of a project: nothing new can be added or invoiced afterwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Close project'**
+  String get projectsClose;
+
+  /// What closing a project means, under the question.
+  ///
+  /// In en, this message translates to:
+  /// **'No new entry can be added and nothing more can be invoiced. Everything stays readable, and you can reopen the project at any time.'**
+  String get projectsCloseBody;
+
+  /// Title of the question before a project is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this project?'**
+  String get projectsCloseTitle;
+
+  /// Said when something was to be done on a project that somebody closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This project is closed. It takes no new work and no invoice until it is opened again.'**
+  String get projectsClosedNow;
+
+  /// State of a project that was closed, on its page and in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on {day}'**
+  String projectsClosedOn(String day);
 
   /// Column of the projects table: the project's start and end.
   ///
@@ -64998,6 +65118,12 @@ abstract class AppLocalizations {
   /// **'nobody yet'**
   String get projectsNobodyYet;
 
+  /// How far a time or a sale of a project is, and the button that says so: nobody is billed for it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not billable'**
+  String get projectsNotBillable;
+
   /// Under the time recorded on a project: the planned hours.
   ///
   /// In en, this message translates to:
@@ -65016,11 +65142,23 @@ abstract class AppLocalizations {
   /// **'{starts}, open end'**
   String projectsOpenEnd(String starts);
 
+  /// Why a project was not closed: how many entries are ready to invoice and how many are on a draft or in review. One of the two may be 0 and is then left out.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready, plural, =0{} one{1 entry is still to be invoiced. } other{{ready} entries are still to be invoiced. }}{inReview, plural, =0{} one{1 entry is on a draft or in review. } other{{inReview} entries are on a draft or in review. }}Invoice this work or mark it as not billable, then close the project.'**
+  String projectsOpenWork(int ready, int inReview);
+
   /// Choice of the supplier picker meaning no supplier: the person's own work.
   ///
   /// In en, this message translates to:
   /// **'Own work'**
   String get projectsOwnWork;
+
+  /// Under the price and the cost of a sale that has a quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Price and cost are for one unit.'**
+  String get projectsPerUnit;
 
   /// The first and the last day of a project; both arrive formatted.
   ///
@@ -65141,6 +65279,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starts on {day}'**
   String projectsStartsOn(String day);
+
+  /// Title of the notice that a project was not closed because work is left.
+  ///
+  /// In en, this message translates to:
+  /// **'The project stays open'**
+  String get projectsStaysOpen;
 
   /// Under the supplier list while it is read
   ///

@@ -24,6 +24,7 @@ import '../../tool/bench/onboarding_entry_recipes.dart';
 import '../../tool/bench/onboarding_task_recipes.dart';
 import '../../tool/bench/recipe_fixtures.dart';
 import '../../tool/bench/recipe_probe.dart';
+import '../../tool/bench/workload.dart' show BackendMeter;
 
 /// A membership cache keyed by the person instead of the space, primed
 /// in A: B's hub is served A's row, and saves the round trip doing it.
@@ -219,6 +220,15 @@ void main() {
       1,
       reason: 'the sign-in screen flashed',
     );
+  });
+
+  test('each page of the way may load once; the same page twice is a duplicate', () {
+    final run = RecipeRun('two_pages', BackendMeter())
+      ..loadingSeen('/me')
+      ..loadingSeen('/reserve?day=2026-12-01');
+    expect(run.loadingEpisodes, 1, reason: 'two pages, each loaded once');
+    run.loadingSeen('/reserve');
+    expect(run.loadingEpisodes, 2, reason: 'the same page loaded again');
   });
 
   testWidgets("another space's answer rendered here is incorrect, though "

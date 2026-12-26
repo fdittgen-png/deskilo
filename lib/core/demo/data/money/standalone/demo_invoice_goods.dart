@@ -12,6 +12,9 @@ abstract interface class DemoInvoiceGoods {
   /// Whether [itemId] is an item the ledger keeps.
   bool sells(String itemId);
 
+  /// The unit [itemId] is kept in; null for an item the ledger does not keep.
+  String? unitOf(String itemId);
+
   /// #4479 -- [quantity] counted in [unit] as the item's inventory unit, or null when no conversion is defined.
   ExactQuantity? inInventoryUnit(
     String itemId,

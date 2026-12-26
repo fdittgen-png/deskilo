@@ -2,19 +2,24 @@
 //
 // The line under an entry of a project: its day, what it sells for and how that comes about, what it costs, who does it
 // and when it was done.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal, ExactQuantity;
 
 import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/stock_quantity_text.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/domain/line_unit.dart';
+import '../../money/domain/standalone_invoice.dart' show lineUnitPiece;
+import '../../money/presentation/standalone/line_unit_text.dart' show freeLineUnitName;
 import '../domain/project.dart';
+import '../domain/project_amount.dart' show projectAmountText;
 import '../domain/project_rules.dart';
 import 'project_time_words.dart';
 import 'project_words.dart';
 
 /// "12 Dec 2026 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)" for [e]; [supplier] is the name of who does
 /// it, when the person may see it, and [who] says which member does it: "26 Dec 2026 · 09:00 · 1 h · Mia · done on
-/// 26 Dec 2026". A cost from before, which holds the VAT, says so. An entry of a kind this app does not
+/// 26 Dec 2026"; a sale with a quantity says it like the hours of a time: "4 pieces × €120.00 = €480.00". A cost from before, which holds the VAT, says so. An entry of a kind this app does not
 /// know says its day alone: what its other values mean is not known.
 String projectEntryLine(
   AppLocalizations l10n,
@@ -37,7 +42,7 @@ String projectEntryLine(
   return [
     day,
     if (e.atTime != null) projectEntryClock(calendar, e),
-    switch ((time, e.sell)) {
+    switch ((time ?? _quantityText(l10n, format, e), e.sell)) {
       (final t?, final price?) => l10n.projectsEntrySale(t, projectMoney(format, price), total(price)),
       (final t, final price) => t ?? (price == null ? null : total(price)),
     },
@@ -45,4 +50,17 @@ String projectEntryLine(
     ?who,
     if (e.doneOn case final on?) l10n.projectsDoneOn(format.isoDay(on)),
   ].nonNulls.join(' · ');
+}
+
+/// How much the sale [e] is of, with its unit: "4 pieces"; null for an entry without a quantity.
+String? _quantityText(AppLocalizations l10n, AppFormat format, ProjectEntry e) => switch (e.quantity) {
+  final quantity? => projectQuantityText(l10n, format, quantity, e.unit),
+  null => null,
+};
+
+/// "4 pieces" for [quantity] of the unit with the code [of]; without one it counts pieces.
+String projectQuantityText(AppLocalizations l10n, AppFormat format, ExactDecimal quantity, String? of) {
+  final text = projectAmountText(quantity), unit = of ?? lineUnitPiece;
+  final word = freeLineUnitName(l10n, LineUnit(code: unit));
+  return stockQuantityText(l10n, ExactQuantity.parse(text), format.quantityText(text), unit, word: word);
 }

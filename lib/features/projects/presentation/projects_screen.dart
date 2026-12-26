@@ -218,7 +218,15 @@ class _ProjectsTable extends StatelessWidget {
           flex: 4,
           hideable: false,
           sortKey: (p) => p.title.toLowerCase(),
-          cell: (_, p) => Text(p.title, overflow: TextOverflow.ellipsis),
+          cell: (context, p) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(p.title, overflow: TextOverflow.ellipsis),
+              if (projectClosedText(l10n, format, p) case final closed?)
+                Text(closed, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
         ),
         RecordColumn(
           id: 'customer',

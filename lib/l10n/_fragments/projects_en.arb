@@ -382,6 +382,10 @@
   "@projectsCostHelper": {
     "description": "Under the cost before VAT"
   },
+  "projectsPerUnit": "Price and cost are for one unit.",
+  "@projectsPerUnit": {
+    "description": "Under the price and the cost of a sale that has a quantity"
+  },
   "projectsEntrySale": "{time} × {price} = {total}",
   "@projectsEntrySale": {
     "description": "How the price of a time entry comes about",
@@ -780,5 +784,155 @@
   "projectsAddToTeam": "Add to team",
   "@projectsAddToTeam": {
     "description": "Button that adds a partner to a project."
+  },
+  "projectsNotBillable": "Not billable",
+  "@projectsNotBillable": {
+    "description": "How far a time or a sale of a project is, and the button that says so: nobody is billed for it."
+  },
+  "projectsBillable": "Billable",
+  "@projectsBillable": {
+    "description": "Button on a time or a sale that nobody is billed for: from now on it may go on an invoice."
+  },
+  "projectsChoiceAll": "Everything that is ready",
+  "@projectsChoiceAll": {
+    "description": "Tick above the work of a project that is chosen for an invoice: ticks all of it or none."
+  },
+  "projectsChoiceRest": "Not on this invoice",
+  "@projectsChoiceRest": {
+    "description": "Heading over the work of a project that cannot be chosen for the invoice; each line says why."
+  },
+  "projectsChoiceInvoiced": "{count, plural, one{1 entry is already invoiced} other{{count} entries are already invoiced}}",
+  "@projectsChoiceInvoiced": {
+    "description": "Under the choice of the work for an invoice: how many entries are on an issued invoice.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceFull": "An invoice holds at most {count, plural, one{{count} line} other{{count} lines}}. Remove a tick first.",
+  "@projectsChoiceFull": {
+    "description": "Said when one more line is ticked than an invoice has room for.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceNothing": "Tick at least one line.",
+  "@projectsChoiceNothing": {
+    "description": "Said when the draft is asked for and no work is ticked."
+  },
+  "projectsChoiceServedLater": "This day lies after today.",
+  "@projectsChoiceServedLater": {
+    "description": "Under the service date of the invoice that is being put together."
+  },
+  "projectsChoiceBill": "1 bill of {supplier}, {amount} before VAT, will be prepared",
+  "@projectsChoiceBill": {
+    "description": "Beside the tick that also makes the bills of the suppliers whose work is on the invoice; the amount arrives formatted.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsChoiceBillWithVat": "1 bill of {supplier}, {amount}, will be prepared. {count, plural, one{1 cost includes VAT} other{{count} costs include VAT}}.",
+  "@projectsChoiceBillWithVat": {
+    "description": "As projectsChoiceBill, for a supplier with costs from before that hold their VAT: the amount arrives formatted and is then not one before VAT.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceOrder": "Order {number} of this project is already invoiced. Do not invoice the same work twice.",
+  "@projectsChoiceOrder": {
+    "description": "Notice above the choice of the work for an invoice; the number is the reference of the order.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsChoiceOrdersUnread": "The orders of this project could not be loaded. One of them may already be invoiced.",
+  "@projectsChoiceOrdersUnread": {
+    "description": "Notice above the choice of the work for an invoice, with Try again; it stops nothing."
+  },
+  "projectsChoiceOnDraft": "{count, plural, one{Somebody put 1 entry on a draft meanwhile.} other{Somebody put {count} entries on a draft meanwhile.}} Nothing was created. Check the lines, then create the draft.",
+  "@projectsChoiceOnDraft": {
+    "description": "The server refused the draft because somebody else was faster; the lines show how they stand now.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceNotReady": "{count, plural, one{1 entry can no longer be invoiced and lost its tick.} other{{count} entries can no longer be invoiced and lost their ticks.}} Check the lines.",
+  "@projectsChoiceNotReady": {
+    "description": "Said in the choice of the work for an invoice when ticked work changed meanwhile.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectsChoiceRates": "Another VAT rate counts from {day}. Make two invoices: one for the work before that day, one for the work from that day on.",
+  "@projectsChoiceRates": {
+    "description": "The server refused one invoice for days with two VAT rates.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsClosedNow": "This project is closed. It takes no new work and no invoice until it is opened again.",
+  "@projectsClosedNow": {
+    "description": "Said when something was to be done on a project that somebody closed."
+  },
+  "projectsClose": "Close project",
+  "@projectsClose": {
+    "description": "Button in the head of a project: nothing new can be added or invoiced afterwards."
+  },
+  "projectsCloseTitle": "Close this project?",
+  "@projectsCloseTitle": {
+    "description": "Title of the question before a project is closed."
+  },
+  "projectsCloseBody": "No new entry can be added and nothing more can be invoiced. Everything stays readable, and you can reopen the project at any time.",
+  "@projectsCloseBody": {
+    "description": "What closing a project means, under the question."
+  },
+  "projectsClosedOn": "Closed on {day}",
+  "@projectsClosedOn": {
+    "description": "State of a project that was closed, on its page and in the list.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsStaysOpen": "The project stays open",
+  "@projectsStaysOpen": {
+    "description": "Title of the notice that a project was not closed because work is left."
+  },
+  "projectsOpenWork": "{ready, plural, =0{} one{1 entry is still to be invoiced. } other{{ready} entries are still to be invoiced. }}{inReview, plural, =0{} one{1 entry is on a draft or in review. } other{{inReview} entries are on a draft or in review. }}Invoice this work or mark it as not billable, then close the project.",
+  "@projectsOpenWork": {
+    "description": "Why a project was not closed: how many entries are ready to invoice and how many are on a draft or in review. One of the two may be 0 and is then left out.",
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "inReview": {
+        "type": "int"
+      }
+    }
   }
 }
