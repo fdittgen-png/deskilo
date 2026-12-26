@@ -23433,6 +23433,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goodsDeliverChange => 'Cambiar el día o el lugar';
 
   @override
+  String get goodsDeliverChangeDay => 'Cambiar el día';
+
+  @override
   String get goodsDeliverDayField => 'Entregado el';
 
   @override

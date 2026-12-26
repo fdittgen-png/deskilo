@@ -71,7 +71,8 @@ class DeliveryWhenWhere {
                 _open = true;
                 refresh();
               },
-              child: Text(l10n.goodsDeliverChange),
+              // one place leaves nothing to change but the day
+              child: Text(choices.length > 1 ? l10n.goodsDeliverChange : l10n.goodsDeliverChangeDay),
             ),
           )
         else ...[

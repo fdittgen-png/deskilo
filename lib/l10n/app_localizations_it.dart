@@ -23471,6 +23471,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliverChange => 'Cambia giorno o luogo';
 
   @override
+  String get goodsDeliverChangeDay => 'Cambia giorno';
+
+  @override
   String get goodsDeliverDayField => 'Consegnato il';
 
   @override

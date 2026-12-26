@@ -36199,6 +36199,12 @@ abstract class AppLocalizations {
   /// **'Change day or place'**
   String get goodsDeliverChange;
 
+  /// Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place
+  ///
+  /// In en, this message translates to:
+  /// **'Change day'**
+  String get goodsDeliverChangeDay;
+
   /// Date field of the delivery sheet: the day the goods left
   ///
   /// In en, this message translates to:

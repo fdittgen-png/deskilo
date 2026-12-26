@@ -8059,6 +8059,7 @@ Map<String, _Getter> _part12() => {
   'financesYourCredit': (l) => l.financesYourCredit,
   'gettingStartedNoSpaces': (l) => l.gettingStartedNoSpaces,
   'gobdProcedureImmutableHeading': (l) => l.gobdProcedureImmutableHeading,
+  'goodsDeliverChangeDay': (l) => l.goodsDeliverChangeDay,
   'goodsDeliverDayField': (l) => l.goodsDeliverDayField,
   'goodsDeliveryRefusalOrderWhole': (l) => l.goodsDeliveryRefusalOrderWhole,
   'groupAnnounceOnlyHint': (l) => l.groupAnnounceOnlyHint,

@@ -23542,6 +23542,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodsDeliverChange => 'Modifier le jour ou le lieu';
 
   @override
+  String get goodsDeliverChangeDay => 'Modifier le jour';
+
+  @override
   String get goodsDeliverDayField => 'Livré le';
 
   @override

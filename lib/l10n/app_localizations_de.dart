@@ -23516,6 +23516,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverChange => 'Tag oder Ort ändern';
 
   @override
+  String get goodsDeliverChangeDay => 'Tag ändern';
+
+  @override
   String get goodsDeliverDayField => 'Geliefert am';
 
   @override

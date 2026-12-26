@@ -12525,6 +12525,10 @@
   "@goodsDeliverChange": {
     "description": "Button in the delivery sheet that opens the day and the place of the delivery"
   },
+  "goodsDeliverChangeDay": "Modifier le jour",
+  "@goodsDeliverChangeDay": {
+    "description": "Button in the delivery sheet that opens the day of the delivery, where the goods lie in one place"
+  },
   "goodsDeliverDayField": "Livré le",
   "@goodsDeliverDayField": {
     "description": "Date field of the delivery sheet: the day the goods left"

@@ -15854,6 +15854,7 @@ const Set<String> uiLabelKeys = {
   'gobdProcedureVersionHeading',
   'goodsDeliverAction',
   'goodsDeliverChange',
+  'goodsDeliverChangeDay',
   'goodsDeliverDayField',
   'goodsDeliverDone',
   'goodsDeliverLineNamed',
