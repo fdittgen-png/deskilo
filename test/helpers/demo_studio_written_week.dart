@@ -7,7 +7,8 @@
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoStudioSpaceId;
 import 'package:deskilo/core/demo/seed/demo_class_bookings.dart' show demoInversionsServiceId;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionTimetable;
-import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseEntryId;
+import 'package:deskilo/core/demo/seed/demo_studio_activities.dart' show demoStudioFrenchClassId;
+import 'package:deskilo/core/demo/seed/demo_studio_course.dart' show demoStudioCourseServiceId;
 import 'package:deskilo/core/demo/seed/demo_studio_history_seed.dart';
 
 /// The Monday of the written week. No bank holiday is near it.
@@ -69,7 +70,8 @@ DemoStudioHistory demoStudioWrittenWeek() {
   final classes = {
     for (final e in demoSessionTimetable(_writtenMonday)[demoStudioSpaceId]!)
       // the class on request is no class of the week everybody books
-      if (e.id != demoStudioCourseEntryId && e.serviceId != demoInversionsServiceId)
+      // nor is the French, which starts later
+      if (!const {demoStudioCourseServiceId, demoInversionsServiceId, demoStudioFrenchClassId}.contains(e.serviceId))
         e.weekday: DemoStudioHeldClass(
           id: 'demo-studio-written-${e.weekday}',
           entryId: e.id,

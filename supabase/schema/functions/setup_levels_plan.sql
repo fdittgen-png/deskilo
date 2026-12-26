@@ -99,6 +99,7 @@ begin
           v_on := v_on || array(select jsonb_array_elements_text(l->'features'));
         else
           v_off := v_off || array(select jsonb_array_elements_text(l->'features'));
+          v_off := v_off || array(select jsonb_array_elements_text(coalesce(l->'ends', '[]'::jsonb)));
         end if;
       end if;
     end loop;

@@ -45,7 +45,7 @@ select set_config('t.b', public.create_workspace('MCP B', 'FR', 'EUR', 'Europe/P
 select set_config('t.c', public.create_workspace('MCP C', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 select public.apply_workspace_template(current_setting('t.a')::uuid, (select id from public.workspace_templates where key = 'tiny'));
 -- #3269: a member books only with the right; the owner grants it, as the setup step says.
-select public.set_role_permission(current_setting('t.a')::uuid, 'member', 'makeReservations', true);
+select public.request_matrix_permission(current_setting('t.a')::uuid, 'member', 'makeReservations', true);
 select pg_temp.act_as('00000000-0000-4000-8000-0000000161a2');
 select public.finalize_identity_binding();
 reset role;

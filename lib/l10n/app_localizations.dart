@@ -14611,6 +14611,36 @@ abstract class AppLocalizations {
   /// **'The colour {color} was not applied: {pair} would be unreadable.'**
   String brandColorRefused(String color, String pair);
 
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.'**
+  String get businessActivitiesHint;
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {names}. The reason stands beside each one.'**
+  String businessActivitiesNotSaved(String names);
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Which activities do you give?'**
+  String get businessActivitiesTitle;
+
+  /// the name of a category a kind of activity starts with, with its kind behind it, where another kind has the same name
+  ///
+  /// In en, this message translates to:
+  /// **'{starter} ({kind})'**
+  String businessActivityNameWithKind(String starter, String kind);
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get businessActivityThere;
+
   /// #5203 Intro of the commitments of a contract the business pays itself (telephone, internet, insurance).
   ///
   /// In en, this message translates to:
@@ -14874,6 +14904,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoices wait until this app can use the national channel of {country}.'**
   String businessKindInvoicesWait(String country);
+
+  /// the kinds of activity ticked beside the kind of business
+  ///
+  /// In en, this message translates to:
+  /// **'The kind of business is saved.'**
+  String get businessKindIsSaved;
 
   /// #4619 the kind sheet: places in use are kept unless unticked
   ///
@@ -31282,6 +31318,18 @@ abstract class AppLocalizations {
   /// **'Roles this space defines'**
   String get featureCustomRolesTitle;
 
+  /// what the feature switch customerItemCodes does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'A customer\'s own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.'**
+  String get featureCustomerItemCodesDesc;
+
+  /// the name of the feature switch customerItemCodes
+  ///
+  /// In en, this message translates to:
+  /// **'Customers\' own codes'**
+  String get featureCustomerItemCodesTitle;
+
   /// a feature in the Features list (#4166)
   ///
   /// In en, this message translates to:
@@ -33787,13 +33835,13 @@ abstract class AppLocalizations {
   /// what the feature validationChain does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
-  /// **'The order of validations you stored, and the owner\'s right to validate their own act, keep applying until you save that rule again; only the choice of them goes.'**
+  /// **'The order of validations you stored, and the owner\'s right to validate their own act, keep applying; only the choice of them goes.'**
   String get featureWhenOffValidationChain;
 
   /// what the feature validationScopes does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
-  /// **'The persons a rule names stay the ones who validate until you save that rule again; only the choice of them goes.'**
+  /// **'The persons a rule names stay the ones who validate; only the choice of them goes.'**
   String get featureWhenOffValidationScopes;
 
   /// what the feature vatCounterparty does when it is off, under "When it is off" and in the list of features
@@ -70963,6 +71011,18 @@ abstract class AppLocalizations {
   /// **'The VAT of this expense is not accepted: pick a VAT rate of this business, and enter the VAT a supplier abroad charged only as the rate and amount on its document.'**
   String get refusalExpenseVat;
 
+  /// the server refused because this function is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in this business.'**
+  String refusalFunctionOff(String function);
+
+  /// the same, for who may not change functions
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in this business. Ask the owner.'**
+  String refusalFunctionOffAskOwner(String function);
+
   /// an upload by hand of a document that is there
   ///
   /// In en, this message translates to:
@@ -78071,6 +78131,12 @@ abstract class AppLocalizations {
   /// **'rights, who may'**
   String get searchWordsFunctionCustomRoles;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Customers' own codes"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'customer part number, customer sku, article number, their barcode, cross reference'**
+  String get searchWordsFunctionCustomerItemCodes;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -83127,6 +83193,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It could not be saved.'**
   String get sessionSaveFailed;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get sessionStarterAdults;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get sessionStarterAdvanced;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Baking'**
+  String get sessionStarterBaking;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Ballet'**
+  String get sessionStarterBallet;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Ballroom dancing'**
+  String get sessionStarterBallroom;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get sessionStarterBasics;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get sessionStarterBeard;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Beginners'**
+  String get sessionStarterBeginners;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get sessionStarterCareer;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Catching up'**
+  String get sessionStarterCatchingUp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get sessionStarterChildren;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Classic massage'**
+  String get sessionStarterClassic;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get sessionStarterColour;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation'**
+  String get sessionStarterConversation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Couples'**
+  String get sessionStarterCouples;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing'**
+  String get sessionStarterDrawing;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Endurance'**
+  String get sessionStarterEndurance;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Exam preparation'**
+  String get sessionStarterExamPreparation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise therapy'**
+  String get sessionStarterExerciseTherapy;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Face care'**
+  String get sessionStarterFaceCare;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'First assessment'**
+  String get sessionStarterFirstAssessment;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'First consultation'**
+  String get sessionStarterFirstConsultation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get sessionStarterFollowUp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get sessionStarterGroups;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Guitar'**
+  String get sessionStarterGuitar;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Hair care'**
+  String get sessionStarterHairCare;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Hair removal'**
+  String get sessionStarterHairRemoval;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Haircut'**
+  String get sessionStarterHaircut;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Homework help'**
+  String get sessionStarterHomeworkHelp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Individual sessions'**
+  String get sessionStarterIndividual;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get sessionStarterIntermediate;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Make-up'**
+  String get sessionStarterMakeUp;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Manicure'**
+  String get sessionStarterManicure;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Manual therapy'**
+  String get sessionStarterManualTherapy;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Mobility'**
+  String get sessionStarterMobility;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Modern dance'**
+  String get sessionStarterModern;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Nail art'**
+  String get sessionStarterNailArt;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Painting'**
+  String get sessionStarterPainting;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Pedicure'**
+  String get sessionStarterPedicure;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Personal growth'**
+  String get sessionStarterPersonal;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Piano'**
+  String get sessionStarterPiano;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Pottery'**
+  String get sessionStarterPottery;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation'**
+  String get sessionStarterRelaxation;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Road signs'**
+  String get sessionStarterRoadSigns;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Self-defence'**
+  String get sessionStarterSelfDefence;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Sewing'**
+  String get sessionStarterSewing;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Shave'**
+  String get sessionStarterShave;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Singing'**
+  String get sessionStarterSinging;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get sessionStarterSports;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get sessionStarterStrength;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Styling'**
+  String get sessionStarterStyling;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get sessionStarterTeams;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get sessionStarterWeight;
+
+  /// the name of a category a kind of activity starts with
+  ///
+  /// In en, this message translates to:
+  /// **'World cuisine'**
+  String get sessionStarterWorldCuisine;
 
   /// #3633 what I hold
   ///

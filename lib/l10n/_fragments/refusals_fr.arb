@@ -13,5 +13,7 @@
     "description": "#2356: refusalVatRateVersioned"
   },
   "refusalCalendarRange": "Le calendrier affiche une période plus courte à la fois. Choisissez moins de jours.",
-  "refusalRequestOfAnother": "Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même."
+  "refusalRequestOfAnother": "Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même.",
+  "refusalFunctionOff": "La fonction « {function} » est désactivée dans cette entreprise.",
+  "refusalFunctionOffAskOwner": "La fonction « {function} » est désactivée dans cette entreprise. Demandez au propriétaire."
 }

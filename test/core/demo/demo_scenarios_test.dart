@@ -1987,12 +1987,12 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   // Freelance fees: who can earn one. A fee is stated for the business behind a freelance teacher, never for an employee.
   WorkspaceFeature.sessionFreelanceFees: _state(
     _owner,
-    'Dalia gives the private lessons and Emil his massages as freelancers, each through a supplier a monthly statement '
-        'is owed to; the classes Dalia gives as an employee name no supplier, so they earn no fee',
+    'Dalia gives the private lessons, Emil his massages and Priya the French as freelancers, each through a supplier a '
+        'monthly statement is owed to; the classes Dalia gives as an employee name no supplier, so they earn no fee',
     (_) {
       final engagements = demoPractitionerEngagements[demoStudioSpaceId]!;
       final freelance = engagements.where((e) => e.kind == EngagementKind.contractor);
-      return freelance.length == 2 && freelance.every((e) => e.supplierId != null) &&
+      return freelance.length == 3 && freelance.every((e) => e.supplierId != null) &&
           engagements.where((e) => e.kind == EngagementKind.employee).every((e) => e.supplierId == null);
     },
   ),
@@ -2775,6 +2775,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       } finally {
         container.dispose();
       }
+    },
+  ),
+  WorkspaceFeature.customerItemCodes: _action(
+    _owner,
+    'Ada stops using her customers\' own codes: the function is off, her customers and her stock stay',
+    (w) async {
+      Set<WorkspaceFeature> inForce() {
+        final space = w.f.workspaces.workspaces.firstWhere((s) => s.id == demoFirstSpaceId);
+        return effectiveFeatures(resolveEnabledFeatures(space.featureFlags), country: space.countryCode);
+      }
+
+      const needs = {WorkspaceFeature.billingCustomers, WorkspaceFeature.stockManagement};
+      final before = inForce();
+      final flags = w.f.workspaces.workspaces.firstWhere((s) => s.id == demoFirstSpaceId).featureFlags;
+      await w.f.workspaces.setFeatureFlags(demoFirstSpaceId, {...Map<String, bool>.from(flags), 'customerItemCodes': false});
+      final after = inForce();
+      return before.containsAll({WorkspaceFeature.customerItemCodes, ...needs}) &&
+          !after.contains(WorkspaceFeature.customerItemCodes) &&
+          after.containsAll(needs);
     },
   ),
 };

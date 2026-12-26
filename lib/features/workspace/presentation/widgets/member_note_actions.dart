@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -36,7 +38,8 @@ Future<bool> sendMemberNoteGuarded(
     if (!context.mounted) return false;
     AppSnack.error(
       context,
-      l10n.workspaceGenericError,
+      guardedFailureText(l10n, e, otherwise: l10n.workspaceGenericError),
+      wayOut: refusalLinkOf(l10n, e),
     );
     return false;
   }

@@ -9890,6 +9890,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get businessActivitiesHint =>
+      'Marque todo lo que ofrece. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.';
+
+  @override
+  String businessActivitiesNotSaved(String names) {
+    return 'No guardado: $names. El motivo aparece junto a cada uno.';
+  }
+
+  @override
+  String get businessActivitiesTitle => '¿Qué actividades ofrece?';
+
+  @override
+  String businessActivityNameWithKind(String starter, String kind) {
+    return '$starter ($kind)';
+  }
+
+  @override
+  String get businessActivityThere => 'Ya existe';
+
+  @override
   String get businessContractCommitmentsIntro =>
       'Lo que el contrato espera en cada vencimiento y las facturas del proveedor conciliadas con él. Una factura conciliada sustituye su previsión: nunca añade un segundo coste.';
 
@@ -10063,6 +10083,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String businessKindInvoicesWait(String country) {
     return 'Las facturas esperan hasta que esta aplicación pueda usar el canal nacional ($country).';
   }
+
+  @override
+  String get businessKindIsSaved => 'El tipo de negocio está guardado.';
 
   @override
   String businessKindKeepPlaces(int floors) {
@@ -20341,6 +20364,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureCustomRolesTitle => 'Roles que define este espacio';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'Los códigos propios de un cliente encuentran sus artículos en un presupuesto o un pedido y figuran en lo que el cliente recibe. Los códigos y las etiquetas de su empresa van primero. Los artículos deben llevarse en existencias.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Códigos de los clientes';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Ofrezca un precio a un cliente facturado antes de facturarle: las líneas, cuánto tiempo vale la oferta y la respuesta que usted registra. Un presupuesto aceptado se convierte, una sola vez, en la primera factura de ese cliente. No se factura nada hasta que lo convierta. Se activa a petición, dentro de facturación.';
 
@@ -21840,11 +21870,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando hasta que vuelva a guardar esa regla; solo desaparece su elección.';
+      'El orden de validaciones guardado y el derecho del propietario a validar su propio acto se siguen aplicando; solo desaparece su elección.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Las personas nombradas en una regla siguen siendo quienes validan hasta que vuelva a guardar esa regla; solo desaparece su elección.';
+      'Las personas nombradas en una regla siguen siendo quienes validan; solo desaparece su elección.';
 
   @override
   String get featureWhenOffVatCounterparty =>
@@ -46298,6 +46328,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se acepta el IVA de este gasto: elija un tipo de IVA de este negocio e indique el IVA repercutido por un proveedor en el extranjero solo como el tipo y el importe de su documento.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return 'La función «$function» está desactivada en este negocio.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'La función «$function» está desactivada en este negocio. Pregunte al propietario.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'Esta factura ya está en la bandeja.';
 
   @override
@@ -51066,6 +51106,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionCustomRoles => 'derechos, quién puede';
 
   @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'referencia del cliente, número de artículo del cliente, código de barras del cliente';
+
+  @override
   String get searchWordsFunctionCustomerQuotes => 'cotización, estimación';
 
   @override
@@ -54481,6 +54525,168 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionSaveFailed => 'No se pudo guardar.';
+
+  @override
+  String get sessionStarterAdults => 'Adultos';
+
+  @override
+  String get sessionStarterAdvanced => 'Avanzados';
+
+  @override
+  String get sessionStarterBaking => 'Repostería y pan';
+
+  @override
+  String get sessionStarterBallet => 'Ballet';
+
+  @override
+  String get sessionStarterBallroom => 'Bailes de salón';
+
+  @override
+  String get sessionStarterBasics => 'Fundamentos';
+
+  @override
+  String get sessionStarterBeard => 'Barba';
+
+  @override
+  String get sessionStarterBeginners => 'Principiantes';
+
+  @override
+  String get sessionStarterCareer => 'Carrera profesional';
+
+  @override
+  String get sessionStarterCatchingUp => 'Refuerzo';
+
+  @override
+  String get sessionStarterChildren => 'Niños';
+
+  @override
+  String get sessionStarterClassic => 'Masaje clásico';
+
+  @override
+  String get sessionStarterColour => 'Color';
+
+  @override
+  String get sessionStarterConversation => 'Conversación';
+
+  @override
+  String get sessionStarterCouples => 'Parejas';
+
+  @override
+  String get sessionStarterDrawing => 'Dibujo';
+
+  @override
+  String get sessionStarterEndurance => 'Resistencia';
+
+  @override
+  String get sessionStarterExamPreparation => 'Preparación de exámenes';
+
+  @override
+  String get sessionStarterExerciseTherapy => 'Ejercicio terapéutico';
+
+  @override
+  String get sessionStarterFaceCare => 'Cuidado facial';
+
+  @override
+  String get sessionStarterFirstAssessment => 'Primera valoración';
+
+  @override
+  String get sessionStarterFirstConsultation => 'Primera consulta';
+
+  @override
+  String get sessionStarterFollowUp => 'Seguimiento';
+
+  @override
+  String get sessionStarterGroups => 'Grupos';
+
+  @override
+  String get sessionStarterGuitar => 'Guitarra';
+
+  @override
+  String get sessionStarterHairCare => 'Cuidado del cabello';
+
+  @override
+  String get sessionStarterHairRemoval => 'Depilación';
+
+  @override
+  String get sessionStarterHaircut => 'Corte';
+
+  @override
+  String get sessionStarterHomeworkHelp => 'Ayuda con los deberes';
+
+  @override
+  String get sessionStarterIndividual => 'Sesiones individuales';
+
+  @override
+  String get sessionStarterIntermediate => 'Nivel intermedio';
+
+  @override
+  String get sessionStarterMakeUp => 'Maquillaje';
+
+  @override
+  String get sessionStarterManicure => 'Manicura';
+
+  @override
+  String get sessionStarterManualTherapy => 'Terapia manual';
+
+  @override
+  String get sessionStarterMobility => 'Movilidad';
+
+  @override
+  String get sessionStarterModern => 'Danza moderna';
+
+  @override
+  String get sessionStarterNailArt => 'Decoración de uñas';
+
+  @override
+  String get sessionStarterPainting => 'Pintura';
+
+  @override
+  String get sessionStarterPedicure => 'Pedicura';
+
+  @override
+  String get sessionStarterPersonal => 'Desarrollo personal';
+
+  @override
+  String get sessionStarterPiano => 'Piano';
+
+  @override
+  String get sessionStarterPottery => 'Cerámica';
+
+  @override
+  String get sessionStarterRelaxation => 'Relajación';
+
+  @override
+  String get sessionStarterRoadSigns => 'Señales de tráfico';
+
+  @override
+  String get sessionStarterSelfDefence => 'Defensa personal';
+
+  @override
+  String get sessionStarterSewing => 'Costura';
+
+  @override
+  String get sessionStarterShave => 'Afeitado';
+
+  @override
+  String get sessionStarterSinging => 'Canto';
+
+  @override
+  String get sessionStarterSports => 'Deporte';
+
+  @override
+  String get sessionStarterStrength => 'Fuerza';
+
+  @override
+  String get sessionStarterStyling => 'Peinado';
+
+  @override
+  String get sessionStarterTeams => 'Equipos';
+
+  @override
+  String get sessionStarterWeight => 'Peso';
+
+  @override
+  String get sessionStarterWorldCuisine => 'Cocinas del mundo';
 
   @override
   String sessionSubscriptionCancelledFrom(String date) {

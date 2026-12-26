@@ -15,6 +15,7 @@ begin
     where workspace_id = p_workspace_id and user_id = auth.uid()
       and status = 'active' and not is_kiosk;
   if v_member.id is null then raise exception 'not an active member'; end if;
+  perform public.require_feature(p_workspace_id, 'qrBadges');
   v_token := encode(extensions.gen_random_bytes(32), 'hex');
   insert into public.member_badges (workspace_id, member_id, token_hash, label)
   values (p_workspace_id, v_member.id, public.badge_token_hash(v_token),

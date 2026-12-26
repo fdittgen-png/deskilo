@@ -1,0 +1,6 @@
+{
+  "@@locale": "es",
+  "featureCustomerItemCodesTitle": "Códigos de los clientes",
+  "featureCustomerItemCodesDesc": "Los códigos propios de un cliente encuentran sus artículos en un presupuesto o un pedido y figuran en lo que el cliente recibe. Los códigos y las etiquetas de su empresa van primero. Los artículos deben llevarse en existencias.",
+  "searchWordsFunctionCustomerItemCodes": "referencia del cliente, número de artículo del cliente, código de barras del cliente"
+}

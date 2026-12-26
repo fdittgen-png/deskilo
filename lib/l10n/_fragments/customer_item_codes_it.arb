@@ -1,0 +1,6 @@
+{
+  "@@locale": "it",
+  "featureCustomerItemCodesTitle": "Codici dei clienti",
+  "featureCustomerItemCodesDesc": "I codici propri di un cliente trovano gli articoli in un preventivo o in un ordine e compaiono su ciò che il cliente riceve. I codici e le etichette dell’attività vengono prima. Gli articoli devono essere tenuti a magazzino.",
+  "searchWordsFunctionCustomerItemCodes": "codice articolo del cliente, riferimento cliente, codice a barre del cliente"
+}

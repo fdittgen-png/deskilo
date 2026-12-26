@@ -59,4 +59,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1395,
   ),
+  // A customer's own codes find your items on a quote or an order, and stand on what they receive. Your own codes and
+  // tags come first. A feature names one it needs: this one also needs stockManagement, which the server asks for beside
+  // it (customer_item_codes_on). Asked for.
+  WorkspaceFeature.customerItemCodes: FeatureManifestEntry(
+    feature: WorkspaceFeature.customerItemCodes,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.billingCustomers,
+    defaultOn: false,
+    since: 1399,
+  ),
 };

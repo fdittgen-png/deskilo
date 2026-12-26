@@ -201,12 +201,13 @@ class InMemorySessionRoster implements SessionRosterPort {
   @override
   Future<SessionRoster> roster(String workspaceId, String sessionId) async => switch (_read(sessionId)) {
     null => throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire),
-    final s when tellsMoney?.call() ?? true => s.withPlaces([for (final p in s.places) _withPassHeld(p)]),
+    final s when tellsMoney?.call() ?? true => s.withPlaces([for (final p in s.places) _withPassHeld(p, sessionId)]),
     final s => s.withPlaces([for (final p in s.places) p.withPayment(null)], courseOwed: const []),
   };
 
-  /// [place] saying whether its person holds what would pay it now: a pass sold meanwhile counts.
-  RosterPlace _withPassHeld(RosterPlace place) {
+  /// [place] in [sessionId] saying whether its person holds what would pay it now: a pass sold meanwhile counts, when it
+  /// covers that class.
+  RosterPlace _withPassHeld(RosterPlace place, String sessionId) {
     final payment = place.payment;
     // no pass pays a course
     if (payment?.openMinor == null || payment?.course != null) return place;
@@ -214,7 +215,7 @@ class InMemorySessionRoster implements SessionRosterPort {
       PlacePayment(
         currency: payment!.currency,
         openMinor: payment.openMinor,
-        passHeld: payments?.holds(place.memberId) ?? payment.passHeld,
+        passHeld: payments?.holds(place.memberId, sessionId: sessionId) ?? payment.passHeld,
       ),
     );
   }

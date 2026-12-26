@@ -187,6 +187,10 @@ begin
         where mp.item_id = p_item_id and mp.purchase_unit is not null and not (mp.purchase_unit = any (v_seen))) then
     perform public.stock_config_refuse('units', 'unit_in_use');
   end if;
+  if v_units_given and exists (select 1 from public.customer_item_codes cc
+        where cc.item_id = p_item_id and cc.unit is not null and not (cc.unit = any (v_seen))) then
+    perform public.stock_config_refuse('units', 'unit_in_use');
+  end if;
   select coalesce(jsonb_agg(jsonb_build_object('code', c.code, 'kind', c.kind, 'unit', c.unit, 'variant_id', c.variant_id)), '[]'::jsonb)
     into v_kept_codes from public.item_codes c where c.item_id = p_item_id;
   update public.services

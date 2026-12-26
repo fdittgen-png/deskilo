@@ -34,7 +34,7 @@ Rows marked ✓ are asserted by `test/core/demo/demo_persona_accountability_test
 | record an invoice payment under a validation rule | per rights | per rights | per rights | — | the event's actor is the acting persona |
 | set up an expense schedule | per rights | per rights | per rights | — | the schedule is the acting persona's |
 | assign a custom role | allowed, never to herself | allowed, never to herself ✓ | — | — | (`assign_workspace_role`) |
-| edit a role's permissions | per `manageRoles` in the space being edited ✓ | per `manageRoles` in that space | refused ✓ | — | (`set_role_permission(s)`) |
+| edit a role's permissions | per `manageRoles` in the space being edited ✓ | per `manageRoles` in that space | refused ✓ | — | (`request_matrix_permission`) |
 | send a messenger message | signed with her name | signed with her name | signed with his name ✓ | — | |
 | send a member note | from her | from her | from him ✓ | — | |
 | send a conversation message | from her, to the other person of a direct thread ✓ | from her | from him, to the other person ✓ | — | only a current participant: a third person, or a member removed from the group, is refused ✓ (`send_conversation_message`, 0313) |

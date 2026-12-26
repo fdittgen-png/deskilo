@@ -24,8 +24,10 @@ import 'data/conversation_visibility.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_class_week.dart' show demoClassesAt;
+import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
 import 'data/demo_sessions.dart' show demoSessionCalendar;
+import 'data/demo_workspace_domain.dart';
 import 'data/deployment_repository.dart';
 import 'data/device_prefs.dart';
 import 'data/event_repository.dart';
@@ -283,7 +285,8 @@ class DemoFixture implements DemoSpaceParts {
     return DemoFixture._(
       actor: actor,
       prefs: DemoDevicePrefs(),
-      auth: FakeAuthRepository(userId: initialDemoPersona.userId),
+      auth: FakeAuthRepository(userId: initialDemoPersona.userId)
+        ..requireBadgeSignIn = demoFeatureGate(workspaces, WorkspaceFeature.badgeSignIn),
       workspaces: workspaces,
       floorPlan: floorPlan,
       reservations: reservations,
@@ -299,12 +302,12 @@ class DemoFixture implements DemoSpaceParts {
       guests: demoGuestVisits(today),
       messenger: withDemoGroup(
         demoMessenger(
-          today,
-          actingMember: () => actor.memberId,
+          today, actingMember: () => actor.memberId,
           actingName: () => workspaces.memberNames[actor.memberId] ?? '',
         ),
         today,
-      )..liveInboxRows = () => workspaces.inboxRowsAsSeenByMe('ws-1', demoSpaceName, workspaces.memberNames), // #4839
+      )..liveInboxRows = (() => workspaces.inboxRowsAsSeenByMe('ws-1', demoSpaceName, workspaces.memberNames)) // #4839
+        ..requireSpaceMessages = demoFeatureGate(workspaces, WorkspaceFeature.memberNotifications),
       biViews: demoBiViews(),
       files: FakeWorkspaceFiles(),
       imports: demoConfigurationImport(money, workspaces),
