@@ -32,7 +32,7 @@ import 'new_from_code.dart';
 /// shows [existing], an invented person, and says why nothing can be changed; `capacity` the
 /// business/person choice, which needs the right to issue invoices, `vatLookup` the search in the EU VAT register,
 /// `paymentMethod` how the customer usually pays, which only an order reads
-/// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
+/// (sales orders on), `policies` what may be said of its orders (delivery in parts, delivery charges), and
 /// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
 /// country of [business], the person's own. [heard] is told of a record refused as changed or gone, with the scope of
 /// the open sheet to read it again through, and of the subject id of the customer as soon as the server keeps it. Returns true when something was saved.
@@ -46,7 +46,7 @@ Future<bool> showBillingCustomerSheet(
     bool capacity,
     bool vatLookup,
     bool paymentMethod,
-    bool partialDelivery,
+    Set<SalesPolicy> policies,
     OfferedCustomerGroups groups,
   }) may,
   ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked})? heard,
@@ -60,7 +60,7 @@ Future<bool> showBillingCustomerSheet(
     asksRegister: may.vatLookup,
     canSetCapacity: may.capacity,
     canSetPaymentMethod: may.paymentMethod,
-    offersPartialDelivery: may.partialDelivery,
+    policies: may.policies,
     workspaceId: workspaceId,
     offered: may.groups,
     readGroups: () => commands.groups.offered(workspaceId),
@@ -96,7 +96,7 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved, this.onLinked, this.code, this.readOnly = false})
+  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.policies, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved, this.onLinked, this.code, this.readOnly = false})
     : party = BillingPartyFields(existing?.draft, homeCountry),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
@@ -158,8 +158,12 @@ class _BillingCustomerForm {
   final String workspaceId;
 
   /// Whether the editor offers the partial delivery of the customer's orders, and what was chosen there.
-  final bool offersPartialDelivery;
-  final partialDelivery = PartialDeliveryChoice();
+  final Set<SalesPolicy> policies;
+  final _policyChoices = SalesPolicyChoice.each();
+
+  /// The identity as this sheet last saved it, so that a second save after the group, the usual method or a policy was not
+  /// kept does not meet its own change as somebody else's; null before one.
+  String? _keptContent;
 
   /// Whether the party may be in a group: a member that chose a billing identity is no customer of one.
   bool get _hasGroup => existing?.isCustomerOnly ?? true;
@@ -192,9 +196,15 @@ class _BillingCustomerForm {
     }
     final stated = canSetCapacity && _capacityChanged ? capacity : null;
     final saved = existing;
+    final draft = read();
+    final content = '${draft.toWire()} $stated';
     final outcome = saved == null
-        ? await commands.create(workspaceId, read(), capacity: stated, attempt: _attempt)
-        : await commands.save(workspaceId, saved, read(), capacity: stated);
+        ? await commands.create(workspaceId, draft, capacity: stated, attempt: _attempt)
+        // what this sheet kept already is not sent again: only what follows it was not kept
+        : _keptContent == content
+        ? CommandDone(saved.subjectId)
+        : await commands.save(workspaceId, saved, draft, capacity: stated);
+    if (outcome is CommandDone) _keptContent = content;
     if (outcome case CommandRefused(
       refusal: Refusal(
         cause: BillingCustomerRefusal(kind: BillingCustomerRefusalKind.stale || BillingCustomerRefusalKind.unknownCustomer),
@@ -215,12 +225,15 @@ class _BillingCustomerForm {
       if (problem != null) return l10n.billingCustomerGroupNotSaved(customerGroupProblemText(l10n, problem));
       _groupChanged = false;
     }
-    // and so is whether it may be delivered in parts
-    if (outcome case CommandDone(value: final subjectId) when partialDelivery.touched) {
-      final kept = await commands.policies
-          .setPartialDelivery(workspaceId, SalesPolicyScope.customer, subjectId, allowed: partialDelivery.own);
-      if (!kept) return l10n.billingCustomerPartialDeliveryNotSaved;
-      partialDelivery.saved();
+    // and so is each policy
+    if (outcome case CommandDone(value: final subjectId)) {
+      for (final MapEntry(key: policy, value: choice) in _policyChoices.entries) {
+        if (!choice.touched) continue;
+        final kept = await commands.policies
+            .setPolicy(workspaceId, policy, SalesPolicyScope.customer, subjectId, allowed: choice.own);
+        if (!kept) return policy.customerNotSaved(l10n);
+        choice.saved();
+      }
     }
     return billingCustomerProblemText(l10n, outcome);
   }
@@ -256,13 +269,14 @@ class _BillingCustomerForm {
         // a business without groups has no choice
         ..._groupChoice(l10n, refresh),
     // nor has it a word of its own: its orders follow the business
-    if (offersPartialDelivery && _hasGroup && !readOnly)
-      PartyPartialDeliveryField(
-        key: const ValueKey('customer-partial-delivery-field'),
+    if (_hasGroup && !readOnly)
+      for (final policy in policies) PartyPolicyField(
+        key: ValueKey('customer-${policy.slug}-field'),
+        policy: policy,
         workspaceId: workspaceId,
         party: (scope: SalesPolicyScope.customer, id: existing?.subjectId),
         above: SalesPolicyScope.aboveCustomer(groupId),
-        choice: partialDelivery,
+        choice: _policyChoices[policy]!,
         onChanged: refresh,
       ),
   ];

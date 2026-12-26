@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The one control of partial delivery, on a line, an order, a customer and a customer group: left to the level above,
-// allowed or stopped. Its first choice says what the level above gives and which level that is.
+// The one control of a sales policy (partial delivery, delivery charges), on a line, an order, a customer and a customer
+// group: left to the level above, allowed or stopped. Its first choice says what the level above gives and which level
+// that is.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,13 +24,49 @@ String partialDeliverySourceText(AppLocalizations l10n, PartialDelivery held) =>
   SalesPolicySource.unknown => l10n.partialDeliverySourceUnknown(held.sourceWord ?? ''),
 };
 
-/// What a level that says nothing gets from the levels above it: "Inherited: stopped (customer group)"; only that it
-/// inherits while [above] is not known.
-String _inheritedText(AppLocalizations l10n, PartialDelivery? above) => switch (above) {
-  null => l10n.partialDeliveryInherit,
-  PartialDelivery(allowed: true) => l10n.partialDeliveryInheritedAllowed(partialDeliverySourceText(l10n, above)),
-  PartialDelivery() => l10n.partialDeliveryInheritedStopped(partialDeliverySourceText(l10n, above)),
-};
+/// The words of a policy: its name, its choices and what is said when a form could not keep it.
+extension SalesPolicyWords on SalesPolicy {
+  /// The name of its control, also where a line says what is set on it.
+  String name(AppLocalizations l10n) => switch (this) {
+    SalesPolicy.partialDelivery => l10n.partialDeliveryField,
+    SalesPolicy.deliveryCharges => l10n.documentChargesTitle,
+  };
+
+  String _allow(AppLocalizations l10n) => switch (this) {
+    SalesPolicy.partialDelivery => l10n.partialDeliveryAllow,
+    SalesPolicy.deliveryCharges => l10n.deliveryChargesPolicyAllow,
+  };
+
+  String _stop(AppLocalizations l10n) => switch (this) {
+    SalesPolicy.partialDelivery => l10n.partialDeliveryStop,
+    SalesPolicy.deliveryCharges => l10n.deliveryChargesPolicyStop,
+  };
+
+  /// What a level that says nothing gets from the levels above it: "Inherited: stopped (customer group)"; only that it
+  /// inherits while [above] is not known.
+  String _inherited(AppLocalizations l10n, PartialDelivery? above) {
+    if (above == null) return l10n.partialDeliveryInherit;
+    final source = partialDeliverySourceText(l10n, above);
+    return switch (this) {
+      SalesPolicy.partialDelivery when above.allowed => l10n.partialDeliveryInheritedAllowed(source),
+      SalesPolicy.partialDelivery => l10n.partialDeliveryInheritedStopped(source),
+      SalesPolicy.deliveryCharges when above.allowed => l10n.deliveryChargesPolicyInheritedAllowed(source),
+      SalesPolicy.deliveryCharges => l10n.deliveryChargesPolicyInheritedStopped(source),
+    };
+  }
+
+  /// The customer was saved, and this policy was not.
+  String customerNotSaved(AppLocalizations l10n) => switch (this) {
+    SalesPolicy.partialDelivery => l10n.billingCustomerPartialDeliveryNotSaved,
+    SalesPolicy.deliveryCharges => l10n.billingCustomerDeliveryChargesNotSaved,
+  };
+
+  /// The group was saved, and this policy was not.
+  String groupNotSaved(AppLocalizations l10n) => switch (this) {
+    SalesPolicy.partialDelivery => l10n.customerGroupPartialDeliveryNotSaved,
+    SalesPolicy.deliveryCharges => l10n.customerGroupDeliveryChargesNotSaved,
+  };
+}
 
 /// The words of the three choices, as the menu holds them.
 enum _Choice {
@@ -49,11 +86,18 @@ enum _Choice {
 /// The menu: inherit, allow or stop. [above] is what the level gets when it says nothing; null while it is not known.
 class _PolicyMenu extends StatelessWidget {
   const _PolicyMenu({
+    required this.policy,
     required this.fieldKey,
     required this.own,
     required this.above,
     required this.onChanged,
+    this.offersAllow = true,
   });
+
+  final SalesPolicy policy;
+
+  /// Whether the level can allow what a level above stops.
+  final bool offersAllow;
 
   /// The key of the menu itself; each choice is keyed by it and its word.
   final String fieldKey;
@@ -71,12 +115,13 @@ class _PolicyMenu extends StatelessWidget {
     final change = onChanged;
     return AppDropdownField<_Choice>(
       key: ValueKey(fieldKey),
-      label: l10n.partialDeliveryField,
+      label: policy.name(l10n),
       value: _Choice.of(allowed: own),
       items: [
-        (_Choice.inherit, _inheritedText(l10n, above)),
-        (_Choice.allow, l10n.partialDeliveryAllow),
-        (_Choice.stop, l10n.partialDeliveryStop),
+        (_Choice.inherit, policy._inherited(l10n, above)),
+        // a word already said is shown, whoever said it
+        if (offersAllow || (own ?? false)) (_Choice.allow, policy._allow(l10n)),
+        (_Choice.stop, policy._stop(l10n)),
       ],
       itemKey: (choice) => ValueKey('$fieldKey-${choice.name}'),
       onChanged: change == null ? null : (choice) => change(choice?.allowed),
@@ -84,16 +129,18 @@ class _PolicyMenu extends StatelessWidget {
   }
 }
 
-/// The partial delivery of an order being edited: what its customer gives is read from the server.
-class OrderPartialDeliveryField extends ConsumerWidget {
-  const OrderPartialDeliveryField({
+/// The [policy] of an order being edited: what its customer gives is read from the server.
+class OrderPolicyField extends ConsumerWidget {
+  const OrderPolicyField({
     super.key,
+    required this.policy,
     required this.workspaceId,
     required this.subjectId,
     required this.own,
     required this.onChanged,
   });
 
+  final SalesPolicy policy;
   final String workspaceId;
 
   /// The order's customer; null before one is chosen, when the business's word holds.
@@ -108,9 +155,10 @@ class OrderPartialDeliveryField extends ConsumerWidget {
     padding: const EdgeInsets.only(top: AppSpacing.md),
     // recorder-key-exempt: hands the callback on; the menu inside carries its key
     child: _PolicyMenu(
-      fieldKey: 'order-partial-delivery',
+      policy: policy,
+      fieldKey: 'order-${policy.slug}',
       own: own,
-      above: ref.watch(partialDeliveryProvider(_orderPolicyKey(workspaceId, subjectId))).value, // empty-ok: not read, the control says only that it inherits
+      above: ref.watch(salesPolicyProvider(policy, _orderPolicyKey(workspaceId, subjectId))).value, // empty-ok: not read, the control says only that it inherits
       onChanged: onChanged,
     ),
   );
@@ -123,10 +171,11 @@ SalesPolicyKey _orderPolicyKey(String workspaceId, String? subjectId) => (
   id: subjectId,
 );
 
-/// The partial delivery of one goods line of an order being edited, under the order's own word [order].
-class LinePartialDeliveryField extends ConsumerWidget {
-  const LinePartialDeliveryField({
+/// The [policy] of one goods line of an order being edited, under the order's own word [order].
+class LinePolicyField extends ConsumerWidget {
+  const LinePolicyField({
     super.key,
+    required this.policy,
     required this.index,
     required this.workspaceId,
     required this.subjectId,
@@ -134,6 +183,8 @@ class LinePartialDeliveryField extends ConsumerWidget {
     required this.own,
     required this.onChanged,
   });
+
+  final SalesPolicy policy;
 
   /// The line's place in the form, from 0.
   final int index;
@@ -149,12 +200,15 @@ class LinePartialDeliveryField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final customer = ref.watch(partialDeliveryProvider(_orderPolicyKey(workspaceId, subjectId))).value; // empty-ok: not read, the control says only that it inherits
+    final customer = ref.watch(salesPolicyProvider(policy, _orderPolicyKey(workspaceId, subjectId))).value; // empty-ok: not read, the control says only that it inherits
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
       // recorder-key-exempt: hands the callback on; the menu inside carries its key
       child: _PolicyMenu(
-        fieldKey: 'order-line-$index-partial-delivery',
+        policy: policy,
+        // the server charges no line of an order that is stopped: a line can only be taken out
+        offersAllow: policy != SalesPolicy.deliveryCharges,
+        fieldKey: 'order-line-$index-${policy.slug}',
         own: own,
         above: (customer ?? (order == null ? null : PartialDelivery.standard))?.under(SalesPolicySource.order, own: order),
         onChanged: onChanged,
@@ -164,7 +218,10 @@ class LinePartialDeliveryField extends ConsumerWidget {
 }
 
 /// What a person chose for a customer or a group in an open form, until it is saved.
-class PartialDeliveryChoice {
+class SalesPolicyChoice {
+  /// One for each policy, nothing chosen yet.
+  static Map<SalesPolicy, SalesPolicyChoice> each() => {for (final policy in SalesPolicy.values) policy: SalesPolicyChoice()};
+
   bool _touched = false;
   bool? _own;
 
@@ -184,11 +241,12 @@ class PartialDeliveryChoice {
   void saved() => _touched = false;
 }
 
-/// The partial delivery of a customer or a group in its form: the stored word is read from the server, what is chosen
+/// The [policy] of a customer or a group in its form: the stored word is read from the server, what is chosen
 /// waits in [choice] for the form's save.
-class PartyPartialDeliveryField extends ConsumerWidget {
-  const PartyPartialDeliveryField({
+class PartyPolicyField extends ConsumerWidget {
+  const PartyPolicyField({
     super.key,
+    required this.policy,
     required this.workspaceId,
     required this.party,
     required this.above,
@@ -196,6 +254,7 @@ class PartyPartialDeliveryField extends ConsumerWidget {
     required this.onChanged,
   });
 
+  final SalesPolicy policy;
   final String workspaceId;
 
   /// The customer or the group; its id is null while it is being made.
@@ -203,7 +262,7 @@ class PartyPartialDeliveryField extends ConsumerWidget {
 
   /// The level it inherits from: the group a customer is in as the form stands, else the business.
   final ({SalesPolicyScope scope, String? id}) above;
-  final PartialDeliveryChoice choice;
+  final SalesPolicyChoice choice;
 
   /// Told that [choice] changed.
   final VoidCallback onChanged;
@@ -211,14 +270,15 @@ class PartyPartialDeliveryField extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     AsyncValue<PartialDelivery> read(({SalesPolicyScope scope, String? id}) of) =>
-        ref.watch(partialDeliveryProvider((workspaceId: workspaceId, scope: of.scope, id: of.id)));
+        ref.watch(salesPolicyProvider(policy, (workspaceId: workspaceId, scope: of.scope, id: of.id)));
     final stored = party.id == null ? null : read(party);
     // the stored word is changed only once it was read, so nothing is overwritten unseen
     final open = stored == null || stored.hasValue;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
       child: _PolicyMenu(
-        fieldKey: '${party.scope.name}-partial-delivery',
+        policy: policy,
+        fieldKey: '${party.scope.name}-${policy.slug}',
         own: choice.touched ? choice.own : stored?.value?.own, // empty-ok: not read, the control is locked
         above: read(above).value, // empty-ok: not read, the control says only that it inherits
         onChanged: open

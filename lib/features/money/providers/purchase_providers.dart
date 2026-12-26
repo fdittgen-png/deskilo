@@ -12,6 +12,7 @@ import 'supplier_providers.dart' show shownWithSuppliers;
 
 // #4512 -- the business's expense categories are read where a purchase is filed
 export 'accounting_export_profile_providers.dart';
+export 'charge_code_providers.dart';
 export 'expense_category_providers.dart';
 export 'payment_term_profile_providers.dart';
 export 'service_category_providers.dart';

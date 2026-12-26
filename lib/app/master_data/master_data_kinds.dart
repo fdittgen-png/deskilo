@@ -86,6 +86,13 @@ enum MasterDataKind {
   feeBands(MasterDataGroup.catalogue, Routes.billing, Icons.stacked_bar_chart_outlined, [WorkspaceFeature.moneyTab]),
   // #4718 -- every membership, pass and single use the business sells, on one page
   useCatalogue(MasterDataGroup.catalogue, Routes.useCatalogue, Icons.style_outlined, [WorkspaceFeature.useCatalogue]),
+  // the freight, packing and handling a quote or an order can carry
+  deliveryCharges(
+    MasterDataGroup.catalogue,
+    Routes.moneyChargeCodes,
+    Icons.local_shipping_outlined,
+    [WorkspaceFeature.salesOrders, WorkspaceFeature.deliveryCharges],
+  ),
   places(
     MasterDataGroup.placesAndStock,
     Routes.stockPlaces,
@@ -272,6 +279,7 @@ enum MasterDataKind {
     supplierContactRoles => l10n.supplierContactRolesTitle,
     customers => l10n.billingCustomersTitle,
     customerGroups => l10n.customerGroupsTitle,
+    deliveryCharges => l10n.documentChargesTitle,
     bankAccounts => l10n.bankAccountsTitle,
     chartOfAccounts => l10n.bookChartPageTitle,
     spaceRentalFees => l10n.spaceRentalFeesTitle,
@@ -310,6 +318,7 @@ enum MasterDataKind {
     supplierContactRoles => l10n.masterDataSupplierContactRolesDesc,
     customers => l10n.masterDataCustomersDesc,
     customerGroups => l10n.customerGroupsSubtitle,
+    deliveryCharges => l10n.chargeCodesSubtitle,
     bankAccounts => l10n.bankAccountsSubtitle,
     chartOfAccounts => l10n.masterDataBookChartDesc,
     spaceRentalFees => l10n.masterDataSpaceRentalDesc,
@@ -330,6 +339,13 @@ enum MasterDataKind {
     feeBands => l10n.masterDataFeeBandsDesc,
     useCatalogue => l10n.useCatalogueSubtitle,
     sites => l10n.masterDataSitesDesc,
+  };
+
+  /// The everyday words that lead to the kind beside its name, separated by commas; empty for a kind found by its name
+  /// alone.
+  String searchWords(AppLocalizations l10n) => switch (this) {
+    deliveryCharges => l10n.searchWordsFunctionDeliveryCharges,
+    _ => '',
   };
 
   /// Whether this kind's screen opens for someone holding [held] where

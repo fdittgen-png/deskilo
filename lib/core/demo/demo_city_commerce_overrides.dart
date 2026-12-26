@@ -9,6 +9,7 @@ import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart';
 import '../../features/money/providers/business_receivables_providers.dart';
+import '../../features/money/providers/charge_code_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
@@ -29,7 +30,14 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
 import '../time/clock.dart';
 import 'data/customer_kpi_repository.dart';
-import 'data/demo_orders_domain.dart' show defaultDeliveryModeOf, orderDiscountMost, partialDeliveryOfBusiness;
+import 'data/demo_document_charges.dart';
+import 'data/demo_orders_domain.dart'
+    show
+        SalesPolicyScope,
+        defaultDeliveryModeOf,
+        deliveryChargesOfBusiness,
+        orderDiscountMost,
+        partialDeliveryOfBusiness;
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
@@ -65,6 +73,17 @@ DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
     reservations: fixture.spaceReservations.at(key),
     now: fixture.seededAt,
     closureDays: fixture.workspaces.closureDays,
+  );
+}
+
+/// The delivery charges of the open space's quotes and orders: its kinds of charge, and what its customers say of them.
+DemoDocumentCharges _documentCharges(Ref ref, DemoFixture fixture) {
+  final customers = fixture.stores.at(demoOpenSpace(ref)).billingCustomers;
+  return DemoDocumentCharges(
+    on: () => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.deliveryCharges),
+    codes: (workspaceId) => ref.read(chargeCodeRepositoryProvider).list(workspaceId),
+    heldFor: (workspaceId, subjectId) =>
+        customers.policies.holdsCharges(workspaceId, SalesPolicyScope.customer, subjectId),
   );
 }
 
@@ -113,6 +132,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
         // whether orders may be delivered in parts, as the space's settings say
         ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider)))
+        // whether they bear delivery charges
+        ..policies.businessCharges = (() => deliveryChargesOfBusiness(ref.read(activeSettingsProvider)))
         // and how the goods of a new quote or order change hands
         ..handoverMode = (() => defaultDeliveryModeOf(ref.read(activeSettingsProvider))),
     ),
@@ -152,7 +173,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       )
         ..validity = (() => QuoteValidity.fromSettings(ref.read(activeSettingsProvider)))
         // each line at the space's configured price, as its order's
-        ..linePrices = ref.watch(linePriceReaderProvider);
+        ..linePrices = ref.watch(linePriceReaderProvider)
+        ..charges = _documentCharges(ref, fixture);
     }),
     // the configured price of a line, from the space's own catalogue, deals and promotions
     linePriceReaderProvider.overrideWith(
@@ -168,6 +190,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         // what its goods lack, from the business's own stock
         ..supplyOf = demoSupplyOf(ref, fixture)
         ..linePrices = ref.watch(linePriceReaderProvider)
+        ..charges = _documentCharges(ref, fixture)
         // the largest discount on an order, as the space's settings say
         ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),
     ),

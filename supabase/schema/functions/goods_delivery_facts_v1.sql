@@ -38,6 +38,7 @@ begin
       from jsonb_array_elements(v_lines) x
       join public.services s on s.workspace_id = p_workspace_id and s.id::text = x #>> '{stock,item_id}'
      where s.tracking <> 'none'), '{}'::jsonb),
-    'delivered', public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id));
+    'delivered', public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id))
+    || public.goods_delivery_unit_codes_json(p_workspace_id, p_source_kind, p_source_id);
 end
 $function$

@@ -11809,6 +11809,12 @@ abstract class AppLocalizations {
   /// **'Title'**
   String get billingCustomerCourtesy;
 
+  /// The customer was saved, its word on the delivery charges was not
+  ///
+  /// In en, this message translates to:
+  /// **'The customer was saved, but not its delivery charges. Save again.'**
+  String get billingCustomerDeliveryChargesNotSaved;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -16367,6 +16373,150 @@ abstract class AppLocalizations {
   /// **'Option effective from (YYYY-MM-DD)'**
   String get chOptionToTaxDate;
 
+  /// Switch: the kind of delivery charge can be used
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get chargeCodeActive;
+
+  /// Under the switch that a delivery charge is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, no document gets it any more; those that carry it keep it.'**
+  String get chargeCodeActiveHint;
+
+  /// Button that makes a new kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Add a delivery charge'**
+  String get chargeCodeAdd;
+
+  /// An amount of a delivery charge is missing, zero or too large
+  ///
+  /// In en, this message translates to:
+  /// **'This amount cannot be used. Give one above zero.'**
+  String get chargeCodeAmountInvalid;
+
+  /// Switch and column: the delivery charge is put on documents without anybody adding it
+  ///
+  /// In en, this message translates to:
+  /// **'Comes by itself'**
+  String get chargeCodeAuto;
+
+  /// Under the switch that a delivery charge comes by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Every quote and order that is delivered gets it when it is saved.'**
+  String get chargeCodeAutoHint;
+
+  /// Field and column: the short word of a kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get chargeCodeCode;
+
+  /// Under the field of the code of a delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 20 characters. It cannot be changed later.'**
+  String get chargeCodeCodeHint;
+
+  /// The code of a delivery charge is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Give a code of up to 20 characters.'**
+  String get chargeCodeCodeInvalid;
+
+  /// Another delivery charge has the code
+  ///
+  /// In en, this message translates to:
+  /// **'Another delivery charge has this code.'**
+  String get chargeCodeCodeTaken;
+
+  /// Field: the net value of the goods from which the delivery charge is not made
+  ///
+  /// In en, this message translates to:
+  /// **'Free from this value of goods before VAT'**
+  String get chargeCodeFreeFrom;
+
+  /// Under the field of the value from which a delivery charge is free
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to charge it always.'**
+  String get chargeCodeFreeFromHint;
+
+  /// Field and column: the name of a delivery charge as a document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the document'**
+  String get chargeCodeName;
+
+  /// The name of a delivery charge is missing or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Give a name of up to 80 characters.'**
+  String get chargeCodeNameInvalid;
+
+  /// Title of the form of a new kind of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'New delivery charge'**
+  String get chargeCodeNewTitle;
+
+  /// A delivery charge could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery charge was not saved. Try again.'**
+  String get chargeCodeNotSaved;
+
+  /// State of a kind of delivery charge that is no longer used
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off'**
+  String get chargeCodeOff;
+
+  /// Field: the VAT rate a delivery charge has of its own
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate'**
+  String get chargeCodeRate;
+
+  /// A delivery charge with a rate of its own names none that is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VAT rate that is in use.'**
+  String get chargeCodeRateMissing;
+
+  /// A delivery charge was changed by somebody else since it was opened
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery charge changed since you opened it. Close it and open it again; nothing was saved.'**
+  String get chargeCodeStale;
+
+  /// Field and column: how a delivery charge is taxed
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get chargeCodeVat;
+
+  /// Choice: the delivery charge has a VAT rate of its own instead of that of the goods
+  ///
+  /// In en, this message translates to:
+  /// **'A rate of its own'**
+  String get chargeCodeVatOwn;
+
+  /// The list of the kinds of delivery charge is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery charges yet.'**
+  String get chargeCodesEmpty;
+
+  /// Under the title of the page of the kinds of delivery charge
+  ///
+  /// In en, this message translates to:
+  /// **'The freight, packing and handling your quotes and orders can carry'**
+  String get chargeCodesSubtitle;
+
   /// #4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.
   ///
   /// In en, this message translates to:
@@ -20170,6 +20320,12 @@ abstract class AppLocalizations {
   /// **'Another customer group already has this code.'**
   String get customerGroupCodeTaken;
 
+  /// The customer group was saved, its word on the delivery charges was not
+  ///
+  /// In en, this message translates to:
+  /// **'The group was saved, but not its delivery charges. Save again.'**
+  String get customerGroupDeliveryChargesNotSaved;
+
   /// the page of the customer groups: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
@@ -21111,6 +21267,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Carrier: {carrier}'**
   String deliveryCarrierLine(String carrier);
+
+  /// Choice of an order, a customer or a customer group: its orders get delivery charges
+  ///
+  /// In en, this message translates to:
+  /// **'Charged'**
+  String get deliveryChargesPolicyAllow;
+
+  /// First choice of the delivery charges of a line, an order, a customer or a customer group: the level above charges them; source is that level
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: charged ({source})'**
+  String deliveryChargesPolicyInheritedAllowed(String source);
+
+  /// First choice of the delivery charges of a line, an order, a customer or a customer group: the level above stops them; source is that level
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited: not charged ({source})'**
+  String deliveryChargesPolicyInheritedStopped(String source);
+
+  /// Choice of a line, an order, a customer or a customer group: no delivery charges
+  ///
+  /// In en, this message translates to:
+  /// **'Not charged'**
+  String get deliveryChargesPolicyStop;
 
   /// #4561 the delivery note
   ///
@@ -23895,17 +24075,95 @@ abstract class AppLocalizations {
   /// **'No address yet'**
   String get documentBuyerNoAddress;
 
+  /// button that opens the list of the delivery charges of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Add a charge'**
+  String get documentChargeAdd;
+
+  /// field: the amount of a delivery charge a person typed, without VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Amount before VAT'**
+  String get documentChargeAmount;
+
+  /// under a delivery charge the server added: why it has no field for its amount
+  ///
+  /// In en, this message translates to:
+  /// **'Comes by itself; worked out when the document is saved.'**
+  String get documentChargeAutomatic;
+
+  /// a save is refused because a delivery charge lacks something; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'the delivery charge “{label}” is not complete'**
+  String documentChargeIncomplete(String label);
+
+  /// a delivery charge that comes by itself was asked for again; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'“{label}” comes with the next save.'**
+  String documentChargeNextSave(String label);
+
+  /// one part of a delivery charge shared over several VAT rates; both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} at {rate}'**
+  String documentChargePart(String amount, String rate);
+
+  /// a save is refused because of a delivery charge; label is its name, source the level that stops it
+  ///
+  /// In en, this message translates to:
+  /// **'“{label}” was not saved: delivery charges are stopped ({source}).'**
+  String documentChargeRefused(String label, String source);
+
+  /// tooltip of the button that takes a delivery charge off the document; label is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{label}”'**
+  String documentChargeRemove(String label);
+
   /// a quote or order is not saved: a delivery charge a person typed stands where a level stops delivery charges; number is the position of the line and arrives formatted, source names the level
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are stopped ({source})'**
   String documentChargeStopped(String number, String source);
 
+  /// how a delivery charge is taxed: at the rates of the goods it goes with
+  ///
+  /// In en, this message translates to:
+  /// **'VAT as on the goods'**
+  String get documentChargeVatFollows;
+
+  /// how a delivery charge is taxed: at one rate; rate arrives formatted with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}'**
+  String documentChargeVatOwn(String rate);
+
   /// a quote or order is not saved: it has a delivery charge a person typed and the feature is off; number is the position of the line and arrives formatted
   ///
   /// In en, this message translates to:
   /// **'line {number}: delivery charges are switched off'**
   String documentChargesOff(String number);
+
+  /// the block of the delivery charges when they are stopped; source names the level, for example customer or customer group
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery charges here: stopped by the {source}.'**
+  String documentChargesStoppedBy(String source);
+
+  /// On a quote or an order with a typed delivery charge while the business has the function switched off, and as the refusal of its save
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges are switched off here. Remove the charge to save the document.'**
+  String get documentChargesSwitchedOff;
+
+  /// title of the block under the lines of a quote or an order with its freight, packing and handling
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges'**
+  String get documentChargesTitle;
 
   /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
   ///
@@ -95960,6 +96218,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A name has 1 to 60 characters.'**
   String get stockReasonNameMalformed;
+
+  /// Refusal: a customer's code can only be asked for on each unit delivered while it is the preferred code for that article.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the preferred code can be asked for on each unit. Make this code the preferred one, or stop asking for it on each unit.'**
+  String get stockReasonNeedsPreferred;
 
   /// #4521 supplier item purchasing terms: stockReasonNotAMultiple
   ///

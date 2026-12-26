@@ -6,13 +6,14 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 import 'package:meta/meta.dart';
 
+import 'document_charge.dart';
 import 'document_handover.dart';
 
 /// The header of a quote revision, as it is read and as a save names it. The server merges what is sent key by key
 /// into the stored header, so a key this app does not know is kept without being sent back.
 @immutable
 class QuoteHeader {
-  const QuoteHeader({this.requestedOn, this.handover = const DocumentHandover()});
+  const QuoteHeader({this.requestedOn, this.handover = const DocumentHandover(), this.chargesDeclined});
 
   /// Reads the `header` of a revision; none (a server before the header store) is the empty header.
   factory QuoteHeader.fromJson(Object? raw) => QuoteHeader(
@@ -21,6 +22,7 @@ class QuoteHeader {
       null => null,
     },
     handover: DocumentHandover.of(JsonReader.orEmpty(raw, context: 'quote header').json),
+    chargesDeclined: DocumentCharge.declinedOf(JsonReader.orEmpty(raw, context: 'quote header').raw(DocumentCharge.declinedKey)),
   );
 
   /// The header key of the day wanted, as the server names it (also in what it refuses).
@@ -32,6 +34,9 @@ class QuoteHeader {
   /// How the goods change hands and where they go.
   final DocumentHandover handover;
 
+  /// The codes of the charges somebody removed; null: the header does not say, and the server keeps what it has.
+  final List<String>? chargesDeclined;
+
   /// The header as `save_customer_quote_draft_v1` takes it as `p_header`. The day is always named: the server keeps
   /// the stored day when the key is absent, and only a null takes it away.
   Map<String, Object?> toWire() => {
@@ -40,5 +45,6 @@ class QuoteHeader {
       final day? => isoDay(day),
       null => null,
     },
+    DocumentCharge.declinedKey: ?chargesDeclined,
   };
 }
