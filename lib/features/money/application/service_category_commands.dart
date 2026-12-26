@@ -59,17 +59,21 @@ class ServiceCategoryCommands {
   /// Every category of [workspaceId], active and retired.
   Future<List<ServiceCategory>> categories(String workspaceId) => _repository.categories(workspaceId);
 
-  /// A new category (no [id]) or the new name of [id], with what [activity] changes of the activity it is.
+  /// A new category (no [id]) or the new name of [id], with what [activity] changes of the activity it is. [requestId] is
+  /// the id of a save that may be sent again after an answer that did not come; without one each call is a save of its own.
   Future<ServiceCategoryProblem?> save(
     String workspaceId, {
     String? id,
     required String label,
     Map<String, Object?> activity = const {},
+    String? requestId,
   }) => _do(
     'save service category failed',
     () async {
-      await _repository.save(workspaceId, id: id, label: label.trim(), activity: activity, requestId: newRequestId());
+      final request = requestId ?? newRequestId();
+      await _repository.save(workspaceId, id: id, label: label.trim(), activity: activity, requestId: request);
     },
+    requestId: requestId,
   );
 
   /// Retires [id], or brings it back.
@@ -94,11 +98,13 @@ class ServiceCategoryCommands {
     },
   );
 
-  Future<ServiceCategoryProblem?> _do(String message, Future<void> Function() action) async {
+  /// Runs [action] and answers why it was not done, or null. [requestId] is given when the same id may be sent again.
+  Future<ServiceCategoryProblem?> _do(String message, Future<void> Function() action, {String? requestId}) async {
     final problem = await guardSave(
       domain: 'money',
       message: message,
       action: action,
+      requestId: requestId,
       problem: (e) => switch (serverErrorDetails(e)) {
         _taken => ServiceCategoryProblem.nameTaken.name,
         _required => ServiceCategoryProblem.nameRequired.name,

@@ -14,6 +14,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
   static const moneyServiceCategories = 'user.money.service.categories';
+
+  /// The part of the service categories about one that is an activity: its kind, words, rooms, people and booking rules.
+  static const moneyServiceCategoryActivity = 'user.money.service.categories.activity';
   static const moneyAccountingExportProfiles =
       'user.money.accounting.export.profiles';
   static const moneyVatFilingProfiles = 'user.money.vat.filing.profiles';

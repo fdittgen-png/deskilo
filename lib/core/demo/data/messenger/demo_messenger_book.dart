@@ -33,6 +33,9 @@ class DemoMessengerBook {
   /// #4845 -- the hosts' answer to a first inquiry, by space: the Demo answers, as its guide says.
   final inquiryAnswers = <String, ({String host, String body})>{};
 
+  /// Refuses a message into a conversation of the space while its members do not write to each other; null: never.
+  void Function()? requireSpaceMessages;
+
   /// #4845 -- whether the person looking may answer message requests (the hosts); null: everyone.
   bool Function()? seesRequests;
 

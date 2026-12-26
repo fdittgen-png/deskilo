@@ -9929,6 +9929,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get businessActivitiesHint =>
+      'Kreuzen Sie alles an, was Ihr Unternehmen gibt. Jede Aktivität wird eine Leistungskategorie mit eigenen Wörtern. Räume, Lehrkräfte und Buchungsregeln legen Sie später unter Leistungskategorien fest.';
+
+  @override
+  String businessActivitiesNotSaved(String names) {
+    return 'Nicht gespeichert: $names. Der Grund steht jeweils daneben.';
+  }
+
+  @override
+  String get businessActivitiesTitle => 'Welche Aktivitäten bieten Sie an?';
+
+  @override
+  String businessActivityNameWithKind(String starter, String kind) {
+    return '$starter ($kind)';
+  }
+
+  @override
+  String get businessActivityThere => 'Schon vorhanden';
+
+  @override
   String get businessContractCommitmentsIntro =>
       'Was der Vertrag zu jedem Termin erwartet und die ihm zugeordneten Rechnungen des Lieferanten. Eine zugeordnete Rechnung ersetzt ihre Erwartung: sie fügt nie einen zweiten Betrag hinzu.';
 
@@ -10102,6 +10122,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String businessKindInvoicesWait(String country) {
     return 'Rechnungen warten, bis diese App den nationalen Kanal nutzen kann ($country).';
   }
+
+  @override
+  String get businessKindIsSaved => 'Die Art des Geschäfts ist gespeichert.';
 
   @override
   String businessKindKeepPlaces(int floors) {
@@ -22266,11 +22289,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureWhenOffValidationChain =>
-      'Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+      'Die gespeicherte Reihenfolge der Freigaben und das Recht des Inhabers, die eigene Handlung freizugeben, gelten weiter; nur ihre Auswahl entfällt.';
 
   @override
   String get featureWhenOffValidationScopes =>
-      'Die in einer Regel benannten Personen prüfen weiter, bis Sie diese Regel neu speichern; nur ihre Auswahl entfällt.';
+      'Die in einer Regel benannten Personen prüfen weiter; nur ihre Auswahl entfällt.';
 
   @override
   String get featureWhenOffVatCounterparty =>
@@ -46800,6 +46823,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Umsatzsteuer dieser Ausgabe wird nicht angenommen: Wählen Sie einen Steuersatz dieses Unternehmens und geben Sie von einem Lieferanten im Ausland berechnete Umsatzsteuer nur als Satz und Betrag des Belegs an.';
 
   @override
+  String refusalFunctionOff(String function) {
+    return 'Die Funktion „$function“ ist in diesem Unternehmen ausgeschaltet.';
+  }
+
+  @override
+  String refusalFunctionOffAskOwner(String function) {
+    return 'Die Funktion „$function“ ist in diesem Unternehmen ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
   String get refusalInboxAlreadyHere => 'Diese Rechnung ist schon im Eingang.';
 
   @override
@@ -55025,6 +55058,168 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionSaveFailed => 'Es konnte nicht gespeichert werden.';
+
+  @override
+  String get sessionStarterAdults => 'Erwachsene';
+
+  @override
+  String get sessionStarterAdvanced => 'Fortgeschrittene';
+
+  @override
+  String get sessionStarterBaking => 'Backen';
+
+  @override
+  String get sessionStarterBallet => 'Ballett';
+
+  @override
+  String get sessionStarterBallroom => 'Gesellschaftstanz';
+
+  @override
+  String get sessionStarterBasics => 'Grundlagen';
+
+  @override
+  String get sessionStarterBeard => 'Bart';
+
+  @override
+  String get sessionStarterBeginners => 'Anfänger';
+
+  @override
+  String get sessionStarterCareer => 'Beruf';
+
+  @override
+  String get sessionStarterCatchingUp => 'Lernstoff aufholen';
+
+  @override
+  String get sessionStarterChildren => 'Kinder';
+
+  @override
+  String get sessionStarterClassic => 'Klassische Massage';
+
+  @override
+  String get sessionStarterColour => 'Farbe';
+
+  @override
+  String get sessionStarterConversation => 'Konversation';
+
+  @override
+  String get sessionStarterCouples => 'Paare';
+
+  @override
+  String get sessionStarterDrawing => 'Zeichnen';
+
+  @override
+  String get sessionStarterEndurance => 'Ausdauer';
+
+  @override
+  String get sessionStarterExamPreparation => 'Prüfungsvorbereitung';
+
+  @override
+  String get sessionStarterExerciseTherapy => 'Bewegungstherapie';
+
+  @override
+  String get sessionStarterFaceCare => 'Gesichtspflege';
+
+  @override
+  String get sessionStarterFirstAssessment => 'Erstbefund';
+
+  @override
+  String get sessionStarterFirstConsultation => 'Erstgespräch';
+
+  @override
+  String get sessionStarterFollowUp => 'Folgetermine';
+
+  @override
+  String get sessionStarterGroups => 'Gruppen';
+
+  @override
+  String get sessionStarterGuitar => 'Gitarre';
+
+  @override
+  String get sessionStarterHairCare => 'Haarpflege';
+
+  @override
+  String get sessionStarterHairRemoval => 'Haarentfernung';
+
+  @override
+  String get sessionStarterHaircut => 'Haarschnitt';
+
+  @override
+  String get sessionStarterHomeworkHelp => 'Hausaufgabenhilfe';
+
+  @override
+  String get sessionStarterIndividual => 'Einzelsitzungen';
+
+  @override
+  String get sessionStarterIntermediate => 'Fortgeschrittene Anfänger';
+
+  @override
+  String get sessionStarterMakeUp => 'Schminken';
+
+  @override
+  String get sessionStarterManicure => 'Maniküre';
+
+  @override
+  String get sessionStarterManualTherapy => 'Manuelle Therapie';
+
+  @override
+  String get sessionStarterMobility => 'Beweglichkeit';
+
+  @override
+  String get sessionStarterModern => 'Moderner Tanz';
+
+  @override
+  String get sessionStarterNailArt => 'Nageldesign';
+
+  @override
+  String get sessionStarterPainting => 'Malen';
+
+  @override
+  String get sessionStarterPedicure => 'Pediküre';
+
+  @override
+  String get sessionStarterPersonal => 'Persönliche Entwicklung';
+
+  @override
+  String get sessionStarterPiano => 'Klavier';
+
+  @override
+  String get sessionStarterPottery => 'Töpfern';
+
+  @override
+  String get sessionStarterRelaxation => 'Entspannung';
+
+  @override
+  String get sessionStarterRoadSigns => 'Verkehrszeichen';
+
+  @override
+  String get sessionStarterSelfDefence => 'Selbstverteidigung';
+
+  @override
+  String get sessionStarterSewing => 'Nähen';
+
+  @override
+  String get sessionStarterShave => 'Rasur';
+
+  @override
+  String get sessionStarterSinging => 'Gesang';
+
+  @override
+  String get sessionStarterSports => 'Sport';
+
+  @override
+  String get sessionStarterStrength => 'Kraft';
+
+  @override
+  String get sessionStarterStyling => 'Frisuren';
+
+  @override
+  String get sessionStarterTeams => 'Teams';
+
+  @override
+  String get sessionStarterWeight => 'Gewicht';
+
+  @override
+  String get sessionStarterWorldCuisine => 'Küchen der Welt';
 
   @override
   String sessionSubscriptionCancelledFrom(String date) {

@@ -13,6 +13,7 @@ begin
   if not public.has_permission(p_workspace_id, 'operateKiosk') then
     raise exception 'not an admin of this workspace' using errcode = 'DKN01';
   end if;
+  perform public.require_feature(p_workspace_id, 'qrBadges');
   if not exists (select 1 from public.members
                   where id = p_member_id and workspace_id = p_workspace_id
                     and status = 'active' and not is_kiosk) then

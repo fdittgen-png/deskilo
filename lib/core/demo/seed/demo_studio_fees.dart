@@ -19,6 +19,7 @@ import '../data/purchase_repository.dart';
 import '../demo_space_ids.dart' show demoStudioSpaceId;
 import 'demo_course_features.dart';
 import 'demo_session_seed.dart';
+import 'demo_studio_activities.dart' show demoStudioLanguageServices, demoStudioTutorSupplier;
 import 'demo_studio_class_worth.dart';
 import 'demo_studio_given_by.dart';
 import 'demo_studio_history_seed.dart';
@@ -134,10 +135,13 @@ FeeBooks demoStudioFeeBooks(DemoStudioHistory history) => FeeBooks(
   sessions: () => demoStudioGivenSessions(history),
   engagements: () => demoPractitionerEngagements[demoStudioSpaceId]!,
   suppliers: () => [
-    for (final s in [demoStudioEmilSupplier, demoStudioDaliaSupplier]) FeeSupplier(id: s.id, name: s.name),
+    for (final s in [demoStudioEmilSupplier, demoStudioDaliaSupplier, demoStudioTutorSupplier])
+      FeeSupplier(id: s.id, name: s.name),
   ],
   practitionerNames: {for (final p in demoSessionPractitioners[demoStudioSpaceId]!) p.id: p.displayName},
-  serviceNames: {for (final s in [...demoBrightonClasses, ...demoBrightonAppointments]) s.id: s.name},
+  serviceNames: {
+    for (final s in [...demoBrightonClasses, ...demoBrightonAppointments, ...demoStudioLanguageServices]) s.id: s.name,
+  },
   bills: InMemoryFeeBills(),
   worthOf: (id) => demoStudioSessionWorth(history, id),
 );

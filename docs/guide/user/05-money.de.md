@@ -980,6 +980,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
 - Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
 - Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
+- In jeder Liste stehen die Karten und Mitgliedschaften des Studios zusammen unter der [Aktivität](help:user.money.service.categories.activity), für die sie gelten, nach den Einträgen des Coworkings. Ebenso stehen sie, wenn eine Karte verkauft oder ein Platz in einem Kurs mit einer Karte gekauft wird.
 
 <!-- anchor: user.money.expense.categories -->
 ### Ausgabenkategorien
@@ -1027,6 +1028,21 @@ Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der ö
 - Im Blatt einer bereits geführten Leistung ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück.
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### Eine Kategorie, die eine Aktivität ist
+
+Ist **Kurse und Termine** eingeschaltet, kann eine Kategorie eine Aktivität sein: etwas, das Sie unterrichten oder behandeln, etwa Yoga, Französisch oder Massage. Tippen Sie auf die Kategorie oder auf **Neue Kategorie**. Unter dem Namen hat ihr Blatt vier Teile. Jeder darf leer bleiben, und was leer ist, bleibt so, wie es im Unternehmen gilt.
+
+- **Art der Aktivität** ist eine der angebotenen Arten, zum Beispiel **Sprachschule** oder **Praxis für Physiotherapie**, und bringt die Wörter dieser Art mit. Mit **Keine: eine Kategorie wie jede andere** bleibt die Kategorie ein Name.
+- **Eigene Wörter** sagen, wie diese Aktivität ihre Kurse nennt, wer sie gibt und wer kommt, in der Sprache, in der die App beim Tippen steht. Ein leeres Feld behält das Wort, das darin steht.
+- **Räume und Lehrkräfte** sagt, wo die Aktivität stattfindet und wer sie gibt. Ist nichts gewählt, sind es **Alle Räume** und **Alle, die ihre Leistungen geben**.
+- **Buchungsregeln** sagt, wann die Buchung öffnet und schließt, bis wann abgesagt wird, was eine späte Absage oder ein Fehlen kostet, wie viele mindestens teilnehmen, wie viele Plätze eine Person bucht und ob es eine Warteliste gibt. Unter jedem Feld steht die Regel des Unternehmens; füllen Sie nur aus, was hier anders ist.
+
+Jede Leistung der Kategorie spricht dann die Wörter ihrer Aktivität: auf der Karte eines Kurses, auf der Buchungsseite, auf der Teilnehmerliste und in den Hinweisen. In einem Unternehmen, das Yoga und Nachhilfe gibt, hat die Nachhilfe eine Nachhilfekraft und Lernende, das Yoga eine Lehrkraft und Teilnehmende. Ein Kurs oder Termin steht nur in den Räumen seiner Aktivität und bei ihren Personen: Eine andere Wahl wird nicht gespeichert, und der Grund steht beim Raum oder bei der Person. Karten stehen zusammen unter der Aktivität, für die sie gelten.
+
+**Siehe auch:** [Karten und Mitgliedschaften](help:user.sessions.products) · [Kursräume](help:user.sessions.rooms) · [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Exportprofile der Buchhaltung
 

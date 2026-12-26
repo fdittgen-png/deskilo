@@ -16,6 +16,9 @@ begin
   if not public.is_owner_of(v_subject.workspace_id) then
     raise exception 'not the owner of this workspace' using errcode = 'DKN01';
   end if;
+  if p_status <> 'none' then
+    perform public.require_feature(v_subject.workspace_id, 'coOwner');
+  end if;
   if v_subject.is_owner then
     raise exception 'owners need no co-owner status';
   end if;

@@ -5,6 +5,7 @@ Die erste Frage der Einrichtung betrifft weder Etagen noch Tarife: Sie lautet **
 
 In diesem Kapitel:
 - [Was für ein Unternehmen ist es?](help:setup.kind.choose)
+- [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities)
 - [Was ein Unternehmen ohne Plätze nicht bekommt](help:setup.kind.without-places)
 - [Ein durchgespieltes Beispiel: eine Praxis ohne Plätze](help:setup.kind.example)
 
@@ -34,7 +35,7 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 
 1. Öffnen Sie [Workspace](app:/workspace-settings?section=business) oder den Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?** und wählen Sie eine Art. Ist das Unternehmen mehreres, kreuzen Sie unter **Es ist auch … (optional)** weitere Arten an.
-3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Tippen Sie dann auf **Das nehmen**.
+3. Lesen Sie die beiden Listen **Kommt dazu** und **Fällt weg**. Jede Zeile ist angekreuzt: Nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten. Was eine Zeile braucht oder was mit ihr wegfällt, steht darunter. Ein **Laden** wählt hier auch seine Art. Gibt das Unternehmen Kurse oder Termine, steht unter den Listen [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities) Tippen Sie dann auf **Das nehmen**.
 
 **Listen aus einem anderen Programm?** Das fragt der Einrichtungsassistent an seinem Ende, wenn Sie etwas übernehmen dürfen. Von dort geht es zu [Daten aus einer Datei übernehmen](app:/settings/master-data/files): Ihre Kunden, Lieferanten und Waren kommen aus Tabellen, und jede Zeile wird geprüft, bevor etwas geschrieben wird ([so geht es](help:user.money.from-file)). Rechnungen, die Ihre Kunden noch nicht bezahlt haben, werden nicht übernommen. Ziehen Sie sie im alten System ein, bis sie bezahlt sind; in DesKilo beginnen Sie mit einer leeren Liste der Rechnungen.
 
@@ -51,6 +52,29 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - Ein **Verein** schlägt außerdem Nachrichten, das **Mitgliederverzeichnis**, die **Mitgliedsseite**, die **Dokumentbibliothek** und den **Ereignis-Tab** vor, aber keinen Zahlungsanbieter, keine öffentliche Seite und keine Angebote.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](help:user.workspace.settings.business-kind) · [Ganze Prozesse ein- oder ausschalten](help:user.features.processes)
+
+<!-- anchor: setup.kind.activities -->
+### Welche Aktivitäten bieten Sie an?
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten, dass die App die Wörter dessen spricht, was Sie unterrichten oder behandeln. Wo **Kurse und Termine** und **Leistungskategorien** eingeschaltet sind oder dazukommen, fragt das Blatt **Was für ein Unternehmen ist es?** auch nach Ihren Aktivitäten. Jede angekreuzte wird eine Kategorie Ihrer Leistungen mit eigenen Wörtern.
+
+**Schritte**
+
+1. Gehen Sie unter den beiden Listen zu **Welche Aktivitäten bieten Sie an?** Die Arten der Aktivität stehen unter **Studio**, **Praxis** und **Salon**; die zu Ihrer gewählten Art sind schon aufgeklappt.
+2. Kreuzen Sie jede an, die Sie anbieten, zum Beispiel **Sprachschule** und **Musikschule**.
+3. Kreuzen Sie unter einer angekreuzten Art die Kategorien an, mit denen Sie beginnen möchten, etwa **Anfänger** und **Konversation** (optional).
+4. Tippen Sie auf **Das nehmen**.
+
+**Gut zu wissen**
+
+- Was das Unternehmen hat, ist angekreuzt und zeigt **Schon vorhanden**. Hier wird nichts weggenommen und nichts doppelt angelegt.
+- Ist der Name einer Anfangskategorie schon für eine andere Art in Gebrauch, bekommt die neue ihre Art dahinter, etwa *Anfänger (Kampfsportschule)*. Ihr Kästchen zeigt es, bevor Sie speichern.
+- Lässt sich eine nicht speichern, steht der Grund an ihrem Kästchen. Was gespeichert wurde, bleibt gespeichert, und Sie können es noch einmal versuchen.
+- Räume, Personen und Buchungsregeln kommen später, in [der Kategorie selbst](help:user.money.service.categories.activity). Eine Aktivität ohne Kästchen legen Sie dort mit **Neue Kategorie** an.
+
+**Siehe auch:** [Leistungskategorien](help:user.money.service.categories) · [Als Sitzung angeboten](help:user.money.services.session)
 
 <!-- anchor: setup.kind.without-places -->
 ### Was ein Unternehmen ohne Plätze nicht bekommt

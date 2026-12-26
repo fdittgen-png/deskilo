@@ -21,8 +21,12 @@ final class ShownNoMore extends WhenOff {
 
 /// A stored rule or value goes on working although nobody can edit it any more.
 final class KeepsApplying extends WhenOff {
-  /// [what] names what keeps applying, then what goes.
-  const KeepsApplying(super.what);
+  /// [what] names what keeps applying, then what goes; [functions] refuse to change it.
+  const KeepsApplying(super.what, {this.functions = const []});
+
+  /// The functions of the database that refuse a new or another choice while the switch is off; empty where only the app
+  /// hides the editor. A function that takes the choice away or ends it goes on and stands here only for the other half.
+  final List<String> functions;
 }
 
 /// The server refuses [functions] while the switch is off.

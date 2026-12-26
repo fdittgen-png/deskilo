@@ -193,7 +193,8 @@ select is(current_setting('t.l2')::jsonb->'data'->'additions', public.setup_leve
           'the additions reach the assistant whole, with what each needs and what stands in for it');
 select is(pg_temp.unnamed('list_setup_levels', public.setup_level_catalogue()
             || jsonb_build_object('current_additions', public.setup_current_additions('{}'::jsonb, 'FR'))),
-          array['catalogue_version'], 'of the levels and the additions only the version of their list is kept back');
+          array['catalogue_version', 'ends'],
+          'of the levels and the additions only the version of their list and what a level can only end are kept back');
 select ok(current_setting('t.p5')::jsonb->'data'->'gaps' @> '[{"addition": "teachers", "needs": {"feature": "sessions"}}]',
           'and the assistant reads which addition lacks what');
 select is(current_setting('t.p3')::jsonb->'error'->>'code', 'secret_in_app_only',

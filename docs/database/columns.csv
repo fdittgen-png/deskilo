@@ -2304,6 +2304,7 @@ public,freelance_projects,table,18,supply,text,false,,,,false,,"The kind of serv
 public,freelance_projects,table,19,vat_rate_id,uuid,false,,,,false,public.vat_rates.id,The rate its invoice lines ask for; empty means the default rate of the business.
 public,freelance_projects,table,20,cost_budget,"numeric(16,4)",false,,,,false,,"What the project may cost before VAT, for whoever manages purchases."
 public,freelance_projects,table,21,revision,integer,true,1,,,false,,Goes up with every save of the project; a save names the one it read.
+public,freelance_projects,table,22,closed_on,date,false,,,,false,,The day the project was closed; empty while it is open.
 public,goods_deliveries,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,goods_deliveries,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,goods_deliveries,table,3,source_kind,text,true,,,,false,,
@@ -2323,6 +2324,8 @@ public,goods_deliveries,table,16,carrier_name,text,false,,,,false,,
 public,goods_deliveries,table,17,tracking_code,text,false,,,,false,,
 public,goods_deliveries,table,18,tracked_at,timestamp with time zone,false,,,,false,,
 public,goods_deliveries,table,19,tracked_by_member_id,uuid,false,,,,false,,
+public,goods_deliveries,table,20,delivered_on,date,false,,,,false,,"The day the goods left, as the delivery says it; empty on a delivery from before, whose day is that of delivered_at."
+public,goods_deliveries,table,21,request_digest,text,false,,,,false,,What the request asked for: the same request id with other contents is refused. Empty on a delivery from before.
 public,goods_delivery_lines,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,goods_delivery_lines,table,2,workspace_id,uuid,true,,,,false,public.goods_deliveries.workspace_id,
 public,goods_delivery_lines,table,3,delivery_id,uuid,true,,,,false,public.goods_deliveries.id,
@@ -4261,7 +4264,7 @@ public,profiles,table,38,week_start,text,true,'locale'::text,,,false,,
 public,profiles,table,39,whatsapp_typed,text,true,''::text,,,false,,#3650: the WhatsApp number as its owner typed it; whatsapp is its validated international form.
 public,profiles,table,40,subdivision,text,true,''::text,,,false,,#3649 -- the region of the person's address: the code of the country's subdivision
 public,project_entries,table,1,id,uuid,true,,,,true,,
-public,project_entries,table,2,workspace_id,uuid,true,,,,false,public.freelance_projects.workspace_id; public.members.workspace_id,
+public,project_entries,table,2,workspace_id,uuid,true,,,,false,public.services.workspace_id; public.freelance_projects.workspace_id; public.members.workspace_id,
 public,project_entries,table,3,project,uuid,true,,,,false,public.freelance_projects.id,
 public,project_entries,table,4,kind,text,true,,,,false,,
 public,project_entries,table,5,label,text,true,,,,false,,
@@ -4282,6 +4285,12 @@ public,project_entries,table,19,modified_by_user,uuid,false,,,,false,,
 public,project_entries,table,20,cost_net,"numeric(14,4)",false,,,,false,,
 public,project_entries,table,21,worker,uuid,false,,,,false,public.members.id,"The member of the business who does the work, or who is on the team; being named gives no right."
 public,project_entries,table,22,done_on,date,false,,,,false,,The day an event was done; empty while it is open.
+public,project_entries,table,23,billable,boolean,true,true,,,false,,Whether the customer is invoiced for this time or sale; its cost counts either way.
+public,project_entries,table,24,invoice_line,uuid,false,,,,false,,The line of the draft this work stands on; empty on work that was put on a draft before lines were kept.
+public,project_entries,table,25,quantity,numeric,false,,,,false,,How many units a sale has; empty is one. The price and the cost are those of one unit.
+public,project_entries,table,26,unit,text,false,,,,false,,"The unit of the quantity of a sale; empty is the item's own, or a piece."
+public,project_entries,table,27,item,uuid,false,,,,false,public.item_variants.item_id; public.services.id,The item of the business that was sold; it leaves the stock with the invoice.
+public,project_entries,table,28,variant,uuid,false,,,,false,public.item_variants.id,The variant of the item that was sold.
 public,project_task_links,table,1,workspace_id,uuid,true,,,,false,public.project_tasks.workspace_id; public.project_tasks.workspace_id,
 public,project_task_links,table,2,project,uuid,true,,,,false,public.project_tasks.project; public.project_tasks.project,
 public,project_task_links,table,3,from_task,uuid,true,,,,true,public.project_tasks.id,

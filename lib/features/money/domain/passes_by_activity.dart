@@ -2,7 +2,7 @@
 //
 // The passes of a business under the activity they are limited to, for the pages that show, sell or buy them: which
 // groups there are, in which order, and what stands over each. A page gives the passes it shows and draws the headings.
-import '../../money/domain/service_category.dart';
+import 'service_category.dart';
 
 /// What stands over a group of passes.
 enum PassHeading {

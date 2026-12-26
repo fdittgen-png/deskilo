@@ -13,5 +13,7 @@
     "description": "#2356: refusalVatRateVersioned"
   },
   "refusalCalendarRange": "Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.",
-  "refusalRequestOfAnother": "Diese Anfrage wurde von jemand anderem gesendet. Es wurde nichts geändert; starten Sie sie selbst erneut."
+  "refusalRequestOfAnother": "Diese Anfrage wurde von jemand anderem gesendet. Es wurde nichts geändert; starten Sie sie selbst erneut.",
+  "refusalFunctionOff": "Die Funktion „{function}“ ist in diesem Unternehmen ausgeschaltet.",
+  "refusalFunctionOffAskOwner": "Die Funktion „{function}“ ist in diesem Unternehmen ausgeschaltet. Fragen Sie den Inhaber."
 }

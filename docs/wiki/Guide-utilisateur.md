@@ -3634,6 +3634,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
 - Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
 - La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
+- Dans chaque liste, les carnets et les abonnements du studio sont réunis sous l'[activité](#une-catégorie-qui-est-une-activité) à laquelle ils servent, après les entrées du coworking. Il en va de même quand un carnet est vendu, ou qu'une place dans un cours est achetée avec un carnet.
 
 <!-- anchor: user.money.expense.categories -->
 ### Catégories de dépenses
@@ -3681,6 +3682,21 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 - Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### Une catégorie qui est une activité
+
+Quand **Cours et rendez-vous** est activé, une catégorie peut être une activité : ce que vous enseignez ou soignez, comme le yoga, le français ou le massage. Touchez la catégorie, ou **Nouvelle catégorie**. Sous le nom, sa fiche a quatre parties. Chacune peut rester vide, et ce qui est vide reste comme dans l’entreprise.
+
+- **Type d’activité** est l’un des types proposés, par exemple **École de langues** ou **Cabinet de kinésithérapie**, et apporte les mots de ce type. Avec **Aucun : une catégorie comme les autres**, la catégorie reste un nom.
+- **Mots propres** dit comment cette activité appelle ses cours, qui les donne et qui vient, dans la langue où est l’application pendant que vous écrivez. Un champ vide garde le mot qui s’y lit.
+- **Salles et enseignants** dit où l’activité a lieu et qui la donne. Sans choix, ce sont **Toutes les salles** et **Toutes les personnes qui donnent ses prestations**.
+- **Règles de réservation** dit quand la réservation ouvre et ferme, le délai pour annuler, ce que coûte une annulation tardive ou une absence, le nombre minimum de participants, les places qu’une personne peut réserver et la liste d’attente. La règle de l’entreprise se lit sous chaque champ ; ne remplissez que ce qui diffère ici.
+
+Chaque service de la catégorie parle alors avec les mots de son activité : sur la carte d’un cours, sur la page de réservation, sur la liste d’appel et dans les avis. Dans une entreprise qui donne du yoga et du soutien scolaire, le soutien a un professeur particulier et des élèves, le yoga un professeur et des participants. Un cours ou un rendez-vous n’a lieu que dans les salles de son activité et avec ses personnes : un autre choix n’est pas enregistré, et la raison se lit à la salle ou à la personne. Les cartes sont réunies sous l’activité à laquelle elles servent.
+
+**Voir aussi:** [Cartes et abonnements](#cartes-et-abonnements) · [Salles des séances](#salles-des-séances) · [Quelles séances proposez-vous ?](Guide-de-demarrage#quelles-séances-proposez-vous)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Profils d’export comptable
 
@@ -5448,7 +5464,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), rubrique **Activité**.
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
-3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
+3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**. Si l’entreprise donne des cours ou des rendez-vous, la fiche demande aussi [Quelles séances proposez-vous ?](Guide-de-demarrage#quelles-séances-proposez-vous)
 
 **Bon à savoir**
 
@@ -5665,6 +5681,8 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 Comment la personne travaille pour l'entreprise, chacun avec ses dates ; plusieurs peuvent courir en même temps. Touchez **Ajouter un engagement**, choisissez **Comment la personne travaille ici** — **Propriétaire**, **Salarié** (lié à un membre de l'entreprise), **Indépendant** ou **Mis à disposition par une autre entreprise** (chacun lié à l'un de vos fournisseurs) — et le jour où il commence **À partir du** ; **Terminer** en termine un aujourd'hui. Deux engagements d'un même type ne se chevauchent jamais, mais l'un qui se termine un jour et le suivant qui commence ce jour-là, si. Un indépendant ou une personne mise à disposition demande les **Achats** : tant qu'ils sont désactivés, ces deux choix sont grisés avec la raison. **Aussi salarié** ouvre le membre et **Aussi fournisseur** le fournisseur, pour qui peut les lire : le membre avec le droit sur la paie, le fournisseur avec le droit sur les achats. Une personne d'avant, ou sans engagement, se lit **Non indiqué**. Rien ici ne facture ni ne paie personne. Sous **Prestations de cet engagement**, un engagement peut nommer les prestations que la personne assure à ce titre — salariée pour les cours, indépendante pour les leçons particulières ; aucune choisie les couvre toutes. Pour les changer, terminez l'engagement et ajoutez-en un autre ce jour-là.
 
+Un engagement peut aussi nommer des salles et des horaires, à l'ajout ou plus tard : touchez **Salles et horaires** sur l'engagement. Avec des **Salles** choisies, la personne ne donne de séances à ce titre que dans ces salles ; sans choix, dans **Toutes les salles**. Avec ses propres **Horaires de la semaine**, ce sont eux qui comptent pour les séances données à ce titre ; sinon, ceux de l'intervenant. La ligne de l'engagement nomme alors ses salles et indique **horaires propres**.
+
 **Voir aussi:** [Salles des séances](#salles-des-séances) · [Proposée en séance](#proposée-en-séance)
 
 <!-- anchor: user.sessions.practitioners.waiting -->
@@ -5791,6 +5809,7 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 - La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
 - Avec le **Catalogue des abonnements et carnets** activé, cette page est le catalogue limité à ce qui se compte en séances, et les carnets et abonnements du studio s'y modifient.
+- Quand l'une de vos catégories de services est une [activité](#une-catégorie-qui-est-une-activité), les cartes sont réunies sous l'activité à laquelle elles servent : à la vente, à l'achat d'une place dans un cours, et sur cette page, que le catalogue soit activé ou non. Une carte pour plus d'une activité figure sous **Plusieurs activités**, une carte pour tout sous **Toutes les activités**.
 - Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
 - Deux produits actifs ne sont jamais vendus comme le même article de caisse.
 - Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.

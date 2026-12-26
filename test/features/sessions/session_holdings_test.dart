@@ -58,6 +58,22 @@ void main() {
     );
   });
 
+  test('a pass sold for some categories covers only what is in one of them, one sold for none covers everything', () {
+    HeldEntitlement held(List<String>? categories) => HeldEntitlement.fromRow({
+      ...{'id': 'e', 'sessions_left': 3, 'valid_from': '2026-05-01', 'valid_until': '2026-05-31', 'state': 'active'},
+      'product': {'kind': 'session_pass', 'name': 'Ten', 'sessions': 10, 'category_ids': ?categories},
+    })!;
+    final limited = held(['yoga', 'mat']);
+    expect(limited.categoryIds, {'yoga', 'mat'});
+    expect([for (final c in ['yoga', 'mat', 'languages', '', null]) limited.covers(c)], [true, true, false, false, false]);
+    for (final open in [held(null), held([])]) {
+      expect([for (final c in ['languages', '', null]) open.covers(c)], everyElement(isTrue));
+    }
+    expect(limited.paysFor(today, categoryId: 'yoga'), isTrue);
+    expect(limited.paysFor(today, categoryId: 'languages'), isFalse);
+    expect(limited.paysFor(_d(2026, 6, 1), categoryId: 'yoga'), isFalse, reason: 'it is over that day');
+  });
+
   test('a quota counts its Monday week or its month', () {
     HeldEntitlement membership(SessionQuotaPeriod period) => HeldEntitlement(
       id: 'm',

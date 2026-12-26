@@ -6,6 +6,7 @@
 # English (Status, Name, Total, Description, Version, Server, Demo). A message leaves
 # this file when it is translated; the file only shrinks.
 # The words of the kinds of activity (lexiconWord...) are said the same there: Coach, Trainer, Workshop, Patient, Tutor; so is the kind Coaching.
+# So are some of the categories a kind starts with (sessionStarter...): Piano, Ballet, Conversation, Couples, Endurance, Relaxation, Manicure, Teams.
 de aboutAttribution
 de aboutVersion
 de accessoriesName
@@ -155,6 +156,7 @@ de roleEditorNameFor
 de roomRentFieldStatus
 de salesRevisionTotalPlain
 de servicesName
+de sessionStarterTeams
 de sessionVariantNameCoaching
 de settingsSectionGovernance
 de setupLevelNamePaymentsOnline
@@ -294,6 +296,8 @@ es reportDesignFileTypeLabel
 es reportDesignerZoom
 es reportEditorVisual
 es rolesTitle
+es sessionStarterBallet
+es sessionStarterPiano
 es sessionVariantNameCoaching
 es settingUnitBytes
 es standaloneInvoicePreviewTotal
@@ -501,6 +505,12 @@ fr searchKindPage
 fr servicesDescription
 fr servicesTitle
 fr sessionRosterParticipants
+fr sessionStarterConversation
+fr sessionStarterCouples
+fr sessionStarterEndurance
+fr sessionStarterNailArt
+fr sessionStarterPiano
+fr sessionStarterRelaxation
 fr sessionVariantNameCoaching
 fr settingChoiceCalendarDensityCompact
 fr settingUnitMinutes
@@ -656,6 +666,9 @@ it reportDesignFileTypeLabel
 it reportDesignerZoom
 it reportEditorMarkup
 it reservationCalendarFileName
+it sessionStarterManicure
+it sessionStarterNailArt
+it sessionStarterPedicure
 it sessionVariantNameCoaching
 it settingsSectionGovernance
 it setupLevelNamePaymentsOnline
