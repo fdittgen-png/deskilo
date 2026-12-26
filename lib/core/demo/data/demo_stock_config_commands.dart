@@ -192,7 +192,10 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   };
 
   /// The items the Demo's movements name: their unit and tracking are fixed.
-  static const _withHistory = {'demo-item-beans', 'demo-item-milk', 'demo-item-mugs', 'demo-item-syrup', 'demo-item-cable', 'demo-item-cloths', 'demo-item-postcards'};
+  static const _withHistory = {
+    'demo-item-beans', 'demo-item-milk', 'demo-item-mugs', 'demo-item-syrup', 'demo-item-cable', 'demo-item-cloths',
+    'demo-item-postcards',
+  };
 
   int _next = 1;
 

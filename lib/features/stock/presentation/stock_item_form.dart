@@ -10,6 +10,8 @@ import 'dart:async' show unawaited;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -277,6 +279,7 @@ class _ItemFormDraft {
         label: l10n.stockItemNewName,
         autofocus: start == null,
         enabled: setup.mayServices,
+        help: HelpDot(l10n.stockItemsTitle, anchor: MoneyHelpAnchor.moneyStockItemForm),
       ),
       if (showStock) ...[const FormGap.small(), _uses(refresh)],
       if (sold) ...[const FormGap(), _priceAndRate(context, l10n, refresh)],

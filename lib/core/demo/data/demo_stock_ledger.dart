@@ -110,8 +110,14 @@ List<_Story> get _stories => <_Story>[
   ),
   (n: 3, item: _mugs, stored: '54', enteredUnit: 'piece', entered: '54', reason: 'receipt', daysAgo: 12, to: DemoStockPlace.main, from: null),
   // both lie in the depot, where no journey and no count of the Demo goes
-  (n: 16, item: _postcards, stored: '150', enteredUnit: 'piece', entered: '150', reason: 'receipt', daysAgo: 14, to: DemoStockPlace.depotBack, from: null),
-  (n: 15, item: _cloths, stored: '24', enteredUnit: 'piece', entered: '24', reason: 'receipt', daysAgo: 15, to: DemoStockPlace.depotBack, from: null),
+  (
+    n: 16, item: _postcards, stored: '150', enteredUnit: 'piece', entered: '150', reason: 'receipt', daysAgo: 14,
+    to: DemoStockPlace.depotBack, from: null,
+  ),
+  (
+    n: 15, item: _cloths, stored: '24', enteredUnit: 'piece', entered: '24', reason: 'receipt', daysAgo: 15,
+    to: DemoStockPlace.depotBack, from: null,
+  ),
   (n: 2, item: _milk, stored: '24', enteredUnit: 'l', entered: '24', reason: 'receipt', daysAgo: 16, to: DemoStockPlace.main, from: null),
   (n: 1, item: _beans, stored: '12.5', enteredUnit: 'kg', entered: '12.5', reason: 'receipt', daysAgo: 20, to: DemoStockPlace.main, from: null),
 ];
@@ -207,7 +213,8 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   };
 
   /// #4819 -- named in the language the Demo was entered in.
-  static List<StockItem> get items => [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable, _cloths, _postcards];
+  static List<StockItem> get items =>
+      [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable, _cloths, _postcards];
 
   /// #4350 -- the services turned into items in this session.
   final DemoStockCandidates? candidates;
