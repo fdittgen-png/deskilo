@@ -23139,11 +23139,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverAction => 'Liefern';
 
   @override
+  String get goodsDeliverChange => 'Tag oder Ort ändern';
+
+  @override
+  String get goodsDeliverDayField => 'Geliefert am';
+
+  @override
   String get goodsDeliverDone => 'Geliefert.';
+
+  @override
+  String get goodsDeliverLineNamed =>
+      'Das Dokument nennt bereits, was hinausgeht.';
 
   @override
   String goodsDeliverLineNow(String line) {
     return 'Jetzt liefern: $line';
+  }
+
+  @override
+  String goodsDeliverLot(String lot) {
+    return 'Charge $lot';
+  }
+
+  @override
+  String goodsDeliverLotExpiry(String goods, String day) {
+    return '$goods, läuft ab am $day';
+  }
+
+  @override
+  String goodsDeliverLotQuantity(String goods) {
+    return '$goods · Menge';
+  }
+
+  @override
+  String get goodsDeliverLotsByExpiry =>
+      'Ohne Scan geht die Charge hinaus, die zuerst abläuft.';
+
+  @override
+  String goodsDeliverLotsDiffer(String named, String quantity) {
+    return 'Die Chargen ergeben $named, die Zeile liefert $quantity.';
   }
 
   @override
@@ -23166,7 +23200,101 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie mindestens bei einer Zeile eine Menge ein.';
 
   @override
+  String goodsDeliverOnFrom(String day, String place) {
+    return '$day · ab $place';
+  }
+
+  @override
+  String goodsDeliverPickAt(String line, String why) {
+    return '$line: $why';
+  }
+
+  @override
+  String goodsDeliverPickComplete(String code) {
+    return '$code ist eines zu viel: Alle Stücke der Zeile sind gescannt.';
+  }
+
+  @override
+  String goodsDeliverPickElsewhere(String code) {
+    return '$code liegt an einem anderen Ort.';
+  }
+
+  @override
+  String goodsDeliverPickExpired(String code) {
+    return '$code ist abgelaufen.';
+  }
+
+  @override
+  String goodsDeliverPickGone(String code) {
+    return '$code ist nicht mehr auf Lager.';
+  }
+
+  @override
+  String goodsDeliverPickItemOnly(String code) {
+    return '$code nennt den Artikel, keine Charge und kein Stück.';
+  }
+
+  @override
+  String goodsDeliverPickLiesIn(String code, String place) {
+    return '$code liegt in $place, nicht dort, wo diese Lieferung hinausgeht.';
+  }
+
+  @override
+  String goodsDeliverPickNeedsPiece(String code) {
+    return '$code ist eine Charge. Dieser Artikel geht Stück für Stück hinaus: Scannen Sie jedes Stück.';
+  }
+
+  @override
+  String goodsDeliverPickOther(String code) {
+    return '$code gehört zu einem Artikel, der hier nicht geliefert wird.';
+  }
+
+  @override
+  String goodsDeliverPickTwice(String code) {
+    return '$code steht schon auf der Liste.';
+  }
+
+  @override
+  String goodsDeliverPickUnknown(String code) {
+    return '$code ist hier nicht bekannt.';
+  }
+
+  @override
+  String goodsDeliverPieces(String named, String needed) {
+    return '$named von $needed Stück gescannt';
+  }
+
+  @override
+  String goodsDeliverPiecesMissing(String missing) {
+    return 'Noch fehlende Stücke: $missing. Scannen Sie jedes Stück, das hinausgeht.';
+  }
+
+  @override
+  String get goodsDeliverPiecesNeedStock =>
+      'Einige Artikel werden Stück für Stück geführt. Um die Stücke zu nennen, braucht man das Recht, den Bestand zu sehen: Bitten Sie jemanden mit diesem Recht, die Lieferung einzutragen.';
+
+  @override
+  String goodsDeliverPiecesTooMany(String extra) {
+    return 'Es sind mehr Stücke gescannt, als hinausgehen. Nehmen Sie zurück: $extra.';
+  }
+
+  @override
+  String get goodsDeliverPiecesWhole =>
+      'Diese Menge ist keine ganze Zahl von Stücken.';
+
+  @override
+  String get goodsDeliverPlaceField => 'Ab Lagerort';
+
+  @override
+  String get goodsDeliverPlaceMissing =>
+      'Wählen Sie, ab welchem Lagerort geliefert wird: Am üblichen Ort liegt nichts davon.';
+
+  @override
   String get goodsDeliverQuantity => 'Jetzt gelieferte Menge';
+
+  @override
+  String get goodsDeliverScanField =>
+      'Charge oder Stück scannen oder eintippen';
 
   @override
   String get goodsDeliverSeveralAddresses =>
@@ -23176,11 +23304,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Waren liefern';
 
   @override
+  String goodsDeliverTakeBack(String goods) {
+    return '$goods zurücknehmen';
+  }
+
+  @override
+  String goodsDeliverTakenBack(String place, String goods) {
+    return 'Nicht in $place, daher zurückgenommen: $goods';
+  }
+
+  @override
   String get goodsDeliverToday => 'Heute';
 
   @override
   String goodsDeliverTodayFrom(String place) {
     return 'Heute · ab $place';
+  }
+
+  @override
+  String goodsDeliverWhichLine(String code) {
+    return '$code passt zu mehreren Zeilen. Für welche ist es?';
+  }
+
+  @override
+  String goodsDeliveredOfLot(String lot, String goods) {
+    return '$lot: $goods';
+  }
+
+  @override
+  String goodsDeliveredPieces(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Stücke $codes',
+      one: 'Stück $codes',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -23216,6 +23375,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPickCount =>
       'Nennen Sie genau so viele Stücke oder Chargen, wie diese Position ausliefert.';
+
+  @override
+  String goodsDeliveryRefusalPickElsewhere(String place) {
+    return 'Ein hier genanntes Stück liegt in $place, nicht dort, wo diese Lieferung hinausgeht. Liefern Sie ab $place, oder scannen Sie ein Stück, das hier liegt.';
+  }
+
+  @override
+  String get goodsDeliveryRefusalPickExpired =>
+      'Eine hier genannte Charge oder ein Stück ist abgelaufen und kann nicht geliefert werden. Nehmen Sie es zurück und scannen Sie ein anderes.';
 
   @override
   String get goodsDeliveryRefusalPickNoPieces =>
@@ -50475,6 +50643,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get salesAtOncePieces =>
+      'Einige Artikel werden Stück für Stück geführt: Nennen Sie die Stücke, die hinausgehen.';
+
+  @override
+  String get salesAtOnceRest => 'Ein Teil der Ware ist noch zu liefern.';
+
+  @override
   String salesAtOnceWithVat(String amount) {
     return '$amount inkl. USt.';
   }
@@ -51087,6 +51262,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'mitarbeiter, personal, gehalt, arbeitsvertrag';
+
+  @override
+  String get searchWordsFunctionGoodsDelivery =>
+      'seriennummer, los, warenausgang, ware übergeben';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>

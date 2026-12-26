@@ -124,7 +124,9 @@ ReportBands _deliveryNoteBands(AppLocalizations l10n) {
     continuation: '{{ workspace }} — $title {{ source }}\n---',
     body:
         '{% for line in lines %}{{ line.label }} | {{ line.qty }} · '
-        "${l10n.deliveryNoteLeft('{{ line.left }}')}\n{% endfor %}",
+        "${l10n.deliveryNoteLeft('{{ line.left }}')}\n"
+        // the lots and pieces that left, under the line they are of
+        '{% if line.tracked != nil and line.tracked != "" %}> {{ line.tracked }}\n{% endif %}{% endfor %}',
     footer: _signedFooter,
   );
 }

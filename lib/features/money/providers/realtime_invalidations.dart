@@ -141,7 +141,7 @@ final moneyInvalidations = [
     const ['customer_quotes', 'customer_orders', 'goods_deliveries', 'stock_movements', 'supplier_item_mappings'],
     [salesContributionProvider],
   ),
-  InvalidationContribution(const ['goods_deliveries'], [goodsDeliveriesProvider]),
+  InvalidationContribution(const ['goods_deliveries'], [goodsDeliveriesProvider, goodsDeliveryFactsProvider]),
   InvalidationContribution(
     const ['billing_customers'],
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],

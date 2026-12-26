@@ -85,5 +85,6 @@
   "searchWordsActionNewItem": "produkt, ware, gegenstand",
   "searchWordsActionNewProject": "vorhaben, mandat, einsatz",
   "searchWordsActionInvite": "neue person, kollege, team",
-  "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform"
+  "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",
+  "searchWordsFunctionGoodsDelivery": "seriennummer, los, warenausgang, ware übergeben"
 }

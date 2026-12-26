@@ -35581,17 +35581,65 @@ abstract class AppLocalizations {
   /// **'Deliver'**
   String get goodsDeliverAction;
 
+  /// Button in the delivery sheet that opens the day and the place of the delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Change day or place'**
+  String get goodsDeliverChange;
+
+  /// Date field of the delivery sheet: the day the goods left
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on'**
+  String get goodsDeliverDayField;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
   /// **'Delivered.'**
   String get goodsDeliverDone;
 
+  /// Under a line whose document already names its lot or pieces
+  ///
+  /// In en, this message translates to:
+  /// **'The document already names what leaves.'**
+  String get goodsDeliverLineNamed;
+
   /// the box that takes a line delivered whole into this delivery or leaves it for a later one
   ///
   /// In en, this message translates to:
   /// **'Deliver now: {line}'**
   String goodsDeliverLineNow(String line);
+
+  /// The code of a lot
+  ///
+  /// In en, this message translates to:
+  /// **'Lot {lot}'**
+  String goodsDeliverLot(String lot);
+
+  /// A scanned lot or piece with the day it expires
+  ///
+  /// In en, this message translates to:
+  /// **'{goods}, expires {day}'**
+  String goodsDeliverLotExpiry(String goods, String day);
+
+  /// Quantity field of a scanned lot
+  ///
+  /// In en, this message translates to:
+  /// **'{goods} · quantity'**
+  String goodsDeliverLotQuantity(String goods);
+
+  /// Under a line kept by lots when no lot was scanned
+  ///
+  /// In en, this message translates to:
+  /// **'Without a scan, the lot that expires first leaves.'**
+  String get goodsDeliverLotsByExpiry;
+
+  /// Problem of a line whose scanned lots are not as much as it delivers; both quantities arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The lots come to {named}, the line delivers {quantity}.'**
+  String goodsDeliverLotsDiffer(String named, String quantity);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -35623,11 +35671,131 @@ abstract class AppLocalizations {
   /// **'Type a quantity on at least one line.'**
   String get goodsDeliverNothing;
 
+  /// First line of the delivery sheet once another day was chosen: the day and the place
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · from {place}'**
+  String goodsDeliverOnFrom(String day, String place);
+
+  /// Refusal of a delivery that names the line and what is wrong with it
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: {why}'**
+  String goodsDeliverPickAt(String line, String why);
+
+  /// Problem at the scan field: the line has all its pieces
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is one too many: all pieces of the line are scanned.'**
+  String goodsDeliverPickComplete(String code);
+
+  /// Problem at the scan field: the goods lie in another place than the delivery leaves from
+  ///
+  /// In en, this message translates to:
+  /// **'{code} lies in another place.'**
+  String goodsDeliverPickElsewhere(String code);
+
+  /// The server refused a scanned lot that has expired
+  ///
+  /// In en, this message translates to:
+  /// **'{code} has expired.'**
+  String goodsDeliverPickExpired(String code);
+
+  /// Problem at the scan field: the goods are no longer in stock
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is no longer in stock.'**
+  String goodsDeliverPickGone(String code);
+
+  /// Problem at the scan field: the code names an item, no lot and no piece
+  ///
+  /// In en, this message translates to:
+  /// **'{code} names the item, not a lot or a piece.'**
+  String goodsDeliverPickItemOnly(String code);
+
+  /// Problem of scanned goods that lie in another place than the delivery leaves from, with that place
+  ///
+  /// In en, this message translates to:
+  /// **'{code} lies in {place}, not where this delivery leaves from.'**
+  String goodsDeliverPickLiesIn(String code, String place);
+
+  /// Problem at the scan field: a lot was scanned for an item kept piece by piece
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is a lot. This item leaves piece by piece: scan each piece.'**
+  String goodsDeliverPickNeedsPiece(String code);
+
+  /// Problem at the scan field: the code belongs to an item that is on no line
+  ///
+  /// In en, this message translates to:
+  /// **'{code} belongs to an item that is not delivered here.'**
+  String goodsDeliverPickOther(String code);
+
+  /// Problem at the scan field: the code was scanned before
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is already on the list.'**
+  String goodsDeliverPickTwice(String code);
+
+  /// Problem at the scan field of a delivery
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is not known here.'**
+  String goodsDeliverPickUnknown(String code);
+
+  /// Under a line kept piece by piece: how many of its pieces were scanned
+  ///
+  /// In en, this message translates to:
+  /// **'{named} of {needed} pieces scanned'**
+  String goodsDeliverPieces(String named, String needed);
+
+  /// Problem of a line kept piece by piece whose pieces are not all scanned
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces still missing: {missing}. Scan every piece that leaves.'**
+  String goodsDeliverPiecesMissing(String missing);
+
+  /// Sentence of the delivery sheet in place of the scan field, for a person without the right to see the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Some goods here are kept piece by piece. To name the pieces, a person needs the right to see the stock: ask someone who has it to enter this delivery.'**
+  String get goodsDeliverPiecesNeedStock;
+
+  /// Problem of a line with more scanned pieces than it delivers
+  ///
+  /// In en, this message translates to:
+  /// **'More pieces are scanned than leave. Take back: {extra}.'**
+  String goodsDeliverPiecesTooMany(String extra);
+
+  /// Problem of a quantity that is no whole number of pieces
+  ///
+  /// In en, this message translates to:
+  /// **'This quantity is no whole number of pieces.'**
+  String get goodsDeliverPiecesWhole;
+
+  /// Choice of the delivery sheet: the stock place the goods leave from
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get goodsDeliverPlaceField;
+
+  /// Problem of the place of a delivery: its goods lie in several places and none of them is the usual one
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the goods leave from: none of them lie in the usual place.'**
+  String get goodsDeliverPlaceMissing;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
   /// **'Quantity delivered now'**
   String get goodsDeliverQuantity;
+
+  /// Field of the delivery sheet for the code of a lot or a piece, typed or scanned
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or type a lot or a piece'**
+  String get goodsDeliverScanField;
 
   /// In the delivery sheet, above the lines grouped by address.
   ///
@@ -35641,6 +35809,18 @@ abstract class AppLocalizations {
   /// **'Deliver goods'**
   String get goodsDeliverSheetTitle;
 
+  /// Tooltip of the button that takes a scanned lot or piece off the list
+  ///
+  /// In en, this message translates to:
+  /// **'Take back {goods}'**
+  String goodsDeliverTakeBack(String goods);
+
+  /// Said after the place of a delivery was changed: the scanned goods that do not lie there were taken off the list
+  ///
+  /// In en, this message translates to:
+  /// **'Not in {place}, so taken back: {goods}'**
+  String goodsDeliverTakenBack(String place, String goods);
+
   /// the first line of the delivery sheet: the delivery is made today; the place the goods leave from is not known
   ///
   /// In en, this message translates to:
@@ -35652,6 +35832,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today · from {place}'**
   String goodsDeliverTodayFrom(String place);
+
+  /// Asked when a scanned code fits several lines of the delivery
+  ///
+  /// In en, this message translates to:
+  /// **'{code} fits several lines. Which one is it for?'**
+  String goodsDeliverWhichLine(String code);
+
+  /// What left of one lot on a delivery: the lot with its day of expiry, then its quantity or its pieces
+  ///
+  /// In en, this message translates to:
+  /// **'{lot}: {goods}'**
+  String goodsDeliveredOfLot(String lot, String goods);
+
+  /// The pieces that left on a delivery, by the code of each
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Piece {codes}} other{Pieces {codes}}}'**
+  String goodsDeliveredPieces(int count, String codes);
 
   /// the title of a document's goods once nothing of them is left to deliver
   ///
@@ -35706,6 +35904,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name exactly as many pieces or lots as this line delivers.'**
   String get goodsDeliveryRefusalPickCount;
+
+  /// Refusal of a delivery: a piece named for a line lies in another place, whose code is shown
+  ///
+  /// In en, this message translates to:
+  /// **'A piece named here lies in {place}, not where this delivery leaves from. Deliver from {place}, or scan a piece that lies here.'**
+  String goodsDeliveryRefusalPickElsewhere(String place);
+
+  /// Refusal of a delivery: a lot or a piece named for a line is past its day
+  ///
+  /// In en, this message translates to:
+  /// **'A lot or piece named here has expired and cannot be delivered. Take it back and scan another one.'**
+  String get goodsDeliveryRefusalPickExpired;
 
   /// Refusal of a delivery: a single piece was named for an item that is tracked by lot, not piece by piece
   ///
@@ -77021,6 +77231,18 @@ abstract class AppLocalizations {
   /// **'The order was not made. {why}'**
   String salesAtOnceOrderMissing(String why);
 
+  /// Why the one press stopped before the delivery: a line is kept piece by piece and its pieces are not named
+  ///
+  /// In en, this message translates to:
+  /// **'Some goods are kept piece by piece: name the pieces that leave.'**
+  String get salesAtOncePieces;
+
+  /// Why the one press stopped after a delivery entered by hand: part of the goods was left out of it
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the goods is still to be delivered.'**
+  String get salesAtOnceRest;
+
   /// an invoice total that holds VAT; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
@@ -77890,6 +78112,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'staff, salary, wages, payroll, work contract'**
   String get searchWordsFunctionEmployees;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Goods deliveries"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'serial number, batch, hand over goods, dispatch'**
+  String get searchWordsFunctionGoodsDelivery;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Credit notes for invoices"; words a person would type, not a translation
   ///

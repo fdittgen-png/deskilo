@@ -1,16 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // An accepted quote with three goods, and the orders and deliveries one press makes of it, whose answers can be lost.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/features/money/application/customer_order_commands.dart';
 import 'package:deskilo/features/money/application/deliver_and_invoice.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/delivery_facts.dart';
+import 'package:deskilo/features/money/domain/delivery_picks.dart' show DeliveryExtras;
 import 'package:deskilo/features/money/domain/goods_delivery.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' show ClientException;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 /// The error of a request whose answer did not come.
 final _lost = ClientException('the connection was closed');
@@ -32,6 +36,9 @@ class LosingOrders extends FakeCustomerOrderRepository {
 
   /// The commands that were carried out.
   final done = <String>[];
+
+  /// The service dates the invoices were prepared with.
+  final serviceDates = <DateTime>[];
 
   Future<T> _answer<T>(String command, Future<T> Function() act) async {
     final value = await act();
@@ -62,6 +69,7 @@ class LosingOrders extends FakeCustomerOrderRepository {
     required DateTime serviceDate,
     required DateTime dueOn,
   }) async {
+    serviceDates.add(serviceDate);
     final prep = await super.prepareInvoice(workspaceId, orderId, serviceDate: serviceDate, dueOn: dueOn);
     return QuoteConversionPrep(
       draftRevision: prep.draftRevision,
@@ -107,6 +115,12 @@ class LosingDeliveries implements GoodsDeliveryPort {
   /// What the next delivery is refused with.
   Exception? refuse;
 
+  /// How the lines are tracked, by line id; a line kept piece by piece is refused without its pieces, as the server does.
+  Map<String, LineTracking> tracked = const {};
+
+  /// Whether the facts of a delivery cannot be read.
+  bool factsLost = false;
+
   /// What left of each line.
   Map<String, ExactQuantity> taken(String orderId, String? invoiceId) {
     final sum = <String, ExactQuantity>{};
@@ -130,16 +144,32 @@ class LosingDeliveries implements GoodsDeliveryPort {
     String sourceId, {
     required Map<String, ExactQuantity> lines,
     required String requestId,
+    DeliveryExtras extras = const DeliveryExtras(),
   }) async {
     if (refuse case final refusal?) throw refusal;
+    for (final MapEntry(key: line, value: quantity) in lines.entries) {
+      final how = tracked[line];
+      if (how != null && how.byPiece && !how.named && how.piecesOf(quantity) != extras.picks[line]?.length) {
+        throw const PostgrestException(message: 'the pieces are not named', code: DkCode.dkj11);
+      }
+    }
     final replayed = made.containsKey(requestId);
-    final delivery = made[requestId] ??= GoodsDelivery(id: 'd${made.length + 1}', deliveredAt: AtOnceDesk.day, lines: lines);
+    final delivery = made[requestId] ??= GoodsDelivery(
+      id: 'd${made.length + 1}',
+      deliveredAt: AtOnceDesk.day,
+      deliveredOn: extras.day,
+      lines: lines,
+    );
     if (lose) {
       lose = false;
       throw _lost;
     }
     return DeliveryMade(deliveryId: delivery.id, replayed: replayed);
   }
+
+  @override
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async =>
+      factsLost ? throw _lost : DeliveryFacts(today: AtOnceDesk.day, lines: tracked);
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
