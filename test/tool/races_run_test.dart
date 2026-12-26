@@ -115,7 +115,6 @@ void main() {
       ),
       (
         'till_last_lot_race.sh',
-        'composed_item_race.sh',
         'concurrency=failure\nflags=success\nmcp=success\nposted=success\n',
       ),
       (

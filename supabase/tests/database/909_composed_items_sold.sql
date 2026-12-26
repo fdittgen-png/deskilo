@@ -255,8 +255,8 @@ insert into public.purchase_orders (id, workspace_id, year, number, supplier_id,
 insert into public.purchase_order_lines (workspace_id, order_id, line_no, service_id, description, quantity, unit, unit_price_cents) values
   (pg_temp.u(101), pg_temp.u(501), 1, pg_temp.u(301), '', 2, 'piece', 1200);
 update public.purchase_orders set state = 'sent', sent_at = now(), sent_via = 'print' where id = pg_temp.u(501);
-select matches(pg_temp.run_as(pg_temp.u(1), format('select public.record_receipt_and_put_away_v1(%L, %L, %s, current_date, %L::jsonb, ''dock'', %L, %L::jsonb)::text',
-    pg_temp.u(101), pg_temp.u(501), (select revision from public.purchase_orders where id = pg_temp.u(501)), '[{"line_no": 1, "quantity": 1}]', pg_temp.u(966),
+select matches(pg_temp.run_as(pg_temp.u(1), format('select public.record_receipt_and_put_away_v1(%L, %L, %s, %L, %L::jsonb, ''dock'', %L, %L::jsonb)::text',
+    pg_temp.u(101), pg_temp.u(501), (select revision from public.purchase_orders where id = pg_temp.u(501)), public.workspace_today(pg_temp.u(101)), '[{"line_no": 1, "quantity": 1}]', pg_temp.u(966),
     jsonb_build_array(jsonb_build_object('line_no', 1, 'quantity', 1, 'location_id', pg_temp.place('MAIN'))))), '^ERR DKG11 .*composition_not_stocked', 'nor put away from a purchase');
 
 -- a component's lot past its date is not taken, though it is the first to expire
