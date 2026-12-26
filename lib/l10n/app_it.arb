@@ -22725,7 +22725,7 @@
   "projectsBookingGone": "La prenotazione è stata annullata o non esiste più.",
   "projectsBookingLink": "Collega questa prenotazione a un progetto",
   "projectsBookingLinkHere": "Collega questa prenotazione al progetto",
-  "projectsBookingMoved": "La prenotazione ha ora altri orari.",
+  "projectsBookingMoved": "{state}. La prenotazione ha ora altri orari.",
   "projectsBookingNotAllowed": "Non può prenotare spazi in questa azienda.",
   "projectsBookingNotOnTeam": "Non fa parte del team di questo progetto.",
   "projectsBookingNotYours": "La prenotazione è di un’altra persona.",

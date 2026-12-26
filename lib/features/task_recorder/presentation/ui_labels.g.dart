@@ -3694,7 +3694,6 @@ Map<String, _Getter> _part5() => {
   'privacyOutcomeRetained': (l) => l.privacyOutcomeRetained,
   'privacySpaceNoticeAcknowledge': (l) => l.privacySpaceNoticeAcknowledge,
   'processOperationsDesc': (l) => l.processOperationsDesc,
-  'projectsBookingMoved': (l) => l.projectsBookingMoved,
   'projectsChoiceServedLater': (l) => l.projectsChoiceServedLater,
   'projectsRunsOpen': (l) => l.projectsRunsOpen,
   'projectsStartRemove': (l) => l.projectsStartRemove,

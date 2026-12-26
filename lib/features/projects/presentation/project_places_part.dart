@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
@@ -62,17 +63,7 @@ class _ProjectPlacesPartState extends ConsumerState<ProjectPlacesPart> {
     if (among.length == 1) return among.single;
     return showAppDialog<ProjectPlaceTarget>(
       context: context,
-      builder: (c) => SimpleDialog(
-        title: Text(c.l10n.projectsKindProject),
-        children: [
-          for (final target in among)
-            SimpleDialogOption(
-              key: ValueKey('project-place-target-${target.id}'),
-              onPressed: () => Navigator.pop(c, target),
-              child: Text(target.title),
-            ),
-        ],
-      ),
+      builder: (_) => ProjectPlaceChoice(among: among),
     );
   }
 
@@ -89,7 +80,7 @@ class _ProjectPlacesPartState extends ConsumerState<ProjectPlacesPart> {
     if (_busy) return;
     final target = await _choose(among);
     if (target == null || !mounted) return;
-    final w = ref.read(currentWorkspaceProvider).value?.id;
+    final w = ref.read(currentWorkspaceProvider).settled?.id;
     if (w == null) return;
     setState(() => _busy = true);
     final l10n = context.l10n;
@@ -117,7 +108,7 @@ class _ProjectPlacesPartState extends ConsumerState<ProjectPlacesPart> {
   @override
   Widget build(BuildContext context) {
     final places = ref.watch(projectPlacesProvider);
-    final w = ref.watch(currentWorkspaceProvider).value?.id;
+    final w = ref.watch(currentWorkspaceProvider).settled?.id;
     if (places == null || w == null || widget.targets.isEmpty || !places.offered(ref)) return const SizedBox.shrink();
     final l10n = context.l10n, calendar = ref.watch(businessCalendarProvider);
     final today = projectDay(projectToday(calendar, ref.watch(clockProvider).now()));
@@ -200,4 +191,26 @@ class _ProjectPlacesPartState extends ConsumerState<ProjectPlacesPart> {
       ),
     );
   }
+}
+
+/// Asks which project of [among] a place is for; closes with the one tapped.
+@visibleForTesting
+class ProjectPlaceChoice extends StatelessWidget {
+  const ProjectPlaceChoice({super.key, required this.among});
+
+  /// The projects that can take it.
+  final List<ProjectPlaceTarget> among;
+
+  @override
+  Widget build(BuildContext context) => SimpleDialog(
+    title: Text(context.l10n.projectsKindProject),
+    children: [
+      for (final target in among)
+        SimpleDialogOption(
+          key: ValueKey('project-place-target-${target.id}'),
+          onPressed: () => Navigator.pop(context, target),
+          child: Text(target.title),
+        ),
+    ],
+  );
 }

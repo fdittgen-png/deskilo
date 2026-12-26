@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -18,7 +19,7 @@ import '../providers/project_places.dart';
 import 'member_time_form.dart' show memberTimeTables;
 import 'member_time_words.dart';
 import 'project_booking_line.dart';
-import 'project_entry_card.dart' show confirmEntryRemoval;
+import 'project_entry_card.dart' show confirmEntryRemoval, projectBookingOpener;
 
 /// How far the [booking] of the event [task] is, and the way to take the event out where the member made it.
 class MemberTaskBooking extends ConsumerStatefulWidget {
@@ -36,9 +37,10 @@ class _MemberTaskBookingState extends ConsumerState<MemberTaskBooking> {
 
   /// Takes the event out once the member agreed; its booking is offered to the projects again.
   Future<void> _remove() async {
-    final w = ref.read(currentWorkspaceProvider).value?.id;
+    final w = ref.read(currentWorkspaceProvider).settled?.id;
     if (_busy || w == null) return;
-    if (!await confirmEntryRemoval(context, ref, booking: widget.booking) || !mounted) return;
+    final open = projectBookingOpener(ref, widget.booking);
+    if (!await confirmEntryRemoval(context, booking: widget.booking, open: open) || !mounted) return;
     setState(() => _busy = true);
     final l10n = context.l10n;
     try {

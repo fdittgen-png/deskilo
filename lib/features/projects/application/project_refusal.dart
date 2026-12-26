@@ -251,50 +251,43 @@ bool projectWorkerGone(Object error) => switch (projectRefusalOf(error)) {
 /// Why a booking became no event of its project.
 enum ProjectBookingRefusal {
   /// Somebody decides about it still.
-  undecided,
+  undecided(RefusedField.reservation, {'undecided'}),
 
   /// It was cancelled.
-  cancelled,
+  cancelled(RefusedField.reservation, {'cancelled'}),
 
   /// It is no booking of this business any more.
-  unknown,
+  gone(RefusedField.reservation, {'unknown'}),
 
   /// It belongs to somebody else.
-  notTheirs,
+  notTheirs(null, {'booking'}),
 
   /// The business books no places, or the person may not.
-  mayNotBook,
+  mayNotBook(null, {'feature', 'right'}),
 
   /// The person is not on the team of the project.
-  notOnTeam,
+  notOnTeam(null, {'team'}),
 
   /// It lies before the project begins or after it ends.
-  outsideProject,
+  outsideProject(RefusedField.day, {'outside_project'}),
 
   /// The project takes no new work.
-  closed;
+  closed(RefusedField.project, {'closed'});
+
+  const ProjectBookingRefusal(this.field, this.wires);
+
+  /// The field the server names; null where it refuses the person and not a field.
+  final RefusedField? field;
+
+  /// The server's names of the reason.
+  final Set<String> wires;
 
   /// What [error] refused; null for any other failure.
   static ProjectBookingRefusal? of(Object error) {
-    if (serverErrorCode(error) == DkCode.dkn01) {
-      return switch (_detailOf(error)?.stringOrNull('reason')) {
-        'booking' => notTheirs,
-        'feature' || 'right' => mayNotBook,
-        'team' => notOnTeam,
-        _ => null,
-      };
-    }
-    return switch (projectRefusalOf(error)) {
-      (field: RefusedField.reservation, :final reason, digits: _, entries: _) => switch (reason) {
-        'undecided' => undecided,
-        'cancelled' => cancelled,
-        'unknown' => unknown,
-        _ => null,
-      },
-      (field: RefusedField.day, reason: 'outside_project', digits: _, entries: _) => outsideProject,
-      (field: RefusedField.project, reason: 'closed', digits: _, entries: _) => closed,
-      _ => null,
-    };
+    final refused = projectRefusalOf(error), person = serverErrorCode(error) == DkCode.dkn01;
+    if (!person && refused == null) return null;
+    final reason = person ? _detailOf(error)?.stringOrNull('reason') : refused!.reason;
+    return values.where((v) => v.field == (person ? null : refused!.field) && v.wires.contains(reason)).firstOrNull;
   }
 }
 

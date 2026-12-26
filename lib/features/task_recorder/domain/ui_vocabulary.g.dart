@@ -20032,7 +20032,6 @@ const Set<String> uiLabelKeys = {
   'projectsBookingGone',
   'projectsBookingLink',
   'projectsBookingLinkHere',
-  'projectsBookingMoved',
   'projectsBookingNotAllowed',
   'projectsBookingNotOnTeam',
   'projectsBookingNotYours',

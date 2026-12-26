@@ -21,10 +21,14 @@ import 'standing_bookings.dart';
 
 /// Fills [projectPlacesProvider] in for the whole app.
 final projectPlacesFromApp = projectPlacesProvider.overrideWithValue(
-  const ProjectPlaces(
+  ProjectPlaces(
     offered: mayBookPlaces,
     reserve: _reserve,
-    open: _open,
+    // the page is read again after the sheet: the booking may have changed there
+    open: (context, ref, booking) => unawaited(() async {
+      await openReservationById(context, ref, booking);
+      if (context.mounted) await savedTo(ref, const ['project_entries', 'reservations']);
+    }()),
     standing: _standing,
     readAgain: _readAgain,
   ),
@@ -38,12 +42,6 @@ bool mayBookPlaces(WidgetRef ref) =>
 /// Opens the booking page for the project.
 void _reserve(BuildContext context, {required String project, required DateTime day, required bool fromTime}) =>
     context.go(ProjectReserveAsk.fresh(project: project, fromTime: fromTime).addressOn(day));
-
-/// Opens the sheet of a booking over the page, and reads the page again after it: the booking may have changed there.
-void _open(BuildContext context, WidgetRef ref, String booking) => unawaited(() async {
-  await openReservationById(context, ref, booking);
-  if (context.mounted) await savedTo(ref, const ['project_entries', 'reservations']);
-}());
 
 AsyncValue<List<ProjectPlaceOffer>> _standing(WidgetRef ref, String workspace) =>
     ref.watch(standingBookingsProvider((workspace: workspace, book: seesProjectBook(ref))));

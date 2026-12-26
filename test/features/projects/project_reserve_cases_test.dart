@@ -2,10 +2,14 @@
 //
 // What else can happen to a place reserved for a project: trying again, a booking that waits for a decision, many bookings,
 // one that has nothing to do with the project, and who is offered nothing.
+import 'dart:async';
+
 import 'package:deskilo/app/project_places/project_places_wiring.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart' show demoKesslerProjectId;
+import 'package:deskilo/core/demo/seed/demo_member_time_seed.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/projects/presentation/project_places_part.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/reservations/providers/booking_made_provider.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -59,6 +63,33 @@ void main() {
     await linkBooking(tester, 'project-place-link-$asked');
     expect(find.byKey(offer), findsNothing);
     expect(find.byKey(const ValueKey('project-booking-$asked')), findsOneWidget);
+  });
+
+  testWidgets('with several projects the person says which one the place is for', (tester) async {
+    await pumpDemo(tester, openHub: false);
+    await goTo(tester, openHouseWork);
+    unawaited(
+      Navigator.of(tester.element(find.byKey(const ValueKey('project-reserve')))).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const Scaffold(
+            body: SingleChildScrollView(
+              child: ProjectPlacesPart(
+                targets: [
+                  (id: demoOpenHouseId, title: 'Open house', starts: '2020-01-01', ends: null),
+                  (id: fittingOut, title: 'Fitting out', starts: '2020-01-01', ends: null),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await pressKey(tester, 'project-reserve');
+    expect(find.byType(ProjectPlaceChoice), findsOneWidget);
+    await pressKey(tester, 'project-place-target-$fittingOut');
+    expect(pathOf(tester), '/reserve');
+    expect(demoRouterOf(tester).routeInformationProvider.value.uri.queryParameters['project'], fittingOut);
   });
 
   testWidgets('many bookings without a project do not push its work off the page', (tester) async {

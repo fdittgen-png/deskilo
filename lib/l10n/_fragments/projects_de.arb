@@ -179,7 +179,7 @@
   "projectsBookingCheckedIn": "Am reservierten Platz eingecheckt",
   "projectsBookingCompleted": "Der reservierte Platz wurde genutzt",
   "projectsBookingCancelled": "Die Buchung des Platzes wurde storniert",
-  "projectsBookingMoved": "Die Buchung hat jetzt andere Zeiten.",
+  "projectsBookingMoved": "{state}. Die Buchung hat jetzt andere Zeiten.",
   "projectsBookingOpen": "Buchung öffnen",
   "projectsBookingStays": "Die Buchung des Platzes bleibt. Storniert wird sie nur an der Buchung selbst.",
   "projectsBookingTimes": "Tag und Zeiten kommen aus der Buchung. Ändern Sie sie dort.",

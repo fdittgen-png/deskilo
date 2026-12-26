@@ -32,7 +32,8 @@ class DemoViewer {
           .containsAll({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.projectTime});
 
   /// Whether the open business books places.
-  bool get booksPlaces => _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
+  bool get booksPlaces =>
+      _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
 
   /// Whether they may record their own time on projects.
   bool get recordsTime => permissions.contains(WorkspacePermission.recordProjectTime);
@@ -49,6 +50,12 @@ class DemoViewer {
     WorkspacePermission.issueInvoices,
     WorkspacePermission.manageBillingCustomers,
   }.contains);
+
+  /// Whether they look after everybody's bookings.
+  bool get managesBookings => permissions.contains(WorkspacePermission.manageReservations);
+
+  /// Whether they may book a place for themselves.
+  bool get makesBookings => permissions.contains(WorkspacePermission.makeReservations);
 
   /// Whether they see and change what the business buys, and what it may cost.
   bool get managesPurchases => permissions.contains(WorkspacePermission.managePurchases);

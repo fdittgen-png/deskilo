@@ -22725,7 +22725,7 @@
   "projectsBookingGone": "Die Buchung wurde storniert oder ist nicht mehr da.",
   "projectsBookingLink": "Diese Buchung mit einem Projekt verknüpfen",
   "projectsBookingLinkHere": "Diese Buchung mit dem Projekt verknüpfen",
-  "projectsBookingMoved": "Die Buchung hat jetzt andere Zeiten.",
+  "projectsBookingMoved": "{state}. Die Buchung hat jetzt andere Zeiten.",
   "projectsBookingNotAllowed": "Sie dürfen in diesem Betrieb keine Plätze buchen.",
   "projectsBookingNotOnTeam": "Sie gehören nicht zum Team dieses Projekts.",
   "projectsBookingNotYours": "Die Buchung gehört jemand anderem.",

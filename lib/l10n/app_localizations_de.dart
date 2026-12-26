@@ -43516,7 +43516,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Buchung mit dem Projekt verknüpfen';
 
   @override
-  String get projectsBookingMoved => 'Die Buchung hat jetzt andere Zeiten.';
+  String projectsBookingMoved(String state) {
+    return '$state. Die Buchung hat jetzt andere Zeiten.';
+  }
 
   @override
   String get projectsBookingNotAllowed =>

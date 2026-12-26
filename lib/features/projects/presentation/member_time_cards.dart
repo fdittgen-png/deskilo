@@ -74,7 +74,7 @@ class _MemberTimeCardState extends ConsumerState<MemberTimeCard> {
 
   /// Takes the time out once the member agreed.
   Future<void> _remove() async {
-    if (!await confirmEntryRemoval(context, ref) || !mounted) return;
+    if (!await confirmEntryRemoval(context) || !mounted) return;
     await _change('remove', (actions) => actions.remove(widget.workspaceId, widget.time));
   }
 

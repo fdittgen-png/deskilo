@@ -179,7 +179,7 @@
   "projectsBookingCheckedIn": "Llegada registrada en el espacio reservado",
   "projectsBookingCompleted": "El espacio reservado se ha usado",
   "projectsBookingCancelled": "La reserva del espacio se ha cancelado",
-  "projectsBookingMoved": "La reserva tiene ahora otro horario.",
+  "projectsBookingMoved": "{state}. La reserva tiene ahora otro horario.",
   "projectsBookingOpen": "Abrir la reserva",
   "projectsBookingStays": "La reserva del espacio se mantiene. Solo se cancela en la propia reserva.",
   "projectsBookingTimes": "El día y el horario vienen de la reserva. Cámbielos allí.",

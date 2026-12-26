@@ -4,20 +4,22 @@
 // and `project_entry_booking`: which booking may become one, what is taken from it, and what a reader is told of it.
 import 'dart:convert';
 
-import '../../../features/events/domain/workspace_event.dart';
-import '../../../features/reservations/domain/reservation.dart';
-import '../../../features/workspace/domain/workspace_permission.dart';
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../demo_fixture.dart';
-import '../demo_spaces.dart';
 import '../routing/demo_viewer.dart';
+import 'decision_effects.dart' show demoBookingFacts;
 import 'demo_project_invoice.dart' show DemoProjectRow;
 import 'demo_project_team.dart';
 
 /// The bookings of the business [workspaceId] of [visit], asked for by who looks through [viewer].
 class DemoProjectBookings {
-  const DemoProjectBookings({required this.visit, required this.workspaceId, required this.viewer, required this.dayOf});
+  const DemoProjectBookings({
+    required this.visit,
+    required this.workspaceId,
+    required this.viewer,
+    required this.dayOf,
+  });
 
   final DemoFixture? visit;
   final String workspaceId;
@@ -27,32 +29,21 @@ class DemoProjectBookings {
   final String Function(DateTime at) dayOf;
 
   /// Whether the person looks after everybody's bookings; without a viewer whoever asks does.
-  bool get _manages => viewer?.permissions.contains(WorkspacePermission.manageReservations) ?? true;
-
-  /// The booking [id] of the business; null for one it does not have.
-  Reservation? _find(Object? id) => visit?.space(DemoSpaceKey.of(workspaceId)).reservations.reservations
-      .where((r) => r.workspaceId == workspaceId && r.id == id)
-      .firstOrNull;
+  bool get _manages => viewer?.managesBookings ?? true;
 
   /// What an event takes from the booking [data] names: which one, its day, its hour and its length, and as `member` whose it
   /// is. Refused as the server refuses it.
   DemoProjectRow timesOf(DemoProjectRow data) {
     if (data['kind'] != 'Event') throw demoProjectRefused('reservation', 'unexpected');
     if (!(viewer?.booksPlaces ?? true)) throw demoBookingNotAllowed('feature');
-    if (!_manages && !viewer!.permissions.contains(WorkspacePermission.makeReservations)) {
+    if (!_manages && !viewer!.makesBookings) {
       throw demoBookingNotAllowed('right');
     }
-    final r = _find(data['reservation']);
+    final r = demoBookingFacts(visit, workspaceId, data['reservation']);
     if (r == null) throw demoProjectRefused('reservation', 'unknown');
     if (!_manages && r.memberId != viewer!.memberId) throw demoBookingNotAllowed('booking');
-    if (r.status == ReservationStatus.cancelled || r.status == ReservationStatus.released) {
-      throw demoProjectRefused('reservation', 'cancelled');
-    }
-    if (visit!.space(DemoSpaceKey.of(workspaceId)).events.events.any(
-      (e) => e.reservationId == r.id && e.action == EventAction.created && e.status == EventStatus.pending,
-    )) {
-      throw demoProjectRefused('reservation', 'undecided');
-    }
+    if (r.givenUp) throw demoProjectRefused('reservation', 'cancelled');
+    if (r.undecided) throw demoProjectRefused('reservation', 'undecided');
     return {
       'reservation': r.id,
       'member': r.memberId,
@@ -65,12 +56,12 @@ class DemoProjectBookings {
   /// What a reader is told of the booking the entry [e] was made of: which one it is only to its member and to who looks after
   /// the bookings. Empty for an entry without one.
   DemoProjectRow shownOn(DemoProjectRow e) {
-    final r = _find(e['reservation']);
+    final r = demoBookingFacts(visit, workspaceId, e['reservation']);
     if (r == null) return const {};
     final at = DateTime.parse('${e['at_time']}'), minutes = e['minutes']! as int;
     return {
       'booking': {
-        'state': reservationStatusToDb(r.status),
+        'state': r.state,
         'moved': !r.startsAt.isAtSameMomentAs(at) || !r.endsAt.isAtSameMomentAs(at.add(Duration(minutes: minutes))),
         if (_manages || r.memberId == viewer!.memberId) 'id': r.id,
       },

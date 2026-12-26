@@ -1057,9 +1057,14 @@
   "@projectsBookingCancelled": {
     "description": "State of an event whose booking was cancelled; the event stays."
   },
-  "projectsBookingMoved": "The booking has other times now.",
+  "projectsBookingMoved": "{state}. The booking has other times now.",
   "@projectsBookingMoved": {
-    "description": "Added to the state of an event when its booking has other times than the event."
+    "description": "Said of an event whose booking has other times than the event; state is what is said of the booking, such as A place is reserved.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
   },
   "projectsBookingOpen": "Open the booking",
   "@projectsBookingOpen": {

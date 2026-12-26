@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/realtime/saved_to.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/trace/guarded.dart';
 import '../../core/trace/trace_logger.dart';
@@ -91,7 +92,7 @@ class _ReserveForProjectState extends ConsumerState<ReserveForProject> {
   /// Files the event of [booking] and goes back to where the person came from. Asked again it makes no second event. When it
   /// fails, the booking stands and the line says so.
   Future<void> _file(String booking) async {
-    final w = ref.read(currentWorkspaceProvider).value?.id;
+    final w = ref.read(currentWorkspaceProvider).settled?.id;
     if (w == null) return;
     setState(() {
       _stage = _Stage.filing;
@@ -130,7 +131,7 @@ class _ReserveForProjectState extends ConsumerState<ReserveForProject> {
 
   /// The title of the project as far as it was read; no line at all for a project the person does not have.
   ({bool known, String? title}) _project() {
-    final w = ref.watch(currentWorkspaceProvider).value?.id, id = widget.ask.project;
+    final w = ref.watch(currentWorkspaceProvider).settled?.id, id = widget.ask.project;
     if (w == null || !mayBookPlaces(ref)) return (known: false, title: null);
     if (seesProjectBook(ref)) {
       final book = ref.watch(projectListProvider(w)).value, project = book?.project(id);
@@ -182,7 +183,6 @@ class _ReserveForProjectState extends ConsumerState<ReserveForProject> {
                 _ => l10n.projectsReserveFor(title ?? l10n.projectsKindProject),
               }, style: TextStyle(color: scheme.onSecondaryContainer)),
             ),
-            if (_stage == _Stage.filing) const SizedBox.square(dimension: 24, child: CircularProgressIndicator()),
             if (_stage == _Stage.open)
               TextButton(
                 key: const ValueKey('project-reserve-leave'),

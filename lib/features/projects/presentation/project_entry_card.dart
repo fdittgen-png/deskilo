@@ -19,17 +19,27 @@ import 'project_people_shown.dart';
 import 'project_team_rate.dart';
 import 'project_words.dart';
 
+/// What opens [booking] over a page; null where the reader may not see it or the app has no page for it.
+void Function(BuildContext context)? projectBookingOpener(WidgetRef ref, ProjectBooking? booking) {
+  final places = ref.read(projectPlacesProvider), id = booking?.id;
+  return places == null || id == null ? null : (context) => places.open(context, ref, id);
+}
+
 /// Asks whether an entry of a project is to be removed; true when the person says so. Of an entry made of a [booking] it says
-/// that the booking stays, and leads to it.
-Future<bool> confirmEntryRemoval(BuildContext context, WidgetRef ref, {ProjectBooking? booking}) async {
-  final l10n = context.l10n, places = ref.read(projectPlacesProvider), shown = booking?.id;
+/// that the booking stays, and leads to it with [open].
+Future<bool> confirmEntryRemoval(
+  BuildContext context, {
+  ProjectBooking? booking,
+  void Function(BuildContext context)? open,
+}) async {
+  final l10n = context.l10n;
   final answer = await showAppDialog<_Removal>(
     context: context,
     builder: (c) => AlertDialog(
       title: Text(l10n.projectsRemoveEntryTitle),
       content: booking == null || booking.gone ? null : Text(l10n.projectsBookingStays),
       actions: [
-        if (places != null && shown != null)
+        if (open != null)
           TextButton(
             key: const ValueKey('project-remove-booking'),
             onPressed: () => Navigator.pop(c, _Removal.booking),
@@ -44,7 +54,7 @@ Future<bool> confirmEntryRemoval(BuildContext context, WidgetRef ref, {ProjectBo
     ),
   );
   // opened from the page: the question is gone by the time the booking was read
-  if (answer == _Removal.booking && context.mounted) places!.open(context, ref, shown!);
+  if (answer == _Removal.booking && context.mounted) open?.call(context);
   return answer == _Removal.remove;
 }
 

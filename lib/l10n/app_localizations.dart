@@ -66468,11 +66468,11 @@ abstract class AppLocalizations {
   /// **'Link this booking to the project'**
   String get projectsBookingLinkHere;
 
-  /// Added to the state of an event when its booking has other times than the event.
+  /// Said of an event whose booking has other times than the event; state is what is said of the booking, such as A place is reserved.
   ///
   /// In en, this message translates to:
-  /// **'The booking has other times now.'**
-  String get projectsBookingMoved;
+  /// **'{state}. The booking has other times now.'**
+  String projectsBookingMoved(String state);
 
   /// Why a booking was not linked to a project.
   ///

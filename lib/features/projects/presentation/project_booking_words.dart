@@ -15,7 +15,7 @@ String projectBookingText(AppLocalizations l10n, ProjectBooking booking) {
     ProjectBookingState.completed when booking.id != null => l10n.projectsBookingCompleted,
     _ => l10n.projectsBookingReserved,
   };
-  return booking.moved && booking.id != null && !booking.gone ? '$state. ${l10n.projectsBookingMoved}' : state;
+  return booking.moved && booking.id != null && !booking.gone ? l10n.projectsBookingMoved(state) : state;
 }
 
 /// Why a booking was not filed on its project, by what the server named in [error].
@@ -24,7 +24,7 @@ String projectBookingFailureText(AppLocalizations l10n, Object error) =>
     ? projectFailureText(l10n, error)
     : switch (ProjectBookingRefusal.of(error)) {
         ProjectBookingRefusal.undecided => l10n.projectsBookingUndecided,
-        ProjectBookingRefusal.cancelled || ProjectBookingRefusal.unknown => l10n.projectsBookingGone,
+        ProjectBookingRefusal.cancelled || ProjectBookingRefusal.gone => l10n.projectsBookingGone,
         ProjectBookingRefusal.notTheirs => l10n.projectsBookingNotYours,
         ProjectBookingRefusal.mayNotBook => l10n.projectsBookingNotAllowed,
         ProjectBookingRefusal.notOnTeam => l10n.projectsBookingNotOnTeam,

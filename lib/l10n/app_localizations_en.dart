@@ -43085,7 +43085,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsBookingLinkHere => 'Link this booking to the project';
 
   @override
-  String get projectsBookingMoved => 'The booking has other times now.';
+  String projectsBookingMoved(String state) {
+    return '$state. The booking has other times now.';
+  }
 
   @override
   String get projectsBookingNotAllowed =>

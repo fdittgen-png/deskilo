@@ -15,13 +15,10 @@ import '../../features/reservations/domain/my_reservations.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
 
-/// Which bookings are asked for: those in one workspace, for a reader who sees the [book] of all projects or only their own
-/// work.
-typedef StandingBookingsAsk = ({String workspace, bool book});
-
 /// The standing bookings of the reader that no event names, in the order of their days. One that waits for a decision is
 /// left out until it stands. As far ahead as the person's own list of bookings may be asked for.
-final standingBookingsProvider = FutureProvider.autoDispose.family<List<ProjectPlaceOffer>, StandingBookingsAsk>((
+/// The reader sees the `book` of all projects or only their own work.
+final standingBookingsProvider = FutureProvider.autoDispose.family<List<ProjectPlaceOffer>, ({String workspace, bool book})>((
   ref,
   ask,
 ) async {

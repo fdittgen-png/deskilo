@@ -63,7 +63,7 @@ void main() {
   for (final (code, details, refusal) in [
     (DkCode.dkg11, '{"field":"reservation","reason":"undecided"}', ProjectBookingRefusal.undecided),
     (DkCode.dkg11, '{"field":"reservation","reason":"cancelled"}', ProjectBookingRefusal.cancelled),
-    (DkCode.dkg11, '{"field":"reservation","reason":"unknown"}', ProjectBookingRefusal.unknown),
+    (DkCode.dkg11, '{"field":"reservation","reason":"unknown"}', ProjectBookingRefusal.gone),
     (DkCode.dkg11, '{"field":"day","reason":"outside_project"}', ProjectBookingRefusal.outsideProject),
     (DkCode.dkg11, '{"field":"project","reason":"closed"}', ProjectBookingRefusal.closed),
     (DkCode.dkn01, '{"reason":"booking"}', ProjectBookingRefusal.notTheirs),
