@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A customer's own codes (1398): saved per customer, found on an order after our own codes and tags, and frozen on the
+-- A customer's own codes (1400): saved per customer, found on an order after our own codes and tags, and frozen on the
 -- lines of an order when it is confirmed. Before the first call of each function the session forgets its plans, so that
 -- the call runs as on a new connection. Rolled back.
 begin;

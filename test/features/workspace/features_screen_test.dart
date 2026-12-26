@@ -142,7 +142,8 @@ void main() {
     // employees: asked for.
     // projectSchedule: asked for.
     // deliveryCharges: asked for.
-    expect(onCount, featureManifest.length - 114);
+    // customerItemCodes: asked for.
+    expect(onCount, featureManifest.length - 115);
   });
 
   testWidgets(

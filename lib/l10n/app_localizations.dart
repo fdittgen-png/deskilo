@@ -31282,6 +31282,18 @@ abstract class AppLocalizations {
   /// **'Roles this space defines'**
   String get featureCustomRolesTitle;
 
+  /// what the feature switch customerItemCodes does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'A customer\'s own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.'**
+  String get featureCustomerItemCodesDesc;
+
+  /// the name of the feature switch customerItemCodes
+  ///
+  /// In en, this message translates to:
+  /// **'Customers\' own codes'**
+  String get featureCustomerItemCodesTitle;
+
   /// a feature in the Features list (#4166)
   ///
   /// In en, this message translates to:
@@ -77536,6 +77548,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'rights, who may'**
   String get searchWordsFunctionCustomRoles;
+
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Customers' own codes"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'customer part number, customer sku, article number, their barcode, cross reference'**
+  String get searchWordsFunctionCustomerItemCodes;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Customer quotes"; words a person would type, not a translation
   ///

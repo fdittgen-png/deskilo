@@ -20341,6 +20341,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureCustomRolesTitle => 'Roles que define este espacio';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'Los códigos propios de un cliente encuentran sus artículos en un presupuesto o un pedido y figuran en lo que el cliente recibe. Los códigos y las etiquetas de su empresa van primero. Los artículos deben llevarse en existencias.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Códigos de los clientes';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Ofrezca un precio a un cliente facturado antes de facturarle: las líneas, cuánto tiempo vale la oferta y la respuesta que usted registra. Un presupuesto aceptado se convierte, una sola vez, en la primera factura de ese cliente. No se factura nada hasta que lo convierta. Se activa a petición, dentro de facturación.';
 
@@ -50638,6 +50645,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'derechos, quién puede';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'referencia del cliente, número de artículo del cliente, código de barras del cliente';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'cotización, estimación';

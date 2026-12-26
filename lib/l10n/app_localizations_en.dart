@@ -20200,6 +20200,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCustomRolesTitle => 'Roles this space defines';
 
   @override
+  String get featureCustomerItemCodesDesc =>
+      'A customer\'s own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.';
+
+  @override
+  String get featureCustomerItemCodesTitle => 'Customers\' own codes';
+
+  @override
   String get featureCustomerQuotesDesc =>
       'Offer a billing customer a price before invoicing it: the lines, how long the offer holds, and the answer you record. An accepted quote becomes that customer\'s first invoice, once. Nothing is invoiced until you convert it. Asked for, under invoicing.';
 
@@ -50300,6 +50307,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomRoles => 'rights, who may';
+
+  @override
+  String get searchWordsFunctionCustomerItemCodes =>
+      'customer part number, customer sku, article number, their barcode, cross reference';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'estimate';

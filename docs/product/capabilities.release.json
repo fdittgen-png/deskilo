@@ -1674,6 +1674,12 @@
       "capabilities": []
     },
     {
+      "key": "customerItemCodes",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "customerQuotes",
       "maturity": "beta",
       "lifecycle": "active",

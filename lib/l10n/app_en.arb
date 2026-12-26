@@ -27136,6 +27136,14 @@
   "@featureCustomRolesTitle": {
     "description": "#1287 custom roles: the feature switch title"
   },
+  "featureCustomerItemCodesDesc": "A customer's own codes find your items on a quote or an order, and stand on what they receive. Your own codes and tags come first. The items must be kept in stock.",
+  "@featureCustomerItemCodesDesc": {
+    "description": "what the feature switch customerItemCodes does, on the features page"
+  },
+  "featureCustomerItemCodesTitle": "Customers' own codes",
+  "@featureCustomerItemCodesTitle": {
+    "description": "the name of the feature switch customerItemCodes"
+  },
   "featureCustomerQuotesDesc": "Offer a billing customer a price before invoicing it: the lines, how long the offer holds, and the answer you record. An accepted quote becomes that customer's first invoice, once. Nothing is invoiced until you convert it. Asked for, under invoicing.",
   "@featureCustomerQuotesDesc": {
     "description": "a feature in the Features list (#4166)"
@@ -66383,6 +66391,10 @@
   "searchWordsFunctionCustomRoles": "rights, who may",
   "@searchWordsFunctionCustomRoles": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Roles this space defines\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionCustomerItemCodes": "customer part number, customer sku, article number, their barcode, cross reference",
+  "@searchWordsFunctionCustomerItemCodes": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
   },
   "searchWordsFunctionCustomerQuotes": "estimate",
   "@searchWordsFunctionCustomerQuotes": {
