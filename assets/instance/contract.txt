@@ -2929,6 +2929,7 @@ constraint purchase_orders.purchase_orders_document_number_check CHECK (((docume
 constraint purchase_orders.purchase_orders_note_check CHECK ((char_length(note) <= 1000))
 constraint purchase_orders.purchase_orders_number_check CHECK ((number >= 1))
 constraint purchase_orders.purchase_orders_pkey PRIMARY KEY (id)
+constraint purchase_orders.purchase_orders_project_fkey FOREIGN KEY (workspace_id, project_id) REFERENCES freelance_projects(workspace_id, id) ON DELETE RESTRICT
 constraint purchase_orders.purchase_orders_recipient_email_check CHECK ((char_length(recipient_email) <= 254))
 constraint purchase_orders.purchase_orders_revision_check CHECK ((revision >= 1))
 constraint purchase_orders.purchase_orders_sent_via_check CHECK ((sent_via = ANY (ARRAY['print'::text, 'email'::text])))
@@ -6867,13 +6868,14 @@ routine public.profiles_auth_locale() -> trigger | function | definer | volatile
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
 routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:907daaee8bc7
 routine public.project_book_readable_by(p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:710349739b5f
+routine public.project_documents(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:b728acf7fa2a
 routine public.project_draft_answer(w uuid, draft uuid) -> jsonb | function | invoker | stable | exec:service_role | body:d402eb62a42d
 routine public.project_entry_state(w uuid, only_project uuid) -> TABLE(entry uuid, state text) | function | invoker | stable | exec:service_role | body:1250d36e3a28
 routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:cb42a683e660
 routine public.project_invoice_entries(w uuid, op text, data jsonb, p freelance_projects, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:0f339b66fe43
-routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:e0c4d15b2221
+routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:207c0851a878
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ce8d543c1891
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ffd475dfe866
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3
@@ -6941,7 +6943,7 @@ routine public.purchase_obligation_sync(p_purchase_id uuid) -> void | function |
 routine public.purchase_obligations_guard() -> trigger | function | invoker | volatile | exec:service_role | body:964677fdeeaa
 routine public.purchase_order_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:4983d38061cd
 routine public.purchase_order_expected_cents(p_order_id uuid) -> bigint | function | definer | stable | exec:service_role | body:7883b2003f5e
-routine public.purchase_order_json(p_order uuid) -> jsonb | function | definer | stable | exec:service_role | body:9b94d5bb5385
+routine public.purchase_order_json(p_order uuid) -> jsonb | function | definer | stable | exec:service_role | body:af632825eacc
 routine public.purchase_order_lines_guard() -> trigger | function | invoker | volatile | exec:service_role | body:3a60098ade77
 routine public.purchase_order_lines_scale() -> trigger | function | invoker | volatile | exec:service_role | body:ad9cf283566e
 routine public.purchase_order_mail_key_resolved(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:9945d8c406f3
@@ -7248,7 +7250,7 @@ routine public.save_mcp_policy(p_workspace_id uuid, p_expected_revision integer,
 routine public.save_premises_lease_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_payload jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:61eb984039bb
 routine public.save_purchase_draft_v1(p_workspace_id uuid, p_request_id uuid, p_expected_revision integer, p_payload jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e2048c04daa9
 routine public.save_purchase_order_mail_settings_v1(p_workspace_id uuid, p_sender_email text, p_sender_name text, p_api_key text, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:db57f3672cba
-routine public.save_purchase_order_v1(p_workspace_id uuid, p_request_id uuid, p_expected_revision integer, p_payload jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e21f34d5b053
+routine public.save_purchase_order_v1(p_workspace_id uuid, p_request_id uuid, p_expected_revision integer, p_payload jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:29969fb1ef43
 routine public.save_room_rental_v1(p_workspace_id uuid, p_office_id uuid, p_supplier_id uuid, p_available_from date, p_available_until date, p_cost_kind text, p_cost_cents bigint, p_period text, p_status text, p_document_id uuid, p_revision integer, p_audience_all boolean, p_open_to_customers boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d91f677f42df
 routine public.save_setup_journey(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a1d7a4b075f0
 routine public.save_setup_journey_v2(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6d81c9ef3d8b

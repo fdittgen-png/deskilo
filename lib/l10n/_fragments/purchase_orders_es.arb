@@ -6,6 +6,8 @@
   "purchaseOrderSupplier": "Proveedor",
   "purchaseOrderExpected": "Entrega prevista",
   "purchaseOrderPickDate": "Elegir la fecha de entrega prevista",
+  "purchaseOrderProjectClosed": "Este proyecto está cerrado. El pedido lo conserva hasta que elija otro.",
+  "purchaseOrderProjectHidden": "Este pedido es para un proyecto que usted no puede abrir.",
   "purchaseOrderNote": "Nota para el proveedor",
   "purchaseOrderEmail": "Dirección de correo para enviarlo",
   "purchaseOrderLine": "Línea {n}",
