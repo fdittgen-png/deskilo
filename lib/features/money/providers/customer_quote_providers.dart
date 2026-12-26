@@ -5,8 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/settings/active_settings.dart';
 import '../application/customer_quote_commands.dart';
+import '../application/quote_deposit_commands.dart';
 import '../data/supabase_customer_quote_repository.dart';
+import '../data/supabase_quote_deposits.dart';
 import '../domain/customer_quote.dart';
+import '../domain/quote_deposit.dart';
 import '../domain/quote_validity.dart';
 import 'credit_providers.dart';
 
@@ -17,6 +20,16 @@ final customerQuoteRepositoryProvider = Provider<CustomerQuoteRepository>(
 /// What the issuer does to a quote.
 final customerQuoteCommandProvider = Provider<CustomerQuoteCommands>(
   (ref) => CustomerQuoteCommands(ref.watch(customerQuoteRepositoryProvider)),
+);
+
+/// The deposits of accepted quotes.
+final quoteDepositPortProvider = Provider<QuoteDepositPort>(
+  (ref) => SupabaseQuoteDeposits(ref.watch(moneyClientProvider)),
+);
+
+/// What the issuer does about the deposit of a quote.
+final quoteDepositCommandProvider = Provider<QuoteDepositCommands>(
+  (ref) => QuoteDepositCommands(ref.watch(quoteDepositPortProvider), ref.watch(customerQuoteCommandProvider)),
 );
 
 /// The quotes of one workspace. A refusal (no right, switched off, an older
