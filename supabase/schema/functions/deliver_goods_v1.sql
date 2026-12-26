@@ -178,6 +178,18 @@ begin
     elsif not v_composed and coalesce(jsonb_typeof(v_units), '') <> 'array' and public.goods_delivery_by_piece(p_workspace_id, v_item) then
       perform public.refuse('DKJ11', jsonb_build_object('line_id', v_line_id, 'named', '0',
         'needed', trim_scale(public.stock_to_inventory(v_item.id, v_unit, v_qty))::text), 'name each piece that leaves');
+    elsif v_composed then
+      -- a component tracked piece by piece cannot be named here: the same refusal, with its name
+      for v_other in
+        select c.quantity, public.item_part_name(c.item_id, c.variant_id) as name
+          from public.sold_components(v_item.id, v_var, v_unit, v_qty, v_today) c
+          join public.services s on s.id = c.item_id
+         where public.goods_delivery_by_piece(p_workspace_id, s)
+         order by c.item_id limit 1
+      loop
+        raise exception 'name each piece that leaves' using errcode = 'DKJ11', hint = v_other.name,
+          detail = jsonb_build_object('line_id', v_line_id, 'named', '0', 'needed', trim_scale(v_other.quantity)::text)::text;
+      end loop;
     end if;
     v_lots := case when v_lot is not null then array[v_lot]
                    when v_picked is not null then array(select (x ->> 'lot_id')::uuid from jsonb_array_elements(v_picked) x) end;

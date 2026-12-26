@@ -1,14 +1,14 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Selling an item made of others takes its components, all or none, at the till and for a confirmed charge. Rolled back.
 begin;
-select plan(18);
+select plan(24);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
 $f$;
 -- the answer of a statement run as a person, the deferred checks included, or ERR, its code and its detail
 create or replace function pg_temp.run_as(p_user uuid, p_sql text) returns text language plpgsql as $f$
-declare v text; d text;
+declare v text; d text; h text;
 begin
   perform set_config('request.jwt.claims', jsonb_build_object('sub', p_user, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   set local role authenticated;
@@ -17,7 +17,8 @@ begin
     set constraints all immediate;
     set constraints all deferred;
   exception when others then
-    get stacked diagnostics d = pg_exception_detail;
+    get stacked diagnostics d = pg_exception_detail, h = pg_exception_hint;
+    perform set_config('r.hint', coalesce(h, ''), false);
     v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), '') || ' (' || sqlerrm || ')';
   end;
   reset role;
@@ -108,7 +109,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 values (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'composed-909@deskilo.test', '', now(), now(), now());
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Composed goods', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "stockManagement": true, "stockLots": true, "stockReturns": true, "stockTakeOut": true, "stockRecipes": true, "stockCounts": true}', '{"member": ["manageStock"]}');
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "stockManagement": true, "stockLots": true, "stockReturns": true, "stockTakeOut": true, "stockRecipes": true, "stockCounts": true, "stockTags": true}', '{"member": ["manageStock"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active');
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values (pg_temp.u(801), pg_temp.u(101), 'Standard', 20, 'S', true, 'standard');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"'::jsonb);
@@ -122,10 +123,10 @@ insert into public.services (id, workspace_id, name, price_cents, active, invent
   (pg_temp.u(307), pg_temp.u(101), 'Menu', 1500, true, 'piece', 'none', true),
   (pg_temp.u(308), pg_temp.u(101), 'Mug', 500, true, 'piece', 'none', true);
 insert into public.item_units (workspace_id, item_id, unit, factor_num, factor_den) values (pg_temp.u(101), pg_temp.u(306), 'glass', 1, 3);
--- revision p_rev of what an item is made of, valid from a day: p_parts holds item, quantity, unit and waste
-create or replace function pg_temp.made_of(p_id int, p_item int, p_rev int, p_from date, p_parts jsonb) returns void language sql as $f$
+-- revision p_rev of what an item, or its variant, is made of, valid from a day: p_parts holds item, quantity, unit and waste
+create or replace function pg_temp.made_of(p_id int, p_item int, p_rev int, p_from date, p_parts jsonb, p_variant int default null) returns void language sql as $f$
   insert into public.item_compositions (id, workspace_id, item_id, variant_id, revision, valid_from)
-  values (pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(p_item), null, p_rev, p_from);
+  values (pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(p_item), case when p_variant is not null then pg_temp.u(p_variant) end, p_rev, p_from);
   insert into public.item_composition_parts (workspace_id, composition_id, position, component_item_id, component_variant_id, quantity, unit, waste_percent)
   select pg_temp.u(101), pg_temp.u(p_id), (x.o - 1)::int, pg_temp.u((x.e ->> 0)::int), null, (x.e ->> 1)::numeric, x.e ->> 2, (x.e ->> 3)::numeric
     from jsonb_array_elements(p_parts) with ordinality x (e, o);
@@ -206,6 +207,37 @@ select matches(pg_temp.run_as(pg_temp.u(1), format('select public.stock_move_v1(
 do $d$ begin perform set_config('r.p', pg_temp.sale(1081, 304, '2'), false); end $d$;
 select is((select string_agg(m.quantity || ' ' || m.entered_unit || ' ' || m.part || ' ' || coalesce(m.composition_id::text, 'none'), ',')
              from public.stock_movements m where m.counter_receipt_id = pg_temp.rec('r.p')), '2.000000 piece 1 none', 'an ordinary item moves as itself');
+
+-- an item composed only since today, sold offline three days ago: it was a plain item then, and moves as one
+do $d$ begin
+  perform pg_temp.made_of(704, 308, 1, public.workspace_today(pg_temp.u(101)), '[[304, 1, "piece", 0]]');
+  perform set_config('r.cups', pg_temp.on_hand(304), false);
+  perform set_config('deskilo.counter_offline_sync', 'on', true);
+  perform set_config('deskilo.counter_offline_day', (public.workspace_today(pg_temp.u(101)) - 3)::text, true);
+  perform set_config('r.q', pg_temp.sale(1091, 308, '2'), false);
+  perform set_config('r.q9', pg_temp.sale(1101, 308, '9'), false);
+  perform set_config('deskilo.counter_offline_sync', 'off', true);
+end $d$;
+select is((select string_agg(trim_scale(m.quantity) || ' ' || (m.item_id = pg_temp.u(308)) || ' ' || coalesce(m.composition_id::text, 'none'), ',')
+             from public.stock_movements m where m.counter_receipt_id = pg_temp.rec('r.q')), '2 true none',
+  'a sale of a day before the first composition moves the item itself: ' || current_setting('r.q'));
+select matches(current_setting('r.q9'), '^finalize ERR DKG03', 'and more of it than there is, is refused as for any plain item');
+select is(pg_temp.on_hand(308) || ' ' || (pg_temp.on_hand(304) = current_setting('r.cups')), '3 true', 'the two are gone, the nine not, and no cup');
+
+-- a component tracked piece by piece: the sale names none, so it is refused and names the component
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable, tag_mode) values
+  (pg_temp.u(309), pg_temp.u(101), 'Basket', 4000, true, 'piece', 'serial', true, 'per_unit');
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values
+  (pg_temp.u(310), pg_temp.u(101), 'Hamper', 6000, true, 'piece', 'none', true);
+select pg_temp.made_of(706, 310, 1, public.workspace_today(pg_temp.u(101)) - 20, '[[304, 1, "piece", 0], [309, 1, "piece", 0]]');
+select is(left(pg_temp.run_as(pg_temp.u(1), format('select public.stock_move_v1(%L, %L, %L::jsonb, ''receipt'')::text', pg_temp.u(101), pg_temp.u(951),
+    jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(309), 'quantity', '2', 'from', pg_temp.place('supplier'), 'to', pg_temp.place('MAIN'),
+      'new_lot', jsonb_build_object('code', 'B1', 'total_cost_minor', 1000), 'units', '[{"tag": "E28068940000401561D6B001"}, {"tag": "E28068940000401561D6B002"}]'::jsonb)))), 1), '{',
+  'fixture: two baskets are received by their tags');
+select is(split_part(pg_temp.sale(1111, 310, '1'), ' ', 3) || ' ' || current_setting('r.hint') || ' ' || pg_temp.on_hand(309) || ' ' || (pg_temp.on_hand(304) = current_setting('r.cups')),
+  'DKG25 Basket 2 true', 'the till refuses a hamper whose basket is not named, by the name of the basket; nothing moves');
+select is(pg_temp.charge(310, 1) || ' ' || pg_temp.on_hand(309) || ' ' || (pg_temp.on_hand(304) = current_setting('r.cups')),
+  'DKG25 Basket 2 true', 'so does a confirmed charge');
 
 select * from finish();
 rollback;
