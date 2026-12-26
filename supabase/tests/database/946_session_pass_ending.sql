@@ -60,7 +60,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
        '', now(), now(), now() from unnest(array[1, 2, 3, 5]) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Studio Passes', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-   '{"services": true, "sessions": true, "sessionNotices": true, "sessionPasses": true}', '{"member": ["makeReservations"]}');
+   '{"services": true, "sessions": true, "sessionNotices": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true}', '{"member": ["makeReservations"]}');
 -- 202 Ben, 203 Cleo and 205 Dan have an account; 204 is a customer of the counter without one
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(101), case when n = 4 then null else pg_temp.u(n) end, n = 1, n = 1, 'active', '2026-01-01'

@@ -9,5 +9,9 @@
   "featuresTogetherTitle": "Activer ensemble",
   "featuresTogetherIntro": "Cochez les fonctions souhaitées. Ce dont elles ont besoin s’active avec elles.",
   "featuresTogetherNone": "Toutes les fonctions que cette activité peut utiliser sont activées.",
-  "featuresTogetherFind": "Chercher une fonction"
+  "featuresTogetherFind": "Chercher une fonction",
+  "featureSwitchOnTitle": "Activer {feature} ?",
+  "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
+  "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
+  "featureComesOnWith": "{feature} : s’active avec {needs}"
 }

@@ -37,6 +37,8 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         surface: FeatureSurface.money,
         tier: FeatureTier.platform,
         requires: WorkspaceFeature.standaloneInvoicing,
+        // a quote goes to a customer on file
+        alsoNeeds: {WorkspaceFeature.billingCustomers},
         defaultOn: false,
       ),
       // #4178 — the engagement a service becomes once it is ordered: its
@@ -47,6 +49,8 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         surface: FeatureSurface.money,
         tier: FeatureTier.platform,
         requires: WorkspaceFeature.billingCustomers,
+        // what is done is invoiced
+        alsoNeeds: {WorkspaceFeature.standaloneInvoicing},
         defaultOn: false,
       ),
       // #4621 — a person who runs two or more businesses opens on a summary of them all: today, what needs them, the
@@ -75,6 +79,8 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         surface: FeatureSurface.money,
         tier: FeatureTier.platform,
         requires: WorkspaceFeature.billingCustomers,
+        // an order ends in an invoice
+        alsoNeeds: {WorkspaceFeature.standaloneInvoicing},
         defaultOn: false,
         since: 1115,
       ),

@@ -95,7 +95,7 @@ Future<void> _open(WidgetTester tester, Widget screen) async {
       // these pages are reached with the customers' feature on
       billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances}),
-      enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.salesOrders}),
+      enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.salesOrders}),
     ],
   );
   await _settle(tester);

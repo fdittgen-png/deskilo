@@ -18,7 +18,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags)
 select pg_temp.u(n), 'Shop ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(case n when 101 then 1 else 3 end), 'dev',
-       '{"workspaceOverview": true, "workspaceStatus": false, "moneyTab": true, "invoicing": true, "standaloneInvoicing": true, "services": true, "purchases": true, "customerQuotes": true, "sessions": true,
+       '{"workspaceOverview": true, "workspaceStatus": false, "moneyTab": true, "invoicing": true, "standaloneInvoicing": true, "services": true, "purchases": true, "customerQuotes": true, "billingCustomers": true, "sessions": true,
          "sessionAppointments": true, "stockManagement": true, "stockReorder": true, "counterReceipts": true, "customRoles": true}'
   from unnest(array[101, 102]) n;
 -- the owner, one who reads the analytics alone, and the owner of the other business

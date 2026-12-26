@@ -21,6 +21,7 @@ import '../feature_row_text.dart';
 import '../start_features.dart';
 import '../widgets/feature_capability_list.dart';
 import '../widgets/feature_maturity_badge.dart';
+import '../widgets/feature_missing_needs.dart';
 import '../widgets/feature_switch_flow.dart';
 import '../widgets/features_filter_bar.dart';
 import '../widgets/features_table.dart';
@@ -133,6 +134,9 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
         ? const <WorkspaceFeature>{}
         : resolveEnabledFeatures(workspace.featureFlags);
 
+    final schema = ref.watch(currentWorkspaceSchemaProvider);
+    final withoutNeeds = needsLeftOut(workspace?.featureFlags ?? const {}, schema);
+
     // #1190 — one row per feature, already filtered, so the tier
     // headings and the empty state can both ask "did anything survive".
     // #4875 -- the features the processes count, no more.
@@ -184,10 +188,12 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                     ),
                   ),
                 ),
+                FeatureMissingNeeds(workspace: workspace, scrolls: true),
                 if (!switches)
                   Expanded(
                     child: ProcessOverview(
                       raw: raw,
+                      withoutNeeds: withoutNeeds,
                       country: workspace.countryCode,
                       onOpenFeature: (f) => _openFeature(featureName(l10n, f)),
                     ),
@@ -202,16 +208,17 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                       child: FeaturesTable(
                         key: const ValueKey('features-table'),
                         raw: raw,
+                        withoutNeeds: withoutNeeds,
                         start: start,
                         assessments: widget.assessments,
                         query: _search.text,
                         onQuery: _keepSearch,
                         asked: widget.asked,
                         country: workspace.countryCode,
-                        schema: ref.watch(currentWorkspaceSchemaProvider),
+                        schema: schema,
                         onChanged: (feature, {required value}) =>
                             switchWorkspaceFeature(context, ref,
-                                workspace: workspace, enabled: raw,
+                                workspace: workspace,
                                 feature: feature, value: value,
                                 assessments: widget.assessments),
                       ),
@@ -233,8 +240,9 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                       key: const ValueKey('features-feature-capability-list'),
                       rows: rows,
                       raw: raw,
+                      withoutNeeds: withoutNeeds,
                       country: workspace.countryCode,
-                      schema: ref.watch(currentWorkspaceSchemaProvider),
+                      schema: schema,
                       assessments: widget.assessments,
                       // the best answer to a typed word comes first, wherever it shows up
                       surfaceHeadings: _query.isEmpty,
@@ -249,7 +257,6 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                         context,
                         ref,
                         workspace: workspace,
-                        enabled: raw,
                         feature: feature,
                         value: value,
                         assessments: widget.assessments,
