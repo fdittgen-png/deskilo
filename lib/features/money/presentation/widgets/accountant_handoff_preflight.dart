@@ -42,11 +42,12 @@ String _handoffFindingLabel(AppLocalizations l10n, HandoffFinding f) =>
 /// disagrees. A blocking finding keeps Save disabled; nothing is
 /// repaired here, only shown. True when the owner chose to save.
 /// With a [check] the period is checked first: Save waits until it adds up,
-/// or until the owner ticked to send the file all the same.
+/// or until the owner ticked to send the file all the same. [tillSales] says which sales at the till are not in the file.
 Future<bool> showAccountantHandoffPreflight(
   BuildContext context,
   AccountantHandoff report, {
   HandoffPeriodCheck? check,
+  Widget? tillSales,
 }) async {
   final l10n = context.l10n;
   final textTheme = Theme.of(context).textTheme;
@@ -107,6 +108,7 @@ Future<bool> showAccountantHandoffPreflight(
           color: Theme.of(context).colorScheme.error,
         ),
       ),
+    if (tillSales != null) SizedBox(width: _checkWidth, child: tillSales),
     if (check != null)
       SizedBox(
         width: _checkWidth,

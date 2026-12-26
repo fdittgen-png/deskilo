@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.workspace_tariff_vat_percent(p_workspace_id uu
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select public.workspace_tariff_vat_percent(p_workspace_id, current_date);
+  select public.workspace_tariff_vat_percent(p_workspace_id, public.workspace_today(p_workspace_id));
 $function$
 
 CREATE OR REPLACE FUNCTION public.workspace_tariff_vat_percent(p_workspace_id uuid, p_date date)

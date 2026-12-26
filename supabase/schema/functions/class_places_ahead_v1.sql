@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.class_places_ahead_v1(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
 declare
-  v_month text := to_char(now(), 'YYYY-MM');
+  v_month text := to_char(public.workspace_today(p_workspace_id), 'YYYY-MM');
   v_days int := (public.overview_class_limits() ->> 'days_ahead')::int;
 begin
   perform public.kpi_overview_scope(p_workspace_id, 'sessions.places_booked_ahead', v_month, v_month);

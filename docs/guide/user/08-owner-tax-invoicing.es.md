@@ -642,6 +642,8 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo para presentarlo ante la administración tributaria o entregarlo a su gestor. Quien lee las finanzas abre la página, lee las declaraciones y exporta sus archivos; solo el propietario prepara y presenta una declaración.
 
+Lo que usted vende en caja todavía no está en las cifras de la declaración. La página dice cuántas ventas y correcciones del período faltan y su total; **Abrir los informes del día** muestra las cifras para sus libros.
+
 <p><img src="images/user-money-vat-declaration.es.jpg" width="280"></p>
 
 **Pasos**
@@ -1610,6 +1612,8 @@ El programa de su gestor conoce sus diarios por sus propios códigos, y usted qu
 
 Entrega a su gestor las facturas y los pagos del año.
 
+Lo que usted vende en caja todavía no está en estos archivos. Antes de que elija un archivo, la aplicación dice cuántas ventas faltan y su total, y la carpeta para su asesor también lo dice; el informe del día tiene las cifras para los libros.
+
 <p><img src="images/user-invoicing-accounting-export.es.jpg" width="280"></p>
 
 **Pasos**
@@ -1635,6 +1639,8 @@ Entrega a su gestor las facturas y los pagos del año.
 **Público:** Propietario · Administrador/a de facturación
 
 Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los clientes debían al principio, lo que cambió y lo que deben al final.
+
+Lo que usted vende en caja todavía no se comprueba aquí. Junto al resultado, también cuando todo cuadra, usted lee cuántas ventas faltan y su total; el informe del día tiene las cifras para los libros.
 
 **Pasos**
 

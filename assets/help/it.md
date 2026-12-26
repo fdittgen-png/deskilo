@@ -8213,6 +8213,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
+Ciò che Lei vende alla cassa non è ancora nelle cifre della dichiarazione. La pagina dice quante vendite e correzioni del periodo mancano e il loro totale; **Aprire i rapporti di giornata** mostra le cifre per i Suoi libri.
+
 ![](assets/help/images/user-money-vat-declaration.it.b8fa17aa9.jpg)
 
 **Passaggi**
@@ -9097,6 +9099,8 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
+Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga un file, l’app dice quante vendite mancano e il loro totale, e lo dice anche la cartella per il Suo commercialista; il rapporto di giornata ha le cifre per i libri.
+
 ![](assets/help/images/user-invoicing-accounting-export.it.b8fa17aa9.jpg)
 
 **Passaggi**
@@ -9121,6 +9125,8 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.
+
+Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato, anche quando tutto torna, Lei legge quante vendite mancano e il loro totale; il rapporto di giornata ha le cifre per i libri.
 
 **Passaggi**
 

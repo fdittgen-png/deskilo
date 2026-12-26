@@ -22,6 +22,8 @@ AS $function$
     "nobody_on_fee": "invite",
     "no_identity": "legal_identity",
     "no_vat": "legal_identity",
-    "no_customer": null
+    "no_customer": null,
+    "no_project": null,
+    "no_open_project": null
   }'::jsonb
 $function$

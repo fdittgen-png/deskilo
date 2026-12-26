@@ -2,9 +2,11 @@
 //
 // The words of the calendar's settings: the hours and days it shows, its steps, the view it opens with, what a colour
 // stands for, and how entries are changed on it. Read by `settings_labels.dart` and, for the choices, by
-// `setting_value_text.dart`; a key that is not the calendar's goes on to the appointments' words, then to [rest].
+// `setting_value_text.dart`; a key that is not the calendar's goes on to the setup goal's and the appointments' words, then
+// to [rest].
 import '../../../l10n/app_localizations.dart';
 import 'appointment_setting_words.dart';
+import 'setup_goal_setting_words.dart';
 
 /// The name of the calendar setting [key], else what [rest] says of it.
 String calendarSettingLabel(AppLocalizations l10n, String key, String Function(AppLocalizations, String) rest) =>
@@ -19,7 +21,7 @@ String calendarSettingLabel(AppLocalizations l10n, String key, String Function(A
       'calendar.density' => l10n.settingLabelCalendarDensity,
       'calendar.edit_on_board' => l10n.settingLabelCalendarEditOnBoard,
       'calendar.ask_before' => l10n.settingLabelCalendarAskBefore,
-      _ => appointmentSettingLabel(l10n, key, rest),
+      _ => setupGoalSettingLabel(l10n, key, (l, k) => appointmentSettingLabel(l, k, rest)),
     };
 
 /// The hint of the calendar setting [key], else what [rest] says of it.
@@ -35,7 +37,7 @@ String? calendarSettingHint(AppLocalizations l10n, String key, String? Function(
       'calendar.density' => l10n.settingHintCalendarDensity,
       'calendar.edit_on_board' => l10n.settingHintCalendarEditOnBoard,
       'calendar.ask_before' => l10n.settingHintCalendarAskBefore,
-      _ => appointmentSettingHint(l10n, key, rest),
+      _ => setupGoalSettingHint(l10n, key, (l, k) => appointmentSettingHint(l, k, rest)),
     };
 
 /// The name of the choice [value] of the calendar setting [key]; null when [key] is not one of them or the value is one
