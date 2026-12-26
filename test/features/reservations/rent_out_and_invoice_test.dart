@@ -7,6 +7,7 @@ import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/space_rental_providers.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/space_rent_out.dart';
@@ -107,6 +108,8 @@ Future<void> _open(
       ...standardTestOverrides(),
       spaceRentalRepositoryProvider.overrideWithValue(rentals),
       billingCustomersProvider.overrideWith((ref, _) async => const [_lumi]),
+      billingCustomersWithOneTimeProvider.overrideWith((ref, _) async => const [_lumi]),
+      billingCustomersReadableProvider.overrideWithValue(true),
       enabledFeaturesSyncProvider.overrideWithValue(features),
       myPermissionsProvider.overrideWithValue(rights),
     ],

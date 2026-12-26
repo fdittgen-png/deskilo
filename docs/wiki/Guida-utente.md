@@ -5108,6 +5108,7 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
 - L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Se l’affitto è già su una fattura, quella fattura resta com’è: la domanda prima dell’annullamento la nomina, e **Stornare la fattura** apre una nota di credito solo per questo affitto. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- Anche un membro può affittare: lo scelga in **Cliente**, dove i membri vengono dopo i clienti, e nessuno viene registrato due volte. Chi affitta vede la prenotazione, e solo Lei la modifica o la annulla.
 - Uno spazio su un piano che Lei prende in affitto da altri è affittato a un cliente solo quando il suo contratto lo dice, con **Affittare ai clienti**. Altrimenti l’attività lo dice, e chi può gestire le sale in affitto prosegue con **Aprire le sale in affitto**. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
 - Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
@@ -6270,6 +6271,7 @@ Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o
 3. Tocchi l'intestazione di una colonna per ordinare: **Fino al** mette in alto ciò che finisce per primo.
 4. Per vendere prima di qualsiasi prenotazione, tocchi **Vendere una tessera**. Scriva il nome del cliente e lo scelga, scelga il prodotto (ognuno mostra il prezzo con IVA e ciò che offre) e tocchi **Vendere una tessera**. La fattura viene emessa, e la tessera vale appena è pagata.
 5. Per una persona nuova, tocchi **Nuovo cliente** (su un telefono, sotto ⋮) e prenoti la sua prima lezione o il suo primo appuntamento. Poi è nell'elenco, e può venderle una tessera.
+6. Per la fattura, apra la persona e tocchi **Indirizzo e dati fiscali**: si apre il modulo della scheda che ha già. Chi ha un account tiene entrambi nel proprio profilo, e la pagina lo dice.
 
 **Da sapere**
 

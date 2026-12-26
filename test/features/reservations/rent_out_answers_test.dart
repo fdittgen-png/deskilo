@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/room_level_kind.dart';
 import 'package:deskilo/features/money/domain/room_rental.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/room_rental_providers.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/space_rent_out.dart';
@@ -78,6 +79,8 @@ Future<void> _open(
           ),
         ),
         billingCustomersProvider.overrideWith((ref, _) async => const [_lumi]),
+        billingCustomersWithOneTimeProvider.overrideWith((ref, _) async => const [_lumi]),
+        billingCustomersReadableProvider.overrideWithValue(true),
         rentablePlacesProvider.overrideWith(
           (ref) async => const [(place: _parking, name: 'Parking', path: 'Yard › Parking', parent: null)],
         ),

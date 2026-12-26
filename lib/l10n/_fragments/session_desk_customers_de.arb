@@ -46,5 +46,7 @@
   "refusalSessionGiveBackDone": "Dieser Termin wurde bereits zurückgegeben.",
   "refusalSessionGiveBackRevoked": "Diese Karte wurde entzogen: Es kann kein Termin darauf zurückgegeben werden.",
   "refusalSessionGiveBackUpcoming": "Diese Buchung steht noch bevor: Bitte stornieren Sie sie stattdessen, dann wird ihr Termin zurückgegeben.",
-  "refusalSessionGiveBackRefused": "Der Termin konnte nicht zurückgegeben werden."
+  "refusalSessionGiveBackRefused": "Der Termin konnte nicht zurückgegeben werden.",
+  "deskCustomerDetails": "Adresse und Steuerangaben",
+  "deskCustomerDetailsOwn": "Diese Person hat ein Konto und pflegt Adresse und Steuernummer im eigenen Profil."
 }

@@ -22,7 +22,7 @@ select pg_temp.u(w.id), w.name, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w.owner),
        '4 avenue de Castelnau, 34120 Pézenas'
   from (values (101, 'Rented to members', 1), (102, 'Other', 4)) w(id, name, owner);
 update public.workspaces set vat_regime_confirmed_at = now(),
-       booking_rules = coalesce(booking_rules, '{}') || '{"advance_horizon_days": 3650}' where id in (pg_temp.u(101), pg_temp.u(102));
+       booking_rules = coalesce(booking_rules, '{}') || '{"advance_horizon_days": 3650, "open_weekdays": [1, 2, 3, 4, 5, 6, 7], "work_start_minutes": 0, "work_end_minutes": 1440}' where id in (pg_temp.u(101), pg_temp.u(102));
 delete from public.validation_policies where workspace_id in (pg_temp.u(101), pg_temp.u(102));
 insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, valid_from)
 select pg_temp.u(w), 'Normal 20 %', 20, 'S', true, true, '2000-01-01' from unnest(array[101, 102]) w

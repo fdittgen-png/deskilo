@@ -21,7 +21,7 @@ List<RouteBase> accountingBookRoutes(RouteEnv env) => [
     path: Routes.spaceRental,
     redirect: env.guard(
       RouteAccess(
-        features: const [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+        features: const [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental],
         permission: WorkspacePermission.manageBilling,
         // the rooms practitioners hire are priced on the same page, and what the business rents itself is kept there
         or: RouteAccess(

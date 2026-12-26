@@ -19,7 +19,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
-import 'package:deskilo/features/money/presentation/rental/rental_customer_field.dart';
+import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
@@ -205,7 +205,15 @@ final _customerPages = <String, Widget Function()>{
   'an order': () => const CustomerOrderScreen(orderId: 'order-1'),
   'the engagements': () => const ServiceFulfilmentsScreen(),
   'an engagement': () => const ServiceFulfilmentScreen(fulfilmentId: 'fulfilment-1'),
-  'the customer of a rental': () => RentalCustomerField(workspaceId: _ws, value: 'c-1', fieldKey: 'customer', onChanged: (_) {}),
+  'the customer of a rental': () => DocumentCustomerField(
+    keyPrefix: 'space-rent-out',
+    workspaceId: _ws,
+    value: 'c-1',
+    hint: '',
+    fieldKey: 'customer',
+    onChanged: (_) {},
+    onRecordChanged: () {},
+  ),
   'the rentals to come': () => const RentalsToCome(workspaceId: _ws),
   'the customer a teacher is billed as': () =>
       const SessionRoomHireCustomerCard(workspaceId: _ws, practitionerId: 'emil', name: 'Emil Brandt'),

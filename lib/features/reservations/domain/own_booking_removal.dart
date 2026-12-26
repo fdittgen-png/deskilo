@@ -49,3 +49,8 @@ OwnBookingRemoval ownBookingRemoval(
     ReservationStatus.released => OwnBookingRemoval.none,
   };
 }
+
+/// Whether the business alone cancels [booking]: a place rented out, for whoever holds neither the bookings ([manages]) nor
+/// the billing ([managesBilling]), as the server decides. The one answer for every page a renter meets their rental on.
+bool rentalKeptByBusiness(Reservation booking, {required bool manages, required bool managesBilling}) =>
+    booking.rented && !manages && !managesBilling;

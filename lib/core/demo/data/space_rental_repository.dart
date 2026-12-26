@@ -21,7 +21,7 @@ import 'demo_rentals_domain.dart';
 /// for the length, and of a whole site a request without a range or prices, floors that are not the site's any more, an
 /// amount that is not the one shown, a place booked then, and a request id used for something else.
 const rentalCustomerUnknown = PostgrestException(
-  message: 'the customer is archived or not a billing customer here',
+  message: 'the customer is archived or not on record here',
   code: DkCode.dkk39,
   details: 'space_rental_customer_unknown',
 );
@@ -64,7 +64,7 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
   /// Books the rented place for the customer; the Demo's reservations, when wired.
   final DemoRentalBook? book;
 
-  /// Whether the business bills this customer today; everyone, when not wired.
+  /// Whether the business rents to this customer or member today; everyone, when not wired.
   final bool Function(String workspaceId, String customerId)? knowsCustomer;
 
   /// Throws the server's refusal of a place that may not be rented out then, before its price is looked for; the Demo's

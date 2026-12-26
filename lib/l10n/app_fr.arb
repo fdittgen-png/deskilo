@@ -4954,6 +4954,7 @@
       }
     }
   },
+  "bookingRentedByBusiness": "Cette réservation est un espace loué. L'entreprise qui le loue la modifie ou y met fin.",
   "bookingRentedFloorClosed": "Ce lieu se trouve à un étage que l'entreprise loue et n'est pas ouvert à cette réservation. Choisissez un autre lieu ou un autre moment.",
   "bookingRentedKeepsPlace": "Cette réservation est un espace loué : son loyer est fixé pour cet endroit, c'est donc l'entreprise qui le loue qui la modifie.",
   "bookingReservedSpaceWhen": "{space} réservé : {when}.",
@@ -7898,6 +7899,8 @@
   "deskCustomerBookingCancelledLate": "Annulée tardivement",
   "deskCustomerBookingUnnamed": "Séance",
   "deskCustomerBookingsNone": "Aucune réservation de séance pour l'instant.",
+  "deskCustomerDetails": "Adresse et informations fiscales",
+  "deskCustomerDetailsOwn": "Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil.",
   "deskCustomerTabHolds": "Détient",
   "deskCustomersChipHolding": "Détient quelque chose",
   "deskCustomersColHolds": "Détient",
@@ -11604,7 +11607,7 @@
   },
   "featureSpaceQrCodes": "Codes QR des espaces",
   "featureSpaceQrCodesDesc": "Cartes QR imprimables par poste, table, bureau et niveau — scanner pour réserver ou pointer.",
-  "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client.",
+  "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client ou à un membre, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, lui est facturé.",
   "featureSpaceRentalTitle": "Location d’espaces",
   "featureStandaloneInvoicingDesc": "Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Ouvre aussi les projets : le temps, les ventes et les achats du travail pour un client. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.",
   "@featureStandaloneInvoicingDesc": {
@@ -31507,7 +31510,7 @@
   "spaceRentalBandRange": "{from}–{to}",
   "spaceRentalBandsOverlap": "Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.",
   "spaceRentalChoosePlace": "Choisissez ce que vous louez.",
-  "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
+  "spaceRentalCustomerGone": "Cette personne est archivée ou n’est plus enregistrée ici.",
   "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
   "spaceRentalDatesNoPrice": "Aucun tarif de location pour cette durée le : {dates}",
   "spaceRentalDatesTaken": "{taken, plural, one{{taken} date sur {all} est prise} other{{taken} dates sur {all} sont prises}} : {dates}",
@@ -31544,7 +31547,7 @@
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
   "spaceRentalOpenRentedRooms": "Ouvrir les salles louées",
   "spaceRentalOwnFloor": "Cet étage est à nous",
-  "spaceRentalPageHint": "Louez un espace, un étage ou un site entier à un client et voyez le prix avant de confirmer.",
+  "spaceRentalPageHint": "Louez un espace, un étage ou un site entier à un client ou à un membre et voyez le prix avant de confirmer.",
   "spaceRentalPageTitle": "Espaces et locations",
   "spaceRentalPastDay": "Choisissez aujourd’hui ou un jour suivant.",
   "spaceRentalPerHalfDay": "Par demi-journée",
