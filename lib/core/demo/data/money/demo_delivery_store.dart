@@ -117,17 +117,18 @@ class DemoDeliveryStore {
   }
 
   /// Whether something of [itemId] is at [place]: of an item made of others, something of each component.
-  bool _heldAt(String itemId, String place) => (_ledger.madeOf?.partsOf(itemId, ExactQuantity.parse('1'), _ledger.today) ??
-          [(itemId: itemId, variantId: null, quantity: ExactQuantity.zero, revision: null)])
-      .every((p) => _ledger.core.held(p.itemId, place) > ExactQuantity.zero);
+  bool _heldAt(String itemId, String place) {
+    final parts = _ledger.madeOf?.partsOf(itemId, ExactQuantity.parse('1'), _ledger.today);
+    final items = parts == null ? [itemId] : [for (final p in parts) p.itemId];
+    return items.every((id) => _ledger.core.held(id, place) > ExactQuantity.zero);
+  }
 
   /// Whether every piece is named when it leaves.
   static bool _byPiece(({String tracking, String tagMode}) how) =>
       how.tracking == 'serial' && how.tagMode == 'per_unit';
 
   /// The day the lot [code] of [itemId] expires; null where the Demo knows none.
-  DateTime? _expiryOf(String itemId, String? code) =>
-      _expiry.lots().where((l) => l.itemId == itemId && l.lotCode == code).firstOrNull?.expiresOn;
+  DateTime? _expiryOf(String itemId, String? code) => _expiry.expiresOn(itemId, code);
 }
 
 /// One delivery while its lines are checked, one after the other, before anything moves.
@@ -238,7 +239,8 @@ class _Taking {
   /// Nobody named a lot: the ledger says what leaves, the goods the lines before took counted. A plain item the place holds
   /// too little of keeps its rest, which the ledger refuses.
   void _byExpiry(int n, DemoDeliveryLine line, ExactQuantity needed) {
-    final chosen = _store._ledger.choose(_from, (n: n, itemId: line.itemId, quantity: needed), [for (final p in parts) p.goods]);
+    final asked = (n: n, itemId: line.itemId, quantity: needed);
+    final chosen = _store._ledger.choose(_from, asked, [for (final p in parts) p.goods]);
     for (final g in chosen.goods) {
       parts.add((lineId: line.lineId, tag: null, goods: g));
     }

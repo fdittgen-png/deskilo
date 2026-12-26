@@ -120,7 +120,7 @@ void main() {
       mugs = mugs + row.quantity;
     }
     // the set has no stock of its own: its key says how many can be packed, two mugs each
-    expect(stock, {'demo-item-mugs': mugs.text, 'demo-item-coffee-set': '${(mugs.micro ~/ ExactQuantity.parse('2').micro)}'});
+    expect(stock, {'demo-item-mugs': mugs.text, 'demo-item-coffee-set': '${mugs.micro ~/ ExactQuantity.parse('2').micro}'});
     expect(onTheRoad.isZero, isFalse, reason: 'the Demo has mugs on the road, which the key does not count');
   });
 

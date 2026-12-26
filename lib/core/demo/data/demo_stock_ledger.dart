@@ -357,35 +357,52 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     final goods = <DemoLeaving>[];
     var short = ExactQuantity.zero;
     for (final p in parts) {
-      ExactQuantity gone(String? lotId) => [...taken, ...goods]
-          .where((g) => g.itemId == p.itemId && g.lotId == lotId)
-          .fold(ExactQuantity.zero, (sum, g) => sum + g.quantity);
-      final all = core.lotsAt(p.itemId, from);
-      DateTime? expires(String code) => expiryOf?.call(p.itemId, code);
-      final fresh = [for (final lot in all) if (!(expires(lot.code)?.isBefore(day) ?? false)) lot]
-        ..sort((a, b) => (expires(a.code) ?? _never).compareTo(expires(b.code) ?? _never));
-      var left = p.quantity;
-      void take(ExactQuantity free, String? lotId, String? lotCode) {
-        final part = free < left ? free : left;
-        if (part <= ExactQuantity.zero) return;
-        goods.add((n: line.n, itemId: p.itemId, quantity: part, lotId: lotId, lotCode: lotCode, revision: p.revision));
-        left = left - part;
+      final part = _choosePart(from, line.n, p, [...taken, ...goods], day);
+      goods.addAll(part.goods);
+      if (part.left <= ExactQuantity.zero) continue;
+      if (p.revision == null) {
+        short = part.left;
+        continue;
       }
-
-      for (final lot in fresh) {
-        take(lot.quantity - gone(lot.id), lot.id, lot.code);
-      }
-      take(balance(p.itemId, from) - gone(null), null, null);
-      if (left <= ExactQuantity.zero) continue;
-      if (p.revision != null) {
-        final expired = [for (final lot in all) if (!fresh.contains(lot)) lot.quantity]
-            .fold(ExactQuantity.zero, (sum, q) => sum + q);
-        throw _short(p.itemId, p.variantId, from, p.quantity - left, p.quantity,
-            expired: atTill && all.isNotEmpty ? expired : null);
-      }
-      short = left;
+      throw _short(p.itemId, p.variantId, from, p.quantity - part.left, p.quantity,
+          expired: atTill ? part.expired : null);
     }
     return (goods: goods, left: short);
+  }
+
+  /// What the part [p] of the line [n] takes at [from] on [day] beside the goods already [taken], what is missing of it, and
+  /// how much of it is past its day; null for one that is not kept in lots.
+  ({List<DemoLeaving> goods, ExactQuantity left, ExactQuantity? expired}) _choosePart(
+    String from,
+    int n,
+    DemoPart p,
+    List<DemoLeaving> taken,
+    DateTime day,
+  ) {
+    ExactQuantity gone(String? lotId) => taken
+        .where((g) => g.itemId == p.itemId && g.lotId == lotId)
+        .fold(ExactQuantity.zero, (sum, g) => sum + g.quantity);
+    DateTime expires(String code) => expiryOf?.call(p.itemId, code) ?? _never;
+    final lots = core.lotsAt(p.itemId, from)..sort((a, b) => expires(a.code).compareTo(expires(b.code)));
+    final goods = <DemoLeaving>[];
+    var left = p.quantity;
+    var expired = ExactQuantity.zero;
+    void take(ExactQuantity free, String? lotId, String? code) {
+      final part = free < left ? free : left;
+      if (part <= ExactQuantity.zero) return;
+      goods.add((n: n, itemId: p.itemId, quantity: part, lotId: lotId, lotCode: code, revision: p.revision));
+      left = left - part;
+    }
+
+    for (final lot in lots) {
+      if (expires(lot.code).isBefore(day)) {
+        expired = expired + lot.quantity;
+      } else {
+        take(lot.quantity - gone(lot.id), lot.id, lot.code);
+      }
+    }
+    take(balance(p.itemId, from) - gone(null), null, null);
+    return (goods: goods, left: left, expired: lots.isEmpty ? null : expired);
   }
 
   /// The day of a lot without one: it leaves after every dated lot.
@@ -446,8 +463,8 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
       if (part <= ExactQuantity.zero) continue;
       left = left - part;
       for (final (m, back) in goods.takeBack(part)) {
-        core.book(DemoStockPost(item: itemOf(m.itemId)!, quantity: back, from: DemoStockPlace.customer, to: to ?? m.from,
-            reason: 'return_in', lotId: m.lotId, lotCode: m.lotCode, causes: causes));
+        core.book(DemoStockPost(item: itemOf(m.itemId)!, quantity: back, from: DemoStockPlace.customer,
+            to: to ?? m.from, reason: 'return_in', lotId: m.lotId, lotCode: m.lotCode, causes: causes));
       }
     }
     return left;
@@ -461,7 +478,8 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
       await _sell([(n: 1, itemId: itemId, quantity: ExactQuantity.parse('$quantity'))], {'event': eventId});
     } on PostgrestException catch (e, st) {
       if (e.code != DkCode.dkg03 && e.code != DkCode.dkg02) rethrow;
-      TraceLogger.instance.warn('stock', 'a consumption whose component is short moves nothing', error: e, stackTrace: st);
+      TraceLogger.instance.warn('stock', 'a consumption whose component is short moves nothing',
+          error: e, stackTrace: st);
     } on StockNotEnough catch (e, st) {
       TraceLogger.instance.warn('stock', 'a consumption the shelf cannot serve moves nothing',
           error: e, stackTrace: st);
@@ -532,10 +550,12 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     for (final (i, l) in lines.indexed) {
       if (itemOf(l.itemId) == null) return (line: i, component: null);
       try {
-        final chosen = choose(DemoStockPlace.main, (n: i + 1, itemId: l.itemId, quantity: l.quantity), goods, atTill: atTill);
+        final asked = (n: i + 1, itemId: l.itemId, quantity: l.quantity);
+        final chosen = choose(DemoStockPlace.main, asked, goods, atTill: atTill);
         if (chosen.left > ExactQuantity.zero) return (line: i, component: null);
         goods.addAll(chosen.goods);
-      } on PostgrestException catch (e) {
+      } on PostgrestException catch (e, st) {
+        TraceLogger.instance.warn('stock', 'a component of a sale is short', error: e, stackTrace: st);
         return (line: i, component: e);
       }
     }

@@ -346,7 +346,7 @@ void main() {
 
   test('an item made of others is goods, never a service, though it counts nothing', () async {
     ServiceItem item(String id, {required bool goods}) =>
-        ServiceItem(id: id, workspaceId: 'ws', name: id, priceCents: 900, active: true, stockable: goods, sellable: true);
+        ServiceItem(id: id, workspaceId: 'ws', name: id, priceCents: 900, active: true, stockable: goods);
     final offered = await ServiceItemCatalogue((_) async => [item('set', goods: true), item('print', goods: false)]).services('ws');
     expect([for (final s in offered) s.id], ['print']);
   });
