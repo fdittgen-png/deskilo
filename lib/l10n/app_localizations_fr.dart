@@ -37946,6 +37946,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixé par la date de la commande : effacez-la pour donner à chaque ligne la sienne';
 
   @override
+  String orderLineYourArticle(String code) {
+    return 'Votre article : $code';
+  }
+
+  @override
   String get orderMoreAbout => 'Plus sur cette commande';
 
   @override

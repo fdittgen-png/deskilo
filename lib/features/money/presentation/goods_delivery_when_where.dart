@@ -36,6 +36,19 @@ class DeliveryWhenWhere {
   String? placeProblem(AppLocalizations l10n, DeliveryFacts facts, Iterable<String> lineIds) =>
       facts.mustChoose(lineIds) && placeFor(facts, lineIds) == null ? l10n.goodsDeliverPlaceMissing : null;
 
+  /// The button that opens the fields; it names the place only among several [choices].
+  Widget _changeButton(AppLocalizations l10n, List<DeliveryPlace> choices, VoidCallback refresh) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: TextButton(
+      key: const ValueKey('goods-deliver-change'),
+      onPressed: () {
+        _open = true;
+        refresh();
+      },
+      child: Text(choices.length > 1 ? l10n.goodsDeliverChange : l10n.goodsDeliverChangeDay),
+    ),
+  );
+
   /// The sentence, and once asked for the fields: the day from the server's first to its today, and the place among those
   /// that hold [lineIds]. They stand open at once when the place has to be said. [usual] names the place without a choice,
   /// null while it is not known.
@@ -63,18 +76,7 @@ class DeliveryWhenWhere {
       }, key: const ValueKey('goods-deliver-when-where')),
       if (facts.today case final today?)
         if (!_open && !asks)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              key: const ValueKey('goods-deliver-change'),
-              onPressed: () {
-                _open = true;
-                refresh();
-              },
-              // one place leaves nothing to change but the day
-              child: Text(choices.length > 1 ? l10n.goodsDeliverChange : l10n.goodsDeliverChangeDay),
-            ),
-          )
+          _changeButton(l10n, choices, refresh)
         else ...[
           const FormGap(),
           AppDateField(

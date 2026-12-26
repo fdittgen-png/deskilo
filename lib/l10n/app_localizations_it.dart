@@ -37849,6 +37849,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fissato dalla data dell\'ordine: cancellala per dare a ogni riga la sua';
 
   @override
+  String orderLineYourArticle(String code) {
+    return 'Suo articolo: $code';
+  }
+
+  @override
   String get orderMoreAbout => 'Altro su questo ordine';
 
   @override

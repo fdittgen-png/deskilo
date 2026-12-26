@@ -49969,6 +49969,16 @@
   "@orderLineDateSetByOrder": {
     "description": "#5077 a line's date field of a sales order while the order's own date is set: the line takes the order's date and is locked; this says why"
   },
+  "orderLineYourArticle": "Your article: {code}",
+  "@orderLineYourArticle": {
+    "description": "under a line of an order, on its printed confirmation and on the delivery note, said to the customer: the customer's own code for the article",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "LUMI-MUG"
+      }
+    }
+  },
   "orderMoreAbout": "More about this order",
   "@orderMoreAbout": {
     "description": "the heading over what an order says beside its first card: currency, payment method, discount, delivery, contact"

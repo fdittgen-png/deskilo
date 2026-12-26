@@ -37772,6 +37772,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fijado por la fecha del pedido: bórrela para dar a cada línea la suya';
 
   @override
+  String orderLineYourArticle(String code) {
+    return 'Su artículo: $code';
+  }
+
+  @override
   String get orderMoreAbout => 'Más sobre este pedido';
 
   @override

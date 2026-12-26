@@ -105,7 +105,7 @@ void main() {
           'lines': [
             {
               'no': '1', 'label': 'Chair', 'qty': '2', 'unit_price': '10', 'amount': '20', 'left': '0', //
-              'wanted': 'LINEWANTED', 'shipped': 'LINESHIPPED',
+              'wanted': 'LINEWANTED', 'shipped': 'LINESHIPPED', 'your_article': 'LINECODE',
             },
           ],
           'vat': <Object?>[],
@@ -127,6 +127,7 @@ void main() {
       final wanted = [
         for (final fact in facts) fact.replaceAll('_', '').toUpperCase(),
         if (kindId == 'order') ...['LINEWANTED', 'LINESHIPPED'],
+        if (kindId == 'order' || kindId == 'delivery_note') 'LINECODE',
       ];
       expect(wanted.where((fact) => !text!.contains(fact)), isEmpty);
     });

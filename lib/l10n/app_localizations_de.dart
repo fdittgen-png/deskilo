@@ -37905,6 +37905,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vom Tag des Auftrags vorgegeben: diesen Tag leeren, um jeder Position ihren eigenen zu geben';
 
   @override
+  String orderLineYourArticle(String code) {
+    return 'Ihr Artikel: $code';
+  }
+
+  @override
   String get orderMoreAbout => 'Mehr zu diesem Auftrag';
 
   @override

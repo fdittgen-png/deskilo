@@ -53,5 +53,6 @@
   "customerCodeScanNotSold": "{article} n’est pas en vente.",
   "customerCodeScanFailed": "Le code n’a pas pu être recherché. Réessayez.",
   "customerCodeSearch": "Rechercher par nom ou par code du client",
-  "customerCodeSearchNone": "Aucun article trouvé."
+  "customerCodeSearchNone": "Aucun article trouvé.",
+  "orderLineYourArticle": "Votre article : {code}"
 }

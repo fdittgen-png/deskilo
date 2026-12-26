@@ -37528,6 +37528,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set by the order\'s day: clear that day to give each line its own';
 
   @override
+  String orderLineYourArticle(String code) {
+    return 'Your article: $code';
+  }
+
+  @override
   String get orderMoreAbout => 'More about this order';
 
   @override
