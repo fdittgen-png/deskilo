@@ -29,7 +29,7 @@ class SetupGoalHappened extends ConsumerStatefulWidget {
   ConsumerState<SetupGoalHappened> createState() => _SetupGoalHappenedState();
 }
 
-class _SetupGoalHappenedState extends ConsumerState<SetupGoalHappened> {
+class _SetupGoalHappenedState extends ConsumerState<SetupGoalHappened> with SetupGoalStoring {
   /// Whether an answer is on its way.
   bool _writing = false;
 
@@ -80,7 +80,7 @@ class _SetupGoalHappenedState extends ConsumerState<SetupGoalHappened> {
   /// Has the guide go on with [goal], or with none.
   Future<void> _goOn(SetupGoal? goal) async {
     setState(() => _writing = true);
-    await storeSetupGoal(context, ref, widget.workspaceId, goal);
+    await storeGoal(widget.workspaceId, goal);
     if (mounted) setState(() => _writing = false);
   }
 }

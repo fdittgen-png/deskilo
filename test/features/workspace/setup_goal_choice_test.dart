@@ -156,6 +156,9 @@ Future<void> _choose(WidgetTester tester, String goal) async {
   await _press(tester, 'setup-goal-take');
 }
 
+/// Waits until the message of a refusal has left the page.
+Future<void> _messageGone(WidgetTester tester) => tester.pumpAndSettle(const Duration(seconds: 10));
+
 /// Has the open page read the guide again, as after a change made elsewhere.
 Future<void> _readAgain(WidgetTester tester) async {
   readSetupAgain(ProviderScope.containerOf(tester.element(find.byType(SetupGuideList))), 'ws-1');
@@ -202,13 +205,13 @@ void main() {
     expect(find.text('This function is off by now, so nothing has changed. Choose something else.'), findsOneWidget);
     expect(_heading(tester), 'Send your first invoice');
     server.refusal = Exception('the server fell over');
-    await tester.pumpAndSettle(const Duration(seconds: 10));
+    await _messageGone(tester);
     await _choose(tester, 'quote');
     expect(find.text('Your choice was not saved. What counted before still counts.'), findsOneWidget);
     expect(_heading(tester), 'Send your first invoice');
     // and once the server takes it, the same way leads there
     server.refusal = null;
-    await tester.pumpAndSettle(const Duration(seconds: 10));
+    await _messageGone(tester);
     await _choose(tester, 'quote');
     expect(_heading(tester), 'Send your first quote');
   });
@@ -292,7 +295,7 @@ void main() {
     expect(find.text('Your choice was not saved. What counted before still counts.'), findsOneWidget);
     expect(_key('setup-goal-happened'), findsOneWidget);
     server.refusal = null;
-    await tester.pumpAndSettle(const Duration(seconds: 10));
+    await _messageGone(tester);
     await _press(tester, 'setup-goal-nothing-more');
     expect(server.choice, 'none');
     expect(_key('setup-goal-happened'), findsNothing);

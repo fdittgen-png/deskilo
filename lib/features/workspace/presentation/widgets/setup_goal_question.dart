@@ -44,7 +44,7 @@ class SetupGoalQuestion extends ConsumerStatefulWidget {
   ConsumerState<SetupGoalQuestion> createState() => _SetupGoalQuestionState();
 }
 
-class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> {
+class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> with SetupGoalStoring {
   /// Whether the goals are unfolded in the card.
   bool _open = false;
 
@@ -137,7 +137,7 @@ class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> {
   /// Stores [goal]; the list folds once it counts and stays as it was after a refusal.
   Future<void> _choose(SetupGoal goal) async {
     setState(() => _writing = true);
-    final done = await storeSetupGoal(context, ref, widget.workspaceId, goal);
+    final done = await storeGoal(widget.workspaceId, goal);
     if (!mounted) return;
     setState(() {
       _writing = false;
@@ -146,23 +146,26 @@ class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> {
   }
 }
 
-/// Stores [goal] as what [workspaceId] does first, null for no goal any more. A refusal is said and answers false.
-Future<bool> storeSetupGoal(BuildContext context, WidgetRef ref, String workspaceId, SetupGoal? goal) {
-  final l10n = context.l10n;
-  return runGuarded(
-    context,
-    domain: 'workspace',
-    message: 'first goal choice failed',
-    errorText: l10n.setupGoalChoiceFailed,
-    action: () async {
-      try {
-        await ref.read(setupGoalChoosingProvider)(workspaceId, goal);
-      } on SetupGoalOff {
-        if (context.mounted) AppSnack.error(context, l10n.setupGoalChoiceOff);
-        throw const ActionStopped('the server does not offer this goal any more');
-      }
-    },
-  );
+/// How a part of the guide stores the owner's answer to what the business does first.
+mixin SetupGoalStoring<W extends ConsumerStatefulWidget> on ConsumerState<W> {
+  /// Stores [goal] as what [workspaceId] does first, null for no goal any more. A refusal is said and answers false.
+  Future<bool> storeGoal(String workspaceId, SetupGoal? goal) {
+    final l10n = context.l10n;
+    return runGuarded(
+      context,
+      domain: 'workspace',
+      message: 'first goal choice failed',
+      errorText: l10n.setupGoalChoiceFailed,
+      action: () async {
+        try {
+          await ref.read(setupGoalChoosingProvider)(workspaceId, goal);
+        } on SetupGoalOff {
+          if (mounted) AppSnack.error(context, l10n.setupGoalChoiceOff);
+          throw const ActionStopped('the server does not offer this goal any more');
+        }
+      },
+    );
+  }
 }
 
 /// The goals under their question, as a phone shows them over the guide.

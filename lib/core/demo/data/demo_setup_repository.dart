@@ -142,12 +142,14 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
       ready: ready,
       acknowledged: {...?_acknowledged[workspaceId]},
       kind: kindOf?.call(workspaceId),
-      reached: {
-        ..._reachedGoals(workspaceId, sources.money),
-        if (work.quoteSent) SetupGoal.quote,
-        if (work.timed) SetupGoal.time,
-      },
-      wish: firstGoals[workspaceId] ?? '',
+      goals: (
+        reached: {
+          ..._reachedGoals(workspaceId, sources.money),
+          if (work.quoteSent) SetupGoal.quote,
+          if (work.timed) SetupGoal.time,
+        },
+        wish: firstGoals[workspaceId] ?? '',
+      ),
     );
     final first = status.firstGoal;
     if (first == null || first.reached) return status;
@@ -198,7 +200,14 @@ typedef DemoSetupWork = ({bool quoteSent, bool project, bool open, bool timed});
 
 /// What [_goalAnswer] reads of the space [id]: its [money], its active
 /// [members], its [work], and the steps of its guide that are [ready].
-typedef _GoalFacts = ({String id, DemoMoney money, List<Member> members, Set<String> ready, DemoSetupWork work, bool asksVat});
+typedef _GoalFacts = ({
+  String id,
+  DemoMoney money,
+  List<Member> members,
+  Set<String> ready,
+  DemoSetupWork work,
+  bool asksVat,
+});
 
 /// Whether [goal] can be done in the space of [facts], or the piece it lacks.
 SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
