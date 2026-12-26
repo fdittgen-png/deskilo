@@ -10,6 +10,7 @@ import 'package:meta/meta.dart';
 
 import 'workspace_export_sources_money.dart';
 import 'workspace_export_sources_sessions.dart';
+import 'workspace_export_sources_stock.dart';
 
 /// One table the workbook reads.
 class ExportSource {
@@ -440,36 +441,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('counter_tills'), ExportSource.everyColumn('counter_till_sessions'), ExportSource.everyColumn('counter_cash_entries'), ExportSource.everyColumn('counter_day_closes'), ExportSource.everyColumn('counter_offline_sales'), ExportSource.everyColumn('counter_receipt_copies'),
   ExportSource.everyColumn('counter_discount_approvals'), ExportSource.everyColumn('counter_second_person_approvals'), // #4575 -- who approved a discount above the limit, a refund or a cash difference
   ...workspaceSessionExportSources, // the studio's rooms, practitioners, classes, bookings and timetable
-  // #4362 — the tags bound to items, places and pieces, and the named pieces.
-  ExportSource.everyColumn('stock_tags'), ExportSource.everyColumn('stock_tagged_units'),
-  ExportSource.everyColumn('stock_handling_units'), ExportSource.everyColumn('stock_handling_unit_lines'), ExportSource.everyColumn('stock_handling_unit_pieces'), // #4435
-  ExportSource.everyColumn('stock_movement_handling_units'), ExportSource.everyColumn('stock_repacks'), ExportSource.everyColumn('stock_repack_lines'),
-  ExportSource.everyColumn('stock_movement_units'),
-  // #4172 — the returns, and what each line reversed.
-  ExportSource.everyColumn('stock_returns'),
-  ExportSource.everyColumn('stock_reversals'),
-  // #4172 — the counts of stock and their decisions.
-  ExportSource.everyColumn('stock_counts'),
-  // #4295 — the cycle count plans, their tasks and the lines of each.
-  ExportSource.everyColumn('stock_count_plans'),
-  ExportSource.everyColumn('stock_count_tasks'),
-  ExportSource.everyColumn('stock_count_task_lines'),
-  // #4170 — the transfers between sites and what each loaded.
-  ExportSource.everyColumn('stock_transfers'),
-  ExportSource.everyColumn('stock_transfer_lines'),
-  // #4294 — the reorder points of a business.
-  ExportSource.everyColumn('stock_reorder_points'),
-  // #4361 — the item groups and the history of their changes.
-  ExportSource.everyColumn('item_groups'),
-  ExportSource.everyColumn('item_group_history'),
-  ExportSource.everyColumn('stock_locations'),
-  ExportSource.everyColumn('stock_lots'),
-  ExportSource.everyColumn('stock_movements'),
-  ExportSource.everyColumn('stock_balances'),
-  // #4561 — the deliveries that took goods out, their lines and the movements each line took.
-  ExportSource.everyColumn('goods_deliveries'),
-  ExportSource.everyColumn('goods_delivery_lines'),
-  ExportSource.everyColumn('goods_delivery_movements'),
+  ...workspaceStockExportSources, // the tags, the stock, its counts and transfers, and the deliveries
   // #4371 — the French till journal, the keys that signed it and its perpetual totals.
   ExportSource.everyColumn('counter_journal_keys'),
   ExportSource.everyColumn('counter_journal_entries'),
