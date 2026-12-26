@@ -38,6 +38,9 @@ ProjectPlaceTarget memberPlaceTarget(MemberProject p) => (id: p.id, title: p.tit
 bool _holds(ProjectPlaceTarget target, String day) =>
     day.compareTo(target.starts) >= 0 && (target.ends == null || day.compareTo(target.ends!) <= 0);
 
+/// How many bookings without a project stand open on the page without being asked for.
+const _shownAtOnce = 3;
+
 /// Reserving a place for one of [targets], and the bookings that could be linked to one of them. Nothing where the business
 /// books no places or the person may not. On the page Time ([fromTime]) the person says which project, where there are more.
 class ProjectPlacesPart extends ConsumerStatefulWidget {
@@ -151,18 +154,14 @@ class _ProjectPlacesPartState extends ConsumerState<ProjectPlacesPart> {
                   (offer: offer, among: among),
             ];
             if (fitting.isEmpty) return const SizedBox.shrink();
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                  child: Semantics(
-                    header: true,
-                    child: Text(l10n.projectsBookingOffers, style: Theme.of(context).textTheme.titleMedium),
-                  ),
-                ),
-                for (final (:offer, :among) in fitting) _offerCard(places, offer, among),
-              ],
+            // many bookings would push the work of the project off the page: they open on demand
+            return ExpansionTile(
+              key: const ValueKey('project-place-offers'),
+              initiallyExpanded: fitting.length <= _shownAtOnce,
+              tilePadding: EdgeInsets.zero,
+              shape: const Border(),
+              title: Text('${l10n.projectsBookingOffers} · ${fitting.length}'),
+              children: [for (final (:offer, :among) in fitting) _offerCard(places, offer, among)],
             );
           },
         ),
@@ -179,8 +178,10 @@ class _ProjectPlacesPartState extends ConsumerState<ProjectPlacesPart> {
       minutes: offer.ends.difference(offer.starts).inMinutes,
     );
     return Card(
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       key: ValueKey('project-place-offer-${offer.booking}'),
-      child: Padding(
+      child: Container(
+        width: double.infinity,
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

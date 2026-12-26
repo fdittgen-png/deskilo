@@ -105,6 +105,12 @@ Future<List<Map<String, Object?>>> _eventsOf(WidgetTester tester, String id, {St
     if (e case {'booking': {'id': final Object named}} when named == id) e,
 ];
 
+/// Taps the way [key] to link a booking; where there are many they are opened first.
+Future<void> _link(WidgetTester tester, String key) async {
+  if (find.byKey(ValueKey(key)).evaluate().isEmpty) await _press(tester, 'project-place-offers');
+  await _press(tester, key);
+}
+
 /// Reserves from the open house and answers the booking that was made.
 Future<Reservation> _reserve(WidgetTester tester, DemoJourney journey) async {
   await _go(tester, _work);
@@ -166,7 +172,7 @@ void main() {
       await _endOn(tester, null);
       await _press(tester, 'project-reserve-back');
       expect(_path(tester), '/money/projects/$_fitting');
-      await _press(tester, 'project-place-link-${booking.id}');
+      await _link(tester, 'project-place-link-${booking.id}');
       expect(find.byKey(ValueKey('project-booking-${booking.id}')), findsOneWidget);
       expect(find.byKey(ValueKey('project-place-offer-${booking.id}')), findsNothing);
       expect(_made(journey, before), hasLength(1));
@@ -187,7 +193,7 @@ void main() {
       expect(await _eventsOf(tester, booking.id), isEmpty);
       expect(journey.fixture.reservations.reservations.firstWhere((r) => r.id == booking.id).isActive, isTrue);
 
-      await _press(tester, 'project-place-link-${booking.id}');
+      await _link(tester, 'project-place-link-${booking.id}');
       await journey.fixture.reservations.cancel(booking.id);
       _container(tester).invalidate(projectWorkProvider);
       await tester.pumpAndSettle();
@@ -250,9 +256,18 @@ void main() {
     _container(tester).invalidate(eventsProvider);
     await _press(tester, 'project-reserve-back');
     expect(_path(tester), '/time');
-    await _press(tester, 'project-place-link-$asked');
+    await _link(tester, 'project-place-link-$asked');
     expect(find.byKey(offer), findsNothing);
     expect(find.byKey(const ValueKey('project-booking-$asked')), findsOneWidget);
+  });
+
+  testWidgets('many bookings without a project do not push its work off the page', (tester) async {
+    await pumpDemo(tester, openHub: false);
+    await _go(tester, _work);
+    Finder offers() => find.byWidgetPredicate((w) => '${w.key}'.contains('project-place-link-'));
+    expect(offers(), findsNothing);
+    await _press(tester, 'project-place-offers');
+    expect(offers().evaluate().length, greaterThan(3));
   });
 
   testWidgets('booking without the project files nothing', (tester) async {

@@ -110,7 +110,7 @@ demoProjects(
     if (demoAsksAsMember(op, data, viewer)) return _memberTimeOf(book, visit, w, viewer).run(op, data, viewer);
     if (op == 'list' || demoProjectParts.contains(op)) {
       final bookings = _bookingsOf(visit, w, viewer);
-      return _read(book, sales, op, data, bookings, buys: buys, zone: visit?.workspaces.target(w)?.timezone);
+      return _read(book, sales, op, data, bookings, (buys: buys, zone: visit?.workspaces.target(w)?.timezone));
     }
     if (op == 'overview' || op == 'documents') {
       final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
@@ -120,14 +120,9 @@ demoProjects(
     if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
       throw demoProjectRefused('id', 'missing');
     }
-    // a booking stands on a project once: asked again under any id, no second event is made of it
-    if (op == 'add' && data['reservation'] != null) {
-      if (_asked(book, op, data)) return _replayed;
-      final booked = _bookingsOf(visit, w, viewer).timesOf(data);
-      if (demoBookedOn(book.entries, data)) return _replayed;
-      data = {...data, ...booked, 'worker': booked['member']}..remove('member');
-    }
-    if (op == 'create' && _asked(book, op, data)) return _replayed;
+    final fresh = _fresh(book, op, data, _bookingsOf(visit, w, viewer));
+    if (fresh == null) return _replayed;
+    data = fresh;
     if (const {'create', 'update', 'add', 'convert', 'rate'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
     if (op == 'create' || op == 'update') _checkFacts(visit, w, _projectOf(book, data), data);
     if (op == 'create') {
@@ -147,6 +142,17 @@ demoProjects(
     );
     return _onProject(book, w, op, data, documents, _teamOf(visit, w, viewer));
   };
+}
+
+/// What [data] asks of [book] with [op], an entry of a booking with the times [bookings] know; null when it was asked before.
+_Row? _fresh(_Book book, String op, _Row data, DemoProjectBookings bookings) {
+  final booked = op == 'add' && data['reservation'] != null;
+  if ((booked || op == 'create') && _asked(book, op, data)) return null;
+  if (!booked) return data;
+  final times = bookings.timesOf(data);
+  // a booking stands on a project once: asked again under any id, no second event is made of it
+  if (demoBookedOn(book.entries, data)) return null;
+  return {...data, ...times, 'worker': times['member']}..remove('member');
 }
 
 /// The people of the business [w] of [visit], asked for by who looks through [viewer]. Without a visit nobody is known
@@ -177,19 +183,18 @@ const _Row _noTeam = {'worker': null, 'done_on': null};
 const _Row _noGoods = {'billable': true, 'quantity': null, 'unit': null, 'item': null, 'variant': null};
 
 /// What the [book] answers the question [op] with [data]: all of it, as apps of before ask, or one of its parts,
-/// whose days are those of [zone].
+/// whose days are those of the reader's zone; costs are in it only for a reader who buys.
 _Row _read(
   _Book book,
   StandaloneInvoiceCommands Function() sales,
   String op,
   _Row data,
-  DemoProjectBookings bookings, {
-  required bool buys,
-  String? zone,
-}) {
+  DemoProjectBookings bookings,
+  ({bool buys, String? zone}) reader,
+) {
   final whole = op == 'list';
-  final listed = _listed(book, sales, bookings, buys: buys, states: !whole || data['states'] == true);
-  return whole ? listed : demoProjectPart(listed, op, data, buys: buys, zone: zone);
+  final listed = _listed(book, sales, bookings, buys: reader.buys, states: !whole || data['states'] == true);
+  return whole ? listed : demoProjectPart(listed, op, data, buys: reader.buys, zone: reader.zone);
 }
 
 /// What the [book] answers a person: how far each entry is by the drafts of [sales], and the cost budgets and what

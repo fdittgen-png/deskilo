@@ -84,26 +84,24 @@ class DemoMemberTime {
     final reviewed = events != null && (viewer.settings?.read<bool>(_reviewKey) ?? true);
     if (op == 'add' && data['kind'] == 'Event' && data['reservation'] != null) return _addBooked(project!, me, data);
     if (op == 'add') return _add(project!, me, data, reviewed: reviewed);
-    if (e == null) {
-      // an event they made of their own booking is theirs to take out again; the booking stays
-      if (op == 'remove') {
-        final own = entries
-            .where((e) => e['id'] == id && e['project'] == data['project'] && e['kind'] == 'Event')
-            .where((e) => e['worker'] == me && e['reservation'] != null && e['made_by'] == me)
-            .firstOrNull;
-        if (own != null) {
-          entries.remove(own);
-          return {};
-        }
-      }
-      if (op == 'remove' && !entries.any((e) => e['id'] == id)) return _replayed;
-      throw demoProjectRefused('id', 'unknown');
-    }
+    if (e == null) return _removeBooked(me, op, id, data['project']);
     return switch (op) {
       'submit' => _submit(project!, e, data, reviewed: reviewed),
       'withdraw' => await _withdraw(e),
       _ => _remove(e),
     };
+  }
+
+  /// Takes the event [id] out of [project] when [me] made it of their own booking, which stays; one that is gone already is
+  /// answered as before, and everything else is not theirs to change.
+  DemoProjectRow _removeBooked(String me, String op, String id, Object? project) {
+    if (op != 'remove') throw demoProjectRefused('id', 'unknown');
+    final e = entries.where((e) => e['id'] == id).firstOrNull;
+    if (e == null) return _replayed;
+    final own = e['project'] == project && e['kind'] == 'Event' && e['worker'] == me && e['made_by'] == me;
+    if (!own || e['reservation'] == null) throw demoProjectRefused('id', 'unknown');
+    entries.remove(e);
+    return {};
   }
 
   /// The projects whose team names [me].
