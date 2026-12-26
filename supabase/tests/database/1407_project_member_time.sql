@@ -132,7 +132,8 @@ select is(pg_temp.got(3, 'add', pg_temp.hours(520, more)), 'DKG11 ' || wants, wh
 select is(pg_temp.got(3, 'add', pg_temp.hours(521, jsonb_build_object('minutes', 1440, 'sell', 500, 'cost', 500, 'worker', pg_temp.u(202), 'supplier', pg_temp.u(601), 'billable', false))),
   '{}', 'a whole day, with a price and a worker of their own choice');
 select is(pg_temp.stands(521), 'awaiting 1440 203 80', 'is their own time at the price of the team');
-select ok((select e::text not like '%500%' and e.payload = jsonb_build_object('project_id', pg_temp.u(401), 'project', 'House extension', 'entry_id', pg_temp.u(521), 'day', '2026-03-10',
+-- the payload is compared whole; no other column holds the amount (searched by value: a time stamp may contain any digits)
+select ok((select not exists (select 1 from jsonb_each_text(to_jsonb(e) - 'payload') c(name, held) where c.held = '500') and e.payload = jsonb_build_object('project_id', pg_temp.u(401), 'project', 'House extension', 'entry_id', pg_temp.u(521), 'day', '2026-03-10',
     'minutes', 1440, 'description', 'Work 521') and e.actor_member_id = pg_temp.u(203) and e.subject_member_id = pg_temp.u(203)
   from public.events e where e.payload ->> 'entry_id' = pg_temp.u(521)::text), 'the request says project, day, length and words, and nothing of a price');
 select is(pg_temp.got(3, 'add', pg_temp.hours(501)), '{"replayed": true}', 'the same request again is there once');
