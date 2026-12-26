@@ -21,7 +21,7 @@ begin
    values (uo,'00000000-0000-0000-0000-000000000000','authenticated','authenticated','owner@pilot1917.test','',now(),now(),now()),
           (um,'00000000-0000-0000-0000-000000000000','authenticated','authenticated','member@pilot1917.test','',now(),now(),now());
   insert into public.workspaces(name,country_code,currency_code,timezone,created_by,street,city,postal_code,vat_regime,feature_flags)
-   values ('Pilot 1917','FR','EUR','Europe/Paris',uo,'1 rue du Pilote','Pézenas','34120','not_subject','{"invoicing":true,"expenseRepartition":true}')
+   values ('Pilot 1917','FR','EUR','Europe/Paris',uo,'1 rue du Pilote','Pézenas','34120','not_subject','{"invoicing":true,"expenseRepartition":true,"vatManagement":true,"vatDeclarations":true}')
    returning id into ws;
   -- its first invoice waits for no answer about VAT
   update public.workspaces set vat_regime_confirmed_at = now()

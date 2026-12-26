@@ -25,6 +25,9 @@ begin
     return v_done || jsonb_build_object('replayed', true);
   end if;
   v_id := nullif(p_group ->> 'id', '');
+  if v_id is null then
+    perform public.require_feature(p_workspace_id, 'billingCustomers');
+  end if;
   v_code := btrim(coalesce(p_group ->> 'code', ''));
   v_name := btrim(coalesce(p_group ->> 'name', ''));
   if char_length(v_code) not between 1 and 20 then

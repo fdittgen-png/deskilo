@@ -60,7 +60,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags)
 select pg_temp.u(n), 'Shop ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(case n when 101 then 1 else 5 end), 'dev',
-       '{"purchases": true, "supplyExpenses": true, "stockManagement": true, "services": true, "customRoles": true}'
+       '{"purchases": true, "supplyExpenses": true, "stockManagement": true, "services": true, "customRoles": true, "invoicing": true, "billingCustomers": true}'
   from unnest(array[101, 102]) n;
 -- 1 owns the business; 2 looks after its customers; 3 its purchases; 4 belongs to it without a right; 5 owns the other
 -- business; 6 belongs to none
