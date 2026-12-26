@@ -19,6 +19,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
 
+/// The same answers from the same sources as [other].
+Matcher _opensLike(SetupOpening other) => isA<SetupOpening>()
+    .having((o) => o.answers, 'answers', other.answers)
+    .having((o) => o.sources, 'sources', other.sources);
+
 void main() {
   test(
     'a journey from before sources reads every answer and level as earlier',
@@ -97,6 +102,37 @@ void main() {
     expect(kept.sources['issue_invoices'], SetupAnswerSource.owner);
     expect(kept.sources['association'], SetupAnswerSource.earlier);
     expect(kept.answers['association'], isTrue, reason: 'no feature says it: the saved answer holds');
+  });
+
+  test('a journey an assistant left without answers: each question is still open, with the usual answer of the kind', () {
+    // what the setup through an assistant stores where nobody had set the business up: the levels, and no answer
+    final levelsOnly = SetupJourney.fromJson({
+      'answers': <String, Object?>{},
+      'levels': <String, Object?>{},
+      'level_sources': <String, Object?>{},
+      'version': 1,
+    });
+    for (final kind in KnownBusinessKind.values) {
+      final opening = setupOpeningOf(saved: levelsOnly, stored: const {}, kinds: {kind});
+      expect(opening, _opensLike(setupOpeningOf(saved: null, stored: const {}, kinds: {kind})), reason: kind.code);
+    }
+    final studio = setupOpeningOf(saved: levelsOnly, stored: const {}, kinds: {KnownBusinessKind.studio});
+    expect(studio.answers['vat_registered'], isTrue);
+    expect(studio.sources['vat_registered'], SetupAnswerSource.kind, reason: 'a proposal, marked as one');
+  });
+
+  test('in a journey with some answers, only the questions without one are open', () {
+    final some = SetupJourney.fromJson({
+      'answers': {'association': false},
+      'levels': <String, Object?>{},
+      'answer_sources': {'association': 'owner'},
+      'version': 2,
+    });
+    final opening = setupOpeningOf(saved: some, stored: const {}, kinds: {KnownBusinessKind.association, KnownBusinessKind.studio});
+    expect(opening.answers['association'], isFalse, reason: 'somebody said no');
+    expect(opening.sources['association'], SetupAnswerSource.owner);
+    expect(opening.sources['vat_registered'], SetupAnswerSource.kind);
+    expect(opening.sources, isNot(contains('pay_online')), reason: 'nobody said no');
   });
 
   test('a feature switched off since the answer opens with no, and says it is read from the business', () {

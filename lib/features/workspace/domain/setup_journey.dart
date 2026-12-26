@@ -175,7 +175,15 @@ class SetupJourney {
     required this.version,
     this.updatedByName,
     this.provenance = const SetupProvenance(),
+    this.answered,
   });
+
+  /// The questions the journey holds an answer to; null when it holds one to each of them. The setup through an assistant
+  /// stores levels where nobody has answered anything, and a question of a newer catalogue has no answer either.
+  final Set<String>? answered;
+
+  /// Whether somebody answered [question], a yes, a no or a "not sure yet"; an open one is asked as if for the first time.
+  bool holds(String question) => answered?.contains(question) ?? true;
 
   /// #3703 -- where each answer and level came from; empty (all earlier) for a journey saved before 1137.
   final SetupProvenance provenance;
@@ -197,12 +205,14 @@ class SetupJourney {
     if (json == null) return null;
     final r = JsonReader.of(json, context: 'get_setup_journey');
     final levels = r.objectOrEmpty('levels');
+    final provenance = SetupProvenance.fromJson(r);
     return SetupJourney(
       answers: SetupAnswers.fromJson(r.objectOrEmpty('answers')),
       levels: _knownSetupLevels(levels),
       version: r.integer('version'),
       updatedByName: r.stringOrNull('updated_by_name'),
-      provenance: SetupProvenance.fromJson(r),
+      provenance: provenance,
+      answered: {...r.objectOrEmpty('answers').keys, ...provenance.undecided},
     );
   }
 }
