@@ -44175,8 +44175,8 @@
   "@localSlotSite": {
     "description": "#1656 local_setup"
   },
-  "mailAddressEnter": "Enter the e-mail address",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Enter the e-mail address",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressIncomplete": "The address {address} is not complete",
@@ -69668,6 +69668,10 @@
   "@searchWordsSettingBookingCheckInLeewayMinutes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Check-in opens before the start\"; words a person would type, not a translation"
   },
+  "searchWordsSettingBusinessFirstGoal": "first goal, setup, get started, where to begin",
+  "@searchWordsSettingBusinessFirstGoal": {
+    "description": "words a person types who looks for the setting business.first_goal, separated by commas"
+  },
   "searchWordsSettingCalendarHours": "opening hours, day starts",
   "@searchWordsSettingCalendarHours": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Hours shown\"; words a person would type, not a translation"
@@ -74774,6 +74778,14 @@
   "@sessionWalkInSubmit": {
     "description": "#3635 the walk-in sheet: book and check in"
   },
+  "settingChoiceBusinessFirstGoalNone": "No goal any more",
+  "@settingChoiceBusinessFirstGoalNone": {
+    "description": "the choice none of the setting business.first_goal: the setup guide names no goal"
+  },
+  "settingChoiceBusinessFirstGoalSuggested": "What suits the kind of business",
+  "@settingChoiceBusinessFirstGoalSuggested": {
+    "description": "the empty choice of the setting business.first_goal: the goal the kind of the business suggests"
+  },
   "settingChoiceCalendarAskBeforeAlways": "Always",
   "@settingChoiceCalendarAskBeforeAlways": {
     "description": "calendar: calendar.ask_before"
@@ -75154,6 +75166,10 @@
   "settingHintBookingWalkUpWindowMinutes": "Length of the stay booked on the spot with a badge or a space code on a minute grid.",
   "@settingHintBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting hint."
+  },
+  "settingHintBusinessFirstGoal": "Where the setup leads you, for example to the first invoice or the first quote. A goal whose function is off waits; until then the suggestion counts.",
+  "@settingHintBusinessFirstGoal": {
+    "description": "what the setting business.first_goal does"
   },
   "settingHintBusinessKind": "What the business is: a coworking space, a studio, a practice, a salon or another service business. It proposes the features and words it needs; a coworking space keeps everything as it was.",
   "@settingHintBusinessKind": {
@@ -76006,6 +76022,10 @@
   "settingLabelBookingWalkUpWindowMinutes": "A stay taken on the spot lasts",
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
+  },
+  "settingLabelBusinessFirstGoal": "What to do first",
+  "@settingLabelBusinessFirstGoal": {
+    "description": "the name of the setting business.first_goal"
   },
   "settingLabelBusinessKind": "Kind of business",
   "@settingLabelBusinessKind": {
@@ -77718,6 +77738,14 @@
   "@setupFirstGoalInvoice": {
     "description": "Heading of the setup guide while a business has not issued an invoice yet."
   },
+  "setupFirstGoalQuote": "Send your first quote",
+  "@setupFirstGoalQuote": {
+    "description": "Setup: the first goal, sending a quote."
+  },
+  "setupFirstGoalTime": "Record your first time",
+  "@setupFirstGoalTime": {
+    "description": "Setup: the first goal, recording time on a project."
+  },
   "setupGoalBannerLine": "{goal}: {progress}",
   "@setupGoalBannerLine": {
     "description": "The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.",
@@ -77774,6 +77802,14 @@
   "@setupGoalCanPlace": {
     "description": "Setup: the first booking of a place can be taken now."
   },
+  "setupGoalCanQuote": "You can send your first quote.",
+  "@setupGoalCanQuote": {
+    "description": "Setup: the first quote can be sent now."
+  },
+  "setupGoalCanTime": "You can record your first time.",
+  "@setupGoalCanTime": {
+    "description": "Setup: the first time can be recorded now."
+  },
   "setupGoalChange": "Change",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -77781,6 +77817,71 @@
   "setupGoalChargeFees": "Charge the fees",
   "@setupGoalChargeFees": {
     "description": "Button of the ready card: opens the page where the members' fees are charged."
+  },
+  "setupGoalChoiceFailed": "Your choice was not saved. What counted before still counts.",
+  "@setupGoalChoiceFailed": {
+    "description": "Setup guide: choosing the first goal failed."
+  },
+  "setupGoalChoiceOff": "This function is off by now, so nothing has changed. Choose something else.",
+  "@setupGoalChoiceOff": {
+    "description": "Setup guide: the chosen first goal was refused because its function is off."
+  },
+  "setupGoalChoose": "Choose",
+  "@setupGoalChoose": {
+    "description": "Setup guide: the button that opens the list of goals while no goal counts."
+  },
+  "setupGoalHappenedAppointment": "Your first appointment is booked.",
+  "@setupGoalHappenedAppointment": {
+    "description": "Setup guide: the first appointment has been booked, said once above what comes next."
+  },
+  "setupGoalHappenedClass": "Your first class booking is in.",
+  "@setupGoalHappenedClass": {
+    "description": "Setup guide: the first class has been booked, said once above what comes next."
+  },
+  "setupGoalHappenedFee": "Your first membership fee is invoiced.",
+  "@setupGoalHappenedFee": {
+    "description": "Setup guide: the first membership fee has been invoiced, said once above what comes next."
+  },
+  "setupGoalHappenedInvoice": "Your first invoice is written.",
+  "@setupGoalHappenedInvoice": {
+    "description": "Setup guide: the first invoice has been issued, said once above what comes next."
+  },
+  "setupGoalHappenedPlace": "Your first booking of a place is in.",
+  "@setupGoalHappenedPlace": {
+    "description": "Setup guide: the first place has been booked, said once above what comes next."
+  },
+  "setupGoalHappenedQuote": "Your first quote is sent.",
+  "@setupGoalHappenedQuote": {
+    "description": "Setup guide: the first quote has been sent, said once above what comes next."
+  },
+  "setupGoalHappenedTime": "Your first time is recorded.",
+  "@setupGoalHappenedTime": {
+    "description": "Setup guide: the first time has been recorded, said once above what comes next."
+  },
+  "setupGoalNameAppointment": "Take your first appointment",
+  "@setupGoalNameAppointment": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNameClass": "Take your first class booking",
+  "@setupGoalNameClass": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNamePlace": "Take your first booking of a place",
+  "@setupGoalNamePlace": {
+    "description": "Setup: a goal in the list of goals, beside the other kinds of booking"
+  },
+  "setupGoalNext": "Next: {goal}",
+  "@setupGoalNext": {
+    "description": "Setup guide: the button that goes on with the next goal; {goal} is its name, such as Send your first quote.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGoalNothingMore": "Nothing more",
+  "@setupGoalNothingMore": {
+    "description": "Setup guide: the button beside it, for an owner who wants no goal in the guide any more."
   },
   "setupGoalOpenCalendar": "Open the calendar",
   "@setupGoalOpenCalendar": {
@@ -77790,9 +77891,21 @@
   "@setupGoalOpenPlan": {
     "description": "Button of the ready card: opens the plan, where a place is booked."
   },
+  "setupGoalQuestion": "What do you want to do first?",
+  "@setupGoalQuestion": {
+    "description": "Setup guide: the question above the first goal, and the title of the list of goals."
+  },
   "setupGoalReady": "Everything is ready",
   "@setupGoalReady": {
     "description": "Card of the setup guide once the steps before the first goal are done."
+  },
+  "setupGoalSuggested": "Suggested",
+  "@setupGoalSuggested": {
+    "description": "Setup guide: marks the goal in the list that is usual for the kind of business."
+  },
+  "setupGoalTake": "Start with this",
+  "@setupGoalTake": {
+    "description": "Setup guide: the button under the list of goals that takes the marked one."
   },
   "setupGoalUnchecked": "Could not be checked",
   "@setupGoalUnchecked": {
@@ -78296,6 +78409,10 @@
   "@setupLacksOpenDay": {
     "description": "Setup: what is missing before the first booking of a place."
   },
+  "setupLacksOpenProject": "No project is open: each one is closed or has not begun yet.",
+  "@setupLacksOpenProject": {
+    "description": "Setup: what is missing before the first time is recorded, while projects exist."
+  },
   "setupLacksPayingMember": "Nobody has a membership with a fee yet.",
   "@setupLacksPayingMember": {
     "description": "Setup: what is missing before the first membership fee."
@@ -78311,6 +78428,10 @@
   "setupLacksPrice": "A price is missing.",
   "@setupLacksPrice": {
     "description": "Setup: what is missing before the first booking of a place."
+  },
+  "setupLacksProject": "There is no project yet.",
+  "@setupLacksProject": {
+    "description": "Setup: what is missing before the first time is recorded."
   },
   "setupLacksRoom": "A room is missing.",
   "@setupLacksRoom": {
@@ -84145,6 +84266,10 @@
         "type": "String"
       }
     }
+  },
+  "stockReasonCompositionNotStocked": "This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.",
+  "@stockReasonCompositionNotStocked": {
+    "description": "Why an item made of others was refused where stock is received, counted, moved or taken out"
   },
   "stockReasonCompositionQuantity": "The quantity must be above zero.",
   "@stockReasonCompositionQuantity": {
@@ -91463,6 +91588,18 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} correction at the till, which took back {amount}, is not in here.} other{{count} corrections at the till, which took back {amount} in total, are not in here.}}",
+  "@tillCorrectionsLeftOut": {
+    "description": "After the sentence about the sales at the till that are missing: the corrections of sales that are missing too, with the amount they took back; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillCustomerAdd": "Name the customer",
   "@tillCustomerAdd": {
     "description": "#4583: the basket's and the cell's action that opens the customer picker while no customer is named"
@@ -93976,6 +94113,30 @@
   "tillRingUpFirst": "Ring up an item first.",
   "@tillRingUpFirst": {
     "description": "#4476 the till price keys"
+  },
+  "tillSalesLeftOut": "{count, plural, one{{count} sale at the till, {amount} in total, is not in here.} other{{count} sales at the till, {amount} in total, are not in here.}}",
+  "@tillSalesLeftOut": {
+    "description": "Beside a VAT return, an accounting export, a sales report or the check of a period: the sales at the till these figures do not hold, with their total in one currency; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillSalesLeftOutOpen": "Open the day reports",
+  "@tillSalesLeftOutOpen": {
+    "description": "Button beside the number of missing sales: opens the page with the reports of the closed days of the till"
+  },
+  "tillSalesLeftOutReading": "Counting the sales at the till…",
+  "@tillSalesLeftOutReading": {
+    "description": "Shown while the sales at the till of the period are counted"
+  },
+  "tillSalesLeftOutUnread": "The sales at the till could not be read, so how many are missing in here is not known.",
+  "@tillSalesLeftOutUnread": {
+    "description": "Shown when the sales at the till of the period could not be counted; a button to try again follows"
   },
   "tillScanLabel": "Scan a code",
   "@tillScanLabel": {

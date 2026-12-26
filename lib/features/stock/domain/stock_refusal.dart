@@ -20,6 +20,7 @@ enum StockRefusal {
   compositionDepth('composition_depth'),
   compositionHasStock('composition_has_stock'),
   compositionInsideItself('composition_inside_itself'),
+  compositionNotStocked('composition_not_stocked'),
   compositionQuantity('composition_quantity'),
   compositionService('composition_service'),
   compositionTwice('composition_twice'),

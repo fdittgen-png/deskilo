@@ -48,7 +48,7 @@ begin
        where id = v_id and workspace_id = p_workspace_id;
       if v_old.id is not null
          and v_old.percent <> (v_rate->>'percent')::numeric
-         and v_old.valid_from <= current_date
+         and v_old.valid_from <= public.workspace_today(p_workspace_id)
          and exists (select 1 from public.invoices i
                       where i.workspace_id = p_workspace_id
                         and i.issued_at >= v_old.valid_from

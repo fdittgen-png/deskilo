@@ -89,6 +89,17 @@ bool? demoProjectClosed(DemoFixture visit, String w, String id) {
   return row == null ? null : row['closed_on'] != null;
 }
 
+/// What the first goal "time" asks of the projects of the business [w] of [visit] on the day [today]: whether there is
+/// one, one that is open and has begun, and whether time was recorded.
+({bool project, bool open, bool timed}) demoProjectTime(DemoFixture visit, String w, String today) {
+  final book = _bookOf(_booksOf[visit] ??= {}, w);
+  return (
+    project: book.projects.isNotEmpty,
+    open: book.projects.any((p) => p['closed_on'] == null && '${p['starts']}'.compareTo(today) <= 0),
+    timed: book.entries.any((e) => e['kind'] == 'Time'),
+  );
+}
+
 /// The Demo's projects door, in memory for the [visit], whichever person looks; without one, for this door alone. Its
 /// drafts go through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate,
 /// which the bill of a cost before VAT states. Only a [viewer] who manages purchases sees and changes a cost budget;

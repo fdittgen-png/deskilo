@@ -14,22 +14,41 @@ AS $function$
     union select 'invoice', i.invoice_id from public.customer_order_invoicings i
      where i.workspace_id = p_workspace_id and i.order_id = p_order_id
   ), moved as (
-    select gl.line_id::text as line_id, m.quantity, m.lot_id
+    select gl.line_id::text as line_id, m.quantity, m.lot_id, m.composition_id, c.kind, c.id, gl.id as part, gl.quantity as sold
       from chain c
       join public.goods_deliveries d on d.workspace_id = p_workspace_id and d.source_kind = c.kind and d.source_id = c.id
       join public.goods_delivery_lines gl on gl.workspace_id = d.workspace_id and gl.delivery_id = d.id
       join public.goods_delivery_movements gm on gm.workspace_id = gl.workspace_id and gm.delivery_line_id = gl.id
       join public.stock_movements m on m.id = gm.movement_id
     union all
-    select m.invoice_line_id::text, m.quantity, m.lot_id
+    select m.invoice_line_id::text, m.quantity, m.lot_id, m.composition_id, c.kind, c.id, null::uuid, null::numeric
       from chain c
       join public.stock_movements m on m.workspace_id = p_workspace_id and m.invoice_id = c.id and m.reason = 'sale'
      where c.kind = 'invoice' and m.invoice_line_id is not null
        and not exists (select 1 from public.goods_delivery_movements gm where gm.movement_id = m.id)
+  ), made as (
+    -- a line made of others is counted as what was sold, not as the sum of its components; its cost is theirs, and is
+    -- known only when each of them has one
+    select m.line_id, m.kind, m.id, m.part, m.sold, bool_and(l.id is not null) as known,
+           sum(m.quantity * l.total_cost_minor / l.quantity_received) as cost
+      from moved m
+      left join public.stock_lots l on l.id = m.lot_id and l.workspace_id = p_workspace_id and l.cost_state = 'known'
+     where m.composition_id is not null
+     group by m.line_id, m.kind, m.id, m.part, m.sold
+  ), gone as (
+    select d.line_id, q.quantity, case when d.known then q.quantity else 0 end as known, case when d.known then d.cost else 0 end as cost
+      from made d
+     cross join lateral (
+       select public.stock_to_inventory((x #>> '{stock,item_id}')::uuid, nullif(x #>> '{commercial,unit,code}', ''),
+                coalesce(d.sold, (x #>> '{commercial,quantity}')::numeric)) as quantity
+         from jsonb_array_elements(public.goods_delivery_source_lines(p_workspace_id, d.kind, d.id)) x
+        where x #>> '{commercial,line_id}' = d.line_id limit 1) q
+    union all
+    select m.line_id, m.quantity, case when l.id is not null then m.quantity else 0 end,
+           coalesce(m.quantity * l.total_cost_minor / l.quantity_received, 0)
+      from moved m
+      left join public.stock_lots l on l.id = m.lot_id and l.workspace_id = p_workspace_id and l.cost_state = 'known'
+     where m.composition_id is null
   )
-  select m.line_id, sum(m.quantity), coalesce(sum(m.quantity) filter (where l.id is not null), 0),
-         coalesce(sum(m.quantity * l.total_cost_minor / l.quantity_received), 0)
-    from moved m
-    left join public.stock_lots l on l.id = m.lot_id and l.workspace_id = p_workspace_id and l.cost_state = 'known'
-   group by m.line_id;
+  select g.line_id, sum(g.quantity), sum(g.known), sum(g.cost) from gone g group by g.line_id;
 $function$

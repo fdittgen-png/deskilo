@@ -15,7 +15,7 @@ begin
     raise exception 'not allowed';
   end if;
   update public.tax_exemption_certificates
-     set valid_to = greatest(c.valid_from, coalesce(p_on, current_date))
+     set valid_to = greatest(c.valid_from, coalesce(p_on, public.workspace_today(c.workspace_id)))
    where id = p_id;
 end;
 $function$

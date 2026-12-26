@@ -25,6 +25,7 @@ declare
   v_left numeric;
   v_take numeric;
   v_units jsonb;
+  k record;
 begin
   select * into v_credit from public.invoices where id = p_credit_id and workspace_id = p_workspace_id;
   select * into v_invoice from public.invoices where id = p_invoice_id and workspace_id = p_workspace_id;
@@ -51,14 +52,23 @@ begin
      where ci.workspace_id = p_workspace_id and ci.credit_of_invoice_id = p_invoice_id and ci.voided_at is null
        and ci.credit_goods ->> 'to' is distinct from 'customer'
        and cl #>> '{commercial,credits_line_id}' = v_line;
+    -- each component of the line comes back by the same share: a plain item is its own only one
+    for k in
+      select x.item_id, x.variant_id, bool_or(x.composition_id is not null) as composed
+        from public.stock_movements x
+       where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
+                 where sm.invoice_line_id::text = v_line)
+       group by x.item_id, x.variant_id order by x.item_id, x.variant_id nulls first
+    loop
     select coalesce(sum(x.quantity), 0),
            coalesce(sum((select sum(r.quantity) from public.stock_reversals r
                           where r.workspace_id = p_workspace_id and r.source_movement_id = x.id)), 0)
       into v_sold, v_reversed
       from public.stock_movements x
      where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
-                 where sm.invoice_line_id::text = v_line);
-    v_left := least(v_sold, v_sold * v_credited / v_qty) - v_reversed;
+                 where sm.invoice_line_id::text = v_line)
+       and x.item_id = k.item_id and x.variant_id is not distinct from k.variant_id;
+    v_left := least(v_sold, case when k.composed then round(v_sold * v_credited / v_qty, 6) else v_sold * v_credited / v_qty end) - v_reversed;
     continue when v_left <= 0;
     for m in
       select x.*, x.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r
@@ -66,6 +76,7 @@ begin
         from public.stock_movements x
        where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
                  where sm.invoice_line_id::text = v_line)
+         and x.item_id = k.item_id and x.variant_id is not distinct from k.variant_id
        order by x.request_id, x.line_no, x.part
     loop
       exit when v_left <= 0;
@@ -93,6 +104,7 @@ begin
       v_sources := v_sources || jsonb_build_array(jsonb_build_object(
         'line_no', v_no, 'source', m.id, 'quantity', trim_scale(v_take)::text));
       v_left := v_left - v_take;
+    end loop;
     end loop;
   end loop;
   if v_no = 0 then

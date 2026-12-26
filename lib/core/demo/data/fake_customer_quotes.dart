@@ -112,6 +112,10 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
     termsProfileId: termsProfileId,
   );
 
+  /// Whether the business [workspaceId] has sent a quote, whatever became of it: the first goal "quote" of the guide.
+  Future<bool> hasSent(String workspaceId) async =>
+      (await quotes(workspaceId)).any((quote) => quote.status != QuoteStatus.draft);
+
   @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {
     check('quotes');

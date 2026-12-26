@@ -11,6 +11,7 @@ AS $function$
     select r.*, count(*) over (partition by r.item_id) > 1 as shared
       from public.stock_reorder_points r
      where r.workspace_id = p_workspace_id and r.active
+       and not exists (select 1 from public.item_composition_in_use(r.item_id, r.variant_id))
   ), held as materialized (
     select p.*, s.name as item_name, s.inventory_unit, l.code,
            public.stock_site_on_hand(p.workspace_id, p.item_id, p.variant_id, p.site_id) as on_hand,

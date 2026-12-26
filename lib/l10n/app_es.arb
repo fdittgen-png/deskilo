@@ -18128,8 +18128,8 @@
   "localSlotPaymentProvider": "Un proveedor de pagos en línea",
   "localSlotRecommended": "Recomendado",
   "localSlotSite": "Al menos una sede",
-  "mailAddressEnter": "Introducir la dirección de correo",
-  "@mailAddressEnter": {
+  "mailAddressEnterAction": "Introducir la dirección de correo",
+  "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
   },
   "mailAddressIncomplete": "La dirección {address} no está completa",
@@ -28011,6 +28011,7 @@
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
   },
   "searchWordsSettingBookingCheckInLeewayMinutes": "llegar antes, llegar temprano",
+  "searchWordsSettingBusinessFirstGoal": "primer objetivo, configuración, empezar, por dónde empezar",
   "searchWordsSettingCalendarHours": "horario, apertura, inicio del día",
   "searchWordsSettingCalendarWeekdays": "fin de semana, sábado, domingo",
   "searchWordsSettingClientRecordsAccessWindowMonths": "notas, salud, historial, paciente",
@@ -29688,6 +29689,8 @@
   "sessionVariantNameTutoring": "Clases particulares",
   "sessionWalkInDone": "{name} se ha añadido y su asistencia está registrada.",
   "sessionWalkInSubmit": "Añadir y registrar la asistencia",
+  "settingChoiceBusinessFirstGoalNone": "Ningún objetivo más",
+  "settingChoiceBusinessFirstGoalSuggested": "Lo que conviene al tipo de negocio",
   "settingChoiceCalendarAskBeforeAlways": "Siempre",
   "settingChoiceCalendarAskBeforeNever": "Nunca",
   "settingChoiceCalendarAskBeforeOthers": "Cuando afecta a otros",
@@ -29880,6 +29883,7 @@
   "@settingHintBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
+  "settingHintBusinessFirstGoal": "Adónde le lleva la configuración, por ejemplo a la primera factura o al primer presupuesto. Un objetivo cuya función está desactivada espera; hasta entonces cuenta la sugerencia.",
   "settingHintBusinessKind": "Qué es el negocio: un espacio de coworking, un estudio, una consulta, un salón u otro negocio de servicios. Propone las funciones y las palabras que necesita; un espacio de coworking lo conserva todo como estaba.",
   "settingHintBusinessMoreKinds": "Otros tipos que el negocio también es, si los hay, además del principal.",
   "settingHintBusinessShopType": "Tienda de comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda. Cambia las palabras y los ejemplos de la aplicación, nunca lo que hace.",
@@ -30288,6 +30292,7 @@
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
+  "settingLabelBusinessFirstGoal": "Qué hacer primero",
   "settingLabelBusinessKind": "Tipo de negocio",
   "settingLabelBusinessMoreKinds": "También un tipo de negocio",
   "settingLabelBusinessShopType": "Tipo de tienda",
@@ -31074,6 +31079,8 @@
   "setupFirstGoalCount": "{done} de {total} hechos",
   "setupFirstGoalFee": "Cobre la primera cuota de socio",
   "setupFirstGoalInvoice": "Envíe su primera factura",
+  "setupFirstGoalQuote": "Envíe su primer presupuesto",
+  "setupFirstGoalTime": "Registre su primer tiempo",
   "setupGoalBannerLine": "{goal}: {progress}",
   "setupGoalBannerNext": "{done} de {total} hechos · Siguiente: {step}",
   "setupGoalBecause": "Porque su objetivo es: {milestone}.",
@@ -31090,14 +31097,34 @@
   "setupGoalCanFee": "Ya puede cobrar la primera cuota de socio.",
   "setupGoalCanInvoice": "Ya puede hacer su primera factura.",
   "setupGoalCanPlace": "Ya puede recibir su primera reserva.",
+  "setupGoalCanQuote": "Ya puede enviar su primer presupuesto.",
+  "setupGoalCanTime": "Ya puede registrar su primer tiempo.",
   "setupGoalChange": "Cambiar",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
   "setupGoalChargeFees": "Cobrar las cuotas",
+  "setupGoalChoiceFailed": "Su elección no se ha guardado. Sigue valiendo lo anterior.",
+  "setupGoalChoiceOff": "Esta función está desactivada ahora, así que nada ha cambiado. Elija otra cosa.",
+  "setupGoalChoose": "Elegir",
+  "setupGoalHappenedAppointment": "Ya tiene su primera cita.",
+  "setupGoalHappenedClass": "Ya tiene la primera reserva de una clase.",
+  "setupGoalHappenedFee": "La primera cuota de socio está cobrada.",
+  "setupGoalHappenedInvoice": "Su primera factura está hecha.",
+  "setupGoalHappenedPlace": "Ya tiene la primera reserva de una plaza.",
+  "setupGoalHappenedQuote": "Su primer presupuesto está enviado.",
+  "setupGoalHappenedTime": "Su primer tiempo está registrado.",
+  "setupGoalNameAppointment": "Reciba su primera cita",
+  "setupGoalNameClass": "Reciba la primera reserva de una clase",
+  "setupGoalNamePlace": "Reciba la primera reserva de una plaza",
+  "setupGoalNext": "A continuación: {goal}",
+  "setupGoalNothingMore": "Nada más",
   "setupGoalOpenCalendar": "Abrir el calendario",
   "setupGoalOpenPlan": "Abrir el plano",
+  "setupGoalQuestion": "¿Qué quiere hacer primero?",
   "setupGoalReady": "Todo está listo",
+  "setupGoalSuggested": "Sugerido",
+  "setupGoalTake": "Empezar por esto",
   "setupGoalUnchecked": "No se pudo comprobar",
   "setupGrowBooksAccrual": "Los ingresos cuentan al facturarse.",
   "setupGrowBooksCash": "Los ingresos cuentan al cobrarse.",
@@ -31200,10 +31227,12 @@
   "setupLacksHours": "Todavía nadie tiene horario de trabajo.",
   "setupLacksIdentity": "Falta su dirección o su número de empresa.",
   "setupLacksOpenDay": "No se puede reservar ningún día de apertura.",
+  "setupLacksOpenProject": "No hay ningún proyecto abierto: todos están cerrados o aún no han empezado.",
   "setupLacksPayingMember": "Todavía nadie tiene una membresía con cuota.",
   "setupLacksPlace": "No se puede reservar ningún puesto.",
   "setupLacksPlaceInClass": "Todas las clases están completas.",
   "setupLacksPrice": "Falta un precio.",
+  "setupLacksProject": "Todavía no hay ningún proyecto.",
   "setupLacksRoom": "Falta una sala.",
   "setupLacksService": "Ningún servicio se ofrece con cita.",
   "setupLacksTeacher": "La próxima clase no tiene profesor.",
@@ -33547,6 +33576,7 @@
   "stockReasonCompositionHeld": "Hay {quantity} de este artículo en existencias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero estas existencias y después indique los componentes.",
   "stockReasonCompositionInsideItself": "Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.",
   "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.",
+  "stockReasonCompositionNotStocked": "Este artículo se compone de otros y no se guarda en existencias. Elija sus componentes: son ellos los que están en el estante.",
   "stockReasonCompositionQuantity": "La cantidad debe ser superior a cero.",
   "stockReasonCompositionService": "Un servicio no tiene existencias y no puede ser un componente. Elija una mercancía.",
   "stockReasonCompositionTwice": "Este componente está dos veces en la lista. Ponga las dos cantidades en una sola línea.",
@@ -36407,6 +36437,7 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} corrección en caja, que devolvió {amount}, no está incluida aquí.} other{{count} correcciones en caja, que devolvieron {amount} en total, no están incluidas aquí.}}",
   "tillCustomerAdd": "Indicar el cliente",
   "tillCustomerNone": "Sin cliente",
   "tillCustomerRequired": "Esta empresa indica un cliente en cada venta",
@@ -37355,6 +37386,10 @@
   "tillReturnedLabel": "Envase devuelto: {item}",
   "tillReturnedLine": "Envase devuelto",
   "tillRingUpFirst": "Registre primero un artículo.",
+  "tillSalesLeftOut": "{count, plural, one{{count} venta en caja, {amount} en total, no está incluida aquí.} other{{count} ventas en caja, {amount} en total, no están incluidas aquí.}}",
+  "tillSalesLeftOutOpen": "Abrir los informes del día",
+  "tillSalesLeftOutReading": "Contando las ventas en caja…",
+  "tillSalesLeftOutUnread": "No se han podido leer las ventas en caja, así que no se sabe cuántas faltan aquí.",
   "tillScanLabel": "Escanear un código",
   "@tillScanLabel": {
     "description": "#4366 the till"

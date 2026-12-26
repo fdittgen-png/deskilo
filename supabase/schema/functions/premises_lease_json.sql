@@ -20,7 +20,7 @@ AS $function$
                             else (l.fixed_until - make_interval(months => l.notice_months))::date end,
     'indexation_note', l.indexation_note, 'deposit_cents', l.deposit_cents,
     'contract_document_id', l.contract_document_id,
-    'status', case when l.status = 'notice_given' and l.effective_end <= current_date
+    'status', case when l.status = 'notice_given' and l.effective_end <= public.workspace_today(l.workspace_id)
                    then 'ended' else l.status end,
     'notice_given_on', l.notice_given_on, 'effective_end', l.effective_end,
     'termination_reason', l.termination_reason,

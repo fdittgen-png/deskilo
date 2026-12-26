@@ -28,6 +28,7 @@ declare
   v_state text;
   v_detail text;
   v_fact text;
+  v_hint text;
 begin
   select * into v_inv from public.invoices where id = p_invoice_id and workspace_id = p_workspace_id;
   if v_inv.id is null
@@ -47,12 +48,10 @@ begin
   if v_from is null or v_to is null then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'stock_sale_place';
   end if;
-  -- every item of the invoice locked first, in id order, as the stock path does: opposing requests cannot deadlock
-  perform 1 from public.services s
-   where s.workspace_id = p_workspace_id
-     and s.id in (select (x #>> '{stock,item_id}')::uuid from jsonb_array_elements(v_inv.lines) x
-                   where x ->> 'supply' = 'goods')
-   order by s.id for update;
+  -- every item of the invoice and what it is made of locked first, in id order: opposing requests cannot deadlock
+  perform public.sold_items_lock(p_workspace_id, (
+    select jsonb_agg(jsonb_build_object('item_id', x #>> '{stock,item_id}', 'variant_id', x #>> '{stock,variant_id}'))
+      from jsonb_array_elements(v_inv.lines) x where x ->> 'supply' = 'goods'), public.workspace_today(p_workspace_id));
   perform set_config('deskilo.invoice_links', 'on', true);
   for l in select e from jsonb_array_elements(v_inv.lines) e loop
     v_idx := v_idx + 1;
@@ -69,7 +68,12 @@ begin
                                                    'to', v_to, 'invoice_line_id', v_line_id));
     begin
       v_parts := '[]'::jsonb;
-      if v_item.tracking = 'none' or v_lot is not null then
+      if exists (select 1 from public.item_composition_in_use(v_item.id, v_var, public.workspace_today(p_workspace_id))) then
+        -- made of others: its components leave, all or none
+        select coalesce(jsonb_agg(v_base - 'variant_id' || c.value order by c.ordinality), '[]'::jsonb) into v_parts
+          from jsonb_array_elements(public.sold_line_parts(p_workspace_id, v_item.id, v_var, v_from, v_unit, v_qty,
+                 public.workspace_today(p_workspace_id))) with ordinality c;
+      elsif v_item.tracking = 'none' or v_lot is not null then
         v_parts := jsonb_build_array(v_base || jsonb_strip_nulls(jsonb_build_object(
           'lot_id', v_lot, 'quantity', trim_scale(v_qty)::text, 'unit', v_unit, 'units', v_units)));
       else
@@ -115,7 +119,8 @@ begin
     exception when sqlstate 'DKI01' or sqlstate 'DKG02' or sqlstate 'DKG03' or sqlstate 'DKG04' or sqlstate 'DKG05' or sqlstate 'DKG06'
               or sqlstate 'DKG07' or sqlstate 'DKG11' or sqlstate 'DKG12' or sqlstate 'DKG22' or sqlstate 'DKG23' or sqlstate 'DKG25'
               or sqlstate 'DKG26' then
-      get stacked diagnostics v_state = returned_sqlstate, v_detail = pg_exception_detail;
+      get stacked diagnostics v_state = returned_sqlstate, v_detail = pg_exception_detail,
+        v_hint = pg_exception_hint;
       if v_state = 'DKI01' then
         raise;
       end if;
@@ -131,6 +136,10 @@ begin
         end;
       if v_fact is null then
         raise;
+      end if;
+      if v_hint <> '' then
+        -- the component that stopped the line, by its name
+        raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'line_' || v_idx || '_' || v_fact, hint = v_hint;
       end if;
       raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'line_' || v_idx || '_' || v_fact;
     end;

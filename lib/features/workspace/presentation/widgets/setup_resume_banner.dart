@@ -103,7 +103,7 @@ Widget? setupResumeBannerFor(
 
 /// The readiness sections of [workspaceId], for a surface outside this
 /// feature that guides by them (Reserve's get-started card). They follow the
-/// first goal: null once it is reached, null while the setup guide's banner
+/// first goal: null once it is reached and when the owner wants none any more, null while the setup guide's banner
 /// names the step before it, so that no second one stands beside it, and null
 /// until it is known which of these holds.
 List<ReadinessSection>? watchGuidingReadiness(
@@ -112,6 +112,7 @@ List<ReadinessSection>? watchGuidingReadiness(
 ) {
   final status = ref.watch(visibleSetupStatusProvider(workspaceId));
   if (status.isLoading && !status.hasValue) return null;
+  if (status.value?.goalChoices.none ?? false) return null;
   final goal = status.value?.firstGoal;
   if (goal != null && (goal.reached || setupGuideOpenFor(ref, workspaceId))) return null;
   return ref.watch(workspaceReadinessProvider(workspaceId)).value;

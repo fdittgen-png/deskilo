@@ -43,6 +43,14 @@ declare
   v_named uuid[];
   v_all uuid[] := array[]::uuid[];
   v_here jsonb;
+  -- a line made of others: what the returns of its sale brought back before, in the line's own unit
+  v_composed boolean;
+  v_before numeric;
+  v_mine numeric;
+  v_all_back jsonb := '{}'::jsonb;
+  v_gone text;
+  -- how much of a composed line can still come back, in the line's own unit
+  v_can numeric;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageStock') then
@@ -93,7 +101,22 @@ begin
     select coalesce(sum(m.quantity), 0) into v_back from public.stock_movements m
      where m.workspace_id = p_workspace_id and m.counter_receipt_id = v_rec.id
        and m.counter_line_id = v_line.id and m.reason = 'return_in';
-    if v_qty > v_line.quantity or v_need > v_credit - v_back then
+    v_composed := exists (select 1 from public.stock_movements m
+     where m.workspace_id = p_workspace_id and m.counter_receipt_id = v_rec.corrects_receipt_id
+       and m.counter_line_id = v_line.corrects_line_id and m.reason = 'sale' and m.composition_id is not null);
+    if v_composed then
+      -- its components have quantities of their own: what came back is counted in the line's own unit
+      select coalesce(sum((x ->> 'quantity')::numeric), 0) into v_mine
+        from public.stock_returns b, jsonb_array_elements(b.result -> 'sold_lines') x
+       where b.workspace_id = p_workspace_id and b.result ->> 'counter_receipt_id' = v_rec.id::text and x ->> 'line_id' = v_line.id::text;
+      if v_qty > v_line.quantity - v_mine then
+        raise exception 'more is taken back than the correction credits' using errcode = 'DKL08',
+          detail = jsonb_build_object('line', v_idx, 'reason', 'return_beyond', 'left', trim_scale(greatest(v_line.quantity - v_mine, 0))::text)::text;
+      end if;
+      if jsonb_typeof(e -> 'units') = 'array' then
+        raise exception 'a composed item names no pieces' using errcode = 'DKL08', detail = jsonb_build_object('line', v_idx, 'reason', 'piece')::text;
+      end if;
+    elsif v_qty > v_line.quantity or v_need > v_credit - v_back then
       raise exception 'more is taken back than the correction credits' using errcode = 'DKL08',
         detail = jsonb_build_object('line', v_idx, 'reason', 'return_beyond', 'left', trim_scale(
           case when v_out > 0 then least(v_line.quantity, greatest(round((v_credit - v_back) * v_sold / v_out, 6), 0))
@@ -148,7 +171,8 @@ begin
     end if;
     v_sales := v_sales || v_line.corrects_line_id;
     v_asked := v_asked || jsonb_build_array(jsonb_build_object('line', v_idx, 'line_id', v_line.id, 'sale_line_id', v_line.corrects_line_id,
-      'to', v_to, 'need', v_need::text, 'sold', v_sold::text, 'out', v_out::text, 'units', to_jsonb(v_named)));
+      'to', v_to, 'need', v_need::text, 'sold', v_sold::text, 'out', v_out::text, 'units', to_jsonb(v_named),
+      'composed', v_composed, 'quantity', v_qty::text));
   end loop;
   -- the items, then the sale movements, each in id order: the order a return by the stock door takes them in. What is
   -- still out is read only now, the rows being locked
@@ -177,6 +201,28 @@ begin
     v_sold := (w ->> 'sold')::numeric;
     v_out := (w ->> 'out')::numeric;
     v_left := v_need;
+    v_composed := (w ->> 'composed')::boolean;
+    v_gone := null;
+    if v_composed then
+      select coalesce(sum((x ->> 'quantity')::numeric), 0) into v_before
+        from public.stock_returns b, jsonb_array_elements(b.result -> 'sold_lines') x
+       where b.workspace_id = p_workspace_id and b.kind = 'customer' and x ->> 'sale_line_id' = w ->> 'sale_line_id';
+      -- the share of each component: what all returns so far bring back less what the earlier ones did, so together they are
+      -- the sale. A share that is out may round to a hair more than is out: then it is what is out.
+      -- What can still come back of the line is what the scarcest component allows.
+      select jsonb_object_agg(c.item_id::text || ':' || coalesce(c.variant_id::text, '-'), greatest(
+               least(round((v_before + (w ->> 'quantity')::numeric) * c.quantity / v_sold, 6) - round(v_before * c.quantity / v_sold, 6),
+                     case when (w ->> 'quantity')::numeric * c.quantity <= c.still_out * v_sold then c.still_out end), 0)),
+             trunc(greatest(min(c.still_out * v_sold / c.quantity), 0), 6)
+        into v_all_back, v_can
+        from (select m.item_id, m.variant_id, sum(m.quantity) as quantity,
+                     sum(m.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r
+                                                 where r.workspace_id = p_workspace_id and r.source_movement_id = m.id), 0)) as still_out
+                from public.stock_movements m
+               where m.workspace_id = p_workspace_id and m.counter_receipt_id = v_rec.corrects_receipt_id
+                 and m.counter_line_id = (w ->> 'sale_line_id')::uuid and m.reason = 'sale'
+               group by m.item_id, m.variant_id) c;
+    end if;
     -- the sale's movements in the order the sale made them, each for what is still out on it
     for s in
       select m.id, m.item_id, m.variant_id, m.lot_id, m.to_location_id,
@@ -187,6 +233,9 @@ begin
          and m.counter_line_id = (w ->> 'sale_line_id')::uuid and m.reason = 'sale'
        order by m.line_no, m.part, m.id
     loop
+      if v_composed then
+        v_left := coalesce((v_all_back ->> (s.item_id::text || ':' || coalesce(s.variant_id::text, '-')))::numeric, 0);
+      end if;
       continue when s.still_out <= 0 or v_left <= 0;
       v_here := null;
       if jsonb_array_length(w -> 'units') > 0 then
@@ -201,6 +250,9 @@ begin
         v_take := least(s.still_out, v_left);
       end if;
       v_left := v_left - v_take;
+      if v_composed then
+        v_all_back := v_all_back || jsonb_build_object(s.item_id::text || ':' || coalesce(s.variant_id::text, '-'), v_left);
+      end if;
       v_no := v_no + 1;
       v_move := v_move || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
         'item_id', s.item_id, 'variant_id', s.variant_id, 'lot_id', s.lot_id, 'from', s.to_location_id, 'to', v_place.id,
@@ -209,7 +261,13 @@ begin
       v_sources := v_sources || jsonb_build_array(jsonb_build_object('line_no', v_no, 'source', s.id,
         'quantity', trim_scale(v_take)::text, 'remaining', trim_scale(s.still_out - v_take)::text));
     end loop;
-    if v_need <= 0 or v_left > 0 then
+    if v_composed then
+      select min(b.key) into v_gone from jsonb_each_text(v_all_back) b where b.value::numeric > 0;
+      if v_gone is not null then
+        raise exception 'these goods are not at the customer any more' using errcode = 'DKL08',
+          detail = jsonb_build_object('line', v_idx, 'reason', 'already_back', 'left', trim_scale(v_can)::text)::text;
+      end if;
+    elsif v_need <= 0 or v_left > 0 then
       raise exception 'these goods are not at the customer any more' using errcode = 'DKL08',
         detail = jsonb_build_object('line', v_idx, 'reason', 'already_back', 'left', trim_scale(
           case when v_out > 0 then round((v_need - v_left) * v_sold / v_out, 6) else 0 end)::text)::text;
@@ -223,7 +281,11 @@ begin
   v_return := md5('counter_return:' || p_request_id::text)::uuid;
   insert into public.stock_returns (workspace_id, return_id, kind, digest, request_id, actor_member_id, occurred_at, result)
   values (p_workspace_id, v_return, 'customer', v_digest, p_request_id, v_me, now(),
-          jsonb_build_object('return_id', v_return, 'kind', 'customer', 'counter_receipt_id', v_rec.id, 'lines', (
+          -- what came back of each composed line, in the line's own unit, for the next return to count from
+          coalesce((select jsonb_build_object('sold_lines', jsonb_agg(jsonb_build_object('line_id', x ->> 'line_id',
+                             'sale_line_id', x ->> 'sale_line_id', 'quantity', x ->> 'quantity')))
+                      from jsonb_array_elements(v_asked) x where (x ->> 'composed')::boolean having count(*) > 0), '{}'::jsonb)
+          || jsonb_build_object('return_id', v_return, 'kind', 'customer', 'counter_receipt_id', v_rec.id, 'lines', (
             select jsonb_agg(jsonb_build_object(
                      'return_line_id', md5('counter_return_line:' || p_request_id::text || ':' || (x ->> 'source'))::uuid,
                      'movement_id', mv ->> 'id', 'source_movement_id', x ->> 'source', 'quantity', x ->> 'quantity',

@@ -64,7 +64,7 @@ begin
      set effective_to = least(coalesce(effective_to, p_effective_end), p_effective_end)
    where lease_id = l.id and effective_from <= p_effective_end;
   update public.premises_leases
-     set status = case when p_effective_end <= current_date then 'ended' else 'notice_given' end,
+     set status = case when p_effective_end <= public.workspace_today(p_workspace_id) then 'ended' else 'notice_given' end,
          notice_given_on = p_notice_given_on, effective_end = p_effective_end,
          termination_reason = left(btrim(p_reason), 500), terminated_by_member_id = v_me,
          revision = revision + 1

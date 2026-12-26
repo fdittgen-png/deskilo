@@ -15,6 +15,10 @@ import 'seed/demo_customer_quote_seed.dart';
 import 'seed/demo_freelancer_seed.dart';
 import 'seed/demo_quote_deposit_seed.dart';
 
+/// Whether the space [key] starts with a quote that was sent. A sent quote never becomes a draft again, so this answers for
+/// the whole session without opening the quotes.
+bool demoSeedsSentQuote(DemoSpaceKey key) => key == DemoSpaceKey.home || key == DemoSpaceKey.freelancer;
+
 /// The quotes of the space [key] of [fixture], whose buyers [billing] holds.
 FakeCustomerQuoteRepository demoSpaceQuotes(
   DemoFixture fixture,

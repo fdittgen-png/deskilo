@@ -33038,7 +33038,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localSlotSite => 'At least one site';
 
   @override
-  String get mailAddressEnter => 'Enter the e-mail address';
+  String get mailAddressEnterAction => 'Enter the e-mail address';
 
   @override
   String mailAddressIncomplete(String address) {
@@ -52700,6 +52700,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
 
   @override
+  String get searchWordsSettingBusinessFirstGoal =>
+      'first goal, setup, get started, where to begin';
+
+  @override
   String get searchWordsSettingCalendarHours => 'opening hours, day starts';
 
   @override
@@ -56499,6 +56503,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionWalkInSubmit => 'Add and check in';
 
   @override
+  String get settingChoiceBusinessFirstGoalNone => 'No goal any more';
+
+  @override
+  String get settingChoiceBusinessFirstGoalSuggested =>
+      'What suits the kind of business';
+
+  @override
   String get settingChoiceCalendarAskBeforeAlways => 'Always';
 
   @override
@@ -56821,6 +56832,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintBookingWalkUpWindowMinutes =>
       'Length of the stay booked on the spot with a badge or a space code on a minute grid.';
+
+  @override
+  String get settingHintBusinessFirstGoal =>
+      'Where the setup leads you, for example to the first invoice or the first quote. A goal whose function is off waits; until then the suggestion counts.';
 
   @override
   String get settingHintBusinessKind =>
@@ -57652,6 +57667,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelBookingWalkUpWindowMinutes =>
       'A stay taken on the spot lasts';
+
+  @override
+  String get settingLabelBusinessFirstGoal => 'What to do first';
 
   @override
   String get settingLabelBusinessKind => 'Kind of business';
@@ -59109,6 +59127,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupFirstGoalInvoice => 'Send your first invoice';
 
   @override
+  String get setupFirstGoalQuote => 'Send your first quote';
+
+  @override
+  String get setupFirstGoalTime => 'Record your first time';
+
+  @override
   String setupGoalBannerLine(String goal, String progress) {
     return '$goal: $progress';
   }
@@ -59139,10 +59163,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupGoalCanPlace => 'You can take your first booking.';
 
   @override
+  String get setupGoalCanQuote => 'You can send your first quote.';
+
+  @override
+  String get setupGoalCanTime => 'You can record your first time.';
+
+  @override
   String get setupGoalChange => 'Change';
 
   @override
   String get setupGoalChargeFees => 'Charge the fees';
+
+  @override
+  String get setupGoalChoiceFailed =>
+      'Your choice was not saved. What counted before still counts.';
+
+  @override
+  String get setupGoalChoiceOff =>
+      'This function is off by now, so nothing has changed. Choose something else.';
+
+  @override
+  String get setupGoalChoose => 'Choose';
+
+  @override
+  String get setupGoalHappenedAppointment =>
+      'Your first appointment is booked.';
+
+  @override
+  String get setupGoalHappenedClass => 'Your first class booking is in.';
+
+  @override
+  String get setupGoalHappenedFee => 'Your first membership fee is invoiced.';
+
+  @override
+  String get setupGoalHappenedInvoice => 'Your first invoice is written.';
+
+  @override
+  String get setupGoalHappenedPlace => 'Your first booking of a place is in.';
+
+  @override
+  String get setupGoalHappenedQuote => 'Your first quote is sent.';
+
+  @override
+  String get setupGoalHappenedTime => 'Your first time is recorded.';
+
+  @override
+  String get setupGoalNameAppointment => 'Take your first appointment';
+
+  @override
+  String get setupGoalNameClass => 'Take your first class booking';
+
+  @override
+  String get setupGoalNamePlace => 'Take your first booking of a place';
+
+  @override
+  String setupGoalNext(String goal) {
+    return 'Next: $goal';
+  }
+
+  @override
+  String get setupGoalNothingMore => 'Nothing more';
 
   @override
   String get setupGoalOpenCalendar => 'Open the calendar';
@@ -59151,7 +59231,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupGoalOpenPlan => 'Open the plan';
 
   @override
+  String get setupGoalQuestion => 'What do you want to do first?';
+
+  @override
   String get setupGoalReady => 'Everything is ready';
+
+  @override
+  String get setupGoalSuggested => 'Suggested';
+
+  @override
+  String get setupGoalTake => 'Start with this';
 
   @override
   String get setupGoalUnchecked => 'Could not be checked';
@@ -59538,6 +59627,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLacksOpenDay => 'No open day can be booked.';
 
   @override
+  String get setupLacksOpenProject =>
+      'No project is open: each one is closed or has not begun yet.';
+
+  @override
   String get setupLacksPayingMember =>
       'Nobody has a membership with a fee yet.';
 
@@ -59549,6 +59642,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLacksPrice => 'A price is missing.';
+
+  @override
+  String get setupLacksProject => 'There is no project yet.';
 
   @override
   String get setupLacksRoom => 'A room is missing.';
@@ -64068,6 +64164,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String stockReasonCompositionLevels(String levels) {
     return 'Items may be nested up to $levels levels, and this component would go deeper. Name its own components here instead.';
   }
+
+  @override
+  String get stockReasonCompositionNotStocked =>
+      'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.';
 
   @override
   String get stockReasonCompositionQuantity =>
@@ -69989,6 +70089,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillConfirmSale => 'Confirm the sale';
 
   @override
+  String tillCorrectionsLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count corrections at the till, which took back $amount in total, are not in here.',
+      one:
+          '$count correction at the till, which took back $amount, is not in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCustomerAdd => 'Name the customer';
 
   @override
@@ -71828,6 +71941,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillRingUpFirst => 'Ring up an item first.';
+
+  @override
+  String tillSalesLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales at the till, $amount in total, are not in here.',
+      one: '$count sale at the till, $amount in total, is not in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillSalesLeftOutOpen => 'Open the day reports';
+
+  @override
+  String get tillSalesLeftOutReading => 'Counting the sales at the till…';
+
+  @override
+  String get tillSalesLeftOutUnread =>
+      'The sales at the till could not be read, so how many are missing in here is not known.';
 
   @override
   String get tillScanLabel => 'Scan a code';
