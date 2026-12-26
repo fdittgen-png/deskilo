@@ -57598,6 +57598,39 @@
       }
     }
   },
+  "projectsAlsoPlanned": "Also planned: {work}, {from} to {until}",
+  "@projectsAlsoPlanned": {
+    "description": "Under the hour of an event: project work the person already has at that hour",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsAlsoPlannedMore": "{more, plural, one{Also planned: {work}, {from} to {until}, and {more} more} other{Also planned: {work}, {from} to {until}, and {more} more}}",
+  "@projectsAlsoPlannedMore": {
+    "description": "Under the hour of an event: the first of several pieces of project work the person already has then, and how many more",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
   "projectsAmount": "{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.",
@@ -57628,6 +57661,83 @@
   "projectsBillable": "Billable",
   "@projectsBillable": {
     "description": "Button on a time or a sale that nobody is billed for: from now on it may go on an invoice."
+  },
+  "projectsBookingCancelled": "The booking of the place was cancelled",
+  "@projectsBookingCancelled": {
+    "description": "State of an event whose booking was cancelled; the event stays."
+  },
+  "projectsBookingCheckedIn": "Checked in at the reserved place",
+  "@projectsBookingCheckedIn": {
+    "description": "State of an event whose person is at the reserved place."
+  },
+  "projectsBookingCompleted": "The reserved place was used",
+  "@projectsBookingCompleted": {
+    "description": "State of an event whose reserved place was used and left."
+  },
+  "projectsBookingGone": "The booking was cancelled or is no longer there.",
+  "@projectsBookingGone": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingLink": "Link this booking to a project",
+  "@projectsBookingLink": {
+    "description": "Button on such a booking on the page Time; a choice of projects may follow."
+  },
+  "projectsBookingLinkHere": "Link this booking to the project",
+  "@projectsBookingLinkHere": {
+    "description": "Button on such a booking on the page of one project."
+  },
+  "projectsBookingMoved": "{state}. The booking has other times now.",
+  "@projectsBookingMoved": {
+    "description": "Said of an event whose booking has other times than the event; state is what is said of the booking, such as A place is reserved.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsBookingNotAllowed": "You may not book places in this business.",
+  "@projectsBookingNotAllowed": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingNotOnTeam": "You are not on the team of this project.",
+  "@projectsBookingNotOnTeam": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingNotYours": "The booking belongs to somebody else.",
+  "@projectsBookingNotYours": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingOffers": "Bookings without a project",
+  "@projectsBookingOffers": {
+    "description": "Heading over standing bookings that belong to no project yet."
+  },
+  "projectsBookingOpen": "Open the booking",
+  "@projectsBookingOpen": {
+    "description": "Button that opens the booking an event was made of."
+  },
+  "projectsBookingOutside": "The booking lies outside the dates of the project.",
+  "@projectsBookingOutside": {
+    "description": "Why a booking was not linked to a project."
+  },
+  "projectsBookingPlace": "Reserved place",
+  "@projectsBookingPlace": {
+    "description": "Name of an event made of a booking whose place has no name."
+  },
+  "projectsBookingReserved": "A place is reserved",
+  "@projectsBookingReserved": {
+    "description": "State of an event that was made of a booking of a place."
+  },
+  "projectsBookingStays": "The booking of the place stays. It is cancelled only on the booking itself.",
+  "@projectsBookingStays": {
+    "description": "In the question before an event made of a booking is removed."
+  },
+  "projectsBookingTimes": "The day and the times come from the booking. Change them there.",
+  "@projectsBookingTimes": {
+    "description": "In the form that makes time of an event with a booking: why its day, hour and length cannot be changed."
+  },
+  "projectsBookingUndecided": "The booking still waits for a decision.",
+  "@projectsBookingUndecided": {
+    "description": "Why a booking was not linked to a project."
   },
   "projectsBudget": "Budget",
   "@projectsBudget": {
@@ -58362,6 +58472,40 @@
   "projectsRequired": "Required",
   "@projectsRequired": {
     "description": "Shown under a project field that must be filled."
+  },
+  "projectsReserve": "Reserve space",
+  "@projectsReserve": {
+    "description": "Button on a project and on the page Time that opens the booking of a place for the project."
+  },
+  "projectsReserveFor": "For {project}: your booking becomes an event there.",
+  "@projectsReserveFor": {
+    "description": "Line above the booking page while a place is booked for a project.",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsReserveKept": "Your booking stands, but it is not on the project yet. {reason}",
+  "@projectsReserveKept": {
+    "description": "Said when the place was booked but the event could not be filed on the project; reason is a whole sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsReserveLeave": "Book without the project",
+  "@projectsReserveLeave": {
+    "description": "Button that books without the project."
+  },
+  "projectsReserveSeries": "Several bookings were made. Link the ones you need from the project or the page Time.",
+  "@projectsReserveSeries": {
+    "description": "Said after booking a repeat for a project."
+  },
+  "projectsReserveWaits": "The booking waits for a decision. Once it stands, the project and the page Time offer to link it.",
+  "@projectsReserveWaits": {
+    "description": "Said after booking for a project when the booking awaits a decision."
   },
   "projectsReviewBill": "Review supplier bill",
   "@projectsReviewBill": {
@@ -69333,7 +69477,7 @@
   "@searchWordsFunctionWorkspaceBranding": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"
   },
-  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop",
+  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking",
   "@searchWordsMemberTime": {
     "description": "Time of members on projects: searchWordsMemberTime."
   },

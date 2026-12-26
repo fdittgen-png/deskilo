@@ -16,6 +16,7 @@ import '../../application/book_seat.dart';
 import '../../application/booking_outcome_observation.dart';
 import '../../application/booking_recovery.dart';
 import '../../domain/series_preview.dart';
+import '../../providers/booking_made_provider.dart';
 import '../../providers/reservation_providers.dart';
 import '../booked_for_text.dart';
 import '../booking_error_text.dart';
@@ -113,6 +114,10 @@ Future<void> submitSeatBooking(
     recorded?.resolveWith(bookingOutcomeObservation(outcome));
     // #4157 — its answer stays with its origin, not the new context.
     if (!await bound.isCurrent() || !context.mounted) return;
+    ref.read(bookingsMadeProvider.notifier).tell(switch (outcome) {
+      Booked(:final reservationId) || SentForConfirmation(:final reservationId) => reservationId,
+      SeriesBooked() => null,
+    });
     await _announce(scope, outcome, seat);
   } on BookingIntentNotSaved catch (e, st) {
     // Nothing was sent: an unprotected mutation is worse than none.

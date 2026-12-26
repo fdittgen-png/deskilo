@@ -25,6 +25,13 @@ FakeProjectDoor _door() => FakeProjectDoor(
   ],
 );
 
+/// The same project with an event today that has no hour.
+FakeProjectDoor _wholeDayDoor() => FakeProjectDoor(
+  entries: [
+    {...entry('e-1', 'Event', label: 'Site visit'), 'day': _at(0, 14).substring(0, 10)},
+  ],
+);
+
 Future<void> _pump(WidgetTester tester, FakeProjectDoor door, {bool projects = true}) async {
   await pumpBusinessCalendar(
     tester,
@@ -35,6 +42,14 @@ Future<void> _pump(WidgetTester tester, FakeProjectDoor door, {bool projects = t
 }
 
 void main() {
+  testWidgets('an event without an hour is a whole day in the row of its project', (tester) async {
+    await _pump(tester, _wholeDayDoor());
+    final board = tester.widget<ScheduleBoard<Object?>>(find.byWidgetPredicate((w) => w is ScheduleBoard));
+    final visit = board.items.single;
+    expect(visit.placement.allDay, isTrue);
+    expect(visit.placement.resourceId, board.resources.single.id);
+  });
+
   testWidgets('each project has a row of its dated work, which opens the project', (tester) async {
     await _pump(tester, _door());
     final board = tester.widget<ScheduleBoard<Object?>>(find.byWidgetPredicate((w) => w is ScheduleBoard));

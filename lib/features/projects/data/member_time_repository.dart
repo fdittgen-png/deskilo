@@ -6,6 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import '../../../core/data/enum_wire.dart';
 import '../../../core/data/retry.dart';
 import '../domain/member_time.dart';
+import 'project_booking_row.dart';
 import 'project_command.dart';
 
 const _context = 'project_work_v1.mine';
@@ -85,5 +86,7 @@ class MemberTimeRepository {
     minutes: r.intOrNull('minutes') ?? 0,
     label: r.stringOr('label'),
     doneOn: r.stringOrNull('done_on'),
+    booking: projectBookingOf(r),
+    removable: r.raw('removable') == true,
   );
 }

@@ -12,6 +12,7 @@ import '../domain/project_dates.dart';
 import '../domain/project_document.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_overview.dart';
+import 'project_booking_row.dart';
 import 'project_command.dart';
 
 const _context = 'project_work_v1';
@@ -45,7 +46,12 @@ class ProjectRepository {
 
   /// The entries of all projects with an hour from [from] on and before [to].
   Future<ProjectBook> dated(String workspace, DateTime from, DateTime to) =>
-      _whole(workspace, 'dated', {'from': from.toUtc().toIso8601String(), 'to': to.toUtc().toIso8601String()});
+      // a server of before does not know the last word, and leaves the events without an hour out
+      _whole(workspace, 'dated', {
+        'from': from.toUtc().toIso8601String(),
+        'to': to.toUtc().toIso8601String(),
+        'whole_days': true,
+      });
 
   /// All entries the question [op] with [data] has: the server answers them in parts, and says with each how many there are.
   /// An entry that moved while the parts were read stands once, as it was told last. When the number says that one is
@@ -139,6 +145,22 @@ class ProjectRepository {
     'unit': ?d.unit,
     'item': ?d.item,
     'variant': ?d.variant,
+  });
+
+  /// Files the booking [reservation] of a place as an event of [project] called [label], under the new entry id [id]. Its
+  /// day, its hour and its length are the booking's; a booking the project has already makes no second event.
+  Future<void> addBooked(
+    String workspace, {
+    required String id,
+    required String project,
+    required String reservation,
+    required String label,
+  }) => _send(workspace, 'add', {
+    'id': id,
+    'kind': ProjectKind.event.wire,
+    'project': project,
+    'label': label,
+    'reservation': reservation,
   });
 
   /// Makes the sales draft (and the supplier bill) of [entry].
@@ -335,6 +357,7 @@ class ProjectRepository {
       unit: r.stringOrNull('unit'),
       item: r.stringOrNull('item'),
       variant: r.stringOrNull('variant'),
+      booking: projectBookingOf(r),
     );
   }
 }

@@ -171,6 +171,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/class_book.dart';
 import '../../helpers/demo_assistant_journeys.dart';
+import '../../helpers/demo_booked_event_journey.dart';
 import '../../helpers/demo_cash_reasons_journey.dart';
 import '../../helpers/demo_classes.dart';
 import '../../helpers/demo_credit_note_journey.dart';
@@ -2609,8 +2610,9 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   WorkspaceFeature.projectTime: _action(
     _member,
     'Bruno records two hours on the open house and they wait; Ada declines them and says why, he corrects them, and '
-    'once she accepts them they count',
-    (_) => memberTimeJourney(),
+    'once she accepts them they count. A place he booked becomes one event there, says when it is cancelled, and stays '
+    'booked when the event goes',
+    (_) async => await memberTimeJourney() && await bookedEventJourney(),
   ),
   // The plan of a project: nothing calculated is kept, so what waits for what decides the end each time it is read.
   WorkspaceFeature.projectSchedule: _action(
