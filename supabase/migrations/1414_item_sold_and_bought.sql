@@ -10,6 +10,7 @@
 --     price (DKG33). An item that is not sold is kept with the price 0, whatever is sent with it.
 --   * A line of a file without a price comes in as not for sale, also when it is brought again; 0 in the file is free of charge.
 --     The answer about a file of items says how many such lines there are and names the first three (not_for_sale).
+--   * add_counterpart_item_v1 makes its item as not for sale in one step: it has no price of its own.
 --   * A code that is in use is refused with the item that has it (item_id and item_name). Whoever hears it manages the stock of this
 --     business and so may read its items; a code of another business is not asked at all.
 --   * purchasable was off for goods only because nobody was asked. It is switched on for what a purchase order, a supplier's bill or a
@@ -128,6 +129,25 @@ begin
     if v_code = any (v_codes_seen) then$n$);
   if v_def is null then
     raise exception '1414: the save_stock_item_v1 anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- ── an item made from the line of a linked business ─────────────────────────────────────────────────────────
+-- it has no price of its own yet, so it is made as not for sale at once; before, it was made and then taken off sale
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.add_counterpart_item_v1(uuid, uuid, integer, uuid, uuid)'::regprocedure),
+    $o$      jsonb_build_object('name', v_text, 'inventory_unit', case when v_known and v_unit is not null then v_unit else 'piece' end));
+    v_item := (v_made ->> 'item_id')::uuid;
+    perform public.save_stock_item_v1(p_workspace_id, v_item, (v_made ->> 'revision')::int, md5(p_request_id::text || ':offer')::uuid, '{"sellable": false}');$o$,
+    $n$      jsonb_build_object('name', v_text, 'inventory_unit', case when v_known and v_unit is not null then v_unit else 'piece' end, 'sellable', false));
+    v_item := (v_made ->> 'item_id')::uuid;$n$);
+  if v_def is null then
+    raise exception '1414: the add_counterpart_item_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
