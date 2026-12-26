@@ -103,6 +103,47 @@ class CounterpartStatement {
   final CounterpartTerms? terms;
 }
 
+/// [terms] with each line under the id of the reader's own line it belongs to, to be compared with the reader's own.
+CounterpartTerms counterpartOnOwnLines(CounterpartTerms terms) => CounterpartTerms(
+  reference: terms.reference,
+  currency: terms.currency,
+  netCents: terms.netCents,
+  wantedOn: terms.wantedOn,
+  lines: [
+    for (final l in terms.lines)
+      CounterpartLine(
+        id: l.match ?? l.id,
+        description: l.description,
+        quantity: l.quantity,
+        unitPriceCents: l.unitPriceCents,
+        unit: l.unit,
+        articleCode: l.articleCode,
+        priced: l.priced,
+      ),
+  ],
+);
+
+/// What [now] says otherwise than [was], line by line under the same ids. An article code alone is no difference: each
+/// business has its own.
+CounterpartChange counterpartDifference(CounterpartTerms was, CounterpartTerms now) {
+  final old = {for (final l in was.lines) l.id: l}, current = {for (final l in now.lines) l.id};
+  bool same(CounterpartLine a, CounterpartLine b) =>
+      a.description == b.description &&
+      a.quantity == b.quantity &&
+      a.unit == b.unit &&
+      (a.unitPriceCents == b.unitPriceCents || !a.priced || !b.priced);
+  return (
+    netCentsBefore: was.netCents,
+    dates: was.wantedOn != now.wantedOn,
+    added: [for (final l in now.lines) if (!old.containsKey(l.id)) l.id],
+    removed: [for (final l in was.lines) if (!current.contains(l.id)) l.id],
+    changed: [
+      for (final l in now.lines)
+        if (old[l.id] case final before? when !same(before, l)) l.id,
+    ],
+  );
+}
+
 /// What a change asks for.
 enum CounterpartAskKind {
   revise,

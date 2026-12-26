@@ -19078,17 +19078,71 @@ abstract class AppLocalizations {
   /// **'Add to my items'**
   String get counterpartAddItem;
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted this change. It stands in the draft of your sales order and counts once somebody confirms it.'**
+  String get counterpartAgreedDraft;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} accepted your change and has still to confirm its order.'**
+  String counterpartAgreedThere(String business);
+
   /// a quote or an order that a linked business sent to this one, waiting for an answer
   ///
   /// In en, this message translates to:
   /// **'Ask for a change'**
   String get counterpartAskChange;
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} writes: {reason}'**
+  String counterpartAskReason(String business, String reason);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason: {reason}'**
+  String counterpartAskReasonOurs(String reason);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {business} to cancel too'**
+  String counterpartAskThemToCancel(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled yours and asked {business} to do the same.'**
+  String counterpartAskedCancel(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} cancelled its order and asks you to cancel yours.'**
+  String counterpartAsksCancel(String business);
+
   /// a quote or an order that a linked business sent to this one, waiting for an answer
   ///
   /// In en, this message translates to:
   /// **'{business} is changing this. It comes again as a new version.'**
   String counterpartBeingChanged(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel my order too'**
+  String get counterpartCancelMine;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get counterpartCancelledDocument;
 
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
@@ -19102,11 +19156,89 @@ abstract class AppLocalizations {
   /// **'Change the quote and send the new revision. Then send it to {business} again.'**
   String counterpartChangeQuote(String business);
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: a bill already charges the purchase order, so it did not take the change.'**
+  String get counterpartDiffersBilled;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two documents is cancelled, the other is not.'**
+  String get counterpartDiffersCancelled;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: the purchase order is closed and takes no change any more.'**
+  String get counterpartDiffersClosed;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents are in different currencies. Settle this with {business}.'**
+  String counterpartDiffersCurrency(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: goods of the sales order have been delivered, so it stays.'**
+  String get counterpartDiffersDelivered;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: the sales order is invoiced, so it stays.'**
+  String get counterpartDiffersInvoiced;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: a line of the sales order has no price in whole cents.'**
+  String get counterpartDiffersPrice;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: goods of the purchase order have arrived, so it did not take the change.'**
+  String get counterpartDiffersReceived;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: an e-mail of the purchase order was on its way, so it did not take the change.'**
+  String get counterpartDiffersSending;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ.'**
+  String get counterpartDiffersTerms;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'An e-mail of this order is still on its way. Wait until it has arrived or failed, then press again.'**
+  String get counterpartEmailUnderWay;
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
   /// **'The link with {business} has ended. This document stays as it is.'**
   String counterpartEnded(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'It is about line {line}, on the bill {bill}.'**
+  String counterpartHeldBill(String line, String bill);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'It is about line {line}.'**
+  String counterpartHeldLine(String line);
 
   /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said while the name of the item is not read
   ///
@@ -19161,6 +19293,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made from {reference} of {business}.'**
   String counterpartMadeFrom(String reference, String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'My document'**
+  String get counterpartMine;
 
   /// a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted
   ///
@@ -19228,6 +19366,12 @@ abstract class AppLocalizations {
   /// **'{line}: price {now}, was {before}'**
   String counterpartPriceChanged(String line, String now, String before);
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Price not stated yet'**
+  String get counterpartPriceOpen;
+
   /// the heading above what linked businesses have sent and nobody has answered, on top of the list of orders
   ///
   /// In en, this message translates to:
@@ -19258,11 +19402,35 @@ abstract class AppLocalizations {
   /// **'Write what should change.'**
   String get counterpartReasonMissing;
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason'**
+  String get counterpartReasonWhy;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads your reason. Your order stays as it is.'**
+  String counterpartReasonWhyHint(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason.'**
+  String get counterpartReasonWhyMissing;
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
   /// **'This was not done. Nothing changed.'**
   String get counterpartRefused;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} refused your last change: {reason}'**
+  String counterpartRefusedOurs(String business, String reason);
 
   /// a quote or an order that a linked business sent to this one, waiting for an answer
   ///
@@ -19318,6 +19486,12 @@ abstract class AppLocalizations {
   /// **'Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.'**
   String get counterpartSendHintSeveral;
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Send mine'**
+  String get counterpartSendMine;
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
@@ -19335,6 +19509,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent back: {reason}'**
   String counterpartSentBackByUs(String reason);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Both documents say the same.'**
+  String get counterpartSyncAgreed;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} asks for a change and waits for your answer.'**
+  String counterpartSyncAsksUs(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your change waits for the answer of {business}.'**
+  String counterpartSyncWaits(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase order is changed at once.'**
+  String get counterpartTakeBuys;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'This makes a changed draft of your sales order. It counts once somebody confirms the draft.'**
+  String get counterpartTakeSells;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Take theirs'**
+  String get counterpartTakeTheirs;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over by itself.'**
+  String get counterpartTakenByItself;
 
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///

@@ -25,6 +25,7 @@ import '../screens/money_view_data.dart';
 import '../widgets/billing_party_link_texts.dart';
 import 'counterpart_answer.dart';
 import 'counterpart_proposal_sheet.dart';
+import 'counterpart_sync_part.dart';
 
 /// The card of one document. Nothing without the feature, without the right to write the document, or while its
 /// customer or supplier is no linked business and it was never shared.
@@ -36,6 +37,7 @@ class CounterpartCard extends ConsumerStatefulWidget {
     required this.documentId,
     required this.partyId,
     required this.revision,
+    this.draftOpen = false,
     super.key,
   });
 
@@ -46,6 +48,9 @@ class CounterpartCard extends ConsumerStatefulWidget {
 
   /// The revision that can be sent now; null while the document is a draft or closed.
   final int? revision;
+
+  /// Whether a draft of the document waits to be confirmed: a change that was accepted stands in it.
+  final bool draftOpen;
 
   @override
   ConsumerState<CounterpartCard> createState() => _CounterpartCardState();
@@ -151,6 +156,13 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
               const SizedBox(height: AppSpacing.sm),
               Text(words),
             ],
+            if (row != null && name != null)
+              CounterpartSyncPart(
+                workspaceId: widget.workspaceId,
+                order: row,
+                name: name,
+                draftOpen: widget.draftOpen,
+              ),
             if (_said case final words?) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(
@@ -159,15 +171,7 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ],
-            for (final MapEntry(key: partnerId, value: business) in reachable.entries)
-              if (_sendLabel(l10n, row?.partnerId == partnerId ? row : null, business, revision) case final send?) ...[
-                const SizedBox(height: AppSpacing.md),
-                FilledButton(
-                  key: ValueKey(reachable.length == 1 ? 'counterpart-send' : 'counterpart-send-$partnerId'),
-                  onPressed: _busy ? null : () => _propose(partnerId, revision!),
-                  child: Text(send),
-                ),
-              ],
+            ..._sendButtons(l10n, row, reachable, revision),
             if (row != null && row.received) ...[
               const SizedBox(height: AppSpacing.sm),
               TextButton(
@@ -186,6 +190,19 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
       ),
     );
   }
+
+  /// A button for each business of [reachable] the current [revision] can be sent to.
+  List<Widget> _sendButtons(AppLocalizations l10n, Counterpart? row, Map<String, String> reachable, int? revision) => [
+    for (final MapEntry(key: partnerId, value: business) in reachable.entries)
+      if (_sendLabel(l10n, row?.partnerId == partnerId ? row : null, business, revision) case final send?) ...[
+        const SizedBox(height: AppSpacing.md),
+        FilledButton(
+          key: ValueKey(reachable.length == 1 ? 'counterpart-send' : 'counterpart-send-$partnerId'),
+          onPressed: _busy ? null : () => _propose(partnerId, revision!),
+          child: Text(send),
+        ),
+      ],
+  ];
 
   /// The words of the send button; null when the server would refuse to send now.
   String? _sendLabel(AppLocalizations l10n, Counterpart? row, String name, int? revision) {

@@ -423,6 +423,7 @@ class _Content extends ConsumerWidget {
             documentId: order.id,
             partyId: order.subjectId,
             revision: order.status == OrderStatus.confirmed && order.movesGoods ? order.current?.revision : null,
+            draftOpen: order.hasOpenChange || order.status == OrderStatus.draft,
           ),
           // what came in before the invoice, and its assignment once there is one
           OrderAdvanceCard(

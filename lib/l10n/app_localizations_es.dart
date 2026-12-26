@@ -12815,12 +12815,52 @@ class AppLocalizationsEs extends AppLocalizations {
   String get counterpartAddItem => 'Añadir a mis artículos';
 
   @override
+  String get counterpartAgreedDraft =>
+      'Ha aceptado este cambio. Está en el borrador de su pedido de venta y cuenta cuando alguien lo confirme.';
+
+  @override
+  String counterpartAgreedThere(String business) {
+    return '$business ha aceptado su cambio y aún debe confirmar su pedido.';
+  }
+
+  @override
   String get counterpartAskChange => 'Pedir un cambio';
+
+  @override
+  String counterpartAskReason(String business, String reason) {
+    return '$business escribe: $reason';
+  }
+
+  @override
+  String counterpartAskReasonOurs(String reason) {
+    return 'Su motivo: $reason';
+  }
+
+  @override
+  String counterpartAskThemToCancel(String business) {
+    return 'Pedir a $business que también anule';
+  }
+
+  @override
+  String counterpartAskedCancel(String business) {
+    return 'Ha anulado su pedido y ha pedido a $business que haga lo mismo.';
+  }
+
+  @override
+  String counterpartAsksCancel(String business) {
+    return '$business ha anulado su pedido y le pide que anule el suyo.';
+  }
 
   @override
   String counterpartBeingChanged(String business) {
     return '$business lo está cambiando. Volverá como una nueva versión.';
   }
+
+  @override
+  String get counterpartCancelMine => 'Anular también mi pedido';
+
+  @override
+  String get counterpartCancelledDocument => 'Anulado';
 
   @override
   String counterpartChangeOrder(String business) {
@@ -12833,8 +12873,62 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get counterpartDiffersBilled =>
+      'Los dos documentos difieren: el pedido de compra ya está en una factura, por lo que no incorporó el cambio.';
+
+  @override
+  String get counterpartDiffersCancelled =>
+      'Uno de los dos documentos está anulado y el otro no.';
+
+  @override
+  String get counterpartDiffersClosed =>
+      'Los dos documentos difieren: el pedido de compra está cerrado y ya no admite cambios.';
+
+  @override
+  String counterpartDiffersCurrency(String business) {
+    return 'Los dos documentos están en monedas distintas. Acuérdelo con $business.';
+  }
+
+  @override
+  String get counterpartDiffersDelivered =>
+      'Los dos documentos difieren: ya se entregó mercancía del pedido de venta, por lo que se mantiene.';
+
+  @override
+  String get counterpartDiffersInvoiced =>
+      'Los dos documentos difieren: el pedido de venta ya está facturado, por lo que se mantiene.';
+
+  @override
+  String get counterpartDiffersPrice =>
+      'Los dos documentos difieren: una línea del pedido de venta no tiene un precio en céntimos enteros.';
+
+  @override
+  String get counterpartDiffersReceived =>
+      'Los dos documentos difieren: ya ha llegado mercancía del pedido de compra, por lo que no incorporó el cambio.';
+
+  @override
+  String get counterpartDiffersSending =>
+      'Los dos documentos difieren: se estaba enviando un correo del pedido de compra, por lo que no incorporó el cambio.';
+
+  @override
+  String get counterpartDiffersTerms => 'Los dos documentos difieren.';
+
+  @override
+  String get counterpartEmailUnderWay =>
+      'Un correo de este pedido aún se está enviando. Espere a que llegue o falle y pulse de nuevo.';
+
+  @override
   String counterpartEnded(String business) {
     return 'El vínculo con $business ha terminado. Este documento queda como está.';
+  }
+
+  @override
+  String counterpartHeldBill(String line, String bill) {
+    return 'Se trata de la línea $line, en la factura $bill.';
+  }
+
+  @override
+  String counterpartHeldLine(String line) {
+    return 'Se trata de la línea $line.';
   }
 
   @override
@@ -12877,6 +12971,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String counterpartMadeFrom(String reference, String business) {
     return 'Creado a partir de $reference de $business.';
   }
+
+  @override
+  String get counterpartMine => 'Mi documento';
 
   @override
   String counterpartNet(String amount) {
@@ -12924,6 +13021,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get counterpartPriceOpen => 'Precio aún sin indicar';
+
+  @override
   String get counterpartProposalsTitle => 'Enviado por empresas vinculadas';
 
   @override
@@ -12943,7 +13043,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get counterpartReasonMissing => 'Escriba qué debe cambiar.';
 
   @override
+  String get counterpartReasonWhy => 'Su motivo';
+
+  @override
+  String counterpartReasonWhyHint(String business) {
+    return '$business lee su motivo. Su pedido queda como está.';
+  }
+
+  @override
+  String get counterpartReasonWhyMissing => 'Escriba un motivo.';
+
+  @override
   String get counterpartRefused => 'No se ha hecho. Nada ha cambiado.';
+
+  @override
+  String counterpartRefusedOurs(String business, String reason) {
+    return '$business rechazó su último cambio: $reason';
+  }
 
   @override
   String counterpartReturned(String business) {
@@ -12981,6 +13097,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija la empresa a la que va. Lee las condiciones y responde en su propio DesKilo. Nada se escribe dos veces.';
 
   @override
+  String get counterpartSendMine => 'Enviar la mía';
+
+  @override
   String get counterpartSendNew => 'Enviar la nueva versión';
 
   @override
@@ -12992,6 +13111,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String counterpartSentBackByUs(String reason) {
     return 'Devuelto: $reason';
   }
+
+  @override
+  String get counterpartSyncAgreed => 'Los dos documentos dicen lo mismo.';
+
+  @override
+  String counterpartSyncAsksUs(String business) {
+    return '$business pide un cambio y espera su respuesta.';
+  }
+
+  @override
+  String counterpartSyncWaits(String business) {
+    return 'Su cambio espera la respuesta de $business.';
+  }
+
+  @override
+  String get counterpartTakeBuys =>
+      'Su pedido de compra se modifica enseguida.';
+
+  @override
+  String get counterpartTakeSells =>
+      'Se crea un borrador modificado de su pedido de venta. Cuenta cuando alguien lo confirma.';
+
+  @override
+  String get counterpartTakeTheirs => 'Tomar la suya';
+
+  @override
+  String get counterpartTakenByItself => 'Incorporado automáticamente.';
 
   @override
   String counterpartTitle(String business) {

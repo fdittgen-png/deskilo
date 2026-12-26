@@ -12734,12 +12734,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterpartAddItem => 'Add to my items';
 
   @override
+  String get counterpartAgreedDraft =>
+      'You accepted this change. It stands in the draft of your sales order and counts once somebody confirms it.';
+
+  @override
+  String counterpartAgreedThere(String business) {
+    return '$business accepted your change and has still to confirm its order.';
+  }
+
+  @override
   String get counterpartAskChange => 'Ask for a change';
+
+  @override
+  String counterpartAskReason(String business, String reason) {
+    return '$business writes: $reason';
+  }
+
+  @override
+  String counterpartAskReasonOurs(String reason) {
+    return 'Your reason: $reason';
+  }
+
+  @override
+  String counterpartAskThemToCancel(String business) {
+    return 'Ask $business to cancel too';
+  }
+
+  @override
+  String counterpartAskedCancel(String business) {
+    return 'You cancelled yours and asked $business to do the same.';
+  }
+
+  @override
+  String counterpartAsksCancel(String business) {
+    return '$business cancelled its order and asks you to cancel yours.';
+  }
 
   @override
   String counterpartBeingChanged(String business) {
     return '$business is changing this. It comes again as a new version.';
   }
+
+  @override
+  String get counterpartCancelMine => 'Cancel my order too';
+
+  @override
+  String get counterpartCancelledDocument => 'Cancelled';
 
   @override
   String counterpartChangeOrder(String business) {
@@ -12752,8 +12792,62 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterpartDiffersBilled =>
+      'The two documents differ: a bill already charges the purchase order, so it did not take the change.';
+
+  @override
+  String get counterpartDiffersCancelled =>
+      'One of the two documents is cancelled, the other is not.';
+
+  @override
+  String get counterpartDiffersClosed =>
+      'The two documents differ: the purchase order is closed and takes no change any more.';
+
+  @override
+  String counterpartDiffersCurrency(String business) {
+    return 'The two documents are in different currencies. Settle this with $business.';
+  }
+
+  @override
+  String get counterpartDiffersDelivered =>
+      'The two documents differ: goods of the sales order have been delivered, so it stays.';
+
+  @override
+  String get counterpartDiffersInvoiced =>
+      'The two documents differ: the sales order is invoiced, so it stays.';
+
+  @override
+  String get counterpartDiffersPrice =>
+      'The two documents differ: a line of the sales order has no price in whole cents.';
+
+  @override
+  String get counterpartDiffersReceived =>
+      'The two documents differ: goods of the purchase order have arrived, so it did not take the change.';
+
+  @override
+  String get counterpartDiffersSending =>
+      'The two documents differ: an e-mail of the purchase order was on its way, so it did not take the change.';
+
+  @override
+  String get counterpartDiffersTerms => 'The two documents differ.';
+
+  @override
+  String get counterpartEmailUnderWay =>
+      'An e-mail of this order is still on its way. Wait until it has arrived or failed, then press again.';
+
+  @override
   String counterpartEnded(String business) {
     return 'The link with $business has ended. This document stays as it is.';
+  }
+
+  @override
+  String counterpartHeldBill(String line, String bill) {
+    return 'It is about line $line, on the bill $bill.';
+  }
+
+  @override
+  String counterpartHeldLine(String line) {
+    return 'It is about line $line.';
   }
 
   @override
@@ -12796,6 +12890,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartMadeFrom(String reference, String business) {
     return 'Made from $reference of $business.';
   }
+
+  @override
+  String get counterpartMine => 'My document';
 
   @override
   String counterpartNet(String amount) {
@@ -12843,6 +12940,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterpartPriceOpen => 'Price not stated yet';
+
+  @override
   String get counterpartProposalsTitle => 'Sent by linked businesses';
 
   @override
@@ -12862,7 +12962,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterpartReasonMissing => 'Write what should change.';
 
   @override
+  String get counterpartReasonWhy => 'Your reason';
+
+  @override
+  String counterpartReasonWhyHint(String business) {
+    return '$business reads your reason. Your order stays as it is.';
+  }
+
+  @override
+  String get counterpartReasonWhyMissing => 'Write a reason.';
+
+  @override
   String get counterpartRefused => 'This was not done. Nothing changed.';
+
+  @override
+  String counterpartRefusedOurs(String business, String reason) {
+    return '$business refused your last change: $reason';
+  }
 
   @override
   String counterpartReturned(String business) {
@@ -12900,6 +13016,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.';
 
   @override
+  String get counterpartSendMine => 'Send mine';
+
+  @override
   String get counterpartSendNew => 'Send the new version';
 
   @override
@@ -12911,6 +13030,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartSentBackByUs(String reason) {
     return 'Sent back: $reason';
   }
+
+  @override
+  String get counterpartSyncAgreed => 'Both documents say the same.';
+
+  @override
+  String counterpartSyncAsksUs(String business) {
+    return '$business asks for a change and waits for your answer.';
+  }
+
+  @override
+  String counterpartSyncWaits(String business) {
+    return 'Your change waits for the answer of $business.';
+  }
+
+  @override
+  String get counterpartTakeBuys => 'Your purchase order is changed at once.';
+
+  @override
+  String get counterpartTakeSells =>
+      'This makes a changed draft of your sales order. It counts once somebody confirms the draft.';
+
+  @override
+  String get counterpartTakeTheirs => 'Take theirs';
+
+  @override
+  String get counterpartTakenByItself => 'Taken over by itself.';
 
   @override
   String counterpartTitle(String business) {
