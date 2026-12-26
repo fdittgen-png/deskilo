@@ -13570,9 +13570,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un code qui n’est plus utilisé ne trouve rien et reste lisible.';
 
   @override
-  String get customerCodeKindBarcode => 'Code-barres';
-
-  @override
   String get customerCodeKindReference => 'Référence article';
 
   @override
@@ -13599,8 +13596,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customerCodeNew => 'Nouveau code client';
 
   @override
-  String get customerCodeNotSaved =>
-      'Le code n’a pas été enregistré. Réessayez.';
+  String get customerCodeNotSaved => 'Le code n’a pas été enregistré.';
 
   @override
   String get customerCodePreferredHelp =>

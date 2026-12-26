@@ -23,7 +23,8 @@ import '../../domain/line_variant.dart';
 import '../../providers/billing_customer_providers.dart' show billingCustomersProvider;
 import '../../providers/customer_item_code_providers.dart';
 import '../../providers/item_variants_provider.dart';
-import '../../providers/pickable_units_provider.dart';
+import '../../providers/line_unit_offer.dart' show refreshItemUnits, watchItemUnits;
+import '../../providers/pickable_units_provider.dart' show ItemOrderUnits;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider;
 import '../customer_name_text.dart';
 import 'customer_code_text.dart';
@@ -154,7 +155,7 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
       domain: 'money',
       message: 'the preferred code of an article could not be read',
       read: () => ref.read(customerItemCodesProvider(widget.owner).future),
-      fallback: (_) => const [],
+      fallback: (_) => const [], // empty-ok: the refusal is still said, only without naming the other code
     );
     return codes
         .where((c) => c.id != widget.code?.id && c.preferred && c.active && c.sameArticleAs(draft))
@@ -173,12 +174,12 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
     final l10n = context.l10n;
     final item = _item;
     // the page the card stands on says one of the two; only the other one is chosen
-    final customers = widget.owner.customerId == null ? ref.watch(billingCustomersProvider(_workspace)) : null;
+    final customers = widget.owner.customerId == null ? ref.watch(billingCustomersProvider(_workspace)).settledRead : null;
     final goods = widget.owner.itemId == null ? ref.watch(invoiceGoodsItemsProvider(_workspace)) : null;
     final variants = item == null ? null : ref.watch(itemVariantsProvider((workspaceId: _workspace, itemId: item)));
     final units = item == null
         ? null
-        : ref.watch(itemOrderUnitsProvider((workspaceId: _workspace, itemId: item, supplierId: null)));
+        : watchItemUnits(ref, workspaceId: _workspace, itemId: item);
     return AppFormSheet(
       title: widget.code == null ? l10n.customerCodeNew : l10n.customerCodeChange,
       submitLabel: l10n.commonSave,
@@ -302,8 +303,7 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
           items: items,
           onChanged: (id) => _set(refresh, () => _variant = id),
         ),
-      if (offered.isNotEmpty || kept != null || read.hasError)
-        ..._unread(read, () => ref.invalidate(itemVariantsProvider)),
+      ..._unread(read, () => ref.invalidate(itemVariantsProvider), under: offered.isNotEmpty || kept != null),
     ];
   }
 
@@ -326,13 +326,21 @@ class _CustomerCodeFormState extends ConsumerState<_CustomerCodeForm> {
           ],
           onChanged: (u) => _set(refresh, () => _unit = u),
         ),
-      if (packs.isNotEmpty || read.hasError) ..._unread(read, () => ref.invalidate(itemOrderUnitsProvider)),
+      ..._unread(
+        read,
+        () => refreshItemUnits(ref, workspaceId: _workspace, itemId: _item!),
+        under: packs.isNotEmpty,
+      ),
     ];
   }
 
-  /// The gap under a field, after a word about its choices where they could not be read.
-  List<Widget> _unread(AsyncValue<Object?> read, VoidCallback onRetry) => [
-    if (read.error case final error? when !read.isLoading) ReadFailureBanner(error: error, onRetry: onRetry),
-    const FormGap(),
-  ];
+  /// The gap under a field, after a word about its choices where they could not be read; without a field ([under] is
+  /// false) only that word.
+  List<Widget> _unread(AsyncValue<Object?> read, VoidCallback onRetry, {bool under = true}) {
+    final error = read.isLoading ? null : read.error;
+    return [
+      if (error != null) ReadFailureBanner(error: error, onRetry: onRetry),
+      if (under || error != null) const FormGap(),
+    ];
+  }
 }

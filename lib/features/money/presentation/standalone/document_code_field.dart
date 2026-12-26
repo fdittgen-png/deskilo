@@ -19,7 +19,7 @@ import '../../domain/customer_item_code.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/customer_item_code_providers.dart';
-import '../../providers/pickable_units_provider.dart' show pickableUnitsProvider;
+import '../../providers/line_unit_offer.dart' show watchBusinessUnits;
 import '../customer_codes/customer_code_text.dart';
 import '../widgets/billing_party_link_texts.dart' show filmedName;
 import 'commercial_document_draft.dart';
@@ -95,8 +95,6 @@ class _DocumentCodeFieldState extends ConsumerState<DocumentCodeField> {
   /// Puts [code] in line behind those still being asked.
   void _submit(String code) {
     final typed = code.trim();
-    // the next code is read into the same field
-    _focus.requestFocus();
     if (typed.isEmpty) return;
     _turn = _turn.then((_) => _ask(typed));
   }
@@ -235,7 +233,11 @@ class _DocumentCodeFieldState extends ConsumerState<DocumentCodeField> {
             error: said != null && said.failed ? said.text : null,
             enabled: usable,
             textInputAction: TextInputAction.done,
-            onSubmitted: _submit,
+            onSubmitted: (code) {
+              // a reader types the next code into the same field
+              _focus.requestFocus();
+              _submit(code);
+            },
           ),
           if (said != null && !said.failed)
             Semantics(liveRegion: true, child: Text(said.text, key: ValueKey('${widget.keyPrefix}-code-said'))),
@@ -247,7 +249,7 @@ class _DocumentCodeFieldState extends ConsumerState<DocumentCodeField> {
 
   /// The articles a code fits, each a button.
   List<Widget> _articles(AppLocalizations l10n, CustomerCodeAmbiguous fits) {
-    final units = ref.watch(pickableUnitsProvider(widget.workspaceId));
+    final units = watchBusinessUnits(ref, widget.workspaceId);
     return [
       Semantics(liveRegion: true, child: Text(l10n.customerCodeScanTwo(fits.code), key: ValueKey('${widget.keyPrefix}-code-two'))),
       const FormGap.small(),

@@ -13427,9 +13427,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A code no longer used finds nothing and stays readable.';
 
   @override
-  String get customerCodeKindBarcode => 'Barcode';
-
-  @override
   String get customerCodeKindReference => 'Article number';
 
   @override
@@ -13456,7 +13453,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerCodeNew => 'New customer code';
 
   @override
-  String get customerCodeNotSaved => 'The code was not saved. Try again.';
+  String get customerCodeNotSaved => 'The code was not saved.';
 
   @override
   String get customerCodePreferredHelp =>

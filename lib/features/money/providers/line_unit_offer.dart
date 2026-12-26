@@ -121,6 +121,13 @@ final lineUnitOfferProvider = Provider.autoDispose.family<LineUnitOffer, _OfferK
   return offerLineUnits(business: business, builtIn: key.builtIn, item: read.value, use: key.use);
 });
 
+/// What the stock says of the units of an article, for a form that keeps something for one of them (a customer's code).
+AsyncValue<ItemOrderUnits?> watchItemUnits(WidgetRef ref, {required String workspaceId, required String itemId}) =>
+    ref.watch(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: null)));
+
+/// The units of the business, for the name of one of them.
+List<LineUnit> watchBusinessUnits(WidgetRef ref, String workspaceId) => ref.watch(pickableUnitsProvider(workspaceId));
+
 /// The units an item converts from are read again: after a conversion was saved for it.
 void refreshItemUnits(WidgetRef ref, {required String workspaceId, required String itemId, String? supplierId}) =>
     ref.invalidate(itemOrderUnitsProvider((workspaceId: workspaceId, itemId: itemId, supplierId: supplierId)));

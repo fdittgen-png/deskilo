@@ -3,6 +3,7 @@
 // What a customer calls our articles, on its two cards: the article's page and the customer's record. The form sends what it
 // says, tells each refusal at its field, and is there only for whoever keeps the stock and may read the customers.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_item_code.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
@@ -232,7 +233,7 @@ void main() {
       await _tap(tester, 'customer-code-unit');
       await tester.tap(find.text('box').last);
       await tester.pumpAndSettle();
-      await _choose(tester, 'customer-code-kind', _en.customerCodeKindBarcode);
+      await _choose(tester, 'customer-code-kind', _en.stockItemFactBarcode);
       await tester.enterText(_key('customer-code-code'), ' N-9 ');
       await _tap(tester, 'customer-code-preferred');
       final readsBefore = codes.reads;
@@ -301,7 +302,7 @@ void main() {
         (const CustomerCodeGone(), _en.customerCodeGone),
         (const CustomerCodesOff(), _en.customerCodesOff),
         (const CustomerCodesDenied(), _en.customerCodesDenied),
-        (StateError('down'), _en.customerCodeNotSaved),
+        (StateError('down'), causeUnknown(_en, _en.customerCodeNotSaved)),
       ]) {
         codes.refusal = refusal;
         final before = codes.reads;

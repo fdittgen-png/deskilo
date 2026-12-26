@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The words of a customer's code: its kind, its unit, the line a card shows and why it was refused.
+import '../../../../core/failure/problem_report.dart' show causeUnknown;
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_item_code.dart';
 import '../../domain/line_unit.dart';
@@ -8,7 +9,7 @@ import '../standalone/line_unit_text.dart' show lineUnitName;
 
 /// What [kind] is called.
 String customerCodeKindText(AppLocalizations l10n, CustomerCodeKind kind) => switch (kind) {
-  CustomerCodeKind.barcode => l10n.customerCodeKindBarcode,
+  CustomerCodeKind.barcode => l10n.stockItemFactBarcode,
   CustomerCodeKind.rfid => l10n.customerCodeKindRfid,
   CustomerCodeKind.reference => l10n.customerCodeKindReference,
   CustomerCodeKind.unknown => l10n.customerCodeKindUnknown,
@@ -44,5 +45,5 @@ String customerCodeProblemText(AppLocalizations l10n, Object error) => switch (e
   CustomerCodeGone() => l10n.customerCodeGone,
   CustomerCodesOff() => l10n.customerCodesOff,
   CustomerCodesDenied() => l10n.customerCodesDenied,
-  _ => l10n.customerCodeNotSaved,
+  _ => causeUnknown(l10n, l10n.customerCodeNotSaved),
 };

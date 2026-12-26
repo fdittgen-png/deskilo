@@ -17963,10 +17963,6 @@
   "@customerCodeInUseHelp": {
     "description": "what the switch In use decides"
   },
-  "customerCodeKindBarcode": "Barcode",
-  "@customerCodeKindBarcode": {
-    "description": "a kind of customer's code"
-  },
   "customerCodeKindReference": "Article number",
   "@customerCodeKindReference": {
     "description": "a kind of customer's code: a number that is typed or read out"
@@ -18005,7 +18001,7 @@
   "@customerCodeNew": {
     "description": "title of the form of a new customer's code"
   },
-  "customerCodeNotSaved": "The code was not saved. Try again.",
+  "customerCodeNotSaved": "The code was not saved.",
   "@customerCodeNotSaved": {
     "description": "a save of a customer's code failed for no known reason"
   },

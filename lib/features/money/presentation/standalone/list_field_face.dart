@@ -20,7 +20,7 @@ class ListFieldFace extends StatelessWidget {
     button: true,
     enabled: onTap != null,
     child: InkWell(
-      // recorder-key-exempt: the face itself carries the key
+      // recorder-key-exempt: the field around it carries the key
       onTap: onTap,
       child: InputDecorator(
         isEmpty: text == null,

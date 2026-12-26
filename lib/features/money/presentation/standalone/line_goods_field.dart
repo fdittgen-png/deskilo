@@ -62,6 +62,7 @@ class LineGoodsField extends StatelessWidget {
       hint: l10n.standaloneInvoiceLineNoGoods,
       text: id == null ? null : _named(known?.name ?? chosenName, codes[id]),
       error: error,
+      // recorder-key-exempt: the field around it carries the key
       onTap: onChosen == null ? null : () => unawaited(_choose(context)),
     );
   }

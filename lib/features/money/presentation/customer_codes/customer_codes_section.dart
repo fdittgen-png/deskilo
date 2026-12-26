@@ -12,7 +12,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/customer_item_code.dart';
 import '../../providers/customer_item_code_providers.dart';
-import '../../providers/pickable_units_provider.dart' show pickableUnitsProvider;
+import '../../providers/line_unit_offer.dart' show watchBusinessUnits;
 import '../customer_name_text.dart';
 import '../widgets/billing_party_link_texts.dart' show filmedName;
 import 'customer_code_form.dart';
@@ -99,7 +99,7 @@ class CustomerCodesSection extends ConsumerWidget {
   /// One code over whose it is or what it stands for; with the right to change, it opens its form.
   Widget _row(BuildContext context, WidgetRef ref, CustomerItemCode code, {required bool editable}) {
     final l10n = context.l10n;
-    final units = ref.watch(pickableUnitsProvider(owner.workspaceId));
+    final units = watchBusinessUnits(ref, owner.workspaceId);
     // a card behind the row would hide what a tap shows
     return Material(type: MaterialType.transparency, child: ListTile(
       key: ValueKey('customer-code-${code.id}'),

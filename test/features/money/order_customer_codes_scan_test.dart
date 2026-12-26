@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/presentation/standalone/numbered_lines.da
 import 'package:deskilo/features/money/providers/customer_item_code_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider;
+import 'package:deskilo/features/stock/presentation/stock_scan_bar.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -248,6 +249,25 @@ void main() {
       expect(tester.widget<TextField>(find.descendant(of: _key('order-code'), matching: find.byType(TextField))).enabled, isFalse);
       expect(codes.reads, 0);
     });
+  });
+
+  testWidgets('the camera and the tag reader hand their codes to the same field, also without the right to see the stock', (tester) async {
+    const on = {WorkspaceFeature.customerItemCodes, WorkspaceFeature.stockManagement, WorkspaceFeature.billingCustomers, WorkspaceFeature.stockScanning};
+    final codes = _codes()
+      ..meanings.addAll({
+        'OWN': const CodeMeaning(code: 'OWN', matchedBy: CodeMatch.ownCode, article: beans),
+        'E280': const CodeMeaning(code: 'E280', matchedBy: CodeMatch.tag, article: mugs),
+      });
+    final draft = _forLumi();
+    await _open(tester, draft, codes, on: on);
+    expect(_key('stock-scan-camera'), findsOneWidget);
+    tester.widget<StockScanBar>(find.byType(StockScanBar)).feed
+      ..scan('OWN')
+      ..readTag('e280');
+    await tester.pumpAndSettle();
+    expect(_lines(draft), [('i-beans', null, 'kg', '1'), ('i-mugs', null, 'piece', '1')]);
+    expect(find.text(_en.customerCodeScanTaken('Mugs', _en.customerCodeMatchTag)), findsOneWidget);
+    expect(_key('stock-scan-place'), findsNothing);
   });
 
   testWidgets('off, without the stock, on an invoice and for a customer entered on the order there is no field', (tester) async {

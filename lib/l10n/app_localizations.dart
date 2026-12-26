@@ -20218,12 +20218,6 @@ abstract class AppLocalizations {
   /// **'A code no longer used finds nothing and stays readable.'**
   String get customerCodeInUseHelp;
 
-  /// a kind of customer's code
-  ///
-  /// In en, this message translates to:
-  /// **'Barcode'**
-  String get customerCodeKindBarcode;
-
   /// a kind of customer's code: a number that is typed or read out
   ///
   /// In en, this message translates to:
@@ -20275,7 +20269,7 @@ abstract class AppLocalizations {
   /// a save of a customer's code failed for no known reason
   ///
   /// In en, this message translates to:
-  /// **'The code was not saved. Try again.'**
+  /// **'The code was not saved.'**
   String get customerCodeNotSaved;
 
   /// what the switch Preferred code decides

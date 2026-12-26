@@ -56,10 +56,6 @@
   "@customerCodeFieldKind": {
     "description": "field of a customer's code: barcode, RFID tag or article number"
   },
-  "customerCodeKindBarcode": "Barcode",
-  "@customerCodeKindBarcode": {
-    "description": "a kind of customer's code"
-  },
   "customerCodeKindRfid": "RFID tag",
   "@customerCodeKindRfid": {
     "description": "a kind of customer's code"
@@ -166,7 +162,7 @@
   "@customerCodesDenied": {
     "description": "refusal: the person lacks the right"
   },
-  "customerCodeNotSaved": "The code was not saved. Try again.",
+  "customerCodeNotSaved": "The code was not saved.",
   "@customerCodeNotSaved": {
     "description": "a save of a customer's code failed for no known reason"
   },

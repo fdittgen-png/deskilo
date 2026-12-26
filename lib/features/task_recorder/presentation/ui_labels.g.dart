@@ -1443,7 +1443,6 @@ Map<String, _Getter> _part2() => {
   'creditCheckGoodsKept': (l) => l.creditCheckGoodsKept,
   'customerAddressRecipient': (l) => l.customerAddressRecipient,
   'customerCodeFieldInUse': (l) => l.customerCodeFieldInUse,
-  'customerCodeKindBarcode': (l) => l.customerCodeKindBarcode,
   'customerCodePreferredHelp': (l) => l.customerCodePreferredHelp,
   'customerPageYouOwe': (l) => l.customerPageYouOwe,
   'dataReportPartBookings': (l) => l.dataReportPartBookings,

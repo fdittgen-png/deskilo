@@ -181,10 +181,7 @@ class DocumentComposer extends ConsumerWidget {
     // while the function is off only a charge somebody typed is shown and sent, until it is removed
     draft.charges.on = featureOn(keys, 'deliveryCharges', byDefault: false);
     final dated = lineDay != null && draft.showsDays(lineDay?.ofDocument);
-    final byCode = findsCustomerCodes && ref.watch(customerItemCodesOnProvider);
-    // a customer entered on the document itself has no codes yet
-    final customer = customerOverride == null ? draft.subject : null;
-    final codes = byCode ? _customerCodes(ref, customer) : null;
+    final codes = _customerCodes(ref);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -194,18 +191,7 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
         ?linesLead,
-        if (byCode && customerOverride == null)
-          DocumentCodeField(
-            key: ValueKey('$p-code-field'),
-            keyPrefix: p,
-            workspaceId: workspaceId,
-            customerId: customer,
-            draft: draft,
-            goods: goods,
-            pricing: pricing,
-            locked: locked,
-            onChanged: onChanged,
-          ),
+        ?_codeField(codes, goods),
         _tableHead(dated: dated, taxed: noVat == null && rates.isNotEmpty, noVat: noVat),
         for (final (i, line) in draft.lines.indexed)
           if (line.rental case final rental?)
@@ -285,17 +271,35 @@ class DocumentComposer extends ConsumerWidget {
     );
   }
 
-  /// What [customer] calls each article, the codes in use; none while nobody is chosen or its codes are not read.
-  CodesByArticle _customerCodes(WidgetRef ref, String? customer) {
+  /// What the document's customer calls each article, the codes in use: none while nobody is chosen or its codes are not
+  /// read, null where codes find nothing.
+  CodesByArticle? _customerCodes(WidgetRef ref) {
+    if (!findsCustomerCodes || !ref.watch(customerItemCodesOnProvider)) return null;
     final byArticle = <String, List<String>>{};
+    // a customer entered on the document itself has no codes yet
+    final customer = customerOverride == null ? draft.subject : null;
     if (customer == null) return byArticle;
     final read = ref.watch(customerItemCodesProvider((workspaceId: workspaceId, customerId: customer, itemId: null)));
-    // empty-ok: the codes only help to find an article; each is still found by its name
-    for (final c in read.settled ?? const <CustomerItemCode>[]) {
+    for (final c in read.settled ?? const <CustomerItemCode>[]) { // empty-ok: each article is still found by its name
       if (c.active) byArticle.putIfAbsent(c.article.id, () => []).add(c.code);
     }
     return byArticle;
   }
+
+  /// The field for codes above the lines; none where [codes] find nothing, or the customer is entered on the document.
+  Widget? _codeField(CodesByArticle? codes, List<InvoiceGoodsItem> goods) => codes == null || customerOverride != null
+      ? null
+      : DocumentCodeField(
+          key: ValueKey('${words.keyPrefix}-code-field'),
+          keyPrefix: words.keyPrefix,
+          workspaceId: workspaceId,
+          customerId: draft.subject,
+          draft: draft,
+          goods: goods,
+          pricing: pricing,
+          locked: locked,
+          onChanged: onChanged,
+        );
 
   /// The first card: who the document is for, its terms, its dates, the buyer's reference and the notes.
   Widget _about(BuildContext context, WidgetRef ref) {

@@ -43,6 +43,7 @@ de conversationAdmin
 de countryNameJP
 de countryNameMT
 de countryNamePT
+de customerCodeFieldCode
 de datevClientNumber
 de datevConsultantNumber
 de demoSessionBadge
@@ -343,6 +344,8 @@ fr countryNameCA
 fr countryNameFR
 fr countryNameLU
 fr countryNamePT
+fr customerCodeFieldCode
+fr customerCodeFieldItem
 fr dataReportColumnSeats
 fr decorTable
 fr deployEntityServices
