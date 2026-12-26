@@ -7,6 +7,8 @@ import 'price_negotiation.dart';
 import 'service_item.dart';
 import 'subscription_levels.dart';
 
+export 'service_saved_values.dart';
+
 /// #2591 C4 — what the space sells and at which price: fee bands,
 /// subscription levels, the service catalogue, packages and a member's
 /// negotiated deal. The PURCHASE price a member pays for a package or a

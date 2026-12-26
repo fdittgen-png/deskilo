@@ -4,7 +4,8 @@
 // the form for services says it.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyClass, VatRate;
 
-import '../../../../core/data/moved_value.dart';
+import '../../../../core/failure/item_column.dart';
+import '../../../../core/failure/moved_value.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/ui/moved_value_words.dart';
 import '../../../../core/ui/moved_values.dart';
@@ -42,7 +43,7 @@ MovedValueWords serviceMovedValueWords(
   labels: (
     field: _field(l10n, value.column),
     seen: switch (value.column) {
-      'vat_rate_id' => rates.where((r) => r.id == value.seen).firstOrNull?.label,
+      ItemColumn.vatRate => rates.where((r) => r.id == value.seen).firstOrNull?.label,
       'category_id' when seen.categoryId == value.seen && seen.category.isNotEmpty => seen.category,
       _ => _code(l10n, value.column, value.seen),
     },

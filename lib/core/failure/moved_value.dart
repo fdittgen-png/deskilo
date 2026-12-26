@@ -2,6 +2,7 @@
 //
 // A save that names what its form showed is refused when somebody else changed one of these values in between. The
 // refusal then says, value by value, what is stored now.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 /// One value of a record that is not what the form showed any more.
 class MovedValue {
@@ -16,18 +17,18 @@ class MovedValue {
 
   /// The value [json] names, as the server words it; [seen] is what was sent as shown. Null for an entry without a name.
   static MovedValue? fromJson(Object? json, {Map<String, Object?> seen = const {}}) {
-    if (json is! Map) return null;
-    final column = json['field'];
-    if (column is! String || column.isEmpty) return null;
-    final at = json['changed_at'], by = json['changed_by'], label = json['label'];
-    return MovedValue(
-      column: column,
-      now: json['now'],
-      seen: seen[column],
-      label: label is String ? label : null,
-      changedAt: at is String ? DateTime.tryParse(at) : null,
-      changedBy: by is String ? by : null,
-    );
+    if (json case {'field': final String column, 'now': final Object? now} when column.isNotEmpty) {
+      final entry = JsonReader.of(json.cast<String, Object?>(), context: 'a value changed meanwhile');
+      return MovedValue(
+        column: column,
+        now: now,
+        seen: seen[column],
+        label: entry.stringOrNull('label'),
+        changedAt: DateTime.tryParse(entry.stringOr('changed_at')),
+        changedBy: entry.stringOrNull('changed_by'),
+      );
+    }
+    return null;
   }
 
   /// The column it is stored in. A newer server may name one this app does not know: it is kept as it came.

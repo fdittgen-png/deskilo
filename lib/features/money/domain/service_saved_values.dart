@@ -4,13 +4,17 @@
 // differ alone. The server refuses the save when one of them is no longer what was shown, so two people who change the
 // same item do not undo each other.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyClass;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
 
-import '../../../core/data/moved_value.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/failure/item_column.dart';
+import '../../../core/failure/moved_value.dart';
 import 'item_promotion_row.dart';
 import 'service_item.dart';
 
 /// The values of an item that are saved, under the names of their columns and in the order the server names them.
+@visibleForTesting
 const serviceSavedColumns = [
   'name', 'price_cents', 'active', 'vat_rate_id', 'supply_class', //
   'description', 'duration_minutes', 'category_id', 'is_public',
@@ -92,16 +96,17 @@ ServiceItem serviceWithValues(ServiceItem service, Map<String, Object?> values) 
     ...held,
     ...values,
   };
+  final r = JsonReader.of(row, context: 'services');
   return service.copyWith(
-    name: row['name']! as String,
-    priceCents: row['price_cents']! as int,
-    active: row['active']! as bool,
-    vatRateId: row['vat_rate_id'] as String? ?? '',
-    supplyClass: SupplyClass.fromWire(row['supply_class'] as String?),
-    description: row['description'] as String? ?? '',
-    durationMinutes: row['duration_minutes'] as int?,
-    categoryId: row['category_id'] as String? ?? '',
-    isPublic: row['is_public']! as bool,
+    name: r.string(ItemColumn.name),
+    priceCents: r.integer(ItemColumn.price),
+    active: r.isTrue(ItemColumn.active),
+    vatRateId: r.stringOr(ItemColumn.vatRate),
+    supplyClass: SupplyClass.fromWire(r.stringOrNull(ItemColumn.supplyClass)),
+    description: r.stringOr(ItemColumn.description),
+    durationMinutes: r.intOrNull(ItemColumn.duration),
+    categoryId: r.stringOr(ItemColumn.category),
+    isPublic: r.isTrue(ItemColumn.isPublic),
     offerTerms: ServiceOfferTerms.fromRow(row),
     session: ServiceSessionFacts.fromRow({...service.session.ruleOverrides, ...row}),
     promotion: itemPromotionFromRow(row),
@@ -114,10 +119,10 @@ class ServiceChangedMeanwhile implements TypedRefusal {
 
   /// The refusal in the [detail] of the server's answer to a save that named [seen]; null when it says something else.
   static ServiceChangedMeanwhile? fromDetail(Object? detail, {required Map<String, Object?> seen}) {
-    if (detail is! Map || detail['reason'] != 'changed_meanwhile' || detail['fields'] is! List) return null;
-    return ServiceChangedMeanwhile([
-      for (final field in detail['fields'] as List) ?MovedValue.fromJson(field, seen: seen),
-    ]);
+    if (detail case {'reason': 'changed_meanwhile', 'fields': final List<Object?> fields}) {
+      return ServiceChangedMeanwhile([for (final field in fields) ?MovedValue.fromJson(field, seen: seen)]);
+    }
+    return null;
   }
 
   /// The values that moved, in the order of the form.

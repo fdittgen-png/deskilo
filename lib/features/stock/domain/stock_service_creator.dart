@@ -4,8 +4,8 @@
 // taxed at, what its service holds, and the change of it. The stock never imports the money feature for this: the
 // app wires this port (lib/app), and whether it is wired says whether a new item may be made here. A NEW item is one
 // stock command (`StockConfigCommands.createItem`) that makes its service on the server.
-import '../../../core/data/moved_value.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/failure/moved_value.dart';
 
 /// A VAT rate a service may take: its id, the owner's word for it, and how many per cent it is.
 typedef StockVatChoice = ({String id, String label, double percent});

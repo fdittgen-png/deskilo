@@ -3,7 +3,8 @@
 // The words of the note about a value of an item somebody else changed, the same in the form for goods and in the one
 // for services.
 import '../../l10n/app_localizations.dart';
-import '../data/moved_value.dart';
+import '../failure/item_column.dart';
+import '../failure/moved_value.dart';
 import '../i18n/app_format.dart';
 import 'moved_values.dart';
 
@@ -39,10 +40,10 @@ String _cut(String text) => text.length <= _inSentence ? text : '${text.substrin
 
 /// The words for what the [column] of an item has [stored].
 String _said(AppLocalizations l10n, AppFormat format, String column, Object? stored, String? currency) => switch (stored) {
-  null || '' => column == 'vat_rate_id' ? l10n.movedValueStandardRate : l10n.movedValueNone,
-  final bool on => column == 'active' ? l10n.movedValueActive(on ? 'yes' : 'no') : l10n.movedValueSwitch(on ? 'yes' : 'no'),
+  null || '' => column == ItemColumn.vatRate ? l10n.movedValueStandardRate : l10n.movedValueNone,
+  final bool on => column == ItemColumn.active ? l10n.movedValueActive(on ? 'yes' : 'no') : l10n.movedValueSwitch(on ? 'yes' : 'no'),
   final int minor when column.endsWith('_cents') => format.money(minor, currency: currency),
-  final String day when column == 'promo_from' || column == 'promo_until' => _day(format, day),
+  final String day when column == ItemColumn.promoFrom || column == ItemColumn.promoUntil => _day(format, day),
   _ => '$stored',
 };
 

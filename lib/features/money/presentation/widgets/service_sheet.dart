@@ -12,7 +12,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxRefere
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/data/moved_value.dart';
+import '../../../../core/failure/moved_value.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/country_names.dart';
@@ -20,6 +20,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -157,13 +158,16 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     widget.service,
     // #3864 — a new service starts from the business's own switches.
     supplyClass: widget.service?.supplyClass ?? newServiceSupplyClassIn(ref),
-  );
+  )..addListener(_shown);
+
+  /// Shows a value that has no controller of its own.
+  void _shown() => setState(() {});
 
   /// #3552 — each problem under its own field.
   Set<ServiceProblem> _problems = const {};
 
   /// What somebody else changed since the form was opened, found when it was saved.
-  late final _moved = MovedValues(put: (value) => setState(() => _held.put(value, appFormatOf(context))), again: () => unawaited(_submit()));
+  late final _moved = MovedValues(put: (value) => _held.put(value, appFormatOf(context)), again: () => unawaited(_submit()));
 
   /// The request a new service is made under: the same words again after a lost answer make it once.
   final _intent = SameIntent();
@@ -246,7 +250,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     appFormatOf(context),
     value,
     seen: widget.service!,
-    rates: ref.read(vatRatesProvider).value ?? const [], // empty-ok: a rate not read is said by the server's label
+    rates: ref.read(vatRatesProvider).settled ?? const [], // empty-ok: a rate not read is said by the server's label
     currency: ref.read(spaceCurrencyProvider),
   );
 
@@ -257,7 +261,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
       key: const ValueKey('services-vat-rate-field'),
       rates: value,
       value: _held.vatRateId,
-      onChanged: (id) => setState(() => _held.vatRateId = id),
+      onChanged: (id) => _held.change(vatRateId: id),
     ),
     AsyncError(:final error) => ReadFailureBanner(
       key: const ValueKey('services-vat-rates-failed'),
@@ -316,7 +320,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
           key: const ValueKey('services-public'),
           title: l10n.servicesPublic,
           value: _held.isPublic,
-          onChanged: (v) => setState(() => _held.isPublic = v),
+          onChanged: (v) => _held.change(isPublic: v),
         ),
       ),
       // #2833 -- what the public price is compared by, while the service is public
@@ -341,7 +345,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
           child: SupplyClassMore(
             key: const ValueKey('services-supply-more'),
             value: _held.supplyClass,
-            onChanged: (supply) => setState(() => _held.supplyClass = supply),
+            onChanged: (supply) => _held.change(supplyClass: supply),
           ),
         ),
       ],
@@ -352,7 +356,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             key: const ValueKey('services-active'),
             title: l10n.servicesActive,
             value: _held.active,
-            onChanged: (v) => setState(() => _held.active = v),
+            onChanged: (v) => _held.change(active: v),
           ),
         ),
     ];

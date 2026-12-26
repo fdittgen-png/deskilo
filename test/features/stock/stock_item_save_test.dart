@@ -2,8 +2,8 @@
 //
 // Saving a change of an item: only what changed is sent, a refusal after a part went through leaves the rest to the
 // next press, and an answer that got lost makes nothing twice.
-import 'package:deskilo/core/data/moved_value.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/failure/moved_value.dart';
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';

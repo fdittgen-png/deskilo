@@ -2,7 +2,7 @@
 //
 // The note about a value somebody else changed: its sentence and its two buttons, under the field or above the form, read
 // out and focused when it appears.
-import 'package:deskilo/core/data/moved_value.dart';
+import 'package:deskilo/core/failure/moved_value.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/ui/moved_value_words.dart';
 import 'package:deskilo/core/ui/moved_values.dart';
@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 final _price = MovedValue(column: 'price_cents', seen: 450, now: 480, changedAt: DateTime.utc(2026, 12, 5, 9), changedBy: 'Ada');
 const _name = MovedValue(column: 'name', seen: 'Coffee', now: 'Espresso');
-const _level = MovedValue(column: 'level', seen: null, now: 'B2');
+const _level = MovedValue(column: 'level', now: 'B2');
 
 /// The words of the item forms in the language of [context].
 MovedValueWords _words(BuildContext context, MovedValue value) => itemMovedValueWords(

@@ -4,17 +4,18 @@ import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/package.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
-import 'package:deskilo/features/money/domain/service_saved_values.dart';
 import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-import '../../../data/moved_value.dart';
+import '../../../failure/item_column.dart';
+import '../../../failure/moved_value.dart';
 import '../../../text/collation.dart';
 import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, WorkspaceEvent;
 import '../demo_money.dart';
 import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
 import '../demo_workspace_domain.dart';
+import 'demo_issuing.dart' show demoActorOf;
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -152,16 +153,18 @@ class DemoCommercialTerms implements CommercialTermsRepository {
     final i = _at(seen.id);
     final values = changedServiceValues(seen, change);
     final moved = movedServiceValues(_m.services[i], values);
-    if (moved.isNotEmpty) throw ServiceChangedMeanwhile([for (final column in moved) _moved(_m.services[i], column, values)]);
+    if (moved.isNotEmpty) {
+      throw ServiceChangedMeanwhile([for (final column in moved) _moved(_m.services[i], column, values)]);
+    }
     final label = change.details?.category;
     // the label is the category's own on the server; this store keeps it beside the id
     final stored = label == null || label == seen.category ? _m.services[i] : _m.services[i].copyWith(category: label);
     if (values.changed.isEmpty) return _m.services[i] = stored;
-    final by = _m.functions?.callerName;
+    final by = demoActorOf(_m);
     final now = serviceSavedValues(stored);
     (_changes[seen.id] ??= {}).addAll({
       for (final MapEntry(:key, :value) in values.changed.entries)
-        if (now[key] != value) key: (at: DateTime.now(), by: by),
+        if (now[key] != value) key: (at: _m.clock(), by: by),
     });
     return _m.services[i] = serviceWithValues(stored, values.changed);
   }
@@ -174,8 +177,8 @@ class DemoCommercialTerms implements CommercialTermsRepository {
       seen: values.seen[column],
       now: serviceSavedValues(stored)[column],
       label: switch (column) {
-        'vat_rate_id' => _m.vatRates.where((r) => r.id == stored.vatRateId).firstOrNull?.label,
-        'category_id' when stored.category.isNotEmpty => stored.category,
+        ItemColumn.vatRate => _m.vatRates.where((r) => r.id == stored.vatRateId).firstOrNull?.label,
+        ItemColumn.category when stored.category.isNotEmpty => stored.category,
         _ => null,
       },
       changedAt: last?.at,

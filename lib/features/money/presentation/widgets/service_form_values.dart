@@ -5,7 +5,8 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyClass;
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/data/moved_value.dart';
+import '../../../../core/failure/item_column.dart';
+import '../../../../core/failure/moved_value.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../application/save_service.dart';
@@ -18,7 +19,7 @@ import 'service_promotion_fields.dart';
 import 'service_session_fields.dart';
 
 /// The values of the fields of one open form.
-class ServiceFormValues {
+class ServiceFormValues extends ChangeNotifier {
   /// The values of [service]; those of a new one when it is null.
   ServiceFormValues(this.service, {required this.supplyClass})
     : name = TextEditingController(text: service?.name ?? ''),
@@ -45,6 +46,15 @@ class ServiceFormValues {
   String vatRateId;
   SupplyClass supplyClass;
 
+  /// Changes the values without a controller of their own and says so to the form.
+  void change({bool? active, bool? isPublic, String? vatRateId, SupplyClass? supplyClass}) {
+    this.active = active ?? this.active;
+    this.isPublic = isPublic ?? this.isPublic;
+    this.vatRateId = vatRateId ?? this.vatRateId;
+    this.supplyClass = supplyClass ?? this.supplyClass;
+    notifyListeners();
+  }
+
   /// #3630 -- how it is offered as a session, while the sessions are on.
   ServiceSessionDraft session;
 
@@ -62,11 +72,13 @@ class ServiceFormValues {
   static ServiceOfferTermsDraft _termsOf(ServiceOfferTerms held) =>
       ServiceOfferTermsDraft(held, feesText: held.feesCents == null ? '' : centsToMajor(held.feesCents!));
 
-  /// Lets go of the controllers of the fields.
+  /// Lets go of the controllers of the fields too.
+  @override
   void dispose() {
     for (final held in <ChangeNotifier>[name, price, description, duration, category, session, promotion, terms]) {
       held.dispose();
     }
+    super.dispose();
   }
 
   /// What the fields say, read with [format]. The [promotions] and the [sessions] are left as they are stored while these
@@ -102,27 +114,28 @@ class ServiceFormValues {
   void put(MovedValue value, AppFormat format) {
     final now = value.now;
     switch (value.column) {
-      case 'name':
+      case ItemColumn.name:
         name.text = '$now';
-      case 'price_cents':
+      case ItemColumn.price:
         price.text = centsToMajor(now! as int);
-      case 'description':
+      case ItemColumn.description:
         description.text = now as String? ?? '';
-      case 'duration_minutes':
+      case ItemColumn.duration:
         duration.text = now?.toString() ?? '';
-      case 'category_id':
+      case ItemColumn.category:
         category.value = (id: now as String? ?? '', label: value.label ?? '');
-      case 'is_public':
+      case ItemColumn.isPublic:
         isPublic = now! as bool;
-      case 'active':
+      case ItemColumn.active:
         active = now! as bool;
-      case 'vat_rate_id':
+      case ItemColumn.vatRate:
         vatRateId = now as String? ?? '';
-      case 'supply_class':
+      case ItemColumn.supplyClass:
         supplyClass = SupplyClass.fromWire(now as String?);
       default:
         _putInGroup(value, format);
     }
+    notifyListeners();
   }
 
   /// Shows a group of fields anew with [value] in it and the rest of the group as it was typed.

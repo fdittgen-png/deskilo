@@ -18,7 +18,6 @@ import '../domain/item_promotion_row.dart';
 import '../domain/package.dart';
 import '../domain/price_negotiation.dart';
 import '../domain/service_item.dart';
-import '../domain/service_saved_values.dart';
 import '../domain/subscription_levels.dart';
 
 /// #2591 C4 — the commercial terms, with their own client. The bodies are
@@ -195,6 +194,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     try {
       return jsonDecode(text);
     } on FormatException {
+      // trace-exempt: the refusal itself is passed on and traced where the save is caught
       return null;
     }
   }

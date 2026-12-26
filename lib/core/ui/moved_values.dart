@@ -8,8 +8,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
-import '../data/moved_value.dart';
+import '../failure/moved_value.dart';
 import '../l10n/context_l10n.dart';
+import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 
 /// What a note says: the sentence, and the words of the button that takes the value stored now.
@@ -225,7 +226,7 @@ class _MovedValueNote extends StatelessWidget {
       key: ValueKey('moved-${value.column}'),
       margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
-      decoration: BoxDecoration(color: colors.secondaryContainer, borderRadius: BorderRadius.circular(AppSpacing.sm)),
+      decoration: BoxDecoration(color: colors.secondaryContainer, borderRadius: AppRadius.mdAll),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
