@@ -10605,7 +10605,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 
 - **Quotes**: an offer becomes an invoice once the customer accepts it.
 - **Orders from customers**: what a customer ordered is delivered and invoiced at once or in several steps.
-- **Projects**: an ordered service is followed from its start to its end, with tasks and milestones. The switch **Members' time**, under [Features](app:/features), comes on its own: with it, members on the team of a project [record their own hours](help:user.invoicing.project-time).
+- **Projects**: an ordered service is followed from its start to its end, with tasks and milestones. The switch **Members' time**, under [Features](app:/features), comes on with it: members on the team of a project [record their own hours](help:user.invoicing.project-time).
 - **Sales at a till**: you sell at the counter, with receipts, cash and the closing of the day.
 - **Memberships on invoices**: the membership is invoiced ahead and the use beyond it at the end of the month.
 - **Payment reminders**: unpaid invoices are followed up by e-mail, on a schedule.
