@@ -20,6 +20,7 @@ TraceLogger createAppTraceLogger() => TraceLogger(
 /// The code the trace keeps of [error]: the server's own, or, for a refusal a
 /// feature has already read, the code of its meaning and else the code of the
 /// answer behind it.
+@visibleForTesting
 String? traceErrorCode(Object error) => switch (error) {
   ReadRefusal(:final meaningCode?) => meaningCode,
   ReadRefusal(:final cause?) => serverErrorCode(cause),

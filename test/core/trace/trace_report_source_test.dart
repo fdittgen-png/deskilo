@@ -28,6 +28,9 @@ final _statement = FutureProvider.family<int, String>(
 /// A reading the program gave no name.
 final _nameless = FutureProvider<int>((ref) async => throw StateError('boom'));
 
+/// A refusal code of a later version, which this app has no constant for.
+const _laterCode = 'DK999';
+
 /// Takes every report and answers that it is stored.
 class _Sink implements TraceReportSink {
   final sent = <TraceReport>[];
@@ -195,15 +198,15 @@ void main() {
 
     test('nobody expects is reported', () async {
       final faults = <Object>[
-        const Refusal(code: 'DK999', message: 'a code of a later version'),
-        const Refusal(code: 'P0001', message: 'no code of its own'),
+        const Refusal(code: _laterCode, message: 'a code of a later version'),
+        const Refusal(code: PgCode.raiseException, message: 'no code of its own'),
         const PostgrestException(
           message: 'permission denied for table members',
-          code: '42501',
+          code: PgCode.insufficientPrivilege,
         ),
         const Refusal(message: 'raised in the app'),
-        await booking('42501', 'not allowed to make reservations'),
-        await booking('P0001', 'something new'),
+        await booking(PgCode.insufficientPrivilege, 'not allowed to make reservations'),
+        await booking(PgCode.raiseException, 'something new'),
         await booking(PgCode.exclusionViolation, 'another constraint'),
       ];
       for (final (i, error) in faults.indexed) {
@@ -211,12 +214,12 @@ void main() {
       }
       await settle();
       expect(sink.sent.map((r) => r.failureCode), [
-        'DK999',
-        'P0001',
-        '42501',
+        _laterCode,
+        PgCode.raiseException,
+        PgCode.insufficientPrivilege,
         null,
-        '42501',
-        'P0001',
+        PgCode.insufficientPrivilege,
+        PgCode.raiseException,
         PgCode.exclusionViolation,
       ]);
     });

@@ -44,7 +44,7 @@ enum _Drop {
 /// closed). An answer, not a fault, so it stays in the trace of the device. A
 /// code this version does not know, a refusal without a code of its own and a
 /// table that refused the right are faults and are reported.
-bool isExpectedRefusal(TraceEntry entry) =>
+bool _isExpectedRefusal(TraceEntry entry) =>
     DkCode.known.contains(entry.errorCode);
 
 /// Sends the errors of the trace to the installation, within its limits.
@@ -97,7 +97,7 @@ class TraceReporter {
     // failing door must not report its own failure through the same door.
     if (_disposed ||
         entry.level != TraceLevel.error ||
-        isExpectedRefusal(entry) ||
+        _isExpectedRefusal(entry) ||
         entry.area == traceReportArea) {
       return;
     }
