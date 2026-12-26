@@ -31,6 +31,6 @@ AS $function$
                     and to_char(s.next_due, 'YYYY-MM') = p_refusal.period)
     end
     from (select d.today, to_char(d.today, 'YYYY-MM') as this_month,
-                 to_char(date_trunc('month', d.today) - interval '1 month', 'YYYY-MM') as last_month
+                 to_char(date_trunc('month', d.today) - make_interval(months => 1), 'YYYY-MM') as last_month
             from (select public.workspace_today(p_refusal.workspace_id) as today) d) t
 $function$

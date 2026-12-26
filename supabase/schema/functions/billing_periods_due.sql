@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.billing_periods_due(p_today date, p_advance_da
 AS $function$
   select to_char(m.first, 'YYYY-MM')
     from (values (date_trunc('month', p_today)::date),
-                 ((date_trunc('month', p_today) + interval '1 month')::date)) m(first)
+                 ((date_trunc('month', p_today) + make_interval(months => 1))::date)) m(first)
    where case when m.first > p_today then p_today >= m.first - p_advance_days
               else m.first - p_advance_days > p_looked_through end
    order by m.first

@@ -80,7 +80,7 @@ create function public.billing_periods_due(p_today date, p_advance_days integer,
 returns setof text language sql immutable set search_path = public as $function$
   select to_char(m.first, 'YYYY-MM')
     from (values (date_trunc('month', p_today)::date),
-                 ((date_trunc('month', p_today) + interval '1 month')::date)) m(first)
+                 ((date_trunc('month', p_today) + make_interval(months => 1))::date)) m(first)
    where case when m.first > p_today then p_today >= m.first - p_advance_days
               else m.first - p_advance_days > p_looked_through end
    order by m.first
@@ -187,7 +187,7 @@ returns boolean language sql stable security definer set search_path = public as
                     and to_char(s.next_due, 'YYYY-MM') = p_refusal.period)
     end
     from (select d.today, to_char(d.today, 'YYYY-MM') as this_month,
-                 to_char(date_trunc('month', d.today) - interval '1 month', 'YYYY-MM') as last_month
+                 to_char(date_trunc('month', d.today) - make_interval(months => 1), 'YYYY-MM') as last_month
             from (select public.workspace_today(p_refusal.workspace_id) as today) d) t
 $function$;
 revoke execute on function public.billing_refusal_open(public.billing_refusals) from public, anon, authenticated;
@@ -410,6 +410,7 @@ comment on function public.billing_business_run(uuid) is
 -- Who reads the figures of a customer: the customer, and whoever sees the finances or issues the invoices. And the night run,
 -- which has no person: without this every invoice of the night was refused, because the month's statement asks this function.
 -- It is let in only while it works on that one business (deskilo.billing_run, set by billing_business_run alone).
+-- restates 0131
 create or replace function public.may_view_member_finances(p_member_id uuid)
 returns boolean language sql stable security definer set search_path to 'public' as $function$
   select exists (
@@ -425,6 +426,7 @@ revoke execute on function public.may_view_member_finances(uuid) from public, an
 
 -- ── 5. the four runs ────────────────────────────────────────────────────────────────────────────────────────────────
 -- The night run over every business, or the run of one for whoever issues its invoices. Answers how many invoices it issued.
+-- restates 0142
 create or replace function public.sweep_billing_invoices(p_workspace_id uuid default null::uuid)
 returns integer language plpgsql security definer set search_path to 'public' as $function$
 declare
@@ -459,6 +461,7 @@ comment on function public.sweep_billing_invoices(uuid) is
   'Issues what is due by itself, for every business at night or for one business asked by whoever issues its invoices; answers how many invoices it issued.';
 
 -- The studio subscriptions of one business, each month of each on its own.
+-- restates 1079
 CREATE OR REPLACE FUNCTION public.session_subscriptions_bill_due(p_workspace_id uuid)
  RETURNS integer
  LANGUAGE plpgsql
@@ -517,6 +520,7 @@ $function$;
 revoke execute on function public.session_subscriptions_bill_due(uuid) from public, anon;
 
 -- The hire of rooms of one business; the reason stands at the charge, as before, and in the list of what was not issued.
+-- restates 1286
 CREATE OR REPLACE FUNCTION public.session_room_hire_bill_due(p_workspace_id uuid)
  RETURNS integer
  LANGUAGE plpgsql
@@ -582,6 +586,7 @@ $function$;
 revoke execute on function public.session_room_hire_bill_due(uuid) from public, anon;
 
 -- The hourly run over the businesses that hire rooms out.
+-- restates 1286
 CREATE OR REPLACE FUNCTION public.session_room_hire_bill_tick()
  RETURNS integer
  LANGUAGE plpgsql
@@ -609,6 +614,7 @@ $function$;
 revoke execute on function public.session_room_hire_bill_tick() from public, anon, authenticated;
 
 -- The planned expenses that are due, each on its own.
+-- restates 1365
 CREATE OR REPLACE FUNCTION public.sweep_expense_schedules(p_workspace_id uuid DEFAULT NULL::uuid)
  RETURNS integer
  LANGUAGE plpgsql

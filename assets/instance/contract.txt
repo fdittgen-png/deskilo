@@ -5373,9 +5373,9 @@ routine public.billing_party_link_tells_target() -> trigger | function | definer
 routine public.billing_party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2593be63c66d
 routine public.billing_party_links_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0a6501b90c84
 routine public.billing_party_save_v1(p_workspace uuid, p_subject uuid, p_party jsonb, p_expected_revision integer, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b3bd2d272a0c
-routine public.billing_periods_due(p_today date, p_advance_days integer, p_looked_through date) -> SETOF text | function | invoker | immutable | exec:service_role | body:f37935c50634
+routine public.billing_periods_due(p_today date, p_advance_days integer, p_looked_through date) -> SETOF text | function | invoker | immutable | exec:service_role | body:edc162af2980
 routine public.billing_refusal_keep(p_workspace_id uuid, p_member_id uuid, p_kind text, p_subject_id uuid, p_period text, p_sqlstate text, p_detail text) -> void | function | definer | volatile | exec:service_role | body:06ee1a1eb382
-routine public.billing_refusal_open(p_refusal billing_refusals) -> boolean | function | definer | stable | exec:service_role | body:32058b791bd8
+routine public.billing_refusal_open(p_refusal billing_refusals) -> boolean | function | definer | stable | exec:service_role | body:a4006d049c51
 routine public.billing_refusal_reason(p_sqlstate text, p_detail text, OUT code text, OUT detail text) -> record | function | invoker | immutable | exec:service_role | body:15eb506c465f
 routine public.billing_refusals_clear(p_workspace_id uuid, p_kind text) -> void | function | definer | volatile | exec:service_role | body:75609d9cdd5f
 routine public.billing_refusals_leave_with_member() -> trigger | function | definer | volatile | exec:service_role | body:f7add1b591b1
