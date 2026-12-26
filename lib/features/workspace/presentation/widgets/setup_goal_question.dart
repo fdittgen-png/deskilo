@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/action_stopped.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
@@ -115,7 +116,7 @@ class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> {
     goals: status.goalChoices.goals,
     now: status.firstGoal?.goal,
     suggested: suggestedSetupGoal(
-      KnownBusinessKind.fromCode(saidMainKind(ref.read(currentSettingsProvider).value)),
+      KnownBusinessKind.fromCode(saidMainKind(ref.read(currentSettingsProvider).settled)),
       status,
     ),
     onTake: onTake,
@@ -128,20 +129,7 @@ class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (sheet) => SingleChildScrollView(
-        padding: AppSpacing.mdAll,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(sheet.l10n.setupGoalQuestion, style: Theme.of(sheet).textTheme.titleLarge),
-            ),
-            _goals(widget.status, onTake: (goal) => Navigator.of(sheet).pop(goal)),
-          ],
-        ),
-      ),
+      builder: (sheet) => SetupGoalSheet(goals: _goals(widget.status, onTake: (goal) => Navigator.of(sheet).pop(goal))),
     );
     if (goal != null && mounted) await _choose(goal);
   }
@@ -175,6 +163,31 @@ class _SetupGoalQuestionState extends ConsumerState<SetupGoalQuestion> {
       },
     );
   }
+}
+
+/// The goals under their question, as a phone shows them over the guide.
+@visibleForTesting
+class SetupGoalSheet extends StatelessWidget {
+  const SetupGoalSheet({required this.goals, super.key});
+
+  /// The list with its button.
+  final Widget goals;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: AppSpacing.mdAll,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(context.l10n.setupGoalQuestion, style: Theme.of(context).textTheme.titleLarge),
+        ),
+        goals,
+      ],
+    ),
+  );
 }
 
 /// The goals to choose from. The arrow keys move the choice from row to row, so a row only marks its goal and the button

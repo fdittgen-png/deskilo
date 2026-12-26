@@ -11,6 +11,7 @@ import '../../../../core/demo/presentation/demo_entry_sheet.dart';
 import '../../../../core/demo/presentation/demo_environment.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/dictionary_labels.dart';
@@ -248,7 +249,7 @@ class SetupReadyCard extends ConsumerWidget {
       case SetupGoal.quote:
         return (l10n.quotesNew, () => context.push(Routes.moneyQuoteNew));
       case SetupGoal.time:
-        final project = ref.watch(setupTimePageProvider).value;
+        final project = ref.watch(setupTimePageProvider).settled;
         return project == null
             ? (l10n.projectsMenu, () => context.push(Routes.moneyProjects))
             : (l10n.memberTimeRecord, () => context.push(project));

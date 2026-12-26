@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/schema_version.dart' show isMissingFunction;
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
@@ -52,9 +54,10 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
         'setup_goal_choose_v1',
         params: {'p_workspace': workspaceId, 'p_goal': goal?.code ?? 'none'},
       );
-    } on PostgrestException catch (e, st) {
-      if (e.code == DkCode.dkx11) Error.throwWithStackTrace(const SetupGoalOff(), st);
-      rethrow;
+    } on Object catch (e, st) {
+      final failure = appFailureFrom(e);
+      final off = failure is Refusal && failure.code == DkCode.dkx11;
+      Error.throwWithStackTrace(off ? const SetupGoalOff() : failure, st);
     }
   }
 

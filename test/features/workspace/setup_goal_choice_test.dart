@@ -11,6 +11,7 @@ import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/setup_goal_question.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setup_guide_list.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -257,7 +258,7 @@ void main() {
       await _open(tester, _Server(), width: width, scale: 1.3, locale: 'de');
       expect(_key('setup-goal-take'), findsNothing);
       await _press(tester, 'setup-goal-change');
-      expect(find.byType(BottomSheet), sheet ? findsOneWidget : findsNothing);
+      expect(find.byType(SetupGoalSheet), sheet ? findsOneWidget : findsNothing);
       expect(find.text('Verschicken Sie Ihr erstes Angebot'), findsOneWidget);
       expect(find.text('Vorgeschlagen'), findsOneWidget);
       expect(tester.takeException(), isNull);

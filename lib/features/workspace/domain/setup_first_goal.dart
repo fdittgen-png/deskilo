@@ -6,6 +6,7 @@
 // and a test holds the two equal. Pure Dart.
 import 'dart:convert';
 
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import 'known_business_kind.dart';
 import 'setup_status.dart';
 import 'setup_step_id.dart';
@@ -95,7 +96,7 @@ class SetupGoalChoices {
 }
 
 /// The server took a chosen goal no longer: its function is off by now, or it knows no such goal.
-class SetupGoalOff implements Exception {
+class SetupGoalOff implements TypedRefusal {
   const SetupGoalOff();
 }
 

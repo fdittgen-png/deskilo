@@ -11,6 +11,7 @@ import '../../../../core/demo/presentation/demo_setup_card.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/from_file_page.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -67,7 +68,7 @@ class _SetupGuideListState extends ConsumerState<SetupGuideList> {
   @override
   void initState() {
     super.initState();
-    final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
+    final workspaceId = ref.read(currentWorkspaceProvider).settled?.id;
     if (workspaceId == null) return;
     final container = ProviderScope.containerOf(context, listen: false);
     final kept = workspaceSetupStatusProvider(workspaceId);
@@ -79,7 +80,7 @@ class _SetupGuideListState extends ConsumerState<SetupGuideList> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final current = ModalRoute.isCurrentOf(context) ?? true;
-    final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
+    final workspaceId = ref.read(currentWorkspaceProvider).settled?.id;
     if (current && _away && workspaceId != null) _afterFrame(workspaceId);
     _away = !current;
   }
