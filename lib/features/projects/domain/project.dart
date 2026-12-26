@@ -333,4 +333,12 @@ class ProjectBook {
       if (e.atTime case final at? when !at.isBefore(from) && at.isBefore(to))
         if ((recordedBy == null || e.recordedBy == recordedBy) && (worker == null || e.worker == worker)) e,
   ];
+
+  /// The planned events without an hour on the days [within] holds, which the calendar shows as whole days; [recordedBy]
+  /// and [worker] narrow them as they do [timedBetween]. Time and sales without an hour are done and stay off.
+  List<ProjectEntry> wholeDays(bool Function(DateTime day) within, {String? recordedBy, String? worker}) => [
+    for (final e in entries)
+      if (e.kind == ProjectKind.event && e.atTime == null && within(DateTime.parse(e.day)))
+        if ((recordedBy == null || e.recordedBy == recordedBy) && (worker == null || e.worker == worker)) e,
+  ];
 }

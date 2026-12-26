@@ -129,9 +129,9 @@ class MyCalendarEntries {
   }
 
   Placement _placementOf(CalendarItem item) {
-    final until = item.until;
+    final until = item.allDay ? null : item.until;
     if (until != null && until.isAfter(item.at)) return Placement(start: item.at, end: until);
-    if (!item.kind.isMoney && item.kind != CalendarKind.lease) return Placement(start: item.at, end: item.at);
+    if (!item.allDay && !item.kind.isMoney && item.kind != CalendarKind.lease) return Placement(start: item.at, end: item.at);
     final day = zone.wallOf(item.at).day;
     return Placement(start: zone.instantOf(day, 0), end: zone.instantOf(day + 1, 0), allDay: true);
   }
