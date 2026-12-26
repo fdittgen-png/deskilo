@@ -13,7 +13,8 @@
 # minutes of work that would lengthen any job as a step of its own. Here it works
 # while the others wait.
 #
-# The nightly run also starts the check of sizes, some minutes of one session.
+# The nightly run also starts the check of sizes, some minutes of one session. It
+# measures how long a call takes, so it starts when all the others are done.
 #
 #   scripts/races_run.sh <db-url>              every script
 #   scripts/races_run.sh <db-url> <name>...    these only, by file name in scripts/
@@ -102,11 +103,15 @@ race() {
   bash "scripts/$1" "$COPY_URL" > "$work/$1.log" 2>&1 || verdict=failure
   echo "$verdict $((SECONDS - start))" > "$work/$1.verdict"
 }
+last=()
 for f in "${names[@]}"; do
+  case " $NIGHTLY " in *" scripts/$f "*) last+=("$f"); continue ;; esac
   while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep .1; done
   race "$f" &
 done
 wait
+# One after another, with nothing beside it: five others at work made one call of 2.6 s take 6.2 s.
+for f in ${last[@]+"${last[@]}"}; do race "$f" & wait; done
 
 failed=()
 for f in "${names[@]}"; do
