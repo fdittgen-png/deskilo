@@ -401,7 +401,34 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 - Welche Option für Sie gilt, ist eine steuerliche Frage für Ihre Buchhaltung.
 - Eine Rechnung behält die Regel, die sie aufgedruckt hat: auf Zahlungseingänge ausgestellt, wartet sie auf das Geld; mit der Option für die Sollbesteuerung entsteht die Steuer bei Ausstellung, gleich was der Bereich später wählt.
 
-**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration)
+**Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Waren und Dienstleistungen in Frankreich](help:user.money.vat.due-goods)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Waren und Dienstleistungen in Frankreich
+
+**Zielgruppe:** Inhaber
+
+Sie verkaufen in Frankreich Waren und Dienstleistungen und möchten wissen, in welchem Monat die Umsatzsteuer jeweils entsteht. Es sind zwei verschiedene Tage, auch wenn eine Rechnung beides enthält:
+
+- Waren: mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist.
+- Dienstleistungen: mit der Zahlung. Ist ein Teil der Rechnung bezahlt, zählt er für die Dienstleistungen nach ihrem Anteil daran.
+- Eine Anzahlung: mit ihrer Zahlung, auch bei Waren.
+
+**Schritte**
+
+1. Öffnen Sie [Rechtliche Identität & E-Rechnung](app:/legal-identity). Behalten Sie bei **Entstehung der Umsatzsteuer** die Wahl **Dienstleistungen bei Zahlung, Waren bei Lieferung**. Wenn Sie zu den débits optiert haben, wählen Sie **Nach vereinbarten Entgelten (Soll)**: Waren und Dienstleistungen haben dann einen Tag, den der Rechnung.
+2. Berechnen Sie Waren und Dienstleistungen, wie Sie möchten, getrennt oder zusammen.
+3. Öffnen Sie die [Umsatzsteuer-Voranmeldung](app:/vat-declarations) und erstellen Sie die des Monats: Sie enthält die im Monat gelieferten Waren und das für Dienstleistungen erhaltene Geld.
+
+Ein Beispiel: Eine Rechnung vom Dezember enthält Waren für 600,00 € und Dienstleistungen für 600,00 €, jeweils mit 20 % Umsatzsteuer, und die Hälfte wird im Januar bezahlt. Im Dezember entstehen 100,00 € Umsatzsteuer für die Waren, im Januar 50,00 € für die Hälfte der Dienstleistungen. Die letzten 50,00 € folgen mit dem übrigen Geld.
+
+**Gut zu wissen**
+
+- Die Rechnung sagt es auf Französisch. Nur mit Dienstleistungen: „TVA acquittée sur les encaissements.“ Mit Waren und Dienstleistungen: „TVA sur les prestations de services acquittée sur les encaissements.“ Nur mit Waren sagt sie nichts über den Tag.
+- Eine Rechnung, die vor dieser Regel ausgestellt wurde, behält die Regel, die sie aufgedruckt hat. Eine Gutschrift folgt der Rechnung, die sie gutschreibt.
+- Die Regel folgt den amtlichen französischen Texten (CGI, Art. 269, 2). Eine Fachperson hat sie noch nicht bestätigt: Lassen Sie sie für Ihr Unternehmen von Ihrer Buchhaltung bestätigen.
+
+**Siehe auch:** [Wann die Umsatzsteuer entsteht](help:user.money.vat.due) · [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration)
 
 <!-- anchor: user.money.vat.account -->
 ### Steuerkonto

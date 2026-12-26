@@ -384,6 +384,7 @@
   "user.money.vat.vies": "Comprobación del número de IVA (VIES)",
   "user.money.vat.recap": "Declaración recapitulativa (modelo 349)",
   "user.money.vat.due": "Cuándo se devenga el IVA",
+  "user.money.vat.due-goods": "Bienes y servicios en Francia",
   "user.money.vat.account": "Cuenta de IVA",
   "user.money.vat.number": "Número de IVA",
   "user.money.vat.exemption-reason": "Motivo por el que no se cobra IVA",

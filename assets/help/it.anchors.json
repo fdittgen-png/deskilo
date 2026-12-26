@@ -384,6 +384,7 @@
   "user.money.vat.vies": "Verifica della partita IVA (VIES)",
   "user.money.vat.recap": "Elenchi riepilogativi (Intrastat servizi)",
   "user.money.vat.due": "Quando l'IVA diventa esigibile",
+  "user.money.vat.due-goods": "Beni e servizi in Francia",
   "user.money.vat.account": "Conto IVA",
   "user.money.vat.number": "Partita IVA",
   "user.money.vat.exemption-reason": "Motivo del mancato addebito dell'IVA",
