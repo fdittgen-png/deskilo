@@ -6380,7 +6380,7 @@ routine public.kpi_counter_today(p_workspace_id uuid, p_from text, p_to text) ->
 routine public.kpi_customer_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:347f5d2b74f6
 routine public.kpi_finance_summary(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9de72dcc1fa1
 routine public.kpi_invoice_net(p_vat_totals jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:c48dbdb9b8d1
-routine public.kpi_item_margins(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:64ad023def23
+routine public.kpi_item_margins(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5b67d096abea
 routine public.kpi_memberships_current(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:63b3d50a44c6
 routine public.kpi_multirange_hours(p tstzmultirange) -> numeric | function | invoker | immutable | exec:authenticated,service_role | body:6e8c7b7e8ade
 routine public.kpi_open_payables(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f23955bff60d
@@ -8012,7 +8012,7 @@ routine public.site_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_cus
 routine public.sold_by_weight_in_force(s services) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:5e707a31941d
 routine public.sold_components(p_item_id uuid, p_variant_id uuid, p_unit text, p_quantity numeric, p_day date) -> TABLE(item_id uuid, variant_id uuid, quantity numeric, composition_id uuid) | function | definer | stable | exec:service_role | body:9f54f367f545
 routine public.sold_items_lock(p_workspace_id uuid, p_sold jsonb, p_day date) -> void | function | definer | volatile | exec:service_role | body:1014b85ef731
-routine public.sold_line_parts(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_from uuid, p_unit text, p_quantity numeric, p_day date, p_taken jsonb, p_below boolean) -> jsonb | function | definer | stable | exec:service_role | body:f9d36e9bec34
+routine public.sold_line_parts(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_from uuid, p_unit text, p_quantity numeric, p_day date, p_taken jsonb, p_below boolean) -> jsonb | function | definer | stable | exec:service_role | body:8f3b09f44e50
 routine public.space_host_roster(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d97723637de
 routine public.space_rental_book_series_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_kind text, p_place_id uuid, p_starts_at timestamp with time zone, p_unit text, p_units integer, p_ends_at timestamp with time zone, p_pattern text, p_until date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1cd12acb59f3
 routine public.space_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_office_id uuid, p_level_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1b752d4e2e27
@@ -8116,7 +8116,7 @@ routine public.stock_movements_append_only() -> trigger | function | invoker | v
 routine public.stock_movements_apply() -> trigger | function | definer | volatile | exec:service_role | body:5faec6c33e74
 routine public.stock_movements_page_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_limit integer, p_after jsonb, p_movement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d09d5dd4ced8
 routine public.stock_movements_reorder() -> trigger | function | definer | volatile | exec:service_role | body:2c5756f5e5b1
-routine public.stock_never_moved_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:408a93f455fb
+routine public.stock_never_moved_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c52ae8474c54
 routine public.stock_on_hand_page_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8a28ced3022e
 routine public.stock_on_hand_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e8f0d5539cc
 routine public.stock_open(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:7db595e68950

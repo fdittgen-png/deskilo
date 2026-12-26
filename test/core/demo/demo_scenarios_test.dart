@@ -2733,7 +2733,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         if (place != null && (place.virtual || place.inTransit)) continue;
         mugs = mugs + row.quantity;
       }
-      return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;
+      return stock.length == 2 && stock.containsKey('demo-item-coffee-set') && stock['demo-item-mugs'] == mugs.text;
     },
   ),
   // #4372 — the Demo shop sold two gift baskets by their tags and took one back by its tag: the other comes back by its

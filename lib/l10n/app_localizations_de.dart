@@ -48070,6 +48070,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalClassWeekdays => 'Wählen Sie jeden Wochentag nur einmal.';
 
   @override
+  String refusalComponentExpired(String component) {
+    return 'Von $component ist zu wenig noch haltbar, und Abgelaufenes wird nie verkauft. Es wurde nichts verkauft und nichts entnommen.';
+  }
+
+  @override
+  String refusalComponentPieces(String component) {
+    return '$component wird stückweise verfolgt, und in einem zusammengesetzten Artikel lassen sich die Stücke nicht nennen. Verkaufen Sie $component auf einer eigenen Zeile. Es wurde nichts verkauft und nichts entnommen.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'Für diesen Verkauf ist zu wenig $component vorhanden. Es wurde nichts verkauft und nichts entnommen.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return 'Zu wenig $component: $held vorhanden, $asked nötig. Es wurde nichts verkauft und nichts entnommen.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'Die Menge von $component lässt sich nicht mehr in die Lagereinheit umrechnen. Tragen Sie die Umrechnung auf der Seite von $component ein und verkaufen Sie dann erneut.';
+  }
+
+  @override
   String get refusalCounterCashEntry =>
       'Diese Bargeldbuchung wird nicht angenommen: Der Grund steht nicht auf der Liste, der Betrag liegt über Ihrer Grenze, oder die Zahlen ergeben nicht den Betrag.';
 
@@ -62622,6 +62647,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get standaloneFieldLot => 'eine Charge dieses Artikels';
+
+  @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (Bestandteil): $fact';
+  }
 
   @override
   String get standaloneFieldPieces =>

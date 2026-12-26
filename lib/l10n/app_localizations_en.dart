@@ -47591,6 +47591,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalClassWeekdays => 'Choose each day of the week once.';
 
   @override
+  String refusalComponentExpired(String component) {
+    return 'Too little $component is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.';
+  }
+
+  @override
+  String refusalComponentPieces(String component) {
+    return '$component is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell $component on a line of its own. Nothing was sold or taken out of stock.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'There is not enough $component for this sale. Nothing was sold or taken out of stock.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return 'Not enough $component: $held there, $asked needed. Nothing was sold or taken out of stock.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'The quantity of $component can no longer be converted into the unit it is stocked in. Add the conversion on the page of $component, then sell again.';
+  }
+
+  @override
   String get refusalCounterCashEntry =>
       'This cash entry is not accepted: the reason is not on the list, the amount is above the limit for you, or the counts do not add up.';
 
@@ -61975,6 +62000,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standaloneFieldLot => 'a lot of this item';
+
+  @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (a component): $fact';
+  }
 
   @override
   String get standaloneFieldPieces => 'the tags of the pieces, as tag codes';

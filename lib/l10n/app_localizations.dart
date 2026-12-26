@@ -73247,6 +73247,36 @@ abstract class AppLocalizations {
   /// **'Choose each day of the week once.'**
   String get refusalClassWeekdays;
 
+  /// A sale of an item made of others was refused because what is missing of a component is there but past its date
+  ///
+  /// In en, this message translates to:
+  /// **'Too little {component} is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.'**
+  String refusalComponentExpired(String component);
+
+  /// A sale of an item made of others was refused because a component is tracked piece by piece and nobody can name its pieces there
+  ///
+  /// In en, this message translates to:
+  /// **'{component} is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell {component} on a line of its own. Nothing was sold or taken out of stock.'**
+  String refusalComponentPieces(String component);
+
+  /// A sale of an item made of others was refused because a component is short, when the quantities are not told
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough {component} for this sale. Nothing was sold or taken out of stock.'**
+  String refusalComponentShort(String component);
+
+  /// A sale of an item made of others was refused: the component that is short, how much of it there is, how much the sale needs
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough {component}: {held} there, {asked} needed. Nothing was sold or taken out of stock.'**
+  String refusalComponentShortBy(String component, String held, String asked);
+
+  /// A sale of an item made of others was refused because the unit a component is counted in has lost its conversion
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {component} can no longer be converted into the unit it is stocked in. Add the conversion on the page of {component}, then sell again.'**
+  String refusalComponentUnit(String component);
+
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
@@ -95370,6 +95400,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a lot of this item'**
   String get standaloneFieldLot;
+
+  /// What a line of an invoice lacks, when a component of the item it sells is the cause: the component and the missing fact, as in Milk: enough on hand
+  ///
+  /// In en, this message translates to:
+  /// **'{component} (a component): {fact}'**
+  String standaloneFieldOfComponent(String component, String fact);
 
   /// #4433 goods sold on an invoice: standaloneFieldPieces
   ///
