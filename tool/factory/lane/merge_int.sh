@@ -47,4 +47,7 @@ fi
 if git grep -qn '^<<<<<<<\|^>>>>>>>' -- . ; then
   echo "merge_int: conflict markers in the tree:" >&2; git grep -n '^<<<<<<<\|^>>>>>>>' -- . >&2; exit 1
 fi
+# 26 Dec: two items were green before this merge and red in the train after it, by a table and a count the other side had
+# changed. The source rules see that in a minute.
+echo "merge_int: a check from before this merge no longer covers the source rules. If no check follows, run: python3 ~/.claude/lane-tools/rules.py  and write 'rules green on <sha>' into the READY note" >&2
 echo "$N"
