@@ -251,6 +251,7 @@ select is(pg_temp.writes_live_since(pg_temp.u('b2'), '2001-01-01'), pg_temp.writ
 -- a pair: made at once, and as the twin of a business that exists
 select set_config('t.p1', pg_temp.as_user('a1', $q$select to_jsonb(public.create_workspace('Pair', 'FR', 'EUR', 'Europe/Paris', 'dev', true))$q$) #>> '{}', true);
 select set_config('t.p2', pg_temp.as_user('a1', $q$select to_jsonb(public.create_workspace('Single', 'FR', 'EUR', 'Europe/Paris', 'prod', false))$q$) #>> '{}', true);
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"environmentPairs": true}' where id = current_setting('t.p2')::uuid;
 select is(pg_temp.does('a1', format('select to_jsonb(public.create_workspace_twin(%L))', current_setting('t.p2'))), 'done', 'a live business gets its test side');
 select is((select string_agg(w.name || ' ' || w.environment || ' ' || pg_temp.was_live(w.id)::text, ', ' order by w.name, w.environment)
              from public.workspaces w where w.pair_id in (select s.pair_id from public.workspaces s where s.id in (current_setting('t.p1')::uuid, current_setting('t.p2')::uuid))),

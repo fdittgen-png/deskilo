@@ -14,6 +14,8 @@ begin
   if not public.owns_workspace_template(p_template_id) then
     raise exception 'only the owner of a template invites people to it';
   end if;
+  perform public.require_feature((select t.owner_workspace_id from public.workspace_templates t where t.id = p_template_id),
+                                 'workspaceLibrary');
   v_email := lower(trim(coalesce(p_email, '')));
   if position('@' in v_email) < 2 or char_length(v_email) > 320 then
     raise exception 'that is not an e-mail address';

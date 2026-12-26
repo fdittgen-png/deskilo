@@ -40,6 +40,7 @@ select public.apply_workspace_template(current_setting('deskilo.cs.dst')::uuid,
   (select id from public.workspace_templates where key = 'tiny'));
 
 reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('deskilo.cs.src')::uuid;
 -- The source: its own schedule, a holiday, a stricter policy, a default rate.
 delete from public.fee_bands where workspace_id = current_setting('deskilo.cs.src')::uuid;
 insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage_fee_cents)

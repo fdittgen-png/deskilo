@@ -49,7 +49,7 @@ reset role;
 update public.workspaces set pair_id = '00000000-0000-4000-8000-0000002660f1'
  where id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid);
 update public.workspaces
-   set feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"meetingRooms": true, "parking": true, "accessorySupplements": true}',
+   set feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"meetingRooms": true, "parking": true, "accessorySupplements": true, "environmentPairs": true, "deployments": true}',
        booking_rules = '{"granularity":"half_day"}'::jsonb
  where id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid);
 insert into public.accessories (id, workspace_id, name, supplement_cents) values

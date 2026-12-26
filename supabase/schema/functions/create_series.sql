@@ -38,6 +38,7 @@ begin
   if not public.member_has_permission(v_member.id, 'makeReservations') then
     raise exception 'not allowed to make reservations' using errcode = 'DKN01';
   end if;
+  perform public.require_feature(p_workspace_id, 'seriesBooking');
   if p_pattern not in ('daily','weekdays','weekly') then
     raise exception 'unknown pattern' using errcode = 'DKK41';
   end if;

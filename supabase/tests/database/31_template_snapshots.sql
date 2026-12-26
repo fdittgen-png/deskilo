@@ -44,6 +44,7 @@ update public.workspaces
        payment_instructions = '{"iban":"FR1420041010050500013M02606"}',
        booking_rules = '{"granularity":"half_day"}'
  where id = current_setting('deskilo.tpl.src')::uuid;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('deskilo.tpl.src')::uuid;
 insert into public.sites (workspace_id, name, street)
 values (current_setting('deskilo.tpl.src')::uuid, 'Head office', '9 rue privée');
 delete from public.fee_bands where workspace_id = current_setting('deskilo.tpl.dst')::uuid;
