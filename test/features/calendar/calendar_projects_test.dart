@@ -185,6 +185,9 @@ void main() {
     final page = tester.widget<AppBoard<MyEntry>>(find.byKey(const ValueKey('my-calendar')));
     final events = eventsOf(page.items!, days: page.controller.range, zone: page.zone, uid: (item) => item.id);
     expect(events.where((event) => event.allDay), hasLength(1), reason: 'the file says the whole day too');
+    await tester.tap(boardEntry('Kick-off · Website').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('/time'), findsOneWidget);
   });
 
   test('a day of 25 hours and a range that ends at midnight hold each event once', () {
