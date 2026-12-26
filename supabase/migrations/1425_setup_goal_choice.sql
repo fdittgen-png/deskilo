@@ -231,4 +231,4 @@ revoke execute on function public.mcp_operation_catalogue() from public, anon;
 grant execute on function public.mcp_operation_catalogue() to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1424);
+select public.set_deskilo_schema_version(1425);
