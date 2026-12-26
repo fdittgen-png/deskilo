@@ -64671,6 +64671,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockReasonCompositionNotStocked =>
+      'Dieser Artikel besteht aus anderen und wird nicht selbst geführt. Wählen Sie stattdessen seine Bestandteile: Sie liegen im Regal.';
+
+  @override
   String get stockReasonCompositionQuantity =>
       'Die Menge muss über null liegen.';
 

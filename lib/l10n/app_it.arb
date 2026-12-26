@@ -33517,6 +33517,7 @@
   "stockReasonCompositionHeld": "{quantity} di questo articolo sono in giacenza, e un articolo composto non è mai in giacenza. Esaurisca o scarichi prima questa giacenza, poi indichi i componenti.",
   "stockReasonCompositionInsideItself": "Un articolo non può essere fatto di sé stesso, e questo componente è o contiene l'articolo. Ne scelga un altro.",
   "stockReasonCompositionLevels": "Gli articoli possono essere annidati fino a {levels} livelli, e questo componente andrebbe oltre. Indichi qui invece i suoi componenti.",
+  "stockReasonCompositionNotStocked": "Questo articolo è composto da altri e non è in giacenza. Scelga i suoi componenti: sono quelli sullo scaffale.",
   "stockReasonCompositionQuantity": "La quantità deve essere superiore a zero.",
   "stockReasonCompositionService": "Un servizio non ha giacenza e non può essere un componente. Scelga una merce.",
   "stockReasonCompositionTwice": "Questo componente è nella lista due volte. Metta le due quantità in una sola riga.",

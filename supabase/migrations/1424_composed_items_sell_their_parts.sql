@@ -1890,4 +1890,4 @@ begin
   perform set_config('deskilo.stock_count_edit', '', true);
 end $backfill$;
 
-select public.set_deskilo_schema_version(1423);
+select public.set_deskilo_schema_version(1424);
