@@ -342,22 +342,21 @@ class SetupStatus {
 
   /// This status with the first goal of a business whose main kind is
   /// [kindCode] (null: it has not said one) with [features], from the app's
-  /// own table. [reached] names the goals known to have happened.
+  /// own table. [reached] names the goals known to have happened. With a
+  /// [wish], the stored choice, what there is to choose from is told as well;
+  /// without one it stays what it was.
   SetupStatus withGoalOfKind(
     String? kindCode, {
     required Set<WorkspaceFeature> features,
     Set<SetupGoal> reached = const {},
-  }) => SetupStatus(
-    steps: steps,
-    milestones: milestones,
-    goalChoices: goalChoices,
-    firstGoal: setupGoalFor(
-      KnownBusinessKind.fromCode(kindCode),
-      this,
-      features: features,
-      reached: reached,
-    ),
-  );
+    String? wish,
+  }) {
+    final kind = KnownBusinessKind.fromCode(kindCode);
+    final (first, choices) = wish == null
+        ? (setupGoalFor(kind, this, features: features, reached: reached), goalChoices)
+        : setupGoalWished(kind, this, wish: wish, features: features, reached: reached);
+    return SetupStatus(steps: steps, milestones: milestones, goalChoices: choices, firstGoal: first);
+  }
 
   /// #2869 — steps outside the levels the owner chose. The server marks a
   /// step `not_applicable` only when its feature is off (0539), so these

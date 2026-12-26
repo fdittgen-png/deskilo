@@ -136,29 +136,57 @@ List<SetupGoal> _orderOf(KnownBusinessKind? kind) => switch (kind) {
 /// [status]: the first of the kind's goals whose function is among [features]
 /// and that has a step that applies; null when none is. [reached] names the
 /// goals known to have happened; a place booked is read from the guide itself.
+/// A [chosen] goal whose function is on comes before the kind's own, whether a step of it applies or not.
 SetupFirstGoal? setupGoalFor(
   KnownBusinessKind? kind,
   SetupStatus status, {
   required Set<WorkspaceFeature> features,
   Set<SetupGoal> reached = const {},
+  SetupGoal? chosen,
 }) {
   final applying = [
     for (final s in status.steps)
       if (s.state != SetupStepState.notApplicable) s,
   ];
-  bool ready(SetupStepId id) => applying.any((s) => s.step == id.wire && s.state == SetupStepState.ready);
-  for (final goal in _orderOf(kind)) {
+  for (final goal in [?chosen, ..._orderOf(kind)]) {
     if (!features.contains(goal.needs)) continue;
     final steps = [
       for (final id in goal.steps)
         for (final s in applying)
           if (s.step == id.wire) s,
     ];
-    if (steps.isEmpty && goal.steps.isNotEmpty) continue;
-    final happened = reached.contains(goal) || (goal == SetupGoal.placeBooking && ready(SetupStepId.firstBooking));
-    return SetupFirstGoal(goal: goal, steps: steps, reached: happened);
+    if (steps.isEmpty && goal.steps.isNotEmpty && goal != chosen) continue;
+    return SetupFirstGoal(goal: goal, steps: steps, reached: _hasHappened(goal, status, reached));
   }
   return null;
+}
+
+/// Whether [goal] is among [reached] or, for a place booked, whether the guide at [status] says so.
+bool _hasHappened(SetupGoal goal, SetupStatus status, Set<SetupGoal> reached) =>
+    reached.contains(goal) ||
+    goal == SetupGoal.placeBooking &&
+        status.steps.any((s) => s.step == SetupStepId.firstBooking.wire && s.state == SetupStepState.ready);
+
+/// The first goal and what there is to choose from, as the server's `setup_first_goal()` answers it, for a business whose
+/// stored choice is [wish]: the code of a goal, 'none', or empty for the suggestion of its [kind].
+(SetupFirstGoal?, SetupGoalChoices) setupGoalWished(
+  KnownBusinessKind? kind,
+  SetupStatus status, {
+  required String wish,
+  required Set<WorkspaceFeature> features,
+  Set<SetupGoal> reached = const {},
+}) {
+  final goals = [
+    for (final goal in {..._orderOf(kind), ...SetupGoal.values})
+      if (features.contains(goal.needs)) goal,
+  ];
+  if (wish == 'none') return (null, SetupGoalChoices(goals: goals, chosen: goals.isNotEmpty, none: goals.isNotEmpty));
+  final chosen = goals.where((goal) => goal.code == wish).firstOrNull;
+  final first = setupGoalFor(kind, status, features: features, reached: reached, chosen: chosen);
+  final next = first != null && first.reached
+      ? goals.where((goal) => !_hasHappened(goal, status, reached)).firstOrNull
+      : null;
+  return (first, SetupGoalChoices(goals: goals, chosen: chosen != null, next: next));
 }
 
 /// The server's statement of the same table, for a migration.

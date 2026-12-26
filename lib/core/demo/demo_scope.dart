@@ -93,6 +93,7 @@ import '../../app/time_drafts_wiring.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/auth/providers/oauth_consent_providers.dart';
 import '../../features/mcp/providers/mcp_providers.dart';
+import '../../features/money/domain/customer_quote.dart';
 import '../../features/plan/providers/default_level_controller.dart';
 import '../../features/profile/providers/personal_preferences_providers.dart';
 import '../../features/reservations/domain/booking_intent.dart';
@@ -204,6 +205,17 @@ import 'seed/demo_reachable_seed.dart';
 DemoSetupRepository _setupGuide(DemoFixture fixture) => DemoSetupRepository(
   rows: fixture.workspaces,
   kindOf: demoSeedKind,
+  workOf: (id) async {
+    final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
+    final quotes = key == null ? const <CustomerQuote>[] : await fixture.stores.at(key).customerQuotes.quotes(id);
+    final time = demoProjectTime(fixture, id, fixture.seededAt.toIso8601String().substring(0, 10));
+    return (
+      quoteSent: quotes.any((q) => q.status != QuoteStatus.draft),
+      project: time.project,
+      open: time.open,
+      timed: time.timed,
+    );
+  },
   sourcesOf: (id) {
     final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
     if (key == null) return null;

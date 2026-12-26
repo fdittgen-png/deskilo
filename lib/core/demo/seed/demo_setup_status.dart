@@ -27,6 +27,7 @@ SetupStatus demoSetupStatus(
   String? country,
   String? kind,
   Set<SetupGoal> reached = const {},
+  String wish = '',
 }) {
   final effective = effectiveFeatures(
     resolveEnabledFeatures(flags),
@@ -60,7 +61,7 @@ SetupStatus demoSetupStatus(
         ]),
     ],
   );
-  return status.withGoalOfKind(kind, features: effective, reached: reached);
+  return status.withGoalOfKind(kind, features: effective, reached: reached, wish: wish);
 }
 
 SetupStepStatus _stepStatus(
