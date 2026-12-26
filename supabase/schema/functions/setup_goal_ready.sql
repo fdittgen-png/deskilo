@@ -19,7 +19,7 @@ begin
       when 'invoice' then v_missing := public.setup_goal_customer_missing(p_workspace_id);
     end case;
   exception
-    when sqlstate 'DKN01' then raise; -- a refusal of the caller's right stays one
+    -- a refusal from inside the check too: the reader has been judged before, and the rest of the guide goes on
     when others then
       raise warning 'whether % can be done in % was not checked: % (%)', p_goal, p_workspace_id, sqlerrm, sqlstate;
       return jsonb_build_object('goal', p_goal, 'state', 'unknown', 'missing', null, 'step', null);

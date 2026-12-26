@@ -2,7 +2,7 @@
 -- "Ready" means the first goal can really be done: for every goal the pieces that can be missing, one after the other,
 -- then a yes, and right after the yes the action itself through the function the app uses. Rolled back.
 begin;
-select plan(51);
+select plan(54);
 
 create temp table held (name text primary key, value text);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
@@ -233,8 +233,21 @@ select matches(pg_temp.can('freelancer', 'place_booking'), 'refused DKG11 .*swit
 create or replace function public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $f$ begin raise exception 'broken'; end $f$;
 select is(pg_temp.can('studio', 'class_booking'), 'unknown', 'a check that fails is unknown, not missing and not ready');
+-- a refusal inside the check is no refusal of the reader, who has been judged before
+create or replace function public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $f$ begin raise exception 'not you' using errcode = 'DKN01'; end $f$;
+select is(pg_temp.guide('studio'), 'class_booking unknown next', 'a refusal inside the check does not take the guide away');
 select is(pg_temp.guide('studio') || ' ' || (jsonb_array_length(pg_temp.g('status')::jsonb -> 'steps') > 20), 'class_booking unknown next true',
   'and the rest of the guide goes on');
+
+-- ── once the goal has happened, nothing is checked any more ─────────────────────────────────────────────
+create or replace function public.setup_goal_ready(p_workspace_id uuid, p_goal text) returns jsonb
+language plpgsql stable security definer set search_path = public as $f$ begin raise exception 'the check was asked'; end $f$;
+select matches(pg_temp.says(1, format('select public.workspace_setup_status(%L)::text', pg_temp.g('studio'))), 'the check was asked',
+  'a goal that has not happened is checked');
+select is(pg_temp.guide('freelancer') || ' ' || (pg_temp.g('status')::jsonb -> 'first_goal' -> 'reached') || ' '
+    || (pg_temp.g('status')::jsonb -> 'first_goal' -> 'can'), 'invoice next true null',
+  'a goal that has happened is not checked: its answer is null');
 
 select * from finish();
 rollback;

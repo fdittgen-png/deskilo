@@ -11,7 +11,8 @@
 --     no step of the setup enters one. The app holds its own list equal to it by a test.
 --   * One check for each goal, asked of what the action itself asks. Nothing is tried out: no booking, no draft and no
 --     number is made and taken back. Where a refusal stands only inside a function that writes, the check names it.
---   * setup_first_goal (and with it workspace_setup_status and the assistants' get_setup_status) carries the answer as "can".
+--   * setup_first_goal (and with it workspace_setup_status and the assistants' get_setup_status) carries the answer as "can",
+--     null once the goal has happened.
 --   * setup_goal_next_step: while the goal has not happened, the step that repairs the missing piece comes first.
 -- Refusals: DKN01 without manageConfiguration, in the words of workspace_setup_status; DKG11 for a goal that does not
 -- exist or whose function is off.
@@ -366,7 +367,7 @@ begin
       when 'invoice' then v_missing := public.setup_goal_customer_missing(p_workspace_id);
     end case;
   exception
-    when sqlstate 'DKN01' then raise; -- a refusal of the caller's right stays one
+    -- a refusal from inside the check too: the reader has been judged before, and the rest of the guide goes on
     when others then
       raise warning 'whether % can be done in % was not checked: % (%)', p_goal, p_workspace_id, sqlerrm, sqlstate;
       return jsonb_build_object('goal', p_goal, 'state', 'unknown', 'missing', null, 'step', null);
@@ -398,6 +399,7 @@ grant execute on function public.setup_goal_ready_v1(uuid, text) to authenticate
 
 -- the first goal of a business with the steps [p_steps]: the first of its kind's order whose function is on and that has
 -- a step that applies; null when none is. "can" says whether it can be done now, asked of the one goal that is chosen
+-- and only while it has not happened: afterwards it is null, and an old business pays for no check
 -- restates 1383
 create or replace function public.setup_first_goal(p_workspace_id uuid, p_steps jsonb)
 returns jsonb language sql stable security definer set search_path = public as $fn$
@@ -414,9 +416,10 @@ returns jsonb language sql stable security definer set search_path = public as $
   )
   select jsonb_build_object('goal', g.goal, 'steps', g.steps,
            'done', (select count(*) from jsonb_array_elements(p_steps) s where g.steps ? (s ->> 'step') and s ->> 'value' = 'set'),
-           'reached', public.setup_goal_reached(p_workspace_id, g.goal, p_steps),
-           'can', public.setup_goal_ready(p_workspace_id, g.goal) - 'goal')
+           'reached', r.reached,
+           'can', case when not r.reached then public.setup_goal_ready(p_workspace_id, g.goal) - 'goal' end)
     from first g
+   cross join lateral (select public.setup_goal_reached(p_workspace_id, g.goal, p_steps) as reached offset 0) r
 $fn$;
 revoke execute on function public.setup_first_goal(uuid, jsonb) from public, anon, authenticated;
 

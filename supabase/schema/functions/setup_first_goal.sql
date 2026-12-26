@@ -19,7 +19,8 @@ AS $function$
   )
   select jsonb_build_object('goal', g.goal, 'steps', g.steps,
            'done', (select count(*) from jsonb_array_elements(p_steps) s where g.steps ? (s ->> 'step') and s ->> 'value' = 'set'),
-           'reached', public.setup_goal_reached(p_workspace_id, g.goal, p_steps),
-           'can', public.setup_goal_ready(p_workspace_id, g.goal) - 'goal')
+           'reached', r.reached,
+           'can', case when not r.reached then public.setup_goal_ready(p_workspace_id, g.goal) - 'goal' end)
     from first g
+   cross join lateral (select public.setup_goal_reached(p_workspace_id, g.goal, p_steps) as reached offset 0) r
 $function$

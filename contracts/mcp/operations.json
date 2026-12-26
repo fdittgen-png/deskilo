@@ -126,7 +126,7 @@
   },
   "can": {
    "class": "operational",
-   "purpose": "a setup step, milestone, process, level or feature key and its state: configuration the person reads, never a secret"
+   "purpose": "whether the first goal can be done now: ready, missing with the piece and its step, or unknown; null once it has happened: configuration the person reads, never a secret"
   },
   "can_respond": {
    "class": "operational",
