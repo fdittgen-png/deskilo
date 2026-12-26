@@ -409,7 +409,7 @@ String _deliveryNoteBody(LetterStrings s, String title) =>
     <table>
       <col w="102mm"/><col w="34mm" align="right"/><col w="34mm" align="right"/>
       <row bold="true"><cell>${_esc(s.description)}</cell><cell>${_esc(s.qty)}</cell><cell>${_esc(s.left)}</cell></row>
-      {% for line in lines %}<row><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.left }}</cell></row>{% endfor %}
+      {% for line in lines %}<row><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.left }}</cell></row>{% if line.tracked != nil and line.tracked != "" %}<row><cell>{{ line.tracked }}</cell><cell></cell><cell></cell></row>{% endif %}{% endfor %}
     </table>
     <spacer size="6mm"/>
     <text>${_esc(s.regards)}</text>

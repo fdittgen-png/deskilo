@@ -32,5 +32,7 @@
   "salesAtOnceConfirmMissing": "Der Auftrag ist angelegt, aber nicht bestätigt. {why}",
   "salesAtOnceDeliveryMissing": "Der Auftrag ist bestätigt, die Lieferung fehlt. {why}",
   "salesAtOnceInvoiceMissing": "Auftrag und Lieferung stehen, die Rechnung fehlt. {why}",
-  "salesAtOnceLater": "Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus."
+  "salesAtOnceLater": "Ware ist für einen späteren Tag gewünscht: Bestätigen und liefern Sie den Auftrag von seiner Seite aus.",
+  "salesAtOncePieces": "Einige Artikel werden Stück für Stück geführt: Nennen Sie die Stücke, die hinausgehen.",
+  "salesAtOnceRest": "Ein Teil der Ware ist noch zu liefern."
 }

@@ -4,6 +4,7 @@
 // (lib/core/trace/feature_refusals.dart) at start.
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/delivery_picks.dart' show PickProblem, pickProblemsOfServer;
 import '../domain/goods_delivery_refusal.dart';
 
 /// Registers the goods delivery's words.
@@ -25,12 +26,20 @@ String? _goodsDeliveryWords(
   GoodsDeliveryRefusal.severalAddresses => l10n.goodsDeliveryRefusalSeveralAddresses,
   GoodsDeliveryRefusal.trackingWords => l10n.goodsDeliveryRefusalTracking,
   GoodsDeliveryRefusal.unknownDelivery => l10n.goodsDeliveryRefusalUnknownDelivery,
-  GoodsDeliveryRefusal.pickRefused =>
-    pickRefusalReason(details) == pickReasonNoPieces
-        ? l10n.goodsDeliveryRefusalPickNoPieces
-        : l10n.goodsDeliveryRefusalPickRefused,
+  GoodsDeliveryRefusal.pickRefused => _pickWords(l10n, details),
   GoodsDeliveryRefusal.pickCount => l10n.goodsDeliveryRefusalPickCount,
   GoodsDeliveryRefusal.day => l10n.goodsDeliveryRefusalDay,
   GoodsDeliveryRefusal.place => l10n.goodsDeliveryRefusalPlace,
   GoodsDeliveryRefusal.unknown => null,
 };
+
+/// Why a lot or a piece cannot leave, where the reason tells the person what to do; the common sentence otherwise.
+String _pickWords(AppLocalizations l10n, String? details) {
+  final reason = pickRefusalReason(details);
+  if (reason == pickReasonNoPieces) return l10n.goodsDeliveryRefusalPickNoPieces;
+  return switch ((pickProblemsOfServer[reason], refusedPickPlace(details))) {
+    (PickProblem.expired, _) => l10n.goodsDeliveryRefusalPickExpired,
+    (PickProblem.elsewhere, final place?) => l10n.goodsDeliveryRefusalPickElsewhere(place),
+    _ => l10n.goodsDeliveryRefusalPickRefused,
+  };
+}

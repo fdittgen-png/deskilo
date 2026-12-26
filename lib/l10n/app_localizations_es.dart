@@ -23065,11 +23065,44 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goodsDeliverAction => 'Entregar';
 
   @override
+  String get goodsDeliverChange => 'Cambiar el día o el lugar';
+
+  @override
+  String get goodsDeliverDayField => 'Entregado el';
+
+  @override
   String get goodsDeliverDone => 'Entregado.';
+
+  @override
+  String get goodsDeliverLineNamed => 'El documento ya indica lo que sale.';
 
   @override
   String goodsDeliverLineNow(String line) {
     return 'Entregar ahora: $line';
+  }
+
+  @override
+  String goodsDeliverLot(String lot) {
+    return 'Lote $lot';
+  }
+
+  @override
+  String goodsDeliverLotExpiry(String goods, String day) {
+    return '$goods, caduca el $day';
+  }
+
+  @override
+  String goodsDeliverLotQuantity(String goods) {
+    return '$goods · cantidad';
+  }
+
+  @override
+  String get goodsDeliverLotsByExpiry =>
+      'Sin escanear, sale el lote que caduca primero.';
+
+  @override
+  String goodsDeliverLotsDiffer(String named, String quantity) {
+    return 'Los lotes suman $named, la línea entrega $quantity.';
   }
 
   @override
@@ -23091,7 +23124,100 @@ class AppLocalizationsEs extends AppLocalizations {
       'Escriba una cantidad en al menos una línea.';
 
   @override
+  String goodsDeliverOnFrom(String day, String place) {
+    return '$day · desde $place';
+  }
+
+  @override
+  String goodsDeliverPickAt(String line, String why) {
+    return '$line: $why';
+  }
+
+  @override
+  String goodsDeliverPickComplete(String code) {
+    return '$code sobra: todas las piezas de la línea están escaneadas.';
+  }
+
+  @override
+  String goodsDeliverPickElsewhere(String code) {
+    return '$code está en otro lugar.';
+  }
+
+  @override
+  String goodsDeliverPickExpired(String code) {
+    return '$code ha caducado.';
+  }
+
+  @override
+  String goodsDeliverPickGone(String code) {
+    return '$code ya no está en existencias.';
+  }
+
+  @override
+  String goodsDeliverPickItemOnly(String code) {
+    return '$code indica el artículo, no un lote ni una pieza.';
+  }
+
+  @override
+  String goodsDeliverPickLiesIn(String code, String place) {
+    return '$code está en $place, no en el lugar del que sale esta entrega.';
+  }
+
+  @override
+  String goodsDeliverPickNeedsPiece(String code) {
+    return '$code es un lote. Este artículo sale pieza a pieza: escanee cada pieza.';
+  }
+
+  @override
+  String goodsDeliverPickOther(String code) {
+    return '$code es de un artículo que no se entrega aquí.';
+  }
+
+  @override
+  String goodsDeliverPickTwice(String code) {
+    return '$code ya está en la lista.';
+  }
+
+  @override
+  String goodsDeliverPickUnknown(String code) {
+    return '$code no se conoce aquí.';
+  }
+
+  @override
+  String goodsDeliverPieces(String named, String needed) {
+    return '$named de $needed piezas escaneadas';
+  }
+
+  @override
+  String goodsDeliverPiecesMissing(String missing) {
+    return 'Piezas que faltan: $missing. Escanee cada pieza que sale.';
+  }
+
+  @override
+  String get goodsDeliverPiecesNeedStock =>
+      'Algunos artículos se llevan pieza por pieza. Para indicar las piezas hace falta el derecho a ver las existencias: pida a alguien que lo tenga que registre esta entrega.';
+
+  @override
+  String goodsDeliverPiecesTooMany(String extra) {
+    return 'Hay más piezas escaneadas de las que salen. Retire: $extra.';
+  }
+
+  @override
+  String get goodsDeliverPiecesWhole =>
+      'Esta cantidad no es un número entero de piezas.';
+
+  @override
+  String get goodsDeliverPlaceField => 'Desde';
+
+  @override
+  String get goodsDeliverPlaceMissing =>
+      'Elija desde dónde salen los artículos: en el lugar habitual no hay ninguno.';
+
+  @override
   String get goodsDeliverQuantity => 'Cantidad entregada ahora';
+
+  @override
+  String get goodsDeliverScanField => 'Escanee o escriba un lote o una pieza';
 
   @override
   String get goodsDeliverSeveralAddresses =>
@@ -23101,11 +23227,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goodsDeliverSheetTitle => 'Entregar mercancías';
 
   @override
+  String goodsDeliverTakeBack(String goods) {
+    return 'Retirar $goods';
+  }
+
+  @override
+  String goodsDeliverTakenBack(String place, String goods) {
+    return 'No está en $place, por eso se ha retirado: $goods';
+  }
+
+  @override
   String get goodsDeliverToday => 'Hoy';
 
   @override
   String goodsDeliverTodayFrom(String place) {
     return 'Hoy · desde $place';
+  }
+
+  @override
+  String goodsDeliverWhichLine(String code) {
+    return '$code sirve para varias líneas. ¿Para cuál es?';
+  }
+
+  @override
+  String goodsDeliveredOfLot(String lot, String goods) {
+    return '$lot: $goods';
+  }
+
+  @override
+  String goodsDeliveredPieces(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Piezas $codes',
+      one: 'Pieza $codes',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -23141,6 +23298,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get goodsDeliveryRefusalPickCount =>
       'Indique exactamente tantas piezas o lotes como entrega esta línea.';
+
+  @override
+  String goodsDeliveryRefusalPickElsewhere(String place) {
+    return 'Una pieza indicada aquí está en $place, no en el lugar del que sale esta entrega. Entregue desde $place o escanee una pieza que esté aquí.';
+  }
+
+  @override
+  String get goodsDeliveryRefusalPickExpired =>
+      'Un lote o una pieza indicados aquí han caducado y no se pueden entregar. Retírelos y escanee otros.';
 
   @override
   String get goodsDeliveryRefusalPickNoPieces =>
@@ -50316,6 +50482,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get salesAtOncePieces =>
+      'Algunos artículos se llevan pieza por pieza: indique las piezas que salen.';
+
+  @override
+  String get salesAtOnceRest =>
+      'Queda una parte de los artículos por entregar.';
+
+  @override
   String salesAtOnceWithVat(String amount) {
     return '$amount IVA incl.';
   }
@@ -50926,6 +51100,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'trabajador, nómina, salario, contrato de trabajo';
+
+  @override
+  String get searchWordsFunctionGoodsDelivery =>
+      'número de serie, partida, despachar, entregar mercancía';
 
   @override
   String get searchWordsFunctionInvoiceCreditNotes =>
