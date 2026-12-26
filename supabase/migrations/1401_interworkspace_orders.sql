@@ -145,6 +145,18 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.interworkspace_stands(public.interworkspace_orders) from public, anon, authenticated;
 
+-- Stops whoever may write neither side of a linked order in the business, before anything is looked up. Which side it takes is
+-- asked by the guard of that side.
+create or replace function public.interworkspace_writer(p_workspace_id uuid)
+returns void language plpgsql stable security definer set search_path = '' as $fn$
+begin
+  if (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'managePurchases')) is not true then
+    raise exception 'linked orders are written by whoever writes the orders of the business' using errcode = '42501';
+  end if;
+end;
+$fn$;
+revoke execute on function public.interworkspace_writer(uuid) from public, anon, authenticated;
+
 -- Whether the document is still as it was proposed: the quote's current sent revision with no change begun, the sales order's
 -- confirmed revision, the purchase order as it was sent.
 create or replace function public.interworkspace_current(p_order public.interworkspace_orders)
@@ -291,6 +303,7 @@ declare
   v_seller uuid;
   v_buyer uuid;
 begin
+  perform public.interworkspace_writer(p_workspace_id);
   if p_kind = 'quote' then
     v_me := (public.customer_quote_actor(p_workspace_id)).id;
     select q.subject_member_id into v_customer from public.customer_quotes q where q.id = p_document_id and q.workspace_id = p_workspace_id;
@@ -683,6 +696,7 @@ revoke execute on function public.interworkspace_make_sales_order(uuid, uuid, js
 create or replace function public.interworkspace_received(p_workspace_id uuid, p_id uuid, out me uuid, out found_order public.interworkspace_orders)
 language plpgsql security definer set search_path = '' as $fn$
 begin
+  perform public.interworkspace_writer(p_workspace_id);
   select * into found_order from public.interworkspace_orders o
    where o.id = p_id and p_workspace_id = case when o.origin = 'purchase_order' then o.workspace_id else o.buyer_workspace_id end;
   if found_order.id is null then raise exception 'unknown proposal' using errcode = 'DKQ01'; end if;

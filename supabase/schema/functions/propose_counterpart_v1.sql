@@ -22,6 +22,7 @@ declare
   v_seller uuid;
   v_buyer uuid;
 begin
+  perform public.interworkspace_writer(p_workspace_id);
   if p_kind = 'quote' then
     v_me := (public.customer_quote_actor(p_workspace_id)).id;
     select q.subject_member_id into v_customer from public.customer_quotes q where q.id = p_document_id and q.workspace_id = p_workspace_id;

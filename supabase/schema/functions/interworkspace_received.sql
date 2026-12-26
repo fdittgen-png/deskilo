@@ -7,6 +7,7 @@ CREATE OR REPLACE FUNCTION public.interworkspace_received(p_workspace_id uuid, p
  SET search_path TO ''
 AS $function$
 begin
+  perform public.interworkspace_writer(p_workspace_id);
   select * into found_order from public.interworkspace_orders o
    where o.id = p_id and p_workspace_id = case when o.origin = 'purchase_order' then o.workspace_id else o.buyer_workspace_id end;
   if found_order.id is null then raise exception 'unknown proposal' using errcode = 'DKQ01'; end if;

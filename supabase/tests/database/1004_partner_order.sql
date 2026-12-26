@@ -3,7 +3,7 @@
 -- side with its terms alone, and accepting makes the other side's own document, once. Sessions of the seller, the buyer, a person
 -- of the buyer without the right to purchase, an assistant and a third business. Rolled back.
 begin;
-select plan(129);
+select plan(130);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 509400000)::text, 12, '0'))::uuid
@@ -153,6 +153,7 @@ select is(pg_temp.as_user(5, format('select public.counterparts_v1(%L)::text', p
 select is(pg_temp.as_user(2, format('select public.counterparts_v1(%L)::text', pg_temp.u(102)), true), 'ERR DKN01', 'an assistant reads none');
 select is(pg_temp.as_user(2, 'select count(*)::text from public.interworkspace_orders'), 'ERR 42501', 'the table itself is not read');
 select is(pg_temp.accept(3, 102, (select id from t where k = 'q'), 1), 'ERR 42501', 'a person without the right to purchase accepts nothing');
+select is(pg_temp.accept(3, 102, gen_random_uuid(), 1), 'ERR 42501', 'and is not told whether a proposal is there');
 select is(pg_temp.accept(2, 102, (select id from t where k = 'q'), 1, true), 'ERR DKN01', 'nor does an assistant');
 select is(pg_temp.accept(5, 103, (select id from t where k = 'q'), 1), 'ERR DKQ01', 'a third business does not find the proposal');
 select is(pg_temp.accept(1, 101, (select id from t where k = 'q'), 1), 'ERR DKQ01', 'and the seller does not accept its own');
