@@ -48,10 +48,12 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 /// Brings [f] into the tree: the receipts list builds lazily, newest first, so an older receipt's act is scrolled to; a
-/// field of an open sheet is scrolled to in the sheet, the last vertical list on the screen.
-Future<void> _reveal(WidgetTester tester, Finder f) async {
+/// field of an open sheet is scrolled to in the sheet, the last vertical list on the screen; a key of the till among the
+/// keys, which stand above the basket on a phone.
+Future<void> _reveal(WidgetTester tester, Finder f, {bool amongKeys = false}) async {
   if (f.evaluate().isNotEmpty) return;
-  final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).last;
+  final lists = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down);
+  final list = amongKeys ? find.descendant(of: find.byKey(const ValueKey('till-keys')), matching: lists) : lists.last;
   await tester.drag(list, const Offset(0, 20000));
   await tester.pump();
   await tester.scrollUntilVisible(f, 300, scrollable: list);
@@ -64,7 +66,7 @@ Future<void> _tap(WidgetTester tester, String key) async {
     await _settle(tester);
   }
   final f = find.byKey(ValueKey(key));
-  await _reveal(tester, f);
+  await _reveal(tester, f, amongKeys: key.startsWith('till-key-'));
   await tester.ensureVisible(f);
   await tester.pump();
   await tester.tap(f);

@@ -35,6 +35,8 @@ class DemoStockRegistry implements StockRegistry {
     // the cloths are not sold and have no price to show; the postcards are free of charge
     'demo-item-cloths': ('2000000000275', 0, '45'),
     'demo-item-postcards': ('2000000000282', 0, '8'),
+    // two mugs and a quarter of a kilo of beans, for a little less than they cost one by one
+    DemoStockLedger.coffeeSetId: ('2000000000299', 2300, null),
   };
 
   Future<List<StockPlaceConfig>> _places() => _config.places(_workspaceId);
