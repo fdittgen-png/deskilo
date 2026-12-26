@@ -33198,7 +33198,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get localSlotSite => 'Al menos una sede';
 
   @override
-  String get mailAddressEnter => 'Introducir la dirección de correo';
+  String get mailAddressEnterAction => 'Introducir la dirección de correo';
 
   @override
   String mailAddressIncomplete(String address) {

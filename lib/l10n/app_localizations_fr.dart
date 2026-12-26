@@ -33338,7 +33338,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get localSlotSite => 'Au moins un site';
 
   @override
-  String get mailAddressEnter => 'Saisir l\'adresse e-mail';
+  String get mailAddressEnterAction => 'Saisir l\'adresse e-mail';
 
   @override
   String mailAddressIncomplete(String address) {

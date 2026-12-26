@@ -17905,7 +17905,7 @@ const Set<String> uiLabelKeys = {
   'localSlotPaymentProvider',
   'localSlotRecommended',
   'localSlotSite',
-  'mailAddressEnter',
+  'mailAddressEnterAction',
   'mailAddressOwnAccount',
   'mailRefusalInvalid',
   'mailRefusalNoSender',

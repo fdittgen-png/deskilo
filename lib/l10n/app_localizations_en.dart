@@ -32982,7 +32982,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localSlotSite => 'At least one site';
 
   @override
-  String get mailAddressEnter => 'Enter the e-mail address';
+  String get mailAddressEnterAction => 'Enter the e-mail address';
 
   @override
   String mailAddressIncomplete(String address) {

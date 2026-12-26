@@ -50653,7 +50653,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Enter the e-mail address'**
-  String get mailAddressEnter;
+  String get mailAddressEnterAction;
 
   /// Invoices and reminders by e-mail: what is typed as the customer's address cannot be one
   ///

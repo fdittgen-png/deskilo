@@ -33321,7 +33321,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get localSlotSite => 'Mindestens ein Standort';
 
   @override
-  String get mailAddressEnter => 'E-Mail-Adresse eintragen';
+  String get mailAddressEnterAction => 'E-Mail-Adresse eintragen';
 
   @override
   String mailAddressIncomplete(String address) {
