@@ -22,7 +22,8 @@ begin
                         then (select nullif(p.display_name, '') from public.profiles p
                                where p.id = c.actor_user_id
                                  and exists (select 1 from public.members m
-                                              where m.workspace_id = p_workspace and m.user_id = p.id)) end)) order by c.key), '[]'::jsonb)
+                                              where m.workspace_id = p_workspace and m.user_id = p.id
+                                                and m.status in ('active', 'paused'))) end)) order by c.key), '[]'::jsonb)
       from (select distinct on (k.key) k.key, k.value, e.created_datetime, e.source, e.actor_user_id
               from public.configuration_choice_events e cross join lateral jsonb_each(e.changed) k
              where e.workspace_id = p_workspace and e.stage = 'flags' and e.outcome = 'applied'
