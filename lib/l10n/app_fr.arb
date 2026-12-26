@@ -17923,7 +17923,7 @@
   "@lineSellsQuestion": {
     "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
   },
-  "lineSellsService": "Service",
+  "lineSellsService": "Prestation de services",
   "@lineSellsService": {
     "description": "Answer to lineSellsQuestion: the line sells a service"
   },

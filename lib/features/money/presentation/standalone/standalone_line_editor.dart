@@ -435,6 +435,7 @@ class StandaloneLineEditor extends ConsumerWidget {
   Widget? _sells(WidgetRef ref, {required bool open}) => !asksGoodsOrService(ref, form) || (!open && form.sellsAnswer != null)
       ? null
       : LineSellsField(
+          key: ValueKey('standalone-line-$index-sells-field'),
           index: index,
           form: form,
           enabled: enabled,

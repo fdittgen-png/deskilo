@@ -33,12 +33,12 @@ class LineSellsField extends StatelessWidget {
         AppChoice(value: word, label: label, key: ValueKey('standalone-line-$index-sells-$word'), enabled: enabled);
     final text = Theme.of(context).textTheme;
     return Column(
-      key: ValueKey('standalone-line-$index-sells'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(l10n.lineSellsQuestion, style: text.labelLarge),
         const FormGap.small(),
         AppChoiceChips<String>(
+          key: ValueKey('standalone-line-$index-sells'),
           choices: [choice('goods', l10n.lineSellsGoods), choice('service', l10n.lineSellsService)],
           selected: form.sellsAnswer,
           onSelected: (word) {

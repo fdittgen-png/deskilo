@@ -6,7 +6,7 @@
 -- quote to its order, its deposit and its invoice, to a credit note and to regrouped invoices. The VAT, its category, the tax
 -- point and the frozen rules are the same with and without it. Rolled back.
 begin;
-select plan(36);
+select plan(37);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005600' || lpad(n::text, 4, '0'))::uuid;
@@ -170,6 +170,8 @@ do $$ begin
 end $$;
 select is(pg_temp.of_invoice(current_setting('t.free')), 'Mugs=goods, Advice=service, Thing=-, Empty=-, Mail=service',
           'a free line keeps its answer, none is allowed, and a catalogue service is a service whatever was sent');
+select is(pg_temp.save(jsonb_build_array(pg_temp.line('Notebook', jsonb_build_object('sells', 'service', 'supply', 'goods', 'item_id', pg_temp.u(401)))))::jsonb #> '{lines,0,sells}',
+          null, 'a stock item keeps no answer: its supply says it');
 select is(pg_temp.issue(jsonb_build_array(pg_temp.line('Mugs', '{"sells": "goods"}'), pg_temp.line('Thing', '{"sells": "maybe"}'))),
           'ERR DKI01 line_2_sells', 'another word is refused with the line it stands on');
 select is(pg_temp.issue(jsonb_build_array(pg_temp.line('Thing', '{"sells": "Goods"}'))), 'ERR DKI01 line_1_sells', 'the word is read as it is written');

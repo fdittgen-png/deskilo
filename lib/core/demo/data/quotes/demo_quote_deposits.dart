@@ -17,7 +17,15 @@ import 'demo_quotes_domain.dart';
 
 /// One part of a deposit: what is asked at one rate and category, for goods or for a service. Its `sells` is the word
 /// all its lines agree on, where at least one of them was asked and answered.
-typedef DemoDepositPart = ({num percent, String category, String kind, bool property, String? sells, String? rateId, int cents});
+typedef DemoDepositPart = ({
+  num percent,
+  String category,
+  String kind,
+  bool property,
+  String? sells,
+  String? rateId,
+  int cents,
+});
 
 /// What a frozen line of a quote says it sells, by its supply or by its answer; null for a line nobody asked.
 String? _saidOf(Map<Object?, Object?> facts) => switch (facts['supply']) {
@@ -31,7 +39,10 @@ String? _saidOf(Map<Object?, Object?> facts) => switch (facts['supply']) {
 /// the part whose line comes first. [typed] are the same lines as they were typed: they name the rate.
 @visibleForTesting
 List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<StandaloneLine> typed, int amount) {
-  final parts = <(num, String, String), ({int gross, bool property, bool answered, Set<String?> said, String? rateId})>{};
+  final parts = <
+    (num, String, String),
+    ({int gross, bool property, bool answered, Set<String?> said, String? rateId})
+  >{};
   for (final l in frozen) {
     final facts = l['commercial']! as Map;
     final kind = facts['supply'] == 'goods' ? 'goods' : 'service';

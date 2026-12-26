@@ -32622,7 +32622,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lineSellsQuestion => 'Bien ou service ?';
 
   @override
-  String get lineSellsService => 'Service';
+  String get lineSellsService => 'Prestation de services';
 
   @override
   String lineServiceUnitNotOffered(String unit) {

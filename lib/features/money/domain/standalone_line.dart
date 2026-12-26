@@ -101,6 +101,9 @@ class StandaloneLine {
   /// What the line says as facts (its kind, version and values), so that it reads in any language; null when it has none.
   final Map<String, Object?>? textFacts;
 
+  /// Whether the line is work connected with a property, taxed where the property lies.
+  bool get onProperty => supply == 'property';
+
   /// What a person said the line sells, `goods` or `service`; null while nobody said it. It moves no VAT: [supply] does.
   final String? sells;
 

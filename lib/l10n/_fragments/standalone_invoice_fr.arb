@@ -356,7 +356,7 @@
   "@lineSellsGoods": {
     "description": "Answer to lineSellsQuestion: the line sells goods"
   },
-  "lineSellsService": "Service",
+  "lineSellsService": "Prestation de services",
   "@lineSellsService": {
     "description": "Answer to lineSellsQuestion: the line sells a service"
   },

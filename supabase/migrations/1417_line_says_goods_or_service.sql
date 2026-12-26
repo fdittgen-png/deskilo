@@ -85,17 +85,18 @@ end$n$);
 end
 $patch$;
 
--- The issue of an invoice: a stock item is goods by its supply, so an answer sent with it is dropped.
+-- A single invoice as it is saved: a stock item is goods by its supply, so an answer sent with it is dropped.
 do $patch$
 declare
   v_def text;
 begin
   v_def := pg_temp.place_replace(
-    pg_get_functiondef('public.standalone_invoice_issue_core(uuid, public.members, public.standalone_invoice_drafts)'::regprocedure),
-    $p$then\s+v_in\s*\|\|\s*jsonb_build_object\('supply',\s*'general'\)$p$,
-    $n$then (v_in - 'sells') || jsonb_build_object('supply', 'general')$n$);
+    (select pg_get_functiondef(p.oid) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'save_standalone_invoice_draft_v1'),
+    $p$from\s+jsonb_array_elements\(p_lines\)\s+with\s+ordinality\s+t\(e,\s*o\)\s*;$p$,
+    $n$from (select case when l ->> 'supply' = 'goods' then l - 'sells' else l end, n
+                         from jsonb_array_elements(p_lines) with ordinality s(l, n)) t(e, o);$n$);
   if v_def is null then
-    raise exception '1417: the standalone_invoice_issue_core place is not found exactly once' using errcode = 'P0001';
+    raise exception '1417: the save_standalone_invoice_draft_v1 place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end

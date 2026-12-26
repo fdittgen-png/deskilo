@@ -208,7 +208,7 @@ class StandaloneLineForm {
   String? sellsAnswer;
 
   /// Whether what the line sells is asked: an item, a catalogue service, a rental and work on a property say it themselves.
-  bool get asksWhatItSells => rental == null && !sells && (_from?.supply ?? _newLine.supply) != 'property';
+  bool get asksWhatItSells => rental == null && !sells && !(_from ?? _newLine).onProperty;
 
   /// Whether the line sells something of the catalogue, which may have a configured price.
   bool get sells => itemId != null || serviceId != null;
