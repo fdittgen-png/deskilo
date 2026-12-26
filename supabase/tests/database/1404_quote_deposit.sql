@@ -13,6 +13,10 @@ $$;
 create function pg_temp.today() returns date language sql stable security definer as $$
   select public.workspace_today(pg_temp.u(101))
 $$;
+-- noon of a day in the month before, whatever the hour and the day this runs
+create function pg_temp.last_month() returns timestamptz language sql as $$
+  select (date_trunc('month', pg_temp.today()::timestamp) - interval '10 days' + interval '12 hours') at time zone 'Europe/Paris'
+$$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'quotedeposit' || n || '@example.test', '', now(), now(), now() from generate_series(1, 4) n;
@@ -161,13 +165,13 @@ select is(pg_temp.quote_deposit(current_setting('q.a')) ->> 'state', 'unpaid', '
 
 -- paid: the rest
 do $a$ begin
-  -- a month ago, for the VAT return below
-  perform pg_temp.pay(current_setting('d.a'), now() - interval '1 month');
+  -- the month before, for the VAT return below
+  perform pg_temp.pay(current_setting('d.a'), pg_temp.last_month());
   perform set_config('r.a', pg_temp.prepare(current_setting('q.a'))::text, false);
 end $a$;
 select is(pg_temp.quote_deposit(current_setting('q.a')) ->> 'state', 'paid', 'the quote says it is paid');
 select is(pg_temp.quote_deposit(current_setting('q.a')) ->> 'paid_on',
-          ((now() - interval '1 month') at time zone 'Europe/Paris')::date::text, 'and when');
+          (pg_temp.last_month() at time zone 'Europe/Paris')::date::text, 'and when');
 select is(current_setting('r.a')::jsonb ->> 'context_changed', 'false', 'the rest is what was accepted less the deposit');
 select is(current_setting('r.a')::jsonb ->> 'accepted_total_cents', '373680', 'the accepted total stays the accepted total');
 do $a$ begin perform set_config('f.a', pg_temp.convert(current_setting('q.a'), 504)::jsonb ->> 'invoice_id', false); end $a$;

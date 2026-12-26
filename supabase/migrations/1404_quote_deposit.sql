@@ -57,6 +57,7 @@ insert into public.export_tables (table_name, required_permission) values
 ('customer_quote_deposits', null);
 -- END EXPORT TABLE ROWS
 
+-- audience: all row readers (which quote a draft belongs to is as readable as its origin_quote_id)
 alter table public.standalone_invoice_drafts
   add column deposit_quote_id uuid references public.customer_quotes (id) on delete restrict;
 comment on column public.standalone_invoice_drafts.deposit_quote_id is
@@ -619,6 +620,7 @@ grant execute on function public.issue_quote_deposit_v1(uuid, uuid, integer, uui
 
 -- ── 7. the functions that exist ──
 -- The deposit's draft changes only through the quote too, and never moves to another quote.
+-- restates 0843
 create or replace function public.quote_draft_guard() returns trigger
 language plpgsql set search_path = public as $fn$
 begin
