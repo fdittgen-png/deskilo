@@ -5953,6 +5953,8 @@ routine public.feature_effective_in(p_flags jsonb, p_key text) -> boolean | func
 routine public.feature_flags_without_marks(p_flags jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:774b0ef18a31
 routine public.feature_operation_allowed(p_workspace uuid, p_feature text, p_operation text) -> boolean | function | definer | stable | exec:service_role | body:084f4cf0e3a0
 routine public.feature_raw(p_flags jsonb, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:28ff5ae0b4f0
+routine public.feature_record_sources() -> TABLE(feature_key text, table_name text, only_rows text) | function | invoker | immutable | exec:service_role | body:6cd128468958
+routine public.feature_records_v1(p_workspace uuid, p_keys text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9775ef23ec0b
 routine public.feature_registry() -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:a2ebf4ded95e
 routine public.feature_registry_countries_repair() -> integer | function | invoker | volatile | exec:service_role | body:f7111a2ee3bd
 routine public.federation_answer_wait() -> interval | function | definer | stable | exec: | body:ecc7c683d6e9

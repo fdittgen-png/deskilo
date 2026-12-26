@@ -328,7 +328,8 @@ select is(pg_temp.hall_v1(523, 203, '2032-06-24'), '4800', 'the call of the last
 select is(pg_temp.site(524, 203, '2032-08-04'), '12000', 'a whole site is rented to a member there too');
 update public.workspaces set feature_flags = feature_flags || '{"moneyTab": false}' where id = pg_temp.u(101);
 select is(left(pg_temp.hall(526, 203, '2032-06-25'), 9), 'ERR DKK40', 'with the pages of money switched off nobody rents, since nobody would see the rent');
-select is(left(pg_temp.site(527, 203, '2032-08-06'), 9), 'ERR DKK40', 'nor a whole site');
+-- the rental is off with the pages of money it needs, and a whole site answers as it does while rentals are switched off
+select is(left(pg_temp.site(527, 203, '2032-08-06'), 9), 'ERR DKN01', 'nor a whole site');
 update public.workspaces set feature_flags = feature_flags || '{"moneyTab": true, "spaceRental": false}' where id = pg_temp.u(101);
 select is(left(pg_temp.hall(525, 203, '2032-06-23'), 9), 'ERR DKK40', 'renting out switched off, nobody rents');
 select * from finish();
