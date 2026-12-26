@@ -202,4 +202,4 @@ grant execute on function public.save_service_v1(uuid, uuid, uuid, jsonb, jsonb)
 comment on function public.save_service_v1(uuid, uuid, uuid, jsonb, jsonb) is
   'Saves the changed values of an item when each of them is still what the form showed; refuses with the values that moved otherwise.';
 
-select public.set_deskilo_schema_version(1418);
+select public.set_deskilo_schema_version(1422);
