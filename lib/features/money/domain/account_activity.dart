@@ -117,7 +117,7 @@ class AccountActivity {
   /// seller-local `members.id`); null from a host that does not name it.
   final String? financialSubjectId;
 
-  /// Whether the document names an invoice it credits (1414); false for a
+  /// Whether the document names an invoice it credits (1419); false for a
   /// payment, for a usage and from a host that does not answer it.
   final bool creditsInvoice;
 

@@ -229,7 +229,7 @@ class FinanceInvoice {
   /// host that does not say: then it is not offered for a selection.
   final bool payable;
 
-  /// What is still to be paid back on a credit note, above zero (1414): what was paid back is off, and what waits for its
+  /// What is still to be paid back on a credit note, above zero (1419): what was paid back is off, and what waits for its
   /// approval. Null for every other document and from a host that does not answer it.
   final int? refundDueCents;
 
@@ -284,7 +284,7 @@ class FinanceInvoice {
   /// counted as paid; a host without the figures says it by the state.
   bool get toPay => stillDueCents == null ? state.toPay : state.owed && stillDueCents! > 0;
 
-  /// Whether it names an invoice it credits (1414), which tells a credit
+  /// Whether it names an invoice it credits (1419), which tells a credit
   /// note of zero from an invoice of zero. False from a host that does not
   /// answer it: then the amount alone decides.
   final bool creditsInvoice;

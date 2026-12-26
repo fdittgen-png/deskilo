@@ -60,7 +60,7 @@ begin
     $p$from\s+mine\s+where\s+state\s+not\s+in\s*\('open',\s*'awaiting_validation',\s*'partially_paid'\)$p$,
     $n$from mine where state not in ('open', 'awaiting_validation', 'partially_paid') and coalesce(refund_due_cents, 0) = 0$n$);
   if v_def is null then
-    raise exception '1414: a place of my_finance_overview_v2 is not found exactly once' using errcode = 'P0001';
+    raise exception '1419: a place of my_finance_overview_v2 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -88,7 +88,7 @@ begin
     $n$u.member_id,null::boolean
       from public.usage_records$n$);
   if v_def is null then
-    raise exception '1414: a place of my_financial_activity_v2 is not found exactly once' using errcode = 'P0001';
+    raise exception '1419: a place of my_financial_activity_v2 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -96,4 +96,4 @@ $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1414);
+select public.set_deskilo_schema_version(1419);
