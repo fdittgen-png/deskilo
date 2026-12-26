@@ -582,7 +582,7 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
 $fn$;
 -- A quote with its revisions, its answer and what was made of it: who recorded the answer is said as it is.
--- restates 1405: 1 of 47 lines change
+-- restates 1291, with the deposit 1405 put into it: 1 of 47 lines change
 create or replace function public.customer_quote_json(q customer_quotes)
  RETURNS jsonb
  LANGUAGE sql
