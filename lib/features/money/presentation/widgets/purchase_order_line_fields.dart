@@ -13,6 +13,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_new_item.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../domain/item_offer.dart';
 import '../../providers/money_providers.dart' show servicesProvider;
 import '../../providers/supplier_billed_provider.dart';
 import '../screens/money_view_data.dart';
@@ -32,23 +33,37 @@ class PurchaseOrderLineFields {
   /// The value that stands for a line of free text: an id is never empty.
   static const _freeText = '';
 
-  /// The catalogue item, or free text; the last choice makes a new item.
+  /// The catalogue items that are bought, or free text; the last choice makes a new item. The item the line has already
+  /// stays, and says when it is no longer bought.
   Widget item(BuildContext context) => Consumer(
     builder: (context, ref, _) {
       final l10n = context.l10n;
+      final held = form.itemIds[index];
+      final gone = ItemOffer.leftPurchase(form.items, held);
       return DropdownWithNew(
         dropdownKey: ValueKey('purchase-order-item-$index'),
         newKey: ValueKey('purchase-order-item-new-$index'),
         fieldKey: 'item-$index',
         label: l10n.purchaseOrderItem,
-        value: form.itemIds[index] ?? _freeText,
-        items: [(_freeText, l10n.purchaseOrderFreeText), for (final item in form.items) (item.id, item.name)],
+        value: held ?? _freeText,
+        helper: gone ? l10n.lineItemNotBought : null,
+        items: [
+          (_freeText, l10n.purchaseOrderFreeText),
+          if (held != null && gone) (held, _nameOf(held) ?? l10n.lineItemNotBought),
+          for (final item in ItemOffer.toBuy(form.items)) (item.id, item.name),
+        ],
         newLabel: l10n.stockItemNewTitle,
         onNew: MoneyViewData.mayManageServices(ref) ? () => _newItem(context, ref) : null,
         onChanged: (id) => unawaited(form.chooseItem(context, ref, index, id == _freeText ? null : id, refresh)),
       );
     },
   );
+
+  /// What an item that is no longer offered is called: its own name, else what the line says of it; null for neither.
+  String? _nameOf(String id) {
+    final said = form.fields['desc-$index'].text.trim();
+    return form.items.where((i) => i.id == id).firstOrNull?.name ?? (said.isEmpty ? null : said);
+  }
 
   /// Makes a new item and puts it on the line.
   Future<void> _newItem(BuildContext context, WidgetRef ref) async {

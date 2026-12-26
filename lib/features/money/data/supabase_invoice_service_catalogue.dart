@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4510 -- the business's active services that are not kept in stock, for the service picker of a quote or invoice line.
+// #4510 -- the business's active services that are sold and not kept in stock, for the service picker of a quote or invoice line.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -20,6 +20,7 @@ class SupabaseInvoiceServiceCatalogue implements InvoiceServiceCatalogue {
         .eq('workspace_id', workspaceId)
         .eq('stockable', false)
         .eq('active', true)
+        .eq('sellable', true)
         .order('name', ascending: true)
         .order('id', ascending: true));
     return [for (final row in rows) InvoiceService.fromJson(row).promoted(itemPromotionFromRow(row))];

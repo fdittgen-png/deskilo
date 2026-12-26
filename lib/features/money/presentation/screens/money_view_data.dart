@@ -169,6 +169,10 @@ class MoneyViewData {
   /// Whether the person may add an item or a service to the catalogue.
   static bool mayManageServices(WidgetRef ref) => ref.watch(mayManageServicesProvider);
 
+  /// Whether the person finds the goods of the business under Stock: the feature is on, and they may see or change them.
+  static bool maySeeItems(WidgetRef ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement) && ref.watch(maySeeStockProvider);
+
   /// Whether the person may add a supplier.
   static bool mayManagePurchases(WidgetRef ref) => ref.watch(mayManagePurchasesProvider);
 

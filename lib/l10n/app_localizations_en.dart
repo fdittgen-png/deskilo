@@ -31710,6 +31710,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get lineItemNotBought => 'No longer bought';
+
+  @override
+  String get lineItemNotSold => 'No longer sold';
+
+  @override
   String get lineLess => 'Close the details of this line';
 
   @override
@@ -43798,6 +43804,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderItem => 'Catalogue item';
+
+  @override
+  String purchaseOrderItemsNotBought(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are not bought',
+      one: '$count item is not bought',
+    );
+    return '$_temp0';
+  }
 
   @override
   String purchaseOrderLastPaid(String amount, String date) {

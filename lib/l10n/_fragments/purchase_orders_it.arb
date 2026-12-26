@@ -43,5 +43,7 @@
   "purchaseOrderSummaryTitle": "Riepilogo dell’ordine",
   "purchaseOrderSummaryLines": "{count, plural, =0{Nessuna riga} one{Una riga} other{{count} righe}}",
   "purchaseOrderSummaryNet": "Netto",
-  "purchaseOrderSummaryVat": "IVA"
+  "purchaseOrderSummaryVat": "IVA",
+  "lineItemNotBought": "Non più acquistato",
+  "purchaseOrderItemsNotBought": "{count, plural, one{{count} articolo non viene acquistato} other{{count} articoli non vengono acquistati}}"
 }

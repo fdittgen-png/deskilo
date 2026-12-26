@@ -17604,6 +17604,8 @@
       }
     }
   },
+  "lineItemNotBought": "Non più acquistato",
+  "lineItemNotSold": "Non più venduto",
   "lineLess": "Chiudere i dettagli di questa riga",
   "lineMore": "Altro su questa riga",
   "lineMoreParts": "Consegna parziale",
@@ -22995,6 +22997,7 @@
     "description": "Goods already here: the order was saved, marking it as sent failed (purchaseOrderHereNotSent)"
   },
   "purchaseOrderItem": "Articolo del catalogo",
+  "purchaseOrderItemsNotBought": "{count, plural, one{{count} articolo non viene acquistato} other{{count} articoli non vengono acquistati}}",
   "purchaseOrderLastPaid": "Ultimo prezzo pagato: {amount} il {date}",
   "@purchaseOrderLastPaid": {
     "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",

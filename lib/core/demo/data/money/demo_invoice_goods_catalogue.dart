@@ -15,6 +15,6 @@ class DemoInvoiceGoodsCatalogue implements InvoiceGoodsCatalogue {
   Future<List<InvoiceGoodsItem>> items(String workspaceId) async => [
     if (_ledger.mine(workspaceId))
       for (final i in _ledger.itemList)
-        if (i.active) InvoiceGoodsItem(id: i.id, name: i.name, unit: i.unit),
+        if (i.active) InvoiceGoodsItem(id: i.id, name: i.name, unit: i.unit, sellable: _ledger.isSold(i.id)),
   ];
 }

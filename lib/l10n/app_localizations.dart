@@ -48838,6 +48838,18 @@ abstract class AppLocalizations {
   /// **'From {quote}'**
   String lineFromQuoteOnly(String quote);
 
+  /// Under the item of a line of a purchase order or a supplier's bill being typed: the line keeps it, new lines are not offered it
+  ///
+  /// In en, this message translates to:
+  /// **'No longer bought'**
+  String get lineItemNotBought;
+
+  /// Under the item or service of a line of a draft invoice, quote or order, or of a project sale: the line keeps it, new lines are not offered it
+  ///
+  /// In en, this message translates to:
+  /// **'No longer sold'**
+  String get lineItemNotSold;
+
   /// The same button while the part is open.
   ///
   /// In en, this message translates to:
@@ -67528,6 +67540,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Catalogue item'**
   String get purchaseOrderItem;
+
+  /// Under the lines of a purchase order: goods whose switch "I buy this" is off are not offered; beside it stands the way to the items
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item is not bought} other{{count} items are not bought}}'**
+  String purchaseOrderItemsNotBought(int count);
 
   /// Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)
   ///

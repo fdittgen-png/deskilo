@@ -43,5 +43,7 @@
   "purchaseOrderSummaryTitle": "Zusammenfassung der Bestellung",
   "purchaseOrderSummaryLines": "{count, plural, =0{Keine Position} one{Eine Position} other{{count} Positionen}}",
   "purchaseOrderSummaryNet": "Netto",
-  "purchaseOrderSummaryVat": "MwSt."
+  "purchaseOrderSummaryVat": "MwSt.",
+  "lineItemNotBought": "Wird nicht mehr eingekauft",
+  "purchaseOrderItemsNotBought": "{count, plural, one{{count} Artikel wird nicht eingekauft} other{{count} Artikel werden nicht eingekauft}}"
 }

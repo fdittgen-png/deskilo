@@ -51,7 +51,7 @@ class ServiceItemCatalogue implements InvoiceServiceCatalogue {
   @override
   Future<List<InvoiceService>> services(String workspaceId) async => [
     for (final s in await _read(workspaceId))
-      if (s.active && s.stock == null)
+      if (s.active && s.sellable && s.stock == null)
         InvoiceService(
           id: s.id,
           name: s.name,

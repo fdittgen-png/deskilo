@@ -104,6 +104,8 @@ class LineServiceField extends ConsumerWidget {
         if (held != null && !known) (held, form.pickedName ?? form.description.text),
         for (final s in services) (s.id, s.name),
       ],
+      // said once the services were read, and only while the line can be changed
+      helper: enabled && held != null && !known && services.isNotEmpty ? l.lineItemNotSold : null,
       newLabel: l.servicesNew,
       onNew: make == null || !enabled
           ? null

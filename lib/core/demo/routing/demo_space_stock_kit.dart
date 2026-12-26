@@ -117,6 +117,16 @@ class DemoStock {
         for (final s in await money.commercialTerms.fetchServices(id, includeInactive: true)) s.id: s.priceCents,
       };
     config.goods = (nameOf: ledger.nameOf, movedSince: ledger.movedSince);
+    // one table of services on the server: the choices of a purchase read the switches from the catalogue
+    config.onItemSaved = (saved) {
+      money.services.setAll(0, [
+        for (final s in money.services)
+          if (s.id == saved.itemId)
+            s.copyWith(stockable: saved.stockable, sellable: saved.sellable, purchasable: saved.purchasable)
+          else
+            s,
+      ]);
+    };
     config.newItems = (
       service: (name, price, vat, request) async =>
           (await money.commercialTerms.createService(

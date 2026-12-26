@@ -280,6 +280,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     sortOrder: row['sort_order'] as int? ?? 0,
     stockable: row['stockable'] as bool? ?? false,
     sellable: row['sellable'] as bool? ?? true,
+    purchasable: row['purchasable'] as bool? ?? true,
     session: ServiceSessionFacts.fromRow(row),
     promotion: itemPromotionFromRow(row), // #4681
     offerTerms: ServiceOfferTerms.fromRow(row), // #2833

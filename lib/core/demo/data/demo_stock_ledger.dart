@@ -215,6 +215,9 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   List<StockTransfer> get openTransfers => core.openTransfers;
   StockItem? itemOf(String id) => core.itemOf(id);
 
+  /// Whether the item [id] is sold, by its stock settings.
+  bool isSold(String id) => _config.isSold(id);
+
   /// The name of the item [id]; null when it is none of the business's.
   String? nameOf(String id) => itemOf(id)?.name;
 

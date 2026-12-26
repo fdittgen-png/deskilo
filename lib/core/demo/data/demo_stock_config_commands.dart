@@ -47,6 +47,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   /// #4442 -- whether an item of the business has [code] as a packaging unit (a box of 6): a unit of measure cannot take it.
   bool packages(String businessId, String code) => _mine(businessId) && _items.values.any((i) => i.units.any((u) => u.unit == code));
 
+  /// Told the settings of an item each time they are saved: the business's catalogue holds the switches too.
+  void Function(StockItemConfig saved)? onItemSaved;
+
+  /// Whether the item [id] is sold; one without settings of its own is.
+  bool isSold(String id) => _items[id]?.sellable ?? true;
+
   final Map<String, StockItemConfig> _items = {
     'demo-item-beans': const StockItemConfig(
       itemId: 'demo-item-beans', revision: 1, stockable: true, purchasable: true, sellable: true,
@@ -231,6 +237,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       units: config.units, codes: config.codes,
       ownSale: old.ownSale, ownPurchase: old.ownPurchase, ownReceive: old.ownReceive, movedSince: old.movedSince,
     );
+    onItemSaved?.call(_items[config.itemId]!);
     // a service turned into an item joins the goods ledger the other pages read
     final turnedOn = candidates;
     if (turnedOn != null && turnsOn && !turnedOn.added.any((a) => a.id == config.itemId)) {

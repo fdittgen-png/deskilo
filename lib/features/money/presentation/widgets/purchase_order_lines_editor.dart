@@ -1,11 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The lines of a purchase order being typed: rows of a table where the pane is wide enough, a card per line on a phone.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../domain/item_offer.dart';
+import '../screens/money_view_data.dart';
 import 'purchase_order_form.dart';
 import 'purchase_order_line_fields.dart';
 
@@ -44,8 +51,35 @@ class PurchaseOrderLinesEditor extends StatelessWidget {
           label: Text(context.l10n.purchaseOrderAddLine),
         ),
       ),
+      if (ItemOffer.notBought(form.items) case final count when count > 0) PurchaseOrderNotBought(count: count),
     ],
   );
+}
+
+/// "2 items are not bought": why an item may be missing from the choices of the lines, with the way to the items for
+/// whoever may see them. The order stays open under them.
+class PurchaseOrderNotBought extends ConsumerWidget {
+  const PurchaseOrderNotBought({required this.count, super.key});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Wrap(
+      key: const ValueKey('purchase-order-not-bought'),
+      spacing: AppSpacing.sm,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(context.l10n.purchaseOrderItemsNotBought(count), style: Theme.of(context).textTheme.bodySmall),
+        if (MoneyViewData.maySeeItems(ref))
+          TextButton(
+            key: const ValueKey('purchase-order-not-bought-items'),
+            onPressed: () => unawaited(context.push(Routes.stockItems)),
+            child: Text(context.l10n.stockItemsTitle),
+          ),
+      ],
+    );
+  }
 }
 
 /// A line as a row: item, quantity, unit, price, VAT and total beside each other, what belongs to them under the row. The column
