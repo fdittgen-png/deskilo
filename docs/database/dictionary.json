@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 473,
-            "columns": 7637,
+            "columns": 7639,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1308
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "707d4b9bd76b2bc35f7f3a9610f77b379764b589355e4afa7a07e25fb94ac5fd",
+        "checksum": "4aedbcd80296dcac5c5314a8256dab9d7afd30f9a4232ca2b5cb35a614de577b",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1396,
+        "schemaMarker": 1397,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -41256,6 +41256,20 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "delivered_on",
+                    "type": "date",
+                    "comment": "The day the goods left, as the delivery says it; empty on a delivery from before, whose day is that of delivered_at.",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "request_digest",
+                    "type": "text",
+                    "comment": "What the request asked for: the same request id with other contents is refused. Empty on a delivery from before.",
+                    "notNull": false,
+                    "position": 21
                 }
             ],
             "indexes": [
