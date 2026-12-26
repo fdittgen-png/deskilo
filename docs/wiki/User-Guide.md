@@ -8314,11 +8314,38 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 
 - The legal rule for services: on receipts in France; the month the service is performed in Germany and Spain, advance payments when received; the invoice or the payment, whichever comes first, in Italy, the United Kingdom and Canada; the invoice in Switzerland.
 - On receipts, an invoice paid in instalments falls into as many periods as it had payments. A credit note counts when it is issued (on receipts, when refunded), never in the period of the invoice it corrects.
-- The choice is printed on every invoice and drives the [VAT declaration](#preparing-the-vat-return), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows receipts, and its owner is told once.
+- The choice is printed on every invoice and drives the [VAT declaration](#preparing-the-vat-return), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows payments for services and deliveries for goods, and its owner is told once.
 - Which option applies to you is a tax question for your accountant.
 - An invoice keeps the rule it printed: one issued on receipts waits for the money, one that printed the option for the debits is due when issued, whatever the space chooses later.
 
-**See also:** [Preparing the VAT return](#preparing-the-vat-return)
+**See also:** [Preparing the VAT return](#preparing-the-vat-return) · [Goods and services in France](#goods-and-services-in-france)
+
+<!-- anchor: user.money.vat.due-goods -->
+### Goods and services in France
+
+**Audience:** Owner
+
+You sell goods and services in France and want to know in which month the VAT of each falls due. They follow two different days, also when one invoice holds both:
+
+- Goods: with their delivery, even while the invoice is unpaid.
+- Services: when they are paid. A payment of part of the invoice counts for the services by their share of it.
+- A deposit: when it is paid, also for goods.
+
+**Steps**
+
+1. Open [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity). In **VAT falls due**, keep **Services when paid, goods on delivery**. If you opted for the debits, choose **On invoices (accrual)**: goods and services then have one day, that of the invoice.
+2. Invoice goods and services as you like, apart or together.
+3. Open [VAT declaration](https://fdittgen-png.github.io/deskilo/#/vat-declarations) and prepare the month: it holds the goods delivered in it and the money received for services.
+
+For example, an invoice of December holds €600.00 of goods and €600.00 of services, VAT of 20 % included, and half of it is paid in January. The VAT due is €100.00 in December, for the goods, and €50.00 in January, for half of the services. The last €50.00 follow with the rest of the money.
+
+**Good to know**
+
+- The invoice says it in French. With services only: "TVA acquittée sur les encaissements." With goods and services: "TVA sur les prestations de services acquittée sur les encaissements." With goods only, it says nothing about the day.
+- An invoice issued before this rule keeps the one it printed. A credit note follows the invoice it credits.
+- The rule follows the official French texts (CGI, art. 269, 2). No professional has confirmed it yet: have your accountant confirm it for your business.
+
+**See also:** [When VAT falls due](#when-vat-falls-due) · [Preparing the VAT return](#preparing-the-vat-return)
 
 <!-- anchor: user.money.vat.account -->
 ### VAT account

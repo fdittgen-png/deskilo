@@ -160,7 +160,7 @@ void main() {
   });
 
   test('#4162: the issued invoice keeps 1.5 h at 90.00 exactly, its sheet '
-      'says so, and its tax point declares the frozen net', () async {
+      'says so, and its tax point declares the frozen net once it is paid', () async {
     final quote = await theQuote();
     final prep = await commands.prepareConversion(
       demoFreelancerSpaceId,
@@ -195,12 +195,16 @@ void main() {
       invoice.lines.length,
       reason: 'each line keeps its own identity',
     );
-    final declared = vatTaxPointLedger(
+    // A French service falls due when it is paid, as the invoice froze it.
+    int declared([Map<String, InvoiceMatch> paid = const {}]) => vatTaxPointLedger(
       [invoice],
       dayOf: (d) => DateTime(d.year, d.month, d.day),
+      matches: paid,
       reference: ActiveTaxReference.current,
-    );
-    expect(declared.fold<int>(0, (s, a) => s + a.netCents), 53500);
+    ).fold<int>(0, (s, a) => s + a.netCents);
+    expect(declared(), 0);
+    final paid = InvoiceMatch(invoiceId: invoice.id, paidCents: invoice.totalCents, resolution: 'exact', matchedAt: today);
+    expect(declared({invoice.id: paid}), 53500);
   });
 
   test('the training engagement is done before its invoice, and the invoice, '

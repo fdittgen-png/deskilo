@@ -386,6 +386,7 @@
   "user.money.vat.vies": "VAT number check (VIES)",
   "user.money.vat.recap": "EU sales list",
   "user.money.vat.due": "When VAT falls due",
+  "user.money.vat.due-goods": "Goods and services in France",
   "user.money.vat.account": "VAT account",
   "user.money.vat.number": "VAT number",
   "user.money.vat.exemption-reason": "Reason no VAT is charged",

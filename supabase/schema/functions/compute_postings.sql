@@ -40,7 +40,7 @@ declare
   v_waiting jsonb; -- {line id: true}, the bought services whose tax waits
   v_out jsonb; -- {purchase id: true}, the bills whose tax is not stated or does not follow from its rate
   v_new jsonb;
-  v_vat_role text;
+  v_wait bigint;
   rel record;
   v_space text;
   v_converted jsonb[];
@@ -88,11 +88,11 @@ begin
   select coalesce(range_agg(daterange(bp.period_from, bp.period_to, '[]')), '{}') into v_utc_days
     from public.book_periods bp where bp.workspace_id = p_workspace_id and bp.days_in_utc;
   select coalesce(jsonb_agg(jsonb_build_object('id', a.invoice_id, 'on', a.tax_point, 'percent', a.percent,
-                                               'category', a.category, 'vat', a.gross_cents - a.net_cents)), '[]'::jsonb)
+                                               'category', a.category, 'vat', a.gross_cents - a.net_cents, 'goods', a.at_delivery)), '[]'::jsonb)
     into v_points
-    from public.vat_return_amounts(p_workspace_id, '1900-01-01', '9999-12-31') a;
+    from public.vat_return_parts(p_workspace_id, '1900-01-01', '9999-12-31') a;
   with pts as (
-    select (e ->> 'id')::uuid as id, (e ->> 'on')::date as d, (e ->> 'vat')::bigint as vat
+    select (e ->> 'id')::uuid as id, (e ->> 'on')::date as d, (e ->> 'vat')::bigint as vat, (e ->> 'goods')::boolean as goods
       from jsonb_array_elements(v_points) e
   ), docs as (
     select inv.id, (inv.issued_at at time zone v_tz)::date as issued,
@@ -103,14 +103,19 @@ begin
        and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))
        and inv.voided_at is null and coalesce(inv.kind, '') <> 'settlement'
   ), late as (
-    select docs.id
+    select docs.id, coalesce(bool_or(pts.goods), false) as split,
+           coalesce(bool_or(pts.goods and pts.vat <> 0 and pts.d <> docs.issued), false) as goods_wait,
+           coalesce(bool_or(not pts.goods and pts.vat <> 0 and pts.d <> docs.issued), false)
+             or coalesce(sum(pts.vat) filter (where not pts.goods and pts.d = docs.issued), 0)
+                <> docs.vat - coalesce(sum(pts.vat) filter (where pts.goods), 0) as rest_waits
       from docs left join pts on pts.id = docs.id
      where docs.vat <> 0
      group by docs.id, docs.vat
-    having coalesce(bool_or(pts.vat <> 0 and pts.d <> docs.issued), false)
-        or coalesce(sum(pts.vat) filter (where pts.d = docs.issued), 0) <> docs.vat
   )
-  select coalesce(jsonb_object_agg(late.id, true), '{}'::jsonb) into v_deferred from late;
+  select coalesce(jsonb_object_agg(late.id, case when late.split then '{"split": true}'::jsonb else '{}'::jsonb end
+           || case when late.goods_wait then '{"goods": true}'::jsonb else '{}'::jsonb end
+           || case when late.rest_waits then '{"rest": true}'::jsonb else '{}'::jsonb end), '{}'::jsonb)
+    into v_deferred from late where late.goods_wait or late.rest_waits;
 
   -- ── the documents of the period ───────────────────────────────────────
   for i in
@@ -145,9 +150,8 @@ begin
         from jsonb_array_elements(coalesce(i.vat_totals, '[]'::jsonb)) with ordinality x(e, n)
        order by n
     loop
-      v_vat_role := case when v_deferred ? i.id::text then 'vat_pending' else 'vat_output' end;
-      v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, v_day, t.grp, t.net, t.vat, v_vat_role,
-        public.posting_goods_part(i.lines, t.percent, t.category));
+      v_lines := v_lines || public.posting_sale_by_tax_point(p_issuer_site_id, v_day, t.grp, t.net, t.vat,
+        i.lines, t.percent, t.category, v_deferred -> i.id::text);
     end loop;
     if jsonb_array_length(coalesce(i.vat_totals, '[]'::jsonb)) = 0 then
       v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, v_day, null, i.total_cents, 0, 'vat_output',
@@ -253,6 +257,7 @@ begin
       v_k := 0;
       for t in
         select ((e ->> 'net_cents')::bigint + (e ->> 'vat_cents')::bigint) as gross,
+               (e ->> 'percent')::numeric as percent, coalesce(e ->> 'category', 'S') as category,
                (e ->> 'vat_cents')::bigint as vat,
                nullif(public.posting_rate_group(v_country, (e ->> 'percent')::numeric,
                                                 coalesce(e ->> 'category', 'S'), v_day), '') as grp
@@ -263,12 +268,19 @@ begin
         v_part := case when v_k = v_n or v_gross = 0 then v_left else (v_rest * t.gross) / v_gross end;
         v_left := v_left - v_part;
         v_tax := case when t.gross = 0 then 0 else (v_part * t.vat) / t.gross end;
+        -- what still waits is what no payment released; the tax of goods that fell due left vat_output instead
+        v_wait := case
+          when not coalesce(v_deferred -> m.id::text ? 'rest', false) then 0
+          when not v_deferred -> m.id::text ? 'split' then v_tax
+          else t.vat - public.posting_delivery_vat((select x.lines from public.invoices x where x.id = m.id), t.percent, t.category)
+               - coalesce((select sum((e ->> 'vat')::bigint) from jsonb_array_elements(v_points) e
+                            where e ->> 'id' = m.id::text and not (e ->> 'goods')::boolean
+                              and (e ->> 'percent')::numeric = t.percent), 0) end;
         -- A deferred invoice's unpaid tax never left vat_pending (0526).
         v_lines := v_lines
           || public.posting_line(p_issuer_site_id, 'write_off', null, v_day, v_part - v_tax, true)
-          || case when v_deferred ? m.id::text
-                  then public.posting_line(p_issuer_site_id, 'vat_pending', null, v_day, v_tax, true)
-                  else public.posting_line(p_issuer_site_id, 'vat_output', t.grp, v_day, v_tax, true) end;
+          || public.posting_line(p_issuer_site_id, 'vat_pending', null, v_day, v_wait, true)
+          || public.posting_line(p_issuer_site_id, 'vat_output', t.grp, v_day, v_tax - v_wait, true);
       end loop;
       if v_k = 0 then
         v_lines := public.posting_line(p_issuer_site_id, 'write_off', null, v_day, v_rest, true);
@@ -297,7 +309,7 @@ begin
            sum((e ->> 'vat')::bigint)::bigint as vat
       from jsonb_array_elements(v_points) e
       join public.invoices inv on inv.id = (e ->> 'id')::uuid
-     where v_deferred ? (e ->> 'id')
+     where v_deferred -> (e ->> 'id') ? case when (e ->> 'goods')::boolean then 'goods' else 'rest' end
        and (e ->> 'on')::date between p_from and p_to
      group by 1, 2, 3, 4, 5
     having sum((e ->> 'vat')::bigint) <> 0
