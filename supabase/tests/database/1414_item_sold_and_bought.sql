@@ -1,12 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- An item without a price is never sold for nothing (1411): a sold item asks for its price and a typed 0 is one, an item that is only
+-- An item without a price is never sold for nothing (1414): a sold item asks for its price and a typed 0 is one, an item that is only
 -- bought has none, a file line without a price comes in as not for sale, a code in use names the item that has it, and what a
 -- business buys already is marked as bought. Rolled back.
 begin;
 select plan(32);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8000-1411%s', lpad(n::text, 8, '0'))::uuid $f$;
+  select format('00000000-0000-4000-8000-1414%s', lpad(n::text, 8, '0'))::uuid $f$;
 -- What a person gets for a statement: its answer, or the refusal as "ERR code detail".
 create function pg_temp.run_as(p_user int, p_sql text) returns text language plpgsql as $f$
 declare v text; d text;
@@ -131,7 +131,7 @@ insert into public.supplier_item_mappings (workspace_id, supplier_id, item_id, a
 create function pg_temp.bought(p_ws int) returns text language sql volatile as $f$
   select coalesce(string_agg(name, ', ' order by name), 'none') from public.services
    where workspace_id = pg_temp.u(p_ws) and purchasable and name like 'Goods%' $f$;
--- BEGIN UPGRADE 1411_item_sold_and_bought.sql
+-- BEGIN UPGRADE 1414_item_sold_and_bought.sql
 do $step$
 declare
   v_items int;
@@ -145,7 +145,7 @@ begin
          or exists (select 1 from public.supplier_item_mappings m where m.item_id = s.id and btrim(coalesce(m.article_ref, '')) <> ''))
     returning s.workspace_id)
   select count(*), count(distinct workspace_id) into v_items, v_businesses from bought;
-  raise notice '1411: % items of % businesses are bought from now on, of % businesses in all',
+  raise notice '1414: % items of % businesses are bought from now on, of % businesses in all',
     v_items, v_businesses, (select count(*) from public.workspaces);
 end
 $step$;

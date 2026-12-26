@@ -127,7 +127,7 @@ begin
       where c.workspace_id = p_workspace_id and c.code = v_code and c.item_id <> p_item_id;
     if v_code = any (v_codes_seen) then$n$);
   if v_def is null then
-    raise exception '1411: the save_stock_item_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1414: the save_stock_item_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -232,9 +232,9 @@ begin
          or exists (select 1 from public.supplier_item_mappings m where m.item_id = s.id and btrim(coalesce(m.article_ref, '')) <> ''))
     returning s.workspace_id)
   select count(*), count(distinct workspace_id) into v_items, v_businesses from bought;
-  raise notice '1411: % items of % businesses are bought from now on, of % businesses in all',
+  raise notice '1414: % items of % businesses are bought from now on, of % businesses in all',
     v_items, v_businesses, (select count(*) from public.workspaces);
 end
 $step$;
 
-select public.set_deskilo_schema_version(1411);
+select public.set_deskilo_schema_version(1414);
