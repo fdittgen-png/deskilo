@@ -2,7 +2,7 @@
 //
 // The page that says where a project stands, on a phone and at the desk, in English and in German: its three parts and
 // their addresses, every figure the server answers, what is left out without the right to purchases, a part that could
-// not be read, and that the figures follow every write.
+// not be read, and that the figures follow every write, also the removal confirmEntryRemoval asks about.
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';

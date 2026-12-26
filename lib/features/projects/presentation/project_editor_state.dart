@@ -6,7 +6,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecima
 import 'package:flutter/material.dart';
 
 import '../../../core/format/decimal_input.dart';
-import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -19,8 +18,11 @@ import '../domain/project_dates.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
 import '../domain/project_time.dart';
+import 'project_editor_request.dart';
 import 'project_words.dart';
 import 'project_worker_choice.dart';
+
+export 'project_editor_request.dart';
 
 /// The keys of the editor's fields, under which each one's problem is said.
 abstract final class ProjectField {
@@ -29,43 +31,23 @@ abstract final class ProjectField {
   static const budget = 'budget', duration = 'duration', hours = 'hours', project = 'project';
   static const minutes = 'minutes', at = 'at', sell = 'sell';
   static const supplier = 'supplier', cost = 'cost', worker = 'worker';
+  static const quantity = 'quantity', saleUnit = 'sale-unit', item = 'item', variant = 'variant';
   static const lead = 'lead', costBudget = 'cost-budget', supply = 'supply', vatRate = 'vat-rate';
 }
 
-/// What the editor works on: the book it adds to and the project open on
-/// the page (null on the list).
-class ProjectEditorScope {
-  const ProjectEditorScope({required this.book, this.active});
+/// What a sale is of: the chosen item of the stock with its variant, the unit it is counted in, and what the form filled
+/// in for it, which another choice may replace.
+class ProjectGoods {
+  String? item, variant, unit;
 
-  final ProjectBook book;
-  final String? active;
-}
+  /// The name and the price the form itself put into their fields; empty for none.
+  String filledLabel = '', filledPrice = '';
 
-/// One editor of [kind] in [workspaceId] opening on [day]; with [event], the
-/// time that scheduled event becomes; with [project], the change of that
-/// project.
-class ProjectEditorRequest {
-  ProjectEditorRequest({
-    required this.workspaceId,
-    required this.kind,
-    required this.day,
-    required this.scope,
-    this.event,
-    this.project,
-  }) : id = project?.id ?? event?.id ?? newRequestId();
+  /// Whether the configured price could not be read.
+  bool priceUnread = false;
 
-  final String workspaceId;
-  final ProjectKind kind;
-  final DateTime day;
-  final ProjectEditorScope scope;
-  final ProjectEntry? event;
-
-  /// The project changed; null for a new record.
-  final Project? project;
-
-  /// The id the record is filed under: the event's when converting it, the
-  /// project's when changing it.
-  final String id;
+  /// The number of the last question for the price: only its answer counts.
+  int asked = 0;
 }
 
 /// What the editor holds while it is open: the typed fields and the choices.
@@ -110,6 +92,9 @@ class ProjectEditorState {
   /// The business's calendar, from its context: a start and its wall time are on its clock.
   final WorkspaceCalendar? calendar;
   final fields = FormControllers();
+
+  /// What a sale is of; empty for every other kind.
+  final goods = ProjectGoods();
   DateTime day;
 
   /// The project's last day; it stays when the start changes.
@@ -266,6 +251,51 @@ class ProjectEditorState {
     cost.text = _suggestedCost = last == null ? '' : projectAmountText(last);
   }
 
+  /// Whether a sale is asked how much it is of: a server that says how far the work is also keeps that.
+  bool get counted => kind == ProjectKind.sale && request.scope.book.knowsStates;
+
+  /// Whether the price in the field is the person's own.
+  bool get priceIsTyped => switch (fields.text(ProjectField.sell)) {
+    '' => false,
+    final text => text != goods.filledPrice,
+  };
+
+  /// Makes the sale one of the item [id], called [name] and counted in [unit]; without one, of nothing from the stock.
+  /// The name and the price the form filled in before go; typed ones stay.
+  void sell({String? id, String? name, String? unit}) {
+    if (id == goods.item) return;
+    final label = fields[ProjectField.label];
+    if (label.text.trim() == goods.filledLabel) label.text = goods.filledLabel = name ?? '';
+    goods
+      ..item = id
+      ..variant = null
+      ..unit = unit;
+    fillPrice(null);
+    if (id != null) startQuantity();
+  }
+
+  /// Puts [price] into its field, empty for none, unless the person typed one; [unread] when it could not be read.
+  void fillPrice(ExactDecimal? price, {bool unread = false}) {
+    goods
+      ..asked += 1
+      ..priceUnread = unread;
+    if (priceIsTyped) return;
+    fields[ProjectField.sell].text = goods.filledPrice = _amountInput(price);
+  }
+
+  /// One of it, while no quantity is typed.
+  void startQuantity() {
+    final field = fields[ProjectField.quantity];
+    if (field.text.trim().isEmpty) field.text = '1';
+  }
+
+  /// The number typed under [key]; null while it is none the form would file.
+  ExactDecimal? amountIn(String key) {
+    final most = key == ProjectField.quantity ? _quantityDecimals : decimals;
+    if (projectFieldProblem(fields[key].text, decimals: most) != null) return null;
+    return ExactDecimal.parse(projectNumberText(fields.text(key)));
+  }
+
   /// Whether the last day lies before the first.
   bool get endsBeforeStart => end?.isBefore(day) ?? false;
 
@@ -321,6 +351,7 @@ class ProjectEditorState {
       errors[ProjectField.minutes] = l10n.projectsTimeUnread;
     }
     if (sold) check(ProjectField.sell, decimals: decimals);
+    if (counted) check(ProjectField.quantity, optional: true, decimals: _quantityDecimals);
     errors.addAll(_nobodyChosen(l10n, worker));
     if (costed) check(ProjectField.cost, optional: supplier == null, decimals: decimals);
     if (!timeValid) errors[ProjectField.at] = l10n.projectsTimeInvalid;
@@ -368,6 +399,10 @@ class ProjectEditorState {
     RefusedField.vatRate: ProjectField.vatRate,
     RefusedField.costBudget: ProjectField.costBudget,
     RefusedField.worker: ProjectField.worker,
+    RefusedField.quantity: ProjectField.quantity,
+    RefusedField.unit: ProjectField.saleUnit,
+    RefusedField.item: ProjectField.item,
+    RefusedField.variant: ProjectField.variant,
   };
 
   /// What to say of [refusal] under the field [key], in the words the form's own check uses where it has one; null for
@@ -382,6 +417,8 @@ class ProjectEditorState {
     (ProjectField.supply, _) => l10n.projectsSupplyUnknown,
     (ProjectField.vatRate, _) => l10n.projectsRateGone,
     (ProjectField.start, 'missing') => l10n.dateFieldRequired,
+    (ProjectField.variant, 'missing') => l10n.standaloneInvoiceLineVariantHint,
+    (ProjectField.saleUnit || ProjectField.item || ProjectField.variant, _) => l10n.masterDataUnlisted,
     (_, 'outside_project') => l10n.projectsDayOutside,
     (_, 'missing') => l10n.projectsRequired,
     (_, 'before_start') => l10n.projectsEndBeforeStart,
@@ -397,6 +434,9 @@ class ProjectEditorState {
 
   /// The decimals planned hours are kept with.
   static const _hourDecimals = 2;
+
+  /// The decimals a quantity is kept with, as on the line of an invoice.
+  static const _quantityDecimals = 6;
 
   String? _amount(String key) {
     final v = fields.text(key);
@@ -436,5 +476,9 @@ class ProjectEditorState {
     sell: _amount(ProjectField.sell),
     costNet: supplier == null ? null : _amount(ProjectField.cost),
     doer: worker?.doer,
+    quantity: counted ? _amount(ProjectField.quantity) : null,
+    unit: goods.unit,
+    item: goods.item,
+    variant: goods.variant,
   );
 }

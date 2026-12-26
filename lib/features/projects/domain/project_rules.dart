@@ -68,10 +68,10 @@ DateTime projectEditorDay(ProjectKind kind, DateTime day, Project? project) {
       : day;
 }
 
-/// The entries of a project its invoice holds: the open time and sales, no document made from them yet.
+/// The entries of a project its invoice may hold: the time and the sales that are ready.
 List<ProjectEntry> projectInvoiceable(List<ProjectEntry> entries) => [
   for (final e in entries)
-    if (e.open && (e.kind == ProjectKind.time || e.kind == ProjectKind.sale)) e,
+    if (e.invoiceable) e,
 ];
 
 /// How many entries of a project's timeline are still to come, and how many are up to today.
@@ -97,10 +97,15 @@ List<ProjectEntry> projectWork(List<ProjectEntry> entries) => [
     if (e.kind != ProjectKind.partner) e,
 ];
 
-/// What [entry] comes to at [price] in a currency with [digits] decimals: a time's price is for an hour, anything else's
-/// for the whole. A price from before with more decimals than the currency has keeps them.
+/// What [entry] comes to at [price], what it sells for or what it costs, in a currency with [digits] decimals: a time's
+/// price is for an hour, that of a sale with a quantity for one unit, anything else's for the whole. A price from before
+/// with more decimals than the currency has keeps them.
 ExactDecimal projectEntryTotal(ProjectEntry entry, ExactDecimal price, int digits) =>
-    entry.kind == ProjectKind.time ? projectTimeAmount(price, entry.minutes, digits) : price;
+    switch ((entry.kind, entry.quantity)) {
+      (ProjectKind.time, _) => projectTimeAmount(price, entry.minutes, digits),
+      (_, final quantity?) => projectQuantityAmount(price, quantity, digits),
+      _ => price,
+    };
 
 /// The hourly rates already used on [entries], one per kind of work (the
 /// newest entry's): offered again when time is logged.
