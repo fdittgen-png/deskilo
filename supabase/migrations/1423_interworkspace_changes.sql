@@ -645,7 +645,8 @@ do $do$
 declare
   -- an old function: a server may hold it with other line breaks, so the passage is found by its words
   v_core text := regexp_replace(replace(pg_get_functiondef('public.setting_value(uuid,text)'::regprocedure), 'public.setting_value(', 'public.setting_value_core('),
-    'if\s+auth\.uid\(\)\s+is\s+not\s+null\s+and\s+p_workspace\s+is\s+not\s+null.*?end\s+if;\s*', '');
+    -- the first quantifier decides for all of them: the shortest passage is taken
+    'if\s+?auth\.uid\(\)\s+?is\s+?not\s+?null\s+?and\s+?p_workspace\s+?is\s+?not\s+?null.*?end\s+?if;', '');
 begin
   if position('auth.uid()' in v_core) > 0 or position('public.setting_value_core(' in v_core) = 0 or position('d.default_value' in v_core) = 0 then raise exception 'setting_value is not as expected' using errcode = 'DKQ05'; end if;
   execute v_core;
