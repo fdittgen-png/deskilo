@@ -238,6 +238,45 @@ class FakeCounterpartRepository implements CounterpartRepository {
     return setting;
   }
 
+  /// The orders kept here say nothing of how two documents stand, so there is no change to answer.
+  @override
+  Future<void> acceptChange(String workspaceId, CounterpartAsk ask, {required String requestId}) async =>
+      throw _refused(DkCode.dkq01, null);
+
+  /// As [acceptChange]: there is no change to refuse.
+  @override
+  Future<void> refuseChange(
+    String workspaceId,
+    CounterpartAsk ask, {
+    required String reason,
+    required String requestId,
+  }) async => throw _refused(DkCode.dkq01, null);
+
+  /// As [acceptChange]: no order here takes a wish.
+  @override
+  Future<void> wish(
+    String workspaceId,
+    String id, {
+    required int revision,
+    required List<CounterpartWish> lines,
+    required DateTime? wantedOn,
+    required String requestId,
+  }) async => throw _refused(DkCode.dkq01, null);
+
+  /// As [acceptChange]: no two documents here differ.
+  @override
+  Future<void> takeTheirs(
+    String workspaceId,
+    String id, {
+    required String digest,
+    required String requestId,
+  }) async => throw _refused(DkCode.dkq01, null);
+
+  /// As [takeTheirs].
+  @override
+  Future<void> sendMine(String workspaceId, String id, {required String requestId}) async =>
+      throw _refused(DkCode.dkq01, null);
+
   /// The setting of a link, for the list of a business's own links; null when it is off.
   LinkAutoAccept? autoAcceptOf(String linkId) => _auto[linkId]?.setting;
 
