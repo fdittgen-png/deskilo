@@ -523,7 +523,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 1. Ouvrez [Espace](app:/workspace-settings?section=business), rubrique **Activité**.
 2. Touchez **Quel genre d’activité est-ce ?**, choisissez un genre et, si l’activité est plusieurs choses, cochez d’autres genres en dessous (facultatif).
-3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**.
+3. Lisez les listes **S’active** et **Se désactive**, décochez ce que vous ne voulez pas, puis touchez **Utiliser cela**. Si l’entreprise donne des cours ou des rendez-vous, la fiche demande aussi [Quelles séances proposez-vous ?](help:setup.kind.activities)
 
 **Bon à savoir**
 
@@ -740,6 +740,8 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 Comment la personne travaille pour l'entreprise, chacun avec ses dates ; plusieurs peuvent courir en même temps. Touchez **Ajouter un engagement**, choisissez **Comment la personne travaille ici** — **Propriétaire**, **Salarié** (lié à un membre de l'entreprise), **Indépendant** ou **Mis à disposition par une autre entreprise** (chacun lié à l'un de vos fournisseurs) — et le jour où il commence **À partir du** ; **Terminer** en termine un aujourd'hui. Deux engagements d'un même type ne se chevauchent jamais, mais l'un qui se termine un jour et le suivant qui commence ce jour-là, si. Un indépendant ou une personne mise à disposition demande les **Achats** : tant qu'ils sont désactivés, ces deux choix sont grisés avec la raison. **Aussi salarié** ouvre le membre et **Aussi fournisseur** le fournisseur, pour qui peut les lire : le membre avec le droit sur la paie, le fournisseur avec le droit sur les achats. Une personne d'avant, ou sans engagement, se lit **Non indiqué**. Rien ici ne facture ni ne paie personne. Sous **Prestations de cet engagement**, un engagement peut nommer les prestations que la personne assure à ce titre — salariée pour les cours, indépendante pour les leçons particulières ; aucune choisie les couvre toutes. Pour les changer, terminez l'engagement et ajoutez-en un autre ce jour-là.
 
+Un engagement peut aussi nommer des salles et des horaires, à l'ajout ou plus tard : touchez **Salles et horaires** sur l'engagement. Avec des **Salles** choisies, la personne ne donne de séances à ce titre que dans ces salles ; sans choix, dans **Toutes les salles**. Avec ses propres **Horaires de la semaine**, ce sont eux qui comptent pour les séances données à ce titre ; sinon, ceux de l'intervenant. La ligne de l'engagement nomme alors ses salles et indique **horaires propres**.
+
 **Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
 
 <!-- anchor: user.sessions.practitioners.waiting -->
@@ -866,6 +868,7 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 - La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
 - Avec le **Catalogue des abonnements et carnets** activé, cette page est le catalogue limité à ce qui se compte en séances, et les carnets et abonnements du studio s'y modifient.
+- Quand l'une de vos catégories de services est une [activité](help:user.money.service.categories.activity), les cartes sont réunies sous l'activité à laquelle elles servent : à la vente, à l'achat d'une place dans un cours, et sur cette page tant que le catalogue est désactivé. Une carte pour plus d'une activité figure sous **Plusieurs activités**, une carte pour tout sous **Toutes les activités**.
 - Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
 - Deux produits actifs ne sont jamais vendus comme le même article de caisse.
 - Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.

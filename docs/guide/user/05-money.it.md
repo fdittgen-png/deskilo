@@ -980,6 +980,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 - Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
 - Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
 - La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
+- Quando si vende un carnet, o con un carnet si acquista un posto in una lezione, i carnet stanno insieme sotto l'[attività](help:user.money.service.categories.activity) per cui valgono.
 
 <!-- anchor: user.money.expense.categories -->
 ### Categorie di spesa
@@ -1027,6 +1028,21 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 - Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### Una categoria che è un’attività
+
+Con **Lezioni e appuntamenti** attivo, una categoria può essere un’attività: qualcosa che si insegna o si cura, come lo yoga, il francese o il massaggio. Toccare la categoria, oppure **Nuova categoria**. Sotto il nome la sua scheda ha quattro parti. Ognuna può restare vuota, e ciò che è vuoto resta come nell’azienda.
+
+- **Tipo di attività** è uno dei tipi offerti, per esempio **Scuola di lingue** o **Studio di fisioterapia**, e porta le parole di quel tipo. Con **Nessuno: una categoria come le altre**, la categoria resta un nome.
+- **Parole proprie** dice come questa attività chiama le sue lezioni, chi le dà e chi viene, nella lingua in cui è l’app mentre si scrive. Un campo vuoto conserva la parola che vi si legge.
+- **Sale e insegnanti** dice dove si svolge l’attività e chi la dà. Senza alcuna scelta sono **Tutte le sale** e **Tutte le persone che danno i suoi servizi**.
+- **Regole di prenotazione** dice quando la prenotazione apre e chiude, il termine per annullare, quanto costa un annullamento tardivo o un’assenza, il minimo di partecipanti, i posti che una persona può prenotare e la lista d’attesa. La regola dell’azienda si legge sotto ogni campo; compilare solo ciò che qui è diverso.
+
+Ogni servizio della categoria parla allora con le parole della sua attività: sulla scheda di una lezione, nella pagina di prenotazione, nell’elenco presenze e negli avvisi. In un’azienda che dà yoga e ripetizioni, le ripetizioni hanno un tutor e degli allievi, lo yoga un insegnante e dei partecipanti. Una lezione o un appuntamento si svolge solo nelle sale della sua attività e con le sue persone: un’altra scelta non viene salvata, e il motivo si legge accanto alla sala o alla persona. I carnet stanno insieme sotto l’attività per cui valgono.
+
+**Vedi anche:** [Carnet e abbonamenti](help:user.sessions.products) · [Sale delle sessioni](help:user.sessions.rooms) · [Quali corsi e sedute offri?](help:setup.kind.activities)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Profili di esportazione contabile
 

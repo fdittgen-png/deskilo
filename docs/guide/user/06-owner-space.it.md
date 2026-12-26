@@ -523,7 +523,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**.
 2. Tocchi **Che tipo di attività è?**, scelga un tipo e, se l’attività è più cose, spunti altri tipi sotto (facoltativo).
-3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**.
+3. Legga gli elenchi **Si attiva** e **Si disattiva**, tolga la spunta a ciò che non vuole e tocchi **Usa questo**. Se l’azienda dà lezioni o appuntamenti, la scheda chiede anche [Quali corsi e sedute offri?](help:setup.kind.activities)
 
 **Da sapere**
 
@@ -740,6 +740,8 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 Come la persona lavora per l'attività, ciascun rapporto con le sue date; possono valerne diversi insieme. Tocca **Aggiungi un rapporto**, scegli **Come lavora qui** — **Titolare**, **Dipendente** (collegato a un membro dell'attività), **Libero professionista** o **Messo a disposizione da un'altra attività** (ciascuno collegato a uno dei tuoi fornitori) — e il giorno in cui inizia in **Dal**; **Termina** ne chiude uno oggi. Due rapporti dello stesso tipo non si sovrappongono mai, ma uno che termina un giorno e il successivo che inizia quel giorno sì. Un libero professionista o una persona messa a disposizione richiede gli **Acquisti**: finché sono disattivati, quelle due scelte sono in grigio con il motivo. **Anche dipendente** apre il membro e **Anche fornitore** il fornitore, per chi può leggerli: il membro con il diritto sulle paghe, il fornitore con il diritto sugli acquisti. Una persona di prima, o senza rapporto, si legge **Non indicato**. Nulla qui fattura o paga qualcuno. In **Servizi di questo rapporto** un rapporto può nominare i servizi che la persona offre con esso — dipendente per i corsi, libero professionista per le lezioni private; nessuno scelto li copre tutti. Per cambiarli, termina il rapporto e aggiungine un altro quel giorno.
 
+Un rapporto può anche nominare sale e orari, quando lo aggiungi o più tardi: tocca **Sale e orari** sul rapporto. Con delle **Sale** scelte, la persona dà sessioni con questo rapporto solo in quelle; senza alcuna scelta, in **Tutte le sale**. Con **Orari settimanali** propri, valgono questi per le sessioni date con il rapporto; altrimenti valgono quelli del professionista. La riga del rapporto nomina allora le sue sale e indica **orari propri**.
+
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
 <!-- anchor: user.sessions.practitioners.waiting -->
@@ -866,6 +868,7 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 - La scheda compare quando la funzione **Carnet di sessioni** è attiva e può gestire i servizi.
 - Con il **Catalogo di abbonamenti e carnet** attivo, questa pagina è il catalogo limitato a ciò che si conta in sessioni, e i carnet e gli abbonamenti dello studio si modificano lì.
+- Se una delle Sue categorie di servizi è un'[attività](help:user.money.service.categories.activity), i carnet stanno insieme sotto l'attività per cui valgono: alla vendita, all'acquisto di un posto in una lezione e in questa pagina finché il catalogo è disattivato. Un carnet per più di un'attività sta sotto **Più attività**, uno per tutto sotto **Tutte le attività**.
 - Una modifica vale per la prossima vendita. Ciò che una persona possiede già conserva le condizioni con cui è stato venduto.
 - Due prodotti attivi non sono mai venduti come lo stesso articolo di cassa.
 - Se qualcuno ha modificato il prodotto da quando lo ha aperto, la modifica viene rifiutata e l'elenco viene riletto.

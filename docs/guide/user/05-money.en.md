@@ -980,6 +980,7 @@ Everything a customer buys to use the business is listed on one page: the member
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
+- When a pass is sold, or a place in a class is bought with one, the passes stand together under the [activity](help:user.money.service.categories.activity) they are for.
 
 <!-- anchor: user.money.expense.categories -->
 ### Expense categories
@@ -1027,6 +1028,21 @@ The categories the services are listed under, on the services page and on the pu
 - In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### A category that is an activity
+
+With **Classes and appointments** on, a category can be an activity: something you teach or treat, such as yoga, French or massage. Tap the category, or **New category**. Under the name its sheet has four parts. Each may stay empty, and what is empty stays as the business has it.
+
+- **Kind of activity** is one of the kinds on offer, for instance **Language school** or **Physiotherapy practice**, and brings the words of that kind. With **None: a category like any other**, the category stays a name.
+- **Own words** are what this activity calls its classes, who gives them and who comes, in the language the app is in while you type. An empty field keeps the word shown in it.
+- **Rooms and teachers** says where the activity takes place and who gives it. With nothing chosen it is **All rooms** and **Everybody who gives its services**.
+- **Booking rules** says when booking opens and closes, the deadline for cancelling, what a late cancellation or an absence costs, the fewest participants, the places one person may book and the waiting list. The rule of the business stands under each field; fill in only what is different here.
+
+Every service of the category then speaks the words of its activity: on the card of a class, on the booking page, on the roster and in the notices. In a business that gives yoga and tutoring, the tutoring has a tutor and students while the yoga has a teacher and participants. A class or an appointment stands only in the rooms of its activity and with its people: another choice is not saved, and the reason stands at the room or the person. Passes stand together under the activity they are for.
+
+**See also:** [Passes and memberships](help:user.sessions.products) · [Session rooms](help:user.sessions.rooms) · [Which activities do you give?](help:setup.kind.activities)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Accounting export profiles
 

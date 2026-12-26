@@ -523,7 +523,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 1. Öffnen Sie [Workspace](app:/workspace-settings?section=business), Abschnitt **Betrieb**.
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
-3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
+3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**. Gibt das Unternehmen Kurse oder Termine, fragt das Blatt auch [Welche Aktivitäten bieten Sie an?](help:setup.kind.activities)
 
 **Gut zu wissen**
 
@@ -740,6 +740,8 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 Wie die Person für den Betrieb arbeitet, jedes mit seinen Daten; mehrere können gleichzeitig laufen. Tippen Sie auf **Tätigkeitsverhältnis hinzufügen**, wählen Sie **Wie die Person hier arbeitet** — **Inhaber**, **Angestellt** (mit einem Mitglied des Betriebs verknüpft), **Freiberuflich** oder **Von einem anderen Betrieb gestellt** (jeweils mit einem Ihrer Lieferanten verknüpft) — und den ersten Tag unter **Ab**; **Beenden** beendet eines heute. Zwei derselben Art überschneiden sich nie, eines, das an einem Tag endet, und das nächste, das an diesem Tag beginnt, aber schon. Freiberufliche und Gestellte brauchen den **Einkauf**: solange er aus ist, sind diese beiden ausgegraut, mit dem Grund. **Auch angestellt** öffnet das Mitglied und **Auch Lieferant** den Lieferanten, für wer sie lesen darf: das Mitglied mit dem Recht auf die Löhne, den Lieferanten mit dem Recht auf den Einkauf. Eine Person von vorher oder ohne Tätigkeitsverhältnis zeigt **Nicht angegeben**. Nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden. Unter **Leistungen in diesem Tätigkeitsverhältnis** kann ein Tätigkeitsverhältnis die Leistungen nennen, die die Person darin gibt — angestellt für die Kurse, freiberuflich für die Einzelstunden; keine gewählt umfasst alle ihre Leistungen. Um sie zu ändern, beenden Sie das Tätigkeitsverhältnis und fügen an diesem Tag ein neues hinzu.
 
+Ein Tätigkeitsverhältnis kann auch Räume und Zeiten nennen, beim Hinzufügen oder später: Tippen Sie daran auf **Räume und Zeiten**. Sind **Räume** gewählt, gibt die Person ihre Termine in diesem Tätigkeitsverhältnis nur dort; ist keiner gewählt, gelten **Alle Räume**. Hat es eigene **Wochenzeiten**, gelten diese für die Termine darin; ohne sie gelten die Zeiten der Fachkraft. Die Zeile des Tätigkeitsverhältnisses nennt dann seine Räume und zeigt **eigene Zeiten**.
+
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
 <!-- anchor: user.sessions.practitioners.waiting -->
@@ -866,6 +868,7 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 - Die Karte erscheint, wenn die Funktion **Sitzungskarten** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Mit eingeschaltetem **Katalog der Mitgliedschaften und Karten** ist diese Seite der Katalog, beschränkt auf das, was in Sitzungen gezählt wird, und die Karten und Mitgliedschaften des Studios werden dort geändert.
+- Ist eine Ihrer Leistungskategorien eine [Aktivität](help:user.money.service.categories.activity), stehen die Karten zusammen unter der Aktivität, für die sie gelten: beim Verkauf, beim Kauf eines Platzes in einem Kurs und auf dieser Seite, solange der Katalog aus ist. Eine Karte für mehr als eine steht unter **Mehrere Aktivitäten**, eine Karte für alles unter **Alle Aktivitäten**.
 - Eine Änderung gilt ab dem nächsten Verkauf. Was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.
 - Zwei aktive Produkte werden nie als derselbe Kassenartikel verkauft.
 - Hat jemand das Produkt geändert, seit Sie es geöffnet haben, wird Ihre Änderung abgelehnt und die Liste neu geladen.

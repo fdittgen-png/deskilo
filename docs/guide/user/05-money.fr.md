@@ -980,6 +980,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
 - Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
 - La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
+- Quand un carnet est vendu, ou qu'une place dans un cours est achetée avec un carnet, les carnets sont réunis sous l'[activité](help:user.money.service.categories.activity) à laquelle ils servent.
 
 <!-- anchor: user.money.expense.categories -->
 ### Catégories de dépenses
@@ -1027,6 +1028,21 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 - Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### Une catégorie qui est une activité
+
+Quand **Cours et rendez-vous** est activé, une catégorie peut être une activité : ce que vous enseignez ou soignez, comme le yoga, le français ou le massage. Touchez la catégorie, ou **Nouvelle catégorie**. Sous le nom, sa fiche a quatre parties. Chacune peut rester vide, et ce qui est vide reste comme dans l’entreprise.
+
+- **Type d’activité** est l’un des types proposés, par exemple **École de langues** ou **Cabinet de kinésithérapie**, et apporte les mots de ce type. Avec **Aucun : une catégorie comme les autres**, la catégorie reste un nom.
+- **Mots propres** dit comment cette activité appelle ses cours, qui les donne et qui vient, dans la langue où est l’application pendant que vous écrivez. Un champ vide garde le mot qui s’y lit.
+- **Salles et enseignants** dit où l’activité a lieu et qui la donne. Sans choix, ce sont **Toutes les salles** et **Toutes les personnes qui donnent ses prestations**.
+- **Règles de réservation** dit quand la réservation ouvre et ferme, le délai pour annuler, ce que coûte une annulation tardive ou une absence, le nombre minimum de participants, les places qu’une personne peut réserver et la liste d’attente. La règle de l’entreprise se lit sous chaque champ ; ne remplissez que ce qui diffère ici.
+
+Chaque service de la catégorie parle alors avec les mots de son activité : sur la carte d’un cours, sur la page de réservation, sur la liste d’appel et dans les avis. Dans une entreprise qui donne du yoga et du soutien scolaire, le soutien a un professeur particulier et des élèves, le yoga un professeur et des participants. Un cours ou un rendez-vous n’a lieu que dans les salles de son activité et avec ses personnes : un autre choix n’est pas enregistré, et la raison se lit à la salle ou à la personne. Les cartes sont réunies sous l’activité à laquelle elles servent.
+
+**Voir aussi:** [Cartes et abonnements](help:user.sessions.products) · [Salles des séances](help:user.sessions.rooms) · [Quelles séances proposez-vous ?](help:setup.kind.activities)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Profils d’export comptable
 

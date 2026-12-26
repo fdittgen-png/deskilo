@@ -5,6 +5,7 @@ La prima domanda della configurazione non riguarda né i piani né le tariffe: �
 
 In questo capitolo:
 - [Che tipo di attività è?](help:setup.kind.choose)
+- [Quali corsi e sedute offri?](help:setup.kind.activities)
 - [Ciò che un’attività senza posti non riceve](help:setup.kind.without-places)
 - [Un esempio completo: un ambulatorio senza posti](help:setup.kind.example)
 
@@ -34,7 +35,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 
 1. Apra [Spazio di lavoro](app:/workspace-settings?section=business) oppure il passo **Nome, paese e fuso orario** della guida alla configurazione.
 2. Tocchi **Che tipo di attività è?** e scelga un tipo. Se l’attività è più cose insieme, spunti altri tipi sotto **È anche… (facoltativo)**.
-3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Poi tocchi **Usa questo**.
+3. Legga i due elenchi, **Si attiva** e **Si disattiva**. Ogni riga è spuntata: tolga la spunta a ciò che non vuole. Ciò di cui una riga ha bisogno, o ciò che cade con essa, è indicato sotto. Un **Negozio** sceglie qui anche il suo tipo. Se l’azienda dà lezioni o appuntamenti, sotto gli elenchi si trova [Quali corsi e sedute offri?](help:setup.kind.activities) Poi tocchi **Usa questo**.
 
 **Elenchi da un altro programma?** La guida alla configurazione lo chiede alla fine, quando Lei può importare qualcosa. Da lì si arriva a [Importare dati da un file](app:/settings/master-data/files): i Suoi clienti, i Suoi fornitori e le Sue merci vengono da tabelle, e ogni riga viene controllata prima che sia scritto qualcosa ([come funziona](help:user.money.from-file)). Le fatture che i Suoi clienti non hanno ancora pagato non si importano. Le incassi nel vecchio sistema finché non sono pagate; in DesKilo comincia con un elenco di fatture vuoto.
 
@@ -51,6 +52,29 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - Un’**Associazione** propone anche i messaggi, l’**Elenco dei membri**, la **Scheda membro**, la **Biblioteca documenti** e la **Scheda Eventi**, senza fornitore di pagamenti, pagina pubblica né preventivi.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)
+
+<!-- anchor: setup.kind.activities -->
+### Quali corsi e sedute offri?
+
+**Destinatari:** Proprietario · Comproprietario
+
+Vuole che l’app parli con le parole di ciò che insegna o cura. Dove **Lezioni e appuntamenti** e **Categorie di servizi** sono attivi o si attivano, la scheda **Che tipo di attività è?** chiede anche quali corsi e sedute offre. Ogni tipo spuntato diventa una categoria dei Suoi servizi, con parole proprie.
+
+**Passaggi**
+
+1. Sotto i due elenchi, vada a **Quali corsi e sedute offri?** I tipi stanno sotto **Studio**, **Ambulatorio** e **Salone**; quelli del tipo scelto sono già aperti.
+2. Spunti tutto ciò che offre, per esempio **Scuola di lingue** e **Scuola di musica**.
+3. Sotto un tipo spuntato, spunti le categorie con cui iniziare, come **Principianti** e **Conversazione** (facoltativo).
+4. Tocchi **Usa questo**.
+
+**Da sapere**
+
+- Ciò che l’azienda ha già è spuntato e indica **Già presente**. Qui non si toglie nulla e nulla viene creato due volte.
+- Se il nome di una categoria iniziale serve già a un altro tipo, la nuova porta il suo tipo dietro il nome, come *Principianti (Scuola di arti marziali)*. La sua casella lo indica prima di salvare.
+- Se una non può essere salvata, il motivo si legge alla sua casella. Ciò che è stato salvato resta salvato, e può riprovare.
+- Sale, persone e regole di prenotazione vengono dopo, nella [categoria stessa](help:user.money.service.categories.activity). Un’attività senza casella si aggiunge lì con **Nuova categoria**.
+
+**Vedi anche:** [Categorie di servizi](help:user.money.service.categories) · [Offerto come sessione](help:user.money.services.session)
 
 <!-- anchor: setup.kind.without-places -->
 ### Ciò che un’attività senza posti non riceve

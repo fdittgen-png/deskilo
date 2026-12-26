@@ -980,6 +980,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
+- Cuando se vende un bono, o se compra con uno una plaza en una clase, los bonos están juntos bajo la [actividad](help:user.money.service.categories.activity) para la que sirven.
 
 <!-- anchor: user.money.expense.categories -->
 ### Categorías de gastos
@@ -1027,6 +1028,21 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 - En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
+
+<!-- anchor: user.money.service.categories.activity -->
+#### Una categoría que es una actividad
+
+Con **Clases y citas** activado, una categoría puede ser una actividad: algo que usted enseña o trata, como yoga, francés o masaje. Toque la categoría, o **Nueva categoría**. Debajo del nombre, su ficha tiene cuatro partes. Cada una puede quedar vacía, y lo vacío queda como en el negocio.
+
+- **Tipo de actividad** es uno de los tipos ofrecidos, por ejemplo **Escuela de idiomas** o **Consulta de fisioterapia**, y trae las palabras de ese tipo. Con **Ninguno: una categoría como las demás**, la categoría es solo un nombre.
+- **Palabras propias** dice cómo llama esta actividad a sus clases, a quien las da y a quien viene, en el idioma en que está la aplicación mientras escribe. Un campo vacío conserva la palabra que se lee en él.
+- **Salas y profesores** dice dónde tiene lugar la actividad y quién la da. Sin nada elegido, son **Todas las salas** y **Todas las personas que dan sus servicios**.
+- **Reglas de reserva** dice cuándo se abre y se cierra la reserva, el plazo para anular, lo que cuesta una anulación tardía o una ausencia, el mínimo de participantes, las plazas que puede reservar una persona y la lista de espera. La regla del negocio se lee debajo de cada campo; rellene solo lo que aquí es distinto.
+
+Cada servicio de la categoría habla entonces con las palabras de su actividad: en la tarjeta de una clase, en la página de reserva, en la lista de asistencia y en los avisos. En un negocio que da yoga y clases particulares, las clases particulares tienen un profesor particular y estudiantes, y el yoga un profesor y participantes. Una clase o una cita solo tiene lugar en las salas de su actividad y con sus personas: otra elección no se guarda, y el motivo se lee junto a la sala o la persona. Los bonos están juntos bajo la actividad para la que sirven.
+
+**Véase también:** [Bonos y membresías](help:user.sessions.products) · [Salas de sesiones](help:user.sessions.rooms) · [¿Qué actividades ofreces?](help:setup.kind.activities)
+
 <!-- anchor: user.money.accounting.export.profiles -->
 ### Perfiles de exportación contable
 
