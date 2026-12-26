@@ -16,11 +16,8 @@ declare
  after jsonb := nullif(data->'after','null');
  zone_name text := (select coalesce(nullif(x.timezone,''),'UTC') from public.workspaces x where x.id=w);
  whole_days boolean := coalesce((data->>'whole_days')::boolean,false);
- first_date date;
- final_date date;
- last_day date;
- last_hour timestamptz;
- last_id uuid;
+ first_date date; final_date date;
+ last_day date; last_hour timestamptz; last_id uuid;
  page public.project_entries[];
  in_all int;
  states jsonb := '{}';
@@ -83,7 +80,8 @@ begin
     -- an entry whose line was taken out of its draft names no draft
     'invoice',case when s.state is null or s.state not in ('ready','not_billable') then b.invoice end)
    ||case when s.state is null then '{}' else jsonb_build_object('state',s.state) end
-   ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end order by b.ordinality),'[]')
+   ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end
+   ||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end order by b.ordinality),'[]')
   into answer from unnest(page) with ordinality b cross join lateral (select states->>b.id::text state) s;
  return jsonb_build_object('entries',answer,'next',next,'total',in_all)
   -- what each supplier asked last for an hour, on whatever project: a new time of theirs begins with it
