@@ -33,7 +33,7 @@ begin
                                            p_practitioner_id, p_starts_at, v_member);
   return public.session_request_end(p_workspace_id, p_request_id, (v_answer - 'replayed') || jsonb_build_object(
     'member_id', v_member,
-    'client', (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
+    'client', (select public.session_person_name(m)
                  from public.members m where m.id = v_member),
     'replayed', false));
 end;

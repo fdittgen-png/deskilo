@@ -42,7 +42,7 @@ begin
   v_in := public.session_check_in_core(p_workspace_id, md5(p_request_id::text || ':in')::uuid, v_b.id, 'roster');
   return public.session_request_end(p_workspace_id, p_request_id, (v_in - 'replayed') || jsonb_build_object(
     'member_id', v_member,
-    'person', (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
+    'person', (select public.session_person_name(m)
                  from public.members m where m.id = v_member),
     'replayed', false));
 end;

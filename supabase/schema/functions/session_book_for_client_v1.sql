@@ -42,8 +42,8 @@ begin
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object(
     'booking_id', v_b.id, 'state', v_b.state, 'waiting_position', v_b.waiting_position, 'already', v_already,
     'member_id', v_member,
-    'person', (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
-                 from public.members m where m.id = v_member and m.status = 'active'),
+    'person', (select public.session_person_name(m)
+                 from public.members m where m.id = v_member and public.session_bookable(p_workspace_id, m.id)),
     'check_in_open', now() >= public.session_check_in_opens_at(p_workspace_id, v_s.starts_at, 'roster'),
     'replayed', false));
 end;
