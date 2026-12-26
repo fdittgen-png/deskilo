@@ -1404,6 +1404,8 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **What kind it is.** An order is a **Sales order**, a **Return order**, a **Project order** or a **Retail order**; choose it under **Order type** in the editor. An order made from a quote, and every order taken before the kinds existed, is a sales order. The kind can change until the order is confirmed for the first time, then it is fixed, also when you amend the order. A **return order** names, under **Order returned**, a confirmed or invoiced order of the same customer, and takes back only lines of that order, no more than was delivered and not returned yet by another return order; a cancelled return order frees what it held. For now a return order is a document: you confirm, print and cancel it, but no goods are delivered on it and it is not invoiced. A **project order** names one of your projects and is offered only while the project book is available (standalone invoicing on). A **retail order** is taken at the counter for later. All kinds share the order numbers. The list filters by kind with the picker above it, and the order and its printed title name the kind ("Return order" and its number).
 
+**Delivery charges.** Freight and packing come onto the order as lines of their own, by themselves or by hand: see [Delivery charges](help:user.money.delivery-charges).
+
 **Its currency.** An order is in your business's currency: every price of it is in that currency, shown under **Currency** in the editor and on the order. Once the order is confirmed its currency is fixed, also when you amend it. A line has no currency of its own. The list shows each order's amount in its own currency and adds up amounts of one currency only, so orders confirmed in two currencies give two totals, never one.
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
@@ -1435,6 +1437,29 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates.
+
+<!-- anchor: user.money.delivery-charges -->
+### Delivery charges
+
+**Audience:** Administrator · Owner
+
+You want freight, packing or handling on your quotes and orders, with the right VAT and without thinking of it each time. The function is off until you switch on **Delivery charges** in **Features**; it needs the sales orders.
+
+**Steps**
+
+1. Open **Settings**, then **Master data**, then [Delivery charges](app:/money/delivery-charges), and tap **Add a delivery charge**. Give it a **Code**, the **Name on the document** and its **VAT**.
+2. Switch on **Comes by itself** if every quote and order that is delivered should get it, and enter the **Amount before VAT**. Under **Free from this value of goods before VAT** you say when it falls away.
+3. In a quote or an order the charges stand under the lines, as **Delivery charges**. One that comes by itself is worked out when you save. **Add a charge** adds one by hand, with the amount you type.
+4. To do without one, remove it there: it stays away from this document until you add it again. To do without them always, choose **Not charged** under **Delivery charges** of a customer or a customer group. A single order or a single line can be left out the same way.
+
+**Good to know**
+
+- **VAT as on the goods** means that the charge has the rate of the goods it goes with. When these have several rates, the charge is shared among them by their value and stands on one line per rate. A charge with **A rate of its own** is never shared.
+- A charge is a line like any other: it is printed, confirmed and invoiced with the rest. It is never delivered, and no price list and no discount changes it.
+- Where charges are stopped, the document says who stopped them, and one added by hand is refused when you save. For the whole business the setting **Charge for delivery** decides.
+- When you change or switch off a charge that comes by itself, a draft takes that over the next time it is saved. One added by hand keeps its amount. A confirmed order keeps what it was confirmed with until you amend it.
+
+**See also:** [Quotes](help:user.money.quotes) · [Sales orders](help:user.money.orders)
 
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services

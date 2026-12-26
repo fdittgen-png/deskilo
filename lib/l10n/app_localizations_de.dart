@@ -8044,6 +8044,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerCourtesy => 'Anrede';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'Der Kunde wurde gespeichert, seine Lieferkosten nicht. Speichern Sie noch einmal.';
+
+  @override
   String get billingCustomerEditTitle => 'Rechnungskunden bearbeiten';
 
   @override
@@ -11078,6 +11082,89 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chOptionToTaxDate => 'Option wirksam ab (JJJJ-MM-TT)';
 
   @override
+  String get chargeCodeActive => 'In Verwendung';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Ausgeschaltet erhält sie kein Beleg mehr; Belege, auf denen sie steht, behalten sie.';
+
+  @override
+  String get chargeCodeAdd => 'Lieferkosten anlegen';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Dieser Betrag ist nicht möglich. Geben Sie einen über null an.';
+
+  @override
+  String get chargeCodeAuto => 'Kommt von selbst';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Jedes Angebot und jeder Auftrag mit Lieferung erhält sie beim Speichern.';
+
+  @override
+  String get chargeCodeCode => 'Kürzel';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Bis zu 20 Zeichen. Später nicht mehr änderbar.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Geben Sie ein Kürzel mit bis zu 20 Zeichen an.';
+
+  @override
+  String get chargeCodeCodeTaken => 'Andere Lieferkosten haben dieses Kürzel.';
+
+  @override
+  String get chargeCodeFreeFrom => 'Frei ab diesem Warenwert ohne MwSt.';
+
+  @override
+  String get chargeCodeFreeFromHint =>
+      'Leer lassen, um sie immer zu berechnen.';
+
+  @override
+  String get chargeCodeName => 'Name auf dem Beleg';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Geben Sie einen Namen mit bis zu 80 Zeichen an.';
+
+  @override
+  String get chargeCodeNewTitle => 'Neue Lieferkosten';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'Die Lieferkosten wurden nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get chargeCodeOff => 'Ausgeschaltet';
+
+  @override
+  String get chargeCodeRate => 'MwSt.-Satz';
+
+  @override
+  String get chargeCodeRateMissing =>
+      'Wählen Sie einen MwSt.-Satz, der in Verwendung ist.';
+
+  @override
+  String get chargeCodeStale =>
+      'Diese Lieferkosten wurden seit dem Öffnen geändert. Schließen und öffnen Sie sie erneut; es wurde nichts gespeichert.';
+
+  @override
+  String get chargeCodeVat => 'MwSt.';
+
+  @override
+  String get chargeCodeVatOwn => 'Ein eigener Satz';
+
+  @override
+  String get chargeCodesEmpty => 'Noch keine Lieferkosten.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'Fracht, Verpackung und Handling, die auf Ihren Angeboten und Aufträgen stehen können';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -13525,6 +13612,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine andere Kundengruppe hat diesen Code bereits.';
 
   @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'Die Gruppe wurde gespeichert, ihre Lieferkosten nicht. Speichern Sie noch einmal.';
+
+  @override
   String get customerGroupEditTitle => 'Kundengruppe bearbeiten';
 
   @override
@@ -14121,6 +14212,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Transporteur: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Wird berechnet';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Übernommen: wird berechnet ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Übernommen: wird nicht berechnet ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Wird nicht berechnet';
 
   @override
   String deliveryNoteDeliveredOn(String date) {
@@ -15933,14 +16040,69 @@ class AppLocalizationsDe extends AppLocalizations {
   String get documentBuyerNoAddress => 'Noch keine Adresse';
 
   @override
+  String get documentChargeAdd => 'Kosten hinzufügen';
+
+  @override
+  String get documentChargeAmount => 'Betrag ohne MwSt.';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Kommt von selbst; wird beim Speichern berechnet.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'die Lieferkosten „$label“ sind nicht vollständig';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '„$label“ kommt beim nächsten Speichern dazu.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount zu $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '„$label“ wurde nicht gespeichert: Lieferkosten sind gestoppt ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return '„$label“ entfernen';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'Zeile $number: Lieferzuschläge sind gesperrt ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'MwSt. wie bei der Ware';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'MwSt. $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'Zeile $number: Lieferzuschläge sind ausgeschaltet';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Hier keine Lieferkosten, gestoppt durch: $source.';
+  }
+
+  @override
+  String get documentChargesSwitchedOff =>
+      'Lieferkosten sind hier ausgeschaltet. Entfernen Sie die Kosten, um den Beleg zu speichern.';
+
+  @override
+  String get documentChargesTitle => 'Lieferkosten';
 
   @override
   String get documentCustomerNew => 'Neuer Kunde';

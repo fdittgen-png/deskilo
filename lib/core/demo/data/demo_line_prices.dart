@@ -158,11 +158,16 @@ class DemoLinePrices implements LinePriceReader {
     );
   }
 
-  /// [cents] as the server writes an amount: decimal text without trailing zeros.
-  String _decimal(int cents) => _trimmed(amountInputText(cents, currency: _sources.currency, locale: 'en'));
-
-  static String _trimmed(String text) => text.contains('.') ? text.replaceFirst(RegExp(r'\.?0+$'), '') : text;
+  /// [cents] in the business's currency, as the server writes an amount.
+  String _decimal(int cents) => demoAmountText(cents, currency: _sources.currency);
 }
+
+/// [cents] of [currency] as the server writes an amount: decimal text without trailing zeros.
+String demoAmountText(int cents, {required String currency}) =>
+    _trimmed(amountInputText(cents, currency: currency, locale: 'en'));
+
+/// [text], decimal text, without its trailing zeros.
+String _trimmed(String text) => text.contains('.') ? text.replaceFirst(RegExp(r'\.?0+$'), '') : text;
 
 /// The document a line is priced for: its customer, its date, its currency (null: the business's), the line of a quote or
 /// of an order returned the customer accepted for one of its lines, when there is one, and the lines of its own revision

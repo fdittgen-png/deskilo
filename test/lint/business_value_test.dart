@@ -11,7 +11,7 @@ import '../helpers/lint/business_providers.dart';
 import 'lint_sources.dart';
 
 /// The uses left, all of them reads that name something or look one row up.
-const _rawValues = 906;
+const _rawValues = 902;
 
 /// `ref.watch(xProvider).value`, with or without an argument, over any lines.
 final _rawValue = RegExp(

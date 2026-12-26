@@ -32,6 +32,7 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/report_pages.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'create_actions.dart';
+import 'master_data/master_data_kinds.dart';
 import 'search_customer_source.dart';
 import 'search_guide_source.dart';
 import 'search_place_sources.dart';
@@ -179,6 +180,24 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
           where: '${l10n.searchKindPage} · ${l10n.uxReportsTitle}',
         ),
         () => unawaited(router.push(r.route)),
+      ),
+    );
+  }
+  // the pages under Master data that people call by other words than their name
+  for (final kind in masterDataKindsFor(ref.watch(enabledFeaturesSyncProvider).contains, ref.watch(myPermissionsProvider))) {
+    final words = kind.searchWords(l10n);
+    if (words.isEmpty) continue;
+    fixed.add(
+      SearchOffer(
+        SearchResult(
+          id: 'page:${kind.name}',
+          kind: SearchKind.page,
+          source: 'pages',
+          title: kind.title(l10n),
+          where: '${l10n.searchKindPage} · ${l10n.deploymentKindMasterData}',
+        ),
+        () => unawaited(router.push(kind.route)),
+        words: words,
       ),
     );
   }
