@@ -42,18 +42,18 @@ create temporary table made (what text primary key, id uuid, facts jsonb);
 create function pg_temp.k(p text) returns uuid language sql as $f$ select id from made where what = p $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'documents1399-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'documents1401-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 7) n;
 -- 1 the owner; 2 issues invoices, manages no purchases; 3 manages purchases, has no project book; 4 a member; 5 another business;
 -- 6 a customer with access to the invoices; 7 who does the work
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address) values
-  (pg_temp.u(101), 'Documents 1399', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
+  (pg_temp.u(101), 'Documents 1401', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true, "purchases": true, "purchaseOrders": true,
      "invoiceCreditNotes": true, "services": true, "stockManagement": true, "goodsDelivery": true}',
    '{"co_owner": ["issueInvoices"], "admin": ["managePurchases"]}', 'vat_registered', 'FR40303265045', '30326504500014',
    '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas'),
-  (pg_temp.u(102), 'Elsewhere 1399', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{"standaloneInvoicing": true}', '{}',
+  (pg_temp.u(102), 'Elsewhere 1401', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{"standaloneInvoicing": true}', '{}',
    'not_subject', '', '', '', '', '', '');
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, co_owner, status, joined_at) values
