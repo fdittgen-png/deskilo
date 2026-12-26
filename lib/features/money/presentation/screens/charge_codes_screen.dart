@@ -12,6 +12,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -58,7 +59,7 @@ class _ChargeCodesTable extends ConsumerWidget {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final read = ref.watch(chargeCodesProvider(workspaceId));
-    final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: a rate not read is not named
+    final rates = ref.watch(vatRatesProvider).settled ?? const <VatRate>[]; // empty-ok: a rate not read is not named
     String amountText(int? minor) => minor == null ? '' : format.money(minor, currency: format.currencyCode);
     String state(ChargeCode c) => c.active ? '' : l10n.chargeCodeOff;
     String vat(ChargeCode c) {

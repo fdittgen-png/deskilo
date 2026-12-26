@@ -10,7 +10,16 @@ import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../domain/line_unit.dart';
 import '../domain/standalone_invoice.dart'
-    show lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHour, lineUnitMonth, lineUnitPiece, lineUnitWeek, lineUnitYear;
+    show
+        lineUnitComposerHour,
+        lineUnitDay,
+        lineUnitFlatRate,
+        lineUnitFlatRateUnEce,
+        lineUnitHour,
+        lineUnitMonth,
+        lineUnitPiece,
+        lineUnitWeek,
+        lineUnitYear;
 import 'pickable_units_provider.dart';
 
 /// What the line is for: it decides the unit a new line starts in.
@@ -21,7 +30,7 @@ enum LineUnitUse { sell, buy, receive }
 typedef LineUnitOffer = ({List<LineUnit> units, String? startUnit, String? inventoryUnit, bool restricted, bool loading, List<LineUnit> addable});
 
 /// The lump sum: what a delivery charge is one of.
-const flatRateLineUnit = LineUnit(code: lineUnitFlatRate, unEceCode: 'LS');
+const flatRateLineUnit = LineUnit(code: lineUnitFlatRate, unEceCode: lineUnitFlatRateUnEce);
 
 /// The units the app adds to the business's own on a free line, with their UN/ECE codes.
 const _appLineUnits = [

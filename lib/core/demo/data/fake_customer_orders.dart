@@ -158,7 +158,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// The lines a save of [o] keeps of the [priced] ones, its delivery charges made anew: goods that come back bring none.
-  Future<List<StandaloneLine>> _charged(DemoOrderRow o, DemoChargedDocument document, List<StandaloneLine> priced) async {
+  Future<List<StandaloneLine>> _charged(
+    DemoOrderRow o,
+    DemoChargedDocument document,
+    List<StandaloneLine> priced,
+  ) async {
     final rules = charges;
     if (rules == null || o.kind.type == OrderType.returnOrder) return priced;
     final refused = rules.refused(document, priced);
@@ -577,7 +581,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       document: _priced(workspaceId, o, rev, on: on, currency: input.header?.currency, discount: discount),
     );
     final variantsOpen = await demoVariantsOpen(linePrices, workspaceId, priced);
-    final lines = await _charged(o, (workspaceId: workspaceId, subjectId: o.subjectId, header: header, stored: rev.lines), priced);
+    final document = (workspaceId: workspaceId, subjectId: o.subjectId, header: header, stored: rev.lines);
+    final lines = await _charged(o, document, priced);
     rev
       ..orderedOn = on
       ..requestedOn = wanted

@@ -5,6 +5,5 @@
 export 'package:deskilo/features/money/domain/billing_customer.dart';
 export 'package:deskilo/features/money/domain/charge_code.dart' show ChargeCode;
 export 'package:deskilo/features/money/domain/customer_order.dart';
-export 'package:deskilo/features/money/domain/document_charge.dart';
 export 'package:deskilo/features/money/domain/line_numbering.dart';
 export 'package:deskilo/features/money/domain/sales_contribution.dart';

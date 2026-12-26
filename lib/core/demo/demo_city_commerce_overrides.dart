@@ -82,7 +82,8 @@ DemoDocumentCharges _documentCharges(Ref ref, DemoFixture fixture) {
   return DemoDocumentCharges(
     on: () => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.deliveryCharges),
     codes: (workspaceId) => ref.read(chargeCodeRepositoryProvider).list(workspaceId),
-    heldFor: (workspaceId, subjectId) => customers.policies.holdsCharges(workspaceId, SalesPolicyScope.customer, subjectId),
+    heldFor: (workspaceId, subjectId) =>
+        customers.policies.holdsCharges(workspaceId, SalesPolicyScope.customer, subjectId),
   );
 }
 

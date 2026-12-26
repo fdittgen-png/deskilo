@@ -143,7 +143,7 @@ StandaloneLine demoChargeLine(ChargeCode code, {required String currency, requir
       quantity: '1',
       unitCode: lineUnitFlatRate,
       unitLabel: lineUnitFlatRate,
-      unEceCode: 'LS',
+      unEceCode: lineUnitFlatRateUnEce,
       unitPrice: demoAmountText(code.amountMinor ?? 0, currency: currency),
       vatRateId: vatRateId,
       price: LinePrice.none,

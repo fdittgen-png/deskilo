@@ -8,7 +8,6 @@ import 'package:flutter/widgets.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../domain/charge_code.dart';
-import '../../domain/document_charge.dart';
 import '../../domain/line_numbering.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_line.dart';

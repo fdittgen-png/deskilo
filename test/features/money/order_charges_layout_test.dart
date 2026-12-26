@@ -6,7 +6,6 @@
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/customer_order_header.dart';
-import 'package:deskilo/features/money/domain/document_charge.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
 import 'package:deskilo/features/money/providers/charge_code_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;

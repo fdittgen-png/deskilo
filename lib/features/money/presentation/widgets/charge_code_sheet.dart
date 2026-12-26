@@ -11,6 +11,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -205,7 +206,7 @@ class _ChargeCodeForm {
 
   /// The rate of its own: the rates in use, and the one it has even where that was switched off since.
   Widget _rateField(AppLocalizations l10n, WidgetRef ref, VoidCallback refresh) {
-    final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: a rate not read cannot be chosen, and the save asks for one
+    final rates = ref.watch(vatRatesProvider).settled ?? const <VatRate>[]; // empty-ok: a rate not read cannot be chosen, and the save asks for one
     return AppDropdownField<String>(
       key: const ValueKey('charge-code-rate'),
       fieldKey: ChargeCodeFields.rate,

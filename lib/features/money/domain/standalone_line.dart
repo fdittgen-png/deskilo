@@ -8,6 +8,8 @@ import 'document_handover.dart';
 import 'line_price.dart';
 import 'sales_policy.dart';
 
+export 'document_charge.dart';
+
 /// One itemised line as entered. Quantities and prices stay decimal TEXT:
 /// the server reads them exactly and refuses what it cannot keep.
 class StandaloneLine {

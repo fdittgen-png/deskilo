@@ -7,7 +7,6 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/charge_code.dart';
 import 'package:deskilo/features/money/domain/customer_order_header.dart';
 import 'package:deskilo/features/money/domain/customer_quote_header.dart';
-import 'package:deskilo/features/money/domain/document_charge.dart';
 import 'package:deskilo/features/money/domain/sales_policy.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_charges.dart';

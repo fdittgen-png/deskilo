@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -107,7 +108,7 @@ class DocumentChargesBlock extends ConsumerWidget {
       null => null,
     };
     final offered = [
-      for (final code in ref.watch(chargeCodesProvider(workspaceId)).value ?? const <ChargeCode>[]) // empty-ok: the codes only offer a choice
+      for (final code in ref.watch(chargeCodesProvider(workspaceId)).settled ?? const <ChargeCode>[]) // empty-ok: the codes only offer a choice
         if (code.active && !charges.has(code.code)) code,
     ];
     return _block(context, stopped: stopped, offered: offered, labelOf: (code) => _labelOf(ref, code));
@@ -167,7 +168,7 @@ class DocumentChargesBlock extends ConsumerWidget {
 
   /// The name of the charge [code], or its word while the codes are not read.
   String _labelOf(WidgetRef ref, String code) =>
-      (ref.read(chargeCodesProvider(workspaceId)).value ?? const <ChargeCode>[]) // empty-ok: the word of the code stands for its name
+      (ref.read(chargeCodesProvider(workspaceId)).settled ?? const <ChargeCode>[]) // empty-ok: the word of the code stands for its name
           .where((c) => c.code.toLowerCase() == code.toLowerCase())
           .firstOrNull
           ?.label ??
@@ -247,7 +248,7 @@ class _ChargeRow extends ConsumerWidget {
     final format = appFormatOf(context);
     final currency = format.currencyCode;
     final small = Theme.of(context).textTheme.bodySmall;
-    final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: a rate not read is not named
+    final rates = ref.watch(vatRatesProvider).settled ?? const <VatRate>[]; // empty-ok: a rate not read is not named
     final total = row.totalMinorIn(currency);
     if (total != null) row.showTotal(minorToText(total, currency));
     String? rateOf(String? id) {
