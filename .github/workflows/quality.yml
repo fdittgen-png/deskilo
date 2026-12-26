@@ -2343,7 +2343,8 @@ jobs:
             || { echo "::error::the topology stacks did not all start"; exit 1; }
           flutter pub get
           bash scripts/topology_stacks.sh seed
-          flutter test --no-pub test/topology/three_stacks_test.dart test/topology/invoice_preview_http_test.dart test/topology/invoice_receipt_http_test.dart test/topology/booking_http_test.dart --reporter expanded | tee report-topology.log
+          # One file at a time: beside another file a test can start without its name in the log, which is searched below.
+          flutter test --no-pub --concurrency=1 test/topology/three_stacks_test.dart test/topology/invoice_preview_http_test.dart test/topology/invoice_receipt_http_test.dart test/topology/booking_http_test.dart --reporter expanded | tee report-topology.log
           grep -q 'All tests passed!' report-topology.log
           # #4159 -- the booking scenarios must have RUN: a skipped file passes
           # the line above, so each one is named, and the no-descriptor
