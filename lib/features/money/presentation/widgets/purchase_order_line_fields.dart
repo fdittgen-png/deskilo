@@ -55,7 +55,8 @@ class PurchaseOrderLineFields {
           if (held != null && gone) (held, _nameOf(held) ?? l10n.lineItemNotBought),
           for (final item in ItemOffer.toBuy(form.items)) (item.id, item.name),
         ],
-        newLabel: l10n.stockItemNewTitle,
+        // who may make services and not goods gets the form for a service, so the words say that
+        newLabel: goods == null && MoneyViewData.keepsStock(ref) ? l10n.servicesNew : l10n.stockItemNewTitle,
         onNew: makes ? () => _newItem(context, ref, goods ?? _newService) : null,
         second: makes && goods != null
             ? (

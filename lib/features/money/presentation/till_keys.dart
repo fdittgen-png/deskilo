@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/item_price.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
@@ -140,11 +141,11 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
       name,
       if (priced)
         Text(
-          price == 0
-              ? l10n.itemPriceFree
-              : item.weighed
-              ? l10n.tillKeyPrice(amount, lineUnitName(l10n, code: item.unit))
-              : amount,
+          ItemPrice.cell(
+            l10n,
+            price,
+            (_) => item.weighed ? l10n.tillKeyPrice(amount, lineUnitName(l10n, code: item.unit)) : amount,
+          ),
           key: ValueKey('till-key-price-${item.id}'),
           style: small,
           maxLines: 1,

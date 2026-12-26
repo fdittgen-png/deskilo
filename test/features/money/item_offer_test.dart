@@ -56,7 +56,7 @@ Future<void> _frames(WidgetTester tester) async {
 }
 
 /// Shows what [child] builds, with larger letters, in [locale]; [held] is what the person may do, [goods] the form for new
-/// goods where stock is kept.
+/// goods where stock is kept, [stock] whether it is kept at all.
 Future<void> _show(
   WidgetTester tester,
   Widget Function(VoidCallback refresh) child, {
@@ -64,6 +64,7 @@ Future<void> _show(
   String locale = 'en',
   Set<WorkspacePermission> held = const {},
   NewGoodsForm? goods,
+  bool stock = true,
 }) async {
   await pumpApp(
     tester,
@@ -79,8 +80,8 @@ Future<void> _show(
       servicesProvider.overrideWith((ref) async => _items),
       newGoodsFormProvider.overrideWithValue(goods),
       myPermissionsProvider.overrideWithValue(held),
-      enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement}),
-      enabledFeatureKeysProvider.overrideWithValue({WorkspaceFeature.stockManagement.name, WorkspaceFeature.purchaseAnalytics.name}),
+      enabledFeaturesSyncProvider.overrideWithValue({if (stock) WorkspaceFeature.stockManagement}),
+      enabledFeatureKeysProvider.overrideWithValue({if (stock) WorkspaceFeature.stockManagement.name, WorkspaceFeature.purchaseAnalytics.name}),
       pickableUnitsProvider.overrideWith((ref, workspaceId) => const [LineUnit(code: 'piece')]),
       itemOrderUnitsProvider.overrideWith(
         (ref, key) async => const ItemOrderUnits(units: [LineUnit(code: 'piece')], defaultUnit: 'piece', inventoryUnit: 'piece'),
@@ -214,6 +215,24 @@ void main() {
       await _frames(tester);
       expect(_key('purchase-order-item-new-0'), item);
       expect(_key('purchase-order-service-new-0'), service);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('who makes services and not goods is offered a "New service" where stock is kept, a "New item" where it is not', (tester) async {
+    final l = await AppLocalizations.delegate.load(const Locale('en'));
+    for (final (stock, words, never) in [(true, l.servicesNew, l.stockItemNewTitle), (false, l.stockItemNewTitle, l.servicesNew)]) {
+      final form = _order(null);
+      await _show(
+        tester,
+        (refresh) => PurchaseOrderLinesEditor(form: form, asTable: false, refresh: refresh),
+        held: const {WorkspacePermission.manageServices},
+        stock: stock,
+      );
+      await tester.tap(_key('purchase-order-item-0'));
+      await _frames(tester);
+      expect(find.descendant(of: _key('purchase-order-item-new-0'), matching: find.text(words), matchRoot: true), findsWidgets, reason: 'stock kept: $stock');
+      expect(find.text(never), findsNothing, reason: 'stock kept: $stock');
       await tester.pumpWidget(const SizedBox());
     }
   });
