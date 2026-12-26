@@ -319,11 +319,12 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return id;
   }
 
-  /// Refuses the first line of [draft] the server would not take, naming its field.
+  /// Refuses the first line of [draft] the server would not take, naming its field. An order book that was given no
+  /// catalogue cannot tell which items exist and takes each as named.
   void _checkLines(PurchaseOrderDraft draft) {
     final items = {for (final s in services()) s.id};
     for (final (i, l) in draft.lines.indexed) {
-      if (l.serviceId case final item? when !items.contains(item)) {
+      if (l.serviceId case final item? when items.isNotEmpty && !items.contains(item)) {
         throw demoFieldRefused('lines[$i].service_id', 'unknown', 'unknown item');
       }
       if (l.serviceId == null && l.description.trim().isEmpty) {
