@@ -17,6 +17,7 @@ import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
+import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -51,7 +52,21 @@ VatDeclaration _may(String currency) => VatDeclaration(
   createdAt: DateTime.utc(2026, 6, 2),
 );
 
+/// The till's count as the test sets it; nothing was sold unless it says so.
+class _Till implements TillSalesLeftOutReader {
+  List<TillSalesLeftOut> left = const [];
+  final asked = <TillSalesPeriod>{};
+
+  @override
+  Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
+    asked.add(period);
+    return left;
+  }
+}
+
 void main() {
+  late _Till till;
+  setUp(() => till = _Till());
   late FakePurchaseRepository purchases;
   late TaxesUnderTest taxes;
 
@@ -91,6 +106,7 @@ void main() {
         vatReturnBoxesProvider.overrideWith((ref, id) async => (declaration: _may('EUR'), boxes: const <VatBoxDocuments>[])),
         sitesProvider.overrideWith((ref) async => const [Site(id: 's1', workspaceId: 'ws-1', name: 'Studio', isDefault: true)]),
         periodCheckReaderProvider.overrideWithValue(ScriptedPeriodCheck([periodAnswer()])),
+        tillSalesLeftOutReaderProvider.overrideWithValue(till),
       ],
     );
     if (!theReturn) await tap(tester, 'period-check-run');
@@ -98,6 +114,21 @@ void main() {
 
   for (final theReturn in const [true, false]) {
     group(theReturn ? 'the page of the return' : 'the check of the period', () {
+      for (final width in [390.0, 1440.0]) {
+        testWidgets('says the sales at the till that are missing, at ${width.toInt()}', (tester) async {
+          tester.view
+            ..physicalSize = Size(width, 900)
+            ..devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          till.left = [(currency: 'EUR', sales: 40, salesMinor: 12970, corrections: 0, correctionsMinor: 0)];
+          await show(tester, theReturn: theReturn);
+          expect(find.textContaining('40 sales at the till'), findsOneWidget);
+          expect(till.asked, {
+            (workspaceId: 'ws-1', from: DateTime(2026, 5), to: DateTime(2026, 5, 31), issuerSiteId: theReturn ? null : 's1'),
+          });
+        });
+      }
+
       testWidgets('names a bill left out and one without a date, and leads from each to its VAT', (tester) async {
         leaveOut('OUT');
         purchases.held.add(supplierBill('DATE', null, [billLine(6000, 1000, 20, 1000)]));

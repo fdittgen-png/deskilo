@@ -8,7 +8,7 @@ import 'package:deskilo/core/demo/data/till/demo_till_sales_left_out.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test("the Saturday of the front counter: twenty sales, 852.39; none on the Sunday, none at another site", () async {
+  test("the Saturday of the front counter: twenty sales, 821.34 as its day report has it; none on the Sunday, none at another site", () async {
     final till = seedDemoSaturday(
       DemoTill(
         country: 'FR',
@@ -24,7 +24,7 @@ void main() {
       defaultSite: () async => 'main',
     );
     final saturday = DateTime(2026, 6, 13);
-    const said = (currency: 'EUR', sales: 20, salesMinor: 85239, corrections: 0, correctionsMinor: 0);
+    const said = (currency: 'EUR', sales: 20, salesMinor: 82134, corrections: 0, correctionsMinor: 0);
     expect(await reader.read((workspaceId: 'w', from: saturday, to: saturday, issuerSiteId: null)), [said]);
     expect(await reader.read((workspaceId: 'w', from: saturday, to: saturday, issuerSiteId: 'main')), [said]);
     expect(await reader.read((workspaceId: 'w', from: saturday, to: saturday, issuerSiteId: 'other')), isEmpty);
