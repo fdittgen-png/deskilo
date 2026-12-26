@@ -6276,6 +6276,7 @@ const Set<String> uiKeys = {
   'setup-employees-roles',
   'setup-goal-answer',
   'setup-goal-change',
+  'setup-goal-choices',
   'setup-goal-count',
   'setup-goal-now',
   'setup-goal-question',

@@ -275,7 +275,8 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
   final Map<String, String> firstGoals = {};
 
   @override
-  Future<void> chooseFirstGoal(String workspaceId, SetupGoal? goal) async => firstGoals[workspaceId] = goal?.code ?? 'none';
+  Future<void> chooseFirstGoal(String workspaceId, SetupGoal? goal) async =>
+      firstGoals[workspaceId] = goal?.code ?? 'none';
 
   /// How often [setupStatus] was asked.
   int statusReads = 0;
