@@ -44,6 +44,7 @@
   "bookingStartedKeepsPlace": "Eine begonnene Buchung behält ihren Platz.",
   "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lassen sich ihr Platz und ihre Zeiten noch nicht ändern.",
   "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie neu für einen anderen Platz oder für mehr Zeit.",
+  "bookingRentedByBusiness": "Diese Buchung ist ein gemieteter Raum. Das vermietende Unternehmen ändert oder beendet sie.",
   "bookingRentedKeepsPlace": "Diese Buchung ist ein vermieteter Raum: Die Miete gilt für diesen Platz, deshalb ändert sie das vermietende Unternehmen.",
   "bookingRentedFloorClosed": "Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit."
 }

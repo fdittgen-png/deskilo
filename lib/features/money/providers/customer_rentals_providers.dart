@@ -15,7 +15,6 @@ final mayInvoiceRentalsProvider = Provider<bool>(
   (ref) =>
       ref.watch(enabledFeaturesSyncProvider).containsAll(const [
         WorkspaceFeature.spaceRental,
-        WorkspaceFeature.billingCustomers,
         WorkspaceFeature.standaloneInvoicing,
       ]) &&
       ref.watch(myPermissionsProvider).containsAll(const [

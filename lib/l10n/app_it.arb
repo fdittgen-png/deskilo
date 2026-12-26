@@ -4954,6 +4954,7 @@
       }
     }
   },
+  "bookingRentedByBusiness": "Questa prenotazione è uno spazio in affitto. L'azienda che lo affitta la modifica o la conclude.",
   "bookingRentedFloorClosed": "Questo posto si trova su un piano che l'azienda prende in affitto e non è aperto a questa prenotazione. Scelga un altro posto o un altro momento.",
   "bookingRentedKeepsPlace": "Questa prenotazione è uno spazio in affitto: il canone vale per questo posto, quindi la modifica l'azienda che lo affitta.",
   "bookingReservedSpaceWhen": "{space} prenotato: {when}.",
@@ -7900,6 +7901,8 @@
   "deskCustomerBookingCancelledLate": "Annullata in ritardo",
   "deskCustomerBookingUnnamed": "Sessione",
   "deskCustomerBookingsNone": "Nessuna prenotazione di sessioni per ora.",
+  "deskCustomerDetails": "Indirizzo e dati fiscali",
+  "deskCustomerDetailsOwn": "Questa persona ha un account e tiene indirizzo e codice fiscale nel proprio profilo.",
   "deskCustomerTabHolds": "Cosa possiede",
   "deskCustomersChipHolding": "Possiede qualcosa",
   "deskCustomersColHolds": "Possiede",
@@ -11611,7 +11614,7 @@
   },
   "featureSpaceQrCodes": "Codici QR degli spazi",
   "featureSpaceQrCodesDesc": "Schede QR stampabili per postazione, tavolo, ufficio e piano — da scansionare per prenotare o fare check-in.",
-  "featureSpaceRentalDesc": "Noleggia un piano, un ufficio, un tavolo o un posto della sua attività a un cliente fatturato, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, è addebitato al cliente.",
+  "featureSpaceRentalDesc": "Noleggia un piano, un ufficio, un tavolo o un posto della sua attività a un cliente o a un membro, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, gli è addebitato.",
   "featureSpaceRentalTitle": "Affitto di spazi",
   "featureStandaloneInvoicingDesc": "Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Apre anche i progetti: il tempo, le vendite e gli acquisti del lavoro per un cliente. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.",
   "@featureStandaloneInvoicingDesc": {
@@ -31558,7 +31561,7 @@
   "spaceRentalBandRange": "{from}–{to}",
   "spaceRentalBandsOverlap": "Due fasce di prezzo di questo spazio si sovrappongono per la stessa unità. Fai iniziare ogni fascia dopo la fine della precedente.",
   "spaceRentalChoosePlace": "Scelga che cosa affitta.",
-  "spaceRentalCustomerGone": "Questo cliente è archiviato o non è più un cliente di fatturazione.",
+  "spaceRentalCustomerGone": "Questa persona è archiviata o non è più registrata qui.",
   "spaceRentalDates": "{count, plural, one{{count} data} other{{count} date}}",
   "spaceRentalDatesNoPrice": "Nessuna tariffa d’affitto per questa durata il: {dates}",
   "spaceRentalDatesTaken": "{taken, plural, one{{taken} data su {all} è occupata} other{{taken} date su {all} sono occupate}}: {dates}",
@@ -31595,7 +31598,7 @@
   "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
   "spaceRentalOpenRentedRooms": "Aprire le sale in affitto",
   "spaceRentalOwnFloor": "Il piano è nostro",
-  "spaceRentalPageHint": "Affitti uno spazio, un piano o un’intera sede a un cliente e veda il prezzo prima di confermare.",
+  "spaceRentalPageHint": "Affitti uno spazio, un piano o un’intera sede a un cliente o a un membro e veda il prezzo prima di confermare.",
   "spaceRentalPageTitle": "Spazi e affitti",
   "spaceRentalPastDay": "Scelga oggi o un giorno successivo.",
   "spaceRentalPerHalfDay": "Per mezza giornata",

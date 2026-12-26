@@ -65,6 +65,14 @@ DocumentCustomers documentCustomers(WidgetRef ref, List<BillingParty> parties, S
   );
 }
 
+/// The name the customer or member [subjectId] is shown under wherever they are chosen; the words for a missing one where
+/// the business has none.
+String documentCustomerShownName(WidgetRef ref, String workspaceId, String subjectId) {
+  final read = documentParties(ref, workspaceId);
+  final parties = read.hasValue ? read.requireValue : const <BillingParty>[];
+  return customerNameText(ref.context.l10n, documentCustomers(ref, parties, subjectId).chosen!.name);
+}
+
 /// Name, address and VAT number of the buyer [subjectId], and "Change".
 class DocumentBuyer extends ConsumerWidget {
   const DocumentBuyer({

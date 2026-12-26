@@ -14,6 +14,8 @@
 // exists so the app can show and edit it, never so it can grant.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'member.dart';
+
 class ManagedAccess {
   const ManagedAccess({
     this.roles = const {},
@@ -42,6 +44,15 @@ class ManagedAccess {
       ? roles.contains(role)
       : (role == roleOwner || role == roleAdmin);
 
+  /// Whether [reader] may keep the profile this rule belongs to: an active member who has one of its roles, or whom it
+  /// names. The server decides (`can_manage_managed_profile`); this mirror only says whether a page offers the profile, so
+  /// that nobody has to read it, which the server writes down, to find that out.
+  bool allows(Member reader) =>
+      reader.status == MemberStatus.active &&
+      ((hasRole(roleOwner) && reader.actsAsOwner) ||
+          (hasRole(roleAdmin) && reader.isAdmin) ||
+          memberIds.contains(reader.id));
+
   ManagedAccess withRole(String role, {required bool on}) => ManagedAccess(
         roles: {
           ...narrowed ? roles : const {roleOwner, roleAdmin},
@@ -66,7 +77,10 @@ class ManagedAccess {
     final roles = r.json['roles'];
     final members = r.json['members'];
     return ManagedAccess(
-      roles: {for (final role in r.listOrAbsent('roles')) '$role'},
+      // people named without a word about the roles leave the roles as they were: the server reads it so
+      roles: roles is! List && members is List
+          ? const {roleOwner, roleAdmin}
+          : {for (final role in r.listOrAbsent('roles')) '$role'},
       memberIds: {for (final m in r.listOrAbsent('members')) '$m'},
       // A rule exists the moment either key is present: an EMPTY roles
       // list is a statement ("no role, only these people"), not silence.
