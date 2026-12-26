@@ -84,6 +84,15 @@ Grouping businesses leaves every money rule where it is.
 - One function writes into another business: an invoice issued to a linked
   customer is put into that business's inbox, and a person there decides
   what becomes of it.
+- Two linked businesses may keep one order, each with its own document. The
+  payload is the only thing shared: reference, dates, currency, net total
+  and lines (id, description, quantity, unit, net unit price, the seller's
+  article code, whether it is a service). One side proposes a document it has
+  sent or confirmed; the other accepts it, and its own save makes its own
+  document with its own rights, VAT and number, or sends it back with a
+  reason. Everything else stays with each side: customer, margin, cost,
+  notes, approvals, people and the books. The contract is in
+  `docs/domain/contracts/sales-order.md`.
 - New definers read across businesses (the overview, the list of houses).
   Each checks the caller's right house by house; none trusts the
   organisation as a right.

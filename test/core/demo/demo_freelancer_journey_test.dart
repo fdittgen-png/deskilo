@@ -60,8 +60,9 @@ void main() {
     today = fixture.seededAt;
   });
 
+  // the first quote it sent; the one after it waits at the reference business
   Future<CustomerQuote> theQuote() async =>
-      (await stores.customerQuotes.quotes(demoFreelancerSpaceId)).single;
+      (await stores.customerQuotes.quotes(demoFreelancerSpaceId)).last;
 
   test('Bruno owns the business and its other members are customers without an account', () {
     final owner = DemoPersona.member.person;
