@@ -3649,6 +3649,8 @@ Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección po
 
 Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
 
+**Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
+
 **Grupos de clientes.** Clasifique a sus clientes en grupos propios: abra **Ajustes**, luego **Datos maestros**, luego **Grupos de clientes**, toque **Nuevo grupo** e indique un **Código** (20 caracteres como máximo, nunca dos iguales) y un **Nombre**. En cuanto hay un grupo, el formulario de un cliente ofrece **Grupo de clientes**, y la lista tiene un filtro por grupo que muestra solo sus clientes. Un grupo que ya no hace falta se archiva: permanece en los clientes que lo tienen y no se asigna a ningún otro, hasta que **Recuperar** lo ofrece de nuevo. Crear y cambiar grupos requiere el derecho de gestionar clientes facturados.
 
 **Otras direcciones.** La ficha de un cliente muestra, en **Otras direcciones**, los lugares que guarda además de la dirección de facturación, como un almacén o una segunda tienda. Elija **Nueva dirección** e indique el **Nombre de la dirección**, el **Destinatario**, la dirección postal, el país y, si hace falta, un teléfono y una nota. Active **Predeterminada para entregas** en aquella a la que suelen ir las mercancías: un cliente tiene como máximo una predeterminada, y una nueva la sustituye. **Archivar** conserva la dirección en la ficha, marcada como **Archivado**; una predeterminada archivada deja al cliente sin ninguna, y **Recuperar** devuelve la dirección sin hacerla de nuevo la predeterminada. Estas direcciones nunca cambian una factura: esta nombra la dirección de facturación del cliente. Añadirlas y cambiarlas requiere el derecho de gestionar clientes facturados.
@@ -5299,7 +5301,8 @@ Usted quiere activar o desactivar una sola función.
 
 - Active una función y aparece cada parte de ella: la pestaña, el botón, el enlace. Desactívela y no queda ninguna, ni siquiera un enlace guardado.
 - Una función que necesita otra queda bajo ella con **Requiere** y dice **Esperando a la función de arriba: actívela y esta vuelve a funcionar.** mientras la principal está desactivada. Su propia elección se conserva.
-- Activar una función también puede activar lo que necesita. La app se lo indica.
+- Activar una función también puede activar lo que necesita, aunque esté en otro lugar de la lista. Una sola pregunta lo nombra todo antes, y un sí lo activa.
+- Si una función con la que trabaja necesita otra que se desactivó, una línea de esta página propone activarla o desactivar también la función. Hasta que elija, todo funciona como antes.
 - Una función en **Alfa** le pide confirmar primero: puede cambiar y tiene límites conocidos. Una función **Beta** lleva una pequeña marca y se activa enseguida.
 - Para activar varias de una vez, pulse **Activar juntas**, márquelas y pulse **Activar**. Todas se activan en un paso, con lo que necesitan, o ninguna.
 - Lo que ya está hecho se queda hecho. Una factura emitida mientras una función estaba activada conserva lo que dice.
@@ -10172,7 +10175,7 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 **Conviene saber**
 
 - Un espacio nuevo arranca con un conjunto sensato de funciones activadas; no tiene que decidir una por una. Desactivar una función solo detiene lo nuevo y no borra nada.
-- Una función que depende de otra la activa consigo, y la pantalla indica qué se ha activado. Véase [Un interruptor de función](help:user.features.switch).
+- Una función que depende de otra la activa consigo, tras una pregunta que nombra todo lo que se activa. Véase [Un interruptor de función](help:user.features.switch).
 - Las funciones marcadas como alfa piden su consentimiento al activarlas. Las funciones en beta llevan una pequeña marca y no preguntan nada.
 
 **Véase también:** [Activar y desactivar funciones](help:user.features.processes)
@@ -10571,7 +10574,7 @@ Todo lo demás es Plataforma y está desactivado: quiosco y credenciales, varias
 
 Usted quiere activar algo con la seguridad de que funciona, o desactivar algo sin romper lo que depende de ello.
 
-Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanzas**; **Recordatorios de pago** necesita **Facturas**; **Recordatorios de pago automáticos** necesita **Recordatorios de pago**; **Declaraciones de IVA** necesita **Gestión del IVA**, que a su vez necesita **Facturas**. En la lista de **Interruptores**, una función que necesita otra muestra **Requiere** seguido del nombre de su función de origen.
+Muchas funciones cuelgan de otra. **Pagos en línea** necesita **Pestaña Finanzas**; **Recordatorios de pago** necesita **Facturas**; **Recordatorios de pago automáticos** necesita **Recordatorios de pago**; **Declaraciones de IVA** necesita **Gestión del IVA**, que a su vez necesita **Facturas**. En la lista de **Interruptores**, una función que necesita otra muestra **Requiere** seguido de los nombres de lo que necesita.
 
 *Qué hace la aplicación*
 
@@ -12252,7 +12255,7 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 
 | Protección | Qué detecta | Dónde se ve |
 |---|---|---|
-| Una función que necesita otra | Una función no puede funcionar sin la que necesita. Activar una función activa la función de la que depende y nombra lo que se ha activado. Desactivar la función de la que otras dependen retiene las dependientes y conserva su propia elección. | **Funciones**: el flujo de activación con su vista previa, **Requiere…** y *Esperando la función de arriba* |
+| Una función que necesita otra | Una función no puede funcionar sin la que necesita. Activar una función activa lo que necesita, tras una pregunta que lo nombra todo. Desactivar la función de la que otras dependen retiene las dependientes y conserva su propia elección. | **Funciones**: el flujo de activación con su vista previa, **Requiere…** y *Esperando la función de arriba* |
 | Un proceso retenido | Una función que está activada pero espera algo que está desactivado. | **Funciones**, vista **Procesos**: el estado **Requiere atención** y su filtro |
 | La lista de preparación | Una línea por ámbito del espacio, con su estado, quién actúa y dónde se configura. Ámbitos: **Días de apertura, zona horaria y moneda**, **Puestos reservables en el plano**, **Planes de membresía y tarifas**, **Invitar a los primeros miembros**, **Cómo pagan los miembros**, **Roles y quién valida las solicitudes**, **Exportación y recuperación**, **Lo que pueden hacer los miembros**, **Datos que necesitan sus funciones (identidad, banco, plataformas)**, **Una primera reserva** y, cuando proceda, **La identidad legal y la dirección del espacio** (solo con **Facturas** activada), **Servidor y versión de la base de datos** y **Acceso de asistentes (opcional)** (este último solo con la interfaz MCP activada). | **Configuración de este espacio**, en la parte superior de [Espacio](app:/workspace-settings?section=business) |
 | La línea que impide una primera reserva | Los ámbitos que la lista marca como **Necesario para una primera reserva**: una zona horaria, una moneda, un día laborable abierto, un puesto, miembros que tengan **Reservar y usar las reservas** (un espacio nuevo no les concede nada) y, cuando una regla de validación de cualquier tipo pide más validadores de los que existen, esos validadores. Lo demás es opcional y se puede dejar a un lado con **Más adelante**. | *Antes de que nadie pueda reservar aquí*, en la tarjeta Primeros pasos de [Reservar](app:/reserve) |

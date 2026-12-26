@@ -180,7 +180,6 @@
   "featureUsageInvoicesDesc": "Ist ein Monat vorbei, wird getrennt berechnet, was er über das Abo hinaus gekostet hat — Mehrverbrauch, Zubehör, Leistungen. Aus: Das bleibt auf der Monatsrechnung.",
   "featureInvoiceSettlementTitle": "Rechnungen zusammenfassen",
   "featureInvoiceSettlementDesc": "Mehrere offene Rechnungen eines Mitglieds lassen sich zu einer zusammenfassen, die es bezahlt. Die Originale bleiben im Archiv, Position für Position nachvollziehbar, und werden nicht mehr einzeln angemahnt.",
-  "featureAlsoEnabled": "Ebenfalls eingeschaltet: {features}",
   "featureAlsoEnables": "Das schaltet außerdem {features} ein",
   "featureHeldBack": "Wartet auf die Funktion darüber — schalten Sie sie ein, dann wirkt auch diese wieder.",
   "featureMessageGesturesDesc": "Wischen Sie eine Nachricht nach rechts, um sie in Ihrer Antwort zu zitieren; nach links, um Ihre eigene Nachricht zurückzunehmen, solange sie niemand gelesen hat — nach einer Bestätigung. Aus: Nachrichten werden durch langes Drücken gelöscht.",

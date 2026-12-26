@@ -74,6 +74,7 @@ class _Kinds implements BusinessKindRepository {
 
 /// The profile 0834 seeds for the freelancer: no provider, no messages.
 const _freelancer = {
+  'standaloneInvoicing': true,
   'placeBooking': false,
   'moneyTab': true,
   'services': true,

@@ -485,17 +485,8 @@
   "@featureInvoiceSettlementDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
-  "featureAlsoEnabled": "Also switched on: {features}",
   "featureAlsoEnables": "Switching this on also enables {features}",
   "featureHeldBack": "Waiting on the feature above — switch that on and this one works again.",
-  "@featureAlsoEnabled": {
-    "description": "Snack naming the dependencies switched on with a feature (#800)",
-    "placeholders": {
-      "features": {
-        "type": "String"
-      }
-    }
-  },
   "@featureAlsoEnables": {
     "description": "Subtitle note: what this switch would also enable (#800)",
     "placeholders": {

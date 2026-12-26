@@ -4276,8 +4276,29 @@
   "billingCustomerLinkNone": "Non lié à une entreprise.",
   "billingCustomerLinkSend": "Demander à l’entreprise",
   "billingCustomerLinkTarget": "Ce code n’ouvre aucune demande : il est peut-être mal saisi, utilisé, expiré ou révoqué, ou celui de votre propre entreprise. Demandez un nouveau code à l’entreprise. Rien n’a été enregistré.",
+  "billingCustomerMakeMember": "En faire un membre",
+  "billingCustomerMakeMemberFinal": "Il n’est pas possible de revenir en arrière ici.",
+  "billingCustomerMakeMemberGets": "Ce client apparaît parmi les membres comme tout membre. Vous pouvez lui donner une formule et l’inviter.",
+  "billingCustomerMakeMemberStays": "Son numéro, ses factures, ses cartes et ses réservations restent. Les factures gardent l’adresse de cette fiche client.",
+  "billingCustomerMakeMemberTitle": "Faire de {name} un membre",
   "billingCustomerManage": "Gérer",
+  "billingCustomerMemberAccessAsk": "Cet accès reste-t-il une fois le client devenu membre ?",
+  "billingCustomerMemberAccessEnd": "Mettre fin à l’accès",
+  "billingCustomerMemberAccessEndNote": "Qui avait l’accès ne voit plus aucune facture de cette fiche. Ce que cette personne achète ensuite en ligne figure sur une fiche à elle.",
+  "billingCustomerMemberAccessKeep": "Garder l’accès",
+  "billingCustomerMemberAccessKeepNote": "Qui a l’accès continue de voir les factures et les paiements de cette fiche, jamais ce que le membre utilise.",
+  "billingCustomerMemberAccessMissing": "Dites d’abord si l’accès reste ou prend fin.",
+  "billingCustomerMemberAccessOpen": "Quelqu'un a accès aux factures de ce client. Indiquez d'abord si cet accès reste ou prend fin.",
+  "billingCustomerMemberAccessWaiting": "Une invitation encore ouverte",
+  "billingCustomerMemberAccessWho": "Accès aux factures aujourd’hui",
+  "billingCustomerMemberAlready": "Ce client est déjà membre, ou ne fait plus partie des vôtres. La fiche a été relue.",
+  "billingCustomerMemberArchived": "Ce client est archivé. Rétablissez-le d'abord, puis faites-en un membre.",
+  "billingCustomerMemberIs": "Ce client est membre. Ses factures gardent l’adresse de cette fiche.",
   "billingCustomerMemberMark": "Membre",
+  "billingCustomerMemberMetOnce": "Ce client n'a été ajouté que pour une commande. Gardez-le d'abord comme client, puis faites-en un membre.",
+  "billingCustomerMemberPage": "Ouvrir la page du membre",
+  "billingCustomerMemberPageFailed": "Le client est maintenant membre, mais sa page n’a pas pu s’ouvrir. Ouvrez-la depuis cette fiche.",
+  "billingCustomerMemberReadAgain": "Ce client a changé depuis que vous avez ouvert la fiche. Elle a été relue : vérifiez-la, puis confirmez encore une fois.",
   "billingCustomerNameNeeded": "Saisissez une société ou un nom.",
   "billingCustomerNewTitle": "Nouveau client facturé",
   "billingCustomerNotAllowed": "Vous ne pouvez pas gérer les clients facturés ici. Rien n'a été enregistré.",
@@ -10848,7 +10869,6 @@
   "featureAdminLevelAssignDesc": "Les admins attribuent des réservations de niveau aux membres. Le propriétaire le peut toujours.",
   "featureAdminSeatBlocking": "Les admins peuvent bloquer des places",
   "featureAdminSeatBlockingDesc": "Les admins marquent des places comme non réservables pour maintenance. Le propriétaire le peut toujours.",
-  "featureAlsoEnabled": "Également activé : {features}",
   "featureAlsoEnables": "Activer ceci active aussi {features}",
   "featureAssetRegisterDesc": "Les équipements durables que l'espace achète, tenus à part des achats courants : chaque acquisition est un candidat jusqu'à ce que la personne qui gère la comptabilité décide si elle est immobilisée ou passée en charge, et à quelle date elle est entrée en service. Désactivé : les achats restent tels quels et aucun équipement n'est enregistré.",
   "@featureAssetRegisterDesc": {
@@ -10951,6 +10971,7 @@
   "featureClientRecordsTitle": "Dossiers clients",
   "featureCoOwner": "Copropriétaires",
   "featureCoOwnerDesc": "Nommer des copropriétaires : permissions de propriétaire immédiates (actif) ou succession en attente (passif).",
+  "featureComesOnWith": "{feature} : s’active avec {needs}",
   "featureConfigurableSettingsDesc": "Limites, délais et valeurs par défaut que l'on modifie dans l'application sans attendre une version : l'opérateur fixe les valeurs par défaut, les administrateurs d'un espace les leurs.",
   "@featureConfigurableSettingsDesc": {
     "description": "#2484 settings: Feature description."
@@ -11385,6 +11406,7 @@
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
+  "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
   "featureNeedsNewerInstallation": "Cette installation est trop ancienne pour cette fonction. Elle a besoin de {feature} à partir du schéma {since} ; demandez à la personne qui gère le serveur de le mettre à jour.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11807,6 +11829,8 @@
   "featureSurfaceSettingsHint": "La configuration de l'espace lui-même.",
   "featureSwitchOffTitle": "Désactiver {feature} ?",
   "featureSwitchOffWaits": "Ces fonctionnalités restent activées mais attendent son retour : {features}.",
+  "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
+  "featureSwitchOnTitle": "Activer {feature} ?",
   "featureTaskRecorderDesc": "Permet d'enregistrer les étapes d'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d'exporter un fichier sans aucune valeur saisie. Rien n'est envoyé. Désactivé : personne n'enregistre ici.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -27780,7 +27804,7 @@
   "searchWordsFunctionAccountingExportProfiles": "expert-comptable, comptabilité, fec",
   "searchWordsFunctionBadgeSignIn": "carte, clé, accès",
   "searchWordsFunctionBankImport": "compte bancaire, virement, frais bancaires, commission bancaire, agios, frais de carte, terminal de paiement, intérêts, à éclaircir, paiement non identifié",
-  "searchWordsFunctionBillingCustomers": "carnet, répertoire, fichier client",
+  "searchWordsFunctionBillingCustomers": "carnet, répertoire, fichier client, faire un membre",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google agenda",
   "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",

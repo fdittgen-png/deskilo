@@ -14,7 +14,7 @@ insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_co
 select pg_temp.u(n),'00000000-0000-0000-0000-000000000000','authenticated','authenticated',
        'studio3641-'||n||'@example.test','',now(),now(),now() from generate_series(1, 2) n;
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,feature_flags) values
- (pg_temp.u(101),'Studio','FR','EUR','Europe/Paris',pg_temp.u(1),'{"services":true,"sessions":true,"sessionPasses":true}'),
+ (pg_temp.u(101),'Studio','FR','EUR','Europe/Paris',pg_temp.u(1),'{"services":true,"sessions":true,"sessionPasses":true,"invoiceCreditNotes":true,"standaloneInvoicing":true}'),
  (pg_temp.u(102),'No sessions','FR','EUR','Europe/Paris',pg_temp.u(1),'{"services":true,"sessions":false}');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values
  (pg_temp.u(201),pg_temp.u(101),pg_temp.u(1),true,true,'active'),

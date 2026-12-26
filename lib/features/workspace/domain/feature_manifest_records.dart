@@ -76,6 +76,8 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     surface: FeatureSurface.money,
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.billingCustomers,
+    // a customer's code stands for an article of the stock
+    alsoNeeds: {WorkspaceFeature.stockManagement},
     defaultOn: false,
     since: 1399,
   ),

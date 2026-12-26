@@ -1,0 +1,5 @@
+# restates feature_effective_in (1277, patched by 1288) from its snapshot (supabase/schema/functions, pg_get_functiondef of the
+# replayed schema), which carries the patch: no key is off, like an unknown one. Against it the change is what a function
+# needs beside its parent, and the limit on the steps in all. pgTAP 956 compares it with the rule of before, no key and a
+# chain at the limit included; 1409 runs the needs, the mark and a circle over a need.
+feature_effective_in@1409

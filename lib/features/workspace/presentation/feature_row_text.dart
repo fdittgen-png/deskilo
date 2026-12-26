@@ -12,8 +12,12 @@ import 'feature_names.dart';
 FeatureRowText featureRowText(AppLocalizations l10n, FeatureManifestEntry entry) => (
   name: featureName(l10n, entry.feature),
   description: featureDescription(l10n, entry.feature),
-  requires: switch (entry.requires) {
-    final parent? => l10n.featureRequires(featureName(l10n, parent)),
-    null => null,
+  requires: switch (featureStandsOnNames(l10n, entry)) {
+    '' => null,
+    final names => l10n.featureRequires(names),
   },
 );
+
+/// What [entry] stands on directly, by name: its parent and then what else it needs; empty for a function on its own.
+String featureStandsOnNames(AppLocalizations l10n, FeatureManifestEntry entry) =>
+    [?entry.requires, ...entry.alsoNeeds].map((f) => featureName(l10n, f)).join(', ');

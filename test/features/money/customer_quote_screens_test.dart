@@ -948,6 +948,8 @@ void main() {
         extra: [
           customerOrderRepositoryProvider.overrideWithValue(orders),
           enabledFeaturesSyncProvider.overrideWithValue({
+            WorkspaceFeature.standaloneInvoicing,
+            WorkspaceFeature.billingCustomers,
             WorkspaceFeature.customerQuotes,
             if (ordersOn) WorkspaceFeature.salesOrders,
           }),

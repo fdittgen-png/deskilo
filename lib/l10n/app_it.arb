@@ -4276,8 +4276,29 @@
   "billingCustomerLinkNone": "Non collegato a un’azienda.",
   "billingCustomerLinkSend": "Chiedi all’azienda",
   "billingCustomerLinkTarget": "Questo codice non apre alcuna richiesta: potrebbe essere scritto male, usato, scaduto o revocato, oppure essere della Sua azienda. Chieda un nuovo codice all’azienda. Non è stato salvato nulla.",
+  "billingCustomerMakeMember": "Rendi membro",
+  "billingCustomerMakeMemberFinal": "Qui non si può annullare.",
+  "billingCustomerMakeMemberGets": "Compare tra i membri come ogni membro. Lei può assegnare un piano e inviare un invito.",
+  "billingCustomerMakeMemberStays": "Numero, fatture, carnet e prenotazioni restano. Le fatture mantengono l’indirizzo di questa scheda cliente.",
+  "billingCustomerMakeMemberTitle": "Rendi {name} un membro",
   "billingCustomerManage": "Gestire",
+  "billingCustomerMemberAccessAsk": "Questo accesso resta quando il cliente è un membro?",
+  "billingCustomerMemberAccessEnd": "Termina l’accesso",
+  "billingCustomerMemberAccessEndNote": "Chi aveva l’accesso non vede più nessuna fattura di questa scheda. Ciò che questa persona compra poi online sta su una scheda propria.",
+  "billingCustomerMemberAccessKeep": "Mantieni l’accesso",
+  "billingCustomerMemberAccessKeepNote": "Chi ha l’accesso continua a vedere le fatture e i pagamenti di questa scheda, mai ciò che il membro usa.",
+  "billingCustomerMemberAccessMissing": "Dica prima se l’accesso resta o termina.",
+  "billingCustomerMemberAccessOpen": "Qualcuno ha accesso alle fatture di questo cliente. Indichi prima se l'accesso resta o termina.",
+  "billingCustomerMemberAccessWaiting": "Un invito ancora aperto",
+  "billingCustomerMemberAccessWho": "Accesso alle fatture oggi",
+  "billingCustomerMemberAlready": "Questo cliente è già un membro, o non è più tra i Suoi. La scheda è stata riletta.",
+  "billingCustomerMemberArchived": "Questo cliente è archiviato. Lo ripristini prima, poi lo faccia diventare membro.",
+  "billingCustomerMemberIs": "Questo cliente è un membro. Le sue fatture mantengono l’indirizzo di questa scheda.",
   "billingCustomerMemberMark": "Membro",
+  "billingCustomerMemberMetOnce": "Questo cliente è stato aggiunto per un solo ordine. Lo tenga prima come cliente, poi lo faccia diventare membro.",
+  "billingCustomerMemberPage": "Apri la pagina del membro",
+  "billingCustomerMemberPageFailed": "Il cliente ora è un membro, ma la sua pagina non si è aperta. La apra da questa scheda.",
+  "billingCustomerMemberReadAgain": "Questo cliente è cambiato da quando Lei ha aperto la scheda. È stata riletta: la controlli e confermi di nuovo.",
   "billingCustomerNameNeeded": "Inserire un'azienda o un nome.",
   "billingCustomerNewTitle": "Nuovo cliente fatturato",
   "billingCustomerNotAllowed": "Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.",
@@ -10848,7 +10869,6 @@
   "featureAdminLevelAssignDesc": "Gli admin assegnano prenotazioni di piano ai membri. Il proprietario può sempre.",
   "featureAdminSeatBlocking": "Gli admin possono bloccare i posti",
   "featureAdminSeatBlockingDesc": "Gli admin contrassegnano i posti come non prenotabili per manutenzione. Il proprietario può sempre.",
-  "featureAlsoEnabled": "Attivato anche: {features}",
   "featureAlsoEnables": "Attivando questa si abilita anche {features}",
   "featureAssetRegisterDesc": "Le attrezzature durevoli che lo spazio acquista, tenute separate dagli acquisti correnti: ogni acquisizione è un candidato finché chi gestisce la contabilità decide se capitalizzarla o imputarla a costo, e quando è entrata in uso. Disattivato: gli acquisti restano come sono e nessuna attrezzatura viene registrata.",
   "@featureAssetRegisterDesc": {
@@ -10951,6 +10971,7 @@
   "featureClientRecordsTitle": "Schede clienti",
   "featureCoOwner": "Comproprietari",
   "featureCoOwnerDesc": "Nominare comproprietari: permessi da proprietario subito (attivo) o successione in attesa (passivo).",
+  "featureComesOnWith": "{feature}: si attiva con {needs}",
   "featureConfigurableSettingsDesc": "Limiti, termini e valori predefiniti che si modificano nell'app senza attendere una versione: l'operatore imposta i valori predefiniti, gli amministratori di uno spazio i propri.",
   "@featureConfigurableSettingsDesc": {
     "description": "#2484 settings: Feature description."
@@ -11385,6 +11406,7 @@
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
+  "featureNeedSwitchedOff": "Disattivato, ma necessario per {feature}: {needs}. Finché non sceglie, «{feature}» funziona come prima.",
   "featureNeedsNewerInstallation": "Questa installazione è troppo vecchia per questa funzione. Richiede {feature} dallo schema {since}; chieda a chi gestisce il server di aggiornarla.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11807,6 +11829,8 @@
   "featureSurfaceSettingsHint": "Come è configurato lo spazio stesso.",
   "featureSwitchOffTitle": "Disattivare {feature}?",
   "featureSwitchOffWaits": "Queste restano attive ma attendono che torni attiva: {features}.",
+  "featureSwitchOnNeeds": "Necessario per {features}: {needs}. {count, plural, one{Verrà attivata {count} funzione.} other{Verranno attivate {count} funzioni.}}",
+  "featureSwitchOnTitle": "Attivare {feature}?",
   "featureTaskRecorderDesc": "Consente di registrare i passaggi di un'attività sulle schermate di questo spazio, sul proprio dispositivo, rivederli ed esportare un file senza alcun valore digitato. Nulla viene inviato. Disattivato: qui nessuno registra.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -27780,7 +27804,7 @@
   "searchWordsFunctionAccountingExportProfiles": "contabilità, fec",
   "searchWordsFunctionBadgeSignIn": "tessera, chiave, entrare",
   "searchWordsFunctionBankImport": "riconciliazione, conto bancario, bonifico, spese bancarie, commissione bancaria, commissione carta, commissioni pos, interessi, da chiarire, pagamento non identificato",
-  "searchWordsFunctionBillingCustomers": "rubrica, anagrafica, indirizzario",
+  "searchWordsFunctionBillingCustomers": "rubrica, anagrafica, indirizzario, rendere membro",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",

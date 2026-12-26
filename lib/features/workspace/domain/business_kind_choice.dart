@@ -65,6 +65,9 @@ class BusinessKindChoice {
   /// Which functions ask a question of their own before they come on.
   final bool Function(WorkspaceFeature feature) needsConsent;
 
+  /// The functions this business works with although a need of theirs is switched off.
+  Set<WorkspaceFeature> get _marked => featuresWithoutNeeds(workspace.featureFlags);
+
   /// The primary kind.
   String kind;
 
@@ -134,7 +137,7 @@ class BusinessKindChoice {
   /// Whether the kind would switch place booking off while the business has floors.
   bool get placesAtStake =>
       floors > 0 &&
-      effectiveFeatures(raw, country: workspace.countryCode).contains(WorkspaceFeature.placeBooking) &&
+      effectiveFeatures(raw, country: workspace.countryCode, withoutNeeds: _marked).contains(WorkspaceFeature.placeBooking) &&
       _profile[WorkspaceFeature.placeBooking.dbKey] == false;
 
   /// The primary kind's profile and the further kinds' requests to switch on.
@@ -145,7 +148,13 @@ class BusinessKindChoice {
 
   /// What the kinds propose, before any box is unticked.
   BusinessKindProposal get proposal =>
-      proposalFor(profile: _profile, raw: raw, country: workspace.countryCode, kept: kept);
+      proposalFor(
+        profile: _profile,
+        raw: raw,
+        country: workspace.countryCode,
+        kept: kept,
+        withoutNeeds: _marked,
+      );
 
   /// Whether [f] waits for a yes of its own: it, or something it brings on, asks one.
   bool _asks(WorkspaceFeature f, Set<WorkspaceFeature> comingOn) =>
@@ -177,7 +186,7 @@ class BusinessKindChoice {
   /// The functions that work today, are not part of the kind and stay as they are.
   List<WorkspaceFeature> get staysOn {
     final p = proposal;
-    final before = effectiveFeatures(raw, country: workspace.countryCode);
+    final before = effectiveFeatures(raw, country: workspace.countryCode, withoutNeeds: _marked);
     return [
       for (final f in featureManifest.keys)
         if (before.contains(f) &&
@@ -251,7 +260,7 @@ class BusinessKindChoice {
     for (final f in p.switchesOff) {
       if (!goes(f)) flags.remove(f.dbKey);
     }
-    final before = effectiveFeatures(raw, country: workspace.countryCode);
+    final before = effectiveFeatures(raw, country: workspace.countryCode, withoutNeeds: _marked);
     final after = _effectiveWith(flags);
     // A switch kept in the store wakes with what it needs, and one that only fell with another stands again when that one
     // stays: the box says otherwise, so the switch is written.
@@ -269,7 +278,7 @@ class BusinessKindChoice {
     for (final e in flags.entries) {
       e.value ? next.add(byKey[e.key]!) : next.remove(byKey[e.key]);
     }
-    return effectiveFeatures(next, country: workspace.countryCode);
+    return effectiveFeatures(next, country: workspace.countryCode, withoutNeeds: _marked);
   }
 
   /// Whether the business will write invoices.

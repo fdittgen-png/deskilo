@@ -160,6 +160,35 @@ class MoneyViewData {
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.billingCustomers) &&
       mayManageBillingCustomers(ref);
 
+  /// Whether the person may make a customer a member: the right to manage both, in a business that keeps members without
+  /// an account.
+  static bool mayMakeMembers(WidgetRef ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.managedProfiles) &&
+      mayManageBillingCustomers(ref) &&
+      purchasePermissionNames(ref).contains('manageMembers');
+
+  /// Whether the person may open the page of a member: who reads the list of the members or manages them.
+  static bool mayOpenMembers(WidgetRef ref) =>
+      purchasePermissionNames(ref).any(const {'manageMembers', 'viewDirectory'}.contains);
+
+  /// Has the members and their names read again, after a customer became one of them.
+  static void refreshMembers(WidgetRef ref) {
+    ref.invalidate(workspaceMembersProvider);
+    memberNameReads.forEach(ref.invalidate);
+  }
+
+  /// Runs [open] once the list of the members is read, and holds the list until it is done: the page of a member opens
+  /// only for somebody the list holds.
+  static Future<void> withMembers(WidgetRef ref, Future<void> Function() open) async {
+    final members = ref.listenManual(workspaceMembersProvider, (_, _) {});
+    try {
+      await ref.read(workspaceMembersProvider.future);
+      await open();
+    } finally {
+      members.close();
+    }
+  }
+
   /// Whether the business reminds of what is not paid: only then may the rules of the reminders be changed.
   static bool remindersOn(WidgetRef ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.dunning);
 

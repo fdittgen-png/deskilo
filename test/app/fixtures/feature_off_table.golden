@@ -450,6 +450,7 @@ coOwner:
   (nothing seen)
 invoicing:
   page closes: /accounting/connected -> /money/accounting
+  page closes: /bi/passes -> /bi
   page closes: /einvoice-config -> /money
   page closes: /invoice-register -> /money
   page closes: /invoices -> /money
@@ -489,6 +490,8 @@ invoicing:
   page closes: /money/vat-filing-profiles -> /money
   page closes: /projects -> /money
   page closes: /report-editor -> /money
+  page closes: /sessions/held -> /workspace-overview
+  page closes: /sessions/products -> /workspace-overview
   page closes: /settings/devices -> /settings
   page closes: /settings/number-sequences -> /settings
   page closes: /settings/payment-terms -> /settings
@@ -508,6 +511,7 @@ invoicing:
   menu goes: drawer-time
   menu goes: drawer-reports-finance
   menu goes: drawer-reports-templates
+  menu goes: drawer-session-products
   menu goes: drawer-quotes
   menu goes: drawer-orders
   menu goes: drawer-projects
@@ -527,6 +531,7 @@ invoicing:
   settings goes: settings-billing-reports
   settings goes: settings-number-sequences
   settings goes: master-data-vatRates
+  settings goes: master-data-sessionProducts
   settings goes: master-data-carnets
   settings goes: master-data-deliveryCharges
   settings goes: master-data-tills
@@ -545,6 +550,7 @@ invoicing:
   search goes: page:drawer-time
   search goes: page:drawer-reports-finance
   search goes: page:drawer-reports-templates
+  search goes: page:drawer-session-products
   search goes: page:drawer-quotes
   search goes: page:drawer-orders
   search goes: page:drawer-projects
@@ -1049,7 +1055,14 @@ expenseCategories:
   page closes: /money/expense-categories -> /money
   settings goes: master-data-expenseCategories
 standaloneInvoicing:
+  page closes: /bi/passes -> /bi
   page closes: /invoicing/standalone/new -> /money
+  page closes: /money/delivery-charges -> /money
+  page closes: /money/engagements -> /money
+  page closes: /money/engagements/:id -> /money
+  page closes: /money/orders -> /money
+  page closes: /money/orders/:id -> /money
+  page closes: /money/orders/:id/edit -> /money
   page closes: /money/projects -> /money
   page closes: /money/projects/:id -> /money
   page closes: /money/projects/:id/schedule -> /money
@@ -1057,6 +1070,8 @@ standaloneInvoicing:
   page closes: /money/quotes/:id -> /money
   page closes: /money/quotes/:id/edit -> /money
   page closes: /projects -> /money
+  page closes: /sessions/held -> /workspace-overview
+  page closes: /sessions/products -> /workspace-overview
   page closes: /settings/devices -> /settings
   page closes: /till -> /money
   page closes: /till/categories -> /money
@@ -1069,22 +1084,33 @@ standaloneInvoicing:
   page closes: /time -> /workspace-overview
   menu goes: drawer-till
   menu goes: drawer-time
+  menu goes: drawer-session-products
   menu goes: drawer-quotes
+  menu goes: drawer-orders
   menu goes: drawer-projects
   menu goes: drawer-till-drawer
+  menu goes: drawer-engagements
+  settings goes: master-data-sessionProducts
+  settings goes: master-data-deliveryCharges
   settings goes: master-data-tills
   settings goes: master-data-cashReasons
   settings goes: master-data-tillCategories
   settings goes: master-data-devices
   search goes: page:drawer-till
   search goes: page:drawer-time
+  search goes: page:drawer-session-products
   search goes: page:drawer-quotes
+  search goes: page:drawer-orders
   search goes: page:drawer-projects
   search goes: page:drawer-till-drawer
+  search goes: page:drawer-engagements
+  search goes: page:deliveryCharges
   search goes: action:new-quote
+  search goes: action:new-order
   search goes: action:new-project
   search goes: action:member-time
   search goes: the records of quote
+  search goes: the records of order
   search goes: the records of project
 billingCustomers:
   page closes: /money/customer-groups -> /money
@@ -1095,18 +1121,25 @@ billingCustomers:
   page closes: /money/orders -> /money
   page closes: /money/orders/:id -> /money
   page closes: /money/orders/:id/edit -> /money
+  page closes: /money/quotes -> /money
+  page closes: /money/quotes/:id -> /money
+  page closes: /money/quotes/:id/edit -> /money
+  menu goes: drawer-quotes
   menu goes: drawer-orders
   menu goes: drawer-engagements
   menu goes: drawer-billing-customers
   settings goes: master-data-deliveryCharges
   settings goes: master-data-customers
   settings goes: master-data-customerGroups
+  search goes: page:drawer-quotes
   search goes: page:drawer-orders
   search goes: page:drawer-engagements
   search goes: page:drawer-billing-customers
   search goes: page:deliveryCharges
+  search goes: action:new-quote
   search goes: action:new-order
   search goes: action:new-customer
+  search goes: the records of quote
   search goes: the records of order
 customerQuotes:
   page closes: /money/quotes -> /money
@@ -1241,7 +1274,12 @@ vatFilingProfiles:
   page closes: /money/vat-filing-profiles -> /money
   settings goes: master-data-vatFilingProfiles
 invoiceCreditNotes:
-  (nothing seen)
+  page closes: /bi/passes -> /bi
+  page closes: /sessions/held -> /workspace-overview
+  page closes: /sessions/products -> /workspace-overview
+  menu goes: drawer-session-products
+  settings goes: master-data-sessionProducts
+  search goes: page:drawer-session-products
 sessions:
   page closes: /absences/sessions -> /workspace-overview
   page closes: /bi/classes -> /bi

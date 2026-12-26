@@ -4276,8 +4276,29 @@
   "billingCustomerLinkNone": "Nicht mit einem Unternehmen verknüpft.",
   "billingCustomerLinkSend": "Unternehmen anfragen",
   "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
+  "billingCustomerMakeMember": "Zum Mitglied machen",
+  "billingCustomerMakeMemberFinal": "Das lässt sich hier nicht zurücknehmen.",
+  "billingCustomerMakeMemberGets": "Die Person oder Firma erscheint unter den Mitgliedern wie jedes Mitglied. Sie können ihr einen Tarif geben und sie einladen.",
+  "billingCustomerMakeMemberStays": "Nummer, Rechnungen, Karten und Buchungen bleiben. Die Rechnungen behalten die Adresse dieses Kundeneintrags.",
+  "billingCustomerMakeMemberTitle": "{name} zum Mitglied machen",
   "billingCustomerManage": "Verwalten",
+  "billingCustomerMemberAccessAsk": "Bleibt dieser Zugang, wenn der Kunde Mitglied ist?",
+  "billingCustomerMemberAccessEnd": "Zugang beenden",
+  "billingCustomerMemberAccessEndNote": "Wer Zugang hatte, sieht keine Rechnung dieses Eintrags mehr. Was diese Person danach online kauft, steht auf einem eigenen Eintrag.",
+  "billingCustomerMemberAccessKeep": "Zugang behalten",
+  "billingCustomerMemberAccessKeepNote": "Wer Zugang hat, sieht weiter die Rechnungen und Zahlungen dieses Eintrags, nie, was das Mitglied nutzt.",
+  "billingCustomerMemberAccessMissing": "Sagen Sie zuerst, ob der Zugang bleibt oder endet.",
+  "billingCustomerMemberAccessOpen": "Jemand hat Zugang zu den Rechnungen dieses Kunden. Geben Sie zuerst an, ob dieser Zugang bleibt oder endet.",
+  "billingCustomerMemberAccessWaiting": "Eine Einladung, die noch offen ist",
+  "billingCustomerMemberAccessWho": "Zugang zu den Rechnungen heute",
+  "billingCustomerMemberAlready": "Dieser Kunde ist schon Mitglied oder gehört nicht mehr zu Ihren Kunden. Der Eintrag wurde neu gelesen.",
+  "billingCustomerMemberArchived": "Dieser Kunde ist archiviert. Holen Sie ihn zuerst zurück und machen Sie ihn dann zum Mitglied.",
+  "billingCustomerMemberIs": "Dieser Kunde ist Mitglied. Seine Rechnungen behalten die Adresse dieses Eintrags.",
   "billingCustomerMemberMark": "Mitglied",
+  "billingCustomerMemberMetOnce": "Dieser Kunde wurde nur für einen Auftrag angelegt. Behalten Sie ihn zuerst als Kunden und machen Sie ihn dann zum Mitglied.",
+  "billingCustomerMemberPage": "Mitgliedsseite öffnen",
+  "billingCustomerMemberPageFailed": "Der Kunde ist jetzt Mitglied, aber seine Seite ließ sich nicht öffnen. Öffnen Sie sie von diesem Eintrag aus.",
+  "billingCustomerMemberReadAgain": "Dieser Kunde wurde geändert, seit Sie den Eintrag geöffnet haben. Er wurde neu gelesen: Prüfen Sie ihn und bestätigen Sie noch einmal.",
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
@@ -10848,7 +10869,6 @@
   "featureAdminLevelAssignDesc": "Admins weisen Mitgliedern Etagen-Reservierungen zu. Der Inhaber kann es immer.",
   "featureAdminSeatBlocking": "Admins können Plätze sperren",
   "featureAdminSeatBlockingDesc": "Admins markieren Plätze als nicht reservierbar für Wartung. Der Inhaber kann es immer.",
-  "featureAlsoEnabled": "Ebenfalls eingeschaltet: {features}",
   "featureAlsoEnables": "Das schaltet außerdem {features} ein",
   "featureAssetRegisterDesc": "Die langlebige Ausstattung, die der Space kauft, getrennt von den laufenden Einkäufen: Jede Anschaffung ist ein Kandidat, bis jemand mit der Buchhaltungsverantwortung entscheidet, ob sie aktiviert oder als Aufwand gebucht wird, und wann sie in Gebrauch kam. Aus: Einkäufe bleiben wie sie sind, Ausstattung wird nicht erfasst.",
   "@featureAssetRegisterDesc": {
@@ -10951,6 +10971,7 @@
   "featureClientRecordsTitle": "Kundenakten",
   "featureCoOwner": "Mitinhaber",
   "featureCoOwnerDesc": "Mit-Inhaber ernennen: Inhaber-Rechte sofort (aktiv) oder wartende Nachfolge (passiv).",
+  "featureComesOnWith": "{feature}: geht mit {needs} an",
   "featureConfigurableSettingsDesc": "Grenzen, Fristen und Standardwerte, die Sie in der App ändern, statt auf eine Version zu warten: Der Plattformbetreiber legt die Standardwerte fest, die Administratoren eines Arbeitsbereichs ihre eigenen.",
   "@featureConfigurableSettingsDesc": {
     "description": "#2484 settings: Feature description."
@@ -11385,6 +11406,7 @@
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
+  "featureNeedSwitchedOff": "Ausgeschaltet, aber gebraucht für {feature}: {needs}. Bis Sie wählen, arbeitet „{feature}“ wie bisher.",
   "featureNeedsNewerInstallation": "Diese Installation ist für diese Funktion zu alt. Sie braucht {feature} ab Schema {since}; bitten Sie die Person, die den Server betreibt, ihn zu aktualisieren.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11807,6 +11829,8 @@
   "featureSurfaceSettingsHint": "Wie der Raum selbst eingerichtet ist.",
   "featureSwitchOffTitle": "{feature} ausschalten?",
   "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}.",
+  "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
+  "featureSwitchOnTitle": "{feature} einschalten?",
   "featureTaskRecorderDesc": "Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -27780,7 +27804,7 @@
   "searchWordsFunctionAccountingExportProfiles": "buchhalter, fec",
   "searchWordsFunctionBadgeSignIn": "karte, schlüssel, zugang, einloggen",
   "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze, bankspesen, bankgebühr, kontoführung, kartengebühr, kartenterminal, zinsen, zu klären, unklare zahlung",
-  "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren",
+  "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren, zum mitglied machen",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google kalender",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",

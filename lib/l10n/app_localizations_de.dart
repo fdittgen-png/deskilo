@@ -8115,10 +8115,90 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.';
 
   @override
+  String get billingCustomerMakeMember => 'Zum Mitglied machen';
+
+  @override
+  String get billingCustomerMakeMemberFinal =>
+      'Das lässt sich hier nicht zurücknehmen.';
+
+  @override
+  String get billingCustomerMakeMemberGets =>
+      'Die Person oder Firma erscheint unter den Mitgliedern wie jedes Mitglied. Sie können ihr einen Tarif geben und sie einladen.';
+
+  @override
+  String get billingCustomerMakeMemberStays =>
+      'Nummer, Rechnungen, Karten und Buchungen bleiben. Die Rechnungen behalten die Adresse dieses Kundeneintrags.';
+
+  @override
+  String billingCustomerMakeMemberTitle(String name) {
+    return '$name zum Mitglied machen';
+  }
+
+  @override
   String get billingCustomerManage => 'Verwalten';
 
   @override
+  String get billingCustomerMemberAccessAsk =>
+      'Bleibt dieser Zugang, wenn der Kunde Mitglied ist?';
+
+  @override
+  String get billingCustomerMemberAccessEnd => 'Zugang beenden';
+
+  @override
+  String get billingCustomerMemberAccessEndNote =>
+      'Wer Zugang hatte, sieht keine Rechnung dieses Eintrags mehr. Was diese Person danach online kauft, steht auf einem eigenen Eintrag.';
+
+  @override
+  String get billingCustomerMemberAccessKeep => 'Zugang behalten';
+
+  @override
+  String get billingCustomerMemberAccessKeepNote =>
+      'Wer Zugang hat, sieht weiter die Rechnungen und Zahlungen dieses Eintrags, nie, was das Mitglied nutzt.';
+
+  @override
+  String get billingCustomerMemberAccessMissing =>
+      'Sagen Sie zuerst, ob der Zugang bleibt oder endet.';
+
+  @override
+  String get billingCustomerMemberAccessOpen =>
+      'Jemand hat Zugang zu den Rechnungen dieses Kunden. Geben Sie zuerst an, ob dieser Zugang bleibt oder endet.';
+
+  @override
+  String get billingCustomerMemberAccessWaiting =>
+      'Eine Einladung, die noch offen ist';
+
+  @override
+  String get billingCustomerMemberAccessWho => 'Zugang zu den Rechnungen heute';
+
+  @override
+  String get billingCustomerMemberAlready =>
+      'Dieser Kunde ist schon Mitglied oder gehört nicht mehr zu Ihren Kunden. Der Eintrag wurde neu gelesen.';
+
+  @override
+  String get billingCustomerMemberArchived =>
+      'Dieser Kunde ist archiviert. Holen Sie ihn zuerst zurück und machen Sie ihn dann zum Mitglied.';
+
+  @override
+  String get billingCustomerMemberIs =>
+      'Dieser Kunde ist Mitglied. Seine Rechnungen behalten die Adresse dieses Eintrags.';
+
+  @override
   String get billingCustomerMemberMark => 'Mitglied';
+
+  @override
+  String get billingCustomerMemberMetOnce =>
+      'Dieser Kunde wurde nur für einen Auftrag angelegt. Behalten Sie ihn zuerst als Kunden und machen Sie ihn dann zum Mitglied.';
+
+  @override
+  String get billingCustomerMemberPage => 'Mitgliedsseite öffnen';
+
+  @override
+  String get billingCustomerMemberPageFailed =>
+      'Der Kunde ist jetzt Mitglied, aber seine Seite ließ sich nicht öffnen. Öffnen Sie sie von diesem Eintrag aus.';
+
+  @override
+  String get billingCustomerMemberReadAgain =>
+      'Dieser Kunde wurde geändert, seit Sie den Eintrag geöffnet haben. Er wurde neu gelesen: Prüfen Sie ihn und bestätigen Sie noch einmal.';
 
   @override
   String get billingCustomerNameNeeded =>
@@ -20843,11 +20923,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Admins markieren Plätze als nicht reservierbar für Wartung. Der Inhaber kann es immer.';
 
   @override
-  String featureAlsoEnabled(String features) {
-    return 'Ebenfalls eingeschaltet: $features';
-  }
-
-  @override
   String featureAlsoEnables(String features) {
     return 'Das schaltet außerdem $features ein';
   }
@@ -21011,6 +21086,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureCoOwnerDesc =>
       'Mit-Inhaber ernennen: Inhaber-Rechte sofort (aktiv) oder wartende Nachfolge (passiv).';
+
+  @override
+  String featureComesOnWith(String feature, String needs) {
+    return '$feature: geht mit $needs an';
+  }
 
   @override
   String get featureConfigurableSettingsDesc =>
@@ -21705,6 +21785,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureNavigationStyleDesc =>
       'Jedes Mitglied wählt in seinen Einstellungen, wie die App navigiert: die klassische untere Leiste mit dem runden Reservieren-Knopf oder das Menü wie im Web. Aus: jedes Gerät behält den Standard seiner Plattform.';
+
+  @override
+  String featureNeedSwitchedOff(String feature, String needs) {
+    return 'Ausgeschaltet, aber gebraucht für $feature: $needs. Bis Sie wählen, arbeitet „$feature“ wie bisher.';
+  }
 
   @override
   String featureNeedsNewerInstallation(String feature, String since) {
@@ -22412,6 +22497,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String featureSwitchOffWaits(String features) {
     return 'Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: $features.';
+  }
+
+  @override
+  String featureSwitchOnNeeds(String features, String needs, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Funktionen werden eingeschaltet.',
+      one: '$count Funktion wird eingeschaltet.',
+    );
+    return 'Gebraucht für $features: $needs. $_temp0';
+  }
+
+  @override
+  String featureSwitchOnTitle(String feature) {
+    return '$feature einschalten?';
   }
 
   @override
@@ -52399,7 +52500,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBillingCustomers =>
-      'adressbuch, kundenkartei, debitoren';
+      'adressbuch, kundenkartei, debitoren, zum mitglied machen';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

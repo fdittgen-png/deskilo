@@ -180,7 +180,6 @@
   "featureUsageInvoicesDesc": "Une fois le mois terminé, ce qu'il a réellement coûté au-delà de l'abonnement — dépassements, suppléments, services — est facturé à part. Désactivé : cela reste sur la facture du mois.",
   "featureInvoiceSettlementTitle": "Regrouper les factures",
   "featureInvoiceSettlementDesc": "Plusieurs factures ouvertes d'un membre peuvent être regroupées en une seule qu'il paie. Les originales restent dans l'archive, traçables poste par poste, et ne sont plus relancées séparément.",
-  "featureAlsoEnabled": "Également activé : {features}",
   "featureAlsoEnables": "Activer ceci active aussi {features}",
   "featureHeldBack": "En attente de la fonction au-dessus — activez-la et celle-ci fonctionne de nouveau.",
   "featureMessageGesturesDesc": "Balayez un message vers la droite pour le citer dans votre réponse ; vers la gauche pour reprendre votre propre message tant que personne ne l'a lu, après confirmation. Désactivé : les messages se suppriment par appui long.",

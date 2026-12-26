@@ -87,6 +87,8 @@ Future<_Desk> _open(
       goodsDeliveriesProvider.overrideWith((ref, _) async => const []),
       myPermissionsProvider.overrideWithValue(permissions),
       enabledFeaturesSyncProvider.overrideWithValue(const {
+        WorkspaceFeature.standaloneInvoicing,
+        WorkspaceFeature.billingCustomers,
         WorkspaceFeature.customerQuotes,
         WorkspaceFeature.salesOrders,
         WorkspaceFeature.goodsDelivery,
@@ -217,8 +219,11 @@ void main() {
     await _open(tester, quotePage, seed: (d) => _quote(d, const [_mugs, _advice], accepted: true, note: 'PO 77 by phone'));
     expect(_filled(tester), _en.quoteMakeOrder);
     expect(find.descendant(of: find.byType(AppBar), matching: find.text(_en.quoteConvert)), findsOneWidget);
-    expect(_key('quote-more'), findsNothing);
     expect(find.text(_en.quoteDecisionNote('PO 77 by phone')), findsOneWidget);
+    await tester.tap(_key('quote-more'));
+    await _settle(tester);
+    expect(find.text(_en.quoteDepositAsk), findsOneWidget, reason: 'the menu is there for the deposit alone');
+    expect(_key('quote-more-corrections'), findsNothing);
   });
 
   testWidgets('the check of the invoice of a quote says what of its goods is still to deliver', (tester) async {
