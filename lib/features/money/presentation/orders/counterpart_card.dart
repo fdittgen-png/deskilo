@@ -61,11 +61,11 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
   Map<String, String> _linked() {
     final links = widget.kind == CounterpartKind.purchaseOrder
         ? [
-            for (final l in ref.watch(partyLinksProvider((widget.workspaceId, PartyLinkKind.supplier))).settled ?? const <PartyLink>[])
+            for (final l in ref.watch(partyLinksProvider((widget.workspaceId, PartyLinkKind.supplier))).settled ?? const <PartyLink>[]) // empty-ok: without the links there is no business to send to, and the document is written as ever
               (party: l.subjectId, state: l.state, business: l.targetWorkspaceId, name: l.business),
           ]
         : [
-            for (final l in ref.watch(billingPartyLinksProvider(widget.workspaceId)).settled ?? const <BillingPartyLink>[])
+            for (final l in ref.watch(billingPartyLinksProvider(widget.workspaceId)).settled ?? const <BillingPartyLink>[]) // empty-ok: as above
               (party: l.subjectId, state: l.state, business: l.targetWorkspaceId, name: l.business),
           ];
     return {

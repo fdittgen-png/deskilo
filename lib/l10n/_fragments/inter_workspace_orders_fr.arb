@@ -39,7 +39,7 @@
   "counterpartValidUntil": "Valable jusqu’au {date}",
   "counterpartOwnVat": "Tous les montants sont hors taxes. Votre propre TVA figure dans votre propre document.",
   "counterpartLineTimes": "{quantity} × {price}",
-  "counterpartVersions": "Versions",
+  "counterpartVersions": "Versions envoyées",
   "counterpartVersionOf": "Version {version}, {date} : {amount} HT",
   "counterpartSentBackByUs": "Renvoyé : {reason}",
   "counterpartLineAdded": "Ligne ajoutée : {line}",

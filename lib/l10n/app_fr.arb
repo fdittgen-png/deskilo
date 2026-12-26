@@ -6370,7 +6370,7 @@
   "counterpartValidChanged": "Valable jusqu’au {now}, avant {before}",
   "counterpartValidUntil": "Valable jusqu’au {date}",
   "counterpartVersionOf": "Version {version}, {date} : {amount} HT",
-  "counterpartVersions": "Versions",
+  "counterpartVersions": "Versions envoyées",
   "counterpartWaits": "En attente de {business} depuis le {date}, version {version}.",
   "counterpartWantedChanged": "Souhaité le {now}, avant {before}",
   "counterpartWordsChanged": "Ligne désormais intitulée {now}, avant {before}",

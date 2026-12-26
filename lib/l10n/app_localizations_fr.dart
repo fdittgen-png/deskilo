@@ -12911,7 +12911,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get counterpartVersions => 'Versions';
+  String get counterpartVersions => 'Versions envoyées';
 
   @override
   String counterpartWaits(String business, String date, String version) {
