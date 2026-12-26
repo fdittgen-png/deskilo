@@ -183,7 +183,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
   void _openTodo(TodoKind kind) {
     // The month's entry opens its flow and the reminders by hand open their
     // queue, which lists exactly the reminders the entry counts.
-    if (const {TodoKind.invoiceTheMonth, TodoKind.shareReminders, TodoKind.notIssued}.contains(kind)) {
+    if (const {TodoKind.invoiceTheMonth, TodoKind.shareReminders, TodoKind.notIssued, TodoKind.notThrough}.contains(kind)) {
       widget.actions.onTodo(kind);
       return;
     }
@@ -200,6 +200,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
         data.toInvoice.isEmpty &&
         data.rentals.isEmpty &&
         data.notIssued == 0 &&
+        data.notThrough == 0 &&
         data.failed.isEmpty) {
       return InvoicingEmptyHome(onNewInvoice: widget.actions.onNewInvoice);
     }

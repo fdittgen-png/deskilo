@@ -138,9 +138,15 @@ class BillingRunOverview {
   /// The runs that failed for the whole business.
   final List<NotIssued> failedRuns;
 
+  /// How many planned expenses and runs did not go through: said apart from the invoices, never added to them.
+  int get notThrough => expenses.length + failedRuns.length;
+
   /// Whether nothing at all is missing.
   bool get isEmpty => notIssued.isEmpty && expenses.isEmpty && failedRuns.isEmpty;
 }
+
+/// What "To do" counts of the runs: the invoices, and apart from them the planned expenses and whole runs.
+typedef RunsToLookAt = ({int notIssued, int notThrough});
 
 /// The rows of [rows] that "Invoice the month" does not already count: a customer in [monthCustomers] stands there for
 /// [monthPeriod], with the reason and in one go with the others.

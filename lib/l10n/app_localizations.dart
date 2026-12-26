@@ -45648,6 +45648,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} invoice was not issued by itself} other{{count} invoices were not issued by themselves}}'**
   String invoicingTodoNotIssued(int count);
 
+  /// To do on Invoicing: runs of the business and planned expenses that failed at night, apart from the invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} run or planned expense did not go through} other{{count} runs or planned expenses did not go through}}'**
+  String invoicingTodoNotThrough(int count);
+
   /// #3587 To do: credit notes owed
   ///
   /// In en, this message translates to:

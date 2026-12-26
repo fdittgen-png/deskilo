@@ -8,6 +8,15 @@
       }
     }
   },
+  "invoicingTodoNotThrough": "{count, plural, one{{count} run or planned expense did not go through} other{{count} runs or planned expenses did not go through}}",
+  "@invoicingTodoNotThrough": {
+    "description": "To do on Invoicing: runs of the business and planned expenses that failed at night, apart from the invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "notIssuedShow": "Show the reasons",
   "@notIssuedShow": {
     "description": "Button that opens the list of what was not issued"

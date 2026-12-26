@@ -17,7 +17,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_rules.dart';
-import '../../domain/billing_run_overview.dart';
 import '../../providers/billing_run_overview_providers.dart';
 import '../../providers/money_providers.dart';
 import '../invoicing/invoicing_home.dart';
@@ -113,30 +112,36 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
       source: InvoicingSource.notIssued,
       onRetry: () => readRunsAgain(ref),
     ),
-    AsyncData(value: BillingRunOverview(lastRun: null)) => Text(
-      l10n.billingNoRunYet,
-      key: const ValueKey('billing-last-run'),
-    ),
-    AsyncData(value: BillingRunOverview(:final lastRun?)) => Column(
+    AsyncData(:final value) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.billingLastRun(
-            appFormatOf(context).dates(DateShape.monthDay).format(ref.read(businessDateOfProvider)(lastRun.ranAt)),
-            lastRun.issued,
-          ),
+          switch (value.lastRun) {
+            null => l10n.billingNoRunYet,
+            final run => l10n.billingLastRun(
+              appFormatOf(context).dates(DateShape.monthDay).format(ref.read(businessDateOfProvider)(run.ranAt)),
+              run.issued,
+            ),
+          },
           key: const ValueKey('billing-last-run'),
         ),
-        if (lastRun.notIssued > 0)
-          TextButton(
-            key: const ValueKey('billing-last-run-missed'),
-            onPressed: () => showNotIssued(context),
-            child: Text(l10n.billingLastRunMissed(lastRun.notIssued)),
-          ),
+        ?_missedLine(l10n, value),
       ],
     ),
     _ => const SizedBox.shrink(),
   };
+
+  /// How many the last run could not issue. It opens the list whenever that holds anything, also what an earlier run or a
+  /// planned expense left there; once the list is empty the number stays as a plain figure of that run.
+  Widget? _missedLine(AppLocalizations l10n, BillingRunOverview overview) {
+    final missed = overview.lastRun?.notIssued ?? 0;
+    if (overview.isEmpty) return missed == 0 ? null : Text(l10n.billingLastRunMissed(missed));
+    return TextButton(
+      key: const ValueKey('billing-last-run-missed'),
+      onPressed: () => showNotIssued(context),
+      child: Text(missed == 0 ? l10n.notIssuedShow : l10n.billingLastRunMissed(missed)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

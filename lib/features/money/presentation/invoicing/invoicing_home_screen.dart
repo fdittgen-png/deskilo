@@ -280,6 +280,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final data = InvoicingHomeData(
       originalsToKeep: withoutOriginal.length,
       notIssued: _notIssued(runs, overview),
+      notThrough: runs.settled?.notThrough ?? 0, // empty-ok: a failed read is the named source `notIssued`
       rentals: rentals.settled ?? const [], // empty-ok: a failed read is the named source `rentals`
       receivables: receivables,
       today: today,
@@ -383,7 +384,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   /// entry opens its flow, the reminders by hand their queue.
   Future<void> _todo(TodoKind kind, String? period) async {
     if (kind == TodoKind.invoiceTheMonth) await _invoiceTheMonth(period);
-    if (kind == TodoKind.notIssued && mounted) await showNotIssued(context);
+    if ((kind == TodoKind.notIssued || kind == TodoKind.notThrough) && mounted) await showNotIssued(context);
     if (kind == TodoKind.keepOriginals) {
       final waiting = await ref.read(invoicesWithoutOriginalProvider.future);
       if (!mounted) return;

@@ -1,5 +1,6 @@
 {
   "invoicingTodoNotIssued": "{count, plural, one{{count} Rechnung wurde nicht von selbst ausgestellt} other{{count} Rechnungen wurden nicht von selbst ausgestellt}}",
+  "invoicingTodoNotThrough": "{count, plural, one{{count} Lauf oder geplante Ausgabe ist nicht durchgelaufen} other{{count} Läufe oder geplante Ausgaben sind nicht durchgelaufen}}",
   "notIssuedShow": "Gründe anzeigen",
   "notIssuedTitle": "Nicht von selbst ausgestellt",
   "notIssuedExpenses": "Nicht eingetragene geplante Ausgaben",

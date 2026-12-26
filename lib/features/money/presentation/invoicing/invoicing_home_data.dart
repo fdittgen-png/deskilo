@@ -30,6 +30,7 @@ class InvoicingHomeData {
     this.listRead = true,
     this.originalsToKeep = 0,
     this.notIssued = 0,
+    this.notThrough = 0,
     this.rentals = const [],
   });
 
@@ -70,6 +71,9 @@ class InvoicingHomeData {
   /// How many invoices the runs could not issue, without those the month to invoice already counts.
   final int notIssued;
 
+  /// How many planned expenses and runs did not go through.
+  final int notThrough;
+
   /// The customers with rentals to invoice, each one entry of "To do"; empty also while they could not be read
   /// ([rentalsUnread]).
   final List<CustomerRentals> rentals;
@@ -92,6 +96,6 @@ class InvoicingHomeData {
     mode: mode,
     holdsUnassigned: holdsUnassigned,
     originalsToKeep: originalsToKeep,
-    notIssued: notIssued,
+    runs: (notIssued: notIssued, notThrough: notThrough),
   );
 }

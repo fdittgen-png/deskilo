@@ -30062,6 +30062,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String invoicingTodoNotThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count esecuzioni o spese previste non sono riuscite',
+      one: '$count esecuzione o spesa prevista non è riuscita',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingTodoRefunds => 'Pagare i rimborsi';
 
   @override

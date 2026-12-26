@@ -98,7 +98,7 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
   // unread, the home names the source and counts none: the same here
   final runsRead = ref
       .watch(billingRunOverviewProvider.future)
-      .then((o) => o.notIssued, onError: (Object _) => const <NotIssued>[]);
+      .then((o) => o, onError: (Object _) => BillingRunOverview.none);
   final overviewRead = ref.watch(invoicingOverviewProvider.future);
   final (workspace, overview, (invoices, rules, _, _, _, _, _, money)) = await (
     workspaceRead,
@@ -106,7 +106,7 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
     statuses,
   ).wait;
   final originals = await originalsRead;
-  final notIssued = await runsRead;
+  final runs = await runsRead;
   await decidableRead;
   final receivables = reader.read(invoices);
   final currency = workspace?.currencyCode ?? '';
@@ -126,8 +126,9 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
     failed: {if (overview.unchecked.isNotEmpty) InvoicingSource.toInvoice},
     holdsUnassigned: money.holdersAmong(receivables),
     originalsToKeep: originals,
+    notThrough: runs.notThrough,
     notIssued: notIssuedBesideMonth(
-      notIssued,
+      runs.notIssued,
       monthPeriod: overview.period,
       monthCustomers: {for (final e in overview.toInvoice) e.memberId},
     ).length,
@@ -186,6 +187,7 @@ AttentionKind _rankOf(TodoKind kind) => switch (kind) {
   TodoKind.payOutRefunds => AttentionKind.money,
   TodoKind.invoiceTheMonth ||
   TodoKind.notIssued ||
+  TodoKind.notThrough ||
   TodoKind.rejectedEInvoices ||
   TodoKind.issueDrafts ||
   TodoKind.keepOriginals => AttentionKind.month,

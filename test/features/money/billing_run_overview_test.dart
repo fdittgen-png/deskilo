@@ -66,8 +66,12 @@ void main() {
     final rows = [NotIssued.fromJson(_json('usage', 'approval_required'))];
     expect(notIssuedBesideMonth(rows, monthPeriod: '2026-11', monthCustomers: {'m1'}), isEmpty);
     expect(notIssuedBesideMonth(rows, monthPeriod: '2026-10', monthCustomers: {'m1'}), rows);
-    final todo = todoOf(const [], mode: ReminderMode.byHand, notIssued: 1).single;
-    expect((todo.kind, todo.tally.count), (TodoKind.notIssued, 1));
+    final todo = todoOf(const [], mode: ReminderMode.byHand, runs: (notIssued: 1, notThrough: 2));
+    expect(
+      [for (final t in todo) (t.kind, t.tally.count)],
+      [(TodoKind.notIssued, 1), (TodoKind.notThrough, 2)],
+      reason: 'failed runs and planned expenses have their own line',
+    );
   });
 
   test('each reason leads to one step', () {

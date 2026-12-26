@@ -1,5 +1,6 @@
 {
   "invoicingTodoNotIssued": "{count, plural, one{{count} factura no se emitió por sí sola} other{{count} facturas no se emitieron por sí solas}}",
+  "invoicingTodoNotThrough": "{count, plural, one{{count} ejecución o gasto previsto no se completó} other{{count} ejecuciones o gastos previstos no se completaron}}",
   "notIssuedShow": "Ver los motivos",
   "notIssuedTitle": "No emitidas por sí solas",
   "notIssuedExpenses": "Gastos previstos no registrados",

@@ -5,7 +5,9 @@
 // holds data, each said as its screen counts it: the invoicing lines are the
 // To do card's entries, the purchase documents line the approvals badge. An
 // administrator meets only the work their role may act on, a member none.
+import 'package:deskilo/features/money/domain/billing_run_overview.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_home.dart';
+import 'package:deskilo/features/money/providers/billing_run_overview_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/providers/attention_providers.dart';
@@ -124,6 +126,40 @@ void main() {
             l.count,
     };
     expect(said, card);
+  });
+
+  testWidgets('failed runs and planned expenses have a line of their own, counted alike on both, beside the invoices', (
+    tester,
+  ) async {
+    final (journey, container, router) = await openDemoSpaceAsOwner(
+      tester,
+      space: 'pezenas',
+      persona: 'owner',
+      size: const Size(1440, 900),
+    );
+    const failed = NotIssued(
+      memberId: null,
+      name: '',
+      kind: NotIssuedKind.invoiceRun,
+      subjectId: 'ws-1',
+      period: '2026-05',
+      reason: NotIssuedReason.serverFault,
+    );
+    final money = journey.fixture.money;
+    money.runOverview = BillingRunOverview(
+      notIssued: money.runOverview.notIssued,
+      expenses: const [failed],
+      failedRuns: const [failed],
+    );
+    container.invalidate(billingRunOverviewProvider);
+    router.go('/invoices');
+    await _settle(tester);
+    final card = {
+      for (final t in tester.widget<InvoicingHome>(find.byType(InvoicingHome)).data.todos) t.kind.name: t.tally.count,
+    };
+    expect((card['notIssued'], card['notThrough']), (1, 2));
+    final said = {for (final l in await _sourceLines(container, 'invoicing')) l.subject: l.count};
+    expect((said['notIssued'], said['notThrough']), (1, 2));
   });
 
   testWidgets('an administrator meets only the money work their role may act '

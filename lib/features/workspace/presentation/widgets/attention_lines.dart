@@ -431,6 +431,7 @@ String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
       'rejectedEInvoices' => l10n.attentionRejectedEInvoices(item.count),
       'issueDrafts' => l10n.attentionIssueDrafts(item.count),
       'notIssued' => l10n.invoicingTodoNotIssued(item.count),
+      'notThrough' => l10n.invoicingTodoNotThrough(item.count),
       'keepOriginals' => l10n.attentionKeepOriginals(item.count),
       'creditNotes' => l10n.attentionIssueCreditNotes(item.count),
       'invoiceRentals' => l10n.attentionInvoiceRentals(item.count),
