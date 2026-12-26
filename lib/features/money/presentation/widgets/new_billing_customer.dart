@@ -12,7 +12,7 @@ import 'billing_customer_sheet.dart';
 import 'new_from_code.dart';
 
 /// A field that picks a billing customer of [workspaceId], drawn by [builder] with the way to a new one: null for whoever
-/// may not add one.
+/// may not add one and while customers are switched off.
 class WithNewBillingCustomer extends ConsumerWidget {
   const WithNewBillingCustomer({super.key, required this.workspaceId, required this.onMade, required this.builder});
 
@@ -24,7 +24,7 @@ class WithNewBillingCustomer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
-      builder(MoneyViewData.mayManageBillingCustomers(ref) ? () => _add(context, ref) : null);
+      builder(MoneyViewData.mayAddBillingCustomer(ref) ? () => _add(context, ref) : null);
 
   /// Opens the form of a new customer and hands on the one it made, if any.
   Future<void> _add(BuildContext context, WidgetRef ref) async {
@@ -45,7 +45,7 @@ class WithNewBillingCustomer extends ConsumerWidget {
         capacity: MoneyViewData.mayIssueInvoices(ref),
         vatLookup: gates.customerLookupOn,
         paymentMethod: gates.salesOrdersOn,
-        partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
+        policies: gates.salesPolicies,
         groups: groups,
       ),
       heard: (onStale: (_) {}, onSaved: (_) {}, onLinked: (record) => linked = record),

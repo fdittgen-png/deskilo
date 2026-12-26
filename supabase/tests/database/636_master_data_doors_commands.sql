@@ -35,9 +35,9 @@ values (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', '
 -- the owner of A also owns B: even who may read B's records cannot give them to A
 insert into public.workspaces (id, name, country_code, currency_code, timezone, default_locale, created_by, feature_flags) values
   (pg_temp.u(101), 'Doors 4539 A', 'FR', 'EUR', 'Europe/Paris', 'fr', pg_temp.u(1),
-   '{"services": true, "serviceCategories": true, "stockManagement": true, "unitsOfMeasure": true, "tillCategories": true, "stockItemGroups": true, "supplyExpenses": true, "bankImport": true}'),
+   '{"invoicing": true, "billingCustomers": true, "services": true, "serviceCategories": true, "stockManagement": true, "unitsOfMeasure": true, "tillCategories": true, "stockItemGroups": true, "supplyExpenses": true, "bankImport": true, "multiSite": true}'),
   (pg_temp.u(102), 'Doors 4539 B', 'FR', 'EUR', 'Europe/Paris', 'fr', pg_temp.u(1),
-   '{"services": true, "serviceCategories": true, "stockManagement": true, "unitsOfMeasure": true, "tillCategories": true, "stockItemGroups": true}');
+   '{"invoicing": true, "billingCustomers": true, "services": true, "serviceCategories": true, "stockManagement": true, "unitsOfMeasure": true, "tillCategories": true, "stockItemGroups": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
   (pg_temp.u(202), pg_temp.u(102), pg_temp.u(1), true, true, 'active', '2026-01-01');

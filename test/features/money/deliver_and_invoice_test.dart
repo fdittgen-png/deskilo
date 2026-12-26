@@ -76,6 +76,13 @@ void main() {
       extras: DeliveryExtras(picks: pieces.picks, day: on),
     );
 
+    test('a code of the customer on each unit stops the run too: a person has to enter them', () async {
+      desk.port.unitCodes = {'l1': UnitCodesAsked(codesPerUnit: ExactQuantity.parse('1'))};
+      final stopped = await desk.run().go();
+      expect(stopped, isA<AtOnceNamesPieces>().having((s) => s.unitCodes, 'unitCodes', isTrue));
+      expect(desk.port.made, isEmpty);
+    });
+
     test('stops the run before the delivery; delivered by hand, the same run invoices and makes nothing twice', () async {
       desk.port.tracked = const {'l3': cap};
       final run = desk.run();

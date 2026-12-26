@@ -16,7 +16,8 @@ import '../demo_fixture.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import '../routing/demo_viewer.dart';
-import '../seed/demo_freelancer_seed.dart' show demoKesslerPrinter;
+import '../seed/demo_freelancer_seed.dart' show demoKesslerPrinter, demoKesslerProjectId;
+import 'demo_project_documents.dart';
 import 'demo_project_invoice.dart';
 import 'demo_project_overview.dart';
 import 'demo_project_team.dart';
@@ -38,10 +39,23 @@ const _Row _replayed = {'replayed': true};
 /// the fixture and not in it: the fixture knows no projects.
 final _booksOf = Expando<Map<String, _Book>>('demo projects');
 
+/// The book of the business [w] among [books], opened at its first use.
+_Book _bookOf(Map<String, _Book> books, String w) => books.putIfAbsent(
+  w,
+  () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[], asked: {}),
+);
+
+/// Whether the project [id] of the business [w] of [visit] is closed; null for a project the business does not have.
+bool? demoProjectClosed(DemoFixture visit, String w, String id) {
+  final row = _bookOf(_booksOf[visit] ??= {}, w).projects.where((p) => p['id'] == id).firstOrNull;
+  return row == null ? null : row['closed_on'] != null;
+}
+
 /// The Demo's projects door, in memory for the [visit], whichever person looks; without one, for this door alone. Its
 /// drafts go through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate,
 /// which the bill of a cost before VAT states. Only a [viewer] who manages purchases sees and changes a cost budget;
-/// without one, whoever asks may.
+/// without one, whoever asks may. [records] answers the orders and bills a business keeps beside its projects; without it
+/// there are none.
 Future<Map<String, Object?>> Function(String, String, Map<String, Object?>)
 demoProjects(
   StandaloneInvoiceCommands Function() sales,
@@ -49,19 +63,18 @@ demoProjects(
   double Function()? vatPercent,
   DemoFixture? visit,
   DemoViewer? viewer,
+  Future<DemoProjectRecords> Function(String workspace)? records,
 }) {
   final books = visit == null ? <String, _Book>{} : _booksOf[visit] ??= {};
   return (w, op, data) async {
     final buys = viewer?.managesPurchases ?? true;
-    final book = books.putIfAbsent(
-      w,
-      () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[], asked: {}),
-    );
+    final book = _bookOf(books, w);
     if (op == 'list') {
       return _listed(book, sales, buys: buys);
     }
-    if (op == 'overview') {
-      return _overview(book, visit, w, data['project'], sales, buys: buys);
+    if (op == 'overview' || op == 'documents') {
+      final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
+      return op == 'documents' ? kept.documents() : _overview(kept, visit, w, buys: buys);
     }
     if (!buys) _checkNoCosts(op, data);
     if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
@@ -102,9 +115,12 @@ DemoProjectTeam _teamOf(DemoFixture? visit, String w, DemoViewer? viewer) {
 }
 
 /// The day it is in the business [w] of [visit], `yyyy-mm-dd`.
-String _todayOf(DemoFixture? visit, String w) {
-  final now = demoSeedNow, zone = visit?.workspaces.target(w)?.timezone;
-  return isoDay(zone == null ? demoDateOf(now) : demoWallClockOr(now, zone));
+String _todayOf(DemoFixture? visit, String w) => _dayOf(visit, w, demoSeedNow);
+
+/// The day the moment [at] falls on in the business [w] of [visit], `yyyy-mm-dd`.
+String _dayOf(DemoFixture? visit, String w, DateTime at) {
+  final zone = visit?.workspaces.target(w)?.timezone;
+  return isoDay(zone == null ? demoDateOf(at) : demoWallClockOr(at, zone));
 }
 
 /// What an entry says of its team, for one nobody was named on.
@@ -131,32 +147,39 @@ _Row _listed(_Book book, StandaloneInvoiceCommands Function() sales, {required b
 /// What an entry says of its supplier and its cost.
 const _bought = {'supplier', 'cost', 'cost_net', 'bill'};
 
-/// Where the project [id] of the [book] stands on the day of its business [w]; one the book does not hold is refused.
-_Row _overview(
+/// Where the project of [kept] stands on the day it is in the business [w] of [visit].
+_Row _overview(DemoProjectBooks kept, DemoFixture? visit, String w, {required bool buys}) => demoProjectOverview(
+  kept.row,
+  kept.work,
+  at: (now: demoSeedNow, today: _todayOf(visit, w)),
+  decimals: _decimalsOf(visit, w),
+  books: kept,
+  buys: buys,
+);
+
+/// What belongs to the project [id] of the [book] beside its work: of the [records] of the business [w] of [visit] what
+/// names the project, and the invoices its work went on in [sales]. A project the book does not have is refused.
+DemoProjectBooks _booksOn(
   _Book book,
   DemoFixture? visit,
   String w,
   Object? id,
-  StandaloneInvoiceCommands Function() sales, {
-  required bool buys,
-}) {
-  final project = book.projects.where((p) => p['id'] == id).firstOrNull;
-  if (project == null) throw demoProjectRefused('project', 'unknown');
-  return demoProjectOverview(
-    project,
-    [
-      for (final e in book.entries)
-        if (e['project'] == id) e,
-    ],
-    at: (now: demoSeedNow, today: _todayOf(visit, w)),
-    decimals: _decimalsOf(visit, w),
-    sales: () => switch (sales()) {
-      final DemoStandaloneInvoiceCommands commands => commands,
-      _ => throw StateError('Unknown action'),
-    },
-    buys: buys,
-  );
-}
+  StandaloneInvoiceCommands Function() sales,
+  DemoProjectRecords records,
+) => DemoProjectBooks(
+  row: book.projects.firstWhere((p) => p['id'] == id, orElse: () => throw demoProjectRefused('project', 'unknown')),
+  work: [
+    for (final e in book.entries)
+      if (e['project'] == id) e,
+  ],
+  records: records,
+  sales: () => switch (sales()) {
+    final DemoStandaloneInvoiceCommands commands => commands,
+    _ => throw StateError('Unknown action'),
+  },
+  currency: _currencyOf(visit, w),
+  dayOf: (at) => _dayOf(visit, w, at),
+);
 
 /// Refuses that [op] files the cost budget of a project, for a person who does not manage purchases.
 void _checkNoCosts(String op, _Row data) {
@@ -313,7 +336,7 @@ _Book _kesslerBook() {
   return (
     projects: <_Row>[
       {
-        'id': 'kessler-project-website',
+        'id': demoKesslerProjectId,
         'title': 'Vineyard website',
         'category': 'Consulting',
         'category_id': null,
@@ -327,15 +350,15 @@ _Book _kesslerBook() {
       },
     ],
     entries: <_Row>[
-      {'id': 'kessler-entry-texts', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Page texts',
+      {'id': 'kessler-entry-texts', 'project': demoKesslerProjectId, 'kind': 'Time', 'label': 'Page texts',
         'day': day(7), 'minutes': 180, 'sell': 90, 'worker': owner},
-      {'id': 'kessler-entry-review', 'project': 'kessler-project-website', 'kind': 'Event', 'label': 'Review',
+      {'id': 'kessler-entry-review', 'project': demoKesslerProjectId, 'kind': 'Event', 'label': 'Review',
         'day': day(1), 'at_time': at(1, 9), 'minutes': 60, 'worker': owner},
-      {'id': 'kessler-entry-proofs', 'project': 'kessler-project-website', 'kind': 'Purchase',
+      {'id': 'kessler-entry-proofs', 'project': demoKesslerProjectId, 'kind': 'Purchase',
         'label': 'Printed proofs', 'day': day(-1), 'minutes': 1, 'supplier': demoKesslerPrinter.id, 'cost_net': 45},
-      {'id': 'kessler-entry-hosting', 'project': 'kessler-project-website', 'kind': 'Sale', 'label': 'Hosting',
+      {'id': 'kessler-entry-hosting', 'project': demoKesslerProjectId, 'kind': 'Sale', 'label': 'Hosting',
         'day': day(-1), 'minutes': 1, 'sell': 120},
-      {'id': 'kessler-entry-design', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Design',
+      {'id': 'kessler-entry-design', 'project': demoKesslerProjectId, 'kind': 'Time', 'label': 'Design',
         'day': day(-2), 'at_time': at(-2, 10), 'minutes': 120, 'sell': 90, 'worker': owner},
     ],
     asked: {},

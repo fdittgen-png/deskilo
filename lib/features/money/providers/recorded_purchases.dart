@@ -46,6 +46,7 @@ PurchaseOrder recordingPurchaseOrder(PurchaseOrder order, Map<String, String> ke
     cancelledAt: order.cancelledAt,
     cancelReason: recordingReference(order.cancelReason),
     createdAt: order.createdAt,
+    projectId: order.projectId,
   );
 }
 

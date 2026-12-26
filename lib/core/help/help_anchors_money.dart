@@ -55,6 +55,12 @@ abstract final class MoneyHelpAnchor {
   static const moneyQuotes = 'user.money.quotes';
   static const moneyOrders = 'user.money.orders'; // #4623 — the sales orders: taken, confirmed, amended, never an invoice
 
+  /// The freight, packing and handling of quotes and orders: their list, and how they come onto a document.
+  static const moneyDeliveryCharges = 'user.money.delivery-charges';
+
+  /// The codes customers give the articles: where they are kept, what finds them and which papers name them.
+  static const moneyCustomerCodes = 'user.money.customer-codes';
+
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';
   static const moneyEngagements = 'user.money.engagements';

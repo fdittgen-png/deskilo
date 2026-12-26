@@ -196,6 +196,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
       }
       return done.eventId;
     }
+    _m.functions?.requireConsumption(workspaceId, subjectMemberId);
     final service = _m.services.firstWhere(
       (s) => s.id == serviceId,
       orElse: () => throw StateError('unknown service'),

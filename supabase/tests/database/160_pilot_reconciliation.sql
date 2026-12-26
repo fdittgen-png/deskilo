@@ -9,7 +9,7 @@
 -- The member submits through record_payment; a different authenticated
 -- operator confirms. A repeated confirmation cannot create another credit.
 begin;
-select plan(19);
+select plan(20);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -108,7 +108,14 @@ select throws_ok($$select public.open_payment_intent(current_setting('deskilo.pi
   'P0001', 'online payments are off in this workspace', 'no payment is collected online (0393)');
 select throws_ok($$select public.save_vat_declaration(current_setting('deskilo.pilot.ws')::uuid,
     '2026-09-01', '2026-09-30', '[]'::jsonb, 0, 0, 'EUR', 0)$$,
-  'DKV04', 'the workspace is not VAT registered', 'and no VAT return is filed from the app');
+  'DKG01', 'this function is off in this business', 'and no VAT return is filed from the app');
+reset role;
+update public.workspaces set feature_flags = feature_flags || '{"vatManagement": true, "vatDeclarations": true}'
+ where id = current_setting('deskilo.pilot.ws')::uuid;
+set local role authenticated;
+select throws_ok($$select public.save_vat_declaration(current_setting('deskilo.pilot.ws')::uuid,
+    '2026-09-01', '2026-09-30', '[]'::jsonb, 0, 0, 'EUR', 0)$$,
+  'DKV04', 'the workspace is not VAT registered', 'also not once the returns are switched on');
 
 reset role;
 select * from finish();

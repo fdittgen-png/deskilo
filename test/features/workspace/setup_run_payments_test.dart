@@ -24,7 +24,7 @@ const _phone = Size(360, 2400);
 const _iban = 'DE89 3704 0044 0532 0130 00';
 
 FakeWorkspaceRepository _repo({Map<String, dynamic> instructions = const {}}) {
-  final repo = FakeWorkspaceRepository.withWorkspace();
+  final repo = FakeWorkspaceRepository.withWorkspace(featureFlags: const {'onlinePayments': true});
   repo.workspaces[0] = repo.workspaces[0].copyWith(
     paymentInstructions: instructions,
   );

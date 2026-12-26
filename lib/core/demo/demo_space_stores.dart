@@ -18,7 +18,9 @@ import 'data/bank_statement_repository.dart';
 import 'data/book_period_repository.dart';
 import 'data/book_profile_repository.dart';
 import 'data/demo_cost_allocation_repository.dart';
+import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
+import 'data/demo_workspace_domain.dart';
 import 'data/einvoice_inbox_repository.dart';
 import 'data/fake_billing_customers.dart';
 import 'data/fake_customer_quotes.dart';
@@ -138,7 +140,8 @@ class DemoSpaceStores {
     DemoSpaceKey.freelancer => seedFreelancerBillingCustomers(),
     DemoSpaceKey.shop => seedShopBillingCustomers(),
     _ => FakeBillingCustomerRepository(),
-  };
+  }..requireCustomers = (id) => DemoMoneyFunctions(fixture.space(key).workspaces)
+      .require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageBillingCustomers]);
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
   late final billingAccess = seedDemoBillingAccess(fixture);
@@ -283,6 +286,7 @@ DemoSpaceStores _shop(DemoFixture fixture) {
 DemoSpaceStores _freelancer(DemoFixture fixture) {
   final stores = _withPurchases(fixture, DemoSpaceKey.freelancer);
   seedFreelancerPurchases(stores.buying.suppliers, stores.buying.purchases, fixture.seededAt);
+  seedFreelancerPurchaseOrder(stores.orders, fixture.seededAt);
   return stores;
 }
 

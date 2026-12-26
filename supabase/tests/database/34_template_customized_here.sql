@@ -29,6 +29,7 @@ select set_config('deskilo.cz.fresh',
   public.create_workspace('Fresh', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 
 reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('deskilo.cz.src')::uuid;
 update public.workspaces set booking_rules = booking_rules || '{"granularity":"half_day"}'
  where id = current_setting('deskilo.cz.src')::uuid;
 

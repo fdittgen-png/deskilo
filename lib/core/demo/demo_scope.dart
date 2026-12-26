@@ -51,6 +51,7 @@ import 'package:deskilo/core/demo/demo_assistant_overrides.dart';
 import 'package:deskilo/core/demo/demo_businesses_summary.dart';
 import 'package:deskilo/core/demo/demo_finances.dart';
 import 'package:deskilo/core/demo/demo_payment_approval.dart';
+import 'package:deskilo/core/demo/demo_project_records.dart';
 import 'package:deskilo/core/demo/demo_setting_seed.dart';
 import 'package:deskilo/core/demo/demo_workspace_context.dart';
 import 'package:deskilo/core/demo/demo_workspace_exports.dart';
@@ -143,6 +144,7 @@ import '../storage/space_prefs_store.dart';
 import '../theme/theme_controller.dart';
 import '../time/clock.dart';
 import '../webmcp/webmcp_device_switch.dart';
+import 'data/demo_feature_gate.dart';
 import 'data/demo_me_calendar.dart';
 import 'data/demo_me_calendar_feed.dart';
 import 'data/demo_me_functions.dart';
@@ -152,6 +154,7 @@ import 'data/demo_project_schedule.dart';
 import 'data/demo_projects.dart';
 import 'data/demo_setup_repository.dart';
 import 'data/demo_till_journal.dart' show demoTillJournalOverrides;
+import 'data/demo_workspace_domain.dart';
 import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/fake_organisation_repository.dart';
 import 'data/instance_repository.dart';
@@ -222,7 +225,8 @@ FakeSalesTaxRepository _demoSalesTax(DemoFixture fixture) => FakeSalesTaxReposit
   statedFor: (workspaceId, start, end) => workspaceId == DemoSpaceKey.newYork.id
       ? salesTaxReturnOf(fixture.newYork.money.invoices, start: start, end: end)
       : null,
-);
+)..requireSalesTax = (id) => DemoMoneyFunctions(fixture.space(DemoSpaceKey.of(id)).workspaces)
+    .require(WorkspaceFeature.salesTax, id, oneOf: const [WorkspacePermission.manageBilling]);
 
 DemoSetupBooks _mainSetupBooks(DemoFixture fixture) {
   final main = fixture.stores.home;
@@ -297,7 +301,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // The repositories. Each of these would otherwise be constructed
       // from `Supabase.instance.client`; inside this scope none of them
       // is, so an external effect is impossible rather than refused.
-      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, ...projectsDoorFromApp((sales, bills, ref) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture, viewer: DemoViewer.of(ref)), schedules: (projects) => demoProjectSchedule(projects, visit: fixture)), // #2495 #4158
+      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, ...projectsDoorFromApp((sales, bills, ref) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture, viewer: DemoViewer.of(ref), records: (w) => demoProjectRecords(fixture, ref, w)), schedules: (projects) => demoProjectSchedule(projects, visit: fixture)), // #2495 #4158
       workbookOriginRepositoryProvider.overrideWithValue(FakeWorkbookOriginRepository()),
       oauthConsentRepositoryProvider.overrideWithValue(FakeOAuthConsentRepository()),
       ...demoAssistantOverrides(fixture), // #3962 — identity, assistants, their requests

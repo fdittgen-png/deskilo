@@ -15,13 +15,12 @@ import 'package:deskilo/features/workspace/domain/public_holidays.dart';
 import 'package:deskilo/features/workspace/domain/work_hours_provenance.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
+import 'fake_workspace_state.dart';
 import 'fixture_clock.dart';
 
-mixin FakeBookingRules implements BookingRulesRepository {
-  /// The host's id counter (`FakeWorkspaceRepository`).
-  int get nextId;
-  set nextId(int value);
-
+mixin FakeBookingRules on FakeWorkspaceState implements BookingRulesRepository {
   final holidayImportCalls = <({
     HolidayImportScope scope,
     List<({DateTime day, String name, bool keep})> days,
@@ -92,8 +91,13 @@ mixin FakeBookingRules implements BookingRulesRepository {
   Future<WorkHours> fetchWorkHours(String workspaceId) async =>
       workHours[workspaceId] ?? WorkHours.defaults;
 
+  /// Refuses another rule while [feature], the section of the page it stands in, is off; the stored rule goes on applying.
+  void _requireRules(WorkspaceFeature feature, String workspaceId) => demoRequireFeature(this, feature,
+      workspaceId: workspaceId, right: WorkspacePermission.workspaceSettings);
+
   @override
   Future<void> setWorkHours(String workspaceId, WorkHours hours) async {
+    _requireRules(WorkspaceFeature.workingHours, workspaceId);
     workHours[workspaceId] = hours;
   }
 
@@ -118,6 +122,7 @@ mixin FakeBookingRules implements BookingRulesRepository {
     String key, {
     required bool enabled,
   }) async {
+    _requireRules(WorkspaceFeature.bookingPolicies, workspaceId);
     final p = bookingPolicies[workspaceId] ?? const BookingPolicies();
     bookingPolicies[workspaceId] = switch (key) {
       BookingPolicies.allowPastBookingsKey =>
@@ -133,6 +138,7 @@ mixin FakeBookingRules implements BookingRulesRepository {
     String workspaceId,
     LegendProfile profile,
   ) async {
+    _requireRules(WorkspaceFeature.bookingPolicies, workspaceId);
     final p = bookingPolicies[workspaceId] ?? const BookingPolicies();
     bookingPolicies[workspaceId] = p.copyWith(legendProfile: profile);
   }
@@ -142,6 +148,7 @@ mixin FakeBookingRules implements BookingRulesRepository {
     String workspaceId,
     OutsideHoursMode mode,
   ) async {
+    _requireRules(WorkspaceFeature.bookingPolicies, workspaceId);
     final p = bookingPolicies[workspaceId] ?? const BookingPolicies();
     bookingPolicies[workspaceId] = p.copyWith(outsideHoursMode: mode);
   }
@@ -151,6 +158,7 @@ mixin FakeBookingRules implements BookingRulesRepository {
     String workspaceId,
     int value,
   ) async {
+    _requireRules(WorkspaceFeature.bookingPolicies, workspaceId);
     final p = bookingPolicies[workspaceId] ?? const BookingPolicies();
     bookingPolicies[workspaceId] =
         p.copyWith(simultaneousReservations: value);
@@ -162,6 +170,7 @@ mixin FakeBookingRules implements BookingRulesRepository {
     String key,
     int value,
   ) async {
+    _requireRules(WorkspaceFeature.bookingPolicies, workspaceId);
     final p = bookingPolicies[workspaceId] ?? const BookingPolicies();
     bookingPolicies[workspaceId] = switch (key) {
       BookingPolicies.advanceHorizonDaysKey =>
@@ -216,6 +225,7 @@ mixin FakeBookingRules implements BookingRulesRepository {
         created: 0,
       );
     }
+    _requireRules(WorkspaceFeature.publicHolidays, workspaceId);
     var created = 0;
     for (final d in holidayGeneration.creatable) {
       closureDays.add(ClosureDay(

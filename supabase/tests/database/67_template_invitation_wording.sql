@@ -10,6 +10,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000
 set local role authenticated;
 select set_config('t.ws', public.create_workspace('Atelier Nord', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
 reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"workspaceLibrary": true}' where id = current_setting('t.ws')::uuid;
 update public.workspaces set invitation_templates = '{"fr":"Bienvenue chez Atelier Nord, {firstName}"}' where id = current_setting('t.ws')::uuid;
 set local role authenticated;
 

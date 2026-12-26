@@ -155,7 +155,7 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
           'p_workspace_id': workspaceId,
           'p_source_kind': source.wire,
           'p_source_id': sourceId,
-          'p_lines': deliveryLinesJson(lines, extras.picks),
+          'p_lines': deliveryLinesJson(lines, extras.picks, extras.unitCodes),
           'p_request_id': requestId,
           // unsaid, the call is the one an earlier server takes too
           if (extras.day case final day?) 'p_day': isoDay(day),

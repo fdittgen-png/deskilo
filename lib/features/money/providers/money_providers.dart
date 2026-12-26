@@ -17,6 +17,7 @@ import 'money_workspace_seam.dart';
 
 export '../domain/bill_sections.dart' show currentPeriod;
 export 'credit_providers.dart' show InvoicingBusiness, invoicingBusinessProvider;
+export 'customer_item_code_providers.dart' show customerItemCodesOnProvider, customerItemCodesPortProvider;
 export 'invoice_book_providers.dart';
 export 'invoice_by_id_provider.dart'; // an invoice the list does not have
 export 'invoicing_overview_providers.dart';

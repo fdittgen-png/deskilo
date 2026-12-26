@@ -24,7 +24,13 @@ class OrderEditorForm extends ChangeNotifier {
 
   /// The draft's header store, as read and as its fields changed it; saved whole, so no key it held is lost. It
   /// carries the order's kind too, which the server keeps on the order.
-  CustomerOrderHeader header = const CustomerOrderHeader();
+  CustomerOrderHeader get header => _header;
+  CustomerOrderHeader _header = const CustomerOrderHeader();
+  set header(CustomerOrderHeader header) {
+    // the order's own word on its charges changed: what a refusal said of it holds no longer
+    if (header.policies.deliveryCharges != _header.policies.deliveryCharges) doc.charges.refusedBy = null;
+    _header = header;
+  }
 
   /// Whether the order's kind is fixed: it is once the order was confirmed.
   bool typeFixed = false;
@@ -72,6 +78,7 @@ class OrderEditorForm extends ChangeNotifier {
     origins = draft.lineOrigins;
     dates = draft.lineDates;
     doc.replaceLines(draft.lines);
+    doc.charges.declined = header.chargesDeclined;
     acceptPrices(doc.lines, draft.acceptedLines, discount: header.discountPercent);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);
@@ -101,7 +108,10 @@ class OrderEditorForm extends ChangeNotifier {
       notes: doc.notesText,
       lines: doc.toLines(context),
       terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
-      header: header,
+      header: switch (doc.charges.declined) {
+        final codes? => header.withChargesDeclined(codes),
+        null => header,
+      },
     );
   }
 

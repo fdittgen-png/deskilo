@@ -54,7 +54,7 @@ class _MasterDataPageState extends ConsumerState<MasterDataPage> {
     final query = foldForSearch(_query);
     final kinds = [
       for (final k in masterDataKindsFor(features.contains, held))
-        if (query.isEmpty || foldForSearch(k.title(l10n)).contains(query)) k,
+        if (query.isEmpty || foldForSearch('${k.title(l10n)}, ${k.searchWords(l10n)}').contains(query)) k,
     ];
     final bringsFiles =
         ref.watch(takeOnKindsProvider).isNotEmpty &&

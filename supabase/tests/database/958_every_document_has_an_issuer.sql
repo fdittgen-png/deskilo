@@ -104,6 +104,9 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 select pg_temp.act(1);
 select set_config('t.pair', public.create_workspace('Atelier Neuf', 'FR', 'EUR', 'Europe/Paris', 'dev', true, null)::text, true);
 select set_config('t.new', public.create_workspace('Boutique Neuve', 'FR', 'EUR', 'Europe/Paris', 'dev', false, null)::text, true);
+reset role;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"environmentPairs": true}' where id = pg_temp.id('new');
+select pg_temp.act(1);
 select set_config('t.twin', public.create_workspace_twin(pg_temp.id('new'))::text, true);
 reset role;
 

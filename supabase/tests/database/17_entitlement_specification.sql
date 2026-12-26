@@ -29,9 +29,9 @@ begin
 
   -- Monday to Friday, which is what the report's arithmetic assumes.
   insert into public.workspaces (name, country_code, currency_code, timezone,
-                                 created_by, booking_rules)
+                                 created_by, booking_rules, feature_flags)
   values ('Spec', 'FR', 'EUR', 'Europe/Paris', u_owner,
-          '{"open_weekdays": [1,2,3,4,5]}'::jsonb)
+          '{"open_weekdays": [1,2,3,4,5]}'::jsonb, '{"publicHolidays": true}')
   returning id into ws;
 
   insert into public.members (workspace_id, user_id, is_owner, is_admin)

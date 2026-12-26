@@ -11,6 +11,9 @@ declare
   v_group public.customer_groups;
 begin
   perform public.billing_manage_guard(p_workspace_id);
+  if p_group_id is not null then
+    perform public.require_feature(p_workspace_id, 'billingCustomers');
+  end if;
   select * into v_member from public.members m
    where m.id = p_subject and m.workspace_id = p_workspace_id and m.status = 'customer'
    for update;

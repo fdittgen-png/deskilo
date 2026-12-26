@@ -78,7 +78,7 @@ extension NumberedLines on CommercialDocumentDraft {
 
   /// The number a line added at the end takes.
   String _next() {
-    final valid = [for (final n in _numbers) ?lineNumberValue(n)]..sort();
+    final valid = [for (final n in [..._numbers, ...charges.numbers]) ?lineNumberValue(n)]..sort();
     return insertLineNumber(
           [for (final v in valid) lineNumberText(v)],
           valid.length,

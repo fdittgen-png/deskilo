@@ -12,6 +12,8 @@ import 'package:deskilo/features/workspace/domain/workspace_document.dart';
 import 'package:deskilo/features/workspace/domain/workspace_identity_repository.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show FecJournals;
 
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeWorkspaceIdentity on FakeWorkspaceState
@@ -250,6 +252,11 @@ mixin FakeWorkspaceIdentity on FakeWorkspaceState
     String key,
     String? text,
   ) async {
+    // the product's own word comes back whatever is off
+    if (text != null) {
+      demoRequireFeature(this, WorkspaceFeature.workspaceVocabulary,
+          workspaceId: workspaceId, right: WorkspacePermission.workspaceSettings);
+    }
     final byLocale = lexicons.putIfAbsent(workspaceId, () => {});
     final terms = byLocale.putIfAbsent(locale, () => {});
     if (text == null) {

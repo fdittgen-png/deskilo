@@ -23,6 +23,7 @@ import '../../application/apply_brand_seed.dart';
 import '../../application/setup_journey_save.dart' show importSettingsWhole;
 import '../../domain/payment_instructions.dart';
 import '../../domain/workspace.dart';
+import '../../domain/workspace_branding.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_import.dart';
 import '../../domain/workspace_permission.dart';
@@ -470,6 +471,8 @@ class _WorkspaceSettingsScreenState
       repository,
       workspace.id,
       data.settings.brandColor,
+      // as the business stands with the file's own switches, which were just written
+      brandingOn: brandingOn(workspace.copyWith(featureFlags: {...workspace.featureFlags, ...flags})),
       check: (argb) =>
           [for (final f in DeskiloTheme.refusals(Color(argb))) f.pair],
     );

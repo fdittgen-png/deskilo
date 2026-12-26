@@ -28,6 +28,7 @@ import '../../domain/member_account.dart';
 import '../../domain/money_tool_rights.dart';
 import '../../domain/payment_intent.dart';
 import '../../domain/purchase.dart' show purchaseManagePermission;
+import '../../domain/sales_policy.dart' show SalesPolicy;
 import '../../domain/seller_address.dart' show StoredSeller, storedSellerOf;
 import '../../domain/statement.dart';
 import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
@@ -154,6 +155,14 @@ class MoneyViewData {
       mayIssueInvoices(ref) || purchasePermissionNames(ref).contains('viewFinances');
   static bool mayManageBillingCustomers(WidgetRef ref) => ref.watch(mayManageBillingCustomersProvider);
 
+  /// Whether the person may add a customer now: the right to, in a business that keeps customers.
+  static bool mayAddBillingCustomer(WidgetRef ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.billingCustomers) &&
+      mayManageBillingCustomers(ref);
+
+  /// Whether the business reminds of what is not paid: only then may the rules of the reminders be changed.
+  static bool remindersOn(WidgetRef ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.dunning);
+
   /// Whether the person may add to the business's own lists: a service category, for one.
   static bool mayChangeSettings(WidgetRef ref) => ref.watch(mayChangeSettingsProvider);
 
@@ -211,6 +220,12 @@ class MoneyViewData {
 
   /// #4561 — goods leave on a delivery of their own: an invoice or a quote offers its goods to deliver.
   bool get goodsDeliveryOn => features.contains(WorkspaceFeature.goodsDelivery);
+
+  /// Which policies an order, its customer and its customer's group can say something of: those whose function is on.
+  Set<SalesPolicy> get salesPolicies => {
+    if (salesOrdersOn && goodsDeliveryOn) SalesPolicy.partialDelivery,
+    if (salesOrdersOn && features.contains(WorkspaceFeature.deliveryCharges)) SalesPolicy.deliveryCharges,
+  };
 
   /// Whether the project book is available: its pages are shown, and an order may be a project order.
   bool get projectBookOn => features.contains(WorkspaceFeature.standaloneInvoicing);

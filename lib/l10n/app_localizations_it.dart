@@ -8032,6 +8032,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerCourtesy => 'Titolo';
 
   @override
+  String get billingCustomerDeliveryChargesNotSaved =>
+      'Il cliente è stato salvato, ma non le sue spese di consegna. Salvi di nuovo.';
+
+  @override
   String get billingCustomerEditTitle => 'Modificare il cliente fatturato';
 
   @override
@@ -11074,6 +11078,88 @@ class AppLocalizationsIt extends AppLocalizations {
   String get chOptionToTaxDate => 'Opzione efficace dal (AAAA-MM-GG)';
 
   @override
+  String get chargeCodeActive => 'In uso';
+
+  @override
+  String get chargeCodeActiveHint =>
+      'Disattivata, nessun documento la riceve più; quelli che la riportano la conservano.';
+
+  @override
+  String get chargeCodeAdd => 'Aggiungi una spesa di consegna';
+
+  @override
+  String get chargeCodeAmountInvalid =>
+      'Questo importo non si può usare. Ne indichi uno maggiore di zero.';
+
+  @override
+  String get chargeCodeAuto => 'Si aggiunge da sola';
+
+  @override
+  String get chargeCodeAutoHint =>
+      'Ogni preventivo e ordine con consegna la riceve al salvataggio.';
+
+  @override
+  String get chargeCodeCode => 'Codice';
+
+  @override
+  String get chargeCodeCodeHint =>
+      'Fino a 20 caratteri. Dopo non si può più cambiare.';
+
+  @override
+  String get chargeCodeCodeInvalid =>
+      'Indichi un codice di al massimo 20 caratteri.';
+
+  @override
+  String get chargeCodeCodeTaken =>
+      'Un’altra spesa di consegna ha questo codice.';
+
+  @override
+  String get chargeCodeFreeFrom => 'Gratis da questo valore di merce senza IVA';
+
+  @override
+  String get chargeCodeFreeFromHint => 'Lasci vuoto per addebitarla sempre.';
+
+  @override
+  String get chargeCodeName => 'Nome sul documento';
+
+  @override
+  String get chargeCodeNameInvalid =>
+      'Indichi un nome di al massimo 80 caratteri.';
+
+  @override
+  String get chargeCodeNewTitle => 'Nuova spesa di consegna';
+
+  @override
+  String get chargeCodeNotSaved =>
+      'La spesa di consegna non è stata salvata. Riprovi.';
+
+  @override
+  String get chargeCodeOff => 'Disattivata';
+
+  @override
+  String get chargeCodeRate => 'Aliquota IVA';
+
+  @override
+  String get chargeCodeRateMissing => 'Scelga un’aliquota IVA in uso.';
+
+  @override
+  String get chargeCodeStale =>
+      'Questa spesa di consegna è cambiata da quando l’ha aperta. La chiuda e la riapra; non è stato salvato nulla.';
+
+  @override
+  String get chargeCodeVat => 'IVA';
+
+  @override
+  String get chargeCodeVatOwn => 'Un’aliquota propria';
+
+  @override
+  String get chargeCodesEmpty => 'Ancora nessuna spesa di consegna.';
+
+  @override
+  String get chargeCodesSubtitle =>
+      'Il trasporto, l’imballaggio e la movimentazione che i Suoi preventivi e ordini possono riportare';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -13692,6 +13778,201 @@ class AppLocalizationsIt extends AppLocalizations {
       'La qualità del cliente non è stata salvata.';
 
   @override
+  String get customerCodeAdd => 'Aggiungere un codice';
+
+  @override
+  String get customerCodeChange => 'Modificare il codice cliente';
+
+  @override
+  String get customerCodeFieldCode => 'Codice';
+
+  @override
+  String get customerCodeFieldInUse => 'In uso';
+
+  @override
+  String get customerCodeFieldItem => 'Articolo';
+
+  @override
+  String get customerCodeFieldKind => 'Tipo di codice';
+
+  @override
+  String get customerCodeFieldPerUnit => 'Un codice su ogni unità';
+
+  @override
+  String get customerCodeFieldPreferred => 'Codice preferito';
+
+  @override
+  String get customerCodeFieldUnit => 'Unità che porta il codice';
+
+  @override
+  String get customerCodeGone => 'Questo codice non esiste più.';
+
+  @override
+  String get customerCodeInUseHelp =>
+      'Un codice non più usato non trova nulla e resta leggibile.';
+
+  @override
+  String get customerCodeKindReference => 'Numero di articolo';
+
+  @override
+  String get customerCodeKindRfid => 'Etichetta RFID';
+
+  @override
+  String get customerCodeKindUnknown => 'Altro tipo';
+
+  @override
+  String customerCodeMatchCustomer(String customer) {
+    return 'Codice di $customer';
+  }
+
+  @override
+  String get customerCodeMatchCustomerUnnamed => 'Codice di questo cliente';
+
+  @override
+  String get customerCodeMatchOwn => 'Il nostro codice';
+
+  @override
+  String get customerCodeMatchTag => 'Etichetta';
+
+  @override
+  String get customerCodeNew => 'Nuovo codice cliente';
+
+  @override
+  String get customerCodeNotSaved => 'Il codice non è stato salvato.';
+
+  @override
+  String get customerCodePerUnitHelp =>
+      'La consegna chiede allora un codice per ogni unità. Solo il codice preferito può chiederlo.';
+
+  @override
+  String get customerCodePerUnitMark => 'un codice su ogni unità';
+
+  @override
+  String get customerCodePreferredHelp =>
+      'Gli ordini di questo cliente lo riportano accanto all’articolo.';
+
+  @override
+  String get customerCodePreferredMark => 'preferito';
+
+  @override
+  String get customerCodeReasonCustomer =>
+      'Questo cliente è stato archiviato o rimosso e non riceve nuovi codici.';
+
+  @override
+  String get customerCodeReasonDuplicate =>
+      'Questo cliente ha già questo codice, forse tra quelli non più usati.';
+
+  @override
+  String get customerCodeReasonItem =>
+      'Questo articolo non è più uno dei Suoi articoli.';
+
+  @override
+  String get customerCodeReasonLength => 'Un codice ha da 1 a 96 caratteri.';
+
+  @override
+  String get customerCodeReasonNeedsPreferred =>
+      'Solo il codice preferito può chiedere un codice su ogni unità. Attivi «Codice preferito» o disattivi questa opzione.';
+
+  @override
+  String get customerCodeReasonPreferredOther =>
+      'Un altro codice è già quello preferito per questo articolo e questa unità. Modifichi prima quello.';
+
+  @override
+  String customerCodeReasonPreferredTwice(String code) {
+    return '$code è già il codice preferito per questo articolo e questa unità. Modifichi prima quello.';
+  }
+
+  @override
+  String get customerCodeReasonRfid =>
+      'Un codice RFID ha solo le cifre da 0 a 9 e le lettere da A a F, al massimo 96.';
+
+  @override
+  String get customerCodeReasonUnit => 'L’articolo non ha più questa unità.';
+
+  @override
+  String get customerCodeReasonVariant =>
+      'L’articolo non ha più questa variante.';
+
+  @override
+  String get customerCodeRequiredCode => 'Inserisca il codice.';
+
+  @override
+  String get customerCodeRequiredCustomer => 'Scelga il cliente.';
+
+  @override
+  String get customerCodeRequiredItem => 'Scelga l’articolo.';
+
+  @override
+  String customerCodeScanAlready(String article, String line) {
+    return '$article è già alla riga $line. Nulla è stato modificato.';
+  }
+
+  @override
+  String get customerCodeScanCustomerFirst => 'Scelga prima il cliente.';
+
+  @override
+  String get customerCodeScanFailed =>
+      'Non è stato possibile cercare il codice. Riprovi.';
+
+  @override
+  String get customerCodeScanField => 'Scansioni o digiti un codice';
+
+  @override
+  String customerCodeScanNotSold(String article) {
+    return '$article non è in vendita.';
+  }
+
+  @override
+  String customerCodeScanTaken(String article, String match) {
+    return '$article · $match';
+  }
+
+  @override
+  String customerCodeScanTwo(String code) {
+    return '$code indica più di un articolo. Scelga quale:';
+  }
+
+  @override
+  String customerCodeScanUnknown(String code) {
+    return '$code non è un codice Suo né di questo cliente.';
+  }
+
+  @override
+  String get customerCodeSearch => 'Cercare per nome o per codice del cliente';
+
+  @override
+  String get customerCodeSearchNone => 'Nessun articolo trovato.';
+
+  @override
+  String get customerCodeStale =>
+      'Qualcuno ha modificato questo codice nel frattempo. Chiuda questo modulo e riapra il codice.';
+
+  @override
+  String get customerCodesDenied =>
+      'Lei non ha questo diritto sui codici dei clienti.';
+
+  @override
+  String get customerCodesNoneInUse => 'Nessun codice è in uso.';
+
+  @override
+  String get customerCodesOfItemNone =>
+      'Nessun cliente ha ancora un codice proprio per questo articolo.';
+
+  @override
+  String get customerCodesOfItemTitle => 'Codici dei clienti';
+
+  @override
+  String get customerCodesOff =>
+      'I codici dei clienti sono disattivati in questa attività.';
+
+  @override
+  String get customerCodesOwnNone =>
+      'Questo cliente non ha ancora codici propri per i Suoi articoli.';
+
+  @override
+  String get customerCodesOwnTitle => 'Codici propri';
+
+  @override
   String get customerContactEditTitle => 'Modifica il contatto';
 
   @override
@@ -13770,6 +14051,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get customerGroupCodeTaken =>
       'Un altro gruppo di clienti ha già questo codice.';
+
+  @override
+  String get customerGroupDeliveryChargesNotSaved =>
+      'Il gruppo è stato salvato, ma non le sue spese di consegna. Salvi di nuovo.';
 
   @override
   String get customerGroupEditTitle => 'Modificare il gruppo di clienti';
@@ -14366,6 +14651,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String deliveryCarrierLine(String carrier) {
     return 'Corriere: $carrier';
   }
+
+  @override
+  String get deliveryChargesPolicyAllow => 'Addebitate';
+
+  @override
+  String deliveryChargesPolicyInheritedAllowed(String source) {
+    return 'Ereditato: addebitate ($source)';
+  }
+
+  @override
+  String deliveryChargesPolicyInheritedStopped(String source) {
+    return 'Ereditato: non addebitate ($source)';
+  }
+
+  @override
+  String get deliveryChargesPolicyStop => 'Non addebitate';
 
   @override
   String deliveryNoteDeliveredOn(String date) {
@@ -16178,14 +16479,69 @@ class AppLocalizationsIt extends AppLocalizations {
   String get documentBuyerNoAddress => 'Ancora nessun indirizzo';
 
   @override
+  String get documentChargeAdd => 'Aggiungi una spesa';
+
+  @override
+  String get documentChargeAmount => 'Importo senza IVA';
+
+  @override
+  String get documentChargeAutomatic =>
+      'Si aggiunge da sola; calcolata al salvataggio.';
+
+  @override
+  String documentChargeIncomplete(String label) {
+    return 'la spesa di consegna «$label» è incompleta';
+  }
+
+  @override
+  String documentChargeNextSave(String label) {
+    return '«$label» arriva al prossimo salvataggio.';
+  }
+
+  @override
+  String documentChargePart(String amount, String rate) {
+    return '$amount al $rate';
+  }
+
+  @override
+  String documentChargeRefused(String label, String source) {
+    return '«$label» non è stata salvata: le spese di consegna sono bloccate ($source).';
+  }
+
+  @override
+  String documentChargeRemove(String label) {
+    return 'Togli «$label»';
+  }
+
+  @override
   String documentChargeStopped(String number, String source) {
     return 'riga $number: le spese di consegna sono bloccate ($source)';
+  }
+
+  @override
+  String get documentChargeVatFollows => 'IVA come la merce';
+
+  @override
+  String documentChargeVatOwn(String rate) {
+    return 'IVA $rate';
   }
 
   @override
   String documentChargesOff(String number) {
     return 'riga $number: le spese di consegna sono disattivate';
   }
+
+  @override
+  String documentChargesStoppedBy(String source) {
+    return 'Qui niente spese di consegna, bloccate da: $source.';
+  }
+
+  @override
+  String get documentChargesSwitchedOff =>
+      'Le spese di consegna sono disattivate qui. Tolga la spesa per salvare il documento.';
+
+  @override
+  String get documentChargesTitle => 'Spese di consegna';
 
   @override
   String get documentCustomerNew => 'Nuovo cliente';
@@ -23391,6 +23747,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsDeliverChange => 'Cambia giorno o luogo';
 
   @override
+  String get goodsDeliverChangeDay => 'Cambia giorno';
+
+  @override
   String get goodsDeliverDayField => 'Consegnato il';
 
   @override
@@ -23450,6 +23809,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String goodsDeliverOnFrom(String day, String place) {
     return '$day · da $place';
   }
+
+  @override
+  String get goodsDeliverOwnGoodsHeading => 'I nostri lotti e pezzi';
 
   @override
   String goodsDeliverPickAt(String line, String why) {
@@ -23566,6 +23928,76 @@ class AppLocalizationsIt extends AppLocalizations {
   String goodsDeliverTodayFrom(String place) {
     return 'Oggi · da $place';
   }
+
+  @override
+  String goodsDeliverUnitCodeEmpty(String place) {
+    return 'Il codice $place è vuoto.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeLong(String place, String max) {
+    return 'Il codice $place supera i $max caratteri.';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTakeOut(String code) {
+    return 'Togliere $code';
+  }
+
+  @override
+  String goodsDeliverUnitCodeTwice(String code) {
+    return '$code è già in questa consegna: ogni unità porta un codice proprio.';
+  }
+
+  @override
+  String get goodsDeliverUnitCodes => 'Codice di ogni unità';
+
+  @override
+  String get goodsDeliverUnitCodesHeading =>
+      'Il codice del cliente per ogni unità';
+
+  @override
+  String get goodsDeliverUnitCodesHint =>
+      'Il tasto Invio prende un codice. Un elenco incollato ne dà diversi.';
+
+  @override
+  String goodsDeliverUnitCodesMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $count codici: ogni unità porta il proprio.',
+      one: 'Manca 1 codice: ogni unità porta il proprio.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesNotAsked =>
+      'Il cliente non vuole più codici su queste unità. Consegni di nuovo senza.';
+
+  @override
+  String goodsDeliverUnitCodesOf(String named, String needed) {
+    return '$named di $needed';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesPart =>
+      'Una parte di unità non porta alcun codice. Inserisca una quantità di unità intere.';
+
+  @override
+  String goodsDeliverUnitCodesTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codici di troppo. Li tolga o aumenti la quantità.',
+      one: '1 codice di troppo. Ne tolga uno o aumenti la quantità.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsDeliverUnitCodesUnread =>
+      'Non è stato possibile leggere i codici. Li inserisca di nuovo.';
 
   @override
   String goodsDeliverWhichLine(String code) {
@@ -23685,6 +24117,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsToDeliverTitle => 'Da consegnare';
+
+  @override
+  String get goodsUnitCodesCopy => 'Copia tutto';
+
+  @override
+  String goodsUnitCodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count codici',
+      one: '1 codice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodsUnitCodesTitle => 'Codici delle unità';
 
   @override
   String get groupAnnounceOnly => 'Solo gli admin possono scrivere';
@@ -37803,6 +38252,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fissato dalla data dell\'ordine: cancellala per dare a ogni riga la sua';
 
   @override
+  String orderLineYourArticle(String code) {
+    return 'Suo articolo: $code';
+  }
+
+  @override
   String get orderMoreAbout => 'Altro su questo ordine';
 
   @override
@@ -42534,6 +42988,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsAddToTeam => 'Aggiungi al team';
 
   @override
+  String projectsAllDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tutti i documenti ($count)',
+      one: 'Tutti i documenti ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get projectsAllWork => 'Tutto il lavoro';
 
   @override
@@ -42765,6 +43230,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo giorno è fuori dalle date del progetto';
 
   @override
+  String projectsDocumentsRest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documenti meno recenti non sono elencati qui',
+      one: '1 documento meno recente non è elencato qui',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsDoneOn(String day) {
     return 'fatto il $day';
   }
@@ -42909,6 +43385,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Inserisca più di 0 ore oppure lasci vuoto il campo.';
 
   @override
+  String projectsInOtherCurrency(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documenti in un’altra valuta non sono compresi in queste cifre',
+      one: '1 documento in un’altra valuta non è compreso in queste cifre',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get projectsInvoice => 'Fatturare tempo e vendite';
 
   @override
@@ -43036,6 +43524,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String projectsOrdersInvoiced(String amount) {
+    return 'ordinato, $amount fatturato';
+  }
+
+  @override
   String get projectsOwnWork => 'Lavoro proprio';
 
   @override
@@ -43089,6 +43582,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsSalesOnDraft => 'In una bozza';
+
+  @override
+  String get projectsSalesOrdersInvoiced => 'Ordini clienti, fatturato';
 
   @override
   String get projectsSalesPlanned => 'Previsto per dopo';
@@ -43863,6 +44359,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseOrderPrint => 'Stampa';
+
+  @override
+  String get purchaseOrderProjectClosed =>
+      'Questo progetto è chiuso. L\'ordine lo mantiene finché Lei non ne sceglie un altro.';
+
+  @override
+  String get purchaseOrderProjectHidden =>
+      'Questo ordine è per un progetto che Lei non può aprire.';
 
   @override
   String get purchaseOrderQuantityDecimals => 'Al massimo sei decimali';
@@ -50918,6 +51422,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una parte degli articoli è ancora da consegnare.';
 
   @override
+  String get salesAtOnceUnitCodes =>
+      'Il cliente vuole un codice su ogni unità: inserisca i codici nella consegna.';
+
+  @override
   String salesAtOnceWithVat(String amount) {
     return '$amount IVA incl.';
   }
@@ -51505,7 +52013,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerItemCodes =>
-      'codice articolo del cliente, riferimento cliente, codice a barre del cliente';
+      'codice articolo del cliente, riferimento cliente, codice a barre del cliente, codice del cliente su ogni unità, etichette per il cliente';
 
   @override
   String get searchWordsFunctionCustomerQuotes => 'stima, proposta';
@@ -63157,6 +63665,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReasonNameMalformed => 'Un nome ha da 1 a 60 caratteri.';
 
   @override
+  String get stockReasonNeedsPreferred =>
+      'Solo il codice preferito può essere richiesto su ogni unità. Renda preferito questo codice, oppure non lo richieda su ogni unità.';
+
+  @override
   String get stockReasonNotAMultiple =>
       'Il minimo deve essere un multiplo del multiplo d\'ordine.';
 
@@ -63302,7 +63814,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReasonUnitInUse =>
-      'Un articolo del fornitore nomina questa unità: modificare prima quell’articolo.';
+      'Un articolo del fornitore o un codice di un cliente nomina questa unità: lo modifichi prima.';
 
   @override
   String get stockReasonUnitNotOfItem => 'L’articolo non elenca questa unità.';
@@ -71500,6 +72012,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get unitConversionsTitle => 'Conversioni';
+
+  @override
+  String unitLabelsAsText(int count, String codes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count codici non entrano in alcun codice a barre su questa etichetta e vengono stampati come testo: $codes',
+      one:
+          '1 codice non entra in alcun codice a barre su questa etichetta e viene stampato come testo: $codes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitLabelsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count etichette inviate alla stampante.',
+      one: '1 etichetta inviata alla stampante.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unknownWireInvoiceKind =>

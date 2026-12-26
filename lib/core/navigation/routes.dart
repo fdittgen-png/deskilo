@@ -34,6 +34,9 @@ const customerQuery = 'customer';
 /// The query that names the supplier a new purchase order goes to: an id, never a name.
 const supplierQuery = 'supplier';
 
+/// The query key of the project a new purchase order is for.
+const projectQuery = 'project';
+
 /// The locations the app opens, by name.
 abstract final class Routes {
   /// The task wizard: guides, recordings and tools in one place.
@@ -96,6 +99,9 @@ abstract final class Routes {
   static const moneyCash = '/money/cash';
   static const moneyCustomers = '/money/customers';
   static const moneyCustomerGroups = '/money/customer-groups';
+
+  /// The kinds of delivery charge a quote or an order can carry.
+  static const moneyChargeCodes = '/money/delivery-charges';
   static const moneyOrders = '/money/orders';
   static const moneyOrderNew = '/money/orders/$newOrderId/edit';
   static const moneyProjects = '/money/projects'; // #5012
@@ -261,6 +267,9 @@ abstract final class Routes {
   /// The page of purchases with the delivered invoice [id] of a linked business opened over it.
   static String deliveredInvoice(String id) => '/money/purchases?invoice=${Uri.encodeQueryComponent(id)}';
 
+  /// The page of the purchase order [id].
+  static String purchaseOrder(String id) => '/money/purchase-orders/order/${Uri.encodeComponent(id)}';
+
   /// The page of the purchase document [id]: a supplier's bill, a credit note or a receipt.
   static String purchase(String id) => '/money/purchases/doc/${Uri.encodeComponent(id)}';
 
@@ -290,8 +299,10 @@ abstract final class Routes {
   static String invoicingStandaloneNewFor(String? customerId) =>
       _about(invoicingStandaloneNew, customerQuery, customerId);
 
-  /// A new purchase order, to [supplierId] when one is named.
-  static String purchaseOrderNewFor(String? supplierId) => _about(purchaseOrderNew, supplierQuery, supplierId);
+  /// A new purchase order, to [supplierId] and for [projectId] when they are named.
+  static String purchaseOrderNewFor(String? supplierId, {String? projectId}) => projectId == null
+      ? _about(purchaseOrderNew, supplierQuery, supplierId)
+      : Uri(path: purchaseOrderNew, queryParameters: {supplierQuery: ?supplierId, projectQuery: projectId}).toString();
 
   /// [path] with [id] under [key]; the plain path when nobody is named.
   static String _about(String path, String key, String? id) =>

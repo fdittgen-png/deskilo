@@ -25,8 +25,8 @@ begin
   select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
          'vatlock-' || u || '@deskilo.test', '', now(), now(), now()
     from unnest(array[u_o, u_m]) u;
-  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime)
-  values ('Locks DE', 'DE', 'EUR', 'Europe/Berlin', u_o, 'vat_registered') returning id into ws;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags)
+  values ('Locks DE', 'DE', 'EUR', 'Europe/Berlin', u_o, 'vat_registered', '{"invoicing": true, "vatManagement": true, "vatDeclarations": true}') returning id into ws;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (ws, u_o, true, true) returning id into mo;
   insert into public.members (workspace_id, user_id, is_owner, is_admin)

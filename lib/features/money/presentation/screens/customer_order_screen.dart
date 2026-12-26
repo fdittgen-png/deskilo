@@ -456,6 +456,7 @@ class _Content extends ConsumerWidget {
                   .customerNamed(workspaceId, order.subjectId, names[order.subjectId] ?? ''),
               delivery: order.delivery,
               destinations: lineDestinations(inForce.header.handover, inForce.lines),
+              customerCodes: {for (final MapEntry(key: line, value: named) in inForce.lineCustomerCodes.entries) line: named.code},
               canTrack: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
             ),
           ],

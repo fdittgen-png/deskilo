@@ -205,6 +205,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/suppliers', CoverageStatus.planned, owner: '#1884', title: 'bookRoleSuppliers'),
   RouteCoverage('/money/suppliers/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.supplier),
   RouteCoverage('/money/customers', CoverageStatus.planned, owner: '#1884', title: 'billingCustomersTitle'), RouteCoverage('/money/customer-groups', CoverageStatus.planned, owner: '#1884', title: 'customerGroupsTitle'),
+  RouteCoverage('/money/delivery-charges', CoverageStatus.planned, owner: '#1884', title: 'documentChargesTitle'),
   // #4161 — the stock records and one movement at its address.
   RouteCoverage('/stock', CoverageStatus.planned, owner: '#1884', title: 'permModuleStock'),
   RouteCoverage('/stock/movements', CoverageStatus.planned, owner: '#1884', title: 'stockTabMovements'),

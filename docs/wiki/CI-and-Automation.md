@@ -95,13 +95,13 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, `test/ux/desk_guard_money_pages*` and `test/ux/role_walk_*` | 45 min |
 | `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
 | `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/`, and `test/ux/demo_*` | 40 min |
-| `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` on | 40 min |
+| `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` to `demo_r` | 40 min |
 | `rest` | `quality · test · other features` | All remaining feature tests, including `events/`; the tests of the calendar board: `test/app/calendar/` and `test/core/ui/board/` | 40 min |
 | `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/` and `test/features/profile/`, except what the shards above take | 40 min |
 
 The split follows measured file times. On 22 December 2026 one full run carried 9,350 test-seconds in eight shards, from 800 (core) to 2,270 (UX); the role walks, the demo walks, the nested pages and the invoicing walks moved by path prefix, so the shards carry 800 to 1,340 each. Core keeps the fewest, because its bundles need the most memory. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
 
-Within a shard the files run in bundles of similar length, cut by the seconds one complete run measured ([`tool/test_bundles/seconds.txt`](https://github.com/fdittgen-png/deskilo/blob/master/tool/test_bundles/seconds.txt); its header says how to refresh it). A file that is not listed is estimated from the length of its source.
+Within a shard the files run in bundles of similar length, cut by the seconds one complete run measured ([`tool/test_bundles/seconds.txt`](https://github.com/fdittgen-png/deskilo/blob/master/tool/test_bundles/seconds.txt); its header says how to refresh it). A file that is not listed is estimated from the length of its source. A test process says `MEMORY STEP` in the log, under the test that has just ended, whenever its size has moved by 300 MB; the largest steps name the test that needs the memory of the runner.
 
 A new root test directory defaults to `gate`; a new feature directory defaults to `rest`. The aggregate independently walks the test tree and proves that every required file is assigned exactly once. Database-backed topology execution additionally runs in the database job with its stack configuration.
 

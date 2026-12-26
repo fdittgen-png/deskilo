@@ -22,6 +22,8 @@ import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../domain/linked_details.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/customer_item_code_providers.dart' show customerCodesReadableProvider;
+import '../customer_codes/customer_codes_section.dart';
 import '../customer_name_text.dart';
 import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
@@ -213,6 +215,12 @@ class BillingCustomerRecord extends ConsumerWidget {
         ),
         // the supplier the customer also is: drawn only for who may open suppliers, so no heading stands over nothing
         SupplierRoleTile(workspaceId: workspaceId, memberId: id, customer: customer),
+        // a list that grows: below what is known of the customer itself, so that it pushes none of it away
+        if (customer.isCustomerOnly && ref.watch(customerCodesReadableProvider))
+          CustomerCodesSection(
+            owner: (workspaceId: workspaceId, customerId: id, itemId: null),
+            takesNew: !customer.archived,
+          ),
         // #4182 -- the customer's client records, for whoever may read them; the server decides the customer
         if (ref.watch(clientRecordsOfferedProvider))
           _Section(

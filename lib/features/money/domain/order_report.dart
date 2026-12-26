@@ -3,8 +3,8 @@
 // #4623 — what an order confirmation prints: the customer in the address
 // window, the order's reference, the day it was taken and the day it is wanted
 // by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, the
-// discount on the whole order, how its goods change hands and where they go, its lines and
-// what they come to as the issuer froze them at the confirmation, each with its own
+// discount on the whole order, how its goods change hands and where they go, its lines, each with the customer's own
+// code for its article, and what they come to as the issuer froze them at the confirmation, each with its own
 // days, the VAT per rate, the notes. Pure: the words and the formats come in; the amounts are the
 // confirmed revision's own, never worked out again here. The lines and the VAT
 // print as a quote's do.
@@ -52,6 +52,8 @@ Map<String, Object?> orderReportData(
           ...documentRow(line, i < amounts.length ? amounts[i] : null, format),
           ..._lineDays(revision, line, format),
           ..._lineReduction(line, format),
+          // only a line whose article the customer has a code for carries it: any other prints as it always did
+          'your_article': ?revision.lineCustomerCodes[line.lineId]?.code,
         },
     ],
     'net_total': format.money(net),

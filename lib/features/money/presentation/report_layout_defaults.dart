@@ -55,6 +55,8 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       listPrice: l10n.linePriceList,
       orderDiscount: l10n.orderDiscountField,
       fromQuote: l10n.reportDocQuote,
+      // the sentence without its code: the layout puts the code after it
+      yourArticle: l10n.orderLineYourArticle('').trimRight(),
       deliveryNote: l10n.reportDocDeliveryNote,
       deliveredOn: l10n.deliveryNoteDeliveredOnLabel,
       deliveredFor: l10n.deliveryNoteForLabel,

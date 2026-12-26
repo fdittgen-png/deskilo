@@ -24,6 +24,9 @@ begin
     raise exception 'payment conditions are changed by an authorised admin';
   end if;
   v_after := public.payment_terms_clean(p_terms);
+  if v_after <> '{}'::jsonb then
+    perform public.require_feature(v_member.workspace_id, 'memberPaymentTerms');
+  end if;
   v_before := public.effective_payment_terms(p_member_id) - 'source';
   -- Supersede: one open request per member.
   update public.events set status = 'expired'

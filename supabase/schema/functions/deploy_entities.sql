@@ -10,9 +10,14 @@ declare
   v_direction text; v_preview jsonb; v_snapshot jsonb; v_before jsonb; v_id uuid; v_pair uuid; v_name text;
   v_jobs jsonb := '[]'::jsonb;
 begin
-  if p_entities is null or array_length(p_entities, 1) is null then raise exception 'nothing to deploy'; end if;
+  if p_entities is null or array_length(p_entities, 1) is null then
+    perform public.refuse('DKG11', '{"field": "entities", "reason": "missing"}'::jsonb, 'nothing to deploy');
+  end if;
   v_direction := public.deployment_direction(p_from, p_to);
-  if not public.may_deploy(p_from, p_to) then raise exception 'not allowed to deploy in this direction'; end if;
+  if not public.may_deploy(p_from, p_to) then
+    perform public.refuse('DKN01', null, 'not allowed to deploy in this direction');
+  end if;
+  perform public.require_feature(p_to, 'deployments');
   perform set_config('deskilo.deploying', p_from::text || ':' || p_to::text, true);
   v_preview := public.preview_deployment(p_from, p_to, p_entities);
   v_before := public.export_entities(p_to, p_entities);

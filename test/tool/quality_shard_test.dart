@@ -144,7 +144,10 @@ void main() {
       expect(shardOf('test/core/demo/demo_h_test.dart'), gateShard);
       expect(shardOf('test/core/demo/demo_l_test.dart'), gateShard);
       expect(shardOf('test/core/demo/demo_m_test.dart'), workspaceShard);
-      expect(shardOf('test/core/demo/demo_z_test.dart'), workspaceShard);
+      expect(shardOf('test/core/demo/demo_r_test.dart'), workspaceShard);
+      expect(shardOf('test/core/demo/demo_s_test.dart'), coreShard);
+      expect(shardOf('test/core/demo/demo_z_test.dart'), coreShard);
+      expect(shardOf('test/core/demo/task_walks_test.dart'), coreShard);
       expect(shardOf('test/core/demo_extra/a_test.dart'), coreShard);
       expect(shardOf('test/app/a_test.dart'), coreShard);
       // The heaviest core folders run where there was room, by measured

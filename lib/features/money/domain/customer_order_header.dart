@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 
 import 'customer_contact.dart';
 import 'customer_order_type.dart';
+import 'document_charge.dart';
 import 'document_handover.dart';
 import 'order_discount.dart';
 import 'payment_method.dart';
@@ -104,6 +105,13 @@ class CustomerOrderHeader {
   /// This header with [policies]; none said is named as none, which the server reads as taken away. The other keys stay.
   CustomerOrderHeader withPolicies(SalesPolicies policies) =>
       CustomerOrderHeader({..._values, SalesPolicies.key: policies.toWire()});
+
+  /// The codes of the charges somebody removed; null: the header does not say.
+  List<String>? get chargesDeclined => DocumentCharge.declinedOf(_values[DocumentCharge.declinedKey]);
+
+  /// This header with [codes] as the removed charges. The other keys stay.
+  CustomerOrderHeader withChargesDeclined(List<String> codes) =>
+      CustomerOrderHeader({..._values, DocumentCharge.declinedKey: codes});
 
   /// How the goods change hands and where they go.
   DocumentHandover get handover => DocumentHandover.of(_values);

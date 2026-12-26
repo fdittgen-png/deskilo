@@ -14,6 +14,9 @@ begin
   if not (public.has_permission(v_ws, 'manageSites') or (v_user is not null and v_user = auth.uid())) then
     raise exception 'admins only' using errcode = 'DKN01';
   end if;
+  if p_site_id is not null then
+    perform public.require_feature(v_ws, 'multiSite');
+  end if;
   if p_site_id is not null and not exists (select 1 from public.sites where id = p_site_id and workspace_id = v_ws) then
     raise exception 'site is not in this workspace';
   end if;

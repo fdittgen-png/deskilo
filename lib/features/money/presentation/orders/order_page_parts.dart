@@ -259,9 +259,15 @@ class OrderLinesCard extends StatelessWidget {
     );
   }
 
-  /// What line [i] of [line]s shows under its text: the quote line it came from, by its identity, its days and where
-  /// its price comes from.
+  /// What line [i] of [line]s shows under its text: what the customer calls its article, the quote line it came from, by
+  /// its identity, its days and where its price comes from.
   List<LineFact> _lineFacts(BuildContext context, StandaloneLine line, int i) => [
+    if (shown.lineCustomerCodes[line.lineId] case final named?)
+      LineFact(
+        key: 'order-line-$i-your-article',
+        icon: Icons.sell_outlined,
+        text: context.l10n.orderLineYourArticle(named.code),
+      ),
     if (shown.lineOrigins[line.lineId] case final origin?)
       orderLineOriginFact(context.l10n, origin, key: 'order-line-$i-from-quote'),
     ...orderLineDateFacts(context, shown.lineDates[line.lineId], keyPrefix: 'order-line-$i'),

@@ -5,6 +5,7 @@
 // session, and the seeding that makes a space's data the same whenever it is
 // built. The fixture delegates to one of these (`DemoFixture.london` ...).
 import 'data/demo_class_week.dart' show demoClassesAt;
+import 'data/demo_feature_gate.dart';
 import 'data/money/demo_document_numbering.dart' show demoBeforeSeries;
 import 'data/money/demo_issuing.dart';
 import 'demo_dataset.dart';
@@ -235,7 +236,12 @@ class DemoLazySpaces {
 
   final Set<DemoSpaceKey> _realizing = {};
 
+  /// [space] with the business its commands read: what they issue in its name, and which functions it has switched on.
   DemoSpaceParts _issuingBusiness(DemoSpaceParts space) => space
+    ..floorPlan.requireFunction ??= demoFunctionsGate(space.workspaces)
+    ..reservations.refusalOf ??= ((feature) => demoFeatureRefusal(space.workspaces, feature))
+    ..events.requireFunction ??= demoFunctionsGate(space.workspaces)
+    ..money.functions ??= DemoMoneyFunctions(space.workspaces)
     ..money.standaloneInvoiceCommands.business ??= space.workspaces
     // #4718 -- the space's catalogue reads its carnets and its people
     ..money.useCatalogue.credits ??= space.credits
