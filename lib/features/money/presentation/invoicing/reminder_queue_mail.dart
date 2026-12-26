@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -32,6 +33,7 @@ import '../invoice_actions.dart' show requireWorkspaceTaxReference;
 import '../invoice_documents.dart';
 import '../invoice_journey.dart' show invoiceRemainingCents;
 import '../mail_refusal_text.dart';
+import '../sent_invoice.dart' show mailAddressOfCustomer;
 import '../widgets/test_side_mail_note.dart';
 
 /// What the server never recorded about a line's e-mail in this sitting.
@@ -186,13 +188,14 @@ class ReminderQueueMail {
     final reachable = this.reachable(queue);
     final rows = lines.value;
     if (reachable.isEmpty) return const [];
+    final filming = _ref.read(recordingPrivacyProvider);
     final go = await _confirmQueueMail(
       context,
       mails: [
         for (final l in reachable)
           (
             customer: l.receivable.customerName,
-            recipient: rows[l.invoiceId]!.target.recipient,
+            recipient: queueAddressShown(l, rows[l.invoiceId]!.target.recipient, filming: filming),
           ),
       ],
       noAddress: [
@@ -226,20 +229,31 @@ class ReminderQueueMail {
   }
 }
 
+/// The [address] of the customer of [line] as the queue shows it.
+String queueAddressShown(QueuedReminder line, String address, {required bool filming}) => mailAddressOfCustomer(
+      address,
+      customerId: line.receivable.customerId,
+      invoiceId: line.invoiceId,
+      filming: filming,
+    );
+
 /// The words for a line's e-mail: what the server recorded, what only this
 /// sitting knows, or why the customer cannot be e-mailed; null for nothing.
+/// While the app is being filmed ([filming]) an address is the invented one, and what is typed instead of one is not named.
 String? queueMailText(
   AppLocalizations l10n,
   QueuedReminder line,
   ReminderMailLine? row,
-  QueueMailNote? note,
-) {
+  QueueMailNote? note, {
+  required bool filming,
+}) {
   final send = row?.sentAt(line.level);
+  String shown(String address) => queueAddressShown(line, address, filming: filming);
   switch (queuedEmailOf(line, row)) {
     case QueuedEmail.sent:
-      return l10n.reminderQueueEmailed(send!.recipient);
+      return l10n.reminderQueueEmailed(shown(send!.recipient));
     case QueuedEmail.toDecide:
-      return l10n.purchaseOrderSendAwaits(send!.recipient);
+      return l10n.purchaseOrderSendAwaits(shown(send!.recipient));
     case QueuedEmail.refused:
       return l10n.reminderEmailRefused(mailRefusalText(l10n, send!.reason));
     case QueuedEmail.none:
@@ -251,9 +265,9 @@ String? queueMailText(
     QueueMailNote.notSent => l10n.reminderEmailFailed,
     null => switch (row?.target) {
       ReminderMailTarget(available: true, :final recipient) =>
-        l10n.reminderEmailTo(recipient),
+        l10n.reminderEmailTo(shown(recipient)),
       ReminderMailTarget(reason: ReminderMailUnavailable.noAddress, :final addressProblem) =>
-        mailNoAddressText(l10n, addressProblem),
+        mailNoAddressText(l10n, filming ? '' : addressProblem),
       ReminderMailTarget(reason: ReminderMailUnavailable.senderNotConfigured) =>
         l10n.reminderEmailNoSender,
       _ => null,
