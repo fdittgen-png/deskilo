@@ -27673,7 +27673,7 @@
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",
   "searchWordsFunctionCustomRoles": "droits, autorisations",
   "searchWordsFunctionCustomerItemCodes": "référence client, numéro d’article du client, code-barres du client, correspondance, code du client sur chaque unité, étiquettes pour le client",
-  "searchWordsFunctionCustomerQuotes": "estimation, proposition",
+  "searchWordsFunctionCustomerQuotes": "estimation, proposition, acompte, arrhes, avance",
   "searchWordsFunctionDataTakeOn": "import, importer, csv, excel, tableur, reprise, migration, changer de logiciel",
   "@searchWordsFunctionDataTakeOn": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"

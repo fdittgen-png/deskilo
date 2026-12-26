@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 import '../../../documents/deposit_wording.dart';
 import '../../demo_workspace_context.dart';
 import '../demo_line_prices.dart';
+import '../demo_workspace_domain.dart';
 import '../money/demo_standalone_invoice_commands.dart';
 import 'demo_invoice_through_money.dart';
 import 'demo_quote_book.dart';
@@ -70,6 +71,33 @@ class DemoQuoteDeposits implements QuoteDepositPort {
 
   final DemoQuoteBook _b;
   final Map<String, _Prepared> _open = {};
+
+  /// Whether what is asked now happened before the visitor came.
+  bool _past = false;
+
+  /// Runs [body] as something that happened before the visitor came: it asks no function of the business, so that the
+  /// deposit is there also for somebody who switched quotes or standalone invoices off first.
+  Future<void> beforeTheVisit(Future<void> Function() body) async {
+    _past = true;
+    try {
+      await body();
+    } finally {
+      _past = false;
+    }
+  }
+
+  /// Refuses, in the server's order, everybody while quotes are off in [workspaceId], which they also are while
+  /// standalone invoices are, then whoever may not issue invoices; notes [call].
+  void _check(String call, String workspaceId) {
+    final functions = switch (_b.invoicing) {
+      final DemoStandaloneInvoiceCommands c => c.money.functions,
+      _ => null,
+    };
+    if (!_past && functions != null && !functions.isOn(WorkspaceFeature.customerQuotes, workspaceId)) {
+      throw const QuoteRefusal(QuoteRefusalKind.featureOff);
+    }
+    _b.check(call, write: true);
+  }
 
   /// The space's money; a quote book without one asks no deposit.
   DemoStandaloneInvoiceCommands get _commands => switch (_b.invoicing) {
@@ -161,7 +189,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
     required DepositAsk ask,
     required DateTime dueOn,
   }) async {
-    _b.check('prepareDeposit', write: true);
+    _check('prepareDeposit', workspaceId);
     final q = _askable(workspaceId, quoteId);
     final made = _made(workspaceId, q, ask);
     final commands = _commands;
@@ -201,7 +229,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
     required String requestId,
     String? reviewedDigest,
   }) async {
-    _b.check('issueDeposit', write: true);
+    _check('issueDeposit', workspaceId);
     final commands = _commands;
     final deposits = commands.deposits;
     // a request answered before gives the same answer, also after the deposit was given back

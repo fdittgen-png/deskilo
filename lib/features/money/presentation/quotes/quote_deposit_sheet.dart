@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/amount_input.dart';
 import '../../../../core/format/decimal_input.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -54,10 +56,21 @@ List<PageMoreEntry> orderDepositEntries(BuildContext context, WidgetRef ref, Str
     ? _askEntry(context, ref, 'order', () => showAskDeposit(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId))
     : const [];
 
-/// The entry that asks for a deposit; none where standalone invoices are off. A country without a deposit invoice is
+/// Whether a person who may issue invoices can ask a deposit from [order] now: its quote takes one, and the functions
+/// it needs are on.
+bool orderOffersDeposit(WidgetRef ref, CustomerOrder order) => _orderTakesDeposit(order) && _depositsOn(ref);
+
+/// Whether the business asks deposits: it writes quotes and the invoices they become. An order stays open while quotes
+/// are off, so both are asked.
+bool _depositsOn(WidgetRef ref) {
+  final gates = MoneyViewData.gates(ref);
+  return gates.customerQuotesOn && gates.itemisedInvoicesOn;
+}
+
+/// The entry that asks for a deposit; none where quotes or standalone invoices are off. A country without a deposit invoice is
 /// told by the server when the deposit is checked.
 List<PageMoreEntry> _askEntry(BuildContext context, WidgetRef ref, String page, Future<bool> Function() ask) => [
-  if (MoneyViewData.gates(ref).itemisedInvoicesOn)
+  if (_depositsOn(ref))
     PageMoreEntry(
       key: ValueKey('$page-ask-deposit'),
       label: context.l10n.quoteDepositAsk,
@@ -179,29 +192,16 @@ class _DepositFront implements InvoiceFront {
     return ListenableBuilder(
       listenable: Listenable.merge([_byShare, _refused]),
       builder: (context, _) => Column(
+        key: const ValueKey('quote-deposit-front'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppChoiceChips<bool>(
-            key: const ValueKey('quote-deposit-how'),
-            choices: [
-              AppChoice(
-                value: true,
-                label: l10n.quoteDepositByShare,
-                key: const ValueKey('quote-deposit-by-share'),
-                enabled: enabled,
-              ),
-              AppChoice(
-                value: false,
-                label: l10n.quoteDepositByAmount,
-                key: const ValueKey('quote-deposit-by-amount'),
-                enabled: enabled,
-              ),
+          // the sheet is shared with the invoice of a quote or an order: the help of the deposit stands in its own part
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _how(l10n, enabled: enabled, chosen: changed)),
+              HelpDot(l10n.quoteDepositTitle, anchor: MoneyHelpAnchor.moneyQuoteDeposit),
             ],
-            selected: _byShare.value,
-            onSelected: (byShare) {
-              _byShare.value = byShare;
-              changed();
-            },
           ),
           const FormGap(),
           if (_byShare.value)
@@ -231,4 +231,28 @@ class _DepositFront implements InvoiceFront {
       ),
     );
   }
+
+  /// The choice between a share of the total and an amount; [chosen] runs after each choice.
+  Widget _how(AppLocalizations l10n, {required bool enabled, required VoidCallback chosen}) => AppChoiceChips<bool>(
+    key: const ValueKey('quote-deposit-how'),
+    choices: [
+      AppChoice(
+        value: true,
+        label: l10n.quoteDepositByShare,
+        key: const ValueKey('quote-deposit-by-share'),
+        enabled: enabled,
+      ),
+      AppChoice(
+        value: false,
+        label: l10n.quoteDepositByAmount,
+        key: const ValueKey('quote-deposit-by-amount'),
+        enabled: enabled,
+      ),
+    ],
+    selected: _byShare.value,
+    onSelected: (byShare) {
+      _byShare.value = byShare;
+      chosen();
+    },
+  );
 }

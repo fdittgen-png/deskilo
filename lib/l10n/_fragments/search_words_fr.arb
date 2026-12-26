@@ -43,7 +43,7 @@
   "searchWordsFunctionOnlinePayments": "carte bancaire, stripe, mollie",
   "searchWordsFunctionInvoiceCreditNotes": "remboursement, rembourser, annuler une facture",
   "searchWordsFunctionPurchaseOrders": "acheter, achat",
-  "searchWordsFunctionCustomerQuotes": "estimation, proposition",
+  "searchWordsFunctionCustomerQuotes": "estimation, proposition, acompte, arrhes, avance",
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
   "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",

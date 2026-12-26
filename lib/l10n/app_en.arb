@@ -67924,7 +67924,7 @@
   "@searchWordsFunctionCustomerItemCodes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customers' own codes\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionCustomerQuotes": "estimate",
+  "searchWordsFunctionCustomerQuotes": "estimate, deposit, down payment, prepayment",
   "@searchWordsFunctionCustomerQuotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
   },
