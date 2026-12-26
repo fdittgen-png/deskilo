@@ -243,6 +243,7 @@ flutter:
         - package: deskilo_asset_gzip
     - assets/instance/contract.txt
     - assets/instance/policies.txt
+    - assets/instance/grants.txt
     - assets/instance/settings_registry.json
     - assets/instance/tax_reference.json
   # The SAME Roboto files the PDF embeds, as a Flutter family — the
