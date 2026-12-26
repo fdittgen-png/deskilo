@@ -4,13 +4,10 @@
 // left out made up while the month lasts, once per customer and month, whoever is paused or has no address left out without
 // stopping anybody, and the figures of the day.
 import 'package:deskilo/core/demo/data/demo_money.dart';
-import 'package:deskilo/core/demo/data/money/demo_billing_run.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
-import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Three customers with a monthly fee, the one in the middle without an address, and a calendar the test turns.
@@ -36,14 +33,14 @@ class _Business {
     money.invoiceQueries.buyers.missing = (id) => withoutAddress.contains(id) ? const ['buyer_address'] : const [];
     money.billingRun
       ..lookedThrough = lookedThrough
-      ..source = (customers: () => customers, name: (id) => id, today: () => today, features: () => features);
+      ..source = (customers: () => customers, name: (id) => id, today: () => today, issues: () => issues);
   }
 
   final money = DemoMoney();
   final withoutAddress = {'b'};
-  Set<WorkspaceFeature> features = {WorkspaceFeature.invoicing, WorkspaceFeature.subscriptionInvoices};
+  ({bool subscriptions, bool usage}) issues = (subscriptions: true, usage: true);
   DateTime today = DateTime(2027);
-  List<Member> customers = [for (final id in ['a', 'b', 'c']) _member(id)];
+  List<DemoBilledCustomer> customers = [for (final id in ['a', 'b', 'c']) _member(id)];
 
   /// The run of [day]; answers how many invoices it issued.
   Future<int> run(DateTime day) {
@@ -61,17 +58,9 @@ class _Business {
   ];
 }
 
-/// The customer [id], here since [joined].
-Member _member(String id, {MemberStatus status = MemberStatus.active, DateTime? joined}) => Member(
-  id: id,
-  workspaceId: 'ws-1',
-  userId: '',
-  isAdmin: false,
-  isOwner: false,
-  status: status,
-  subscriptionPct: 50,
-  joinedAt: joined ?? DateTime(2026),
-);
+/// The customer [id], here since [joined], active or in a pause.
+DemoBilledCustomer _member(String id, {bool paused = false, DateTime? joined}) =>
+    (id: id, joinedAt: joined ?? DateTime(2026), active: !paused, paused: paused);
 
 void main() {
   test('every month of three years comes up once, on its day or on the first day after five left out', () {
@@ -133,14 +122,14 @@ void main() {
     expect(await b.run(DateTime(2027, 2)), 0);
     b.money.billingRules = const BillingRules(subscriptionAdvanceDays: 0, usageAuto: false);
     expect(await b.run(DateTime(2027, 2, 2)), 0);
-    b.features = {WorkspaceFeature.invoicing};
+    b.issues = (subscriptions: false, usage: false);
     expect(await b.run(DateTime(2027, 3)), 0, reason: 'the feature is off');
   });
 
   test('paused, joined in the month, voided: no invoice, no row', () async {
     final b = _Business(days: 0, lookedThrough: DateTime(2026, 12, 31))
       ..customers = [
-        _member('a', status: MemberStatus.paused),
+        _member('a', paused: true),
         _member('b', joined: DateTime(2027, 1, 2)),
         _member('c'),
       ];
@@ -156,7 +145,7 @@ void main() {
     final b = _Business(days: 0, lookedThrough: DateTime(2026, 12, 31));
     await b.run(DateTime(2027));
     expect(await b.rows(), hasLength(1));
-    b.customers = [_member('a'), _member('b', status: MemberStatus.paused), _member('c')];
+    b.customers = [_member('a'), _member('b', paused: true), _member('c')];
     expect(await b.rows(), isEmpty);
     b
       ..customers = [_member('a'), _member('b'), _member('c')]

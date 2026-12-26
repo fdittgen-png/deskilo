@@ -14,14 +14,13 @@
 // room's own half-day price (0057, set on the plan).
 // Neither has an earlier month, a payment of the month, a reminder or a
 // receivable until the month is invoiced.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
-import '../../../features/money/domain/billing_rules.dart';
 import '../../../features/money/domain/statement.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
-import '../../../features/workspace/domain/workspace_feature.dart';
 import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/money/demo_issuing.dart';
@@ -29,6 +28,7 @@ import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
 import 'demo_course_features.dart' show PersonalInfo;
+import 'demo_flags.dart' show demoInvoicesByItself;
 import 'demo_space_seed.dart';
 
 /// The business customer whose invoice needs a fix.
@@ -143,34 +143,30 @@ void _bookings(FakeReservationRepository reservations, DateTime now) {
 /// morning and could not issue Studio Nord's subscription. The use of a month
 /// is issued by hand here, which is what "Invoice the month" shows.
 void _runs(DemoMoney money, FakeWorkspaceRepository workspaces) {
-  final space = workspaces.workspaces.first;
   final today = demoDateOf(money.clock());
-  money.billingRules = const BillingRules(usageAuto: false);
+  money.billingRules = money.billingRules.copyWith(usageAuto: false);
   money.billingRun
-    ..lookedThrough = today
     ..source = (
       customers: () => [
         for (final m in [workspaces.myMember, ...workspaces.otherMembers])
-          if (m.workspaceId == space.id && !m.isKiosk) m,
+          if (m.workspaceId == workspaces.workspaces.first.id && !m.isKiosk)
+            (
+              id: m.id,
+              joinedAt: m.joinedAt,
+              active: m.status == MemberStatus.active,
+              paused: m.status == MemberStatus.paused,
+            ),
       ],
       name: (id) => workspaces.memberNames[id] ?? '',
       today: () => demoDateOf(money.clock()),
-      features: () => effectiveFeatures(resolveEnabledFeatures(workspaces.workspaces.first.featureFlags)),
+      issues: () => demoInvoicesByItself(workspaces.workspaces.first.featureFlags),
+    )
+    ..seedRefused(
+      demoStudioNord,
+      _period(today),
+      const ['buyer_address'],
+      ranAt: demoAt(today.year, today.month, today.day, 2),
     );
-  money.runOverview = BillingRunOverview(
-    lastRun: (ranAt: demoAt(today.year, today.month, today.day, 2), issued: 0, notIssued: 1),
-    notIssued: [
-      NotIssued(
-        memberId: demoStudioNord,
-        name: 'Studio Nord',
-        kind: NotIssuedKind.subscription,
-        subjectId: demoStudioNord,
-        period: _period(today),
-        reason: NotIssuedReason.customerDetailsMissing,
-        detail: const ['buyer_address'],
-      ),
-    ],
-  );
 }
 
 /// The newcomers' month: their own statement (no subscription), what they

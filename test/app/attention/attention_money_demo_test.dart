@@ -134,7 +134,6 @@ void main() {
     final (journey, container, router) = await openDemoSpaceAsOwner(
       tester,
       space: 'pezenas',
-      persona: 'owner',
       size: const Size(1440, 900),
     );
     const failed = NotIssued(

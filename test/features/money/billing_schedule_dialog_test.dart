@@ -9,7 +9,6 @@ import 'package:deskilo/features/money/presentation/widgets/billing_rules_dialog
 import 'package:deskilo/features/money/providers/billing_run_overview_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/providers/business_date_provider.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
