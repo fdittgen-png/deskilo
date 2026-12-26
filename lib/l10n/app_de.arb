@@ -18795,6 +18795,10 @@
   "@measureUnitsIntro": {
     "description": "#4442 what the screen is for"
   },
+  "measureUnitsIntroBuiltIn": "Die Einheiten, in denen Ihre Artikel, Angebote und Rechnungen gemessen werden, und ihre Umrechnung: 1 km = 1000 m. Die Standardeinheiten sind immer da.",
+  "@measureUnitsIntroBuiltIn": {
+    "description": "What the screen is for while units of one's own are switched off"
+  },
   "measureUnitsSubtitle": "Eigene Einheiten und ihre Umrechnung",
   "@measureUnitsSubtitle": {
     "description": "#4442 the row in the workspace settings"
@@ -30443,7 +30447,7 @@
   "setupLevelOutcomeAssistantOn": "Sie können einen Assistenten Ihrer Wahl für Sie handeln lassen und Abläufe aufzeichnen, die andere anleiten.",
   "setupLevelOutcomeBookingsMeasured": "Sie können Anwesenheit per Ausweis, QR-Code oder Empfangstablet erfassen und sehen, wie voll der Bereich ist.",
   "setupLevelOutcomeBookingsNone": "Sie können Ihr Geschäft ohne buchbare Plätze führen.",
-  "setupLevelOutcomeBookingsResources": "Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen, Gäste empfangen und an Feiertagen schließen.",
+  "setupLevelOutcomeBookingsResources": "Sie können Besprechungsräume, Parkplätze und ganze Etagen anbieten, mehrere Standorte führen und an Feiertagen schließen.",
   "setupLevelOutcomeBookingsSimple": "Sie können Mitglieder Schreibtische und Räume auf Ihrem Plan buchen lassen, innerhalb Ihrer Öffnungszeiten und Buchungsregeln, auch als Serie oder für andere.",
   "setupLevelOutcomeCommunityBasic": "Sie können ein Mitgliederverzeichnis mit Rollen führen, einen Kalender teilen und Nachrichten und Benachrichtigungen senden.",
   "setupLevelOutcomeCommunityOrganised": "Sie können die Inhaberschaft teilen, eigene Rollen und Felder festlegen, Profile für andere verwalten und Anträge stufenweise genehmigen lassen.",

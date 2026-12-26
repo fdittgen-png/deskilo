@@ -13,10 +13,12 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/mouse_presence.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/feature_lifecycle.dart';
+import '../../domain/feature_switch_rows.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
+import '../feature_row_text.dart';
 import 'feature_maturity_badge.dart';
 
 /// The features as a table; [onChanged] writes a switch.
@@ -26,6 +28,7 @@ class FeaturesTable extends StatelessWidget {
     required this.raw,
     required this.country,
     required this.onChanged,
+    this.start,
     this.schema,
     this.query = '',
     this.assessments = featureAssessments,
@@ -48,6 +51,10 @@ class FeaturesTable extends StatelessWidget {
 
   /// The stored set (a child's saved choice survives its parent's off).
   final Set<WorkspaceFeature> raw;
+
+  /// What the business started with: "Changed" is what differs from it. Null while its kind is not known: what every new
+  /// business starts with.
+  final Set<WorkspaceFeature>? start;
   final String country;
 
   /// #3729 — the schema of the installation hosting the workspace (null: not
@@ -68,8 +75,8 @@ class FeaturesTable extends StatelessWidget {
           if (!notSelectableIn(country, raw, asked: asked).containsKey(e.feature)) e,
       ],
       keyOf: (e) => e.feature.name,
-      searchText: (e) =>
-          '${featureName(l, e.feature)} ${featureDescription(l, e.feature)}',
+      searchText: (e) => featureName(l, e.feature),
+      rankOf: (e, typed) => featureRowRank(typed, featureRowText(l, e)),
       onOpen: (_) {},
       empty: Center(child: Text(l.featuresTitle)),
       initialQuery: RecordsQuery(sortColumn: 'feature', text: query),
@@ -88,7 +95,7 @@ class FeaturesTable extends StatelessWidget {
         RecordChip(
           id: 'changed',
           label: l.featuresFilterChanged,
-          keeps: (e) => raw.contains(e.feature) != e.defaultOn,
+          keeps: (e) => featureChanged(e, raw: raw, start: start ?? generalStartFeatures),
         ),
       ],
       columns: [

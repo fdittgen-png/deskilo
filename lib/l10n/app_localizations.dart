@@ -53008,6 +53008,12 @@ abstract class AppLocalizations {
   /// **'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there; add your own, such as a cable drum of 50 m.'**
   String get measureUnitsIntro;
 
+  /// What the screen is for while units of one's own are switched off
+  ///
+  /// In en, this message translates to:
+  /// **'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.'**
+  String get measureUnitsIntroBuiltIn;
+
   /// #4442 the row in the workspace settings
   ///
   /// In en, this message translates to:
@@ -88171,7 +88177,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level bookings_resources lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.'**
+  /// **'You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.'**
   String get setupLevelOutcomeBookingsResources;
 
   /// #3283 the setup review: what the level bookings_simple lets the business do, one truthful sentence.

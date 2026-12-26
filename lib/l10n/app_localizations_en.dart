@@ -34234,6 +34234,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there; add your own, such as a cable drum of 50 m.';
 
   @override
+  String get measureUnitsIntroBuiltIn =>
+      'The units your items, quotes and invoices are measured in, and how they convert: 1 km = 1000 m. The built-in units are always there.';
+
+  @override
   String get measureUnitsSubtitle => 'Your own units and how they convert';
 
   @override
@@ -57219,7 +57223,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'You will be able to offer meeting rooms, parking and whole levels, run several sites, welcome guests and close on public holidays.';
+      'You will be able to offer meeting rooms, parking and whole levels, run several sites and close on public holidays.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

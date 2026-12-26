@@ -34533,6 +34533,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le unità in cui sono misurati i suoi articoli, preventivi e fatture, e come si convertono: 1 km = 1000 m. Le unità di base ci sono sempre; aggiunga le sue, per esempio una matassa di cavo da 50 m.';
 
   @override
+  String get measureUnitsIntroBuiltIn =>
+      'Le unità in cui sono misurati i suoi articoli, preventivi e fatture, e come si convertono: 1 km = 1000 m. Le unità di base ci sono sempre.';
+
+  @override
   String get measureUnitsSubtitle => 'Le sue unità e le loro conversioni';
 
   @override
@@ -57738,7 +57742,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeBookingsResources =>
-      'Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi, accogliere ospiti e chiudere nei giorni festivi.';
+      'Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi e chiudere nei giorni festivi.';
 
   @override
   String get setupLevelOutcomeBookingsSimple =>

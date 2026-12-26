@@ -63,7 +63,7 @@ class _FeatureDetailSheet extends StatelessWidget {
     final requires = requirementChain(feature);
     final usedBy = [
       for (final f in dependentFeatures(feature))
-        if (!internalCapabilities.containsKey(f)) f,
+        if (!hiddenCapabilities(raw).containsKey(f)) f,
     ];
     final home = homeProcessOf(feature);
     final path = [

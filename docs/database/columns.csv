@@ -4244,7 +4244,7 @@ public,profiles,table,38,week_start,text,true,'locale'::text,,,false,,
 public,profiles,table,39,whatsapp_typed,text,true,''::text,,,false,,#3650: the WhatsApp number as its owner typed it; whatsapp is its validated international form.
 public,profiles,table,40,subdivision,text,true,''::text,,,false,,#3649 -- the region of the person's address: the code of the country's subdivision
 public,project_entries,table,1,id,uuid,true,,,,true,,
-public,project_entries,table,2,workspace_id,uuid,true,,,,false,public.freelance_projects.workspace_id,
+public,project_entries,table,2,workspace_id,uuid,true,,,,false,public.freelance_projects.workspace_id; public.members.workspace_id,
 public,project_entries,table,3,project,uuid,true,,,,false,public.freelance_projects.id,
 public,project_entries,table,4,kind,text,true,,,,false,,
 public,project_entries,table,5,label,text,true,,,,false,,
@@ -4263,6 +4263,8 @@ public,project_entries,table,17,site_id,uuid,false,,,,false,,
 public,project_entries,table,18,created_by_user,uuid,false,,,,false,,
 public,project_entries,table,19,modified_by_user,uuid,false,,,,false,,
 public,project_entries,table,20,cost_net,"numeric(14,4)",false,,,,false,,
+public,project_entries,table,21,worker,uuid,false,,,,false,public.members.id,"The member of the business who does the work, or who is on the team; being named gives no right."
+public,project_entries,table,22,done_on,date,false,,,,false,,The day an event was done; empty while it is open.
 public,project_task_links,table,1,workspace_id,uuid,true,,,,false,public.project_tasks.workspace_id; public.project_tasks.workspace_id,
 public,project_task_links,table,2,project,uuid,true,,,,false,public.project_tasks.project; public.project_tasks.project,
 public,project_task_links,table,3,from_task,uuid,true,,,,true,public.project_tasks.id,

@@ -96,7 +96,7 @@
   "setupLevelsStepsFollow": "Le configuri poi nella guida: {steps}",
   "setupLevelOutcomeBookingsNone": "Potrà gestire la Sua attività senza posti prenotabili.",
   "setupLevelOutcomeBookingsSimple": "Potrà far prenotare ai membri scrivanie e sale sulla Sua planimetria, entro i Suoi orari e le Sue regole di prenotazione, anche in serie o per un'altra persona.",
-  "setupLevelOutcomeBookingsResources": "Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi, accogliere ospiti e chiudere nei giorni festivi.",
+  "setupLevelOutcomeBookingsResources": "Potrà offrire sale riunioni, parcheggi e interi piani, gestire più sedi e chiudere nei giorni festivi.",
   "setupLevelOutcomeBookingsMeasured": "Potrà registrare gli arrivi con badge, codice QR o un tablet all'ingresso e vedere quanto è pieno lo spazio.",
   "setupLevelOutcomeCommunityBasic": "Potrà tenere un elenco dei membri con i loro ruoli, condividere un calendario e inviare messaggi e notifiche.",
   "setupLevelOutcomeCommunityOrganised": "Potrà condividere la titolarità, definire ruoli e campi propri, gestire profili per altri e far approvare le richieste per fasi.",
