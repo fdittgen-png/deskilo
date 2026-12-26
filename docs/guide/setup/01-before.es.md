@@ -38,7 +38,7 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 **Conviene saber**
 
 - Un espacio nuevo arranca con un conjunto sensato de funciones activadas; no tiene que decidir una por una. Desactivar una función solo detiene lo nuevo y no borra nada.
-- Una función que depende de otra la activa consigo, y la pantalla indica qué se ha activado. Véase [Un interruptor de función](help:user.features.switch).
+- Una función que depende de otra la activa consigo, tras una pregunta que nombra todo lo que se activa. Véase [Un interruptor de función](help:user.features.switch).
 - Las funciones marcadas como alfa piden su consentimiento al activarlas. Las funciones en beta llevan una pequeña marca y no preguntan nada.
 
 **Véase también:** [Activar y desactivar funciones](help:user.features.processes)

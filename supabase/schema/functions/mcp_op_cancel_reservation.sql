@@ -13,6 +13,10 @@ declare
   v_invoice text;
   v_told text;
 begin
+  -- a place rented out: told before the person is asked about its invoice, which they could not act on
+  perform public.rental_kept_refuse() from public.reservations r
+    where r.id = public.mcp_uuid_arg(p_args, 'reservation_id') and r.workspace_id = c.workspace_id
+      and r.member_id = c.member_id and r.status in ('reserved', 'checked_in') and public.rental_kept_from_caller(r);
   -- the invoice this booking's rent stands on, read for the person's own booking alone
   select i.number into v_invoice
     from public.reservations r

@@ -14353,6 +14353,12 @@ abstract class AppLocalizations {
   /// **'{space} · {from} – {to}'**
   String bookingRecoveryWindow(String space, String from, String to);
 
+  /// On a rented space seen by whoever rents it, in place of the buttons, and the refusal DKK46 when they try to cancel it
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is a rented space. The business that rents it out changes or ends it.'**
+  String get bookingRentedByBusiness;
+
   /// Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking
   ///
   /// In en, this message translates to:
@@ -22639,6 +22645,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No session bookings yet.'**
   String get deskCustomerBookingsNone;
+
+  /// On a customer of the desk: opens the form with their address and tax number
+  ///
+  /// In en, this message translates to:
+  /// **'Address and tax details'**
+  String get deskCustomerDetails;
+
+  /// In place of that form, for a customer with an account
+  ///
+  /// In en, this message translates to:
+  /// **'This person has an account and keeps their address and tax number in their own profile.'**
+  String get deskCustomerDetailsOwn;
 
   /// the customer's pane: the tab of what the customer holds (passes, memberships)
   ///
@@ -31516,12 +31534,6 @@ abstract class AppLocalizations {
   /// **'Admins mark seats not reservable for maintenance. The owner always can.'**
   String get featureAdminSeatBlockingDesc;
 
-  /// Snack naming the dependencies switched on with a feature (#800)
-  ///
-  /// In en, this message translates to:
-  /// **'Also switched on: {features}'**
-  String featureAlsoEnabled(String features);
-
   /// Subtitle note: what this switch would also enable (#800)
   ///
   /// In en, this message translates to:
@@ -31797,6 +31809,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appoint co-owners: owner permissions now (active) or succession-in-waiting (passive).'**
   String get featureCoOwnerDesc;
+
+  /// Setup: a function the choice brings that stays off until what it waits for is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}: comes on with {needs}'**
+  String featureComesOnWith(String feature, String needs);
 
   /// #2484 settings: Feature description.
   ///
@@ -32968,6 +32986,12 @@ abstract class AppLocalizations {
   /// **'Each member picks in their settings how the app navigates: the classic bottom bar with the round Reserve button, or the menu the web uses. Off: every device keeps its platform\'s default.'**
   String get featureNavigationStyleDesc;
 
+  /// Line of a business that works with a function while something it needs is switched off; two buttons follow
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, but needed for {feature}: {needs}. Until you choose, “{feature}” works as before.'**
+  String featureNeedSwitchedOff(String feature, String needs);
+
   /// #3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs
   ///
   /// In en, this message translates to:
@@ -33793,7 +33817,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.'**
+  /// **'Rent a level, an office, a table or a seat of your business to a customer or a member, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to them.'**
   String get featureSpaceRentalDesc;
 
   /// #4690 renting out a space
@@ -34137,6 +34161,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These stay switched on but wait until it is back on: {features}.'**
   String featureSwitchOffWaits(String features);
+
+  /// What comes on with the functions asked for; count counts all that come on
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for {features}: {needs}. {count, plural, one{This switches on {count} function.} other{This switches on {count} functions.}}'**
+  String featureSwitchOnNeeds(String features, String needs, int count);
+
+  /// Title of the question before a function is switched on that brings others along
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on {feature}?'**
+  String featureSwitchOnTitle(String feature);
 
   /// #1865 task recorder: the feature's description
   ///
@@ -92964,7 +93000,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'This customer is archived or no longer a billing customer.'**
+  /// **'This person is archived or no longer on record here.'**
   String get spaceRentalCustomerGone;
 
   /// How many dates of a repeated rental are booked, before their price
@@ -93186,7 +93222,7 @@ abstract class AppLocalizations {
   /// Page of renting out: what its Rent out button does
   ///
   /// In en, this message translates to:
-  /// **'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.'**
+  /// **'Rent a place, a floor or a whole site to a customer or a member, and see the price before you confirm.'**
   String get spaceRentalPageHint;
 
   /// Title of the page of what the business rents out and what it rents, and its menu entry

@@ -9,5 +9,9 @@
   "featuresTogetherTitle": "Activar juntas",
   "featuresTogetherIntro": "Marque las funciones que quiera. Lo que necesitan se activa con ellas.",
   "featuresTogetherNone": "Todas las funciones que este negocio puede usar están activadas.",
-  "featuresTogetherFind": "Buscar una función"
+  "featuresTogetherFind": "Buscar una función",
+  "featureSwitchOnTitle": "¿Activar {feature}?",
+  "featureSwitchOnNeeds": "Necesario para {features}: {needs}. {count, plural, one{Se activará {count} función.} other{Se activarán {count} funciones.}}",
+  "featureNeedSwitchedOff": "Desactivado, pero necesario para {feature}: {needs}. Hasta que elija, «{feature}» funciona como antes.",
+  "featureComesOnWith": "{feature}: se activa con {needs}"
 }

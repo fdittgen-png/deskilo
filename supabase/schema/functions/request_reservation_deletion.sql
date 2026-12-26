@@ -48,7 +48,7 @@ begin
 
   -- #562: supersede, don't refuse — a fresh PENDING insert re-triggers
   -- the validator notification (an auto-validated request never asks).
-  update public.events
+  v_auto := v_auto and not public.rental_kept_from_caller(v_res); update public.events
      set status = 'expired'
    where type = 'reservation_delete' and status = 'pending'
      and (payload->>'reservation_id')::uuid = p_reservation_id;

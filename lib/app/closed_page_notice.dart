@@ -21,6 +21,7 @@ import '../features/workspace/presentation/screens/features_screen.dart';
 import '../features/workspace/presentation/widgets/switched_off_notice.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_roles_providers.dart';
+import '../features/workspace/providers/workspace_schema_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'route_access.dart' show RouteRefusal, mayOpen;
 
@@ -151,7 +152,11 @@ class _ClosedPageNoticeHostState extends ConsumerState<ClosedPageNoticeHost> {
     final workspace = ref.read(currentWorkspaceProvider).value;
     final may = mayOpen(Routes.features, ref.read(myPermissionsProvider));
     return (
-      toSwitchOn: workspace == null ? off : switchKeepingOff(resolveEnabledFeatures(workspace.featureFlags), off),
+      toSwitchOn: workspace == null ? off : switchKeepingOff(
+              resolveEnabledFeatures(workspace.featureFlags),
+              off,
+              withoutNeeds: needsLeftOut(workspace.featureFlags, ref.read(currentWorkspaceSchemaProvider)),
+            ),
       may: may,
       askOwner: !may && _rightsRead,
     );

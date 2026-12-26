@@ -38,7 +38,7 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 **Good to know**
 
 - A new space starts with a sensible set of features on; you do not have to decide on them one by one. Switching a feature off stops new business only and deletes nothing.
-- A feature that needs another one switches it on with it, and the screen names what came on. See [A feature switch](help:user.features.switch).
+- A feature that needs another one switches it on with it, after one question that names all that comes on. See [A feature switch](help:user.features.switch).
 - Features marked alpha ask for your consent when you switch them on. Beta features carry a small mark and ask nothing.
 
 **See also:** [Switch features on and off](help:user.features.processes)

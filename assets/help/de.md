@@ -4901,6 +4901,7 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Die Stufen einer Einheit dürfen sich nicht überschneiden; die Preisliste sagt es vor dem Speichern.
 - Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
 - Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Steht die Vermietung schon auf einer Rechnung, bleibt diese Rechnung, wie sie ist: Die Frage vor dem Stornieren nennt sie, und **Rechnung gutschreiben** öffnet eine Gutschrift nur für diese Vermietung. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden: Die Aufgabe sagt es, und **Preis festlegen** öffnet seine Mietpreise.
+- Auch ein Mitglied kann mieten: Wählen Sie es unter **Kunde**, wo die Mitglieder nach den Kunden stehen, und niemand wird ein zweites Mal erfasst. Wer mietet, sieht die Buchung; ändern oder stornieren können nur Sie sie.
 - Ein Platz auf einer Etage, die Sie von jemand anderem mieten, wird nur an einen Kunden vermietet, wenn sein Mietvertrag es mit **An Kunden vermieten** sagt. Sonst sagt es die Aufgabe, und wer die gemieteten Räume verwalten darf, fährt mit **Gemietete Räume öffnen** fort. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
 - Eine wiederholte Vermietung hat höchstens 60 Termine. Jeder behält seine Uhrzeit und ist eine Buchung mit eigener Belastung: Wird einer storniert, bleiben die anderen. Ein Monat ohne diesen Tag nimmt seinen letzten Tag.
 - Nur belegte Termine werden ausgelassen. Wird ein Termin aus einem anderen Grund abgelehnt, zum Beispiel weil ein Preis fehlt, wird kein Termin gebucht und das Formular nennt ihn. Ein ganzer Standort wiederholt sich nicht.
@@ -5248,7 +5249,8 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 
 - Schalten Sie eine Funktion ein, erscheint jeder Teil von ihr: der Tab, die Schaltfläche, der Link. Schalten Sie sie aus, bleibt nichts davon übrig, nicht einmal ein gespeicherter Link.
 - Eine Funktion, die eine andere braucht, steht darunter mit **Benötigt** und sagt „Wartet auf die Funktion darüber“, solange die übergeordnete aus ist. Ihre eigene Wahl bleibt erhalten.
-- Eine Funktion einzuschalten kann auch einschalten, was sie braucht. Die App sagt es Ihnen.
+- Eine Funktion einzuschalten kann auch einschalten, was sie braucht, selbst wenn das an anderer Stelle der Liste steht. Eine einzige Frage nennt vorher alles, und ein Ja schaltet es ein.
+- Braucht eine Funktion, mit der Sie arbeiten, eine andere, die ausgeschaltet wurde, bietet eine Zeile auf dieser Seite an, diese einzuschalten oder auch die Funktion auszuschalten. Bis Sie wählen, arbeitet alles wie bisher.
 - Eine Funktion in **Alpha** fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen. Eine Funktion in **Beta** trägt ein kleines Zeichen und geht sofort an.
 - Um mehrere auf einmal einzuschalten, tippen Sie auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Alle gehen in einem Schritt an, mit dem, was sie brauchen, oder keine.
 - Was bereits geschehen ist, bleibt geschehen. Eine Rechnung, die bei eingeschalteter Funktion ausgestellt wurde, behält ihren Inhalt.
@@ -6009,6 +6011,7 @@ Auch wer bisher nur eine Rechnung von Ihnen bekommen hat, wird beim Buchen und b
 3. Tippen Sie auf die Überschrift einer Spalte, um danach zu sortieren: **Bis** stellt das zuerst Endende nach oben.
 4. Um vor jeder Buchung zu verkaufen, tippen Sie auf **Karte verkaufen**. Geben Sie den Namen des Kunden ein und wählen Sie ihn, wählen Sie das Produkt (jedes zeigt seinen Preis mit MwSt. und was es enthält) und tippen Sie auf **Karte verkaufen**. Die Rechnung wird geschrieben, und die Karte zählt, sobald sie bezahlt ist.
 5. Für jemand Neues tippen Sie auf **Neuer Kunde** (am Telefon unter ⋮) und buchen den ersten Kurs oder Termin. Danach steht die Person in der Liste, und Sie können ihr eine Karte verkaufen.
+6. Für die Rechnung öffnen Sie die Person und tippen auf **Adresse und Steuerangaben**: Es öffnet sich das Formular des vorhandenen Eintrags. Wer ein Konto hat, pflegt beides im eigenen Profil, und die Seite sagt es.
 
 **Gut zu wissen**
 
@@ -10120,7 +10123,7 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 **Gut zu wissen**
 
 - Ein neuer Space startet mit einer sinnvollen Auswahl eingeschalteter Funktionen; Sie müssen nicht über jede einzeln entscheiden. Eine Funktion auszuschalten stoppt nur neue Vorgänge und löscht nichts.
-- Braucht eine Funktion eine andere, schaltet sie diese mit ein, und der Bildschirm nennt, was dazugekommen ist. Siehe [Ein Funktionsschalter](help:user.features.switch).
+- Braucht eine Funktion eine andere, schaltet sie diese mit ein, nach einer Frage, die alles nennt, was angeht. Siehe [Ein Funktionsschalter](help:user.features.switch).
 - Funktionen mit dem Vermerk Alpha fragen beim Einschalten nach Ihrer Zustimmung. Funktionen in der Beta tragen ein kleines Zeichen und fragen nicht.
 
 **Siehe auch:** [Funktionen ein- und ausschalten](help:user.features.processes)
@@ -10519,7 +10522,7 @@ Alles andere gehört zur Plattform und ist aus: Kiosk und Badges, mehrere Stando
 
 Sie möchten etwas einschalten und sicher sein, dass es funktioniert, oder etwas ausschalten, ohne zu zerstören, was daran hängt.
 
-Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Finanzen-Tab**; **Mahnwesen** braucht **Rechnungen**; **Automatische Zahlungserinnerungen** braucht **Mahnwesen**; **USt-Voranmeldungen** braucht **USt-Verwaltung**, die wiederum **Rechnungen** braucht. In der Liste **Schalter** zeigt eine Funktion, die eine andere braucht, **Benötigt** gefolgt vom Namen ihrer übergeordneten Funktion.
+Viele Funktionen hängen unter einer anderen. **Online-Zahlungen** braucht **Finanzen-Tab**; **Mahnwesen** braucht **Rechnungen**; **Automatische Zahlungserinnerungen** braucht **Mahnwesen**; **USt-Voranmeldungen** braucht **USt-Verwaltung**, die wiederum **Rechnungen** braucht. In der Liste **Schalter** zeigt eine Funktion, die eine andere braucht, **Benötigt** gefolgt von den Namen dessen, was sie braucht.
 
 *Was die App tut*
 
@@ -12198,7 +12201,7 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 
 | Schutz | Was er erkennt | Wo Sie es sehen |
 |---|---|---|
-| Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ihre übergeordnete ein und erfährt, was dazugekommen ist. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
+| Eine Funktion, die eine andere braucht | Eine Funktion kann ohne die, die sie braucht, nicht arbeiten. Wer eine Funktion einschaltet, schaltet ein, was sie braucht, nach einer Frage, die alles nennt. Wer eine übergeordnete ausschaltet, hält die untergeordneten zurück und behält deren eigene Wahl. | **Funktionen**: der Schaltablauf mit Vorschau, **Benötigt** und **Wartet auf die Funktion darüber** |
 | Ein zurückgehaltener Prozess | Eine Funktion, die an ist, aber auf etwas wartet, das aus ist. | **Funktionen**, Ansicht **Prozesse**: der Zustand **Braucht Aufmerksamkeit** und sein Filter-Chip |
 | Die Bereitschaftsliste | Eine Zeile pro Bereich des Space, mit Zustand, Verantwortlichem und Ort der Einstellung. Bereiche: **Öffnungstage, Zeitzone und Währung**, **Buchbare Plätze im Grundriss**, **Mitgliedschaftsmodelle und Tarife**, **Die ersten Mitglieder einladen**, **Wie Mitglieder bezahlen**, **Rollen und wer Anfragen bestätigt**, **Export und Wiederherstellung**, **Was Mitglieder dürfen**, **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, **Eine erste Buchung** und, wenn es zutrifft, **Rechtliche Identität und Adresse des Space** (nur bei eingeschalteten **Rechnungen**), **Server und Datenbankversion** sowie **Assistentenzugang (optional)** (Letzterer nur bei eingeschalteter MCP-Schnittstelle). | **Einrichtung dieses Workspace**, oben in [Workspace](app:/workspace-settings?section=business) |
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |

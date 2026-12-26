@@ -145,6 +145,7 @@ class SetupLevelChange {
     this.levels = const {},
     this.additions = const {},
     this.conflicts = const {},
+    this.waiting = const {},
   });
 
   /// #3704 -- each addition the owner switched, on or off.
@@ -164,6 +165,16 @@ class SetupLevelChange {
   /// The features it switches on and off, in registry order.
   final List<WorkspaceFeature> switchOn;
   final List<WorkspaceFeature> switchOff;
+
+  /// Those of [switchOn] that stay off for now, each with what it waits for: its switch is stored on, and it comes on by
+  /// itself once that is chosen.
+  final Map<WorkspaceFeature, List<WorkspaceFeature>> waiting;
+
+  /// What the business gets at once: [switchOn] without those [waiting].
+  List<WorkspaceFeature> get comesOn => [
+    for (final f in switchOn)
+      if (!waiting.containsKey(f)) f,
+  ];
 
   /// The delta to write, keyed by `dbKey`, and the read-set it rests on.
   final Map<String, bool> flags;
@@ -208,7 +219,12 @@ SetupLevelChange planSetupLevels({
       if (delta.off.contains(f) && stored.contains(f) && _offered(f, country))
         f,
   ];
+  final after = {...stored, ...on}..removeAll(off);
   return SetupLevelChange(
+    waiting: {
+      for (final f in on)
+        if (alsoEnabledWith(raw: after, feature: f) case final missing when missing.isNotEmpty) f: missing,
+    },
     processes: changed,
     levels: {
       for (final p in SetupProcess.values)

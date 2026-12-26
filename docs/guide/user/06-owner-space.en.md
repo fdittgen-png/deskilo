@@ -140,6 +140,7 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and **Credit the invoice** opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
+- A member can rent too: choose them in **Customer**, where the members stand under the customers, and nobody is entered a second time. Whoever rents sees the booking, and only you change or cancel it.
 - A place on a floor you rent from someone else is rented to a customer only when its lease says so, with **Rent out to customers**. If it does not, the task says so, and whoever may manage the rented rooms goes on with **Open the rented rooms**. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 - A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
@@ -503,7 +504,8 @@ You want to turn one single feature on or off.
 
 - Switch a feature on and every part of it appears: the tab, the button, the link. Switch it off and none remains, even a saved link.
 - A feature that needs another sits under it with **Requires…** and says **Waiting on the feature above** while the parent is off. Its own choice is kept.
-- Switching a feature on can also switch on what it needs. The app tells you.
+- Switching a feature on can also switch on what it needs, even where that stands elsewhere in the list. One question names all of it first, and one yes switches it on.
+- If a feature you work with needs one that was switched off, a line on this page offers to switch it on or to switch the feature off as well. Until you choose, everything works as before.
 - A feature in **Alpha** asks you to confirm first: it may change and has known limits. A **Beta** feature carries a small mark and comes on at once.
 - To switch several on in one go, tap **Switch on together**, tick them and tap **Switch on**. All of them come on in one step with what they need, or none does.
 - Something already done stays done. An invoice issued while a feature was on keeps what it says.
@@ -1302,6 +1304,7 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
 4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid.
 5. For someone new, tap **New client** (on a phone, under the ⋮) and book their first class or appointment. They are then in the list, and you can sell them a pass.
+6. For their invoice, open the client and tap **Address and tax details**: it opens the form of the record they already have. Somebody with an account keeps both in their own profile, and the page says so.
 
 **Good to know**
 

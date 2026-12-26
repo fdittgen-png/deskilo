@@ -4954,6 +4954,7 @@
       }
     }
   },
+  "bookingRentedByBusiness": "Cette réservation est un espace loué. L'entreprise qui le loue la modifie ou y met fin.",
   "bookingRentedFloorClosed": "Ce lieu se trouve à un étage que l'entreprise loue et n'est pas ouvert à cette réservation. Choisissez un autre lieu ou un autre moment.",
   "bookingRentedKeepsPlace": "Cette réservation est un espace loué : son loyer est fixé pour cet endroit, c'est donc l'entreprise qui le loue qui la modifie.",
   "bookingReservedSpaceWhen": "{space} réservé : {when}.",
@@ -7908,6 +7909,8 @@
   "deskCustomerBookingCancelledLate": "Annulée tardivement",
   "deskCustomerBookingUnnamed": "Séance",
   "deskCustomerBookingsNone": "Aucune réservation de séance pour l'instant.",
+  "deskCustomerDetails": "Adresse et informations fiscales",
+  "deskCustomerDetailsOwn": "Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil.",
   "deskCustomerTabHolds": "Détient",
   "deskCustomersChipHolding": "Détient quelque chose",
   "deskCustomersColHolds": "Détient",
@@ -10785,7 +10788,6 @@
   "featureAdminLevelAssignDesc": "Les admins attribuent des réservations de niveau aux membres. Le propriétaire le peut toujours.",
   "featureAdminSeatBlocking": "Les admins peuvent bloquer des places",
   "featureAdminSeatBlockingDesc": "Les admins marquent des places comme non réservables pour maintenance. Le propriétaire le peut toujours.",
-  "featureAlsoEnabled": "Également activé : {features}",
   "featureAlsoEnables": "Activer ceci active aussi {features}",
   "featureAssetRegisterDesc": "Les équipements durables que l'espace achète, tenus à part des achats courants : chaque acquisition est un candidat jusqu'à ce que la personne qui gère la comptabilité décide si elle est immobilisée ou passée en charge, et à quelle date elle est entrée en service. Désactivé : les achats restent tels quels et aucun équipement n'est enregistré.",
   "@featureAssetRegisterDesc": {
@@ -10888,6 +10890,7 @@
   "featureClientRecordsTitle": "Dossiers clients",
   "featureCoOwner": "Copropriétaires",
   "featureCoOwnerDesc": "Nommer des copropriétaires : permissions de propriétaire immédiates (actif) ou succession en attente (passif).",
+  "featureComesOnWith": "{feature} : s’active avec {needs}",
   "featureConfigurableSettingsDesc": "Limites, délais et valeurs par défaut que l'on modifie dans l'application sans attendre une version : l'opérateur fixe les valeurs par défaut, les administrateurs d'un espace les leurs.",
   "@featureConfigurableSettingsDesc": {
     "description": "#2484 settings: Feature description."
@@ -11320,6 +11323,7 @@
   "@featureNavigationStyleDesc": {
     "description": "#969 navigation style: featureNavigationStyleDesc"
   },
+  "featureNeedSwitchedOff": "Désactivé, mais nécessaire pour {feature} : {needs}. Tant que vous n’avez pas choisi, « {feature} » fonctionne comme avant.",
   "featureNeedsNewerInstallation": "Cette installation est trop ancienne pour cette fonction. Elle a besoin de {feature} à partir du schéma {since} ; demandez à la personne qui gère le serveur de le mettre à jour.",
   "@featureNeedsNewerInstallation": {
     "description": "#3729 Note under a feature's switch, for an administrator: the installation hosting the workspace is older than the feature needs",
@@ -11618,7 +11622,7 @@
   },
   "featureSpaceQrCodes": "Codes QR des espaces",
   "featureSpaceQrCodesDesc": "Cartes QR imprimables par poste, table, bureau et niveau — scanner pour réserver ou pointer.",
-  "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client.",
+  "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client ou à un membre, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, lui est facturé.",
   "featureSpaceRentalTitle": "Location d’espaces",
   "featureStandaloneInvoicingDesc": "Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Ouvre aussi les projets : le temps, les ventes et les achats du travail pour un client. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.",
   "@featureStandaloneInvoicingDesc": {
@@ -11742,6 +11746,8 @@
   "featureSurfaceSettingsHint": "La configuration de l'espace lui-même.",
   "featureSwitchOffTitle": "Désactiver {feature} ?",
   "featureSwitchOffWaits": "Ces fonctionnalités restent activées mais attendent son retour : {features}.",
+  "featureSwitchOnNeeds": "Nécessaire pour {features} : {needs}. {count, plural, one{{count} fonction sera activée.} other{{count} fonctions seront activées.}}",
+  "featureSwitchOnTitle": "Activer {feature} ?",
   "featureTaskRecorderDesc": "Permet d'enregistrer les étapes d'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d'exporter un fichier sans aucune valeur saisie. Rien n'est envoyé. Désactivé : personne n'enregistre ici.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -31586,7 +31592,7 @@
   "spaceRentalBandRange": "{from}–{to}",
   "spaceRentalBandsOverlap": "Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.",
   "spaceRentalChoosePlace": "Choisissez ce que vous louez.",
-  "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
+  "spaceRentalCustomerGone": "Cette personne est archivée ou n’est plus enregistrée ici.",
   "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
   "spaceRentalDatesNoPrice": "Aucun tarif de location pour cette durée le : {dates}",
   "spaceRentalDatesTaken": "{taken, plural, one{{taken} date sur {all} est prise} other{{taken} dates sur {all} sont prises}} : {dates}",
@@ -31623,7 +31629,7 @@
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
   "spaceRentalOpenRentedRooms": "Ouvrir les salles louées",
   "spaceRentalOwnFloor": "Cet étage est à nous",
-  "spaceRentalPageHint": "Louez un espace, un étage ou un site entier à un client et voyez le prix avant de confirmer.",
+  "spaceRentalPageHint": "Louez un espace, un étage ou un site entier à un client ou à un membre et voyez le prix avant de confirmer.",
   "spaceRentalPageTitle": "Espaces et locations",
   "spaceRentalPastDay": "Choisissez aujourd’hui ou un jour suivant.",
   "spaceRentalPerHalfDay": "Par demi-journée",

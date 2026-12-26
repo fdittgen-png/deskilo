@@ -313,6 +313,17 @@ void main() {
       );
     }
 
+    test('a place rented out is known as one; a host that does not say it answers ordinary bookings', () async {
+      final host = _Host()
+        ..answer = _page(items: [
+          {..._item('r-1'), 'rented': true},
+          {..._item('r-2'), 'rented': false},
+          _item('r-3'),
+        ]);
+      final page = await _adapter(host).page(_source, _query);
+      expect({for (final i in page.items) i.id: i.rented}, {'r-1': true, 'r-2': false, 'r-3': false});
+    });
+
     test('another schema version is incompatible', () =>
         expectFailure(_page(schemaVersion: 2), MyReservationsFailure.incompatible));
 

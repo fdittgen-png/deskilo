@@ -86,6 +86,8 @@ Future<(AtOnceDesk, GoRouter)> _open(WidgetTester tester, {String mugs = '25'}) 
       billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances}),
       enabledFeaturesSyncProvider.overrideWithValue(const {
+        WorkspaceFeature.standaloneInvoicing,
+        WorkspaceFeature.billingCustomers,
         WorkspaceFeature.customerQuotes,
         WorkspaceFeature.salesOrders,
         WorkspaceFeature.goodsDelivery,

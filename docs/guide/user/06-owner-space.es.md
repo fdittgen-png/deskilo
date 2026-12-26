@@ -140,6 +140,7 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
 - Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Si el alquiler ya está en una factura, esa factura queda como está: la pregunta antes de cancelar la nombra, y **Abonar la factura** abre un abono solo para este alquiler. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
+- Un miembro también puede alquilar: elíjalo en **Cliente**, donde los miembros están después de los clientes, y nadie se registra dos veces. Quien alquila ve la reserva, y solo usted la cambia o la cancela.
 - Un espacio en una planta que usted alquila a otra persona solo se alquila a un cliente cuando su contrato lo dice, con **Alquilar a clientes**. Si no, la tarea lo dice, y quien puede gestionar las salas alquiladas sigue con **Abrir las salas alquiladas**. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
 - Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: cancelar una deja las demás. Un mes sin ese día toma su último día.
 - Solo se omiten las fechas ocupadas. Si una fecha se rechaza por otro motivo, por ejemplo porque falta una tarifa, no se reserva ninguna y el formulario la nombra. Una sede completa no se repite.
@@ -503,7 +504,8 @@ Usted quiere activar o desactivar una sola función.
 
 - Active una función y aparece cada parte de ella: la pestaña, el botón, el enlace. Desactívela y no queda ninguna, ni siquiera un enlace guardado.
 - Una función que necesita otra queda bajo ella con **Requiere** y dice **Esperando a la función de arriba: actívela y esta vuelve a funcionar.** mientras la principal está desactivada. Su propia elección se conserva.
-- Activar una función también puede activar lo que necesita. La app se lo indica.
+- Activar una función también puede activar lo que necesita, aunque esté en otro lugar de la lista. Una sola pregunta lo nombra todo antes, y un sí lo activa.
+- Si una función con la que trabaja necesita otra que se desactivó, una línea de esta página propone activarla o desactivar también la función. Hasta que elija, todo funciona como antes.
 - Una función en **Alfa** le pide confirmar primero: puede cambiar y tiene límites conocidos. Una función **Beta** lleva una pequeña marca y se activa enseguida.
 - Para activar varias de una vez, pulse **Activar juntas**, márquelas y pulse **Activar**. Todas se activan en un paso, con lo que necesitan, o ninguna.
 - Lo que ya está hecho se queda hecho. Una factura emitida mientras una función estaba activada conserva lo que dice.
@@ -1302,6 +1304,7 @@ También se encuentra a quien hasta ahora solo ha recibido una factura cuando us
 3. Toque el encabezado de una columna para ordenar por ella: **Hasta** pone arriba lo que termina primero.
 4. Para vender antes de cualquier reserva, toque **Vender un bono**. Escriba el nombre del cliente y selecciónelo, elija el producto (cada uno muestra su precio con IVA y lo que da) y toque **Vender un bono**. Se emite la factura, y el bono cuenta en cuanto se paga.
 5. Para una persona nueva, toque **Nuevo cliente** (en un teléfono, bajo ⋮) y reserve su primera clase o cita. Después está en la lista y puede venderle un bono.
+6. Para su factura, abra a la persona y toque **Dirección y datos fiscales**: se abre el formulario de la ficha que ya tiene. Quien tiene una cuenta mantiene ambos en su propio perfil, y la página lo dice.
 
 **Conviene saber**
 

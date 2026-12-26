@@ -4901,6 +4901,7 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and **Credit the invoice** opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
+- A member can rent too: choose them in **Customer**, where the members stand under the customers, and nobody is entered a second time. Whoever rents sees the booking, and only you change or cancel it.
 - A place on a floor you rent from someone else is rented to a customer only when its lease says so, with **Rent out to customers**. If it does not, the task says so, and whoever may manage the rented rooms goes on with **Open the rented rooms**. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 - A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
@@ -5248,7 +5249,8 @@ You want to turn one single feature on or off.
 
 - Switch a feature on and every part of it appears: the tab, the button, the link. Switch it off and none remains, even a saved link.
 - A feature that needs another sits under it with **Requires…** and says **Waiting on the feature above** while the parent is off. Its own choice is kept.
-- Switching a feature on can also switch on what it needs. The app tells you.
+- Switching a feature on can also switch on what it needs, even where that stands elsewhere in the list. One question names all of it first, and one yes switches it on.
+- If a feature you work with needs one that was switched off, a line on this page offers to switch it on or to switch the feature off as well. Until you choose, everything works as before.
 - A feature in **Alpha** asks you to confirm first: it may change and has known limits. A **Beta** feature carries a small mark and comes on at once.
 - To switch several on in one go, tap **Switch on together**, tick them and tap **Switch on**. All of them come on in one step with what they need, or none does.
 - Something already done stays done. An invoice issued while a feature was on keeps what it says.
@@ -6009,6 +6011,7 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
 4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid.
 5. For someone new, tap **New client** (on a phone, under the ⋮) and book their first class or appointment. They are then in the list, and you can sell them a pass.
+6. For their invoice, open the client and tap **Address and tax details**: it opens the form of the record they already have. Somebody with an account keeps both in their own profile, and the page says so.
 
 **Good to know**
 
@@ -10120,7 +10123,7 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 **Good to know**
 
 - A new space starts with a sensible set of features on; you do not have to decide on them one by one. Switching a feature off stops new business only and deletes nothing.
-- A feature that needs another one switches it on with it, and the screen names what came on. See [A feature switch](help:user.features.switch).
+- A feature that needs another one switches it on with it, after one question that names all that comes on. See [A feature switch](help:user.features.switch).
 - Features marked alpha ask for your consent when you switch them on. Beta features carry a small mark and ask nothing.
 
 **See also:** [Switch features on and off](help:user.features.processes)
@@ -10519,7 +10522,7 @@ Everything else is Platform and off: kiosk and badges, several sites, accessory 
 
 You want to switch something on and be sure it works, or switch something off without breaking what hangs from it.
 
-Many features sit under another one. **Online payments** needs **Money tab**; **Payment reminders** needs **Invoices**; **Automatic payment reminders** needs **Payment reminders**; **VAT declarations** needs **VAT management**, which needs **Invoices**. In the **Switches** list a feature that needs another one shows **Requires** followed by the name of its parent.
+Many features sit under another one. **Online payments** needs **Money tab**; **Payment reminders** needs **Invoices**; **Automatic payment reminders** needs **Payment reminders**; **VAT declarations** needs **VAT management**, which needs **Invoices**. In the **Switches** list a feature that needs another one shows **Requires** followed by the names of what it needs.
 
 **What the app does**
 
@@ -12198,7 +12201,7 @@ You want to know which of your mistakes the app will point out, and where it wil
 
 | Guard | What it catches | Where you see it |
 |---|---|---|
-| A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches its parent on and names what came on. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
+| A feature that needs another | A feature cannot work without the one it needs. Switching a feature on switches on what it needs, after one question that names all of it. Switching a parent off holds its children back and keeps their own choice. | **Features**: the switch flow with its preview, **Requires…** and **Waiting on the feature above** |
 | A process held back | A feature that is on but waits for something that is off. | **Features**, **Processes** view: the state **Needs attention** and its filter chip |
 | The readiness list | One line per area of the space, with its state, who acts and where to set it. Areas: **Opening days, time zone and currency**, **Bookable places on the floor plan**, **Membership plans and tariffs**, **Invite the first members**, **How members pay**, **Roles and who validates requests**, **Export and recovery**, **What members may do**, **Details your features need (identity, bank, platforms)**, **A first booking** and, when relevant, **The space's legal identity and address** (only with **Invoices** on), **Server and database version** and **Assistant access (optional)** (the latter only with the MCP interface on). | **Setting up this space**, at the top of [Workspace](app:/workspace-settings?section=business) |
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](app:/reserve) |

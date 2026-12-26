@@ -15,7 +15,7 @@ begin
   if p_flags is null or jsonb_typeof(p_flags) <> 'object' then
     raise exception 'feature flags must be an object';
   end if;
-  for v_key, v_value in select * from jsonb_each(p_flags) loop
+  for v_key, v_value in select * from jsonb_each(public.feature_flags_without_marks(p_flags)) loop
     if v_key !~ '^[A-Za-z][A-Za-z0-9]{0,63}$' then
       raise exception 'invalid feature key %', v_key;
     end if;

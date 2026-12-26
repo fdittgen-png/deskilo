@@ -174,6 +174,7 @@ Future<void> _open(
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       serviceFulfilmentRepositoryProvider.overrideWithValue(engagements),
       enabledFeaturesSyncProvider.overrideWithValue({
+        WorkspaceFeature.standaloneInvoicing,
         WorkspaceFeature.serviceFulfilment,
       }),
       myPermissionsProvider.overrideWithValue(const {

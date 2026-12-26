@@ -51,6 +51,7 @@ Future<(List<DrawerEntry>, List<String>)> _sales(
 }
 
 const _selling = {
+  WorkspaceFeature.billingCustomers,
   WorkspaceFeature.invoicing,
   WorkspaceFeature.standaloneInvoicing,
   WorkspaceFeature.customerQuotes,

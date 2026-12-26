@@ -50,7 +50,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address)
 values (pg_temp.u(101), 'Goods delivered 4561', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-        '{"invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "services": true, "stockManagement": true}',
+        '{"invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "billingCustomers": true, "services": true, "stockManagement": true}',
         '{"admin": ["manageStock"]}',
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas');

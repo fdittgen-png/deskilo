@@ -800,9 +800,18 @@ void main() {
   }
 
   testWidgets('switched off, the owner switches credit notes on from the entry and goes on', (tester) async {
-    final business = await _pumpOff(tester, {WorkspacePermission.workspaceSettings});
+    final business = await _pumpOff(tester, {WorkspacePermission.workspaceSettings}, flags: {'standaloneInvoicing': true});
     expect(find.text('Credit notes are switched off'), findsOneWidget);
     await _tap(tester, 'credit-notes-off-switch');
+    expect(business.workspaces.single.featureFlags[WorkspaceFeature.invoiceCreditNotes.dbKey], isTrue);
+    expect(find.text('Credit note for F-1'), findsOneWidget);
+  });
+
+  testWidgets('switched off with what they need, one question names both and one yes goes on', (tester) async {
+    final business = await _pumpOff(tester, {WorkspacePermission.workspaceSettings});
+    expect(find.byKey(const ValueKey('credit-notes-off-dialog')), findsNothing);
+    expect(find.textContaining('This switches on 2 functions.'), findsOneWidget);
+    await _tap(tester, 'feature-switch-on-confirm');
     expect(business.workspaces.single.featureFlags[WorkspaceFeature.invoiceCreditNotes.dbKey], isTrue);
     expect(business.workspaces.single.featureFlags[WorkspaceFeature.standaloneInvoicing.dbKey], isTrue);
     expect(find.text('Credit note for F-1'), findsOneWidget);
@@ -830,9 +839,13 @@ void main() {
 }
 
 /// Pumps the menu over a business whose stored features decide, credit notes
-/// off, for someone with [permissions]; the entry leads to [switchCreditNotesOn].
-Future<FakeWorkspaceRepository> _pumpOff(WidgetTester tester, Set<WorkspacePermission> permissions) async {
-  final business = FakeWorkspaceRepository.withWorkspace();
+/// off and [flags] chosen, for someone with [permissions]; the entry leads to [switchCreditNotesOn].
+Future<FakeWorkspaceRepository> _pumpOff(
+  WidgetTester tester,
+  Set<WorkspacePermission> permissions, {
+  Map<String, bool> flags = const {},
+}) async {
+  final business = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
   final commands = _Commands();
   await pumpApp(
     tester,

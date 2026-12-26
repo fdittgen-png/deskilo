@@ -18,9 +18,9 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 4) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags) values
   (pg_temp.u(101), 'Yoga Lumen', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev',
-   '{"workspaceOverview": true, "sessions": true, "sessionPasses": true, "moneyTab": true, "invoicing": true, "bankImport": true, "customRoles": true}'),
+   '{"workspaceOverview": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true, "moneyTab": true, "invoicing": true, "bankImport": true, "customRoles": true}'),
   (pg_temp.u(102), 'Elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4), 'dev',
-   '{"workspaceOverview": true, "sessions": true, "sessionPasses": true}');
+   '{"workspaceOverview": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true}');
 -- the owner, a teacher who reads the analytics and the rosters, one who reads the analytics alone, and two clients
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, managed_name, subscription_pct, overage_policy, origin) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '', 0, 'blocked', 'founder'),

@@ -87,6 +87,8 @@ Future<_Desk> _open(
       goodsDeliveriesProvider.overrideWith((ref, _) async => const []),
       myPermissionsProvider.overrideWithValue(permissions),
       enabledFeaturesSyncProvider.overrideWithValue(const {
+        WorkspaceFeature.standaloneInvoicing,
+        WorkspaceFeature.billingCustomers,
         WorkspaceFeature.customerQuotes,
         WorkspaceFeature.salesOrders,
         WorkspaceFeature.goodsDelivery,

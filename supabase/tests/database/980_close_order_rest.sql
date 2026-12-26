@@ -54,7 +54,7 @@ values (pg_temp.u(101), 'Close the rest', 'FR', 'EUR', 'Europe/Paris', pg_temp.u
         '4 avenue de Castelnau, 34120 Pézenas');
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
 values (pg_temp.u(102), 'Another business', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(2),
-        '{"invoicing": true, "salesOrders": true, "goodsDelivery": true, "purchases": true, "purchaseOrders": true}');
+        '{"invoicing": true, "salesOrders": true, "standaloneInvoicing": true, "goodsDelivery": true, "purchases": true, "purchaseOrders": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 values (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active', '2026-01-01');
 -- its first invoice waits for no answer about VAT

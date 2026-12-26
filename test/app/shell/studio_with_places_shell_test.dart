@@ -51,6 +51,8 @@ Future<void> _pump(WidgetTester tester, {required bool places, bool web = false}
         ...standardTestOverrides(
           workspace: FakeWorkspaceRepository.withWorkspace(
             featureFlags: {
+              'standaloneInvoicing': true,
+              'invoiceCreditNotes': true,
               'placeBooking': places,
               'sessions': true,
               'sessionPasses': true,

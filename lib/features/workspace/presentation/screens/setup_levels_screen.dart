@@ -43,6 +43,7 @@ import '../../providers/business_kind_providers.dart';
 import '../../providers/held_setup_choices.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/feature_missing_needs.dart';
 import '../widgets/setup_choices_bar.dart';
 import '../widgets/setup_confirm_off.dart';
 import '../widgets/setup_held_notes.dart';
@@ -176,6 +177,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                 if (saved?.updatedByName case final String name)
                   Text(l10n.setupJourneySavedBy(name)),
                 const SizedBox(height: AppSpacing.md),
+                FeatureMissingNeeds(workspace: workspace),
                 // #3283 — the unresolved answers, and a way to the first.
                 FormErrorSummary(
                   count: open.length,

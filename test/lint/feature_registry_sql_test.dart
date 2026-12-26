@@ -58,17 +58,21 @@ void main() {
       ..remove('moneyTab')
       ..['ghost'] = {'parent': null, 'default': true, 'core': true};
     final block = featureRegistryRowsSql(fewer)!;
-    expect(block, contains("('moneyTab', null, true, true, null)"));
+    expect(block, contains("('moneyTab', null, true, true, null, null)"));
     expect("('".allMatches(block), hasLength(1), reason: 'only the missing row');
     expect(block, contains("delete from public.feature_registry_entries where feature_key = 'ghost';"));
     // the block it writes is read back as the manifest
     expect(registryDrift(accumulatedFeatureRegistry([...sources.values, block])), isEmpty);
   });
 
+  // the one that gave a row its needs: the function answers a value more, and no feature is written into it
+  const shape = 'also_needs';
+
   test('no migration after 0949 restates feature_registry(): a feature is a row', () {
     final restated = [
       for (final MapEntry(:key, :value) in _migrations().entries)
-        if (key.compareTo(_rowsFrom) > 0 && RegExp(r'create\s+or\s+replace\s+function\s+public\.feature_registry\s*\(', caseSensitive: false).hasMatch(value)) key,
+        if (key.compareTo(_rowsFrom) > 0 && RegExp(r'create\s+or\s+replace\s+function\s+public\.feature_registry\s*\(', caseSensitive: false).hasMatch(value) &&
+            !value.contains('add column $shape')) key,
     ];
     expect(restated, isEmpty, reason: 'insert the row between the feature registry markers instead (0949)');
   });
@@ -114,6 +118,17 @@ void main() {
         "$open\ninsert into public.feature_registry_entries (feature_key, parent, default_on, core, countries) values\n('b', 'a', false, false, array['GB', '@eu'])\n$close",
       ]);
       expect(countries['b'], {'parent': 'a', 'default': false, 'core': false, 'countries': ['GB', '@eu']});
+    });
+
+    test('the needs of a row are read, kept by a row that does not name them, and taken away by one that says none', () {
+      String block(String columns, String row) =>
+          '$open\ninsert into public.feature_registry_entries (feature_key, parent, default_on, core, countries$columns) values\n$row\n$close';
+      final named = block(', also_needs', "('a', 'b', false, false, null, array['c', 'd'])");
+      const entry = {'parent': 'b', 'default': false, 'core': false};
+      expect(accumulatedFeatureRegistry([named]), {'a': {...entry, 'also_needs': ['c', 'd']}});
+      expect(accumulatedFeatureRegistry([named, block('', "('a', 'b', true, false, null)")]),
+          {'a': {...entry, 'default': true, 'also_needs': ['c', 'd']}});
+      expect(accumulatedFeatureRegistry([named, block(', also_needs', "('a', 'b', false, false, null, null)")]), {'a': entry});
     });
 
     test('a block that is not closed is refused, and text outside the markers is not read', () {

@@ -79,7 +79,7 @@ List<ProcessChangeGroup> processViewOf(
 }
 
 /// #1657 — the features a change-set switches ON whose prerequisite
-/// (`FeatureManifestEntry.requires`) would still be off afterwards, each
+/// (its parent, or one of its `alsoNeeds`) would still be off afterwards, each
 /// with the prerequisite that blocks it. Such a feature is not working,
 /// and the preview says so instead of advertising it.
 ///
@@ -99,8 +99,7 @@ Map<WorkspaceFeature, WorkspaceFeature> unmetPrerequisites(
   return {
     for (final e in flips.entries)
       if (e.value)
-        if (manifest[e.key]?.requires case final needed?)
-          if (!onAfter(needed)) e.key: needed,
+        e.key: ?[?manifest[e.key]?.requires, ...?manifest[e.key]?.alsoNeeds].where((n) => !onAfter(n)).firstOrNull,
   };
 }
 

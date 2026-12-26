@@ -9696,6 +9696,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedByBusiness =>
+      'Diese Buchung ist ein gemieteter Raum. Das vermietende Unternehmen ändert oder beendet sie.';
+
+  @override
   String get bookingRentedFloorClosed =>
       'Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit.';
 
@@ -15040,6 +15044,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deskCustomerBookingsNone => 'Noch keine Buchungen von Terminen.';
+
+  @override
+  String get deskCustomerDetails => 'Adresse und Steuerangaben';
+
+  @override
+  String get deskCustomerDetailsOwn =>
+      'Diese Person hat ein Konto und pflegt Adresse und Steuernummer im eigenen Profil.';
 
   @override
   String get deskCustomerTabHolds => 'Bestand';
@@ -20575,11 +20586,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Admins markieren Plätze als nicht reservierbar für Wartung. Der Inhaber kann es immer.';
 
   @override
-  String featureAlsoEnabled(String features) {
-    return 'Ebenfalls eingeschaltet: $features';
-  }
-
-  @override
   String featureAlsoEnables(String features) {
     return 'Das schaltet außerdem $features ein';
   }
@@ -20743,6 +20749,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureCoOwnerDesc =>
       'Mit-Inhaber ernennen: Inhaber-Rechte sofort (aktiv) oder wartende Nachfolge (passiv).';
+
+  @override
+  String featureComesOnWith(String feature, String needs) {
+    return '$feature: geht mit $needs an';
+  }
 
   @override
   String get featureConfigurableSettingsDesc =>
@@ -21431,6 +21442,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jedes Mitglied wählt in seinen Einstellungen, wie die App navigiert: die klassische untere Leiste mit dem runden Reservieren-Knopf oder das Menü wie im Web. Aus: jedes Gerät behält den Standard seiner Plattform.';
 
   @override
+  String featureNeedSwitchedOff(String feature, String needs) {
+    return 'Ausgeschaltet, aber gebraucht für $feature: $needs. Bis Sie wählen, arbeitet „$feature“ wie bisher.';
+  }
+
+  @override
   String featureNeedsNewerInstallation(String feature, String since) {
     return 'Diese Installation ist für diese Funktion zu alt. Sie braucht $feature ab Schema $since; bitten Sie die Person, die den Server betreibt, ihn zu aktualisieren.';
   }
@@ -21929,7 +21945,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet.';
+      'Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Kunden oder ein Mitglied, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dieser Person berechnet.';
 
   @override
   String get featureSpaceRentalTitle => 'Vermietung von Räumen';
@@ -22136,6 +22152,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String featureSwitchOffWaits(String features) {
     return 'Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: $features.';
+  }
+
+  @override
+  String featureSwitchOnNeeds(String features, String needs, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Funktionen werden eingeschaltet.',
+      one: '$count Funktion wird eingeschaltet.',
+    );
+    return 'Gebraucht für $features: $needs. $_temp0';
+  }
+
+  @override
+  String featureSwitchOnTitle(String feature) {
+    return '$feature einschalten?';
   }
 
   @override
@@ -60960,7 +60992,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalCustomerGone =>
-      'Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.';
+      'Diese Person ist archiviert oder hier nicht mehr erfasst.';
 
   @override
   String spaceRentalDates(int count) {
@@ -61118,7 +61150,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalPageHint =>
-      'Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden und sehen Sie den Preis, bevor Sie bestätigen.';
+      'Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden oder ein Mitglied und sehen Sie den Preis, bevor Sie bestätigen.';
 
   @override
   String get spaceRentalPageTitle => 'Räume und Vermietung';

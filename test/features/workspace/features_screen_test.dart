@@ -249,15 +249,20 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.tap(find.byKey(const ValueKey('feature-badgeSignIn')));
-    await acceptOptInIfAsked(tester);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    // It SAYS so before it changes two other settings, and nothing is
+    // written until the owner agrees.
+    final question = find.byKey(const ValueKey('feature-switch-on-dialog'));
+    expect(find.descendant(of: question, matching: find.textContaining('This switches on 3 functions.')), findsOneWidget);
+    expect(workspace.flagWrites, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('feature-switch-on-confirm')));
     await tester.pumpAndSettle();
 
     final written = workspace.workspaces.single.featureFlags;
     expect(written['badgeSignIn'], isTrue);
     expect(written['nfcBadges'], isTrue, reason: 'the chain comes with it');
     expect(written['kioskMode'], isTrue);
-    // And it SAYS so, rather than changing two other settings silently.
-    expect(find.textContaining('Also switched on'), findsOneWidget);
   });
 
   // #1190 — the screen lists 102 switches at roughly 230 px each: about

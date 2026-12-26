@@ -95,6 +95,9 @@ class _Finance implements FinanceKpiRepository {
 }
 
 const _features = {
+  WorkspaceFeature.standaloneInvoicing,
+  WorkspaceFeature.invoiceCreditNotes,
+  WorkspaceFeature.billingCustomers,
   WorkspaceFeature.workspaceOverview,
   WorkspaceFeature.sessions,
   WorkspaceFeature.sessionPasses,

@@ -40,6 +40,8 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     surface: FeatureSurface.money,
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.stockManagement,
+    // what arrives is the delivery of an order to a supplier
+    alsoNeeds: {WorkspaceFeature.purchases, WorkspaceFeature.purchaseOrders},
     defaultOn: false,
   ),
   // #4170 — taking goods out for use or as a loss, with the reason and the lot.

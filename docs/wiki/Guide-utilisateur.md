@@ -5140,6 +5140,7 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
 - Le client est facturé sur son compte ; annuler la réservation reprend le montant. Si la location est déjà sur une facture, cette facture reste telle quelle : la question avant l’annulation la nomme, et **Faire un avoir** ouvre un avoir pour cette seule location. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
+- Un membre peut louer aussi : choisissez-le sous **Client**, où les membres suivent les clients, et personne n’est saisi une seconde fois. La personne qui loue voit la réservation, et vous seul la modifiez ou l’annulez.
 - Un espace situé à un étage que vous louez à quelqu’un d’autre n’est loué à un client que si son bail le dit, avec **Louer à des clients**. Sinon, la tâche le dit, et qui peut gérer les salles louées poursuit avec **Ouvrir les salles louées**. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
 - Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
 - Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
@@ -5503,7 +5504,8 @@ Vous voulez activer ou désactiver une seule fonctionnalité.
 
 - Activez une fonctionnalité et toutes ses parties apparaissent : l'onglet, le bouton, le lien. Désactivez-la et il n'en reste rien, pas même un lien enregistré.
 - Une fonctionnalité qui en nécessite une autre se place sous elle avec **Nécessite** et indique **En attente de la fonction au-dessus** tant que la fonctionnalité parente est désactivée. Son propre choix est conservé.
-- Activer une fonctionnalité peut aussi activer ce dont elle a besoin. L'application vous le dit.
+- Activer une fonctionnalité peut aussi activer ce dont elle a besoin, même ailleurs dans la liste. Une seule question nomme d'abord le tout, et un oui l'active.
+- Si une fonctionnalité que vous utilisez en nécessite une autre qui a été désactivée, une ligne de cette page propose de l'activer ou de désactiver aussi la fonctionnalité. Tant que vous n'avez pas choisi, tout fonctionne comme avant.
 - Une fonctionnalité en **Alpha** vous demande d’abord de confirmer : elle peut changer et a des limites connues. Une fonctionnalité **Bêta** porte une petite marque et s’active aussitôt.
 - Pour en activer plusieurs d’un coup, touchez **Activer ensemble**, cochez-les et touchez **Activer**. Toutes s’activent en une étape, avec ce dont elles ont besoin, ou aucune.
 - Ce qui est déjà fait reste fait. Une facture émise pendant qu'une fonctionnalité était activée garde son contenu.
@@ -6302,6 +6304,7 @@ Une personne que vous avez seulement facturée jusqu'ici est trouvée aussi quan
 3. Touchez l'en-tête d'une colonne pour trier : **Jusqu'au** met en haut ce qui finit en premier.
 4. Pour vendre avant toute réservation, touchez **Vendre une carte**. Saisissez le nom du client et choisissez-le, choisissez le produit (chacun montre son prix TVA comprise et ce qu'il donne), puis touchez **Vendre une carte**. La facture est émise, et la carte compte dès qu'elle est payée.
 5. Pour une nouvelle personne, touchez **Nouveau client** (sur un téléphone, sous ⋮) et réservez son premier cours ou rendez-vous. Elle est ensuite dans la liste, et vous pouvez lui vendre une carte.
+6. Pour sa facture, ouvrez la personne et touchez **Adresse et informations fiscales** : le formulaire de sa fiche existante s’ouvre. Une personne qui a un compte tient les deux dans son propre profil, et la page le dit.
 
 **Bon à savoir**
 
