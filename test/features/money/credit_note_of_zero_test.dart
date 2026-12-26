@@ -94,15 +94,17 @@ void main() {
     expect({for (final i in overview.invoices) i.number: i.isCreditNote}, {'BELOW': true, 'ZERO': false, 'ABOVE': false});
   });
 
-  testWidgets('the list names it a credit note, with its sign, under what a business holds for me', (tester) async {
+  testWidgets('the list names it a credit note, with its sign, among the settled documents', (tester) async {
     await show(tester, _overview([_document('CREDIT-ZERO', 0, credits: true)]));
+    for (final heading in ['Your credit', 'To pay', 'Being validated']) {
+      expect(find.widgetWithText(MeHeading, heading), findsNothing, reason: 'nothing is open on it');
+    }
+    await tester.tap(find.byKey(const ValueKey('finances-tab-paid')));
+    await tester.pumpAndSettle();
 
     final entry = find.byKey(const ValueKey('finances-invoice-CREDIT-ZERO'));
-    expect(find.descendant(of: entry, matching: find.text('Credit note · Credit not used yet')), findsOneWidget);
+    expect(find.descendant(of: entry, matching: find.text('Credit note · Taken off the invoice')), findsOneWidget);
     expect(find.descendant(of: entry, matching: find.byIcon(Icons.undo_rounded)), findsOneWidget);
-    expect(find.widgetWithText(MeHeading, 'Your credit'), findsOneWidget);
-    expect(find.widgetWithText(MeHeading, 'To pay'), findsNothing);
-    expect(find.widgetWithText(MeHeading, 'Being validated'), findsNothing);
   });
 
   testWidgets('the list goes on calling an invoice of zero an invoice', (tester) async {

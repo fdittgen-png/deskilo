@@ -96,6 +96,7 @@ class FinanceInvoice {
     this.paymentReference,
     this.billedAs,
     this.creditsInvoice = false,
+    this.refundDueCents,
   });
 
   final String id, workspaceId, workspaceName, number, currency;
@@ -138,6 +139,7 @@ class FinanceInvoice {
     paymentReference: paymentReference,
     billedAs: billedAs,
     creditsInvoice: creditsInvoice,
+    refundDueCents: refundDueCents,
   );
 
   /// #4164 B2 (0911) — the financial subject this invoice is owed by: the
@@ -227,16 +229,50 @@ class FinanceInvoice {
   /// host that does not say: then it is not offered for a selection.
   final bool payable;
 
-  /// What remains to pay: the server's still-due while the invoice is open
-  /// (#3877); from a host without it, the whole face value until a payment
+  /// What is still to be paid back on a credit note, above zero (1414): what was paid back is off, and what waits for its
+  /// approval. Null for every other document and from a host that does not answer it.
+  final int? refundDueCents;
+
+  /// What is still open on it, with the sign of its amount: what I have to pay on an invoice, below zero what is to be paid
+  /// back to me on a credit note. The one figure the lists, the sums and the file go by. Null for a credit note from a host
+  /// that says only what a payment may settle: that is 0 on every credit note, whether it was used or not.
+  int? get openCents {
+    if (isCreditNote) {
+      if (totalCents == 0) return 0;
+      // subtracted, because in a browser minus zero is a number of its own and is written "-0"
+      if (refundDueCents case final back?) return 0 - back;
+      if (stillDueCents != null) return null;
+    }
+    return _openOnFace;
+  }
+
+  /// What is open by the state: the server's still-due while the document is
+  /// open (#3877); from a host without it, the whole face value until a payment
   /// is matched and the rest after a partial one. Nothing once settled.
-  int get remainingCents => !state.owed
+  int get _openOnFace => !state.owed
       ? 0
       : stillDueCents ??
           switch (state) {
             FinanceState.partiallyPaid => totalCents - paidCents,
             _ => totalCents,
           };
+
+  /// What of it counts in a sum: [openCents], and nothing where that is not known.
+  int get remainingCents => openCents ?? 0;
+
+  /// Whether it stands among the documents still open. An invoice does by its state. A credit note does while something is to
+  /// be paid back, whatever its state says (the first part of a refund makes it "refunded"), and while a refund waits for
+  /// its approval; where the host does not say what is to be paid back, by its state.
+  bool get isOpen {
+    if (!isCreditNote) return state.owed;
+    if (totalCents == 0) return false;
+    if (refundDueCents == null) return state.owed;
+    return remainingCents != 0 || state == FinanceState.awaitingValidation;
+  }
+
+  /// The amount a list shows for it: what is open while it is open, else its own. A credit note with nothing to be paid back,
+  /// or nothing known of it, shows its own amount and never a zero.
+  int get shownCents => isOpen && !(isCreditNote && remainingCents == 0) ? remainingCents : totalCents;
 
   /// What I paid that the business has not confirmed yet: the parts awaiting
   /// approval (#3877); from a host without them, the whole open amount of an
@@ -292,6 +328,7 @@ class FinanceInvoice {
       paymentReference: r.stringOrNull('payment_reference'),
       billedAs: r.stringOrNull('billed_as'),
       creditsInvoice: r.boolOr('credits_invoice', fallback: false),
+      refundDueCents: r.intOrNull('refund_due_cents'),
     );
   }
 }
