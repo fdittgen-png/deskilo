@@ -3,11 +3,14 @@
 // The customer's codes on a quote or an order: the search of a line finds an article by what this customer calls it, and a
 // scanned or typed code puts its article on a line, says what matched, and never guesses.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
+import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/features/money/domain/customer_item_code.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
+import 'package:deskilo/features/money/domain/line_price.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_composer.dart';
 import 'package:deskilo/features/money/presentation/standalone/line_goods_field.dart';
+import 'package:deskilo/features/money/presentation/standalone/line_pricing.dart';
 import 'package:deskilo/features/money/presentation/standalone/numbered_lines.dart';
 import 'package:deskilo/features/money/providers/customer_item_code_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
@@ -40,6 +43,24 @@ class _Order extends StatefulWidget {
 }
 
 class _OrderState extends State<_Order> {
+  /// The configured prices: 4.00 for one unit of anything, 40.00 for a box.
+  late final _pricing = LinePricing(
+    read: (question) async {
+      final price = question.unit == 'box' ? '40' : '4';
+      return ConfiguredLinePrice(unitPrice: price, price: LinePrice(LinePriceSource.list, listUnitPrice: price));
+    },
+    document: () => (memberId: widget.draft.subject, onDate: null, currency: 'EUR', discount: null),
+    format: () => appFormatOf(context),
+    currency: 'EUR',
+    changed: redraw,
+  );
+
+  @override
+  void dispose() {
+    _pricing.close();
+    super.dispose();
+  }
+
   /// Draws the document again after a change, also one the test made.
   void redraw() => setState(() {});
 
@@ -57,6 +78,7 @@ class _OrderState extends State<_Order> {
         startShown: DateTime(2026, 12), // fixed-date-ok: only drawn
         endShown: null,
         locked: false,
+        pricing: _pricing,
         onChanged: redraw,
       ),
     ),
@@ -198,6 +220,27 @@ void main() {
         ('i-mugs', null, 'box', '1'),
       ]);
       expect(codes.asked.map((a) => a.customerId).toSet(), {'c-lumi'});
+    });
+
+    testWidgets('gets the price of its unit, the one a choice by hand gets', (tester) async {
+      final codes = _codes()
+        ..meanings.addAll({
+          'BOX': const CodeMeaning(code: 'BOX', matchedBy: CodeMatch.unitCode, article: mugs, unit: 'box'),
+          'ONE': const CodeMeaning(code: 'ONE', matchedBy: CodeMatch.ownCode, article: mugs),
+        });
+      final draft = _forLumi();
+      await _open(tester, draft, codes);
+      await _press(tester, 'standalone-line-0-goods');
+      await _press(tester, 'line-goods-i-mugs');
+      final byHand = draft.lines.single.price.text;
+      expect(byHand, isNotEmpty);
+      draft.lines.single.sell(null);
+      await _scan(tester, 'BOX');
+      await _scan(tester, 'ONE');
+      final scanned = {for (final l in draft.lines) l.goodsUnit?.code: l.price.text};
+      // by hand the article starts in its sale unit, the box
+      expect(scanned['box'], byHand);
+      expect(scanned['piece'], isNot(anyOf(isEmpty, byHand)));
     });
 
     testWidgets('of an article on the document leads to its line and changes nothing', (tester) async {
