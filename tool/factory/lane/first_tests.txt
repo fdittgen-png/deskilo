@@ -1,5 +1,5 @@
 # first_tests.txt -- the inventory tests a change has to be entered in, by changed path; preview.sh and check.sh run them
-# on this Mac beside the source rules, before anything is dispatched (at most five files: the small test lane).
+# on this Mac beside the source rules, five files at a time (the small test lane); a red one stops the run in CI.
 # Why (22 Dec): of the 13 red previews of a day that no source rule explained, 9 were such a list: a new route missing in the
 # route golden, the walk list and the recorder manifest, or a migration missing in the upgrade fixtures or the export.
 # Same format as lane_map.txt: <path prefix, * allowed> <test file> [...]. Only tests that hold a list belong here.
@@ -15,3 +15,10 @@ lib/features/me/presentation/  test/lint/me_scaffold_table_test.dart
 # 25 Dec: a script a database job runs, changed so that the proof of what it runs could not follow it (found by a whole run).
 scripts/  test/tool/ci_classify_closure_test.dart
 .github/workflows/quality.yml  test/tool/ci_classify_closure_test.dart
+# 26 Dec: two items of one morning (#5409, #5094) had their new function missing in the setup, in its catalogue on the server,
+# in the built-in template and in the table of the functions by country; each lost a whole run in CI to it.
+lib/features/workspace/domain/workspace_feature.dart  test/features/workspace/setup_levels_test.dart test/lint/setup_step_coverage_test.dart test/tool/level_parity_test.dart test/parity/vat_forms_availability_parity_test.dart test/lint/template_contract_test.dart
+lib/*realtime_invalidations.dart  test/core/realtime/invalidation_registry_test.dart
+# 26 Dec: a server function that asks for a second function is entered in a list with its reason (#5471); twice found by hand.
+supabase/migrations/  test/lint/feature_needs_declared_test.dart
+lib/features/workspace/domain/*manifest*  test/lint/feature_needs_declared_test.dart

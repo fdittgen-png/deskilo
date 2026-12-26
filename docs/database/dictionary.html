@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1408</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1410</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 476 tables, 7695 columns, 0 domains, 0 partitions, 1323 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>3b08d2a5ede70de71de3074a314c363564c52eca6e775f3295b8abba5c09428e</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 476 tables, 7696 columns, 0 domains, 0 partitions, 1323 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>3775ebb6c60df3949e53888e627dc092246eafca0dd673a120a889ae4494309b</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -3504,7 +3504,7 @@ END)</code></td></tr>
 <tr id="c-public__command_request__modified_by_user"><td>11</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
-<tr><td><code>command_request_command_check</code></td><td>check</td><td><code>CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))</code></td></tr>
+<tr><td><code>command_request_command_check</code></td><td>check</td><td><code>CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))</code></td></tr>
 <tr><td><code>command_request_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (workspace_id, request_id)</code></td></tr>
 <tr><td><code>command_request_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
 <tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
@@ -6907,7 +6907,7 @@ END)</code></td></tr>
 <tr><td><code>export_tables_pkey</code></td><td><code>CREATE UNIQUE INDEX export_tables_pkey ON public.export_tables USING btree (table_name)</code></td></tr>
 </tbody></table>
 </section>
-<section class="obj" id="t-public__feature_registry_entries" data-s="public.feature_registry_entries table  feature_key text parent text default_on boolean core boolean countries text[] created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<section class="obj" id="t-public__feature_registry_entries" data-s="public.feature_registry_entries table  feature_key text parent text default_on boolean core boolean countries text[] created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid also_needs text[]">
 <h2>public.feature_registry_entries <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__feature_registry_entries__feature_key"><td>1</td><td><code>feature_key</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
@@ -6921,8 +6921,10 @@ END)</code></td></tr>
 <tr id="c-public__feature_registry_entries__site_id"><td>9</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__feature_registry_entries__created_by_user"><td>10</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__feature_registry_entries__modified_by_user"><td>11</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__feature_registry_entries__also_needs"><td>12</td><td><code>also_needs</code></td><td>text[]</td><td>null</td><td><code></code></td><td>The functions this one needs beside its parent: it is off while one of them is off.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
+<tr><td><code>feature_registry_entries_also_needs</code></td><td>check</td><td><code>CHECK (((also_needs IS NULL) OR ((cardinality(also_needs) &gt; 0) AND (array_position(also_needs, NULL::text) IS NULL) AND (feature_key &lt;&gt; ALL (also_needs)))))</code></td></tr>
 <tr><td><code>feature_registry_entries_check</code></td><td>check</td><td><code>CHECK (((parent IS NULL) OR (parent &lt;&gt; feature_key)))</code></td></tr>
 <tr><td><code>feature_registry_entries_countries_check</code></td><td>check</td><td><code>CHECK (((countries IS NULL) OR ((cardinality(countries) &gt; 0) AND country_codes_ok(array_remove(countries, '@eu'::text)))))</code></td></tr>
 <tr><td><code>feature_registry_entries_feature_key_check</code></td><td>check</td><td><code>CHECK ((feature_key ~ '^[A-Za-z][A-Za-z0-9]*$'::text))</code></td></tr>
@@ -10642,7 +10644,7 @@ END)</code></td></tr>
 <tr><td><code>members_customer_group_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, customer_group_id) REFERENCES customer_groups(workspace_id, id)</code></td></tr>
 <tr><td><code>members_customer_has_no_login</code></td><td>check</td><td><code>CHECK (((status &lt;&gt; 'customer'::text) OR (user_id IS NULL)))</code></td></tr>
 <tr><td><code>members_default_payment_method_check</code></td><td>check</td><td><code>CHECK (((default_payment_method IS NULL) OR (default_payment_method = ANY (payment_method_ids()))))</code></td></tr>
-<tr><td><code>members_group_only_on_customer</code></td><td>check</td><td><code>CHECK (((customer_group_id IS NULL) OR (status = 'customer'::text)))</code></td></tr>
+<tr><td><code>members_group_only_on_customer</code></td><td>check</td><td><code>CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text]))))</code></td></tr>
 <tr><td><code>members_home_site_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (home_site_id) REFERENCES sites(id) ON DELETE SET NULL</code></td></tr>
 <tr><td><code>members_managed_by_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (managed_by) REFERENCES auth.users(id) ON DELETE SET NULL</code></td></tr>
 <tr><td><code>members_max_active_reservations_check</code></td><td>check</td><td><code>CHECK (((max_active_reservations &gt;= 1) AND (max_active_reservations &lt;= 100)))</code></td></tr>
