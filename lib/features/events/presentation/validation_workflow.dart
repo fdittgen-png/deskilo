@@ -28,6 +28,8 @@ ValidationWorkflow workflowOf(EventType type) => switch (type) {
       EventType.expenseSchedule ||
       EventType.expenseRepartition ||
       EventType.paymentTermsChange ||
+      // the hours count for no invoice and no total until they are accepted
+      EventType.projectTime ||
       EventType.usageCorrection ||
       EventType.usageRecordDelete =>
         ValidationWorkflow.money,

@@ -94,6 +94,15 @@ extension EventPayloadValues on WorkspaceEvent {
   /// #3914 -- the credentials are the e-invoice connector's, not a payment provider's.
   bool get einvoiceCredentials => payload['area'] == 'einvoice';
 
+  /// The provider whose credentials changed, as the payload names it.
+  String get credentialProvider => '${payload['provider'] ?? ''}';
+
+  /// The names of the credentials that changed; the payload holds no value.
+  List<String> get credentialKeys => [
+    if (payload['keys'] case final List<Object?> keys)
+      for (final k in keys) '$k',
+  ];
+
   /// A lease entry that gives notice, not one that changes the rent.
   bool get leaseNotice => payload['fn'] == 'notice';
 

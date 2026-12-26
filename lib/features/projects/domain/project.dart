@@ -260,12 +260,26 @@ class ProjectEntry {
   bool get makesBothDrafts => supplier != null && bill == null && invoiceable;
 }
 
+/// Time a member recorded that counts for nothing yet: it waits for a decision, or was [returned] to them.
+typedef ProjectWaitingTime = ({ProjectEntry entry, bool returned});
+
 /// Every project of a workspace and every entry on them, as read.
 class ProjectBook {
-  const ProjectBook({required this.projects, required this.entries});
+  const ProjectBook({required this.projects, required this.entries, this.waiting = const []});
 
   final List<Project> projects;
+
+  /// The entries that count.
   final List<ProjectEntry> entries;
+
+  /// The members' time that does not count yet: kept apart from [entries], so no total and no invoice ever holds it.
+  final List<ProjectWaitingTime> waiting;
+
+  /// The time on [project] that does not count yet, what waits before what was returned.
+  List<ProjectWaitingTime> waitingOf(String project) {
+    final own = waiting.where((t) => t.entry.project == project);
+    return [...own.where((t) => !t.returned), ...own.where((t) => t.returned)];
+  }
 
   /// Whether the server keeps the [ProjectFact]s: a project read without a revision says it does not.
   bool get keepsFacts => projects.every((p) => p.revision != null);

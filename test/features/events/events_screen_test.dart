@@ -141,6 +141,9 @@ void main() {
     );
 
     await tester.tap(find.byTooltip('Decline'));
+    await tester.pump();
+    expect(repo.events.single.isPending, isTrue, reason: 'the words are offered first');
+    await tester.tap(find.byKey(const ValueKey('decline-send')));
     await tester.pumpAndSettle();
 
     expect(repo.events.single.status, EventStatus.rejected);

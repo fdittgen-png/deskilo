@@ -101,7 +101,7 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 
 The split follows measured file times. On 22 December 2026 one full run carried 9,350 test-seconds in eight shards, from 800 (core) to 2,270 (UX); the role walks, the demo walks, the nested pages and the invoicing walks moved by path prefix, so the shards carry 800 to 1,340 each. Core keeps the fewest, because its bundles need the most memory. Money is split by the first character of the file's path under it, and a new file always falls into a shard by rule.
 
-Within a shard the files run in bundles of similar length, cut by the seconds one complete run measured ([`tool/test_bundles/seconds.txt`](https://github.com/fdittgen-png/deskilo/blob/master/tool/test_bundles/seconds.txt); its header says how to refresh it). A file that is not listed is estimated from the length of its source.
+Within a shard the files run in bundles of similar length, cut by the seconds one complete run measured ([`tool/test_bundles/seconds.txt`](https://github.com/fdittgen-png/deskilo/blob/master/tool/test_bundles/seconds.txt); its header says how to refresh it). A file that is not listed is estimated from the length of its source. A test process says `MEMORY STEP` in the log, under the test that has just ended, whenever its size has moved by 300 MB; the largest steps name the test that needs the memory of the runner.
 
 A new root test directory defaults to `gate`; a new feature directory defaults to `rest`. The aggregate independently walks the test tree and proves that every required file is assigned exactly once. Database-backed topology execution additionally runs in the database job with its stack configuration.
 

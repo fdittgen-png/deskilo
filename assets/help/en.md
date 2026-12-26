@@ -1393,17 +1393,18 @@ Somebody asked you to confirm something, and you want to answer.
 
 1. Open [Events](app:/events).
 2. Find the request under **To decide**.
-3. Tap **Accept**, or the red cross to **Decline**.
+3. Tap **Accept**. Or tap the red cross, write a **Reason (optional)** and tap **Decline**.
 
 **Good to know**
 
+- **The reason of a decline** can be given for every kind of request, and left empty. Whoever asked reads it with their request, and so does everybody else who may see that request.
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](help:user.validation.overview)).
 - Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - On a test side that was never live, the owner decides their own request even when somebody else could: see [What a test space is for](help:user.advanced.test-space).
 - A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
-- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
+- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion, a charge or a member's time on a project expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Required validations](help:user.validation.required-count)
@@ -8532,6 +8533,11 @@ You make a project for a customer, record the work done on it, and see what it s
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
+- **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](help:user.invoicing.project-time). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
+- **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](app:/events).
+
+![](assets/help/images/user-invoicing-project-waiting.en.b2f8d7b70.jpg)
+
 - Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
 - When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any.
 - **Choose the work for an invoice.** Tap **Invoice time and sales** at the top of the overview. Everything ready up to today is ticked, at most 100 lines; work with a later day stands under **Planned for later** without a tick, and a scheduled event is not offered. Below stand the **Total before VAT** of what is ticked and the **Service date**, the last ticked day. **Create draft** opens the draft; check and issue it like any invoice.
@@ -8551,6 +8557,30 @@ You make a project for a customer, record the work done on it, and see what it s
 - **When somebody else changed the project meanwhile.** Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap **Save** again to file what you typed, or **Load the project again** to see what stands now; what you typed is then gone.
 
 **See also:** [Issue an invoice](help:user.invoicing.new-invoice)
+
+### Record your time on a project
+
+**Audience:** Member · Administrator · Owner
+
+You worked on a project and want your hours to count for it. You record them yourself and see whether they were accepted. The page shows you no rate and no customer.
+
+![](assets/help/images/user-invoicing-project-time.en.b2f8d7b70.jpg)
+
+**Steps**
+
+1. Open [Time](app:/time) in the menu and tap **Record time**.
+2. Choose the **Project**. If you are on the team of one only, it is chosen already.
+3. Enter the **Day** and the **Duration**, for example "2 h" or "1:30". **Start time (optional)** keeps the hour you began.
+4. Say under **What did you do?** what the work was, then tap **Save**.
+
+**Good to know**
+
+- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](app:/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
+- **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
+- **Accepted** time counts for the project, and you can no longer change it. Where your business asks for no decision, your time is accepted as soon as you save it.
+
+**See also:** [Accept or decline a request](help:user.collaborate.accept) · [Run a customer project](help:user.invoicing.projects)
 
 ### Plan a project
 
@@ -10577,7 +10607,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 
 - **Quotes**: an offer becomes an invoice once the customer accepts it.
 - **Orders from customers**: what a customer ordered is delivered and invoiced at once or in several steps.
-- **Projects**: an ordered service is followed from its start to its end, with tasks and milestones.
+- **Projects**: an ordered service is followed from its start to its end, with tasks and milestones. The switch **Members' time**, under [Features](app:/features), comes on with it: members on the team of a project [record their own hours](help:user.invoicing.project-time).
 - **Sales at a till**: you sell at the counter, with receipts, cash and the closing of the day.
 - **Memberships on invoices**: the membership is invoiced ahead and the use beyond it at the end of the month.
 - **Payment reminders**: unpaid invoices are followed up by e-mail, on a schedule.
@@ -11162,7 +11192,7 @@ You want to choose, act by act, whether a second person must agree. A validation
 
 | Group | Domains, in plain words | While it waits |
 |---|---|---|
-| **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed | The amount does not count on anybody's statement. |
+| **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed, the **Time on a project** a member recorded | The amount does not count on anybody's statement. |
 | **Bookings** | **Extra half-days** a member asks for, **Whole-space reservations**, a booking made for a member by an administrator, a **Booking deletion**, a **Late check-in to a class** after its attendance closed, a **Substitute for a session** a practitioner asks for | The seat stays as it was. |
 | **People and roles** | **New member**, a role change, a change of status, a subscription change, a change of the permission matrix | The person keeps the access they have now. |
 
@@ -11194,6 +11224,7 @@ Every domain starts with **Inherits default**: one validation by any administrat
 - Nobody validates their own act. It waits for someone else, unless the owner exception is switched on or the owner is the only person able to decide. Then the owner decides, and it is recorded.
 - Every decision is recorded: who, when, on what.
 - A request nobody answers expires after seven days, swept the next time anyone opens Events. An act an administrator did for a member is confirmed automatically instead.
+- **Time on a project** waits for one yes by an owner or an administrator until you change its rule; while it waits, it counts in no total of the project. To let it count at once, open [Workspace](app:/workspace-settings), tap **Business** → **Settings values** and switch **Members' time waits for a yes** off.
 
 **See also:** [Validation rules, domain by domain](help:user.validation.overview) · [Who may validate](help:user.validation.who-may) · [Auto-validate](help:user.validation.auto-validate-admin)
 
@@ -11251,6 +11282,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 
 **Good to know**
 
+- Whoever asks is not counted. With an owner and one administrator, a rule that asks for two is short: when the administrator asks, only the owner is left.
 - The editor itself says **Not enough eligible validators.** when a count clearly exceeds the people available. It does not catch every case.
 - A solo owner decides their own request where the rule asks for one person: it offers **Decide it yourself**. A rule that asks for two stays as written and waits: add an administrator, or lower its number.
 - Pausing or removing an administrator can leave a rule short. Recount after every change of team.

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import 'commercial_deposit.dart';
 import 'invoice.dart';
 import 'national_invoice_rules.dart';
 import 'vat_compliance.dart';
@@ -40,14 +41,16 @@ class EInvoiceTotals {
   final String exemptionCode;
   final String exemptionText;
 
-  /// The positive positions — what is charged.
+  /// The positive positions — what is charged — and the lines that take a
+  /// deposit off them.
   final List<InvoiceLine> charges;
   final int chargesCents;
   final List<InvoiceVatTotal> breakdown;
   final int netCents;
   final int taxCents;
 
-  /// The credits already on the document, as a positive amount.
+  /// The credits already on the document, as a positive amount; a deposit
+  /// taken off is none, its line is among the [charges].
   final int prepaidCents;
 
   /// #1919 — the lines that are SUPPLIES or their reversals, in document
@@ -77,6 +80,9 @@ String sellerTaxRegistrationOf(InvoiceParty seller) =>
     ? seller.legalId.replaceAll(' ', '')
     : '';
 
+/// Whether [line] takes money off without taking a deposit off.
+bool _isCredit(InvoiceLine line) => line.amountCents < 0 && !line.deductsDeposit;
+
 EInvoiceTotals eInvoiceTotalsOf({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -89,10 +95,10 @@ EInvoiceTotals eInvoiceTotalsOf({
       ? invoice.counterpartyCategory
       : regime.taxCategoryCode;
   final charges =
-      invoice.lines.where((l) => l.amountCents > 0).toList(growable: false);
+      invoice.lines.where((l) => l.amountCents > 0 || l.deductsDeposit).toList(growable: false);
   final breakdown = vatBreakdownOf(invoice, zeroCategory: category, reference: reference);
   final supplies = invoice.lines
-      .where((l) => l.amountCents > 0 || (l.amountCents < 0 && l.vatPercent > 0))
+      .where((l) => l.amountCents > 0 || l.deductsDeposit || (l.amountCents < 0 && l.vatPercent > 0))
       .toList(growable: false);
   final supplyBreakdown = invoice.vatTotals.isNotEmpty
       ? invoice.vatTotals
@@ -118,12 +124,12 @@ EInvoiceTotals eInvoiceTotalsOf({
     netCents: breakdown.fold(0, (sum, t) => sum + t.netCents),
     taxCents: breakdown.fold(0, (sum, t) => sum + t.vatCents),
     prepaidCents: -invoice.lines
-        .where((l) => l.amountCents < 0)
+        .where(_isCredit)
         .fold(0, (sum, l) => sum + l.amountCents),
     supplies: supplies,
     supplyBreakdown: supplyBreakdown,
     moneyCents: -invoice.lines
-        .where((l) => l.amountCents < 0 && l.vatPercent == 0)
+        .where((l) => _isCredit(l) && l.vatPercent == 0)
         .fold(0, (sum, l) => sum + l.amountCents),
   );
 }

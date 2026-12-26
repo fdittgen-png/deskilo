@@ -85,6 +85,7 @@ import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
 import 'goods_leave_from.dart';
 import 'item_customer_codes.dart';
+import 'member_time_deciders.dart';
 import 'received_invoices_wiring.dart';
 import 'shell/start_page_menu.dart';
 import 'stock_expiry_print.dart';
@@ -97,6 +98,7 @@ import 'stored_plan_picture_wiring.dart';
 final List<Override> featureSheetsFromApp = [
   startPageMenuFromApp,
   goodsLeaveFromApp,
+  memberTimeDecidersFromApp,
   goodsInStockApp,
   itemCustomerCodesFromApp,
   documentCodesFromStock,

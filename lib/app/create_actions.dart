@@ -151,5 +151,7 @@ List<NewAction> _recordActions(_Who who, WidgetRef appRef) {
       _action('new-item', l10n.stockItemNewTitle, l10n.searchWordsActionNewItem, (at) => unawaited(at.push(Routes.stockItemsAdd))),
     if (features.contains(_F.standaloneInvoicing) && rights.contains(_P.issueInvoices))
       _action('new-project', l10n.projectsNew, l10n.searchWordsActionNewProject, (at) => unawaited(at.push(Routes.moneyProjectsAdd))),
+    if (features.containsAll({_F.standaloneInvoicing, _F.projectTime}) && rights.contains(_P.recordProjectTime))
+      _action('member-time', l10n.memberTimeRecord, l10n.searchWordsMemberTime, (at) => unawaited(at.push(Routes.memberTime))),
   ];
 }

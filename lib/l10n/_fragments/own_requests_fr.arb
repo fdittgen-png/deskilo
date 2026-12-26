@@ -19,5 +19,8 @@
   "requestDecideYourselfHint": "Personne d'autre ne peut décider de cette demande. Votre décision est enregistrée comme prise seul.",
   "ruleCanDecideNow": "Peuvent décider maintenant : {who}",
   "ruleOnlyYou": "Vous seul : vous décidez des vôtres",
-  "decideTogetherNow": "Désormais, {who} ou vous décidez des factures l'un de l'autre."
+  "decideTogetherNow": "Désormais, {who} ou vous décidez des factures l'un de l'autre.",
+  "declineReasonHelp": "La personne qui a demandé le lit avec sa demande.",
+  "declineReasonUnknown": "Ce serveur ne peut pas encore garder de motif. Refusez sans motif.",
+  "ruleShortForDecider": "{required, plural, one{{required} approbation} other{{required} approbations}}, mais quand l’une de ces personnes demande, {people, plural, =0{personne d’autre ne peut approuver} one{{people} seule personne peut approuver} other{seules {people} personnes peuvent approuver}}"
 }

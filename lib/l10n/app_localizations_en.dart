@@ -14257,6 +14257,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get decisionSurfaceEmptyDetail => 'Everything is answered.';
 
   @override
+  String get declineReasonHelp => 'Whoever asked reads it with their request.';
+
+  @override
+  String get declineReasonUnknown =>
+      'This server cannot keep a reason yet. Decline without a reason.';
+
+  @override
   String get decorCouch => 'Couch';
 
   @override
@@ -18687,6 +18694,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventProjectTimeLine(
+    String person,
+    String time,
+    String project,
+    String day,
+    String words,
+  ) {
+    return '$person worked $time on $project ($day): $words';
+  }
+
+  @override
   String eventPurchaseHoldEnded(String credit, String bill) {
     return 'Credit note $credit ended the hold on bill $bill.';
   }
@@ -19054,6 +19072,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Privacy incident';
+
+  @override
+  String get eventTypeProjectTime => 'Time on a project';
 
   @override
   String get eventTypePurchaseHoldEnded => 'Hold on a bill ended';
@@ -21351,6 +21372,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureProjectScheduleTitle => 'Project schedule';
+
+  @override
+  String get featureProjectTimeDesc =>
+      'Members on the team of a project record their own hours. The hours count for the project once somebody entitled accepts them. A member never sees a price or a customer.';
+
+  @override
+  String get featureProjectTimeTitle => 'Members\' time';
 
   @override
   String get featurePromotionsDesc =>
@@ -28296,6 +28324,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicePdfCreditNote => 'Credit note';
+
+  @override
+  String get invoicePdfDeposit => 'Deposit invoice';
+
+  @override
+  String invoicePdfDepositNumber(String number) {
+    return 'Deposit invoice $number';
+  }
 
   @override
   String get invoicePdfDescription => 'Description';
@@ -35509,6 +35545,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberTermsTitle => 'Scheduled changes';
 
   @override
+  String get memberTimeAllClosed =>
+      'All your projects are closed. They take no more time.';
+
+  @override
+  String get memberTimeClosed =>
+      'This project is closed and takes no more time';
+
+  @override
+  String get memberTimeCorrect => 'Correct and send again';
+
+  @override
+  String get memberTimeDecided =>
+      'This time was decided meanwhile. The page shows how it stands now.';
+
+  @override
+  String get memberTimeInFuture => 'This day is still to come';
+
+  @override
+  String get memberTimeMine => 'My time';
+
+  @override
+  String get memberTimeNoProject => 'No project names you yet';
+
+  @override
+  String get memberTimeNoProjectHow =>
+      'Ask the person who looks after the project to add you to its team. Then you can record your time here.';
+
+  @override
+  String get memberTimeNoRate =>
+      'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.';
+
+  @override
+  String get memberTimeNoneHow =>
+      'Record the time you worked on a project. Here you then see whether it was accepted.';
+
+  @override
+  String get memberTimeNotSaved => 'Nothing was changed. Please try again.';
+
+  @override
+  String get memberTimeNotTheirs =>
+      'You cannot record time on this project any more. Ask the person who looks after it.';
+
+  @override
+  String get memberTimeRecord => 'Record time';
+
+  @override
+  String get memberTimeReturned => 'Not counted yet: correct it or remove it';
+
+  @override
+  String get memberTimeStateUnknown => 'See the project for its state';
+
+  @override
+  String get memberTimeTasks => 'My assignments';
+
+  @override
+  String get memberTimeTooLarge => 'At most 24 hours in one entry';
+
+  @override
+  String get memberTimeWaits =>
+      'This time waits for a decision. Take it back before you change it.';
+
+  @override
+  String get memberTimeWork => 'What did you do?';
+
+  @override
   String get memberUnmakeKiosk => 'Revert kiosk to member';
 
   @override
@@ -40177,6 +40278,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Record and reverse the cash paid out to a member for an approved claim.';
 
   @override
+  String get permAllowsRecordProjectTime =>
+      'Record their own hours on the projects whose team names them, and see whether they were accepted. It shows no price, no customer and nobody else\'s time.';
+
+  @override
   String get permAllowsReserveRooms =>
       'Reserve a room for oneself as the practitioner, and cancel one’s own reservation, within the rules of the business. Nobody else’s reservation can be made or cancelled.';
 
@@ -40369,6 +40474,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permRecordOutgoingPayments => 'Record payments to members';
+
+  @override
+  String get permRecordProjectTime => 'Record own time on projects';
 
   @override
   String get permReserveRooms => 'Reserve rooms';
@@ -42276,6 +42384,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesTitle => 'Profiles';
 
   @override
+  String projectOpenTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times of members still wait for a decision.',
+      one: '1 time of a member still waits for a decision.',
+    );
+    return '$_temp0 Decide it first, then close the project.';
+  }
+
+  @override
   String get projectScheduleChangeTask => 'Change task';
 
   @override
@@ -42329,6 +42448,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectScheduleTitle => 'Schedule';
+
+  @override
+  String get projectTeamNoRate => 'No rate';
+
+  @override
+  String get projectTeamNoRateYet =>
+      'No rate: this member cannot record time yet';
+
+  @override
+  String projectTeamRate(String rate) {
+    return '$rate per hour';
+  }
+
+  @override
+  String get projectTeamRateHelp =>
+      'It counts for time recorded from now on. Time already recorded keeps its rate.';
+
+  @override
+  String projectTeamRateOf(String name) {
+    return 'Rate of $name';
+  }
+
+  @override
+  String get projectTeamRateSet => 'Set rate';
+
+  @override
+  String get projectTimeReturned => 'Returned to the member';
+
+  @override
+  String get projectWaitingHelp =>
+      'This time counts in no total until it is accepted.';
 
   @override
   String projectsAddKind(String kind) {
@@ -48692,6 +48842,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The declaration\'s caution to verify before filing';
 
   @override
+  String get reportFieldMeaningDepositInvoice =>
+      'True on an invoice that asks for a deposit';
+
+  @override
   String get reportFieldMeaningDueDate => 'The settlement date';
 
   @override
@@ -50522,6 +50676,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ruleOnlyYou => 'Only you: you decide your own';
 
   @override
+  String ruleShortForDecider(int required, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      required,
+      locale: localeName,
+      other: '$required approvals',
+      one: '1 approval',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: 'only $people people can approve',
+      one: 'only 1 person can approve',
+      zero: 'nobody else can approve',
+    );
+    return '$_temp0, but $_temp1 when one of them asks';
+  }
+
+  @override
   String get saftContactIntro =>
       'The authority\'s file names a contact person, and Luxembourg\'s a telephone too. It is written into this file only.';
 
@@ -51343,6 +51515,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'gantt, timeline, deadline, to-do list';
 
   @override
+  String get searchWordsFunctionProjectTime =>
+      'timesheet, hours, work time, record hours';
+
+  @override
   String get searchWordsFunctionPromotions => 'sale, special offer';
 
   @override
@@ -51401,6 +51577,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionWorkspaceBranding => 'logo, look';
 
   @override
+  String get searchWordsMemberTime =>
+      'timesheet, hours worked, record hours, my hours';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
 
   @override
@@ -51454,6 +51634,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingMenuStaffFirstActivity =>
       'home page, start page';
+
+  @override
+  String get searchWordsSettingProjectMemberTimeReview =>
+      'timesheet, approve hours, check hours';
 
   @override
   String get searchWordsSettingPurchaseItemCostMethod => 'profit';
@@ -55851,6 +56035,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'true: a member can export and erase their own data from the app. false: they file a rights request, which the personal data admin handles. Owners and the personal data admin are never blocked, and filing a request is always open.';
 
   @override
+  String get settingHintProjectMemberTimeReview =>
+      'On, the time a member records on a project counts only after somebody entitled accepts it. Off, it counts at once.';
+
+  @override
   String get settingHintPurchaseItemCostMethod =>
       'The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.';
 
@@ -56641,6 +56829,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelPrivacyMemberSelfService =>
       'Members export and erase their own data directly';
+
+  @override
+  String get settingLabelProjectMemberTimeReview =>
+      'Members\' time waits for a yes';
 
   @override
   String get settingLabelPurchaseItemCostMethod =>

@@ -13,6 +13,7 @@ String takeOnSettingLabel(
   'take_on.max_rows' => l10n.settingLabelTakeOnMaxRows,
   'take_on.max_bytes' => l10n.settingLabelTakeOnMaxBytes,
   'take_on.keep_days' => l10n.settingLabelTakeOnKeepDays,
+  'project.member_time_review' => l10n.settingLabelProjectMemberTimeReview,
   _ => rest(l10n, key),
 };
 
@@ -25,6 +26,7 @@ String? takeOnSettingHint(
   'take_on.max_rows' => l10n.settingHintTakeOnMaxRows,
   'take_on.max_bytes' => l10n.settingHintTakeOnMaxBytes,
   'take_on.keep_days' => l10n.settingHintTakeOnKeepDays,
+  'project.member_time_review' => l10n.settingHintProjectMemberTimeReview,
   _ => rest(l10n, key),
 };
 

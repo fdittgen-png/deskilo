@@ -31,7 +31,7 @@ typedef DemoProjectDocuments = ({
 typedef DemoProjectRequests = Map<String, ({String content, String? draft, List<String> bills})>;
 
 /// The operations a closed project refuses.
-const _asksOpenProject = {'add', 'convert', 'invoice', 'bill'};
+const _asksOpenProject = {'add', 'convert', 'rate', 'invoice', 'bill'};
 
 /// The most lines one invoice of a project takes, and the most a supplier's bill does, as on the server.
 const _mostInvoiced = 100, _mostBilled = 200;
@@ -185,15 +185,19 @@ class DemoProjectInvoicing {
 
   /// Closes the project on the day of [data], or on [today]; whether it was closed already, so that its first day stays.
   /// Refused with the counts while work is ready or on a draft.
-  bool close(DemoProjectRow data, String today) {
+  bool close(DemoProjectRow data, String today, {int awaiting = 0}) {
     if (_project['closed_on'] != null) return true;
     final day = data['day'] as String? ?? today;
     if (day.compareTo(today) > 0) throw demoProjectRefused('day', 'in_future');
     final states = [for (final e in _work) stateOf(e)];
     final ready = states.where((s) => s == demoEntryReady).length;
     final inReview = states.where((s) => s == demoEntryInReview).length;
-    if (ready + inReview > 0) {
-      throw demoProjectRefused('project', 'open_work', more: {'ready': ready, 'in_review': inReview});
+    if (ready + inReview + awaiting > 0) {
+      throw demoProjectRefused(
+        'project',
+        'open_work',
+        more: {'ready': ready, 'in_review': inReview, 'awaiting': awaiting},
+      );
     }
     _project['closed_on'] = day;
     return false;

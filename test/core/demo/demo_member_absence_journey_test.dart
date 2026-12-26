@@ -335,7 +335,7 @@ void main() {
       final (flowAsked, lessonAsked) = (of(flow), of(lesson));
       _noReason(tester, 'the requests');
       await _tap(tester, 'pending-decisions-section-event-reject-$flowAsked');
-      if (_key('request-decide-decline').evaluate().isNotEmpty) await _tap(tester, 'request-decide-decline');
+      await _tap(tester, 'decline-send');
       await _tap(tester, 'pending-decisions-section-event-accept-$lessonAsked');
       if (_key('request-decide-accept').evaluate().isNotEmpty) await _tap(tester, 'request-decide-accept');
       EventStatus answerOf(String id) =>

@@ -121,17 +121,18 @@ Somebody asked you to confirm something, and you want to answer.
 
 1. Open [Events](app:/events).
 2. Find the request under **To decide**.
-3. Tap **Accept**, or the red cross to **Decline**.
+3. Tap **Accept**. Or tap the red cross, write a **Reason (optional)** and tap **Decline**.
 
 **Good to know**
 
+- **The reason of a decline** can be given for every kind of request, and left empty. Whoever asked reads it with their request, and so does everybody else who may see that request.
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](help:user.validation.overview)).
 - Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - On a test side that was never live, the owner decides their own request even when somebody else could: see [What a test space is for](help:user.advanced.test-space).
 - A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
-- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
+- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion, a charge or a member's time on a project expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Required validations](help:user.validation.required-count)

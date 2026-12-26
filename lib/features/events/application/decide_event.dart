@@ -13,6 +13,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/realtime/invalidation_map.dart';
 import '../../../core/realtime/saved_to.dart';
@@ -23,6 +24,16 @@ import '../domain/workspace_event.dart';
 import '../providers/decided_here_provider.dart';
 import '../providers/event_providers.dart';
 
+/// Sends the answer to [eventId]. Only a decline that says why needs the newer call; every other answer is the one each
+/// server knows.
+Future<void> _answer(WidgetRef ref, String eventId, {required bool accept, required String reason}) {
+  final events = ref.read(eventRepositoryProvider), words = reason.trim();
+  return accept || words.isEmpty ? events.respond(eventId, accept: accept) : events.decline(eventId, words);
+}
+
+/// Whether [error] is that of a server from before the words of a decline: nothing was decided.
+bool declineWordsUnknown(Object error) => serverErrorCode(error) == PgCode.pgrstFunctionNotFound;
+
 /// Records this member's decision on [eventId].
 ///
 /// Returns null when it landed, and the request has then left this member's pile. A request that was decided already is
@@ -30,14 +41,14 @@ import '../providers/event_providers.dart';
 /// reason — an empty string when the failure carried none — because a
 /// hidden reason cost a debug round-trip once already (#107). [onRefused]
 /// gets the refusal itself, for a caller that has a sentence for it. Whatever the
-/// answer, the lists are read again: the caller's page may be gone by then.
+/// answer, the lists are read again: the caller's page may be gone by then. A decline carries its [reason], if any.
 Future<String?> decideEvent(WidgetRef ref, String eventId,
-    {required bool accept, void Function(Object error)? onRefused, void Function()? onDecidedBefore}) async {
+    {required bool accept, String reason = '', void Function(Object error)? onRefused, void Function()? onDecidedBefore}) async {
   // taken now: the row that asked leaves with the answer
   final lists = SavedTables(ref, decisionMutationTables);
   final container = ProviderScope.containerOf(ref.context, listen: false);
   try {
-    await ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
+    await _answer(ref, eventId, accept: accept, reason: reason);
   } on Object catch (e, st) {
     if (refusalCodeOf(e).code != DkCode.dkd01) {
       TraceLogger.instance
@@ -76,12 +87,12 @@ Future<void> withdrawEvent(WidgetRef ref, {required String workspaceId, required
 
 /// Records this member's decision on [eventId], which then leaves their pile: true when it landed now, false when the
 /// request was decided already, which is as done. Any other refusal is thrown as the server gave it: the caller's guarded
-/// action says it, and refreshes the pages itself.
-Future<bool> answerEvent(WidgetRef ref, String eventId, {required bool accept}) async {
+/// action says it, and refreshes the pages itself. A decline carries its [reason], if any.
+Future<bool> answerEvent(WidgetRef ref, String eventId, {required bool accept, String reason = ''}) async {
   final container = ProviderScope.containerOf(ref.context, listen: false);
   var now = true;
   try {
-    await ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
+    await _answer(ref, eventId, accept: accept, reason: reason);
   } on Object catch (e, st) {
     if (refusalCodeOf(e).code != DkCode.dkd01) Error.throwWithStackTrace(e, st);
     now = false;

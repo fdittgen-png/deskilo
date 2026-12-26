@@ -35,10 +35,10 @@ void main() {
     // No stored rows: every card shows the built-in defaults and
     // inherits. #1221 — the rule reads as the PROCESS now: who asks,
     // who decides and how many, and what happens then.
-    expect(find.text('Someone asks · Never your own'), findsNWidgets(30));
-    expect(find.text('All admins — any 1'), findsNWidgets(30));
-    expect(find.text('it takes effect'), findsNWidgets(30));
-    expect(find.text('Inherits default'), findsNWidgets(30));
+    expect(find.text('Someone asks · Never your own'), findsNWidgets(31));
+    expect(find.text('All admins — any 1'), findsNWidgets(31));
+    expect(find.text('it takes effect'), findsNWidgets(31));
+    expect(find.text('Inherits default'), findsNWidgets(31));
     expect(find.text('Customized'), findsNothing);
   });
 
@@ -208,7 +208,7 @@ void main() {
     );
 
     expect(find.text('Customized'), findsOneWidget);
-    expect(find.text('Inherits default'), findsNWidgets(29));
+    expect(find.text('Inherits default'), findsNWidgets(30));
     // #1221 — the customized rule, read as its process: two admins
     // decide, and the owner is always one of the accepts.
     expect(find.text('All admins — any 2'), findsOneWidget);

@@ -10,6 +10,7 @@ import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_entry_card.dart';
 import 'project_people_shown.dart';
+import 'project_waiting_time.dart';
 import 'project_words.dart';
 
 /// The open project as its page shows it.
@@ -19,6 +20,7 @@ class ProjectShown {
     required this.entries,
     required this.contacts,
     required this.today,
+    this.waiting = const [],
     this.people = const ProjectPeopleShown(),
   });
 
@@ -26,6 +28,9 @@ class ProjectShown {
 
   /// Everything on the project, the people on it too.
   final List<ProjectEntry> entries;
+
+  /// The time of members that does not count yet.
+  final List<ProjectWaitingTime> waiting;
   final ProjectContacts contacts;
 
   /// The day in the business, `yyyy-mm-dd`.
@@ -96,6 +101,11 @@ class ProjectWorkPart extends StatelessWidget {
                 ),
             ],
           ),
+        ProjectWaitingPart(
+          times: shown.waiting,
+          nameOf: (e) => shown.people.nameOf(e.doer?.member),
+          onRemove: shown.project.closed ? null : actions.entry.remove,
+        ),
         for (final e in projectWork(shown.entries))
           ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), people: shown.people, actions: actions.entry),
       ],

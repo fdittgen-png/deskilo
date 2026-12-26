@@ -425,9 +425,11 @@ class _EInvoiceExportRun {
         final archive = ref.read(invoicesProvider.future)..ignore();
         final words = await documentStringsOf(locale);
         final preceding = await precedingInvoiceForSend(s.invoice, () => archive);
+        final deposits = await depositInvoicesForSend(s.invoice, () => archive);
         stopUnlessShown(ref, s.invoice.workspaceId);
         final xml = buildInvoiceUbl(EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
           preceding: preceding,
+          deposits: deposits,
           creditedLineNote: words.creditedLine,
           invoice: s.invoice,
           seller: s.seller,

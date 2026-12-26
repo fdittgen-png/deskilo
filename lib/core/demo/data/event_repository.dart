@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../codes/sole_decision_kind.dart';
+import '../../text/text_limits.dart';
 import 'demo_workspace_domain.dart';
 import 'event_visibility.dart';
 import 'fixture_clock.dart';
@@ -260,6 +261,93 @@ class FakeEventRepository implements EventRepository {
       );
       await onDecided?.call(events[i], accepted: true);
     }
+  }
+
+  /// Why [eventId] was declined, in the words of who declined it; null without any.
+  String? declineReasonOf(String eventId) =>
+      [for (final d in decisions) if (d.eventId == eventId) ?d.reason].lastOrNull;
+
+  /// Declines [eventId] with [reason], as the server's decline_event_v1 does for a request of any kind.
+  @override
+  Future<void> decline(String eventId, String reason) async {
+    final words = reason.trim();
+    if (words.isEmpty) throw _refused(DkCode.dkg11, 'a decline says why', {'field': 'reason', 'reason': 'missing'});
+    if (words.length > TextLimits.declineReason) {
+      throw _refused(DkCode.dkg11, 'at most ${TextLimits.declineReason} characters', {
+        'field': 'reason',
+        'reason': 'too_long',
+        'most': TextLimits.declineReason,
+      });
+    }
+    await respond(eventId, accept: false);
+    final own = decisions.lastIndexWhere((d) => d.eventId == eventId && !d.accept);
+    decisions[own] = decisions[own].copyWith(reason: words);
+  }
+
+  /// Files the request for a decision on the time [entry] of a member on [project], now or at [filed], under [id] or the next
+  /// one; its id. It says who, the project, the day, the length and the words, and neither a rate nor a customer.
+  String fileProjectTime(
+    String workspaceId,
+    Map<String, Object?> project,
+    Map<String, Object?> entry, {
+    String? id,
+    DateTime? filed,
+  }) {
+    final worker = entry['worker']! as String, request = id ?? 'member-time-${events.length + 1}';
+    events.add(
+      WorkspaceEvent(
+        id: request,
+        workspaceId: workspaceId,
+        type: EventType.projectTime,
+        action: EventAction.submitted,
+        actorMemberId: worker,
+        subjectMemberId: worker,
+        payload: {
+          'project_id': project['id'],
+          'project': project['title'],
+          'entry_id': entry['id'],
+          'day': entry['day'],
+          'minutes': entry['minutes'],
+          'description': entry['label'],
+        },
+        status: EventStatus.pending,
+        createdAt: filed ?? now(),
+      ),
+    );
+    return request;
+  }
+
+  /// Puts on record that [memberId] decided the request filed last at [decided], before the visit began; declined with [reason].
+  void seedDecision(String memberId, {required DateTime decided, String? reason}) {
+    final eventId = events.last.id, accept = reason == null;
+    events.last = events.last.copyWith(
+      status: accept ? EventStatus.confirmed : EventStatus.rejected,
+      decidedAt: decided,
+    );
+    decisions.add(
+      EventDecision(
+        id: 'decision-$eventId',
+        eventId: eventId,
+        memberId: memberId,
+        accept: accept,
+        decidedBySystem: false,
+        decidedAt: decided,
+        reason: reason,
+      ),
+    );
+  }
+
+  /// Tells [follow] how each request about a member's time ended, after the stores that follow the decisions already.
+  void followProjectTime(void Function(String eventId, {required bool accepted}) follow) {
+    final decided = onDecided, withdrawn = onWithdrawn;
+    onDecided = (e, {required accepted}) async {
+      await decided?.call(e, accepted: accepted);
+      if (e.type == EventType.projectTime) follow(e.id, accepted: accepted);
+    };
+    onWithdrawn = (e) {
+      withdrawn?.call(e);
+      if (e.type == EventType.projectTime) follow(e.id, accepted: false);
+    };
   }
 
   /// Puts the answer of [memberId] to [eventId] on record.
@@ -774,6 +862,7 @@ const _withdrawableTypes = {
   EventType.sessionLateCheckIn,
   EventType.sessionSubstitute,
   EventType.memberAbsence,
+  EventType.projectTime,
   EventType.usageCorrection,
   EventType.usageRecordDelete,
 };

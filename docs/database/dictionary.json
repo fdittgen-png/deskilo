@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 474,
-            "columns": 7663,
+            "tables": 475,
+            "columns": 7676,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1315
+            "foreignKeys": 1319
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "e60ce2c20e7ba28f9d7945101384cf8d6f3853d2a29999235e9c3819143a7ffa",
+        "checksum": "5a9663f9802bbab506c0a5d99decf26f31142877c723fc6c963c0629e5f403b8",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1400,
+        "schemaMarker": 1403,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -30380,6 +30380,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 17
+                },
+                {
+                    "name": "per_unit",
+                    "type": "boolean",
+                    "comment": "Each unit delivered to this customer bears a code of its own, which the delivery names.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 18
                 }
             ],
             "comment": "What a customer calls an item, a variant or a unit of the business. Never one of the business's own codes or tags.",
@@ -30498,6 +30506,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (customer_id, kind, code)"
+                },
+                {
+                    "name": "customer_item_codes_per_unit",
+                    "type": "check",
+                    "columns": [
+                        "per_unit",
+                        "preferred"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((NOT per_unit) OR preferred))"
                 },
                 {
                     "name": "customer_item_codes_pkey",
@@ -31863,6 +31883,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX customer_orders_pkey ON public.customer_orders USING btree (id)"
+                },
+                {
+                    "name": "customer_orders_project_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX customer_orders_project_idx ON public.customer_orders USING btree (workspace_id, project_id) WHERE (project_id IS NOT NULL)"
                 },
                 {
                     "name": "customer_orders_reference_key",
@@ -41815,6 +41842,242 @@
         },
         {
             "kind": "table",
+            "name": "goods_delivery_line_codes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "delivery_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "delivery_line_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "position",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "comment": "The customer's own code of each unit a delivered line took. A record of the delivery: no code or tag of the business, and nothing looks one up.",
+            "indexes": [
+                {
+                    "name": "goods_delivery_line_codes_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX goods_delivery_line_codes_once ON public.goods_delivery_line_codes USING btree (delivery_id, code)"
+                },
+                {
+                    "name": "goods_delivery_line_codes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX goods_delivery_line_codes_pkey ON public.goods_delivery_line_codes USING btree (delivery_line_id, \"position\")"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "goods_delivery_line_codes_code_check",
+                    "type": "check",
+                    "columns": [
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((code = btrim(code)) AND ((char_length(code) >= 1) AND (char_length(code) <= 96))))"
+                },
+                {
+                    "name": "goods_delivery_line_codes_delivery_id_delivery_line_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "delivery_id",
+                        "delivery_line_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (delivery_id, delivery_line_id) REFERENCES goods_delivery_lines(delivery_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "goods_delivery_lines",
+                        "schema": "public",
+                        "columns": [
+                            "delivery_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "goods_delivery_line_codes_once",
+                    "type": "unique",
+                    "columns": [
+                        "delivery_id",
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (delivery_id, code)"
+                },
+                {
+                    "name": "goods_delivery_line_codes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "delivery_line_id",
+                        "position"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (delivery_line_id, \"position\")"
+                },
+                {
+                    "name": "goods_delivery_line_codes_position_check",
+                    "type": "check",
+                    "columns": [
+                        "position"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((\"position\" >= 1))"
+                },
+                {
+                    "name": "goods_delivery_line_codes_workspace_id_delivery_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "delivery_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, delivery_id) REFERENCES goods_deliveries(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "goods_deliveries",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "goods_delivery_line_codes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "goods_delivery_lines",
             "schema": "public",
             "columns": [
@@ -41890,6 +42153,13 @@
             ],
             "indexes": [
                 {
+                    "name": "goods_delivery_lines_delivery_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX goods_delivery_lines_delivery_id_id_key ON public.goods_delivery_lines USING btree (delivery_id, id)"
+                },
+                {
                     "name": "goods_delivery_lines_delivery_id_line_id_key",
                     "valid": true,
                     "unique": true,
@@ -41912,6 +42182,18 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "goods_delivery_lines_delivery_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "delivery_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (delivery_id, id)"
+                },
                 {
                     "name": "goods_delivery_lines_delivery_id_line_id_key",
                     "type": "unique",
@@ -80576,6 +80858,13 @@
                     "default": "''::text",
                     "notNull": true,
                     "position": 26
+                },
+                {
+                    "name": "project_id",
+                    "type": "uuid",
+                    "comment": "The project this is bought for; empty for the business itself. The bills of the order follow it.",
+                    "notNull": false,
+                    "position": 27
                 }
             ],
             "indexes": [
@@ -80585,6 +80874,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX purchase_orders_pkey ON public.purchase_orders USING btree (id)"
+                },
+                {
+                    "name": "purchase_orders_project_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX purchase_orders_project_idx ON public.purchase_orders USING btree (workspace_id, project_id) WHERE (project_id IS NOT NULL)"
                 },
                 {
                     "name": "purchase_orders_supplier",
@@ -80735,6 +81031,31 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "purchase_orders_project_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project_id) REFERENCES freelance_projects(workspace_id, id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "freelance_projects",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "purchase_orders_recipient_email_check",

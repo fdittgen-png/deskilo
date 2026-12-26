@@ -1455,17 +1455,18 @@ Somebody asked you to confirm something, and you want to answer.
 
 1. Open [Events](https://fdittgen-png.github.io/deskilo/#/events).
 2. Find the request under **To decide**.
-3. Tap **Accept**, or the red cross to **Decline**.
+3. Tap **Accept**. Or tap the red cross, write a **Reason (optional)** and tap **Decline**.
 
 **Good to know**
 
+- **The reason of a decline** can be given for every kind of request, and left empty. Whoever asked reads it with their request, and so does everybody else who may see that request.
 - When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.
 - Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it ([validation rules](#validation-rules-domain-by-domain)).
 - Your own waiting request says what was proposed and **Waiting for:** with the names. Where it shows **Withdraw**, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.
 - If you are the owner and nobody else can decide, the request offers **Decide it yourself**, and **What needs you** lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.
 - On a test side that was never live, the owner decides their own request even when somebody else could: see [What a test space is for](#what-a-test-space-is-for).
 - A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.
-- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.
+- After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion, a charge or a member's time on a project expires instead.
 - A row can show progress such as "1/2 validations" when the rule asks for several.
 
 **See also:** [Events & confirmations](#events--confirmations) · [Required validations](#required-validations)
@@ -8971,6 +8972,11 @@ You make a project for a customer, record the work done on it, and see what it s
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
+- **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](#record-your-time-on-a-project). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
+- **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](https://fdittgen-png.github.io/deskilo/#/events).
+
+<p><img src="images/user-invoicing-project-waiting.en.b2f8d7b70.jpg" width="280"></p>
+
 - Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
 - When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any.
 - **Choose the work for an invoice.** Tap **Invoice time and sales** at the top of the overview. Everything ready up to today is ticked, at most 100 lines; work with a later day stands under **Planned for later** without a tick, and a scheduled event is not offered. Below stand the **Total before VAT** of what is ticked and the **Service date**, the last ticked day. **Create draft** opens the draft; check and issue it like any invoice.
@@ -8990,6 +8996,31 @@ You make a project for a customer, record the work done on it, and see what it s
 - **When somebody else changed the project meanwhile.** Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap **Save** again to file what you typed, or **Load the project again** to see what stands now; what you typed is then gone.
 
 **See also:** [Issue an invoice](#issue-an-invoice)
+
+<!-- anchor: user.invoicing.project-time -->
+### Record your time on a project
+
+**Audience:** Member · Administrator · Owner
+
+You worked on a project and want your hours to count for it. You record them yourself and see whether they were accepted. The page shows you no rate and no customer.
+
+<p><img src="images/user-invoicing-project-time.en.b2f8d7b70.jpg" width="280"></p>
+
+**Steps**
+
+1. Open [Time](https://fdittgen-png.github.io/deskilo/#/time) in the menu and tap **Record time**.
+2. Choose the **Project**. If you are on the team of one only, it is chosen already.
+3. Enter the **Day** and the **Duration**, for example "2 h" or "1:30". **Start time (optional)** keeps the hour you began.
+4. Say under **What did you do?** what the work was, then tap **Save**.
+
+**Good to know**
+
+- **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](https://fdittgen-png.github.io/deskilo/#/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
+- **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
+- **Accepted** time counts for the project, and you can no longer change it. Where your business asks for no decision, your time is accepted as soon as you save it.
+
+**See also:** [Accept or decline a request](#accept-or-decline-a-request) · [Run a customer project](#run-a-customer-project)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Plan a project

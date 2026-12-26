@@ -175,6 +175,8 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/money/projects/demo-project-1', PageKind.recordBesideTable, 'money', 'project-open'),
   // the address the guide named before forwards to the table
   ('/projects', PageKind.records, 'money', 'projects-forward'),
+  // a member's own time: cards, no table
+  ('/time', PageKind.document, 'money', 'member-time'),
   // #3842 — the purchase orders as records, and an order beside the table.
   ('/money/purchase-orders', PageKind.records, 'money', 'purchase-orders'),
   (

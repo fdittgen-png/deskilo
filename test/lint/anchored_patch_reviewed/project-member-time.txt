@@ -1,0 +1,4 @@
+# restates project_work_v1 (1402) from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carries every earlier patch; against it the change is a member's own operations before the issuer's checks, the time that waits in
+# list, close_project, set_billable, bill and remove, and the new operation rate (closed as add is), and nothing else (an add of time without a price, a worker or a supplier is a member's own, whoever sends it). pgTAP 763, 1392, 1398, 1402 and 1407 run it.
+project_work_v1@1407

@@ -1393,17 +1393,18 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 
 1. Abra [Eventos](app:/events).
 2. Busque la solicitud bajo **Por decidir**.
-3. Toque **Aceptar**, o la cruz roja para **Rechazar**.
+3. Toque **Aceptar**. O toque la cruz roja, escriba un **Motivo (opcional)** y toque **Rechazar**.
 
 **Conviene saber**
 
+- **El motivo de un rechazo** se puede dar en cualquier tipo de solicitud, y puede quedar vacío. Quien lo pidió lo lee junto a su solicitud, igual que todas las demás personas que pueden ver esa solicitud.
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
 - En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
-- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
+- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación, un cargo o el tiempo de un miembro en un proyecto caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Validaciones requeridas](help:user.validation.required-count)
@@ -8532,6 +8533,11 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
 - En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor y el proyecto ya están elegidos.
+- **La tarifa de un miembro.** Mientras **Tiempo de los miembros** esté activado, los miembros del equipo [registran su propio tiempo](help:user.invoicing.project-time). En la pestaña **Equipo**, **Fijar tarifa** dice a qué precio se factura una hora suya. Sin tarifa, un miembro no puede registrar tiempo; una tarifa nueva vale solo para el tiempo que se registre después.
+- **El tiempo que espera.** En la pestaña **Trabajo**, **A la espera de una decisión** muestra el tiempo de los miembros que nadie ha aceptado todavía o que se les devolvió. No cuenta en ningún total ni llega a ninguna factura. Mientras haya tiempo en espera, el proyecto no se puede cerrar: quien puede decidir lo acepta o lo rechaza en [Eventos](app:/events).
+
+![](assets/help/images/user-invoicing-project-waiting.es.b2f8d7b70.jpg)
+
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
 - Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
 - **Elegir el trabajo de una factura.** Toque **Facturar tiempo y ventas** en la parte superior del resumen. Todo lo que está listo hasta hoy aparece marcado, 100 líneas como máximo; el trabajo de un día posterior está en **Previsto para más tarde**, sin marca, y un evento programado no se ofrece. Debajo figuran el **Total sin IVA** de lo marcado y la **Fecha de la prestación**, el último día marcado. **Crear borrador** abre el borrador; revíselo y emítalo como cualquier factura.
@@ -8551,6 +8557,30 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
+
+### Registrar su tiempo en un proyecto
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+
+![](assets/help/images/user-invoicing-project-time.es.b2f8d7b70.jpg)
+
+**Pasos**
+
+1. Abra [Tiempo](app:/time) en el menú y toque **Registrar tiempo**.
+2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
+3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
+4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+
+**Conviene saber**
+
+- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
+- **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
+- **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
+- **Aceptado**, el tiempo cuenta para el proyecto y usted ya no puede cambiarlo. Si su negocio no pide ninguna decisión, su tiempo queda aceptado en cuanto lo guarda.
+
+**Véase también:** [Aceptar o rechazar una solicitud](help:user.collaborate.accept) · [Llevar un proyecto de cliente](help:user.invoicing.projects)
 
 ### Planificar un proyecto
 
@@ -10577,7 +10607,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 
 - **Presupuestos**: una oferta se convierte en factura cuando el cliente la acepta.
 - **Pedidos de clientes**: lo que un cliente ha pedido se entrega y se factura de una vez o en varios pasos.
-- **Proyectos**: un servicio encargado se sigue de principio a fin, con tareas e hitos.
+- **Proyectos**: un servicio encargado se sigue de principio a fin, con tareas e hitos. El interruptor **Tiempo de los miembros**, en [Funciones](app:/features), se activa a la vez: los miembros del equipo de un proyecto [registran sus propias horas](help:user.invoicing.project-time).
 - **Venta en caja**: usted vende en el mostrador, con tickets, efectivo y cierre del día.
 - **Membresías en factura**: la membresía se factura por adelantado, y el uso adicional a fin de mes.
 - **Recordatorios de pago**: las facturas impagadas se reclaman por correo electrónico, según un calendario.
@@ -11162,7 +11192,7 @@ Usted quiere decidir, acto por acto, si una segunda persona debe estar de acuerd
 
 | Grupo | Dominios, en palabras sencillas | Mientras espera |
 |---|---|---|
-| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado | El importe no cuenta en el estado de cuenta de nadie. |
+| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado, el **Tiempo en un proyecto** que registró un miembro | El importe no cuenta en el estado de cuenta de nadie. |
 | **Reservas** | **Medias jornadas extra** que pide un miembro, **Reservas de espacios enteros**, una reserva hecha para un miembro por un administrador, una **Eliminación de reserva**, un **Registro tardío en una clase** tras el cierre de la asistencia, un **Sustituto para una sesión** que pide quien imparte | El puesto se queda como estaba. |
 | **Personas y roles** | **Nuevo miembro**, un cambio de rol, un cambio de estado, un cambio de suscripción, un cambio de la matriz de permisos | La persona conserva el acceso que tiene ahora. |
 
@@ -11194,6 +11224,7 @@ Todo dominio empieza con **Hereda la predeterminada**: una validación de cualqu
 - Nadie valida su propio acto. Espera a otra persona, salvo que esté activada la excepción del propietario o que el propietario sea la única persona que puede decidir. Entonces decide él, y queda registrado.
 - Cada decisión queda registrada: quién, cuándo, sobre qué.
 - Una solicitud a la que nadie responde caduca a los siete días, al barrerla la próxima vez que alguien abre Eventos. Un acto que un administrador hizo por un miembro se confirma automáticamente.
+- El **Tiempo en un proyecto** espera el sí de un propietario o de un administrador mientras usted no cambie su regla; mientras espera, no cuenta en ningún total del proyecto. Para que cuente de inmediato, abra [Espacio](app:/workspace-settings), toque **Negocio** → **Valores de los ajustes** y desactive **El tiempo de los miembros espera un sí**.
 
 **Véase también:** [Reglas de validación, dominio por dominio](help:user.validation.overview) · [Quién puede validar](help:user.validation.who-may) · [Validación automática](help:user.validation.auto-validate-admin)
 
@@ -11251,6 +11282,7 @@ Usted quiere estar seguro de que toda solicitud para la que crea una regla puede
 
 **Conviene saber**
 
+- Quien pide no se cuenta. Con un propietario y un administrador, una regla que pide dos se queda corta: cuando pide el administrador, solo queda el propietario.
 - El propio editor dice **No hay suficientes validadores elegibles.** cuando un recuento supera claramente a las personas disponibles. No detecta todos los casos.
 - Un propietario solo decide su propia solicitud cuando la regla pide una persona: ofrece **Decidirlo usted mismo**. Una regla que pide dos se queda como está y espera: añada un administrador, o reduzca el número.
 - Poner en pausa o retirar a un administrador puede dejar corta una regla. Vuelva a contar tras cada cambio de equipo.

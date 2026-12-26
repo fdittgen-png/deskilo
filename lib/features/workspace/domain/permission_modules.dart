@@ -26,6 +26,7 @@ PermissionModule _moduleOf(WorkspacePermission permission) =>
       WorkspacePermission.viewCalendar ||
       WorkspacePermission.viewDirectory ||
       WorkspacePermission.viewMyMoney ||
+      WorkspacePermission.recordProjectTime ||
       WorkspacePermission.viewDocuments => PermissionModule.everyday,
       WorkspacePermission.manageRoles ||
       WorkspacePermission.manageMembers ||

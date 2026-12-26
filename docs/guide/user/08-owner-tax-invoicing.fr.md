@@ -1141,6 +1141,11 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
 - Dans l'onglet **Équipe**, **Ajouter à l’équipe** fait entrer un membre ou un fournisseur, avec ce qu'il fait. Un fournisseur ne reçoit pas de compte pour autant. Qui peut commander ouvre un **Nouveau bon de commande** depuis la fiche d'un fournisseur de l'équipe ; le fournisseur et le projet sont déjà choisis.
+- **Le tarif d'un membre.** Tant que **Temps des membres** est activé, les membres de l'équipe [saisissent leur temps eux-mêmes](help:user.invoicing.project-time). Dans l'onglet **Équipe**, **Définir le tarif** fixe le prix auquel une de leurs heures est facturée. Sans tarif, un membre ne peut pas saisir de temps ; un nouveau tarif ne vaut que pour le temps saisi ensuite.
+- **Le temps en attente.** Dans l'onglet **Travail**, **En attente d'une décision** liste le temps des membres que personne n'a encore accepté ou qui leur a été renvoyé. Il ne compte dans aucun total et n'arrive sur aucune facture. Tant que du temps attend, le projet ne peut pas être clôturé : qui peut décider l'accepte ou le refuse dans [Événements](app:/events).
+
+<p><img src="images/user-invoicing-project-waiting.fr.jpg" width="280"></p>
+
 - Écrivez une durée comme vous la dites : « 2 j », « 7,5 h », « 1:30 » ou « 90 min ». Une journée compte huit heures, et le champ montre comment il a lu la saisie, par exemple « 2 jours = 16 h ». Un nombre seul compte des heures.
 - Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre.
 - **Choisir le travail d'une facture.** Touchez **Facturer le temps et les ventes** en haut de l'aperçu. Tout ce qui est prêt jusqu'à aujourd'hui est coché, 100 lignes au plus ; le travail d'un jour à venir se trouve sous **Prévu pour plus tard**, sans coche, et un événement planifié n'est pas proposé. En dessous figurent le **Total hors TVA** de ce qui est coché et la **Date de la prestation**, le dernier jour coché. **Créer le brouillon** ouvre le brouillon ; vérifiez-le et émettez-le comme toute facture.
@@ -1160,6 +1165,31 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - **Quand quelqu'un d'autre a modifié le projet entre-temps.** Des modifications de champs différents restent toutes les deux. Si vous avez modifié le même champ, le formulaire le nomme et n'enregistre rien. Touchez de nouveau **Enregistrer** pour garder votre saisie, ou **Recharger le projet** pour voir l'état actuel ; votre saisie est alors perdue.
 
 **Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
+
+<!-- anchor: user.invoicing.project-time -->
+### Saisir votre temps sur un projet
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les saisissez vous-même et voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
+
+<p><img src="images/user-invoicing-project-time.fr.jpg" width="280"></p>
+
+**Étapes**
+
+1. Ouvrez [Temps](app:/time) dans le menu et touchez **Saisir du temps**.
+2. Choisissez le **Projet**. Si vous n'êtes que dans une équipe, il est déjà choisi.
+3. Indiquez le **Jour** et la **Durée**, par exemple « 2 h » ou « 1:30 ». **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé.
+4. Dites sous **Qu’avez-vous fait ?** quel était le travail, puis touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
+- **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
+- **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.
+- **Accepté**, le temps compte pour le projet et vous ne pouvez plus le modifier. Si votre activité ne demande aucune décision, votre temps est accepté dès que vous l'enregistrez.
+
+**Voir aussi:** [Accepter ou refuser une demande](help:user.collaborate.accept) · [Mener un projet client](help:user.invoicing.projects)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Planifier un projet

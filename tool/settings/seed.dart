@@ -3995,6 +3995,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'project_member_time',
+    row: (
+      key: 'project.member_time_review',
+      type: 'bool',
+      defaultValue: true,
+      min: null,
+      max: null,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'project_member_time',
+      note: 'Whether the time a member records on a project waits until somebody entitled accepts it. Off, it counts at once.',
+    ),
+  ),
+  (
     since: 'take_on',
     row: (
       key: 'take_on.max_rows',
