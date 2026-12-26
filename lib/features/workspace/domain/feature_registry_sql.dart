@@ -27,12 +27,16 @@ String featureRegistryJson() {
     final countries = entry.availableIn == null
         ? ''
         : ', "countries": [${([...entry.availableIn!]..sort()).map((c) => '"$c"').join(', ')}]';
+    final needs = entry.alsoNeeds.isEmpty ? '' : ', "also_needs": [${_needsOf(entry).map((n) => '"$n"').join(', ')}]';
     lines.add('    "${entry.feature.dbKey}": {"parent": $parent, '
         '"default": ${entry.defaultOn}, '
-        '"core": ${entry.tier == FeatureTier.core}$countries}');
+        '"core": ${entry.tier == FeatureTier.core}$countries$needs}');
   }
   return '{\n${lines.join(',\n')}\n  }';
 }
+
+/// The keys of what [entry] needs beside its parent, sorted: the order a row and the answer of the server carry them in.
+List<String> _needsOf(FeatureManifestEntry entry) => [for (final n in entry.alsoNeeds) n.dbKey]..sort();
 
 /// #4396 -- the registry is ROWS (`public.feature_registry_entries`, 0949), read by `feature_registry()`; the function
 /// is never restated to change content. A migration that adds, re-parents or removes a feature carries the rows of
@@ -43,7 +47,7 @@ const featureRegistryRowsBegin = '-- BEGIN FEATURE REGISTRY ROWS (dart run tool/
 @visibleForTesting
 const featureRegistryRowsEnd = '-- END FEATURE REGISTRY ROWS';
 
-/// One feature as the registry answers it: `{parent, default, core[, countries]}`.
+/// One feature as the registry answers it: `{parent, default, core[, countries][, also_needs]}`.
 typedef FeatureRegistryEntry = Map<String, Object?>;
 
 /// The manifest as registry entries, by feature key, typed (the shape [featureRegistryJson] prints).
@@ -54,29 +58,43 @@ Map<String, FeatureRegistryEntry> _featureRegistryEntries() => {
       'default': entry.defaultOn,
       'core': entry.tier == FeatureTier.core,
       if (entry.availableIn != null) 'countries': [...entry.availableIn!]..sort(),
+      if (entry.alsoNeeds.isNotEmpty) 'also_needs': _needsOf(entry),
     },
 };
 
-final _rowPattern = RegExp(r"\('(\w+)', (null|'\w+'), (true|false), (true|false), (null|array\[[^\]]*\])\)");
+// the last value, the needs, is younger than the others: a row without it was written before the column was there
+final _rowPattern = RegExp(
+  r"\('(\w+)', (null|'\w+'), (true|false), (true|false), (null|array\[[^\]]*\])(?:, (null|array\[[^\]]*\]))?\)",
+);
 final _deletePattern = RegExp(r"delete from public\.feature_registry_entries where feature_key = '(\w+)';");
-final _countryPattern = RegExp(r"'([^']+)'");
+final _namePattern = RegExp(r"'([^']+)'");
 
-/// The entry one row of a block writes.
-FeatureRegistryEntry _entryOfRow(Match row) {
+/// The entry one row of a block writes over [before]. A row that does not name the needs leaves the stored ones, as the
+/// database does.
+FeatureRegistryEntry _entryOfRow(Match row, FeatureRegistryEntry? before) {
   final parent = row.group(2)!;
   final countries = row.group(5)!;
+  final needs = row.group(6);
   return {
     'parent': parent == 'null' ? null : parent.substring(1, parent.length - 1),
     'default': row.group(3) == 'true',
     'core': row.group(4) == 'true',
-    if (countries != 'null') 'countries': [for (final c in _countryPattern.allMatches(countries)) c.group(1)!],
+    if (countries != 'null') 'countries': _namesIn(countries),
+    if (needs == null) 'also_needs': ?before?['also_needs'] else if (needs != 'null') 'also_needs': _namesIn(needs),
   };
 }
+
+/// The quoted names of an `array['a', 'b']`.
+List<String> _namesIn(String array) => [for (final name in _namePattern.allMatches(array)) name.group(1)!];
+
+/// The value of a list column: `null`, or its names as an array.
+String _arraySql(Object? names) =>
+    names == null ? 'null' : "array[${(names as List<String>).map((name) => "'$name'").join(', ')}]";
 
 /// Applies the rows and the deletions of one [block] to [registry], in the order they are written.
 void _applyBlock(Map<String, FeatureRegistryEntry> registry, String block) {
   final steps = <int, void Function()>{
-    for (final m in _rowPattern.allMatches(block)) m.start: () => registry[m.group(1)!] = _entryOfRow(m),
+    for (final m in _rowPattern.allMatches(block)) m.start: () => registry[m.group(1)!] = _entryOfRow(m, registry[m.group(1)]),
     for (final m in _deletePattern.allMatches(block)) m.start: () => registry.remove(m.group(1)),
   };
   for (final at in steps.keys.toList()..sort()) {
@@ -123,18 +141,20 @@ String? featureRegistryRowsSql(Map<String, FeatureRegistryEntry> stored) {
   for (final MapEntry(:key, :value) in expected.entries) {
     if (stored.containsKey(key) && jsonEncode(stored[key]) == jsonEncode(value)) continue;
     final parent = value['parent'] == null ? 'null' : "'${value['parent']}'";
-    final countries = value['countries'] == null ? 'null' : "array[${(value['countries']! as List<String>).map((c) => "'$c'").join(', ')}]";
-    rows.add("('$key', $parent, ${value['default']}, ${value['core']}, $countries)");
+    rows.add(
+      "('$key', $parent, ${value['default']}, ${value['core']}, "
+      '${_arraySql(value['countries'])}, ${_arraySql(value['also_needs'])})',
+    );
   }
   final gone = [for (final key in stored.keys) if (!expected.containsKey(key)) key];
   if (rows.isEmpty && gone.isEmpty) return null;
   return [
     featureRegistryRowsBegin,
     if (rows.isNotEmpty) ...[
-      'insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries) values',
+      'insert into public.feature_registry_entries (feature_key, parent, default_on, core, countries, also_needs) values',
       rows.join(',\n'),
       'on conflict (feature_key) do update set parent = excluded.parent, default_on = excluded.default_on, '
-          'core = excluded.core, countries = excluded.countries;',
+          'core = excluded.core, countries = excluded.countries, also_needs = excluded.also_needs;',
     ],
     for (final key in gone) "delete from public.feature_registry_entries where feature_key = '$key';",
     featureRegistryRowsEnd,

@@ -125,9 +125,16 @@ with recursive up as (
   select u.feature_key, e.parent, u.depth + 1
     from up u join public.feature_registry_entries e on e.feature_key = u.above
    where e.parent is not null and u.depth < 32
+), above_all as (
+  -- what a feature needs beside its parents is on in every case: the old rule knew the parents only
+  select e.feature_key, n.key as above from public.feature_registry_entries e
+    cross join lateral unnest(array_append(e.also_needs, e.parent)) n(key) where n.key is not null and e.feature_key !~ 'Loop|Chain'
+  union
+  select a.feature_key, n.key from above_all a join public.feature_registry_entries e on e.feature_key = a.above
+    cross join lateral unnest(array_append(e.also_needs, e.parent)) n(key) where n.key is not null
 ), feature as (
   select e.feature_key as key,
-         coalesce((select jsonb_object_agg(u.above, true) from up u where u.feature_key = e.feature_key), '{}'::jsonb) as parents_on
+         coalesce((select jsonb_object_agg(a.above, true) from above_all a where a.feature_key = e.feature_key), '{}'::jsonb) as parents_on
     from public.feature_registry_entries e where e.feature_key !~ 'Loop|Chain'
 )
 insert into feature_cases

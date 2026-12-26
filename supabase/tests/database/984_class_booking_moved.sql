@@ -64,7 +64,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
        '', now(), now(), now() from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Studio Moved Place', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-   '{"services": true, "sessions": true, "sessionPasses": true}', '{"member": ["makeReservations"]}');
+   '{"services": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true, "standaloneInvoicing": true}', '{"member": ["makeReservations"]}');
 -- 201 the owner; 202 Camille with a pass of ten; 203 Lena, 204 Theo, 205 Nora and 206 Sami with nothing
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 6) n;

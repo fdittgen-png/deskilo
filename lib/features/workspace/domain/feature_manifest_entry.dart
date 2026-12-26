@@ -70,6 +70,7 @@ class FeatureManifestEntry {
     required this.surface,
     this.defaultOn = true,
     this.requires,
+    this.alsoNeeds = const {},
     this.availableIn,
     this.since,
   });
@@ -92,6 +93,10 @@ class FeatureManifestEntry {
 
   /// The parent feature this one needs, or null for a root feature.
   final WorkspaceFeature? requires;
+
+  /// What this function needs beside [requires]: while one of them is off it is off too, though its own switch stays on.
+  /// The lists draw a function under its parent only; the registry of the server carries both.
+  final Set<WorkspaceFeature> alsoNeeds;
 
   /// #2454 — the countries (ISO 3166-1 alpha-2, or [featureCountriesEu])
   /// the feature is available in; null means every country. Derived, never

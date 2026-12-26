@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
-import '../../domain/feature_also_needs.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
@@ -63,7 +62,7 @@ class _FeatureDetailSheet extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final effective = effectiveFeatures(raw);
-    final requires = [...requirementChain(feature), ?featureAlsoNeeds[feature]];
+    final requires = [...requirementChain(feature), ...?featureManifest[feature]?.alsoNeeds];
     final usedBy = [
       for (final f in dependentFeatures(feature))
         if (!hiddenCapabilities(raw).containsKey(f)) f,
@@ -172,11 +171,10 @@ class _WhyLine extends StatelessWidget {
     final String text;
     final IconData icon;
     final String keyName;
-    // on by its own switch and its parents, yet without the second function it needs
-    final also = switch (featureAlsoNeeds[feature]) {
-      final f? when effective.contains(feature) && !effective.contains(f) => f,
-      _ => null,
-    };
+    // on by its own switch and its parents, yet without a function it also needs
+    final also = effective.contains(feature)
+        ? featureManifest[feature]?.alsoNeeds.where((need) => !effective.contains(need)).firstOrNull
+        : null;
     if (also != null) {
       text = l10n.featureDetailHeldBack(featureName(l10n, also));
       icon = Icons.pause_circle_outline;
