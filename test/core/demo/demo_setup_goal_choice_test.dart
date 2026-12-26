@@ -9,7 +9,6 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_space_quotes.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
-import 'package:deskilo/features/workspace/domain/setup_first_goal.dart' show setupGoalSettingKey;
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
