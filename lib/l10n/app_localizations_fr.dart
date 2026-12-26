@@ -73472,6 +73472,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Base : encaissements (TVA sur les paiements reçus pendant la période).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Base : services à l\'encaissement (TVA sur les paiements reçus pendant la période), biens à la livraison.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Base : période de la prestation (TVA du mois où la prestation est exécutée ; acomptes au mois de leur encaissement).';
 
@@ -73496,8 +73500,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatExigibilityPayment => 'Sur les encaissements (au paiement)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Services à l\'encaissement, biens à la livraison';
+
+  @override
   String get vatExigibilitySubtitle =>
       'La règle légale dépend du pays : les encaissements en France, le mois de la prestation en Allemagne et en Espagne, la facture ou le paiement au premier des deux en Italie, au Royaume-Uni et au Canada, la facture en Suisse. Elle décide de ce qu\'une période déclare et figure sur chaque facture.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'En France, la TVA des prestations de services est due à leur encaissement, ou à la facture si vous avez opté pour les débits. La TVA des biens que vous vendez est due à la livraison, même si la facture n\'est pas payée. Votre choix porte sur les services ; il vaut pour les nouvelles factures et y est imprimé.';
 
   @override
   String get vatExigibilityTitle => 'Exigibilité de la TVA';
@@ -73817,7 +73829,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'En France, les prestations de services sont taxées sur les encaissements, sauf option pour les débits. Cet espace n\'avait jamais choisi : ses déclarations suivent désormais les encaissements. Si vous avez opté pour les débits, choisissez-le dans Identité légale et facturation électronique.';
+      'En France, la TVA des prestations de services est due à leur encaissement, sauf option pour les débits ; celle des biens vendus est due à leur livraison. Cet espace n\'avait jamais choisi : ses déclarations suivent les encaissements pour les services et les livraisons pour les biens. Si vous avez opté pour les débits, choisissez-le dans Identité légale et facturation électronique.';
 
   @override
   String get vatTaxPointServicePeriod =>

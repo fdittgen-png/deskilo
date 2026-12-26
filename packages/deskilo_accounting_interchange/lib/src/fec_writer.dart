@@ -113,6 +113,31 @@ class FecWriter {
   TaxWaiting waitingOf(Invoice invoice, int booked) =>
       index?.waitingOf(invoice.id, dayOf(invoice.issuedAt), booked) ?? noTaxWaits;
 
+  /// The VAT of [total] on the sales entry [number]: what is due at once on the collected account, what waits for its
+  /// tax point on the pending one.
+  void writeTax(
+    Invoice invoice,
+    InvoiceVatTotal total,
+    TaxWaiting waiting, {
+    required String number,
+    required String label,
+    required String letter,
+  }) {
+    for (final (:cents, :waits) in taxByWaiting(invoice, waiting,
+        percent: total.percent, category: total.category, vatCents: total.vatCents)) {
+      write(
+        journal: journals.sales.code, journalLabel: journals.sales.label,
+        number: number, date: invoice.issuedAt,
+        account: waits ? accounts.vatPending : accounts.vat,
+        accountLabel: waits ? vatPendingLabel : vatLabel,
+        auxNumber: '', auxLabel: '',
+        pieceRef: invoice.number, pieceDate: invoice.issuedAt,
+        label: label, debitCents: cents < 0 ? -cents : 0, creditCents: cents > 0 ? cents : 0,
+        letter: letter, validDate: invoice.issuedAt,
+      );
+    }
+  }
+
   /// One OD entry per tax point day: the VAT due that day leaves the
   /// pending account for the collected one (the reverse for a credit
   /// note). Only the part that waits is released: goods and services wait
@@ -206,19 +231,7 @@ class FecWriter {
         letter: letter, validDate: invoice.issuedAt,
       );
       if (slice.vatCents < 0) {
-        for (final (:cents, :waits) in taxByWaiting(invoice, waiting,
-            percent: slice.percent, category: slice.category, vatCents: slice.vatCents)) {
-        write(
-          journal: journals.sales.code, journalLabel: journals.sales.label,
-          number: entry, date: invoice.issuedAt,
-          account: waits ? accounts.vatPending : accounts.vat,
-          accountLabel: waits ? vatPendingLabel : vatLabel,
-          auxNumber: '', auxLabel: '',
-          pieceRef: invoice.number, pieceDate: invoice.issuedAt,
-          label: label, debitCents: cents < 0 ? -cents : 0, creditCents: cents > 0 ? cents : 0,
-          letter: letter, validDate: invoice.issuedAt,
-        );
-        }
+        writeTax(invoice, slice, waiting, number: entry, label: label, letter: letter);
       }
     }
     write(
@@ -298,26 +311,7 @@ class FecWriter {
         validDate: invoice.issuedAt,
       );
       if (total.vatCents > 0) {
-        for (final (:cents, :waits) in taxByWaiting(invoice, waiting,
-            percent: total.percent, category: total.category, vatCents: total.vatCents)) {
-        write(
-          journal: journals.sales.code,
-          journalLabel: journals.sales.label,
-          number: entry,
-          date: invoice.issuedAt,
-          account: waits ? accounts.vatPending : accounts.vat,
-          accountLabel: waits ? vatPendingLabel : vatLabel,
-          auxNumber: '',
-          auxLabel: '',
-          pieceRef: invoice.number,
-          pieceDate: invoice.issuedAt,
-          label: rateLabel,
-          debitCents: cents < 0 ? -cents : 0,
-          creditCents: cents > 0 ? cents : 0,
-          letter: invoice.number,
-          validDate: invoice.issuedAt,
-        );
-        }
+        writeTax(invoice, total, waiting, number: entry, label: rateLabel, letter: invoice.number);
       }
     }
 

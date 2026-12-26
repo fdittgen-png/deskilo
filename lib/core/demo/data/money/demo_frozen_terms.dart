@@ -4,6 +4,7 @@
 // business's legal facts and the named profile's numbers. The Demo's invoice then prints the named terms, as a real one does;
 // a draft that names none freezes nothing here, and prints the customer's terms as before.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../demo_workspace_context.dart' show demoTaxReference;
 import '../workspace_repository.dart';
@@ -12,13 +13,15 @@ import '../workspace_repository.dart';
 /// business keeps no such profile.
 typedef DemoNamedTerms = Future<Map<String, Object?>?> Function(String workspaceId, String profileId, String currency);
 
-/// The legal snapshot of an invoice [workspaceId] issues from a draft naming [profileId], or null when it names none.
+/// The legal snapshot of an invoice [workspaceId] issues from a draft naming [profileId], or null when it names none. [today] is
+/// the day of issue, whose tax reference says when goods fall due.
 Future<Map<String, Object?>?> demoFrozenTerms(
   FakeWorkspaceRepository? business,
   String workspaceId,
   String? profileId,
-  DemoNamedTerms? namedTerms,
-) async {
+  DemoNamedTerms? namedTerms, {
+  required DateTime today,
+}) async {
   if (profileId == null || namedTerms == null) return null;
   final workspace = business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
   if (workspace == null) return null;
@@ -48,7 +51,7 @@ Future<Map<String, Object?>?> demoFrozenTerms(
     'special_mentions': legal.specialMentions,
     'vat_exigibility': exigibility,
     // the day of the goods apart, where the country's policy in force has one
-    goodsExigibilityKey: ?goodsExigibilityOf(exigibility, country, reference: demoTaxReference()),
+    goodsExigibilityKey: ?goodsExigibilityOf(exigibility, country, asOf: isoDay(today), reference: demoTaxReference()),
     'terms': terms,
   };
 }

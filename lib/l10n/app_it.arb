@@ -38292,6 +38292,10 @@
   "@vatDeclarationBasisPayment": {
     "description": "#896 vat exigibility: vatDeclarationBasisPayment"
   },
+  "vatDeclarationBasisPaymentGoodsApart": "Base: servizi all'incasso (IVA sui pagamenti ricevuti nel periodo), beni alla consegna.",
+  "@vatDeclarationBasisPaymentGoodsApart": {
+    "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
+  },
   "vatDeclarationBasisServicePeriod": "Base: periodo della prestazione (IVA nel mese in cui la prestazione è eseguita; acconti nel mese dell'incasso).",
   "@vatDeclarationBasisServicePeriod": {
     "description": "#2355 vat tax point: vatDeclarationBasisServicePeriod"
@@ -38322,9 +38326,17 @@
   "@vatExigibilityPayment": {
     "description": "#896 vat exigibility: vatExigibilityPayment"
   },
+  "vatExigibilityPaymentGoodsApart": "Servizi all'incasso, beni alla consegna",
+  "@vatExigibilityPaymentGoodsApart": {
+    "description": "The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment."
+  },
   "vatExigibilitySubtitle": "La regola di legge dipende dal Paese: l'incasso in Francia, il mese della prestazione in Germania e Spagna, la fattura o il pagamento se anteriore in Italia, nel Regno Unito e in Canada, la fattura in Svizzera. Decide ciò che un periodo dichiara ed è stampata su ogni fattura.",
   "@vatExigibilitySubtitle": {
     "description": "#896 vat exigibility: vatExigibilitySubtitle"
+  },
+  "vatExigibilitySubtitleGoodsApart": "In Francia l'IVA sulle prestazioni di servizi è dovuta all'incasso, o con la fattura se Lei ha optato per i débits. L'IVA sui beni che Lei vende è dovuta alla consegna, anche se la fattura non è pagata. La Sua scelta riguarda i servizi; vale per le nuove fatture e vi è stampata.",
+  "@vatExigibilitySubtitleGoodsApart": {
+    "description": "Help under that choice for a French seller. \"Debits\" is the French option for paying the tax with the invoice; it covers services only."
   },
   "vatExigibilityTitle": "Esigibilità dell’IVA",
   "@vatExigibilityTitle": {
@@ -38584,7 +38596,7 @@
       }
     }
   },
-  "vatTaxPointNoticeFr": "In Francia le prestazioni di servizi sono tassate all'incasso, salvo opzione per i débits. Questo spazio non ha mai scelto: le sue dichiarazioni seguono ora gli incassi. Se ha optato per i débits, lo scelga in Identità legale e fatturazione elettronica.",
+  "vatTaxPointNoticeFr": "In Francia l'IVA sulle prestazioni di servizi è dovuta all'incasso, salvo opzione per i débits; quella sui beni venduti è dovuta alla consegna. Questo spazio non ha mai scelto: le sue dichiarazioni seguono gli incassi per i servizi e le consegne per i beni. Se Lei ha optato per i débits, lo scelga in Identità legale e fatturazione elettronica.",
   "@vatTaxPointNoticeFr": {
     "description": "#2355 vat tax point: vatTaxPointNoticeFr"
   },

@@ -461,8 +461,7 @@ Map<String, Object?> statutoryMentionData(
       sellerCountry: country,
       onPaymentBasis:
           c.frozen?.onPaymentBasis ?? taxPointBasisOf(legal, country, reference: reference).onReceipts,
-      goodsApart: c.frozen?.goodsExigibility == goodsAtDelivery,
-      lines: lines,
+      apart: c.frozen?.goodsExigibility == goodsAtDelivery ? lines : const [],
       asOf: asOf,
       reference: reference,
     ),

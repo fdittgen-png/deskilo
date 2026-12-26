@@ -72520,6 +72520,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Basis: receipts (VAT on payments received during the period).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Basis: services when paid (VAT on payments received during the period), goods on delivery.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Basis: service period (VAT in the month the service was performed; advance payments in the month received).';
 
@@ -72544,8 +72548,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatExigibilityPayment => 'On receipts (cash)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Services when paid, goods on delivery';
+
+  @override
   String get vatExigibilitySubtitle =>
       'The legal default depends on your country: receipts in France, the month of the service in Germany and Spain, invoice or payment whichever comes first in Italy, the United Kingdom and Canada, the invoice in Switzerland. It decides what a period declares and is printed on every invoice.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'In France the VAT on services falls due when they are paid, or on the invoice if you opted for the debits. The VAT on goods you sell falls due on delivery, even while the invoice is unpaid. Your choice is about services; it applies to new invoices and is printed on them.';
 
   @override
   String get vatExigibilityTitle => 'VAT falls due';
@@ -72861,7 +72873,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'Services in France are taxed on receipts unless the business opted for the debits. This space never chose, so its declarations now follow receipts. If you opted for the debits, choose it under Legal identity & e-invoicing.';
+      'In France the VAT on services falls due when they are paid, unless the business opted for the debits; the VAT on goods falls due when they are delivered. This space never chose, so its declarations follow payments for services and deliveries for goods. If you opted for the debits, choose it under Legal identity & e-invoicing.';
 
   @override
   String get vatTaxPointServicePeriod =>

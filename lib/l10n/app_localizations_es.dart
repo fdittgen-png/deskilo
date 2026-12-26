@@ -73058,6 +73058,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Base: cobros (IVA sobre los pagos recibidos durante el periodo).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Base: servicios con el cobro (IVA sobre los pagos recibidos durante el periodo), bienes con la entrega.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Base: periodo del servicio (IVA del mes en que se presta el servicio; anticipos en el mes de su cobro).';
 
@@ -73083,8 +73087,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatExigibilityPayment => 'Con el cobro (criterio de caja)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Servicios con el cobro, bienes con la entrega';
+
+  @override
   String get vatExigibilitySubtitle =>
       'La regla legal depende del país: el cobro en Francia, el mes del servicio en Alemania y España, la factura o el pago (lo que ocurra primero) en Italia, el Reino Unido y Canadá, la factura en Suiza. Decide lo que declara un periodo y se imprime en cada factura.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'En Francia, el IVA de los servicios se devenga con su cobro, o con la factura si usted optó por los débitos. El IVA de los bienes que usted vende se devenga con la entrega, aunque la factura no esté pagada. Su elección se refiere a los servicios; vale para las facturas nuevas y se imprime en ellas.';
 
   @override
   String get vatExigibilityTitle => 'Devengo del IVA';
@@ -73404,7 +73416,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'En Francia, las prestaciones de servicios tributan con el cobro salvo opción por los débitos. Este espacio nunca eligió: sus declaraciones siguen ahora los cobros. Si usted optó por los débitos, elíjalo en Identidad legal y facturación electrónica.';
+      'En Francia, el IVA de los servicios se devenga con su cobro, salvo opción por los débitos; el de los bienes vendidos, con su entrega. Este espacio nunca eligió: sus declaraciones siguen los cobros en los servicios y las entregas en los bienes. Si usted optó por los débitos, elíjalo en Identidad legal y facturación electrónica.';
 
   @override
   String get vatTaxPointServicePeriod =>

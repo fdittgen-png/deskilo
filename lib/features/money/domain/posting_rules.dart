@@ -68,7 +68,6 @@ PostingSet postingsOf({
         view.matches[invoice.id],
         book,
         groupOf,
-        waiting: waiting,
         taxPoints: taxPoints,
       ),
       if (waiting.goods || waiting.rest)
@@ -164,7 +163,6 @@ List<Posting> _settled(
   InvoiceMatch? m,
   PostingBook book,
   String Function(InvoiceVatTotal) groupOf, {
-  required TaxWaiting waiting,
   VatTaxPointIndex? taxPoints,
 }) {
   if (m == null || m.pending) return const [];
@@ -203,7 +201,6 @@ List<Posting> _settled(
         day,
         book,
         groupOf,
-        waiting: waiting,
         taxPoints: taxPoints,
       ),
   ];
@@ -219,9 +216,9 @@ Posting _writeOff(
   DateTime day,
   PostingBook book,
   String Function(InvoiceVatTotal) groupOf, {
-  required TaxWaiting waiting,
   VatTaxPointIndex? taxPoints,
 }) {
+  final waiting = waitingTaxOf(i, taxPoints);
   final parts = salePartsOf(i, groupOf);
   final gross = _gross(parts);
   final lines = <PostingLine>[];

@@ -54,7 +54,7 @@ void main() {
       'notice stays gone when dismissed', (tester) async {
     await _pump(tester);
     expect(find.byKey(_notice), findsOneWidget);
-    expect(find.textContaining('taxed on receipts'), findsOneWidget);
+    expect(find.textContaining('the VAT on goods falls due when they are delivered'), findsOneWidget);
 
     await tester.tap(
       find.descendant(

@@ -147,24 +147,21 @@ String exemptionMentionFor({
 /// money (`VatTaxPointBasis.onReceipts`). Empty for a seller that
 /// charges no VAT — there is no tax to be due.
 ///
-/// Where the document dates its goods apart ([goodsApart]), the sentence is
-/// about its services: of [lines] with goods and services it says so in the
+/// Where the document dates its goods apart, [apart] is its lines and the
+/// sentence is about its services: of goods and services it says so in the
 /// words of `exigibility_receipts_services`, of goods alone nothing. A deposit
 /// that is asked counts as a service here, because its tax waits for the money.
 String exigibilityMention({
   required VatRegime regime,
   required String sellerCountry,
   required bool onPaymentBasis,
-  bool goodsApart = false,
-  Iterable<InvoiceLine> lines = const [],
+  Iterable<InvoiceLine> apart = const [],
   String? asOf,
   required TaxReferenceSet reference,
 }) {
   if (regime != VatRegime.vatRegistered) return '';
-  final apart = onPaymentBasis && goodsApart;
-  final goods = apart && lines.any((l) => l.dueAtDelivery);
-  // money netted on the invoice is no supply, so it asks for no sentence
-  if (goods && lines.every((l) => l.dueAtDelivery || l.kind == 'payment' || l.kind == 'expense')) return '';
+  final goods = onPaymentBasis && apart.any((l) => l.dueAtDelivery);
+  if (goods && !apart.any(_waitsForMoney)) return '';
   return reference.mentionFor(
         goods
             ? 'exigibility_receipts_services'
@@ -174,3 +171,7 @@ String exigibilityMention({
       ) ??
       '';
 }
+
+/// Whether [line] is a supply whose tax waits for the money where goods are
+/// dated apart. Money netted on the invoice is no supply.
+bool _waitsForMoney(InvoiceLine line) => !line.dueAtDelivery && line.kind != 'payment' && line.kind != 'expense';

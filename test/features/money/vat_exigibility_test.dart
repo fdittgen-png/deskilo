@@ -22,6 +22,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'goods_due_fixture.dart';
+
 import '../../helpers/installed_reference_shims.dart';
 
 Invoice _invoice(
@@ -370,6 +372,45 @@ void main() {
         end: _august.$2,
         zeroCategory: 'S', reference: ActiveTaxReference.current, dayOf: WorkspaceTime.dateOf,);
       expect(report.positions.single.issuedAt, DateTime(2026, 8, 10));
+    });
+  });
+
+  group('the sentence of an invoice that dates its goods apart', () {
+    /// The printed sentence of an invoice with [lines], as [legal] froze it.
+    Object? printed(List<InvoiceLine> lines, {Map<String, Object?> legal = goodsApart}) => statutoryMentionData((
+      workspace: null,
+      seller: const InvoiceParty(country: 'FR', vatRegime: 'vat_registered'),
+      buyer: null,
+      reverseCharged: false,
+      counterpartyCategory: '',
+      rateExemptionReasons: const [],
+      frozen: LegalClauseSnapshot.fromJson(legal),
+    ), lines: lines, reference: ActiveTaxReference.current)['vat_exigibility_mention'];
+    final goods = dueLine('goods', 60000, 20, '2026-12-05');
+    final service = dueLine('general', 60000, 20, '2026-12-05');
+    final asked = dueLine('goods', 60000, 20, '2026-12-05', deposit: {'role': 'asked', 'for': 'goods'});
+    const today = 'TVA acquittée sur les encaissements.';
+
+    test('services: as before; goods: none; both: about the services', () {
+      expect(printed([service]), today);
+      expect(printed([goods]), '');
+      expect(printed([goods, service]), 'TVA sur les prestations de services acquittée sur les encaissements.');
+    });
+
+    test('a deposit that is asked waits for the money, also for goods', () {
+      expect(printed([asked]), today);
+    });
+
+    test('an invoice without the key prints what it printed', () {
+      expect(printed([goods], legal: oneRule), today);
+      expect(printed([goods], legal: byInvoices), "Option pour le paiement de la taxe d'après les débits.");
+    });
+
+    test('a preview works the key out as the server does', () {
+      String key(InvoiceLegal legal, String country) => LegalClauseSnapshot.live(
+        legal: legal, sellerCountry: country, asOf: '2026-12-26', reference: ActiveTaxReference.current).goodsExigibility;
+      final chose = InvoiceLegal.fromJson(const {'vat_tax_point': 'invoice'});
+      expect([key(const InvoiceLegal(), 'FR'), key(chose, 'FR'), key(const InvoiceLegal(), 'DE')], ['delivery', '', '']);
     });
   });
 }

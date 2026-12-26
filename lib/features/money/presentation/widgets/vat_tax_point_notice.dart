@@ -4,7 +4,8 @@
 // never chose when its VAT falls due. Before #2355 such a space declared
 // on the invoice date; the legal rule for services in France is receipts
 // (CGI art. 269-2-c), so it now declares on receipts — and its owner is
-// told once, because the periods it declares move. Submitted declarations
+// told once, because the periods it declares move. The VAT on goods it sells
+// falls due on delivery (art. 269-2-a), and the notice says that too. Submitted declarations
 // are stored figures and are not touched. Dismissed for good through the
 // help-hint dismissal store; choosing an option under the legal identity
 // ends it as well, since the space has then chosen.

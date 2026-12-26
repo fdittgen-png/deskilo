@@ -259,12 +259,15 @@ class LegalClauseSnapshot {
   /// The same facts read from the LIVE settings — for documents that are
   /// not an issued invoice (statements, letters, previews). The member's
   /// own capacity wins over the workspace default, as in the SQL twin.
+  /// Named the day [asOf], they say when goods fall due by the policy in
+  /// force then; without one they leave it open.
   factory LegalClauseSnapshot.live({
     required InvoiceLegal legal,
     required String sellerCountry,
     String buyerCountry = '',
     PaymentTerms? memberTerms,
     String? memberCapacity,
+    String? asOf,
     required TaxReferenceSet reference,
   }) {
     final member = CustomerCapacity.fromWire(memberCapacity);
@@ -288,7 +291,7 @@ class LegalClauseSnapshot {
       insurance: legal.insurance,
       specialMentions: legal.specialMentions,
       vatExigibility: exigibility,
-      goodsExigibility: goodsExigibilityOf(exigibility, sellerCountry, reference: reference) ?? '',
+      goodsExigibility: asOf == null ? '' : goodsExigibilityOf(exigibility, sellerCountry, asOf: asOf, reference: reference) ?? '',
       terms: memberTerms?.profile,
     );
   }

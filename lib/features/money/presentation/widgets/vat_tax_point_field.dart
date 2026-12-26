@@ -5,10 +5,12 @@
 // allows (France's debits, a cash scheme elsewhere). It decides which
 // period a declaration covers, and it is printed on every invoice.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import '../vat_tax_point_labels.dart';
@@ -32,12 +34,14 @@ class VatTaxPointField extends ConsumerWidget {
     final reference = watchWorkspaceTaxReference(ref);
     if (reference == null) return const SizedBox.shrink();
     final policy = vatTaxPointPolicy(country, reference: reference);
+    // where goods fall due apart, the choice is about services and says so
+    final goodsApart = vatGoodsTaxPoint(country, asOf: isoDay(ref.watch(clockProvider).now()), reference: reference) != null;
     return AppDropdownField<VatTaxPointOption>(
       key: const ValueKey('legal-identity-exigibility'),
       label: vatWords(l10n).vatExigibilityTitle,
-      helper: vatWords(l10n).vatExigibilitySubtitle,
+      helper: goodsApart ? vatWords(l10n).vatExigibilitySubtitleGoodsApart : vatWords(l10n).vatExigibilitySubtitle,
       value: policy.effective(value),
-      items: [for (final option in policy.options) (option, vatTaxPointOptionLabel(l10n, policy, option))],
+      items: [for (final option in policy.options) (option, vatTaxPointOptionLabel(l10n, policy, option, goodsApart: goodsApart))],
       onChanged: (v) => onChanged(v ?? value),
     );
   }

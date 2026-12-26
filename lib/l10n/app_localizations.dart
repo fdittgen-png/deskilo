@@ -111215,6 +111215,12 @@ abstract class AppLocalizations {
   /// **'Basis: receipts (VAT on payments received during the period).'**
   String get vatDeclarationBasisPayment;
 
+  /// One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis: services when paid (VAT on payments received during the period), goods on delivery.'**
+  String get vatDeclarationBasisPaymentGoodsApart;
+
   /// #2355 vat tax point: vatDeclarationBasisServicePeriod
   ///
   /// In en, this message translates to:
@@ -111257,11 +111263,23 @@ abstract class AppLocalizations {
   /// **'On receipts (cash)'**
   String get vatExigibilityPayment;
 
+  /// The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Services when paid, goods on delivery'**
+  String get vatExigibilityPaymentGoodsApart;
+
   /// #896 vat exigibility: vatExigibilitySubtitle
   ///
   /// In en, this message translates to:
   /// **'The legal default depends on your country: receipts in France, the month of the service in Germany and Spain, invoice or payment whichever comes first in Italy, the United Kingdom and Canada, the invoice in Switzerland. It decides what a period declares and is printed on every invoice.'**
   String get vatExigibilitySubtitle;
+
+  /// Help under that choice for a French seller. "Debits" is the French option for paying the tax with the invoice; it covers services only.
+  ///
+  /// In en, this message translates to:
+  /// **'In France the VAT on services falls due when they are paid, or on the invoice if you opted for the debits. The VAT on goods you sell falls due on delivery, even while the invoice is unpaid. Your choice is about services; it applies to new invoices and is printed on them.'**
+  String get vatExigibilitySubtitleGoodsApart;
 
   /// #896 vat exigibility: vatExigibilityTitle
   ///
@@ -111736,10 +111754,10 @@ abstract class AppLocalizations {
   /// **'{rule} — legal default'**
   String vatTaxPointLegalDefault(String rule);
 
-  /// #2355 vat tax point: vatTaxPointNoticeFr
+  /// Notice on the VAT page of a French seller who never chose when the VAT falls due. "Debits" is the French option for paying the tax on services with the invoice.
   ///
   /// In en, this message translates to:
-  /// **'Services in France are taxed on receipts unless the business opted for the debits. This space never chose, so its declarations now follow receipts. If you opted for the debits, choose it under Legal identity & e-invoicing.'**
+  /// **'In France the VAT on services falls due when they are paid, unless the business opted for the debits; the VAT on goods falls due when they are delivered. This space never chose, so its declarations follow payments for services and deliveries for goods. If you opted for the debits, choose it under Legal identity & e-invoicing.'**
   String get vatTaxPointNoticeFr;
 
   /// #2355 vat tax point: vatTaxPointServicePeriod

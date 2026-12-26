@@ -73298,6 +73298,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Grundlage: vereinnahmte Entgelte (Steuer auf im Zeitraum erhaltene Zahlungen).';
 
   @override
+  String get vatDeclarationBasisPaymentGoodsApart =>
+      'Grundlage: Dienstleistungen bei Zahlung (Steuer auf im Zeitraum erhaltene Zahlungen), Waren bei Lieferung.';
+
+  @override
   String get vatDeclarationBasisServicePeriod =>
       'Grundlage: Leistungszeitraum (Steuer im Monat der Leistung; Anzahlungen im Monat des Zahlungseingangs).';
 
@@ -73323,8 +73327,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatExigibilityPayment => 'Nach vereinnahmten Entgelten (Ist)';
 
   @override
+  String get vatExigibilityPaymentGoodsApart =>
+      'Dienstleistungen bei Zahlung, Waren bei Lieferung';
+
+  @override
   String get vatExigibilitySubtitle =>
       'Die gesetzliche Regel hängt vom Land ab: Zahlungseingang in Frankreich, Leistungsmonat in Deutschland und Spanien, Rechnung oder Zahlung (was zuerst erfolgt) in Italien, im Vereinigten Königreich und in Kanada, die Rechnung in der Schweiz. Sie bestimmt, was ein Zeitraum meldet, und steht auf jeder Rechnung.';
+
+  @override
+  String get vatExigibilitySubtitleGoodsApart =>
+      'In Frankreich entsteht die Umsatzsteuer auf Dienstleistungen mit dem Zahlungseingang oder mit der Rechnung, wenn Sie dazu optiert haben (débits). Die Steuer auf Waren, die Sie verkaufen, entsteht mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist. Ihre Wahl betrifft die Dienstleistungen; sie gilt für neue Rechnungen und steht darauf.';
 
   @override
   String get vatExigibilityTitle => 'Entstehung der Umsatzsteuer';
@@ -73645,7 +73657,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatTaxPointNoticeFr =>
-      'In Frankreich werden Dienstleistungen nach Zahlungseingang besteuert, sofern das Unternehmen nicht zur Besteuerung nach Rechnungsstellung (débits) optiert hat. Dieser Bereich hat nie gewählt; seine Erklärungen folgen jetzt den Zahlungseingängen. Wenn Sie optiert haben, wählen Sie dies unter Rechtliche Identität & E-Rechnung.';
+      'In Frankreich entsteht die Umsatzsteuer auf Dienstleistungen mit dem Zahlungseingang, sofern das Unternehmen nicht zur Besteuerung nach Rechnungsstellung (débits) optiert hat; die auf verkaufte Waren entsteht mit der Lieferung. Dieser Bereich hat nie gewählt; seine Erklärungen folgen bei Dienstleistungen den Zahlungseingängen und bei Waren den Lieferungen. Wenn Sie optiert haben, wählen Sie dies unter Rechtliche Identität & E-Rechnung.';
 
   @override
   String get vatTaxPointServicePeriod =>

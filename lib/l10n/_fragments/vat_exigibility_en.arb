@@ -49,8 +49,20 @@
   "@vatDeclarationBasisEarlierOf": {
     "description": "#2355 vat tax point: vatDeclarationBasisEarlierOf"
   },
-  "vatTaxPointNoticeFr": "Services in France are taxed on receipts unless the business opted for the debits. This space never chose, so its declarations now follow receipts. If you opted for the debits, choose it under Legal identity & e-invoicing.",
+  "vatTaxPointNoticeFr": "In France the VAT on services falls due when they are paid, unless the business opted for the debits; the VAT on goods falls due when they are delivered. This space never chose, so its declarations follow payments for services and deliveries for goods. If you opted for the debits, choose it under Legal identity & e-invoicing.",
   "@vatTaxPointNoticeFr": {
-    "description": "#2355 vat tax point: vatTaxPointNoticeFr"
+    "description": "Notice on the VAT page of a French seller who never chose when the VAT falls due. \"Debits\" is the French option for paying the tax on services with the invoice."
+  },
+  "vatExigibilityPaymentGoodsApart": "Services when paid, goods on delivery",
+  "@vatExigibilityPaymentGoodsApart": {
+    "description": "The choice on the legal identity page of a French seller: the VAT on services falls due when they are paid, the VAT on goods sold when they are delivered. Stands in the place of vatExigibilityPayment."
+  },
+  "vatExigibilitySubtitleGoodsApart": "In France the VAT on services falls due when they are paid, or on the invoice if you opted for the debits. The VAT on goods you sell falls due on delivery, even while the invoice is unpaid. Your choice is about services; it applies to new invoices and is printed on them.",
+  "@vatExigibilitySubtitleGoodsApart": {
+    "description": "Help under that choice for a French seller. \"Debits\" is the French option for paying the tax with the invoice; it covers services only."
+  },
+  "vatDeclarationBasisPaymentGoodsApart": "Basis: services when paid (VAT on payments received during the period), goods on delivery.",
+  "@vatDeclarationBasisPaymentGoodsApart": {
+    "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
   }
 }
