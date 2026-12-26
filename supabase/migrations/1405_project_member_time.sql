@@ -362,7 +362,7 @@ revoke execute on function public.apply_project_time_decision() from public, ano
 create trigger events_apply_project_time after update of status on public.events
   for each row execute function public.apply_project_time_decision();
 
--- restates 1401: 18 of 189 lines change
+-- restates 1402: 18 of 189 lines change
 CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -623,4 +623,4 @@ begin
 end
 $readiness$;
 
-select public.set_deskilo_schema_version(1404);
+select public.set_deskilo_schema_version(1405);

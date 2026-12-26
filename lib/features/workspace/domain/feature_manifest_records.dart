@@ -48,7 +48,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.standaloneInvoicing,
     defaultOn: false,
-    since: 1404,
+    since: 1405,
   ),
   // Customers, suppliers, items and opening stock come from files of another system. Every line is checked first, and a
   // person sees what would be refused before anything is written.
