@@ -10,6 +10,8 @@ import 'package:deskilo/features/money/presentation/standalone/standalone_line_e
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -34,7 +36,10 @@ Future<void> _pump(WidgetTester tester, StandaloneLineForm form, {String country
   await tester.pumpWidget(ProviderScope(
     overrides: [
       invoicingBusinessProvider.overrideWithValue((id: 'ws', currency: 'EUR', country: country, dayOf: (d) => d)),
-      businessNoVatProvider.overrideWithValue(vat ? null : (exempt: false, wording: '')),
+      currentWorkspaceProvider.overrideWith((ref) async => Workspace(
+        id: 'ws', name: 'W', countryCode: country, currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: '',
+        defaultLocale: 'fr', environment: 'prod', vatRegime: vat ? 'vat_registered' : 'not_subject',
+      )),
     ],
     child: MaterialApp(
       locale: const Locale('en'),
@@ -53,6 +58,7 @@ Future<void> _pump(WidgetTester tester, StandaloneLineForm form, {String country
       ),
     ),
   ));
+  await tester.pump();
 }
 
 /// Whether the choice [key] is shown as chosen.

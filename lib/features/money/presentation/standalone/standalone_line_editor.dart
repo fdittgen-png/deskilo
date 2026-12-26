@@ -18,6 +18,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
+import '../../providers/credit_providers.dart' show asksGoodsOrServiceProvider;
 import '../../providers/item_variants_provider.dart';
 import '../quotes/quote_text.dart' show quoteLineNetMinor;
 import 'goods_unit_field.dart' show startGoodsLine;
@@ -432,7 +433,7 @@ class StandaloneLineEditor extends ConsumerWidget {
 
   /// What a free line sells, where that is asked and the line is [open] or not answered. An answer opens the line, so that
   /// it stays in sight.
-  Widget? _sells(WidgetRef ref, {required bool open}) => !asksGoodsOrService(ref, form) || (!open && form.sellsAnswer != null)
+  Widget? _sells(WidgetRef ref, {required bool open}) => !(form.asksWhatItSells && ref.watch(asksGoodsOrServiceProvider)) || (!open && form.sellsAnswer != null)
       ? null
       : LineSellsField(
           key: ValueKey('standalone-line-$index-sells-field'),
