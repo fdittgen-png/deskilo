@@ -35,15 +35,16 @@ class _UnitCodesLine extends StatelessWidget {
     alignment: AlignmentDirectional.centerStart,
     child: TextButton(
       key: ValueKey('goods-delivery-codes-$id'),
-      onPressed: () => showAppDialog<void>(context: context, builder: (_) => _UnitCodesDialog(name: name, codes: codes)),
+      onPressed: () => showAppDialog<void>(context: context, builder: (_) => UnitCodesDialog(name: name, codes: codes)),
       child: Text('$name · ${context.l10n.goodsUnitCodesCount(codes.length)}'),
     ),
   );
 }
 
-/// The codes of one delivered line, in the order they were read.
-class _UnitCodesDialog extends ConsumerWidget {
-  const _UnitCodesDialog({required this.name, required this.codes});
+/// The codes of one delivered line, in the order they were read. Opened from its line; public for a test alone.
+@visibleForTesting
+class UnitCodesDialog extends ConsumerWidget {
+  const UnitCodesDialog({required this.name, required this.codes, super.key});
 
   final String name;
   final List<String> codes;

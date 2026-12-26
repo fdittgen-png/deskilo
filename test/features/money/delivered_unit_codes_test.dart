@@ -2,10 +2,12 @@
 //
 // The record of a delivery says how many of the customer's codes left on a line, opens them, copies them together and prints
 // a label for each; a delivery without any looks as before. The labels bear the item's name and the code, never a price.
+import 'package:deskilo/features/money/presentation/delivered_unit_codes.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/stock/domain/item_labels.dart';
 import 'package:deskilo/features/stock/domain/label_formats.dart';
+import 'package:deskilo/features/stock/presentation/unit_labels_sheet.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
@@ -53,9 +55,6 @@ class _Port implements GoodsDeliveryPort {
 }
 
 Finder _key(String key) => find.byKey(ValueKey(key));
-
-/// The open window of the private type [name].
-Finder _window(String name) => find.byWidgetPredicate((widget) => '${widget.runtimeType}' == name);
 
 Future<void> _frames(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
@@ -111,7 +110,7 @@ void main() {
     expect(find.text('Mugs · 2 codes'), findsOneWidget);
     expect(_key('goods-delivery-codes-d-1-cups'), findsNothing);
     await _tap(tester, 'goods-delivery-codes-d-1-mugs');
-    expect(_window('_UnitCodesDialog'), findsOneWidget);
+    expect(find.byType(UnitCodesDialog), findsOneWidget);
     await _tap(tester, 'unit-codes-copy');
     expect(copied, 'LUMI-2\nLUMI-1');
   });
@@ -128,7 +127,7 @@ void main() {
       await _open(tester, ['LUMI-1', 'Tasse-Ä', long], size: Size(width, 1000), text: 1.3);
       await _tap(tester, 'goods-delivery-codes-d-1-mugs');
       await _tap(tester, 'unit-codes-print');
-      expect(_window('_UnitLabelsDialog'), findsOneWidget);
+      expect(find.byType(UnitLabelsDialog), findsOneWidget);
       expect(find.text(_en.unitLabelsAsText(2, 'Tasse-Ä, $long')), findsOneWidget, reason: 'said before printing');
       await _tap(tester, 'unit-labels-preview');
       final preview = _key('label-preview-sheet');

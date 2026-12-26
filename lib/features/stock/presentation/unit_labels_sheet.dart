@@ -23,23 +23,24 @@ import 'label_printing.dart';
 
 /// Puts the shop's labels behind the deliveries, which know nothing of the stock.
 final unitLabelsFromStock = unitLabelPrinterProvider.overrideWithValue(
-  (context, units) => showAppDialog<void>(context: context, builder: (_) => _UnitLabelsDialog(units: units)),
+  (context, units) => showAppDialog<void>(context: context, builder: (_) => UnitLabelsDialog(units: units)),
 );
 
 /// The size of the labels of a delivery's units printed last on this device.
 const _lastFormat = PrefsStringStore('unit_labels_format');
 
-/// The labels of [units], a name and a code each.
-class _UnitLabelsDialog extends ConsumerStatefulWidget {
-  const _UnitLabelsDialog({required this.units});
+/// The labels of [units], a name and a code each. Opened through the seam; public for a test alone.
+@visibleForTesting
+class UnitLabelsDialog extends ConsumerStatefulWidget {
+  const UnitLabelsDialog({required this.units, super.key});
 
   final List<({String name, String code})> units;
 
   @override
-  ConsumerState<_UnitLabelsDialog> createState() => _UnitLabelsDialogState();
+  ConsumerState<UnitLabelsDialog> createState() => _UnitLabelsState();
 }
 
-class _UnitLabelsDialogState extends ConsumerState<_UnitLabelsDialog> {
+class _UnitLabelsState extends ConsumerState<UnitLabelsDialog> {
   TillPrinterSettings? _printer;
   String? _format;
   bool _preview = false;
