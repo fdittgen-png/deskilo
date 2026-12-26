@@ -126,14 +126,31 @@ Future<DateTime?> correctedIssuedAtForSend(
 /// [ReferencedInvoiceUnknown]: its XML is never made without the reference.
 PrecedingInvoice? precedingInvoiceOf(Invoice invoice, Iterable<Invoice>? all) {
   final credited = invoice.creditOfInvoiceId;
-  if (credited == null) return null;
-  for (final candidate in all ?? const <Invoice>[]) {
-    if (candidate.id == credited) {
-      return PrecedingInvoice.of(candidate);
-    }
-  }
-  throw ReferencedInvoiceUnknown(credited);
+  return credited == null ? null : _referencedIn(all, credited);
 }
+
+/// The invoice [id] among [all] as a later document cites it; refused with
+/// [ReferencedInvoiceUnknown] when it is not there.
+PrecedingInvoice _referencedIn(Iterable<Invoice>? all, String id) {
+  for (final candidate in all ?? const <Invoice>[]) {
+    if (candidate.id == id) return PrecedingInvoice.of(candidate);
+  }
+  throw ReferencedInvoiceUnknown(id);
+}
+
+/// BG-3 of a final invoice: the deposit invoices it takes off, found among
+/// [all]; empty for any other document. One that is not there is refused as
+/// the invoice of a credit note is.
+List<PrecedingInvoice> depositInvoicesOf(Invoice invoice, Iterable<Invoice>? all) => [
+  for (final id in invoice.deductedInvoiceIds) _referencedIn(all, id),
+];
+
+/// [depositInvoicesOf] for an action that may wait: only a final invoice that
+/// takes a deposit off asks the [archive].
+Future<List<PrecedingInvoice>> depositInvoicesForSend(
+  Invoice invoice,
+  Future<List<Invoice>> Function() archive,
+) async => invoice.deductedInvoiceIds.isEmpty ? const [] : depositInvoicesOf(invoice, await archive());
 
 /// [precedingInvoiceOf] for an action that may wait: only a credit note asks
 /// the [archive], so an ordinary invoice never waits for it.
