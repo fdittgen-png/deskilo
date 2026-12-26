@@ -37,6 +37,7 @@ class StandaloneLine {
     this.reservationChargeId,
     this.charge,
     this.textFacts,
+    this.sells,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -100,6 +101,22 @@ class StandaloneLine {
   /// What the line says as facts (its kind, version and values), so that it reads in any language; null when it has none.
   final Map<String, Object?>? textFacts;
 
+  /// What a person said the line sells, `goods` or `service`; null while nobody said it. It moves no VAT: [supply] does.
+  final String? sells;
+
+  /// Whether what the line sells is asked: an item, a catalogue service, a rental and work on a property say it themselves.
+  bool get asksWhatItSells => supply == 'general' && !isGoods && serviceId == null && !isRental;
+
+  /// Whether the answer of the line is one there is: goods, a service or none. Any other word is refused.
+  bool get sellsIsKnown => !asksWhatItSells || const [null, 'goods', 'service'].contains(sells);
+
+  /// What the line says it sells once it is frozen: a catalogue service and a rental are a service, an item says it by its
+  /// supply, and any other line keeps what a person said.
+  String? get frozenSells => suppliesGoods ? null : (serviceId != null || isRental ? 'service' : sells);
+
+  /// The same line answered [sells] (null: no answer).
+  StandaloneLine withSells(String? sells) => _copy((c) => c.sells = sells);
+
   /// Whether the line bills a rental: it is read, never edited.
   bool get isRental => reservationChargeId != null;
 
@@ -144,6 +161,7 @@ class StandaloneLine {
       ..itemId = goods.itemId
       ..pieceTags = goods.itemId == null ? const [] : goods.tags
       ..serviceId = goods.itemId == null ? serviceId : null
+      ..sells = goods.itemId == null ? sells : null
       ..variantId = goods.itemId == null || goods.itemId != itemId ? null : variantId,
   );
 
@@ -173,6 +191,7 @@ class StandaloneLine {
     if (itemId != null) 'item_id': itemId,
     if (itemId != null && variantId != null) 'variant_id': variantId,
     if (serviceId != null) 'service_id': serviceId,
+    if (sells != null && asksWhatItSells) 'sells': sells,
     if (pieceTags.isNotEmpty) 'units': [for (final t in pieceTags) {'tag': t}],
     if (lineNo != null) 'line_no': lineNo,
     // without its key the server would read a charge as what it had stored
@@ -198,7 +217,8 @@ class StandaloneLine {
   StandaloneLine withService(String? id, {String? supply}) => _copy(
     (c) => c
       ..supply = id == null || isGoods ? c.supply : supply ?? c.supply
-      ..serviceId = isGoods ? null : id,
+      ..serviceId = isGoods ? null : id
+      ..sells = isGoods || id != null ? null : c.sells,
   );
 
   /// The same line wanted by [day] (null: no day of its own).
@@ -239,6 +259,7 @@ class StandaloneLine {
       itemId: r.stringOrNull('item_id'),
       variantId: r.stringOrNull('variant_id'),
       serviceId: r.stringOrNull('service_id'),
+      sells: r.stringOrNull('sells'),
       lineNo: r.stringOrNull('line_no'),
       requestedOn: switch (r.stringOrNull('requested_on')) {
         final day? => DateTime.tryParse(day),
@@ -269,6 +290,7 @@ class _LineCopy {
       itemId = _from.itemId,
       pieceTags = _from.pieceTags,
       serviceId = _from.serviceId,
+      sells = _from.sells,
       variantId = _from.variantId,
       lineNo = _from.lineNo,
       requestedOn = _from.requestedOn,
@@ -288,6 +310,7 @@ class _LineCopy {
   String? itemId;
   List<String> pieceTags;
   String? serviceId;
+  String? sells;
   String? variantId;
   String? lineNo;
   DateTime? requestedOn;
@@ -311,6 +334,7 @@ class _LineCopy {
     itemId: itemId,
     pieceTags: pieceTags,
     serviceId: serviceId,
+    sells: sells,
     variantId: variantId,
     lineNo: lineNo,
     requestedOn: requestedOn,

@@ -39,6 +39,7 @@ class StandaloneLineForm {
       variantId = from?.variantId,
       serviceId = from?.serviceId,
       serviceSupply = from?.serviceId == null ? null : from?.supply,
+      sellsAnswer = from?.sells,
       goodsUnit = from != null && from.isGoods ? (code: from.unitCode, label: from.unitLabel, un: from.unEceCode) : null,
       description = TextEditingController(text: from?.description),
       quantityField = TextEditingController(text: withoutEmptyDecimals(from?.quantity ?? '')),
@@ -126,6 +127,7 @@ class StandaloneLineForm {
     priced = LinePrice.none;
     priceRequest++;
     serviceId = service?.id;
+    if (service != null) sellsAnswer = null;
     serviceSupply = service?.supply;
     if (service == null) {
       pickedName = null;
@@ -202,6 +204,12 @@ class StandaloneLineForm {
   /// The price the customer accepted for this line, which stays while the line sells the same; null when there is none.
   AcceptedLinePrice? accepted;
 
+  /// What the person said a free line sells, `goods` or `service`; null while the question has no answer.
+  String? sellsAnswer;
+
+  /// Whether what the line sells is asked: an item, a catalogue service, a rental and work on a property say it themselves.
+  bool get asksWhatItSells => rental == null && !sells && (_from?.supply ?? _newLine.supply) != 'property';
+
   /// Whether the line sells something of the catalogue, which may have a configured price.
   bool get sells => itemId != null || serviceId != null;
 
@@ -233,7 +241,7 @@ class StandaloneLineForm {
     priceRequest++;
     priced = item == null ? LinePrice.none : (typed ? LinePrice.manual : priced ?? LinePrice.none);
     itemId = item?.id;
-    if (item != null) serviceId = unitNotOffered = null;
+    if (item != null) serviceId = unitNotOffered = sellsAnswer = null;
     goodsUnit = item == null ? null : (code: item.unit, label: item.unit, un: '');
     if (item != null && description.text.trim().isEmpty) description.text = item.name;
     if (item == null) tags.clear();
@@ -273,7 +281,7 @@ class StandaloneLineForm {
       unitPrice: priceText(locale),
       grossPrice: gross,
       vatRateId: () => rateId,
-    ).withPrice(priced).withRequestedOn(requestedOn).withPolicies(policies).withDeliveryAddress(deliveryAddress).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
+    ).withPrice(priced).withSells(sellsAnswer).withRequestedOn(requestedOn).withPolicies(policies).withDeliveryAddress(deliveryAddress).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
   }
 }
 

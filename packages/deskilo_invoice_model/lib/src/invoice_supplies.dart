@@ -30,17 +30,22 @@ const _moneyKinds = {'payment', 'expense'};
 
 /// What one line of an invoice supplies.
 extension InvoiceLineSupplies on InvoiceLine {
+  /// The word the line carries for what it sells, whatever it is; null or empty where it carries none.
+  Object? get _said => switch (commercial) {
+    final CommercialLineV1 v1 => v1.sells,
+    final CommercialLineUnsupported u => u.raw['sells'],
+    null => sells,
+  };
+
   /// What the line supplies: goods, services or not known; null for a line that does not count, because it is money or
   /// has no kind of its own.
   InvoiceSupplies? get supplies {
     if (_moneyKinds.contains(kind)) return null;
+    // what the line says of itself comes first
+    if (_said case final word? when word != '') return _word(word);
     final part = deposit;
     if (part?.role != null) {
-      return switch (part!.asksFor) {
-        'goods' => InvoiceSupplies.goods,
-        'service' => InvoiceSupplies.services,
-        _ => InvoiceSupplies.unknown,
-      };
+      return _word(part!.asksFor);
     }
     return switch (commercial) {
       final CommercialLineV1 v1 => _commercialSupplies(v1.supply.wire, v1.reservationChargeId),
@@ -51,6 +56,13 @@ extension InvoiceLineSupplies on InvoiceLine {
     };
   }
 }
+
+/// What the [word] of a line or of a deposit says; not known for any other word.
+InvoiceSupplies _word(Object? word) => switch (word) {
+  'goods' => InvoiceSupplies.goods,
+  'service' => InvoiceSupplies.services,
+  _ => InvoiceSupplies.unknown,
+};
 
 /// What a commercial line supplies by its frozen [supply] and the id of the [rental] it bills.
 InvoiceSupplies _commercialSupplies(Object? supply, Object? rental) => switch (supply) {

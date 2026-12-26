@@ -118,6 +118,10 @@ abstract class InvoiceMentionsContribution {
   /// Additive: the contract stays at version 1.
   bool get requiresDomesticBuyerLegalId => false;
 
+  /// Whether an invoice of this country states if it bills goods, services or both, so that a line which does not say
+  /// it by itself is asked. Additive: the contract stays at version 1.
+  bool get statesGoodsOrServices => false;
+
   /// Whether the national CII profile writes the invoice's frozen payment
   /// clauses as CIUS notes. Additive: the contract stays at version 1.
   bool get writesNationalCiusNotes => false;

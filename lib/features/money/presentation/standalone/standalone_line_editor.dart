@@ -26,6 +26,7 @@ import 'line_facts.dart';
 import 'line_goods_field.dart';
 import 'line_pricing.dart';
 import 'line_rate_field.dart';
+import 'line_sells_field.dart';
 import 'line_service_field.dart';
 import 'line_table.dart';
 import 'line_unit_field.dart';
@@ -177,6 +178,7 @@ class StandaloneLineEditor extends ConsumerWidget {
             if (table.oneRow && table.dated && !table.dayInRow)
               Align(alignment: AlignmentDirectional.centerStart, child: SizedBox(width: table.text, child: day)),
             if (begins) ..._choices(context, l, sold),
+            ?_sells(ref, open: open),
             if (open) ..._details(context, l, sold, byPiece: byPiece, choices: !begins),
             if (form.priceProblem != null) _priceNote(),
             // a sentence has no room in the column of the unit
@@ -427,6 +429,20 @@ class StandaloneLineEditor extends ConsumerWidget {
     final words = (workspaceId: workspaceId, locale: appFormatOf(context).locale, labelOf: (LineUnit u) => lineUnitName(l, code: u.code, label: u.label), pricing: pricing);
     unawaited(startGoodsLine(ProviderScope.containerOf(context), form, id, words, done: onChanged));
   }
+
+  /// What a free line sells, where that is asked and the line is [open] or not answered. An answer opens the line, so that
+  /// it stays in sight.
+  Widget? _sells(WidgetRef ref, {required bool open}) => !asksGoodsOrService(ref, form) || (!open && form.sellsAnswer != null)
+      ? null
+      : LineSellsField(
+          index: index,
+          form: form,
+          enabled: enabled,
+          onChanged: () {
+            form.more.value ??= true;
+            onChanged();
+          },
+        );
 
   /// The opened part of the line. A change in it keeps it open, though nothing is missing any more.
   List<Widget> _details(BuildContext context, AppLocalizations l, InvoiceGoodsItem? sold, {required bool byPiece, required bool choices}) {

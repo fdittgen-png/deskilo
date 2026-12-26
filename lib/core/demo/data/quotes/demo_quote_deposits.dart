@@ -15,15 +15,23 @@ import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';
 import 'demo_quotes_domain.dart';
 
-/// One part of a deposit: what is asked at one rate and category, for goods or for a service.
-typedef DemoDepositPart = ({num percent, String category, String kind, bool property, String? rateId, int cents});
+/// One part of a deposit: what is asked at one rate and category, for goods or for a service. Its `sells` is the word
+/// all its lines agree on, where at least one of them was asked and answered.
+typedef DemoDepositPart = ({num percent, String category, String kind, bool property, String? sells, String? rateId, int cents});
+
+/// What a frozen line of a quote says it sells, by its supply or by its answer; null for a line nobody asked.
+String? _saidOf(Map<Object?, Object?> facts) => switch (facts['supply']) {
+  'goods' => 'goods',
+  'property' => 'service',
+  _ => facts['sells'] as String?,
+};
 
 /// [amount] shared over the frozen lines [frozen], one part per rate, category and kind, in proportion to their gross.
 /// Whole cents: each part is rounded down, and the cents left over go one by one to the largest remainders, a tie to
 /// the part whose line comes first. [typed] are the same lines as they were typed: they name the rate.
 @visibleForTesting
 List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<StandaloneLine> typed, int amount) {
-  final parts = <(num, String, String), ({int gross, bool property, String? rateId})>{};
+  final parts = <(num, String, String), ({int gross, bool property, bool answered, Set<String?> said, String? rateId})>{};
   for (final l in frozen) {
     final facts = l['commercial']! as Map;
     final kind = facts['supply'] == 'goods' ? 'goods' : 'service';
@@ -32,6 +40,8 @@ List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<S
     parts[key] = (
       gross: (before?.gross ?? 0) + int.parse((facts['amounts']! as Map)['gross_minor']! as String),
       property: (before?.property ?? true) && facts['supply'] == 'property',
+      answered: (before?.answered ?? false) || facts['sells'] != null,
+      said: {...?before?.said, _saidOf(facts)},
       rateId: before?.rateId ?? typed.where((t) => t.lineId == facts['line_id']).firstOrNull?.vatRateId,
     );
   }
@@ -56,6 +66,7 @@ List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<S
           category: category,
           kind: kind,
           property: value.property,
+          sells: value.answered && value.said.length == 1 ? value.said.single : null,
           rateId: value.rateId,
           cents: cents[i],
         ),
@@ -163,6 +174,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
             unitPrice: demoAmountText(p.cents, currency: _b.currency),
             grossPrice: true,
             supply: p.property ? 'property' : 'general',
+            sells: p.property ? null : p.sells,
             vatRateId: p.rateId,
           ),
       ],

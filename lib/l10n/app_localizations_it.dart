@@ -32523,6 +32523,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Bozza salvata, ma non è stato possibile rileggere i suoi prezzi. Salvarla di nuovo prima di continuare.';
 
   @override
+  String get lineSellsGoods => 'Bene';
+
+  @override
+  String get lineSellsHelp =>
+      'Senza risposta la fattura non dice che cosa addebita.';
+
+  @override
+  String get lineSellsQuestion => 'Bene o servizio?';
+
+  @override
+  String get lineSellsService => 'Servizio';
+
+  @override
   String lineServiceUnitNotOffered(String unit) {
     return 'Il servizio si vende in «$unit», un’unità che la Sua azienda non offre. La riga conta pezzi.';
   }
@@ -61884,6 +61897,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get standaloneFieldRentalTwice =>
       'questo noleggio è anche su un’altra riga. Rimuova una delle due';
+
+  @override
+  String get standaloneFieldSells => 'se è un bene o un servizio';
 
   @override
   String get standaloneFieldService =>
