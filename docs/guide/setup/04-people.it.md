@@ -237,9 +237,9 @@ Vuole scegliere, atto per atto, se una seconda persona debba essere d’accordo.
 
 | Gruppo | Ambiti, in parole semplici | Durante l’attesa |
 |---|---|---|
-| **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso | L’importo non conta sull’estratto conto di nessuno. |
+| **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso, il **Tempo su un progetto** registrato da un membro | L’importo non conta sull’estratto conto di nessuno. |
 | **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione**, un **Check-in in ritardo a un corso** dopo la chiusura delle presenze, un **Sostituto per una sessione** chiesto da un insegnante | Il posto resta com’era. |
-| **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi, il **Tempo su un progetto** registrato da un membro | La persona conserva l’accesso che ha adesso. |
+| **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi | La persona conserva l’accesso che ha adesso. |
 
 Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un qualsiasi amministratore o proprietario. **Regola predefinita** è la regola che tutte le altre ereditano. Un ambito che apre e salva diventa **Personalizzata**.
 

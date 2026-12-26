@@ -11190,9 +11190,9 @@ Usted quiere decidir, acto por acto, si una segunda persona debe estar de acuerd
 
 | Grupo | Dominios, en palabras sencillas | Mientras espera |
 |---|---|---|
-| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado | El importe no cuenta en el estado de cuenta de nadie. |
+| **Finanzas** | Un pago, un gasto, un servicio, una factura conciliada con su pago, una factura emitida o anulada, un reembolso, una condonación, un acuerdo de precios, un gasto compartido, un gasto programado, un cambio de condiciones de pago, una salida anticipada, un registro de uso eliminado, el **Tiempo en un proyecto** que registró un miembro | El importe no cuenta en el estado de cuenta de nadie. |
 | **Reservas** | **Medias jornadas extra** que pide un miembro, **Reservas de espacios enteros**, una reserva hecha para un miembro por un administrador, una **Eliminación de reserva**, un **Registro tardío en una clase** tras el cierre de la asistencia, un **Sustituto para una sesión** que pide quien imparte | El puesto se queda como estaba. |
-| **Personas y roles** | **Nuevo miembro**, un cambio de rol, un cambio de estado, un cambio de suscripción, un cambio de la matriz de permisos, el **Tiempo en un proyecto** que registró un miembro | La persona conserva el acceso que tiene ahora. |
+| **Personas y roles** | **Nuevo miembro**, un cambio de rol, un cambio de estado, un cambio de suscripción, un cambio de la matriz de permisos | La persona conserva el acceso que tiene ahora. |
 
 Todo dominio empieza con **Hereda la predeterminada**: una validación de cualquier administrador o propietario. **Regla predeterminada** es la regla que heredan todas las demás. Un dominio que usted abre y guarda pasa a ser **Personalizada**.
 

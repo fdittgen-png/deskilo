@@ -11190,9 +11190,9 @@ You want to choose, act by act, whether a second person must agree. A validation
 
 | Group | Domains, in plain words | While it waits |
 |---|---|---|
-| **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed | The amount does not count on anybody's statement. |
+| **Money** | A payment, an expense, a service, an invoice matched to its payment, an invoice issued or cancelled, a refund, a write-off, a price agreement, a shared expense, a scheduled expense, a payment-condition change, an early departure, a usage record removed, the **Time on a project** a member recorded | The amount does not count on anybody's statement. |
 | **Bookings** | **Extra half-days** a member asks for, **Whole-space reservations**, a booking made for a member by an administrator, a **Booking deletion**, a **Late check-in to a class** after its attendance closed, a **Substitute for a session** a practitioner asks for | The seat stays as it was. |
-| **People and roles** | **New member**, a role change, a change of status, a subscription change, a change of the permission matrix, the **Time on a project** a member recorded | The person keeps the access they have now. |
+| **People and roles** | **New member**, a role change, a change of status, a subscription change, a change of the permission matrix | The person keeps the access they have now. |
 
 Every domain starts with **Inherits default**: one validation by any administrator or owner. **Default policy** is the rule all the others inherit. A domain you open and save becomes **Customized**.
 

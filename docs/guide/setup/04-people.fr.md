@@ -237,9 +237,9 @@ Vous voulez choisir, acte par acte, si une seconde personne doit donner son acco
 
 | Groupe | Domaines, en mots simples | Pendant l’attente |
 |---|---|---|
-| **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé | Le montant ne compte sur le relevé de personne. |
+| **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé, le **Temps sur un projet** saisi par un membre | Le montant ne compte sur le relevé de personne. |
 | **Réservations** | Les **Demi-journées supplémentaires** qu’un membre demande, les **Réservations d'espaces entiers**, une réservation faite pour un membre par un administrateur, une **Suppression de réservation**, un **Pointage tardif à un cours** après la clôture des présences, un **Remplaçant pour une séance** demandé par un intervenant | La place reste telle qu’elle était. |
-| **Personnes et rôles** | **Nouveau membre**, un changement de rôle, un changement de statut, un changement d’abonnement, un changement de la matrice des permissions, le **Temps sur un projet** saisi par un membre | La personne garde l’accès qu’elle a actuellement. |
+| **Personnes et rôles** | **Nouveau membre**, un changement de rôle, un changement de statut, un changement d’abonnement, un changement de la matrice des permissions | La personne garde l’accès qu’elle a actuellement. |
 
 Chaque domaine démarre sur **Hérite de la règle par défaut** : une validation par n’importe quel administrateur ou propriétaire. **Règle par défaut** est la règle dont héritent toutes les autres. Un domaine que vous ouvrez et enregistrez devient **Personnalisée**.
 
