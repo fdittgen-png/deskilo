@@ -185,6 +185,10 @@ enum EventType {
   /// holds the time and never the reason.
   memberAbsence('member_absence'),
 
+  /// A member recorded their own time on a project: whoever the rule names accepts it, and until then it counts nowhere.
+  /// The event holds project, day, length and words, never a price.
+  projectTime('project_time'),
+
   /// A practitioner's room reservation that waits for a validation: the room is held meanwhile, kept when it is accepted
   /// and free again when it is refused or left unanswered.
   sessionRoomReservation('session_room_reservation'),

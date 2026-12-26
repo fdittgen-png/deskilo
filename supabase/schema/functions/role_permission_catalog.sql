@@ -18,5 +18,5 @@ AS $function$
     'manageBillingCustomers','countStock','configureTill', 'overrideTillPrice', 'approveCounterDiscounts',
     'viewRoster', 'checkInSessions',
     'readClientRecords', 'writeClientRecords', 'recordClientConsent', 'administerClientRecords',
-    'bookOwnAppointments', 'reserveRooms', 'auditClientRecords', 'viewPay', 'managePay'];
+    'bookOwnAppointments', 'reserveRooms', 'auditClientRecords', 'viewPay', 'managePay', 'recordProjectTime'];
 $function$

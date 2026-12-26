@@ -69,6 +69,22 @@ class DemoProjectTeam {
     return false;
   }
 
+  /// Sets what an hour of the member [entry] puts on the team is invoiced at to the amount of [data], or takes it away;
+  /// whether it stood already.
+  bool rate(Map<String, Object?> entry, Map<String, Object?> data) {
+    if (entry['kind'] != 'Partner' || entry['worker'] == null) throw demoProjectRefused('id', 'not_a_member');
+    if (!data.containsKey('sell')) throw demoProjectRefused('sell', 'missing');
+    final sell = data['sell'] == null ? null : num.parse('${data['sell']}');
+    if (sell != null && sell <= 0) throw demoProjectRefused('sell', 'not_positive');
+    if (sell != null && sell > _largestRate) throw demoProjectRefused('sell', 'too_large');
+    if (entry['sell'] == sell) return true;
+    entry['sell'] = sell;
+    return false;
+  }
+
+  /// The most an entry may cost, as on the server.
+  static const _largestRate = 9999999999;
+
   /// Gives the event [entry] to the worker of [data]; whether they do it already. What stands is asked first, so that a
   /// request sent again finds its own answer also after the event was done.
   bool _assign(Map<String, Object?> entry, Map<String, Object?> data) {

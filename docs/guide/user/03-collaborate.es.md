@@ -121,17 +121,18 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 
 1. Abra [Eventos](app:/events).
 2. Busque la solicitud bajo **Por decidir**.
-3. Toque **Aceptar**, o la cruz roja para **Rechazar**.
+3. Toque **Aceptar**. O toque la cruz roja, escriba un **Motivo (opcional)** y toque **Rechazar**.
 
 **Conviene saber**
 
+- **El motivo de un rechazo** se puede dar en cualquier tipo de solicitud, y puede quedar vacío. Quien lo pidió lo lee junto a su solicitud, igual que todas las demás personas que pueden ver esa solicitud.
 - Cuando un administrador hace algo por usted (reserva una plaza, registra su pago), queda pendiente hasta que usted lo confirme. Lo que hace usted por sí mismo nunca necesita su propia confirmación.
 - Nadie confirma su propia solicitud: espera a otra persona, o a la excepción de la regla. La única otra excepción: un propietario que es la única persona que puede decidir la decide ([reglas de validación](help:user.validation.overview)).
 - Su propia solicitud en espera dice qué se propuso y **A la espera de:** con los nombres. Si muestra **Retirar**, puede recuperarla mientras no esté decidida: nada cambia y ya no se pregunta a nadie. Una reserva o un gasto se recupera donde usted lo hizo; al cancelar una reserva se retira también su solicitud.
 - Si usted es el propietario y nadie más puede decidir, la solicitud ofrece **Decidirlo usted mismo**, y la lista de lo que le espera la muestra. La decisión queda registrada como tomada a solas. Una persona invitada que aún no se ha unido, un miembro en pausa y un miembro sin acceso no cuentan. En cuanto una segunda persona puede decidir, su próxima solicitud la espera.
 - En un lado de prueba que nunca fue real, el propietario decide su propia solicitud aunque otra persona pudiera hacerlo: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - Una reserva, un pago, un servicio o la eliminación de un registro de uso que usted introduce para una persona con cuenta espera a esa persona, también si está en pausa o se ha ido. La solicitud lo dice, y usted puede recuperarla.
-- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación o un cargo caduca en su lugar.
+- Tras siete días sin respuesta, un acto que crea o modifica algo (un administrador que reserva por usted, por ejemplo) se confirma automáticamente; una eliminación, un cargo o el tiempo de un miembro en un proyecto caduca en su lugar.
 - Una fila puede mostrar un avance como «1/2 validaciones» cuando la regla pide varias.
 
 **Véase también:** [Eventos y confirmaciones](help:user.collaborate.events) · [Validaciones requeridas](help:user.validation.required-count)

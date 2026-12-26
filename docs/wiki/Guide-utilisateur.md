@@ -1455,17 +1455,18 @@ Quelqu'un vous a demandé de confirmer quelque chose, et vous voulez répondre.
 
 1. Ouvrez [Événements](https://fdittgen-png.github.io/deskilo/#/events).
 2. Trouvez la demande sous **À décider**.
-3. Touchez **Accepter**, ou la croix rouge pour **Refuser**.
+3. Touchez **Accepter**. Ou touchez la croix rouge, écrivez un **Motif (facultatif)** et touchez **Refuser**.
 
 **Bon à savoir**
 
+- **Le motif d'un refus** peut être donné pour chaque type de demande, et rester vide. La personne qui a demandé le lit avec sa demande, comme toutes les autres personnes qui peuvent voir cette demande.
 - Quand un administrateur fait quelque chose pour vous (réserve une place, enregistre votre paiement), cela reste en attente jusqu'à ce que vous confirmiez. Ce que vous faites pour vous-même n'a jamais besoin de votre propre confirmation.
 - Personne ne confirme sa propre demande : elle attend une autre personne, ou l'exception prévue par la règle. La seule autre exception : un propriétaire qui est la seule personne à pouvoir décider en décide ([règles de validation](#règles-de-validation-domaine-par-domaine)).
 - Votre propre demande en attente indique ce qui a été proposé et **En attente de :** avec les noms. Si **Retirer** s'affiche, vous pouvez la reprendre tant qu'elle n'est pas décidée : rien ne change, et plus personne n'est sollicité. Une réservation ou une dépense se reprend là où vous l'avez faite ; annuler une réservation retire aussi sa demande.
 - Si vous êtes le propriétaire et que personne d'autre ne peut décider, la demande propose **Décider vous-même**, et la liste de ce qui vous attend la montre. La décision est enregistrée comme prise seul. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. Dès qu'une deuxième personne peut décider, votre prochaine demande l'attend.
 - Sur un côté test qui n'a jamais été réel, le propriétaire décide sa propre demande même si une autre personne le pouvait : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
 - Une réservation, un paiement, un service ou la suppression d'un relevé d'utilisation que vous saisissez pour une personne qui a un compte attend cette personne, même si elle est en pause ou partie. La demande le dit, et vous pouvez la reprendre.
-- Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression ou un débit expire à la place.
+- Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression, un débit ou le temps d'un membre sur un projet expire à la place.
 - Une ligne peut afficher un avancement comme « 1/2 validations » lorsque la règle en demande plusieurs.
 
 **Voir aussi:** [Événements et confirmations](#événements-et-confirmations) · [Validations requises](#validations-requises)
@@ -9000,6 +9001,11 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
 - Dans l'onglet **Équipe**, **Ajouter à l’équipe** fait entrer un membre ou un fournisseur, avec ce qu'il fait. Un fournisseur ne reçoit pas de compte pour autant. Qui peut commander ouvre un **Nouveau bon de commande** depuis la fiche d'un fournisseur de l'équipe ; le fournisseur et le projet sont déjà choisis.
+- **Le tarif d'un membre.** Tant que **Temps des membres** est activé, les membres de l'équipe [saisissent leur temps eux-mêmes](#saisir-votre-temps-sur-un-projet). Dans l'onglet **Équipe**, **Définir le tarif** fixe le prix auquel une de leurs heures est facturée. Sans tarif, un membre ne peut pas saisir de temps ; un nouveau tarif ne vaut que pour le temps saisi ensuite.
+- **Le temps en attente.** Dans l'onglet **Travail**, **En attente d'une décision** liste le temps des membres que personne n'a encore accepté ou qui leur a été renvoyé. Il ne compte dans aucun total et n'arrive sur aucune facture. Tant que du temps attend, le projet ne peut pas être clôturé : qui peut décider l'accepte ou le refuse dans [Événements](https://fdittgen-png.github.io/deskilo/#/events).
+
+<p><img src="images/user-invoicing-project-waiting.fr.b2f8d7b70.jpg" width="280"></p>
+
 - Écrivez une durée comme vous la dites : « 2 j », « 7,5 h », « 1:30 » ou « 90 min ». Une journée compte huit heures, et le champ montre comment il a lu la saisie, par exemple « 2 jours = 16 h ». Un nombre seul compte des heures.
 - Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre.
 - **Choisir le travail d'une facture.** Touchez **Facturer le temps et les ventes** en haut de l'aperçu. Tout ce qui est prêt jusqu'à aujourd'hui est coché, 100 lignes au plus ; le travail d'un jour à venir se trouve sous **Prévu pour plus tard**, sans coche, et un événement planifié n'est pas proposé. En dessous figurent le **Total hors TVA** de ce qui est coché et la **Date de la prestation**, le dernier jour coché. **Créer le brouillon** ouvre le brouillon ; vérifiez-le et émettez-le comme toute facture.
@@ -9019,6 +9025,31 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - **Quand quelqu'un d'autre a modifié le projet entre-temps.** Des modifications de champs différents restent toutes les deux. Si vous avez modifié le même champ, le formulaire le nomme et n'enregistre rien. Touchez de nouveau **Enregistrer** pour garder votre saisie, ou **Recharger le projet** pour voir l'état actuel ; votre saisie est alors perdue.
 
 **Voir aussi:** [Émettre une facture](#émettre-une-facture)
+
+<!-- anchor: user.invoicing.project-time -->
+### Saisir votre temps sur un projet
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les saisissez vous-même et voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
+
+<p><img src="images/user-invoicing-project-time.fr.b2f8d7b70.jpg" width="280"></p>
+
+**Étapes**
+
+1. Ouvrez [Temps](https://fdittgen-png.github.io/deskilo/#/time) dans le menu et touchez **Saisir du temps**.
+2. Choisissez le **Projet**. Si vous n'êtes que dans une équipe, il est déjà choisi.
+3. Indiquez le **Jour** et la **Durée**, par exemple « 2 h » ou « 1:30 ». **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé.
+4. Dites sous **Qu’avez-vous fait ?** quel était le travail, puis touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
+- **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
+- **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.
+- **Accepté**, le temps compte pour le projet et vous ne pouvez plus le modifier. Si votre activité ne demande aucune décision, votre temps est accepté dès que vous l'enregistrez.
+
+**Voir aussi:** [Accepter ou refuser une demande](#accepter-ou-refuser-une-demande) · [Mener un projet client](#mener-un-projet-client)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Planifier un projet

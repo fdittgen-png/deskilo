@@ -217,7 +217,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 
 - **Presupuestos**: una oferta se convierte en factura cuando el cliente la acepta.
 - **Pedidos de clientes**: lo que un cliente ha pedido se entrega y se factura de una vez o en varios pasos.
-- **Proyectos**: un servicio encargado se sigue de principio a fin, con tareas e hitos.
+- **Proyectos**: un servicio encargado se sigue de principio a fin, con tareas e hitos. El interruptor **Tiempo de los miembros**, en [Funciones](app:/features), se activa a la vez: los miembros del equipo de un proyecto [registran sus propias horas](help:user.invoicing.project-time).
 - **Venta en caja**: usted vende en el mostrador, con tickets, efectivo y cierre del día.
 - **Membresías en factura**: la membresía se factura por adelantado, y el uso adicional a fin de mes.
 - **Recordatorios de pago**: las facturas impagadas se reclaman por correo electrónico, según un calendario.

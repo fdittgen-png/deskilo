@@ -100,6 +100,7 @@ const Map<String, List<String>> _viewers = {
   'session_late_check_in': ['checkInSessions'],
   'session_substitute': ['manageServices'],
   'member_absence': ['manageMembers'],
+  'project_time': ['issueInvoices'],
   'session_room_reservation': ['manageServices'],
   'session_moved': [],
   'session_booked_late': [],

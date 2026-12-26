@@ -1141,6 +1141,11 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
 - En la pestaña **Equipo**, **Añadir al equipo** incorpora a un miembro o a un proveedor, con lo que hace. Un proveedor no recibe una cuenta por ello. Quien puede hacer pedidos abre un **Nuevo pedido de compra** desde la ficha de un proveedor del equipo; el proveedor y el proyecto ya están elegidos.
+- **La tarifa de un miembro.** Mientras **Tiempo de los miembros** esté activado, los miembros del equipo [registran su propio tiempo](help:user.invoicing.project-time). En la pestaña **Equipo**, **Fijar tarifa** dice a qué precio se factura una hora suya. Sin tarifa, un miembro no puede registrar tiempo; una tarifa nueva vale solo para el tiempo que se registre después.
+- **El tiempo que espera.** En la pestaña **Trabajo**, **A la espera de una decisión** muestra el tiempo de los miembros que nadie ha aceptado todavía o que se les devolvió. No cuenta en ningún total ni llega a ninguna factura. Mientras haya tiempo en espera, el proyecto no se puede cerrar: quien puede decidir lo acepta o lo rechaza en [Eventos](app:/events).
+
+<p><img src="images/user-invoicing-project-waiting.es.jpg" width="280"></p>
+
 - Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
 - Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro.
 - **Elegir el trabajo de una factura.** Toque **Facturar tiempo y ventas** en la parte superior del resumen. Todo lo que está listo hasta hoy aparece marcado, 100 líneas como máximo; el trabajo de un día posterior está en **Previsto para más tarde**, sin marca, y un evento programado no se ofrece. Debajo figuran el **Total sin IVA** de lo marcado y la **Fecha de la prestación**, el último día marcado. **Crear borrador** abre el borrador; revíselo y emítalo como cualquier factura.
@@ -1160,6 +1165,31 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
+
+<!-- anchor: user.invoicing.project-time -->
+### Registrar su tiempo en un proyecto
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+
+<p><img src="images/user-invoicing-project-time.es.jpg" width="280"></p>
+
+**Pasos**
+
+1. Abra [Tiempo](app:/time) en el menú y toque **Registrar tiempo**.
+2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
+3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
+4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+
+**Conviene saber**
+
+- **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](app:/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
+- **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
+- **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.
+- **Aceptado**, el tiempo cuenta para el proyecto y usted ya no puede cambiarlo. Si su negocio no pide ninguna decisión, su tiempo queda aceptado en cuanto lo guarda.
+
+**Véase también:** [Aceptar o rechazar una solicitud](help:user.collaborate.accept) · [Llevar un proyecto de cliente](help:user.invoicing.projects)
 
 <!-- anchor: user.invoicing.project-schedule -->
 ### Planificar un proyecto

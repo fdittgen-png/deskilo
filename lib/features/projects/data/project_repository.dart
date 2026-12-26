@@ -34,12 +34,14 @@ class ProjectRepository {
   /// Every project and every entry the person may see.
   Future<ProjectBook> book(String workspace) async {
     final r = JsonReader.of(
-      await _run(workspace, 'list', {}),
+      await _run(workspace, 'list', {'states': true}),
       context: _context,
     );
+    final entries = r.objects('entries', (e) => (review: _reviewOf(e), entry: _entry(e)));
     return ProjectBook(
       projects: r.objects('projects', _project),
-      entries: r.objects('entries', _entry),
+      entries: [for (final e in entries) if (e.review == null) e.entry],
+      waiting: [for (final e in entries) if (e.review case final returned?) (entry: e.entry, returned: returned)],
     );
   }
 
@@ -120,6 +122,10 @@ class ProjectRepository {
 
   /// Opens the event [entry] again after it was done.
   Future<void> reopen(String workspace, ProjectEntry entry) => _send(workspace, 'reopen', _key(entry));
+
+  /// Says what an hour of the member [entry] puts on the team is invoiced at from now on, as decimal text; null for no rate.
+  Future<void> rate(String workspace, ProjectEntry entry, String? sell) =>
+      _send(workspace, 'rate', {..._key(entry), 'sell': sell});
 
   /// Removes the entry [id] of [project], which no document was made from yet.
   Future<void> remove(String workspace, {required String id, required String? project}) =>
@@ -263,6 +269,13 @@ class ProjectRepository {
   }
 
   /// One entry as the door answers it. A kind this app does not know keeps the name the server gives it.
+  /// Whether the time of a member was returned (true) or waits (false); null for an entry that counts.
+  static bool? _reviewOf(JsonReader r) => switch (r.stringOrNull('state')) {
+    'awaiting' => false,
+    'returned' => true,
+    _ => null,
+  };
+
   static ProjectEntry _entry(JsonReader r) {
     final wire = r.string('kind');
     return ProjectEntry(
@@ -284,7 +297,7 @@ class ProjectRepository {
       // a server of before sends no such key; one that knows says null for nobody
       doer: r.json.containsKey('worker') ? (member: r.stringOrNull('worker')) : null,
       doneOn: r.stringOrNull('done_on'),
-      state: ProjectEntryState.of(r.stringOrNull('state')),
+      state: _reviewOf(r) == null ? ProjectEntryState.of(r.stringOrNull('state')) : null,
       quantity: _amount(r, 'quantity'),
       unit: r.stringOrNull('unit'),
       item: r.stringOrNull('item'),

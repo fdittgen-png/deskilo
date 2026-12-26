@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import 'decline_reason_form.dart';
 
 /// Asks whether the reader's request is taken back: true for yes, false or null to leave it waiting.
 class WithdrawRequestDialog extends StatelessWidget {
@@ -31,8 +33,12 @@ class WithdrawRequestDialog extends StatelessWidget {
   }
 }
 
-/// Asks the owner for the decision nobody else can give, or that they try on the test side: true to accept, false to decline, null to leave it waiting.
-class DecideOwnRequestDialog extends StatelessWidget {
+/// What the owner answered to their own request: whether it is accepted, and the words of a decline, empty without any.
+typedef OwnAnswer = ({bool accept, String reason});
+
+/// Asks the owner for the decision nobody else can give, or that they try on the test side: the [OwnAnswer], or null to
+/// leave it waiting. A decline is asked for its words first, which may stay empty.
+class DecideOwnRequestDialog extends StatefulWidget {
   const DecideOwnRequestDialog({required this.line, this.proposal, this.live, super.key});
 
   /// The request in one sentence.
@@ -45,27 +51,57 @@ class DecideOwnRequestDialog extends StatelessWidget {
   final String? live;
 
   @override
+  State<DecideOwnRequestDialog> createState() => _DecideOwnRequestDialogState();
+}
+
+class _DecideOwnRequestDialogState extends State<DecideOwnRequestDialog> {
+  /// Whether the owner chose to decline, and is asked why.
+  bool _declining = false;
+
+  /// Closes the dialog with the answer.
+  void _answer({required bool accept, String reason = ''}) =>
+      Navigator.of(context).pop<OwnAnswer>((accept: accept, reason: reason));
+
+  @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final l10n = context.l10n, live = widget.live;
+    final about = Text([widget.line, ?widget.proposal, live ?? l10n.requestDecideYourselfHint].join('\n\n'));
     return AlertDialog(
+      scrollable: true,
       title: Text(live == null ? l10n.requestDecideYourself : l10n.testSideDecide),
-      content: Text([line, ?proposal, live ?? l10n.requestDecideYourselfHint].join('\n\n')),
+      content: !_declining
+          ? about
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.md,
+              children: [
+                about,
+                DeclineReasonForm(
+                  busy: false,
+                  onDecline: (reason) => _answer(accept: false, reason: reason),
+                  onCancel: () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
       actions: [
-        TextButton(
-          key: const ValueKey('request-decide-cancel'),
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
-        ),
-        TextButton(
-          key: const ValueKey('request-decide-decline'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.eventReject),
-        ),
-        FilledButton(
-          key: const ValueKey('request-decide-accept'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.eventAccept),
-        ),
+        if (!_declining) ...[
+          TextButton(
+            key: const ValueKey('request-decide-cancel'),
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.commonCancel),
+          ),
+          TextButton(
+            key: const ValueKey('request-decide-decline'),
+            onPressed: () => setState(() => _declining = true),
+            child: Text(l10n.eventReject),
+          ),
+          FilledButton(
+            key: const ValueKey('request-decide-accept'),
+            onPressed: () => _answer(accept: true),
+            child: Text(l10n.eventAccept),
+          ),
+        ],
       ],
     );
   }

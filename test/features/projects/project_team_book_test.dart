@@ -78,7 +78,7 @@ void main() {
     final door = LossyDoor();
     final repository = ProjectRepository(door.call);
     final actions = ProjectActions(repository);
-    Future<ProjectEntry> event() async => (await repository.book(ws)).entries.single;
+    Future<ProjectEntry> event() async => (await repository.book(ws)).entriesOf('p-1').single;
     await door.server(ws, 'create', project());
     await repository.add(ws, _event((member: 'm-1')), converting: false);
 
@@ -106,7 +106,7 @@ void main() {
     final repository = ProjectRepository(door.call);
     await door.server(ws, 'create', project());
     await repository.add(ws, _event((member: 'm-1')), converting: false);
-    final seen = (await repository.book(ws)).entries.single;
+    final seen = (await repository.book(ws)).entriesOf('p-1').single;
     await repository.assign(ws, seen, 'm-2');
     final changed = throwsA(predicate((Object e) => projectEventChanged(e) && !projectEventDone(e) && !projectChanged(e)));
     await expectLater(repository.assign(ws, seen, 'm-3'), changed);

@@ -23,6 +23,10 @@ void main() {
         reason: 'a workflow with no rules in it is a heading over nothing');
   });
 
+  test('the time a member recorded on a project is about what counts, not about access', () {
+    expect(workflowOf(EventType.projectTime), ValidationWorkflow.money);
+  });
+
   testWidgets('the rules are grouped by the process they interrupt',
       (tester) async {
     await pumpValidationSettings(tester);

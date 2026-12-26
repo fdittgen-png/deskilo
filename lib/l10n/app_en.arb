@@ -19144,6 +19144,14 @@
   "@decisionSurfaceEmptyDetail": {
     "description": "#1247: decisionSurfaceEmptyDetail"
   },
+  "declineReasonHelp": "Whoever asked reads it with their request.",
+  "@declineReasonHelp": {
+    "description": "Help under the words of a decline"
+  },
+  "declineReasonUnknown": "This server cannot keep a reason yet. Decline without a reason.",
+  "@declineReasonUnknown": {
+    "description": "A decline with words on a server that cannot keep them"
+  },
   "decorCouch": "Couch",
   "@decorCouch": {
     "description": "#3074 the plan's drawn shapes: decorCouch"
@@ -25121,6 +25129,27 @@
       }
     }
   },
+  "eventProjectTimeLine": "{person} worked {time} on {project} ({day}): {words}",
+  "@eventProjectTimeLine": {
+    "description": "The request about a member's time on a project: who, how long, on what, when and what they did",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "project": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "words": {
+        "type": "String"
+      }
+    }
+  },
   "eventPurchaseHoldEnded": "Credit note {credit} ended the hold on bill {bill}.",
   "@eventPurchaseHoldEnded": {
     "description": "History line: the number of the credit note and of the bill",
@@ -25759,6 +25788,10 @@
   "eventTypePrivacyIncident": "Privacy incident",
   "@eventTypePrivacyIncident": {
     "description": "Shown as the text in event labels (events)."
+  },
+  "eventTypeProjectTime": "Time on a project",
+  "@eventTypeProjectTime": {
+    "description": "the kind of request with which a member's time on a project is decided"
   },
   "eventTypePurchaseHoldEnded": "Hold on a bill ended",
   "@eventTypePurchaseHoldEnded": {
@@ -28649,6 +28682,14 @@
   "featureProjectScheduleTitle": "Project schedule",
   "@featureProjectScheduleTitle": {
     "description": "calendar: name of the feature that plans a project's tasks and shows its critical path"
+  },
+  "featureProjectTimeDesc": "Members on the team of a project record their own hours. The hours count for the project once somebody entitled accepts them. A member never sees a price or a customer.",
+  "@featureProjectTimeDesc": {
+    "description": "what the feature switch projectTime does, on the features page"
+  },
+  "featureProjectTimeTitle": "Members' time",
+  "@featureProjectTimeTitle": {
+    "description": "the name of the feature switch projectTime"
   },
   "featurePromotionsDesc": "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.",
   "@featurePromotionsDesc": {
@@ -47430,6 +47471,82 @@
   "@memberTermsTitle": {
     "description": "#3858 a member's dated plan terms"
   },
+  "memberTimeAllClosed": "All your projects are closed. They take no more time.",
+  "@memberTimeAllClosed": {
+    "description": "Time of members on projects: memberTimeAllClosed."
+  },
+  "memberTimeClosed": "This project is closed and takes no more time",
+  "@memberTimeClosed": {
+    "description": "Time of members on projects: memberTimeClosed."
+  },
+  "memberTimeCorrect": "Correct and send again",
+  "@memberTimeCorrect": {
+    "description": "Time of members on projects: memberTimeCorrect."
+  },
+  "memberTimeDecided": "This time was decided meanwhile. The page shows how it stands now.",
+  "@memberTimeDecided": {
+    "description": "Time of members on projects: memberTimeDecided."
+  },
+  "memberTimeInFuture": "This day is still to come",
+  "@memberTimeInFuture": {
+    "description": "Time of members on projects: memberTimeInFuture."
+  },
+  "memberTimeMine": "My time",
+  "@memberTimeMine": {
+    "description": "Time of members on projects: memberTimeMine."
+  },
+  "memberTimeNoProject": "No project names you yet",
+  "@memberTimeNoProject": {
+    "description": "Time of members on projects: memberTimeNoProject."
+  },
+  "memberTimeNoProjectHow": "Ask the person who looks after the project to add you to its team. Then you can record your time here.",
+  "@memberTimeNoProjectHow": {
+    "description": "Time of members on projects: memberTimeNoProjectHow."
+  },
+  "memberTimeNoRate": "You cannot record time on this project yet. Whoever looks after the project must enter your rate first.",
+  "@memberTimeNoRate": {
+    "description": "Time of members on projects: memberTimeNoRate."
+  },
+  "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
+  "@memberTimeNoneHow": {
+    "description": "Time of members on projects: memberTimeNoneHow."
+  },
+  "memberTimeNotSaved": "Nothing was changed. Please try again.",
+  "@memberTimeNotSaved": {
+    "description": "Time of members on projects: memberTimeNotSaved."
+  },
+  "memberTimeNotTheirs": "You cannot record time on this project any more. Ask the person who looks after it.",
+  "@memberTimeNotTheirs": {
+    "description": "Time of members on projects: memberTimeNotTheirs."
+  },
+  "memberTimeRecord": "Record time",
+  "@memberTimeRecord": {
+    "description": "Time of members on projects: memberTimeRecord."
+  },
+  "memberTimeReturned": "Not counted yet: correct it or remove it",
+  "@memberTimeReturned": {
+    "description": "Time of members on projects: memberTimeReturned."
+  },
+  "memberTimeStateUnknown": "See the project for its state",
+  "@memberTimeStateUnknown": {
+    "description": "Time of members on projects: memberTimeStateUnknown."
+  },
+  "memberTimeTasks": "My assignments",
+  "@memberTimeTasks": {
+    "description": "Time of members on projects: memberTimeTasks."
+  },
+  "memberTimeTooLarge": "At most 24 hours in one entry",
+  "@memberTimeTooLarge": {
+    "description": "Time of members on projects: memberTimeTooLarge."
+  },
+  "memberTimeWaits": "This time waits for a decision. Take it back before you change it.",
+  "@memberTimeWaits": {
+    "description": "Time of members on projects: memberTimeWaits."
+  },
+  "memberTimeWork": "What did you do?",
+  "@memberTimeWork": {
+    "description": "Time of members on projects: memberTimeWork."
+  },
   "memberUnmakeKiosk": "Revert kiosk to member",
   "@memberUnmakeKiosk": {
     "description": "Owner action reverting a kiosk account to a regular member"
@@ -53599,6 +53716,10 @@
   "@permAllowsRecordOutgoingPayments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsRecordProjectTime": "Record their own hours on the projects whose team names them, and see whether they were accepted. It shows no price, no customer and nobody else's time.",
+  "@permAllowsRecordProjectTime": {
+    "description": "what the right recordProjectTime allows"
+  },
   "permAllowsReserveRooms": "Reserve a room for oneself as the practitioner, and cancel one’s own reservation, within the rules of the business. Nobody else’s reservation can be made or cancelled.",
   "@permAllowsReserveRooms": {
     "description": "what the permission reserveRooms allows"
@@ -53838,6 +53959,10 @@
   "permRecordOutgoingPayments": "Record payments to members",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
+  },
+  "permRecordProjectTime": "Record own time on projects",
+  "@permRecordProjectTime": {
+    "description": "the right recordProjectTime in the role matrix"
   },
   "permReserveRooms": "Reserve rooms",
   "@permReserveRooms": {
@@ -56264,6 +56389,15 @@
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
   },
+  "projectOpenTime": "{count, plural, one{1 time of a member still waits for a decision.} other{{count} times of members still wait for a decision.}} Decide it first, then close the project.",
+  "@projectOpenTime": {
+    "description": "Why a project is not closed: time of members waits for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectScheduleChangeTask": "Change task",
   "@projectScheduleChangeTask": {
     "description": "calendar: title of the form of a task of a project schedule"
@@ -56331,6 +56465,48 @@
   "projectScheduleTitle": "Schedule",
   "@projectScheduleTitle": {
     "description": "calendar: title and button of the page with the tasks of a project on their days"
+  },
+  "projectTeamNoRate": "No rate",
+  "@projectTeamNoRate": {
+    "description": "Time of members on projects: projectTeamNoRate."
+  },
+  "projectTeamNoRateYet": "No rate: this member cannot record time yet",
+  "@projectTeamNoRateYet": {
+    "description": "Time of members on projects: projectTeamNoRateYet."
+  },
+  "projectTeamRate": "{rate} per hour",
+  "@projectTeamRate": {
+    "description": "Time of members on projects: projectTeamRate.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "projectTeamRateHelp": "It counts for time recorded from now on. Time already recorded keeps its rate.",
+  "@projectTeamRateHelp": {
+    "description": "Time of members on projects: projectTeamRateHelp."
+  },
+  "projectTeamRateOf": "Rate of {name}",
+  "@projectTeamRateOf": {
+    "description": "Time of members on projects: projectTeamRateOf.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectTeamRateSet": "Set rate",
+  "@projectTeamRateSet": {
+    "description": "Time of members on projects: projectTeamRateSet."
+  },
+  "projectTimeReturned": "Returned to the member",
+  "@projectTimeReturned": {
+    "description": "The state of a time that was declined, on the page of a project"
+  },
+  "projectWaitingHelp": "This time counts in no total until it is accepted.",
+  "@projectWaitingHelp": {
+    "description": "Under the heading of the time that waits, on the page of a project"
   },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
@@ -66867,6 +67043,18 @@
   "@ruleOnlyYou": {
     "description": "On a validation rule: the reader is the only person who can decide"
   },
+  "ruleShortForDecider": "{required, plural, one{1 approval} other{{required} approvals}}, but {people, plural, =0{nobody else can approve} one{only 1 person can approve} other{only {people} people can approve}} when one of them asks",
+  "@ruleShortForDecider": {
+    "description": "An approval rule that has enough people until one of them asks: nobody decides their own request",
+    "placeholders": {
+      "required": {
+        "type": "int"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
   "saftContactIntro": "The authority's file names a contact person, and Luxembourg's a telephone too. It is written into this file only.",
   "@saftContactIntro": {
     "description": "SAF-T Financial export (#2379): why the contact is asked"
@@ -67988,6 +68176,10 @@
   "@searchWordsFunctionProjectSchedule": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours",
+  "@searchWordsFunctionProjectTime": {
+    "description": "everyday words that lead the search to the function projectTime"
+  },
   "searchWordsFunctionPromotions": "sale, special offer",
   "@searchWordsFunctionPromotions": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Promotional prices\"; words a person would type, not a translation"
@@ -68056,6 +68248,10 @@
   "@searchWordsFunctionWorkspaceBranding": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"
   },
+  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours",
+  "@searchWordsMemberTime": {
+    "description": "Time of members on projects: searchWordsMemberTime."
+  },
   "searchWordsSettingBookingCheckInLeewayMinutes": "arrive early",
   "@searchWordsSettingBookingCheckInLeewayMinutes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Check-in opens before the start\"; words a person would type, not a translation"
@@ -68115,6 +68311,10 @@
   "searchWordsSettingMenuStaffFirstActivity": "home page, start page",
   "@searchWordsSettingMenuStaffFirstActivity": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Menu: what the staff see first\"; words a person would type, not a translation"
+  },
+  "searchWordsSettingProjectMemberTimeReview": "timesheet, approve hours, check hours",
+  "@searchWordsSettingProjectMemberTimeReview": {
+    "description": "everyday words that lead the search to the setting project.member_time_review"
   },
   "searchWordsSettingPurchaseItemCostMethod": "profit",
   "@searchWordsSettingPurchaseItemCostMethod": {
@@ -73871,6 +74071,10 @@
   "@settingHintPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
   },
+  "settingHintProjectMemberTimeReview": "On, the time a member records on a project counts only after somebody entitled accepts it. Off, it counts at once.",
+  "@settingHintProjectMemberTimeReview": {
+    "description": "what the setting project.member_time_review does"
+  },
   "settingHintPurchaseItemCostMethod": "The average: every approved purchase of the item up to the end of the period, weighed by its units. The last purchase: the latest one dated by then. It changes no document, only the margin figures.",
   "@settingHintPurchaseItemCostMethod": {
     "description": "#3294 step 4 items on purchase lines"
@@ -74718,6 +74922,10 @@
   "settingLabelPrivacyMemberSelfService": "Members export and erase their own data directly",
   "@settingLabelPrivacyMemberSelfService": {
     "description": "Shown as the text in settings labels (workspace)."
+  },
+  "settingLabelProjectMemberTimeReview": "Members' time waits for a yes",
+  "@settingLabelProjectMemberTimeReview": {
+    "description": "the setting project.member_time_review"
   },
   "settingLabelPurchaseItemCostMethod": "The cost of an item in the margins is",
   "@settingLabelPurchaseItemCostMethod": {

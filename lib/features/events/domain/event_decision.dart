@@ -19,6 +19,8 @@ sealed class EventDecision with _$EventDecision implements SystemStamped {
     required bool accept,
     required bool decidedBySystem,
     required DateTime decidedAt,
+    /// Why it was declined, in the words of who declined it; null without any.
+    String? reason,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _EventDecision;

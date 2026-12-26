@@ -77,6 +77,8 @@ const _cardTypes = [
   EventType.sessionSubstitute,
   // a member's request to be away
   EventType.memberAbsence,
+  // the time a member recorded on a project
+  EventType.projectTime,
   // a practitioner's room reservation, where the business approves them
   EventType.sessionRoomReservation,
 ];
@@ -240,7 +242,7 @@ class ValidationSettingsScreen extends ConsumerWidget {
     final people = switch (ref.watch(workspaceMembersProvider).settled) {
       final members? => [
         for (final m in members)
-          if (m.status == MemberStatus.active && !m.isManaged) (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin),
+          if (m.status == MemberStatus.active && !m.isManaged) (id: m.id, isOwner: m.isOwner, isAdmin: m.isAdmin, asks: !m.isKiosk),
       ],
       null => null,
     };
