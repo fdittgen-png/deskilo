@@ -3,23 +3,12 @@
 // How a page says who leads a class: the names joined as the reader's language joins them, the sentence of a class card,
 // and one line for each leader with their role where staff read it.
 import '../../../core/l10n/lexicon.dart';
+import '../../../core/l10n/names_joined.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_leaders.dart';
 
-/// A name that begins with the sound of i ("Inès", "Hilario", "Yves"), before which Spanish says "e" and not "y"; one
-/// that begins with a diphthong ("Hiedra", "Yago") keeps "y".
-final _beginsWithI = RegExp(r'^(h?[iíì]|y)(?![aeouáéó])', caseSensitive: false);
-
-/// [names] as one list: "A", "A and B", "A, B and C"; empty for nobody.
-String leaderNamesJoined(AppLocalizations l10n, Iterable<String> names) {
-  final all = names.toList();
-  if (all.length < 2) return all.firstOrNull ?? '';
-  final last = all.removeLast();
-  final before = all.reduce(l10n.sessionLeadersNext);
-  return _beginsWithI.hasMatch(last)
-      ? l10n.sessionLeadersLastBeforeI(before, last)
-      : l10n.sessionLeadersLast(before, last);
-}
+/// The [names] of who leads a class as one list; empty for nobody.
+String leaderNamesJoined(AppLocalizations l10n, Iterable<String> names) => namesJoined(l10n, names);
 
 /// Who a class is with: "with A, B and C"; null when nobody is named.
 String? leadersSentence(AppLocalizations l10n, Iterable<String> names) =>

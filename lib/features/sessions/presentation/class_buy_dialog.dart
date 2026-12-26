@@ -21,14 +21,14 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../money/domain/late_deposits.dart' show LateDepositState;
+import '../../money/domain/passes_by_activity.dart';
 import '../../money/domain/withdrawal_notices.dart' show WithdrawalTerms;
+import '../../money/presentation/widgets/pass_group_heading.dart';
 import '../../money/presentation/widgets/withdrawal_words.dart';
 import '../../profile/domain/personal_info.dart';
-import '../domain/passes_by_activity.dart';
 import '../providers/class_directory_provider.dart';
 import 'class_booked_dialog.dart' show classBookedWords;
 import 'class_buyer_form.dart';
-import 'widgets/pass_group_heading.dart';
 
 /// The purchase of a place in [row], over [directory]. Pops a [ClassBuyOutcome] once the class is booked directly, and
 /// nothing otherwise: a held place is shown here until the person pays it ([onPay], which takes them to their invoices)

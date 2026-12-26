@@ -174,21 +174,36 @@ void main() {
       expect(find.text(_tutor), findsWidgets);
       expect(find.text('Dalia Okafor'), findsNothing);
 
-      // the passes stand under their activity, those of before under everything
-      await open(Routes.sessionProducts);
-      final tops = <double>[];
-      for (final (heading, pass) in const [
-        ('Languages', _frenchPass),
-        ('Several activities', _bothPass),
-        ('All activities', _ten),
+      // the passes stand under their activity, those of before under everything: on the page that keeps them, and in the
+      // one catalogue where the studio has turned it on
+      for (final (catalogue, page) in const [
+        (false, Routes.sessionProducts),
+        (true, Routes.sessionProducts),
+        (true, Routes.useCatalogue),
       ]) {
-        for (final text in [find.text(heading), find.textContaining(pass)]) {
-          expect(text, findsWidgets, reason: heading);
-          tops.add(tester.getTopLeft(text.first).dy);
+        await open(Routes.sessionAppointment);
+        await ada.read(workspaceRepositoryProvider)
+            .setFeatureFlags(demoStudioSpaceId, {WorkspaceFeature.useCatalogue.dbKey: catalogue});
+        ada.invalidate(myWorkspacesProvider);
+        await tester.pumpAndSettle();
+        await open(page);
+        final passes = _key('use-catalogue-section-pass');
+        expect(passes, catalogue ? findsOneWidget : findsNothing);
+        final tops = <double>[];
+        for (final (heading, pass) in const [
+          ('Languages', _frenchPass),
+          ('Several activities', _bothPass),
+          ('All activities', _ten),
+        ]) {
+          for (final text in [find.text(heading), find.textContaining(pass)]) {
+            final said = catalogue ? find.descendant(of: passes, matching: text) : text;
+            expect(said, findsWidgets, reason: '$page, $catalogue: $heading');
+            tops.add(tester.getTopLeft(said.first).dy);
+          }
         }
+        expect(tops, [...tops]..sort(), reason: 'each heading over its own passes');
+        expect(tester.takeException(), isNull);
       }
-      expect(tops, [...tops]..sort(), reason: 'each heading over its own passes');
-      expect(tester.takeException(), isNull);
     });
   }
 

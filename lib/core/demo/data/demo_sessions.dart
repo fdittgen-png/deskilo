@@ -226,7 +226,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   demoUseCatalogueOverride(money, (ref, ws) async => [
     for (final p in await ref.read(sessionProductRepositoryProvider).products(ws))
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
-       sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
+       sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name,
+       categoryIds: p.categoryIds),
   ]),
   ..._demoRoomOverrides(money, zone, roomRates),
   ..._demoDeskOverrides(money),
