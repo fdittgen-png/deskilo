@@ -417,7 +417,7 @@
   "@lineSellsService": {
     "description": "Answer to lineSellsQuestion: the line sells a service"
   },
-  "lineSellsHelp": "Without an answer the invoice does not say what it bills.",
+  "lineSellsHelp": "Without an answer the invoice states neither goods nor services.",
   "@lineSellsHelp": {
     "description": "Help under lineSellsQuestion"
   },

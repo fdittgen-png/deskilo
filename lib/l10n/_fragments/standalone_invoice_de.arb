@@ -360,7 +360,7 @@
   "@lineSellsService": {
     "description": "Answer to lineSellsQuestion: the line sells a service"
   },
-  "lineSellsHelp": "Ohne Antwort sagt die Rechnung nicht, was sie berechnet.",
+  "lineSellsHelp": "Ohne Antwort nennt die Rechnung weder Waren noch Dienstleistungen.",
   "@lineSellsHelp": {
     "description": "Help under lineSellsQuestion"
   },
