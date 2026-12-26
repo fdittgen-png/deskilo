@@ -9000,19 +9000,26 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les saisissez vous-même et voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
+Vous avez travaillé sur un projet et vos heures doivent compter pour lui. Vous les mesurez au chronomètre ou les saisissez vous-même, et vous voyez si elles ont été acceptées. La page ne vous montre ni tarif ni client.
 
-<p><img src="images/user-invoicing-project-time.fr.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.fr.bf8f7c9a0.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Temps](https://fdittgen-png.github.io/deskilo/#/time) dans le menu et touchez **Saisir du temps**.
-2. Choisissez le **Projet**. Si vous n'êtes que dans une équipe, il est déjà choisi.
-3. Indiquez le **Jour** et la **Durée**, par exemple « 2 h » ou « 1:30 ». **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé.
-4. Dites sous **Qu’avez-vous fait ?** quel était le travail, puis touchez **Enregistrer**.
+1. Ouvrez [Temps](https://fdittgen-png.github.io/deskilo/#/time) dans le menu et touchez **Démarrer**.
+2. Touchez **Arrêter** quand vous avez fini. Votre temps indique alors **Pas encore enregistré**.
+3. Touchez **Compléter** sur ce temps. Vérifiez le **Projet**, le **Jour** et la **Durée**, et dites sous **Qu’avez-vous fait ?** quel était le travail.
+4. Touchez **Enregistrer**.
+
+Sans chronomètre, touchez **Saisir du temps** à côté de **Mon temps** et remplissez le même formulaire. Indiquez la **Durée**, par exemple « 2 h » ou « 1:30 » ; **Heure de début (facultatif)** garde l'heure à laquelle vous avez commencé. Si vous n'êtes que dans l'équipe d'un seul projet, il est déjà choisi.
 
 **Bon à savoir**
 
+- **Pendant que le chronomètre tourne.** Touchez **Indiquer le projet et le travail** pour dire ce qu'il mesure, ou faites-le plus tard avec **Compléter**.
+- **Le même travail, encore.** **Reprendre** sur un temps, ou sur un événement sous **Mes tâches**, démarre un nouveau chronomètre pour ce travail. Celui qui tourne s'arrête à ce moment et attend comme **Pas encore enregistré**.
+- **Sur cet appareil seulement.** Le chronomètre reste sur l'appareil où vous l'avez démarré et continue quand l'application est fermée. **Démarrer** et **Arrêter** n'ont pas besoin de connexion ; **Enregistrer**, si.
+- **Abandonner** retire définitivement un temps que vous n'avez pas enregistré.
+- **Avant d'enregistrer.** Personne d'autre ne voit ce temps, et il ne compte pas.
 - **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
 - **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
 - **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.

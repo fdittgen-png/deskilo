@@ -904,14 +904,14 @@
   {
    "id": "user-invoicing-project-time",
    "lang": "de",
-   "file": "user-invoicing-project-time.de.b2f8d7b70.jpg",
+   "file": "user-invoicing-project-time.de.bf8f7c9a0.jpg",
    "parts": [],
    "persona": "member",
    "view": "phone",
-   "build": "2f8d7b70",
+   "build": "f8f7c9a0",
    "version": "1.0.3+4",
    "taken": "2026-12-26",
-   "shows": "a member's page Time: one time that waits for a decision, one that came back with the reason, one that was accepted, and their event"
+   "shows": "a member's page Time: Start, a time from the timer that is not saved yet, and under My time one that waits for a decision and one that came back with the reason"
   },
   {
    "id": "user-invoicing-project-waiting",

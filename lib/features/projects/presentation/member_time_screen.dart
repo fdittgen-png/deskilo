@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The page Time (`/time`): a member records their own time on the projects whose team names them, sees whether it was
-// accepted, and finds the events that are theirs. A timer measures it where that is easier. It names no price, no customer and nobody else's work.
+// accepted, and finds the events that are theirs. A timer measures it where that is easier. It names no price, no customer
+// and nobody else's work.
 import 'dart:async';
 
 import 'package:flutter/material.dart';

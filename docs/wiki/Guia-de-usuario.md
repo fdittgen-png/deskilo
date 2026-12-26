@@ -9000,19 +9000,26 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Ha trabajado en un proyecto y sus horas deben contar para él. Las registra usted mismo y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
+Ha trabajado en un proyecto y sus horas deben contar para él. Las mide con el cronómetro o las introduce usted mismo, y ve si se aceptaron. La página no le muestra ninguna tarifa ni ningún cliente.
 
-<p><img src="images/user-invoicing-project-time.es.b2f8d7b70.jpg" width="280"></p>
+<p><img src="images/user-invoicing-project-time.es.bf8f7c9a0.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Tiempo](https://fdittgen-png.github.io/deskilo/#/time) en el menú y toque **Registrar tiempo**.
-2. Elija el **Proyecto**. Si solo está en un equipo, ya está elegido.
-3. Indique el **Día** y la **Duración**, por ejemplo «2 h» o «1:30». **Hora de inicio (opcional)** guarda la hora a la que empezó.
-4. Diga en **¿Qué ha hecho?** cuál fue el trabajo y toque **Guardar**.
+1. Abra [Tiempo](https://fdittgen-png.github.io/deskilo/#/time) en el menú y toque **Empezar**.
+2. Toque **Detener** cuando termine. Su tiempo dice ahora **Aún sin guardar**.
+3. Toque **Completar** en ese tiempo. Compruebe el **Proyecto**, el **Día** y la **Duración**, y diga en **¿Qué ha hecho?** cuál fue el trabajo.
+4. Toque **Guardar**.
+
+Sin cronómetro, toque **Registrar tiempo** junto a **Mi tiempo** y rellene el mismo formulario. Indique la **Duración**, por ejemplo «2 h» o «1:30»; **Hora de inicio (opcional)** guarda la hora a la que empezó. Si solo está en el equipo de un proyecto, ya está elegido.
 
 **Conviene saber**
 
+- **Mientras el cronómetro está en marcha.** Toque **Indicar proyecto y trabajo** para decir qué mide, o hágalo después con **Completar**.
+- **El mismo trabajo otra vez.** **Continuar** en un tiempo, o en un evento de **Mis tareas**, empieza un cronómetro nuevo para ese trabajo. El que está en marcha termina en ese momento y espera como **Aún sin guardar**.
+- **Solo en este dispositivo.** El cronómetro se queda en el dispositivo en el que lo empezó y sigue con la aplicación cerrada. **Empezar** y **Detener** no necesitan conexión; **Guardar**, sí.
+- **Descartar** elimina para siempre un tiempo que no ha guardado.
+- **Antes de guardar.** Nadie más ve ese tiempo, y no cuenta.
 - **Quién puede registrar.** **Tiempo** está en el menú mientras **Tiempo de los miembros** esté activado en [Funciones](https://fdittgen-png.github.io/deskilo/#/features), para quien tiene el derecho **Anotar el propio tiempo en proyectos**. El formulario ofrece los proyectos abiertos cuyo equipo le nombra. Si dice que falta su tarifa, pregunte a quien lleva el proyecto.
 - **Lo que el formulario rechaza.** Un día que aún no ha llegado, un día fuera de las fechas del proyecto y más de 24 horas en una entrada. Lo dice en el campo, antes de enviar nada.
 - **Hasta que se acepta.** En **Mi tiempo** dice **A la espera de una decisión**; **Retirar** se lo devuelve. Un tiempo rechazado, o que nadie responde en siete días, también vuelve a usted: dice **Aún no cuenta: corríjalo o quítelo**, con el motivo si se dio alguno. Toque **Corregir y volver a enviar** o **Quitar**: hasta entonces no cuenta.

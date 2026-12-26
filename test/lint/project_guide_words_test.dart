@@ -72,6 +72,14 @@ void main() {
     test('the guides name what a member and a decider press for time on a project ($language)', () {
       final l10n = lookupAppLocalizations(locale);
       final own = [
+        l10n.commonStart,
+        l10n.devicesUsbStop,
+        l10n.memberTimerUnsaved,
+        l10n.memberTimerFinish,
+        l10n.memberTimerDescribe,
+        l10n.memberTimerContinue,
+        l10n.memberTimeTasks,
+        l10n.biEditorDiscard,
         l10n.memberTimeRecord,
         l10n.projectsKindProject,
         l10n.calendarDay,
