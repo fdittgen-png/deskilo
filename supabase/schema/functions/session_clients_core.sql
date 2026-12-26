@@ -33,7 +33,8 @@ begin
               cross join lateral (select public.session_person_name(m)
                                            as name) n
              where m.workspace_id = p_workspace_id and public.session_bookable(p_workspace_id, m.id) and n.name ilike '%' || v_query || '%'
-               and (v_all or public.session_client_is_mine(p_workspace_id, m.id))
+               and ((v_all and (m.status <> 'customer' or public.session_books_for_anyone(p_workspace_id)))
+                    or public.session_client_is_mine(p_workspace_id, m.id))
              order by lower(n.name), m.id
              limit 20) c), '[]'::jsonb);
 end;

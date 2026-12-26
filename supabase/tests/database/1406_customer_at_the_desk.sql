@@ -195,9 +195,10 @@ select is(current_setting('t.page_before') || ' | ' || pg_temp.page(1), 'Mona Ro
 select is(pg_temp.finds(4, 'rocher'), 'Mona Rocher, Nadia Rocher, Rita Rocher',
           'the desk finds the client it made and both customers, by the person''s name: not the archived one, the one met once, the company, the paused one or the one who left');
 select is(pg_temp.finds(4, 'conseil'), 'nobody', 'nor is a person found by the company they are invoiced as');
-select is(pg_temp.finds(5, 'rocher'), 'Mona Rocher, Nadia Rocher, Rita Rocher', 'whoever reads the directory finds the same persons');
+select is(pg_temp.finds(5, 'rocher') || ' | ' || pg_temp.finds(5, 'person 2'), 'Mona Rocher | Person 2',
+          'whoever reads the directory and books for nobody finds the active members as before, and none of the customers');
 select is((select string_agg(distinct k, ',' order by k) from jsonb_array_elements(pg_temp.search(5, 'rocher')::jsonb) c, jsonb_object_keys(c) k),
-          'last_with_me,member_id,name', 'and reads their name, nothing of the billing record');
+          'last_with_me,member_id,name', 'and reads a name, nothing more');
 select is(pg_temp.book(5, 1002, 701, 'rita'), 'ERR DKN01', 'finding them books nothing: Dirk may not');
 select is(pg_temp.finds(8, 'rocher'), 'ERR DKN01', 'a member without the right searches nobody');
 select is(pg_temp.finds(6, 'rocher'), 'ERR DKN01', 'nor does the owner of another business');

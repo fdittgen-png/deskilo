@@ -9,7 +9,7 @@
 -- is refused it; with the sessions off nothing is exposed. The answers follow the workspace's disclosure settings: a
 -- name it does not disclose is neither shown nor searched on. Rolled back.
 begin;
-select plan(42);
+select plan(43);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00052560' || lpad(n::text, 4, '0'))::uuid;
@@ -221,16 +221,23 @@ insert into r values ('find', pg_temp.call(2, 'find_clients', '{"name": "cla"}')
 select is(format('%s %s', pg_temp.got(r.v), r.v -> 'data' -> 'items' -> 0 ->> 'member_id'),
           format('completed: %s', pg_temp.u(203)), 'disclosed, Ana finds Clara, her client') from r where k = 'find';
 select is(r.v -> 'data' -> 'items' -> 0 ->> 'name', 'Clara Petit', 'and her name, as disclosed') from r where k = 'find';
--- two customers added for an invoice, one of them archived
+-- two customers added for an invoice, one of them archived, and a member of the same name who never came to Ana
+insert into public.members (id, workspace_id, user_id, status, managed_name) values
+  (pg_temp.u(213), pg_temp.u(101), null, 'active', 'Mona Rocher');
 insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy)
 select pg_temp.u(n), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked' from generate_series(211, 212) n;
 insert into public.billing_parties (member_id, workspace_id, first_name, last_name, archived_at) values
   (pg_temp.u(211), pg_temp.u(101), 'Nadia', 'Rocher', null), (pg_temp.u(212), pg_temp.u(101), 'Alix', 'Rocher', now());
 insert into r values ('customers', pg_temp.call(1, 'find_clients', '{"name": "rocher"}'));
-select is((select string_agg(c ->> 'name', ', ') from jsonb_array_elements(r.v -> 'data' -> 'items') c), 'Nadia Rocher',
-          'the owner''s assistant finds a customer of the invoices, and not the archived one') from r where k = 'customers';
+select is((select string_agg(c ->> 'name', ', ') from jsonb_array_elements(r.v -> 'data' -> 'items') c), 'Mona Rocher, Nadia Rocher',
+          'the owner''s assistant finds the member and the customer of the invoices, and not the archived one') from r where k = 'customers';
 select is(jsonb_array_length(pg_temp.call(2, 'find_clients', '{"name": "rocher"}') -> 'data' -> 'items'), 0,
-          'Ana''s finds neither: they never came to her');
+          'Ana''s finds none of them: they never came to her');
+update public.workspaces set role_permissions = '{"member": ["makeReservations", "bookOwnAppointments", "viewDirectory"]}' where id = pg_temp.u(101);
+insert into r values ('directory', pg_temp.call(2, 'find_clients', '{"name": "rocher"}'));
+update public.workspaces set role_permissions = '{"member": ["makeReservations", "bookOwnAppointments"]}' where id = pg_temp.u(101);
+select is((select string_agg(c ->> 'name', ', ') from jsonb_array_elements(r.v -> 'data' -> 'items') c), 'Mona Rocher',
+          'with the right to see the directory it finds the member, and still not the customer') from r where k = 'directory';
 update public.mcp_disclosure_maximum set optional_fields = '{}';
 update public.workspace_mcp_policies set optional_fields = '{}' where workspace_id = pg_temp.u(101);
 update public.mcp_connection_scopes set optional_fields = '{}' where workspace_id = pg_temp.u(101);

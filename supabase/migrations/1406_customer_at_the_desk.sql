@@ -9,6 +9,8 @@
 --
 --   * session_bookable says whom the business may book into a class or an appointment. The search, the customers page, the
 --     booking and everything the desk does for a person afterwards ask it.
+--   * A customer is no part of the directory: the search finds one for whoever books for anyone, and for a teacher whose own
+--     client they are. The right to see the directory finds the active members, as before, and no customer.
 --   * session_person_name says what that person is called, wherever a booked person is named.
 --
 -- Being booked by the business is no membership: a customer gets no login, no role, no place in the directory, no desk, no
@@ -131,6 +133,23 @@ begin
     end if;
     execute v_def;
   end loop;
+end
+$patch$;
+
+-- The search: the right to see the directory reaches the active members only. Whoever has it and books for nobody could not
+-- book a customer either.
+do $patch$
+declare
+  v_def text;
+begin
+  v_def := pg_temp.replace_all(pg_get_functiondef('public.session_clients_core(uuid, text)'::regprocedure),
+    $o$and (v_all or public.session_client_is_mine(p_workspace_id, m.id))$o$,
+    $n$and ((v_all and (m.status <> 'customer' or public.session_books_for_anyone(p_workspace_id)))
+                    or public.session_client_is_mine(p_workspace_id, m.id))$n$, 1);
+  if v_def is null then
+    raise exception '1406: the reach of session_clients_core is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
 end
 $patch$;
 
