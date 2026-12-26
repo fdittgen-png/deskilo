@@ -320,6 +320,7 @@ const List<ExportSource> workspaceExportSources = [
       'decision',
       'decided_by_system',
       'decided_at',
+      'reason',
     },
   ),
   ExportSource(

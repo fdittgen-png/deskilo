@@ -115,6 +115,7 @@ Future<void> exportWorkspaceExcel(
                     accept: x.accept,
                     bySystem: x.decidedBySystem,
                     at: x.decidedAt,
+                    reason: x.reason,
                   ),
               ],
           },
