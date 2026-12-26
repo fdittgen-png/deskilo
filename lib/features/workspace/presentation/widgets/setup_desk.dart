@@ -210,7 +210,7 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
                             key: ValueKey('setup-desk-page|${ready ? 'ready' : now ?? ''}'),
                             child: BesidePageTitle(
                               shown: shown && open != null && page != null,
-                              child: ready ? _readyPage(plan!.goal!.goal) : page ?? const Scaffold(body: LoadingView()),
+                              child: ready && _workspaceId != null ? _readyPage(_workspaceId!, plan!.goal!) : page ?? const Scaffold(body: LoadingView()),
                             ),
                           ),
                         ),
@@ -251,17 +251,16 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
   };
 
   /// The page beside the list once every step before [goal] is settled.
-  Widget _readyPage(SetupGoal goal) => Scaffold(
+  Widget _readyPage(String workspaceId, SetupFirstGoal goal) => Scaffold(
     body: SafeArea(
       child: Padding(
         padding: AppSpacing.lgAll,
         child: Align(
           alignment: AlignmentDirectional.topStart,
           child: SetupReadyCard(
+            workspaceId: workspaceId,
             goal: goal,
-            onReturn: () {
-              if (_workspaceId case final id?) ref.invalidate(workspaceSetupStatusProvider(id));
-            },
+            onReturn: () => ref.invalidate(workspaceSetupStatusProvider(workspaceId)),
           ),
         ),
       ),

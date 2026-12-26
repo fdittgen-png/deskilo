@@ -30959,6 +30959,11 @@
       }
     }
   },
+  "setupGoalCanAppointment": "Ya puede recibir su primera cita.",
+  "setupGoalCanClass": "Ya puede recibir la primera reserva de una clase.",
+  "setupGoalCanFee": "Ya puede cobrar la primera cuota de socio.",
+  "setupGoalCanInvoice": "Ya puede hacer su primera factura.",
+  "setupGoalCanPlace": "Ya puede recibir su primera reserva.",
   "setupGoalChange": "Cambiar",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -30967,6 +30972,7 @@
   "setupGoalOpenCalendar": "Abrir el calendario",
   "setupGoalOpenPlan": "Abrir el plano",
   "setupGoalReady": "Todo está listo",
+  "setupGoalUnchecked": "No se pudo comprobar",
   "setupGrowBooksAccrual": "Los ingresos cuentan al facturarse.",
   "setupGrowBooksCash": "Los ingresos cuentan al cobrarse.",
   "setupGrowBooksCurrency": "Los importes se llevan en {currency}.",
@@ -31061,6 +31067,22 @@
   "setupKioskNone": "Todavía no hay ninguna cuenta de quiosco.",
   "setupKioskPick": "Cuenta de la tableta",
   "setupKioskSaveFailed": "No se ha podido configurar el quiosco. Inténtelo de nuevo.",
+  "setupLacksClass": "Todavía no hay ninguna clase que se pueda reservar.",
+  "setupLacksCustomer": "Todavía no hay ningún cliente.",
+  "setupLacksFee": "Ninguna membresía tiene cuota todavía.",
+  "setupLacksFreeTime": "No hay ningún hueco libre que se pueda reservar.",
+  "setupLacksHours": "Todavía nadie tiene horario de trabajo.",
+  "setupLacksIdentity": "Falta su dirección o su número de empresa.",
+  "setupLacksOpenDay": "No se puede reservar ningún día de apertura.",
+  "setupLacksPayingMember": "Todavía nadie tiene una membresía con cuota.",
+  "setupLacksPlace": "No se puede reservar ningún puesto.",
+  "setupLacksPlaceInClass": "Todas las clases están completas.",
+  "setupLacksPrice": "Falta un precio.",
+  "setupLacksRoom": "Falta una sala.",
+  "setupLacksService": "Ningún servicio se ofrece con cita.",
+  "setupLacksTeacher": "La próxima clase no tiene profesor.",
+  "setupLacksVat": "La pregunta sobre el IVA sigue abierta.",
+  "setupLacksWhoOffers": "Todavía nadie ofrece este servicio.",
   "setupLaunchAnswers": "Sus respuestas",
   "@setupLaunchAnswers": {
     "description": "#2876 setup launch: setupLaunchAnswers"

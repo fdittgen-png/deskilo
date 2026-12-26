@@ -30959,6 +30959,11 @@
       }
     }
   },
+  "setupGoalCanAppointment": "Può ricevere il Suo primo appuntamento.",
+  "setupGoalCanClass": "Può ricevere la prima prenotazione di una lezione.",
+  "setupGoalCanFee": "Può addebitare la prima quota associativa.",
+  "setupGoalCanInvoice": "Può scrivere la Sua prima fattura.",
+  "setupGoalCanPlace": "Può ricevere la Sua prima prenotazione.",
   "setupGoalChange": "Cambia",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
@@ -30967,6 +30972,7 @@
   "setupGoalOpenCalendar": "Apri il calendario",
   "setupGoalOpenPlan": "Apri la pianta",
   "setupGoalReady": "È tutto pronto",
+  "setupGoalUnchecked": "Impossibile verificare",
   "setupGrowBooksAccrual": "I ricavi contano alla fatturazione.",
   "setupGrowBooksCash": "I ricavi contano all'incasso.",
   "setupGrowBooksCurrency": "Gli importi sono tenuti in {currency}.",
@@ -31061,6 +31067,22 @@
   "setupKioskNone": "Ancora nessun account chiosco.",
   "setupKioskPick": "Account del tablet",
   "setupKioskSaveFailed": "Non è stato possibile configurare il chiosco. Riprovi.",
+  "setupLacksClass": "Non c’è ancora nessuna lezione prenotabile.",
+  "setupLacksCustomer": "Non c’è ancora nessun cliente.",
+  "setupLacksFee": "Nessuna iscrizione ha ancora una quota.",
+  "setupLacksFreeTime": "Nessun orario libero è prenotabile.",
+  "setupLacksHours": "Nessuno ha ancora un orario di lavoro.",
+  "setupLacksIdentity": "Manca il Suo indirizzo o il Suo numero di impresa.",
+  "setupLacksOpenDay": "Nessun giorno di apertura è prenotabile.",
+  "setupLacksPayingMember": "Nessuno ha ancora un’iscrizione con quota.",
+  "setupLacksPlace": "Nessuna postazione è prenotabile.",
+  "setupLacksPlaceInClass": "Tutte le lezioni sono al completo.",
+  "setupLacksPrice": "Manca un prezzo.",
+  "setupLacksRoom": "Manca una sala.",
+  "setupLacksService": "Nessun servizio è offerto su appuntamento.",
+  "setupLacksTeacher": "La prossima lezione non ha un insegnante.",
+  "setupLacksVat": "La domanda sull’IVA è ancora aperta.",
+  "setupLacksWhoOffers": "Nessuno offre ancora questo servizio.",
   "setupLaunchAnswers": "Le Sue risposte",
   "@setupLaunchAnswers": {
     "description": "#2876 setup launch: setupLaunchAnswers"

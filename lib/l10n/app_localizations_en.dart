@@ -58754,6 +58754,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get setupGoalCanAppointment => 'You can take your first appointment.';
+
+  @override
+  String get setupGoalCanClass => 'You can take your first class booking.';
+
+  @override
+  String get setupGoalCanFee => 'You can charge your first membership fee.';
+
+  @override
+  String get setupGoalCanInvoice => 'You can write your first invoice.';
+
+  @override
+  String get setupGoalCanPlace => 'You can take your first booking.';
+
+  @override
   String get setupGoalChange => 'Change';
 
   @override
@@ -58767,6 +58782,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupGoalReady => 'Everything is ready';
+
+  @override
+  String get setupGoalUnchecked => 'Could not be checked';
 
   @override
   String get setupGrowBooksAccrual => 'Income counts when it is invoiced.';
@@ -59127,6 +59145,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupKioskSaveFailed =>
       'The kiosk could not be set up. Try again.';
+
+  @override
+  String get setupLacksClass => 'No coming class can be booked yet.';
+
+  @override
+  String get setupLacksCustomer => 'There is no customer yet.';
+
+  @override
+  String get setupLacksFee => 'No membership has a fee yet.';
+
+  @override
+  String get setupLacksFreeTime => 'No free time can be booked.';
+
+  @override
+  String get setupLacksHours => 'Nobody has working hours yet.';
+
+  @override
+  String get setupLacksIdentity => 'Your address or your number is missing.';
+
+  @override
+  String get setupLacksOpenDay => 'No open day can be booked.';
+
+  @override
+  String get setupLacksPayingMember =>
+      'Nobody has a membership with a fee yet.';
+
+  @override
+  String get setupLacksPlace => 'No place can be booked.';
+
+  @override
+  String get setupLacksPlaceInClass => 'Every class is full.';
+
+  @override
+  String get setupLacksPrice => 'A price is missing.';
+
+  @override
+  String get setupLacksRoom => 'A room is missing.';
+
+  @override
+  String get setupLacksService => 'No service is offered as an appointment.';
+
+  @override
+  String get setupLacksTeacher => 'The next class has no teacher.';
+
+  @override
+  String get setupLacksVat => 'The question about VAT is open.';
+
+  @override
+  String get setupLacksWhoOffers => 'Nobody offers this service yet.';
 
   @override
   String get setupLaunchAnswers => 'Your answers';

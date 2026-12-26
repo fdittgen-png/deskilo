@@ -23,8 +23,10 @@ import '../../providers/business_kind_providers.dart';
 import '../../providers/kept_setup_steps.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../setup_step_words.dart';
 import 'sample_data_card.dart';
 import 'setup_advanced_settings.dart';
+import 'setup_goal_answer_line.dart';
 import 'setup_guide_rows.dart';
 import 'setup_no_invoicing_banner.dart';
 import 'setup_return_bar.dart';
@@ -88,7 +90,11 @@ class SetupGuideList extends ConsumerWidget {
         beside: beside,
       ),
       AsyncError(:final error) => _Unavailable(
-        child: ReadFailureBanner(key: const ValueKey('setup-guide-unavailable'), error: error, onRetry: reload),
+        child: SetupStatusUnread(
+          bannerKey: const ValueKey('setup-guide-unavailable'),
+          error: error,
+          onRetry: reload,
+        ),
       ),
       _ => const LoadingView(),
     };
@@ -139,16 +145,25 @@ class _GuideList extends ConsumerWidget {
               children: [
                 if (beside != null) _PaneTitle(text: l10n.setupGuideTitle),
                 if (goal != null) SetupGoalHeading(goal: goal),
+                if (_answerAbove case final answer?)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: SetupGoalAnswerLine(workspaceId: workspaceId, goal: goal!.goal, answer: answer),
+                  ),
                 if (next != null)
                   SetupNextCard(
                     step: next,
+                    missing: switch (goal?.can) {
+                      final answer? when plan.repairs != null => setupGoalAnswerWords(l10n, goal!.goal, answer),
+                      _ => null,
+                    },
                     neededFor: plan.waitsForNext,
                     selected: beside?.open == 'step/${next.step}',
                     onOpen: () => _open(context, next),
                     onKeep: () => _act(context, ref, next),
                   ),
                 if (goal != null && plan.ready && !(beside?.readyShown ?? false))
-                  SetupReadyCard(goal: goal.goal, onReturn: reload),
+                  SetupReadyCard(workspaceId: workspaceId, goal: goal, onReturn: reload),
                 for (final s in plan.othersOfGoal) _row(context, ref, s),
                 _fold(context, ref, (
                   id: 'later',
@@ -182,6 +197,11 @@ class _GuideList extends ConsumerWidget {
       ),
     );
   }
+
+  /// What is said about the goal above the card of the step to do now: nothing
+  /// where that step repairs what is missing, since its card says it, and
+  /// nothing without such a step, since the last card does.
+  SetupGoalAnswer? get _answerAbove => plan.next == null || plan.repairs != null ? null : plan.goal?.can;
 
   /// One step as a row, with what it offers.
   Widget _row(BuildContext context, WidgetRef ref, SetupStepStatus step) => SetupStepRow(

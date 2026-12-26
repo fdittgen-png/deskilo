@@ -23,6 +23,7 @@ import '../../providers/overview_new_actions.dart';
 import '../../providers/workspace_providers.dart';
 import '../setup_step_values.dart';
 import '../setup_step_words.dart';
+import 'setup_goal_answer_line.dart';
 
 /// The first goal as the heading of the list, and under it the only counter.
 class SetupGoalHeading extends StatelessWidget {
@@ -71,7 +72,8 @@ String _line(BuildContext context, WidgetRef ref, SetupStepStatus step) => setup
 
 /// The step to do now: what it is about and the button that opens it, or for
 /// the usual values a yes and a way to change them. With its page open beside
-/// the list it is marked as the chosen one and offers no way to open it.
+/// the list it is marked as the chosen one and offers no way to open it. When
+/// it repairs what the goal lacks, the card begins with [missing].
 class SetupNextCard extends ConsumerWidget {
   const SetupNextCard({
     required this.step,
@@ -79,10 +81,14 @@ class SetupNextCard extends ConsumerWidget {
     required this.selected,
     required this.onOpen,
     required this.onKeep,
+    this.missing,
     super.key,
   });
 
   final SetupStepStatus step;
+
+  /// What the goal lacks until this step is done, in one sentence.
+  final String? missing;
 
   /// The step of the goal that waits for this one, if it is not itself one.
   final SetupStepStatus? neededFor;
@@ -96,7 +102,8 @@ class SetupNextCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final usual = SetupStepActions.offerFor(step) == SetupStepOffer.keep;
+    // a yes to the usual values does not bring what is missing
+    final usual = missing == null && SetupStepActions.offerFor(step) == SetupStepOffer.keep;
     final waits = setupStepWaitsLine(l10n, step);
     // the example is for who is not in the demo already, and where it is on
     final example =
@@ -143,9 +150,14 @@ class SetupNextCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (missing case final words?) ...[
+              Text(words, key: const ValueKey('setup-goal-answer'), style: theme.textTheme.titleMedium),
+              const SizedBox(height: AppSpacing.sm),
+            ],
             Text(l10n.setupStepTitle(step.step), style: theme.textTheme.titleLarge),
             const SizedBox(height: AppSpacing.xs),
-            Text(_line(context, ref, step)),
+            // "Done" beside what is missing would say the opposite
+            if (missing == null || !step.settled) Text(_line(context, ref, step)),
             if (neededFor case final then?)
               Text(
                 l10n.setupStepNeededFor(l10n.setupStepTitle(then.step)),
@@ -165,10 +177,12 @@ class SetupNextCard extends ConsumerWidget {
 }
 
 /// The card once every step before the goal is settled: the one button that
-/// does what the goal is about.
+/// does what the goal is about, or, when the goal cannot be done or nobody could
+/// check it, what is said about that instead.
 class SetupReadyCard extends ConsumerStatefulWidget {
-  const SetupReadyCard({required this.goal, required this.onReturn, super.key});
-  final SetupGoal goal;
+  const SetupReadyCard({required this.workspaceId, required this.goal, required this.onReturn, super.key});
+  final String workspaceId;
+  final SetupFirstGoal goal;
 
   /// Called when the person is back from doing it, to read the guide again.
   final VoidCallback onReturn;
@@ -198,7 +212,7 @@ class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final (label, run) = _act(context, l10n);
+    final goal = widget.goal;
     return Card(
       key: const ValueKey('setup-guide-ready'),
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -209,19 +223,34 @@ class _SetupReadyCardState extends ConsumerState<SetupReadyCard> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.setupGoalReady, style: theme.textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.sm),
-            FilledButton(key: const ValueKey('setup-guide-ready-act'), onPressed: run, child: Text(label)),
+            ...switch (goal.can) {
+              // an older server does not say it: the steps are all there is to go by
+              null => _can(context, l10n.setupGoalReady),
+              final SetupGoalCan can => _can(context, setupGoalAnswerWords(l10n, goal.goal, can)),
+              final answer => [
+                SetupGoalAnswerLine(workspaceId: widget.workspaceId, goal: goal.goal, answer: answer),
+              ],
+            },
           ],
         ),
       ),
     );
   }
 
+  /// That the goal can be done, in [words], and the button that does it.
+  List<Widget> _can(BuildContext context, String words) {
+    final (label, run) = _act(context, context.l10n);
+    return [
+      Text(words, style: Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height: AppSpacing.sm),
+      FilledButton(key: const ValueKey('setup-guide-ready-act'), onPressed: run, child: Text(label)),
+    ];
+  }
+
   /// The act of the goal and its name. The new invoice is the line of the New
   /// menu; who may not write one is led to the invoices instead.
   (String, VoidCallback) _act(BuildContext context, AppLocalizations l10n) {
-    switch (widget.goal) {
+    switch (widget.goal.goal) {
       case SetupGoal.invoice:
         final create = ref
             .watch(overviewNewActionsProvider)(context, ref)

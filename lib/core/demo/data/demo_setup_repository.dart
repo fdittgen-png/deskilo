@@ -18,6 +18,7 @@ import '../demo_spaces.dart' show DemoSpaceKey;
 import '../seed/demo_session_seed.dart' show demoSessionSetupEvidence;
 import '../seed/demo_setup_status.dart';
 import 'book_profile_repository.dart';
+import 'demo_goal_ready.dart';
 import 'demo_money.dart';
 import 'event_repository.dart';
 import 'floor_plan_repository.dart';
@@ -129,13 +130,29 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
     final row = rows.workspaces.where((w) => w.id == workspaceId).firstOrNull;
     final sources = spaces[workspaceId] ?? sourcesOf?.call(workspaceId);
     if (row == null || sources == null) return const SetupStatus();
-    return demoSetupStatus(
+    final ready = await _demoSetupEvidence(row, sources);
+    final status = demoSetupStatus(
       row.featureFlags,
       country: row.countryCode,
-      ready: await _demoSetupEvidence(row, sources),
+      ready: ready,
       acknowledged: {...?_acknowledged[workspaceId]},
       kind: kindOf?.call(workspaceId),
       reached: _reachedGoals(workspaceId, sources.money),
+    );
+    final first = status.firstGoal;
+    if (first == null || first.reached) return status;
+    return SetupStatus(
+      steps: status.steps,
+      milestones: status.milestones,
+      firstGoal: first.answered(
+        demoGoalAnswer(first.goal, (
+          id: workspaceId,
+          money: sources.money,
+          members: _activeMembers(workspaceId, sources),
+          ready: ready,
+          asksVat: status.steps.any((s) => s.step == 'vat' && s.state != SetupStepState.notApplicable),
+        )),
+      ),
     );
   }
 
@@ -215,12 +232,15 @@ Map<String, bool> _rowEvidence(Workspace w, List<int> openWeekdays) {
   };
 }
 
+/// The active members of the space [id].
+List<Member> _activeMembers(String id, DemoSetupSources s) => [
+  for (final m in [s.space.myMember, ...s.space.otherMembers])
+    if (m.workspaceId == id && m.status == MemberStatus.active) m,
+];
+
 /// What the space's members, plan, bookings, money and rules hold.
 Map<String, bool> _fixtureEvidence(String id, DemoSetupSources s) {
-  final members = [
-    for (final m in [s.space.myMember, ...s.space.otherMembers])
-      if (m.workspaceId == id && m.status == MemberStatus.active) m,
-  ];
+  final members = _activeMembers(id, s);
   final money = s.money;
   return {
     'places': _placesReady(id, s),
