@@ -4,5 +4,5 @@
 # kiosk, the business's own day, a member back from a pause on the first, the use of the month that is over, zero only for an
 # active member. The planned expenses run in the order of the businesses, each schedule on its own. pgTAP 918, 425, 682, 954
 # and 1365 run them.
-sweep_billing_invoices@1428
-sweep_expense_schedules@1428
+sweep_billing_invoices@1430
+sweep_expense_schedules@1430

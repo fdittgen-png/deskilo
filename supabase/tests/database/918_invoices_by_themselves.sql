@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1428: a business that lets the app issue its invoices gets every one of them on the day it chose.
+-- 1430: a business that lets the app issue its invoices gets every one of them on the day it chose.
 --  * the months due, for every day of 36 months with 0, 1, 3 and 28 days before the month: each comes up on its day, and with
 --    five nights left out around that day it still does; nothing of the past, nothing for a day looked through already;
 --  * a customer without an address between two others stops nobody, stands in the list with the reason, and is issued once in
@@ -11,7 +11,7 @@
 --    only when whoever issues invoices starts the run;
 --  * what was not issued is read by whoever issues invoices, and goes with the person it is about. Rolled back.
 begin;
-select plan(77);
+select plan(81);
 
 -- ── the months due, without a clock ──
 -- The months of 36 that never came up when a run looked every night but the nights left out: p_out nights around the day of
@@ -301,6 +301,27 @@ select is(pg_temp.night() || ' ' || pg_temp.used(104), '1 2 2', 'with the addres
 select is(pg_temp.night() || ' ' || pg_temp.used(104) || pg_temp.refusals(104), '0 2 2', 'once');
 select is((select started_on = date_trunc('month', public.workspace_today(workspace_id))::date - 1 from public.billing_runs where workspace_id = pg_temp.u(104)), true,
   'no run moves the day the business started');
+
+-- ── the right of the night run ends with the business ──
+-- What the run may read while the row of a business is written, for a customer of each of the first and the third business.
+create function pg_temp.reach() returns trigger language plpgsql as $f$
+begin
+  perform set_config('r.reach', concat_ws(' ', nullif(current_setting('r.reach', true), ''), right(new.workspace_id::text, 3) || ':'
+    || case when public.may_view_member_finances(pg_temp.u(202)) then '101' else '' end
+    || case when public.may_view_member_finances(pg_temp.u(232)) then '103' else '' end), true);
+  if new.workspace_id = pg_temp.u(102) then raise exception 'synthetic' using errcode = 'XX000'; end if;
+  return new;
+end $f$;
+create trigger synthetic_reach before insert on public.billing_runs for each row
+  when (new.workspace_id in ('00000000-0000-4000-8000-000056190101', '00000000-0000-4000-8000-000056190102', '00000000-0000-4000-8000-000056190103'))
+  execute function pg_temp.reach();
+select is(pg_temp.night() || ' ' || current_setting('r.reach'), '0 101:101 103:103', 'in the night each business is read while its own run is on, and by no other; what the one that failed did is undone');
+select is(coalesce(current_setting('deskilo.billing_run', true), ''), '', 'after the last one nothing is left of it, a business that failed among them');
+drop trigger synthetic_reach on public.billing_runs;
+do $$ begin perform set_config('deskilo.billing_run', pg_temp.u(101)::text, true); end $$;
+select is(public.may_view_member_finances(pg_temp.u(202)) || ' ' || public.may_view_member_finances(pg_temp.u(232)), 'true false', 'the run of one business does not read another');
+select is(pg_temp.run_as(4, format('select public.may_view_member_finances(%L)::text', pg_temp.u(202))), 'false', 'and a person who is signed in gains nothing by it');
+do $$ begin perform set_config('deskilo.billing_run', '', true); end $$;
 
 -- ── whoever calls ──
 select is(public.may_view_member_finances(pg_temp.u(202)), false, 'after the run nobody without a session reads the figures of a customer');
