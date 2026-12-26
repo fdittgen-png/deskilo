@@ -146,13 +146,13 @@ Sie möchten einen Ort, der antwortet: Braucht mich heute etwas?
 
 **Schritte**
 
-1. Öffnen Sie [Was auf Sie wartet](app:/attention) über das Menü. In der Übersicht zeigt **Zu erledigen** die ersten fünf Zeilen, und „Alle (n)“ öffnet die ganze Liste.
+1. Öffnen Sie [Was auf Sie wartet](app:/attention) über das Menü. In der Übersicht zeigt **Zu erledigen** die ersten fünf Zeilen und sagt, wie viele Aufgaben das sind („5 von 6 Aufgaben“); „Alle 6 ansehen“ öffnet die ganze Liste.
 2. Lesen Sie die Zusammenfassung oben („3 Sachen warten auf Sie“), dann die Zeilen unter ihren Überschriften: **Geld, das abfließt**, **Eine Person wartet**, **Arbeit, die wartet**, **Ein Monat, der schließt**, **Einrichtung, die nicht tut, was sie sagt** und zuletzt **Für Sie**. Jede Überschrift zeigt, wie viele Zeilen sie hat. Die teuersten Verzögerungen kommen zuerst, und unter einer Überschrift kommt zuerst, was überfällig ist oder am längsten wartet.
 3. Tippen Sie auf eine Zeile, um sie zu erledigen: Sie öffnet den Bildschirm, auf dem die Arbeit getan wird.
 
 **Gut zu wissen**
 
-- Dieser Bildschirm existiert nur, wenn Ihr Workspace die Funktion **Was auf Sie wartet** eingeschaltet hat; ohne sie führt die Adresse zurück zur Startseite, und die Übersicht zeigt ihre ersten Zeilen ohne „Alle (n)“.
+- Dieser Bildschirm existiert nur, wenn Ihr Workspace die Funktion **Was auf Sie wartet** eingeschaltet hat; ohne sie führt die Adresse zurück zur Startseite, und die Übersicht zeigt ihre ersten Zeilen ohne „Alle ansehen“.
 - Eine Zeile steht für eine Art von Arbeit: „2 Beitrittsanfragen annehmen“ ist eine Zeile für zwei Personen, während jede zu bestätigende Anfrage eine eigene Zeile ist. Wartet nichts, sagt der Bildschirm **Nichts wartet auf Sie**.
 - Sie sehen nur die Arbeit, die Sie tun dürfen: Eine Zeile verlangt, dass ihre Funktion eingeschaltet ist, und die Berechtigung des Bildschirms, den sie öffnet. Neben den zu bestätigenden Anfragen und den Personen, die beitreten möchten, sammelt die Liste Geld (Einkaufsbelege zur Entscheidung, noch unbezahlte Kursplätze, Bankbewegungen zum Zuordnen, Umsatzsteuererklärungen zum Einreichen, Abrechnungsberichte und Lieferanten-E-Rechnungen zum Ansehen, das „Zu erledigen“ der Rechnungsstellung), Lager (Artikel am Meldebestand, Zählungen zum Genehmigen oder Durchführen, Umlagerungen zum Empfangen) und Personen (Anfragen zu personenbezogenen Daten, Verknüpfungen, die andere Unternehmen angefragt haben).
 - **Für Sie** ist Ihre eigene Arbeit in diesem Unternehmen, nach allem, worauf das Unternehmen wartet: ein Ihnen angebotener Kursplatz, den Sie annehmen, bevor das Angebot endet (öffnet die Kurse); eine Ihrer Buchungen ohne Antwort (öffnet die Buchungsseite, die den Server erneut fragt); Ihre noch zu zahlenden Belege dieses Unternehmens, wobei der zuerst fällige bestimmt, wo die Zeile steht (öffnet Ihre Finanzen für dieses Unternehmen); Nachrichtenanfragen zum Annehmen oder Ignorieren (öffnen Ihre Nachrichten); und Ihr Assistentenzugang, der bald endet. Ein Mitglied ohne weitere Berechtigung sieht nur diesen Abschnitt.

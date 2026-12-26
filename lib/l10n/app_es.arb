@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Un proveedor de pagos en línea",
   "localSlotRecommended": "Recomendado",
   "localSlotSite": "Al menos una sede",
+  "mailAddressEnterAction": "Introducir la dirección de correo",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "La dirección {address} no está completa",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "El propio cliente mantiene su dirección de correo, en su cuenta",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "una dirección o la carta adjunta no era válida",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -20932,7 +20949,8 @@
   "overviewAppointmentsAhead": "{days, plural, one{Citas de hoy} other{Citas, próximos {days} días}}",
   "overviewAppointmentsDefinition": "Las citas que tienen lugar hoy y los días siguientes. Una cancelada no cuenta.",
   "overviewAppointmentsTitle": "Próximas citas",
-  "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
+  "overviewAttentionAll": "{count, plural, one{Ver la lista} other{Ver las {count}}}",
+  "overviewAttentionShown": "Se {shown, plural, one{muestra {shown}} other{muestran {shown}}} de {count, plural, one{{count} tarea} other{{count} tareas}}",
   "overviewClassPlacesAhead": "Plazas reservadas, {days, plural, one{próximo {days} día} other{próximos {days} días}}",
   "overviewClassPlacesDefinition": "Las clases previstas {days, plural, one{del próximo {days} día} other{de los próximos {days} días}}, hoy incluido: cuántas de sus plazas están ocupadas. Las clases canceladas y las citas no cuentan.",
   "overviewClassPlacesOf": "{taken} de {places}",
@@ -21030,7 +21048,7 @@
   "overviewPassesEndingRule": "Como máximo {sessions, plural, one{{sessions} clase} other{{sessions} clases}} o {days, plural, one{{days} día} other{{days} días}} restantes",
   "overviewPendingActions": "En espera de una decisión",
   "overviewPendingActionsDefinition": "Las solicitudes que los validadores del espacio aún no han decidido y las personas que piden unirse, hoy.",
-  "overviewPendingInSpace": "{count, plural, one{1 solicitud espera una decisión en el espacio.} other{{count} solicitudes esperan una decisión en el espacio.}}",
+  "overviewPendingInSpace": "{count, plural, one{Todo el espacio: 1 solicitud espera una decisión, suya o de otras personas.} other{Todo el espacio: {count} solicitudes esperan una decisión, suya o de otras personas.}}",
   "overviewPeople": "{count, plural, one{{count} persona} other{{count} personas}}",
   "overviewPinned": "Sus mosaicos fijados",
   "@overviewPinned": {
@@ -21067,6 +21085,7 @@
   "overviewTodayAll": "Todas",
   "overviewTodayBookings": "Reservas de hoy",
   "overviewTodayNoBookings": "No hay más reservas hoy.",
+  "overviewTodayOngoing": "En curso",
   "overviewTodaySomeone": "Un miembro",
   "overviewUnavailable": "No disponible",
   "overviewUnpinTile": "Desfijar {title}",
@@ -25200,7 +25219,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "A {recipient}, el correo de contacto del perfil del cliente",
+  "reminderEmailTo": "A {recipient}, la dirección de correo del cliente",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {

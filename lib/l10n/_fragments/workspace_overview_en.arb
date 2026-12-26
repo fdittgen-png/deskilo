@@ -90,7 +90,7 @@
   "@overviewPendingActionsDefinition": {
     "description": "#2580 overview figure definition"
   },
-  "overviewPendingInSpace": "{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}",
+  "overviewPendingInSpace": "{count, plural, one{Whole space: 1 request waits on a decision, by you or by others.} other{Whole space: {count} requests wait on a decision, by you or by others.}}",
   "@overviewPendingInSpace": {
     "description": "#2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.",
     "placeholders": {
@@ -106,6 +106,10 @@
   "overviewTodayBookings": "Today's bookings",
   "@overviewTodayBookings": {
     "description": "#4935 the Overview card listing the rest of today's reservations"
+  },
+  "overviewTodayOngoing": "Ongoing",
+  "@overviewTodayOngoing": {
+    "description": "Overview, Today's bookings: a booking that has started and is not over yet, beside its time"
   },
   "overviewTodayAll": "All",
   "@overviewTodayAll": {

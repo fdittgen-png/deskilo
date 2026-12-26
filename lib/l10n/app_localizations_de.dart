@@ -33321,6 +33321,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get localSlotSite => 'Mindestens ein Standort';
 
   @override
+  String get mailAddressEnterAction => 'E-Mail-Adresse eintragen';
+
+  @override
+  String mailAddressIncomplete(String address) {
+    return 'Die Adresse $address ist nicht vollständig';
+  }
+
+  @override
+  String get mailAddressOwnAccount =>
+      'Der Kunde pflegt seine E-Mail-Adresse selbst, in seinem eigenen Konto';
+
+  @override
   String get mailRefusalInvalid =>
       'eine Adresse oder der angehängte Brief war ungültig';
 
@@ -39776,10 +39788,27 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Alle ($count)',
-      one: 'Alle ($count)',
+      other: 'Alle $count ansehen',
+      one: 'Liste ansehen',
     );
     return '$_temp0';
+  }
+
+  @override
+  String overviewAttentionShown(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: '$shown',
+      one: '$shown',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufgaben',
+      one: '$count Aufgabe',
+    );
+    return '$_temp0 von $_temp1';
   }
 
   @override
@@ -39976,8 +40005,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Im Raum warten $count Anfragen auf eine Entscheidung.',
-      one: 'Im Raum wartet 1 Anfrage auf eine Entscheidung.',
+      other:
+          'Ganzer Raum: $count Anfragen warten auf eine Entscheidung, von Ihnen oder von anderen.',
+      one: 'Ganzer Raum: 1 Anfrage wartet auf eine Entscheidung, von Ihnen oder von anderen.',
     );
     return '$_temp0';
   }
@@ -40064,6 +40094,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewTodayNoBookings => 'Heute keine weiteren Buchungen.';
+
+  @override
+  String get overviewTodayOngoing => 'Läuft';
 
   @override
   String get overviewTodaySomeone => 'Ein Mitglied';
@@ -49388,7 +49421,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String reminderEmailTo(String recipient) {
-    return 'An $recipient, die Kontakt-E-Mail aus dem Profil des Kunden';
+    return 'An $recipient, die E-Mail-Adresse des Kunden';
   }
 
   @override

@@ -44112,6 +44112,23 @@
   "@localSlotSite": {
     "description": "#1656 local_setup"
   },
+  "mailAddressEnterAction": "Enter the e-mail address",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "The address {address} is not complete",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "The customer keeps their e-mail address themselves, in their own account",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "an address or the attached letter was not valid",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -52605,10 +52622,22 @@
   "@overviewAppointmentsTitle": {
     "description": "A figure the Overview puts first for a kind of business"
   },
-  "overviewAttentionAll": "{count, plural, one{All ({count})} other{All ({count})}}",
+  "overviewAttentionAll": "{count, plural, one{View the list} other{View all {count}}}",
   "@overviewAttentionAll": {
     "description": "Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines",
     "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewAttentionShown": "Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}",
+  "@overviewAttentionShown": {
+    "description": "Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
       "count": {
         "type": "int"
       }
@@ -52838,7 +52867,7 @@
   "@overviewPendingActionsDefinition": {
     "description": "#2580 overview figure definition"
   },
-  "overviewPendingInSpace": "{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}",
+  "overviewPendingInSpace": "{count, plural, one{Whole space: 1 request waits on a decision, by you or by others.} other{Whole space: {count} requests wait on a decision, by you or by others.}}",
   "@overviewPendingInSpace": {
     "description": "#2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.",
     "placeholders": {
@@ -52949,6 +52978,10 @@
   "overviewTodayNoBookings": "No more bookings today.",
   "@overviewTodayNoBookings": {
     "description": "#4935 the Today's bookings card when no booking is left today"
+  },
+  "overviewTodayOngoing": "Ongoing",
+  "@overviewTodayOngoing": {
+    "description": "Overview, Today's bookings: a booking that has started and is not over yet, beside its time"
   },
   "overviewTodaySomeone": "A member",
   "@overviewTodaySomeone": {
@@ -64745,7 +64778,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "To {recipient}, the contact e-mail of the customer's profile",
+  "reminderEmailTo": "To {recipient}, the customer's e-mail address",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {

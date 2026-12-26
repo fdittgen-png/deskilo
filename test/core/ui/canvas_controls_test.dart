@@ -96,16 +96,17 @@ void main() {
 
   testWidgets('auto-fits the fitBounds to the viewport on load', (tester) async {
     // A 200×200 office in a 400×400 viewport should scale up to ~fill it
-    // (0.92 padding) and centre — "size the office to the screen".
+    // (0.92 padding) — "size the office to the screen" — in the part beside
+    // the zoom buttons, which take the last 64 on the right.
     final controller = await _pump(
       tester,
       fitBounds: const Rect.fromLTWH(100, 100, 200, 200),
       fitKey: 'level-1',
     );
     final scale = _scale(controller);
-    expect(scale, closeTo(400 / 200 * 0.92, 0.01)); // ~1.84
-    // The office centre (200,200) maps to the viewport centre (200,200).
-    final centre = controller.toScene(const Offset(200, 200));
+    expect(scale, closeTo(336 / 200 * 0.92, 0.01)); // ~1.55
+    // The office centre (200,200) maps to the centre of that part (168,200).
+    final centre = controller.toScene(const Offset(168, 200));
     expect(centre.dx, closeTo(200, 1));
     expect(centre.dy, closeTo(200, 1));
   });

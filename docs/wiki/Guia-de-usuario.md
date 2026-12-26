@@ -1482,13 +1482,13 @@ Usted quiere un solo lugar que responda: ¿hay algo que me necesite hoy?
 
 **Pasos**
 
-1. Abra [Lo que te espera](https://fdittgen-png.github.io/deskilo/#/attention) desde el menú. En la vista general, **Pendiente** muestra las cinco primeras líneas, y «Todo (n)» abre la lista entera.
+1. Abra [Lo que te espera](https://fdittgen-png.github.io/deskilo/#/attention) desde el menú. En la vista general, **Pendiente** muestra las cinco primeras líneas y dice cuántas tareas son («Se muestran 5 de 6 tareas»); «Ver las 6» abre la lista entera.
 2. Lea el resumen de arriba («3 cosas le esperan») y luego las líneas bajo sus títulos: **Dinero que sale**, **Una persona que espera**, **Trabajo que espera**, **Un mes que se cierra**, **Configuración que no hace lo que dice** y, al final, **Para usted**. Cada título indica cuántas líneas tiene. Los retrasos más costosos van primero, y bajo un título va primero lo vencido o lo que lleva más tiempo esperando.
 3. Toque una línea para ocuparse de ella: abre la pantalla donde se hace el trabajo.
 
 **Conviene saber**
 
-- Esta pantalla existe solo cuando su espacio ha activado la función **Lo que le espera**; sin ella, la dirección lleva de vuelta a la página de inicio, y la vista general muestra sus primeras líneas sin «Todo (n)».
+- Esta pantalla existe solo cuando su espacio ha activado la función **Lo que le espera**; sin ella, la dirección lleva de vuelta a la página de inicio, y la vista general muestra sus primeras líneas sin el botón «Ver las …».
 - Una línea representa un tipo de trabajo: «Admitir a 2 personas que piden unirse» es una línea para dos personas, mientras que cada solicitud por confirmar es una línea aparte. Cuando no hay nada en espera, la pantalla dice **Nada le espera**.
 - Solo ve el trabajo que puede hacer: una línea requiere que su función esté activada y el permiso de la pantalla que abre. Además de las solicitudes por confirmar y las personas que piden unirse, la lista reúne el dinero (documentos de compra por decidir, plazas de clase aún sin pagar, movimientos bancarios por conciliar, declaraciones de IVA por presentar, informes de liquidación y facturas electrónicas de proveedor por revisar, el «Por hacer» de la facturación), el stock (artículos en su punto de pedido, recuentos por aprobar o hacer, traspasos por recibir) y las personas (solicitudes sobre datos personales, vínculos que otras empresas pidieron).
 - **Para usted** reúne su propio trabajo en esta empresa, después de todo lo que la empresa espera: una plaza de clase que se le ofrece, para tomar antes de que termine la oferta (abre las clases); una de sus reservas sin respuesta (abre la página de reservas, que vuelve a preguntar al servidor); sus documentos de esta empresa aún por pagar, y el que vence primero decide dónde se sitúa la línea (abre sus finanzas para esta empresa); las solicitudes de mensaje por aceptar o ignorar (abren sus mensajes); y su acceso a los asistentes que termina pronto. Un miembro sin ningún otro permiso solo ve esta sección.
@@ -9269,7 +9269,8 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 
 **Conviene saber**
 
-- **Por correo** envía la factura al correo de contacto del cliente, y **Volver a enviar** la envía una vez más. Un correo aceptado por el proveedor no prueba que se haya leído.
+- **Por correo** envía la factura a la dirección de la ficha de facturación del cliente. Si no hay ninguna, va a la dirección de la cuenta del cliente o, para un miembro sin cuenta, a la del perfil que usted lleva por él. **Volver a enviar** la envía una vez más, a la dirección que figure entonces. Los recordatorios van a la misma dirección. Un correo aceptado por el proveedor no prueba que se haya leído.
+- Si la página dice que el cliente no tiene dirección, o que una dirección no está completa, **Introducir la dirección de correo** abre la ficha donde se introduce. Un cliente con cuenta mantiene él mismo su dirección.
 - Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.

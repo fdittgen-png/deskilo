@@ -1482,13 +1482,13 @@ Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi auj
 
 **Étapes**
 
-1. Ouvrez [Ce qui vous attend](https://fdittgen-png.github.io/deskilo/#/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes, et « Tout (n) » ouvre la liste entière.
+1. Ouvrez [Ce qui vous attend](https://fdittgen-png.github.io/deskilo/#/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes et dit combien de tâches cela fait (« 5 tâches affichées sur 6 ») ; « Voir les 6 » ouvre la liste entière.
 2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
 3. Touchez une ligne pour la traiter : elle ouvre l'écran où le travail se fait.
 
 **Bon à savoir**
 
-- Cet écran n'existe que lorsque votre espace a activé la fonctionnalité **Ce qui vous attend** ; sans elle, l'adresse ramène à la page d'accueil, et la vue d'ensemble montre ses premières lignes sans « Tout (n) ».
+- Cet écran n'existe que lorsque votre espace a activé la fonctionnalité **Ce qui vous attend** ; sans elle, l'adresse ramène à la page d'accueil, et la vue d'ensemble montre ses premières lignes sans le bouton « Voir les … ».
 - Une ligne représente un type de travail : « Admettre 2 personnes qui demandent à rejoindre » est une ligne pour deux personnes, tandis que chaque demande à confirmer est une ligne à part. Quand rien n'attend, l'écran indique **Rien ne vous attend**.
 - Vous ne voyez que le travail que vous pouvez faire : une ligne demande que sa fonctionnalité soit activée et la permission de l'écran qu'elle ouvre. Outre les demandes à confirmer et les personnes qui demandent à rejoindre, la liste rassemble l'argent (documents d'achat à décider, places de cours à régler, mouvements bancaires à rapprocher, déclarations de TVA à déposer, rapports de règlement et factures électroniques fournisseur à examiner, le « À faire » de la facturation), le stock (articles à leur seuil de commande, inventaires à approuver ou à faire, transferts à recevoir) et les personnes (demandes sur les données personnelles, liaisons demandées par d'autres entreprises).
 - **Pour vous** rassemble votre propre travail dans cette entreprise, après tout ce que l'entreprise attend : une place de cours qui vous est proposée, à prendre avant la fin de l'offre (elle ouvre les cours) ; une de vos réservations restée sans réponse (elle ouvre la page de réservation, qui interroge à nouveau le serveur) ; vos documents de cette entreprise encore à payer, celui qui est dû le premier décidant de la place de la ligne (elle ouvre vos finances pour cette entreprise) ; les demandes de message à accepter ou ignorer (elles ouvrent vos messages) ; et votre accès aux assistants qui prend bientôt fin. Un membre sans aucune autre permission ne voit que cette section.
@@ -9269,7 +9269,8 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 **Bon à savoir**
 
-- **Par e-mail** envoie la facture à l'e-mail de contact du client, et **Renvoyer** l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- **Par e-mail** envoie la facture à l'adresse de la fiche de facturation du client. Si elle n'en porte aucune, la facture part à l'adresse du compte du client ou, pour un membre sans compte, à celle du profil que vous tenez pour lui. **Renvoyer** l'envoie une fois de plus, à l'adresse qui y figure alors. Les relances partent à la même adresse. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.

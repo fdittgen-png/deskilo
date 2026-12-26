@@ -18116,6 +18116,23 @@
   "localSlotPaymentProvider": "Un prestataire de paiement en ligne",
   "localSlotRecommended": "Recommandé",
   "localSlotSite": "Au moins un site",
+  "mailAddressEnterAction": "Saisir l'adresse e-mail",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "L'adresse {address} n'est pas complète",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "Le client tient lui-même son adresse e-mail à jour, dans son propre compte",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "une adresse ou la lettre jointe n'était pas valide",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -20932,7 +20949,8 @@
   "overviewAppointmentsAhead": "{days, plural, one{Rendez-vous, {days} jour} other{Rendez-vous, {days} prochains jours}}",
   "overviewAppointmentsDefinition": "Les rendez-vous d’aujourd’hui et des jours suivants. Un rendez-vous annulé ne compte pas.",
   "overviewAppointmentsTitle": "Rendez-vous à venir",
-  "overviewAttentionAll": "{count, plural, one{Tout ({count})} other{Tout ({count})}}",
+  "overviewAttentionAll": "{count, plural, one{Voir la liste ({count})} other{Voir les {count}}}",
+  "overviewAttentionShown": "{shown, plural, one{{shown} tâche affichée} other{{shown} tâches affichées}} sur {count, plural, one{{count}} other{{count}}}",
   "overviewClassPlacesAhead": "Places réservées, {days, plural, one{{days} prochain jour} other{{days} prochains jours}}",
   "overviewClassPlacesDefinition": "Les cours prévus {days, plural, one{du {days} prochain jour} other{des {days} prochains jours}}, aujourd'hui compris : combien de leurs places sont prises. Les cours annulés et les rendez-vous ne comptent pas.",
   "overviewClassPlacesOf": "{taken} sur {places}",
@@ -21030,7 +21048,7 @@
   "overviewPassesEndingRule": "Au plus {sessions, plural, one{{sessions} cours} other{{sessions} cours}} ou {days, plural, one{{days} jour} other{{days} jours}} restants",
   "overviewPendingActions": "En attente d'une décision",
   "overviewPendingActionsDefinition": "Les demandes que les validateurs de l'espace n'ont pas encore tranchées et les personnes qui demandent à rejoindre, aujourd'hui.",
-  "overviewPendingInSpace": "{count, plural, one{{count} demande attend une décision dans l'espace.} other{{count} demandes attendent une décision dans l'espace.}}",
+  "overviewPendingInSpace": "{count, plural, one{Tout l'espace : {count} demande attend une décision, de vous ou d'autres personnes.} other{Tout l'espace : {count} demandes attendent une décision, de vous ou d'autres personnes.}}",
   "overviewPeople": "{count, plural, one{{count} personne} other{{count} personnes}}",
   "overviewPinned": "Vos tuiles épinglées",
   "@overviewPinned": {
@@ -21067,6 +21085,7 @@
   "overviewTodayAll": "Toutes",
   "overviewTodayBookings": "Réservations du jour",
   "overviewTodayNoBookings": "Plus de réservations aujourd'hui.",
+  "overviewTodayOngoing": "En cours",
   "overviewTodaySomeone": "Un membre",
   "overviewUnavailable": "Non disponible",
   "overviewUnpinTile": "Désépingler {title}",
@@ -25200,7 +25219,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "À {recipient}, l'adresse de contact du profil du client",
+  "reminderEmailTo": "À {recipient}, l'adresse e-mail du client",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {

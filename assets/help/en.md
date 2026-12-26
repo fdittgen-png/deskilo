@@ -1419,13 +1419,13 @@ You want one place that answers: does anything need me today?
 
 **Steps**
 
-1. Open [What needs you](app:/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, and “All (n)” opens the whole list.
+1. Open [What needs you](app:/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, says how many tasks that is (“Showing 5 of 6 tasks”), and “View all 6” opens the whole list.
 2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
 3. Tap a line to deal with it: it opens the screen where the work is done.
 
 **Good to know**
 
-- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “All (n)”.
+- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “View all”.
 - One line stands for one kind of work: "Admit 2 people asking to join" is one line for two people, while each request to confirm is a line of its own. When nothing is waiting, the screen says **Nothing needs you**.
 - You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, class places nobody paid for yet, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
 - **Yours** is your own work in this business, after everything the business waits on: a class place offered to you, to take before the offer ends (it opens the classes); a booking of yours still without an answer (it opens the booking page, which asks the server again); your documents of this business still to pay, the one due first deciding where the line stands (it opens your finances for this business); message requests to accept or ignore (they open your messages); and your assistant access ending soon. A member without any other permission sees only this section.
@@ -8814,7 +8814,8 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 **Good to know**
 
-- **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
+- **By e-mail** sends the invoice to the address on the customer's billing record. Where that names none, it goes to the address of the customer's account or, for a member without an account, to the one in the profile you keep for them. **Send again** sends it once more, to the address that stands there then. Reminders go to the same address. An e-mail the provider accepted is not proof it was read.
+- Where the page says that the customer has no address, or that an address is not complete, **Enter the e-mail address** opens the record it is entered on. A customer with an account keeps the address themselves.
 - From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](help:user.advanced.test-space).
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
