@@ -69241,6 +69241,72 @@ abstract class AppLocalizations {
   /// **'Note: {note}'**
   String quoteDecisionNote(String note);
 
+  /// deposit on a quote: the field for the amount that is asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Amount including VAT'**
+  String get quoteDepositAmount;
+
+  /// deposit on a quote: the refusal of an amount that is not below the total
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit is above zero and below the total of {amount}.'**
+  String quoteDepositAmountBelow(String amount);
+
+  /// deposit on a quote: under the field for the amount of a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero and below the total.'**
+  String get quoteDepositAmountRefused;
+
+  /// deposit on a quote: the action under More on an accepted quote or a confirmed order, and the title of its form: a deposit invoice is issued
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a deposit'**
+  String get quoteDepositAsk;
+
+  /// deposit on a quote: the deposit that is asked, VAT included
+  ///
+  /// In en, this message translates to:
+  /// **'You ask for {amount}'**
+  String quoteDepositAsked(String amount);
+
+  /// deposit on a quote: choice: the deposit is an amount of money
+  ///
+  /// In en, this message translates to:
+  /// **'An amount'**
+  String get quoteDepositByAmount;
+
+  /// deposit on a quote: choice: the deposit is a percentage of the total
+  ///
+  /// In en, this message translates to:
+  /// **'A share'**
+  String get quoteDepositByShare;
+
+  /// deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.'**
+  String get quoteDepositDiffers;
+
+  /// deposit on a quote: what the form of a deposit says first
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.'**
+  String get quoteDepositIntro;
+
+  /// deposit on a quote: the field for the percentage of the total that is asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the total'**
+  String get quoteDepositShare;
+
+  /// deposit on a quote: under the field for the share of a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a share above 0 and below 100, with at most two decimals.'**
+  String get quoteDepositShareRefused;
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:

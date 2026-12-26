@@ -45221,6 +45221,47 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Betrag inkl. MwSt.';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Eine Anzahlung liegt über null und unter dem Gesamtbetrag von $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Geben Sie einen Betrag über null und unter dem Gesamtbetrag ein.';
+
+  @override
+  String get quoteDepositAsk => 'Anzahlung verlangen';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Sie verlangen $amount';
+  }
+
+  @override
+  String get quoteDepositByAmount => 'Ein Betrag';
+
+  @override
+  String get quoteDepositByShare => 'Ein Anteil';
+
+  @override
+  String get quoteDepositDiffers =>
+      'Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.';
+
+  @override
+  String get quoteDepositIntro =>
+      'Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
+
+  @override
+  String get quoteDepositShare => 'Anteil am Gesamtbetrag';
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Geben Sie einen Anteil über 0 und unter 100 mit höchstens zwei Nachkommastellen ein.';
+
+  @override
   String get quoteDiscardDraft => 'Entwurf verwerfen';
 
   @override

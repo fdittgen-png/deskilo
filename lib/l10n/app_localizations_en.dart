@@ -44770,6 +44770,47 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Amount including VAT';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'A deposit is above zero and below the total of $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Enter an amount above zero and below the total.';
+
+  @override
+  String get quoteDepositAsk => 'Ask for a deposit';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'You ask for $amount';
+  }
+
+  @override
+  String get quoteDepositByAmount => 'An amount';
+
+  @override
+  String get quoteDepositByShare => 'A share';
+
+  @override
+  String get quoteDepositDiffers =>
+      'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.';
+
+  @override
+  String get quoteDepositIntro =>
+      'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.';
+
+  @override
+  String get quoteDepositShare => 'Share of the total';
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Enter a share above 0 and below 100, with at most two decimals.';
+
+  @override
   String get quoteDiscardDraft => 'Discard the draft';
 
   @override

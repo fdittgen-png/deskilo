@@ -52,6 +52,7 @@ import '../orders/sales_contribution_section.dart';
 import '../quote_print.dart';
 import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
+import '../quotes/quote_deposit_sheet.dart';
 import '../quotes/quote_page_parts.dart';
 import '../quotes/quote_send_question.dart';
 import '../quotes/quote_text.dart';
@@ -312,7 +313,12 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       null => l10n.reportDocQuote,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the quote on a phone
-    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, quote),
+    final more = [
+      if (acts) ...[
+        ...recordMoreEntries(context, actions),
+        ...quoteDepositEntries(context, ref, id, quote),
+        ..._corrections(id, quote),
+      ],
       if (id != null && quote != null)
         ...linkedWriteEntries(context, ref, (
           workspaceId: id,

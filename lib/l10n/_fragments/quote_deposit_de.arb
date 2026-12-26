@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "quoteDepositAsk": "Anzahlung verlangen",
+  "quoteDepositIntro": "Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.",
+  "quoteDepositAsked": "Sie verlangen {amount}",
+  "quoteDepositDiffers": "Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.",
+  "quoteDepositByShare": "Ein Anteil",
+  "quoteDepositByAmount": "Ein Betrag",
+  "quoteDepositShare": "Anteil am Gesamtbetrag",
+  "quoteDepositAmount": "Betrag inkl. MwSt.",
+  "quoteDepositShareRefused": "Geben Sie einen Anteil über 0 und unter 100 mit höchstens zwei Nachkommastellen ein.",
+  "quoteDepositAmountRefused": "Geben Sie einen Betrag über null und unter dem Gesamtbetrag ein.",
+  "quoteDepositAmountBelow": "Eine Anzahlung liegt über null und unter dem Gesamtbetrag von {amount}."
+}

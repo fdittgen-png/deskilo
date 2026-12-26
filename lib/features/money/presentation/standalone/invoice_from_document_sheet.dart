@@ -27,100 +27,17 @@ import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_attempt.dart';
 import '../../domain/payment_term_profile.dart';
-import '../../domain/previewed_document.dart';
 import '../../domain/quote_conversion.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart' show invoicesProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../widgets/linked_delivery.dart';
+import 'invoice_from_document.dart';
 import 'previewed_document_card.dart';
 import 'standalone_missing_text.dart';
 
-/// What the agreed document says on the sheet, in its own words.
-@immutable
-class InvoiceFromDocumentWords {
-  const InvoiceFromDocumentWords({
-    required this.title,
-    required this.intro,
-    required this.agreed,
-    required this.differs,
-    required this.unreached,
-  });
-
-  final String title;
-  final String intro;
-
-  /// The total that was agreed, given the formatted amount.
-  final String Function(String amount) agreed;
-  final String differs;
-
-  /// The word for a check whose answer did not come.
-  final String unreached;
-}
-
-/// The agreed document the sheet invoices: its commands, its words and the keys of its controls.
-@immutable
-class InvoiceFromDocument {
-  const InvoiceFromDocument({
-    required this.keys,
-    required this.documentId,
-    required this.words,
-    required this.prepare,
-    required this.issue,
-    required this.look,
-    required this.documentOf,
-    required this.refusalText,
-    required this.settled,
-    required this.terms,
-    this.suppliedOn,
-  });
-
-  /// Reads the day the goods left, proposed as the service date; null, or an answer of null, proposes today.
-  final Future<DateTime?> Function(WidgetRef ref)? suppliedOn;
-
-  /// #4862 -- the payment terms the invoice falls due under: the document's named profile and its customer.
-  final InvoiceTermsKey terms;
-
-  /// The prefix of every control's key (`quote-convert`, `order-invoice`).
-  final String keys;
-
-  /// The quote or the order that is invoiced.
-  final String documentId;
-  final InvoiceFromDocumentWords Function(AppLocalizations l10n) words;
-
-  /// The invoice draft for the dates, and the real issuer's preview of it.
-  final Future<CommandOutcome<QuoteConversionPrep>> Function(
-    WidgetRef ref,
-    DateTime serviceDate,
-    DateTime dueOn,
-  )
-  prepare;
-
-  /// Issues the checked invoice once under [requestId].
-  final Future<CommandOutcome<QuoteConverted>> Function(
-    WidgetRef ref,
-    QuoteConversionPrep prep,
-    String requestId,
-  )
-  issue;
-
-  /// Reads the document's own record of its invoice: the invoice when there is one, otherwise [unknown] again.
-  final Future<CommandOutcome<QuoteConverted>> Function(
-    WidgetRef ref,
-    CommandOutcome<QuoteConverted> unknown,
-  )
-  look;
-
-  /// The invoice as one previewed document: the agreed lines, set against the preview.
-  final PreviewedDocument Function(QuoteConversionPrep prep) documentOf;
-
-  /// The document's own words for a refusal it knows; null for any other.
-  final String? Function(AppLocalizations l10n, Object? cause) refusalText;
-
-  /// Called after every settled answer: the document is read again.
-  final void Function(WidgetRef ref) settled;
-}
+export 'invoice_from_document.dart';
 
 /// Opens the form over [source], as every form opens: a sheet on a phone, a dialog on a tablet, a side panel at the desk.
 /// True when the document was invoiced and its invoice opened from here.
@@ -244,6 +161,7 @@ class _InvoiceFromDocumentState
 
   @override
   void dispose() {
+    _source.front?.dispose();
     _state.dispose();
     super.dispose();
   }
@@ -258,6 +176,7 @@ class _InvoiceFromDocumentState
 
   /// The invoice this document would make, as the attempt keeps it: the real issuer's own preview, set against what was agreed.
   Future<void> _check() async {
+    if (!(_source.front?.complete() ?? true)) return;
     final s = _state.value;
     await _attempt.check(() async {
       final outcome = await _source.prepare(ref, s.serviceDate, s.dueOn);
@@ -349,6 +268,11 @@ class _InvoiceFromDocumentState
       const FormGap(),
       Text(words.intro),
       const FormGap(),
+      if (_source.front case final front?) ...[
+        front.build(context, enabled: !_attempt.busy, onChanged: () => _edit(_state.value.withDates())),
+        const FormGap(),
+      ],
+      if (_source.serviceDated) ...[
       AppDateField(
         key: _key('service-date'),
         label: l10n.standaloneInvoiceServiceDate,
@@ -360,6 +284,7 @@ class _InvoiceFromDocumentState
         },
       ),
       const FormGap(),
+      ],
       AppDateField(
         key: _key('due-date'),
         label: l10n.standaloneInvoiceDueDate,

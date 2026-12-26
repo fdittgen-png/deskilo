@@ -45271,6 +45271,47 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Montant TTC';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Un acompte est supérieur à zéro et inférieur au total de $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Saisissez un montant supérieur à zéro et inférieur au total.';
+
+  @override
+  String get quoteDepositAsk => 'Demander un acompte';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Vous demandez $amount';
+  }
+
+  @override
+  String get quoteDepositByAmount => 'Un montant';
+
+  @override
+  String get quoteDepositByShare => 'Un pourcentage';
+
+  @override
+  String get quoteDepositDiffers =>
+      'Les taux de TVA ont changé depuis l\'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l\'émettre.';
+
+  @override
+  String get quoteDepositIntro =>
+      'L\'acompte fait l\'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
+
+  @override
+  String get quoteDepositShare => 'Part du total';
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Saisissez un pourcentage supérieur à 0 et inférieur à 100, avec deux décimales au plus.';
+
+  @override
   String get quoteDiscardDraft => 'Supprimer le brouillon';
 
   @override

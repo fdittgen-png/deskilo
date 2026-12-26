@@ -1,0 +1,57 @@
+{
+  "@@locale": "en",
+  "quoteDepositAsk": "Ask for a deposit",
+  "@quoteDepositAsk": {
+    "description": "deposit on a quote: the action under More on an accepted quote or a confirmed order, and the title of its form: a deposit invoice is issued"
+  },
+  "quoteDepositIntro": "The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
+  "@quoteDepositIntro": {
+    "description": "deposit on a quote: what the form of a deposit says first"
+  },
+  "quoteDepositAsked": "You ask for {amount}",
+  "@quoteDepositAsked": {
+    "description": "deposit on a quote: the deposit that is asked, VAT included",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositDiffers": "The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.",
+  "@quoteDepositDiffers": {
+    "description": "deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote"
+  },
+  "quoteDepositByShare": "A share",
+  "@quoteDepositByShare": {
+    "description": "deposit on a quote: choice: the deposit is a percentage of the total"
+  },
+  "quoteDepositByAmount": "An amount",
+  "@quoteDepositByAmount": {
+    "description": "deposit on a quote: choice: the deposit is an amount of money"
+  },
+  "quoteDepositShare": "Share of the total",
+  "@quoteDepositShare": {
+    "description": "deposit on a quote: the field for the percentage of the total that is asked as a deposit"
+  },
+  "quoteDepositAmount": "Amount including VAT",
+  "@quoteDepositAmount": {
+    "description": "deposit on a quote: the field for the amount that is asked as a deposit"
+  },
+  "quoteDepositShareRefused": "Enter a share above 0 and below 100, with at most two decimals.",
+  "@quoteDepositShareRefused": {
+    "description": "deposit on a quote: under the field for the share of a deposit"
+  },
+  "quoteDepositAmountRefused": "Enter an amount above zero and below the total.",
+  "@quoteDepositAmountRefused": {
+    "description": "deposit on a quote: under the field for the amount of a deposit"
+  },
+  "quoteDepositAmountBelow": "A deposit is above zero and below the total of {amount}.",
+  "@quoteDepositAmountBelow": {
+    "description": "deposit on a quote: the refusal of an amount that is not below the total",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}

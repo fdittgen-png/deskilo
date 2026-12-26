@@ -56,6 +56,7 @@ import '../orders/order_page_parts.dart';
 import '../orders/order_supply_card.dart';
 import '../orders/order_text.dart';
 import '../orders/sales_contribution_section.dart';
+import '../quotes/quote_deposit_sheet.dart';
 import '../quotes/quote_text.dart';
 import '../sent_invoice.dart';
 import '../standalone/line_asks.dart';
@@ -300,7 +301,12 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       null => l10n.orderDocName,
     };
     // #4795 -- the action of the moment in the bar at the desk, under the order on a phone
-    final more = [if (acts) ...recordMoreEntries(context, actions), if (acts) ..._corrections(id, order),
+    final more = [
+      if (acts) ...[
+        ...recordMoreEntries(context, actions),
+        ...orderDepositEntries(context, ref, id, order),
+        ..._corrections(id, order),
+      ],
       if (id != null && order != null)
         ...linkedWriteEntries(context, ref, (
           workspaceId: id,

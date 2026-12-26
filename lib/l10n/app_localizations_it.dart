@@ -45148,6 +45148,47 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Importo IVA inclusa';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Un acconto è maggiore di zero e minore del totale di $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Inserisca un importo maggiore di zero e minore del totale.';
+
+  @override
+  String get quoteDepositAsk => 'Chiedere un acconto';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Lei chiede $amount';
+  }
+
+  @override
+  String get quoteDepositByAmount => 'Un importo';
+
+  @override
+  String get quoteDepositByShare => 'Una percentuale';
+
+  @override
+  String get quoteDepositDiffers =>
+      'Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.';
+
+  @override
+  String get quoteDepositIntro =>
+      'L\'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.';
+
+  @override
+  String get quoteDepositShare => 'Quota del totale';
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Inserisca una percentuale maggiore di 0 e minore di 100, con al massimo due decimali.';
+
+  @override
   String get quoteDiscardDraft => 'Scarta la bozza';
 
   @override

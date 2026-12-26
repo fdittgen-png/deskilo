@@ -45065,6 +45065,47 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmount => 'Importe con IVA';
+
+  @override
+  String quoteDepositAmountBelow(String amount) {
+    return 'Un anticipo es superior a cero e inferior al total de $amount.';
+  }
+
+  @override
+  String get quoteDepositAmountRefused =>
+      'Introduzca un importe superior a cero e inferior al total.';
+
+  @override
+  String get quoteDepositAsk => 'Pedir un anticipo';
+
+  @override
+  String quoteDepositAsked(String amount) {
+    return 'Usted pide $amount';
+  }
+
+  @override
+  String get quoteDepositByAmount => 'Un importe';
+
+  @override
+  String get quoteDepositByShare => 'Un porcentaje';
+
+  @override
+  String get quoteDepositDiffers =>
+      'Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.';
+
+  @override
+  String get quoteDepositIntro =>
+      'El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.';
+
+  @override
+  String get quoteDepositShare => 'Parte del total';
+
+  @override
+  String get quoteDepositShareRefused =>
+      'Introduzca un porcentaje superior a 0 e inferior a 100, con dos decimales como máximo.';
+
+  @override
   String get quoteDiscardDraft => 'Descartar el borrador';
 
   @override

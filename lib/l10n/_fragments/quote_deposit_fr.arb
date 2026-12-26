@@ -1,0 +1,14 @@
+{
+  "@@locale": "fr",
+  "quoteDepositAsk": "Demander un acompte",
+  "quoteDepositIntro": "L'acompte fait l'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n'est émis avant votre confirmation.",
+  "quoteDepositAsked": "Vous demandez {amount}",
+  "quoteDepositDiffers": "Les taux de TVA ont changé depuis l'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l'émettre.",
+  "quoteDepositByShare": "Un pourcentage",
+  "quoteDepositByAmount": "Un montant",
+  "quoteDepositShare": "Part du total",
+  "quoteDepositAmount": "Montant TTC",
+  "quoteDepositShareRefused": "Saisissez un pourcentage supérieur à 0 et inférieur à 100, avec deux décimales au plus.",
+  "quoteDepositAmountRefused": "Saisissez un montant supérieur à zéro et inférieur au total.",
+  "quoteDepositAmountBelow": "Un acompte est supérieur à zéro et inférieur au total de {amount}."
+}
