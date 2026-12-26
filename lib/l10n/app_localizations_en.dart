@@ -44820,11 +44820,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.';
 
   @override
-  String quoteDepositInvoice(String number) {
-    return 'Invoice $number';
-  }
-
-  @override
   String get quoteDepositInvoiceRest => 'Invoice the rest';
 
   @override

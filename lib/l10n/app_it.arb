@@ -23876,7 +23876,6 @@
   "quoteDepositCredited": "{amount} sono stati accreditati.",
   "quoteDepositDiffers": "Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.",
   "quoteDepositIntro": "L'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.",
-  "quoteDepositInvoice": "Fattura {number}",
   "quoteDepositInvoiceRest": "Fatturare il resto",
   "quoteDepositPaid": "Pagato.",
   "quoteDepositPaidOn": "Pagato il {date}.",

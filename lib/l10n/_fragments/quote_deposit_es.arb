@@ -13,7 +13,6 @@
   "quoteDepositAmountBelow": "Un anticipo es superior a cero e inferior al total de {amount}.",
   "quoteDepositTitle": "Anticipo",
   "quoteDepositShareOf": "{amount} ({percent})",
-  "quoteDepositInvoice": "Factura {number}",
   "quoteDepositUnpaid": "Aún sin pagar.",
   "quoteDepositUnpaidDue": "Aún sin pagar. Vence el {date}.",
   "quoteDepositPartly": "Pagado en parte: quedan {amount} por pagar.",

@@ -13,7 +13,6 @@
   "quoteDepositAmountBelow": "Un acompte est supérieur à zéro et inférieur au total de {amount}.",
   "quoteDepositTitle": "Acompte",
   "quoteDepositShareOf": "{amount} ({percent})",
-  "quoteDepositInvoice": "Facture {number}",
   "quoteDepositUnpaid": "Pas encore payé.",
   "quoteDepositUnpaidDue": "Pas encore payé. À régler avant le {date}.",
   "quoteDepositPartly": "Payé en partie : {amount} restent dus.",

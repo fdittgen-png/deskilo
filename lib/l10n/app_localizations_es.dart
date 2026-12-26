@@ -45115,11 +45115,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.';
 
   @override
-  String quoteDepositInvoice(String number) {
-    return 'Factura $number';
-  }
-
-  @override
   String get quoteDepositInvoiceRest => 'Facturar el resto';
 
   @override

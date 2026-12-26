@@ -45199,11 +45199,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.';
 
   @override
-  String quoteDepositInvoice(String number) {
-    return 'Fattura $number';
-  }
-
-  @override
   String get quoteDepositInvoiceRest => 'Fatturare il resto';
 
   @override

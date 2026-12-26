@@ -70,15 +70,6 @@
       }
     }
   },
-  "quoteDepositInvoice": "Invoice {number}",
-  "@quoteDepositInvoice": {
-    "description": "deposit on a quote: the button that opens its invoice; number is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
   "quoteDepositUnpaid": "Not paid yet.",
   "@quoteDepositUnpaid": {
     "description": "deposit on a quote: nobody has paid it, no due date"

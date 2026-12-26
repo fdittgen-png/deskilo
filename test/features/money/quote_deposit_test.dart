@@ -218,6 +218,9 @@ void main() {
       await tester.enterText(find.byKey(const ValueKey('quote-deposit-share')), '100');
       await _tap(tester, 'quote-deposit-check');
       expect(find.text(_en.quoteDepositShareRefused), findsOneWidget);
+      await tester.enterText(find.byKey(const ValueKey('quote-deposit-share')), '33.333');
+      await _tap(tester, 'quote-deposit-check');
+      expect(find.text(_en.quoteDepositShareRefused), findsOneWidget, reason: 'at most two decimals');
       expect(deposits.asked, isEmpty, reason: 'nothing is asked of the server');
       await _tap(tester, 'quote-deposit-by-amount');
       await _tap(tester, 'quote-deposit-check');

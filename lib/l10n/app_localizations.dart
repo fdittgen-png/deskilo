@@ -69319,12 +69319,6 @@ abstract class AppLocalizations {
   /// **'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.'**
   String get quoteDepositIntro;
 
-  /// deposit on a quote: the button that opens its invoice; number is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice {number}'**
-  String quoteDepositInvoice(String number);
-
   /// the action that makes the final invoice of a quote or an order whose deposit stands
   ///
   /// In en, this message translates to:

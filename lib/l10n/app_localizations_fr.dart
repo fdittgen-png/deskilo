@@ -45321,11 +45321,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'acompte fait l\'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
 
   @override
-  String quoteDepositInvoice(String number) {
-    return 'Facture $number';
-  }
-
-  @override
   String get quoteDepositInvoiceRest => 'Facturer le reste';
 
   @override

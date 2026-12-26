@@ -27,7 +27,7 @@ class QuoteDepositCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final amount = depositMoney(context, deposit, deposit.amountCents);
+    final amount = _depositMoney(context, deposit, deposit.amountCents);
     final paid = _paymentWords(context);
     return KitCard(
       key: ValueKey('$keys-deposit'),
@@ -46,14 +46,14 @@ class QuoteDepositCard extends StatelessWidget {
           if (paid != null) Text(paid, key: ValueKey('$keys-deposit-state')),
           if (deposit.creditedCents > 0)
             Text(
-              l10n.quoteDepositCredited(depositMoney(context, deposit, deposit.creditedCents)),
+              l10n.quoteDepositCredited(_depositMoney(context, deposit, deposit.creditedCents)),
               style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
           TextButton(
             key: ValueKey('$keys-deposit-open'),
             onPressed: () => context.go(Routes.invoice(deposit.invoiceId)),
             child: Text(
-              deposit.number.isEmpty ? l10n.quoteConvertOpenInvoice : l10n.quoteDepositInvoice(deposit.number),
+              deposit.number.isEmpty ? l10n.quoteConvertOpenInvoice : l10n.invoicePageTitle(deposit.number),
             ),
           ),
         ],
@@ -67,7 +67,7 @@ class QuoteDepositCard extends StatelessWidget {
     return switch ((deposit.state, deposit.dueOn, deposit.paidOn)) {
       (QuoteDepositState.unpaid, final due?, _) => l10n.quoteDepositUnpaidDue(quoteDate(context, due)),
       (QuoteDepositState.unpaid, null, _) => l10n.quoteDepositUnpaid,
-      (QuoteDepositState.partly, _, _) => l10n.quoteDepositPartly(depositMoney(context, deposit, deposit.dueCents)),
+      (QuoteDepositState.partly, _, _) => l10n.quoteDepositPartly(_depositMoney(context, deposit, deposit.dueCents)),
       (QuoteDepositState.awaitingApproval, _, _) => l10n.quoteDepositAwaiting,
       (QuoteDepositState.paid, _, final day?) => l10n.quoteDepositPaidOn(quoteDate(context, day)),
       (QuoteDepositState.paid, _, null) => l10n.quoteDepositPaid,
@@ -77,7 +77,7 @@ class QuoteDepositCard extends StatelessWidget {
 }
 
 /// [cents] of [deposit] as money of its own currency.
-String depositMoney(BuildContext context, QuoteDeposit deposit, int cents) {
+String _depositMoney(BuildContext context, QuoteDeposit deposit, int cents) {
   final AppFormat format = appFormatOf(context);
   return format.money(cents, currency: deposit.currency.isEmpty ? format.currencyCode : deposit.currency);
 }

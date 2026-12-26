@@ -13,7 +13,6 @@
   "quoteDepositAmountBelow": "Eine Anzahlung liegt über null und unter dem Gesamtbetrag von {amount}.",
   "quoteDepositTitle": "Anzahlung",
   "quoteDepositShareOf": "{amount} ({percent})",
-  "quoteDepositInvoice": "Rechnung {number}",
   "quoteDepositUnpaid": "Noch nicht bezahlt.",
   "quoteDepositUnpaidDue": "Noch nicht bezahlt. Fällig am {date}.",
   "quoteDepositPartly": "Teilweise bezahlt: {amount} sind noch offen.",

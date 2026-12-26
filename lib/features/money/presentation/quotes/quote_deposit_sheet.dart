@@ -143,7 +143,7 @@ class _DepositFront implements InvoiceFront {
       final percent = parseDecimalInput(_share.text, locale: _format.locale, allowNegative: false);
       if (percent == null || percent <= 0 || percent >= 100) return null;
       // the server takes a share of at most two decimals
-      return num.parse(percent.toStringAsFixed(2)) == percent ? DepositShare(percent) : null;
+      return RegExp(r'[.,]\d{3}').hasMatch(_share.text) ? null : DepositShare(percent);
     }
     final cents = readAmountInput(
       _amount.text,

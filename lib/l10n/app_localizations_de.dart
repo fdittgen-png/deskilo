@@ -45271,11 +45271,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
 
   @override
-  String quoteDepositInvoice(String number) {
-    return 'Rechnung $number';
-  }
-
-  @override
   String get quoteDepositInvoiceRest => 'Den Rest berechnen';
 
   @override

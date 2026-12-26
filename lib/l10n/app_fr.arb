@@ -23876,7 +23876,6 @@
   "quoteDepositCredited": "{amount} ont fait l'objet d'un avoir.",
   "quoteDepositDiffers": "Les taux de TVA ont changé depuis l'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l'émettre.",
   "quoteDepositIntro": "L'acompte fait l'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n'est émis avant votre confirmation.",
-  "quoteDepositInvoice": "Facture {number}",
   "quoteDepositInvoiceRest": "Facturer le reste",
   "quoteDepositPaid": "Payé.",
   "quoteDepositPaidOn": "Payé le {date}.",

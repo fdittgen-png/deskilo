@@ -23876,7 +23876,6 @@
   "quoteDepositCredited": "Davon wurden {amount} gutgeschrieben.",
   "quoteDepositDiffers": "Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.",
   "quoteDepositIntro": "Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.",
-  "quoteDepositInvoice": "Rechnung {number}",
   "quoteDepositInvoiceRest": "Den Rest berechnen",
   "quoteDepositPaid": "Bezahlt.",
   "quoteDepositPaidOn": "Bezahlt am {date}.",

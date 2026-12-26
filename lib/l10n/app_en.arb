@@ -59648,15 +59648,6 @@
   "@quoteDepositIntro": {
     "description": "deposit on a quote: what the form of a deposit says first"
   },
-  "quoteDepositInvoice": "Invoice {number}",
-  "@quoteDepositInvoice": {
-    "description": "deposit on a quote: the button that opens its invoice; number is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
   "quoteDepositInvoiceRest": "Invoice the rest",
   "@quoteDepositInvoiceRest": {
     "description": "the action that makes the final invoice of a quote or an order whose deposit stands"
