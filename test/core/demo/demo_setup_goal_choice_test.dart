@@ -4,6 +4,7 @@
 // what comes after it, and whether time can be recorded, from its own projects.
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_quotes.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
@@ -34,6 +35,22 @@ void main() {
     expect(after.firstGoal?.reached, isTrue);
     expect(after.goalChoices.chosen, isTrue);
     expect(after.goalChoices.next, isNot(anyOf(SetupGoal.quote, SetupGoal.placeBooking)));
+  });
+
+  test('the guide knows without opening the quotes which business starts with one that was sent', () async {
+    final visit = DemoFixture.build();
+    for (final key in DemoSpaceKey.values) {
+      expect(await visit.stores.at(key).customerQuotes.hasSent(key.id), demoSeedsSentQuote(key), reason: key.id);
+    }
+  });
+
+  test('reading the guide writes no invoice', () async {
+    final visit = DemoFixture.build();
+    final container = ProviderContainer(overrides: demoOverrides(visit));
+    addTearDown(container.dispose);
+    final before = visit.money.invoices.length;
+    await container.read(localSetupRepositoryProvider).setupStatus(home);
+    expect(visit.money.invoices, hasLength(before));
   });
 
   test('no goal any more is an answer too, and is kept', () async {

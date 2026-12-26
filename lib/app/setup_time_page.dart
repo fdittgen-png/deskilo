@@ -14,7 +14,8 @@ import '../features/workspace/providers/workspace_providers.dart';
 
 /// The work of the only project that is open and has begun; null when there is none or more than one.
 final setupTimePageFromProjects = setupTimePageProvider.overrideWith((ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
+  // read without waiting: after a wait the projects would be watched too late; this runs again once the business is known
+  final workspace = ref.watch(currentWorkspaceProvider).value;
   if (workspace == null) return null;
   final book = await ref.watch(projectListProvider(workspace.id).future);
   final today = isoDay(projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now()));
