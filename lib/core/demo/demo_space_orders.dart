@@ -14,6 +14,7 @@
 // Atelier Lumi ordered more coffee today than the store has and expects: that order says what it still needs.
 import '../../features/money/providers/charge_code_providers.dart' show InMemoryChargeCodes;
 import '../time/calendar_days.dart';
+import 'data/demo_customer_item_codes.dart' show DemoCustomerCodeStore;
 import 'data/demo_document_charges.dart' show demoChargeLine;
 import 'data/demo_document_handover.dart' show DemoDocumentHandover;
 import 'data/demo_money.dart';
@@ -27,9 +28,18 @@ import 'dataset/demo_cast.dart';
 import 'demo_fixture.dart';
 import 'demo_names.dart';
 import 'demo_spaces.dart';
+import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
 
 final _made = Expando<Map<DemoSpaceKey, FakeCustomerOrderRepository>>('demo sales orders');
+
+final _codes = Expando<Map<DemoSpaceKey, DemoCustomerCodeStore>>('demo customers own codes');
+
+/// The codes the customers of [key]'s space have for its goods: its orders name them, its cards change them.
+DemoCustomerCodeStore demoCustomerCodes(DemoFixture fixture, DemoSpaceKey key) => (_codes[fixture] ??= {}).putIfAbsent(
+  key,
+  () => DemoCustomerCodeStore(key == DemoSpaceKey.home ? seedDemoCustomerCodes() : const []),
+);
 
 /// The sales orders of [key]'s space in [fixture]'s session, linked with the space's quotes.
 FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey key) =>
@@ -42,6 +52,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         // #4880 -- invoiced through the space's own money, from its one invoice series
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder
+        ..customerCodes = demoCustomerCodes(fixture, key).ofLines
         ..actor = (() => _actorOf(fixture))
         ..quoteInvoiced = quotes.convertedByOrder
         // with deliveries switched off, an invoice takes the goods out itself

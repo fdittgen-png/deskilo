@@ -6,7 +6,6 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 /// Whether [code] is a GTIN (8, 12, 13 or 14 digits) whose last digit is the check digit of the others.
-@visibleForTesting
 bool gtinValid(String code) {
   if (!RegExp(r'^\d+$').hasMatch(code) || ![8, 12, 13, 14].contains(code.length)) return false;
   var sum = 0;

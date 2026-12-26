@@ -140,6 +140,9 @@ class DemoOrderRevision {
   DateTime? confirmedAt;
   bool superseded = false;
   int totalCents = 0;
+
+  /// The customer's codes of the lines as the confirmation froze them; null when it was confirmed without any.
+  Map<String, Object?>? customerCodes;
   String? termsProfileId;
 
   /// The header fields, as the server's header store keeps them.
@@ -246,6 +249,7 @@ CustomerOrder demoOrderView(
   required String? Function(String id) referenceOf,
   required ({bool allLeft, bool late, OrderDelivery? delivery}) goods,
   List<String> Function(DemoOrderRevision draft)? acceptedLines,
+  Map<String, Object?>? Function(String customerId, List<StandaloneLine> lines)? customerCodes,
 }) => CustomerOrder.fromJson({
   'order_id': o.id,
   'subject_id': o.subjectId,
@@ -306,6 +310,11 @@ CustomerOrder demoOrderView(
         'line_dates': demoLineDates(o, r),
         'line_prices': demoLinePricesJson(r.lines),
         'line_addresses': demoLineAddressesJson(r.lines),
+        // the codes of today; switched off there are none, on a confirmed revision neither
+        if (customerCodes?.call(o.subjectId, r.lines) case final today? when !r.confirmed || r.customerCodes != null) ...{
+          'line_customer_code': r.confirmed ? r.customerCodes : today,
+          'line_customer_code_frozen': r.confirmed,
+        },
         'accepted_lines': r.confirmed ? const <String>[] : acceptedLines?.call(r) ?? const <String>[],
       },
   ],

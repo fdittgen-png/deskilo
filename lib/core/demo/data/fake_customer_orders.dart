@@ -63,6 +63,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   final String currency;
   final DateTime Function() _clock;
 
+  /// What a customer calls the articles of its lines (`DemoCustomerCodeStore.ofLines`); null while the codes are off.
+  Map<String, Object?>? Function(String customerId, List<StandaloneLine> lines)? customerCodes;
+
   /// Who is signed in, named by a cancellation as the server names the member who cancels; unset, it names nobody.
   DemoOrderActor? Function()? actor;
 
@@ -487,6 +490,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       r.lines,
       _priced(_spaceOf(o), o, r, discount: CustomerOrderHeader(r.header).discountPercent),
     ),
+    customerCodes: customerCodes,
   );
 
   @override
@@ -698,7 +702,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     for (final earlier in o.revisions.where((r) => r.confirmed)) {
       earlier.superseded = true;
     }
-    _freeze(rev..confirmedAt = _clock());
+    _freeze(rev
+      ..confirmedAt = _clock()
+      ..customerCodes = customerCodes?.call(o.subjectId, rev.lines));
     // as the server: the ship days of lines the confirmed revision no longer has are gone
     demoDropRemovedShipDates(o, rev);
     o
@@ -986,7 +992,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Seeds the order of the accepted quote [quoteId], taken and confirmed on [on].
   void seedConfirmedFromQuote(String workspaceId, String quoteId, {required DateTime on}) {
     final o = _makeFromQuote(workspaceId, quoteId, on);
-    _freeze(o.revisions.single);
+    _freeze(o.revisions.single..customerCodes = customerCodes?.call(o.subjectId, o.revisions.single.lines));
     o.status = OrderStatus.confirmed;
     _story.note(o.id, OrderEventKind.confirmed, revision: 1);
   }

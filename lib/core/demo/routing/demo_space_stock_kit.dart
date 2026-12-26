@@ -8,13 +8,17 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../features/stock/domain/stock_code_resolver.dart' show StockCodeResolution;
 import '../../time/clock.dart';
+import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_groups.dart';
 import '../data/demo_order_supply.dart';
+import '../data/demo_orders_domain.dart' show CodeArticle, CodeMatch, CodeMeaning;
 import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
 import '../data/demo_stock_cycle_counts.dart';
+import '../data/demo_stock_domain.dart' show StockUnitDraft;
 import '../data/demo_stock_expiry.dart';
 import '../data/demo_stock_handling_units.dart';
 import '../data/demo_stock_ledger.dart';
@@ -30,7 +34,7 @@ import '../data/money/demo_consumed_goods.dart';
 import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show demoGoodsDeliveryOf;
 import '../demo_fixture.dart';
-import '../demo_space_orders.dart' show demoPromisedGoods, seedDemoOrderDelivery;
+import '../demo_space_orders.dart' show demoCustomerCodes, demoPromisedGoods, seedDemoOrderDelivery;
 import '../demo_space_pick.dart';
 import '../seed/demo_customer_quote_seed.dart'
     show seedDemoCreditedGoods, seedDemoDeliveredGoods;
@@ -147,6 +151,37 @@ class DemoStock {
     );
     operations = DemoStockOperations(ledger, config: config, tags: tags, mayOpen: () => viewer.mayOpenStock);
     codeResolver = DemoStockCodeResolver(id, config, registry, tags, ledger);
+    customerCodes = DemoCustomerItemCodes(
+      demoCustomerCodes(fixture, key)..on = () => viewer.usesCustomerCodes,
+      held: () => viewer.permissions,
+      customerName: (customer) => fixture.stores
+          .at(key)
+          .billingCustomers
+          .of(id)
+          .where((c) => c.subjectId == customer)
+          .firstOrNull // empty-ok: a customer the space does not keep has no codes
+          ?.draft
+          .company,
+      article: (item) => switch (ledger.itemOf(item)) {
+        final kept? => CodeArticle(id: kept.id, name: kept.name, unit: kept.unit),
+        null => null,
+      },
+      unitsOf: (item) async => {for (final u in (await config.item(id, item))?.units ?? const <StockUnitDraft>[]) u.unit},
+      variantsOf: (item) async => {
+        for (final v in await config.variants(id, item))
+          if (v.active) ?v.id: v.label,
+      },
+      ownMeaning: (code) async => switch (await codeResolver.article(code)) {
+        StockCodeResolution(item: final item?, :final matchedBy, :final unit, :final variantId, :final variantLabel) => CodeMeaning(
+          code: code,
+          matchedBy: CodeMatch.fromWire(matchedBy),
+          article: CodeArticle(id: item.id, name: item.name, unit: item.unit),
+          variant: variantId == null ? null : (id: variantId, label: variantLabel ?? ''),
+          unit: unit?.unit,
+        ),
+        _ => null,
+      },
+    );
     units = DemoStockHandlingUnits(ledger);
     receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
     cycleCounts = DemoStockCycleCounts(id, ledger, reversals, registry, tags, () => viewer.permissions, orders.now);
@@ -205,4 +240,7 @@ class DemoStock {
   /// The count tasks with the lines counted so far; what a counter is told follows [viewer].
   late final DemoStockCycleCounts cycleCounts;
   late final DemoStockCodeResolver codeResolver;
+
+  /// What the customers call the articles of this stock.
+  late final DemoCustomerItemCodes customerCodes;
 }
