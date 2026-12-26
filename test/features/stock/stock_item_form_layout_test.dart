@@ -38,7 +38,7 @@ class _Ports implements StockServiceCreator, StockConfigCommands, StockRegistry 
   int beforeVat(int grossCents, double percent) => vatSplit(grossCents, percent).netCents;
 
   @override
-  Future<void> change(String itemId, StockServiceChange change) async => changes.add(change);
+  Future<void> change(String itemId, StockServiceChange change, {required StockServiceFacts seen}) async => changes.add(change);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

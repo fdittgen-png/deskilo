@@ -57183,6 +57183,78 @@ abstract class AppLocalizations {
   /// **'{free}/{total}'**
   String monthFreeCount(int free, int total);
 
+  /// In movedValueSentence: whether the item is active.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{active} other{not active}}'**
+  String movedValueActive(String on);
+
+  /// After movedValueSentence: who changed the value and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by {name} on {date}.'**
+  String movedValueBy(String name, String date);
+
+  /// Button: save what the person typed over the value stored now.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get movedValueKeep;
+
+  /// In movedValueSentence: no value.
+  ///
+  /// In en, this message translates to:
+  /// **'empty'**
+  String get movedValueNone;
+
+  /// Note under a field: the value stored now and the one the form showed.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} is {now} now, you saw {seen}.'**
+  String movedValueSentence(String what, String now, String seen);
+
+  /// In movedValueSentence: the business's standard VAT rate.
+  ///
+  /// In en, this message translates to:
+  /// **'the standard rate'**
+  String get movedValueStandardRate;
+
+  /// In movedValueSentence: how a switch stands.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{on} other{off}}'**
+  String movedValueSwitch(String on);
+
+  /// Button: put the value stored now into the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {value}'**
+  String movedValueTake(String value);
+
+  /// Button: put the longer text stored now into the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the text stored now'**
+  String get movedValueTakeText;
+
+  /// What of an item somebody else changed, as the first words of movedValueSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, name{The name} price_cents{The price} active{The item} vat_rate_id{The VAT rate} description{The description} duration_minutes{The duration in minutes} category_id{The category} other{“{label}”}}'**
+  String movedValueWhat(String field, String label);
+
+  /// After movedValueSentence, when it is not known who changed it.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {date}.'**
+  String movedValueWhen(String date);
+
+  /// Above the changed values that have no field in this form.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this in the meantime'**
+  String get movedValuesTitle;
+
   /// Shown as a title in my badge tile (workspace).
   ///
   /// In en, this message translates to:

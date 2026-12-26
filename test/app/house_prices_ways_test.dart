@@ -4,6 +4,7 @@
 // set. A line stands there only when its page opens for the person: nobody is
 // sent to a page that turns them away, or to a designer they cannot save in.
 import 'package:deskilo/app/house/house_prices.dart';
+import 'package:deskilo/core/failure/moved_value.dart';
 import 'package:deskilo/core/ui/master_data_field.dart';
 import 'package:deskilo/features/money/domain/commercial_terms_repository.dart';
 import 'package:deskilo/features/money/domain/package.dart';
@@ -27,9 +28,25 @@ class _Catalogue implements CommercialTermsRepository {
   ServiceItem service = const ServiceItem(id: 'coffee', workspaceId: 'house', name: 'Coffee', priceCents: 0, active: false, vatRateId: 'r-red');
   Package package = const Package(id: 'ten', workspaceId: 'house', name: 'Ten days', days: 10, priceCents: 0, active: false, vatRateId: 'r-std');
 
+  /// Whether the next read of the services misses the one there is.
+  bool missesOnce = false;
+
+  /// Whether somebody else changed the service since the page showed it.
+  bool changedMeanwhile = false;
+
+  /// The services as a read answers them.
+  List<ServiceItem> read() {
+    final missed = missesOnce;
+    missesOnce = false;
+    return [if (!missed) service];
+  }
+
   @override
-  Future<ServiceItem> updateService(String serviceId, ServiceChange change) async => service = service.copyWith(
-    priceCents: change.priceCents ?? service.priceCents, active: change.active ?? service.active, vatRateId: change.vatRateId ?? service.vatRateId);
+  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async {
+    if (changedMeanwhile) throw ServiceChangedMeanwhile([MovedValue(column: 'price_cents', seen: seen.priceCents, now: 250)]);
+    return service = service.copyWith(
+      priceCents: change.priceCents ?? service.priceCents, active: change.active ?? service.active, vatRateId: change.vatRateId ?? service.vatRateId);
+  }
 
   @override
   Future<Package> updatePackage(String packageId, {String? name, int? days, int? priceCents, bool? active, String? vatRateId}) async => package = package.copyWith(
@@ -58,7 +75,7 @@ Future<void> _pump(
     // A new person gets a new scope, not the values of the one before.
     key: UniqueKey(),
     overrides: [
-      allServicesProvider.overrideWith((ref) async => [?catalogue?.service]),
+      allServicesProvider.overrideWith((ref) async => catalogue?.read() ?? const []),
       allPackagesProvider.overrideWith((ref) async => [?catalogue?.package]),
       vatRatesProvider.overrideWith((ref) async => [
         if (catalogue != null) ...const [VatRate(id: 'r-std', label: '20 %', percent: 20), VatRate(id: 'r-red', label: '5.5 %', percent: 5.5)],
@@ -143,6 +160,41 @@ void main() {
     for (final id in ['coffee', 'ten']) {
       expect(find.byWidgetPredicate((w) => w is MasterDataField && w.fieldKey == 'rate-$id'), findsOneWidget, reason: id);
     }
+  });
+
+  /// Types 3 as the price of the coffee and brings its "Activate" into view, which is answered.
+  Future<Finder> typed(WidgetTester tester) async {
+    await tester.enterText(find.descendant(of: find.byKey(const ValueKey('house-price-coffee')), matching: find.byType(EditableText)), '3');
+    final activate = find.byKey(const ValueKey('house-activate-coffee'));
+    await tester.ensureVisible(activate);
+    await tester.pumpAndSettle();
+    return activate;
+  }
+
+  testWidgets('a service that is not in the list any more when its price is saved: its row says that it was not saved', (tester) async {
+    final catalogue = _Catalogue();
+    await _pump(tester, const {}, catalogue: catalogue);
+    final activate = await typed(tester);
+    // the list was read again behind the page, which was not drawn since
+    catalogue.missesOnce = true;
+    final container = ProviderScope.containerOf(tester.element(activate))..invalidate(allServicesProvider);
+    expect(await container.read(allServicesProvider.future), isEmpty);
+    await tester.tap(activate);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const ValueKey('house-row-coffee')), matching: find.text(AppLocalizationsEn().servicesSaveFailed)), findsOneWidget);
+    expect(catalogue.service.priceCents, 0);
+    await tester.tap(await typed(tester));
+    await tester.pumpAndSettle();
+    expect((catalogue.service.priceCents, catalogue.service.active), (300, true), reason: 'the list was read again');
+  });
+
+  testWidgets('a service somebody else changed meanwhile: its row says so and nothing is stored', (tester) async {
+    final catalogue = _Catalogue()..changedMeanwhile = true;
+    await _pump(tester, const {}, catalogue: catalogue);
+    await tester.tap(await typed(tester));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const ValueKey('house-row-coffee')), matching: find.text(AppLocalizationsEn().refusalChangedMeanwhile)), findsOneWidget);
+    expect((catalogue.service.priceCents, catalogue.service.active), (0, false));
   });
 
   testWidgets('with no line to offer the heading goes too', (tester) async {

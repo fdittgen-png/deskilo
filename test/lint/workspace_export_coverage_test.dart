@@ -762,6 +762,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     'customer_group_id',
   },
   'services': {
+    // Who changed which value last and when, as account ids of this installation: a stamp like the row's own system
+    // columns, which another installation makes for itself.
+    'value_changes',
     // #4293 — the place an item belongs at: this installation's own place row. The places of a
     // configuration transfer are made again on import, so the id means nothing there; the home
     // is advice that moves no stock, set again from the registry.

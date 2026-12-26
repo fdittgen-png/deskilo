@@ -26,6 +26,10 @@ class FormSubmitKeys extends StatelessWidget {
   final Future<void> Function() onSubmit;
   final Widget child;
 
+  /// Submits the form around [context] as its own button does, for a decision inside the form that ends in a save.
+  static Future<void> submit(BuildContext context) async =>
+      context.findAncestorWidgetOfExactType<FormSubmitKeys>()?.onSubmit();
+
   /// The text field that has the focus, if one has.
   static EditableText? _focusedText() => FocusManager
       .instance

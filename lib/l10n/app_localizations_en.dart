@@ -37066,6 +37066,71 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String movedValueActive(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'active',
+      'other': 'not active',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueBy(String name, String date) {
+    return 'Changed by $name on $date.';
+  }
+
+  @override
+  String get movedValueKeep => 'Keep mine';
+
+  @override
+  String get movedValueNone => 'empty';
+
+  @override
+  String movedValueSentence(String what, String now, String seen) {
+    return '$what is $now now, you saw $seen.';
+  }
+
+  @override
+  String get movedValueStandardRate => 'the standard rate';
+
+  @override
+  String movedValueSwitch(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {'yes': 'on', 'other': 'off'});
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueTake(String value) {
+    return 'Take $value';
+  }
+
+  @override
+  String get movedValueTakeText => 'Take the text stored now';
+
+  @override
+  String movedValueWhat(String field, String label) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'The name',
+      'price_cents': 'The price',
+      'active': 'The item',
+      'vat_rate_id': 'The VAT rate',
+      'description': 'The description',
+      'duration_minutes': 'The duration in minutes',
+      'category_id': 'The category',
+      'other': '“$label”',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movedValueWhen(String date) {
+    return 'Changed on $date.';
+  }
+
+  @override
+  String get movedValuesTitle => 'Somebody else changed this in the meantime';
+
+  @override
   String get myBadgeTitle => 'My badge';
 
   @override

@@ -3307,7 +3307,8 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li><strong>Plus</strong> affiche la <strong>Description</strong> et l’<strong>Unité de vente</strong>, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, <strong>Catégorie, promotion et page publique</strong> ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.</li>
 <li><strong>Si une partie seulement a été enregistrée</strong>, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.</li>
-<li><strong>Si quelqu’un d’autre a modifié l’article entre-temps</strong>, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.</li>
+<li><strong>Si quelqu’un d’autre a modifié entre-temps l’unité, le code-barres ou un interrupteur</strong>, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.</li>
+<li><strong>Si quelqu’un d’autre a modifié entre-temps le nom, le prix, le taux de TVA ou la description</strong>, rien n’est écrasé. Le formulaire reste ouvert et indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu. <strong>Prendre 4,80 €</strong> met la valeur enregistrée dans le champ, et vous enregistrez comme d’habitude. <strong>Garder ma saisie</strong> enregistre ce que vous avez saisi ; le formulaire s’enregistre de lui-même dès qu’aucune question de ce genre n’est ouverte. D’ici là, rien d’autre du formulaire n’est enregistré ; seul un article que vous retirez de la vente l’est tout de suite.</li>
 <li><strong>Si les taux de TVA ou les emplacements ne peuvent pas être lus</strong>, le formulaire le dit et propose <strong>Réessayer</strong>.</li>
 <li><strong>Qui peut modifier quoi.</strong> Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.</li>
 </ul>
@@ -5510,6 +5511,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.</li>
+<li>Si quelqu'un d'autre a modifié le même champ d'un service pendant que vous l'aviez ouvert, rien n'est écrasé : le formulaire indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu, et vous prenez cette valeur ou gardez la vôtre.</li>
 <li>Un service issu d'un stock indique combien il en reste, ou <strong>Épuisé</strong>.</li>
 <li>Pour en enregistrer un pour un membre, utilisez <strong>Ajouter un service</strong> sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; <strong>Un autre mois</strong> permet de revenir en arrière.</li>
 <li><strong>Afficher sur notre page publique</strong> : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.</li>
