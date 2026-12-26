@@ -19,6 +19,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_rules.dart';
+import 'project_also_planned.dart';
 import 'project_editor_state.dart';
 import 'project_form_fields.dart';
 import 'project_goods_fields.dart';
@@ -142,6 +143,7 @@ List<Widget> _timeFields(
       onChanged: (_) => refresh(),
     ),
     _StartButton(key: const ValueKey('project-start'), editor: editor, onChanged: refresh),
+    ProjectAlsoPlanned(editor: editor),
     const _TimeProblem(),
   ];
 }

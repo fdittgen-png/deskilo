@@ -43446,6 +43446,27 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String projectsAlsoPlanned(String work, String from, String until) {
+    return 'Auch geplant: $work, $from bis $until';
+  }
+
+  @override
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'Auch geplant: $work, $from bis $until, und $more weitere',
+      one: 'Auch geplant: $work, $from bis $until, und 1 weiteres',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectsAmount(int decimals) {
     String _temp0 = intl.Intl.pluralLogic(
       decimals,

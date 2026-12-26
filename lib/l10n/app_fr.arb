@@ -22712,6 +22712,8 @@
   "projectsAllDocuments": "{count, plural, one{Tous les documents ({count})} other{Tous les documents ({count})}}",
   "projectsAllWork": "Tout le travail",
   "projectsAlsoChanged": "Entre-temps, quelqu’un d’autre a modifié : {fields}. Rien n’a été enregistré ; votre saisie est toujours là.",
+  "projectsAlsoPlanned": "Aussi prévu : {work}, de {from} à {until}",
+  "projectsAlsoPlannedMore": "{more, plural, =1{Aussi prévu : {work}, de {from} à {until}, et 1 autre} other{Aussi prévu : {work}, de {from} à {until}, et {more} autres}}",
   "projectsAmount": "{decimals, plural, =0{Saisissez un montant entier positif} one{Saisissez un montant positif avec 1 décimale au plus} other{Saisissez un montant positif avec {decimals} décimales au plus}}",
   "projectsAmounts": "Montants HT",
   "projectsAssign": "Attribuer",

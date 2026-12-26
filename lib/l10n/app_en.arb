@@ -57264,6 +57264,39 @@
       }
     }
   },
+  "projectsAlsoPlanned": "Also planned: {work}, {from} to {until}",
+  "@projectsAlsoPlanned": {
+    "description": "Under the hour of an event: project work the person already has at that hour",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsAlsoPlannedMore": "{more, plural, =1{Also planned: {work}, {from} to {until}, and 1 more} other{Also planned: {work}, {from} to {until}, and {more} more}}",
+  "@projectsAlsoPlannedMore": {
+    "description": "Under the hour of an event: the first of several pieces of project work the person already has then, and how many more",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
   "projectsAmount": "{decimals, plural, =0{Enter a positive whole amount} one{Enter a positive amount with at most 1 decimal} other{Enter a positive amount with at most {decimals} decimals}}",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.",

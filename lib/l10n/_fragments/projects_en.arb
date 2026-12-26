@@ -487,6 +487,25 @@
   "@projectsChooseMember": {
     "description": "Under the list of members when somebody is put on a project's team and nobody was chosen"
   },
+  "projectsAlsoPlanned": "Also planned: {work}, {from} to {until}",
+  "@projectsAlsoPlanned": {
+    "description": "Under the hour of an event: project work the person already has at that hour",
+    "placeholders": {
+      "work": {"type": "String"},
+      "from": {"type": "String"},
+      "until": {"type": "String"}
+    }
+  },
+  "projectsAlsoPlannedMore": "{more, plural, =1{Also planned: {work}, {from} to {until}, and 1 more} other{Also planned: {work}, {from} to {until}, and {more} more}}",
+  "@projectsAlsoPlannedMore": {
+    "description": "Under the hour of an event: the first of several pieces of project work the person already has then, and how many more",
+    "placeholders": {
+      "work": {"type": "String"},
+      "from": {"type": "String"},
+      "until": {"type": "String"},
+      "more": {"type": "int"}
+    }
+  },
   "projectsStartOptional": "Start time (optional)",
   "@projectsStartOptional": {
     "description": "Button choosing the start time of a scheduled event that may have none"

@@ -66385,6 +66385,23 @@ abstract class AppLocalizations {
   /// **'Meanwhile somebody else changed: {fields}. Nothing was saved; what you typed is still here.'**
   String projectsAlsoChanged(String fields);
 
+  /// Under the hour of an event: project work the person already has at that hour
+  ///
+  /// In en, this message translates to:
+  /// **'Also planned: {work}, {from} to {until}'**
+  String projectsAlsoPlanned(String work, String from, String until);
+
+  /// Under the hour of an event: the first of several pieces of project work the person already has then, and how many more
+  ///
+  /// In en, this message translates to:
+  /// **'{more, plural, =1{Also planned: {work}, {from} to {until}, and 1 more} other{Also planned: {work}, {from} to {until}, and {more} more}}'**
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  );
+
   /// Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.
   ///
   /// In en, this message translates to:

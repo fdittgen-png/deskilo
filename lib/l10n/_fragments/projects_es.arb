@@ -93,6 +93,8 @@
   "projectsFieldWorker": "Quién lo hace",
   "projectsWorkerGone": "Esta persona ya no está activa aquí. Elija a otra.",
   "projectsChooseMember": "Seleccione un miembro",
+  "projectsAlsoPlanned": "También previsto: {work}, de {from} a {until}",
+  "projectsAlsoPlannedMore": "{more, plural, =1{También previsto: {work}, de {from} a {until}, y 1 más} other{También previsto: {work}, de {from} a {until}, y {more} más}}",
   "projectsStartOptional": "Hora de inicio (opcional)",
   "projectsStartRemove": "Quitar la hora de inicio",
   "projectsSupplyUnknown": "Elija uno de los dos tipos de servicio.",

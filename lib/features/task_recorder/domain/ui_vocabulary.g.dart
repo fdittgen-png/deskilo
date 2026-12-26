@@ -5025,6 +5025,7 @@ const Set<String> uiKeys = {
   'profiles-unavailable',
   'project-all-documents',
   'project-all-work',
+  'project-also-planned',
   'project-assign-save',
   'project-choice-all',
   'project-choice-bills',

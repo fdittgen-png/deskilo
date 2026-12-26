@@ -22712,6 +22712,8 @@
   "projectsAllDocuments": "{count, plural, one{Todos los documentos ({count})} other{Todos los documentos ({count})}}",
   "projectsAllWork": "Todo el trabajo",
   "projectsAlsoChanged": "Entretanto, otra persona ha cambiado: {fields}. No se ha guardado nada; lo que usted escribió sigue aquí.",
+  "projectsAlsoPlanned": "También previsto: {work}, de {from} a {until}",
+  "projectsAlsoPlannedMore": "{more, plural, =1{También previsto: {work}, de {from} a {until}, y 1 más} other{También previsto: {work}, de {from} a {until}, y {more} más}}",
   "projectsAmount": "{decimals, plural, =0{Introduzca un importe entero positivo} one{Introduzca un importe positivo con 1 decimal como máximo} other{Introduzca un importe positivo con {decimals} decimales como máximo}}",
   "projectsAmounts": "Importes sin IVA",
   "projectsAssign": "Asignar",
