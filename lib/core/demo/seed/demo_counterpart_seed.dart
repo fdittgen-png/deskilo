@@ -3,9 +3,8 @@
 // What the Demo's linked businesses order from each other: Kessler Conseil's quote for the Atelier's mats was sent twice,
 // 3,500.00 net and then 3,114.00, and waits on top of the Atelier's purchase orders. What the visitor sends, accepts or
 // sends back in one business is there in the other in the same visit, by the server's rules.
-import '../../../features/workspace/domain/workspace_feature.dart';
-import '../../../features/workspace/domain/workspace_permission.dart';
 import '../data/demo_orders_domain.dart';
+import '../data/demo_workspace_domain.dart';
 import '../data/fake_business_links.dart' show BillingPartyLink, BillingPartyLinkState;
 import '../data/fake_counterparts.dart';
 import '../data/fake_party_links.dart';
@@ -22,7 +21,8 @@ import 'purchasing/demo_purchasing_domain.dart';
 final _sessions = Expando<FakeCounterpartRepository>('shared orders');
 
 /// The Demo's shared orders: one set, whichever business is open and whoever looks at it.
-FakeCounterpartRepository demoCounterparts(DemoFixture fixture) => _sessions[fixture] ??= _DemoCounterparts(fixture)._seed();
+FakeCounterpartRepository demoCounterparts(DemoFixture fixture) =>
+    _sessions[fixture] ??= _DemoCounterparts(fixture)._seed();
 
 /// When Kessler Conseil sent its quote, and sent it again.
 const _firstSentDaysAgo = 3, _sentAgainDaysAgo = 1;
@@ -196,8 +196,12 @@ class _DemoCounterparts {
   /// The lines that are services: a service of the catalogue, a room, or time.
   Set<String> _services(List<StandaloneLine> lines) => {
     for (final l in lines)
-      if (l.serviceId != null || l.supply == 'property' || const {'HUR', 'DAY', 'MIN'}.contains(l.unEceCode)) l.lineId ?? '',
+      if (l.serviceId != null || l.supply == 'property' || const {'HUR', 'DAY', 'MIN'}.contains(l.unEceCode))
+        l.lineId ?? '',
   };
+
+  /// [cents] as a price is entered: units and two decimals.
+  String _decimal(int cents) => '${cents ~/ 100}.${(cents % 100).toString().padLeft(2, '0')}';
 
   /// [quantity] without its decimals where it has none.
   num _whole(double quantity) => quantity == quantity.roundToDouble() ? quantity.round() : quantity;
@@ -222,7 +226,7 @@ class _DemoCounterparts {
                 quantity: '${l.quantity}',
                 unitCode: 'piece',
                 unitLabel: l.unit,
-                unitPrice: (l.unitPriceCents / 100).toStringAsFixed(2),
+                unitPrice: _decimal(l.unitPriceCents),
               ),
           ],
         ),
@@ -288,8 +292,8 @@ class _DemoCounterparts {
     final order = orders.orders.byId(orderId);
     if (order == null || order.state != PurchaseOrderState.draft) return AddedOrderLine.asSent;
     if (order.lines.any((l) => l.serviceId == itemId)) return AddedOrderLine.named;
-    final at = order.lines.indexWhere((l) => l.serviceId == null && l.description == line.description);
-    if (at < 0) return AddedOrderLine.changed;
+    final at = order.lines.where((l) => l.serviceId == null && l.description == line.description).firstOrNull?.lineNo;
+    if (at == null) return AddedOrderLine.changed;
     await orders.save(
       workspaceId,
       '$orderId-$itemId',
@@ -301,9 +305,9 @@ class _DemoCounterparts {
         note: order.note,
         recipientEmail: order.recipientEmail,
         lines: [
-          for (final (i, l) in order.lines.indexed)
+          for (final l in order.lines)
             PurchaseOrderLineDraft(
-              serviceId: i == at ? itemId : l.serviceId,
+              serviceId: l.lineNo == at ? itemId : l.serviceId,
               description: l.description,
               quantity: l.quantity,
               unit: l.unit,

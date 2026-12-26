@@ -113,7 +113,8 @@ class FakeCounterpartRepository implements CounterpartRepository {
   /// Ends what stands between businesses whose link has ended.
   Future<void> _endUnlinked() async {
     for (final r in [..._rows]) {
-      if (!await (stands?.call((seller: r.seller, buyer: r.buyer)) ?? Future.value(true))) r.state = CounterpartState.ended;
+      final linked = await stands?.call((seller: r.seller, buyer: r.buyer)) ?? true;
+      if (!linked) r.state = CounterpartState.ended;
     }
   }
 

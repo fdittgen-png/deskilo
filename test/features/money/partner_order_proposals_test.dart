@@ -3,12 +3,15 @@
 // What a linked business sent waits on top of the list it adds to: quotes over the purchase orders, orders of a
 // customer over the sales orders. It is read with what changed, accepted once whatever happens to the answer, or sent
 // back with a reason, on a phone and at the desk.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/fake_counterparts.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/features/me/providers/my_waiting_provider.dart';
-import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/presentation/orders/counterpart_proposal_sheet.dart';
+import 'package:deskilo/features/money/presentation/orders/counterpart_send_back.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/purchase_orders_screen.dart';
 import 'package:deskilo/features/money/providers/counterpart_providers.dart';
@@ -392,6 +395,46 @@ void main() {
     expect(find.byKey(const ValueKey('counterpart-accept')), findsOneWidget);
     expect(find.byKey(const ValueKey('counterpart-add-item-l1')), findsNothing);
     expect(_inLine('l1', 'article code'), findsNothing);
+  });
+
+  testWidgets('read on its own order, an accepted proposal has no way to that order', (tester) async {
+    final page = await _open(tester, _phone);
+    final id = page.receive(_first);
+    await _again(tester, page);
+    await page.shared.accept(page.workspaceId, id, version: 1, requestId: 'r-1');
+    await _again(tester, page);
+    final agreed = page.container.read(counterpartsProvider(page.workspaceId)).value!.single;
+    unawaited(
+      showCounterpartProposal(
+        tester.element(find.byType(PurchaseOrdersScreen)),
+        workspaceId: page.workspaceId,
+        proposal: agreed,
+        onItsOrder: true,
+      ),
+    );
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('counterpart-stands')), findsOneWidget);
+    expect(find.byKey(const ValueKey('counterpart-open')), findsNothing);
+    expect(find.byKey(const ValueKey('counterpart-add-item-l1')), findsOneWidget, reason: 'an item can still be made');
+  });
+
+  testWidgets('a reason that is not sent leaves the proposal waiting', (tester) async {
+    final page = await _open(tester, _phone);
+    page.receive(_first);
+    await _again(tester, page);
+    final asked = askCounterpartReason(
+      tester.element(find.byType(PurchaseOrdersScreen)),
+      workspaceId: page.workspaceId,
+      proposal: page.container.read(counterpartsProvider(page.workspaceId)).value!.single,
+      name: 'Kessler Conseil',
+      action: 'Send back',
+    );
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('counterpart-reason')), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
+    expect(await asked, isNull);
+    expect((await page.shared.of(page.workspaceId))!.single.state, CounterpartState.proposed);
   });
 
   testWidgets('what was answered waits no more', (tester) async {

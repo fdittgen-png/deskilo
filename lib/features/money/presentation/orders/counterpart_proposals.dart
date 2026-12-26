@@ -9,6 +9,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../domain/counterpart.dart';
@@ -61,7 +62,7 @@ class _Waiting extends ConsumerWidget {
     }
     final read = ref.watch(counterpartsProvider(workspaceId));
     final rows = [
-      for (final r in read.value ?? const <Counterpart>[]) // empty-ok: a failed read is said below
+      for (final r in read.settled ?? const <Counterpart>[]) // empty-ok: a failed read is said below
         if (r.side == side && r.canAnswer) r,
     ];
     if (read case AsyncError(:final error) when rows.isEmpty) {

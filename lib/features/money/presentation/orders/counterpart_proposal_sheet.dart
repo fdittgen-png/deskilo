@@ -5,13 +5,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -22,6 +22,7 @@ import '../../providers/counterpart_providers.dart';
 import '../widgets/billing_party_link_texts.dart';
 import 'counterpart_answer.dart';
 import 'counterpart_line_item.dart';
+import 'counterpart_send_back.dart';
 import 'counterpart_terms_view.dart';
 
 /// How the sheet was left: to the order at [address], or with something to say on the page below.
@@ -71,7 +72,7 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
   /// The proposal as it was read last; null when it is gone or was not read.
   Counterpart? get _live => ref
       .read(counterpartsProvider(widget.workspaceId))
-      .value
+      .settled
       ?.where((r) => r.id == _read.id)
       .firstOrNull;
 
@@ -87,48 +88,20 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
 
   /// Asks for the reason and sends the version on the screen back; done, the sheet closes.
   Future<void> _sendBack() async {
-    final (l10n, name, proposal) = (context.l10n, _name, _read);
-    final reason = FormControllers();
-    CommandOutcome<void>? answer;
-    await showScopedFormSheet(
+    final (l10n, name) = (context.l10n, _name);
+    final outcome = await askCounterpartReason(
       context,
-      (ref) => AppFormSheet(
-        title: _backLabel(proposal),
-        submitLabel: _backLabel(proposal),
-        submitKey: const ValueKey('counterpart-reason-send'),
-        onDispose: reason.dispose,
-        validate: () => reason.values[_reason]!.isEmpty ? {_reason: l10n.counterpartReasonMissing} : const {},
-        onSubmit: () async {
-          final outcome = await ref
-              .read(counterpartCommandProvider)
-              .refuse(widget.workspaceId, proposal, reason.values[_reason]!);
-          answer = outcome;
-          // a proposal that is another one by now is said on the proposal itself
-          return _overtaken(outcome) ? null : counterpartSaid(l10n, outcome);
-        },
-        builder: (context, refresh) => [
-          Text(l10n.counterpartReasonHint(name)),
-          AppTextField(
-            key: const ValueKey('counterpart-reason'),
-            controller: reason[_reason],
-            fieldKey: _reason,
-            label: l10n.counterpartReason,
-            maxLength: _reasonLength,
-          ),
-        ],
-      ),
+      workspaceId: widget.workspaceId,
+      proposal: _read,
+      name: name,
+      action: _backLabel(_read),
     );
-    final outcome = answer;
     if (outcome == null || !mounted) return;
     await _follow(outcome);
     if (outcome is CommandDone<void> && mounted) {
       Navigator.of(context).pop<_Left>((address: null, said: l10n.counterpartReturned(name)));
     }
   }
-
-  /// Whether the server answered that the version on the screen is no longer the one that waits.
-  bool _overtaken(CommandOutcome<Object?> outcome) =>
-      outcome is CommandRefused && outcome.refusal.code == DkCode.dkq20;
 
   /// Reads everything again after [outcome], and shows the proposal as it stands now with the words for it. [onLine]: the
   /// outcome is of one line, which says it by itself.
@@ -158,7 +131,11 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
   Widget build(BuildContext context) {
     // the same version read again brings its answer; another one waits until the person has answered this one, so that
     // no terms change under a finger
-    final live = ref.watch(counterpartsProvider(widget.workspaceId)).value?.where((r) => r.id == _read.id).firstOrNull;
+    final live = ref
+        .watch(counterpartsProvider(widget.workspaceId))
+        .settled
+        ?.where((r) => r.id == _read.id)
+        .firstOrNull;
     if (live != null && live.version == _read.version) _read = live;
     final (l10n, theme) = (context.l10n, Theme.of(context));
     final said = _said;
@@ -257,9 +234,3 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
     return null;
   }
 }
-
-/// The one field of the reason's form.
-const _reason = 'reason';
-
-/// The longest reason the server keeps.
-const _reasonLength = 500;
