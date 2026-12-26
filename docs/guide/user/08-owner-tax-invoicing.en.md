@@ -642,6 +642,8 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
+What you sell at the till is not in the figures of the return yet. The page says how many sales and corrections of the period are missing and their total, and **Open the day reports** shows the figures for your books.
+
 <p><img src="images/user-money-vat-declaration.en.jpg" width="280"></p>
 
 **Steps**
@@ -1609,6 +1611,8 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 You hand the year's invoices and payments to your accountant.
 
+What you sell at the till is not in these files yet. The app says how many sales are missing and their total before you choose a file, and the folder for your accountant says it too; the day report has the figures for the books.
+
 <p><img src="images/user-invoicing-accounting-export.en.jpg" width="280"></p>
 
 **Steps**
@@ -1634,6 +1638,8 @@ You hand the year's invoices and payments to your accountant.
 **Audience:** Owner · Billing administrator
 
 Before figures go to your accountant, you see whether a period adds up: what customers owed at the start, what moved it, and what they owe at the end.
+
+What you sell at the till is not part of the check yet. Beside the result, also when everything adds up, you read how many sales are missing and their total; the day report has the figures for the books.
 
 **Steps**
 

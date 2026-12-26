@@ -69954,6 +69954,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillConfirmSale => 'Confirm the sale';
 
   @override
+  String tillCorrectionsLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count corrections at the till, which took back $amount in total, are not in here.',
+      one:
+          '$count correction at the till, which took back $amount, is not in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCustomerAdd => 'Name the customer';
 
   @override
@@ -71793,6 +71806,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillRingUpFirst => 'Ring up an item first.';
+
+  @override
+  String tillSalesLeftOut(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales at the till, $amount in total, are not in here.',
+      one: '$count sale at the till, $amount in total, is not in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tillSalesLeftOutOpen => 'Open the day reports';
+
+  @override
+  String get tillSalesLeftOutReading => 'Counting the sales at the till…';
+
+  @override
+  String get tillSalesLeftOutUnread =>
+      'The sales at the till could not be read, so how many are missing in here is not known.';
 
   @override
   String get tillScanLabel => 'Scan a code';
