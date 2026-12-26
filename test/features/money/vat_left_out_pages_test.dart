@@ -16,8 +16,8 @@ import 'package:deskilo/features/money/presentation/widgets/purchase_tax_sheet.d
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
-import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
+import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';

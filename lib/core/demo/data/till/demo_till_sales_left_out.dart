@@ -3,9 +3,8 @@
 // The Demo counts the sales its own till made, by the server's rule: the business's days,
 // the corrections beside the sales,
 // an invoice paid at the till left aside.
-import '../../../../features/money/domain/counter_book.dart';
-import '../../../../features/money/domain/till_sales_left_out.dart';
 import '../../../time/workspace_time.dart';
+import 'demo_till_domain.dart';
 
 /// Counts over the receipts of one business's till.
 class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
