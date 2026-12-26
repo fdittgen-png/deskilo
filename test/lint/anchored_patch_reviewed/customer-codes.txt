@@ -1,4 +1,4 @@
 # restates customer_order_json (1338, patched by 1347 and 1397) from its snapshot (supabase/schema/functions,
 # pg_get_functiondef of the replayed schema), which carries both patches; against it the change is the customer's code of
 # each line on its revision (2 lines). pgTAP 898 runs it; 285, 726, 859, 895, 897 and 961 keep their answers.
-customer_order_json@1400
+customer_order_json@1399

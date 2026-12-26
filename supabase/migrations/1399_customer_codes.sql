@@ -240,7 +240,7 @@ begin
   end if;
   select coalesce(jsonb_agg(jsonb_build_object('code', c.code, 'kind', c.kind, 'unit', c.unit, 'variant_id', c.variant_id)), '[]'::jsonb)$n$);
   if v_def is null then
-    raise exception '1400: the save_stock_item_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1399: the save_stock_item_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -467,7 +467,7 @@ begin
             else '{}'::jsonb end
     || case when public.feature_effective(p_workspace_id, 'goodsDelivery') is true and v_o.order_type <> 'return'$n$);
   if v_def is null then
-    raise exception '1400: the confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001';
+    raise exception '1399: the confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -523,4 +523,4 @@ revoke execute on function public.setup_level_catalogue() from public, anon, aut
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1400);
+select public.set_deskilo_schema_version(1399);
