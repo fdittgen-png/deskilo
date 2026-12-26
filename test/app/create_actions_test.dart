@@ -47,6 +47,7 @@ const _all = [
   'new-supplier',
   'new-item',
   'new-project',
+  'member-time',
   'invite',
 ];
 
@@ -181,7 +182,7 @@ void main() {
     });
   }
 
-  testWidgets('with every function the owner is offered all eleven, in one order', (tester) async {
+  testWidgets('with every function the owner is offered all twelve, in one order', (tester) async {
     expect(await _offered(tester, functions: WorkspaceFeature.values.toSet(), rights: _everyRight), _all);
   });
 

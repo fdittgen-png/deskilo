@@ -3,7 +3,7 @@
 -- no choice and no calendar of the project. They see their projects, their time and their events, never a price or a customer; what
 -- they send of a price or another worker is not read. Every refusal stands beside the call that is answered. Rolled back.
 begin;
-select plan(70);
+select plan(95);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001404' || lpad(n::text, 4, '0'))::uuid;
@@ -154,6 +154,37 @@ select is(pg_temp.got(2, 'add', pg_temp.hours(530, '{"sell": 95}')), '{}', 'some
 select is(pg_temp.stands(530), 'posted 120 202 95', 'at once, at the price they say');
 select is((select count(*)::int from public.events where payload ->> 'entry_id' = pg_temp.u(530)::text), 0, 'and asks nobody');
 select is((select x ->> 'state' from jsonb_array_elements(pg_temp.got(2, 'mine')::jsonb -> 'entries') x), 'posted', 'they read it as their own time');
+select is(pg_temp.got(2, 'add', pg_temp.hours(531)), '{}', 'from the page of a member, without a word of the price, they add time like everybody');
+select is(pg_temp.stands(531), 'awaiting 120 202 90', 'it waits, at the rate of their place on the team');
+select is(pg_temp.got(2, 'withdraw', pg_temp.at(531)) || pg_temp.got(2, 'remove', pg_temp.at(531)), '{}{}', 'they take it back and out');
+select is(pg_temp.got(1, 'add', pg_temp.hours(532)), 'DKN01 {"reason": "team"}', 'the owner, who is not on the team, is told so');
+
+-- ── the rate of a member who is on the team already ──
+insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(601), pg_temp.u(101), '1', 'Atelier Plume');
+insert into public.project_entries (id, workspace_id, project, kind, label, supplier, day, minutes) values
+  (pg_temp.u(308), pg_temp.u(101), pg_temp.u(401), 'Partner', 'Printer', pg_temp.u(601), '2026-01-05', 60);
+select is(pg_temp.got(1, 'rate', pg_temp.at(304, '{"sell": "55.5"}')), '{}', 'the owner sets a rate');
+select is(pg_temp.got(1, 'rate', pg_temp.at(304, '{"sell": "55.50"}')), '{"replayed": true}', 'the rate that stands is there already');
+select is(pg_temp.got(9, 'add', pg_temp.hours(550)), '{}', 'the member records time from now on');
+select is(pg_temp.stands(550), 'awaiting 120 209 55.5', 'at that rate');
+select is(pg_temp.got(2, 'rate', pg_temp.at(304, '{"sell": 60}')), '{}', 'a co-owner who may invoice sets another one');
+select is(pg_temp.stands(550), 'awaiting 120 209 55.5', 'what was recorded keeps its rate');
+select is(pg_temp.got(1, 'rate', pg_temp.at(304, more)), 'DKG11 ' || wants, what) from (values
+  (1, '{"sell": 0}'::jsonb, '{"field": "sell", "reason": "not_positive"}', 'an hour for nothing'),
+  (2, '{"sell": -1}', '{"field": "sell", "reason": "not_positive"}', 'a rate below nothing'),
+  (3, '{"sell": 10000000000}', '{"field": "sell", "reason": "too_large"}', 'more than an amount holds'),
+  (4, '{"sell": 60.005}', '{"field": "sell", "digits": 2, "reason": "precision"}', 'more decimals than the currency has'),
+  (5, '{}', '{"field": "sell", "reason": "missing"}', 'no word of a rate takes none away')) c(o, more, wants, what) order by o;
+select matches(pg_temp.got(n, 'rate', pg_temp.at(304, '{"sell": 500}')), '^P0001 ', who || ' sets no rate') from (values (1, 9, 'the member'),
+  (2, 6, 'who sees the finances and may not invoice'), (3, 5, 'a kiosk'), (4, 8, 'another business')) c(o, n, who) order by o;
+select is(pg_temp.got(1, 'rate', pg_temp.at(n, '{"sell": 500}')), 'DKG11 {"field": "id", "reason": "not_a_member"}', what || ' has no rate') from (values
+  (308, 'a supplier on the team'), (305, 'an event')) c(n, what);
+do $$ begin update public.freelance_projects set closed_on = '2026-03-31' where id = pg_temp.u(401); end $$;
+select is(pg_temp.got(1, 'rate', pg_temp.at(304, '{"sell": 61}')), 'DKG11 {"field": "project", "reason": "closed"}', 'a closed project takes no rate');
+do $$ begin update public.freelance_projects set closed_on = null where id = pg_temp.u(401); end $$;
+select is((select trim_scale(sell) from public.project_entries where id = pg_temp.u(304)), 60::numeric, 'and none of the refused ones stands');
+select is(pg_temp.got(1, 'rate', pg_temp.at(304, '{"sell": null}')), '{}', 'the owner takes the rate away');
+select is(pg_temp.got(9, 'add', pg_temp.hours(551)), 'DKG11 {"field": "team", "reason": "no_rate"}', 'without one the member records nothing');
 
 -- ── without the review ──
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'project.member_time_review', 'false');

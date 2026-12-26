@@ -35527,6 +35527,71 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberTermsTitle => 'Modifiche programmate';
 
   @override
+  String get memberTimeAllClosed =>
+      'Tutti i Suoi progetti sono chiusi. Non accettano più tempo.';
+
+  @override
+  String get memberTimeClosed =>
+      'Questo progetto è chiuso e non accetta più tempo';
+
+  @override
+  String get memberTimeCorrect => 'Correggi e invia di nuovo';
+
+  @override
+  String get memberTimeDecided =>
+      'Nel frattempo è stata presa una decisione su questo tempo. La pagina mostra la situazione attuale.';
+
+  @override
+  String get memberTimeInFuture => 'Questo giorno deve ancora venire';
+
+  @override
+  String get memberTimeMine => 'Il mio tempo';
+
+  @override
+  String get memberTimeNoProject => 'Nessun progetto La nomina ancora';
+
+  @override
+  String get memberTimeNoProjectHow =>
+      'Chieda a chi segue il progetto di aggiungerLa al team. Poi potrà registrare qui il Suo tempo.';
+
+  @override
+  String get memberTimeNoRate =>
+      'Non può ancora registrare tempo su questo progetto. Chi segue il progetto deve prima inserire la Sua tariffa.';
+
+  @override
+  String get memberTimeNoneHow =>
+      'Registri il tempo che ha lavorato a un progetto. Qui vedrà poi se è stato accettato.';
+
+  @override
+  String get memberTimeNotSaved => 'Non è stato modificato nulla. Riprovi.';
+
+  @override
+  String get memberTimeNotTheirs =>
+      'Non può più registrare tempo su questo progetto. Si rivolga a chi lo segue.';
+
+  @override
+  String get memberTimeRecord => 'Registra tempo';
+
+  @override
+  String get memberTimeReturned => 'Non conta ancora: lo corregga o lo rimuova';
+
+  @override
+  String get memberTimeStateUnknown => 'Lo stato si vede nel progetto';
+
+  @override
+  String get memberTimeTasks => 'I miei incarichi';
+
+  @override
+  String get memberTimeTooLarge => 'Al massimo 24 ore per registrazione';
+
+  @override
+  String get memberTimeWaits =>
+      'Questo tempo attende una decisione. Lo ritiri prima di modificarlo.';
+
+  @override
+  String get memberTimeWork => 'Che cosa ha fatto?';
+
+  @override
   String get memberUnmakeKiosk => 'Riporta il chiosco a membro';
 
   @override
@@ -42404,6 +42469,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectScheduleTitle => 'Pianificazione';
+
+  @override
+  String get projectTeamNoRate => 'Nessuna tariffa';
+
+  @override
+  String get projectTeamNoRateYet =>
+      'Nessuna tariffa: questo membro non può ancora registrare tempo';
+
+  @override
+  String projectTeamRate(String rate) {
+    return '$rate all’ora';
+  }
+
+  @override
+  String get projectTeamRateHelp =>
+      'Vale per il tempo registrato da ora in poi. Il tempo già registrato mantiene la sua tariffa.';
+
+  @override
+  String projectTeamRateOf(String name) {
+    return 'Tariffa di $name';
+  }
+
+  @override
+  String get projectTeamRateSet => 'Imposta tariffa';
 
   @override
   String projectsAddKind(String kind) {
@@ -51554,6 +51643,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionWorkspaceBranding => 'logo, aspetto, grafica';
+
+  @override
+  String get searchWordsMemberTime =>
+      'foglio ore, ore lavorate, registrare ore, le mie ore';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

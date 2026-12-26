@@ -24,6 +24,19 @@ class DemoViewer {
   /// What the person looking may do in the open business.
   Set<WorkspacePermission> get permissions => _ref.mounted ? _ref.read(myPermissionsProvider) : const {};
 
+  /// Whether members' time on projects is on in the open business.
+  bool get timeIsOn =>
+      _ref.mounted &&
+      _ref
+          .read(enabledFeaturesSyncProvider)
+          .containsAll({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.projectTime});
+
+  /// Whether they may record their own time on projects.
+  bool get recordsTime => permissions.contains(WorkspacePermission.recordProjectTime);
+
+  /// Whether they may invoice, and so look after the projects.
+  bool get invoices => permissions.contains(WorkspacePermission.issueInvoices);
+
   /// Whether they see and change what the business buys, and what it may cost.
   bool get managesPurchases => permissions.contains(WorkspacePermission.managePurchases);
 

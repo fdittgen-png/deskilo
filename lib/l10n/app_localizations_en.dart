@@ -35221,6 +35221,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberTermsTitle => 'Scheduled changes';
 
   @override
+  String get memberTimeAllClosed =>
+      'All your projects are closed. They take no more time.';
+
+  @override
+  String get memberTimeClosed =>
+      'This project is closed and takes no more time';
+
+  @override
+  String get memberTimeCorrect => 'Correct and send again';
+
+  @override
+  String get memberTimeDecided =>
+      'This time was decided meanwhile. The page shows how it stands now.';
+
+  @override
+  String get memberTimeInFuture => 'This day is still to come';
+
+  @override
+  String get memberTimeMine => 'My time';
+
+  @override
+  String get memberTimeNoProject => 'No project names you yet';
+
+  @override
+  String get memberTimeNoProjectHow =>
+      'Ask the person who looks after the project to add you to its team. Then you can record your time here.';
+
+  @override
+  String get memberTimeNoRate =>
+      'You cannot record time on this project yet. Whoever looks after the project must enter your rate first.';
+
+  @override
+  String get memberTimeNoneHow =>
+      'Record the time you worked on a project. Here you then see whether it was accepted.';
+
+  @override
+  String get memberTimeNotSaved => 'Nothing was changed. Please try again.';
+
+  @override
+  String get memberTimeNotTheirs =>
+      'You cannot record time on this project any more. Ask the person who looks after it.';
+
+  @override
+  String get memberTimeRecord => 'Record time';
+
+  @override
+  String get memberTimeReturned => 'Not counted yet: correct it or remove it';
+
+  @override
+  String get memberTimeStateUnknown => 'See the project for its state';
+
+  @override
+  String get memberTimeTasks => 'My assignments';
+
+  @override
+  String get memberTimeTooLarge => 'At most 24 hours in one entry';
+
+  @override
+  String get memberTimeWaits =>
+      'This time waits for a decision. Take it back before you change it.';
+
+  @override
+  String get memberTimeWork => 'What did you do?';
+
+  @override
   String get memberUnmakeKiosk => 'Revert kiosk to member';
 
   @override
@@ -42043,6 +42108,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectScheduleTitle => 'Schedule';
+
+  @override
+  String get projectTeamNoRate => 'No rate';
+
+  @override
+  String get projectTeamNoRateYet =>
+      'No rate: this member cannot record time yet';
+
+  @override
+  String projectTeamRate(String rate) {
+    return '$rate per hour';
+  }
+
+  @override
+  String get projectTeamRateHelp =>
+      'It counts for time recorded from now on. Time already recorded keeps its rate.';
+
+  @override
+  String projectTeamRateOf(String name) {
+    return 'Rate of $name';
+  }
+
+  @override
+  String get projectTeamRateSet => 'Set rate';
 
   @override
   String projectsAddKind(String kind) {
@@ -51109,6 +51198,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionWorkspaceBranding => 'logo, look';
+
+  @override
+  String get searchWordsMemberTime =>
+      'timesheet, hours worked, record hours, my hours';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';

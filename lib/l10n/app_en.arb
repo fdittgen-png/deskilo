@@ -46955,6 +46955,82 @@
   "@memberTermsTitle": {
     "description": "#3858 a member's dated plan terms"
   },
+  "memberTimeAllClosed": "All your projects are closed. They take no more time.",
+  "@memberTimeAllClosed": {
+    "description": "Time of members on projects: memberTimeAllClosed."
+  },
+  "memberTimeClosed": "This project is closed and takes no more time",
+  "@memberTimeClosed": {
+    "description": "Time of members on projects: memberTimeClosed."
+  },
+  "memberTimeCorrect": "Correct and send again",
+  "@memberTimeCorrect": {
+    "description": "Time of members on projects: memberTimeCorrect."
+  },
+  "memberTimeDecided": "This time was decided meanwhile. The page shows how it stands now.",
+  "@memberTimeDecided": {
+    "description": "Time of members on projects: memberTimeDecided."
+  },
+  "memberTimeInFuture": "This day is still to come",
+  "@memberTimeInFuture": {
+    "description": "Time of members on projects: memberTimeInFuture."
+  },
+  "memberTimeMine": "My time",
+  "@memberTimeMine": {
+    "description": "Time of members on projects: memberTimeMine."
+  },
+  "memberTimeNoProject": "No project names you yet",
+  "@memberTimeNoProject": {
+    "description": "Time of members on projects: memberTimeNoProject."
+  },
+  "memberTimeNoProjectHow": "Ask the person who looks after the project to add you to its team. Then you can record your time here.",
+  "@memberTimeNoProjectHow": {
+    "description": "Time of members on projects: memberTimeNoProjectHow."
+  },
+  "memberTimeNoRate": "You cannot record time on this project yet. Whoever looks after the project must enter your rate first.",
+  "@memberTimeNoRate": {
+    "description": "Time of members on projects: memberTimeNoRate."
+  },
+  "memberTimeNoneHow": "Record the time you worked on a project. Here you then see whether it was accepted.",
+  "@memberTimeNoneHow": {
+    "description": "Time of members on projects: memberTimeNoneHow."
+  },
+  "memberTimeNotSaved": "Nothing was changed. Please try again.",
+  "@memberTimeNotSaved": {
+    "description": "Time of members on projects: memberTimeNotSaved."
+  },
+  "memberTimeNotTheirs": "You cannot record time on this project any more. Ask the person who looks after it.",
+  "@memberTimeNotTheirs": {
+    "description": "Time of members on projects: memberTimeNotTheirs."
+  },
+  "memberTimeRecord": "Record time",
+  "@memberTimeRecord": {
+    "description": "Time of members on projects: memberTimeRecord."
+  },
+  "memberTimeReturned": "Not counted yet: correct it or remove it",
+  "@memberTimeReturned": {
+    "description": "Time of members on projects: memberTimeReturned."
+  },
+  "memberTimeStateUnknown": "See the project for its state",
+  "@memberTimeStateUnknown": {
+    "description": "Time of members on projects: memberTimeStateUnknown."
+  },
+  "memberTimeTasks": "My assignments",
+  "@memberTimeTasks": {
+    "description": "Time of members on projects: memberTimeTasks."
+  },
+  "memberTimeTooLarge": "At most 24 hours in one entry",
+  "@memberTimeTooLarge": {
+    "description": "Time of members on projects: memberTimeTooLarge."
+  },
+  "memberTimeWaits": "This time waits for a decision. Take it back before you change it.",
+  "@memberTimeWaits": {
+    "description": "Time of members on projects: memberTimeWaits."
+  },
+  "memberTimeWork": "What did you do?",
+  "@memberTimeWork": {
+    "description": "Time of members on projects: memberTimeWork."
+  },
   "memberUnmakeKiosk": "Revert kiosk to member",
   "@memberUnmakeKiosk": {
     "description": "Owner action reverting a kiosk account to a regular member"
@@ -55854,6 +55930,40 @@
   "projectScheduleTitle": "Schedule",
   "@projectScheduleTitle": {
     "description": "calendar: title and button of the page with the tasks of a project on their days"
+  },
+  "projectTeamNoRate": "No rate",
+  "@projectTeamNoRate": {
+    "description": "Time of members on projects: projectTeamNoRate."
+  },
+  "projectTeamNoRateYet": "No rate: this member cannot record time yet",
+  "@projectTeamNoRateYet": {
+    "description": "Time of members on projects: projectTeamNoRateYet."
+  },
+  "projectTeamRate": "{rate} per hour",
+  "@projectTeamRate": {
+    "description": "Time of members on projects: projectTeamRate.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "projectTeamRateHelp": "It counts for time recorded from now on. Time already recorded keeps its rate.",
+  "@projectTeamRateHelp": {
+    "description": "Time of members on projects: projectTeamRateHelp."
+  },
+  "projectTeamRateOf": "Rate of {name}",
+  "@projectTeamRateOf": {
+    "description": "Time of members on projects: projectTeamRateOf.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectTeamRateSet": "Set rate",
+  "@projectTeamRateSet": {
+    "description": "Time of members on projects: projectTeamRateSet."
   },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
@@ -67448,6 +67558,10 @@
   "searchWordsFunctionWorkspaceBranding": "logo, look",
   "@searchWordsFunctionWorkspaceBranding": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Workspace colours\"; words a person would type, not a translation"
+  },
+  "searchWordsMemberTime": "timesheet, hours worked, record hours, my hours",
+  "@searchWordsMemberTime": {
+    "description": "Time of members on projects: searchWordsMemberTime."
   },
   "searchWordsSettingBookingCheckInLeewayMinutes": "arrive early",
   "@searchWordsSettingBookingCheckInLeewayMinutes": {

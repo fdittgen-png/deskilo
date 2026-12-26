@@ -13,6 +13,7 @@ import '../domain/project.dart';
 import 'project_contacts.dart';
 import 'project_entry_line.dart';
 import 'project_people_shown.dart';
+import 'project_team_rate.dart';
 import 'project_words.dart';
 
 /// Asks whether an entry of a project is to be removed; true when the person says so.
@@ -83,6 +84,11 @@ class ProjectEntryCard extends ConsumerWidget {
                     ),
             ),
           ),
+          if (e.kind == ProjectKind.partner && e.worker != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ProjectTeamRate(entry: e, name: people.nameOf(e.worker) ?? e.label),
+            ),
           if (e.state case final state?)
             Align(
               alignment: AlignmentDirectional.centerStart,

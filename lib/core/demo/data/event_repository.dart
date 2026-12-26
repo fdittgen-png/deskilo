@@ -259,6 +259,93 @@ class FakeEventRepository implements EventRepository {
     }
   }
 
+  /// Why a request was declined, in the words of who declined it, by the request.
+  final declineReasons = <String, String>{};
+
+  /// Declines [eventId] with [reason], as the server's decline_event_v1 does for a request of any kind.
+  Future<void> decline(String eventId, String reason) async {
+    final words = reason.trim();
+    if (words.isEmpty) throw _refused(DkCode.dkg11, 'a decline says why', {'field': 'reason', 'reason': 'missing'});
+    if (words.length > _mostReason) {
+      throw _refused(DkCode.dkg11, 'at most $_mostReason characters', {
+        'field': 'reason',
+        'reason': 'too_long',
+        'most': _mostReason,
+      });
+    }
+    await respond(eventId, accept: false);
+    declineReasons[eventId] = words;
+  }
+
+  /// The longest reason of a decline.
+  static const _mostReason = 500;
+
+  /// Files the request for a decision on the time [entry] of a member on [project], now or at [filed], under [id] or the next
+  /// one; its id. It says who, the project, the day, the length and the words, and neither a rate nor a customer.
+  String fileProjectTime(
+    String workspaceId,
+    Map<String, Object?> project,
+    Map<String, Object?> entry, {
+    String? id,
+    DateTime? filed,
+  }) {
+    final worker = entry['worker']! as String, request = id ?? 'member-time-${events.length + 1}';
+    events.add(
+      WorkspaceEvent(
+        id: request,
+        workspaceId: workspaceId,
+        type: EventType.projectTime,
+        action: EventAction.submitted,
+        actorMemberId: worker,
+        subjectMemberId: worker,
+        payload: {
+          'project_id': project['id'],
+          'project': project['title'],
+          'entry_id': entry['id'],
+          'day': entry['day'],
+          'minutes': entry['minutes'],
+          'description': entry['label'],
+        },
+        status: EventStatus.pending,
+        createdAt: filed ?? now(),
+      ),
+    );
+    return request;
+  }
+
+  /// Puts on record that [memberId] decided the request filed last at [decided], before the visit began; declined with [reason].
+  void seedDecision(String memberId, {required DateTime decided, String? reason}) {
+    final eventId = events.last.id, accept = reason == null;
+    events.last = events.last.copyWith(
+      status: accept ? EventStatus.confirmed : EventStatus.rejected,
+      decidedAt: decided,
+    );
+    decisions.add(
+      EventDecision(
+        id: 'decision-$eventId',
+        eventId: eventId,
+        memberId: memberId,
+        accept: accept,
+        decidedBySystem: false,
+        decidedAt: decided,
+      ),
+    );
+    if (reason != null) declineReasons[eventId] = reason;
+  }
+
+  /// Tells [follow] how each request about a member's time ended, after the stores that follow the decisions already.
+  void followProjectTime(void Function(String eventId, {required bool accepted}) follow) {
+    final decided = onDecided, withdrawn = onWithdrawn;
+    onDecided = (e, {required accepted}) async {
+      await decided?.call(e, accepted: accepted);
+      if (e.type == EventType.projectTime) follow(e.id, accepted: accepted);
+    };
+    onWithdrawn = (e) {
+      withdrawn?.call(e);
+      if (e.type == EventType.projectTime) follow(e.id, accepted: false);
+    };
+  }
+
   /// Puts the answer of [memberId] to [eventId] on record.
   void _addDecision(String eventId, String memberId, {required bool accept}) => decisions.add(
     EventDecision(

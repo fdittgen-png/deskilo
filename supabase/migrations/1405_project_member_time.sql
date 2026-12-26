@@ -14,6 +14,8 @@
 --     or taken back, it is theirs to correct and send again, or to take out ('returned'). Without the review it is posted at once.
 --   * Waiting and returned time is no work of the project yet: it stands in no total, choice, draft or calendar, and a project does not
 --     close while time waits.
+--   * Whoever may invoice says what an hour of a member on the team is invoiced at, also on a team that is there already. What was
+--     recorded before keeps its price.
 --   * A decline may say why (decline_event_v1), for every kind of request.
 --   * Whether a rule finds enough deciders is asked for each person who might ask: nobody decides their own request.
 
@@ -362,7 +364,7 @@ revoke execute on function public.apply_project_time_decision() from public, ano
 create trigger events_apply_project_time after update of status on public.events
   for each row execute function public.apply_project_time_decision();
 
--- restates 1402: 18 of 189 lines change
+-- restates 1402: 31 of 201 lines change
 CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -389,8 +391,11 @@ declare
  content text := md5(data::text);
  asked uuid := case op when 'convert' then md5(op||':'||key_id||':'||content)::uuid else md5(op||':'||key_id)::uuid end;
 begin
- -- a member's own time has rules of its own; whoever may invoice goes on below, also when they are on the team
- if op in ('mine','submit','withdraw') or (op in ('add','remove') and not public.has_permission(w,'issueInvoices')) then
+ -- a member's own time has rules of its own; whoever may invoice goes on below, also when they are on the team, unless they record time
+ -- without a word of its price, as the page of a member does: that is their own time like everybody's
+ if op in ('mine','submit','withdraw') or (op in ('add','remove') and not public.has_permission(w,'issueInvoices'))
+  or (op='add' and data->>'kind'='Time' and not data ?| array['sell','worker','supplier']
+   and public.has_permission(w,'recordProjectTime') and public.feature_effective(w,'projectTime')) then
   return public.project_member_time(w,op,data);
  end if;
  me:=public.issuing_member(w);
@@ -457,7 +462,7 @@ begin
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
  -- a request that was answered before the project was closed gets its answer again
- if p.closed_on is not null and (op in ('add','convert','invoice','bill') or op='set_billable' and (data->>'billable')::boolean)
+ if p.closed_on is not null and (op in ('add','convert','rate','invoice','bill') or op='set_billable' and (data->>'billable')::boolean)
    and not exists(select from public.command_request r where r.workspace_id=w and r.request_id=coalesce(asked,(data->>'request_id')::uuid)) then
   perform public.refuse('DKG11', '{"field": "project", "reason": "closed"}'::jsonb, 'the project is closed');
  end if;
@@ -527,6 +532,15 @@ begin
   if last_day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
   if (e.done_on is null)=(last_day is null) then return '{"replayed": true}'; end if; -- the first day stays
   update public.project_entries set done_on=last_day where id=e.id;
+  return '{}';
+ end if;
+ if op='rate' then
+  -- what an hour of this member is invoiced at from now on: what they recorded before keeps the price it was recorded with
+  if e.kind<>'Partner' or e.worker is null then perform public.refuse('DKG11', '{"field": "id", "reason": "not_a_member"}'::jsonb, 'not a member of the team'); end if;
+  if not data ? 'sell' then perform public.refuse('DKG11', '{"field": "sell", "reason": "missing"}'::jsonb, 'a rate, or none, is required'); end if;
+  perform public.project_fields_check(w,'add',jsonb_build_object('kind','Partner','label','rate','day',e.day,'minutes',1,'worker',e.worker,'sell',data->'sell'));
+  if e.sell is not distinct from (data->>'sell')::numeric then return '{"replayed": true}'; end if;
+  update public.project_entries set sell=(data->>'sell')::numeric where id=e.id;
   return '{}';
  end if;
  if op in ('remove','set_billable','bill') then state:=(select s.state from public.project_entry_state(w,p.id) s where s.entry=e.id); end if;

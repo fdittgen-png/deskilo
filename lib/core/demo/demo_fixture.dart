@@ -26,6 +26,7 @@ import 'data/decision_effects.dart';
 import 'data/demo_class_week.dart' show demoClassesAt;
 import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
+import 'data/demo_projects.dart' show followDemoMemberTime;
 import 'data/demo_sessions.dart' show demoSessionCalendar;
 import 'data/demo_workspace_domain.dart';
 import 'data/deployment_repository.dart';
@@ -73,6 +74,7 @@ import 'seed/demo_flags.dart';
 import 'seed/demo_french_reporting_seed.dart';
 import 'seed/demo_history_seed.dart';
 import 'seed/demo_member_numbers_seed.dart';
+import 'seed/demo_member_time_seed.dart';
 import 'seed/demo_money_finish.dart';
 import 'seed/demo_money_seed.dart';
 import 'seed/demo_network_seed.dart';
@@ -170,6 +172,7 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoPractitionerNotices(events, today);
     seedDemoSubstituteRequest(events, today); // #5255
     seedDemoAbsenceRequest(events, today);
+    seedDemoMemberTime(events, today);
     seedDemoDecisions(events, today);
     seedDemoHistoryDecisions(events, today);
   }
@@ -321,8 +324,11 @@ class DemoFixture implements DemoSpaceParts {
       holds: holds,
       listings: listings,
       twinSource: twinSource,
-    ).._wirePublicOffer();
+    ).._wirePublicOffer().._followMemberTime();
   }
+
+  /// A decision on a member's time reaches the project it was recorded on.
+  void _followMemberTime() => followDemoMemberTime(this);
 
   /// #1565 — the member every implicit-subject write is attributed to.
   final DemoActor actor;

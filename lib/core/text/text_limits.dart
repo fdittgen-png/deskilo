@@ -263,6 +263,9 @@ abstract final class TextLimits {
   /// The basis of a cost allocation rule (cost_allocation_rules.basis).
   static const int allocationRuleBasis = 300;
 
+  /// What a member did in the time they record on a project (project_entries.label).
+  static const int projectTimeWords = 180;
+
   /// What a task or a milestone of a project is called (project_tasks.title).
   static const int projectTaskTitle = 120;
 

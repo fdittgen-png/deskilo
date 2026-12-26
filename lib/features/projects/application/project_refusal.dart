@@ -49,6 +49,9 @@ enum RefusedField {
   /// Who does the entry.
   worker('worker'),
 
+  /// What the member's place on the team holds: without a rate they record no time.
+  team('team'),
+
   /// The entry itself, by its id.
   id('id'),
 

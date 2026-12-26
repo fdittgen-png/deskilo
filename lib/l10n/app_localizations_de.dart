@@ -35582,6 +35582,73 @@ class AppLocalizationsDe extends AppLocalizations {
   String get memberTermsTitle => 'Geplante Änderungen';
 
   @override
+  String get memberTimeAllClosed =>
+      'Alle Ihre Projekte sind abgeschlossen. Sie nehmen keine Zeit mehr auf.';
+
+  @override
+  String get memberTimeClosed =>
+      'Dieses Projekt ist abgeschlossen und nimmt keine Zeit mehr auf';
+
+  @override
+  String get memberTimeCorrect => 'Berichtigen und erneut senden';
+
+  @override
+  String get memberTimeDecided =>
+      'Über diese Zeit wurde inzwischen entschieden. Die Seite zeigt den neuen Stand.';
+
+  @override
+  String get memberTimeInFuture => 'Dieser Tag kommt erst noch';
+
+  @override
+  String get memberTimeMine => 'Meine Zeit';
+
+  @override
+  String get memberTimeNoProject => 'Noch kein Projekt nennt Sie';
+
+  @override
+  String get memberTimeNoProjectHow =>
+      'Bitten Sie die Person, die das Projekt betreut, Sie ins Team aufzunehmen. Dann können Sie hier Ihre Zeit erfassen.';
+
+  @override
+  String get memberTimeNoRate =>
+      'Sie können auf diesem Projekt noch keine Zeit erfassen. Wer das Projekt betreut, muss zuerst Ihren Satz eintragen.';
+
+  @override
+  String get memberTimeNoneHow =>
+      'Erfassen Sie die Zeit, die Sie an einem Projekt gearbeitet haben. Hier sehen Sie dann, ob sie angenommen wurde.';
+
+  @override
+  String get memberTimeNotSaved =>
+      'Es wurde nichts geändert. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get memberTimeNotTheirs =>
+      'Sie können auf diesem Projekt keine Zeit mehr erfassen. Fragen Sie die Person, die es betreut.';
+
+  @override
+  String get memberTimeRecord => 'Zeit erfassen';
+
+  @override
+  String get memberTimeReturned =>
+      'Zählt noch nicht: berichtigen oder entfernen';
+
+  @override
+  String get memberTimeStateUnknown => 'Den Stand zeigt das Projekt';
+
+  @override
+  String get memberTimeTasks => 'Meine Aufgaben';
+
+  @override
+  String get memberTimeTooLarge => 'Höchstens 24 Stunden in einem Eintrag';
+
+  @override
+  String get memberTimeWaits =>
+      'Diese Zeit wartet auf eine Entscheidung. Nehmen Sie sie zurück, bevor Sie sie ändern.';
+
+  @override
+  String get memberTimeWork => 'Was haben Sie getan?';
+
+  @override
   String get memberUnmakeKiosk => 'Kiosk zu Mitglied zurücksetzen';
 
   @override
@@ -42463,6 +42530,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectScheduleTitle => 'Zeitplan';
+
+  @override
+  String get projectTeamNoRate => 'Kein Satz';
+
+  @override
+  String get projectTeamNoRateYet =>
+      'Kein Satz: Dieses Mitglied kann noch keine Zeit erfassen';
+
+  @override
+  String projectTeamRate(String rate) {
+    return '$rate pro Stunde';
+  }
+
+  @override
+  String get projectTeamRateHelp =>
+      'Er gilt für Zeit, die ab jetzt erfasst wird. Bereits erfasste Zeit behält ihren Satz.';
+
+  @override
+  String projectTeamRateOf(String name) {
+    return 'Satz von $name';
+  }
+
+  @override
+  String get projectTeamRateSet => 'Satz festlegen';
 
   @override
   String projectsAddKind(String kind) {
@@ -51637,6 +51728,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionWorkspaceBranding => 'logo, aussehen, design';
+
+  @override
+  String get searchWordsMemberTime =>
+      'Stundenzettel, Arbeitsstunden, Stunden erfassen, meine Stunden';
 
   @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>

@@ -175,6 +175,7 @@ import '../../helpers/demo_documents_journeys.dart';
 import '../../helpers/demo_goods_delivery_journey.dart';
 import '../../helpers/demo_house_journeys.dart';
 import '../../helpers/demo_main_activities_journey.dart';
+import '../../helpers/demo_member_time_journey.dart';
 import '../../helpers/demo_outbox_journeys.dart';
 import '../../helpers/demo_pass_einvoice_journeys.dart';
 import '../../helpers/demo_payment_journeys.dart';
@@ -2556,6 +2557,12 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'request never issues twice, and its customer declares it paid in one '
     'declaration apart from the monthly ones',
     (_) => standaloneInvoiceJourney(),
+  ),
+  WorkspaceFeature.projectTime: _action(
+    _member,
+    'Bruno records two hours on the open house and they wait; Ada declines them and says why, he corrects them, and '
+    'once she accepts them they count',
+    (_) => memberTimeJourney(),
   ),
   // The plan of a project: nothing calculated is kept, so what waits for what decides the end each time it is read.
   WorkspaceFeature.projectSchedule: _action(

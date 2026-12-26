@@ -121,6 +121,10 @@ class ProjectRepository {
   /// Opens the event [entry] again after it was done.
   Future<void> reopen(String workspace, ProjectEntry entry) => _send(workspace, 'reopen', _key(entry));
 
+  /// Says what an hour of the member [entry] puts on the team is invoiced at from now on, as decimal text; null for no rate.
+  Future<void> rate(String workspace, ProjectEntry entry, String? sell) =>
+      _send(workspace, 'rate', {..._key(entry), 'sell': sell});
+
   /// Removes the entry [id] of [project], which no document was made from yet.
   Future<void> remove(String workspace, {required String id, required String? project}) =>
       _send(workspace, 'remove', {'id': id, 'project': project});
