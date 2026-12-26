@@ -3,10 +3,12 @@
 // The deposit of an accepted quote in the Demo: the same split over the rates, the same order of refusals and the same
 // words as prepare_quote_deposit_v1 and issue_quote_deposit_v1, issued through the space's own money.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'package:meta/meta.dart';
 
 import '../../../../features/money/domain/quote_deposit.dart';
 import '../../../documents/deposit_wording.dart';
 import '../../demo_workspace_context.dart';
+import '../demo_line_prices.dart';
 import '../money/demo_standalone_invoice_commands.dart';
 import 'demo_invoice_through_money.dart';
 import 'demo_quote_book.dart';
@@ -17,13 +19,15 @@ import 'demo_quotes_domain.dart';
 typedef DemoDepositPart = ({num percent, String category, String kind, bool property, String? rateId, int cents});
 
 /// [amount] shared over the frozen lines [frozen], one part per rate, category and kind, in proportion to their gross.
-/// Whole cents: each part is rounded down, and the cents left over go one by one to the largest remainders, a tie to the
-/// part whose line comes first. [typed] are the same lines as they were typed: they name the rate.
+/// Whole cents: each part is rounded down, and the cents left over go one by one to the largest remainders, a tie to
+/// the part whose line comes first. [typed] are the same lines as they were typed: they name the rate.
+@visibleForTesting
 List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<StandaloneLine> typed, int amount) {
   final parts = <(num, String, String), ({int gross, bool property, String? rateId})>{};
   for (final l in frozen) {
     final facts = l['commercial']! as Map;
-    final key = (l['vat_percent']! as num, '${l['vat_category'] ?? ''}', facts['supply'] == 'goods' ? 'goods' : 'service');
+    final kind = facts['supply'] == 'goods' ? 'goods' : 'service';
+    final key = (l['vat_percent']! as num, '${l['vat_category'] ?? ''}', kind);
     final before = parts[key];
     parts[key] = (
       gross: (before?.gross ?? 0) + int.parse((facts['amounts']! as Map)['gross_minor']! as String),
@@ -129,7 +133,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
             unitCode: 'piece',
             unitLabel: 'pc',
             unEceCode: 'H87',
-            unitPrice: (p.cents / 100).toStringAsFixed(2),
+            unitPrice: demoAmountText(p.cents, currency: _b.currency),
             grossPrice: true,
             supply: p.property ? 'property' : 'general',
             vatRateId: p.rateId,

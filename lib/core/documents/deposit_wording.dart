@@ -53,7 +53,7 @@ String quoteDepositSubject(String reference, {required String language, num? per
   if (percent == null) return head;
   final share = percent == percent.roundToDouble()
       ? percent.round().toString()
-      : percent.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
+      : percent.toString();
   return '$head (${_quoteWord.containsKey(key) ? share.replaceFirst('.', ',') : share} %)';
 }
 

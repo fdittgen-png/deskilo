@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The reference business's accepted quote with a paid deposit: a visitor sees the deposit, its invoice and the rest that
-// is left to invoice.
+// The reference business's accepted quote with a paid deposit: a visitor sees the deposit, its invoice and the rest
+// that is left to invoice.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../../features/money/domain/quote_deposit.dart';
 import '../../time/calendar_days.dart';
@@ -22,9 +22,14 @@ const _fitOut = StandaloneLine(
   unitPrice: '3114.00',
 );
 
-/// [quotes] of [workspaceId], whose money is [money], with one more: accepted, and its deposit of 30 % asked and paid at
-/// the first read of the quotes.
-FakeCustomerQuoteRepository seedDepositQuote(FakeCustomerQuoteRepository quotes, DemoMoney money, String workspaceId, DateTime now) {
+/// [quotes] of [workspaceId], whose money is [money], with one more: accepted, and its deposit of 30 % asked and paid
+/// at the first read of the quotes.
+FakeCustomerQuoteRepository seedDepositQuote(
+  FakeCustomerQuoteRepository quotes,
+  DemoMoney money,
+  String workspaceId,
+  DateTime now,
+) {
   final today = DateTime(now.year, now.month, now.day);
   final index = quotes.of(workspaceId).length;
   quotes

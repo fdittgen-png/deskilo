@@ -4,6 +4,7 @@
 // deposit invoice, the final invoice that takes it off, and the refusals. A server of the last release sends none of it.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/customer_quote_commands.dart';
 import 'package:deskilo/features/money/application/quote_deposit_commands.dart';
@@ -223,17 +224,17 @@ void main() {
   });
 
   test('the refusals: the country, what may not be asked, and those of the quote', () async {
-    final country = _depositRefusal(await _ask(_refusing('DKQ18', '{"reason": "country", "country": "DE"}')));
+    final country = _depositRefusal(await _ask(_refusing(DkCode.dkq18, '{"reason": "country", "country": "DE"}')));
     expect(country.kind, QuoteDepositRefusalKind.country);
-    final amount = _depositRefusal(await _ask(_refusing('DKQ06', '{"field": "amount", "below": 373680}')));
+    final amount = _depositRefusal(await _ask(_refusing(DkCode.dkq06, '{"field": "amount", "below": 373680}')));
     expect((amount.kind, amount.belowCents), (QuoteDepositRefusalKind.amount, 373680));
-    final share = _depositRefusal(await _ask(_refusing('DKQ06', '{"field": "percent"}')));
+    final share = _depositRefusal(await _ask(_refusing(DkCode.dkq06, '{"field": "percent"}')));
     expect((share.kind, share.belowCents), (QuoteDepositRefusalKind.share, null));
     for (final (code, kind) in [
-      ('DKQ02', QuoteRefusalKind.stale),
-      ('DKQ03', QuoteRefusalKind.state),
-      ('DKQ08', QuoteRefusalKind.needsReview),
-      ('DKQ07', QuoteRefusalKind.notAllowed),
+      (DkCode.dkq02, QuoteRefusalKind.stale),
+      (DkCode.dkq03, QuoteRefusalKind.state),
+      (DkCode.dkq08, QuoteRefusalKind.needsReview),
+      (DkCode.dkq07, QuoteRefusalKind.notAllowed),
     ]) {
       final refused = (await _ask(_refusing(code, null)) as CommandRefused).refusal.cause;
       expect(refused, isA<QuoteRefusal>().having((r) => r.kind, code, kind));

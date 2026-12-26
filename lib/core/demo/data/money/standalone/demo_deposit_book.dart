@@ -12,6 +12,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../../../../documents/deposit_wording.dart';
 import '../../../demo_workspace_context.dart';
+import '../../demo_line_prices.dart';
 import '../demo_payment_apply.dart';
 import 'demo_standalone_book.dart';
 
@@ -26,10 +27,10 @@ typedef DemoAskedDeposit = ({
 });
 
 /// Net, tax and gross of some lines, in whole minor units.
-typedef DemoSums = ({int net, int tax, int gross});
+typedef _Sums = ({int net, int tax, int gross});
 
 /// The amounts of the line snapshot [line].
-DemoSums demoSumsOf(Map<String, Object?> line) {
+_Sums _sumsOf(Map<String, Object?> line) {
   final amounts = (line['commercial']! as Map)['amounts']! as Map;
   int of(String key) => int.parse(amounts[key]! as String);
   return (net: of('net_minor'), tax: of('tax_minor'), gross: of('gross_minor'));
@@ -72,7 +73,7 @@ class DemoDepositBook {
     final money = _b.money;
     final invoice = _invoice(d.invoiceId)!;
     final credited = invoice.totalCents - _left(invoice);
-    final net = d.lines.fold(0, (sum, l) => sum + demoSumsOf(l).net);
+    final net = d.lines.fold(0, (sum, l) => sum + _sumsOf(l).net);
     final due = max(0, invoice.totalCents - demoSettledCents(money, invoice));
     return {
       'invoice_id': d.invoiceId,
@@ -104,8 +105,8 @@ class DemoDepositBook {
     };
   }
 
-  /// Net, tax and gross that the credit notes of [invoiceId] gave back of its line [lineId], below zero for a line above.
-  DemoSums _creditedOf(String invoiceId, String lineId) {
+  /// Net, tax and gross that the credit notes of [invoiceId] gave back of its line [lineId].
+  _Sums _creditedOf(String invoiceId, String lineId) {
     var sum = (net: 0, tax: 0, gross: 0);
     for (final line in _credits(invoiceId).expand((c) => c.lines)) {
       if (line.commercial case CommercialLineV1(:final creditsLineId, :final amounts) when creditsLineId == lineId) {
@@ -119,7 +120,7 @@ class DemoDepositBook {
     return sum;
   }
 
-  /// The lines of the deposit draft [draftId], each saying that it asks a deposit and for what; other drafts' [lines] stay.
+  /// The [lines] of the deposit draft [draftId], each saying that it asks a deposit and for what; other drafts' stay.
   List<Map<String, Object?>> marked(String draftId, List<Map<String, Object?>> lines) {
     final kinds = askedFor[draftId];
     if (kinds == null || kinds.length != lines.length) return lines;
@@ -135,8 +136,8 @@ class DemoDepositBook {
     ];
   }
 
-  /// The lines that take the standing deposit off the final invoice of [draftId], whose own lines are [lines] (null while
-  /// one is incomplete), and what stops it: an unpaid deposit is never taken off, nor one larger than what a rate has.
+  /// The lines that take the standing deposit off the final invoice of [draftId], whose own lines are [lines] (null
+  /// while one is incomplete), and what stops it: an unpaid deposit is never taken off, nor one larger than what a rate has.
   ({List<Map<String, Object?>> lines, List<String> missing}) deduction(
     String workspaceId,
     String draftId,
@@ -157,7 +158,10 @@ class DemoDepositBook {
       for (final l in d.lines)
         ?_taken(d, l, label),
     ];
-    if (lines != null && _belowZero([...lines, ...off].map((l) => (l['vat_percent']! as num, '${l['vat_category']}', demoSumsOf(l))))) {
+    final all = [
+      for (final l in [...?lines, ...off]) (l['vat_percent']! as num, '${l['vat_category']}', _sumsOf(l)),
+    ];
+    if (lines != null && _belowZero(all)) {
       return (lines: const [], missing: const ['deposit_exceeds']);
     }
     return (lines: off, missing: const []);
@@ -166,7 +170,7 @@ class DemoDepositBook {
   /// The line [l] of the deposit [d] less what was credited of it, below zero; null when nothing of it is left.
   Map<String, Object?>? _taken(DemoAskedDeposit d, Map<String, Object?> l, String label) {
     final commercial = (l['commercial']! as Map).cast<String, Object?>();
-    final whole = demoSumsOf(l);
+    final whole = _sumsOf(l);
     final back = _creditedOf(d.invoiceId, '${commercial['line_id']}');
     final left = (net: whole.net + back.net, tax: whole.tax + back.tax, gross: whole.gross + back.gross);
     if (left.gross == 0 && left.net == 0) return null;
@@ -179,7 +183,7 @@ class DemoDepositBook {
         'line_id': 'deducted-${commercial['line_id']}',
         'unit_price': {
           ...(commercial['unit_price']! as Map).cast<String, Object?>(),
-          'amount': (-left.gross / 100).toStringAsFixed(2),
+          'amount': demoAmountText(-left.gross, currency: _b.currency),
         },
         'amounts': {
           ...(commercial['amounts']! as Map).cast<String, Object?>(),
@@ -197,7 +201,7 @@ class DemoDepositBook {
   }
 
   /// Whether the [lines], given as rate, category and amounts, come below zero in one rate and category.
-  bool _belowZero(Iterable<(num, String, DemoSums)> lines) {
+  bool _belowZero(Iterable<(num, String, _Sums)> lines) {
     final sums = <(num, String), ({int net, int gross})>{};
     for (final (percent, category, s) in lines) {
       final before = sums[(percent, category)] ?? (net: 0, gross: 0);
@@ -207,7 +211,7 @@ class DemoDepositBook {
   }
 
   /// The [lines] of issued documents as [_belowZero] reads them.
-  Iterable<(num, String, DemoSums)> _rated(Iterable<InvoiceLine> lines) sync* {
+  Iterable<(num, String, _Sums)> _rated(Iterable<InvoiceLine> lines) sync* {
     for (final line in lines) {
       if (line.commercial case CommercialLineV1(:final amounts)) {
         yield (
@@ -234,8 +238,8 @@ class DemoDepositBook {
     return null;
   }
 
-  /// Whether a credit note of [invoice] with [credited] needs the line that takes the deposit off as well: it would come
-  /// above zero, or the credit notes together would exceed the invoice in a rate.
+  /// Whether a credit note of [invoice] with [credited] needs the line that takes the deposit off as well: it would
+  /// come above zero, or the credit notes together would exceed the invoice in a rate.
   bool lacksLine(Invoice invoice, List<InvoiceLine> credited) {
     if (!invoice.lines.any((l) => l.deductsDeposit)) return false;
     if (credited.fold(0, (sum, l) => sum + l.amountCents) > 0) return true;
