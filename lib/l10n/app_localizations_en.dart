@@ -32282,7 +32282,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lineSellsHelp =>
-      'Without an answer the invoice does not say what it bills.';
+      'Without an answer the invoice states neither goods nor services.';
 
   @override
   String get lineSellsQuestion => 'Goods or service?';

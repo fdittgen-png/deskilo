@@ -32545,7 +32545,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get lineSellsHelp =>
-      'Senza risposta la fattura non dice che cosa addebita.';
+      'Senza risposta la fattura non indica né beni né servizi.';
 
   @override
   String get lineSellsQuestion => 'Bene o servizio?';

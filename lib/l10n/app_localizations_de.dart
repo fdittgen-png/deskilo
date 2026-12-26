@@ -32611,7 +32611,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lineSellsHelp =>
-      'Ohne Antwort sagt die Rechnung nicht, was sie berechnet.';
+      'Ohne Antwort nennt die Rechnung weder Waren noch Dienstleistungen.';
 
   @override
   String get lineSellsQuestion => 'Ware oder Dienstleistung?';

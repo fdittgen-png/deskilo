@@ -49669,7 +49669,7 @@ abstract class AppLocalizations {
   /// Help under lineSellsQuestion
   ///
   /// In en, this message translates to:
-  /// **'Without an answer the invoice does not say what it bills.'**
+  /// **'Without an answer the invoice states neither goods nor services.'**
   String get lineSellsHelp;
 
   /// Question on a line typed freely of a quote, an order or an invoice: what the line sells

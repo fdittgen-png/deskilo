@@ -32491,7 +32491,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lineSellsGoods => 'Bien';
 
   @override
-  String get lineSellsHelp => 'Sin respuesta, la factura no dice qué factura.';
+  String get lineSellsHelp =>
+      'Sin respuesta, la factura no indica ni bienes ni servicios.';
 
   @override
   String get lineSellsQuestion => '¿Bien o servicio?';

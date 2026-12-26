@@ -46,7 +46,7 @@ begin
     $n$else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end
       || case when v_row.sells is null then '{}'::jsonb else jsonb_build_object('sells', v_row.sells) end);$n$);
   if v_def is null then
-    raise exception '1417: the invoice_lines_for place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the invoice_lines_for place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -79,7 +79,7 @@ begin
   return v_ret;
 end$n$);
   if v_def is null then
-    raise exception '1417: the standalone_invoice_line_v1 place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the standalone_invoice_line_v1 place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -186,7 +186,7 @@ begin
   elsif v_sells not in ('goods', 'service') then v_missing := v_missing || (v_pre || 'sells'); end if;$n$);
   v_def := pg_temp.place_replace(v_def, $p$'service_id',\s*v_service,$p$, $n$'service_id', v_service, 'sells', v_sells,$n$);
   if v_def is null then
-    raise exception '1417: the customer_quote_line_clean place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the customer_quote_line_clean place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -203,7 +203,7 @@ begin
     $n$v_in := (v_in - 'sells') || case when v_item.stockable then '{}'::jsonb else '{"sells": "service"}'::jsonb end;
       if coalesce(v_in ->> 'description', '') = '' then$n$);
   if v_def is null then
-    raise exception '1417: the counter_lines_of place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the counter_lines_of place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -219,7 +219,7 @@ begin
     $p$else\s+'goods'\s+end,\s*'item_id',\s*e\.item,$p$,
     $n$else 'goods' end,'sells',case when e.kind='Time' then 'service' end,'item_id',e.item,$n$);
   if v_def is null then
-    raise exception '1417: the project_invoice_entries place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the project_invoice_entries place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 
@@ -227,7 +227,7 @@ begin
     pg_get_functiondef('public.session_subscription_bill(public.session_subscriptions, text)'::regprocedure),
     $p$'supply',\s*'general',$p$, $n$'supply', 'general', 'sells', 'service',$n$);
   if v_def is null then
-    raise exception '1417: the session_subscription_bill place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the session_subscription_bill place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 
@@ -235,7 +235,7 @@ begin
     pg_get_functiondef('public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members)'::regprocedure),
     $p$'supply',\s*'general',$p$, $n$'supply', 'general', 'sells', 'service',$n$);
   if v_def is null then
-    raise exception '1417: the session_entitlement_sell_core place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the session_entitlement_sell_core place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
@@ -254,7 +254,7 @@ begin
       $p$'commercial',\s*\(v_line\s*->\s*'commercial'\)\s*\|\|$p$,
       $n$'commercial', ((v_line -> 'commercial') - 'sells') ||$n$);
     if v_def is null then
-      raise exception '1417: the % place is not found exactly once', v_name using errcode = 'P0001';
+      raise exception '1418: the % place is not found exactly once', v_name using errcode = 'P0001';
     end if;
     execute v_def;
   end loop;
@@ -279,7 +279,7 @@ begin
            case when bool_or(answered) and count(sells) = count(*) and min(sells) = max(sells) then min(sells) end as sells,$n$);
   v_def := pg_temp.place_replace(v_def, $p$'for',\s*kind,$p$, $n$'for', kind, 'sells', sells,$n$);
   if v_def is null then
-    raise exception '1417: the quote_deposit_split place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the quote_deposit_split place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 
@@ -287,10 +287,10 @@ begin
     (select pg_get_functiondef(p.oid) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'quote_deposit_draft_lines'),
     $p$'supply',\s*s\.p\s*->>\s*'supply',$p$, $n$'supply', s.p ->> 'supply', 'sells', s.p ->> 'sells',$n$);
   if v_def is null then
-    raise exception '1417: the quote_deposit_draft_lines place is not found exactly once' using errcode = 'P0001';
+    raise exception '1418: the quote_deposit_draft_lines place is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1417);
+select public.set_deskilo_schema_version(1418);

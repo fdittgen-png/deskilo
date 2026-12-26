@@ -17927,7 +17927,7 @@
   "@lineSellsGoods": {
     "description": "Answer to lineSellsQuestion: the line sells goods"
   },
-  "lineSellsHelp": "Senza risposta la fattura non dice che cosa addebita.",
+  "lineSellsHelp": "Senza risposta la fattura non indica né beni né servizi.",
   "@lineSellsHelp": {
     "description": "Help under lineSellsQuestion"
   },

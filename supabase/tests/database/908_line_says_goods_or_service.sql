@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A line of an invoice says whether it sells goods or a service (1417), under its own key "sells". The month's invoice says it
+-- A line of an invoice says whether it sells goods or a service (1418), under its own key "sells". The month's invoice says it
 -- for a charge from the catalogue, by the service it names, and for a rental, a package and a guest pass; a charge that names
 -- no service, one whose service is gone, an adjustment and a payment say nothing. A line typed freely keeps the answer it was
 -- sent, another word is refused, no answer is allowed; a catalogue service and an item are never asked. The answer goes from a
@@ -291,7 +291,7 @@ select is(pg_temp.till(jsonb_build_object('item_id', pg_temp.u(401), 'quantity',
 select is(pg_temp.till(pg_temp.line('Mugs', '{"sells": "goods"}')), 'goods []', 'a line typed at the till keeps an answer it is sent');
 select is(pg_temp.till(pg_temp.line('Mugs')), '- []', 'and needs none');
 select is(pg_temp.till(pg_temp.line('Mugs', '{"sells": "maybe"}')), '- ["line_1_sells"]', 'another word is refused there too');
-select ok(public.deskilo_schema_version() >= 1417, 'the server says that it keeps the answer');
+select ok(public.deskilo_schema_version() >= 1418, 'the server says that it keeps the answer');
 
 select * from finish();
 rollback;
