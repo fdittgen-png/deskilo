@@ -1124,6 +1124,7 @@ constraint customer_item_codes.customer_item_codes_item_id_unit_fkey FOREIGN KEY
 constraint customer_item_codes.customer_item_codes_item_id_variant_id_fkey FOREIGN KEY (item_id, variant_id) REFERENCES item_variants(item_id, id) ON DELETE CASCADE
 constraint customer_item_codes.customer_item_codes_kind_check CHECK ((kind = ANY (ARRAY['barcode'::text, 'rfid'::text, 'reference'::text])))
 constraint customer_item_codes.customer_item_codes_once UNIQUE (customer_id, kind, code)
+constraint customer_item_codes.customer_item_codes_per_unit CHECK (((NOT per_unit) OR preferred))
 constraint customer_item_codes.customer_item_codes_pkey PRIMARY KEY (id)
 constraint customer_item_codes.customer_item_codes_revision_check CHECK ((revision >= 1))
 constraint customer_item_codes.customer_item_codes_rfid CHECK (((kind <> 'rfid'::text) OR (code ~ '^[0-9A-F]+$'::text)))
@@ -5658,7 +5659,7 @@ routine public.customer_groups_v1(p_workspace_id uuid) -> jsonb | function | def
 routine public.customer_item_code_id(p_code jsonb, p_key text, p_default uuid) -> uuid | function | invoker | immutable | exec:service_role | body:1ec869beb074
 routine public.customer_item_code_resolve_v1(p_workspace_id uuid, p_customer_id uuid, p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a920cefaa122
 routine public.customer_item_codes_on(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:7cef2a67a946
-routine public.customer_item_codes_v1(p_workspace_id uuid, p_customer_id uuid, p_item_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0d2d189cd224
+routine public.customer_item_codes_v1(p_workspace_id uuid, p_customer_id uuid, p_item_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:74a657d48f0f
 routine public.customer_order_actor(p_workspace uuid) -> members | function | definer | stable | exec:service_role | body:b4a4763b2ce3
 routine public.customer_order_advances(o customer_orders) -> TABLE(event_id uuid, actor_member_id uuid, payment_id uuid, counted_minor bigint, left_minor bigint, recorded_at timestamp with time zone) | function | invoker | stable | exec:service_role | body:c07d9b54fb84
 routine public.customer_order_contact_set(p_workspace_id uuid, p_subject uuid, p_header jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:6d38d84289cc
@@ -7221,7 +7222,7 @@ routine public.save_charge_code_v1(p_workspace_id uuid, p_request_id uuid, p_cod
 routine public.save_cost_allocation_rule_v1(p_workspace_id uuid, p_rule_id uuid, p_expected_revision integer, p_rule jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9938c7e70922
 routine public.save_customer_address_v1(p_workspace_id uuid, p_request_id uuid, p_subject uuid, p_address jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b4604396ad37
 routine public.save_customer_group_v1(p_workspace_id uuid, p_request_id uuid, p_group jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cde40fe85da9
-routine public.save_customer_item_code_v1(p_workspace_id uuid, p_code_id uuid, p_expected_revision integer, p_request_id uuid, p_code jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e26e59fbe053
+routine public.save_customer_item_code_v1(p_workspace_id uuid, p_code_id uuid, p_expected_revision integer, p_request_id uuid, p_code jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:18ca51f23360
 routine public.save_customer_order_draft_v1(p_workspace_id uuid, p_order_id uuid, p_expected_version integer, p_subject uuid, p_ordered_on date, p_requested_on date, p_buyer_reference text, p_notes text, p_lines jsonb, p_header jsonb, p_one_time_party jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aaa12294a02b
 routine public.save_customer_quote_draft_v1(p_workspace_id uuid, p_quote_id uuid, p_expected_version integer, p_subject uuid, p_issued_on date, p_valid_until date, p_buyer_reference text, p_purchase_order text, p_notes text, p_lines jsonb, p_header jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ac08471da76a
 routine public.save_guest_pass_offer(p_workspace_id uuid, p_id uuid, p_name text, p_unit text, p_price_cents integer, p_vat_rate_id uuid, p_active boolean) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:0e0314dc12ca
