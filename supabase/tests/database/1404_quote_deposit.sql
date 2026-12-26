@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A deposit invoice from an accepted quote (1403), as the real roles. The deposit is a share or an amount of what was
+-- A deposit invoice from an accepted quote (1404), as the real roles. The deposit is a share or an amount of what was
 -- accepted, with its VAT per rate, to the cent; the final invoice takes the paid deposit off by itself, line by line and
 -- rate by rate, and names it. Covered: the three examples; a deposit credited in part; an amount instead of a share; a
 -- quote invoiced through its order, also amended below the deposit; an unpaid, a void and a credited deposit; the same
