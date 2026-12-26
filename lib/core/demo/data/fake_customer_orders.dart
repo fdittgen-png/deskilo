@@ -282,6 +282,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   void noteTracked(String orderId, String id) =>
       _story.noteDelivery(orderId, OrderEventKind.tracked, id);
 
+  /// When [orderId] was first confirmed; null while it is a draft, and for an order the Demo does not hold.
+  DateTime? confirmedSince(String workspaceId, String orderId) =>
+      switch (_of(workspaceId).byId(orderId)?.revisions.where((r) => r.confirmed).firstOrNull) {
+        final rev? => rev.confirmedAt ?? rev.orderedOn,
+        null => null,
+      };
+
   /// #4623 SO5 -- the lines of [orderId]'s revision in force, as entered (their item and unit): what the Demo delivers.
   List<StandaloneLine> linesInForce(String workspaceId, String orderId) =>
       _find(workspaceId, orderId).revisions.lastWhere((r) => r.confirmed && !r.superseded).lines;
@@ -691,7 +698,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     for (final earlier in o.revisions.where((r) => r.confirmed)) {
       earlier.superseded = true;
     }
-    _freeze(rev);
+    _freeze(rev..confirmedAt = _clock());
     // as the server: the ship days of lines the confirmed revision no longer has are gone
     demoDropRemovedShipDates(o, rev);
     o

@@ -132,6 +132,7 @@ Future<void> seedDemoOrderDelivery(
   final orders = demoCustomerOrders(fixture, key);
   final port = demoGoodsDeliveryOf(money, () => goods, money.clock)
     ..orderLines = orders.linesInForce
+    ..orderSince = orders.confirmedSince
     ..orderDelivery = orders.deliveryOf
     ..destinations = orders.destinationsOf
     ..onDelivered = orders.noteDelivered
