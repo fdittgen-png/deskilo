@@ -1,4 +1,4 @@
 # restates compute_postings (1334, patched by 1341 and 1344) from its snapshot (supabase/schema/functions,
 # pg_get_functiondef of the replayed schema), which carries both patches; against it the change is which part of an
 # invoice's tax waits, its goods or the rest. pgTAP 242, 290, 903 and 971 run it.
-compute_postings@1409
+compute_postings@1411

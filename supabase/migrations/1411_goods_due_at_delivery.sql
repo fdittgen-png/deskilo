@@ -1138,4 +1138,4 @@ end
 $function$;
 revoke execute on function public.period_check_receivables(uuid, uuid, timestamptz, timestamptz) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1409);
+select public.set_deskilo_schema_version(1411);
