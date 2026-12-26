@@ -5,7 +5,7 @@
 -- quote invoiced through its order, also amended below the deposit; an unpaid, a void and a credited deposit; the same
 -- request twice; another country, another business and a member without the right; the VAT return. Rolled back.
 begin;
-select plan(80);
+select plan(84);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005451' || lpad(n::text, 4, '0'))::uuid;
@@ -371,6 +371,40 @@ end $k$;
 select is(pg_temp.credited(array[current_setting('f.k'), current_setting('d.k')]), 70000::bigint, 'seven pieces of ten are given back');
 select is(pg_temp.give_back(current_setting('f.k'), 1, false, 595), 'ERR DKI01 deposit_line', 'an eighth comes back only with the deduction line');
 select is(pg_temp.credit(current_setting('d.k'), '1', 596) like 'ERR DKI01 deposit_deducted:%', true, 'and the deposit that paid the other three stays');
+
+-- ── a credit note is marked void only while the deposit is where it left it ──
+create function pg_temp.void(p_invoice text) returns text language sql as $$
+  select pg_temp.as_user(1, format('select public.void_invoice(%L)', p_invoice))
+$$;
+-- a deposit of 300.00 paid and taken off a paid final invoice, everything of which is given back: q, d, f and the credit c
+create function pg_temp.returned(p_id int) returns jsonb language plpgsql as $f$
+declare q text; d text; f text;
+begin
+  q := pg_temp.ten(p_id);
+  d := pg_temp.deposit(q, null, 30000, p_id + 1);
+  perform pg_temp.pay(d);
+  f := pg_temp.convert(q, p_id + 2)::jsonb ->> 'invoice_id';
+  perform pg_temp.pay(f);
+  return jsonb_build_object('d', d, 'f', f, 'c', pg_temp.give_back(f, 10, true, p_id + 3)::jsonb ->> 'invoice_id');
+end $f$;
+do $x$ begin
+  perform set_config('x.v', pg_temp.returned(601)::text, false);
+  perform set_config('x.e', pg_temp.credit(current_setting('x.v')::jsonb ->> 'd', '1', 606)::jsonb ->> 'number', false);
+  perform set_config('x.w', pg_temp.returned(611)::text, false);
+  perform set_config('q.p', pg_temp.ten(621), false);
+  perform set_config('d.p', pg_temp.deposit(current_setting('q.p'), null, 30000, 622), false);
+  perform pg_temp.pay(current_setting('d.p'));
+  perform set_config('c.p', pg_temp.credit(current_setting('d.p'), '0.25', 623)::jsonb ->> 'invoice_id', false);
+  perform set_config('f.p', pg_temp.convert(current_setting('q.p'), 624)::jsonb ->> 'number', false);
+end $x$;
+select is(pg_temp.void(current_setting('x.v')::jsonb ->> 'c'),
+          'ERR DKI04 ' || jsonb_build_object('reason', 'deposit_deducted', 'number', current_setting('x.e'))::text,
+          'the deposit was given back since: the credit note that gave its line back stays');
+select is(pg_temp.void(current_setting('x.w')::jsonb ->> 'c'), 'ok', 'the deposit was not given back: it may go');
+select is(pg_temp.credit(current_setting('x.w')::jsonb ->> 'd', '1', 616) like 'ERR DKI01 deposit_deducted:%', true, 'and the deposit counts as taken off again');
+select is(pg_temp.void(current_setting('c.p')),
+          'ERR DKI04 ' || jsonb_build_object('reason', 'deposit_deducted', 'number', current_setting('f.p'))::text,
+          'a credit note of the deposit that the final invoice reckoned with stays');
 
 -- ── how it is shared: goods and services apart, a tie to the first line, the same each time ──
 create function pg_temp.frozen(p_id int, p_gross int, p_supply text) returns jsonb language sql as $$
