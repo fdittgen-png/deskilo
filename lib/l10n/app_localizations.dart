@@ -45565,11 +45565,11 @@ abstract class AppLocalizations {
   /// **'Saved without components, this is an ordinary item again, with stock of its own.'**
   String get itemCompositionEmptied;
 
-  /// how many of the item can still be made from the components in stock; count is a formatted number
+  /// how many of the item can still be made from the components in stock; quantity is a formatted number
   ///
   /// In en, this message translates to:
-  /// **'Enough for {count}'**
-  String itemCompositionEnough(String count);
+  /// **'Enough for {quantity}'**
+  String itemCompositionEnough(String quantity);
 
   /// said instead of 'enough for' when the unit of a component lost its conversion
   ///

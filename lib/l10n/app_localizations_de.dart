@@ -29991,8 +29991,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ohne Bestandteile gespeichert, ist dies wieder ein gewöhnlicher Artikel mit eigenem Bestand.';
 
   @override
-  String itemCompositionEnough(String count) {
-    return 'Reicht für $count';
+  String itemCompositionEnough(String quantity) {
+    return 'Reicht für $quantity';
   }
 
   @override

@@ -29924,8 +29924,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Salvato senza componenti, torna a essere un articolo ordinario, con una giacenza propria.';
 
   @override
-  String itemCompositionEnough(String count) {
-    return 'Basta per $count';
+  String itemCompositionEnough(String quantity) {
+    return 'Basta per $quantity';
   }
 
   @override

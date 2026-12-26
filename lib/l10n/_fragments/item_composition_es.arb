@@ -7,7 +7,7 @@
   "itemCompositionNone": "Sin componentes: este artículo se guarda él mismo en existencias.",
   "itemCompositionAsItem": "Como en todo el artículo",
   "itemCompositionWhole": "Todo el artículo",
-  "itemCompositionEnough": "Alcanza para {count}",
+  "itemCompositionEnough": "Alcanza para {quantity}",
   "itemCompositionEnoughUnknown": "No se puede decir cuántos se pueden hacer: la unidad de un componente ya no se puede convertir. Edite los componentes.",
   "itemCompositionWasteOnTop": "{quantity}, más {percent} de merma",
   "itemCompositionEdit": "Editar los componentes",

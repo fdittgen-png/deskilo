@@ -28,11 +28,11 @@
   "@itemCompositionWhole": {
     "description": "heading over the components that count for every variant without its own"
   },
-  "itemCompositionEnough": "Enough for {count}",
+  "itemCompositionEnough": "Enough for {quantity}",
   "@itemCompositionEnough": {
-    "description": "how many of the item can still be made from the components in stock; count is a formatted number",
+    "description": "how many of the item can still be made from the components in stock; quantity is a formatted number",
     "placeholders": {
-      "count": {
+      "quantity": {
         "type": "String"
       }
     }

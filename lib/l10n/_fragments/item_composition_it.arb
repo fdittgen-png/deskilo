@@ -7,7 +7,7 @@
   "itemCompositionNone": "Nessun componente: questo articolo è tenuto esso stesso in giacenza.",
   "itemCompositionAsItem": "Come per tutto l'articolo",
   "itemCompositionWhole": "Tutto l'articolo",
-  "itemCompositionEnough": "Basta per {count}",
+  "itemCompositionEnough": "Basta per {quantity}",
   "itemCompositionEnoughUnknown": "Non si può dire quanti se ne possono fare: l'unità di un componente non è più convertibile. Modifichi i componenti.",
   "itemCompositionWasteOnTop": "{quantity}, più {percent} di scarto",
   "itemCompositionEdit": "Modifica i componenti",

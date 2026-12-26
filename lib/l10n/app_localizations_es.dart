@@ -29876,8 +29876,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Si se guarda sin componentes, vuelve a ser un artículo corriente, con existencias propias.';
 
   @override
-  String itemCompositionEnough(String count) {
-    return 'Alcanza para $count';
+  String itemCompositionEnough(String quantity) {
+    return 'Alcanza para $quantity';
   }
 
   @override

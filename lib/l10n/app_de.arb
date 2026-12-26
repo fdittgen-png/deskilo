@@ -16158,7 +16158,7 @@
   "itemCompositionAsItem": "Wie beim ganzen Artikel",
   "itemCompositionEdit": "Bestandteile bearbeiten",
   "itemCompositionEmptied": "Ohne Bestandteile gespeichert, ist dies wieder ein gewöhnlicher Artikel mit eigenem Bestand.",
-  "itemCompositionEnough": "Reicht für {count}",
+  "itemCompositionEnough": "Reicht für {quantity}",
   "itemCompositionEnoughUnknown": "Wie viele sich machen lassen, kann nicht gesagt werden: Die Einheit eines Bestandteils lässt sich nicht mehr umrechnen. Bearbeiten Sie die Bestandteile.",
   "itemCompositionNone": "Keine Bestandteile: Dieser Artikel wird selbst im Bestand geführt.",
   "itemCompositionPart": "Bestandteil",

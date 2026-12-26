@@ -16158,7 +16158,7 @@
   "itemCompositionAsItem": "Come per tutto l'articolo",
   "itemCompositionEdit": "Modifica i componenti",
   "itemCompositionEmptied": "Salvato senza componenti, torna a essere un articolo ordinario, con una giacenza propria.",
-  "itemCompositionEnough": "Basta per {count}",
+  "itemCompositionEnough": "Basta per {quantity}",
   "itemCompositionEnoughUnknown": "Non si può dire quanti se ne possono fare: l'unità di un componente non è più convertibile. Modifichi i componenti.",
   "itemCompositionNone": "Nessun componente: questo articolo è tenuto esso stesso in giacenza.",
   "itemCompositionPart": "Componente",

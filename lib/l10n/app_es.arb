@@ -16158,7 +16158,7 @@
   "itemCompositionAsItem": "Como en todo el artículo",
   "itemCompositionEdit": "Editar los componentes",
   "itemCompositionEmptied": "Si se guarda sin componentes, vuelve a ser un artículo corriente, con existencias propias.",
-  "itemCompositionEnough": "Alcanza para {count}",
+  "itemCompositionEnough": "Alcanza para {quantity}",
   "itemCompositionEnoughUnknown": "No se puede decir cuántos se pueden hacer: la unidad de un componente ya no se puede convertir. Edite los componentes.",
   "itemCompositionNone": "Sin componentes: este artículo se guarda él mismo en existencias.",
   "itemCompositionPart": "Componente",

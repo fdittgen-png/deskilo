@@ -16158,7 +16158,7 @@
   "itemCompositionAsItem": "Comme pour tout l'article",
   "itemCompositionEdit": "Modifier les composants",
   "itemCompositionEmptied": "Enregistré sans composants, il redevient un article ordinaire, avec son propre stock.",
-  "itemCompositionEnough": "Suffit pour {count}",
+  "itemCompositionEnough": "Suffit pour {quantity}",
   "itemCompositionEnoughUnknown": "Impossible de dire combien on peut en faire : l'unité d'un composant n'est plus convertible. Modifiez les composants.",
   "itemCompositionNone": "Aucun composant : cet article est lui-même tenu en stock.",
   "itemCompositionPart": "Composant",

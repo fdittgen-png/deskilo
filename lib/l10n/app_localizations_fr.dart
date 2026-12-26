@@ -30009,8 +30009,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Enregistré sans composants, il redevient un article ordinaire, avec son propre stock.';
 
   @override
-  String itemCompositionEnough(String count) {
-    return 'Suffit pour $count';
+  String itemCompositionEnough(String quantity) {
+    return 'Suffit pour $quantity';
   }
 
   @override

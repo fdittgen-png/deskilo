@@ -29679,8 +29679,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Saved without components, this is an ordinary item again, with stock of its own.';
 
   @override
-  String itemCompositionEnough(String count) {
-    return 'Enough for $count';
+  String itemCompositionEnough(String quantity) {
+    return 'Enough for $quantity';
   }
 
   @override

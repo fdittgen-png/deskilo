@@ -7,7 +7,7 @@
   "itemCompositionNone": "Aucun composant : cet article est lui-même tenu en stock.",
   "itemCompositionAsItem": "Comme pour tout l'article",
   "itemCompositionWhole": "Tout l'article",
-  "itemCompositionEnough": "Suffit pour {count}",
+  "itemCompositionEnough": "Suffit pour {quantity}",
   "itemCompositionEnoughUnknown": "Impossible de dire combien on peut en faire : l'unité d'un composant n'est plus convertible. Modifiez les composants.",
   "itemCompositionWasteOnTop": "{quantity}, plus {percent} de perte",
   "itemCompositionEdit": "Modifier les composants",
