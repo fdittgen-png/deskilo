@@ -75,6 +75,11 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.deliveryCharges => l10n.searchWordsFunctionDeliveryCharges,
   WorkspaceFeature.documents => l10n.searchWordsFunctionDocuments,
   WorkspaceFeature.dunning => l10n.searchWordsFunctionDunning,
+  _ => _featureWordsFromE(l10n, f),
+};
+
+/// The everyday words of the functions whose names begin with the letters e to o.
+String? _featureWordsFromE(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.einvoiceCustomerDelivery => l10n.searchWordsFunctionEinvoiceCustomerDelivery,
   WorkspaceFeature.employees => l10n.searchWordsFunctionEmployees,
   WorkspaceFeature.goodsDelivery => l10n.searchWordsFunctionGoodsDelivery,
