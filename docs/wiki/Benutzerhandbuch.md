@@ -6261,6 +6261,8 @@ Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem 
 
 Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bis wann, ihr letzter Besuch, ihre späten Absagen und ihr Nichterscheinen.
 
+Auch wer bisher nur eine Rechnung von Ihnen bekommen hat, wird beim Buchen und beim Verkaufen gefunden, wenn Sie für alle buchen dürfen: Geben Sie den Vor- oder Nachnamen ein. Die Person braucht dafür kein Konto und steht ab ihrer ersten Karte oder Buchung in dieser Tabelle.
+
 **Schritte**
 
 1. Öffnen Sie **Kunden** im Menü, in der Gruppe des Studios.

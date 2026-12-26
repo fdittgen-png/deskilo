@@ -27,6 +27,7 @@ import '../application/session_booking_commands.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart' show SessionBookingAnswer;
 import '../providers/session_booking_providers.dart';
+import '../providers/session_desk_customer_providers.dart' show deskCustomersProvider;
 import '../providers/session_roster_providers.dart' show rosterDayProvider;
 import 'session_client_picker.dart';
 
@@ -378,6 +379,8 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
           ref.invalidate(memberSessionBookingsProvider((workspaceId: widget.workspaceId, memberId: memberId)));
         }
         if (client != null) {
+          // the first booking puts them on the page of the clients
+          ref.invalidate(deskCustomersProvider(widget.workspaceId));
           _toldBookedFor(context, client.display, answer);
         } else if (moving != null) {
           AppSnack.success(context, l10n.appointmentMoved);
