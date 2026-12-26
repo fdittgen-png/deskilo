@@ -39,7 +39,7 @@ import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
-import '../features/money/providers/customer_order_providers.dart' 
+import '../features/money/providers/customer_order_providers.dart'
     show orderProjectChoicesProvider, orderProjectsReadAgainProvider, orderServerSchemaProvider;
 import '../features/money/providers/expense_category_providers.dart';
 import '../features/money/providers/goods_form_provider.dart';

@@ -86,6 +86,7 @@ class PurchaseOrderForm {
 
   /// #4521 -- what each line and the expected day were started from (see `startFromSupplier`).
   late final PurchaseOrderStarts starts = PurchaseOrderStarts.of(order, lines);
+
   /// The project the order is for, as it was stored and as it is chosen now.
   late final PurchaseOrderProject project = PurchaseOrderProject(order?.projectId);
   DateTime? expectedOn;
