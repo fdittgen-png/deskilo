@@ -118,6 +118,12 @@ class ServiceSessionFacts {
 
   bool get offered => offeredAs != null;
 
+  /// Whether clients book a time of their own for it.
+  bool get byAppointment => offeredAs == ServiceOffer.appointment;
+
+  /// Whether it is given online, so that it needs no room.
+  bool get online => delivery == ServiceDelivery.online;
+
   /// How its classes or courses are joined; null follows the business. An appointment is always booked.
   final ServiceJoin? join;
 
