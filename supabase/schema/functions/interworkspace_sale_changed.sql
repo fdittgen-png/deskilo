@@ -10,6 +10,7 @@ declare
   v_order public.interworkspace_orders;
   v_wish public.interworkspace_changes;
   v_me uuid := public.interworkspace_me(new.workspace_id);
+  v_said public.interworkspace_changes;
   s record;
   b record;
   r record;
@@ -24,9 +25,10 @@ begin
     update public.interworkspace_changes c set state = case c.kind when 'cancel' then 'applied' else 'refused' end,
       refusal = case c.kind when 'cancel' then '' else 'cancelled' end, answered_by = v_me, answered_at = now() where c.id = v_wish.id;
     if b.state not in ('none', 'cancelled') then
-      perform public.interworkspace_say(v_order, 'seller', 'cancel', null, new.cancel_reason, v_me, null);
+      v_said := public.interworkspace_say(v_order, 'seller', 'cancel', null, new.cancel_reason, v_me, null);
     end if;
     perform public.interworkspace_settle(v_order.id);
+    perform public.interworkspace_take_over(v_order.id, v_said.id);
     return null;
   end if;
   select * into s from public.interworkspace_firm(v_order, 'seller');
@@ -50,9 +52,10 @@ begin
     update public.interworkspace_changes c set state = 'superseded', answered_by = v_me, answered_at = now() where c.id = v_wish.id;
   end if;
   if s.state = 'stands' and b.state not in ('none', 'cancelled') and not public.interworkspace_agree(v_order, s.terms, b.terms) then
-    perform public.interworkspace_say(v_order, 'seller', 'revise', s.terms, new.close_reason, v_me, null);
+    v_said := public.interworkspace_say(v_order, 'seller', 'revise', s.terms, new.close_reason, v_me, null);
   end if;
   perform public.interworkspace_settle(v_order.id);
+  perform public.interworkspace_take_over(v_order.id, v_said.id);
   return null;
 end;
 $function$

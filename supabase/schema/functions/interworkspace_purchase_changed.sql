@@ -10,6 +10,7 @@ declare
   v_order public.interworkspace_orders;
   v_theirs public.interworkspace_changes;
   v_me uuid := public.interworkspace_me(new.workspace_id);
+  v_said public.interworkspace_changes;
   s record;
   b record;
 begin
@@ -24,7 +25,7 @@ begin
     update public.interworkspace_changes c set state = case c.kind when 'cancel' then 'applied' else 'refused' end,
       refusal = case c.kind when 'cancel' then '' else 'cancelled' end, answered_by = v_me, answered_at = now() where c.id = v_theirs.id;
     if s.state <> 'cancelled' then
-      perform public.interworkspace_say(v_order, 'buyer', 'cancel', null, new.cancel_reason, v_me, null);
+      v_said := public.interworkspace_say(v_order, 'buyer', 'cancel', null, new.cancel_reason, v_me, null);
     end if;
   else
     if v_theirs.kind = 'revise' and public.interworkspace_agree(v_order, v_theirs.payload, b.terms) then
@@ -32,10 +33,11 @@ begin
         terms_before = b.terms, terms_after = b.terms where c.id = v_theirs.id;
     end if;
     if s.state <> 'cancelled' and not public.interworkspace_agree(v_order, s.terms, b.terms) then
-      perform public.interworkspace_say(v_order, 'buyer', 'revise', b.terms, new.close_reason, v_me, null);
+      v_said := public.interworkspace_say(v_order, 'buyer', 'revise', b.terms, new.close_reason, v_me, null);
     end if;
   end if;
   perform public.interworkspace_settle(v_order.id);
+  perform public.interworkspace_take_over(v_order.id, v_said.id);
   return null;
 end;
 $function$

@@ -35,13 +35,16 @@ begin
   end if;
   return jsonb_strip_nulls(jsonb_build_object('sync_state', v_state, 'sync_reason', nullif(v_reason, ''),
       'sync_detail', case when p_side = 'buyer' and v_detail <> '{}' then v_detail end,
+      'automatic', case when p_order.automatic and p_side = case p_order.origin when 'purchase_order' then 'seller' else 'buyer' end then true end,
       'mine', jsonb_build_object('state', m.state, 'terms', m.terms), 'theirs', v_theirs))
     || jsonb_build_object('changes', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', c.id, 'number', c.number, 'side', c.side, 'kind', c.kind,
-          'made_at', c.made_at, 'reason', nullif(c.reason, ''), 'agreed_at', c.agreed_at, 'can_answer', v_runs and c.side <> p_side,
+          'made_at', c.made_at, 'reason', nullif(c.reason, ''), 'agreed_at', c.agreed_at, 'automatic', case when c.automatic and c.side <> p_side then true end,
+          'can_answer', v_runs and c.side <> p_side,
           'terms', case when c.kind = 'revise' then case when c.side = p_side then c.payload else public.interworkspace_matched(p_order.line_matches, c.side, c.payload, m.terms) end end)) order by c.made_at, c.side), '[]')
         from public.interworkspace_changes c where c.order_id = p_order.id and c.state = 'pending'),
       'answered', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('number', c.number, 'side', c.side, 'kind', c.kind, 'state', c.state,
-          'refusal', nullif(c.refusal, ''), 'reason', nullif(c.answer_reason, ''), 'answered_at', c.answered_at)) order by c.side), '[]')
+          'refusal', nullif(c.refusal, ''), 'reason', nullif(c.answer_reason, ''), 'answered_at', c.answered_at,
+          'automatic', case when c.automatic and c.state = 'applied' and c.side <> p_side then true end)) order by c.side), '[]')
         from (select distinct on (x.side) x.* from public.interworkspace_changes x where x.order_id = p_order.id and x.state in ('applied', 'refused') order by x.side, x.number desc) c));
 end;
 $function$

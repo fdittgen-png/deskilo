@@ -85,6 +85,7 @@ begin
       else '{}' end, '', v_own.me, p_request_id);
   end if;
   perform public.interworkspace_settle(o.id);
+  perform public.interworkspace_take_over(o.id, v_change.id);
   return public.interworkspace_told(p_workspace_id, o.id, v_change.id);
 end;
 $function$

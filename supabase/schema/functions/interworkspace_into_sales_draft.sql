@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.interworkspace_into_sales_draft(p_order interworkspace_orders, p_terms jsonb, p_request_id uuid)
+CREATE OR REPLACE FUNCTION public.interworkspace_into_sales_draft(p_order interworkspace_orders, p_actor uuid, p_terms jsonb, p_request_id uuid)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -28,7 +28,7 @@ begin
     raise exception 'the two orders are not in the same currency' using errcode = 'DKQ19', detail = 'currency';
   end if;
   v_now := (select f.terms from public.interworkspace_firm(p_order, 'seller') f);
-  perform public.amend_customer_order_v1(v_sale.workspace_id, v_sale.id);
+  perform public.amend_customer_order_core(v_sale.workspace_id, p_actor, v_sale.id);
   select * into v_rev from public.customer_order_revisions r where r.order_id = v_sale.id and r.status = 'draft';
   -- a confirmed line without a price in whole cents has no terms to compare: its words and its id still tell it
   v_now := coalesce(v_now, jsonb_build_object('lines', (select jsonb_agg(e || jsonb_build_object('id', e -> 'line_id')) from jsonb_array_elements(v_rev.lines) e)));
@@ -41,7 +41,7 @@ begin
     from jsonb_array_elements(p_terms -> 'lines') with ordinality w(e, i)
     left join public.interworkspace_paired(p_order.line_matches, v_now, p_terms) x on x.purchase ->> 'id' = w.e ->> 'id'
     left join jsonb_array_elements(v_rev.lines) own(e) on own.e ->> 'line_id' = x.sale ->> 'id';
-  perform public.save_customer_order_draft_v1(v_sale.workspace_id, v_sale.id, v_rev.draft_version, v_sale.subject_member_id, v_rev.ordered_on,
+  perform public.save_customer_order_draft_core(v_sale.workspace_id, p_actor, v_sale.id, v_rev.draft_version, v_sale.subject_member_id, v_rev.ordered_on,
     case when v_wanted between v_rev.ordered_on and v_rev.ordered_on + 366 then v_wanted end, v_rev.buyer_reference, v_rev.notes, v_lines, null, null, p_request_id);
 end;
 $function$

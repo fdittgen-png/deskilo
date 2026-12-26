@@ -36,8 +36,9 @@ begin
   end if;
   v_change := public.interworkspace_say(o, v_side, case f.state when 'cancelled' then 'cancel' else 'revise' end,
     case f.state when 'cancelled' then null else f.terms end, '', case when not p_take then v_own.me end, case when not p_take then p_request_id end);
-  if p_take then return public.interworkspace_carry_out(p_workspace_id, o, v_change, v_own.me, p_request_id); end if;
+  if p_take then return public.interworkspace_carry_out(p_workspace_id, o, v_change, v_own.me, p_request_id, false); end if;
   perform public.interworkspace_settle(o.id);
+  perform public.interworkspace_take_over(o.id, v_change.id);
   return public.interworkspace_told(p_workspace_id, o.id, v_change.id);
 end;
 $function$

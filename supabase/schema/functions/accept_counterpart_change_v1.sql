@@ -21,6 +21,6 @@ begin
   end if;
   if c.state <> 'pending' then raise exception 'the change was answered' using errcode = 'DKQ20', detail = 'answered'; end if;
   perform public.interworkspace_open(p_workspace_id, v_got.found_order);
-  return public.interworkspace_carry_out(p_workspace_id, v_got.found_order, c, v_got.me, p_request_id);
+  return public.interworkspace_carry_out(p_workspace_id, v_got.found_order, c, v_got.me, p_request_id, false);
 end;
 $function$
