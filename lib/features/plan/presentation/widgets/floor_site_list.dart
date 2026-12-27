@@ -61,16 +61,24 @@ class FloorSiteList extends ConsumerWidget {
 
   /// One floor with the choice of its site, and below it the sites it had. Without [days] nothing can be chosen yet.
   List<Widget> _level(BuildContext context, WidgetRef ref, Level level, FloorSites? days) => [
-    ListTile(
+    Padding(
       key: ValueKey('site-level-${level.id}'),
-      contentPadding: EdgeInsets.zero,
-      title: Text(level.name),
-      trailing: AppCompactDropdown<String>(
-        key: ValueKey('site-level-pick-${level.id}'),
-        semanticLabel: level.name,
-        value: _named(level),
-        items: [for (final s in sites) (s.isDefault ? '' : s.id, s.name)],
-        onChanged: days == null ? null : (v) => _move(context, ref, level, v, days),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      // beside each other where both fit, else the choice below the name: a long name of a site never squeezes the floor's
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.md,
+        children: [
+          Text(level.name, style: Theme.of(context).textTheme.bodyLarge),
+          AppCompactDropdown<String>(
+            key: ValueKey('site-level-pick-${level.id}'),
+            semanticLabel: level.name,
+            value: _named(level),
+            items: [for (final s in sites) (s.isDefault ? '' : s.id, s.name)],
+            onChanged: days == null ? null : (v) => _move(context, ref, level, v, days),
+          ),
+        ],
       ),
     ),
     if (days != null) _EarlierSites(levelId: level.id, days: days),

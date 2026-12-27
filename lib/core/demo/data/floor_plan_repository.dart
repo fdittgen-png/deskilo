@@ -161,6 +161,12 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
     if (days.last.siteId != siteId) days.add((from: day, siteId: siteId));
   }
 
+  /// The site the floor [levelId] named on [day]; null for the default one. A floor that never moved is where it is now.
+  String? siteOn(String levelId, DateTime day) => switch (_siteDays[levelId]) {
+    final days? => days.lastWhere((d) => d.from == null || !d.from!.isAfter(day)).siteId,
+    null => levels.where((l) => l.id == levelId).firstOrNull?.siteId,
+  };
+
   @override
   Future<FloorSites> fetchFloorSites(String workspaceId) async => FloorSites(
     today: _siteDay(),

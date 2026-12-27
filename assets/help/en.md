@@ -7159,13 +7159,16 @@ You run more than one address, and want each level and member to belong to the r
 1. Switch on **Sites** in [Features](app:/features).
 2. Open [Sites](app:/settings/sites) and tap **Add a site**.
 3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. The form starts with the address of your business: change it to the site's own. Only the name is required.
-4. Save, then choose the levels that belong to it.
+4. Save, then choose the levels that belong to it. **From when?** asks the day the level moves on; it starts with today.
 
 **Good to know**
 
 - **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
 - A level stays at its site when two running leases would then cover the same place. First give the place a last day in one of the leases: see [The places a lease covers](help:user.money.purchases.lease.places).
+- What was before that day stays with the old site: its costs and its bookings. **Earlier sites** under the level names each one with its days.
+- A level moves today or on a day that is over, never into a closed period of the books. The refusal names the first open day.
+- **Known since** means that the site before that day was not recorded. Costs of an earlier day are shown at the first site that is known.
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
 

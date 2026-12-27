@@ -7159,13 +7159,16 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 1. Activez **Sites** dans [Fonctionnalités](app:/features).
 2. Ouvrez [Sites](app:/settings/sites) et touchez **Ajouter un site**.
 3. Remplissez **Nom du site**, **Rue et numéro**, **Code postal**, **Ville** et **Pays**. Le formulaire commence par l'adresse de votre entreprise : remplacez-la par celle du site. Seul le nom est obligatoire.
-4. Enregistrez, puis choisissez les étages qui en font partie.
+4. Enregistrez, puis choisissez les étages qui en font partie. **À partir de quand ?** demande le jour où l'étage change de site ; aujourd'hui est proposé.
 
 **Bon à savoir**
 
 - **Sites** n’a pas besoin de places : un studio ou un commerce qui a une deuxième adresse l’active aussi. Seule une activité avec des places a des niveaux à choisir.
 - Le site par défaut porte l'adresse de l'espace. Le site d'attache d'un membre est l'adresse figurant sur ses documents.
 - Un étage reste sur son site si deux baux en cours devaient alors couvrir le même lieu. Donnez d'abord au lieu un dernier jour dans l'un des baux : voir [Les lieux couverts par un bail](help:user.money.purchases.lease.places).
+- Ce qui précède ce jour reste à l'ancien site : ses coûts et ses réservations. **Sites précédents**, sous l'étage, nomme chacun avec ses jours.
+- Un étage change de site aujourd'hui ou à un jour passé, jamais dans une période close des livres. Le refus indique le premier jour ouvert.
+- **Connu depuis** signifie que le site d'avant ce jour n'a pas été enregistré. Les coûts d'un jour antérieur figurent au premier site connu.
 - **Supprimer ce site** renvoie ses étages et ses membres au site par défaut.
 - Un site qui est sa propre entité juridique peut porter son propre numéro d'immatriculation et de TVA.
 

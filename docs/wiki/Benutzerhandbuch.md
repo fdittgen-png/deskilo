@@ -7502,13 +7502,16 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 1. Schalten Sie **Standorte** in [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) ein.
 2. Öffnen Sie [Standorte](https://fdittgen-png.github.io/deskilo/#/settings/sites) und tippen Sie auf **Standort hinzufügen**.
 3. Füllen Sie **Name des Standorts**, **Straße und Hausnummer**, **Postleitzahl**, **Ort** und **Land** aus. Das Formular beginnt mit der Adresse Ihres Unternehmens: Ändern Sie sie in die des Standorts. Nur der Name ist Pflicht.
-4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören.
+4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören. **Ab wann?** fragt nach dem Tag, an dem die Etage wechselt; vorgegeben ist heute.
 
 **Gut zu wissen**
 
 - **Standorte** braucht keine Plätze: Auch ein Studio oder ein Laden mit einer zweiten Adresse schaltet die Funktion ein. Nur ein Unternehmen mit Plätzen hat Ebenen zu wählen.
 - Der Standardstandort trägt die Adresse des Workspace. Der Heimatstandort eines Mitglieds ist die Adresse auf seinen Dokumenten.
 - Eine Etage bleibt an ihrem Standort, wenn sonst zwei laufende Mietverträge denselben Ort umfassen würden. Geben Sie dem Ort zuerst in einem der Verträge einen letzten Tag: siehe [Die Orte, die zu einem Mietvertrag gehören](#die-orte-die-zu-einem-mietvertrag-gehören).
+- Was vor diesem Tag war, bleibt beim alten Standort: seine Kosten und seine Buchungen. **Frühere Standorte** unter der Etage nennt jeden mit seinen Tagen.
+- Eine Etage wechselt heute oder an einem vergangenen Tag, nie in einen abgeschlossenen Zeitraum der Bücher. Die Ablehnung nennt den ersten offenen Tag.
+- **Bekannt seit** heißt, dass der Standort vor diesem Tag nicht festgehalten wurde. Kosten eines früheren Tages stehen beim ersten bekannten Standort.
 - **Diesen Standort löschen** schickt seine Etagen und Mitglieder zurück an den Standardstandort.
 - Ein Standort, der eine eigene juristische Person ist, kann seine eigene Registrierung und Umsatzsteuernummer tragen.
 
