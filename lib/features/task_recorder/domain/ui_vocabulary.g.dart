@@ -4209,6 +4209,7 @@ const Set<String> uiKeys = {
   'member-5',
   'member-6',
   'member-7',
+  'member-8',
   'member-admin-actions-cancel',
   'member-admin-actions-cancel-2',
   'member-admin-actions-reservation-limit-none',

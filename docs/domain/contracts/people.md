@@ -63,6 +63,7 @@ Declared states: `open`, `told_apart`.
 | a pair told apart does not come again, and is lifted with either record | `people_told_apart`, the trigger `people_told_apart_lift` |
 | a relationship is not a right: becoming a customer, teacher or supplier gives no access | rights come from `has_permission` alone |
 | ending the membership does not end being a customer | `former_member_is_customer`, `billing_customer_ok` |
+| the month somebody leaves in is invoiced once: the fee of its first day, none where they were paused on it, and the use as booked; the day of leaving counts, and no later month is invoiced | `member_there_in_month`, `member_billable_in`, asked by `preview_invoices_v1`, `create_invoice` and the run; pgTAP `1448_last_month_after_leaving` |
 | a profile is written by its person only (ADR 0014) | the policies of `profiles` |
 | a table that holds a person's name with an e-mail address or a telephone number says why it uses no record that exists | `test/lint/person_details_test.dart` |
 | ending one role does not end another without saying so | not enforced: `member_roles_released` tells whoever manages the members afterwards |
