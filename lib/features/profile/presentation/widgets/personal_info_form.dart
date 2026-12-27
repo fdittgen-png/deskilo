@@ -12,6 +12,8 @@ import '../../../../core/i18n/country_names.dart';
 import '../../../../core/jurisdiction/address_region_draft.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/people/already_here.dart';
+import '../../../../core/people/same_person.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -37,6 +39,7 @@ class PersonalInfoForm extends StatefulWidget {
     this.managed = false,
     this.extraSection,
     this.saveLabel,
+    this.whoIsHere,
   });
 
   final PersonalInfo initial;
@@ -66,6 +69,9 @@ class PersonalInfoForm extends StatefulWidget {
   /// profile and wrong on a managed one, where an admin fills a form
   /// about a member who has no account yet.
   final bool managed;
+
+  /// Makes the question who is here already, for a person who is new; null does not ask. The form lets go of it.
+  final AlreadyHere Function(PersonFacts Function() facts)? whoIsHere;
 
   @override
   State<PersonalInfoForm> createState() => _PersonalInfoFormState();
@@ -101,6 +107,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   final _countryError = ValueNotifier<String?>(null);
   // #912 — how this person asks to be addressed.
   late Courtesy _courtesy;
+  AlreadyHere? _here;
 
   @override
   void initState() {
@@ -129,7 +136,17 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     for (final c in _controllers) {
       c.addListener(_refreshPreview);
     }
+    _here = widget.whoIsHere?.call(_facts);
   }
+
+  /// What a second record of the same person is found by.
+  PersonFacts _facts() => PersonFacts(
+    firstName: _first.text, lastName: _last.text, company: _company.text, vatId: _vat.text, legalId: _legal.text, //
+    email: _email.text, phone: _phone.text, postalCode: _postal.text, country: _region.country, isPerson: true,
+  );
+
+  /// Who was found by one of [reasons], under the field that holds it.
+  List<Widget> _found(Set<String> reasons) => [if (_here case final here?) AlreadyHereLines(here, reasons: reasons)];
 
   List<TextEditingController> get _controllers => [
     _first,
@@ -151,6 +168,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     for (final c in _controllers) {
       c.dispose();
     }
+    _here?.dispose();
     _phoneCountry.dispose();
     _countryText.dispose();
     _countryError.dispose();
@@ -390,6 +408,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
           type: TextInputType.name,
           autofill: const [AutofillHints.familyName],
         ),
+        ..._found(const {'name', 'name_postal_code'}),
         _companyField(l10n),
         _field(
           _street,
@@ -433,6 +452,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
           autocorrect: false,
           autofill: const [AutofillHints.email],
         ),
+        ..._found(const {'email', 'phone'}),
         _field(
           _vat,
           'vat-id',
@@ -447,6 +467,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
           capitalization: TextCapitalization.characters,
           autocorrect: false,
         ),
+        ..._found(const {'vat_id', 'legal_id'}),
         // The block exactly as the envelope window and the invoice will
         // print it — so what the person sees here is what gets posted.
         Text(

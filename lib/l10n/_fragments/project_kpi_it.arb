@@ -1,0 +1,21 @@
+{
+  "biProjectHoursTitle": "Ore sui progetti",
+  "biProjectHoursBasis": "{billable} fatturabili, su {count, plural, one{{count} progetto} other{{count} progetti}}",
+  "biProjectHoursDefinition": "Le ore contano secondo il giorno del lavoro, fino a oggi. Il tempo che attende ancora l’approvazione resta escluso. È fatturabile tutto il tempo che non è segnato come non fatturabile, già fatturato o no.",
+  "biProjectHoursNone": "In questo periodo non sono state registrate ore sui progetti.",
+  "biProjectHoursPeople": "Per persona",
+  "biProjectHoursPart": "{time}, di cui {billable} fatturabili",
+  "biProjectMarginTitle": "Margine dei progetti",
+  "biProjectMarginBasis": "Vendite {sales}, costi {cost}, IVA esclusa",
+  "biProjectMarginWithVat": "{count, plural, one{Il margine non è noto: {count} costo è stato inserito con IVA e non indica l’importo senza IVA} other{Il margine non è noto: {count} costi sono stati inseriti con IVA e non indicano l’importo senza IVA}}",
+  "biProjectMarginNone": "Nessun progetto ha fatture o costi in questo periodo.",
+  "biProjectMarginWhole": "Una fattura conta per intero, anche le righe scritte a mano. Per questo il margine può differire da quello sulla pagina del progetto.",
+  "biProjectMarginDefinition": "Le vendite contano nel mese della fattura, una nota di credito nel suo mese, un costo nel giorno del lavoro e la fattura di un fornitore alla sua data. Il margine è dato dalle vendite meno i costi, tutto IVA esclusa.",
+  "biProjectMarginParts": "Vendite e costi per progetto",
+  "biBasisWorkDay": "giorno del lavoro",
+  "biBasisInvoiceAndWorkDay": "vendite secondo il mese della fattura, costi secondo il giorno del lavoro",
+  "biEditorBasisWorkDay": "secondo il giorno del lavoro",
+  "biEditorBasisInvoiceAndWorkDay": "secondo il mese della fattura, costi secondo il giorno del lavoro",
+  "biEditorUnitTime": "Ore e minuti",
+  "searchWordsFunctionStandaloneInvoicing": "margine per progetto, ore per progetto, redditività dei progetti"
+}

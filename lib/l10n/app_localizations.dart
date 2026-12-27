@@ -2312,6 +2312,108 @@ abstract class AppLocalizations {
   /// **'Sites (never added to the resources)'**
   String get allocationSitesHeading;
 
+  /// part of a list of what somebody is here, after a colon: somebody who was booked in at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'client at the desk'**
+  String get alreadyHereClient;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'contact at {company}'**
+  String alreadyHereContactAt(String company);
+
+  /// the form makes a company and the record found is a person
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a person who may be a contact of this company: {what}'**
+  String alreadyHereContactOf(String name, String what);
+
+  /// above a record found by the same telephone number, or the same name and postal code
+  ///
+  /// In en, this message translates to:
+  /// **'Could be the same'**
+  String get alreadyHereCouldBe;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'customer'**
+  String get alreadyHereCustomer;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'customer since {month}'**
+  String alreadyHereCustomerSince(String month);
+
+  /// a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here already: {what}'**
+  String alreadyHereIs(String name, String what);
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'member since {month}'**
+  String alreadyHereMemberSince(String month);
+
+  /// under the ten records shown
+  ///
+  /// In en, this message translates to:
+  /// **'There are more like these.'**
+  String get alreadyHereMore;
+
+  /// button: the record found is not the one of the form
+  ///
+  /// In en, this message translates to:
+  /// **'It is somebody else'**
+  String get alreadyHereOther;
+
+  /// above a record found by the same VAT number, registration number or e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'Probably the same'**
+  String get alreadyHereProbably;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'supplier'**
+  String get alreadyHereSupplier;
+
+  /// button: goes on with the record that is here instead of making a second one
+  ///
+  /// In en, this message translates to:
+  /// **'Take this one'**
+  String get alreadyHereTake;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'teaches here'**
+  String get alreadyHereTeaches;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'was a member'**
+  String get alreadyHereWasMember;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'was a member until {month}'**
+  String alreadyHereWasMemberUntil(String month);
+
+  /// the form makes a person and the record found is a company
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a company the person may work for: {what}'**
+  String alreadyHereWorksFor(String name, String what);
+
   /// Seat amenity chip
   ///
   /// In en, this message translates to:
@@ -7773,6 +7875,12 @@ abstract class AppLocalizations {
   /// **'date of the document'**
   String get biBasisDocumentDate;
 
+  /// Export: the two dates a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'sales by the month of the invoice, cost by the day of the work'**
+  String get biBasisInvoiceAndWorkDay;
+
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
@@ -7826,6 +7934,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'time of the class'**
   String get biBasisSessionTime;
+
+  /// Export: the date a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'day of the work'**
+  String get biBasisWorkDay;
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -8520,6 +8634,12 @@ abstract class AppLocalizations {
   /// **'by document date'**
   String get biEditorBasisDocumentDate;
 
+  /// Report editor: the two dates a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'by invoice month, cost by the day of the work'**
+  String get biEditorBasisInvoiceAndWorkDay;
+
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
@@ -8573,6 +8693,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by time of the class'**
   String get biEditorBasisSessionTime;
+
+  /// Report editor: the date a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'by the day of the work'**
+  String get biEditorBasisWorkDay;
 
   /// #2580 BI report editor
   ///
@@ -9233,6 +9359,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Percentage'**
   String get biEditorUnitPercent;
+
+  /// Report editor: the unit of a figure that is a length of time
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and minutes'**
+  String get biEditorUnitTime;
 
   /// #2580 BI report editor
   ///
@@ -10103,6 +10235,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace'**
   String get biPrintWorkspace;
+
+  /// Under the hours: the part of them that is billed for, a length of time as "12 h 30 min", and on how many projects
+  ///
+  /// In en, this message translates to:
+  /// **'{billable} billable, on {count, plural, one{{count} project} other{{count} projects}}'**
+  String biProjectHoursBasis(String billable, int count);
+
+  /// How the hours are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Hours count by the day of the work, up to today. Time that still waits for its approval is left out. Billable is all time that is not marked as not billable, whether it is invoiced yet or not.'**
+  String get biProjectHoursDefinition;
+
+  /// Under the hours: the period has none
+  ///
+  /// In en, this message translates to:
+  /// **'No hours were recorded on projects in this period.'**
+  String get biProjectHoursNone;
+
+  /// A line of the list by person or project: the time, and the part that is billed for; both a length of time as "12 h 30 min"
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, of which {billable} billable'**
+  String biProjectHoursPart(String time, String billable);
+
+  /// Heading of the list of the hours by person
+  ///
+  /// In en, this message translates to:
+  /// **'By person'**
+  String get biProjectHoursPeople;
+
+  /// Title of the analysis: the hours worked on projects
+  ///
+  /// In en, this message translates to:
+  /// **'Hours on projects'**
+  String get biProjectHoursTitle;
+
+  /// Under the margin, and on the line of a project: the sales and the cost, formatted amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Sales {sales}, cost {cost}, before VAT'**
+  String biProjectMarginBasis(String sales, String cost);
+
+  /// How the margin is counted: which date places an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Sales count in the month of the invoice, a credit note in its own month, a cost on the day of the work and a supplier’s bill on its date. The margin is the sales less the cost, all before VAT.'**
+  String get biProjectMarginDefinition;
+
+  /// Under the margin: the period has neither sales nor costs of a project
+  ///
+  /// In en, this message translates to:
+  /// **'No project has an invoice or a cost in this period.'**
+  String get biProjectMarginNone;
+
+  /// Heading of the list of the sales and the cost of each project
+  ///
+  /// In en, this message translates to:
+  /// **'Sales and cost by project'**
+  String get biProjectMarginParts;
+
+  /// Title of the analysis: what the invoices of the projects leave over their costs
+  ///
+  /// In en, this message translates to:
+  /// **'Margin of the projects'**
+  String get biProjectMarginTitle;
+
+  /// How the margin is counted: why it can differ from the page of the project
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice counts whole, also its lines typed by hand. That is why this margin can differ from the one on the page of the project.'**
+  String get biProjectMarginWhole;
+
+  /// Why no margin is shown: costs were typed only with VAT
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The margin is not known: {count} cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}'**
+  String biProjectMarginWithVat(int count);
 
   /// Business analytics dashboard: biProjectionBasis
   ///
@@ -39696,6 +39906,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accounting exports'**
   String get helpTopicAccounting;
+
+  /// what the help symbol beside a record found by the form is about; the heading of that section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Who is here already'**
+  String get helpTopicAlreadyHere;
 
   /// Shown as the topic of a help symbol in billing editor sections (money).
   ///
@@ -82538,6 +82754,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'rent a room'**
   String get searchWordsFunctionSpaceRental;
+
+  /// Words a person may type to find the function of the customers' projects and invoices; never shown
+  ///
+  /// In en, this message translates to:
+  /// **'margin per project, hours per project, project profit'**
+  String get searchWordsFunctionStandaloneInvoicing;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///

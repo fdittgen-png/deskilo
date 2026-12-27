@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/parties/party_values.dart';
+import '../../../../core/people/already_here.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../core/ui/party_fields.dart';
@@ -100,9 +101,10 @@ class BillingPartyFields {
   /// person, stands under the company, which every form asks for.
   static String _fieldOf(String key) => key == billingPartyNameProblem ? PartyFields.name : key;
 
-  /// The fields, in the order the customer form asks them; [refresh] redraws the form after a choice. With
+  /// The fields, in the order the customer form asks them; [refresh] redraws the form after a choice. [here] says under a
+  /// field who is here already. With
   /// [lookupWorkspaceId], the EU VAT register is offered for that business.
-  List<Widget> widgets(AppLocalizations l10n, VoidCallback refresh, {bool enabled = true, String? lookupWorkspaceId}) => [
+  List<Widget> widgets(AppLocalizations l10n, VoidCallback refresh, {bool enabled = true, String? lookupWorkspaceId, AlreadyHere? here}) => [
     ..._party.widgets(
       l10n,
       refresh,
@@ -111,20 +113,31 @@ class BillingPartyFields {
         helper: lookupWorkspaceId == null ? null : (key) => _lookup.helper(l10n, key),
       ),
       slots: PartySlots(
-        belowVat: lookupWorkspaceId == null
+        belowVat: lookupWorkspaceId == null && here == null
             ? null
-            : PartyFindButton(
-                buttonKey: const ValueKey('billing-customer-find-vat'),
-                onPressed: enabled
-                    ? (context) => _lookup.ask(context, workspaceId: lookupWorkspaceId, redraw: refresh)
-                    : null,
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (lookupWorkspaceId != null)
+                    PartyFindButton(
+                      buttonKey: const ValueKey('billing-customer-find-vat'),
+                      onPressed: enabled
+                          ? (context) => _lookup.ask(context, workspaceId: lookupWorkspaceId, redraw: refresh)
+                          : null,
+                    ),
+                  if (here != null) AlreadyHereLines(here, reasons: const {'vat_id'}),
+                ],
               ),
         review: lookupWorkspaceId == null ? null : _lookup.review,
-        contact: _contact(l10n, enabled),
+        contact: [
+          ..._contact(l10n, enabled),
+          if (here != null) AlreadyHereLines(here, reasons: const {'email', 'phone'}),
+        ],
       ),
     ),
     const FormGap(),
     ..._person(l10n, enabled),
+    if (here != null) AlreadyHereLines(here, reasons: const {'name', 'name_postal_code'}),
     const FormGap(),
     AppTextField(
       key: const ValueKey('billing-customer-legal-id'),
@@ -132,6 +145,7 @@ class BillingPartyFields {
       label: l10n.billingCustomerLegalId,
       enabled: enabled,
     ),
+    if (here != null) AlreadyHereLines(here, reasons: const {'legal_id'}),
   ];
 
   /// Releases the controllers.

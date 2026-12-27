@@ -1,0 +1,21 @@
+{
+  "biProjectHoursTitle": "Heures sur les projets",
+  "biProjectHoursBasis": "{billable} facturables, sur {count, plural, one{{count} projet} other{{count} projets}}",
+  "biProjectHoursDefinition": "Les heures comptent selon le jour du travail, jusqu’à aujourd’hui. Le temps qui attend encore son approbation n’est pas compté. Est facturable tout temps qui n’est pas marqué comme non facturable, qu’il soit déjà facturé ou non.",
+  "biProjectHoursNone": "Aucune heure n’a été saisie sur des projets pendant cette période.",
+  "biProjectHoursPeople": "Par personne",
+  "biProjectHoursPart": "{time}, dont {billable} facturables",
+  "biProjectMarginTitle": "Marge des projets",
+  "biProjectMarginBasis": "Ventes {sales}, coûts {cost}, hors TVA",
+  "biProjectMarginWithVat": "{count, plural, one{La marge n’est pas connue : {count} coût a été saisi TVA comprise, sans montant hors TVA} other{La marge n’est pas connue : {count} coûts ont été saisis TVA comprise, sans montant hors TVA}}",
+  "biProjectMarginNone": "Aucun projet n’a de facture ni de coût pendant cette période.",
+  "biProjectMarginWhole": "Une facture compte en entier, y compris ses lignes saisies à la main. C’est pourquoi cette marge peut différer de celle de la page du projet.",
+  "biProjectMarginDefinition": "Les ventes comptent dans le mois de la facture, un avoir dans son propre mois, un coût au jour du travail et la facture d’un fournisseur à sa date. La marge est la différence entre les ventes et les coûts, le tout hors TVA.",
+  "biProjectMarginParts": "Ventes et coûts par projet",
+  "biBasisWorkDay": "jour du travail",
+  "biBasisInvoiceAndWorkDay": "ventes selon le mois de la facture, coûts selon le jour du travail",
+  "biEditorBasisWorkDay": "selon le jour du travail",
+  "biEditorBasisInvoiceAndWorkDay": "selon le mois de facture, coûts selon le jour du travail",
+  "biEditorUnitTime": "Heures et minutes",
+  "searchWordsFunctionStandaloneInvoicing": "marge par projet, heures par projet, rentabilité des projets"
+}

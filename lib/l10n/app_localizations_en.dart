@@ -1364,6 +1364,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allocationSitesHeading => 'Sites (never added to the resources)';
 
   @override
+  String get alreadyHereClient => 'client at the desk';
+
+  @override
+  String alreadyHereContactAt(String company) {
+    return 'contact at $company';
+  }
+
+  @override
+  String alreadyHereContactOf(String name, String what) {
+    return '$name is here as a person who may be a contact of this company: $what';
+  }
+
+  @override
+  String get alreadyHereCouldBe => 'Could be the same';
+
+  @override
+  String get alreadyHereCustomer => 'customer';
+
+  @override
+  String alreadyHereCustomerSince(String month) {
+    return 'customer since $month';
+  }
+
+  @override
+  String alreadyHereIs(String name, String what) {
+    return '$name is here already: $what';
+  }
+
+  @override
+  String alreadyHereMemberSince(String month) {
+    return 'member since $month';
+  }
+
+  @override
+  String get alreadyHereMore => 'There are more like these.';
+
+  @override
+  String get alreadyHereOther => 'It is somebody else';
+
+  @override
+  String get alreadyHereProbably => 'Probably the same';
+
+  @override
+  String get alreadyHereSupplier => 'supplier';
+
+  @override
+  String get alreadyHereTake => 'Take this one';
+
+  @override
+  String get alreadyHereTeaches => 'teaches here';
+
+  @override
+  String get alreadyHereWasMember => 'was a member';
+
+  @override
+  String alreadyHereWasMemberUntil(String month) {
+    return 'was a member until $month';
+  }
+
+  @override
+  String alreadyHereWorksFor(String name, String what) {
+    return '$name is here as a company the person may work for: $what';
+  }
+
+  @override
   String get amenityDock => 'Docking station';
 
   @override
@@ -5311,6 +5376,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biBasisDocumentDate => 'date of the document';
 
   @override
+  String get biBasisInvoiceAndWorkDay =>
+      'sales by the month of the invoice, cost by the day of the work';
+
+  @override
   String get biBasisInvoiceDue => 'invoice due date';
 
   @override
@@ -5336,6 +5405,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biBasisSessionTime => 'time of the class';
+
+  @override
+  String get biBasisWorkDay => 'day of the work';
 
   @override
   String get biBookingBasis =>
@@ -5840,6 +5912,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorBasisDocumentDate => 'by document date';
 
   @override
+  String get biEditorBasisInvoiceAndWorkDay =>
+      'by invoice month, cost by the day of the work';
+
+  @override
   String get biEditorBasisInvoiceDue => 'by invoice due date';
 
   @override
@@ -5865,6 +5941,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biEditorBasisSessionTime => 'by time of the class';
+
+  @override
+  String get biEditorBasisWorkDay => 'by the day of the work';
 
   @override
   String get biEditorChangeFigure => 'Change';
@@ -6252,6 +6331,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biEditorUnitPercent => 'Percentage';
+
+  @override
+  String get biEditorUnitTime => 'Hours and minutes';
 
   @override
   String get biEditorValueLabels => 'Values written on the marks';
@@ -6809,6 +6891,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biPrintWorkspace => 'Workspace';
+
+  @override
+  String biProjectHoursBasis(String billable, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '$count project',
+    );
+    return '$billable billable, on $_temp0';
+  }
+
+  @override
+  String get biProjectHoursDefinition =>
+      'Hours count by the day of the work, up to today. Time that still waits for its approval is left out. Billable is all time that is not marked as not billable, whether it is invoiced yet or not.';
+
+  @override
+  String get biProjectHoursNone =>
+      'No hours were recorded on projects in this period.';
+
+  @override
+  String biProjectHoursPart(String time, String billable) {
+    return '$time, of which $billable billable';
+  }
+
+  @override
+  String get biProjectHoursPeople => 'By person';
+
+  @override
+  String get biProjectHoursTitle => 'Hours on projects';
+
+  @override
+  String biProjectMarginBasis(String sales, String cost) {
+    return 'Sales $sales, cost $cost, before VAT';
+  }
+
+  @override
+  String get biProjectMarginDefinition =>
+      'Sales count in the month of the invoice, a credit note in its own month, a cost on the day of the work and a supplier’s bill on its date. The margin is the sales less the cost, all before VAT.';
+
+  @override
+  String get biProjectMarginNone =>
+      'No project has an invoice or a cost in this period.';
+
+  @override
+  String get biProjectMarginParts => 'Sales and cost by project';
+
+  @override
+  String get biProjectMarginTitle => 'Margin of the projects';
+
+  @override
+  String get biProjectMarginWhole =>
+      'An invoice counts whole, also its lines typed by hand. That is why this margin can differ from the one on the page of the project.';
+
+  @override
+  String biProjectMarginWithVat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The margin is not known: $count costs were typed with VAT and say no amount before VAT',
+      one:
+          'The margin is not known: $count cost was typed with VAT and says no amount before VAT',
+    );
+    return '$_temp0';
+  }
 
   @override
   String biProjectionBasis(int count) {
@@ -25851,6 +25999,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicAccounting => 'Accounting exports';
+
+  @override
+  String get helpTopicAlreadyHere => 'Who is here already';
 
   @override
   String get helpTopicBilling => 'Billing';
@@ -53875,6 +54026,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSpaceRental => 'rent a room';
+
+  @override
+  String get searchWordsFunctionStandaloneInvoicing =>
+      'margin per project, hours per project, project profit';
 
   @override
   String get searchWordsFunctionStockManagement =>

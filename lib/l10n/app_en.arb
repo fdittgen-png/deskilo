@@ -1830,6 +1830,118 @@
   "@allocationSitesHeading": {
     "description": "#5208 cost allocation lines"
   },
+  "alreadyHereClient": "client at the desk",
+  "@alreadyHereClient": {
+    "description": "part of a list of what somebody is here, after a colon: somebody who was booked in at the desk"
+  },
+  "alreadyHereContactAt": "contact at {company}",
+  "@alreadyHereContactAt": {
+    "description": "part of a list of what somebody is here, after a colon",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereContactOf": "{name} is here as a person who may be a contact of this company: {what}",
+  "@alreadyHereContactOf": {
+    "description": "the form makes a company and the record found is a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereCouldBe": "Could be the same",
+  "@alreadyHereCouldBe": {
+    "description": "above a record found by the same telephone number, or the same name and postal code"
+  },
+  "alreadyHereCustomer": "customer",
+  "@alreadyHereCustomer": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereCustomerSince": "customer since {month}",
+  "@alreadyHereCustomerSince": {
+    "description": "part of a list of what somebody is here, after a colon; month such as March 2026",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereIs": "{name} is here already: {what}",
+  "@alreadyHereIs": {
+    "description": "a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereMemberSince": "member since {month}",
+  "@alreadyHereMemberSince": {
+    "description": "part of a list of what somebody is here, after a colon; month such as March 2026",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereMore": "There are more like these.",
+  "@alreadyHereMore": {
+    "description": "under the ten records shown"
+  },
+  "alreadyHereOther": "It is somebody else",
+  "@alreadyHereOther": {
+    "description": "button: the record found is not the one of the form"
+  },
+  "alreadyHereProbably": "Probably the same",
+  "@alreadyHereProbably": {
+    "description": "above a record found by the same VAT number, registration number or e-mail address"
+  },
+  "alreadyHereSupplier": "supplier",
+  "@alreadyHereSupplier": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereTake": "Take this one",
+  "@alreadyHereTake": {
+    "description": "button: goes on with the record that is here instead of making a second one"
+  },
+  "alreadyHereTeaches": "teaches here",
+  "@alreadyHereTeaches": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereWasMember": "was a member",
+  "@alreadyHereWasMember": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereWasMemberUntil": "was a member until {month}",
+  "@alreadyHereWasMemberUntil": {
+    "description": "part of a list of what somebody is here, after a colon; month such as March 2026",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereWorksFor": "{name} is here as a company the person may work for: {what}",
+  "@alreadyHereWorksFor": {
+    "description": "the form makes a person and the record found is a company",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "amenityDock": "Docking station",
   "@amenityDock": {
     "description": "Seat amenity chip"
@@ -7009,6 +7121,10 @@
   "@biBasisDocumentDate": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisInvoiceAndWorkDay": "sales by the month of the invoice, cost by the day of the work",
+  "@biBasisInvoiceAndWorkDay": {
+    "description": "Export: the two dates a figure counts by"
+  },
   "biBasisInvoiceDue": "invoice due date",
   "@biBasisInvoiceDue": {
     "description": "#3294 customer analytics"
@@ -7044,6 +7160,10 @@
   "biBasisSessionTime": "time of the class",
   "@biBasisSessionTime": {
     "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
+  "biBasisWorkDay": "day of the work",
+  "@biBasisWorkDay": {
+    "description": "Export: the date a figure counts by"
   },
   "biBookingBasis": "Reserved capacity measures bookings, not actual attendance.",
   "@biBookingBasis": {
@@ -7718,6 +7838,10 @@
   "@biEditorBasisDocumentDate": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisInvoiceAndWorkDay": "by invoice month, cost by the day of the work",
+  "@biEditorBasisInvoiceAndWorkDay": {
+    "description": "Report editor: the two dates a figure counts by"
+  },
   "biEditorBasisInvoiceDue": "by invoice due date",
   "@biEditorBasisInvoiceDue": {
     "description": "#3294 customer analytics"
@@ -7753,6 +7877,10 @@
   "biEditorBasisSessionTime": "by time of the class",
   "@biEditorBasisSessionTime": {
     "description": "The same in the report editor, after the name of a figure"
+  },
+  "biEditorBasisWorkDay": "by the day of the work",
+  "@biEditorBasisWorkDay": {
+    "description": "Report editor: the date a figure counts by"
   },
   "biEditorChangeFigure": "Change",
   "@biEditorChangeFigure": {
@@ -8281,6 +8409,10 @@
   "biEditorUnitPercent": "Percentage",
   "@biEditorUnitPercent": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorUnitTime": "Hours and minutes",
+  "@biEditorUnitTime": {
+    "description": "Report editor: the unit of a figure that is a length of time"
   },
   "biEditorValueLabels": "Values written on the marks",
   "@biEditorValueLabels": {
@@ -8997,6 +9129,87 @@
   "biPrintWorkspace": "Workspace",
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
+  },
+  "biProjectHoursBasis": "{billable} billable, on {count, plural, one{{count} project} other{{count} projects}}",
+  "@biProjectHoursBasis": {
+    "description": "Under the hours: the part of them that is billed for, a length of time as \"12 h 30 min\", and on how many projects",
+    "placeholders": {
+      "billable": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biProjectHoursDefinition": "Hours count by the day of the work, up to today. Time that still waits for its approval is left out. Billable is all time that is not marked as not billable, whether it is invoiced yet or not.",
+  "@biProjectHoursDefinition": {
+    "description": "How the hours are counted"
+  },
+  "biProjectHoursNone": "No hours were recorded on projects in this period.",
+  "@biProjectHoursNone": {
+    "description": "Under the hours: the period has none"
+  },
+  "biProjectHoursPart": "{time}, of which {billable} billable",
+  "@biProjectHoursPart": {
+    "description": "A line of the list by person or project: the time, and the part that is billed for; both a length of time as \"12 h 30 min\"",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "billable": {
+        "type": "String"
+      }
+    }
+  },
+  "biProjectHoursPeople": "By person",
+  "@biProjectHoursPeople": {
+    "description": "Heading of the list of the hours by person"
+  },
+  "biProjectHoursTitle": "Hours on projects",
+  "@biProjectHoursTitle": {
+    "description": "Title of the analysis: the hours worked on projects"
+  },
+  "biProjectMarginBasis": "Sales {sales}, cost {cost}, before VAT",
+  "@biProjectMarginBasis": {
+    "description": "Under the margin, and on the line of a project: the sales and the cost, formatted amounts",
+    "placeholders": {
+      "sales": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "biProjectMarginDefinition": "Sales count in the month of the invoice, a credit note in its own month, a cost on the day of the work and a supplier’s bill on its date. The margin is the sales less the cost, all before VAT.",
+  "@biProjectMarginDefinition": {
+    "description": "How the margin is counted: which date places an amount"
+  },
+  "biProjectMarginNone": "No project has an invoice or a cost in this period.",
+  "@biProjectMarginNone": {
+    "description": "Under the margin: the period has neither sales nor costs of a project"
+  },
+  "biProjectMarginParts": "Sales and cost by project",
+  "@biProjectMarginParts": {
+    "description": "Heading of the list of the sales and the cost of each project"
+  },
+  "biProjectMarginTitle": "Margin of the projects",
+  "@biProjectMarginTitle": {
+    "description": "Title of the analysis: what the invoices of the projects leave over their costs"
+  },
+  "biProjectMarginWhole": "An invoice counts whole, also its lines typed by hand. That is why this margin can differ from the one on the page of the project.",
+  "@biProjectMarginWhole": {
+    "description": "How the margin is counted: why it can differ from the page of the project"
+  },
+  "biProjectMarginWithVat": "{count, plural, one{The margin is not known: {count} cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}",
+  "@biProjectMarginWithVat": {
+    "description": "Why no margin is shown: costs were typed only with VAT",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "biProjectionBasis": "A straight line through {count, plural, one{the last complete period} other{the last {count} complete periods}}, carried forward. The shaded band is the likely range. An estimate, not a promise.",
   "@biProjectionBasis": {
@@ -34556,6 +34769,10 @@
   "helpTopicAccounting": "Accounting exports",
   "@helpTopicAccounting": {
     "description": "Shown as the topic of a help symbol in accounting capability card (money), and 1 other place."
+  },
+  "helpTopicAlreadyHere": "Who is here already",
+  "@helpTopicAlreadyHere": {
+    "description": "what the help symbol beside a record found by the form is about; the heading of that section of the guide"
   },
   "helpTopicBilling": "Billing",
   "@helpTopicBilling": {
@@ -71292,6 +71509,10 @@
   "searchWordsFunctionSpaceRental": "rent a room",
   "@searchWordsFunctionSpaceRental": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Renting out spaces\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionStandaloneInvoicing": "margin per project, hours per project, project profit",
+  "@searchWordsFunctionStandaloneInvoicing": {
+    "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },
   "searchWordsFunctionStockManagement": "inventory, warehouse, products",
   "@searchWordsFunctionStockManagement": {

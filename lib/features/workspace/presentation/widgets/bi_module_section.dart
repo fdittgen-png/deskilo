@@ -35,6 +35,7 @@ import 'bi_finance_views.dart';
 import 'bi_item_views.dart';
 import 'bi_notes.dart';
 import 'bi_overview_views.dart';
+import 'bi_project_views.dart';
 import 'bi_purchase_views.dart';
 import 'bi_result_views.dart';
 import 'bi_sales_views.dart';
@@ -186,6 +187,7 @@ final biModuleViews = <String, BiModuleView>{
   ...bankModuleViews,
   ...sessionModuleViews,
   ...sessionSalesModuleViews,
+  ...projectModuleViews,
 };
 
 /// The change, worded: "+3.2 pp" for a ratio; for an amount the
@@ -407,7 +409,9 @@ class _Result extends ConsumerWidget {
 
     final note = biNotesOf(view, result, l10n, appFormatOf(context)).under;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    VoidCallback? opens(BiRow row) => sessionRowsOpener(context, workspaceId, module.id, query, result, row);
+    VoidCallback? opens(BiRow row) =>
+        projectRowOpener(context, module.id, result.period, row) ??
+        sessionRowsOpener(context, workspaceId, module.id, query, result, row);
     final openFigure = opens(total);
     final drill = module.drill;
     final mayDrill =

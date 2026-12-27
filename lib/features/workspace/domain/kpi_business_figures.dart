@@ -10,11 +10,12 @@ import 'kpi_bank.dart';
 import 'kpi_customers.dart';
 import 'kpi_first_figures.dart';
 import 'kpi_items.dart';
+import 'kpi_projects.dart';
 import 'kpi_sales.dart';
 import 'kpi_vendors.dart';
 
-/// The customer, vendor, sales and item figures, then the bank's, in
-/// catalogue order.
+/// The customer, vendor, sales and item figures, then the bank's, the first
+/// figures of the Overview and those of the projects, in catalogue order.
 const businessFigureKpis = <KpiDefinition>[
   ...customerKpis,
   ...vendorKpis,
@@ -22,4 +23,5 @@ const businessFigureKpis = <KpiDefinition>[
   ...itemKpis,
   ...bankKpis,
   ...firstFigureKpis,
+  ...projectKpis,
 ];
