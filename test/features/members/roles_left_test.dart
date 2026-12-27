@@ -14,7 +14,6 @@ import 'package:deskilo/features/money/presentation/screens/billing_customers_sc
 import 'package:deskilo/features/money/presentation/widgets/suppliers_sheet.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
-import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/presentation/session_practitioners_screen.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart' hide SessionPractitioner;
 import 'package:deskilo/features/workspace/domain/member.dart';
