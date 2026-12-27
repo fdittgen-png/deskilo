@@ -2,7 +2,7 @@
 -- A file that is taken over marks the lines of people and companies who are here already, by the rules of the forms (1444): what is
 -- marked, what one reader alone is told, and that a line says nothing at all of a record its reader does not see.
 begin;
-select plan(50);
+select plan(52);
 
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text; j jsonb;
@@ -182,6 +182,21 @@ update public.members set joined_into = null where id = pg_temp.u(311);
 set local session_replication_role = origin;
 select is(pg_temp.joined(4), '', 'once the records are separated again it says nothing any more');
 select ok(not has_function_privilege('anon', 'public.my_joined_records_v1(uuid)', 'execute'), 'nobody asks without an account');
+
+-- ── right after a file was loaded ──
+-- Nobody has analyzed the tables yet: the comparison must ask the index of the compared keys, not read every record of the business.
+insert into public.members (id, workspace_id, status, origin) select pg_temp.u(10000 + n), pg_temp.u(102), 'customer', 'delegated' from generate_series(1, 3000) n;
+insert into public.billing_parties (member_id, workspace_id, first_name, last_name, email, country_code)
+select pg_temp.u(10000 + n), pg_temp.u(102), 'Load' || md5(n::text), 'Ed' || n, 'loaded' || n || '@example.test', 'FR' from generate_series(1, 3000) n;
+create function pg_temp.records_read(p_sql text, p_user int) returns bigint language plpgsql as $f$
+declare v_before bigint; begin
+  select sum(coalesce(seq_tup_read, 0) + coalesce(idx_tup_fetch, 0)) into v_before from pg_stat_xact_user_tables where relname in ('billing_parties', 'members');
+  perform set_config('marks.answer', pg_temp.run_as(p_user, p_sql), true);
+  return (select sum(coalesce(seq_tup_read, 0) + coalesce(idx_tup_fetch, 0)) from pg_stat_xact_user_tables where relname in ('billing_parties', 'members')) - v_before;
+end $f$;
+select cmp_ok(pg_temp.records_read(format($q$select x #>> '{hits,0,name}' from public.same_person_v1(%L, '{"first_name": "L", "last_name": "E", "email": "loaded77@example.test"}') x$q$, pg_temp.u(102)), 5),
+  '<', 100::bigint, 'one question to 3,000 records nobody analyzed reads a handful of them');
+select is(current_setting('marks.answer'), 'Load' || md5('77') || ' Ed77', 'and finds the one it asks for');
 
 select * from finish();
 rollback;

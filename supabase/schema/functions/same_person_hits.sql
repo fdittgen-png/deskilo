@@ -7,6 +7,9 @@ CREATE OR REPLACE FUNCTION public.same_person_hits(p_workspace uuid, p_facts jso
  SET search_path TO 'public'
 AS $function$
 declare
+  -- Asked as text so that no index of the workspace answers it: right after a file was loaded a table has no statistics, and the
+  -- planner would read every record of the business and compare each instead of asking the index of the compared keys.
+  v_space constant text := p_workspace::text;
   v_reads jsonb := coalesce(p_reads, public.same_person_reads(p_workspace));
   v_people boolean := (v_reads -> 'people')::boolean;
   v_detail boolean := (v_reads -> 'detail')::boolean;
@@ -65,17 +68,20 @@ begin
     -- what each source knows of a person; [reads] is null where the caller does not read it, and then it counts for nothing
     select b.member_id, public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, coalesce(nullif(btrim(b.country_code), ''), v_country)) as keys, 'all' as reads
       from public.billing_parties b
-     where v_customers and b.workspace_id = p_workspace and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_wide
+     where v_customers and b.workspace_id::text = v_space and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_wide
     union all
     select i.member_id, public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', coalesce(nullif(btrim(i.identity ->> 'country_code'), ''), v_country)),
            case when (m.status <> 'customer' or v_customers) and public.can_manage_managed_profile(m.id) then 'all' end
       from public.managed_identities i join public.members m on m.id = i.member_id
-     where v_people and i.workspace_id = p_workspace and public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', i.identity ->> 'country_code') && v_wide
+     where v_people and i.workspace_id::text = v_space and public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', i.identity ->> 'country_code') && v_wide
     union all
     select m.id, public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, coalesce(nullif(btrim(p.country_code), ''), v_country)),
            case when 'operational' = any (public.member_profile_purposes(p_workspace, p.id)) then 'all' end
-      from public.profiles p join public.members m on m.user_id = p.id and m.workspace_id = p_workspace
-     where v_people and public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, p.country_code) && v_wide
+      -- the accounts are searched by themselves first (offset 0): else each member of the business is compared
+      from (select p.* from public.profiles p
+             where public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, p.country_code) && v_wide offset 0) p
+      join public.members m on m.user_id = p.id and m.workspace_id = p_workspace
+     where v_people
     union all
     -- the address of the account, for whoever member_emails answers
     select m.id, array['e|' || lower(u.email)], 'all'
@@ -88,14 +94,15 @@ begin
     select m.id, public.person_compared_keys(public.session_person_name(m), '', '', '', '', '', '', '', ''),
            case when public.member_name_readable(m)
                   or 'operational' = any (public.member_profile_purposes(p_workspace, m.user_id)) then 'all' end
-      from (select a.id from public.profiles p join public.members a on a.user_id = p.id and a.workspace_id = p_workspace
-             where v_people and public.person_compared_keys(p.display_name, '', '', '', '', '', '', '', '') && v_names
+      from (select a.id from (select p.id from public.profiles p where public.person_compared_keys(p.display_name, '', '', '', '', '', '', '', '') && v_names offset 0) p
+              join public.members a on a.user_id = p.id and a.workspace_id = p_workspace
+             where v_people
             union
             select a.id from public.members a
-             where v_people and a.workspace_id = p_workspace and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names
+             where v_people and a.workspace_id::text = v_space and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names
             union
             select b.member_id from public.billing_parties b
-             where v_people and b.workspace_id = p_workspace and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names) s
+             where v_people and b.workspace_id::text = v_space and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names) s
       join public.members m on m.id = s.id
   ), people as (
     select m.id, m as member, b as party, x.company,
@@ -141,7 +148,7 @@ begin
     select 'teacher', t.id, public.person_compared_keys(t.display_name, '', '', '', '', '', '', '', ''), false, 'teacher', t.display_name,
            jsonb_build_object('archived', t.retired_at is not null)
       from public.session_practitioners t
-     where v_people and t.workspace_id = p_workspace and public.person_compared_keys(t.display_name, '', '', '', '', '', '', '', '') && v_wide
+     where v_people and t.workspace_id::text = v_space and public.person_compared_keys(t.display_name, '', '', '', '', '', '', '', '') && v_wide
        and (v_services or t.id in (select x.practitioner_id from public.session_teachers_v1(p_workspace) x))
        -- a teacher who is a member is answered once, as the member with that role
        and not (v_services and t.member_id is not null and t.retired_at is null
@@ -151,20 +158,20 @@ begin
     select 'supplier', s.id, public.person_compared_keys(s.name, '', s.name, s.tax_id_entered, '', '', '', s.postal_code, coalesce(nullif(btrim(s.country_code), ''), v_country)), v_company, 'supplier', s.name,
            jsonb_build_object('since', (s.created_datetime at time zone v_zone)::date, 'archived', s.status <> 'active')
       from public.suppliers s
-     where v_suppliers and s.workspace_id = p_workspace and public.person_compared_keys(s.name, '', s.name, s.tax_id_entered, '', '', '', s.postal_code, s.country_code) && v_wide
+     where v_suppliers and s.workspace_id::text = v_space and public.person_compared_keys(s.name, '', s.name, s.tax_id_entered, '', '', '', s.postal_code, s.country_code) && v_wide
     union all
     select 'customer_contact', c.id, public.person_compared_keys(c.name, '', '', '', '', c.email, c.phone, '', coalesce(nullif(btrim(b.country_code), ''), v_country)), false, 'customer_contact', c.name,
            jsonb_build_object('archived', c.retired_at is not null, 'of', jsonb_build_object('kind', 'customer', 'id', m.id,
              'name', coalesce(nullif(btrim(b.company), ''), public.session_person_name(m))))
       from public.customer_contacts c join public.members m on m.id = c.member_id
       left join public.billing_parties b on b.member_id = m.id
-     where v_contacts and c.workspace_id = p_workspace and public.person_compared_keys(c.name, '', '', '', '', c.email, c.phone, '', '') && v_wide and public.member_is_somebody(m)
+     where v_contacts and c.workspace_id::text = v_space and public.person_compared_keys(c.name, '', '', '', '', c.email, c.phone, '', '') && v_wide and public.member_is_somebody(m)
     union all
     select 'supplier_contact', c.id, public.person_compared_keys(c.name, '', '', '', '', c.email, c.phone, '', coalesce(nullif(btrim(s.country_code), ''), v_country)), false, 'supplier_contact', c.name,
            jsonb_build_object('archived', c.retired_at is not null,
                               'of', jsonb_build_object('kind', 'supplier', 'id', s.id, 'name', s.name))
       from public.supplier_contacts c join public.suppliers s on s.id = c.supplier_id
-     where v_supplier_contacts and c.workspace_id = p_workspace and public.person_compared_keys(c.name, '', '', '', '', c.email, c.phone, '', '') && v_wide
+     where v_supplier_contacts and c.workspace_id::text = v_space and public.person_compared_keys(c.name, '', '', '', '', c.email, c.phone, '', '') && v_wide
   ), judged as (
     select h.*, r.places
       from hits h
