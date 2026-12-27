@@ -347,6 +347,7 @@ begin
 end;
 $fn$;
 revoke execute on function public.assert_one_place(public.reservations) from public, anon, authenticated;
+-- restates 1110 (enforce_one_place): the rule itself moved to assert_one_place, word for word
 create or replace function public.enforce_one_place()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 begin
@@ -354,6 +355,7 @@ begin
   return new;
 end;
 $fn$;
+revoke execute on function public.enforce_one_place() from public, anon, authenticated;
 
 -- Refuses where [p_member] has more open bookings than they may.
 create or replace function public.assert_reservation_limit(p_member uuid)
@@ -377,6 +379,7 @@ begin
 end;
 $fn$;
 revoke execute on function public.assert_reservation_limit(uuid) from public, anon, authenticated;
+-- restates 1408 (enforce_reservation_limit): the rule itself moved to assert_reservation_limit, word for word
 create or replace function public.enforce_reservation_limit()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 begin
@@ -384,6 +387,7 @@ begin
   return new;
 end;
 $fn$;
+revoke execute on function public.enforce_reservation_limit() from public, anon, authenticated;
 
 -- Whether [p_member] could hold the bookings [p_ids] beside their own. The bookings are given to them, the rules of a new booking
 -- are asked (a billing customer holds none), and all of it is taken back: the rules read what is booked, so nothing here counts for itself.
@@ -762,6 +766,7 @@ begin
   end if;
 end;
 $fn$;
+revoke execute on function public.check_payment_claim(uuid,uuid,uuid[],text,text) from public, anon, authenticated;
 
 -- Restating these three whole would mean to change their older refusals, which apps of the last release read.
 select pg_temp.patch('public.record_payment(uuid,uuid,integer,text,text,date,text,uuid[],uuid)', 'i.member_id = p_member_id', 'public.member_pays_for(p_member_id, i.member_id)');
