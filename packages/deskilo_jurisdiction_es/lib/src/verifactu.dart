@@ -246,6 +246,12 @@ String _nif(String id) {
   return trimmed.startsWith('ES') ? trimmed.substring(2) : trimmed;
 }
 
+/// The gross of [invoice]. The issued breakdown is the document's own truth;
+/// without one the invoice states no tax and its total is the gross.
+int _grossOf(RegisterDocument invoice) => invoice.vatTotals.isEmpty
+    ? invoice.totalCents
+    : invoice.vatTotals.fold(0, (sum, t) => sum + t.grossCents);
+
 /// The record for [invoice], chained to [previousHuella]; EUR only (#4938, [RegisterProblem.currency]).
 ///
 /// A credit note or a replacement is an R1 rectification stated "por
@@ -267,11 +273,7 @@ VerifactuRecord verifactuRecordFor({
       : buyerId.isEmpty
       ? 'F2'
       : 'F1';
-  // The issued breakdown is the document's own truth; without one the
-  // invoice states no tax and its total is the gross.
-  final gross = invoice.vatTotals.isEmpty
-      ? invoice.totalCents
-      : invoice.vatTotals.fold(0, (sum, t) => sum + t.grossCents);
+  final gross = _grossOf(invoice);
   final sign = invoice.isCreditNote && gross > 0 ? -1 : 1;
   final tax = invoice.isCreditNote ? -invoice.vatCents.abs() : invoice.vatCents;
   final issuerNif = _nif(
