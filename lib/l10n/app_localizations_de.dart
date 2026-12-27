@@ -12564,6 +12564,77 @@ class AppLocalizationsDe extends AppLocalizations {
   String get composerMention => 'Jemanden erwähnen';
 
   @override
+  String get configurationFieldCovers => 'Was er abdeckt';
+
+  @override
+  String get configurationFieldOther => 'eine weitere Angabe';
+
+  @override
+  String get configurationLeftChangedHere =>
+      'Hier und in der Konfiguration geändert; was hier steht, bleibt:';
+
+  @override
+  String get configurationLeftClash =>
+      'Dieses Unternehmen hat etwas Eigenes mit diesem Namen, und es bleibt:';
+
+  @override
+  String get configurationLeftCurrency =>
+      'In einer anderen Währung bepreist; geben Sie hier einen Preis an:';
+
+  @override
+  String get configurationLeftFeature =>
+      'Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:';
+
+  @override
+  String get configurationLeftKeptHere =>
+      'Das hat dieses Unternehmen selbst angegeben, und es behält es:';
+
+  @override
+  String get configurationLeftNotCarried =>
+      'Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:';
+
+  @override
+  String get configurationLeftOther => 'Das ist nicht angekommen.';
+
+  @override
+  String get configurationLeftPermission =>
+      'Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:';
+
+  @override
+  String get configurationLeftPrice =>
+      'Die Konfiguration nennt keinen Preis; geben Sie hier einen an:';
+
+  @override
+  String get configurationLeftUnknownHere =>
+      'Hier nicht bekannt, deshalb nicht angekommen:';
+
+  @override
+  String get configurationLeftUnlinked =>
+      'Worauf es sich bezieht, ist nicht angekommen; wählen Sie es hier:';
+
+  @override
+  String get configurationLeftValue =>
+      'Der Wert ist hier nicht erlaubt, deshalb bleibt es, wie es ist:';
+
+  @override
+  String get configurationLeftVatRate =>
+      'Dieses Unternehmen hat diesen Steuersatz nicht; wählen Sie hier einen:';
+
+  @override
+  String configurationNamesAPerson(String part, String field) {
+    return '$part, $field: Ein Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es dort heraus und speichern Sie dann noch einmal.';
+  }
+
+  @override
+  String configurationNamesAPersonHere(String field) {
+    return '$field: Dieser Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es oben heraus und speichern Sie dann noch einmal.';
+  }
+
+  @override
+  String get configurationPreviewStays =>
+      'Was dieses Unternehmen unter demselben Namen hat, bleibt, wie es ist. Danach lesen Sie, was nicht angekommen ist.';
+
+  @override
   String configurationRefusedPricesFile(String source, String target) {
     return 'Preise wurden nicht übernommen: Diese Datei ist in $source, dieses Unternehmen rechnet in $target.';
   }
@@ -12585,6 +12656,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configurationRefusedTitle => 'Nicht übernommen';
+
+  @override
+  String configurationRowChangedHere(String part, String name, String fields) {
+    return '$part: „$name“ wurde hier geändert. Das bleibt, wie es ist: $fields.';
+  }
+
+  @override
+  String configurationRowClash(String part, String name) {
+    return '$part: „$name“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.';
+  }
+
+  @override
+  String configurationRowKeptHere(String part) {
+    return '$part: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.';
+  }
+
+  @override
+  String configurationRowOther(String part, String name) {
+    return '$part: „$name“ bitte ansehen.';
+  }
+
+  @override
+  String get configurationStillToDo => 'Hier noch zu tun';
 
   @override
   String get configureWorkspaceTitle => 'Bereich konfigurieren';
@@ -15701,6 +15795,9 @@ class AppLocalizationsDe extends AppLocalizations {
       '501;Papierhaus Weidenbach;Ines Hartwig;Steinbruch 12;21335;Lüneburg;DE\n502;Kaffeerösterei Fennmoor;Piet Fennmoor;Am Kai 5;23552;Lübeck;DE\n503;;Lena Marsch;Feldrain 40;18055;Rostock;DE\n504;Büromöbel Eichhorst;Karl Eichhorst;Bahnhofshof 27;19053;Schwerin;DE\n505;Reinigung Hellbrunn;Rosa Hellbrunn;Klostergang 8;23966;Wismar;DE';
 
   @override
+  String get deployEntityActivities => 'Aktivitäten';
+
+  @override
   String get deployEntityBookingRules => 'Buchungsregeln';
 
   @override
@@ -15738,6 +15835,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deployEntityServices => 'Services';
+
+  @override
+  String get deployEntitySetupAnswers => 'Antworten der Einrichtung';
 
   @override
   String get deployEntityTariffs => 'Tarife';
@@ -34515,6 +34615,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese fügen Sie selbst hinzu; eine Vorlage überträgt sie nie:';
 
   @override
+  String localSlotClassTeacher(String names) {
+    return 'Wer unterrichtet: $names';
+  }
+
+  @override
   String get localSlotEinvoicePlatform =>
       'Ihr Konto bei der E-Rechnungsplattform';
 
@@ -34536,6 +34641,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get localSlotPaymentProvider => 'Ein Online-Zahlungsanbieter';
+
+  @override
+  String localSlotPrices(String currency, String names) {
+    return 'Ihre Preise, wenn Sie nicht in $currency rechnen: $names';
+  }
 
   @override
   String get localSlotRecommended => 'Empfohlen';

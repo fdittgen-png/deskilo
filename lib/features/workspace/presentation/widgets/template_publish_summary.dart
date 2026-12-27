@@ -58,7 +58,7 @@ class TemplateLocalNeedsPreview extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          [for (final s in slots) localSlotLabel(l10n, s.kind, s.eventType)]
+          [for (final s in slots) localSlotLabel(l10n, s)]
               .join(' · '),
           style: theme.textTheme.bodySmall,
         ),

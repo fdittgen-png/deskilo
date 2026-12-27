@@ -12435,6 +12435,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get composerMention => 'Mention someone';
 
   @override
+  String get configurationFieldCovers => 'What it covers';
+
+  @override
+  String get configurationFieldOther => 'another detail';
+
+  @override
+  String get configurationLeftChangedHere =>
+      'Changed here and in the configuration; what stands here stays:';
+
+  @override
+  String get configurationLeftClash =>
+      'This business has its own of this name, and it stays:';
+
+  @override
+  String get configurationLeftCurrency =>
+      'Priced in another currency; give a price here:';
+
+  @override
+  String get configurationLeftFeature =>
+      'This business does not use what this belongs to, so it did not arrive:';
+
+  @override
+  String get configurationLeftKeptHere =>
+      'This business said this itself, and keeps it:';
+
+  @override
+  String get configurationLeftNotCarried =>
+      'A configuration does not carry this, so it stays as it is:';
+
+  @override
+  String get configurationLeftOther => 'This did not arrive.';
+
+  @override
+  String get configurationLeftPermission =>
+      'You may not change this, so it stays as it is:';
+
+  @override
+  String get configurationLeftPrice =>
+      'The configuration states no price; give one here:';
+
+  @override
+  String get configurationLeftUnknownHere =>
+      'Not known here, so it did not arrive:';
+
+  @override
+  String get configurationLeftUnlinked =>
+      'What it refers to did not arrive; choose it here:';
+
+  @override
+  String get configurationLeftValue =>
+      'The value is not allowed here, so it stays as it is:';
+
+  @override
+  String get configurationLeftVatRate =>
+      'This business has no such tax rate; choose one here:';
+
+  @override
+  String configurationNamesAPerson(String part, String field) {
+    return '$part, $field: a text names a person or holds an address, a number or an account. Take it out there, then save again.';
+  }
+
+  @override
+  String configurationNamesAPersonHere(String field) {
+    return '$field: this text names a person or holds an address, a number or an account. Take it out above, then save again.';
+  }
+
+  @override
+  String get configurationPreviewStays =>
+      'What this business has under the same name stays as it is. Afterwards you read what did not arrive.';
+
+  @override
   String configurationRefusedPricesFile(String source, String target) {
     return 'Prices were not applied: this file is in $source and this business counts in $target.';
   }
@@ -12456,6 +12527,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configurationRefusedTitle => 'Not applied';
+
+  @override
+  String configurationRowChangedHere(String part, String name, String fields) {
+    return '$part: “$name” was changed here. These stay as they are: $fields.';
+  }
+
+  @override
+  String configurationRowClash(String part, String name) {
+    return '$part: “$name” stays as it is. This business has its own of this name.';
+  }
+
+  @override
+  String configurationRowKeptHere(String part) {
+    return '$part: what this business said itself stays as it is.';
+  }
+
+  @override
+  String configurationRowOther(String part, String name) {
+    return '$part: “$name” needs a look.';
+  }
+
+  @override
+  String get configurationStillToDo => 'Still to be done here';
 
   @override
   String get configureWorkspaceTitle => 'Configure workspace';
@@ -15553,6 +15647,9 @@ class AppLocalizationsEn extends AppLocalizations {
       '501;Willowbrook Paper;Ines Hartwell;12 Quarry Lane;BN8 5AA;Lewes;GB\n502;Fennimore Coffee Roasters;Piet Fennimore;5 Dock Road;TN34 1AB;Hastings;GB\n503;;Lena Marsh;40 Field End;BN1 9QA;Brighton;GB\n504;Oakhurst Office Furniture;Karl Oakhurst;27 Station Yard;BN21 3XE;Eastbourne;GB\n505;Brightwell Cleaning;Rosa Brightwell;8 Priory Close;BN25 4AA;Seaford;GB';
 
   @override
+  String get deployEntityActivities => 'Activities';
+
+  @override
   String get deployEntityBookingRules => 'Booking rules';
 
   @override
@@ -15590,6 +15687,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deployEntityServices => 'Services';
+
+  @override
+  String get deployEntitySetupAnswers => 'Answers of the setup';
 
   @override
   String get deployEntityTariffs => 'Tariffs';
@@ -34168,6 +34268,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'You will add these yourself; a template never carries them:';
 
   @override
+  String localSlotClassTeacher(String names) {
+    return 'Who teaches: $names';
+  }
+
+  @override
   String get localSlotEinvoicePlatform => 'Your e-invoicing platform account';
 
   @override
@@ -34187,6 +34292,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localSlotPaymentProvider => 'An online payment provider';
+
+  @override
+  String localSlotPrices(String currency, String names) {
+    return 'Your prices, if you do not count in $currency: $names';
+  }
 
   @override
   String get localSlotRecommended => 'Recommended';
