@@ -4,7 +4,7 @@
 -- and a login are not. Archived, erased, refused as an applicant, of another business or asked for by somebody without both
 -- rights: each is refused beside one who is taken. A leaving a validator decides holds the choice until it is decided.
 begin;
-select plan(94);
+select plan(96);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001433' || lpad(n::text, 4, '0'))::uuid;
@@ -289,6 +289,11 @@ do $do$ begin perform pg_temp.leave(219); end $do$;
 select is(pg_temp.status(219) || ' ' || public.billing_customer_ok(pg_temp.u(101), pg_temp.u(219)) || ' ' || (pg_temp.listed(219) ->> 'archived'), 'exited false true',
   'and leaves: the record of before the erasure makes nobody a customer');
 select is(pg_temp.keep(1, 219, 2, 967)::jsonb ->> 'revision', '3', 'until somebody chooses it');
+-- asking to come back takes nothing from the business: until it is decided he is the customer he was
+do $do$ begin perform public.member_return_as_new(pg_temp.u(219)); end $do$;
+select is(pg_temp.status(219) || ' ' || pg_temp.bill(219, 968), 'pending issued', 'who asks to come back is invoiced while the request waits');
+update public.members set status = 'exited' where id = pg_temp.u(219);
+select is(pg_temp.bill(219, 969), 'issued', 'and is a customer still when the request is refused');
 
 -- ── a leaving that a validator decides ──
 insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate)
