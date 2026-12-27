@@ -69,10 +69,6 @@
       }
     }
   },
-  "alreadyHereMember": "member",
-  "@alreadyHereMember": {
-    "description": "part of a list of what somebody is here, after a colon"
-  },
   "alreadyHereMemberSince": "member since {month}",
   "@alreadyHereMemberSince": {
     "description": "part of a list of what somebody is here, after a colon; month such as March 2026",
@@ -115,18 +111,5 @@
         "type": "String"
       }
     }
-  },
-  "alreadyHereInvoices": "{count, plural, one{1 invoice} other{{count} invoices}}",
-  "@alreadyHereInvoices": {
-    "description": "part of a list of what somebody is here, after a colon",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "alreadyHereArchived": "archived",
-  "@alreadyHereArchived": {
-    "description": "part of a list of what somebody is here, after a colon: the record is no longer in use"
   }
 }

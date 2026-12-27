@@ -2306,12 +2306,6 @@ abstract class AppLocalizations {
   /// **'Sites (never added to the resources)'**
   String get allocationSitesHeading;
 
-  /// part of a list of what somebody is here, after a colon: the record is no longer in use
-  ///
-  /// In en, this message translates to:
-  /// **'archived'**
-  String get alreadyHereArchived;
-
   /// part of a list of what somebody is here, after a colon: somebody who was booked in at the desk
   ///
   /// In en, this message translates to:
@@ -2348,23 +2342,11 @@ abstract class AppLocalizations {
   /// **'customer since {month}'**
   String alreadyHereCustomerSince(String month);
 
-  /// part of a list of what somebody is here, after a colon
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 invoice} other{{count} invoices}}'**
-  String alreadyHereInvoices(int count);
-
   /// a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices
   ///
   /// In en, this message translates to:
   /// **'{name} is here already: {what}'**
   String alreadyHereIs(String name, String what);
-
-  /// part of a list of what somebody is here, after a colon
-  ///
-  /// In en, this message translates to:
-  /// **'member'**
-  String get alreadyHereMember;
 
   /// part of a list of what somebody is here, after a colon; month such as March 2026
   ///

@@ -1821,10 +1821,6 @@
   "@allocationSitesHeading": {
     "description": "#5208 cost allocation lines"
   },
-  "alreadyHereArchived": "archived",
-  "@alreadyHereArchived": {
-    "description": "part of a list of what somebody is here, after a colon: the record is no longer in use"
-  },
   "alreadyHereClient": "client at the desk",
   "@alreadyHereClient": {
     "description": "part of a list of what somebody is here, after a colon: somebody who was booked in at the desk"
@@ -1867,15 +1863,6 @@
       }
     }
   },
-  "alreadyHereInvoices": "{count, plural, one{1 invoice} other{{count} invoices}}",
-  "@alreadyHereInvoices": {
-    "description": "part of a list of what somebody is here, after a colon",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "alreadyHereIs": "{name} is here already: {what}",
   "@alreadyHereIs": {
     "description": "a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices",
@@ -1887,10 +1874,6 @@
         "type": "String"
       }
     }
-  },
-  "alreadyHereMember": "member",
-  "@alreadyHereMember": {
-    "description": "part of a list of what somebody is here, after a colon"
   },
   "alreadyHereMemberSince": "member since {month}",
   "@alreadyHereMemberSince": {

@@ -10,14 +10,11 @@
   "alreadyHereMore": "Ci sono altre schede simili.",
   "alreadyHereCustomer": "cliente",
   "alreadyHereCustomerSince": "cliente da {month}",
-  "alreadyHereMember": "membro",
   "alreadyHereMemberSince": "membro da {month}",
   "alreadyHereClient": "cliente alla reception",
   "alreadyHereWasMember": "è stato membro",
   "alreadyHereWasMemberUntil": "è stato membro fino a {month}",
   "alreadyHereTeaches": "insegna qui",
   "alreadyHereSupplier": "fornitore",
-  "alreadyHereContactAt": "contatto presso {company}",
-  "alreadyHereInvoices": "{count, plural, one{1 fattura} other{{count} fatture}}",
-  "alreadyHereArchived": "archiviato"
+  "alreadyHereContactAt": "contatto presso {company}"
 }

@@ -120,7 +120,15 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     ),
   ),
   sessionResourceRepositoryProvider.overrideWith((ref) => _demoSessionResources(ref, money(ref))),
-  samePersonPortProvider.overrideWith(DemoSamePerson.new),
+  samePersonPortProvider.overrideWith(
+    (ref) => DemoSamePerson(
+      ref,
+      teachersOf: (workspaceId) async => [
+        for (final t in await ref.read(sessionResourceRepositoryProvider).practitioners(workspaceId))
+          (id: t.id, name: t.displayName, retired: t.retired),
+      ],
+    ),
+  ),
   sessionBookingPortProvider.overrideWith((ref) {
     // what a customer holds pays for the class they book: the store is there before the first booking
     ref.read(deskTasksPortProvider);

@@ -1366,9 +1366,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get allocationSitesHeading => 'Sedi (mai sommate alle risorse)';
 
   @override
-  String get alreadyHereArchived => 'archiviato';
-
-  @override
   String get alreadyHereClient => 'cliente alla reception';
 
   @override
@@ -1394,23 +1391,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String alreadyHereInvoices(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count fatture',
-      one: '1 fattura',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String alreadyHereIs(String name, String what) {
     return '$name è già qui: $what';
   }
-
-  @override
-  String get alreadyHereMember => 'membro';
 
   @override
   String alreadyHereMemberSince(String month) {

@@ -10,14 +10,11 @@
   "alreadyHereMore": "Es gibt weitere ähnliche Einträge.",
   "alreadyHereCustomer": "in der Kundschaft",
   "alreadyHereCustomerSince": "in der Kundschaft seit {month}",
-  "alreadyHereMember": "Mitglied",
   "alreadyHereMemberSince": "Mitglied seit {month}",
   "alreadyHereClient": "am Empfang bekannt",
   "alreadyHereWasMember": "war Mitglied",
   "alreadyHereWasMemberUntil": "war Mitglied bis {month}",
   "alreadyHereTeaches": "unterrichtet hier",
   "alreadyHereSupplier": "Lieferant",
-  "alreadyHereContactAt": "Kontakt bei {company}",
-  "alreadyHereInvoices": "{count, plural, one{1 Rechnung} other{{count} Rechnungen}}",
-  "alreadyHereArchived": "archiviert"
+  "alreadyHereContactAt": "Kontakt bei {company}"
 }

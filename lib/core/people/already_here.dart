@@ -86,10 +86,10 @@ class AlreadyHere extends ChangeNotifier {
     if (port != null && now.countsForSomething && !(filmed?.call() ?? false)) {
       try {
         answer = await port.ask(workspaceId, now);
-      } on Object catch (e) {
+      } on Object catch (e, st) {
         // the form goes on without the answer: it was an offer, nothing depends on it. Only the kind of the failure is
         // kept, for what was typed stands in no log.
-        TraceLogger.instance.warn('people', 'who is here already was not answered', error: e.runtimeType);
+        TraceLogger.instance.warn('people', 'who is here already was not answered', error: e.runtimeType, stackTrace: st);
         answer = null;
       }
     }
@@ -122,9 +122,9 @@ class AlreadyHere extends ChangeNotifier {
       try {
         await port.tellApart(workspaceId, kind: kind, id: id, others: others, requestId: requestId);
         return;
-      } on Object catch (e) {
+      } on Object catch (e, st) {
         // sent again under the same id, so an answer that was lost is not a second pair
-        TraceLogger.instance.warn('people', 'a pair told apart was not written', error: e.runtimeType);
+        TraceLogger.instance.warn('people', 'a pair told apart was not written', error: e.runtimeType, stackTrace: st);
         continue;
       }
     }
@@ -230,7 +230,7 @@ String _text(AppLocalizations l10n, AppFormat format, PersonHit hit) {
   final what = [
     switch (hit.kind) {
       PersonHitKind.customer => since == null ? l10n.alreadyHereCustomer : l10n.alreadyHereCustomerSince(month(since)),
-      PersonHitKind.member => since == null ? l10n.alreadyHereMember : l10n.alreadyHereMemberSince(month(since)),
+      PersonHitKind.member => since == null ? l10n.organisationRoleMember : l10n.alreadyHereMemberSince(month(since)),
       PersonHitKind.client => l10n.alreadyHereClient,
       PersonHitKind.formerMember => switch (hit.until) {
         final until? => l10n.alreadyHereWasMemberUntil(month(until)),
@@ -243,8 +243,8 @@ String _text(AppLocalizations l10n, AppFormat format, PersonHit hit) {
     if (hit.roles.contains('customer')) l10n.alreadyHereCustomer,
     if (hit.roles.contains('teacher')) l10n.alreadyHereTeaches,
     if (hit.roles.contains('supplier')) l10n.alreadyHereSupplier,
-    if (hit.invoices case final count? when count > 0) l10n.alreadyHereInvoices(count),
-    if (hit.archived) l10n.alreadyHereArchived,
+    if (hit.invoices case final count? when count > 0) l10n.invoiceCountShown(count),
+    if (hit.archived) l10n.suppliersArchivedTag,
   ].join(', ');
   return switch (hit.relation) {
     PersonHitRelation.same => l10n.alreadyHereIs(hit.name, what),
