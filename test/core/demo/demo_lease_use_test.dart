@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // How the places of the Demo's lease are used and what ends with them, out of the Demo's own stores and by the rules of the
-// server (supabase/tests/database/1445_lease_places_use.sql): classes, class rooms and bookings of a week, what is lost after an
+// server (supabase/tests/database/1446_lease_places_use.sql): classes, class rooms and bookings of a week, what is lost after an
 // end and what another place or lease still covers, and a floor that stays where it is while two leases would cover it.
 import 'dart:convert';
 

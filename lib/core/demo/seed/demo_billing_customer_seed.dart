@@ -6,6 +6,7 @@
 // Demo's seller space alone.
 import '../data/demo_customers_domain.dart';
 import '../data/fake_billing_customers.dart';
+import 'demo_two_records_seed.dart';
 
 /// The country of the organisation and of the customers near it.
 const _country = 'FR';
@@ -71,6 +72,9 @@ const _customers = <BillingParty>[
   ),
 ];
 
+/// The ids of the customers the reference organisation starts with.
+Set<String> get demoBillingCustomerIds => {for (final c in [..._customers, ...demoTwiceRecords]) c.subjectId};
+
 /// The customers the reference organisation resells through, sorted into a group of their own.
 const _resellers = CustomerGroup(id: 'demo-customer-group-resale', code: 'RESALE', name: 'Resellers');
 
@@ -92,7 +96,8 @@ final _lumiWarehouse = CustomerAddress(
 /// The reference organisation's customers, one of them in a group and with a second address.
 FakeBillingCustomerRepository seedDemoBillingCustomers(String workspaceId) {
   final repo = FakeBillingCustomerRepository();
-  for (final customer in _customers) {
+  // the pair to join stands last: whoever takes the first customers of the list finds the ones there were
+  for (final customer in [..._customers, ...demoTwiceRecords]) {
     repo.seed(workspaceId, customer);
   }
   repo.groups.seed(workspaceId, _resellers, members: const ['demo-customer-lumi']);

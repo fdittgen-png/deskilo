@@ -3721,7 +3721,7 @@ Aprire **Vendite e incassi** e poi **Clienti fatturati**. Qui si tengono le pers
 
 Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. Un nuovo cliente inizia con il paese della propria azienda, e solo il nome è obbligatorio: ciò che serve in più a una fattura viene chiesto quando la si crea. Con **Verifica della partita IVA (VIES)** attiva, **Cerca con la partita IVA** interroga il registro dell'UE e compila il nome e l'indirizzo che possiede; li si controlla e si possono cambiare prima di salvare. Un numero scritto a mano è controllato solo nella forma. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa. Se il cliente è forse già qui, il modulo lo dice: [Chi è già qui](help:user.members.already-here).
 
-Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here).
+Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here). Se un cliente è presente due volte, può unire le due schede; veda [Due schede di una stessa persona](help:user.members.two-records).
 
 **Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
 
@@ -7231,7 +7231,7 @@ Lei aggiunge una persona o un'azienda che la Sua attività forse conosce già. I
 
 **Da sapere**
 
-- Non si unisce nulla: nessuno dei due pulsanti riunisce due schede.
+- Non si unisce nulla: nessuno dei due pulsanti riunisce due schede. Per unire due schede già esistenti, veda [Due schede di una stessa persona](help:user.members.two-records).
 - Quando coincide solo il nome, la riga è piccola e non chiede nulla, perché molte persone hanno lo stesso nome. Usi la scheda se è quella giusta, oppure prosegua semplicemente.
 - La riga non La ferma mai: può salvare senza rispondere.
 - Un'azienda per cui la persona forse lavora, o una persona che forse è un contatto dell'azienda, viene solo nominata.
@@ -7259,6 +7259,7 @@ Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, co
 - La Sua pagina è più breve: nessuno può concedersi dei diritti da solo.
 - Se la pagina non è attivata per il Suo spazio, le stesse azioni compaiono in un elenco quando tocca la riga.
 - **Ruoli qui** mostra che cosa è la persona per la Sua attività e permette di aggiungere un ruolo; veda [Ruoli qui](help:user.members.roles-here). Quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
+- **Presente due volte?** unisce due schede della stessa persona o azienda; veda [Due schede di una stessa persona](help:user.members.two-records).
 
 **Vedi anche:** [Le azioni sul membro](help:user.members.actions) · [Ruoli e comproprietari](help:user.roles.matrix)
 
@@ -7284,6 +7285,49 @@ Una persona può essere più cose per la Sua attività: membro, cliente, insegna
 - Quando un membro se ne va, la sua scheda di insegnante resta, senza più collegamento alla persona.
 
 **Vedi anche:** [Terminare un'iscrizione](help:user.members.leaving) · [Impiego e dipendenti](help:user.members.employment)
+
+### Due schede di una stessa persona
+
+**Destinatari:** Amministratore · Proprietario
+
+La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come membro e come cliente fatturato. Lei vuole una sola scheda che mostri tutto, senza modificare alcun documento.
+
+**Passaggi**
+
+1. Apra una delle due: la sua [pagina del membro](help:user.members.page) o la sua scheda tra i [clienti fatturati](help:user.money.customers.billing). Sotto **Presente due volte?**, scelga **Unire a un’altra scheda**.
+2. Scelga la seconda scheda. Può cercare tra i membri, gli ex membri e i clienti fatturati; chi condivide una parola del nome compare per primo.
+3. Legga **In che cosa differiscono**. Si confrontano nome, azienda, indirizzo, Paese, partita IVA, numero di registro, indirizzo e-mail, telefono e metodo di pagamento. Ciò che Lei non ha il diritto di leggere è nominato, ma non mostrato.
+4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla.
+5. Legga **Che cosa succede**, poi scelga **Unire**. Si apre la scheda che resta, con una riga per quella che vi è confluita.
+
+**Che cosa passa.** Ciò che deve ancora avvenire passa alla scheda che resta: lezioni future, corsi con lezioni ancora da tenere, tessere con sedute residue, abbonamenti in corso, posti prenotati, bozze di fatture, preventivi e ordini, e inoltre le persone di contatto, gli altri indirizzi e i codici articolo.
+
+**Che cosa resta alla vecchia scheda.** Le fatture emesse, i pagamenti, le tessere esaurite e le lezioni passate restano dove sono stati registrati. Lei li vede insieme a quelli della scheda che resta, e il suo importo aperto conta entrambi. Una fattura emessa non viene mai riscritta: conserva il suo numero, il suo nome e il suo indirizzo. Un pagamento può saldare una fattura dell'una o dell'altra scheda, ma [Raggruppare le fatture in una sola](help:user.invoicing.settlement) prende solo le fatture di una scheda alla volta.
+
+**Quando viene rifiutato.** La pagina indica ogni motivo. Se è possibile al contrario, lo dice.
+
+- Ha scelto due volte la stessa scheda, o una che non rappresenta né una persona né un'azienda: ne scelga un'altra. Se una è già unita, scelga la scheda in cui è confluita, oppure la separi prima.
+- Entrambe hanno un proprio accesso, una delle due insegna qui o una è assunta qui: le schede restano separate.
+- La scheda che confluisce ha l'accesso o è di un membro: lasci che resti quella scheda. Può anche terminare prima un'iscrizione.
+- La scheda che confluisce ha un ruolo con diritti: tolga prima il ruolo.
+- Una è la Sua scheda, ha fascicoli che Lei non può leggere o dati che Lei non vede: chieda a chi può farlo.
+- Le partite IVA o i numeri di registro sono diversi: corregga quello sbagliato nella sua scheda.
+- Una è una persona, l'altra un'azienda: se sono la stessa, indichi l'azienda in entrambe le schede o in nessuna.
+- Entrambe sono collegate a un'attività in DesKilo: termini prima uno dei due collegamenti.
+- Entrambe sono prenotate alla stessa lezione, o un posto prenotato non si concilia con le prenotazioni della scheda che resta: annulli una delle due; un posto si può anche spostare.
+- La scheda che confluisce ha qualcosa di aperto: un ordine, un preventivo inviato o accettato, addebiti in nessuna fattura, una richiesta che attende una decisione, un pagamento in corso o una sala noleggiata per un giorno futuro. Prima lo concluda.
+- Qualcosa deve restare invariato per legge: questo vincolo deve prima terminare.
+- L'app non sa descrivere il motivo: la aggiorni e guardi di nuovo.
+
+**Separare di nuovo.** Nella scheda che resta, scelga **Separare di nuovo** nella riga dell'unione. L'altra torna a essere una scheda a sé, e ciò che era passato le ritorna. Ciò che Lei ha aggiunto da allora alla scheda che resta rimane lì. Se qualcosa che era passato è stato usato o modificato, per esempio una tessera, le due restano unite e la pagina lo nomina.
+
+**Buono a sapersi**
+
+- **Clienti fatturati** deve essere attivo, e Le servono i diritti **Gestire i membri** e **Gestire i clienti fatturati**. Chi gestisce solo i membri vede le unioni, ma non può modificarle.
+- Nessun accesso e nessun ruolo passa all'altra scheda. Se qualcuno aveva [accesso alle fatture](help:user.money.customers.access) della scheda che confluisce, quell'accesso termina, e la separazione non lo ripristina.
+- La scheda unita non è più proposta negli elenchi e nelle ricerche. Un vecchio link a essa dice che è stata unita, e **Andare a quella scheda** apre quella che resta.
+
+**Vedi anche:** [Ruoli qui](help:user.members.roles-here) · [Clienti fatturati](help:user.money.customers.billing) · [Terminare un'iscrizione](help:user.members.leaving)
 
 ### Le azioni sul membro
 

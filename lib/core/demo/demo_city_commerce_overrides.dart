@@ -3,6 +3,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../app/record_joining/record_joining_providers.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
@@ -36,6 +37,8 @@ import 'data/demo_orders_domain.dart'
         deliveryChargesOfBusiness,
         orderDiscountMost,
         partialDeliveryOfBusiness;
+import 'data/demo_record_joinings.dart';
+import 'data/demo_sessions.dart' show demoReadDesk;
 import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
@@ -143,6 +146,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       (ref) => demoPickSpace(ref, buying).inbox,
     ),
     ...demoPurchasingOverrides(buying.home, spaces: buying, fixture: fixture),
+    recordJoiningsProvider
+        .overrideWith((ref) => _joiningsOf(ref, stores)),
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
@@ -450,4 +455,11 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
     }
     return counted;
   }
+}
+
+/// The joinings of the business that is open. What the desk of a business sold stands once its desk is read, so that is read
+/// first: a joining moves the passes.
+DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
+  demoReadDesk(ref);
+  return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings));
 }

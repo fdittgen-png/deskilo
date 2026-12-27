@@ -58,15 +58,17 @@ class MyInvoicesList extends ConsumerWidget {
     final invoicesAsync = ref.watch(shownInvoicesProvider);
     final matchesAsync = ref.watch(invoiceMatchesProvider);
     final remindersAsync = ref.watch(invoiceRemindersProvider);
-    final standIn = ReadsAnswer.of([invoicesAsync, matchesAsync, remindersAsync])
+    final joinedAsync = ref.watch(joinedRecordsProvider);
+    final standIn = ReadsAnswer.of([invoicesAsync, matchesAsync, remindersAsync, joinedAsync])
         .standIn(
           onRetry: () => ref
             ..invalidate(invoicesProvider)
             ..invalidate(invoiceMatchesProvider)
-            ..invalidate(invoiceRemindersProvider),
+            ..invalidate(invoiceRemindersProvider)
+            ..invalidate(workspaceMembersProvider),
         );
     if (standIn != null) return standIn;
-    final invoices = _myInvoicesOf(invoicesAsync.requireValue, memberId, fold: fold);
+    final invoices = _myInvoicesOf(invoicesAsync.requireValue, joinedAsync.requireValue.recordsOf(memberId), fold: fold);
     final matches = matchesAsync.requireValue;
     final reminders = remindersAsync.requireValue;
     if (invoices.isEmpty) {
@@ -251,10 +253,10 @@ class MyInvoicesList extends ConsumerWidget {
 
 }
 
-/// #3627 — my invoices as the Invoices face lists them: issued to [memberId],
+/// #3627 — my invoices as the Invoices face lists them: issued to one of my [records],
 /// voided ones and (with [fold]) regrouped sources left out, newest first.
-List<Invoice> _myInvoicesOf(List<Invoice> all, String memberId, {required bool fold}) => all
-    .where((i) => i.memberId == memberId && !i.isVoided && !(fold && i.isFolded))
+List<Invoice> _myInvoicesOf(List<Invoice> all, Set<String> records, {required bool fold}) => all
+    .where((i) => records.contains(i.memberId) && !i.isVoided && !(fold && i.isFolded))
     .toList()
   ..sort((a, b) => b.issuedAt.compareTo(a.issuedAt));
 
@@ -271,10 +273,12 @@ class MyInvoicesTable extends ConsumerWidget {
     final l = context.l10n;
     final invoicesAsync = ref.watch(shownInvoicesProvider);
     final matchesAsync = ref.watch(invoiceMatchesProvider);
-    final standIn = ReadsAnswer.of([invoicesAsync, matchesAsync]).standIn(
+    final joinedAsync = ref.watch(joinedRecordsProvider);
+    final standIn = ReadsAnswer.of([invoicesAsync, matchesAsync, joinedAsync]).standIn(
       onRetry: () => ref
         ..invalidate(invoicesProvider)
-        ..invalidate(invoiceMatchesProvider),
+        ..invalidate(invoiceMatchesProvider)
+        ..invalidate(workspaceMembersProvider),
     );
     if (standIn != null) return standIn;
     final fold = ref
@@ -282,7 +286,7 @@ class MyInvoicesTable extends ConsumerWidget {
         .contains(WorkspaceFeature.settlementFold);
     final invoices = _myInvoicesOf(
       invoicesAsync.requireValue,
-      memberId,
+      joinedAsync.requireValue.recordsOf(memberId),
       fold: fold,
     );
     final matches = matchesAsync.requireValue;

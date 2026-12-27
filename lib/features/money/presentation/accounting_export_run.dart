@@ -117,7 +117,7 @@ class AccountingExportRun {
   /// before numbers were frozen carries none. Awaited, never the list of
   /// whatever moment the provider was last read in.
   Future<Map<String, String>> memberNumbers() async => {
-    for (final m in await ref.read(workspaceMembersProvider.future))
+    for (final m in (await ref.read(workspaceMembersProvider.future)).withJoined)
       m.id: m.memberNumber,
   };
   /// #2378 — the archive's first file: the VAT account of the returns whose

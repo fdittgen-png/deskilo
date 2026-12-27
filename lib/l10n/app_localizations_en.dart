@@ -26056,6 +26056,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTopicTrace => 'The trace';
 
   @override
+  String get helpTopicTwoRecords => 'Two records of one person';
+
+  @override
   String get helpTopicVat => 'VAT';
 
   @override
@@ -48459,6 +48462,422 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordHoldsTitle => 'Holds in place';
 
   @override
+  String recordJoinAccessEnds(String name) {
+    return 'If somebody was given access to the invoices of $name, that access ends.';
+  }
+
+  @override
+  String get recordJoinChanged =>
+      'One of the records was changed meanwhile. This is how they are now: check them and join again.';
+
+  @override
+  String get recordJoinChooseOther => 'Choose another record';
+
+  @override
+  String recordJoinChooseTitle(String name) {
+    return 'Which record is also $name?';
+  }
+
+  @override
+  String get recordJoinDiffers => 'Where the two differ';
+
+  @override
+  String get recordJoinDo => 'Join';
+
+  @override
+  String recordJoinDone(String goes, String stays, String moved) {
+    return '$goes was joined into $stays. $moved';
+  }
+
+  @override
+  String get recordJoinEmpty => 'not given';
+
+  @override
+  String get recordJoinFormerMember => 'Former member';
+
+  @override
+  String get recordJoinHeading => 'Here twice?';
+
+  @override
+  String get recordJoinHint =>
+      'If the same person or company has two records, join them into one.';
+
+  @override
+  String get recordJoinIntro =>
+      'One record stays, the other goes into it. The record that stays keeps its own details. You can separate the two again as long as nothing that moved was used.';
+
+  @override
+  String get recordJoinInvoicesNotShown =>
+      'Invoices stay as issued. How many there are is not shown to you.';
+
+  @override
+  String recordJoinInvoicesStay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n invoices stay as issued and are shown with the record that stays.',
+      one: '1 invoice stays as issued and is shown with the record that stays.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindAddresses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n further addresses',
+      one: '1 further address',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindBookings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n coming classes',
+      one: '1 coming class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindContacts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n contact persons',
+      one: '1 contact person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n courses',
+      one: '1 course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n invoice drafts',
+      one: '1 invoice draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindItemCodes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n item codes',
+      one: '1 item code',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOrderDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n order drafts',
+      one: '1 order draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOther(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n other entries',
+      one: '1 other entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n passes',
+      one: '1 pass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n booked places',
+      one: '1 booked place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindQuoteDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n quote drafts',
+      one: '1 quote draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindSubscriptions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n subscriptions',
+      one: '1 subscription',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more records match. Type more of the name.',
+      one: '1 more record matches. Type more of the name.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinMoves(String what, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$what move.',
+      one: '$what moves.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinMovesNothing => 'Nothing has to move.';
+
+  @override
+  String get recordJoinNoAnswer =>
+      'No answer came. Try again: it is done only once.';
+
+  @override
+  String get recordJoinNoMatch => 'No other record matches.';
+
+  @override
+  String get recordJoinNotDone => 'Nothing was changed.';
+
+  @override
+  String recordJoinNotShown(String fields) {
+    return 'Not shown to you: $fields. The two may differ there.';
+  }
+
+  @override
+  String recordJoinNumber(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String get recordJoinOpen => 'Join with another record';
+
+  @override
+  String recordJoinOpenAmount(String amounts) {
+    return 'Still open there: $amounts.';
+  }
+
+  @override
+  String recordJoinOtherWay(String name) {
+    return 'It is possible if $name stays.';
+  }
+
+  @override
+  String recordJoinPastClasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n past classes stay with the record that goes.',
+      one: '1 past class stays with the record that goes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinReasonBothBooked =>
+      'Both are booked in the same class. Cancel one of the two bookings.';
+
+  @override
+  String get recordJoinReasonBothLinked =>
+      'Both are linked to a business in DesKilo. End one of the two links first.';
+
+  @override
+  String get recordJoinReasonBothLogin =>
+      'Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.';
+
+  @override
+  String get recordJoinReasonClientRecord =>
+      'One of the two has client records you may not read. Ask somebody who may.';
+
+  @override
+  String get recordJoinReasonDecisionOpen =>
+      'A request of the record that goes waits for a decision. Decide it first.';
+
+  @override
+  String get recordJoinReasonDetailsNotSeen =>
+      'You do not see all the details that must be compared. Ask somebody who sees both records in full.';
+
+  @override
+  String get recordJoinReasonHireOpen =>
+      'The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.';
+
+  @override
+  String get recordJoinReasonJoined =>
+      'One of the two is already joined with another record. Choose the record it went into, or separate it first.';
+
+  @override
+  String get recordJoinReasonLegalHold =>
+      'Something in one of the records must be kept unchanged by law. That hold has to end first.';
+
+  @override
+  String get recordJoinReasonLegalId =>
+      'The company registration numbers differ. If one is wrong, correct it on its record.';
+
+  @override
+  String get recordJoinReasonLoginGoes =>
+      'The record that goes has the sign-in. Let that record stay.';
+
+  @override
+  String get recordJoinReasonMemberGoes =>
+      'The record that goes is a member. Let it stay, or end its membership first.';
+
+  @override
+  String get recordJoinReasonNobody =>
+      'One of the two stands for no person or company. Choose another record.';
+
+  @override
+  String get recordJoinReasonOrderOpen =>
+      'The record that goes has an open order. Finish or cancel it first.';
+
+  @override
+  String get recordJoinReasonOther =>
+      'Something speaks against it that this app has no words for. Update the app and look again.';
+
+  @override
+  String get recordJoinReasonOwnRecord =>
+      'One of the two is your own record. Ask somebody else who manages members and customers.';
+
+  @override
+  String get recordJoinReasonPaymentOpen =>
+      'A payment of the record that goes is under way. Wait until it is finished.';
+
+  @override
+  String get recordJoinReasonPersonAndCompany =>
+      'One is a person, the other a company. If they are the same, enter the company on both records or on neither.';
+
+  @override
+  String get recordJoinReasonPlaceBooked =>
+      'A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.';
+
+  @override
+  String get recordJoinReasonQuoteOpen =>
+      'The record that goes has a quote that was sent or accepted. Settle it first.';
+
+  @override
+  String get recordJoinReasonSameRecord =>
+      'This is the same record twice. Choose another one.';
+
+  @override
+  String get recordJoinReasonTeaches =>
+      'One of the two teaches here, with engagements and fees in that name. The two stay apart.';
+
+  @override
+  String get recordJoinReasonUnbilled =>
+      'The record that goes has charges that are on no invoice yet. Invoice them first.';
+
+  @override
+  String get recordJoinReasonVatId =>
+      'The VAT numbers differ. If one is wrong, correct it on its record.';
+
+  @override
+  String get recordJoinReasonWorksHere =>
+      'One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.';
+
+  @override
+  String recordJoinRefused(String name) {
+    return '$name cannot stay as it is now:';
+  }
+
+  @override
+  String get recordJoinSame => 'Both records hold the same details.';
+
+  @override
+  String get recordJoinSearch => 'Search by name or number';
+
+  @override
+  String get recordJoinTitle => 'Join two records';
+
+  @override
+  String recordJoinUsed(String table) {
+    String _temp0 = intl.Intl.selectLogic(table, {
+      'session_entitlements': 'a pass',
+      'session_bookings': 'a class booking',
+      'session_enrolments': 'a course',
+      'session_subscriptions': 'a subscription',
+      'reservations': 'a booked place',
+      'standalone_invoice_drafts': 'an invoice draft',
+      'customer_quotes': 'a quote',
+      'customer_orders': 'an order',
+      'customer_contacts': 'a contact person',
+      'customer_addresses': 'an address',
+      'customer_item_codes': 'an item code',
+      'other': 'something else',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinWhatHappens => 'What happens';
+
+  @override
+  String get recordJoinWhoStays => 'Which record stays?';
+
+  @override
+  String recordJoinedLine(String name) {
+    return '$name was joined into this record';
+  }
+
+  @override
+  String recordJoinedOn(String day) {
+    return 'Joined on $day';
+  }
+
+  @override
+  String recordJoinedOnBy(String day, String who) {
+    return 'Joined on $day by $who';
+  }
+
+  @override
   String get recordPolicyChanged =>
       'Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.';
 
@@ -48510,6 +48929,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recordPolicySays =>
       'Naming a policy disposes of nothing. From then on the policy says when the record is due.';
+
+  @override
+  String get recordSeparate => 'Separate again';
+
+  @override
+  String get recordSeparateAlready => 'The two were separated already.';
+
+  @override
+  String recordSeparateAsk(String name) {
+    return '$name becomes a record of its own again, and what moved goes back to it.';
+  }
+
+  @override
+  String get recordSeparateBusy =>
+      'Somebody is changing one of the records right now. Try again in a moment.';
+
+  @override
+  String recordSeparateUsed(String list) {
+    return 'The two stay joined, because this was used or changed since: $list.';
+  }
+
+  @override
+  String recordSeparated(String name) {
+    return '$name is a record of its own again.';
+  }
+
+  @override
+  String recordWentInto(String name) {
+    return 'This record was joined with $name';
+  }
+
+  @override
+  String get recordWentIntoHint =>
+      'Everything about the two is kept together there.';
+
+  @override
+  String get recordWentIntoOpen => 'Go to that record';
+
+  @override
+  String get recordWentIntoOther => 'This record was joined with another one';
 
   @override
   String get recordedPaymentsColMatched => 'Matched on';

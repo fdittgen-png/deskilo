@@ -18,6 +18,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/parties/joined_records.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -37,6 +38,7 @@ import '../../domain/customer_quote.dart' show QuoteTotals;
 import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../../providers/money_workspace_seam.dart' show joinedRecordsProvider;
 import '../orders/counterpart_proposals.dart';
 import '../orders/order_backlog_view.dart';
 import '../orders/order_text.dart';
@@ -178,6 +180,7 @@ class _BodyState extends ConsumerState<_Body> {
   /// The orders themselves, or why they could not be read.
   Widget _orders(BuildContext context, WidgetRef ref, Map<String, String> names, {required bool deliveriesOn}) {
     final orders = ref.watch(customerOrdersProvider(workspaceId));
+    final joined = ref.watch(joinedRecordsProvider).value ?? JoinedRecords.none; // empty-ok: the customer's own orders stand until it answers
     return switch (orders) {
       // A typed refusal keeps its own words, which the table's plain failure does not carry.
       AsyncError(:final error) => Padding(
@@ -192,7 +195,7 @@ class _BodyState extends ConsumerState<_Body> {
       _ => _OrdersTable(
         orders: [
           for (final o in orders.value?.orders ?? const <CustomerOrder>[]) // empty-ok: the table shows loading while it is not read
-            if (_customer == null || o.subjectId == _customer) o,
+            if (_customer == null || joined.recordsOf(_customer!).contains(o.subjectId)) o,
         ],
         // the server counts the orders of every customer: no number is said over those of one
         counts: _customer == null ? orders.value?.counts : null,

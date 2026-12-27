@@ -11,19 +11,25 @@
 // #3302, #3797, #3866 — the two spaces that start empty, the development
 // twin and Leipzig, have stores of their own: a record made in one is never
 // read, or written, in another.
+import 'dart:math' show max;
+
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/book_period_repository.dart';
 import 'data/book_profile_repository.dart';
+import 'data/demo_class_week.dart' show demoClassesOf;
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_customer_to_member.dart';
 import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
+import 'data/demo_record_joinings.dart';
+import 'data/demo_sessions.dart' show demoDeskHoldingsOf;
 import 'data/demo_workspace_domain.dart';
 import 'data/einvoice_inbox_repository.dart';
 import 'data/fake_billing_customers.dart';
+import 'data/fake_customer_orders.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/lease_commitment_repository.dart';
 import 'data/money/demo_customer_statement.dart';
@@ -34,6 +40,7 @@ import 'data/purchase_repository.dart';
 import 'data/room_rental_repository.dart';
 import 'data/supplier_repository.dart';
 import 'data/workspace_asset_repository.dart';
+import 'data/workspace_repository.dart';
 import 'demo_analysis_overrides.dart';
 import 'demo_fixture.dart';
 import 'demo_guest_pass_overrides.dart';
@@ -65,7 +72,8 @@ import 'seed/demo_practice_seed.dart' show demoPracticeCountry;
 import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
-import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
+import 'seed/demo_session_seed.dart'
+    show demoStudioDaliaMemberId, demoStudioDaliaSupplier, demoStudioEmilMemberId, demoStudioEmilSupplier;
 import 'seed/demo_shared_order_seed.dart';
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_activities.dart' show demoStudioTutorSupplier;
@@ -171,6 +179,14 @@ class DemoSpaceStores {
       (i) => i.memberId == memberId && !i.isVoided && i.creditOfInvoiceId == null && demoStillDue(money, i) > 0,
     );
   }
+
+  /// The records of this space that were joined.
+  late final DemoRecordJoinings recordJoinings = _spaceRecordJoinings(
+    fixture,
+    key,
+    billingCustomers,
+    demoCustomerOrders(fixture, key),
+  );
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
   late final billingAccess = seedDemoBillingAccess(fixture);
@@ -592,5 +608,101 @@ _EmptySpaceStores _emptyBooks(
       valuations: FakeAssetValuationRepository(),
       commitments: FakeLeaseCommitmentRepository(),
     ),
+  );
+}
+
+/// The number of the customer [id], who has a billing record only: the server numbers customers and members in one row, so
+/// the Demo counts them on after its last member.
+String _customerNumber(FakeWorkspaceRepository workspaces, Iterable<String> customers, String id) {
+  final last = [workspaces.myMember, ...workspaces.otherMembers]
+      .fold(0, (highest, m) => max(highest, int.tryParse(m.memberNumber) ?? 0));
+  final before = customers.takeWhile((c) => c != id).length;
+  return '${last + 1 + before}';
+}
+
+/// The joinings of the space [key], over the same members, customers and invoices its pages show.
+/// Its classes, passes and drafts of orders go to the record that stays; all else keeps the record it was written with.
+DemoRecordJoinings _spaceRecordJoinings(
+  DemoFixture fixture,
+  DemoSpaceKey key,
+  FakeBillingCustomerRepository customers,
+  FakeCustomerOrderRepository orders,
+) {
+  final space = fixture.space(key);
+  final functions = DemoMoneyFunctions(space.workspaces);
+  final into = space.workspaces.joinedInto;
+  final book = demoClassesOf(space.money).book;
+  customers.isJoined = into.containsKey;
+  return DemoRecordJoinings(
+    parts: [
+      DemoJoinPart(
+        kind: 'bookings',
+        table: 'session_bookings',
+        ahead: (_, id) => book.bookingsAheadOf(id),
+        move: (_, row, to) => book.moveBooking(row, to),
+        stands: (_, row) => book.bookingStands(row),
+      ),
+      DemoJoinPart(
+        kind: 'passes',
+        table: 'session_entitlements',
+        ahead: (_, id) => demoDeskHoldingsOf(space.money)?.usablePassesOf(id) ?? const [],
+        move: (_, row, to) => demoDeskHoldingsOf(space.money)?.movePass(row, to),
+        stands: (_, row) => demoDeskHoldingsOf(space.money)?.passStands(row) ?? '',
+      ),
+      DemoJoinPart(
+        kind: 'order_drafts',
+        table: 'customer_orders',
+        ahead: orders.draftsOf,
+        move: orders.moveDraft,
+        stands: orders.draftStands,
+      ),
+    ],
+    refusedBy: (workspaceId, {required stays, required goes}) => [
+      if (book.bothBooked(stays, goes)) 'both_booked',
+      if (orders.running(workspaceId, goes)) 'order_open',
+      // whoever teaches here has engagements and fees written for that record
+      if (const {demoStudioDaliaMemberId, demoStudioEmilMemberId}.any({stays, goes}.contains)) 'teaches',
+    ],
+    mark: (workspaceId, goes, stays) {
+      if (stays == null) {
+        into.remove(goes);
+        return;
+      }
+      into[goes] = stays;
+      book.keepAsItIs(goes);
+      // a customer is named by their billing record, which no list shows any more: what was written before keeps the name
+      final party = customers.of(workspaceId).where((p) => p.subjectId == goes).firstOrNull;
+      if (party != null) space.workspaces.memberNames = {...space.workspaces.memberNames, goes: party.displayName};
+    },
+    me: space.workspaces.myMember.id,
+    // both rights are needed, so each is asked for by itself
+    guard: (id) {
+      functions
+        ..require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageBillingCustomers])
+        ..require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageMembers]);
+    },
+    recordOf: (workspaceId, id) {
+      final member = [space.workspaces.myMember, ...space.workspaces.otherMembers].where((m) => m.id == id).firstOrNull;
+      final party = customers.of(workspaceId).where((p) => p.subjectId == id).firstOrNull;
+      if (member == null && party == null) return null;
+      final d = party?.draft;
+      return (
+        number: member?.memberNumber ??
+            _customerNumber(space.workspaces, customers.of(workspaceId).map((p) => p.subjectId), id),
+        fields: {
+          if (d != null) ...{
+            'first_name': d.firstName, 'last_name': d.lastName, 'company': d.company, 'street': d.street,
+            'postal_code': d.postalCode, 'city': d.city, 'country_code': d.countryCode, 'vat_id': d.vatId,
+            'legal_id': d.legalId, 'email': d.email, 'phone': d.phone,
+          },
+        },
+        moves: const {},
+        pastClasses: book.pastClassesOf(id),
+        invoices: space.money.invoices.where((i) => i.memberId == id).length,
+        hasLogin: member?.userId.isNotEmpty ?? false,
+        isMember: member != null && !space.workspaces.hasLeft(id),
+        worksHere: false,
+      );
+    },
   );
 }

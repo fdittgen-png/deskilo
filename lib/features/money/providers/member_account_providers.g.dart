@@ -135,7 +135,7 @@ final class MyLedgerProvider
   }
 }
 
-String _$myLedgerHash() => r'05500e5874ab9bae45308b9a5ef1a88e34474987';
+String _$myLedgerHash() => r'eb6ffac15a8a1a9e6aece83e18be96c2236bc905';
 
 /// #1637 — the signed-in member's own online-payment attempts, newest
 /// first. A session the provider never confirmed is PENDING and a
@@ -196,7 +196,7 @@ final class MyPaymentIntentsProvider
   }
 }
 
-String _$myPaymentIntentsHash() => r'7715574fe50f6d8fe1fd57e5055386eea78af99d';
+String _$myPaymentIntentsHash() => r'19bdc19b6140d00f6bafbedcf3bc7aa18768da56';
 
 /// ONE MEMBER's money, for the dossier on their profile (#704).
 ///
@@ -462,7 +462,7 @@ final class MemberLedgerProvider
   }
 }
 
-String _$memberLedgerHash() => r'fdfc1be87ed4c3387b1038c855f1b877d47fb848';
+String _$memberLedgerHash() => r'1e6a0d6c3f50f3360447b1ae8dae5f1b3ffd230f';
 
 /// One member's ledger, newest first — where their PAYMENTS are.
 
@@ -486,7 +486,8 @@ final class MemberLedgerFamily extends $Family
   String toString() => r'memberLedgerProvider';
 }
 
-/// One member's invoices, newest first.
+/// One member's invoices, newest first, with those of the records joined
+/// into theirs.
 ///
 /// Filtered from the workspace list rather than fetched per member: an
 /// admin already holds all of them, and a plain member's copy already
@@ -495,7 +496,8 @@ final class MemberLedgerFamily extends $Family
 @ProviderFor(memberInvoices)
 final memberInvoicesProvider = MemberInvoicesFamily._();
 
-/// One member's invoices, newest first.
+/// One member's invoices, newest first, with those of the records joined
+/// into theirs.
 ///
 /// Filtered from the workspace list rather than fetched per member: an
 /// admin already holds all of them, and a plain member's copy already
@@ -509,7 +511,8 @@ final class MemberInvoicesProvider
           FutureOr<List<Invoice>>
         >
     with $FutureModifier<List<Invoice>>, $FutureProvider<List<Invoice>> {
-  /// One member's invoices, newest first.
+  /// One member's invoices, newest first, with those of the records joined
+  /// into theirs.
   ///
   /// Filtered from the workspace list rather than fetched per member: an
   /// admin already holds all of them, and a plain member's copy already
@@ -558,9 +561,10 @@ final class MemberInvoicesProvider
   }
 }
 
-String _$memberInvoicesHash() => r'0bb230a5ceed10c20f4772995dd6ab99c8cbd3bd';
+String _$memberInvoicesHash() => r'11fbdb486e02bf9ca7901f2c178be901fa142d22';
 
-/// One member's invoices, newest first.
+/// One member's invoices, newest first, with those of the records joined
+/// into theirs.
 ///
 /// Filtered from the workspace list rather than fetched per member: an
 /// admin already holds all of them, and a plain member's copy already
@@ -577,7 +581,8 @@ final class MemberInvoicesFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// One member's invoices, newest first.
+  /// One member's invoices, newest first, with those of the records joined
+  /// into theirs.
   ///
   /// Filtered from the workspace list rather than fetched per member: an
   /// admin already holds all of them, and a plain member's copy already

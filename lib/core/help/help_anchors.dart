@@ -171,6 +171,9 @@ abstract final class HelpAnchor {
   /// What one person is to the business: the roles on their page, how one is added and what stays when one ends.
   static const membersRolesHere = 'user.members.roles-here';
 
+  /// How two records of one person or company are joined, what moves, what is refused, and how they are separated again.
+  static const membersTwoRecords = 'user.members.two-records';
+
   /// What ends with a membership, what stays, and whether the person stays a customer.
   static const membersLeaving = 'user.members.leaving';
 
