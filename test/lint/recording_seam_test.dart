@@ -46,6 +46,8 @@ const Map<String, String> _exempt = {
       'captures only the member id for an owned command; renders no personal fields',
   'lib/core/demo/demo_city_commerce_overrides.dart':
       'counts the leases, assets and orders of the Demo; answers with numbers, no name',
+  'lib/core/demo/seed/demo_counterpart_seed.dart':
+      'keeps who switched a link on, as the server does; the switch shows the name through filmedName',
   'lib/core/demo/demo_finance_commands.dart':
       'captures only the synthetic member id for a Demo command; renders no personal fields',
   'lib/features/money/application/einvoice_purchase_draft.dart':

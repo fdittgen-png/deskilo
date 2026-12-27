@@ -1202,6 +1202,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - **Sus datos.** Si la ficha dice algo distinto de lo que la empresa declara sobre sí misma, muestra **Sus propios datos son diferentes**, con ambos datos uno al lado del otro. **Usar los de la empresa** los guarda en su ficha; nada cambia por sí solo. Una factura ya emitida conserva lo que decía. Los datos bancarios nunca llegan por un vínculo: tómelos de la factura. Una ficha nueva creada al confirmar un vínculo tiene sus datos enseguida si lo pidió el administrador de la otra empresa; si no, tiene solo el nombre hasta que ese administrador esté de acuerdo.
 - **Escribir.** **Escribir** en la ficha envía un mensaje a la persona que aceptó el vínculo. También está en el menú de una factura, un pedido o una factura de proveedor; el mensaje empieza entonces con el número del documento.
 - **Negocios con este cliente.** La ficha de un cliente muestra **Debe** (lo pendiente, antes de los pagos aún sin asignar), **Pedidos abiertos** (borradores y confirmados) y **Nuevo**, que empieza un presupuesto, un pedido o una factura para ese cliente.
+- **Pedidos de una empresa vinculada.** En el vínculo de un cliente o de un proveedor, un interruptor incorpora automáticamente lo que esa empresa envía sobre pedidos. Está desactivado al principio: vea [Incorporar automáticamente lo que envía una empresa vinculada](help:user.money.orders.automatic).
 - **Lo que alquila.** Si una empresa le tiene como cliente vinculado, **Empresas vinculadas** muestra en **Lo que alquila a empresas vinculadas** cada lugar, el horario y lo cobrado. Para leerlo necesita el permiso de gestionar compras.
 - Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
@@ -1556,7 +1557,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 
 **Conviene saber**
 
-- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre.
+- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre. Desde entonces la tarjeta dice si los dos documentos coinciden: vea [Cuando cambia un pedido compartido](help:user.money.orders.changes).
 - **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
 - **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
@@ -1568,7 +1569,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 
 **Público:** Administrador/a · Propietario
 
-Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él.
+Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él. Lo que una de ellas pide cambiar en un pedido que tienen las dos espera en el mismo sitio: vea [Cuando cambia un pedido compartido](help:user.money.orders.changes).
 
 <!-- image: user-money-orders-received -->
 
@@ -1587,6 +1588,95 @@ Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vi
 - **En la demo,** con la mirada de **Propietario**, un presupuesto de Kessler Conseil enviado dos veces espera en los pedidos de compra del Atelier du Marché.
 
 **Véase también:** [Pedidos con empresas vinculadas](help:user.money.orders.linked) · [Registrar una entrega](help:user.money.purchases.delivery) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
+
+<!-- anchor: user.money.orders.changes -->
+### Cuando cambia un pedido compartido
+
+**Público:** Administrador/a · Propietario
+
+Una empresa vinculada y usted tienen cada una su propio documento del mismo pedido. Cuando una parte cambia o anula el suyo, se pregunta a la otra, y esta contesta.
+
+**Pasos**
+
+1. Abra [Pedidos de compra](app:/money/purchase-orders) o [Pedidos de clientes](app:/money/orders). Lo que espera su respuesta está encima de la lista, en **Enviado por empresas vinculadas**. Si pertenece a varias empresas, **Le espera** en Yo lo cuenta entre lo que hay por decidir en esta.
+2. Púlselo. Se abre su pedido, y la tarjeta con el nombre de la empresa dice qué debe cambiar y por qué. En un pedido de compra la tarjeta está encima de las líneas.
+3. Elija **Aceptar**. Un pedido de compra se cambia enseguida. Para un pedido de venta se crea un borrador cambiado; cuenta cuando alguien elige **Confirmar el pedido**.
+4. O elija **Devolver** y escriba por qué en **Su motivo**. La otra empresa lo lee, y su pedido queda como está.
+
+**Conviene saber**
+
+- **Lo que dice la tarjeta.** Los dos documentos dicen lo mismo, una parte espera la respuesta de la otra, o los dos difieren y por qué.
+- **Cuando cambia el suyo.** Confirme el pedido de venta cambiado como siempre: se pregunta al comprador. Para un pedido de compra enviado, vea [Pedir a un proveedor que cambie un pedido](help:user.money.orders.wish).
+- **Anular y cerrar el resto.** Elija como siempre **Anular el pedido** en un pedido de compra, **Cancelar el pedido** en uno de venta, o **Cerrar el resto**. Se pide a la otra empresa que haga lo mismo, y lee el motivo que usted escribió. Si le piden anular, elija **Anular también mi pedido**. Solo es posible mientras nada haya llegado, se haya entregado o figure en una factura; si no, el pedido se queda.
+- **En la demo,** con la mirada de **Propietario**, Kessler Conseil pide cambiar un pedido de compra del Atelier du Marché, el que termina en 0007: 16 cojines de meditación («Meditation cushion») en lugar de 20, y una semana más tarde.
+
+**Véase también:** [Cuando los dos documentos difieren](help:user.money.orders.differ) · [Incorporar automáticamente lo que envía una empresa vinculada](help:user.money.orders.automatic) · [Enviado por empresas vinculadas](help:user.money.orders.received)
+
+<!-- anchor: user.money.orders.wish -->
+### Pedir a un proveedor que cambie un pedido
+
+**Público:** Administrador/a · Propietario
+
+Ha enviado un pedido a un proveedor vinculado y necesita más, menos u otra fecha. Su pedido queda como está hasta que el proveedor confirme el cambio.
+
+**Pasos**
+
+1. Abra el pedido en [Pedidos de compra](app:/money/purchase-orders) y elija **Pedir un cambio** en la tarjeta con el nombre del proveedor.
+2. Cambie una **Cantidad** o la fecha en **Deseado para el**, saque una línea con **Quitar la línea** o añada una con **Añadir una línea**. No indica ningún precio: los precios vienen del proveedor.
+3. Elija **Enviar a …**. La tarjeta dice entonces que su cambio espera la respuesta.
+
+**Conviene saber**
+
+- **Cuando se acepta.** El proveedor tiene un borrador cambiado de su pedido de venta. Cuando lo confirma tal como usted lo pidió, su pedido queda cambiado. Si confirma otra cosa, eso espera su respuesta.
+- **Cuando se rechaza.** La tarjeta muestra el motivo del proveedor, y su pedido queda como está.
+- **Lo que ya no es posible.** Una cantidad menor que lo que ha llegado o figura en una factura. Una línea de la que ha llegado algo se queda en el pedido.
+- **Otro cambio.** Mientras uno espera, el formulario parte de él, y lo que envíe entonces ocupa su lugar.
+
+**Véase también:** [Cuando cambia un pedido compartido](help:user.money.orders.changes) · [Registrar una entrega](help:user.money.purchases.delivery)
+
+<!-- anchor: user.money.orders.differ -->
+### Cuando los dos documentos difieren
+
+**Público:** Administrador/a · Propietario
+
+Se rechazó un cambio, o uno de los dos pedidos no pudo recibirlo. La tarjeta muestra entonces los dos documentos y dice qué lo impide, por ejemplo mercancía que ha llegado o una factura.
+
+**Pasos**
+
+1. Abra el pedido y compare **Mi documento** con el de la otra empresa.
+2. Si el de ellos es correcto, elija **Tomar el suyo**. Un pedido de compra se cambia enseguida; para un pedido de venta se crea un borrador cambiado, que alguien confirma.
+3. Si el de usted es correcto, elija **Enviar el mío**. Se pregunta a la otra empresa, y esta contesta.
+4. Si uno de los dos está anulado, elija **Anular también mi pedido**, o **Pedir a … que también anule** cuando el anulado es el de usted.
+
+**Conviene saber**
+
+- **Si no hace nada,** los dos documentos quedan como están, y la tarjeta sigue diciendo que difieren.
+- **Falta un botón.** Solo está mientras el paso es posible. Acuerde lo demás con la otra empresa.
+- **En la demo,** con la mirada de **Propietario**, es el pedido de compra del Atelier du Marché que termina en 0008: 30 bandas de ejercicio («Exercise band»), pedidas a 6,50 y confirmadas por Kessler Conseil a 7,20. Cada parte lee el motivo que dio la otra.
+
+**Véase también:** [Cuando cambia un pedido compartido](help:user.money.orders.changes) · [Pedidos con empresas vinculadas](help:user.money.orders.linked)
+
+<!-- anchor: user.money.orders.automatic -->
+### Incorporar automáticamente lo que envía una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+De todos modos acepta cada pedido y cada cambio de una empresa vinculada. Un interruptor en el vínculo lo hace sin que nadie pulse un botón.
+
+**Pasos**
+
+1. Abra el cliente o el proveedor y elija **Gestionar** en **Empresa vinculada**.
+2. Active **Incorporar automáticamente lo que … envía sobre pedidos**. Debajo figura desde cuándo está activado y por quién.
+3. Desactívelo en el mismo sitio cuando quiera.
+
+**Conviene saber**
+
+- **Quién puede activarlo.** Está desactivado al principio. Para un cliente necesita el derecho **Emitir facturas y conciliar pagos**; para un proveedor, el derecho **Registrar facturas de proveedor**.
+- **Qué se incorpora.** Un pedido que llega pasa a ser su borrador. El cambio de un proveedor entra en su pedido de compra; el de un cliente crea un borrador cambiado de su pedido de venta. Una anulación se sigue. La tarjeta dice entonces **Incorporado automáticamente.**
+- **Lo que le espera a usted.** Un presupuesto, siempre; y nada se confirma automáticamente. Lo que no se puede incorporar también espera, por ejemplo un cambio de mercancía que figura en una factura, y espera todo en cuanto la persona que lo activó ya no está o ha perdido el derecho.
+- **Cuándo termina.** Termina con el vínculo.
+
+**Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Cuando cambia un pedido compartido](help:user.money.orders.changes)
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios

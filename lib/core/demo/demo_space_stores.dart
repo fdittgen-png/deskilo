@@ -62,6 +62,7 @@ import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
+import 'seed/demo_shared_order_seed.dart';
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_activities.dart' show demoStudioTutorSupplier;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
@@ -349,6 +350,7 @@ DemoSpaceStores _home(DemoFixture fixture, _Orders orders) {
   final periods = seedDemoStudioPeriods(now, actor: fixture.actor.memberId);
   final homeOrders = orders(buying, fixture.money, 'EUR', seeded: true);
   seedDemoBeansBill(buying.purchases, homeOrders, now); // #4173 the shop's beans bill, part-paid
+  seedDemoSharedPurchaseOrders(homeOrders, now);
   return DemoSpaceStores(
     fixture: fixture,
     key: DemoSpaceKey.home,

@@ -318,7 +318,38 @@ its own document. Both switch on `interWorkspaceOrders`.
 | Switched off, a business proposes, accepts and adds nothing (DKG01); it still sends back what waits | `require_feature` |
 | No bill, invoice, posting or payment is made for the other side | |
 
-pgTAP 1004 runs these rules; `scripts/linked_order_race.sh` runs a revision and an acceptance at the same moment.
+Once joined, both documents may still change, and neither side changes the other's.
+
+| Rule | Where |
+|---|---|
+| What the seller confirms again, closes or cancels is a change that waits for the buyer. Accepted, it is written into the purchase order at once | `interworkspace_sale_changed`, `accept_counterpart_change_v1` |
+| What the buyer wants changed of a sent order is a wish: lines, quantities and the day, never a price. Accepted, it becomes an amended draft of the seller. Confirmed with the same terms it is written into the purchase order; confirmed with others, those wait for the buyer instead | `change_counterpart_v1`, `interworkspace_into_sales_draft` |
+| One change waits per side; a newer one takes its place. An answer names the change and its number, and one that was replaced is refused. The same answer twice has one effect | `interworkspace_changes` (DKQ20 `stale`, `answered`) |
+| A change is refused with a reason and writes nothing | `refuse_counterpart_change_v1` |
+| Only an agreed change is written into a sent purchase order: its lines, quantities, prices, VAT rate and day, with a revision of its own. Supplier, number, currency and note stay, and by hand a sent order is edited as little as before. The terms before and after are kept, with who agreed and when | `interworkspace_into_purchase_order`, `purchase_orders_guard`, `purchase_order_lines_guard` |
+| A line never goes below what arrived, and one that arrived keeps its item and unit. A line on a bill that waits or is approved keeps its price and rate and does not go down; more of it, or a new line, stays possible. A refused or cancelled bill holds nothing | the two guards, `purchase_order_line_bill` (DKQ19 `line_N_received`, `line_N_billed:<bill>`) |
+| What the purchase order cannot take never stops the seller's confirmation: the order stays as it is and the two are `diverged`, with the reason: `terms`, `price`, `currency`, `cancelled`, `received`, `billed`, `closed`, `sending`, `delivered` or `invoiced`. Which line and which bill, only the buyer reads | `interworkspace_settle` |
+| Whether they agree is worked out from the two documents: quantity, unit, net price, words, article code and the day. Two orders agree only in the same currency, and terms of another one are taken into neither document (DKQ19 `currency`). VAT is each side's own and is not compared. `in_sync`, `pending_seller`, `pending_buyer` or `diverged` | `interworkspace_sync`, `interworkspace_agree` |
+| Where they are diverged, a side takes the other's terms as it read them, or sends its own | `take_counterpart_v1`, `send_counterpart_v1` |
+| Cancelling runs one's own command and asks the other side. Accepted, its own command runs with its own rules; where goods arrived or left, the order stays | `interworkspace_carry_out` |
+| Each side reads the other's terms while the link stands and both have the function on: those it sent or confirmed, never a draft. Its own terms, and what was exchanged, it always reads | `interworkspace_side` in `counterparts_v1`, `my_waiting_v1` |
+| With the function off at either side, or the link ended, nothing is told, accepted, refused, taken or sent, `theirs` is missing, and `sync_state` stays what was last written down. Both documents stay. On again, the two are compared again | `interworkspace_tells`, `interworkspace_open` |
+
+### Taken over by itself
+
+Either side may switch on, at its own link to the other business, that what the other sends is taken over by itself: the seller at its
+customer's link with the right to invoice, the buyer at its supplier's link with the right to purchase. It starts off, also for a new link.
+
+| Rule | What the server does |
+|---|---|
+| The switch | A person in the app, never an assistant; on asks for the function and a confirmed link, off is always possible. Its own side alone reads whether it is on, since when and who switched it on. |
+| At the buyer | A sales order that comes in becomes a draft purchase order; the seller's change is written within the limits above; its cancellation is followed while nothing arrived and no bill waits or is approved. |
+| At the seller | A purchase order that comes in becomes a draft sales order; the buyer's change becomes an amended draft; its cancellation is followed while nothing was delivered or invoiced. Nothing is confirmed by itself. |
+| What waits for a person | A quote, for accepting it places an order; everything a person's acceptance would be refused; and all of it while whoever switched it on is not active or has lost the right. What waited before stays waiting. |
+| The sender | Its own command goes through either way and nothing is half written. It reads that the order or the change was accepted, not how. |
+| Who answered | The member who switched it on, with a mark that only the own side reads. |
+
+pgTAP 1004, 1418 and 1419 run these rules; `scripts/linked_order_race.sh` runs what two processes do at the same moment.
 
 ## What is still needed
 

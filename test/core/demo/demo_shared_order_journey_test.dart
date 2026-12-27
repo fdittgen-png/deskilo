@@ -31,8 +31,12 @@ Matcher _refused(String code) => throwsA(isA<PostgrestException>().having((e) =>
 /// The Demo as its owner sees it, who runs the Atelier.
 DemoFixture _owner() => DemoFixture.build()..becomePersona(DemoPersona.owner);
 
-/// What waits at the Atelier.
-Future<Counterpart> _waiting(DemoFixture fixture) async => (await demoCounterparts(fixture).of(_atelier))!.single;
+/// The quote among what [business] shares.
+Future<Counterpart> _quoteAt(DemoFixture fixture, String business) async =>
+    (await demoCounterparts(fixture).of(business))!.firstWhere((c) => c.origin == CounterpartKind.quote);
+
+/// The quote that waits at the Atelier.
+Future<Counterpart> _waiting(DemoFixture fixture) => _quoteAt(fixture, _atelier);
 
 /// The quote of Kessler Conseil behind it.
 Future<CustomerQuote> _quote(DemoFixture fixture) async =>
@@ -103,7 +107,7 @@ void main() {
     final then = (await DemoMyWaiting(fixture).read()).firstWhere((w) => w.workspaceId == _atelier).count;
     expect(then, before - 1);
     fixture.becomePersona(DemoPersona.member);
-    final sent = (await demoCounterparts(fixture).of(_kessler))!.single;
+    final sent = await _quoteAt(fixture, _kessler);
     expect((sent.state, sent.reason), (CounterpartState.refused, 'Without the straps, please'));
   });
 

@@ -13,7 +13,7 @@ begin
   if v_discount is null then
     return;
   end if;
-  v_most := (public.setting_value(p_workspace_id, 'sales.max_order_discount_percent') #>> '{}')::numeric;
+  v_most := (public.setting_value_core(p_workspace_id, 'sales.max_order_discount_percent') #>> '{}')::numeric;
   if v_discount > v_most and not exists (
        select 1 from public.customer_order_revisions r
         where r.order_id = p_order and r.status = 'confirmed' and r.superseded_at is null

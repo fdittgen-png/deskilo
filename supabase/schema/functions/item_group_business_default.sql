@@ -10,12 +10,12 @@ declare
   v jsonb;
 begin
   if p_param = 'tag_mode' then
-    return public.setting_value(p_workspace_id, 'stock.group_default_tag_mode');
+    return public.setting_value_core(p_workspace_id, 'stock.group_default_tag_mode');
   elsif p_param = 'count_every_days' then
-    v := public.setting_value(p_workspace_id, 'stock.group_default_count_days');
+    v := public.setting_value_core(p_workspace_id, 'stock.group_default_count_days');
     return case when v is null or v = '0'::jsonb then null else v end;
   elsif p_param = 'price_rounding' then
-    return public.setting_value(p_workspace_id, 'stock.price_rounding');
+    return public.setting_value_core(p_workspace_id, 'stock.price_rounding');
   end if;
   return null;
 end;

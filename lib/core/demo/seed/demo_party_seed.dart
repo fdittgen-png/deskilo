@@ -7,9 +7,12 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import '../data/supplier_repository.dart';
 import 'demo_session_facts.dart' show demoReferenceTomSupplier;
 
+/// The id of the supplier the Demo's member Bruno Kessler also is.
+const demoMemberSupplierId = 'demo-supplier-mats';
+
 /// The supplier the Demo's member Bruno Kessler also is.
 const _demoMemberSupplier = Supplier(
-  id: 'demo-supplier-mats',
+  id: demoMemberSupplierId,
   number: '8',
   name: 'Bruno Kessler',
   contact: 'Bruno Kessler',
