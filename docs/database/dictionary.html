@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1444</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1445</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 489 tables, 7939 columns, 0 domains, 0 partitions, 1363 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>12851558cb4d24679cfdc77d97087988a79b5b5ec690e881375a1ca4e763b3b6</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 489 tables, 7942 columns, 0 domains, 0 partitions, 1363 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>31c2b1016742cdd6a9e2e92369ab315c9d139f1b9d7f2d7888c78e03ffaf29c2</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -7185,7 +7185,7 @@ END)</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="152" viewBox="0 0 720 152" aria-label="Relations of public.financial_command_receipts"><rect x="245.0" y="64.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="81.0" font-size="12" fill="currentColor">public.financial_command_receipts</text><a href="#t-public__events"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.events</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__invoices"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.invoices</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__members"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.members</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="121.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="116.0" x2="475.0" y2="76.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__freelance_projects" data-s="public.freelance_projects table  id uuid workspace_id uuid customer uuid title text category text starts date ends date hours numeric(10,2) budget numeric(16,4) created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid category_id uuid lead uuid supply text vat_rate_id uuid cost_budget numeric(16,4) revision integer closed_on date">
+<section class="obj" id="t-public__freelance_projects" data-s="public.freelance_projects table  id uuid workspace_id uuid customer uuid title text category text starts date ends date hours numeric(10,2) budget numeric(16,4) created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid category_id uuid lead uuid supply text vat_rate_id uuid cost_budget numeric(16,4) revision integer closed_on date place_country text place_vat_reviewed boolean">
 <h2>public.freelance_projects <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__freelance_projects__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
@@ -7210,6 +7210,8 @@ END)</code></td></tr>
 <tr id="c-public__freelance_projects__cost_budget"><td>20</td><td><code>cost_budget</code></td><td>numeric(16,4)</td><td>null</td><td><code></code></td><td>What the project may cost before VAT, for whoever manages purchases.</td></tr>
 <tr id="c-public__freelance_projects__revision"><td>21</td><td><code>revision</code></td><td>integer</td><td>NOT NULL</td><td><code>1</code></td><td>Goes up with every save of the project; a save names the one it read.</td></tr>
 <tr id="c-public__freelance_projects__closed_on"><td>22</td><td><code>closed_on</code></td><td>date</td><td>null</td><td><code></code></td><td>The day the project was closed; empty while it is open.</td></tr>
+<tr id="c-public__freelance_projects__place_country"><td>23</td><td><code>place_country</code></td><td>text</td><td>null</td><td><code></code></td><td>The country the building stands in, for work on a building; empty means the country of the business.</td></tr>
+<tr id="c-public__freelance_projects__place_vat_reviewed"><td>24</td><td><code>place_vat_reviewed</code></td><td>boolean</td><td>null</td><td><code></code></td><td>The business has said that the customer owes the VAT in the country of the building; empty means it has not.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>freelance_projects_budget_check</code></td><td>check</td><td><code>CHECK ((budget &gt; (0)::numeric))</code></td></tr>
@@ -7219,6 +7221,7 @@ END)</code></td></tr>
 <tr><td><code>freelance_projects_cost_budget_check</code></td><td>check</td><td><code>CHECK ((cost_budget &gt; (0)::numeric))</code></td></tr>
 <tr><td><code>freelance_projects_hours_check</code></td><td>check</td><td><code>CHECK ((hours &gt; (0)::numeric))</code></td></tr>
 <tr><td><code>freelance_projects_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>freelance_projects_place_country_check</code></td><td>check</td><td><code>CHECK (((place_country IS NULL) OR country_code_ok(place_country, false)))</code></td></tr>
 <tr><td><code>freelance_projects_supply_check</code></td><td>check</td><td><code>CHECK ((supply = ANY (ARRAY['general'::text, 'property'::text])))</code></td></tr>
 <tr><td><code>freelance_projects_title_check</code></td><td>check</td><td><code>CHECK (((length(TRIM(BOTH FROM title)) &gt;= 1) AND (length(TRIM(BOTH FROM title)) &lt;= 90)))</code></td></tr>
 <tr><td><code>freelance_projects_vat_rate_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (vat_rate_id) REFERENCES vat_rates(id)</code></td></tr>
@@ -13334,7 +13337,7 @@ END, last_name, company, vat_id, legal_id, email, phone, postal_code, country_co
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="124" viewBox="0 0 720 124" aria-label="Relations of public.profiles"><rect x="245.0" y="50.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="67.0" font-size="12" fill="currentColor">public.profiles</text><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">auth.users</text><line x1="485.0" y1="32.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__directory_people"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.directory_people</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="62.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__project_entries" data-s="public.project_entries table  id uuid workspace_id uuid project uuid kind text label text supplier uuid day date at_time timestamp with time zone minutes integer sell numeric(14,4) cost numeric(14,4) invoice uuid bill uuid created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid cost_net numeric(14,4) worker uuid done_on date billable boolean invoice_line uuid quantity numeric unit text item uuid variant uuid review text event uuid reservation uuid milestone uuid">
+<section class="obj" id="t-public__project_entries" data-s="public.project_entries table  id uuid workspace_id uuid project uuid kind text label text supplier uuid day date at_time timestamp with time zone minutes integer sell numeric(14,4) cost numeric(14,4) invoice uuid bill uuid created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid cost_net numeric(14,4) worker uuid done_on date billable boolean invoice_line uuid quantity numeric unit text item uuid variant uuid review text event uuid reservation uuid milestone uuid place text">
 <h2>public.project_entries <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__project_entries__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
@@ -13369,10 +13372,12 @@ END, last_name, company, vat_id, legal_id, email, phone, postal_code, country_co
 <tr id="c-public__project_entries__event"><td>30</td><td><code>event</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The request of the last time the entry was sent for a decision.</td></tr>
 <tr id="c-public__project_entries__reservation"><td>31</td><td><code>reservation</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The booking of a place this event was made of, or the time made of that event; the booking lives on without it.</td></tr>
 <tr id="c-public__project_entries__milestone"><td>32</td><td><code>milestone</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The milestone of the same project this work is for.</td></tr>
+<tr id="c-public__project_entries__place"><td>33</td><td><code>place</code></td><td>text</td><td>null</td><td><code></code></td><td>Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>project_entries_bill_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (bill) REFERENCES purchase_documents(id)</code></td></tr>
 <tr><td><code>project_entries_billable_kind</code></td><td>check</td><td><code>CHECK ((billable OR (kind = ANY (ARRAY['Time'::text, 'Sale'::text]))))</code></td></tr>
+<tr><td><code>project_entries_check</code></td><td>check</td><td><code>CHECK (((place IS NULL) OR ((kind = 'Event'::text) AND ((char_length(place) &gt;= 1) AND (char_length(place) &lt;= 120)))))</code></td></tr>
 <tr><td><code>project_entries_check1</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))</code></td></tr>
 <tr><td><code>project_entries_check5</code></td><td>check</td><td><code>CHECK (((kind &lt;&gt; ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost IS NULL)))</code></td></tr>
 <tr><td><code>project_entries_cost_check</code></td><td>check</td><td><code>CHECK ((cost &gt; (0)::numeric))</code></td></tr>

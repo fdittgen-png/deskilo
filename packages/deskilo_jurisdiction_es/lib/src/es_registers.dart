@@ -19,7 +19,7 @@ import 'vat_register_es_sii.dart';
 /// Bumped in the same commit as any change of what a register WRITES (a
 /// column, a key, a layout): the application's parity goldens change with it.
 /// 1 = the writers as they stood when they left the application.
-const String esRegistersImplementationVersion = '2';
+const String esRegistersImplementationVersion = '4';
 
 const _xlsx = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 

@@ -108,6 +108,7 @@ void main() {
       text: {
         'ordinary_polish_buyer.xml': _xml(_invoice()),
         'reduced_rate_8.xml': _xml(_invoice(percent: 8, gross: 10800)),
+        // the line is a subscription, so a service outside the country and no export of goods
         'zero_rated_export.xml': _xml(
           _invoice(percent: 0, category: 'G', gross: 10000),
         ),

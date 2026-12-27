@@ -13,14 +13,6 @@ const _verifactuNamespace =
     'https://www2.agenciatributaria.gob.es/static_files/common/internet/'
     'dep/aplicaciones/es/aeat/tike/cont/ws/SuministroInformacion.xsd';
 
-/// Whether [total] is not subject to Spanish VAT for a buyer in [buyerCountry]: outside the scope, or a service or work on a
-/// building located outside the territory, by the table the SII reads ([esOperationOf]). Goods sent abroad are no service
-/// and keep their entry.
-bool _notSubject(RegisterVatLine total, String buyerCountry) =>
-    total.category == 'O' ||
-    (total.nature != SupplyNature.goods &&
-        esOperationOf(total.category, buyerCountry, nature: total.nature).qualification == 'N2');
-
 /// The software that produced the record (SistemaInformatico). The
 /// producer's NIF is the software maker's, which an instance operator
 /// states in its connector configuration.
@@ -36,6 +28,24 @@ class VerifactuSystem {
   final String producerNif;
   final String version;
   final String installationNumber;
+}
+
+/// One entry of the breakdown: [total] for a buyer in [buyerCountry], written with [el]. Its key and its cause are those of the SII
+/// ([esOperationOf]), so that both name one cause.
+void _breakdownEntry(RegisterVatLine total, String buyerCountry, void Function(String name, String text) el) {
+  final op = esOperationOf(total.category, buyerCountry, nature: total.nature);
+  // Only what is subject and not exempt states a rate and a tax (S1 the seller's, S2 the customer's).
+  final stated = op.exemption.isEmpty && op.qualification.startsWith('S');
+  el('Impuesto', '01');
+  el('ClaveRegimen', op.key);
+  if (op.exemption.isEmpty) {
+    el('CalificacionOperacion', op.qualification);
+  } else {
+    el('OperacionExenta', op.exemption);
+  }
+  if (stated) el('TipoImpositivo', total.percent.toStringAsFixed(2));
+  el('BaseImponibleOimporteNoSujeto', verifactuAmount(total.netCents));
+  if (stated) el('CuotaRepercutida', verifactuAmount(total.vatCents));
 }
 
 /// The record as the AEAT's RegistroAlta element, in the schema's
@@ -98,41 +108,7 @@ String verifactuRecordXml(
         'sum1:Desglose',
         nest: () {
           for (final t in r.breakdown) {
-            b.element(
-              'sum1:DetalleDesglose',
-              nest: () {
-                el('Impuesto', '01');
-                el('ClaveRegimen', '01');
-                switch (t.category) {
-                  case 'E':
-                    // Exempt (art. 20 LIVA): no rate and no tax.
-                    el('OperacionExenta', 'E1');
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      verifactuAmount(t.netCents),
-                    );
-                  case _ when _notSubject(t, r.buyerCountry):
-                    // Outside the scope: the amount is "no sujeto", with no rate and no tax.
-                    el('CalificacionOperacion', 'N2');
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      verifactuAmount(t.netCents),
-                    );
-                  default:
-                    // S1 taxed by the seller; S2 the customer reverse-charges.
-                    el(
-                      'CalificacionOperacion',
-                      t.category == 'AE' ? 'S2' : 'S1',
-                    );
-                    el('TipoImpositivo', t.percent.toStringAsFixed(2));
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      verifactuAmount(t.netCents),
-                    );
-                    el('CuotaRepercutida', verifactuAmount(t.vatCents));
-                }
-              },
-            );
+            b.element('sum1:DetalleDesglose', nest: () => _breakdownEntry(t, r.buyerCountry, el));
           }
         },
       );

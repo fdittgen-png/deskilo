@@ -95,7 +95,7 @@ class _Reads implements InvoiceQueries {
     required String workspaceId,
     required String period,
     required List<String> memberIds,
-  }) async => (bills: const <String, InvoicePreview>{}, failed: const <String>{});
+  }) async => (bills: const <String, InvoicePreview>{}, failed: const <String>{}, left: const <LeftMonth>[]);
 
   @override
   Future<List<String>> invoiceIssueReadiness({

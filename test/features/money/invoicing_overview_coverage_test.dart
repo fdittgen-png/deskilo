@@ -33,6 +33,9 @@ class _Previews extends DemoInvoiceQueries {
   /// A request that names one of these people is stopped as a whole.
   final Set<String> stopping = {};
 
+  /// Who left and may be invoiced for the month, named by every request.
+  List<LeftMonth> left = const [];
+
   /// The invoices of the business.
   List<Invoice> archive = const [];
 
@@ -69,6 +72,7 @@ class _Previews extends DemoInvoiceQueries {
               id: (lines: const [InvoiceLine(label: 'Desk', amountCents: 1200)], totalCents: 1200),
         },
         failed: failed,
+        left: left,
       );
     } finally {
       inFlight--;
@@ -105,7 +109,7 @@ Future<InvoicingOverview> _overview(_Money money, List<String> ids) async =>
     (await _business(money, ids)).read(invoicingOverviewProvider.future);
 
 /// The bills the invoicing run reviews for a month.
-Future<Map<String, InvoicePreview>> _run(_Money money, List<String> ids) async {
+Future<MonthPreviews> _run(_Money money, List<String> ids) async {
   final container = await _business(money, ids);
   final bills = wizardPreviewsProvider('2026-11');
   container.listen(bills, (_, _) {});
@@ -130,7 +134,7 @@ void main() {
   test('the invoicing run asks for its month in one request, and a bill that failed is no empty bill', () async {
     final money = _Money();
     final people = ['empty-1', 'bad-1', for (var i = 0; i < 24; i++) 'charge-$i'];
-    final bills = await _run(money, people);
+    final bills = (await _run(money, people)).bills;
     expect(money.previews.calls, [people]);
     expect(bills['charge-0']!.totalCents, 1200);
     expect(bills['empty-1']!.lines, isEmpty);

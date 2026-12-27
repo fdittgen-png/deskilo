@@ -289,7 +289,7 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
         failed.add(id);
       }
     }
-    return (bills: bills, failed: failed);
+    return (bills: bills, failed: failed, left: const <LeftMonth>[]);
   }
 
   @override

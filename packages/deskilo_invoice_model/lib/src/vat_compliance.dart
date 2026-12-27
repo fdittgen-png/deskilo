@@ -7,6 +7,7 @@
 // is #895). Reviewed against Council Directive 2006/112/EC (art. 226,
 // 289 CGI for France, § 19 UStG for Germany) and EN 16931 BR-E-10.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'package:meta/meta.dart';
 
 import 'invoice.dart';
 import 'national_invoice_rules.dart';
@@ -85,13 +86,48 @@ bool looksLikeEuVatId(String vatId, {String? asOf, required TaxReferenceSet refe
   return RegExp('^(?:$pattern)\$').hasMatch(body);
 }
 
-/// The mention such a document must carry (BT-120), in the seller's
-/// language — the customer reads it as the reason no tax is charged.
-String reverseChargeMention(String sellerCountry,
-        {String? asOf, required TaxReferenceSet reference}) =>
-    reference
-        .mentionFor('reverse_charge', sellerCountry, asOf: asOf) ??
-    '';
+/// A statutory note, the languages of the country it is written in, and whether the country has these words of its own: the text
+/// every other country shares is English.
+typedef StatutoryNote = ({String text, List<String> languages, bool own});
+
+/// The note [regime] of a seller in [country]: its row of the tax reference, else the [prescribed] words of its add-on, else the
+/// shared text.
+StatutoryNote statutoryNote(
+  String regime,
+  String country, {
+  String prescribed = '',
+  String? asOf,
+  required TaxReferenceSet reference,
+}) {
+  final own = reference.ownMentionFor(regime, country, asOf: asOf) ?? prescribed;
+  return own.isEmpty
+      ? (text: reference.mentionFor(regime, country, asOf: asOf) ?? '', languages: const ['en'], own: false)
+      : (text: own, languages: reference.documentLanguagesOf(country, asOf: asOf)?.languages ?? const [], own: true);
+}
+
+/// The note a document of a seller in [sellerCountry] carries (BT-120) where the customer owes the VAT: the customer reads it as
+/// the reason no tax is charged. [rules] knows the words the law of a country prescribes.
+StatutoryNote reverseChargeNote(
+  String sellerCountry, {
+  String? asOf,
+  required TaxReferenceSet reference,
+  required NationalInvoiceRules rules,
+}) => statutoryNote(
+  'reverse_charge',
+  sellerCountry,
+  prescribed: rules.reverseChargeWordsOf(sellerCountry),
+  asOf: asOf,
+  reference: reference,
+);
+
+/// The text of [reverseChargeNote].
+@visibleForTesting
+String reverseChargeMention(
+  String sellerCountry, {
+  String? asOf,
+  required TaxReferenceSet reference,
+  required NationalInvoiceRules rules,
+}) => reverseChargeNote(sellerCountry, asOf: asOf, reference: reference, rules: rules).text;
 
 /// The VATEX code for a category, when the code lists have one.
 String exemptionCodeForCategory(
@@ -110,31 +146,31 @@ String exemptionCodeForCategory(
 /// #985 — the mention a supply outside the EU prints. #2354: only a
 /// general service to a business established outside the EU is one
 /// (art. 44) — never a desk, which is supplied where the building stands.
+@visibleForTesting
 String exportMention(String sellerCountry,
         {String? asOf, required TaxReferenceSet reference}) =>
     reference
         .mentionFor('export', sellerCountry, asOf: asOf) ??
     '';
 
-/// #985 — the exemption text a document prints for [category]: the
+/// #985 — the exemption text a document prints for [category], [reasons] being what the seller and the buyer state themselves: the
 /// statutory mention for AE and G, the buyer's own reason for an exempt
 /// buyer of a VAT-charging seller, the seller's text otherwise.
 String exemptionMentionFor({
   required String category,
   required String sellerCountry,
-  required String sellerReason,
-  required String buyerReason,
+  required ({String seller, String buyer}) reasons,
   required VatRegime regime,
   required TaxReferenceSet reference,
-  String? asOf,
+  required NationalInvoiceRules rules,
 }) =>
     switch (category) {
-      uncl5305ReverseCharge => reverseChargeMention(sellerCountry, asOf: asOf, reference: reference),
-      'G' => exportMention(sellerCountry, asOf: asOf, reference: reference),
+      uncl5305ReverseCharge => reverseChargeMention(sellerCountry, reference: reference, rules: rules),
+      'G' => exportMention(sellerCountry, reference: reference),
       'E' when regime == VatRegime.vatRegistered &&
-              buyerReason.trim().isNotEmpty =>
-        buyerReason.trim(),
-      _ => sellerReason,
+              reasons.buyer.trim().isNotEmpty =>
+        reasons.buyer.trim(),
+      _ => reasons.seller,
     };
 
 /// #896 — the mention a seller must print about WHEN its tax falls due.

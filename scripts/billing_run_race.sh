@@ -4,7 +4,8 @@
 # night run is on it. The holder issues the month and keeps its transaction open; the contender WAITS for the lock every
 # invoice of the business takes, then finds the invoice and issues none. Exactly one invoice is there and nothing stands in
 # the list of what was not issued. A holder that issued nothing, or a contender that never waited, fails the script: nothing
-# here can pass empty. A single pgTAP transaction cannot show a race, so each run is its own psql process on CI's disposable
+# here can pass empty. Then the last month of somebody who left: the run issues their use and holds, a person issues the same
+# month by hand, waits, and is told it is invoiced already. A single pgTAP transaction cannot show a race, so each run is its own psql process on CI's disposable
 # database. Fresh ids per run; the cleanup removes the business.
 set -euo pipefail
 url=${1:?usage: billing_run_race.sh DATABASE_URL}
@@ -101,4 +102,55 @@ wait "$contender" || { echo "::error::the second run failed" >&2; cat "$scratch/
 expect "the first run issued the month" "$(grep '^issued ' "$scratch/holder")" "issued 1"
 expect "the second run found it and issued none" "$(grep '^issued ' "$scratch/contender")" "issued 0"
 expect "one invoice, and nothing that was not issued" "$(invoices)/$(refusals)" "1/none"
-echo "billing run race: the second run waits for the first and issues no invoice twice"
+
+# somebody who left on the last day of the last month, with use in it
+left=$(uid)
+left_member=$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 <<SQL | tail -1
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values ('$left', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '$left@billing-race.test', '', now(), now(), now());
+update public.profiles set first_name = 'Synthetic', last_name = 'Leaver', country_code = 'FR', street = '3 Synthetic Street',
+       city = 'Capital', postal_code = '1000', legal_id = 'REG-CUSTOMER' where id = '$left';
+insert into public.members (workspace_id, user_id, status, subscription_pct, overage_policy, joined_at, customer_capacity)
+values ('$ws', '$left', 'active', 100, 'blocked', now() - interval '1 year', 'business') returning id as member \gset
+select date_trunc('month', public.workspace_today('$ws'))::date - 1 as last_day \gset
+insert into public.ledger_entries (workspace_id, member_id, kind, category, description, amount_cents, period, vat_percent)
+values ('$ws', :'member', 'charge', 'service', 'Synthetic use', 1500, to_char(:'last_day'::date, 'YYYY-MM'), 20);
+begin;
+select set_config('deskilo.term_change_applying', 'on', true);
+insert into public.member_term_changes (workspace_id, member_id, kind, from_status, to_status, due_on, applied_on, state, source)
+values ('$ws', :'member', 'status', 'active', 'exited', :'last_day', :'last_day', 'applied', 'immediate');
+update public.members set status = 'exited' where id = :'member';
+commit;
+update public.workspaces set billing_rules = billing_rules || '{"usage_auto": true}' where id = '$ws';
+\echo :member
+SQL
+)
+[[ "$left_member" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::fixture of who left incomplete: '$left_member'" >&2; exit 1; }
+rm -f "$scratch/ready"
+psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/holder" 2>&1 <<SQL &
+begin;
+select 'issued ' || public.sweep_billing_invoices('$ws');
+\! touch '$scratch/ready'
+select pg_sleep(5);
+commit;
+SQL
+holder=$!
+wait_marker "$scratch/ready"
+# the refusal is what is looked for here: it is printed by its code and does not end this process
+# the month is read before the session takes the role of the owner: workspace_today is a helper of the server
+last_month=$(q "select to_char(date_trunc('month', public.workspace_today('$ws'))::date - 1, 'YYYY-MM')")
+PGAPPNAME="last-month-race" psql "$url" -X -qAt -v ON_ERROR_STOP=0 -v VERBOSITY=sqlstate >"$scratch/contender" 2>&1 <<SQL &
+begin;
+$as_owner
+select 'by hand ' || public.create_invoice('$ws', '$left_member', '$last_month', null, false, 'usage');
+commit;
+SQL
+contender=$!
+wait_lock "last-month-race" || { cat "$scratch/contender" >&2; exit 1; }
+wait "$holder" || { echo "::error::the run for who left failed" >&2; cat "$scratch/holder" >&2; exit 1; }
+wait "$contender" || true
+expect "the run issued the last month of who left" "$(grep '^issued ' "$scratch/holder")" "issued 1"
+expect "whoever issues it by hand is told it is invoiced" "$(grep -o 'DKI07\|by hand' "$scratch/contender")" "DKI07"
+expect "one invoice of that month" "$(q "select count(*) || ' ' || sum(total_cents) from public.invoices where member_id = '$left_member'")" "1 1500"
+expect "and nothing that was not issued" "$(refusals)" "none"
+echo "billing run race: the second waits for the first and nobody is invoiced twice, also after they left"

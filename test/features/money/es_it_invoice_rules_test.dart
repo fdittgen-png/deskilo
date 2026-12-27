@@ -98,7 +98,7 @@ void main() {
       expect(
         stampDutyOf(_invoice('FT-4', day, vat: [_total(0, 9000, 0, c: 'G')])),
         isNull,
-        reason: 'an export (N3.1)',
+        reason: 'a supply outside the Union (N2.1 or N3.1)',
       );
       expect(
         stampDutyOf(_invoice('FT-5', day, vat: [_total(0, -9000, 0, c: 'E')])),

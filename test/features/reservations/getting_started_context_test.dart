@@ -260,7 +260,7 @@ void main() {
       final plans = FakeFloorPlanRepository()
         ..seedSmallPlan()
         ..seedSmallPlan(workspaceId: 'ws-2');
-      await pumpCard(tester, workspace: repo, plans: plans);
+      await pumpCard(tester, workspace: repo, plans: plans, settles: false);
       // A's membership is still in flight: nothing is suggested yet.
       expect(find.byKey(_card), findsNothing);
 

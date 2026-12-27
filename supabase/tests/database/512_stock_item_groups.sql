@@ -6,7 +6,7 @@
 -- sub-groups; a per-unit tag mode needs tracking by piece; every change is in the history; a repeat of a
 -- request answers once and other content under its id is refused; an old revision is refused. Rolled back.
 begin;
-select plan(35);
+select plan(36);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -97,6 +97,18 @@ select is(pg_temp.sv(1, 912, 503, 0, format('{"name": "Hard", "parent_id": "%s"}
 select is(pg_temp.sv(1, 913, 504, 0, '{"name": "Dairy"}'), 'ERR DKG11', 'two groups of one level do not share a name');
 select is(pg_temp.sv(1, 914, 501, 5, '{"name": "Dairy"}'), 'ERR DKG10', 'an old revision is refused');
 select is(pg_temp.sv(1, 915, 501, 1, '{"parameters": {"colour": "red"}}'), 'ERR DKG11', 'an unknown parameter is refused');
+-- the reason of a refused value, as the app reads it
+create or replace function pg_temp.why(p_param text, p_value jsonb) returns text language plpgsql as $f$
+declare v_detail text;
+begin
+  perform public.item_group_check_value(pg_temp.u(101), p_param, p_value);
+  return 'ok';
+exception when others then
+  get stacked diagnostics v_detail = pg_exception_detail;
+  return sqlstate || ' ' || (v_detail::jsonb ->> 'reason');
+end
+$f$;
+select is(pg_temp.why('home_zone_id', to_jsonb(pg_temp.u(999))), 'DKG11 place_unknown', 'a home zone that is no place of the business is refused');
 select is(pg_temp.sv(1, 916, 501, 1, '{"parameters": {"tag_mode": "per_unit"}}'), 'ERR DKG11', 'a per-unit tag mode needs tracking by piece');
 select is(pg_temp.f(pg_temp.sv(1, 917, 505, 0, '{"name": "Gift baskets", "parameters": {"tracking": "serial", "tag_mode": "per_unit"}}'), 'revision'),
   '1', 'and is accepted where the group tracks by piece');

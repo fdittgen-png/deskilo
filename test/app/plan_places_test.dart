@@ -6,10 +6,12 @@ import 'package:deskilo/app/space_rental/rentable_places.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/places/plan_places.dart';
 import 'package:deskilo/core/places/plan_places_provider.dart';
+import 'package:deskilo/features/plan/domain/desk.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/grid_geometry.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:deskilo/features/plan/domain/office.dart';
+import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart' hide levels;
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -87,6 +89,24 @@ void main() {
     final c = _app(plans, const [_harbour])..listen(rentablePlacesProvider, (_, _) {});
     await c.read(planPlacesProvider.future);
     await c.read(rentablePlacesProvider.future);
+    expect(plans.asked, ['l1', 'l2']);
+  });
+
+  test('a seat that is a meeting room is known as one, and the plan is read once', () async {
+    final plans = _Plans()
+      ..desks.add(const Desk(id: 'd1', workspaceId: _ws, officeId: 'o1', name: 'Table', rect: GridRect(x: 0, y: 0, w: 1, h: 1)))
+      ..seats.addAll(const [
+        Seat(
+          id: 'chair', workspaceId: _ws, deskId: 'd1', name: 'Chair', x: 0, y: 0, orientation: SeatOrientation.n, chair: '',
+          amenities: [],
+        ),
+        Seat(
+          id: 'blue', workspaceId: _ws, deskId: 'd1', name: 'Blue room', x: 1, y: 0, orientation: SeatOrientation.n, chair: '',
+          amenities: [], resourceKind: ResourceKind.room, capacity: 6,
+        ),
+      ]);
+    final plan = await _app(plans, const [_harbour]).read(planPlacesProvider.future);
+    expect([for (final p in plan.all) if (p.isMeetingRoom) p.id], ['blue']);
     expect(plans.asked, ['l1', 'l2']);
   });
 

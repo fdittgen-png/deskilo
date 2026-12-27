@@ -11,6 +11,7 @@ import 'package:deskilo_jurisdiction_es/deskilo_jurisdiction_es.dart';
 import 'package:deskilo_jurisdiction_fr/deskilo_jurisdiction_fr.dart';
 import 'package:deskilo_jurisdiction_gb/deskilo_jurisdiction_gb.dart';
 import 'package:deskilo_jurisdiction_it/deskilo_jurisdiction_it.dart';
+import 'package:deskilo_jurisdiction_pl/deskilo_jurisdiction_pl.dart';
 import 'package:deskilo_jurisdiction_us/deskilo_jurisdiction_us.dart';
 
 /// Every installed invoice mentions add-on.
@@ -22,5 +23,6 @@ const List<InvoiceMentionsContribution> installedInvoiceMentions = [
   FrInvoiceMentions(),
   GbInvoiceMentions(),
   ItInvoiceMentions(),
+  PlInvoiceMentions(),
   UsInvoiceMentions(),
 ];

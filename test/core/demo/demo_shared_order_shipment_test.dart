@@ -326,6 +326,26 @@ void main() {
     expect(await o.way(), '- | 1 1/1/1, 2 0/0/0 | #1 1x3-2', reason: 'what came back by mistake is gone again');
   });
 
+  test('goods refused, taken back and sent again are off what is on its way once', () async {
+    final o = await _Order.make();
+    final ledger = DemoStockLedger(_kessler, DemoStockConfigCommands(_kessler))
+      ..onBack = () async => o.sales.onShipped?.call(_kessler);
+    final reversals = DemoStockReversals(ledger), tags = DemoStockTags();
+    o.deliveries.store = DemoDeliveryStore(ledger, tags, DemoStockExpiry(() => o.today, tags), (_) async => null);
+    final made = await o.delivers({'Desk': 3});
+    await o.arrive(1, 2, rejected: 1);
+    final moved = ledger.sold.of(made.deliveryId).single.movements.single.movementId;
+    await reversals.makeReturn(
+      _kessler,
+      o.request,
+      StockReturnKind.correction,
+      [(lineId: 'l', sourceMovementId: moved, quantity: '1', locationId: null, note: '')],
+      o.request,
+    );
+    await o.delivers({'Desk': 2});
+    expect(await o.way(), startsWith('- | 1 4/2/2,'));
+  });
+
   test('a line the buyer has not agreed to is counted without its words, and told once it is', () async {
     final o = await _Order.make();
     await o.sells([...(await o.sale()).current!.lines, _line('Shelf', 2, 50)]);

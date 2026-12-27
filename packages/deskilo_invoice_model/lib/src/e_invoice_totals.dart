@@ -3,6 +3,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'commercial_deposit.dart';
 import 'invoice.dart';
+import 'invoice_line_cash.dart';
 import 'national_invoice_rules.dart';
 import 'vat_compliance.dart';
 import 'vat_rate.dart';
@@ -42,7 +43,7 @@ class EInvoiceTotals {
   final String exemptionText;
 
   /// The positive positions — what is charged — and the lines that take a
-  /// deposit off them.
+  /// deposit off them; on a credit note its [supplies].
   final List<InvoiceLine> charges;
   final int chargesCents;
   final List<InvoiceVatTotal> breakdown;
@@ -50,13 +51,16 @@ class EInvoiceTotals {
   final int taxCents;
 
   /// The credits already on the document, as a positive amount; a deposit
-  /// taken off is none, its line is among the [charges].
+  /// taken off is none, its line is among the [charges]. On a credit note
+  /// only what is money, [moneyCents].
   final int prepaidCents;
 
   /// #1919 — the lines that are SUPPLIES or their reversals, in document
   /// order: charges (positive) and negative lines that name a VAT rate
-  /// (an avoir gives back the VAT of what it cancels, 0156). The UBL
-  /// renders exactly these as lines; CII keeps [charges]/[prepaidCents].
+  /// (an avoir gives back the VAT of what it cancels, 0156), on a credit
+  /// note also those without a rate that are no money
+  /// ([InvoiceStatedLines.statedLines]). The UBL renders exactly these as
+  /// lines; CII keeps [charges]/[prepaidCents] on an invoice.
   final List<InvoiceLine> supplies;
 
   /// The VAT breakdown of [supplies] only: the issued breakdown when the
@@ -66,7 +70,8 @@ class EInvoiceTotals {
 
   /// Money moving, as a positive amount: negative lines with NO rate —
   /// a payment received or a credit balance applied (#1919: not every
-  /// negative line is a payment, but only a rated one reverses a supply).
+  /// negative line is a payment). On an invoice only a rated one reverses a
+  /// supply; on a credit note the kind of the line decides.
   final int moneyCents;
 }
 
@@ -83,6 +88,7 @@ String sellerTaxRegistrationOf(InvoiceParty seller) =>
 /// Whether [line] takes money off without taking a deposit off.
 bool _isCredit(InvoiceLine line) => line.amountCents < 0 && !line.deductsDeposit;
 
+/// The figures of [invoice] as every structured document states them, from its lines and its issued VAT breakdown.
 EInvoiceTotals eInvoiceTotalsOf({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -94,18 +100,19 @@ EInvoiceTotals eInvoiceTotalsOf({
   final category = invoice.counterpartyCategory.isNotEmpty
       ? invoice.counterpartyCategory
       : regime.taxCategoryCode;
-  final charges =
-      invoice.lines.where((l) => l.amountCents > 0 || l.deductsDeposit).toList(growable: false);
-  final breakdown = vatBreakdownOf(invoice, zeroCategory: category, reference: reference);
-  final supplies = invoice.lines
-      .where((l) => l.amountCents > 0 || l.deductsDeposit || (l.amountCents < 0 && l.vatPercent > 0))
-      .toList(growable: false);
+  final credit = invoice.isCreditNote;
+  final (:supplies, :money) = invoice.statedLines;
+  final charges = credit
+      ? supplies
+      : invoice.lines.where((l) => l.amountCents > 0 || l.deductsDeposit).toList(growable: false);
   final supplyBreakdown = invoice.vatTotals.isNotEmpty
       ? invoice.vatTotals
       : vatTotalsOf([
           for (final line in supplies)
             (amountCents: line.amountCents, vatPercent: line.vatPercent),
-        ], zeroCategory: category, reference: reference);
+        ], zeroCategory: category, reference: reference, unratedReversals: credit);
+  final breakdown = credit ? supplyBreakdown : vatBreakdownOf(invoice, zeroCategory: category, reference: reference);
+  final moneyCents = -money.fold(0, (sum, l) => sum + l.amountCents);
   return EInvoiceTotals(
     regime: regime,
     category: category,
@@ -113,23 +120,21 @@ EInvoiceTotals eInvoiceTotalsOf({
     exemptionText: exemptionMentionFor(
       category: category,
       sellerCountry: seller.country,
-      sellerReason: seller.taxExemptionReason,
-      buyerReason: buyer.taxExemptionReason,
+      reasons: (seller: seller.taxExemptionReason, buyer: buyer.taxExemptionReason),
       regime: regime,
       reference: reference,
+      rules: rules,
     ),
     charges: charges,
     chargesCents: charges.fold(0, (sum, l) => sum + l.amountCents),
     breakdown: breakdown,
     netCents: breakdown.fold(0, (sum, t) => sum + t.netCents),
     taxCents: breakdown.fold(0, (sum, t) => sum + t.vatCents),
-    prepaidCents: -invoice.lines
-        .where(_isCredit)
-        .fold(0, (sum, l) => sum + l.amountCents),
+    prepaidCents: credit
+        ? moneyCents
+        : -invoice.lines.where(_isCredit).fold(0, (sum, l) => sum + l.amountCents),
     supplies: supplies,
     supplyBreakdown: supplyBreakdown,
-    moneyCents: -invoice.lines
-        .where((l) => _isCredit(l) && l.vatPercent == 0)
-        .fold(0, (sum, l) => sum + l.amountCents),
+    moneyCents: moneyCents,
   );
 }

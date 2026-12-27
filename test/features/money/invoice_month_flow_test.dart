@@ -30,8 +30,8 @@ import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart';
 
 const _entries = <ToInvoiceEntry>[
-  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
-  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full),
+  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full, wasMember: null),
+  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full, wasMember: null),
 ];
 
 Finder _key(String k) => find.byKey(ValueKey(k));
@@ -225,7 +225,7 @@ void main() {
     ) async {
       await pump(tester);
       nowEntries = [
-        (memberId: 'anna', name: 'Anna Alder', totalCents: 15000, kind: InvoiceKind.full),
+        (memberId: 'anna', name: 'Anna Alder', totalCents: 15000, kind: InvoiceKind.full, wasMember: null),
         _entries.last,
       ];
       await tester.tap(_key('invoice-month-issue'));
@@ -249,7 +249,7 @@ void main() {
       await _settle(tester);
       nowEntries = [
         _entries.first,
-        (memberId: 'ben', name: 'Ben Birk', totalCents: 9999, kind: InvoiceKind.full),
+        (memberId: 'ben', name: 'Ben Birk', totalCents: 9999, kind: InvoiceKind.full, wasMember: null),
       ];
       await tester.tap(_key('invoice-month-issue'));
       await _settle(tester);
@@ -524,6 +524,7 @@ void main() {
         currency: 'EUR',
         busy: false,
         onRetry: () {},
+        workspaceId: 'ws-1',
         onFixCustomer: (_) async {},
         onFixBusiness: (_) async {},
       ),
@@ -616,9 +617,9 @@ void main() {
   testWidgets('#4945 -- a customer without a name is said so, never ticked, never issued', (tester) async {
     charge('cara');
     await pump(tester, entries: const [
-      (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
-      (memberId: 'ben', name: '   ', totalCents: 4550, kind: InvoiceKind.full),
-      (memberId: 'cara', name: '', totalCents: 450, kind: InvoiceKind.full),
+      (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full, wasMember: null),
+      (memberId: 'ben', name: '   ', totalCents: 4550, kind: InvoiceKind.full, wasMember: null),
+      (memberId: 'cara', name: '', totalCents: 450, kind: InvoiceKind.full, wasMember: null),
     ]);
     expect(find.text("The customer's name or company"), findsNWidgets(2), reason: 'no blank row');
     expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget);
@@ -642,9 +643,9 @@ void main() {
     final spaces = FakeWorkspaceRepository.withWorkspace();
     spaces.memberEmails.addAll({'anna': 'sam@studio.example', 'ben': 'lee@work.example', 'cara': 'owner@space.example'});
     await pump(tester, workspace: spaces, entries: const [
-      (memberId: 'anna', name: 'Sam Lee', totalCents: 12000, kind: InvoiceKind.full),
-      (memberId: 'ben', name: 'Sam Lee', totalCents: 4550, kind: InvoiceKind.full),
-      (memberId: 'cara', name: 'Sam Lee', totalCents: 450, kind: InvoiceKind.full),
+      (memberId: 'anna', name: 'Sam Lee', totalCents: 12000, kind: InvoiceKind.full, wasMember: null),
+      (memberId: 'ben', name: 'Sam Lee', totalCents: 4550, kind: InvoiceKind.full, wasMember: null),
+      (memberId: 'cara', name: 'Sam Lee', totalCents: 450, kind: InvoiceKind.full, wasMember: null),
     ]);
     expect(find.text('Sam Lee'), findsNothing, reason: 'never three identical rows');
     for (final email in ['sam@studio.example', 'lee@work.example', 'owner@space.example']) {
@@ -652,6 +653,15 @@ void main() {
       expect(find.bySemanticsLabel(RegExp(RegExp.escape(email))), findsWidgets, reason: 'said to a screen reader');
     }
     semantics.dispose();
+  });
+
+  testWidgets('who left stands among the others, with until when they were a member', (tester) async {
+    await pump(tester, entries: [
+      const (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full, wasMember: null),
+      (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full, wasMember: (until: DateTime(2026, 11, 14))),
+    ]);
+    expect(find.text('Anna Alder'), findsOneWidget);
+    expect(find.text('Ben Birk · Was a member until November 2026'), findsOneWidget);
   });
 
   testWidgets('#4945 -- a name repaired is read again: that customer is ticked, the person\'s other choices are kept',
@@ -662,9 +672,9 @@ void main() {
       tester,
       workspace: spaces,
       entries: const [
-        (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
-        (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full),
-        (memberId: 'cara', name: '', totalCents: 450, kind: InvoiceKind.full),
+        (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full, wasMember: null),
+        (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full, wasMember: null),
+        (memberId: 'cara', name: '', totalCents: 450, kind: InvoiceKind.full, wasMember: null),
       ],
       onFixCustomer: (id) async => spaces.memberNames[id] = 'Cara Cole',
     );

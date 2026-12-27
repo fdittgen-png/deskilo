@@ -11,8 +11,11 @@ import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 
+import '../../places/plan_places.dart';
 import '../demo_names.dart';
+import '../demo_space_ids.dart';
 import '../seed/demo_party_seed.dart' show demoCustomerSupplier;
+import '../seed/demo_space_seed.dart' show DemoSpace;
 import '../seed/purchasing/demo_purchase_suppliers.dart';
 import 'demo_stock_candidates.dart';
 import 'demo_stock_domain.dart';
@@ -21,7 +24,7 @@ import 'supplier_repository.dart';
 
 /// The in-memory configuration of the reference business.
 class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
-  DemoStockConfigCommands(this.workspaceId, {this.candidates});
+  DemoStockConfigCommands(this.workspaceId, {this.candidates, this.plan});
 
   /// The suppliers the business buys from, as its purchases keep them: an article may be of any of them.
   FakeSupplierRepository? purchasing;
@@ -120,7 +123,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   };
 
   /// #4819 -- named in the language the Demo was entered in.
-  final Map<String, StockPlaceConfig> _places = {
+  late final Map<String, StockPlaceConfig> _places = {
     DemoStockPlace.main: StockPlaceConfig(
       id: DemoStockPlace.main, revision: 1, kind: 'warehouse', code: 'MAIN', name: DemoNames.of(DemoName.mainStore),
       barcode: null, parentId: null, active: true, virtual: false, addressPath: 'MAIN',
@@ -130,6 +133,14 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
       addressPath: 'MAIN${stockAddressJoint}SHELF-A',
     ),
+    // the reference business has a yoga studio, and a cupboard in it
+    if (workspaceId == demoFirstSpaceId)
+      DemoStockPlace.cupboard: StockPlaceConfig(
+        id: DemoStockPlace.cupboard, revision: 1, kind: 'zone', code: 'CUPBOARD',
+        name: DemoNames.of(DemoName.studioCupboard),
+        barcode: null, parentId: DemoStockPlace.main, active: true, virtual: false,
+        addressPath: 'MAIN${stockAddressJoint}CUPBOARD',
+      ),
     // #4293 -- two sites: the store (MAIN, as before) and a central depot, each with a sales
     // and a back-room zone, and one full five-level address MAIN-SALES-A03-B02-S4.
     DemoStockPlace.depot: StockPlaceConfig(
@@ -224,7 +235,52 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   @override
   Future<List<StockPlaceConfig>> places(String workspaceId) async =>
-      _mine(workspaceId) ? _places.values.toList() : const [];
+      _mine(workspaceId)
+          ? [for (final p in _places.values) p.standingAt(_standingOf(p.id))]
+          : const [];
+
+  /// The floor plan of the business, which the links of the storage places are judged by; without one nothing is linked.
+  PlanPlaces Function()? plan;
+
+  /// Where each storage place says that it stands.
+  final Map<String, PlaceRef> _stands = {DemoStockPlace.cupboard: (kind: PlaceKind.office.name, id: DemoSpace.studio)};
+
+  /// Where the place [id] stands, as the server answers it: its own link, else that of the nearest place around it. A place
+  /// that left the plan took its links along.
+  StockPlaceStanding? _standingOf(String id) {
+    final plan = this.plan?.call();
+    if (plan == null) return null;
+    for (String? at = id; at != null; at = _places[at]?.parentId) {
+      if (plan[_stands[at]] case final place?) {
+        return StockPlaceStanding(
+          place: place.ref,
+          names: [for (final up in plan.above(place).toList().reversed) up.name, place.name],
+          givenBy: at,
+        );
+      }
+    }
+    return null;
+  }
+
+  /// Where the place [id] stands after a save of [place] inside [parentId]; refused in the server's words.
+  PlaceRef? _standsAfter(StockPlaceDraft place, String? id, String? parentId) {
+    final held = _stands[id];
+    final ref = switch (place.stands) {
+      (place: final chosen) => chosen,
+      null => held,
+    };
+    if (ref == null) return null;
+    if (ref != held && plan?.call()[ref] == null) {
+      throw const StockConfigRefused('stands_id', StockRefusal.standsUnknown);
+    }
+    if (ref.kind == PlaceKind.site.name && parentId != null) {
+      throw const StockConfigRefused('stands_id', StockRefusal.standsSiteInside);
+    }
+    return ref;
+  }
+
+  /// Keeps [ref] as where the place [id] stands; null takes it away.
+  void _keepStands(String id, PlaceRef? ref) => ref == null ? _stands.remove(id) : _stands[id] = ref;
 
   /// #4403 -- the places and the packaging units, as the stock ledger reads them (in memory, no wait).
   Map<String, StockPlaceConfig> get placeMap => _places;
@@ -395,6 +451,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     final pick = body.containsKey('pick_role') ? body['pick_role'] as String? : old?.pickRole;
     final refused = stockPlaceSaveRefusal(_places, code: code, kind: kind, parentId: parentId, pickRole: pick, old: old);
     if (refused != null) throw refused;
+    final stands = _standsAfter(place, placeId, parentId);
     final id = placeId ?? 'demo-place-new-${_next++}';
     final revision = (old?.revision ?? 0) + 1;
     _places[id] = StockPlaceConfig(
@@ -406,6 +463,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       addressPath: stockAddressUnder(_places, parentId, code),
     );
     stockReaddressBelow(_places, id);
+    _keepStands(id, stands);
     return (id: id, revision: revision, replayed: false);
   }
 
