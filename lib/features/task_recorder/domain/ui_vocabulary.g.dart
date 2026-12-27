@@ -11296,6 +11296,7 @@ const Set<String> uiRoutes = {
   '/conversation/:conversationId',
   '/res/:id',
   '/space/:kind/:id',
+  '/place/:kind/:id',
   '/library',
   '/workspace-code',
   '/nfc-config',
