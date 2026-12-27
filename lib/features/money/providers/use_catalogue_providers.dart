@@ -27,6 +27,7 @@ final useCatalogueProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(useCatalogueRepositoryProvider).entries(workspaceId),
       retry: (_, _) => null,
+      name: 'useCatalogueProvider',
     );
 
 /// What a person of a business holds of its catalogue.

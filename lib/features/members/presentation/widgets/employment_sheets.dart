@@ -12,6 +12,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/roles_left_seam.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/guarded.dart';
@@ -286,8 +287,14 @@ Future<bool> showEmploymentTermSheet(
   );
 }
 
-/// Ends the employment [read] at [place] after a day, and says beforehand what that takes back. True once it is saved.
-Future<bool> showEmploymentEndSheet(BuildContext context, {required EmploymentKey place, required Employment read}) {
+/// Ends the employment [read] at [place] after a day, and says beforehand what that takes back, and which roles of the
+/// person are [left]. True once it is saved.
+Future<bool> showEmploymentEndSheet(
+  BuildContext context, {
+  required EmploymentKey place,
+  required Employment read,
+  RolesLeft? left,
+}) {
   final l10n = context.l10n;
   final attempt = _Attempt(place, read, table: _termsTable, revisionOf: (e) => e.revision);
   DateTime? last;
@@ -328,6 +335,7 @@ Future<bool> showEmploymentEndSheet(BuildContext context, {required EmploymentKe
                 key: ValueKey('employment-end-takes-back-${term.id}'),
               ),
             ],
+          if (left != null) ...[const FormGap(), left.section()],
         ];
       },
     ),

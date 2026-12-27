@@ -39,6 +39,7 @@ final stockLowKeysProvider = Provider.autoDispose.family<Set<String>, String>((
 /// row).
 final stockItemGroupListProvider = FutureProvider.autoDispose.family<List<ItemGroup>, String>(
   (ref, workspaceId) => ref.watch(itemGroupsProvider).groups(workspaceId),
+  name: 'stockItemGroupListProvider',
 );
 
 /// The name of the group the item is in; null when it is in none.
@@ -50,7 +51,7 @@ final stockItemGroupNameProvider = FutureProvider.autoDispose
       final id = effective.groupId;
       if (id == null) return null;
       return all.where((g) => g.id == id).firstOrNull?.name;
-    });
+    }, name: 'stockItemGroupNameProvider');
 
 /// The item's variants in use, as its variants editor saved them.
 final stockItemVariantsProvider = FutureProvider.autoDispose
@@ -58,6 +59,7 @@ final stockItemVariantsProvider = FutureProvider.autoDispose
       (ref, key) =>
           StockReads(ref.watch(stockConfigCommandsProvider))
               .activeVariants(key.workspaceId, key.itemId),
+      name: 'stockItemVariantsProvider',
     );
 
 /// The supplier articles of the item, with the suppliers they name, invented while the app is filmed, and the unit its

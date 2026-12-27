@@ -20,10 +20,14 @@
 // with nobody listening, so it is disposed as soon as it waits.
 import 'package:flutter_test/flutter_test.dart';
 
+import 'early_leaving_scan.dart' show codeOnly, withoutHeld;
 import 'lint_sources.dart';
 
-/// [source] without its line comments: prose about this rule holds both words the scanner looks for.
-String _withoutComments(String source) => source
+/// [source] without its line comments: prose about this rule holds both words the scanner looks for. What readToEnd holds
+/// goes too: there a watch after an await still has its provider.
+String _withoutComments(String source) => source.contains('readToEnd(')
+    ? withoutHeld(codeOnly(source))
+    : source
     .split('\n')
     .map((line) {
       final at = line.indexOf('//');
@@ -86,6 +90,7 @@ final a = [
   }),
   readProvider.overrideWith((ref, key) async => (await ref.watch(first.future)).length),
   plainProvider.overrideWith((ref) => ref.watch(first)),
+  heldProvider.overrideWith((ref) async => await readToEnd(ref, () async => [await ref.watch(first.future), ref.watch(second)])),
 ];
 '''),
       ['blockProvider', 'arrowProvider'],
@@ -98,14 +103,7 @@ final a = [
       // Comments out first: a line explaining this very rule contains
       // both words, and a scanner that reads prose reports the
       // explanation as the defect.
-      final src = file
-          .readAsStringSync()
-          .split('\n')
-          .map((line) {
-            final at = line.indexOf('//');
-            return at < 0 ? line : line.substring(0, at);
-          })
-          .join('\n');
+      final src = _withoutComments(file.readAsStringSync());
       final signature = RegExp(
         r'^(?:Future|Stream)<[^\n]*> (\w+)\(\s*Ref ref',
         multiLine: true,

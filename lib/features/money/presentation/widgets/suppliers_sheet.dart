@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/from_file_page.dart';
+import '../../../../core/parties/roles_left_seam.dart';
 import '../../../../core/privacy/recording_banner.dart' show refusedWhileRecording;
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
@@ -15,6 +16,7 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -159,8 +161,33 @@ class SuppliersView extends ConsumerWidget {
     }
   }
 
-  /// Archives [s], or restores it when archived.
+  /// The other roles of the person the supplier [s] is linked to; null for a supplier who is nobody here. Without an
+  /// answer to who it is, the task says that it does not know them all.
+  Future<RolesLeft?> _rolesOf(BuildContext context, WidgetRef ref, Supplier s) async {
+    final of = ref.read(rolesLeftProvider);
+    if (of == null) return null;
+    String? person;
+    try {
+      final links = await ref.read(supplierPartyMembersProvider(workspaceId).future);
+      person = links.where((l) => l.supplierId == s.id).firstOrNull?.memberId;
+      if (person == null) return null;
+    } on Object catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.warn, 'money', 'person of a supplier not read', error: e, stackTrace: st);
+    }
+    if (!context.mounted) return null;
+    return of(
+      context,
+      holder: (workspaceId: workspaceId, personId: person, name: s.name),
+      ending: PersonRole.supplier,
+      recordId: s.id,
+    );
+  }
+
+  /// Archives [s], or restores it when archived. One who is a person here is archived after asking, with what stays.
   Future<void> archive(BuildContext context, WidgetRef ref, Supplier s) async {
+    final left = s.isActive ? await _rolesOf(context, ref, s) : null;
+    if (left != null && !await left.ask()) return;
+    if (!context.mounted) return;
     final command = ref.read(supplierCommandProvider);
     final ok = await runGuarded(
       context,
@@ -169,7 +196,9 @@ class SuppliersView extends ConsumerWidget {
       errorText: context.l10n.suppliersRefused,
       action: () => s.isActive ? command.archive(s.id) : command.restore(s.id),
     );
-    if (ok) _refresh(ref);
+    if (!ok) return;
+    _refresh(ref);
+    await left?.endTicked();
   }
 
   /// #4518 -- whether the suppliers' contacts are on, and their door shown.

@@ -17,7 +17,7 @@ import '../../providers/messenger_providers.dart';
 
 final _groupReachProvider =
     FutureProvider.autoDispose.family<GroupReach, String>((ref, id) =>
-        ref.watch(messengerActionsProvider()).groupReach(id));
+        ref.watch(messengerActionsProvider()).groupReach(id), name: '_groupReachProvider');
 
 /// Who a message of mine in a group reached (0384): read, with when, and
 /// not yet.

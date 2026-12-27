@@ -300,7 +300,7 @@ final class WorkHoursProvenanceProvider
 }
 
 String _$workHoursProvenanceHash() =>
-    r'7b254525819bdefc4dd609076edafce945a1d68f';
+    r'9edd4369a01de7a8d081e1af7ed953d1c1dc8662';
 
 /// One-off closure days of the active workspace, ordered by day (#127).
 

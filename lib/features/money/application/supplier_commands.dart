@@ -74,7 +74,6 @@ class SupplierCommands {
   Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId}) =>
       _repository.linkToMember(supplierId, memberId, expectedPersonId: expectedPersonId);
 
-  /// Unlinks [supplierId] from its person, over the link seen.
   /// Links the supplier just made, by the id its save answered, to its person: whether it went through and, where the
   /// server refused it, why. Sent again, the same link changes nothing; one to somebody else is never written over.
   Future<({bool linked, SupplierPartyLinkProblem? problem})> linkNew(String supplierId, String memberId) async {
@@ -87,6 +86,7 @@ class SupplierCommands {
     }
   }
 
+  /// Unlinks [supplierId] from its person, over the link seen.
   Future<void> unlinkMember(String supplierId, String expectedPersonId) =>
       _repository.unlinkMember(supplierId, expectedPersonId);
 

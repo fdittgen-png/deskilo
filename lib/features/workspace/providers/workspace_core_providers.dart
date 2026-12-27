@@ -79,6 +79,13 @@ String? currentAccountId(Ref ref) => ref.watch(authStateProvider).hasValue
     ? ref.watch(authStateProvider).value
     : ref.watch(authRepositoryProvider).currentUserId;
 
+/// Calls [changed] when another account takes the place of the one signed in. Call it from a provider's build.
+///
+/// Weak: the account exists wherever the app has a session, and a scope without one never changes it.
+void onAccountChange(Ref ref, void Function() changed) => ref.listen(currentAccountIdProvider, weak: true, (before, after) {
+  if (before != null && before != after) changed();
+});
+
 /// Whether the sign-in has answered with an account. [currentAccountId] may
 /// name one before, from the stored session; [DefaultWorkspaceId] reads only
 /// once this holds.

@@ -20,6 +20,7 @@ final accountingExportProfileRepositoryProvider = Provider<AccountingExportProfi
 final accountingExportProfilesProvider = FutureProvider.autoDispose.family<List<AccountingExportProfile>, String>(
   (ref, workspaceId) => ref.watch(accountingExportProfileRepositoryProvider).profiles(workspaceId),
   retry: (_, _) => null,
+  name: 'accountingExportProfilesProvider',
 );
 
 /// What the owner does to the profiles.

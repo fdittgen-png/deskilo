@@ -20,14 +20,14 @@ final messageMarksProvider =
   return ref
       .watch(messengerRepositoryProvider(source: key.source))
       .marks(key.contextWire, key.contextId);
-});
+}, name: 'messageMarksProvider');
 
 /// My bookmarked messages across every conversation.
 final starredMessagesProvider =
     FutureProvider.autoDispose<List<StarredMessage>>((ref) {
   if (ref.watch(authStateProvider).value == null) return Future.value(const []);
   return ref.watch(messengerRepositoryProvider()).starred();
-});
+}, name: 'starredMessagesProvider');
 
 /// A group's description and announcement-only switch (0383).
 final conversationDetailsProvider = FutureProvider.autoDispose
@@ -36,25 +36,25 @@ final conversationDetailsProvider = FutureProvider.autoDispose
     return Future.value(ConversationDetails.none);
   }
   return ref.watch(messengerActionsProvider()).conversationDetails(id);
-});
+}, name: 'conversationDetailsProvider');
 
 /// Who a message of mine reached (0383).
 final messageReachProvider =
     FutureProvider.autoDispose.family<MessageReach, String>((ref, id) =>
-        ref.watch(messengerActionsProvider()).messageReach(id));
+        ref.watch(messengerActionsProvider()).messageReach(id), name: 'messageReachProvider');
 
 /// A group of people: its title, description, switches and my role (0384).
 final accountGroupInfoProvider =
     FutureProvider.autoDispose.family<AccountGroupInfo, String>((ref, id) =>
-        ref.watch(messengerActionsProvider()).groupInfo(id));
+        ref.watch(messengerActionsProvider()).groupInfo(id), name: 'accountGroupInfoProvider');
 
 final accountGroupMembersProvider =
     FutureProvider.autoDispose.family<List<GroupMember>, String>((ref, id) =>
-        ref.watch(messengerActionsProvider()).groupMembers(id));
+        ref.watch(messengerActionsProvider()).groupMembers(id), name: 'accountGroupMembersProvider');
 
 /// The workspaces every member of the group belongs to — where its
 /// references may point (empty: none can be shared).
 final groupSharedWorkspacesProvider = FutureProvider.autoDispose
     .family<List<({String id, String name})>, String>((ref, id) => ref
         .watch(messengerRepositoryProvider())
-        .groupSharedWorkspaces(id));
+        .groupSharedWorkspaces(id), name: 'groupSharedWorkspacesProvider');

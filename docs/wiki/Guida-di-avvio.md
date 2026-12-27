@@ -519,7 +519,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono due schede.
 
-<p><img src="images/setup-place-get-started--card.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.it.b7202cc01.jpg" width="280"></p>
 
 **Passaggi**
 

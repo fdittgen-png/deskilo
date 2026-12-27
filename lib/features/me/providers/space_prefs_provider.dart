@@ -9,6 +9,7 @@ import '../../../core/trace/trace_logger.dart';
 final spacePrefsProvider =
     AsyncNotifierProvider<_SpacePrefsNotifier, SpacePrefs>(
       _SpacePrefsNotifier.new,
+      name: 'spacePrefsProvider',
     );
 
 class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {
@@ -57,6 +58,11 @@ class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {
       favorites.remove(key);
     }
     await _set(_now.copyWith(favorites: favorites, groupOf: groupOf));
+  }
+
+  /// Drops what the person chose for the place [key], which they have left.
+  Future<void> forget(String key) async {
+    if (await _ready()) await _set(_now.without(key));
   }
 
   /// [stars] 1–5, or null to clear.

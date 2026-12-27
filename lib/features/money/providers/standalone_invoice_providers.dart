@@ -33,6 +33,7 @@ final invoiceGoodsCatalogueProvider = Provider<InvoiceGoodsCatalogue>(
 final invoiceGoodsItemsProvider = FutureProvider.autoDispose.family<List<InvoiceGoodsItem>, String>(
   (ref, workspaceId) => ref.watch(invoiceGoodsCatalogueProvider).items(workspaceId),
   retry: (_, _) => null,
+  name: 'invoiceGoodsItemsProvider',
 );
 
 /// #4510 -- the services of the catalogue a quote or an invoice line may be picked from. The Demo overrides it.

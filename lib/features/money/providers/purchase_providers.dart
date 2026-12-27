@@ -95,6 +95,7 @@ final purchasePlacesProvider = FutureProvider.autoDispose
     .family<List<PurchasePlace>, String>(
       (ref, workspaceId) =>
           ref.watch(purchaseRepositoryProvider).fetchPlaces(workspaceId),
+      name: 'purchasePlacesProvider',
     );
 
 /// The exchange rate recorded with a purchase in another currency than the
@@ -110,4 +111,5 @@ final purchaseExchangeRateProvider = FutureProvider.autoDispose
 /// The sources an exchange rate may name, in display order.
 final exchangeRateSourcesProvider = FutureProvider.autoDispose<List<String>>(
   (ref) => ref.watch(purchaseRepositoryProvider).fetchExchangeRateSources(),
+  name: 'exchangeRateSourcesProvider',
 );

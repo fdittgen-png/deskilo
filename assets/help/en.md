@@ -487,7 +487,7 @@ A freelance teacher reads here what their sessions of a month earned them, as so
 
 One account can belong to many spaces. Each space gives you a profile there: your role and your own data. The Profiles list shows them all and decides which one the app opens with.
 
-![](assets/help/images/user-profile-profiles--row.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -499,7 +499,7 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 **Good to know**
 
-- A space with a test twin shows one row that opens into two choices, **Test — for trying things out** and **Real — the invoices are owed**. Tap the one you want; the check mark follows.
+- A space with a test twin shows one row that opens into two choices, **Test business** and **Real business**. Tap the one you want; the check mark follows.
 - Everything you see in the app belongs to the active space.
 - Your account, photo and language are not part of a profile: they are in Me and the same everywhere.
 
@@ -583,7 +583,7 @@ You open the space and want to see first what needs you, then the figures you ma
 
 You open a space and are not sure what to do first. The **Get started** card names one next step for you, and short tips explain each screen.
 
-![](assets/help/images/user-start-get-started--card.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -606,9 +606,9 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most two steps stand before it. Everything else can wait.
 
-![](assets/help/images/user-start-guide-goal.en.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.en.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.en.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -2306,7 +2306,7 @@ You want to know who can read what about you, and who actually looked.
 **Steps**
 
 1. Open [Privacy & data](app:/privacy).
-2. Tap **Who can see my data**.
+2. Tap **Who can see my data**. If you belong to several businesses, open **Privacy & data** from Me and choose the business there first: the panel names it and answers for it, whichever one is open.
 3. Read the rule for each category, the people it names today, and **Who accessed your data**.
 
 **Good to know**
@@ -2428,6 +2428,8 @@ You want to leave a workspace and have your data erased.
 **Good to know**
 
 - It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
+- If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
+- What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.
 - The row is always there, whether or not data export is on. **Erase** is offered only once the confirmation word is typed exactly; a wrong word sends nothing. If your workspace handles data requests itself, you are told to file a rights request instead. The row is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
 
@@ -3656,7 +3658,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
-A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now. Before a linked supplier is archived, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](help:user.money.customers.link).
 
@@ -3670,7 +3672,7 @@ Open **Sales & collections** and then **Billing customers**. This is where you k
 
 Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with. If the customer may be here already, the form says so: [Who is here already](help:user.members.already-here).
 
-A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
+A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
@@ -5681,7 +5683,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
-- A practitioner is never deleted: retire them, and bring them back from the retired list.
+- A practitioner is never deleted: retire them, and bring them back from the retired list. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
@@ -6076,7 +6078,7 @@ While the feature "Employees" is on, a member's record has the section **Employm
 
 - **Add terms** from a day. Terms that are still open end the day before; the form says so before you save.
 - **Correct these terms** when something was stated wrongly.
-- **End the employment** on its last day. Terms that would begin later are taken back; the form names them.
+- **End the employment** on its last day. Terms that would begin later are taken back; the form names them. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - **State the bank account**, or say that there is none any more. An account that does not pass the check is kept and marked.
 
 The history keeps every version. An amount nobody gave reads "Amount not given" and is never counted as zero. If somebody else changed the employment while you were typing, the form says so, reads it again and keeps your entries.
@@ -7183,9 +7185,32 @@ You want everything about one person on a single page: who they are, what they b
 - Every setting row shows its current value, so you rarely need to open it to know the answer.
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
-- The page also names the teacher and the supplier the person also is, when you may read the teachers or the suppliers; when a member leaves, those who manage members are told which roles stay without them.
+- **Roles here** shows what the person is to your business and lets you add a role; see [Roles here](help:user.members.roles-here). When a member leaves, those who manage members are told which roles stay without them.
 
 **See also:** [The member's actions](help:user.members.actions) · [Roles and co-owners](help:user.roles.matrix)
+
+### Roles here
+
+**Audience:** Administrator · Owner
+
+One person can be several things to your business: a member, a customer, a teacher, an employee, a supplier. You want to see them together, add one without typing the name again, and end one without touching the others.
+
+**Steps**
+
+1. Open the [member page](help:user.members.page), or the record of a [billing customer](help:user.money.customers.billing), and find **Roles here**. Each role has a line, with its dates where they are known; tap a line with an arrow to open the record.
+2. To give the person one more role, choose it under **Add a role**. The form you know opens, already filled in and linked to the person.
+3. To end a role, go where it always ended. Before it ends, the task lists the roles that stay, and for a teacher how many classes are still ahead.
+4. Tick a role in that list to end it today as well. The boxes start empty: what you do not tick stays as it is.
+
+**Good to know**
+
+- You see only the roles you have the right to read. **Add a role** offers only what is missing, switched on and yours to give.
+- A role gives no access to the space and no right in the app.
+- A teacher and an employee are members first: these two are offered on the page of an active member.
+- If a role you ticked cannot be ended, it is named and you can try again. What already ended stays ended.
+- When a member leaves, their teacher record stays, no longer linked to them.
+
+**See also:** [End a membership](help:user.members.leaving) · [Employment and employees](help:user.members.employment)
 
 ### The member's actions
 
@@ -7250,6 +7275,7 @@ Somebody leaves your space. You end their membership and decide whether you go o
 
 **Good to know**
 
+- Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
 - Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
 - You can decide later: on the page of the person who left, choose **Keep as a customer**, or **Bring back as a customer** when their record was archived. The membership stays ended. This is not offered once the person's data were erased.
@@ -10754,7 +10780,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 You want proof that the space is ready, before you invite anyone. Two cards say so.
 
-![](assets/help/images/setup-place-get-started--card.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.en.b7202cc01.jpg)
 
 **Steps**
 

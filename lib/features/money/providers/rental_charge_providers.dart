@@ -18,6 +18,7 @@ final rentalChargeRepositoryProvider = Provider<RentalChargeRepository>(
 final rentalsToInvoiceProvider = FutureProvider.autoDispose.family<List<RentalToInvoice>, String>(
   (ref, workspaceId) => ref.watch(rentalChargeRepositoryProvider).toInvoice(workspaceId),
   retry: (_, _) => null,
+  name: 'rentalsToInvoiceProvider',
 );
 
 /// Whether the person may open the invoice of a customer here: the business invoices, and they issue invoices or read the

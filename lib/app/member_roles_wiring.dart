@@ -4,6 +4,7 @@
 // where the features are, so members and sessions import none of them.
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../core/parties/roles_left_seam.dart';
 import '../features/members/providers/end_membership_seam.dart';
 import '../features/members/providers/member_absence_seam.dart';
 import '../features/members/providers/member_roles_seam.dart';
@@ -18,6 +19,7 @@ import 'desk_members/end_membership_task.dart';
 import 'employment_erasure_wiring.dart';
 import 'employment_wiring.dart';
 import 'person_roles/person_roles_section.dart';
+import 'person_roles/roles_left.dart';
 
 /// Puts the role lines and the teacher's business card in a scope's overrides (main.dart, the demo container, the
 /// test helpers).
@@ -33,6 +35,7 @@ final List<Override> memberRolesFromFeatures = [
     ),
   ),
   endMembershipOpenerProvider.overrideWithValue(showEndMembership),
+  rolesLeftProvider.overrideWithValue(rolesLeftOf),
   erasureBesideProvider.overrideWithValue(employmentErasure),
   employmentReaderFromApp,
   memberAbsenceSectionProvider.overrideWithValue(

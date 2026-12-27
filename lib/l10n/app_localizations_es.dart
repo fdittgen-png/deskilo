@@ -342,6 +342,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todos los miembros del espacio — el plano muestra la ocupación a todos.';
 
   @override
+  String accessWhoCanSeeIn(String business) {
+    return 'Quién puede ver mis datos en $business';
+  }
+
+  @override
   String get accessoriesActive => 'Activo';
 
   @override
@@ -52728,6 +52733,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get roleEditorSaveFailed => 'El rol no se ha guardado.';
 
   @override
+  String get roleEndConfirm => 'Terminar el rol';
+
+  @override
+  String roleEndTitle(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'customer': '$name deja de ser cliente',
+      'teacher': '$name deja de dar clases',
+      'supplier': '$name deja de ser proveedor',
+      'other': 'Termina un rol de $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get roleGiveFailed => 'El rol no se asignó.';
 
   @override
@@ -52777,6 +52796,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rolesIntroReadOnly =>
       'Solo lectura: estos son los permisos de cada rol. Su rol está resaltado.';
+
+  @override
+  String rolesLeftClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases previstas',
+      one: '$count clase prevista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesLeftClassesUnread =>
+      'No se pudieron leer las clases previstas.';
+
+  @override
+  String get rolesLeftHint => 'Marque un rol para terminarlo hoy también.';
+
+  @override
+  String rolesLeftLead(String name) {
+    return '$name sigue aquí como:';
+  }
+
+  @override
+  String get rolesLeftNotEnded => 'Aún no terminado';
+
+  @override
+  String get rolesLeftRetry =>
+      'No se terminaron todos los roles. Lo que se hizo se mantiene. Inténtelo de nuevo con el resto.';
+
+  @override
+  String get rolesLeftUnread =>
+      'No se pudieron leer todos los roles. Puede quedar más de lo que se indica aquí.';
 
   @override
   String get rolesOfSpaceAdd => 'Añadir un rol';

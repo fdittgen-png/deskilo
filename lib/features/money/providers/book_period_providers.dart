@@ -26,4 +26,5 @@ final bookPeriodsProvider = FutureProvider.autoDispose
     .family<BookPeriodsOverview, String>(
       (ref, workspaceId) =>
           ref.watch(bookPeriodRepositoryProvider).fetch(workspaceId),
+      name: 'bookPeriodsProvider',
     );

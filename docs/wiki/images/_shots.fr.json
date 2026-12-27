@@ -439,15 +439,15 @@
   {
    "id": "setup-place-get-started",
    "lang": "fr",
-   "file": "setup-place-get-started.fr.b8fa17aa9.jpg",
+   "file": "setup-place-get-started.fr.b7202cc01.jpg",
    "parts": [
-    "setup-place-get-started--card.fr.b8fa17aa9.jpg"
+    "setup-place-get-started--card.fr.b7202cc01.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "7202cc01",
+   "version": "1.0.3+4",
+   "taken": "2026-12-27",
    "shows": "the Get started card on Reserve"
   },
   {
@@ -2173,15 +2173,15 @@
   {
    "id": "user-profile-profiles",
    "lang": "fr",
-   "file": "user-profile-profiles.fr.b8fa17aa9.jpg",
+   "file": "user-profile-profiles.fr.b7202cc01.jpg",
    "parts": [
-    "user-profile-profiles--row.fr.b8fa17aa9.jpg"
+    "user-profile-profiles--row.fr.b7202cc01.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "7202cc01",
+   "version": "1.0.3+4",
+   "taken": "2026-12-27",
    "shows": "Profiles"
   },
   {
@@ -2861,39 +2861,39 @@
   {
    "id": "user-start-get-started",
    "lang": "fr",
-   "file": "user-start-get-started.fr.b8fa17aa9.jpg",
+   "file": "user-start-get-started.fr.b7202cc01.jpg",
    "parts": [
-    "user-start-get-started--card.fr.b8fa17aa9.jpg"
+    "user-start-get-started--card.fr.b7202cc01.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "7202cc01",
+   "version": "1.0.3+4",
+   "taken": "2026-12-27",
    "shows": "the Get started card, reopened from the view menu"
   },
   {
    "id": "user-start-guide-goal",
    "lang": "fr",
-   "file": "user-start-guide-goal.fr.b13625c10.jpg",
+   "file": "user-start-guide-goal.fr.b7202cc01.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "13625c10",
+   "build": "7202cc01",
    "version": "1.0.3+4",
-   "taken": "2026-12-25",
-   "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it"
+   "taken": "2026-12-27",
+   "shows": "the setup guide of a practice at its start: the question what to do first with the goal that counts, its next step and the one after it"
   },
   {
    "id": "user-start-guide-goal--wide",
    "lang": "fr",
-   "file": "user-start-guide-goal--wide.fr.b13625c10.jpg",
+   "file": "user-start-guide-goal--wide.fr.b7202cc01.jpg",
    "parts": [],
    "persona": "owner",
    "view": "desktop",
-   "build": "13625c10",
+   "build": "7202cc01",
    "version": "1.0.3+4",
-   "taken": "2026-12-25",
+   "taken": "2026-12-27",
    "shows": "the same guide in a wide window: the list beside the page of a step, here the opening hours"
   },
   {

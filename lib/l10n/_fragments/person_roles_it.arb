@@ -12,5 +12,14 @@
   "personRoleEnded": "Terminato",
   "personRoleTeacherNotLinked": "La scheda di insegnamento è salvata, ma non ancora collegata a {name}. Salvi di nuovo per collegarla.",
   "personRoleSupplierNotLinked": "Il fornitore è salvato, ma non ancora collegato a {name}.",
-  "personRoleTeacherOfAnother": "Questa scheda di insegnamento appartiene a un altro membro. Non è stata collegata a {name} e nulla è stato modificato."
+  "personRoleTeacherOfAnother": "Questa scheda di insegnamento appartiene a un altro membro. Non è stata collegata a {name} e nulla è stato modificato.",
+  "roleEndTitle": "{role, select, customer{{name} non è più cliente} teacher{{name} smette di insegnare} supplier{{name} smette di essere fornitore} other{Termina un ruolo di {name}}}",
+  "roleEndConfirm": "Termina il ruolo",
+  "rolesLeftLead": "{name} resta qui come:",
+  "rolesLeftHint": "Spunti un ruolo per terminarlo oggi insieme.",
+  "rolesLeftClasses": "{count, plural, one{{count} lezione prevista} other{{count} lezioni previste}}",
+  "rolesLeftClassesUnread": "Non è stato possibile leggere le lezioni previste.",
+  "rolesLeftUnread": "Non è stato possibile leggere tutti i ruoli. Può restarne più di quanto indicato qui.",
+  "rolesLeftNotEnded": "Non ancora terminato",
+  "rolesLeftRetry": "Non tutti i ruoli sono terminati. Ciò che è riuscito resta. Riprovi per gli altri."
 }

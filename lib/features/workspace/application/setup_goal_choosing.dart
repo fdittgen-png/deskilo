@@ -32,4 +32,4 @@ final setupGoalChoosingProvider = Provider<SetupGoalChoosing>(
 /// The page where time is recorded, for the button of the goal "time": the one project that is open and has begun. Null when
 /// there are several, which leaves the list of projects, until it is known, and without the wiring: the app reads it from the
 /// projects (setup_time_page.dart), which the workspace never imports.
-final setupTimePageProvider = FutureProvider.autoDispose<String?>((ref) async => null);
+final setupTimePageProvider = FutureProvider.autoDispose<String?>((ref) async => null, name: 'setupTimePageProvider');

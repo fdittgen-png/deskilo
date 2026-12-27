@@ -20,6 +20,7 @@ final serviceCategoryRepositoryProvider = Provider<ServiceCategoryRepository>(
 final serviceCategoriesProvider = FutureProvider.autoDispose.family<List<ServiceCategory>, String>(
   (ref, workspaceId) => ref.watch(serviceCategoryRepositoryProvider).categories(workspaceId),
   retry: (_, _) => null,
+  name: 'serviceCategoriesProvider',
 );
 
 /// What the owner does to the categories.

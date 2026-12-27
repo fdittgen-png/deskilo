@@ -31,6 +31,7 @@ final premisesLeasesProvider = FutureProvider.autoDispose
         ref.watch(premisesLeaseRepositoryProvider).fetchLeases(workspaceId),
         (leases, keys) => [for (final l in leases) recordingLease(l, keys)],
       ),
+      name: 'premisesLeasesProvider',
     );
 
 final leaseCommitmentRepositoryProvider = Provider<LeaseCommitmentRepository>(

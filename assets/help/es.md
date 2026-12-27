@@ -487,7 +487,7 @@ Un profesional independiente lee aquí lo que le han reportado sus sesiones de u
 
 Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfil: su rol y sus propios datos. La lista de perfiles los muestra todos y decide con cuál se abre la app.
 
-![](assets/help/images/user-profile-profiles--row.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.es.b7202cc01.jpg)
 
 **Pasos**
 
@@ -499,7 +499,7 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 **Conviene saber**
 
-- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Prueba — para ensayar** y **Real — las facturas se deben**. Toque la que quiera; la marca de verificación la sigue.
+- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Negocio de prueba** y **Negocio real**. Toque la que quiera; la marca de verificación la sigue.
 - Todo lo que ve en la app pertenece al espacio activo.
 - Su cuenta, su foto y su idioma no forman parte de un perfil: están en Yo y son los mismos en todas partes.
 
@@ -583,7 +583,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos** le indica un siguiente paso, y unos consejos breves explican cada pantalla.
 
-![](assets/help/images/user-start-get-started--card.es.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.es.b7202cc01.jpg)
 
 **Pasos**
 
@@ -606,9 +606,9 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 La guía de configuración lleva su empresa a su primer objetivo, por ejemplo la primera factura, la primera reserva o el primer presupuesto. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
 
-![](assets/help/images/user-start-guide-goal.es.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.es.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.es.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.es.b7202cc01.jpg)
 
 **Pasos**
 
@@ -2306,7 +2306,7 @@ Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realme
 **Pasos**
 
 1. Abra [Privacidad y datos](app:/privacy).
-2. Toque **Quién puede ver mis datos**.
+2. Toque **Quién puede ver mis datos**. Si pertenece a varios negocios, abra **Privacidad y datos** desde Yo y elija allí primero el negocio: el panel lo nombra y responde por él, sea cual sea el que está abierto.
 3. Lea la regla de cada categoría, las personas que nombra hoy y **Quién accedió a sus datos**.
 
 **Conviene saber**
@@ -2428,6 +2428,8 @@ Usted quiere dejar un espacio y que se borren sus datos.
 **Conviene saber**
 
 - Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
+- Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
+- Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
 - La fila está siempre, esté o no activada la exportación de datos. **Borrar** solo se ofrece cuando la palabra de confirmación está escrita exactamente; una palabra errónea no envía nada. Si su espacio gestiona él mismo las solicitudes de datos, se le indica que presente una solicitud de derechos. La fila está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
 
@@ -3656,7 +3658,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los importes restantes. Use **Cargar más** cuando aparezca. Si el saldo o la lista no están disponibles, vuelva a intentarlo en lugar de suponer que son cero. Compras debe estar activado y necesita permiso para ver las finanzas o gestionar compras.
 
-Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
+Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora. Antes de archivar a un proveedor vinculado, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 
 Un proveedor o un profesor con su propia empresa en DesKilo también puede vincularse a esa empresa, con su consentimiento. Su ficha la muestra entonces en **Empresa vinculada**: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
 
@@ -3670,7 +3672,7 @@ Abra **Ventas y cobros** y luego **Clientes facturados**. Aquí guarda las perso
 
 Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. Un cliente nuevo empieza con el país de su propia empresa, y solo el nombre es obligatorio: lo demás que necesita una factura se pide al hacerla. Con **Comprobación del número de IVA (VIES)** activada, **Buscar por número de IVA** consulta el registro de la UE y rellena el nombre y la dirección que este tiene; usted los revisa y puede cambiarlos antes de guardar. Un número escrito a mano solo se comprueba en su forma. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para abrir su ficha y después **Editar** para cambiarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió. Si el cliente quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](help:user.members.already-here).
 
-Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
+Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 
 **Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
 
@@ -5681,7 +5683,7 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 - Solo se pueden elegir servicios ofrecidos como sesión: si no hay ninguno, la ficha lo dice.
 - La página pública muestra a un profesional solo cuando él mismo lo ha aceptado; cambiar el nombre o las líneas lo vuelve a pedir.
-- Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados.
+- Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 - **Cuenta** vincula a la persona con su membresía: ábrala, toque **Cambiar** y elija un miembro activo que todavía no sea profesional. Encuentra entonces las clases que da entre las suyas y recibe un aviso; **Retirar el vínculo** lo termina, y las liquidaciones confirmadas para ella siguen siendo suyas. Se escribe al momento, no con **Guardar**, y pide el derecho de gestionar los servicios y el derecho de gestionar los miembros.
 - Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Empresa vinculada** (para el código, vea [Trabajar con una empresa vinculada](help:user.money.customers.link)).
 
@@ -6076,7 +6078,7 @@ Con la función «Personal empleado» activada, la ficha de un miembro tiene la 
 
 - **Añadir condiciones** a partir de un día. Las que siguen abiertas terminan el día anterior; el formulario lo dice antes de guardar.
 - **Corregir estas condiciones** cuando algo se indicó mal.
-- **Terminar el empleo** en su último día. Las condiciones que empezarían después se retiran; el formulario las nombra.
+- **Terminar el empleo** en su último día. Las condiciones que empezarían después se retiran; el formulario las nombra. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 - **Indicar la cuenta bancaria**, o decir que ya no hay. Una cuenta que no supera la comprobación se conserva y queda marcada.
 
 El historial conserva cada versión. Un importe que nadie indicó se lee «Importe no indicado» y nunca cuenta como cero. Si otra persona cambió el empleo mientras escribías, el formulario lo dice, lo vuelve a leer y conserva tus datos.
@@ -7183,9 +7185,32 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 - Cada fila de ajuste muestra su valor actual, así que rara vez necesita abrirla para saber la respuesta.
 - Su propia ficha es más corta: nadie puede concederse derechos a sí mismo.
 - Si la ficha no está activada en su espacio, las mismas acciones aparecen en una lista al pulsar la fila.
-- La página indica también el profesor y el proveedor que la persona es además, si puede leer los profesores o los proveedores; cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
+- **Roles aquí** muestra lo que la persona es para su negocio y permite añadir un rol; consulte [Roles aquí](help:user.members.roles-here). Cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
 
 **Véase también:** [Las acciones del miembro](help:user.members.actions) · [Roles y copropietarios](help:user.roles.matrix)
+
+### Roles aquí
+
+**Público:** Administrador/a · Propietario
+
+Una persona puede ser varias cosas para su negocio: miembro, cliente, docente, con empleo, proveedor. Usted quiere verlas juntas, añadir una sin volver a escribir el nombre y terminar una sin tocar las demás.
+
+**Pasos**
+
+1. Abra la [ficha del miembro](help:user.members.page) o la de un [cliente facturado](help:user.money.customers.billing) y busque **Roles aquí**. Cada rol tiene una línea, con sus fechas cuando se conocen; pulse una línea con flecha para abrir su ficha.
+2. Para dar a la persona un rol más, elíjalo en **Añadir un rol**. Se abre el formulario que ya conoce, relleno y vinculado a la persona.
+3. Para terminar un rol, vaya a donde siempre se terminaba. Antes, la tarea nombra los roles que siguen y, si da clases, cuántas quedan previstas.
+4. Marque un rol de esa lista para terminarlo hoy también. Las casillas empiezan vacías: lo que no marque sigue como está.
+
+**Conviene saber**
+
+- Solo ve los roles que tiene permiso para leer. **Añadir un rol** ofrece solo lo que falta, está activado y usted puede dar.
+- Un rol no da acceso al espacio ni ningún permiso en la aplicación.
+- Quien da clases o tiene empleo es primero miembro: ambos se ofrecen en la ficha de un miembro activo.
+- Si un rol marcado no se puede terminar, se nombra y puede intentarlo de nuevo. Lo que ya terminó sigue terminado.
+- Cuando un miembro se va, su ficha de docente sigue, ya sin vínculo con la persona.
+
+**Véase también:** [Termine una membresía](help:user.members.leaving) · [Empleo y personal empleado](help:user.members.employment)
 
 ### Las acciones del miembro
 
@@ -7250,6 +7275,7 @@ Alguien deja su espacio. Usted termina su membresía y decide si le sigue factur
 
 **Conviene saber**
 
+- Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 - La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
 - Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.
 - Puede decidirlo más tarde: en la ficha de la persona que se fue, elija **Conservar como cliente**, o **Recuperar como cliente** cuando su ficha se archivó. La membresía sigue terminada. No se ofrece si los datos de la persona se borraron.
@@ -10754,7 +10780,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. Lo dicen dos tarjetas.
 
-![](assets/help/images/setup-place-get-started--card.es.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.es.b7202cc01.jpg)
 
 **Pasos**
 

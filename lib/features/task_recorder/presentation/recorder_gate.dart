@@ -193,4 +193,4 @@ final recordingsCleanedProvider = FutureProvider<int>((ref) async {
     );
     return 0;
   }
-});
+}, name: 'recordingsCleanedProvider');

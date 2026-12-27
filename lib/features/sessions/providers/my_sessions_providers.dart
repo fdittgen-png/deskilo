@@ -29,11 +29,12 @@ import 'recorded_session_providers.dart';
 import 'recorded_sessions.dart';
 
 /// The hosts the person's sessions are read from; none until Me names its account's.
-final mySessionsSourcesProvider = FutureProvider<List<PersonalSource>>((ref) async => const []);
+final mySessionsSourcesProvider = FutureProvider<List<PersonalSource>>((ref) async => const [], name: 'mySessionsSourcesProvider');
 
 /// The personal home's limits of a read; Me gives them (they are read only when there is a host).
 final mySessionsLimitsProvider = FutureProvider<PersonalReadLimits>(
   (ref) => Future.error(const HostReadRefused(HostReadFailure.noContext)),
+  name: 'mySessionsLimitsProvider',
 );
 
 /// The verified client of a source; Me gives the personal home's resolver.
@@ -63,6 +64,7 @@ final mySessionsComposerProvider =
     AsyncNotifierProvider.family<MySessionsComposer, MySessionsComposition, HostQuery>(
       MySessionsComposer.new,
       retry: personalReadRetry,
+      name: 'mySessionsComposerProvider',
     );
 
 /// The person's sessions as a list of rows shows them, null while there is nothing to show. What a read without a

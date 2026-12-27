@@ -20,6 +20,7 @@ final expenseCategoryRepositoryProvider = Provider<ExpenseCategoryRepository>(
 final expenseCategoriesProvider = FutureProvider.autoDispose.family<List<ExpenseCategory>, String>(
   (ref, workspaceId) => ref.watch(expenseCategoryRepositoryProvider).categories(workspaceId),
   retry: (_, _) => null,
+  name: 'expenseCategoriesProvider',
 );
 
 /// What the owner does to the categories.

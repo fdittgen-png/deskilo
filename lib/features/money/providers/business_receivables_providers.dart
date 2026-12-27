@@ -27,6 +27,7 @@ final myBusinessWorkspacesProvider =
     FutureProvider.autoDispose<List<({String networkId, String id, String name})>>(
       (ref) async => const [],
       retry: (_, _) => null,
+      name: 'myBusinessWorkspacesProvider',
     );
 
 /// The server read of a business's receivables, through the verified client of
@@ -45,6 +46,7 @@ final businessInstallationIdProvider = FutureProvider<String>(
     ref.watch(personalClientProvider),
   ),
   retry: (_, _) => null,
+  name: 'businessInstallationIdProvider',
 );
 
 /// One source per production business of the person; none is read for a
@@ -52,8 +54,9 @@ final businessInstallationIdProvider = FutureProvider<String>(
 final myBusinessReceivablesProvider =
     FutureProvider.autoDispose<List<BusinessReceivablesSource>>((ref) async {
       final repository = ref.watch(businessReceivablesRepositoryProvider);
+      final allRead = ref.watch(myBusinessWorkspacesProvider.future);
       final installation = await ref.watch(businessInstallationIdProvider.future);
-      final all = await ref.watch(myBusinessWorkspacesProvider.future);
+      final all = await allRead;
       return Future.wait([
         for (final w in all)
           _read(
@@ -66,7 +69,7 @@ final myBusinessReceivablesProvider =
             w.name,
           ),
       ]);
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'myBusinessReceivablesProvider');
 
 Future<BusinessReceivablesSource> _read(
   BusinessReceivablesRepository repository,
@@ -107,8 +110,9 @@ final businessPayablesRepositoryProvider =
 final myBusinessPayablesProvider =
     FutureProvider.autoDispose<List<BusinessPayables>>((ref) async {
       final repository = ref.watch(businessPayablesRepositoryProvider);
+      final allRead = ref.watch(myBusinessWorkspacesProvider.future);
       final installation = await ref.watch(businessInstallationIdProvider.future);
-      final all = await ref.watch(myBusinessWorkspacesProvider.future);
+      final all = await allRead;
       return Future.wait([
         for (final w in all)
           _readPayables(
@@ -121,7 +125,7 @@ final myBusinessPayablesProvider =
             w.name,
           ),
       ]);
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'myBusinessPayablesProvider');
 
 Future<BusinessPayables> _readPayables(
   BusinessPayablesRepository repository,

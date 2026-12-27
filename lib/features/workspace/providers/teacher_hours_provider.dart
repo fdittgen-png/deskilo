@@ -50,4 +50,4 @@ final teacherHoursProvider = FutureProvider.autoDispose.family<TeacherHours, Tea
     after = page.next;
   } while (after != null && !dropped);
   return teacherHoursOf(rows, name: await names);
-}, retry: biRetry);
+}, retry: biRetry, name: 'teacherHoursProvider');

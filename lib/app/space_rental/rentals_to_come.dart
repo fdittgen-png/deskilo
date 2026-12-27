@@ -46,7 +46,7 @@ final rentalsToComeProvider = FutureProvider.autoDispose.family<List<Reservation
     for (final r in window)
       if (r.rented && r.isActive && r.endsAt.isAfter(now)) r,
   ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'rentalsToComeProvider');
 
 /// The cancelled rentals of a business that their customers are still billed for, whenever they were to take place.
 @visibleForTesting
@@ -56,6 +56,7 @@ final cancelledRentalsOnInvoiceProvider = FutureProvider.autoDispose.family<List
       if (r.awaitsCredit) r,
   ],
   retry: (_, _) => null,
+  name: 'cancelledRentalsOnInvoiceProvider',
 );
 
 /// One line of the list: a rental to come, or a cancelled one that waits for its credit.

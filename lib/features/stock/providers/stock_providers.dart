@@ -18,7 +18,6 @@ import '../application/stock_walk.dart';
 import '../data/supabase_item_groups.dart';
 import '../data/supabase_stock_code_resolver.dart';
 import '../data/supabase_stock_config_commands.dart';
-import '../data/supabase_stock_cycle_counts.dart';
 import '../data/supabase_stock_expiry.dart';
 import '../data/supabase_stock_handling_units.dart';
 import '../data/supabase_stock_labels.dart';
@@ -40,7 +39,6 @@ import '../domain/item_labels.dart';
 import '../domain/stock_code_resolver.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
-import '../domain/stock_cycle_counts.dart';
 import '../domain/stock_expiry.dart';
 import '../domain/stock_operations.dart';
 import '../domain/stock_page.dart';
@@ -58,6 +56,8 @@ import '../domain/stock_variants.dart' show SupplierTermsReader;
 import '../domain/stock_where_is.dart';
 import '../presentation/stock_expiry_printer.dart';
 import 'recorded_stock.dart';
+
+export 'stock_cycle_count_providers.dart';
 
 /// #4161 -- the stock reads of the selected business. The Demo and the tests
 /// replace it.
@@ -121,6 +121,7 @@ final stockPlacesProvider = FutureProvider.autoDispose
     .family<List<StockPlace>, String>(
       (ref, workspaceId) => ref.watch(stockQueriesProvider).places(workspaceId),
       retry: (_, _) => null,
+      name: 'stockPlacesProvider',
     );
 
 /// The stock items of a business, for the item filter.
@@ -137,6 +138,7 @@ final stockMovementProvider = FutureProvider.autoDispose
       (ref, key) =>
           ref.watch(stockQueriesProvider).movement(key.workspaceId, key.id),
       retry: (_, _) => null,
+      name: 'stockMovementProvider',
     );
 
 /// #4169 -- the stock configuration of the selected business: what is read to
@@ -180,12 +182,14 @@ final stockReorderProvider = Provider<StockReorder>(
 final stockLowProvider = FutureProvider.autoDispose.family<List<StockLowRow>, String>(
   (ref, workspaceId) => ref.watch(stockReorderProvider).low(workspaceId),
   retry: (_, _) => null,
+  name: 'stockLowProvider',
 );
 
 /// #4294 -- the reorder points of the business, for the points list.
 final stockReorderPointsProvider = FutureProvider.autoDispose.family<List<StockReorderPoint>, String>(
   (ref, workspaceId) => ref.watch(stockReorderProvider).points(workspaceId),
   retry: (_, _) => null,
+  name: 'stockReorderPointsProvider',
 );
 
 /// #4294 -- what to order, by supplier, with invented suppliers while the app is filmed: an order names its supplier by id.
@@ -223,6 +227,7 @@ final portStockLabelsProvider = Provider<StockLabels>(
 /// #4361 -- the groups of [workspaceId], for the screens.
 final itemGroupListProvider = FutureProvider.autoDispose.family<List<ItemGroup>, String>(
   (ref, workspaceId) => ref.watch(itemGroupsProvider).groups(workspaceId),
+  name: 'itemGroupListProvider',
 );
 
 /// #4359 -- what a scanned code names, for the selected workspace (the Demo answers from its own ledger).
@@ -290,6 +295,7 @@ final stockMovementChainProvider = FutureProvider.autoDispose
     recordingStockChain,
   ),
   retry: (_, _) => null,
+  name: 'stockMovementChainProvider',
 );
 
 /// #4436 -- what carries a track ID (0940), for the selected business. The Demo and the tests replace it.
@@ -301,6 +307,7 @@ final stockTrackFinderProvider = Provider<StockTrackFinder>(
 final stockTrackFindProvider = FutureProvider.autoDispose.family<TrackFindAnswer, ({String workspaceId, String code})>(
   (ref, key) => ref.watch(stockTrackFinderProvider).find(key.workspaceId, key.code),
   retry: (_, _) => null,
+  name: 'stockTrackFindProvider',
 );
 
 /// #4173 -- the trace of one movement, its order from an invented supplier while the app is filmed.
@@ -312,6 +319,7 @@ final stockTraceProvider = FutureProvider.autoDispose.family<StockTraceAnswer, (
     recordingStockTrace,
   ),
   retry: (_, _) => null,
+  name: 'stockTraceProvider',
 );
 
 /// #4173 -- the operational value on hand now, for a reader who may see what goods cost.
@@ -341,6 +349,7 @@ final orderPutAwayProvider = FutureProvider.autoDispose
         return ref.watch(stockReceivingCommandsProvider).allocationsOfOrder(key.workspaceId, key.orderId);
       },
       retry: (_, _) => null,
+      name: 'orderPutAwayProvider',
     );
 
 /// #4170 -- the stock commands of the selected business: transfers, take-out,
@@ -354,6 +363,7 @@ final openTransfersProvider = FutureProvider.autoDispose
     .family<List<StockTransfer>, String>(
       (ref, workspaceId) => ref.watch(stockOperationsProvider).openTransfers(workspaceId),
       retry: (_, _) => null,
+      name: 'openTransfersProvider',
     );
 
 /// Every place of a business with its kind and the place it is inside, for
@@ -362,6 +372,7 @@ final stockPlaceConfigsProvider = FutureProvider.autoDispose
     .family<List<StockPlaceConfig>, String>(
       (ref, workspaceId) => ref.watch(stockConfigCommandsProvider).places(workspaceId),
       retry: (_, _) => null,
+      name: 'stockPlaceConfigsProvider',
     );
 
 /// What a stock sheet chooses from: the items, the places and the character
@@ -388,6 +399,7 @@ final stockSheetChoicesProvider = FutureProvider.autoDispose
         }
       },
       retry: (_, _) => null,
+      name: 'stockSheetChoicesProvider',
     );
 
 /// #4172 -- the returns, corrections and counts of the selected business. The
@@ -401,43 +413,15 @@ final stockReversibleProvider = FutureProvider.autoDispose
     .family<StockReversible?, ({String workspaceId, String movementId})>(
       (ref, key) async => (await ref.watch(stockReversalsProvider).reversible(key.workspaceId, [key.movementId]))[key.movementId],
       retry: (_, _) => null,
+      name: 'stockReversibleProvider',
     );
-
-/// #4295 -- the cycle counts of the selected business: its plans, tasks and history. The Demo and the
-/// tests replace it.
-final stockCycleCountsProvider = Provider<StockCycleCounts>(
-  (ref) => SupabaseStockCycleCounts(ref.watch(selectedWorkspaceClientProvider)),
-);
-
-/// The count plans of a business.
-final stockCountPlansProvider = FutureProvider.autoDispose.family<List<CountPlan>, String>(
-  (ref, workspaceId) => ref.watch(stockCycleCountsProvider).plans(workspaceId),
-  retry: (_, _) => null,
-);
-
-/// The count tasks of a business, newest due day first.
-final stockCountTasksProvider = FutureProvider.autoDispose.family<List<CountTaskSummary>, String>(
-  (ref, workspaceId) => ref.watch(stockCycleCountsProvider).tasks(workspaceId),
-  retry: (_, _) => null,
-);
-
-/// One task's lines (what to count and where; never what the ledger expects).
-final stockCountTaskProvider = FutureProvider.autoDispose.family<CountTask, ({String workspaceId, String taskId})>(
-  (ref, key) => ref.watch(stockCycleCountsProvider).task(key.workspaceId, key.taskId),
-  retry: (_, _) => null,
-);
-
-/// When each item at each place was last counted and how exact the counts were.
-final stockCountHistoryProvider = FutureProvider.autoDispose.family<List<CountHistoryRow>, String>(
-  (ref, workspaceId) => ref.watch(stockCycleCountsProvider).history(workspaceId),
-  retry: (_, _) => null,
-);
 
 /// The counts of a business, newest first.
 final stockCountsProvider = FutureProvider.autoDispose
     .family<List<StockCountRow>, String>(
       (ref, workspaceId) => ref.watch(stockReversalsProvider).counts(workspaceId),
       retry: (_, _) => null,
+      name: 'stockCountsProvider',
     );
 
 /// #4350 -- the creation of a new service from the Stock page, wired by the app (the stock never imports
@@ -452,6 +436,7 @@ typedef _WhereIsQuery = ({String workspaceId, String itemId, String? lotId, Date
 
 final stockWhereIsAnswerProvider = FutureProvider.autoDispose.family<WhereIsAnswer, _WhereIsQuery>(
   (ref, q) => ref.watch(stockWhereIsProvider).whereIs(q.workspaceId, q.itemId, lotId: q.lotId, at: q.at),
+  name: 'stockWhereIsAnswerProvider',
 );
 
 /// #4431 -- the expiry report of the selected business, read from the server (the Demo answers from its own lots).
@@ -461,6 +446,7 @@ final stockExpiryProvider = Provider<StockExpiry>((ref) => SupabaseStockExpiry(r
 final stockExpiryReportProvider = FutureProvider.autoDispose.family<ExpiryReport, ({String workspaceId, ExpiryQuery query})>(
   (ref, key) => ref.watch(stockExpiryProvider).report(key.workspaceId, key.query),
   retry: (_, _) => null,
+  name: 'stockExpiryReportProvider',
 );
 
 /// #4431 -- the printing of the expiry report through the report engine, wired by the app (the stock never imports the money
@@ -485,10 +471,12 @@ final stockHandlingUnitsProvider = Provider<StockHandlingUnits>((ref) => Supabas
 final handlingUnitListProvider = FutureProvider.autoDispose.family<HandlingUnitPage, ({String workspaceId, String? locationId})>(
   (ref, key) => ref.watch(stockHandlingUnitsProvider).page(key.workspaceId, locationId: key.locationId),
   retry: (_, _) => null,
+  name: 'handlingUnitListProvider',
 );
 
 /// #4435 -- one unit with its content.
 final handlingUnitProvider = FutureProvider.autoDispose.family<HandlingUnitDetail?, ({String workspaceId, String unitId})>(
   (ref, key) => ref.watch(stockHandlingUnitsProvider).unit(key.workspaceId, key.unitId),
   retry: (_, _) => null,
+  name: 'handlingUnitProvider',
 );

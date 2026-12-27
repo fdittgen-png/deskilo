@@ -124,6 +124,7 @@ Future<Map<String, Profile>> memberProfiles(Ref ref) async {
 /// The profiles of the active workspace's members by user id, as the server sends them. A page reads
 /// [memberProfilesProvider]; what is printed or sent reads memberProfilesAsSentProvider.
 Future<Map<String, Profile>> _readMemberProfiles(Ref ref) async {
+  final repository = ref.watch(memberProfileRepositoryProvider);
   final members = await ref.watch(workspaceMembersProvider.future);
   // A managed member (#962) has no account and therefore no profile;
   // its empty user id must never reach the query, where PostgREST
@@ -132,9 +133,7 @@ Future<Map<String, Profile>> _readMemberProfiles(Ref ref) async {
   if (ids.isEmpty) return const {};
   // #1833 — asked as members of the space these ids came from: what the
   // caller may read of a person depends on their rights in THAT space.
-  final profiles = await ref
-      .watch(memberProfileRepositoryProvider)
-      .fetchProfiles(members.first.workspaceId, ids);
+  final profiles = await repository.fetchProfiles(members.first.workspaceId, ids);
   return {for (final p in profiles) p.id: p};
 }
 
@@ -143,14 +142,14 @@ final _filmedNamesProvider = FutureProvider.autoDispose<Map<String, String>>((re
   // a document reads it once and listens to nothing: it stays until filming ends
   if (ref.watch(recordingPrivacyProvider)) ref.keepAlive();
   return _readMemberNames(ref);
-});
+}, name: '_filmedNamesProvider');
 
 /// The members' profiles as sent, read only while the app is being filmed.
 final _filmedProfilesProvider = FutureProvider.autoDispose<Map<String, Profile>>((ref) {
   // as the names above
   if (ref.watch(recordingPrivacyProvider)) ref.keepAlive();
   return _readMemberProfiles(ref);
-});
+}, name: '_filmedProfilesProvider');
 
 /// The reads of the members' names, those of the pages and those as sent. An action that asks for the names again, a
 /// Retry or a member just added, invalidates them all: each keeps its answer, a failure too.
@@ -188,7 +187,7 @@ final memberProfileOnceProvider = FutureProvider.autoDispose.family<Profile?, St
   if (member == null || member.userId.isEmpty) return null;
   final profile = (await repository.fetchProfiles(member.workspaceId, [member.userId])).firstOrNull;
   return profile == null || !recording ? profile : recordingProfile(profile);
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'memberProfileOnceProvider');
 
 /// #3853 — the name of the member whose account is [userId] in the active
 /// workspace, as the names above print it; empty when no member has it.

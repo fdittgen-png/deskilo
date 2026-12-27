@@ -168,6 +168,9 @@ abstract final class HelpAnchor {
   /// What a form says when the person or company is here already, and what its two buttons do.
   static const membersAlreadyHere = 'user.members.already-here';
 
+  /// What one person is to the business: the roles on their page, how one is added and what stays when one ends.
+  static const membersRolesHere = 'user.members.roles-here';
+
   /// What ends with a membership, what stays, and whether the person stays a customer.
   static const membersLeaving = 'user.members.leaving';
 

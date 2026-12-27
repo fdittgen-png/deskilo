@@ -17,4 +17,5 @@ final nationalChannelAuthorisationsProvider = Provider<NationalChannelAuthorisat
 final nationalChannelIssuersProvider = FutureProvider.autoDispose<List<NationalChannelIssuer>>(
   (ref) => ref.watch(nationalChannelAuthorisationsProvider).issuers(),
   retry: (_, _) => null,
+  name: 'nationalChannelIssuersProvider',
 );
