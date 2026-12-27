@@ -108,6 +108,7 @@ void main() {
       subscribes: real.subscribes,
       accessoryCents: real.accessoryCents,
       dealsOn: real.dealsOn,
+      months: real.months,
     );
     final member = f.workspaces.otherMembers.firstWhere((m) => m.id == 'member-2');
     final pct = member.subscriptionPct;

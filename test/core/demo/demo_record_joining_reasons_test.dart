@@ -125,13 +125,13 @@ void main() {
 
   test('the numbers of the customers follow the number of the last member', () async {
     final members = await look.read(workspaceRepositoryProvider).fetchMembers(ws);
-    expect(([for (final m in members) m.memberNumber]..sort()).last, 'M-0008');
+    expect(([for (final m in members) m.memberNumber]..sort()).last, 'M-0009');
     final ids = {for (final m in members) m.id};
     final customers = [for (final c in await look.read(billingCustomerRepositoryProvider).fetch(ws)) c.subjectId];
     // whoever is a member too keeps the number of the member
     final first = customers.takeWhile((id) => !ids.contains(id)).take(2).toList();
     final seen = await joinings.preview(ws, one: first.first, other: first.last);
-    expect(seen.numbers, {first.first: 'M-0009', first.last: 'M-0010'});
+    expect(seen.numbers, {first.first: 'M-0010', first.last: 'M-0011'});
   });
 
   test('a list of a class the desk wrote names who stays, and again who went after a separation', () async {

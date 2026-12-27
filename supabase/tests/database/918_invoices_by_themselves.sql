@@ -9,7 +9,7 @@
 --  * the day is that of the business, in Auckland and in New York;
 --  * the use of the month that is over comes at night for a month that ended since the business started, and for an earlier one
 --    only when whoever issues invoices starts the run;
---  * what was not issued is read by whoever issues invoices, and goes with the person it is about. Rolled back.
+--  * what was not issued is read by whoever issues invoices, and stays when the person leaves. Rolled back.
 begin;
 select plan(81);
 
@@ -241,7 +241,8 @@ create trigger synthetic_failure before insert on public.invoices for each row
   when (new.member_id = '00000000-0000-4000-8000-000056190262') execute function pg_temp.fails('XX000');
 select is(pg_temp.night() || ' ' || pg_temp.refusals(101), '4 262 subscription server_fault XX000', 'a fault of the server at one customer stops nobody else');
 update public.members set status = 'exited' where id = pg_temp.u(262);
-select is(pg_temp.refusals(101), '', 'what was not issued goes with the person who leaves');
+select is(pg_temp.refusals(101), '262 subscription server_fault XX000', 'what was not issued for a month they were there in stays when they leave');
+delete from public.billing_refusals where member_id = pg_temp.u(262);
 -- the days before the month raised on the last day of a month, after the run: the month that begins is not lost
 select is((select string_agg(p, ' ' order by p) from (select public.billing_periods_due('2027-02-01', 28, '2027-01-31') p
                                            union select public.billing_periods_due('2027-02-01', least(28, 0), '2027-01-31')) x),

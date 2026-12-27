@@ -3,6 +3,7 @@
 // #2585 — preview_invoice is decoded strictly: no fabricated empty invoice,
 // zero total, or truncated money.
 import 'package:deskilo/features/money/data/invoice_preview_decoder.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -62,6 +63,21 @@ void main() {
     expect(p.totalCents, 1500);
   });
 
+  test('who left and still owes the month: the last day, the part that may be invoiced, and a bill not read', () {
+    final month = decodeMonthPreviews({
+      'members': <Object?>[],
+      'left': [
+        {'member_id': 'a', 'name': 'Anna Berg', 'until': '2026-11-14', 'kind': 'full', 'lines': [line()], 'total_cents': 1500},
+        {'member_id': 'b', 'name': 'Ben Holm', 'until': null, 'kind': 'usage', 'failed': true},
+      ],
+    });
+    expect([for (final l in month.left) (l.memberId, l.name, l.until, l.kind, l.bill?.totalCents)], [
+      ('a', 'Anna Berg', DateTime(2026, 11, 14), InvoiceKind.full, 1500),
+      ('b', 'Ben Holm', null, InvoiceKind.usage, null),
+    ]);
+    expect(() => decodeMonthPreviews({'members': <Object?>[], 'left': 'x'}), shape);
+  });
+
   test('the month: who has a bill, who failed, and a malformed bill that fails its own person only', () {
     final month = decodeMonthPreviews({
       'members': [
@@ -73,6 +89,7 @@ void main() {
     expect(month.bills.keys, ['a']);
     expect(month.bills['a']!.totalCents, 1500);
     expect(month.failed, {'b', 'c'});
+    expect(month.left, isEmpty, reason: 'a server from before names nobody who left');
     final nobody = decodeMonthPreviews({'members': <Object?>[]});
     expect(nobody.bills, isEmpty);
     expect(nobody.failed, isEmpty);

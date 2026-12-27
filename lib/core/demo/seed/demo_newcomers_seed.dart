@@ -12,7 +12,11 @@
 // #4860 — every charge is a tariff the space holds, at its price: the pack
 // is the package /billing lists, a half day of the meeting room is the
 // room's own half-day price (0057, set on the plan).
-// Neither has an earlier month, a payment of the month, a reminder or a
+// Beside them Iris Moreau, who took the half plan for one month and left on
+// the 18th of it: her one month is still to invoice, at the plan of its first
+// day, and no month after it. She is a private customer the owner manages,
+// with her address on file, so nothing stops her invoice. She booked nothing.
+// None of them has an earlier month, a payment of the month, a reminder or a
 // receivable until the month is invoiced.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -21,6 +25,8 @@ import 'package:meta/meta.dart';
 import '../../../features/money/domain/statement.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
+import '../../time/clock.dart' show FixedClock;
+import '../data/demo_member_months.dart';
 import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/money/demo_issuing.dart';
@@ -39,6 +45,14 @@ const demoStudioNord = 'member-6';
 @visibleForTesting
 const demoFaridHaddad = 'member-7';
 
+/// Who left last month and still owes that month.
+@visibleForTesting
+const demoIrisMoreau = 'member-8';
+
+/// The day of last month that was her last one as a member.
+@visibleForTesting
+const demoIrisLastDay = 18;
+
 /// The package Farid bought, paid and then had credited back when he
 /// released it: the space's 5-day pack, as /billing lists it.
 @visibleForTesting
@@ -52,7 +66,7 @@ typedef _Tariffs = ({
 
 String _period(DateTime d) => yearMonth(d.year, d.month);
 
-/// The two newcomers: their memberships, their month's bookings and what
+/// The two newcomers and who left again: their memberships, their month's bookings and what
 /// they were charged and paid. Seeded after the history, which has no month
 /// of theirs.
 void seedDemoNewcomers(
@@ -79,8 +93,18 @@ void seedDemoNewcomers(
 }
 
 void _people(FakeWorkspaceRepository workspaces, DateTime now) {
+  // whoever leaves during the visit leaves on the Demo's day
+  workspaces.termClock = FixedClock(now);
   final joined = DateTime(now.year, now.month - 1, 2);
   const nord = PersonalInfo(company: 'Studio Nord');
+  final iris = PersonalInfo(
+    firstName: 'Iris',
+    lastName: 'Moreau',
+    street: '6 impasse des Cerisiers',
+    postalCode: '34120',
+    city: 'Pézenas',
+    countryCode: workspaces.workspaces.first.countryCode,
+  );
   workspaces.otherMembers.addAll([
     Member(
       id: demoStudioNord,
@@ -105,9 +129,24 @@ void _people(FakeWorkspaceRepository workspaces, DateTime now) {
       subscriptionPct: 0,
       joinedAt: joined,
     ),
+    Member(
+      id: demoIrisMoreau,
+      workspaceId: 'ws-1',
+      userId: '',
+      isAdmin: false,
+      isOwner: false,
+      status: MemberStatus.exited,
+      subscriptionPct: 50,
+      joinedAt: joined,
+      managedIdentity: iris,
+      managedName: 'Iris Moreau',
+    ),
   ]);
+  workspaces.managedIdentities[demoIrisMoreau] = iris;
+  workspaces.membersLeftOn[demoIrisMoreau] = DateTime(now.year, now.month - 1, demoIrisLastDay);
   workspaces.managedIdentities[demoStudioNord] = nord;
   workspaces.memberNames
+    ..[demoIrisMoreau] = 'Iris Moreau'
     ..[demoStudioNord] = 'Studio Nord'
     ..[demoFaridHaddad] = 'Farid Haddad';
   workspaces.memberEmails[demoFaridHaddad] = 'farid.haddad@example.test';
@@ -153,8 +192,7 @@ void _runs(DemoMoney money, FakeWorkspaceRepository workspaces) {
             (
               id: m.id,
               joinedAt: m.joinedAt,
-              active: m.status == MemberStatus.active,
-              paused: m.status == MemberStatus.paused,
+              billable: (period, kind) => DemoMemberMonths(workspaces).billableIn(m.id, period, kind),
             ),
       ],
       name: (id) => workspaces.memberNames[id] ?? '',

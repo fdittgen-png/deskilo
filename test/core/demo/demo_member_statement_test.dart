@@ -192,7 +192,11 @@ void main() {
                   .where((b) => b.fromPct < pct && pct <= b.toPct)
                   .firstOrNull;
               final ledger = _ledgerOf(s.money, member.id, period);
-              if (ledger != 0 || (band?.feeCents ?? 0) != 0) withLedger++;
+              // no fee for a month that began after they left
+              final left = s.workspaces.membersLeftOn[member.id];
+              final gone = left != null && period.compareTo(yearMonth(left.year, left.month)) > 0;
+              final fee = gone ? 0 : band?.feeCents ?? 0;
+              if (ledger != 0 || fee != 0) withLedger++;
               // The count itself is pinned by hand below (#3314); here the
               // arithmetic around it.
               final used = st.usedHalfDays;

@@ -23,7 +23,7 @@ AS $function$
            jsonb_build_object(
              'id', le.id, 'member_id', le.member_id, 'amount_cents', le.amount_cents,
              'payer', coalesce(nullif(m.managed_name, ''),
-                               (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), ''),
+                               (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id and not public.member_profile_closed(m.id)), ''),
              'paid_on', coalesce(le.occurred_on, public.book_local_day(le.workspace_id, le.created_at)),
              'invoice_numbers', coalesce((select jsonb_agg(i.number order by i.issued_at nulls last, i.number)
                                             from public.invoice_match_payments imp

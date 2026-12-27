@@ -20,6 +20,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../../time/zone_database.dart';
 import '../accessory_repository.dart';
 import '../credit_repository.dart';
+import '../demo_member_months.dart';
 import '../demo_money.dart';
 import '../reservation_repository.dart';
 import '../workspace_repository.dart';
@@ -29,7 +30,8 @@ import 'demo_charge_fixture.dart';
 /// asking, the open days of a month, the half-days a member's reservations
 /// used and the half-days their credits covered, what the accessories of the
 /// seats they used cost and whether deals apply; #4944 -- and whether the
-/// member holds a subscription that month, as the space's charge fixture says.
+/// member holds a subscription that month, as the space's charge fixture says;
+/// and which months of theirs may be invoiced, whoever left included.
 typedef DemoStatementSource = ({
   Member? Function(String memberId) member,
   Member? Function() caller,
@@ -39,6 +41,7 @@ typedef DemoStatementSource = ({
   bool Function(String memberId, String period) subscribes,
   int Function(String memberId, String period) accessoryCents,
   bool Function() dealsOn,
+  DemoMemberMonths months,
 });
 
 /// The half-day boundary the server falls back to (`half_boundary_minutes`,
@@ -107,6 +110,7 @@ DemoStatementSource demoStatementSource(
   }
 
   return (
+    months: DemoMemberMonths(workspaces),
     member: memberOf,
     caller: () => memberOf(actor()),
     openDays: (period) {
@@ -191,7 +195,8 @@ Statement demoMemberStatement(
       .firstOrNull;
   // The deal that holds for the month goes before the band, while deals are switched on.
   final deal = source.dealsOn() ? demoDealIn(m, memberId, DateTime.parse('$period-01')) : null;
-  final fee = pct == 0 ? 0 : deal?.feeCents ?? band?.feeCents ?? 0;
+  // Nobody owes a fee for a month that began after they left, or in the pause they left from.
+  final fee = pct == 0 || source.months.withoutFee(memberId, period) ? 0 : deal?.feeCents ?? band?.feeCents ?? 0;
   final rate = pct == 0 ? 0 : deal?.overageFeeCents ?? band?.overageFeeCents ?? 0;
   final accessories = (source.accessoryCents(memberId, period) * (100 - (deal?.discountPercent ?? 0)) / 100).round();
   final openDays = source.openDays(period);

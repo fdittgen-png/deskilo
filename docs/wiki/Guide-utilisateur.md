@@ -7761,6 +7761,7 @@ Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si v
 
 **Bon à savoir**
 
+- **Le dernier mois est encore facturé.** Qui part est facturé pour le mois de son dernier jour : la formule qu'il avait le premier jour de ce mois, pour le mois entier, et l'utilisation telle que réservée. Qui part le premier d'un mois doit ce mois ; qui était en pause le premier ne doit que l'utilisation. Les mois suivants ne sont pas facturés. Une fois le mois terminé, la personne figure dans [Facturer le mois](#facturer-le-mois) jusqu'à ce qu'il soit facturé ; s'il manque des informations, la liste le dit.
 - Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
 - La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
 - Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
@@ -9420,6 +9421,7 @@ Le mois qui vient de s'achever a des clients encore à facturer, et vous les fac
 - Un mois dont les crédits dépassent les frais émet un avoir : l'entreprise le doit, et il attend dans **Rembourser les avoirs**.
 - Une information qui manque à votre entreprise est dite une seule fois, en haut, avec un seul **Compléter** ; rien n'est émis tant qu'elle manque.
 - Ce qui n'a pas été fait reste dans **À faire**, et **Réessayer pour celles-ci** réessaie sans rien émettre deux fois.
+- Qui est parti figure aussi dans la liste, avec « Était membre jusqu'en » et le mois, jusqu'à ce que son dernier mois soit facturé. Ce qui est facturé pour ce mois : [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion).
 - **Voir la proforma** montre la facture d'un client avant qu'elle n'existe.
 
 **Voir aussi:** [L'écran Facturation](#lécran-facturation) · [Rembourser un avoir](#rembourser-un-avoir)
@@ -9444,6 +9446,7 @@ Vous facturez un membre pour un mois.
 
 - Les factures sont dérivées des données suivies et ne se composent pas à la main. La dernière ligne est le **Solde**.
 - Un mois ne peut être facturé qu'une fois par membre, et un mois encore en cours vous avertit que les positions peuvent changer.
+- Vous pouvez choisir une personne partie pour les mois où elle était membre. Les mois suivants ne sont pas facturés ici : faites-lui une [facture de biens ou de services](#une-facture-client-sans-mois).
 - Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être un État membre de l'Union européenne, le Royaume-Uni, la Suisse ou le Canada).
 - Dans cette version, l'émission dans l'app est disponible pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
 - Une facture émise est signée et immuable.

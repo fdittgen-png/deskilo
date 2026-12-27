@@ -268,6 +268,7 @@ Jemand verlässt Ihren Space. Sie beenden die Mitgliedschaft und entscheiden, ob
 
 **Gut zu wissen**
 
+- **Der letzte Monat wird noch berechnet.** Wer geht, erhält eine Rechnung für den Monat des letzten Tages: den Tarif, der am ersten Tag dieses Monats galt, für den ganzen Monat, und die Nutzung wie gebucht. Wer am Ersten eines Monats geht, schuldet diesen Monat; wer am Ersten pausiert war, schuldet nur die Nutzung. Spätere Monate werden nicht berechnet. Ist der Monat vorbei, steht die Person unter [Den Monat abrechnen](help:user.invoicing.month), bis er berechnet ist; fehlen Angaben, sagt es die Liste.
 - Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 - Die Frage erscheint, wenn **Rechnungskunden** eingeschaltet ist und Sie sowohl die Mitglieder als auch die Rechnungskunden verwalten dürfen. Wer schon Kunde ist, bleibt es, und die Aufgabe sagt es. Ein Kunde hat keinen Zugang zum Space und kann nichts buchen.
 - Verlangt Ihr Space dafür eine Bestätigung, bleibt die Person bis zur Entscheidung Mitglied. Ihre Wahl wartet mit der Anfrage; wird die Anfrage abgelehnt, entfällt sie.

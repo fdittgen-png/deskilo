@@ -197,8 +197,8 @@ void main() {
   Future<DemoMoney> openMonth(WidgetTester tester, double width, {required int now}) async {
     final money = DemoMoney();
     List<ToInvoiceEntry> entries(int numa) => [
-      (memberId: 'numa', name: 'Numa', totalCents: numa, kind: InvoiceKind.full),
-      (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full),
+      (memberId: 'numa', name: 'Numa', totalCents: numa, kind: InvoiceKind.full, wasMember: null),
+      (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full, wasMember: null),
     ];
     for (final id in ['numa', 'ben']) {
       money.ledger.add(

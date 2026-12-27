@@ -268,6 +268,7 @@ Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si v
 
 **Bon à savoir**
 
+- **Le dernier mois est encore facturé.** Qui part est facturé pour le mois de son dernier jour : la formule qu'il avait le premier jour de ce mois, pour le mois entier, et l'utilisation telle que réservée. Qui part le premier d'un mois doit ce mois ; qui était en pause le premier ne doit que l'utilisation. Les mois suivants ne sont pas facturés. Une fois le mois terminé, la personne figure dans [Facturer le mois](help:user.invoicing.month) jusqu'à ce qu'il soit facturé ; s'il manque des informations, la liste le dit.
 - Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 - La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
 - Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.

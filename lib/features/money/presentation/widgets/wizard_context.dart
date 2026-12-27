@@ -19,6 +19,7 @@ import '../../application/receivables.dart';
 import '../../application/reminder_queue.dart';
 import '../../application/unassigned_money.dart';
 import '../../domain/billing_rules.dart';
+import '../../domain/invoice_queries.dart' show LeftMonth;
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/invoicing_wizard_providers.dart';
 import '../../providers/money_providers.dart';
@@ -44,6 +45,7 @@ class WizardContext {
     required this.reminds,
     required this.events,
     required this.previews,
+    required this.left,
     required this.reads,
     required this.retry,
     required this.issuingEnabled,
@@ -69,6 +71,9 @@ class WizardContext {
   final List<WizardRemindItem> reminds;
   final List<WorkspaceEvent> events;
   final Map<String, ({List<InvoiceLine> lines, int totalCents})> previews;
+
+  /// Who left and may still be invoiced for [period].
+  final List<LeftMonth> left;
 
   /// #3680 — whether the lists answered: a step lists or says "nothing to
   /// do" only then; [standIn] shows the progress or the failure instead.
@@ -99,6 +104,7 @@ class WizardContext {
         invoices: invoices,
         period: period,
         kind: kind,
+        left: left,
       );
 
   List<Invoice> get issued => issuedForRun(invoices, period, kind);
@@ -153,7 +159,8 @@ class WizardContext {
         today,
       ),
       events: events.value ?? const [], // empty-ok: steps wait for `reads`
-      previews: previews.value ?? const {}, // empty-ok: steps wait for `reads`
+      previews: previews.value?.bills ?? const {}, // empty-ok: steps wait for `reads`
+      left: previews.value?.left ?? const [], // empty-ok: steps wait for `reads`
       reads: ReadsAnswer.of(
         [members, names, invoices, matches, reminders, events, previews, rules, transmissions, unassigned],
       ),

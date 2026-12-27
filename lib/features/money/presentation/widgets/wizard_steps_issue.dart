@@ -21,6 +21,7 @@ import '../../providers/money_providers.dart';
 import '../invoice_actions.dart';
 import '../period_label.dart';
 import '../report_strings_l10n.dart';
+import '../was_member_text.dart';
 import 'command_unknown_dialog.dart';
 import 'linked_delivery.dart';
 import 'wizard_context.dart';
@@ -244,7 +245,7 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
             child: item.done
                 ? ListTile(
                     leading: const Icon(Icons.check_circle_outline),
-                    title: Text(item.memberName),
+                    title: Text(nameWithWasMember(context, item.memberName, item.wasMember)),
                     subtitle: Text(
                       l10n.wizardIssuedChip(item.issued!.number),
                       key: ValueKey('wizard-issued-${item.memberId}'),
@@ -260,7 +261,7 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
                         : (on) => setState(() => on ?? false
                             ? _skipped.remove(item.memberId)
                             : _skipped.add(item.memberId)),
-                    title: Text(item.memberName),
+                    title: Text(nameWithWasMember(context, item.memberName, item.wasMember)),
                     // #5002 -- each line as an invoice words it, equal ones once with their count
                     subtitle: Text(_linesText(context, item.lines, wiz.period)),
                     secondary: Text(wiz.currency.formatMinor(item.totalCents),

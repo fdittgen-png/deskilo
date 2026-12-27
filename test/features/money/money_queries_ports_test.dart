@@ -65,7 +65,7 @@ class _InvoiceReads implements InvoiceQueries {
     required List<String> memberIds,
   }) async {
     calls.add('month:${memberIds.join(',')}:$period');
-    return (bills: const <String, InvoicePreview>{}, failed: const <String>{});
+    return (bills: const <String, InvoicePreview>{}, failed: const <String>{}, left: const <LeftMonth>[]);
   }
 
   @override

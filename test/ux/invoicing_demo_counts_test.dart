@@ -67,16 +67,31 @@ void main() {
     expect(find.text(demoReleasedPack.name), findsWidgets, reason: 'the pack is on /billing');
   });
 
+  testWidgets('whoever left last month stands in the month to invoice, with until when they were a member', (tester) async {
+    await pumpDemo(tester, openHub: false, size: const Size(1440, 900));
+    await _go(tester, '/invoices');
+    await openInvoicingTodo(tester);
+    await tester.tap(find.byKey(const ValueKey('invoicing-todo-invoiceTheMonth')));
+    await _settle(tester);
+    expect(
+      _texts('invoice-month-line-$demoIrisMoreau').join(' '),
+      allOf(contains('Iris Moreau'), contains('Was a member until')),
+    );
+    expect(find.byKey(const ValueKey('invoice-month-fix-$demoIrisMoreau')), findsNothing, reason: 'her address is on file');
+  });
+
   testWidgets('/invoices says the month\'s invoice and its credit note apart, '
       'and the wizard counts the reminders the queue lists', (tester) async {
-    await pumpDemo(tester, openHub: false, size: const Size(1440, 900));
+    final f = (await pumpDemo(tester, openHub: false, size: const Size(1440, 900))).fixture;
+    // the half plan of the year the Demo is opened in
+    final fee = f.money.feeBands.singleWhere((b) => b.fromPct < 50 && 50 <= b.toPct).feeCents;
     await _go(tester, '/invoices');
     await openInvoicingTodo(tester);
     final todo = _texts('invoicing-todo');
     expect(
       todo,
-      contains('2 customers · 1 invoice €80.00 · 1 credit note €40.00'),
-      reason: 'Studio Nord\'s invoice and Farid\'s credit note, each for what it is',
+      contains('3 customers · 2 invoices €${((8000 + fee) / 100).toStringAsFixed(2)} · 1 credit note €40.00'),
+      reason: 'the invoices of Studio Nord (€80) and of Iris, who left and owes the half plan of last month, and Farid\'s credit note, each for what it is',
     );
     expect(todo.where((t) => t.contains('credit €')), isEmpty, reason: 'nothing is netted into one credit');
     final share = todo.indexOf('Share reminders by hand');

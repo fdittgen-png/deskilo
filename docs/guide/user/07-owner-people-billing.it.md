@@ -268,6 +268,7 @@ Qualcuno lascia il Suo spazio. Lei termina la sua iscrizione e decide se continu
 
 **Da sapere**
 
+- **L'ultimo mese si fattura ancora.** A chi se ne va si fattura il mese del suo ultimo giorno: il piano che aveva il primo giorno di quel mese, per il mese intero, e l'uso come prenotato. Chi se ne va il primo di un mese deve quel mese; chi era in pausa il primo deve solo l'uso. I mesi successivi non si fatturano. Finito il mese, la persona compare in [Fatturare il mese](help:user.invoicing.month) finché non è fatturato; se mancano dati, l'elenco lo dice.
 - Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here).
 - La domanda compare quando **Clienti fatturati** è attivo e Lei può gestire sia i membri sia i clienti fatturati. Chi è già cliente lo resta, e l'attività lo dice. Un cliente non ha accesso allo spazio e non può prenotare nulla.
 - Se il Suo spazio vuole la conferma di un validatore, la persona resta membro fino alla decisione. La Sua scelta attende con la richiesta; se la richiesta viene rifiutata, decade.

@@ -211,7 +211,9 @@ void main() {
       for (final i in f.money.invoices)
         if (!issuedBefore.contains(i.id)) i.memberId: i,
     };
-    expect(issued.keys, unorderedEquals([demoStudioNord, demoFaridHaddad]));
+    expect(issued.keys, unorderedEquals([demoStudioNord, demoFaridHaddad, demoIrisMoreau]));
+    final iris = issued[demoIrisMoreau]!;
+    expect(iris.memberName, 'Iris Moreau', reason: 'who left last month is invoiced with the members');
     expect(issued[demoStudioNord]!.totalCents, 2 * demoMeetingRoomHalfDayCents, reason: 'two half days of the meeting room, at its price');
     expect(
       issued[demoFaridHaddad]!.totalCents,
@@ -225,10 +227,10 @@ void main() {
     await _home(tester);
     final afterMonth = _card(tester);
     expect(afterMonth, (
-      owed: start.owed + nord.totalCents,
-      invoiced: start.invoiced + nord.totalCents - demoReleasedPack.priceCents,
+      owed: start.owed + nord.totalCents + iris.totalCents,
+      invoiced: start.invoiced + nord.totalCents + iris.totalCents - demoReleasedPack.priceCents,
       received: start.received,
-    ), reason: 'the invoice is owed and invoiced; the credit note lowers what was invoiced, not what is owed');
+    ), reason: 'the two invoices are owed and invoiced; the credit note lowers what was invoiced, not what is owed');
     expect(
       find.text('${_en.invoicingInvoiceCount(1)} · €40.00'),
       findsOneWidget,
