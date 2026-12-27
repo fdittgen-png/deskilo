@@ -9,6 +9,7 @@ import '../../domain/business_link.dart' show NewLinkedRecord, NewLinkedRecordKi
 import '../../providers/billing_customer_providers.dart';
 import '../screens/money_view_data.dart';
 import 'billing_customer_sheet.dart';
+import 'customer_here_already.dart';
 import 'new_from_code.dart';
 
 /// A field that picks a billing customer of [workspaceId], drawn by [builder] with the way to a new one: null for whoever
@@ -35,6 +36,11 @@ class WithNewBillingCustomer extends ConsumerWidget {
     final gates = MoneyViewData.gates(ref);
     final byCode = NewByCode(ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.customer);
     NewLinkedRecord? linked;
+    final here = CustomerHereAlready(
+      ref,
+      workspaceId: workspaceId,
+      known: {for (final c in before) if (!c.archived) c.subjectId},
+    );
     final saved = await showBillingCustomerSheet(
       context,
       commands: commands,
@@ -49,15 +55,21 @@ class WithNewBillingCustomer extends ConsumerWidget {
         groups: groups,
       ),
       heard: (onStale: (_) {}, onSaved: (_) {}, onLinked: (record) => linked = record),
+      take: here.take,
     );
-    if (!saved || !context.mounted) return;
+    if (!context.mounted) return;
+    final taken = saved ? null : await here.settled(context);
+    if ((!saved && taken == null) || !context.mounted) return;
     ref.invalidate(billingCustomersProvider(workspaceId));
     final known = {for (final c in before) c.subjectId};
     final after = await ref.read(billingCustomersProvider(workspaceId).future);
     // the one of a code may have been here before
     final fromCode = linked;
     final made = after
-        .where((c) => fromCode == null ? !known.contains(c.subjectId) : c.subjectId == fromCode.recordId)
+        .where((c) => switch (taken ?? fromCode?.recordId) {
+          final id? => c.subjectId == id,
+          null => !known.contains(c.subjectId),
+        })
         .firstOrNull;
     if (fromCode != null && context.mounted) byCode.tell(context, fromCode);
     if (made != null && context.mounted) onMade(made);

@@ -27,6 +27,7 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../features/workspace/providers/same_person_providers.dart';
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -64,6 +65,7 @@ import '../seed/demo_studio_leaders.dart';
 import 'demo_absences.dart';
 import 'demo_class_week.dart';
 import 'demo_money.dart';
+import 'demo_same_person.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_courses.dart';
 import 'demo_session_fees.dart';
@@ -118,6 +120,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     ),
   ),
   sessionResourceRepositoryProvider.overrideWith((ref) => _demoSessionResources(ref, money(ref))),
+  samePersonPortProvider.overrideWith(DemoSamePerson.new),
   sessionBookingPortProvider.overrideWith((ref) {
     // what a customer holds pays for the class they book: the store is there before the first booking
     ref.read(deskTasksPortProvider);

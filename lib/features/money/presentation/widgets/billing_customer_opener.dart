@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/navigation/feature_sheets.dart' show openMemberProfile;
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/business_link.dart' show NewLinkedRecord, NewLinkedRecordKind;
 import '../../providers/billing_customer_providers.dart';
@@ -16,6 +17,7 @@ import '../../providers/recorded_billing_customers.dart';
 import '../../providers/sales_policy_providers.dart';
 import '../screens/money_view_data.dart';
 import 'billing_customer_sheet.dart';
+import 'customer_here_already.dart';
 import 'new_from_code.dart';
 
 /// Opens the records of the customers of [workspaceId].
@@ -40,6 +42,11 @@ class BillingCustomerFlow {
     final filming = existing != null && _ref.read(recordingPrivacyProvider);
     String? saved;
     NewLinkedRecord? linked;
+    final here = CustomerHereAlready(
+      _ref,
+      workspaceId: workspaceId,
+      known: {for (final c in _ref.read(billingCustomersProvider(workspaceId)).settled ?? const <BillingParty>[]) c.subjectId},
+    );
     await showBillingCustomerSheet(
       context,
       commands: commands,
@@ -60,7 +67,10 @@ class BillingCustomerFlow {
         onSaved: (subjectId) => saved = subjectId,
         onLinked: (record) => linked = record,
       ),
+      take: here.take,
     );
+    // somebody who is here is opened like one just made
+    if (saved == null && context.mounted) saved = await here.settled(context);
     if (saved != null && context.mounted) {
       _ref.invalidate(billingCustomersProvider(workspaceId));
       salesPoliciesChanged(_ref.invalidate);

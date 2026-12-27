@@ -1370,6 +1370,88 @@ class AppLocalizationsDe extends AppLocalizations {
       'Standorte (nie zu den Ressourcen addiert)';
 
   @override
+  String get alreadyHereArchived => 'archiviert';
+
+  @override
+  String get alreadyHereClient => 'am Empfang bekannt';
+
+  @override
+  String alreadyHereContactAt(String company) {
+    return 'Kontakt bei $company';
+  }
+
+  @override
+  String alreadyHereContactOf(String name, String what) {
+    return '$name ist hier als Person, die ein Kontakt dieser Firma sein könnte: $what';
+  }
+
+  @override
+  String get alreadyHereCouldBe => 'Könnte dieselbe Person oder Firma sein';
+
+  @override
+  String get alreadyHereCustomer => 'in der Kundschaft';
+
+  @override
+  String alreadyHereCustomerSince(String month) {
+    return 'in der Kundschaft seit $month';
+  }
+
+  @override
+  String alreadyHereInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '1 Rechnung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alreadyHereIs(String name, String what) {
+    return '$name ist schon hier: $what';
+  }
+
+  @override
+  String get alreadyHereMember => 'Mitglied';
+
+  @override
+  String alreadyHereMemberSince(String month) {
+    return 'Mitglied seit $month';
+  }
+
+  @override
+  String get alreadyHereMore => 'Es gibt weitere ähnliche Einträge.';
+
+  @override
+  String get alreadyHereOther => 'Es ist jemand anderes';
+
+  @override
+  String get alreadyHereProbably => 'Wahrscheinlich dieselbe Person oder Firma';
+
+  @override
+  String get alreadyHereSupplier => 'Lieferant';
+
+  @override
+  String get alreadyHereTake => 'Diesen Eintrag nehmen';
+
+  @override
+  String get alreadyHereTeaches => 'unterrichtet hier';
+
+  @override
+  String get alreadyHereWasMember => 'war Mitglied';
+
+  @override
+  String alreadyHereWasMemberUntil(String month) {
+    return 'war Mitglied bis $month';
+  }
+
+  @override
+  String alreadyHereWorksFor(String name, String what) {
+    return '$name ist hier als Firma, für die die Person arbeiten könnte: $what';
+  }
+
+  @override
   String get amenityDock => 'Dockingstation';
 
   @override

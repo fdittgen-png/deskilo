@@ -1,0 +1,151 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The form of a new customer shows who is here already, and taking them makes no second record.
+import 'dart:async';
+
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/presentation/widgets/new_billing_customer.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/workspace/domain/same_person.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/same_person_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/already_here_port.dart';
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+import '../../helpers/test_workspace_context.dart';
+
+Finder _key(String key) => find.byKey(ValueKey(key));
+
+void main() {
+  late FakeBillingCustomerRepository customers;
+  late RecordedSamePerson port;
+  BillingParty? made;
+
+  /// Opens the form from a field that picks a customer; gives the id of the customer who is here.
+  Future<String> open(WidgetTester tester, {double width = 390}) async {
+    customers = FakeBillingCustomerRepository()
+      ..seed('ws-1', const BillingParty(subjectId: 'c-1', draft: BillingPartyDraft(firstName: 'Sophie', lastName: 'Martin'), revision: 1));
+    made = null;
+    port = RecordedSamePerson();
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: WithNewBillingCustomer(
+          workspaceId: 'ws-1',
+          onMade: (c) => made = c,
+          // the field itself shows the customers, so their list is alive while the form is open
+          builder: (add) => Consumer(
+            builder: (_, ref, _) {
+              ref.watch(billingCustomersProvider('ws-1'));
+              return TextButton(onPressed: add, child: const Text('add'));
+            },
+          ),
+        ),
+      ),
+      size: Size(width, 3000),
+      overrides: [
+        ...standardTestOverrides(),
+        testReadyWorkspaceContext(),
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.billingCustomers}),
+        mayManageBillingCustomersProvider.overrideWithValue(true),
+        billingCustomerRepositoryProvider.overrideWithValue(customers),
+        samePersonPortProvider.overrideWithValue(port),
+      ],
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('add'));
+    await tester.pumpAndSettle();
+    return customers.of('ws-1').first.subjectId;
+  }
+
+  /// Types [text] in the field [key] and leaves it.
+  Future<void> leave(WidgetTester tester, String key, String text) async {
+    await tester.enterText(_key(key), text);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> press(WidgetTester tester, String key) async {
+    await tester.ensureVisible(_key(key));
+    await tester.tap(_key(key));
+    await tester.pumpAndSettle();
+  }
+
+  for (final width in const [390.0, 768.0, 1440.0]) {
+    testWidgets('the same e-mail address shows who is here, and taking them makes no second record, at $width',
+        (tester) async {
+      final id = await open(tester, width: width);
+      final before = customers.of('ws-1').length;
+      port.hits = [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email', since: DateTime(2026, 3), invoices: 3)];
+      await leave(tester, 'billing-customer-email', 'sophie@example.org');
+      expect(find.text('Sophie Martin is here already: customer since March 2026, 3 invoices'), findsOneWidget);
+      expect(find.text('Probably the same'), findsOneWidget);
+      await press(tester, 'already-here-take-$id');
+      expect(_key('billing-customer-save'), findsNothing);
+      expect(made?.subjectId, id);
+      expect(customers.of('ws-1').length, before);
+    });
+  }
+
+  testWidgets('"It is somebody else" is written for the new record, again with the same request id', (tester) async {
+    final id = await open(tester);
+    port
+      ..hits = [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email')]
+      ..tellFailures = 1;
+    await leave(tester, 'billing-customer-email', 'sophie@example.org');
+    await press(tester, 'already-here-other-$id');
+    expect(_key('already-here-$id'), findsNothing);
+    await leave(tester, 'billing-customer-company', 'Atelier Nord');
+    expect(_key('already-here-$id'), findsNothing);
+    await press(tester, 'billing-customer-save');
+    expect(made, isNotNull);
+    expect(made!.subjectId, isNot(id));
+    expect(port.told, hasLength(2));
+    expect(port.told.map((t) => t.requestId).toSet(), hasLength(1));
+    expect(port.told.last.id, made!.subjectId);
+    expect(port.told.last.others, [id]);
+  });
+
+  testWidgets('no hit and a failed question say nothing, and the next field asks again', (tester) async {
+    final id = await open(tester);
+    await leave(tester, 'billing-customer-email', 'nobody@example.org');
+    expect(port.asked, hasLength(1));
+    expect(find.text('Take this one'), findsNothing);
+    port
+      ..fails = true
+      ..hits = [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'phone')];
+    await leave(tester, 'billing-customer-phone', '0612345678');
+    expect(tester.takeException(), isNull);
+    expect(_key('already-here-$id'), findsNothing);
+    port.fails = false;
+    await leave(tester, 'billing-customer-last-name', 'Martin');
+    expect(_key('already-here-$id'), findsOneWidget);
+  });
+
+  testWidgets('an answer that comes after a newer question is dropped', (tester) async {
+    final id = await open(tester);
+    final late = port.holdNext = Completer<SamePersonAnswer>();
+    await leave(tester, 'billing-customer-email', 'sophie@example.org');
+    await leave(tester, 'billing-customer-email', 'other@example.org');
+    late.complete((hits: [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email')], more: false));
+    await tester.pumpAndSettle();
+    expect(_key('already-here-$id'), findsNothing);
+  });
+
+  testWidgets('a person who may work for the company is said, and cannot be taken', (tester) async {
+    final id = await open(tester);
+    port.hits = [
+      PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email', relation: PersonHitRelation.contactOf),
+    ];
+    await leave(tester, 'billing-customer-email', 'sophie@example.org');
+    expect(_key('already-here-$id'), findsOneWidget);
+    expect(_key('already-here-take-$id'), findsNothing);
+    expect(_key('already-here-other-$id'), findsNothing);
+  });
+}

@@ -1,0 +1,23 @@
+{
+  "@@locale": "es",
+  "alreadyHereIs": "{name} ya está aquí: {what}",
+  "alreadyHereWorksFor": "{name} está aquí como empresa para la que quizá trabaja la persona: {what}",
+  "alreadyHereContactOf": "{name} está aquí como persona que quizá sea un contacto de esta empresa: {what}",
+  "alreadyHereProbably": "Probablemente la misma persona o empresa",
+  "alreadyHereCouldBe": "Podría ser la misma persona o empresa",
+  "alreadyHereTake": "Usar este registro",
+  "alreadyHereOther": "Es otra persona",
+  "alreadyHereMore": "Hay más registros parecidos.",
+  "alreadyHereCustomer": "cliente",
+  "alreadyHereCustomerSince": "cliente desde {month}",
+  "alreadyHereMember": "miembro",
+  "alreadyHereMemberSince": "miembro desde {month}",
+  "alreadyHereClient": "cliente en recepción",
+  "alreadyHereWasMember": "fue miembro",
+  "alreadyHereWasMemberUntil": "fue miembro hasta {month}",
+  "alreadyHereTeaches": "enseña aquí",
+  "alreadyHereSupplier": "proveedor",
+  "alreadyHereContactAt": "contacto en {company}",
+  "alreadyHereInvoices": "{count, plural, one{1 factura} other{{count} facturas}}",
+  "alreadyHereArchived": "archivado"
+}
