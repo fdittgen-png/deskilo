@@ -142,6 +142,7 @@ final billingPartyLinksProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(billingPartyLinkRepositoryProvider).linksOf(workspaceId),
       retry: (_, _) => null,
+      name: 'billingPartyLinksProvider',
     );
 
 /// The links other businesses asked of this one, for its admin.
@@ -196,6 +197,7 @@ final linkedRentalsProvider = FutureProvider.autoDispose.family<List<LinkedRenta
 final partyLinksProvider = FutureProvider.autoDispose.family<List<PartyLink>, (String, PartyLinkKind)>(
   (ref, key) => ref.watch(partyLinkRepositoryProvider).linksOf(key.$1, key.$2),
   retry: (_, _) => null,
+  name: 'partyLinksProvider',
 );
 
 /// The teachers' and suppliers' links other businesses asked of this one, for its admin.

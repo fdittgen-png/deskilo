@@ -11,6 +11,15 @@ import 'plan_painter.dart';
 import 'schedule_board.dart';
 import 'words.dart';
 
+/// A day that counts for a project and is no task of its plan, with what it is called.
+@immutable
+class PlanMark {
+  const PlanMark(this.day, this.title);
+
+  final Day day;
+  final String title;
+}
+
 /// A project on its days: a bar for each task, a diamond for each milestone, what waits for what, and the path that decides
 /// the end. A change is planned while it is still in the hand, so the person sees what follows from it, and where the end
 /// goes, before letting go.
@@ -35,6 +44,7 @@ class PlanChart<T> extends StatefulWidget {
     required this.itemOf,
     this.deadline,
     this.promised = const {},
+    this.marks = const [],
     this.editing,
     this.onOpen,
     super.key,
@@ -55,6 +65,9 @@ class PlanChart<T> extends StatefulWidget {
 
   /// The day a milestone was first promised for, drawn hollow where that is no longer its day.
   final Map<String, Day> promised;
+
+  /// Days that count for the project but are no task of it: drawn over their day, moved by no plan.
+  final List<PlanMark> marks;
 
   /// Its [BoardEditing.apply] asks [PlanDraft.editFor] what a change is to save. Null for a plan that is only read.
   final BoardEditing<T>? editing;
@@ -153,6 +166,7 @@ class _PlanChartState<T> extends State<PlanChart<T>> {
       range: _range(before),
       deadline: widget.deadline,
       promised: widget.promised,
+      marks: widget.marks,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -196,6 +210,7 @@ class _PlanChartState<T> extends State<PlanChart<T>> {
       widget.draft.start,
       ?widget.deadline,
       ...widget.promised.values,
+      for (final mark in widget.marks) mark.day,
       for (final task in plan.tasks.values) ...[task.start, task.finish],
     ];
     final first = days.reduce((a, b) => b < a ? b : a), last = days.reduce((a, b) => b > a ? b : a);

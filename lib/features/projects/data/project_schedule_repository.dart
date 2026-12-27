@@ -7,6 +7,7 @@ import 'package:schedule_board_core/schedule_board_core.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/project_schedule.dart';
 import 'project_command.dart';
+import 'project_milestone_repository.dart' show projectMilestoneDayOf;
 
 const _context = 'project_schedule_v1';
 
@@ -35,6 +36,7 @@ class ProjectScheduleRepository {
       tasks: r.objects('tasks', _task),
       links: links.nonNulls.toList(),
       linksUnread: links.contains(null),
+      milestones: r.raw('milestones') == null ? const [] : r.objects('milestones', projectMilestoneDayOf),
     );
   }
 

@@ -12,11 +12,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentIntroToProd": "Vous êtes du côté développement. Ce que vous cochez ci-dessous est déployé vers le jumeau de production, après un aperçu de ce qui change.",
+  "deploymentIntroToProd": "Vous êtes du côté test. Ce que vous cochez ci-dessous est déployé vers le jumeau réel, après un aperçu de ce qui change.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
-  "deploymentIntroToDev": "Vous êtes du côté production. Ce que vous cochez ci-dessous est déployé vers le jumeau de développement, après un aperçu de ce qui change.",
+  "deploymentIntroToDev": "Vous êtes du côté réel. Ce que vous cochez ci-dessous est déployé vers le jumeau de test, après un aperçu de ce qui change.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
@@ -24,11 +24,11 @@
   "@deploymentNoTwin": {
     "description": "#988/#990 deployments: deploymentNoTwin"
   },
-  "deploymentNeedsProdPermission": "Déployer en production demande la permission « Déployer en production ».",
+  "deploymentNeedsProdPermission": "Déployer vers le côté réel demande la permission « Déployer vers le côté réel ».",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
-  "deploymentNeedsDevPermission": "Déployer en développement demande la permission « Déployer en développement ».",
+  "deploymentNeedsDevPermission": "Déployer vers le côté test demande la permission « Déployer vers le côté test ».",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
@@ -41,11 +41,11 @@
     "description": "#988/#990 deployments: deploymentKindConfiguration"
   },
   "deploymentRequiresList": "nécessite {entities}",
-  "deploymentToProd": "Déployer en PROD…",
+  "deploymentToProd": "Déployer vers le réel…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
-  "deploymentToDev": "Déployer en DEV…",
+  "deploymentToDev": "Déployer vers le test…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
@@ -57,11 +57,11 @@
   "@deploymentJournalEmpty": {
     "description": "#988/#990 deployments: deploymentJournalEmpty"
   },
-  "deploymentDirectionToProd": "Vers la production",
+  "deploymentDirectionToProd": "Vers le côté réel",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
-  "deploymentDirectionToDev": "Vers le développement",
+  "deploymentDirectionToDev": "Vers le côté test",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
@@ -73,11 +73,11 @@
   "@deploymentRollback": {
     "description": "#988/#990 deployments: deploymentRollback"
   },
-  "deploymentPreviewToProd": "Ce qui change côté production",
+  "deploymentPreviewToProd": "Ce qui change côté réel",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPreviewToDev": "Ce qui change côté développement",
+  "deploymentPreviewToDev": "Ce qui change côté test",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },

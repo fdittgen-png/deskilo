@@ -88,13 +88,13 @@ class ProjectActions {
       _repository.setBillable(workspace, entry, billable: billable);
 
   /// Closes [project]. Null once it is closed; else nothing was changed, and this is the work that is left to invoice.
-  Future<ProjectOpenWork?> close(String workspace, String project) async {
+  Future<ProjectStaysOpen?> close(String workspace, String project) async {
     try {
       await _repository.close(workspace, project);
       return null;
     } on Object catch (e, st) {
       // what is left is an answer the page leads on from; anything else is a failure
-      if (projectOpenWork(e) case final open?) return open;
+      if (projectOpenWork(e) case final open?) return (work: open, milestones: projectWaitingMilestones(e));
       Error.throwWithStackTrace(e, st);
     }
   }

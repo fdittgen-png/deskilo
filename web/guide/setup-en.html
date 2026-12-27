@@ -1147,7 +1147,7 @@
 <li>A business that has switched the goods ledger on but has no place or item yet is shown <strong>Add your first place</strong> and <strong>Add your first item</strong> on the Stock page.</li>
 <li>Switching a function off deletes nothing: what was recorded stays and can be read again.</li>
 <li>Try it first in the Demo, where the shop keeps stock already. See <a href="#setup.features.off">Switching off deletes nothing</a>.</li>
-<li><strong>Orders with linked businesses.</strong> When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on <strong>Orders with linked businesses</strong>. The seller also needs <strong>Sales orders</strong>, and <strong>Customer quotes</strong> for quotes; the buyer <strong>Purchases</strong> and <strong>Order from suppliers</strong>. Whoever may write the order may answer. See <a href="en.html#user.money.orders.linked">Orders with linked businesses</a>.</li>
+<li><strong>Orders with linked businesses.</strong> When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on <strong>Orders with linked businesses</strong>. The seller also needs <strong>Sales orders</strong>, and <strong>Customer quotes</strong> for quotes; the buyer <strong>Purchases</strong> and <strong>Order from suppliers</strong>. Whoever may write the order may answer. See <a href="en.html#user.money.orders.linked">Orders with linked businesses</a>. What one side changes or cancels later goes to the other, which answers it: see <a href="en.html#user.money.orders.changes">When a shared order changes</a>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#setup.features.order">The order to switch things on</a> · <a href="#setup.features.dependencies">Features that need other features</a></p>
 </div></article><article class="section" id="setup.features.order" data-roles="owner coowner"><header><h3>The order to switch things on <a class="permalink" href="#setup.features.order" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>You want to avoid the day on which everything is on and nothing works. Go one process at a time, and look at each from a member's side before you move on.</p>
@@ -2081,11 +2081,11 @@
 </tr>
 <tr>
 <td>Two sides of a space</td>
-<td><strong>Deploy to development</strong>, <strong>Enter the production workspace</strong></td>
+<td><strong>Deploy to the test side</strong>, <strong>Enter the real workspace</strong></td>
 </tr>
 </tbody>
 </table>
-<p>An administrator does not hold <strong>Manage roles &amp; permissions</strong>, <strong>Configure validation policies</strong>, <strong>Edit workspace settings</strong>, <strong>Manage tariffs and billing rules</strong>, <strong>Design the documents</strong>, <strong>Manage integrations</strong>, <strong>Manage the configuration</strong> or <strong>Deploy to production</strong>. A co-owner holds all of them until you untick some. The owner always holds all of them.</p>
+<p>An administrator does not hold <strong>Manage roles &amp; permissions</strong>, <strong>Configure validation policies</strong>, <strong>Edit workspace settings</strong>, <strong>Manage tariffs and billing rules</strong>, <strong>Design the documents</strong>, <strong>Manage integrations</strong>, <strong>Manage the configuration</strong> or <strong>Deploy to the real side</strong>. A co-owner holds all of them until you untick some. The owner always holds all of them.</p>
 <blockquote class="warn"><p><strong>Careful</strong> In a new space the <strong>User</strong> card is empty. The six everyday permissions (<strong>Use the messenger</strong>, <strong>Book and use reservations</strong>, <strong>See the calendar</strong>, <strong>See the member directory</strong>, <strong>See their own account and invoices</strong>, <strong>See the shared documents</strong>) are held only through the matrix or a role. Until you tick them, a member who joins cannot open the plan. The demo shows them already ticked, which hides this. <strong>Setting up this space</strong> shows <strong>What members may do</strong> as <strong>Needed for a first booking</strong> until the <strong>User</strong> card holds <strong>Book and use reservations</strong>; it does not check the five others. Tick them for the <strong>User</strong> card, and for the <strong>Administrator</strong> card if administrators also book, then test with a second account.</p>
 </blockquote>
 <h4 class="lbl lbl-know">Good to know</h4>
@@ -2810,14 +2810,14 @@
 <ul>
 <li>A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while <strong>Customer quotes</strong> and <strong>Sales orders</strong> are on.</li>
 <li>Numbers are not wasted: a document that fails to issue takes none.</li>
-<li>The two states of a space, test and production, exist so that nothing here is tried for real; see <a href="#setup.money.dry-run">a safe dry run</a>.</li>
+<li>The two states of a space, test and real, exist so that nothing here is tried for real; see <a href="#setup.money.dry-run">a safe dry run</a>.</li>
 <li>An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.invoicing.register">The invoice register</a> · <a href="en.html#user.workspace.settings.currency-timezone">Currency and time zone</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-numbering.en.b8fa17aa9.jpg" alt="What cannot be undone"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: What cannot be undone">⤢</button></figure></div></article><article class="section no-media" id="setup.money.dry-run" data-roles="owner"><header><h3>A safe dry run in a test space <a class="permalink" href="#setup.money.dry-run" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You rehearse the whole money routine once, with nothing real at stake.</p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>Create or open a test workspace (<strong>One test workspace</strong>, or the DEV side of a linked pair); see <a href="en.html#user.advanced.test-space">Test space</a> and <a href="en.html#user.advanced.environments">Environments</a>.</li>
+<li>Create or open a test workspace (<strong>One test workspace</strong>, or the test side of a linked pair); see <a href="en.html#user.advanced.test-space">Test space</a> and <a href="en.html#user.advanced.environments">Environments</a>.</li>
 <li>Enter the legal identity, the rates, the tariff and the payment instructions as you intend to run them.</li>
 <li>Invite two or three people to book a few days; add a service for one of them.</li>
 <li>Run the <a href="en.html#user.invoicing.wizard">month-close wizard</a> from start to end and read the invoice PDF.</li>
@@ -2827,7 +2827,7 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A test space watermarks every document and says it is a test; nothing is owed.</li>
-<li>Declaring a space production removes the watermark; invoices already issued keep theirs.</li>
+<li>Declaring a space real removes the watermark; invoices already issued keep theirs.</li>
 <li>The pair can pull the configuration from one side to the other, but credentials do not travel.</li>
 </ul>
 <h4 class="lbl lbl-result">Result</h4>
@@ -4090,7 +4090,7 @@
 <li>Decide whether you keep your test space as your rehearsal side or create the real space. If the space has two sides, deploy from the test side to the real one. See <a href="en.html#user.advanced.deploy">Deploy between the two sides</a>.</li>
 <li>If you create the real space instead, repeat what worked: the same country, currency and time zone, the same plan, rules, tariffs and roles. A template, a configuration transfer or a deployment between the two sides carries most of it. See <a href="en.html#user.workspace.export.space-xml">Export, import and configuration</a>.</li>
 <li>Enter your legal identity again in the real space. A template never carries it; a deployment between the two sides does, but never credentials. Check it either way.</li>
-<li>Declare the space production only when the invoices that leave it are really owed. See <a href="en.html#user.advanced.enter-environment">Enter the real side or the test side</a>.</li>
+<li>Declare the space real only when the invoices that leave it are really owed. See <a href="en.html#user.advanced.enter-environment">Enter the real side or the test side</a>.</li>
 <li>Invite five people, not fifty. See <a href="en.html#user.workspace.settings.invitation-message">The invitation message</a>.</li>
 <li>Watch their first bookings. Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/reserve">Reserve</a> and read what the <strong>Get started</strong> card still asks for.</li>
 <li>After one week, review: which question did they ask, which rule surprised them, which setting do you now want to change.</li>
@@ -4300,7 +4300,7 @@
 <td>13. Real space or deploy</td>
 <td><a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/me">Me</a></td>
 <td>1 hour</td>
-<td>Careful: production means invoices are owed</td>
+<td>Careful: real means invoices are owed</td>
 </tr>
 <tr>
 <td>14. Invite the first five</td>

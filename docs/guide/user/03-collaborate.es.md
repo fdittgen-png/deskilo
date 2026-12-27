@@ -395,7 +395,7 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 - Encuentra a las personas que han elegido ser localizables: cada persona decide en **¿Quién puede escribirme?**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
-- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
+- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **Prueba**, igual que cada conversación dentro de él.
 - Quien gestiona los miembros lee también cuántas personas del espacio no tienen cuenta: no reciben mensajes. **Invitarlas** las muestra en una lista, **Escribir un correo** abre su propio programa de correo con las direcciones en copia oculta.
 
 **Véase también:** [Solicitudes de mensaje](help:user.collaborate.message-requests)

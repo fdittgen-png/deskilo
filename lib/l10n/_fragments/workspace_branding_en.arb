@@ -55,7 +55,7 @@
   "@coloursResetDone": {
     "description": "#1289 colours screen: the reset confirmation"
   },
-  "coloursNeverTheirs": "The DesKilo mark, the colours of the seat states and the production banner are the product’s, in every space.",
+  "coloursNeverTheirs": "The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are the product’s, in every space.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },

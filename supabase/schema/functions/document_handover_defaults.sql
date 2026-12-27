@@ -9,6 +9,6 @@ AS $function$
   select case
     when p_order_type = 'return' or public.feature_effective(p_workspace_id, 'goodsDelivery') is not true then '{}'::jsonb
     when p_order_type = 'retail' then '{"delivery_mode": "counter"}'::jsonb
-    else jsonb_build_object('delivery_mode', public.setting_value(p_workspace_id, 'sales.default_delivery_mode'))
+    else jsonb_build_object('delivery_mode', public.setting_value_core(p_workspace_id, 'sales.default_delivery_mode'))
   end;
 $function$

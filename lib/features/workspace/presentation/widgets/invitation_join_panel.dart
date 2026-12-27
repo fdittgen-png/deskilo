@@ -239,8 +239,7 @@ class _InvitationJoinPanelState extends ConsumerState<InvitationJoinPanel> {
       answer.environment,
     )) {
       WorkspaceEnvironment.development => l10n.invitationEnvironmentTest,
-      WorkspaceEnvironment.production => l10n.invitationEnvironmentProduction,
-      null => null,
+      WorkspaceEnvironment.production || null => null,
     };
     return Card(
       key: const ValueKey('invitation-review'),
@@ -262,7 +261,7 @@ class _InvitationJoinPanelState extends ConsumerState<InvitationJoinPanel> {
                 style: theme.textTheme.titleLarge,
               ),
             ),
-            if (environment != null) _row(Icons.layers_outlined, environment),
+            if (environment != null) _row(Icons.science_outlined, environment),
             _row(
               Icons.dns_outlined,
               l10n.invitationServerRow(_host(check.invitation)),

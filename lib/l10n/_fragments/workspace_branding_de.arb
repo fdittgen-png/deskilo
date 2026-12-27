@@ -55,7 +55,7 @@
   "@coloursResetDone": {
     "description": "#1289 colours screen: the reset confirmation"
   },
-  "coloursNeverTheirs": "Die DesKilo-Marke, die Farben der Platzzustände und das Produktions-Banner gehören dem Produkt, in jedem Bereich.",
+  "coloursNeverTheirs": "Die DesKilo-Marke, die Farben der Platzzustände und das Band, das sagt, ob ein Bereich echt oder ein Test ist, gehören dem Produkt, in jedem Bereich.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },

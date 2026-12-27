@@ -44,11 +44,14 @@ class _Door {
       );
 
   final ProjectCommand _answers;
+
+  /// The milestones of the project, as the server answers them beside its tasks.
+  List<ProjectRow> marks = const [];
   final changes = <(String, ProjectRow)>[];
 
   Future<ProjectRow> call(String w, String op, ProjectRow data) {
     if (op != 'read') changes.add((op, data));
-    return _answers(w, op, data);
+    return _answers(w, op, data).then((read) => marks.isEmpty || op != 'read' ? read : {...read, 'milestones': marks});
   }
 
   /// Another person makes the task [waits] wait for [first], as their own form files it: by a link of [kind].
@@ -98,8 +101,9 @@ Future<_Door> _pump(
   Size size = const Size(1440, 900),
   double? textScale,
   FileSaver? save,
+  List<ProjectRow> marks = const [],
 }) async {
-  final door = _Door(ends: ends);
+  final door = _Door(ends: ends)..marks = marks;
   await pumpApp(
     tester,
     ProjectScheduleScreen(projectId: project),
@@ -176,6 +180,22 @@ void main() {
 
   Future<void> save(WidgetTester tester) async {
     await press(tester, find.byKey(const ValueKey('schedule-task-save')));
+  }
+
+  for (final (name, size) in [('wide', const Size(1440, 900)), ('phone', const Size(390, 844))]) {
+    testWidgets('$name: the milestones stand on their day and change no plan', (tester) async {
+      await _pump(
+        tester,
+        size: size,
+        marks: const [
+          {'id': 'm-1', 'title': 'Texts agreed', 'due': '2026-05-12', 'state': 'planned'},
+          {'id': 'm-2', 'title': 'Some day', 'state': 'planned'},
+        ],
+      );
+      expect(find.textContaining('Texts agreed'), findsOneWidget);
+      expect(find.textContaining('Some day'), findsNothing, reason: 'it has no day');
+      expect(find.byTooltip('Texts agreed'), name == 'wide' ? findsOneWidget : findsNothing);
+    });
   }
 
   testWidgets('the chart says when the project ends, what decides it and what has time', (tester) async {

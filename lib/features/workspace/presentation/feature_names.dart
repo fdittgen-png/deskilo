@@ -226,6 +226,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.sessionFreelanceFees => l10n.featureSessionFreelanceFeesTitle,
       WorkspaceFeature.memberAbsences => l10n.featureMemberAbsencesTitle,
       WorkspaceFeature.employees => l10n.featureEmployeesTitle,
+      WorkspaceFeature.projectMilestones => l10n.featureProjectMilestonesTitle,
       WorkspaceFeature.projectSchedule => l10n.featureProjectScheduleTitle,
       WorkspaceFeature.stockRecipes => l10n.featureStockRecipesTitle,
       WorkspaceFeature.projectTime => l10n.featureProjectTimeTitle,

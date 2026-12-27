@@ -4,6 +4,7 @@
 // importing that test file (#2601). Moved verbatim.
 
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
+import 'package:deskilo/features/auth/providers/auth_providers.dart' show sessionSourceFromAuth;
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -66,6 +67,7 @@ Future<void> show(
   FinanceOverview overview, {
   String? workspaceId,
   FakeWorkspaceRepository? workspace,
+  FakeAuthRepository? auth,
   bool settles = true,
 }) async {
   tester.view.physicalSize = const Size(800, 1400);
@@ -74,11 +76,15 @@ Future<void> show(
   final repo = FakeAccountActivityRepository()..financeOverview = overview;
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
-        auth: FakeAuthRepository.signedIn(),
-        accountActivity: repo,
-        workspace: workspace,
-      ),
+      overrides: [
+        ...standardTestOverrides(
+          auth: auth ?? FakeAuthRepository.signedIn(),
+          accountActivity: repo,
+          workspace: workspace,
+        ),
+        // who is signed in, as the app hands it to core, for a test that changes it
+        if (auth != null) sessionSourceFromAuth,
+      ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

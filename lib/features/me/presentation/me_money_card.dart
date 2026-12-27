@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/hides_again.dart';
 import '../../../core/privacy/private_values.dart';
 import '../../../core/ui/me_kit/me_card.dart';
 import '../../../core/ui/me_kit/me_says.dart';
@@ -43,9 +44,15 @@ class MeMoneyView extends ConsumerStatefulWidget {
   ConsumerState<MeMoneyView> createState() => _MeMoneyViewState();
 }
 
-class _MeMoneyViewState extends ConsumerState<MeMoneyView> {
+class _MeMoneyViewState extends ConsumerState<MeMoneyView> with HidesAgain {
   /// The eye: null follows the privacy choice; true or false is the person's choice for this view.
   bool? _shown;
+
+  @override
+  void hideAgain() {
+    // only what was shown by hand: hidden by hand stays hidden, whatever the privacy choice is
+    if (_shown ?? false) setState(() => _shown = null);
+  }
 
   @override
   Widget build(BuildContext context) {

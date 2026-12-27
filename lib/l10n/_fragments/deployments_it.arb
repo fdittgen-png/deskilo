@@ -12,11 +12,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentIntroToProd": "È sul lato sviluppo. Ciò che spunta qui sotto viene distribuito al gemello di produzione, dopo un'anteprima di ciò che cambia.",
+  "deploymentIntroToProd": "È sul lato di prova. Ciò che spunta qui sotto viene distribuito al gemello reale, dopo un'anteprima di ciò che cambia.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
-  "deploymentIntroToDev": "È sul lato produzione. Ciò che spunta qui sotto viene distribuito al gemello di sviluppo, dopo un'anteprima di ciò che cambia.",
+  "deploymentIntroToDev": "È sul lato reale. Ciò che spunta qui sotto viene distribuito al gemello di prova, dopo un'anteprima di ciò che cambia.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
@@ -24,11 +24,11 @@
   "@deploymentNoTwin": {
     "description": "#988/#990 deployments: deploymentNoTwin"
   },
-  "deploymentNeedsProdPermission": "Distribuire in produzione richiede il permesso «Distribuire in produzione».",
+  "deploymentNeedsProdPermission": "Distribuire nel lato reale richiede il permesso «Distribuire nel lato reale».",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
-  "deploymentNeedsDevPermission": "Distribuire in sviluppo richiede il permesso «Distribuire in sviluppo».",
+  "deploymentNeedsDevPermission": "Distribuire nel lato di prova richiede il permesso «Distribuire nel lato di prova».",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
@@ -41,11 +41,11 @@
     "description": "#988/#990 deployments: deploymentKindConfiguration"
   },
   "deploymentRequiresList": "richiede {entities}",
-  "deploymentToProd": "Distribuisci in PROD…",
+  "deploymentToProd": "Distribuisci in Reale…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
-  "deploymentToDev": "Distribuisci in DEV…",
+  "deploymentToDev": "Distribuisci in Prova…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
@@ -57,11 +57,11 @@
   "@deploymentJournalEmpty": {
     "description": "#988/#990 deployments: deploymentJournalEmpty"
   },
-  "deploymentDirectionToProd": "In produzione",
+  "deploymentDirectionToProd": "Al lato reale",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
-  "deploymentDirectionToDev": "In sviluppo",
+  "deploymentDirectionToDev": "Al lato di prova",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
@@ -73,11 +73,11 @@
   "@deploymentRollback": {
     "description": "#988/#990 deployments: deploymentRollback"
   },
-  "deploymentPreviewToProd": "Cosa cambia sul lato produzione",
+  "deploymentPreviewToProd": "Cosa cambia sul lato reale",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPreviewToDev": "Cosa cambia sul lato sviluppo",
+  "deploymentPreviewToDev": "Cosa cambia sul lato di prova",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },

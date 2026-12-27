@@ -2,6 +2,8 @@
   "@@locale": "es",
   "visibilityHomeHeader": "Hogar personal: {name}",
   "visibilityAskContact": "¿Quién puede ver mis datos de contacto?",
+  "visibilityContactMembership": "Los administradores de sus negocios siguen viendo lo que su membresía necesita.",
+  "visibilityContactWho": "Ver qué negocios me conocen",
   "visibilityAskWrite": "¿Quién puede escribirme?",
   "visibilityAskPublic": "¿Está publicado mi perfil público?",
   "visibilityMoreSharing": "Más ajustes para compartir",

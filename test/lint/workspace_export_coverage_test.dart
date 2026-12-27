@@ -77,6 +77,8 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'interworkspace_changes': 'a change of an order of two linked businesses, with the terms of both: a row names the document of the other business, which neither side may read. '
+      'What was agreed is in each side\'s own sales order and purchase order, which are exported whole with their tables',
   'billing_runs': 'the day through which the run that issues invoices by itself has looked: a state of this installation; '
       'another space starts on its own first day and makes up nothing',
   'billing_refusals': 'what a run could not issue yet, written again by every run and gone when it is issued: the next '

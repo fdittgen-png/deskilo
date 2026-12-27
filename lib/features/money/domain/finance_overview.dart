@@ -474,11 +474,11 @@ class FinanceOverview {
   /// on their credit notes, beyond what I owe the business that issued them.
   Map<String, int> get inMyFavourByCurrency => _openByCurrency(-1);
 
-  /// The currencies in which an invoice of mine is past its due day.
-  Set<String> overdueCurrencies(DateTime now) => {
+  /// What is still to pay on my invoices past their due day, per currency.
+  Map<String, int> overdueByCurrency(DateTime now) => _byCode([
         for (final i in payable)
-          if (i.overdueAt(now)) i.currency,
-      };
+          if (i.overdueAt(now)) (i.currency, i.remainingCents),
+      ]);
 
   factory FinanceOverview.fromJson(Map<String, dynamic> j) {
     final r = JsonReader(j, context: 'my_finances');

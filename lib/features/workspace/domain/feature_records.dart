@@ -30,6 +30,7 @@ const Set<WorkspaceFeature> featuresWithRecords = {
   WorkspaceFeature.premisesLease,
   WorkspaceFeature.priceNegotiations,
   WorkspaceFeature.privacyRecords,
+  WorkspaceFeature.projectMilestones,
   WorkspaceFeature.projectSchedule,
   WorkspaceFeature.projectTime,
   WorkspaceFeature.purchaseOrders,

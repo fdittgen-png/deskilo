@@ -7,7 +7,7 @@
   "setupOnlineTestLiveKeys": "Claves reales: el pago de un miembro carga una tarjeta real.",
   "setupOnlineTestUnverified": "Estas claves no indican si son de prueba o reales. Compruébelas en el panel del proveedor.",
   "setupOnlineTestRehearsal": "Este es un espacio de ensayo: su pago nunca abre una transacción, sean cuales sean las claves.",
-  "setupOnlineTestLimits": "Lo que esta prueba no ve: si el proveedor acepta las claves y avisa a DesKilo de que ha llegado un pago. Solo un primer pago hecho con claves de prueba en el espacio de producción lo demuestra; lo hace el operador que tiene las claves.",
+  "setupOnlineTestLimits": "Lo que esta prueba no ve: si el proveedor acepta las claves y avisa a DesKilo de que ha llegado un pago. Solo un primer pago hecho con claves de prueba en el espacio real lo demuestra; lo hace el operador que tiene las claves.",
   "setupOnlineKeyTest": "Clave de prueba",
   "setupOnlineKeyLive": "Clave real",
   "setupOnlineKeyUnknown": "Una clave de tipo desconocido",

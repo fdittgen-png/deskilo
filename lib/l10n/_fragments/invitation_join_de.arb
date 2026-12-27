@@ -11,7 +11,6 @@
   "invitationApprovalRequired": "Ein Administrator gibt neue Mitglieder frei, bevor sich der Bereich öffnet.",
   "invitationApprovalUnknown": "Ob ein Administrator freigeben muss, ist nicht bekannt.",
   "invitationEnvironmentTest": "Testbereich",
-  "invitationEnvironmentProduction": "Produktivbereich",
   "invitationJoinButton": "Bereich beitreten",
   "invitationChangeAccount": "Konto wechseln",
   "invitationCheckAnother": "Andere Einladung verwenden",

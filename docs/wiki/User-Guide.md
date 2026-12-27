@@ -382,8 +382,8 @@ You want one place that shows what comes next, what waits for you and what you o
 **Steps**
 
 1. Open [Me](https://fdittgen-png.github.io/deskilo/#/me). It starts on **Today**. **Next up** shows the booking or class that comes first, in the colour of its business, and below it the classes for which you are on a waiting list.
-2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it.
-3. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
+2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it. Tap the eye to show the sums; they hide again once you leave the app.
+3. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens. The search narrows your places by name and says how many of them it shows; when it finds none, **Look in Discover** asks for the same words there.
 4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
 <p><img src="images/user-me-home--card.en.bee5c9eb1.jpg" width="280"></p>
@@ -454,7 +454,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 
 **Meetings.** To meet people outside any business, tap **New meeting** at the top: say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
-**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
+**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to this device's calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In [My data](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
 
@@ -520,12 +520,12 @@ One account can belong to many spaces. Each space gives you a profile there: you
 1. Open [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles), or choose **Manage businesses on this server** behind the three dots of [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Read each row: the space's name, your role there and the environment it is in.
 3. Tap a row to switch to that profile. The check mark shows the **Active profile**. The app opens with it next time, on every device.
-4. To make a profile the default without switching to it, tap the star (**Use as default at startup**); tap it again to clear it.
+4. To have the app open a profile first without switching to it now, tap the house (**Open first**); it fills and says **Opens first**. Tap it again to clear it.
 5. To add one more, join or create it from [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Good to know**
 
-- A space with a test twin shows one row that opens into two choices, **Development — for trying things out** and **Production — the invoices are owed**. Tap the one you want; the check mark follows.
+- A space with a test twin shows one row that opens into two choices, **Test — for trying things out** and **Real — the invoices are owed**. Tap the one you want; the check mark follows.
 - Everything you see in the app belongs to the active space.
 - Your account, photo and language are not part of a profile: they are in Me and the same everywhere.
 
@@ -1751,7 +1751,7 @@ You want to write to someone new, or to several people at once.
 - You find people who chose to be reachable: each person decides under **Who can write to me?**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
-- A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
+- A space is listed once. When you share only its test side, its name carries the mark **Test**, and so does every conversation inside it.
 - Whoever manages the members also reads how many people of the space have no account: they get no messages. **Invite them** lists them, **Write an e-mail** opens your own mail program with their addresses as blind copies.
 
 **See also:** [Message requests](#message-requests)
@@ -2438,7 +2438,7 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
 - **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places. Even with **Nobody**, the administrators of your businesses see what your membership needs; **See which businesses know me**, under the answer, leads to the list.
 
 **See also:** [Public profile](#publish-a-public-profile) · [Who can see my data](#privacy-who-can-see-my-data)
 
@@ -3882,6 +3882,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - **Their details.** Where the record says something else than the business states about itself, it shows **Their own details are different**, with both side by side. **Use theirs** saves them in your record; nothing changes by itself. An invoice already issued keeps what it said. Bank details never come through a link: take them from the invoice. A new record you make when you confirm a link has their details at once if their administrator asked for the link; otherwise it has their name alone until their administrator agrees.
 - **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
 - **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
+- **Orders of a linked business.** At the link of a customer or a supplier, a switch takes over by itself what that business sends about orders. It is off at first: see [Take over by itself what a linked business sends](#take-over-by-itself-what-a-linked-business-sends).
 - **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
 - Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
@@ -4236,7 +4237,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 
 **Good to know**
 
-- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever.
+- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever. From then on the card says whether the two documents agree: see [When a shared order changes](#when-a-shared-order-changes).
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
@@ -4248,7 +4249,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 
 **Audience:** Administrator · Owner
 
-A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it.
+A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it. What one of them asks to change in an order you both have waits in the same place: see [When a shared order changes](#when-a-shared-order-changes).
 
 <!-- image: user-money-orders-received -->
 
@@ -4267,6 +4268,95 @@ A linked supplier sent you a quote or an order, or a linked customer ordered fro
 - **In the demo,** looking through **The owner**, a quote of Kessler Conseil that was sent twice waits in the purchase orders of Atelier du Marché.
 
 **See also:** [Orders with linked businesses](#orders-with-linked-businesses) · [Record a delivery](#record-a-delivery) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
+
+<!-- anchor: user.money.orders.changes -->
+### When a shared order changes
+
+**Audience:** Administrator · Owner
+
+A linked business and you each have your own document of the same order. When one side changes or cancels its own, the other is asked, and answers.
+
+**Steps**
+
+1. Open [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) or [Sales orders](https://fdittgen-png.github.io/deskilo/#/money/orders). What waits for your answer stands above the list, under **Sent by linked businesses**. If you belong to several businesses, **Needs you** in Me counts it among what is to decide in this one.
+2. Tap it. Your order opens, and the card with the name of the business says what is to change and why. On a purchase order the card stands above the lines.
+3. Choose **Accept**. A purchase order is changed at once. For a sales order a changed draft is made; it counts once somebody chooses **Confirm the order**.
+4. Or choose **Send back** and write why under **Your reason**. The other business reads it, and your order stays as it is.
+
+**Good to know**
+
+- **What the card says.** Both documents say the same, one side waits for the answer of the other, or the two differ and why.
+- **When you change yours.** Confirm the changed sales order as ever: the buyer is asked. For a purchase order that was sent, see [Ask a supplier to change an order](#ask-a-supplier-to-change-an-order).
+- **Cancelling and closing the rest.** Choose **Cancel the order** or **Close the rest** as ever. The other business is asked to follow and reads the reason you wrote. Asked to cancel, you choose **Cancel my order too**. That works only while nothing arrived, was delivered or is on a bill or an invoice; otherwise the order stays.
+- **In the demo,** looking through **The owner**, Kessler Conseil asks for a change of a purchase order of Atelier du Marché, the one whose number ends in 0007: 16 meditation cushions instead of 20, and a week later.
+
+**See also:** [When the two documents differ](#when-the-two-documents-differ) · [Take over by itself what a linked business sends](#take-over-by-itself-what-a-linked-business-sends) · [Sent by linked businesses](#sent-by-linked-businesses)
+
+<!-- anchor: user.money.orders.wish -->
+### Ask a supplier to change an order
+
+**Audience:** Administrator · Owner
+
+You sent an order to a linked supplier and need more, less or another day. Your order stays as it is until the supplier confirms the change.
+
+**Steps**
+
+1. Open the order in [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) and choose **Ask for a change** on the card with the name of the supplier.
+2. Change a **Quantity** or the day under **Wanted by**, take a line out with **Remove the line**, or bring one in with **Add a line**. You state no price: the prices come from the supplier.
+3. Choose **Send to …**. The card then says that your change waits for the answer.
+
+**Good to know**
+
+- **When it is accepted.** The supplier has a changed draft of its sales order. Once the supplier confirms it as you asked, your order is changed. If it confirms something else, that waits for your answer.
+- **When it is refused.** The card shows the supplier's reason, and your order stays as it is.
+- **What is no longer possible.** A quantity below what has arrived or is on a bill. A line of which something has arrived stays in the order.
+- **Another change.** While one waits, the form starts from it, and what you send then takes its place.
+
+**See also:** [When a shared order changes](#when-a-shared-order-changes) · [Record a delivery](#record-a-delivery)
+
+<!-- anchor: user.money.orders.differ -->
+### When the two documents differ
+
+**Audience:** Administrator · Owner
+
+A change was refused, or one of the two orders could not take it. The card then shows both documents and says what stands in the way, for example goods that have arrived or a bill.
+
+**Steps**
+
+1. Open the order and compare **My document** with the one of the other business.
+2. If theirs is right, choose **Take theirs**. A purchase order is changed at once; for a sales order a changed draft is made, which somebody confirms.
+3. If yours is right, choose **Send mine**. The other business is asked and answers.
+4. If one of the two is cancelled, choose **Cancel my order too**, or **Ask … to cancel too** when yours is the cancelled one.
+
+**Good to know**
+
+- **If you do nothing,** both documents stay as they are, and the card goes on saying that they differ.
+- **A button is missing.** It is there only while the step is possible. Settle the rest with the other business.
+- **In the demo,** looking through **The owner**, this is the purchase order of Atelier du Marché whose number ends in 0008: 30 exercise bands, ordered at 6.50 and confirmed by Kessler Conseil at 7.20. Each side reads the reason the other gave.
+
+**See also:** [When a shared order changes](#when-a-shared-order-changes) · [Orders with linked businesses](#orders-with-linked-businesses)
+
+<!-- anchor: user.money.orders.automatic -->
+### Take over by itself what a linked business sends
+
+**Audience:** Administrator · Owner
+
+You accept every order and every change of one linked business anyway. A switch at the link does it without anyone pressing a button.
+
+**Steps**
+
+1. Open the customer or the supplier and choose **Manage** under **Linked business**.
+2. Switch on **Take over by itself what … sends about orders**. Below it stands since when it is on and who switched it on.
+3. Switch it off in the same place whenever you like.
+
+**Good to know**
+
+- **Who may switch it.** It is off at first. For a customer you need the right **Issue invoices & match payments**, for a supplier the right **Capture supplier bills**.
+- **What is taken over.** An order that comes in becomes your draft. A supplier's change goes into your purchase order; a customer's change makes a changed draft of your sales order. A cancellation is followed. The card then says **Taken over by itself.**
+- **What waits for you.** A quote always does, and nothing is confirmed by itself. What cannot be taken over also waits, for example a change of goods that are on a bill, and everything once the person who switched it on has left or lost the right.
+- **When it ends.** It ends with the link.
+
+**See also:** [Work with a linked business](#work-with-a-linked-business) · [When a shared order changes](#when-a-shared-order-changes)
 
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services
@@ -6830,7 +6920,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 - The app keeps its own contrast. If a colour would be unreadable somewhere, it is refused and the screen names the pair.
 - Under **Room colours** you can add up to eight colours of your own for the rooms on the plan.
-- The DesKilo mark, the colours of the seat states and the production banner are never restyled.
+- The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are never restyled.
 
 **See also:** [Pattern](#pattern) · [Symbol and emblem](#symbol-and-emblem)
 
@@ -7960,7 +8050,7 @@ You want members to pay an outstanding bill online, into your own provider accou
 
 The keys come from the provider's own dashboard: **Client ID**, **Secret**, **Environment**, **Webhook ID** and **Return URL** for PayPal; **Secret key**, **Webhook signing secret** and **Return URL** for Stripe; **API key** and **Return URL** for Mollie and Wero. Keep test and live keys apart: all keys you enter must belong to the same mode.
 
-A production workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
+A real workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
 
 An installation that only rehearses payments can set `DESKILO_ALLOW_TEST_PAYMENTS=true` in the environment of its functions, so that orders open under test keys and test-mode events are processed; it must never be set on an installation that takes real payments.
 
@@ -9187,7 +9277,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Good to know**
 
-- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list.
+- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list. While **Project milestones** is on, there is a fourth: [Milestones](#milestones-and-fixed-prices).
 
 <p><img src="images/user-invoicing-project-overview.en.b6547715b.jpg" width="280"></p>
 
@@ -9286,6 +9376,34 @@ You want to know when a project can end, and which task decides it. The schedule
 - The schedule is there once **Project schedule** is on, under [Features](https://fdittgen-png.github.io/deskilo/#/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
 
 **See also:** [Run a customer project](#run-a-customer-project) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
+
+<!-- anchor: user.invoicing.project-milestones -->
+### Milestones and fixed prices
+
+**Audience:** Owner · Billing administrator
+
+You agreed with a customer what a project delivers and by when, perhaps each part for a fixed price. Milestones say how much is delivered, and put the price on an invoice once the part is done.
+
+**Steps**
+
+1. Switch on **Project milestones** under [Features](https://fdittgen-png.github.io/deskilo/#/features). A project's page then has the tab **Milestones**.
+2. Open a project, tap **Milestones**, then **Add the first milestone**.
+3. Say under **What is delivered** what it is. The day under **Due** lies within the dates of the project; you may leave it out.
+4. Give it a **Weight**, a whole number. The line below says how many percent of the project that is today.
+5. If you agreed a price, enter the **Fixed price before VAT**. Switch on **The customer accepts it** when nothing is invoiced before the customer says yes.
+6. When it is done, tap **Mark as achieved**, and later **Record acceptance** if the customer accepts it. Then tap **Review** to put the price on an invoice.
+
+**Good to know**
+
+- **How much is delivered.** The overview shows the weight of the milestones achieved against the weight of all, and which one comes next. A milestone with three times the weight counts three times as much.
+- **What the price includes.** Time recorded for a milestone with a price belongs to that price and is not billed. Switch on **Invoice it beside the price** for an hour that comes on top. When you set a price later, the app says how many open hours now belong to it.
+- **Which work it is for.** The form of new time, events and sales asks for the milestone. For work that stands, tap **Choose milestone** on its card. The choice of what goes on an invoice lists the work by milestone.
+- **Once it is on a draft or an invoice**, the price and the acceptance stay as they are. Take it off the draft to change them.
+- **Open again** takes an achievement back. **Archive** puts a milestone aside, **Restore** brings it back. **Remove** is there only while it was never achieved and no work names it.
+- **Closing the project.** While a milestone with a price waits for the customer, the project stays open and says so.
+- A milestone with a day also stands in the calendar for whoever invoices, and as a mark on the **Schedule**. The milestones you plan as tasks there are separate: they decide when the project ends.
+
+**See also:** [Run a customer project](#run-a-customer-project) · [Plan a project](#plan-a-project)
 
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice
@@ -9891,7 +10009,7 @@ You want the purchase side of the analytics: what the space spent, still owes an
 The things around the everyday work: the test side of a space and the real one, assistants, the task recorder and its guided tours, the demo, the apps on each device, and what to do when something does not work.
 
 In this chapter:
-- [A space has two sides](#a-space-has-two-sides) · [Enter a side](#enter-the-real-side-or-the-test-side) · [A test space](#what-a-test-space-is-for) · [Who may deploy](#who-may-deploy-and-enter-production) · [Deploy between the sides](#deploy-between-the-two-sides) · [Workspace status and the year archive](#workspace-status-and-the-year-archive)
+- [A space has two sides](#a-space-has-two-sides) · [Enter a side](#enter-the-real-side-or-the-test-side) · [A test space](#what-a-test-space-is-for) · [Who may deploy](#who-may-deploy-and-enter-the-real-side) · [Deploy between the sides](#deploy-between-the-two-sides) · [Workspace status and the year archive](#workspace-status-and-the-year-archive)
 - [Your own server](#run-your-own-server) · [When an installation requires a newer app](#when-an-installation-requires-a-newer-app) · [Release a new version](#release-a-new-version-the-server-first)
 - [Assistants](#assistants-what-they-are) · [Connect an assistant](#connect-an-assistant) · [Approvals](#approvals-and-confirmations-for-assistants) · [What assistants may do](#what-assistants-may-do-in-a-workspace) · [Error reports](#error-reports)
 - [The task recorder](#the-task-recorder-and-guided-tours) · [Record a task](#record-a-task) · [Review a recording](#review-edit-and-export-a-recording) · [Make a guide](#make-a-guide-from-a-recording) · [Follow a guide](#follow-a-guide) · [The circle menu](#the-circle-menu) · [Edit a guide](#edit-or-repair-a-guide) · [Privacy of recordings](#what-a-recording-keeps)
@@ -9910,14 +10028,14 @@ You want a place to try things out without touching the real bookings and invoic
 
 **Steps**
 
-1. When you create a space, keep **Create the development and production pair** ticked. Both sides belong to you from the first second.
+1. When you create a space, keep **Create the test and real pair** ticked. Both sides belong to you from the first second.
 2. Already have a space on its own? Open [Settings](https://fdittgen-png.github.io/deskilo/#/settings), go to **Governance** and tap **Create its twin**. The configuration is copied once.
 3. From then on the two sides are independent. Only a deployment moves anything from one to the other.
 
 **Good to know**
 
-- The development side is called **Development — for trying things out**. The production side is **Production — the invoices are owed**.
-- Every document printed on the development side carries a watermark, so it cannot be mistaken for a real one.
+- The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
+- Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
 - **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
@@ -9934,7 +10052,7 @@ You want to open a space on the side you need. Your account sees both sides of a
 
 1. Open [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces) and find the business.
 2. Tap **Open** for the real side, or **Open test business** for the side to practise on.
-3. Or open [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles): the pair is one card. Tap it, then **Choose an environment** between **DEV** and **PROD**.
+3. Or open [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles): the pair is one card. Tap it, then **Choose an environment** between **Test** and **Real**.
 
 **Good to know**
 
@@ -9942,7 +10060,7 @@ You want to open a space on the side you need. Your account sees both sides of a
 - A person who is a member of the real side is always a member of the test side too.
 - Bookings and invoices on the test side are for practice. **Me** marks each business that holds test data and never counts its invoices in what you owe.
 
-**See also:** [Who may deploy](#who-may-deploy-and-enter-production)
+**See also:** [Who may deploy](#who-may-deploy-and-enter-the-real-side)
 
 <!-- anchor: user.advanced.test-space -->
 ### What a test space is for
@@ -9960,17 +10078,17 @@ You are about to change prices, rules or the plan and want to see the effect fir
 **Good to know**
 
 - The **Workspace type** switch in [Settings](https://fdittgen-png.github.io/deskilo/#/settings) (under **Governance**) says which kind a space is. Only owners see it.
-- Declaring a space production asks **Declare this workspace production?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
-- Declare production only when the invoices leaving the space are really owed.
+- Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
+- Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
 - An invoice, a reminder or a purchase order you e-mail from the test side goes to you, never to the customer or the supplier. Its subject starts with [Test], and the page says so before you send it. A notification from the test side says at its start that it is a test.
 - Under the **Workspace type** switch, the test side of a pair says what it holds. **Show invented names here** replaces the names, addresses and photos on the screen with invented ones, on this side only; nothing stored changes.
-- When you invite someone, you can choose whether they also reach the production space: **Test workspace** or **Production workspace**. They join the test space either way.
+- When you invite someone, you can choose whether they also reach the real space: **Also give access to the real space**. They join the test space either way.
 
 **See also:** [A space has two sides](#a-space-has-two-sides)
 
 <!-- anchor: user.advanced.deploy-permissions -->
-### Who may deploy and enter production
+### Who may deploy and enter the real side
 
 **Audience:** Owner · Co-owner
 
@@ -9979,14 +10097,14 @@ You decide who may touch the real side. Three permissions in the role matrix con
 **Steps**
 
 1. Open [Roles](https://fdittgen-png.github.io/deskilo/#/roles).
-2. Find **Enter the production workspace**, **Deploy to development** and **Deploy to production**.
+2. Find **Enter the real workspace**, **Deploy to the test side** and **Deploy to the real side**.
 3. Switch each on for the roles that need it.
 
 **Good to know**
 
-- Owners and co-owners hold all three. Administrators hold **Deploy to development** and **Enter the production workspace**. Members hold none until you give it.
-- Whoever may deploy to production may always deploy to development.
-- A role enters the production side only while it holds **Enter the production workspace**: an invitation or a join into production is refused otherwise, and the app says why.
+- Owners and co-owners hold all three. Administrators hold **Deploy to the test side** and **Enter the real workspace**. Members hold none until you give it.
+- Whoever may deploy to the real side may always deploy to the test side.
+- A role enters the real side only while it holds **Enter the real workspace**: an invitation or a join into the real side is refused otherwise, and the app says why.
 
 **See also:** [The role matrix](#the-role-matrix) · [Deploy between the sides](#deploy-between-the-two-sides)
 
@@ -10001,9 +10119,9 @@ You settled the configuration on one side and want the other to have it.
 
 1. Stand on the side you want to write, and open [Settings](https://fdittgen-png.github.io/deskilo/#/settings) → **Governance** → [Deployment](https://fdittgen-png.github.io/deskilo/#/deployment).
 2. Tick what should travel. Entities are grouped as **Configuration**, **Master data** and **Reports**; what an entity **needs** is ticked with it.
-3. Tap **Pull from PROD…** (from the development side) or **Pull from DEV…** (from the production side).
-4. Read the preview: **What changes on the production side**, or on the development side. When both sides agree, it says **No change**.
-5. Confirm. The question names the side that is written: **Deploy into this DEV?** or **Deploy into this PROD?**
+3. Tap **Pull from Real…** (from the test side) or **Pull from Test…** (from the real side).
+4. Read the preview: **What changes on the real side**, or on the test side. When both sides agree, it says **No change**.
+5. Confirm. The question names the side that is written: **Deploy into this test business?** or **Deploy into this real business?**
 
 **Good to know**
 
@@ -10013,7 +10131,7 @@ You settled the configuration on one side and want the other to have it.
 - Members, bookings, invoices, payments, events and credentials never travel.
 - The entry only shows when the **Deployments** feature is on, the space has a twin, and you hold a deploy permission.
 
-**See also:** [Who may deploy](#who-may-deploy-and-enter-production)
+**See also:** [Who may deploy](#who-may-deploy-and-enter-the-real-side)
 
 <!-- anchor: user.advanced.status-archive -->
 ### Workspace status and the year archive
@@ -10032,7 +10150,7 @@ You want one look at what the space invoiced and collected, and a complete file 
 
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
-- A development space produces files marked DEV: they are not the real books.
+- A test space produces files marked DEV: they are not the real books.
 
 **See also:** [Workspace report](#workspace-report)
 
@@ -10601,7 +10719,7 @@ The words you meet most, and what they mean here.
 | **Kiosk** | A shared tablet at the door where people check in with a badge. |
 | **Feature** | A function the owner switches on or off for the whole space. |
 | **Role** | What a person may do in a space. Permissions are set per role. |
-| **Environment** | The development side (test) or the production side (real) of a space. |
+| **Environment** | The test side or the real side of a space. |
 | **Twin** | The other side of a pair. |
 | **Deployment** | Moving configuration from one side of a pair to the other. |
 | **Assistant** | An AI tool connected to your account, acting only as you allow. |

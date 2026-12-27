@@ -25,6 +25,8 @@ import '../providers/project_providers.dart';
 import 'project_contacts.dart';
 import 'project_editor_fields.dart';
 import 'project_editor_state.dart';
+import 'project_milestone_form.dart' show projectMilestoneTables;
+import 'project_milestone_words.dart';
 import 'project_words.dart';
 import 'project_worker_choice.dart';
 
@@ -101,6 +103,7 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
       final refusal = entriesOutsideProject(e) == null ? projectRefusalOf(e) : null;
       editor.refused = editor.refusalAt(l10n, refusal, worker: worker);
       if (projectEventChanged(e)) unawaited(savedTo(ref, const ['project_entries']));
+      if (refusal?.field == RefusedField.milestone) unawaited(savedTo(ref, projectMilestoneTables));
       if (projectClosed(e)) unawaited(savedTo(ref, const ['freelance_projects']));
       if (projectWorkerGone(e)) {
         editor.gone = worker?.doer?.member;
@@ -152,5 +155,6 @@ String _problem(AppLocalizations l10n, Object error) => switch (entriesOutsidePr
   null when entryOnDocument(error) => l10n.projectsEntryOnDocument,
   null when projectEventChanged(error) => l10n.projectsEventLogged,
   null when projectGone(error) => l10n.projectsGone,
+  null when projectRefusalOf(error)?.field == RefusedField.milestone => projectMilestoneFailureText(l10n, error),
   null => projectFailureText(l10n, error),
 };
