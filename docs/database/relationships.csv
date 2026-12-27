@@ -1267,6 +1267,9 @@ defined,public.suppliers,payment_term_profile_id,public.payment_term_profiles,id
 defined,public.suppliers,person_id,public.directory_people,id,suppliers_person_id_fkey,SET NULL,NO ACTION,true
 defined,public.suppliers,workspace_id,public.workspaces,id,suppliers_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.take_on_batches,workspace_id,public.workspaces,id,take_on_batches_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.take_on_row_remarks,reader_id,auth.users,id,take_on_row_remarks_reader_id_fkey,CASCADE,NO ACTION,true
+defined,public.take_on_row_remarks,row_id,public.take_on_rows,id,take_on_row_remarks_row_id_fkey,CASCADE,NO ACTION,true
+defined,public.take_on_row_remarks,workspace_id,public.workspaces,id,take_on_row_remarks_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.take_on_rows,workspace_id,public.workspaces,id,take_on_rows_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.take_on_rows,workspace_id batch_id,public.take_on_batches,workspace_id id,take_on_rows_workspace_id_batch_id_fkey,CASCADE,NO ACTION,true
 defined,public.tax_exemption_certificates,member_id,public.members,id,tax_exemption_certificates_member_id_fkey,CASCADE,NO ACTION,true
