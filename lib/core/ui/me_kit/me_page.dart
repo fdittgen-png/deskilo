@@ -79,6 +79,7 @@ class MePage extends StatelessWidget {
     super.key,
     required this.title,
     required this.child,
+    this.windowName,
     this.about,
     this.face,
     this.onTitle,
@@ -95,6 +96,10 @@ class MePage extends StatelessWidget {
   });
 
   final String title;
+
+  /// What the window is called where the [title] is no name of a page: a greeting holds the person's own name, which does
+  /// not belong in a browser's tabs and history.
+  final String? windowName;
 
   /// What is said quietly under the name: the day, how many there are, where a conversation takes place.
   final Widget? about;
@@ -155,7 +160,7 @@ class MePage extends StatelessWidget {
     );
     // under a shell that says the name of the page, the window hears it from there too
     final named = MePageScope.maybeOf(context)?.titled ?? true;
-    return named ? NamesPage(title, inPanel: inPanel, child: page) : page;
+    return named ? NamesPage(windowName ?? title, inPanel: inPanel, child: page) : page;
   }
 }
 
