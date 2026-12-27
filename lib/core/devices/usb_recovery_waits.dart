@@ -162,6 +162,7 @@ final recoveryWaitsStoreProvider = Provider<RecoveryWaitsStore>((ref) => const _
 final recoveryWaitsProvider = AsyncNotifierProvider<_RecoveryWaitsController, RecoveryWaits>(
   _RecoveryWaitsController.new,
   retry: (_, _) => null,
+  name: 'recoveryWaitsProvider',
 );
 
 class _RecoveryWaitsController extends AsyncNotifier<RecoveryWaits> {

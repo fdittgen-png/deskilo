@@ -226,8 +226,9 @@ select is((select count(*)::int from jsonb_each_text(public.setup_goal_missing_s
   0, 'every step a missing piece names is a step of the setup');
 
 -- ── who may ask, and a check that fails ─────────────────────────────────────────────────────────────────
-select matches(pg_temp.says(2, format('select public.setup_goal_ready_v1(%L, ''class_booking'')::text', pg_temp.g('studio'))), 'refused DKN01',
-  'somebody else''s business is not read');
+select is((select count(*) || ' ' || string_agg(distinct left(pg_temp.says(2, format('select public.setup_goal_ready_v1(%L, %L)::text', pg_temp.g('studio'), goal)), 13), ', ')
+             from unnest(array['class_booking', 'appointment', 'place_booking', 'membership_fee', 'invoice', 'quote', 'time']) goal), '7 refused DKN01',
+  'somebody else''s business is not read, whichever of the seven goals is asked for');
 select matches(pg_temp.can('studio', 'fly'), 'refused DKG11 .*unknown', 'a goal that does not exist is refused');
 select matches(pg_temp.can('freelancer', 'place_booking'), 'refused DKG11 .*switched_off', 'so is a goal whose function is off');
 create or replace function public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) returns jsonb

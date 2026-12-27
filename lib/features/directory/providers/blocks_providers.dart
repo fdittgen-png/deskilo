@@ -13,10 +13,12 @@ final myBlocksProvider = FutureProvider.autoDispose
     .family<List<BlockedAccount>, String>(
   (ref, source) =>
       ref.watch(messengerActionsProvider(source: source)).myBlocks(),
+  name: 'myBlocksProvider',
 );
 
 /// The first messages from outside my reachability that wait for my answer
 /// on this server (0388).
 final messageRequestsProvider = FutureProvider.autoDispose<List<MessageRequest>>(
   (ref) => ref.watch(messengerActionsProvider()).myMessageRequests(),
+  name: 'messageRequestsProvider',
 );

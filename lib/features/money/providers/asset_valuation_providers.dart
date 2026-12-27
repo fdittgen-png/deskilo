@@ -24,6 +24,7 @@ final assetValuationBatchesProvider = FutureProvider.autoDispose
     .family<List<ValuationBatch>, String>(
       (ref, workspaceId) =>
           ref.watch(assetValuationRepositoryProvider).fetchBatches(workspaceId),
+      name: 'assetValuationBatchesProvider',
     );
 
 /// The rows of one batch.
@@ -32,6 +33,7 @@ final assetValuationRowsProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(assetValuationRepositoryProvider)
           .fetchRows(key.workspaceId, key.batchId),
+      name: 'assetValuationRowsProvider',
     );
 
 /// The most rows one batch may carry: the space's setting, the registry

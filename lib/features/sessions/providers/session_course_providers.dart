@@ -39,6 +39,7 @@ final sessionCoursesProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(sessionCoursePortProvider)
           .courses(key.workspaceId, memberId: key.memberId),
+      name: 'sessionCoursesProvider',
     );
 
 /// How many hours before its first date a course of a service can be given up without owing it: the service's own rule, else

@@ -32,7 +32,7 @@ final _unchosenPlansProvider = FutureProvider.autoDispose<UnchosenPlans>((
   final workspace = await ref.watch(currentWorkspaceProvider.future);
   if (!mayManage || workspace == null) return const UnchosenPlans();
   return repository.fetchUnchosenPlans(workspace.id);
-});
+}, name: '_unchosenPlansProvider');
 
 /// Says how many people have a plan nobody chose, while there are any.
 class UnchosenPlansNotice extends ConsumerWidget {

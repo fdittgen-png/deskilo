@@ -21,6 +21,7 @@ final appAvailabilityRepositoryProvider = Provider<AppAvailabilityRepository>(
 final appAvailabilityProvider = FutureProvider.autoDispose<AppAvailability>(
   (ref) => ref.watch(appAvailabilityRepositoryProvider).read(),
   retry: (_, _) => null,
+  name: 'appAvailabilityProvider',
 );
 
 /// What the platform owner does to the receipts.

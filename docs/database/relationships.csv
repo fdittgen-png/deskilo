@@ -672,6 +672,7 @@ defined,public.payment_reconciliation_checks,workspace_id,public.workspaces,id,p
 defined,public.payment_reconciliation_runs,workspace_id,public.workspaces,id,payment_reconciliation_runs_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.payment_reconciliation_state,workspace_id,public.workspaces,id,payment_reconciliation_state_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.payment_term_profiles,workspace_id,public.workspaces,id,payment_term_profiles_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.people_told_apart,workspace_id,public.workspaces,id,people_told_apart_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.personal_invoice_group_items,group_id user_id,public.personal_invoice_groups,id user_id,personal_invoice_group_items_group,CASCADE,NO ACTION,true
 defined,public.personal_invoice_groups,user_id,auth.users,id,personal_invoice_groups_user_id_fkey,CASCADE,NO ACTION,true
 defined,public.plan_images,level_id,public.levels,id,plan_images_level_id_fkey,CASCADE,NO ACTION,true

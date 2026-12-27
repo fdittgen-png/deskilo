@@ -163,12 +163,11 @@ void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
 final paymentCapacityProvider = FutureProvider.autoDispose
     .family<Map<String, InvoiceCapacity>, String>((ref, paymentId) async {
       final id = ref.watch(invoicingBusinessProvider.select((b) => b.id));
+      final commands = ref.watch(invoiceCommandsProvider);
       await ref.watch(invoiceMatchesProvider.future);
-      final rows = await ref
-          .watch(invoiceCommandsProvider)
-          .paymentInvoiceCapacity(workspaceId: id, paymentLedgerId: paymentId);
+      final rows = await commands.paymentInvoiceCapacity(workspaceId: id, paymentLedgerId: paymentId);
       return {for (final c in rows) c.invoiceId: c};
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'paymentCapacityProvider');
 
 /// The day the payment behind an account credit was received; null when no
 /// match made the credit. One attempt, so a failure is said at once.
@@ -183,6 +182,7 @@ final creditReceiptDayProvider = FutureProvider.autoDispose
             creditLedgerId: creditId,
           ),
       retry: (_, _) => null,
+      name: 'creditReceiptDayProvider',
     );
 
 /// Money received and not assigned, in ONE read: the workspace's ledger
@@ -199,13 +199,7 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   final (id, currency) = ref.watch(
     invoicingBusinessProvider.select((b) => (b.id, b.currency)),
   );
-  if (id.isEmpty) {
-    // No business is known yet, so there is nothing to ask with. Once one is, the watch above starts this read anew: this
-    // run then waits for good rather than answer "no money" in between.
-    final open = await ref.watch(currentWorkspaceProvider.future);
-    if (open == null) return UnassignedMoney(currency: currency, paymentsOf: const {});
-    return Completer<UnassignedMoney>().future;
-  }
+  if (id.isEmpty) return _unassignedBeforeBusiness(ref, currency);
   final invoiceQueries = ref.watch(invoiceQueriesProvider);
   final moves = ref.watch(creditMoveCommandsProvider);
   final accounts = ref.watch(memberAccountQueriesProvider);
@@ -232,7 +226,16 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
       invoices: invoices,
     ),
   );
-});
+}, name: 'unassignedMoneyProvider');
+
+/// The answer of [unassignedMoneyProvider] while no business is known, so there
+/// is nothing to ask with. Once one is known, that provider starts anew: this
+/// run then waits for good rather than answer "no money" in between.
+Future<UnassignedMoney> _unassignedBeforeBusiness(Ref ref, String currency) async {
+  final open = await ref.watch(currentWorkspaceProvider.future);
+  if (open == null) return UnassignedMoney(currency: currency, paymentsOf: const {});
+  return Completer<UnassignedMoney>().future;
+}
 
 /// #3913 — a ledger read of [workspaceId] that left rows out (a kind or a
 /// category this version cannot read) leaves the money not assigned
@@ -261,13 +264,13 @@ final customerStatementProvider = FutureProvider.autoDispose
     .family<CustomerStatement, String>((ref, customerId) async {
       final business = ref.watch(invoicingBusinessProvider);
       final today = statementDayOf(business, ref.watch(clockProvider).now());
+      final reader = ref.watch(customerStatementReaderProvider);
       // A match or a new invoice changes the statement: read it again.
+      final matches = ref.watch(invoiceMatchesProvider.future);
       await ref.watch(shownInvoicesReadProvider);
-      await ref.watch(invoiceMatchesProvider.future);
-      return ref
-          .watch(customerStatementReaderProvider)
-          .read(business.id, customerId, today);
-    });
+      await matches;
+      return reader.read(business.id, customerId, today);
+    }, name: 'customerStatementProvider');
 
 /// The ways of paying the payment form of an invoice looks at for its proposal, the newest first.
 final paymentFormWaysProvider = Provider.autoDispose<List<String?>>((ref) => ref.watch(usedPaymentWaysProvider));

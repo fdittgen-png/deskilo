@@ -223,4 +223,4 @@ final class MonthOpenDaysProvider
   }
 }
 
-String _$monthOpenDaysHash() => r'46ed20762d0ebd2b64e2133549dd021195bf3263';
+String _$monthOpenDaysHash() => r'dbc57501dd45aa60c1a464adedda4598f8344d67';

@@ -126,7 +126,7 @@ final _answersOf = FutureProvider.autoDispose
         for (final source in sources)
           readAttentionSource(ref, source, features, held),
       ]);
-    });
+    }, name: '_answersOf');
 
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.

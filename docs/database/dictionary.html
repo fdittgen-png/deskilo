@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1432</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1435</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 481 tables, 7787 columns, 0 domains, 0 partitions, 1342 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>d30f4482bed4575df838d737b25740cd9a527857d18fccc37d9455d2f6f475cb</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 482 tables, 7799 columns, 0 domains, 0 partitions, 1343 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>679843a216da9a62bfd6a6cf54788c966d467a7f449e9b33444d8d7079a13823</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -289,6 +289,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <li data-s="public.payment_reconciliation_schedule"><a href="#t-public__payment_reconciliation_schedule">public.payment_reconciliation_schedule</a></li>
 <li data-s="public.payment_reconciliation_state"><a href="#t-public__payment_reconciliation_state">public.payment_reconciliation_state</a></li>
 <li data-s="public.payment_term_profiles"><a href="#t-public__payment_term_profiles">public.payment_term_profiles</a></li>
+<li data-s="public.people_told_apart"><a href="#t-public__people_told_apart">public.people_told_apart</a></li>
 <li data-s="public.personal_export_tables"><a href="#t-public__personal_export_tables">public.personal_export_tables</a></li>
 <li data-s="public.personal_invoice_group_items"><a href="#t-public__personal_invoice_group_items">public.personal_invoice_group_items</a></li>
 <li data-s="public.personal_invoice_groups"><a href="#t-public__personal_invoice_groups">public.personal_invoice_groups</a></li>
@@ -2429,6 +2430,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>billing_parties_compared_idx</code></td><td><code>CREATE INDEX billing_parties_compared_idx ON public.billing_parties USING gin (person_compared_keys(first_name, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code))</code></td></tr>
 <tr><td><code>billing_parties_pkey</code></td><td><code>CREATE UNIQUE INDEX billing_parties_pkey ON public.billing_parties USING btree (member_id)</code></td></tr>
 <tr><td><code>billing_parties_workspace_idx</code></td><td><code>CREATE INDEX billing_parties_workspace_idx ON public.billing_parties USING btree (workspace_id)</code></td></tr>
 </tbody></table>
@@ -3587,7 +3589,7 @@ END)</code></td></tr>
 <tr id="c-public__command_request__modified_by_user"><td>11</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
-<tr><td><code>command_request_command_check</code></td><td>check</td><td><code>CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))</code></td></tr>
+<tr><td><code>command_request_command_check</code></td><td>check</td><td><code>CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))</code></td></tr>
 <tr><td><code>command_request_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (workspace_id, request_id)</code></td></tr>
 <tr><td><code>command_request_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
 <tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
@@ -5308,6 +5310,7 @@ END)</code></td></tr>
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>customer_contacts_compared_idx</code></td><td><code>CREATE INDEX customer_contacts_compared_idx ON public.customer_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text))</code></td></tr>
 <tr><td><code>customer_contacts_customer</code></td><td><code>CREATE INDEX customer_contacts_customer ON public.customer_contacts USING btree (workspace_id, member_id)</code></td></tr>
 <tr><td><code>customer_contacts_one_preferred</code></td><td><code>CREATE UNIQUE INDEX customer_contacts_one_preferred ON public.customer_contacts USING btree (member_id) WHERE preferred</code></td></tr>
 <tr><td><code>customer_contacts_pkey</code></td><td><code>CREATE UNIQUE INDEX customer_contacts_pkey ON public.customer_contacts USING btree (id)</code></td></tr>
@@ -9784,6 +9787,7 @@ END)</code></td></tr>
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>managed_identities_compared_idx</code></td><td><code>CREATE INDEX managed_identities_compared_idx ON public.managed_identities USING gin (person_compared_keys((identity -&gt;&gt; 'first_name'::text), (identity -&gt;&gt; 'last_name'::text), (identity -&gt;&gt; 'company'::text), (identity -&gt;&gt; 'vat_id'::text), (identity -&gt;&gt; 'legal_id'::text), (identity -&gt;&gt; 'email'::text), (identity -&gt;&gt; 'phone'::text), (identity -&gt;&gt; 'postal_code'::text), (identity -&gt;&gt; 'country_code'::text)))</code></td></tr>
 <tr><td><code>managed_identities_pkey</code></td><td><code>CREATE UNIQUE INDEX managed_identities_pkey ON public.managed_identities USING btree (member_id)</code></td></tr>
 <tr><td><code>managed_identities_workspace_idx</code></td><td><code>CREATE INDEX managed_identities_workspace_idx ON public.managed_identities USING btree (workspace_id)</code></td></tr>
 </tbody></table>
@@ -10903,7 +10907,7 @@ END)</code></td></tr>
 <tr><td><code>members_customer_group_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, customer_group_id) REFERENCES customer_groups(workspace_id, id)</code></td></tr>
 <tr><td><code>members_customer_has_no_login</code></td><td>check</td><td><code>CHECK (((status &lt;&gt; 'customer'::text) OR (user_id IS NULL)))</code></td></tr>
 <tr><td><code>members_default_payment_method_check</code></td><td>check</td><td><code>CHECK (((default_payment_method IS NULL) OR (default_payment_method = ANY (payment_method_ids()))))</code></td></tr>
-<tr><td><code>members_group_only_on_customer</code></td><td>check</td><td><code>CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text]))))</code></td></tr>
+<tr><td><code>members_group_only_on_customer</code></td><td>check</td><td><code>CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text]))))</code></td></tr>
 <tr><td><code>members_home_site_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (home_site_id) REFERENCES sites(id) ON DELETE SET NULL</code></td></tr>
 <tr><td><code>members_managed_by_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (managed_by) REFERENCES auth.users(id) ON DELETE SET NULL</code></td></tr>
 <tr><td><code>members_max_active_reservations_check</code></td><td>check</td><td><code>CHECK (((max_active_reservations &gt;= 1) AND (max_active_reservations &lt;= 100)))</code></td></tr>
@@ -10932,6 +10936,7 @@ END)</code></td></tr>
 <tr><td><code>members_customer_group</code></td><td><code>CREATE INDEX members_customer_group ON public.members USING btree (workspace_id, customer_group_id) WHERE (customer_group_id IS NOT NULL)</code></td></tr>
 <tr><td><code>members_person_idx</code></td><td><code>CREATE INDEX members_person_idx ON public.members USING btree (person_id)</code></td></tr>
 <tr><td><code>members_pkey</code></td><td><code>CREATE UNIQUE INDEX members_pkey ON public.members USING btree (id)</code></td></tr>
+<tr><td><code>members_shown_name_idx</code></td><td><code>CREATE INDEX members_shown_name_idx ON public.members USING gin (person_compared_keys(managed_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))</code></td></tr>
 <tr><td><code>members_user_idx</code></td><td><code>CREATE INDEX members_user_idx ON public.members USING btree (user_id)</code></td></tr>
 <tr><td><code>members_workspace_id_id_key</code></td><td><code>CREATE UNIQUE INDEX members_workspace_id_id_key ON public.members USING btree (workspace_id, id)</code></td></tr>
 <tr><td><code>members_workspace_id_user_id_key</code></td><td><code>CREATE UNIQUE INDEX members_workspace_id_user_id_key ON public.members USING btree (workspace_id, user_id)</code></td></tr>
@@ -12332,6 +12337,44 @@ END)</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="180" viewBox="0 0 720 180" aria-label="Relations of public.payment_term_profiles"><rect x="245.0" y="78.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="95.0" font-size="12" fill="currentColor">public.payment_term_profiles</text><a href="#t-public__customer_order_revisions"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.customer_order_revisions</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__customer_quote_revisions"><rect x="5.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="65.0" font-size="12" fill="currentColor">public.customer_quote_revisions</text></a><line x1="235.0" y1="60.0" x2="245.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__members"><rect x="5.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="93.0" font-size="12" fill="currentColor">public.members</text></a><line x1="235.0" y1="88.0" x2="245.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__standalone_invoice_drafts"><rect x="5.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="121.0" font-size="12" fill="currentColor">public.standalone_invoice_drafts</text></a><line x1="235.0" y1="116.0" x2="245.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__suppliers"><rect x="5.0" y="132.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="149.0" font-size="12" fill="currentColor">public.suppliers</text></a><line x1="235.0" y1="144.0" x2="245.0" y2="90.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="90.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
+<section class="obj" id="t-public__people_told_apart" data-s="public.people_told_apart table two records of a business somebody said are not the same person or company, so that the question does not come again. id uuid workspace_id uuid one_kind text one_id uuid other_kind text other_id uuid created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<h2>public.people_told_apart <span class="kind">table</span></h2>
+<p>Two records of a business somebody said are not the same person or company, so that the question does not come again.</p>
+<table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
+<tr id="c-public__people_told_apart__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
+<tr id="c-public__people_told_apart__workspace_id"><td>2</td><td><code>workspace_id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__one_kind"><td>3</td><td><code>one_kind</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__one_id"><td>4</td><td><code>one_id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__other_kind"><td>5</td><td><code>other_kind</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__other_id"><td>6</td><td><code>other_id</code></td><td>uuid</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__created_datetime"><td>7</td><td><code>created_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__people_told_apart__modified_datetime"><td>8</td><td><code>modified_datetime</code></td><td>timestamp with time zone</td><td>NOT NULL</td><td><code>now()</code></td><td></td></tr>
+<tr id="c-public__people_told_apart__company_id"><td>9</td><td><code>company_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__site_id"><td>10</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__created_by_user"><td>11</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__people_told_apart__modified_by_user"><td>12</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+</tbody></table>
+<h3>Constraints</h3><table><tbody>
+<tr><td><code>people_told_apart_check</code></td><td>check</td><td><code>CHECK ((one_id &lt; other_id))</code></td></tr>
+<tr><td><code>people_told_apart_one_kind_check</code></td><td>check</td><td><code>CHECK ((one_kind = ANY (ARRAY['member'::text, 'teacher'::text, 'supplier'::text, 'customer_contact'::text, 'supplier_contact'::text])))</code></td></tr>
+<tr><td><code>people_told_apart_other_kind_check</code></td><td>check</td><td><code>CHECK ((other_kind = ANY (ARRAY['member'::text, 'teacher'::text, 'supplier'::text, 'customer_contact'::text, 'supplier_contact'::text])))</code></td></tr>
+<tr><td><code>people_told_apart_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>people_told_apart_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
+<tr><td><code>people_told_apart_workspace_id_one_id_other_id_key</code></td><td>unique</td><td><code>UNIQUE (workspace_id, one_id, other_id)</code></td></tr>
+<tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
+<tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
+</tbody></table>
+<h3>Indexes</h3><table><tbody>
+<tr><td><code>people_told_apart_one_idx</code></td><td><code>CREATE INDEX people_told_apart_one_idx ON public.people_told_apart USING btree (one_id)</code></td></tr>
+<tr><td><code>people_told_apart_other_idx</code></td><td><code>CREATE INDEX people_told_apart_other_idx ON public.people_told_apart USING btree (other_id)</code></td></tr>
+<tr><td><code>people_told_apart_pkey</code></td><td><code>CREATE UNIQUE INDEX people_told_apart_pkey ON public.people_told_apart USING btree (id)</code></td></tr>
+<tr><td><code>people_told_apart_workspace_id_one_id_other_id_key</code></td><td><code>CREATE UNIQUE INDEX people_told_apart_workspace_id_one_id_other_id_key ON public.people_told_apart USING btree (workspace_id, one_id, other_id)</code></td></tr>
+</tbody></table>
+<h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__people_told_apart">public.people_told_apart</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
+</tbody></table>
+<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.people_told_apart"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.people_told_apart</text><a href="#t-public__workspaces"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
+</section>
 <section class="obj" id="t-public__personal_export_tables" data-s="public.personal_export_tables table  export_key text table_name text person_column text scope text ord bigint created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
 <h2>public.personal_export_tables <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
@@ -13037,8 +13080,14 @@ END)</code></td></tr>
 <tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>profiles_compared_idx</code></td><td><code>CREATE INDEX profiles_compared_idx ON public.profiles USING gin (person_compared_keys(
+CASE
+    WHEN (btrim((COALESCE(first_name, ''::text) || COALESCE(last_name, ''::text))) = ''::text) THEN display_name
+    ELSE first_name
+END, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code))</code></td></tr>
 <tr><td><code>profiles_person_idx</code></td><td><code>CREATE UNIQUE INDEX profiles_person_idx ON public.profiles USING btree (person_id)</code></td></tr>
 <tr><td><code>profiles_pkey</code></td><td><code>CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)</code></td></tr>
+<tr><td><code>profiles_shown_name_idx</code></td><td><code>CREATE INDEX profiles_shown_name_idx ON public.profiles USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))</code></td></tr>
 </tbody></table>
 <h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__profiles">public.profiles</a> (default_workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>SET NULL</td></tr>
@@ -17763,6 +17812,7 @@ END))</code></td></tr>
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>session_practitioners_compared_idx</code></td><td><code>CREATE INDEX session_practitioners_compared_idx ON public.session_practitioners USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))</code></td></tr>
 <tr><td><code>session_practitioners_one_member</code></td><td><code>CREATE UNIQUE INDEX session_practitioners_one_member ON public.session_practitioners USING btree (workspace_id, member_id) WHERE ((member_id IS NOT NULL) AND (retired_at IS NULL))</code></td></tr>
 <tr><td><code>session_practitioners_pkey</code></td><td><code>CREATE UNIQUE INDEX session_practitioners_pkey ON public.session_practitioners USING btree (id)</code></td></tr>
 <tr><td><code>session_practitioners_workspace_id_id_key</code></td><td><code>CREATE UNIQUE INDEX session_practitioners_workspace_id_id_key ON public.session_practitioners USING btree (workspace_id, id)</code></td></tr>
@@ -20576,6 +20626,7 @@ END)</code></td></tr>
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>supplier_contacts_compared_idx</code></td><td><code>CREATE INDEX supplier_contacts_compared_idx ON public.supplier_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text))</code></td></tr>
 <tr><td><code>supplier_contacts_one_preferred</code></td><td><code>CREATE UNIQUE INDEX supplier_contacts_one_preferred ON public.supplier_contacts USING btree (supplier_id) WHERE preferred</code></td></tr>
 <tr><td><code>supplier_contacts_pkey</code></td><td><code>CREATE UNIQUE INDEX supplier_contacts_pkey ON public.supplier_contacts USING btree (id)</code></td></tr>
 <tr><td><code>supplier_contacts_supplier</code></td><td><code>CREATE INDEX supplier_contacts_supplier ON public.supplier_contacts USING btree (workspace_id, supplier_id)</code></td></tr>
@@ -20757,6 +20808,7 @@ END)</code></td></tr>
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>suppliers_compared_idx</code></td><td><code>CREATE INDEX suppliers_compared_idx ON public.suppliers USING gin (person_compared_keys(name, ''::text, name, tax_id_entered, ''::text, ''::text, ''::text, postal_code, country_code))</code></td></tr>
 <tr><td><code>suppliers_one_per_tax_identifier</code></td><td><code>CREATE UNIQUE INDEX suppliers_one_per_tax_identifier ON public.suppliers USING btree (workspace_id, tax_identifier) WHERE ((tax_identifier &lt;&gt; ''::text) AND (tax_id_kind = 'vat'::text))</code></td></tr>
 <tr><td><code>suppliers_person</code></td><td><code>CREATE INDEX suppliers_person ON public.suppliers USING btree (workspace_id, person_id) WHERE (person_id IS NOT NULL)</code></td></tr>
 <tr><td><code>suppliers_pkey</code></td><td><code>CREATE UNIQUE INDEX suppliers_pkey ON public.suppliers USING btree (id)</code></td></tr>
@@ -23035,6 +23087,7 @@ END) &lt;= 1))</code></td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__payment_reconciliation_runs">public.payment_reconciliation_runs</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__payment_reconciliation_state">public.payment_reconciliation_state</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__payment_term_profiles">public.payment_term_profiles</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
+<tr class="defined"><td>foreign key</td><td><a href="#t-public__people_told_apart">public.people_told_apart</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__plan_images">public.plan_images</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__plans">public.plans</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__platform_access_log">public.platform_access_log</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
@@ -23225,7 +23278,7 @@ END) &lt;= 1))</code></td></tr>
 <tr class="defined"><td>foreign key</td><td><a href="#t-public__workspace_units">public.workspace_units</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td>CASCADE</td></tr>
 <tr class="inferred"><td>inferred, not enforced</td><td><a href="#t-public__mcp_usage">public.mcp_usage</a> (workspace_id)</td><td><a href="#t-public__workspaces">public.workspaces</a> (id)</td><td></td></tr>
 </tbody></table>
-<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="292" viewBox="0 0 720 292" aria-label="Relations of public.workspaces"><rect x="245.0" y="134.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="151.0" font-size="12" fill="currentColor">public.workspaces</text><a href="#t-public__accessories"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.accessories</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__account_field_audience_spaces"><rect x="5.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="65.0" font-size="12" fill="currentColor">public.account_field_audience_spaces</text></a><line x1="235.0" y1="60.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_connections"><rect x="5.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="93.0" font-size="12" fill="currentColor">public.accounting_connections</text></a><line x1="235.0" y1="88.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_deliveries"><rect x="5.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="121.0" font-size="12" fill="currentColor">public.accounting_deliveries</text></a><line x1="235.0" y1="116.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_export_profiles"><rect x="5.0" y="132.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="149.0" font-size="12" fill="currentColor">public.accounting_export_profiles</text></a><line x1="235.0" y1="144.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_maps"><rect x="5.0" y="160.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="177.0" font-size="12" fill="currentColor">public.accounting_maps</text></a><line x1="235.0" y1="172.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__analytics_history"><rect x="5.0" y="188.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="205.0" font-size="12" fill="currentColor">public.analytics_history</text></a><line x1="235.0" y1="200.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__asset_valuation_batches"><rect x="5.0" y="216.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="233.0" font-size="12" fill="currentColor">public.asset_valuation_batches</text></a><line x1="235.0" y1="228.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><text x="11.0" y="261.0" font-size="12" fill="currentColor">+357 more</text><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">auth.users</text><line x1="485.0" y1="32.0" x2="475.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__organisations"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.organisations</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__vat_rates"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.vat_rates</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="146.0" stroke="currentColor" opacity="0.4"/></svg>
+<p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="292" viewBox="0 0 720 292" aria-label="Relations of public.workspaces"><rect x="245.0" y="134.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="151.0" font-size="12" fill="currentColor">public.workspaces</text><a href="#t-public__accessories"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.accessories</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__account_field_audience_spaces"><rect x="5.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="65.0" font-size="12" fill="currentColor">public.account_field_audience_spaces</text></a><line x1="235.0" y1="60.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_connections"><rect x="5.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="93.0" font-size="12" fill="currentColor">public.accounting_connections</text></a><line x1="235.0" y1="88.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_deliveries"><rect x="5.0" y="104.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="121.0" font-size="12" fill="currentColor">public.accounting_deliveries</text></a><line x1="235.0" y1="116.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_export_profiles"><rect x="5.0" y="132.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="149.0" font-size="12" fill="currentColor">public.accounting_export_profiles</text></a><line x1="235.0" y1="144.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__accounting_maps"><rect x="5.0" y="160.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="177.0" font-size="12" fill="currentColor">public.accounting_maps</text></a><line x1="235.0" y1="172.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__analytics_history"><rect x="5.0" y="188.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="205.0" font-size="12" fill="currentColor">public.analytics_history</text></a><line x1="235.0" y1="200.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__asset_valuation_batches"><rect x="5.0" y="216.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="233.0" font-size="12" fill="currentColor">public.asset_valuation_batches</text></a><line x1="235.0" y1="228.0" x2="245.0" y2="146.0" stroke="currentColor" opacity="0.4"/><text x="11.0" y="261.0" font-size="12" fill="currentColor">+358 more</text><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">auth.users</text><line x1="485.0" y1="32.0" x2="475.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__organisations"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.organisations</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="146.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__vat_rates"><rect x="485.0" y="76.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="93.0" font-size="12" fill="currentColor">public.vat_rates</text></a><line x1="485.0" y1="88.0" x2="475.0" y2="146.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
 </main><script>document.getElementById('q').addEventListener('input',function(e){
 var q=e.target.value.toLowerCase().trim();

@@ -13,10 +13,12 @@ final counterBookPortProvider = Provider<CounterBookPort>((ref) => throw Unimple
 final counterBookProvider = FutureProvider.autoDispose.family<CounterBook, String>(
   (ref, workspaceId) => ref.watch(counterBookPortProvider).book(workspaceId),
   retry: (_, _) => null,
+  name: 'counterBookProvider',
 );
 
 /// The terminal console (till drawer): the business's newest open draft, read again on the console's beat.
 final counterOpenDraftProvider = FutureProvider.autoDispose.family<CounterBookReceipt?, String>(
   (ref, workspaceId) => ref.watch(counterBookPortProvider).openDraft(workspaceId),
   retry: (_, _) => null,
+  name: 'counterOpenDraftProvider',
 );

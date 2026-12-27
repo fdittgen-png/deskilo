@@ -19,8 +19,10 @@ final billingRunOverviewProvider = FutureProvider.autoDispose<BillingRunOverview
   }
   // An invoice made anywhere in the app ends its row. Waited for, so that one change of the invoices is one reading here and
   // not one when they are asked for and one when they answer; invoices that cannot be read do not hide this list.
-  await ref.watch(invoicesProvider.future).then<void>((_) {}, onError: (Object _) {});
   final repository = ref.watch(billingRulesRepositoryProvider);
-  final workspaceId = await currentWorkspaceId(ref);
+  // its failure is said where it is awaited, not while the invoices still are
+  final business = currentWorkspaceId(ref)..ignore();
+  await ref.watch(invoicesProvider.future).then<void>((_) {}, onError: (Object _) {});
+  final workspaceId = await business;
   return workspaceId == null ? BillingRunOverview.none : repository.fetchRunOverview(workspaceId);
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'billingRunOverviewProvider');

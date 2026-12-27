@@ -29,6 +29,7 @@ final serviceFulfilmentsProvider = FutureProvider.autoDispose
           .watch(serviceFulfilmentRepositoryProvider)
           .fulfilments(workspaceId),
       retry: (_, _) => null,
+      name: 'serviceFulfilmentsProvider',
     );
 
 /// One engagement with its history and the documents beside it, as the server
@@ -39,4 +40,5 @@ final serviceFulfilmentProvider = FutureProvider.autoDispose
           .watch(serviceFulfilmentRepositoryProvider)
           .fulfilment(key.workspaceId, key.fulfilmentId),
       retry: (_, _) => null,
+      name: 'serviceFulfilmentProvider',
     );

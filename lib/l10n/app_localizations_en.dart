@@ -340,6 +340,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Every member of the workspace — the floor plan shows occupancy to everyone.';
 
   @override
+  String accessWhoCanSeeIn(String business) {
+    return 'Who can see my data in $business';
+  }
+
+  @override
   String get accessoriesActive => 'Active';
 
   @override

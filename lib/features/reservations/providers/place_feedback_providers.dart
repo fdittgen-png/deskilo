@@ -133,4 +133,4 @@ final roomOfferProvider = FutureProvider.autoDispose
       return ref
           .watch(roomOfferRepositoryProvider)
           .fetch(key.workspaceId, key.officeId);
-    });
+    }, name: 'roomOfferProvider');

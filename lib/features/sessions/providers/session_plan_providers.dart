@@ -24,4 +24,5 @@ final sessionPlanCommandsProvider = Provider<SessionPlanCommands>(
 /// The business's open draft; null when it has none.
 final sessionPlanDraftProvider = FutureProvider.family<SessionChangeSet?, String>(
   (ref, workspaceId) => ref.watch(sessionChangeSetPortProvider).draft(workspaceId),
+  name: 'sessionPlanDraftProvider',
 );

@@ -120,6 +120,15 @@
   "@calendarKindReminder": {
     "description": "#718/#719 - calendar hub"
   },
+  "accessWhoCanSeeIn": "Who can see my data in {business}",
+  "@accessWhoCanSeeIn": {
+    "description": "The title of the panel that says who can see the reader's data in one business, which it names.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "accessNobodyElse": "nobody else",
   "@accessNobodyElse": {
     "description": "#718/#719 - calendar hub"

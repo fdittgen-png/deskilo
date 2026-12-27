@@ -215,4 +215,4 @@ final eventNamesProvider = FutureProvider<Map<String, String>>((ref) async {
     }
   }
   return names;
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'eventNamesProvider');

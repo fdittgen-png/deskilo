@@ -28,6 +28,7 @@ final accountingConnectionsProvider = FutureProvider.autoDispose
       (ref, workspaceId) => ref
           .watch(accountingConnectionRepositoryProvider)
           .fetchConnections(workspaceId),
+      name: 'accountingConnectionsProvider',
     );
 
 /// What moved in one period of one workspace.
@@ -39,6 +40,7 @@ final accountingTransfersProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(accountingConnectionRepositoryProvider)
           .fetchTransfers(key.workspaceId, key.from, key.to),
+      name: 'accountingTransfersProvider',
     );
 
 /// #3336 — whether the connectors admit new work in one workspace.
@@ -47,4 +49,5 @@ final capabilityStateProvider = FutureProvider.autoDispose
       (ref, workspaceId) => ref
           .watch(accountingConnectionCommandProvider)
           .capabilityState(workspaceId),
+      name: 'capabilityStateProvider',
     );

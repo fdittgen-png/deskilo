@@ -8,6 +8,10 @@ import 'cache_store.dart';
 class TargetCacheStore implements CacheStore {
   TargetCacheStore(this._inner, String namespace) : _prefix = 'tgt$namespace:';
 
+  /// Drops every copy [inner] keeps under [namespace], and no other.
+  static Future<void> forgetCopies(CacheStore inner, String namespace) =>
+      TargetCacheStore(inner, namespace).invalidatePrefix('');
+
   final CacheStore _inner;
   final String _prefix;
 

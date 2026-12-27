@@ -151,6 +151,7 @@ final askedBillingPartyLinksProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(billingPartyLinkRepositoryProvider).askedOf(workspaceId),
       retry: (_, _) => null,
+      name: 'askedBillingPartyLinksProvider',
     );
 
 /// #4565 -- the link codes this business made for its suppliers, for its admin.
@@ -159,6 +160,7 @@ final billingPartyLinkCodesProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(billingPartyLinkRepositoryProvider).codesOf(workspaceId),
       retry: (_, _) => null,
+      name: 'billingPartyLinkCodesProvider',
     );
 
 /// #4690 -- the links of teachers and suppliers to the businesses they are (1108).
@@ -185,12 +187,14 @@ final businessLinkCommandProvider = Provider<BusinessLinkCommands>(
 final businessCardProvider = FutureProvider.autoDispose.family<BusinessCard, String>(
   (ref, linkId) => ref.watch(businessLinkRepositoryProvider).card(linkId),
   retry: (_, _) => null,
+  name: 'businessCardProvider',
 );
 
 /// What a business rents from those that hold it as a linked customer.
 final linkedRentalsProvider = FutureProvider.autoDispose.family<List<LinkedRentals>, String>(
   (ref, workspaceId) => ref.watch(businessLinkRepositoryProvider).rentalsOf(workspaceId),
   retry: (_, _) => null,
+  name: 'linkedRentalsProvider',
 );
 
 /// The host's links of one kind. No silent retry: a refusal is shown, never read as "no link".
@@ -204,6 +208,7 @@ final partyLinksProvider = FutureProvider.autoDispose.family<List<PartyLink>, (S
 final askedPartyLinksProvider = FutureProvider.autoDispose.family<List<AskedPartyLink>, String>(
   (ref, workspaceId) => ref.watch(partyLinkRepositoryProvider).askedOf(workspaceId),
   retry: (_, _) => null,
+  name: 'askedPartyLinksProvider',
 );
 
 /// #4690 step 4 -- the classes held for a host (key: the business, the host, the first and the last day), shared with
@@ -212,4 +217,5 @@ final partyLinkHoursProvider = FutureProvider.autoDispose
     .family<List<TeacherHours>?, (String, String, DateTime, DateTime)>(
       (ref, key) => sharedHoursOrNone(ref.watch(partyLinkRepositoryProvider), key),
       retry: (_, _) => null,
+      name: 'partyLinkHoursProvider',
     );

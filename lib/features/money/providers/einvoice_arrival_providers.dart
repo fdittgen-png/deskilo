@@ -46,7 +46,7 @@ final eInvoiceDeliveriesProvider = FutureProvider.autoDispose.family<List<EInvoi
         hasFile: d.hasFile,
       ),
   ];
-});
+}, name: 'eInvoiceDeliveriesProvider');
 
 /// Files what waits, once each time the inbox is opened by somebody who may: the inbox watches this while it stands. What
 /// came of it is read again by the lists. Without the rights nothing is tried.
@@ -63,7 +63,7 @@ final eInvoiceArrivalsFiledProvider = FutureProvider.autoDispose.family<void, St
     return;
   }
   refreshArrivedEInvoices(container.invalidate, workspaceId);
-});
+}, name: 'eInvoiceArrivalsFiledProvider');
 
 /// Whether a PDF is being uploaded into the inbox of a business right now: one at a time, and the page says so.
 final eInvoiceUploadRunningProvider = NotifierProvider.autoDispose.family<EInvoiceUploadRunning, bool, String>(
