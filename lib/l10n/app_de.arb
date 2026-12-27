@@ -20498,6 +20498,7 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
+  "negotiationNextFrom": "Neue Konditionen sind bestätigt und beginnen im {month}.",
   "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
   "negotiationNothingDiffers": "Noch weicht nichts vom Tarif ab.",
   "@negotiationNothingDiffers": {

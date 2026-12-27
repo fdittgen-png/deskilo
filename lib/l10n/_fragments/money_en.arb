@@ -589,6 +589,7 @@
     "description": "Shown as a text in negotiation card (money), and 1 other place."
   },
   "negotiationActiveSince": "Your deal applies since {month}.",
+  "negotiationNextFrom": "A new deal is confirmed and begins in {month}.",
   "negotiationFee": "Monthly fee",
   "@negotiationFee": {
     "description": "Shown as a text in negotiation card (money), and 1 other place."
@@ -636,6 +637,14 @@
   "negotiationPendingBadge": "awaiting validation",
   "@negotiationPendingBadge": {
     "description": "Shown as a button or chip label in negotiation card (money)."
+  },
+  "@negotiationNextFrom": {
+    "description": "Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
   },
   "@negotiationActiveSince": {
     "description": "Shown as a text in negotiation card (money). Placeholders: {month} (String).",

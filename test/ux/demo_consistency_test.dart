@@ -473,7 +473,7 @@ void main() {
             e.category != LedgerCategory.subscription)
         .fold(0, (n, e) => n + (e.kind == LedgerKind.credit ? e.amountCents : -e.amountCents));
     expect(statement.balanceCents,
-        others - statement.feeCents - statement.overageCents,
+        others - statement.feeCents - statement.overageCents - statement.accessorySupplementCents,
         reason: 'the subscription is in the balance once, as the fee');
   });
 

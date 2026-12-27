@@ -248,7 +248,12 @@ class VatFormSpec {
     required this.name,
     required this.validFrom,
     required this.boxes,
+    this.untaxedKindsApart = false,
   });
+
+  /// Whether the form has boxes of their own for goods and services sold outside the country without VAT and for the reverse
+  /// charge at home, which the categories of a document do not tell apart.
+  final bool untaxedKindsApart;
 
   /// ISO 3166-1 alpha-2, upper case.
   final String country;

@@ -4535,6 +4535,7 @@ const Set<String> uiKeys = {
   'negotiation-add-service',
   'negotiation-card',
   'negotiation-new-fee',
+  'negotiation-next',
   'negotiation-note',
   'negotiation-nothing',
   'negotiation-occupation',

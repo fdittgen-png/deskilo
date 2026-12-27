@@ -76,7 +76,7 @@ class _OpenSpacePrices implements DemoPriceSources {
 
   @override
   DemoDealPrice? dealOf(String memberId, String itemId) {
-    final deal = _money.negotiations[memberId]?.active;
+    final deal = demoDealIn(_money, memberId, today);
     return deal == null
         ? null
         : (validFrom: deal.validFrom, percent: deal.discountPercent, itemCents: deal.itemPrice('services', itemId));

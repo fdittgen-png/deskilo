@@ -51808,6 +51808,15 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
+  "negotiationNextFrom": "A new deal is confirmed and begins in {month}.",
+  "@negotiationNextFrom": {
+    "description": "Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
   "@negotiationNotProposed": {
     "description": "Shown as a message when a proposed price could not be sent (money)."

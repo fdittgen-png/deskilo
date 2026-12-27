@@ -238,6 +238,7 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 - "You are on the workspace tariff" means no deal applies; your column shows a dash.
 - When a deal applies, the card says since which month, and the tariff figure is crossed out.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
+- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](help:user.members.negotiation).
 
 **See also:** [Read your statement](help:user.money.statement)

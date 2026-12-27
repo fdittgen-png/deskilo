@@ -237,7 +237,7 @@ class DemoFixture implements DemoSpaceParts {
     // #3305 — each member reads their own statement.
     money.accountQueries.statementSource =
         demoStatementSource(workspaces, reservations, 'ws-1',
-            actor: () => actor.memberId, credits: credits);
+            actor: () => actor.memberId, credits: credits, accessories: accessories);
     seedDemoHistoryMoney(money, today);
     seedDemoMoneyStory(money, today, reservations.reservations);
     seedDemoFrenchReporting(money, DateTime(today.year, today.month - 1, 28));

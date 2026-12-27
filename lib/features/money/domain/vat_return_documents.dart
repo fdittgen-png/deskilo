@@ -49,6 +49,12 @@ class VatBoxDocuments {
 bool _plainSale(VatDeclarationLine line) =>
     !line.isInput && !line.isCorrection && line.category.isEmpty;
 
+/// Whether [amount] is behind a box fed by [lines]: one of its rate, and where the return states sales without VAT apart, one of
+/// its category too.
+bool _standsBehind(VatTaxPointAmount amount, List<VatDeclarationLine> lines) =>
+    !amount.abroad &&
+    lines.any((l) => l.percent == amount.percent && (amount.category.isEmpty || l.category == amount.category));
+
 /// The boxes of [declaration] with their documents today, from the
 /// period's tax points [ledger] read again.
 List<VatBoxDocuments> vatBoxDocuments(
@@ -87,13 +93,12 @@ List<VatBoxDocuments> vatBoxDocuments(
     for (final box in declared)
       () {
         final lines = feeding[box.code] ?? const <VatDeclarationLine>[];
-        final rates = {for (final l in lines) l.percent};
         final compared = lines.isNotEmpty && lines.every(_plainSale);
         return VatBoxDocuments(
           box: box,
           documents: [
             for (final a in inPeriod)
-              if (!a.abroad && rates.contains(a.percent)) a,
+              if (_standsBehind(a, lines)) a,
           ],
           today: compared ? today[box.code] ?? _empty(box) : null,
         );

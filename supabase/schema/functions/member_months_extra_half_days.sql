@@ -100,7 +100,7 @@ begin
   )
   select i.m, i.p,
          case when i.before_joining then 0
-              else greatest(0,
+              else public.member_units_charged(i.m, i.p,
                      coalesce(case when v_gran = 'hours' then h.used else s.used end, 0)
                      - i.half_days
                      - public.member_credit_uses_in_period(i.m, i.ps, i.pe))

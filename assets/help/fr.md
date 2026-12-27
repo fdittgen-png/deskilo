@@ -2797,6 +2797,7 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 - « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
 - Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](help:user.members.negotiation).
 
 **Voir aussi:** [Lire votre relevé](help:user.money.statement)
@@ -7545,6 +7546,7 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 
 - Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](help:user.validation.overview).
+- Un seul accord vaut pour un mois entier : le dernier confirmé parmi ceux qui avaient commencé au premier jour du mois. Un accord ultérieur prend le relais à partir de son propre premier mois, avec son taux d'occupation ; les mois précédents gardent le leur. Le relevé et la facture d'un mois comptent la même chose.
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
 

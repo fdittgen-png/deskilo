@@ -39174,6 +39174,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get negotiationNewPrice => 'Nouveau prix';
 
   @override
+  String negotiationNextFrom(String month) {
+    return 'De nouvelles conditions sont confirmées et commencent en $month.';
+  }
+
+  @override
   String get negotiationNotProposed =>
       'La proposition n\'a pas été envoyée. Ce qui était convenu reste valable.';
 

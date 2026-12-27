@@ -15,8 +15,8 @@ import 'package:meta/meta.dart';
 /// What the AEAT's keys say of one rate of an issued document: the
 /// calificación (S1 taxed, S2 reverse-charged, N1/N2 not subject), the
 /// cause of an exemption (E1-E6) and the clave de operación (01 the
-/// régimen general, 02 an export). The 303's boxes read the same
-/// categories (`es.dart`: AE in [59], Z in [60], G and O in [120]).
+/// régimen general, 02 an export). The 303 counts the same causes
+/// (`es.dart`, `VatUntaxedKinds`): sales inside the Union in [59], exports (E2) in [60], the other N2 in [120], S2 in [122].
 typedef EsOperation = ({String qualification, String exemption, String key});
 
 /// The keys of an EN 16931 [category] for a buyer in [buyerCountry]. Work on a building abroad is not subject by the rules of
