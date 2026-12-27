@@ -10,6 +10,7 @@
 // facts from the providers are presentation/report_facts_of.dart; the
 // widget boundary for the words is presentation/report_strings_l10n.dart.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:intl/intl.dart';
@@ -151,6 +152,20 @@ Map<String, Object?> legalMentionData(
     'special_mentions': frozen?.specialMentions ?? legal.specialMentions,
   };
 }
+
+/// [legalMentionData] of a letter that is no invoice: its statutory notes name the law in force on the day [on] it is
+/// dated; without a day, the last confirmed one.
+Map<String, Object?> letterMentionData(
+  ReportStrings strings,
+  Workspace? workspace, {
+  required TaxReferenceSet reference,
+  required DateTime? on,
+  PaymentTerms? memberTerms,
+}) => {
+  ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
+  ...statutoryMentionData((workspace: workspace, seller: null, buyer: null, reverseCharged: false, counterpartyCategory: '',
+    rateExemptionReasons: const [], frozen: null), reference: reference, asOf: on == null ? null : isoDay(on), strings: strings),
+};
 
 /// [legalMentionData] of an invoice: its frozen parties and clauses, and the
 /// statutory texts in force on the day it was issued (#2478), so a text

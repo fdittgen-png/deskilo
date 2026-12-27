@@ -21,7 +21,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../domain/report_data_letters.dart';
+import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../domain/vat_report.dart';
 import '../providers/money_providers.dart';

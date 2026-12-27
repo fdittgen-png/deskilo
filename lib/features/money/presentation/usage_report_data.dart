@@ -16,7 +16,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../domain/report_data_letters.dart';
+import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../domain/usage_record.dart';
 import '../providers/money_providers.dart';

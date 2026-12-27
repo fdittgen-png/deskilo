@@ -15,7 +15,6 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../events/domain/workspace_event.dart';
-import '../../workspace/domain/workspace.dart';
 import 'fee_band.dart';
 import 'invoice_balance.dart';
 import 'invoice_client_block.dart';
@@ -28,30 +27,6 @@ import 'report_data_balance.dart';
 import 'report_data_bill.dart';
 import 'report_facts.dart';
 import 'seller_address.dart';
-
-/// The two statutory notes of a letter of [workspace] itself, in the words of the day [on]; null has the last confirmed.
-Map<String, Object?> _notesOn(ReportStrings strings, Workspace? workspace, TaxReferenceSet reference, DateTime? on) =>
-    statutoryMentionData((
-      workspace: workspace,
-      seller: null,
-      buyer: null,
-      reverseCharged: false,
-      counterpartyCategory: '',
-      rateExemptionReasons: const [],
-      frozen: null,
-    ), reference: reference, asOf: on == null ? null : isoDay(on), strings: strings);
-
-/// [legalMentionData] of a letter that is no invoice, dated [on]: its statutory notes name the law in force that day.
-Map<String, Object?> letterMentionData(
-  ReportStrings strings,
-  Workspace? workspace, {
-  required TaxReferenceSet reference,
-  required DateTime? on,
-  PaymentTerms? memberTerms,
-}) => {
-  ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
-  ..._notesOn(strings, workspace, reference, on),
-};
 
 /// The statement data model (#476): the member's monthly summary as
 /// report lines — subscription, overage, supplements, services,

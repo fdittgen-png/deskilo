@@ -47,3 +47,5 @@ begin
 end
 $fn$;
 revoke execute on function public.invoice_legal_snapshot_credited(public.invoices) from public, anon, authenticated;
+
+select public.set_deskilo_schema_version(1465);

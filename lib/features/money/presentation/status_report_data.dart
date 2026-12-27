@@ -11,7 +11,7 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/report_data_letters.dart';
+import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../domain/workspace_status.dart';
 import '../providers/money_workspace_seam.dart';
