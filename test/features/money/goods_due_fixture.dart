@@ -14,7 +14,7 @@ const oneRule = {'seller_country': 'FR', 'vat_exigibility': 'payment'};
 const byInvoices = {'seller_country': 'FR', 'vat_exigibility': 'invoice'};
 
 /// A line of [gross] cents: goods or a service, delivered on [day], and what it says about a [deposit].
-InvoiceLine dueLine(String supply, int gross, double percent, String? day, {Map<String, Object?>? deposit}) {
+InvoiceLine dueLine(String supply, int gross, double percent, String? day, {Map<String, Object?>? deposit, Map<String, Object?>? charge}) {
   final net = (gross / (1 + percent / 100)).round();
   return InvoiceLine(
     label: supply,
@@ -38,6 +38,7 @@ InvoiceLine dueLine(String supply, int gross, double percent, String? day, {Map<
         'rule': 'half_up_per_line',
       },
       'deposit': ?deposit,
+      'charge': ?charge,
     }),
   );
 }

@@ -19,6 +19,7 @@ InvoiceLine _line(
   double vat = 20,
   int? gross,
   Object? taxPoint,
+  String? chargeWith,
 }) => InvoiceLine(
   label: supply,
   amountCents: gross ?? net + tax,
@@ -42,6 +43,7 @@ InvoiceLine _line(
       'tax_minor': '$tax',
       'gross_minor': '${gross ?? net + tax}',
     },
+    'charge': ?(chargeWith == null ? null : {'code': 'PORT', 'with': chargeWith}),
   }),
 );
 
@@ -182,6 +184,26 @@ void main() {
     final august = _run([doc], from: DateTime(2026, 8), to: DateTime(2026, 8, 31));
     expect(august.b2cTransactions.single.on, DateTime(2026, 8, 28));
     expect(august.b2cTransactions.single.category, 'TLB1');
+  });
+
+  test('a charge that belongs to the goods is reported with them, on their last day', () {
+    // the charge froze the day of the invoice, the goods left on two days before it
+    final doc = _invoice('20', [
+      _line('goods', 10000, 2000, taxPoint: '2026-08-20'),
+      _line('goods', 5000, 1000, taxPoint: '2026-08-28'),
+      _line('general', 1000, 200, taxPoint: '2026-09-10', chargeWith: 'goods'),
+    ]);
+    final august = _run([doc], from: DateTime(2026, 8), to: DateTime(2026, 8, 31));
+    expect(august.isComplete, isTrue, reason: 'goods and their charge are no mixed document');
+    expect(august.b2cTransactions.map((t) => (t.category, t.on.day, t.netCents)).toSet(), {('TLB1', 20, 10000), ('TLB1', 28, 6000)});
+    expect(_run([doc]).b2cTransactions, isEmpty, reason: 'September owes nothing');
+  });
+
+  test('a charge that is a service of its own stays a service beside the goods', () {
+    final r = _run([
+      _invoice('21', [_line('goods', 10000, 2000), _line('general', 1000, 200, chargeWith: 'service')]),
+    ]);
+    expect(r.b2cTransactions.map((t) => (t.category, t.netCents)).toSet(), {('TLB1', 10000), ('TPS1', 1000)});
   });
 
   test('without a delivery date, or with one that is not a day, the invoice day is used', () {

@@ -67,6 +67,7 @@ FrSupply _supplyOf(
   var goods = false;
   var services = false;
   final sums = <(String, double, DateTime?), ({int net, int vat})>{};
+  final goodsDay = _lastGoodsDay(invoice);
   for (final line in invoice.lines) {
     final facts = line.exactFacts;
     if (line.unsupportedFacts != null) {
@@ -74,8 +75,7 @@ FrSupply _supplyOf(
       continue;
     }
     if (facts == null) continue; // a legacy line: the service-only reading
-    // The materials of work on a building abroad are part of that work: no goods that are sent anywhere.
-    final isGoods = facts.supply == CommercialSupply.goods && !line.isWorkAbroad;
+    final isGoods = _isGoods(line, facts);
     goods = goods || isGoods;
     services = services || !isGoods;
     if (!isGoods) {
@@ -94,7 +94,7 @@ FrSupply _supplyOf(
     final category = isGoods
         ? _goodsCategory
         : (line.vatPercent > 0 ? _serviceCategory : 'TNT1');
-    final key = (category, line.vatPercent, _taxPointOf(facts));
+    final key = (category, line.vatPercent, _reportDay(line, facts, goodsDay));
     final seen = sums[key];
     sums[key] = (
       net: (seen?.net ?? 0) + facts.amounts.netMinor,
@@ -128,6 +128,27 @@ FrSupply _supplyOf(
     ],
     reasons: reasons.toSet().toList(),
   );
+}
+
+/// Whether [line] is reported as goods. The materials of work on a building abroad are part of that work: no goods that are
+/// sent anywhere. A delivery charge that is part of the price of the goods is reported with them.
+bool _isGoods(InvoiceLine line, CommercialLineV1 facts) =>
+    line.chargeOfGoods || (facts.supply == CommercialSupply.goods && !line.isWorkAbroad);
+
+/// The day [line] is reported on as its facts say it; a charge of goods takes [goodsDay], the last day of the goods.
+DateTime? _reportDay(InvoiceLine line, CommercialLineV1 facts, DateTime? goodsDay) =>
+    line.chargeOfGoods ? goodsDay : _taxPointOf(facts);
+
+/// The last day the goods of [invoice] froze, which its delivery charges take; null when they froze none.
+DateTime? _lastGoodsDay(Invoice invoice) {
+  DateTime? last;
+  for (final line in invoice.lines) {
+    final facts = line.exactFacts;
+    if (facts == null || facts.supply != CommercialSupply.goods || line.isWorkAbroad) continue;
+    final day = _taxPointOf(facts);
+    if (day != null && (last == null || day.isAfter(last))) last = day;
+  }
+  return last;
 }
 
 /// The date a commercial line froze for its tax point (`tax_point`, an ISO

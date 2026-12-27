@@ -6,6 +6,7 @@
 import 'commercial_deposit.dart';
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
+import 'invoice_line_commercial.dart';
 
 /// What the lines of an invoice supply, taken together.
 enum InvoiceSupplies {
@@ -41,6 +42,8 @@ extension InvoiceLineSupplies on InvoiceLine {
   /// has no kind of its own.
   InvoiceSupplies? get supplies {
     if (_moneyKinds.contains(kind)) return null;
+    // a charge that is part of the price of goods is what they are, whatever it was typed as
+    if (chargeOfGoods) return InvoiceSupplies.goods;
     // what the line says of itself comes first
     if (_said case final word? when word != '') return _word(word);
     final part = deposit;

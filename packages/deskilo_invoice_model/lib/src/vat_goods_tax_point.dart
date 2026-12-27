@@ -36,21 +36,21 @@ typedef GoodsDue = ({DateTime on, double percent, int grossCents, int netCents})
 /// How a line stands to the day of its goods.
 extension InvoiceLineGoodsTaxPoint on InvoiceLine {
   /// Whether the line falls due with the delivery of goods. A deposit that is asked is due when it is paid, whatever it
-  /// is for; one that is taken off again follows what it was for.
+  /// is for; one that is taken off again follows what it was for. A delivery charge that belongs to the goods follows them.
   bool get dueAtDelivery => switch (deposit?.role) {
     DepositRole.asked => false,
     DepositRole.deducted => deposit!.asksFor == 'goods',
-    null => switch (commercial) {
+    null => chargeOfGoods || switch (commercial) {
       final CommercialLineV1 v1 => v1.supply == CommercialSupply.goods,
       final CommercialLineUnsupported u => u.raw['supply'] == 'goods',
       null => false,
     },
   };
 
-  /// The day the line froze for its goods; null where it says none, and on a line of a deposit, which copies the day of
-  /// the deposit and not that of the goods.
+  /// The day the line froze for its goods; null where it says none, on a line of a deposit, which copies the day of
+  /// the deposit and not that of the goods, and on a charge, which has the day of its invoice.
   DateTime? get _deliveryDay {
-    if (deposit?.role != null) return null;
+    if (deposit?.role != null || chargeOfGoods) return null;
     final facts = switch (commercial) {
       final CommercialLineV1 v1 => v1.taxFacts,
       final CommercialLineUnsupported u => u.raw['tax_facts'],

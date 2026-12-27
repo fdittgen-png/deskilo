@@ -53,7 +53,18 @@ extension InvoiceLineCommercial on InvoiceLine {
   bool get isWorkAbroad =>
       (vatCategory == uncl5305ReverseCharge || vatCategory == 'G') && (exactFacts?.placeCountry.isNotEmpty ?? false);
 
-  /// Whether the line sells goods; a line of a deposit is what the deposit is for.
+  /// Whether the line is a delivery charge that is part of the price of the goods beside it: its tax falls due with them and it is
+  /// reported with them. It is no goods line all the same: it is never delivered or returned, and its revenue stays a service's.
+  bool get chargeOfGoods => switch (switch (commercial) {
+    final CommercialLineV1 v1 => v1.charge,
+    final CommercialLineUnsupported u => u.raw['charge'],
+    null => null,
+  }) {
+    final Map<Object?, Object?> charge => charge['with'] == 'goods',
+    _ => false,
+  };
+
+  /// Whether the line sells goods; a line of a deposit is what the deposit is for. A charge that goes with goods is none.
   bool get sellsGoods => exactFacts?.supply == CommercialSupply.goods || deposit?.asksFor == 'goods';
 }
 
