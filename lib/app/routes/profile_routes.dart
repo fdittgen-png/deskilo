@@ -96,6 +96,7 @@ List<RouteBase> profileRoutes(RouteEnv env) {
       // #4057 — the same page from a business's sidebar, inside its shell.
       path: '/business-privacy',
       builder: (context, state) => PrivacyScreen(
+        place: PrivacyPlace.business,
         myDataPath: env.ref.read(personalShellEnabledProvider)
             ? meDataRoute(view: MeDataView.profile)
             : null,
