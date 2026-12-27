@@ -35,6 +35,23 @@ class SupabasePaymentGatewayRepository implements PaymentGatewayRepository {
   }
 
   @override
+  Future<List<PaymentIntent>> fetchReversalsAwaitingReview(String workspaceId) async {
+    // The same two conditions as PaymentIntent.awaitsReview.
+    final rows = await fetchAllPages(
+      table: 'payment_intents',
+      build: () => _client
+          .from('payment_intents')
+          .select()
+          .eq('workspace_id', workspaceId)
+          .eq('status', PaymentIntentStatus.reversed.wire)
+          .isFilter('reversal_reviewed_at', null)
+          .order('created_at', ascending: false)
+          .order('id', ascending: true),
+    );
+    return [for (final row in rows) PaymentIntent.fromRow(row)];
+  }
+
+  @override
   Future<void> reviewPaymentReversal(String intentId) => _client.rpc<void>(
     'review_payment_reversal_v1',
     params: {'p_intent_id': intentId},
