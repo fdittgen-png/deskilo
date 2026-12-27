@@ -41,6 +41,7 @@ import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../orders/close_rest_sheet.dart';
 import '../orders/counterpart_card.dart';
 import '../orders/counterpart_reason_shown.dart';
+import '../orders/purchase_order_shipment_part.dart';
 import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
 import 'linked_business_write.dart';
@@ -321,13 +322,14 @@ class PurchaseOrderDetails extends ConsumerWidget {
         Text(
           l10n.labelWithValue(
             l10n.purchaseOrderExpected,
-            switch (order.expectedOn) {
+            switch (order.expectedDay) {
               final d? => appFormatOf(context).dates(DateShape.date).format(d),
               null => l10n.purchaseOrderNoDay,
             },
           ),
           key: ValueKey('purchase-order-expected-${order.reference}'),
         ),
+        PurchaseOrderSellerDays(order: order),
         if (order.orderedThroughLink)
           Text(l10n.purchaseOrderSentLinked, key: ValueKey('purchase-order-linked-${order.reference}')),
         if (order.note.trim().isNotEmpty)
@@ -401,6 +403,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
           revision: order.state == PurchaseOrderState.sent ? order.revision : null,
           purchase: order,
         ),
+        PurchaseOrderOnItsWay(order: order, workspaceId: workspaceId),
         PurchaseOrderReceiptActions(
           order: order,
           workspaceId: workspaceId,

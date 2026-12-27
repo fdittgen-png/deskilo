@@ -39702,6 +39702,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderShipDaysTitle => 'Fechas de envío';
 
   @override
+  String orderShipmentReader(String business) {
+    return '$business lee los días de envío y las entregas que introduzca aquí.';
+  }
+
+  @override
   String orderShipsAfterWanted(String date) {
     return 'Envío el $date, después de la fecha deseada';
   }
@@ -46198,6 +46203,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseOrderNote => 'Nota para el proveedor';
 
   @override
+  String get purchaseOrderOnItsWay => 'En camino';
+
+  @override
+  String purchaseOrderOnItsWayHint(String business) {
+    return 'Esto es lo que $business dice haber enviado, no lo que ha llegado. Registre la entrega cuando la mercancía esté aquí.';
+  }
+
+  @override
   String get purchaseOrderPickDate => 'Elegir la fecha de entrega prevista';
 
   @override
@@ -46264,6 +46277,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Indique por qué se rechazan estas mercancías';
 
   @override
+  String purchaseOrderReceiveShipped(String business) {
+    return 'Las cantidades son las que $business envió. Compruébelas con lo que ha llegado.';
+  }
+
+  @override
   String get purchaseOrderReceiveSubmit => 'Registrar la entrega';
 
   @override
@@ -46312,6 +46330,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderSellerShips(String business, String date) {
+    return '$business indica que envía el $date';
+  }
+
+  @override
+  String purchaseOrderSellerShipsLine(String line, String date) {
+    return '$line: envío el $date';
+  }
+
+  @override
   String get purchaseOrderSendAgain =>
       'Pulse «Marcar como enviado» para intentarlo de nuevo.';
 
@@ -46341,6 +46369,33 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get purchaseOrderSendUnconfirmed =>
       'No llegó ninguna respuesta confirmada. Compruebe con el proveedor antes de volver a enviar.';
+
+  @override
+  String get purchaseOrderSent => 'Lo que se envió';
+
+  @override
+  String get purchaseOrderSentAllBack => 'Todo se devolvió';
+
+  @override
+  String purchaseOrderSentBack(String quantity) {
+    return 'Devuelto: $quantity';
+  }
+
+  @override
+  String purchaseOrderSentDelivery(String number, String date) {
+    return 'Entrega $number, enviada el $date';
+  }
+
+  @override
+  String purchaseOrderSentLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas no están en este pedido',
+      one: '$count línea no está en este pedido',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseOrderSentLinked =>

@@ -60837,6 +60837,12 @@ abstract class AppLocalizations {
   /// **'Ship days'**
   String get orderShipDaysTitle;
 
+  /// on the forms for ship days and deliveries of an order shared with a linked customer: who reads them
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads the ship days and deliveries you enter here.'**
+  String orderShipmentReader(String business);
+
   /// #5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)
   ///
   /// In en, this message translates to:
@@ -70475,6 +70481,18 @@ abstract class AppLocalizations {
   /// **'Note to the supplier'**
   String get purchaseOrderNote;
 
+  /// heading over the deliveries a linked supplier sent that have not all arrived
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get purchaseOrderOnItsWay;
+
+  /// under the deliveries of a linked supplier: they are no receipt
+  ///
+  /// In en, this message translates to:
+  /// **'This is what {business} says it sent, not what arrived. Once the goods are here, record the delivery.'**
+  String purchaseOrderOnItsWayHint(String business);
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -70583,6 +70601,12 @@ abstract class AppLocalizations {
   /// **'Say why these goods are rejected'**
   String get purchaseOrderReceiveRejectionReasonNeeded;
 
+  /// on the delivery form of an order whose linked supplier said what it shipped
+  ///
+  /// In en, this message translates to:
+  /// **'The quantities are what {business} shipped. Check them against what arrived.'**
+  String purchaseOrderReceiveShipped(String business);
+
   /// Button that records the delivery of an order as entered
   ///
   /// In en, this message translates to:
@@ -70661,6 +70685,18 @@ abstract class AppLocalizations {
   /// **'The draft is saved, but it was not marked as sent. {reason}'**
   String purchaseOrderSavedNotSent(String reason);
 
+  /// the day the linked supplier says it ships an order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} says it ships on {date}'**
+  String purchaseOrderSellerShips(String business, String date);
+
+  /// the day the linked supplier says it ships one line of an order
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: ships on {date}'**
+  String purchaseOrderSellerShipsLine(String line, String date);
+
   /// The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)
   ///
   /// In en, this message translates to:
@@ -70708,6 +70744,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No confirmed answer came back. Check with the supplier before sending again.'**
   String get purchaseOrderSendUnconfirmed;
+
+  /// heading over the deliveries a linked supplier sent, none of which is on its way any more
+  ///
+  /// In en, this message translates to:
+  /// **'What was sent'**
+  String get purchaseOrderSent;
+
+  /// a delivery all of which went back to the supplier
+  ///
+  /// In en, this message translates to:
+  /// **'All of it was sent back'**
+  String get purchaseOrderSentAllBack;
+
+  /// how much of a line of a delivery went back to the supplier; the quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back: {quantity}'**
+  String purchaseOrderSentBack(String quantity);
+
+  /// one delivery a linked supplier sent: its number for this order, a reference, and its day, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery {number}, sent on {date}'**
+  String purchaseOrderSentDelivery(String number, String date);
+
+  /// how many lines of a delivery of a linked supplier are not on the purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line of it is not on this order} other{{count} lines of it are not on this order}}'**
+  String purchaseOrderSentLeftOut(int count);
 
   /// how a purchase order reached its supplier: by accepting what the linked business proposed
   ///

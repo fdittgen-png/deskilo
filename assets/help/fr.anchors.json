@@ -175,6 +175,7 @@
   "user.money.orders.linked": "Commandes avec des entreprises liées",
   "user.money.orders.received": "Envoyé par des entreprises liées",
   "user.money.orders.changes": "Quand une commande commune change",
+  "user.money.orders.shipment": "Quand un fournisseur lié expédie",
   "user.money.orders.wish": "Demander à un fournisseur de modifier une commande",
   "user.money.orders.differ": "Quand les deux documents diffèrent",
   "user.money.orders.automatic": "Reprendre automatiquement ce qu’une entreprise liée envoie",

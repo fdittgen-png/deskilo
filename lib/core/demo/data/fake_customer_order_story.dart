@@ -29,6 +29,13 @@ class DemoOrderStory {
         'invoice_number': ?invoiceNumber,
       });
 
+  /// Dates all that is noted of the seeded order [orderId] so far to [at], a moment before the Demo opened.
+  void datedBack(String orderId, DateTime at) {
+    for (final event in _byOrder[orderId] ?? const <Map<String, Object?>>[]) {
+      event['at'] = at.toUtc().toIso8601String();
+    }
+  }
+
   /// Notes that the delivery [id] of [orderId] was made or its carrier said ([kind]), [at] a moment or now.
   void noteDelivery(String orderId, Enum kind, String id, {DateTime? at}) =>
       _add(orderId, kind, at ?? _clock(), {'delivery_id': id});

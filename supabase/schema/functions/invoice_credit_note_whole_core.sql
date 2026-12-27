@@ -24,6 +24,7 @@ begin
   if v_id is not null then
     return v_id;
   end if;
+  perform public.interworkspace_hold_source(p_workspace_id, 'invoice', p_invoice_id);
   perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
   select * into v_inv from public.invoices i where i.id = p_invoice_id and i.workspace_id = p_workspace_id for update;
   if v_inv.id is null or v_inv.source <> 'standalone' or v_inv.total_cents <= 0 or v_inv.credit_of_invoice_id is not null

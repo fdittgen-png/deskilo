@@ -39451,6 +39451,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderShipDaysTitle => 'Ship days';
 
   @override
+  String orderShipmentReader(String business) {
+    return '$business reads the ship days and deliveries you enter here.';
+  }
+
+  @override
   String orderShipsAfterWanted(String date) {
     return 'Ships on $date, after the day wanted';
   }
@@ -45905,6 +45910,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderNote => 'Note to the supplier';
 
   @override
+  String get purchaseOrderOnItsWay => 'On its way';
+
+  @override
+  String purchaseOrderOnItsWayHint(String business) {
+    return 'This is what $business says it sent, not what arrived. Once the goods are here, record the delivery.';
+  }
+
+  @override
   String get purchaseOrderPickDate => 'Pick the expected delivery date';
 
   @override
@@ -45972,6 +45985,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Say why these goods are rejected';
 
   @override
+  String purchaseOrderReceiveShipped(String business) {
+    return 'The quantities are what $business shipped. Check them against what arrived.';
+  }
+
+  @override
   String get purchaseOrderReceiveSubmit => 'Record the delivery';
 
   @override
@@ -46021,6 +46039,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderSellerShips(String business, String date) {
+    return '$business says it ships on $date';
+  }
+
+  @override
+  String purchaseOrderSellerShipsLine(String line, String date) {
+    return '$line: ships on $date';
+  }
+
+  @override
   String get purchaseOrderSendAgain => 'Press \"Mark as sent\" to try again.';
 
   @override
@@ -46049,6 +46077,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseOrderSendUnconfirmed =>
       'No confirmed answer came back. Check with the supplier before sending again.';
+
+  @override
+  String get purchaseOrderSent => 'What was sent';
+
+  @override
+  String get purchaseOrderSentAllBack => 'All of it was sent back';
+
+  @override
+  String purchaseOrderSentBack(String quantity) {
+    return 'Sent back: $quantity';
+  }
+
+  @override
+  String purchaseOrderSentDelivery(String number, String date) {
+    return 'Delivery $number, sent on $date';
+  }
+
+  @override
+  String purchaseOrderSentLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines of it are not on this order',
+      one: '$count line of it is not on this order',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseOrderSentLinked =>

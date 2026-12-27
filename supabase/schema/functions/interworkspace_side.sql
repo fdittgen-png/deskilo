@@ -36,7 +36,8 @@ begin
   return jsonb_strip_nulls(jsonb_build_object('sync_state', v_state, 'sync_reason', nullif(v_reason, ''),
       'sync_detail', case when p_side = 'buyer' and v_detail <> '{}' then v_detail end,
       'automatic', case when p_order.automatic and p_side = case p_order.origin when 'purchase_order' then 'seller' else 'buyer' end then true end,
-      'mine', jsonb_build_object('state', m.state, 'terms', m.terms), 'theirs', v_theirs))
+      'mine', jsonb_build_object('state', m.state, 'terms', m.terms), 'theirs', v_theirs,
+      'shipment', case when p_side = 'buyer' then public.interworkspace_shipment(p_order) end))
     || jsonb_build_object('changes', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', c.id, 'number', c.number, 'side', c.side, 'kind', c.kind,
           'made_at', c.made_at, 'reason', nullif(c.reason, ''), 'agreed_at', c.agreed_at, 'automatic', case when c.automatic and c.side <> p_side then true end,
           'can_answer', v_runs and c.side <> p_side,

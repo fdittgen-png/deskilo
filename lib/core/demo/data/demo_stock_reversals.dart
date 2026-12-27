@@ -11,6 +11,7 @@
 // refuses whole and moves nothing. Nothing leaves the process.
 import 'package:deskilo/features/stock/domain/stock_reversal_book.dart';
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../codes/dk_code.dart';
@@ -22,11 +23,19 @@ const _owner = 'demo-member-owner';
 /// The in-memory returns and counts of the reference business: the rules are the domain ledger's (#4403). A
 /// refusal leaves as the server's own (its code and message), as the real adapter reads it.
 class DemoStockReversals implements StockReversals {
-  DemoStockReversals(this._ledger) : _book = StockReversalBook(_ledger.core);
+  DemoStockReversals(this._ledger) : _book = StockReversalBook(_ledger.core) {
+    _ledger.reversedOf = _back;
+  }
 
   final DemoStockLedger _ledger;
   final StockReversalBook _book;
   final _answers = Replay<StockReturnResult>();
+
+  /// How much of the movement [id] is back: what was reversed of it, less what a correction undid of that again.
+  ExactQuantity _back(String id) => [
+    for (final e in _book.reversible([id])[id]?.reversals ?? const <StockReversalEntry>[])
+      e.quantity - (_book.reversible([e.movementId])[e.movementId]?.reversed ?? ExactQuantity.zero),
+  ].fold(ExactQuantity.zero, (a, b) => a + b);
 
   T _run<T>(String workspaceId, String code, String message, T Function(StockReversalBook book) run) {
     if (!_ledger.mine(workspaceId)) throw PostgrestException(message: message, code: code);
@@ -48,8 +57,11 @@ class DemoStockReversals implements StockReversals {
     StockReturnKind kind,
     List<StockReturnLineDraft> lines,
     String requestId,
-  ) async =>
-      _answers.onceSync(requestId, () => _run(workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(returnId, kind, lines)));
+  ) async {
+    final made = _answers.onceSync(requestId, () => _run(workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(returnId, kind, lines)));
+    await _ledger.onBack?.call();
+    return made;
+  }
 
   @override
   Future<List<StockCountRow>> counts(String workspaceId) async => _ledger.mine(workspaceId) ? _book.counts : const [];

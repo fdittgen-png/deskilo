@@ -20937,6 +20937,15 @@
   "@orderShipDaysTitle": {
     "description": "#5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines"
   },
+  "orderShipmentReader": "{business} liest die Versandtage und Lieferungen, die Sie hier eintragen.",
+  "@orderShipmentReader": {
+    "description": "on the forms for ship days and deliveries of an order shared with a linked customer: who reads them",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "orderShipsAfterWanted": "Versand am {date}, nach dem Wunschtermin",
   "@orderShipsAfterWanted": {
     "description": "#5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)",
@@ -23567,6 +23576,19 @@
   "purchaseOrderNew": "Neue Bestellung",
   "purchaseOrderNoDay": "kein Tag angegeben",
   "purchaseOrderNote": "Hinweis an den Lieferanten",
+  "purchaseOrderOnItsWay": "Unterwegs",
+  "@purchaseOrderOnItsWay": {
+    "description": "heading over the deliveries a linked supplier sent that have not all arrived"
+  },
+  "purchaseOrderOnItsWayHint": "Das hat {business} nach eigener Angabe versendet; es sagt nicht, was angekommen ist. Erfassen Sie die Lieferung, sobald die Ware da ist.",
+  "@purchaseOrderOnItsWayHint": {
+    "description": "under the deliveries of a linked supplier: they are no receipt",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderPickDate": "Erwartetes Lieferdatum wählen",
   "purchaseOrderPriceElsewhere": "Der Preis des Lieferanten ist {price}. Diese Bestellung lautet auf {currency}: Der Preis wird nicht umgerechnet.",
   "@purchaseOrderPriceElsewhere": {
@@ -23596,6 +23618,15 @@
   "purchaseOrderReceiveRejectedTooMany": "Mehr abgelehnt als angekommen",
   "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
   "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
+  "purchaseOrderReceiveShipped": "Die Mengen sind das, was {business} versendet hat. Prüfen Sie sie anhand der angekommenen Ware.",
+  "@purchaseOrderReceiveShipped": {
+    "description": "on the delivery form of an order whose linked supplier said what it shipped",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderReceiveSubmit": "Lieferung erfassen",
   "purchaseOrderReceiveTitle": "Lieferung zu {reference}",
   "purchaseOrderReceiveTooMany": "Mehr als von dieser Position noch aussteht",
@@ -23639,6 +23670,30 @@
       }
     }
   },
+  "purchaseOrderSellerShips": "{business} versendet nach eigener Angabe am {date}",
+  "@purchaseOrderSellerShips": {
+    "description": "the day the linked supplier says it ships an order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSellerShipsLine": "{line}: Versand am {date}",
+  "@purchaseOrderSellerShipsLine": {
+    "description": "the day the linked supplier says it ships one line of an order",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderSendAgain": "Drücken Sie „Als gesendet markieren“, um es erneut zu versuchen.",
   "@purchaseOrderSendAgain": {
     "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
@@ -23653,6 +23708,44 @@
   "purchaseOrderSendLost": "Sie ist nicht angekommen",
   "purchaseOrderSendRefused": "Die E-Mail wurde abgelehnt: {reason}. Die Bestellung bleibt ein Entwurf.",
   "purchaseOrderSendUnconfirmed": "Es kam keine bestätigte Antwort. Fragen Sie beim Lieferanten nach, bevor Sie erneut senden.",
+  "purchaseOrderSent": "Was versendet wurde",
+  "@purchaseOrderSent": {
+    "description": "heading over the deliveries a linked supplier sent, none of which is on its way any more"
+  },
+  "purchaseOrderSentAllBack": "Alles wurde zurückgesendet",
+  "@purchaseOrderSentAllBack": {
+    "description": "a delivery all of which went back to the supplier"
+  },
+  "purchaseOrderSentBack": "Zurückgesendet: {quantity}",
+  "@purchaseOrderSentBack": {
+    "description": "how much of a line of a delivery went back to the supplier; the quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentDelivery": "Lieferung {number}, versendet am {date}",
+  "@purchaseOrderSentDelivery": {
+    "description": "one delivery a linked supplier sent: its number for this order, a reference, and its day, which arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentLeftOut": "{count, plural, one{{count} Position davon steht nicht auf dieser Bestellung} other{{count} Positionen davon stehen nicht auf dieser Bestellung}}",
+  "@purchaseOrderSentLeftOut": {
+    "description": "how many lines of a delivery of a linked supplier are not on the purchase order",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "purchaseOrderSentLinked": "Über die Verknüpfung mit diesem Lieferanten bestellt",
   "purchaseOrderSentTo": "Gesendet an {recipient}",
   "purchaseOrderStateCancelled": "Storniert",

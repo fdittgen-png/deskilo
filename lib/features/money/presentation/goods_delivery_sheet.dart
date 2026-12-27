@@ -32,6 +32,7 @@ import '../providers/goods_delivery_providers.dart';
 import 'goods_delivery_picks.dart';
 import 'goods_delivery_unit_codes.dart';
 import 'goods_delivery_when_where.dart';
+import 'orders/order_shipment_reader.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 import 'widgets/document_handover_lines.dart' show handoverAddressText, shownHandoverAddress;
 
@@ -57,6 +58,11 @@ Future<bool> showGoodsDeliverySheet(
       validate: () => {..._deliveryFieldErrors(l10n, open, form.outcome), ...form.goodsErrors(ref, l10n, format)},
       onSubmit: () => form.submit(ref, l10n),
       builder: (context, refresh) => [
+        ?OrderShipmentReader.ofDelivery(
+          workspaceId: document.workspaceId,
+          source: document.source,
+          sourceId: document.sourceId,
+        ),
         // the days, the places and the tracked lines are read while the sheet is open already
         Consumer(
           builder: (context, ref, _) => Column(

@@ -15,6 +15,10 @@
 #   (X) the buyer cancels while the seller confirms a price: the cancellation waits for the seller, the price for nobody.
 #   (A) both sides take over by themselves what the other sends: the buyer wishes a quantity while the seller confirms a price, and
 #       cancels while the seller delivers: each command goes through, and what could not be taken over waits.
+#   (D) the seller delivers and says the day it ships while the buyer accepts a price, cancels, or records a receipt: every command
+#       goes through, and the buyer has the delivery once, or not at all where it cancelled first;
+#   (K) goods of one order come back while the next one leaves, and the function is switched on while the seller delivers: what
+#       stands in the end is what the buyer was told.
 # Nothing waits for a length of time: which of the two comes first is left to the database, and either is right. A deadlock or
 # any other error fails the script. Fresh ids per run; the database is disposable: nothing is cleaned up.
 set -euo pipefail
@@ -41,7 +45,7 @@ trap cleanup EXIT
       select v.id::uuid, v.name, 'FR', 'EUR', 'Europe/Paris', v.by::uuid, 'vat_registered', 'FR40303265045', '30326504500014',
         '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas',
         '{\"invoicing\": true, \"standaloneInvoicing\": true, \"billingCustomers\": true, \"customerQuotes\": true, \"salesOrders\": true, \"purchases\": true,
-          \"supplyExpenses\": true, \"purchaseOrders\": true, \"stockManagement\": true, \"interWorkspaceOrders\": true}'
+          \"supplyExpenses\": true, \"purchaseOrders\": true, \"stockManagement\": true, \"goodsDelivery\": true, \"stockReturns\": true, \"interWorkspaceOrders\": true}'
         from (values ('$seller', 'Order seller', '$owner'), ('$buyer', 'Order buyer', '$clerk')) v(id, name, by);
     update public.workspaces set vat_regime_confirmed_at = now() where id in ('$seller', '$buyer');
     insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
@@ -244,6 +248,77 @@ for ((i = 0; i < n / 2; i++)); do
 done
 
 
+# (D)
+as_person "$owner" "select public.stock_move_v1('$seller', gen_random_uuid(), jsonb_build_array(jsonb_build_object('item_id', '$desk', 'quantity', '500',
+  'from', (select l.id from public.stock_locations l where l.workspace_id = '$seller' and l.kind = 'supplier' order by l.created_datetime limit 1),
+  'to', (select l.id from public.stock_locations l where l.workspace_id = '$seller' and l.code = 'MAIN'))), 'receipt')" >/dev/null
+# the seller delivers the desk of the order
+deliver() { # ORDER
+  as_person "$owner" "select public.deliver_goods_v1('$seller', 'order', o.sales_order_id, '[{\"line_id\": \"$desk\", \"quantity\": \"1\"}]', gen_random_uuid()) ->> 'replayed'
+    from public.interworkspace_orders o where o.id = '$1'"
+}
+# the seller says it ships the order in this many days
+ships() { # ORDER DAYS
+  as_person "$owner" "select public.set_order_ship_dates_v1('$seller', c.id, c.ship_dates_version, public.workspace_today('$seller') + $2)
+    from public.interworkspace_orders o join public.customer_orders c on c.id = o.sales_order_id where o.id = '$1'"
+}
+# what the buyer was told: how many deliveries, how many desks came back of them, and in how many days the order ships
+told() { # ORDER
+  q "select concat_ws(' ', (select count(*) from public.interworkspace_deliveries d where d.order_id = o.id),
+      (select coalesce(sum((e ->> 'taken_back')::numeric), 0) from public.interworkspace_deliveries d cross join jsonb_array_elements(d.lines) e where d.order_id = o.id),
+      coalesce((p.seller_ships_on - public.workspace_today('$seller'))::text, 'none'))
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id where o.id = '$1'"
+}
+untold=0
+for ((i = 0; i < n / 2; i++)); do
+  # beside the acceptance of a price
+  order=$(joined)
+  reprice "$order" 90
+  confirm "$order" >/dev/null
+  read -r change number <<<"$(waiting "$order" seller)"
+  deliver "$order" >"$scratch/ship.$i.1" 2>&1 & pids+=($!)
+  ships "$order" 7 >"$scratch/ship.$i.2" 2>&1 & pids+=($!)
+  agree "$clerk" "$buyer" "$change" "$number" >"$scratch/ship.$i.3" 2>&1 & pids+=($!)
+  all_ended
+  expect "(D) order $i, priced and delivered" "$(standing "$order") / $(told "$order")" 'in_sync sent 1x9000 / 1 0 7'
+
+  # beside a cancellation of the buyer
+  order=$(joined)
+  deliver "$order" >"$scratch/ship.$i.4" 2>&1 & pids+=($!)
+  as_person "$clerk" "select public.cancel_purchase_order_v1('$buyer', p.id, p.revision, 'Not needed', gen_random_uuid())
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id where o.id = '$order'" >"$scratch/ship.$i.5" 2>&1 & pids+=($!)
+  all_ended
+  expect "(D) order $i, cancelled and delivered" "$(standing "$order")" 'pending_seller cancelled 1x10000 buyer:cancel'
+  if [[ $(told "$order") == '0 0 none' ]]; then untold=$((untold + 1)); else expect "(D) order $i, delivered first" "$(told "$order")" '1 0 none'; fi
+
+  # beside a receipt: received first the order takes no day any more
+  order=$(joined)
+  deliver "$order" >"$scratch/ship.$i.6" 2>&1 & pids+=($!)
+  ships "$order" 7 >"$scratch/ship.$i.7" 2>&1 & pids+=($!)
+  # the revision read is that of the order as it is: a ship day does not move it
+  as_person "$clerk" "select public.record_purchase_order_receipt_v1('$buyer', p.id, p.revision, public.workspace_today('$buyer'), '[{\"line_no\": 1, \"quantity\": \"1\"}]', '', gen_random_uuid()) ->> 'state'
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id where o.id = '$order'" >"$scratch/ship.$i.8" 2>&1 & pids+=($!)
+  all_ended
+  expect "(D) order $i, received" "$(cat "$scratch/ship.$i.8") $(standing "$order") / $(told "$order" | cut -d' ' -f1,2)" 'received in_sync received 1x10000 / 1 0'
+
+  # (K)
+  first=$(joined); order=$(joined)
+  deliver "$first" >/dev/null
+  as_person "$owner" "select public.stock_return_v1('$seller', gen_random_uuid(), gen_random_uuid(), 'correction',
+      jsonb_build_array(jsonb_build_object('return_line_id', gen_random_uuid(), 'source_movement_id', gm.movement_id, 'quantity', '1')))
+    from public.interworkspace_orders o join public.goods_deliveries d on d.source_id = o.sales_order_id join public.goods_delivery_lines l on l.delivery_id = d.id
+    join public.goods_delivery_movements gm on gm.delivery_line_id = l.id where o.id = '$first'" >"$scratch/back.$i.1" 2>&1 & pids+=($!)
+  deliver "$order" >"$scratch/back.$i.2" 2>&1 & pids+=($!)
+  all_ended
+  expect "(K) order $i, back and gone" "$(told "$first") / $(told "$order")" '1 1 none / 1 0 none'
+  order=$(joined)
+  as_person "$clerk" "select public.set_feature_flags('$buyer', '{\"interWorkspaceOrders\": false}')" >/dev/null
+  as_person "$clerk" "select public.set_feature_flags('$buyer', '{\"interWorkspaceOrders\": true}')" >"$scratch/back.$i.3" 2>&1 & pids+=($!)
+  deliver "$order" >"$scratch/back.$i.4" 2>&1 & pids+=($!)
+  all_ended
+  expect "(K) order $i, switched on and delivered" "$(told "$order")" '1 0 none'
+done
+
 # (A)
 as_person "$owner" "select public.set_counterpart_auto_v1('$seller', l.id, true, gen_random_uuid()) from public.billing_party_links l
   where l.workspace_id = '$seller' and l.target_workspace_id = '$buyer' and l.state = 'confirmed'" >/dev/null
@@ -281,4 +356,4 @@ for ((i = 0; i < n / 2; i++)); do
 done
 
 echo "linked order race: $before accepted first, $after revised first, no order from terms that were no longer current, and one item per line;" \
-  "of $((n / 2)) changes $written were accepted before the next was confirmed, and $billed bills came before the price"
+  "of $((n / 2)) changes $written were accepted before the next was confirmed, and $billed bills came before the price; $untold orders were cancelled before their delivery"
