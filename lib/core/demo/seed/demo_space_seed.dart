@@ -22,6 +22,8 @@ import 'demo_studio_history_seed.dart' show demoStudioClosedDays;
 
 /// Ids the bookings and the guides tell stories about.
 abstract final class DemoSpace {
+  /// The open room of the ground floor, by the id the small plan gives it.
+  static const mainRoom = 'office-2';
   static const firstFloor = 'demo-level-first';
   static const meetingRoom = 'demo-office-meeting';
   static const studio = 'demo-office-studio';

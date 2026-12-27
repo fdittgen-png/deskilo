@@ -74,32 +74,10 @@ Future<List<({Level level, FloorPlan plan})>> _floors(Ref ref) => readToEnd(ref,
 });
 
 /// Every level of the business, its offices, their tables and their seats, in the plan's order.
-final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((ref) async {
-  final out = <RentablePlace>[];
-  for (final (:level, :plan) in await _floors(ref)) {
-    final levelPlace = (kind: RentalPlaceKind.level, id: level.id);
-    out.add((place: levelPlace, name: level.name, path: level.name, parent: null));
-    for (final office in plan.offices) {
-      final officePlace = (kind: RentalPlaceKind.office, id: office.id);
-      final officePath = '${level.name} › ${office.name}';
-      out.add((place: officePlace, name: office.name, path: officePath, parent: (place: levelPlace, name: level.name)));
-      for (final desk in plan.desksOf(office.id)) {
-        final deskPlace = (kind: RentalPlaceKind.desk, id: desk.id);
-        final deskPath = '$officePath › ${desk.name}';
-        out.add((place: deskPlace, name: desk.name, path: deskPath, parent: (place: officePlace, name: office.name)));
-        for (final seat in plan.seatsOf(desk.id)) {
-          out.add((
-            place: (kind: RentalPlaceKind.seat, id: seat.id),
-            name: seat.name,
-            path: '$deskPath › ${seat.name}',
-            parent: (place: deskPlace, name: desk.name),
-          ));
-        }
-      }
-    }
-  }
-  return out;
-}, name: 'rentablePlacesProvider');
+final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>(
+  (ref) async => placesOfFloors(await _floors(ref)),
+  name: 'rentablePlacesProvider',
+);
 
 /// The ids of the areas that are for parking.
 final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async => {

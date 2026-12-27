@@ -55,14 +55,16 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     bool keepsFirst = true,
     ({DateTime given, DateTime end, String reason})? notice,
     List<LeaseSettlement>? settlements,
+    List<LeasePlace>? places,
+    int? revision,
   }) => PremisesLease(
     id: l.id,
-    revision: l.revision + 1,
+    revision: revision ?? l.revision + 1,
     supplierId: l.supplierId,
     supplierName: l.supplierName,
     premises: l.premises,
     coveredLevels: l.coveredLevels,
-    places: l.places,
+    places: places ?? l.places,
     firstAmountCents: keepsFirst ? l.firstAmountCents : null,
     firstEveryMonths: keepsFirst ? l.firstEveryMonths : null,
     areaM2: l.areaM2,
@@ -88,7 +90,12 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
 
   @override
   Future<List<PremisesLease>> fetchLeases(String workspaceId) async => [
-    ...leases,
+    for (final l in leases)
+      // a place is called what the plan calls it now
+      if (plan == null || l.places.isEmpty)
+        l
+      else
+        _copy(l, revision: l.revision, places: [for (final p in l.places) _named(p, p.from ?? l.startsOn)]),
   ];
 
   @override
