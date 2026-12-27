@@ -608,7 +608,18 @@ List<KeptRoomReservation> _studioRoomsHeld(DateTime now) {
 final _roomsReserved = Expando<RoomReservationStore>('demo rooms reserved');
 
 /// The rooms reserved in the business whose money is [money], as its pages write them.
+@visibleForTesting
 RoomReservationStore demoRoomsReservedOf(DemoMoney money) => _roomsReserved[money] ??= RoomReservationStore();
+
+/// A room of a business and the time it is held for.
+typedef DemoRoomHold = ({String roomId, DateTime startsAt, DateTime endsAt});
+
+/// When the rooms of [workspaceId] are held by a reservation, asked for or made; a cancelled one holds nothing.
+Iterable<DemoRoomHold> demoRoomHoldsOf(DemoMoney money, String workspaceId) => [
+  for (final r in demoRoomsReservedOf(money).kept)
+    if (r.workspaceId == workspaceId && r.details.state != RoomReservationState.cancelled)
+      (roomId: r.roomId, startsAt: r.details.startsAt, endsAt: r.details.endsAt),
+];
 
 /// What those rooms cost and who is invoiced, kept beside them.
 final _roomsHired = Expando<RoomHireStore>('demo rooms hired');

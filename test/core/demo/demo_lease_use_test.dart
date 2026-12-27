@@ -5,6 +5,7 @@
 // end and what another place or lease still covers, and a floor that stays where it is while two leases would cover it.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_class_week.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart' show demoRoomsReservedOf;
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
@@ -224,7 +225,7 @@ void main() {
       try {
         await move();
       } on PostgrestException catch (e) {
-        expect(e.code, 'DKG11');
+        expect(e.code, DkCode.dkg11);
         return jsonDecode('${e.details}') as Map<String, Object?>;
       }
       fail('the floor moved');

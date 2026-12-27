@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/lease_use.dart';
 import '../../../features/money/domain/premises_lease.dart';
 import '../../codes/dk_code.dart';
 import '../../places/plan_places.dart';
@@ -283,10 +281,8 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     bool inPlace(PlaceRef ref) => _around(ref, on).contains(p.ref);
     final since = use?.startOf(days.from);
     final until = days.last == null ? null : use?.startOf(addCalendarDays(days.last!, 1));
-    final here = [
-      for (final s in standing)
-        if (s.endsAt.isAfter(since!) && (until == null || s.startsAt.isBefore(until)) && _meeting(s.at.ref, p.ref, on) != null) s,
-    ];
+    bool covered(DemoStanding s) => s.endsAt.isAfter(since!) && (until == null || s.startsAt.isBefore(until));
+    final here = [for (final s in standing) if (covered(s) && _meeting(s.at.ref, p.ref, on) != null) s];
     final classes = [for (final s in here) if (s.isClass) _told(s)];
     final bookings = [for (final s in here) if (!s.isClass) _told(s)];
     return LeasePlaceUse(
@@ -443,10 +439,12 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
 
   /// Refuses [places] of the lease [id] that cover a place twice at one time, or one a running lease covers: the place itself,
   /// what it is part of or what is part of it.
-  void _checkCovered(List<LeasePlace> places, {String? id}) {
-    _checkOwn(places);
+  void _checkCovered(List<LeasePlace> places, {String? id, bool named = true}) {
+    _checkOwn(places, named: named);
     for (final l in leases) {
-      if (l.id != id && l.status != LeaseStatus.draft && l.status != LeaseStatus.ended) _checkAgainst(l, places);
+      if (l.id != id && l.status != LeaseStatus.draft && l.status != LeaseStatus.ended) {
+        _checkAgainst(l, places, named: named);
+      }
     }
   }
 
@@ -456,17 +454,16 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     final running = leases.where((l) => l.status == LeaseStatus.active || l.status == LeaseStatus.noticeGiven).toList()
       ..sort((a, b) => a.startsOn.compareTo(b.startsOn));
     for (final l in running) {
-      try {
-        _checkCovered(l.places, id: l.id);
-      } on PostgrestException {
-        if (reads) rethrow;
-        throw demoRefused(DkCode.dkg11, 'this floor cannot belong to that site while a lease runs', {
-          'field': 'site_id',
-          'reason': 'covered',
-        });
-      }
+      _checkCovered(l.places, id: l.id, named: reads);
     }
   }
+
+  /// The refusal of a place with its [details]; when it is not [named] it says only that a floor cannot come to that site.
+  Never _refusePlace(String message, Map<String, Object?> details, {required bool named}) => throw demoRefused(
+    DkCode.dkg11,
+    named ? message : 'this floor cannot belong to that site while a lease runs',
+    named ? details : {'field': 'site_id', 'reason': 'covered'},
+  );
 
   /// Whether [a] is [b] or part of it.
   bool _within(LeasePlace a, LeasePlace b) {
@@ -485,31 +482,31 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
   };
 
   /// Refuses [places] of one lease when one is named twice for the same days or is part of another.
-  void _checkOwn(List<LeasePlace> places) {
+  void _checkOwn(List<LeasePlace> places, {required bool named}) {
     for (final (n, a) in places.indexed) {
       final b = places.indexed
           .where((o) => o.$1 != n && _within(a, o.$2) && _bothCovered(a, o.$2.from, o.$2.to) != null)
           .firstOrNull
           ?.$2;
       if (b == null) continue;
-      throw demoRefused(DkCode.dkg11, 'a place of a lease is named twice', {
+      _refusePlace('a place of a lease is named twice', {
         'field': 'places',
         'reason': a.ref == b.ref ? 'twice' : 'part_of',
         'place': _said(a),
         'other': _said(b),
-      });
+      }, named: named);
     }
   }
 
   /// Refuses [places] when the running lease [l] covers one of them on the same days; it covers nothing after the day it ends.
-  void _checkAgainst(PremisesLease l, List<LeasePlace> places) {
+  void _checkAgainst(PremisesLease l, List<LeasePlace> places, {required bool named}) {
     final end = l.effectiveEnd;
     for (final b in l.places) {
       final last = b.to == null || (end != null && end.isBefore(b.to!)) ? end : b.to;
       for (final a in places.where((a) => _within(a, b) || _within(b, a))) {
         final both = _bothCovered(a, b.from, last);
         if (both == null) continue;
-        throw demoRefused(DkCode.dkg11, 'a running lease covers this place already', {
+        _refusePlace('a running lease covers this place already', {
           'field': 'places',
           'reason': 'covered',
           'place': _said(a),
@@ -517,7 +514,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
           'lease': {'id': l.id, 'premises': l.premises, 'supplier_name': l.supplierName},
           'from': isoDay(both.from),
           'to': both.to == null ? null : isoDay(both.to!),
-        });
+        }, named: named);
       }
     }
   }

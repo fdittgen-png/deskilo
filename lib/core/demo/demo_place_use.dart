@@ -5,12 +5,12 @@
 // room and its time, a booking its place and its time.
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../features/plan/domain/seat.dart' show ResourceKind;
-import '../../features/sessions/domain/session_room_reservations.dart' show RoomReservationState;
 import '../places/plan_places.dart';
+import '../text/collation.dart';
+import '../time/calendar_days.dart';
 import 'data/demo_class_week.dart';
 import 'data/demo_feature_gate.dart';
-import 'data/demo_sessions.dart' show demoRoomsReservedOf;
+import 'data/demo_sessions.dart' show demoRoomHoldsOf;
 import 'data/demo_workspace_domain.dart';
 import 'demo_plan_places.dart';
 import 'demo_spaces.dart';
@@ -48,21 +48,11 @@ class DemoPlaceUse {
   /// The places somebody can book: a seat of a kind that is on, and a table, a room or a floor that is booked as a whole.
   List<PlaceRef> bookable() {
     if (!_booksPlaces) return const [];
-    final plan = _space.floorPlan, whole = _isOn(WorkspaceFeature.levelBooking);
-    bool kindIsOn(ResourceKind kind) => switch (kind) {
-      ResourceKind.seat => true,
-      ResourceKind.room => _isOn(WorkspaceFeature.meetingRooms),
-      ResourceKind.parking => _isOn(WorkspaceFeature.parking),
-    };
-    return [
-      for (final s in plan.seats)
-        if (kindIsOn(s.resourceKind)) (kind: PlaceKind.seat.name, id: s.id),
-      if (whole) ...[
-        for (final d in plan.desks) if (d.bookableAsWhole) (kind: PlaceKind.desk.name, id: d.id),
-        for (final o in plan.offices) if (o.bookableAsWhole) (kind: PlaceKind.office.name, id: o.id),
-        for (final l in plan.levels) if (l.bookableAsWhole) (kind: PlaceKind.level.name, id: l.id),
-      ],
-    ];
+    return _space.floorPlan.bookable(
+      whole: _isOn(WorkspaceFeature.levelBooking),
+      rooms: _isOn(WorkspaceFeature.meetingRooms),
+      parking: _isOn(WorkspaceFeature.parking),
+    );
   }
 
   /// The time in the Demo.
@@ -91,7 +81,7 @@ class DemoPlaceUse {
   Future<List<({String name, PlanPlace at})>> rooms() async => [
     for (final r in (await _rooms()).values)
       if (!r.retired) (name: r.name, at: r.at),
-  ]..sort((a, b) => a.name.compareTo(b.name));
+  ]..sort((a, b) => compareNames(a.name, b.name));
 
   /// What stands anywhere in the business between two moments, earliest first. Without [to] the classes are those as far ahead
   /// as the business plans them: what is given after that is in [weekly].
@@ -103,15 +93,14 @@ class DemoPlaceUse {
         for (final c in await _week.given.sessions(
           _key.id,
           // one that began the day before may still be going on
-          from: from.subtract(const Duration(days: 1)),
-          to: to ?? now.add(Duration(days: await _week.timetable.weeksAhead(_key.id) * DateTime.daysPerWeek)),
+          from: addCalendarDays(from.toUtc(), -1),
+          to: to ?? addCalendarDays(now, await _week.timetable.weeksAhead(_key.id) * DateTime.daysPerWeek),
         ))
           if (rooms[c.roomId] case final room? when meets(c.startsAt, c.endsAt))
             (isClass: true, title: c.serviceName, room: room.name, at: room.at, startsAt: c.startsAt, endsAt: c.endsAt),
-        for (final r in demoRoomsReservedOf(_space.money).kept)
-          if (r.workspaceId == _key.id && r.details.state != RoomReservationState.cancelled)
-            if (rooms[r.roomId] case final room? when meets(r.details.startsAt, r.details.endsAt))
-              (isClass: false, title: '', room: '', at: room.at, startsAt: r.details.startsAt, endsAt: r.details.endsAt),
+        for (final (:roomId, :startsAt, :endsAt) in demoRoomHoldsOf(_space.money, _key.id))
+          if (rooms[roomId] case final room? when meets(startsAt, endsAt))
+            (isClass: false, title: '', room: '', at: room.at, startsAt: startsAt, endsAt: endsAt),
       ],
       if (_booksPlaces) ..._booked(meets),
     ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));

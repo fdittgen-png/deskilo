@@ -12,6 +12,7 @@ import 'package:deskilo/features/plan/domain/seat_context.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestException;
 
+import '../../places/plan_places.dart';
 import '../demo_names.dart';
 import 'demo_workspace_domain.dart';
 
@@ -71,6 +72,25 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
         amenities: const ['monitor'],
       ),
     );
+  }
+
+  /// What can be booked on the plan: every seat, the meeting [rooms] and the [parking] slots where they are on, and with [whole]
+  /// each table, room and floor that is booked as a whole.
+  List<PlaceRef> bookable({required bool whole, required bool rooms, required bool parking}) {
+    bool isOn(ResourceKind kind) => switch (kind) {
+      ResourceKind.seat => true,
+      ResourceKind.room => rooms,
+      ResourceKind.parking => parking,
+    };
+    return [
+      for (final s in seats)
+        if (isOn(s.resourceKind)) (kind: PlaceKind.seat.name, id: s.id),
+      if (whole) ...[
+        for (final d in desks) if (d.bookableAsWhole) (kind: PlaceKind.desk.name, id: d.id),
+        for (final o in offices) if (o.bookableAsWhole) (kind: PlaceKind.office.name, id: o.id),
+        for (final l in levels) if (l.bookableAsWhole) (kind: PlaceKind.level.name, id: l.id),
+      ],
+    ];
   }
 
   /// #945 — level → site as the fake records it.
