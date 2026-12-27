@@ -2422,7 +2422,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 **Passaggi**
 
 1. Apra [Privacy e dati](app:/privacy).
-2. Tocchi **Lasciare questo spazio e cancellare i miei dati**.
+2. Tocchi **Lasciare … e cancellare i miei dati**. La riga nomina l'attività di cui si tratta. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività; quella aperta resta aperta.
 3. Legga ciò che farà, digiti la parola di conferma e tocchi **Cancella**.
 
 **Da sapere**
@@ -7425,6 +7425,9 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 - Ciascuna metà richiede che la sua funzione sia attivata in [Funzionalità](help:user.features.switch): «Fatture di abbonamento» e «Fatture di fine mese».
 - La fattura di abbonamento può quindi riferirsi a un mese non ancora iniziato.
+- Le fatture partono di notte, da sole. Una notte in cui l’esecuzione non ha avuto luogo viene recuperata finché dura il mese. Per i mesi precedenti non viene emesso nulla: li fatturi Lei in [La schermata Fatturazione](help:user.invoicing.hub).
+- Sotto i giorni legge quando è avvenuta l’ultima esecuzione, quante fatture ha emesso e quante no. Tocchi quel numero, o **Mostra i motivi**, per vedere per chi e perché. L’esecuzione successiva riprova.
+- Lo stesso elenco nomina le spese previste non registrate e le esecuzioni non riuscite. Vede le spese previste solo se può vedere le spese.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules) · [Fasce tariffarie](help:user.money.billing.fee-bands)
 
@@ -8636,6 +8639,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 **Da sapere**
 
 - Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto **Da fare**: il nome, il numero di affitti, l’importo e **Fattura**. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.
+- Una fattura che non è stata emessa da sola ha una voce sotto **Da fare**; le spese previste e le esecuzioni non riuscite ne hanno una seconda. **Mostra i motivi** apre l’elenco: il cliente, il mese, il motivo e un pulsante. **Apri cliente** porta all’indirizzo mancante; tornato nell’elenco, tocchi **Emetti**. La riga scompare appena la fattura esiste. Veda [Calendario di fatturazione](help:user.money.billing.schedule).
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
 - Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.

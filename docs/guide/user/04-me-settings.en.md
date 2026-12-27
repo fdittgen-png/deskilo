@@ -612,7 +612,7 @@ You want to leave a workspace and have your data erased.
 **Steps**
 
 1. Open [Privacy & data](app:/privacy).
-2. Tap **Leave this workspace and erase my data**.
+2. Tap **Leave … and erase my data**. The row names the business it is about. If you belong to several, open **Privacy & data** from Me and choose the business there first; the one you have open stays open.
 3. Read what it will do, type the confirmation word and tap **Erase**.
 
 **Good to know**

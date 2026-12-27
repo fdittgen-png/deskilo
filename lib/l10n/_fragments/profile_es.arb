@@ -213,5 +213,27 @@
   "privacyErasePhraseLabel": "Palabra de confirmación",
   "@privacyErasePhraseLabel": {
     "description": "#4661 privacy: the label of the field where the erase phrase is typed."
+  },
+  "privacyEraseNamed": "Abandonar {business} y borrar mis datos",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyEraseFailed": "No se han podido borrar sus datos en {business}. Inténtelo de nuevo.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySectionMe": "Yo y este dispositivo",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
   }
 }

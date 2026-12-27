@@ -50,7 +50,10 @@ enum InvoicingSource {
   rules,
 
   /// The customers' rentals that no invoice has taken yet.
-  rentals;
+  rentals,
+
+  /// What the runs could not issue by themselves.
+  notIssued;
 
   /// The sources every invoice's status, amount owed and action is read
   /// from: while one of them failed, no figure, list or action of the
@@ -180,7 +183,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
   void _openTodo(TodoKind kind) {
     // The month's entry opens its flow and the reminders by hand open their
     // queue, which lists exactly the reminders the entry counts.
-    if (kind == TodoKind.invoiceTheMonth || kind == TodoKind.shareReminders) {
+    if (const {TodoKind.invoiceTheMonth, TodoKind.shareReminders, TodoKind.notIssued, TodoKind.notThrough}.contains(kind)) {
       widget.actions.onTodo(kind);
       return;
     }
@@ -196,6 +199,8 @@ class _InvoicingHomeState extends State<InvoicingHome> {
     if (data.receivables.isEmpty &&
         data.toInvoice.isEmpty &&
         data.rentals.isEmpty &&
+        data.notIssued == 0 &&
+        data.notThrough == 0 &&
         data.failed.isEmpty) {
       return InvoicingEmptyHome(onNewInvoice: widget.actions.onNewInvoice);
     }

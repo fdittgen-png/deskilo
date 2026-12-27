@@ -586,7 +586,7 @@ final List<MeScreen> meScreens = [
   const MeScreen(
     id: 'account · privacy',
     route: '/me/account/privacy',
-    sources: [],
+    sources: ['privacy_screen.dart'],
     states: {'populated': _populated},
   ),
   const MeScreen(

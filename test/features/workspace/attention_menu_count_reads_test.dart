@@ -304,7 +304,7 @@ Future<ProviderContainer> _menu(
 
 void main() {
   testWidgets('one matched bank line: no bill, no setup status, at most one '
-      'finance overview and at most thirteen reads in all', (tester) async {
+      'finance overview and at most fourteen reads in all', (tester) async {
     final money = _Money();
     final setup = _Setup(finished: true);
     var finances = 0;
@@ -356,8 +356,9 @@ void main() {
     expect(finances, lessThanOrEqualTo(1));
     expect(reads.byName, contains('eventsProvider'), reason: 'it did read');
     // Twelve, and one for the absences: one is approved as an event, and may
-    // leave a session without a teacher.
-    expect(reads.total, lessThanOrEqualTo(13), reason: '${reads.byName}');
+    // leave a session without a teacher. And one for what the runs could not
+    // issue: an invoice ends its row there.
+    expect(reads.total, lessThanOrEqualTo(14), reason: '${reads.byName}');
     container.dispose();
   });
 

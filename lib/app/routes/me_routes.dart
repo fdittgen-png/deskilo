@@ -226,7 +226,7 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                     GoRoute(
                       path: 'privacy',
                       builder: (context, state) =>
-                          PrivacyScreen(myDataPath: meDataRoute(view: MeDataView.profile)),
+                          PrivacyScreen(place: PrivacyPlace.me, myDataPath: meDataRoute(view: MeDataView.profile)),
                     ),
                     GoRoute(
                       path: 'personal',
