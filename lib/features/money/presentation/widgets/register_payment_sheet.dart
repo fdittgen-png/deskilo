@@ -34,6 +34,18 @@ import '../was_member_text.dart';
 /// What the sheet holds when Register is pressed; two alike are one payment.
 typedef PaymentEntry = ({int amountMinor, PaymentMethod method, DateTime paidOn, String note});
 
+/// What the caller says under the amount before the payment is recorded, and whether it may be recorded now.
+abstract class PaymentAnswer extends ChangeNotifier {
+  /// The amount is now [minor]; null while the field holds none.
+  void amountChanged(int? minor);
+
+  /// Whether [minor] may be recorded: what is said now belongs to it.
+  bool readyFor(int? minor);
+
+  /// The words under the amount.
+  Widget view(BuildContext context);
+}
+
 /// What a caller already knows of the payment, and how it is recorded: the sheet then names the customer instead of
 /// asking for them, and starts with the method and the amount.
 class RegisterPaymentFor {
@@ -46,6 +58,7 @@ class RegisterPaymentFor {
     this.instead,
     this.record,
     this.refusalText,
+    this.answer,
   });
 
   final String customerId;
@@ -64,12 +77,14 @@ class RegisterPaymentFor {
   /// offers none.
   final ({String label, VoidCallback open})? instead;
 
-  /// Records the entry under a request id that stays the same while the entry does; null records it as a payment of the
-  /// customer.
+  /// Records the entry under the one request id of the opened form; null records it as a payment of the customer.
   final Future<CommandOutcome<Object?>> Function(PaymentEntry entry, String requestId)? record;
 
   /// The words for a payment [record] did not record; null for none of its own.
   final String? Function(CommandOutcome<Object?> outcome)? refusalText;
+
+  /// What is said under the amount; the sheet disposes it. Null says nothing and holds nothing up.
+  final PaymentAnswer? answer;
 }
 
 /// #827 — an admin registers a payment that came in FOR a member (a
@@ -116,21 +131,31 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
   late DateRead _paidOn = (date: _today, problem: null);
   bool _busy = false;
 
-  /// What was sent last, and its request id: an answer that was lost is asked for again under the same id.
-  (PaymentEntry, String)? _sent;
+  /// The request id of this form: whatever is sent again from it is the same payment, never a second one.
+  late final String _requestId = newRequestId();
 
   /// Why the caller's command did not record the payment.
   String? _refused;
 
-  String _requestIdOf(PaymentEntry entry) {
-    if (_sent case (final was, final id) when was == entry) return id;
-    final id = newRequestId();
-    _sent = (entry, id);
-    return id;
+  bool _listening = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // heard only after the first amount was told, which must not rebuild while the sheet is being built
+    widget.target?.answer?.amountChanged(_cents);
+    if (!_listening) widget.target?.answer?.addListener(_answered);
+    _listening = true;
   }
+
+  /// What is said under the amount changed, and with it whether the payment may be recorded.
+  void _answered() => setState(() {});
 
   @override
   void dispose() {
+    widget.target?.answer
+      ?..removeListener(_answered)
+      ..dispose();
     _amount.dispose();
     _note.dispose();
     super.dispose();
@@ -177,14 +202,14 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
       context,
       domain: 'money',
       message: 'register payment failed',
-      requestId: record == null ? null : _requestIdOf(entry),
+      requestId: record == null ? null : _requestId,
       errorText: l10n.workspaceGenericError,
       // #4444 -- the command answers an outcome; anything but done is
       // handed to the guarded path as what was caught, so a refusal, a lost
       // connection or a held request is said as before.
       action: () async {
         final outcome = record != null
-            ? await record(entry, _requestIdOf(entry))
+            ? await record(entry, _requestId)
             : await payments.record(
                 workspaceId: workspace.id,
                 memberId: memberId,
@@ -323,8 +348,12 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     label: l10n.registerPaymentAmount,
                     currency: currency,
                     allowNegative: false,
-                    onChanged: (_) => setState(() {}),
+                    onChanged: (_) {
+                      setState(() {});
+                      target?.answer?.amountChanged(_cents);
+                    },
                   ),
+                  if (target?.answer case final answer?) answer.view(context),
                   const SizedBox(height: AppSpacing.sm),
                   AppDropdownField<PaymentMethod>(
                     key: const ValueKey('register-payment-method'),
@@ -364,7 +393,8 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                         _busy ||
                                 _memberId == null ||
                                 _cents == null ||
-                                _paidOn.date == null
+                                _paidOn.date == null ||
+                                !(target?.answer?.readyFor(_cents) ?? true)
                             ? null
                             : _submit,
                     child: Text(l10n.registerPaymentSubmit),

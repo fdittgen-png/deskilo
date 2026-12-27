@@ -39876,6 +39876,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String orderBelowDeposits(String amount) {
+    return 'El nuevo total queda $amount por debajo de las facturas de anticipo de este pedido. Anule primero una de ellas con una factura rectificativa y confirme después el cambio.';
+  }
+
+  @override
   String get orderCancelAction => 'Cancelar el pedido';
 
   @override
@@ -39977,6 +39982,74 @@ class AppLocalizationsEs extends AppLocalizations {
   String orderDeliveryUnknown(String word) {
     return 'Estado de entrega desconocido: $word';
   }
+
+  @override
+  String orderDepositCannotBeMade(String missing) {
+    return 'La factura de anticipo aún no se puede emitir. Falta: $missing. El pago se puede registrar igualmente y la factura emitirse después.';
+  }
+
+  @override
+  String get orderDepositCompleteBusiness =>
+      'Completar los datos de la empresa';
+
+  @override
+  String get orderDepositCompleteCustomer => 'Completar el cliente';
+
+  @override
+  String orderDepositLine(String amount, String vat) {
+    return '$amount, de los cuales $vat de IVA';
+  }
+
+  @override
+  String get orderDepositMake => 'Emitir la factura de anticipo';
+
+  @override
+  String orderDepositMissingFor(String amount, String missing) {
+    return '$amount recibidos. La factura de anticipo aún no se ha emitido porque falta: $missing.';
+  }
+
+  @override
+  String orderDepositOpen(String amount) {
+    return '$amount pendiente';
+  }
+
+  @override
+  String get orderDepositPaymentHint =>
+      'Una vez confirmado, el pago recibe su propia factura de anticipo. La factura final la descuenta.';
+
+  @override
+  String orderDepositUnpaidNamed(String number, String amount) {
+    return 'La factura de anticipo $number de este pedido no está pagada: quedan $amount pendientes. El pago se registra en esa factura.';
+  }
+
+  @override
+  String get orderDepositUnread =>
+      'No se ha podido leer si este pago genera una factura de anticipo. Todavía no se ha registrado nada.';
+
+  @override
+  String get orderDepositVatChanged =>
+      'El IVA de la factura de anticipo ha cambiado desde que se mostró. Todavía no se ha registrado nada: compruebe el nuevo importe y registre el pago de nuevo.';
+
+  @override
+  String get orderDepositWhenConfirmed =>
+      'Su factura de anticipo se emite cuando se confirma el pago.';
+
+  @override
+  String orderDepositWillBeMade(String amount, String vat) {
+    return 'Se emite una factura de anticipo de $amount, con $vat de IVA.';
+  }
+
+  @override
+  String orderDepositWillBeMadeNoVat(String amount) {
+    return 'Se emite una factura de anticipo de $amount, sin IVA.';
+  }
+
+  @override
+  String get orderDepositsStand =>
+      'El pedido está cancelado, pero estas facturas de anticipo siguen vigentes. Si se devuelve el dinero, anúlelas con una factura rectificativa.';
+
+  @override
+  String get orderDepositsTitle => 'Anticipos';
 
   @override
   String orderDiscountAboveMost(String percent) {

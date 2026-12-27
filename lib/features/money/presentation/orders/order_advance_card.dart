@@ -9,20 +9,28 @@ import 'dart:math' show min;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/payment_claims.dart';
 import '../../providers/customer_order_providers.dart';
+import '../../providers/money_providers.dart';
 import '../claim_refusal_text.dart';
 import '../invoicing/assign_payment_sheet.dart';
+import '../invoicing/invoice_payment_sheet.dart';
+import '../invoicing/invoicing_reads.dart' show paymentFormWaysProvider;
 import '../quotes/quote_deposit_sheet.dart';
 import '../widgets/register_payment_sheet.dart';
+import 'order_deposits_card.dart' show orderDepositTables;
+import 'order_payment_deposit.dart';
 import 'order_text.dart';
 
 /// The advances of [order] on its page, for who [canIssue]; nothing when there is none and none can be recorded.
@@ -43,12 +51,22 @@ class OrderAdvanceCard extends ConsumerWidget {
   final bool canIssue;
 
   /// The order and the list are read again: their payment changed.
-  void _readAgain(WidgetRef ref) => unawaited(savedTo(ref, const ['customer_orders']));
+  void _readAgain(WidgetRef ref) => unawaited(savedTo(ref, orderDepositTables));
 
-  /// Opens the deposit with an invoice of its own, on the quote the order was made from.
+  /// Opens the deposit with an invoice of its own.
   void _askDeposit(BuildContext context) {
     if (!context.mounted) return;
-    unawaited(showAskDeposit(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId));
+    unawaited(showAskDepositOfOrder(context, workspaceId: workspaceId, order: order));
+  }
+
+  /// Records the payment on the deposit invoice that waits for its money: a second document for it never comes about.
+  Future<void> _recordOnDeposit(BuildContext context, WidgetRef ref, OrderDeposit deposit) async {
+    final invoice = ref.read(shownInvoicesProvider).settled?.where((i) => i.id == deposit.invoiceId).firstOrNull;
+    // the invoices are not read yet: the invoice's own page records the payment as well
+    if (invoice == null) return context.go(Routes.invoice(deposit.invoiceId));
+    final saved = SavedTables(ref, orderDepositTables);
+    await InvoicePaymentForm.open(context, ref, invoice);
+    await saved.readAgain();
   }
 
   /// Records what came in. Where a deposit with an invoice of its own [mayAsk] be asked, the form's hint leads to it.
@@ -57,8 +75,16 @@ class OrderAdvanceCard extends ConsumerWidget {
     final format = appFormatOf(context);
     final commands = ref.read(customerOrderCommandProvider);
     final payment = order.payment;
-    // what awaits its confirmation counts for the order's total too
-    final left = (order.current?.totals?.totalCents ?? 0) - payment.advanceMinor - payment.advancePendingMinor;
+    // what awaits its confirmation and what became a deposit invoice count for the order's total too
+    final left = (order.current?.totals?.totalCents ?? 0) - payment.prepaidMinor;
+    final makesDeposit = payment.deposits?.applies ?? false;
+    // a server that knows no deposits of orders is asked nothing
+    final answer = payment.deposits == null
+        ? null
+        : OrderPaymentDepositAnswer(
+            customerId: order.subjectId,
+            ask: (amountMinor) => commands.paymentDeposit(workspaceId, order.id, amountMinor: amountMinor),
+          );
     final done = await showRegisterPaymentSheet(
       context,
       ref,
@@ -67,19 +93,27 @@ class OrderAdvanceCard extends ConsumerWidget {
         customerName: customer,
         method: order.shown?.header.paymentMethod,
         amountMinor: left > 0 ? left : null,
-        advice: l10n.orderAdvanceHint,
+        advice: makesDeposit ? l10n.orderDepositPaymentHint : l10n.orderAdvanceHint,
+        answer: answer,
         instead: mayAsk ? (label: l10n.quoteDepositAsk, open: () => _askDeposit(context)) : null,
-        record: (entry, requestId) => commands.recordPayment(
-          workspaceId,
-          order.id,
-          input: OrderPaymentInput(
-            amountMinor: entry.amountMinor,
-            method: entry.method,
-            paidOn: entry.paidOn,
-            note: entry.note,
-          ),
-          requestId: requestId,
-        ),
+        record: (entry, requestId) async {
+          final outcome = await commands.recordPayment(
+            workspaceId,
+            order.id,
+            input: OrderPaymentInput(
+              amountMinor: entry.amountMinor,
+              method: entry.method,
+              paidOn: entry.paidOn,
+              note: entry.note,
+              depositVatMinor: answer?.shownVatMinor,
+            ),
+            requestId: requestId,
+          );
+          if (outcome case CommandRefused(refusal: Refusal(cause: OrderRefusal(kind: OrderRefusalKind.depositVatChanged)))) {
+            answer?.askAgain(vatChanged: true);
+          }
+          return outcome;
+        },
         refusalText: (outcome) => switch (outcome) {
           CommandDone() => null,
           CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) =>
@@ -117,6 +151,14 @@ class OrderAdvanceCard extends ConsumerWidget {
         canIssue && inOurCurrency && order.status == OrderStatus.confirmed && order.invoice == null && order.movesGoods;
     final proposed = canIssue && order.invoice != null && payment.openMinor > 0 ? payment.advances : const <OrderAdvance>[];
     final mayAsk = records && orderOffersDeposit(ref, order);
+    final unpaid = records ? payment.deposits?.unpaid : null;
+    // read here, so that the form of the invoice's payment can propose what is due when it opens
+    if (unpaid != null) {
+      ref
+        ..watch(shownInvoicesProvider)
+        ..watch(invoiceMatchesProvider)
+        ..watch(paymentFormWaysProvider);
+    }
     if (!records && payment.advanceMinor <= 0 && payment.advancePendingMinor <= 0) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -133,6 +175,13 @@ class OrderAdvanceCard extends ConsumerWidget {
                 l10n.orderAdvancePending(format.money(payment.advancePendingMinor)),
                 key: const ValueKey('order-advance-pending'),
               ),
+            if (payment.advancePendingMinor > 0 && (payment.deposits?.applies ?? false))
+              Text(l10n.orderDepositWhenConfirmed, key: const ValueKey('order-deposit-when-confirmed')),
+            if (unpaid != null)
+              Text(
+                l10n.orderDepositUnpaidNamed(unpaid.number, format.money(unpaid.dueMinor)),
+                key: const ValueKey('order-deposit-unpaid'),
+              ),
             for (final advance in proposed)
               FilledButton(
                 key: ValueKey('order-assign-advance-${advance.paymentId}'),
@@ -142,7 +191,9 @@ class OrderAdvanceCard extends ConsumerWidget {
             if (records)
               OutlinedButton(
                 key: const ValueKey('order-record-payment'),
-                onPressed: () => unawaited(_record(context, ref, mayAsk: mayAsk)),
+                onPressed: () => unawaited(
+                  unpaid == null ? _record(context, ref, mayAsk: mayAsk) : _recordOnDeposit(context, ref, unpaid),
+                ),
                 child: Text(l10n.moneyRecordPayment),
               ),
           ],

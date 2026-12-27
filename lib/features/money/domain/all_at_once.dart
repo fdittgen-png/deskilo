@@ -71,6 +71,8 @@ AllAtOnce? allAtOnceOfOrder(CustomerOrder order, {required DateTime today}) {
   if (order.status != OrderStatus.confirmed || inForce == null || order.draft != null) return null;
   if (order.invoice != null || order.closed != null || order.hasOpenChange || !order.movesGoods) return null;
   if (paid.advanceMinor != 0 || paid.advancePendingMinor != 0 || paid.advances.isNotEmpty) return null;
+  // money that became a deposit invoice is no advance any more, and still needs the single steps
+  if (paid.deposits?.standing.isNotEmpty ?? false) return null;
   if (delivery == null || delivery.state == OrderDeliveryState.unknown) return null;
   return _allAtOnce(
     inForce.lines,

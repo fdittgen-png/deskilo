@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "orderDepositWillBeMade": "Es entsteht eine Anzahlungsrechnung über {amount}, darin {vat} USt.",
+  "orderDepositWillBeMadeNoVat": "Es entsteht eine Anzahlungsrechnung über {amount}, ohne USt.",
+  "orderDepositCannotBeMade": "Die Anzahlungsrechnung kann noch nicht erstellt werden. Es fehlt: {missing}. Die Zahlung lässt sich trotzdem erfassen, die Rechnung später erstellen.",
+  "orderDepositUnread": "Ob diese Zahlung eine Anzahlungsrechnung ergibt, konnte nicht gelesen werden. Es ist noch nichts erfasst.",
+  "orderDepositVatChanged": "Die USt. der Anzahlungsrechnung hat sich seit der Anzeige geändert. Es ist noch nichts erfasst: Prüfen Sie den neuen Betrag und erfassen Sie die Zahlung erneut.",
+  "orderDepositUnpaidNamed": "Die Anzahlungsrechnung {number} dieses Auftrags ist nicht bezahlt: {amount} sind offen. Die Zahlung wird bei dieser Rechnung erfasst.",
+  "orderDepositWhenConfirmed": "Die Anzahlungsrechnung entsteht, sobald die Zahlung bestätigt ist.",
+  "orderDepositPaymentHint": "Sobald die Zahlung bestätigt ist, erhält sie eine eigene Anzahlungsrechnung. Die Schlussrechnung zieht sie ab.",
+  "orderDepositsTitle": "Anzahlungen",
+  "orderDepositLine": "{amount}, darin {vat} USt.",
+  "orderDepositOpen": "{amount} offen",
+  "orderDepositMissingFor": "{amount} erhalten. Die Anzahlungsrechnung ist noch nicht erstellt, weil Folgendes fehlt: {missing}.",
+  "orderDepositMake": "Anzahlungsrechnung erstellen",
+  "orderDepositsStand": "Der Auftrag ist storniert, diese Anzahlungsrechnungen bestehen weiter. Wird das Geld zurückgezahlt, stornieren Sie sie mit einer Gutschrift.",
+  "orderBelowDeposits": "Die neue Summe liegt {amount} unter den Anzahlungsrechnungen dieses Auftrags. Stornieren Sie zuerst eine davon mit einer Gutschrift und bestätigen Sie dann die Änderung.",
+  "orderDepositCompleteCustomer": "Kundendaten ergänzen",
+  "orderDepositCompleteBusiness": "Angaben des Unternehmens ergänzen"
+}

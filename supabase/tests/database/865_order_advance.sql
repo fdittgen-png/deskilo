@@ -108,7 +108,7 @@ end $f$;
 -- the payment of order p_o as user 1 reads it, and its advance alone
 create function pg_temp.payment(p_o text) returns jsonb language sql as $$
   -- the keys of the deposits are 927's
-  select (pg_temp.must(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), p_o))::jsonb -> 'payment') - 'deposits' - 'deposits_missing'
+  select (pg_temp.must(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), p_o))::jsonb -> 'payment') - 'deposits' - 'deposits_apply' - 'deposits_missing'
 $$;
 create function pg_temp.advance(p_o text) returns text language sql as $$ select pg_temp.payment(p_o) ->> 'advance_minor' $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;

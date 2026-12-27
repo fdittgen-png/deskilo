@@ -238,10 +238,10 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
     // a server that does not name the maximum still refused the discount
     null => l10n.orderIncomplete(l10n.orderDiscountFact),
   },
-  OrderRefusalKind.advanceTooHigh => l10n.orderAdvanceTooHigh(
-    // the server names what can still be recorded
-    format.money(int.tryParse(refusal.missing.firstOrNull ?? '') ?? 0),
-  ),
+  OrderRefusalKind.advanceTooHigh ||
+  OrderRefusalKind.depositUnpaid ||
+  OrderRefusalKind.depositVatChanged ||
+  OrderRefusalKind.belowDeposits => _prepaidRefusalText(l10n, refusal, format),
   OrderRefusalKind.addressMissing => l10n.orderAddressRefused,
   OrderRefusalKind.restKept => restRefusalWords(
       l10n,
@@ -254,6 +254,17 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,
   OrderRefusalKind.returnExceeds => l10n.orderReturnExceeds,
 };
+
+/// The words for a [refusal] about money paid or asked before the invoice, with the figures the server named last.
+String _prepaidRefusalText(AppLocalizations l10n, OrderRefusal refusal, AppFormat format) {
+  final amount = format.money(int.tryParse(refusal.missing.lastOrNull ?? '') ?? 0);
+  return switch (refusal.kind) {
+    OrderRefusalKind.depositUnpaid => l10n.orderDepositUnpaidNamed(refusal.missing.firstOrNull ?? '', amount),
+    OrderRefusalKind.depositVatChanged => l10n.orderDepositVatChanged,
+    OrderRefusalKind.belowDeposits => l10n.orderBelowDeposits(amount),
+    _ => l10n.orderAdvanceTooHigh(amount),
+  };
+}
 
 /// The fact of an order line made from a quote: the quote's number and the quote line's own number, which stay
 /// whatever number the order line takes; [key] is the one a test finds it by.

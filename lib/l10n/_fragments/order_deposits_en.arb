@@ -1,0 +1,135 @@
+{
+  "@@locale": "en",
+  "orderDepositWillBeMade": "A deposit invoice over {amount} is made, with {vat} VAT.",
+  "@orderDepositWillBeMade": {
+    "description": "Under the amount of an order payment: the deposit invoice it makes and its VAT",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      },
+      "vat": {
+        "type": "String",
+        "example": "€50.00"
+      }
+    }
+  },
+  "orderDepositWillBeMadeNoVat": "A deposit invoice over {amount} is made, without VAT.",
+  "@orderDepositWillBeMadeNoVat": {
+    "description": "The same without VAT",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      }
+    }
+  },
+  "orderDepositCannotBeMade": "The deposit invoice cannot be made yet. Missing: {missing}. The payment can be recorded all the same, and the invoice made later.",
+  "@orderDepositCannotBeMade": {
+    "description": "Under the amount of an order payment, and after a try to make the invoice: what the deposit invoice is missing",
+    "placeholders": {
+      "missing": {
+        "type": "String",
+        "example": "the customer's address"
+      }
+    }
+  },
+  "orderDepositUnread": "Whether this payment makes a deposit invoice could not be read. Nothing is recorded yet.",
+  "@orderDepositUnread": {
+    "description": "Under the amount of an order payment: the server did not answer what the payment makes"
+  },
+  "orderDepositVatChanged": "The VAT of the deposit invoice changed since it was shown. Nothing is recorded yet: check the new amount and record the payment again.",
+  "@orderDepositVatChanged": {
+    "description": "In the form of an order payment: the VAT differs from what was shown, nothing was recorded"
+  },
+  "orderDepositUnpaidNamed": "The deposit invoice {number} of this order is not paid: {amount} is open. The payment is recorded on that invoice.",
+  "@orderDepositUnpaidNamed": {
+    "description": "An unpaid deposit invoice of the order: its money is recorded there",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "2026-014"
+      },
+      "amount": {
+        "type": "String",
+        "example": "€200.00"
+      }
+    }
+  },
+  "orderDepositWhenConfirmed": "Its deposit invoice is made when the payment is confirmed.",
+  "@orderDepositWhenConfirmed": {
+    "description": "Below a payment of the order that waits for its confirmation"
+  },
+  "orderDepositPaymentHint": "Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.",
+  "@orderDepositPaymentHint": {
+    "description": "Above the form of an order payment that makes a deposit invoice"
+  },
+  "orderDepositsTitle": "Deposits",
+  "@orderDepositsTitle": {
+    "description": "Heading of the list of deposit invoices on the page of an order"
+  },
+  "orderDepositLine": "{amount}, of which {vat} VAT",
+  "@orderDepositLine": {
+    "description": "One deposit invoice of an order: its amount and the VAT in it",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      },
+      "vat": {
+        "type": "String",
+        "example": "€50.00"
+      }
+    }
+  },
+  "orderDepositOpen": "{amount} open",
+  "@orderDepositOpen": {
+    "description": "What is still open on a deposit invoice",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      }
+    }
+  },
+  "orderDepositMissingFor": "{amount} received. The deposit invoice is not made yet, because this is missing: {missing}.",
+  "@orderDepositMissingFor": {
+    "description": "A payment of the order whose deposit invoice could not be made",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      },
+      "missing": {
+        "type": "String",
+        "example": "the customer's address"
+      }
+    }
+  },
+  "orderDepositMake": "Make the deposit invoice",
+  "@orderDepositMake": {
+    "description": "Button: makes the deposit invoice a recorded payment is missing"
+  },
+  "orderDepositsStand": "The order is cancelled, and these deposit invoices still stand. If the money is given back, cancel them with a credit note.",
+  "@orderDepositsStand": {
+    "description": "On a cancelled order whose deposit invoices were not credited"
+  },
+  "orderBelowDeposits": "The new total is {amount} below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.",
+  "@orderBelowDeposits": {
+    "description": "A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      }
+    }
+  },
+  "orderDepositCompleteCustomer": "Complete the customer",
+  "@orderDepositCompleteCustomer": {
+    "description": "Button: opens the customer to add what the deposit invoice is missing"
+  },
+  "orderDepositCompleteBusiness": "Complete the business's details",
+  "@orderDepositCompleteBusiness": {
+    "description": "Button: opens the legal details of the business to add what the deposit invoice is missing"
+  }
+}

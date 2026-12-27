@@ -908,6 +908,15 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// As the server: a confirmed order without an invoice, the same request once, and never more than the order's total.
   @override
+  Future<PaymentDeposit> paymentDeposit(String workspaceId, String orderId, {required int amountMinor}) async =>
+      const PaymentDeposit(PaymentDepositState.none);
+
+  @override
+  Future<PaymentDeposit> makeDeposit(String workspaceId, String orderId, {required String paymentId}) async =>
+      const PaymentDeposit(PaymentDepositState.none);
+
+  /// Records a payment before the invoice, as the server does.
+  @override
   Future<String> recordPayment(
     String workspaceId,
     String orderId, {

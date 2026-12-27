@@ -1,0 +1,20 @@
+{
+  "@@locale": "fr",
+  "orderDepositWillBeMade": "Une facture d'acompte de {amount} est établie, dont {vat} de TVA.",
+  "orderDepositWillBeMadeNoVat": "Une facture d'acompte de {amount} est établie, sans TVA.",
+  "orderDepositCannotBeMade": "La facture d'acompte ne peut pas encore être établie. Il manque : {missing}. Le paiement peut être enregistré quand même, et la facture établie plus tard.",
+  "orderDepositUnread": "Impossible de savoir si ce paiement donne lieu à une facture d'acompte. Rien n'est encore enregistré.",
+  "orderDepositVatChanged": "La TVA de la facture d'acompte a changé depuis son affichage. Rien n'est encore enregistré : vérifiez le nouveau montant et enregistrez à nouveau le paiement.",
+  "orderDepositUnpaidNamed": "La facture d'acompte {number} de cette commande n'est pas payée : {amount} restent dus. Le paiement s'enregistre sur cette facture.",
+  "orderDepositWhenConfirmed": "Sa facture d'acompte est établie quand le paiement est confirmé.",
+  "orderDepositPaymentHint": "Une fois confirmé, le paiement reçoit sa propre facture d'acompte. La facture finale la déduit.",
+  "orderDepositsTitle": "Acomptes",
+  "orderDepositLine": "{amount}, dont {vat} de TVA",
+  "orderDepositOpen": "{amount} restant dû",
+  "orderDepositMissingFor": "{amount} reçus. La facture d'acompte n'est pas encore établie, car il manque : {missing}.",
+  "orderDepositMake": "Établir la facture d'acompte",
+  "orderDepositsStand": "La commande est annulée, mais ces factures d'acompte restent valables. Si l'argent est rendu, annulez-les par un avoir.",
+  "orderBelowDeposits": "Le nouveau total est inférieur de {amount} aux factures d'acompte de cette commande. Annulez d'abord l'une d'elles par un avoir, puis confirmez la modification.",
+  "orderDepositCompleteCustomer": "Compléter le client",
+  "orderDepositCompleteBusiness": "Compléter les informations de l'entreprise"
+}

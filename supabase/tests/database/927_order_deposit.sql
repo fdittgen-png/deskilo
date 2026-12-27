@@ -247,7 +247,7 @@ do $$ begin
   perform set_config('dep.l5', pg_temp.paid(current_setting('dep.e'), 5000, 541)::text, false);
 end $$;
 select is(pg_temp.deposits(current_setting('dep.e')), 0, 'the payment is confirmed without a deposit invoice');
-select isnt(pg_temp.payment(current_setting('dep.e')) #>> '{deposits_missing,0,missing}', null, 'and the order says what is missing');
+select is((pg_temp.payment(current_setting('dep.e')) #>> '{deposits_missing,0,missing}' is not null) || '|' || (pg_temp.payment(current_setting('dep.e')) ->> 'deposits_apply'), 'true|true', 'and the order says what is missing, and that a payment on it makes a deposit invoice');
 select is(pg_temp.payment(current_setting('dep.e')) ->> 'advance_minor', '5000', 'it stays a credit');
 update public.workspaces set legal_id = '30326504500014', vat_id = 'FR40303265045', address = '4 avenue de Castelnau, 34120 Pézenas',
        street = '4 avenue de Castelnau', city = 'Pézenas', postal_code = '34120' where id = pg_temp.u(101);

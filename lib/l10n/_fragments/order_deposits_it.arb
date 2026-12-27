@@ -1,0 +1,20 @@
+{
+  "@@locale": "it",
+  "orderDepositWillBeMade": "Viene emessa una fattura di acconto di {amount}, di cui {vat} di IVA.",
+  "orderDepositWillBeMadeNoVat": "Viene emessa una fattura di acconto di {amount}, senza IVA.",
+  "orderDepositCannotBeMade": "La fattura di acconto non può ancora essere emessa. Manca: {missing}. Il pagamento può essere registrato comunque e la fattura emessa più tardi.",
+  "orderDepositUnread": "Non è stato possibile leggere se questo pagamento genera una fattura di acconto. Non è ancora registrato nulla.",
+  "orderDepositVatChanged": "L'IVA della fattura di acconto è cambiata da quando è stata mostrata. Non è ancora registrato nulla: controlli il nuovo importo e registri di nuovo il pagamento.",
+  "orderDepositUnpaidNamed": "La fattura di acconto {number} di questo ordine non è pagata: restano {amount}. Il pagamento si registra su quella fattura.",
+  "orderDepositWhenConfirmed": "La fattura di acconto viene emessa quando il pagamento è confermato.",
+  "orderDepositPaymentHint": "Una volta confermato, il pagamento riceve una propria fattura di acconto. La fattura finale la detrae.",
+  "orderDepositsTitle": "Acconti",
+  "orderDepositLine": "{amount}, di cui {vat} di IVA",
+  "orderDepositOpen": "{amount} da pagare",
+  "orderDepositMissingFor": "{amount} ricevuti. La fattura di acconto non è ancora emessa perché manca: {missing}.",
+  "orderDepositMake": "Emetti la fattura di acconto",
+  "orderDepositsStand": "L'ordine è annullato, ma queste fatture di acconto restano valide. Se il denaro viene restituito, le annulli con una nota di credito.",
+  "orderBelowDeposits": "Il nuovo totale è inferiore di {amount} alle fatture di acconto di questo ordine. Ne annulli prima una con una nota di credito, poi confermi la modifica.",
+  "orderDepositCompleteCustomer": "Completa il cliente",
+  "orderDepositCompleteBusiness": "Completa i dati dell'azienda"
+}
