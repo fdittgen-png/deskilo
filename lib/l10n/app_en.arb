@@ -10936,6 +10936,19 @@
   "@billingCustomerVatInvalid": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerWasMember": "Was a member",
+  "@billingCustomerWasMember": {
+    "description": "Beside a customer who left as a member on a day that is not known, in lists, on the record and where a customer is chosen."
+  },
+  "billingCustomerWasMemberUntil": "Was a member until {month}",
+  "@billingCustomerWasMemberUntil": {
+    "description": "Beside a customer who left as a member, in lists, on the record and where a customer is chosen. month: the month and year they left, as March 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "billingCustomersAdd": "Add a customer",
   "@billingCustomersAdd": {
     "description": "the billing customers screen and editor (#4164)"
@@ -14922,7 +14935,7 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
-  "classAddToCalendar": "Add to my calendar",
+  "classAddToCalendar": "Add to this device's calendar",
   "@classAddToCalendar": {
     "description": "#3634 the action saving a booked class as a calendar file for the person's own calendar."
   },
@@ -15795,7 +15808,7 @@
       }
     }
   },
-  "coloursNeverTheirs": "The DesKilo mark, the colours of the seat states and the production banner are the product’s, in every space.",
+  "coloursNeverTheirs": "The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are the product’s, in every space.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },
@@ -17031,9 +17044,70 @@
   "@counterpartAddItem": {
     "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; the button that makes the item"
   },
+  "counterpartAgreedDraft": "You accepted this change. It stands in the draft of your sales order and counts once somebody confirms it.",
+  "@counterpartAgreedDraft": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartAgreedThere": "{business} accepted your change and has still to confirm its order.",
+  "@counterpartAgreedThere": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "counterpartAskChange": "Ask for a change",
   "@counterpartAskChange": {
     "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartAskReason": "{business} writes: {reason}",
+  "@counterpartAskReason": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAskReasonOurs": "Your reason: {reason}",
+  "@counterpartAskReasonOurs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAskThemToCancel": "Ask {business} to cancel too",
+  "@counterpartAskThemToCancel": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAskedCancel": "You cancelled yours and asked {business} to do the same.",
+  "@counterpartAskedCancel": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAsksCancel": "{business} cancelled its order and asks you to cancel yours.",
+  "@counterpartAsksCancel": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "counterpartBeingChanged": "{business} is changing this. It comes again as a new version.",
   "@counterpartBeingChanged": {
@@ -17043,6 +17117,14 @@
         "type": "String"
       }
     }
+  },
+  "counterpartCancelMine": "Cancel my order too",
+  "@counterpartCancelMine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartCancelledDocument": "Cancelled",
+  "@counterpartCancelledDocument": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
   },
   "counterpartChangeOrder": "Settle this with {business}, then send it again.",
   "@counterpartChangeOrder": {
@@ -17062,11 +17144,81 @@
       }
     }
   },
+  "counterpartDiffersBilled": "The two documents differ: a bill already charges the purchase order, so it did not take the change.",
+  "@counterpartDiffersBilled": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersCancelled": "One of the two documents is cancelled, the other is not.",
+  "@counterpartDiffersCancelled": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersClosed": "The two documents differ: the purchase order is closed and takes no change any more.",
+  "@counterpartDiffersClosed": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersCurrency": "The two documents are in different currencies. Settle this with {business}.",
+  "@counterpartDiffersCurrency": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartDiffersDelivered": "The two documents differ: goods of the sales order have been delivered, so it stays.",
+  "@counterpartDiffersDelivered": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersInvoiced": "The two documents differ: the sales order is invoiced, so it stays.",
+  "@counterpartDiffersInvoiced": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersPrice": "The two documents differ: a line of the sales order has no price in whole cents.",
+  "@counterpartDiffersPrice": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersReceived": "The two documents differ: goods of the purchase order have arrived, so it did not take the change.",
+  "@counterpartDiffersReceived": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersSending": "The two documents differ: an e-mail of the purchase order was on its way, so it did not take the change.",
+  "@counterpartDiffersSending": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersTerms": "The two documents differ.",
+  "@counterpartDiffersTerms": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartEmailUnderWay": "An e-mail of this order is still on its way. Wait until it has arrived or failed, then press again.",
+  "@counterpartEmailUnderWay": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartEnded": "The link with {business} has ended. This document stays as it is.",
   "@counterpartEnded": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
     "placeholders": {
       "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartHeldBill": "It is about line {line}, on the bill {bill}.",
+  "@counterpartHeldBill": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartHeldLine": "It is about line {line}.",
+  "@counterpartHeldLine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "line": {
         "type": "String"
       }
     }
@@ -17143,6 +17295,10 @@
       }
     }
   },
+  "counterpartMine": "My document",
+  "@counterpartMine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartNet": "{amount} net",
   "@counterpartNet": {
     "description": "a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted",
@@ -17218,6 +17374,10 @@
       }
     }
   },
+  "counterpartPriceOpen": "Price not stated yet",
+  "@counterpartPriceOpen": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartProposalsTitle": "Sent by linked businesses",
   "@counterpartProposalsTitle": {
     "description": "the heading above what linked businesses have sent and nobody has answered, on top of the list of orders"
@@ -17254,9 +17414,47 @@
   "@counterpartReasonMissing": {
     "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
   },
+  "counterpartReasonShown": "{business} reads the reason you type here.",
+  "@counterpartReasonShown": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartReasonWhy": "Your reason",
+  "@counterpartReasonWhy": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartReasonWhyHint": "{business} reads your reason. Your order stays as it is.",
+  "@counterpartReasonWhyHint": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartReasonWhyMissing": "Write a reason.",
+  "@counterpartReasonWhyMissing": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartRefused": "This was not done. Nothing changed.",
   "@counterpartRefused": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartRefusedOurs": "{business} refused your last change: {reason}",
+  "@counterpartRefusedOurs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "counterpartReturned": "Sent back to {business}.",
   "@counterpartReturned": {
@@ -17309,6 +17507,10 @@
   "@counterpartSendHintSeveral": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses"
   },
+  "counterpartSendMine": "Send mine",
+  "@counterpartSendMine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartSendNew": "Send the new version",
   "@counterpartSendNew": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
@@ -17333,6 +17535,44 @@
         "type": "String"
       }
     }
+  },
+  "counterpartSyncAgreed": "Both documents say the same.",
+  "@counterpartSyncAgreed": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartSyncAsksUs": "{business} asks for a change and waits for your answer.",
+  "@counterpartSyncAsksUs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSyncWaits": "Your change waits for the answer of {business}.",
+  "@counterpartSyncWaits": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartTakeBuys": "Your purchase order is changed at once.",
+  "@counterpartTakeBuys": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartTakeSells": "This makes a changed draft of your sales order. It counts once somebody confirms the draft.",
+  "@counterpartTakeSells": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartTakeTheirs": "Take theirs",
+  "@counterpartTakeTheirs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartTakenByItself": "Taken over by itself.",
+  "@counterpartTakenByItself": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
   },
   "counterpartTitle": "With {business}",
   "@counterpartTitle": {
@@ -17429,6 +17669,73 @@
         "type": "String"
       }
     }
+  },
+  "counterpartWish": "Ask for a change",
+  "@counterpartWish": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishArrivedMore": "Not less than what has arrived: {arrived}.",
+  "@counterpartWishArrivedMore": {
+    "description": "why a quantity cannot be asked for; arrived is what came of the line, formatted with its unit",
+    "placeholders": {
+      "arrived": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishDay": "Wanted by",
+  "@counterpartWishDay": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishHint": "Your order stays as it is until {business} confirms the change. The prices come from {business}.",
+  "@counterpartWishHint": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishKeep": "Keep the line",
+  "@counterpartWishKeep": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishNoLines": "At least one line stays. To give up the whole order, cancel it.",
+  "@counterpartWishNoLines": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishNothing": "Change a quantity, a line or the day first.",
+  "@counterpartWishNothing": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishOrdered": "Ordered: {quantity}",
+  "@counterpartWishOrdered": {
+    "description": "what was ordered of a line, in the form that asks a linked supplier for a change; quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishOrderedArrived": "Ordered: {quantity} · Arrived: {arrived}",
+  "@counterpartWishOrderedArrived": {
+    "description": "what was ordered of a line and what of it arrived, in the form that asks a linked supplier for a change; quantity and arrived arrive formatted with their unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "arrived": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishReplaces": "Your earlier change still waits for an answer. What you send now takes its place.",
+  "@counterpartWishReplaces": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishTakenOut": "You ask to take this line out.",
+  "@counterpartWishTakenOut": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
   },
   "counterpartWordsChanged": "Line now called {now}, was {before}",
   "@counterpartWordsChanged": {
@@ -20422,19 +20729,19 @@
   "@deploymentConfirmBody": {
     "description": "#1006 deployment confirmation: deploymentConfirmBody"
   },
-  "deploymentConfirmTitleDev": "Deploy into this DEV?",
+  "deploymentConfirmTitleDev": "Deploy into this test business?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "Deploy into this PROD?",
+  "deploymentConfirmTitleProd": "Deploy into this real business?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },
-  "deploymentDirectionToDev": "To development",
+  "deploymentDirectionToDev": "To the test side",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
-  "deploymentDirectionToProd": "To production",
+  "deploymentDirectionToProd": "To the real side",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
@@ -20454,35 +20761,35 @@
       }
     }
   },
-  "deploymentFlowFromDev": "From DEV",
+  "deploymentFlowFromDev": "From Test",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentFlowFromProd": "From PROD",
+  "deploymentFlowFromProd": "From Real",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowToDev": "To DEV",
+  "deploymentFlowToDev": "To Test",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowToProd": "To PROD",
+  "deploymentFlowToProd": "To Real",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentIntroFromDev": "You stand on the production side. What you tick below is pulled from the development twin into this workspace, after a preview.",
+  "deploymentIntroFromDev": "You stand on the real side. What you tick below is pulled from the test twin into this workspace, after a preview.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentIntroFromProd": "You stand on the development side. What you tick below is pulled from the production twin into this workspace, after a preview.",
+  "deploymentIntroFromProd": "You stand on the test side. What you tick below is pulled from the real twin into this workspace, after a preview.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroToDev": "You stand on the production side. What you tick below is deployed to the development twin, after a preview of what changes.",
+  "deploymentIntroToDev": "You stand on the real side. What you tick below is deployed to the test twin, after a preview of what changes.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
-  "deploymentIntroToProd": "You stand on the development side. What you tick below is deployed to the production twin, after a preview of what changes.",
+  "deploymentIntroToProd": "You stand on the test side. What you tick below is deployed to the real twin, after a preview of what changes.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
@@ -20506,11 +20813,11 @@
   "@deploymentKindReports": {
     "description": "#998 deployment pull: deploymentKindReports"
   },
-  "deploymentNeedsDevPermission": "Deploying to development needs the \"Deploy to development\" permission.",
+  "deploymentNeedsDevPermission": "Deploying to the test side needs the \"Deploy to the test side\" permission.",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
-  "deploymentNeedsProdPermission": "Deploying to production needs the \"Deploy to production\" permission.",
+  "deploymentNeedsProdPermission": "Deploying to the real side needs the \"Deploy to the real side\" permission.",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
@@ -20526,19 +20833,19 @@
   "@deploymentNothingToDo": {
     "description": "#988/#990 deployments: deploymentNothingToDo"
   },
-  "deploymentPreviewToDev": "What changes on the development side",
+  "deploymentPreviewToDev": "What changes on the test side",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },
-  "deploymentPreviewToProd": "What changes on the production side",
+  "deploymentPreviewToProd": "What changes on the real side",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPullFromDev": "Pull from DEV…",
+  "deploymentPullFromDev": "Pull from Test…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },
-  "deploymentPullFromProd": "Pull from PROD…",
+  "deploymentPullFromProd": "Pull from Real…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
@@ -20567,11 +20874,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentToDev": "Deploy to DEV…",
+  "deploymentToDev": "Deploy to Test…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
-  "deploymentToProd": "Deploy to PROD…",
+  "deploymentToProd": "Deploy to Real…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
@@ -20914,7 +21221,7 @@
   "@developerTitle": {
     "description": "App-bar title and settings entry of the trace viewer"
   },
-  "developmentBanner": "Development workspace — nothing here is real",
+  "developmentBanner": "Test workspace — nothing here is real",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -24720,6 +25027,138 @@
   "@employmentToday": {
     "description": "heading of the terms in force today"
   },
+  "endMembership": "End membership",
+  "@endMembership": {
+    "description": "the row on a member's page and the button of its task: ends the membership of that person"
+  },
+  "endMembershipCustomerAlready": "{name} is a customer as well, and stays one.",
+  "@endMembershipCustomerAlready": {
+    "description": "instead of the question, for somebody who has a billing record already",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipCustomerAsk": "Still a customer?",
+  "@endMembershipCustomerAsk": {
+    "description": "the question in the task that ends a membership"
+  },
+  "endMembershipCustomerNo": "No, not a customer any more",
+  "@endMembershipCustomerNo": {
+    "description": "an answer: the person who leaves is no customer"
+  },
+  "endMembershipCustomerNoNote": "You can still decide this later, on this page.",
+  "@endMembershipCustomerNoNote": {
+    "description": "under the answer no"
+  },
+  "endMembershipCustomerUnread": "Whether {name} can stay a customer could not be read. You can end the membership all the same and decide this later.",
+  "@endMembershipCustomerUnread": {
+    "description": "instead of the question, when the facts could not be read",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipCustomerYes": "Yes, keep as a customer",
+  "@endMembershipCustomerYes": {
+    "description": "an answer: the person who leaves stays a customer"
+  },
+  "endMembershipCustomerYesNote": "Can still be invoiced, on the same record. This gives no access and no bookings.",
+  "@endMembershipCustomerYesNote": {
+    "description": "under the answer yes, and in the task that keeps somebody who left as a customer"
+  },
+  "endMembershipDone": "{name} is no longer a member.",
+  "@endMembershipDone": {
+    "description": "said after a membership was ended",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipDoneCustomer": "{name} is no longer a member, and stays a customer.",
+  "@endMembershipDoneCustomer": {
+    "description": "said after a membership was ended and the person kept as a customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipEnds": "The membership ends today. From then on {name} can no longer open this space, use a badge here or make a booking. A change of plan or a pause that was planned is dropped.",
+  "@endMembershipEnds": {
+    "description": "what ends with the membership",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipNotYetCustomer": "{name} has left, and is not a customer yet.",
+  "@endMembershipNotYetCustomer": {
+    "description": "the membership ended, the choice to stay a customer did not go through; the cause follows",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipRefused": "The membership was not ended.",
+  "@endMembershipRefused": {
+    "description": "the server refused the end of a membership; a sentence with the cause follows"
+  },
+  "endMembershipRow": "They leave the space. What is already invoiced stays.",
+  "@endMembershipRow": {
+    "description": "under the row that ends a membership"
+  },
+  "endMembershipStays": "Issued invoices and open amounts stay as they are. Bookings already made stay too, until somebody cancels them.",
+  "@endMembershipStays": {
+    "description": "what stays after the membership ended"
+  },
+  "endMembershipTitle": "End the membership of {name}?",
+  "@endMembershipTitle": {
+    "description": "the title of the task that ends a membership",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipUnknown": "No answer came, so it is not known whether the membership ended. Check the connection and try again.",
+  "@endMembershipUnknown": {
+    "description": "the end of a membership got no answer"
+  },
+  "endMembershipWaits": "A validator decides this first. Until then {name} stays a member.",
+  "@endMembershipWaits": {
+    "description": "the end of a membership waits for a decision",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipWaitsChoice": "The choice to stay a customer waits with it. If the request is refused, it is dropped.",
+  "@endMembershipWaitsChoice": {
+    "description": "under the line that a validator decides, when the person stays a customer"
+  },
+  "endMembershipWaitsNoChoice": "The choice to stay a customer was not saved yet.",
+  "@endMembershipWaitsNoChoice": {
+    "description": "a validator decides the leaving, and the choice to stay a customer did not go through; the cause follows"
+  },
+  "endMembershipWhyBoth": "Yes is proposed because an invoice is still open and an order is still running.",
+  "@endMembershipWhyBoth": {
+    "description": "why yes is preset"
+  },
+  "endMembershipWhyInvoice": "Yes is proposed because an invoice is still open.",
+  "@endMembershipWhyInvoice": {
+    "description": "why yes is preset"
+  },
+  "endMembershipWhyOrder": "Yes is proposed because an order is still running.",
+  "@endMembershipWhyOrder": {
+    "description": "why yes is preset"
+  },
   "engagementBilledOn": "Billed on",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -24969,11 +25408,11 @@
   "@entitlementTitle": {
     "description": "Header of the prominent usage card at the top of the bill: days included, used and left for the current month"
   },
-  "environmentDev": "Development — for trying things out",
+  "environmentDev": "Test — for trying things out",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentHint": "A development business says so on every screen and watermarks every document. Declare it production only when the invoices leaving it are genuinely owed.",
+  "environmentHint": "A test business says so on every screen and watermarks every document. Declare it real only when the invoices leaving it are genuinely owed.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
@@ -24985,15 +25424,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "A development and a production workspace with the same name; the configuration is copied once.",
+  "environmentPairsCreateTwinDesc": "A test and a real workspace with the same name; the configuration is copied once.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Paired with its development twin",
+  "environmentPairsPairedDev": "Paired with its test twin",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Paired with its production twin",
+  "environmentPairsPairedProd": "Paired with its real twin",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -25001,11 +25440,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "environmentProd": "Production — the invoices are owed",
+  "environmentProd": "Real — the invoices are owed",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
   },
-  "environmentProdConfirmAction": "Declare production",
+  "environmentProdConfirmAction": "Declare it real",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },
@@ -25013,9 +25452,13 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmTitle": "Declare this workspace production?",
+  "environmentProdConfirmTitle": "Declare this workspace real?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
+  },
+  "environmentRealAlone": "The invoices leaving it are owed",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Workspace type saved.",
   "@environmentSaved": {
@@ -28758,7 +29201,7 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "A workspace and its twin — the development and the production side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.",
+  "featureEnvironmentPairsDesc": "A workspace and its twin — the test side and the real side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
@@ -29122,7 +29565,7 @@
   "@featureMemberDataExportTitle": {
     "description": "#718/#719"
   },
-  "featureMemberEnvironmentsDesc": "When you invite somebody, choose whether they also reach the production space. They join the test space either way, and the role still has to allow production access.",
+  "featureMemberEnvironmentsDesc": "When you invite somebody, choose whether they also reach the real space. They join the test space either way, and the role still has to allow access to the real one.",
   "@featureMemberEnvironmentsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -29441,7 +29884,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.",
+  "featurePersonalShellDesc": "Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.",
   "@featurePersonalShellDesc": {
     "description": "#2552 Features screen: what the personal shell changes and what off means."
   },
@@ -29512,6 +29955,14 @@
   "featurePrivacyRecordsTitle": "Privacy records",
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featureProjectMilestonesDesc": "Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.",
+  "@featureProjectMilestonesDesc": {
+    "description": "what the feature switch projectMilestones does"
+  },
+  "featureProjectMilestonesTitle": "Project milestones",
+  "@featureProjectMilestonesTitle": {
+    "description": "the name of the feature switch projectMilestones"
   },
   "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
   "@featureProjectScheduleDesc": {
@@ -31225,6 +31676,15 @@
       }
     }
   },
+  "financesIssuedOn": "Issued on {date}",
+  "@financesIssuedOn": {
+    "description": "Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "financesLinkAction": "Open for {space}",
   "@financesLinkAction": {
     "description": "Shown as a text in my finances link card (money). Placeholders: {space} (String).",
@@ -31273,6 +31733,15 @@
   "financesOverdueCount": "{count, plural, one{1 overdue} other{{count} overdue}}",
   "@financesOverdueCount": {
     "description": "Me › Finances",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financesOverdueHidden": "{count, plural, one{1 overdue, amount hidden} other{{count} overdue, amounts hidden}}",
+  "@financesOverdueHidden": {
+    "description": "Me › Finances: what a screen reader says of the late documents while their amounts are hidden",
     "placeholders": {
       "count": {
         "type": "int"
@@ -31641,6 +32110,40 @@
       }
     }
   },
+  "formerMemberBringBack": "Bring back as a customer",
+  "@formerMemberBringBack": {
+    "description": "on the page of somebody who left and whose billing record is archived: the row and the button"
+  },
+  "formerMemberIsCustomer": "Still a customer",
+  "@formerMemberIsCustomer": {
+    "description": "on the page of somebody who left and is a customer"
+  },
+  "formerMemberKeep": "Keep as a customer",
+  "@formerMemberKeep": {
+    "description": "on the page of somebody who left: the row and the button that make them a customer"
+  },
+  "formerMemberKeepTitle": "Keep {name} as a customer?",
+  "@formerMemberKeepTitle": {
+    "description": "the title of the task that makes somebody who left a customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formerMemberKept": "{name} is a customer now.",
+  "@formerMemberKept": {
+    "description": "said after somebody who left was made a customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formerMemberStaysEnded": "The membership stays ended.",
+  "@formerMemberStaysEnded": {
+    "description": "in the task that makes somebody who left a customer"
+  },
   "frEReportingBlocked": "The France e-reporting was not written: these documents cannot be sorted from what they froze at issue: {documents}. Record the customer's capacity, then correct them with a credit note and a new invoice; the originals are never edited.",
   "@frEReportingBlocked": {
     "description": "#4163 France e-reporting refused: the documents it cannot sort from their frozen facts, each with its reasons.",
@@ -31882,13 +32385,9 @@
   "@gettingStartedClosedToday": {
     "description": "#1654 getting started card: gettingStartedClosedToday"
   },
-  "gettingStartedEnvDev": "Development workspace",
+  "gettingStartedEnvDev": "Test workspace",
   "@gettingStartedEnvDev": {
     "description": "#1654 getting started card: gettingStartedEnvDev"
-  },
-  "gettingStartedEnvProd": "Production workspace",
-  "@gettingStartedEnvProd": {
-    "description": "#1654 getting started card: gettingStartedEnvProd"
   },
   "gettingStartedMembershipUnknown": "Your membership could not be loaded right now. The help explains how this workspace works.",
   "@gettingStartedMembershipUnknown": {
@@ -36390,10 +36889,6 @@
       }
     }
   },
-  "invitationEnvironmentProduction": "Production workspace",
-  "@invitationEnvironmentProduction": {
-    "description": "Shown as a text in invitation join panel (workspace)."
-  },
   "invitationEnvironmentTest": "Test workspace",
   "@invitationEnvironmentTest": {
     "description": "Shown as a text in invitation join panel (workspace)."
@@ -36541,11 +37036,11 @@
   "@inviteAdminNewCode": {
     "description": "Shown as the label in workspace code screen (workspace), and 1 other place."
   },
-  "inviteAlsoProdSubtitle": "They join the test space either way. The role still has to allow production access.",
+  "inviteAlsoProdSubtitle": "They join the test space either way. The role still has to allow access to the real one.",
   "@inviteAlsoProdSubtitle": {
     "description": "Shown as the line under a title in invite sheet (workspace)."
   },
-  "inviteAlsoProdTitle": "Also give access to production",
+  "inviteAlsoProdTitle": "Also give access to the real space",
   "@inviteAlsoProdTitle": {
     "description": "Shown as a title in invite sheet (workspace)."
   },
@@ -43578,6 +44073,49 @@
   "@lineUnitAddConversionTitle": {
     "description": "#4545 the title of the choice of the unit to add a conversion for"
   },
+  "linkAutoAccept": "Take over by itself what {business} sends about orders",
+  "@linkAutoAccept": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptHint": "Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.",
+  "@linkAutoAcceptHint": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptResting": "Linked orders are switched off here, so nothing is taken over now. You can still switch this off.",
+  "@linkAutoAcceptResting": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself"
+  },
+  "linkAutoAcceptSince": "On since {date}.",
+  "@linkAutoAcceptSince": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptSinceBy": "On since {date}, switched on by {person}.",
+  "@linkAutoAcceptSinceBy": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
   "linkedAccountsIntro": "Sign into this account with any linked identity. The available providers depend on your server.",
   "@linkedAccountsIntro": {
     "description": "Shown as the text in linked accounts screen (auth)."
@@ -44083,9 +44621,25 @@
   "@linkedOrderRefusedDocument": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },
+  "linkedOrderRefusedDraftOpen": "A change of this order is already open as a draft. Confirm or discard it first.",
+  "@linkedOrderRefusedDraftOpen": {
+    "description": "why a change of an order kept with a linked business was refused"
+  },
   "linkedOrderRefusedFeature": "Orders with linked businesses are not switched on at both businesses, with the orders they need.",
   "@linkedOrderRefusedFeature": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedLineBilled": "Line {line} is charged on the bill {bill}. Add a new line for the difference, or cancel that bill first.",
+  "@linkedOrderRefusedLineBilled": {
+    "description": "why a change of an order kept with a linked business was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
   },
   "linkedOrderRefusedLinePrice": "Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.",
   "@linkedOrderRefusedLinePrice": {
@@ -44096,9 +44650,26 @@
       }
     }
   },
+  "linkedOrderRefusedLineReceived": "Line {line} was already received. Its quantity cannot go below what arrived, and it cannot be removed.",
+  "@linkedOrderRefusedLineReceived": {
+    "description": "why a change of an order kept with a linked business was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "linkedOrderRefusedNoLink": "The two businesses are no longer linked both ways. Link them again, then send the proposal once more.",
   "@linkedOrderRefusedNoLink": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedNoOrder": "There is no sales order for this proposal yet. Make it first, then answer the change.",
+  "@linkedOrderRefusedNoOrder": {
+    "description": "why a change of an order kept with a linked business was refused"
+  },
+  "linkedOrderRefusedNotOpen": "This order takes no change any more: it is complete, closed, invoiced or cancelled.",
+  "@linkedOrderRefusedNotOpen": {
+    "description": "why a change of an order kept with a linked business was refused"
   },
   "linkedOrderRefusedService": "This line is a service. It needs no item in your stock.",
   "@linkedOrderRefusedService": {
@@ -46866,15 +47437,6 @@
       }
     }
   },
-  "meLeaveSide": "Leave {side}",
-  "@meLeaveSide": {
-    "description": "Shown as a text in me spaces list (me). Placeholders: {side} (String).",
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
   "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
@@ -47466,7 +48028,7 @@
   "@mePrivacySelfServiceOff": {
     "description": "Me, the data export card: the business answers data requests itself (#3555: refusal_text keeps privacySelfServiceOff)"
   },
-  "meRealBusiness": "Business",
+  "meRealBusiness": "Real business",
   "@meRealBusiness": {
     "description": "Me, a business card: label of a real (not test) business (#3555: Me says business; the development banner keeps uxRealWorkspace)"
   },
@@ -50207,6 +50769,18 @@
       }
     }
   },
+  "mySpacesCountOf": "{shown} of {total}",
+  "@mySpacesCountOf": {
+    "description": "My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "mySpacesDiscover": "Discover places",
   "@mySpacesDiscover": {
     "description": "#2554 My spaces: link to Discover"
@@ -50242,6 +50816,10 @@
   "mySpacesLayoutList": "Show as a list",
   "@mySpacesLayoutList": {
     "description": "#2554 My spaces: show the spaces as a single list"
+  },
+  "mySpacesLookInDiscover": "Look in Discover",
+  "@mySpacesLookInDiscover": {
+    "description": "My places, where the search finds nothing: the button that asks the same words in Discover"
   },
   "mySpacesManage": "Manage businesses on this server",
   "@mySpacesManage": {
@@ -51412,7 +51990,7 @@
   "@onboardingWhoBuys": {
     "description": "Heading over the boxes for members, invoices and the counter"
   },
-  "onboardingWithTwin": "Create the development and production pair",
+  "onboardingWithTwin": "Create the test and real pair",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -55073,7 +55651,7 @@
   "@periodReservationsUnnamed": {
     "description": "#2578 the bookings behind the capacity figure"
   },
-  "permAccessProd": "Enter the production workspace",
+  "permAccessProd": "Enter the real workspace",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
@@ -55081,7 +55659,7 @@
   "@permAdministerClientRecords": {
     "description": "#4182 the roles page: the right to administer the client records"
   },
-  "permAllowsAccessProd": "Enter the production side of a development and production pair.",
+  "permAllowsAccessProd": "Enter the real side of a pair of test and real.",
   "@permAllowsAccessProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
@@ -55121,11 +55699,11 @@
   "@permAllowsCountStock": {
     "description": "#4295 permission description"
   },
-  "permAllowsDeployToDev": "Refresh the development space from production.",
+  "permAllowsDeployToDev": "Refresh the test space from the real one.",
   "@permAllowsDeployToDev": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
-  "permAllowsDeployToProd": "Push configuration and master data from development to production.",
+  "permAllowsDeployToProd": "Push configuration and master data from the test side to the real side.",
   "@permAllowsDeployToProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
@@ -55333,11 +55911,11 @@
   "@permCountStock": {
     "description": "#4295 permission name"
   },
-  "permDeployToDev": "Deploy to development",
+  "permDeployToDev": "Deploy to the test side",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permDeployToProd": "Deploy to production",
+  "permDeployToProd": "Deploy to the real side",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
@@ -57865,7 +58443,7 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Default at startup",
+  "profilesDefault": "Opens first",
   "@profilesDefault": {
     "description": "Shown as the text in profiles screen (profile)."
   },
@@ -57873,7 +58451,7 @@
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Use as default at startup",
+  "profilesMakeDefault": "Open first",
   "@profilesMakeDefault": {
     "description": "Shown as the text in profiles screen (profile)."
   },
@@ -57899,11 +58477,11 @@
       }
     }
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Test",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Real",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
@@ -57931,6 +58509,311 @@
   "profilesTitle": "Profiles",
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
+  },
+  "projectMilestoneAccept": "Record acceptance",
+  "@projectMilestoneAccept": {
+    "description": "button and form title"
+  },
+  "projectMilestoneAccepted": "Accepted",
+  "@projectMilestoneAccepted": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneAcceptedBy": "Accepted by",
+  "@projectMilestoneAcceptedBy": {
+    "description": "field: the name of who accepted it, optional"
+  },
+  "projectMilestoneAcceptedOn": "Accepted on",
+  "@projectMilestoneAcceptedOn": {
+    "description": "field: the day"
+  },
+  "projectMilestoneAccepts": "The customer accepts it",
+  "@projectMilestoneAccepts": {
+    "description": "switch: the milestone needs the customer's acceptance"
+  },
+  "projectMilestoneAcceptsHelp": "Its price is ready to invoice once you record the acceptance",
+  "@projectMilestoneAcceptsHelp": {
+    "description": "line under that switch"
+  },
+  "projectMilestoneAchieve": "Mark as achieved",
+  "@projectMilestoneAchieve": {
+    "description": "button and form title"
+  },
+  "projectMilestoneAchieved": "Achieved",
+  "@projectMilestoneAchieved": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneAchievedOn": "Achieved on",
+  "@projectMilestoneAchievedOn": {
+    "description": "field: the day"
+  },
+  "projectMilestoneAdd": "Add milestone",
+  "@projectMilestoneAdd": {
+    "description": "button and form title for a new milestone"
+  },
+  "projectMilestoneAddFirst": "Add the first milestone",
+  "@projectMilestoneAddFirst": {
+    "description": "button on the empty page"
+  },
+  "projectMilestoneAmountProblem": "An amount above 0 with at most {digits} decimals",
+  "@projectMilestoneAmountProblem": {
+    "description": "the typed price is not one the server takes [not a count: digits]",
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "projectMilestoneArchive": "Archive",
+  "@projectMilestoneArchive": {
+    "description": "menu entry"
+  },
+  "projectMilestoneArchived": "Archived",
+  "@projectMilestoneArchived": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneAwaiting": "Awaiting acceptance",
+  "@projectMilestoneAwaiting": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneChanged": "Somebody else changed this milestone meanwhile. What you typed is still here.",
+  "@projectMilestoneChanged": {
+    "description": "a save was refused because the milestone is at another state"
+  },
+  "projectMilestoneChoose": "Choose milestone",
+  "@projectMilestoneChoose": {
+    "description": "menu entry and form title: which milestone an entry is for"
+  },
+  "projectMilestoneColumn": "Milestone",
+  "@projectMilestoneColumn": {
+    "description": "column heading: the title of the milestone"
+  },
+  "projectMilestoneColumnInvoice": "Invoice",
+  "@projectMilestoneColumnInvoice": {
+    "description": "column heading: how far its invoice line is, and what to do next"
+  },
+  "projectMilestoneColumnPrice": "Price before VAT",
+  "@projectMilestoneColumnPrice": {
+    "description": "column heading: the fixed price"
+  },
+  "projectMilestoneColumnState": "State",
+  "@projectMilestoneColumnState": {
+    "description": "column heading: how far the milestone is"
+  },
+  "projectMilestoneDayBefore": "That is before it was achieved.",
+  "@projectMilestoneDayBefore": {
+    "description": "refusal of a day of acceptance"
+  },
+  "projectMilestoneDayOutside": "The day lies outside the dates of the project.",
+  "@projectMilestoneDayOutside": {
+    "description": "refusal of a day"
+  },
+  "projectMilestoneDayToCome": "The day is still to come.",
+  "@projectMilestoneDayToCome": {
+    "description": "refusal of a day"
+  },
+  "projectMilestoneDelivered": "{percent} delivered",
+  "@projectMilestoneDelivered": {
+    "description": "overview: the percentage delivered",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneEdit": "Change milestone",
+  "@projectMilestoneEdit": {
+    "description": "menu entry and form title for a milestone that stands"
+  },
+  "projectMilestoneExtra": "Invoice it beside the price",
+  "@projectMilestoneExtra": {
+    "description": "switch on time under a milestone with a price"
+  },
+  "projectMilestoneExtraHelp": "Otherwise the price of the milestone includes it",
+  "@projectMilestoneExtraHelp": {
+    "description": "line under that switch"
+  },
+  "projectMilestoneFieldDue": "Due",
+  "@projectMilestoneFieldDue": {
+    "description": "field and column: the day a milestone is due"
+  },
+  "projectMilestoneFieldPrice": "Fixed price before VAT",
+  "@projectMilestoneFieldPrice": {
+    "description": "field: the price of a milestone"
+  },
+  "projectMilestoneFieldTitle": "What is delivered",
+  "@projectMilestoneFieldTitle": {
+    "description": "field: the title of a milestone"
+  },
+  "projectMilestoneGone": "It is no longer there.",
+  "@projectMilestoneGone": {
+    "description": "refusal: somebody removed the milestone or the entry"
+  },
+  "projectMilestoneHeld": "{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}",
+  "@projectMilestoneHeld": {
+    "description": "after a price was set: how many time entries it includes now",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectMilestoneInReview": "On a draft",
+  "@projectMilestoneInReview": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneInvoiced": "Invoiced",
+  "@projectMilestoneInvoiced": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneIsLine": "This line belongs to its milestone. Open the milestone again to take it out.",
+  "@projectMilestoneIsLine": {
+    "description": "refusal to remove or move the invoice line of a milestone"
+  },
+  "projectMilestoneNext": "Next milestone: {title}",
+  "@projectMilestoneNext": {
+    "description": "overview: the next milestone, with its day after it when it has one",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneNone": "Without a milestone",
+  "@projectMilestoneNone": {
+    "description": "heading of the work that belongs to no milestone, and the choice of none"
+  },
+  "projectMilestoneNotBillable": "Not billable",
+  "@projectMilestoneNotBillable": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneNotToAccept": "There is nothing to accept any more: it was opened again, or needs no acceptance.",
+  "@projectMilestoneNotToAccept": {
+    "description": "refusal of an acceptance"
+  },
+  "projectMilestoneOf": "Milestone: {title}",
+  "@projectMilestoneOf": {
+    "description": "the milestone an entry is for",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneOnDocument": "It is on a draft or an invoice.",
+  "@projectMilestoneOnDocument": {
+    "description": "why a milestone cannot be opened again, or work not moved"
+  },
+  "projectMilestoneOpenDocument": "Open",
+  "@projectMilestoneOpenDocument": {
+    "description": "button: opens the draft or the invoice the milestone stands on"
+  },
+  "projectMilestonePlanned": "Planned",
+  "@projectMilestonePlanned": {
+    "description": "state of a milestone"
+  },
+  "projectMilestonePriceHelp": "Leave it empty to invoice the work by the hour",
+  "@projectMilestonePriceHelp": {
+    "description": "helper under the price"
+  },
+  "projectMilestonePriceInvoiced": "It is invoiced: the price and the acceptance stand.",
+  "@projectMilestonePriceInvoiced": {
+    "description": "why the price is closed"
+  },
+  "projectMilestonePriceOnDraft": "Its line is on a draft: the price and the acceptance stand until it is taken off.",
+  "@projectMilestonePriceOnDraft": {
+    "description": "why the price is closed"
+  },
+  "projectMilestoneReadAgain": "Show the new state",
+  "@projectMilestoneReadAgain": {
+    "description": "button: replaces what was typed by what the server holds"
+  },
+  "projectMilestoneReady": "Ready to invoice",
+  "@projectMilestoneReady": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneReference": "Reference",
+  "@projectMilestoneReference": {
+    "description": "field: the customer's reference for the acceptance, optional"
+  },
+  "projectMilestoneRemove": "Remove",
+  "@projectMilestoneRemove": {
+    "description": "menu entry: takes the milestone out for good"
+  },
+  "projectMilestoneRemoveTitle": "Remove “{title}”?",
+  "@projectMilestoneRemoveTitle": {
+    "description": "question before a milestone is removed",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneReopen": "Open again",
+  "@projectMilestoneReopen": {
+    "description": "menu entry: back to planned"
+  },
+  "projectMilestoneRestore": "Restore",
+  "@projectMilestoneRestore": {
+    "description": "menu entry on an archived milestone"
+  },
+  "projectMilestoneReview": "Review",
+  "@projectMilestoneReview": {
+    "description": "button: opens the choice of the work for an invoice with the lines of this milestone ticked"
+  },
+  "projectMilestoneShare": "{percent} of the project",
+  "@projectMilestoneShare": {
+    "description": "helper under the weight: the share it is today",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneTakesNoWork": "This milestone is archived or gone. Restore it, or choose another one.",
+  "@projectMilestoneTakesNoWork": {
+    "description": "refusal: an archived milestone takes no work and no change"
+  },
+  "projectMilestoneUsed": "It was achieved before, or work names it. Archive it instead.",
+  "@projectMilestoneUsed": {
+    "description": "refusal to remove a milestone"
+  },
+  "projectMilestoneWeightHelp": "How much of the project it is, against the other milestones",
+  "@projectMilestoneWeightHelp": {
+    "description": "helper under the weight while none is typed"
+  },
+  "projectMilestoneWeightProblem": "Whole number from 1 to 1000",
+  "@projectMilestoneWeightProblem": {
+    "description": "the typed weight is not one the server takes"
+  },
+  "projectMilestonesArchived": "Archived ({total})",
+  "@projectMilestonesArchived": {
+    "description": "filter that shows the archived milestones too [not a count: total]",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "projectMilestonesEmpty": "No milestones yet",
+  "@projectMilestonesEmpty": {
+    "description": "title of the empty milestones of a project"
+  },
+  "projectMilestonesEmptyHelp": "A milestone is something the project delivers by a day. Its weight says how much of the whole it is, so the project shows how far it is. One with a price becomes one line to invoice.",
+  "@projectMilestonesEmptyHelp": {
+    "description": "what a milestone is for, on the empty page"
+  },
+  "projectMilestonesTab": "Milestones",
+  "@projectMilestonesTab": {
+    "description": "the part of a project's page with its milestones"
+  },
+  "projectMilestonesWait": "{count, plural, one{1 milestone with a price waits for the customer's acceptance.} other{{count} milestones with a price wait for the customer's acceptance.}}",
+  "@projectMilestonesWait": {
+    "description": "why a project cannot be closed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "projectOpenTime": "{count, plural, one{1 time of a member still waits for a decision.} other{{count} times of members still wait for a decision.}} Decide it first, then close the project.",
   "@projectOpenTime": {
@@ -69888,6 +70771,10 @@
   "@searchWordsFunctionDeliveryCharges": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Delivery charges\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeployments": "DEV, PROD, development, production, go live, publish changes",
+  "@searchWordsFunctionDeployments": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "files, contracts, folder",
   "@searchWordsFunctionDocuments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
@@ -69904,6 +70791,10 @@
   "@searchWordsFunctionEmployees": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionEnvironmentPairs": "DEV, PROD, development, production, twin, sandbox",
+  "@searchWordsFunctionEnvironmentPairs": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
+  },
   "searchWordsFunctionGoodsDelivery": "serial number, batch, hand over goods, dispatch",
   "@searchWordsFunctionGoodsDelivery": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Goods deliveries\"; words a person would type, not a translation"
@@ -69919,6 +70810,10 @@
   "searchWordsFunctionMemberDataExport": "delete my data",
   "@searchWordsFunctionMemberDataExport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Export & erasure\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionMemberEnvironments": "DEV, PROD, development, production",
+  "@searchWordsFunctionMemberEnvironments": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
   },
   "searchWordsFunctionMultiSite": "branch, second shop",
   "@searchWordsFunctionMultiSite": {
@@ -69939,6 +70834,10 @@
   "searchWordsFunctionPaymentReminders": "unpaid, overdue, chase",
   "@searchWordsFunctionPaymentReminders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionProjectMilestones": "milestones, percent complete, fixed price, acceptance, deliverables",
+  "@searchWordsFunctionProjectMilestones": {
+    "description": "other words people type to find the function projectMilestones, separated by commas"
   },
   "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
   "@searchWordsFunctionProjectSchedule": {
@@ -79058,7 +79957,7 @@
   "@setupLevelOutcomeMoneyStatements": {
     "description": "#3283 the setup review: what the level money_statements lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between businesses.",
+  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a test copy, deploy them and move configuration between businesses.",
   "@setupLevelOutcomeOperationsAdvanced": {
     "description": "#3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence."
   },
@@ -79536,7 +80435,7 @@
   "@setupOnlineTestBody": {
     "description": "#2871 setup run steps: setupOnlineTestBody"
   },
-  "setupOnlineTestLimits": "What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the production space proves that; the operator who holds the keys makes it.",
+  "setupOnlineTestLimits": "What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the real space proves that; the operator who holds the keys makes it.",
   "@setupOnlineTestLimits": {
     "description": "#2871 setup run steps: setupOnlineTestLimits"
   },
@@ -97676,6 +98575,14 @@
   "visibilityContact": "WhatsApp and e-mail",
   "@visibilityContact": {
     "description": "Visibility field: contact channels."
+  },
+  "visibilityContactMembership": "Administrators of your businesses still see what your membership needs.",
+  "@visibilityContactMembership": {
+    "description": "Who can see my contact details, under the answer Nobody: a business still reads what it needs of its members"
+  },
+  "visibilityContactWho": "See which businesses know me",
+  "@visibilityContactWho": {
+    "description": "The button under it, to the list of the businesses that know the person"
   },
   "visibilityElsewhereIntro": "On a connected server you have that server's own account. People there who share no place with you see what you allow every signed-in person; contact details and presence never leave your places.",
   "@visibilityElsewhereIntro": {

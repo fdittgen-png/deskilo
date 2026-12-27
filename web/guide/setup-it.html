@@ -500,7 +500,7 @@
 </tr>
 <tr>
 <td>Prova o reale</td>
-<td>Uno spazio reale emette fatture dovute; i documenti di sviluppo portano una filigrana.</td>
+<td>Uno spazio reale emette fatture dovute; i documenti di prova portano una filigrana.</td>
 <td>Cominci in uno spazio di prova, poi rilasci quando è pronto.</td>
 </tr>
 <tr>
@@ -1147,7 +1147,7 @@
 <li>Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede <strong>Aggiungi la sua prima posizione</strong> e <strong>Aggiungi il suo primo articolo</strong> nella pagina Magazzino.</li>
 <li>Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.</li>
 <li>Provi prima nella demo, dove il negozio tiene già un magazzino. Veda <a href="#setup.features.off">Disattivare non cancella nulla</a>.</li>
-<li><strong>Ordini con aziende collegate.</strong> Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano <strong>Ordini con aziende collegate</strong>. Al venditore serve anche <strong>Ordini clienti</strong>, e <strong>Preventivi ai clienti</strong> per i preventivi; all’acquirente <strong>Acquisti</strong> e <strong>Ordinare ai fornitori</strong>. Può rispondere chi può scrivere l’ordine. Veda <a href="it.html#user.money.orders.linked">Ordini con aziende collegate</a>.</li>
+<li><strong>Ordini con aziende collegate.</strong> Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano <strong>Ordini con aziende collegate</strong>. Al venditore serve anche <strong>Ordini clienti</strong>, e <strong>Preventivi ai clienti</strong> per i preventivi; all’acquirente <strong>Acquisti</strong> e <strong>Ordinare ai fornitori</strong>. Può rispondere chi può scrivere l’ordine. Veda <a href="it.html#user.money.orders.linked">Ordini con aziende collegate</a>. Ciò che una parte modifica o annulla in seguito arriva all’altra, che risponde: veda <a href="it.html#user.money.orders.changes">Quando cambia un ordine condiviso</a>.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#setup.features.order">L’ordine in cui attivare le funzioni</a> · <a href="#funzionalit%C3%A0-che-ne-richiedono-altre">Funzioni che ne richiedono altre</a></p>
 </div></article><article class="section" id="setup.features.order" data-roles="owner coowner"><header><h3>L’ordine in cui attivare le cose <a class="permalink" href="#setup.features.order" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-coowner">Comproprietario</span></div></header><div class="body"><p>Vuole evitare il giorno in cui tutto è attivo e nulla funziona. Proceda un processo alla volta e guardi ciascuno dal punto di vista di un membro prima di passare oltre.</p>
@@ -2081,11 +2081,11 @@
 </tr>
 <tr>
 <td>I due lati di uno spazio</td>
-<td><strong>Distribuire in sviluppo</strong>, <strong>Entrare nello spazio di produzione</strong></td>
+<td><strong>Distribuire nel lato di prova</strong>, <strong>Entrare nello spazio reale</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Un amministratore non detiene <strong>Gestire ruoli e permessi</strong>, <strong>Configurare le regole di convalida</strong>, <strong>Modificare le impostazioni dello spazio</strong>, <strong>Gestire tariffe e regole di fatturazione</strong>, <strong>Progettare i documenti</strong>, <strong>Gestire le integrazioni</strong>, <strong>Gestire la configurazione</strong> né <strong>Distribuire in produzione</strong>. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.</p>
+<p>Un amministratore non detiene <strong>Gestire ruoli e permessi</strong>, <strong>Configurare le regole di convalida</strong>, <strong>Modificare le impostazioni dello spazio</strong>, <strong>Gestire tariffe e regole di fatturazione</strong>, <strong>Progettare i documenti</strong>, <strong>Gestire le integrazioni</strong>, <strong>Gestire la configurazione</strong> né <strong>Distribuire nel lato reale</strong>. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.</p>
 <blockquote class="warn"><p><strong>Attenzione</strong> In un nuovo spazio la scheda <strong>Utente</strong> è vuota. I sei permessi quotidiani (<strong>Usare la messaggistica</strong>, <strong>Prenotare e usare le prenotazioni</strong>, <strong>Vedere il calendario</strong>, <strong>Vedere l'elenco dei membri</strong>, <strong>Vedere il proprio conto e le proprie fatture</strong>, <strong>Vedere i documenti condivisi</strong>) si detengono solo tramite la matrice o un ruolo. Finché non li spunta, un membro che entra non può aprire la planimetria. La demo li mostra già spuntati, e questo lo nasconde. <strong>Configurazione di questo spazio</strong> mostra <strong>Cosa possono fare i membri</strong> come <strong>Necessario per una prima prenotazione</strong> finché la scheda <strong>Utente</strong> non possiede <strong>Prenotare e usare le prenotazioni</strong>; gli altri cinque non li controlla. Li spunti per la scheda <strong>Utente</strong> e, se anche gli amministratori prenotano, per la scheda <strong>Amministratore</strong>, poi provi con un secondo account.</p>
 </blockquote>
 <h4 class="lbl lbl-know">Da sapere</h4>
@@ -2810,14 +2810,14 @@
 <ul>
 <li>Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché <strong>Preventivi ai clienti</strong> e <strong>Ordini clienti</strong> sono attivi.</li>
 <li>I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.</li>
-<li>I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi <a href="#setup.money.dry-run">una prova sicura</a>.</li>
+<li>I due stati di uno spazio, prova e reale, esistono perché nulla di tutto questo venga provato per davvero; vedi <a href="#setup.money.dry-run">una prova sicura</a>.</li>
 <li>Il riferimento di pagamento di una fattura è formato dalle lettere e cifre del suo numero, al massimo 21, ed è fissato all'emissione: è stampato sulla fattura, il membro lo vede in Le mie finanze e la riconciliazione bancaria lo legge. Quando prefisso e suffisso non gli lasciano spazio, la serie delle fatture lo dice sotto la sua anteprima.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="it.html#user.invoicing.register">Il registro fatture</a> · <a href="it.html#user.workspace.settings.currency-timezone">Valuta e fuso orario</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-numbering.it.b8fa17aa9.jpg" alt="Ciò che non si può annullare"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Ciò che non si può annullare">⤢</button></figure></div></article><article class="section no-media" id="setup.money.dry-run" data-roles="owner"><header><h3>Una prova sicura in uno spazio di prova <a class="permalink" href="#setup.money.dry-run" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Prova una volta l'intera routine economica, senza nulla di reale in gioco.</p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>Crei o apra uno spazio di prova (<strong>Uno spazio di prova</strong>, oppure il lato DEV di una coppia collegata); vedi <a href="it.html#user.advanced.test-space">Spazio di prova</a> e <a href="it.html#user.advanced.environments">Ambienti</a>.</li>
+<li>Crei o apra uno spazio di prova (<strong>Uno spazio di prova</strong>, oppure il lato di prova di una coppia collegata); vedi <a href="it.html#user.advanced.test-space">Spazio di prova</a> e <a href="it.html#user.advanced.environments">Ambienti</a>.</li>
 <li>Inserisca l'identità legale, le aliquote, la tariffa e le istruzioni di pagamento come intende gestirle.</li>
 <li>Inviti due o tre persone a prenotare qualche giorno; aggiunga un servizio per una di loro.</li>
 <li>Esegua l'<a href="it.html#user.invoicing.wizard">assistente di chiusura mensile</a> dall'inizio alla fine e legga il PDF della fattura.</li>
@@ -2827,7 +2827,7 @@
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Uno spazio di prova mette una filigrana su ogni documento e dichiara di essere una prova; nulla è dovuto.</li>
-<li>Dichiarare uno spazio in produzione toglie la filigrana; le fatture già emesse conservano la propria.</li>
+<li>Dichiarare reale uno spazio toglie la filigrana; le fatture già emesse conservano la propria.</li>
 <li>La coppia può trasferire la configurazione da un lato all'altro, ma le credenziali non viaggiano.</li>
 </ul>
 <h4 class="lbl lbl-result">Risultato</h4>
@@ -4090,7 +4090,7 @@
 <li>Decida se mantenere il Suo spazio di prova come lato di prova oppure creare lo spazio reale. Se lo spazio ha due lati, distribuisca dal lato di prova a quello reale. Vedi <a href="it.html#user.advanced.deploy">Distribuire tra i due lati</a>.</li>
 <li>Se crea invece lo spazio reale, ripeta ciò che ha funzionato: stesso paese, stessa valuta e stesso fuso orario, stessa planimetria, stesse regole, tariffe e ruoli. Un modello, un trasferimento di configurazione o una distribuzione tra i due lati porta con sé la maggior parte di tutto ciò. Vedi <a href="it.html#user.workspace.export.space-xml">Esportazione, importazione e configurazione</a>.</li>
 <li>Inserisca di nuovo la Sua identità legale nello spazio reale. Un modello non la porta mai con sé; una distribuzione tra i due lati sì, ma mai le credenziali. La controlli in ogni caso.</li>
-<li>Dichiari lo spazio in produzione solo quando le fatture che ne escono sono davvero dovute. Vedi <a href="it.html#user.advanced.enter-environment">Entrare nel lato reale o nel lato di prova</a>.</li>
+<li>Dichiari reale lo spazio solo quando le fatture che ne escono sono davvero dovute. Vedi <a href="it.html#user.advanced.enter-environment">Entrare nel lato reale o nel lato di prova</a>.</li>
 <li>Inviti cinque persone, non cinquanta. Vedi <a href="it.html#user.workspace.settings.invitation-message">Il messaggio di invito</a>.</li>
 <li>Osservi le loro prime prenotazioni. Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/reserve">Prenota</a> e legga che cosa la scheda <strong>Primi passi</strong> chiede ancora.</li>
 <li>Dopo una settimana, faccia il bilancio: quale domanda hanno posto, quale regola li ha sorpresi, quale impostazione vuole ora cambiare.</li>
@@ -4300,7 +4300,7 @@
 <td>13. Spazio reale o distribuzione</td>
 <td><a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/me">Io</a></td>
 <td>1 ora</td>
-<td>Attenzione: la produzione significa che le fatture sono dovute</td>
+<td>Attenzione: reale significa che le fatture sono dovute</td>
 </tr>
 <tr>
 <td>14. Invitare i primi cinque</td>

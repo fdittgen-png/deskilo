@@ -6,10 +6,11 @@ import '../../money/domain/billing_customer.dart';
 import '../../money/providers/billing_customer_providers.dart';
 import '../../money/providers/supplier_providers.dart';
 import '../domain/project.dart';
+import '../domain/project_milestone.dart';
 
 /// A customer or a supplier as the projects know them: an [active] one is offered for new work, any other is only named
-/// where a project or an entry holds it.
-typedef ProjectContact = ({String name, bool active});
+/// where a project or an entry holds it. [wasMember] is until when a customer who left was a member; null for anybody else.
+typedef ProjectContact = ({String name, bool active, ({DateTime? until})? wasMember});
 
 /// The names the projects show for the customers [all], by subject id, the archived ones too.
 Map<String, String> projectCustomerNames(List<BillingParty> all) => {for (final c in all) c.subjectId: c.displayName};
@@ -18,14 +19,14 @@ Map<String, String> projectCustomerNames(List<BillingParty> all) => {for (final 
 final projectCustomersProvider = Provider.autoDispose.family<AsyncValue<Map<String, ProjectContact>>, String>(
   (ref, workspace) => ref
       .watch(billingCustomersProvider(workspace))
-      .whenData((all) => {for (final c in all) c.subjectId: (name: c.displayName, active: !c.archived)}),
+      .whenData((all) => {for (final c in all) c.subjectId: (name: c.displayName, active: !c.archived, wasMember: c.wasMember)}),
 );
 
 /// The suppliers of a workspace, by supplier id.
 final projectSuppliersProvider = Provider.autoDispose.family<AsyncValue<Map<String, ProjectContact>>, String>(
   (ref, workspace) => ref
       .watch(suppliersProvider(workspace))
-      .whenData((all) => {for (final s in all) s.id: (name: s.name, active: s.isActive)}),
+      .whenData((all) => {for (final s in all) s.id: (name: s.name, active: s.isActive, wasMember: null)}),
 );
 
 /// The names a form offers of [all], by id: the active ones, and the one of [held], the id its record holds already.
@@ -68,6 +69,9 @@ ProjectContacts watchProjectContacts(WidgetRef ref, String workspaceId) {
   );
 }
 
+/// Asks which of the milestones [known] an [entry] is for.
+typedef ProjectMilestoneAsk = void Function(ProjectEntry entry, List<ProjectMilestone> known);
+
 /// What a person can do with an entry of the open project.
 class ProjectEntryActions {
   const ProjectEntryActions({
@@ -81,7 +85,11 @@ class ProjectEntryActions {
     required this.assign,
     this.order,
     this.setBillable,
+    this.milestone,
   });
+
+  /// Asks which milestone an entry is for; null on a closed project, and while the business has no milestones.
+  final ProjectMilestoneAsk? milestone;
 
   /// Turns a scheduled event into billable time; null on a closed project, which takes no new work.
   final ValueChanged<ProjectEntry>? logTime;

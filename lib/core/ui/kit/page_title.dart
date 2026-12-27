@@ -105,6 +105,45 @@ class _PageNameInherited extends InheritedNotifier<_PageName> {
   const _PageNameInherited({required super.notifier, required super.child});
 }
 
+/// Tells the window and the crumbs the [name] of a page that draws its name itself, as Me's pages do; [child] is that page.
+/// It speaks where a [PageTitle] would: for the page on top of the app.
+class NamesPage extends StatelessWidget {
+  const NamesPage(this.name, {super.key, this.inPanel = false, required this.child});
+
+  final String name;
+
+  /// Whether the page stands in a panel of another one. The other one names the window then, unless the address shown is
+  /// this page's own ([BesidePageTitle]).
+  final bool inPanel;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    _tell(context, name, inPanel: inPanel);
+    return child;
+  }
+
+  /// Tells the scope [name] after the frame, while the page of [context] is the one the app shows.
+  static void _tell(BuildContext context, String name, {bool inPanel = false}) {
+    // The top route's title names the page; the route below takes over
+    // when this one is popped (its isCurrent changes, this builds again).
+    context.dependOnInheritedWidgetOfExactType<_ScopePath>();
+    if (!_namesThePage(context, inPanel: inPanel)) return;
+    final scope = PageNameScope._of(context);
+    if (scope == null) return;
+    // #4821 — asked again after the frame: a page pushed in this frame
+    // is on top by then, and the page under it no longer names the app.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (context.mounted && _namesThePage(context, inPanel: inPanel)) scope.tell(name);
+    });
+  }
+
+  /// Whether this title names the page the app shows: its page is on top
+  /// ([_pageOnTop]), or drawn beside the page under it for the address shown.
+  static bool _namesThePage(BuildContext context, {required bool inPanel}) =>
+      (!inPanel && _pageOnTop(context)) || BesidePageTitle.shownFor(context);
+}
+
 /// A page bar's title: silent on the desk when it repeats the place's name.
 /// The top route's title is also the page's name for the crumbs.
 class PageTitle extends StatelessWidget {
@@ -129,11 +168,6 @@ class PageTitle extends StatelessWidget {
   /// and the empty [text] told to the crumbs has them draw one too.
   final bool loading;
 
-  /// Whether this title names the page the app shows: its page is on top
-  /// ([_pageOnTop]), or drawn beside the page under it for the address shown.
-  static bool _namesThePage(BuildContext context) =>
-      _pageOnTop(context) || BesidePageTitle.shownFor(context);
-
   /// Whether [text] is the name the desk already shows for the place.
   static bool repeatsPlace(BuildContext context, String text) {
     final place = DeskPlaceLabel.of(context);
@@ -142,19 +176,7 @@ class PageTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The top route's title names the page; the route below takes over
-    // when this one is popped (its isCurrent changes, this builds again).
-    context.dependOnInheritedWidgetOfExactType<_ScopePath>();
-    if (_namesThePage(context)) {
-      final scope = PageNameScope._of(context);
-      if (scope != null) {
-        // #4821 — asked again after the frame: a page pushed in this frame
-        // is on top by then, and the page under it no longer names the app.
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (context.mounted && _namesThePage(context)) scope.tell(text);
-        });
-      }
-    }
+    NamesPage._tell(context, text);
     if (repeatsPlace(context, text)) return const SizedBox.shrink();
     if (loading) return const SkeletonLine();
     final short = whenCut;

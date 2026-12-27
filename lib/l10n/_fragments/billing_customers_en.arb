@@ -202,6 +202,19 @@
   "@billingCustomerArchivedMark": {
     "description": "#4642 marks an archived customer in the list."
   },
+  "billingCustomerWasMember": "Was a member",
+  "@billingCustomerWasMember": {
+    "description": "Beside a customer who left as a member on a day that is not known, in lists, on the record and where a customer is chosen."
+  },
+  "billingCustomerWasMemberUntil": "Was a member until {month}",
+  "@billingCustomerWasMemberUntil": {
+    "description": "Beside a customer who left as a member, in lists, on the record and where a customer is chosen. month: the month and year they left, as March 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "billingCustomerMemberMark": "Member",
   "@billingCustomerMemberMark": {
     "description": "#4642 marks a member who chose a billing identity, in the list of billing customers."

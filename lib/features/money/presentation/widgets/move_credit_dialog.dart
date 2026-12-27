@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -18,11 +19,15 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/credit_move_commands.dart';
+import '../../domain/billing_customer.dart';
 import '../../domain/credit_move.dart';
 import '../../providers/bank_statement_providers.dart' show WorkspaceFeature;
+import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider, readPayersAgain;
+import '../../providers/billing_customer_providers.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
 import '../customer_name_text.dart';
+import '../was_member_text.dart';
 
 /// Moves [credit] to the member who actually paid, with the bank import
 /// on (0688 asks its flag); nothing for any other entry.
@@ -132,23 +137,36 @@ class _MoveCreditDialogState extends ConsumerState<_MoveCreditDialog> {
     final l10n = context.l10n;
     final names =
         ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels; an unread one is left blank, never a figure
-    // Someone still in the space, and not the biller: the server refuses a
-    // member who left and a move onto, or off, the biller's own account.
-    final me = ref.watch(myMemberProvider).value?.id;
+    // Someone still in the space or still a customer, and not the biller: the
+    // server refuses anybody else who left and a move onto, or off, the biller's own account.
+    final mine = ref.watch(myMemberProvider).value;
+    final me = mine?.id;
+    final partiesRead = mine != null && ref.watch(billingCustomersReadableProvider)
+        ? partiesForForm(
+            ref.watch(billingCustomersProvider(mine.workspaceId)),
+            filming: ref.watch(recordingPrivacyProvider),
+          )
+        : const AsyncData(<BillingParty>[]);
     final membersRead = ref.watch(workspaceMembersProvider);
     // #3680 — the choices are offered only from a list that was read.
-    final standIn = ReadsAnswer.of([membersRead]).standIn(
-      onRetry: () => ref.invalidate(workspaceMembersProvider),
+    final standIn = ReadsAnswer.of([membersRead, partiesRead]).standIn(
+      onRetry: () => readPayersAgain(ref, mine?.workspaceId),
     );
     if (standIn != null) return AlertDialog(content: standIn);
+    final former = {
+      for (final p in partiesRead.requireValue)
+        if (p.formerMember && !p.archived) p.subjectId: p,
+    };
+    // whoever left is called as their billing record calls them
+    String nameOf(String id) => former[id]?.displayName ?? names[id] ?? '';
     final members = [
       for (final m in membersRead.requireValue)
         if (m.id != widget.fromMemberId &&
             m.id != me &&
-            m.status != MemberStatus.exited &&
+            (m.status != MemberStatus.exited || former.containsKey(m.id)) &&
             !m.isKiosk)
           m,
-    ]..sort((a, b) => compareNames(names[a.id] ?? '', names[b.id] ?? ''));
+    ]..sort((a, b) => compareNames(nameOf(a.id), nameOf(b.id)));
     return AlertDialog(
       title: Text(l10n.creditMoveTitle),
       content: SingleChildScrollView(
@@ -163,7 +181,10 @@ class _MoveCreditDialogState extends ConsumerState<_MoveCreditDialog> {
               label: l10n.creditMoveMemberLabel,
               error: _memberError,
               value: _to,
-              items: [for (final m in members) (m.id, customerNameText(context.l10n, names[m.id]))],
+              items: [
+                for (final m in members)
+                  (m.id, nameWithWasMember(context, customerNameText(l10n, nameOf(m.id)), former[m.id]?.wasMember)),
+              ],
               onChanged: (id) => setState(() => _to = id),
             ),
             const FormGap.small(),

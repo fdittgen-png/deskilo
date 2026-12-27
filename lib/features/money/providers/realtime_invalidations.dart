@@ -12,6 +12,7 @@ import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
 import 'einvoice_inbox_providers.dart';
 import 'expense_schedule_providers.dart';
+import 'former_member_providers.dart';
 import 'goods_delivery_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
@@ -38,6 +39,8 @@ final moneyInvalidations = [
     // somebody who joins, leaves or gets a right changes who decides
     purchaseDecisionProvider,
   ]),
+  // somebody whose leaving was decided can be, or is, a customer
+  InvalidationContribution(const ['members'], [formerMemberFactsProvider]),
   // an invoice of the inbox says which purchase it is in
   InvalidationContribution(const ['purchase_documents'], [eInvoiceInboxProvider]),
   // the VAT of a bill, stated afterwards: what the VAT return and the check of a period show
@@ -88,6 +91,9 @@ final moneyInvalidations = [
   ),
   // The tables below are not on the change feed: they serve this app's own writes (savedTo).
   InvalidationContribution(const ['vat_rates'], [vatRatesProvider]),
+  // What the open business sets at its own links to customers and to suppliers.
+  InvalidationContribution(const ['billing_party_links'], [billingPartyLinksProvider]),
+  InvalidationContribution(const ['party_links'], [partyLinksProvider]),
   InvalidationContribution(const ['number_sequences'], [numberSequencesProvider]),
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
   // A contract of the business shows its price, its state and its periods with the bills matched to them.

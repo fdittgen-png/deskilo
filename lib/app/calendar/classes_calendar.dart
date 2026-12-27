@@ -298,8 +298,8 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
       case TakenRoom(:final span):
         final day = widget.board.zone.wallOf(span.startsAt).day;
         context.go(CalendarAddress(tab: CalendarTab.places, day: day, period: BoardPeriod.day).location);
-      case ProjectWork(item: CalendarItem(link: ProjectLink(:final id))):
-        openRecordFrom(context, Routes.moneyProject(id, tab: ProjectTab.work));
+      case ProjectWork(item: CalendarItem(link: ProjectLink(:final id, :final milestones))):
+        openRecordFrom(context, Routes.moneyProject(id, tab: milestones ? ProjectTab.milestones : ProjectTab.work));
       case ProjectWork(item: CalendarItem(link: MemberTimeLink())):
         unawaited(context.push(Routes.memberTime));
       case ProjectWork():

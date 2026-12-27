@@ -31,6 +31,8 @@ BillingParty recordingBillingParty(BillingParty party) {
     paymentMethod: party.paymentMethod,
     oneTime: party.oneTime,
     group: party.group,
+    formerMember: party.formerMember,
+    leftOn: party.leftOn,
     draft: BillingPartyDraft(
       courtesy: d.courtesy,
       firstName: person.firstName,

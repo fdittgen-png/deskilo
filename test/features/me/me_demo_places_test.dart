@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4832 item 4 -- in Me › My places a Demo business reads as the Demo: its row says "Demo", never "Real bookings and
-// invoices", and its menu names no server. Outside the Demo a real business keeps both.
+// invoices", and its menu names no server. Outside the Demo a real business has no mark, and its menu names the server.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/presentation/demo_environment.dart';
@@ -56,9 +56,13 @@ void main() {
     expect(_key('space-menu-space:ws-1-host'), findsNothing);
   });
 
-  testWidgets('a real business says so and names its server', (tester) async {
+  testWidgets('a real business alone has no mark and names its server', (tester) async {
     await _places(tester, demo: false);
-    expect(find.text('Real bookings and invoices'), findsWidgets);
+    expect(find.text('Real bookings and invoices'), findsNothing);
+    expect(
+      find.descendant(of: _key('me-space-pair-ws-1'), matching: find.textContaining('Test business')),
+      findsNothing,
+    );
     expect(_key('space-menu-space:ws-1-host'), findsOneWidget);
   });
 }

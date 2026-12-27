@@ -4,6 +4,7 @@
 // nothing is booked; its money holds its two classes and the invoices and payments of the years behind it; its timetable
 // is the Demo's in-memory one (demo_session_seed.dart), and its closure day is the one that timetable skips. #3642 fills
 // the rest over the same parts.
+import '../time/clock.dart' show FixedClock;
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/decision_effects.dart';
@@ -22,6 +23,7 @@ import 'seed/demo_session_seed.dart' show demoStudioZone, seedStudioRoomHire;
 import 'seed/demo_space_seed.dart' show seedStudioClosures;
 import 'seed/demo_studio_activities.dart' show demoStudioLanguageServices;
 import 'seed/demo_studio_course.dart' show seedStudioCourseInvoice;
+import 'seed/demo_studio_former_customer.dart' show seedStudioFormerCustomerInvoice;
 import 'seed/demo_studio_history_money.dart';
 import 'seed/demo_studio_history_seed.dart' show demoStudioHistory;
 import 'seed/demo_studio_seed.dart';
@@ -38,9 +40,11 @@ class DemoStudioData with DemoOwnStores {
   /// The business's row and its owner, beside [home]: dormant, in no list of spaces until its link opens it
   /// ([DemoFixture.revealStudio]).
   static DemoSpaceListing list({required FakeWorkspaceRepository home, required DateTime now}) {
-    final space = FakeWorkspaceRepository(workspaces: home.workspaces);
+    final today = demoWallClockOr(now, demoStudioZone);
+    // whoever leaves during the visit leaves on the Demo's day
+    final space = FakeWorkspaceRepository(workspaces: home.workspaces)..termClock = FixedClock(today);
     home.workspaces.add(demoStudioSpace());
-    seedStudioPeople(space, demoWallClockOr(now, demoStudioZone));
+    seedStudioPeople(space, today);
     return DemoSpaceListing(demoStudioSpaceId, space, home)..dormant = true;
   }
 
@@ -73,6 +77,7 @@ class DemoStudioData with DemoOwnStores {
       ..add(demoBrightonRoomHire);
     seedStudioRoomHire(money, now); // the rooms Emil hired last month, on one invoice
     seedStudioCourseInvoice(money, now); // Ellie's place in the course
+    seedStudioFormerCustomerInvoice(money, now); // what Callum bought after he left
     // everything sold in the years behind it, to yesterday by the studio's own clock
     seedStudioHistoryMoney(money, demoStudioHistory(demoWallClockOr(now, demoStudioZone)));
     seedStudioClosures(space, demoWallClockOr(now, demoStudioZone));

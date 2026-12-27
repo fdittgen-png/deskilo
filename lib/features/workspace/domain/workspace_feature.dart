@@ -480,6 +480,9 @@ enum WorkspaceFeature {
 
   /// A member on a project's team records their own time, and somebody entitled accepts it.
   projectTime,
+
+  /// A project has milestones: how much of it is delivered, and one line to invoice for each agreed price.
+  projectMilestones,
   interWorkspaceOrders,
 
   /// An item says what it is made of, and its page how many can still be made.

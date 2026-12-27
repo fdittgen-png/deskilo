@@ -2,6 +2,8 @@
   "@@locale": "de",
   "visibilityHomeHeader": "Persönliches Zuhause: {name}",
   "visibilityAskContact": "Wer kann meine Kontaktdaten sehen?",
+  "visibilityContactMembership": "Die Administratoren Ihrer Betriebe sehen weiterhin, was Ihre Mitgliedschaft braucht.",
+  "visibilityContactWho": "Zeigen, welche Betriebe mich kennen",
   "visibilityAskWrite": "Wer kann mir schreiben?",
   "visibilityAskPublic": "Ist mein öffentliches Profil veröffentlicht?",
   "visibilityMoreSharing": "Weitere Freigabeeinstellungen",

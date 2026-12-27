@@ -54,3 +54,9 @@ Future<Map<String, String>> Function(String workspaceId) billingCustomerNames(Re
     return known;
   };
 }
+
+/// Reads again who a payment can be given to: the members, and the customers of [workspaceId] where one is known.
+void readPayersAgain(WidgetRef ref, String? workspaceId) {
+  ref.invalidate(workspaceMembersProvider);
+  if (workspaceId != null) ref.invalidate(billingCustomersProvider(workspaceId));
+}

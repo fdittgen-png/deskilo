@@ -500,7 +500,7 @@
 </tr>
 <tr>
 <td>Test ou réel</td>
-<td>Un espace réel émet des factures dues ; les documents de développement portent un filigrane.</td>
+<td>Un espace réel émet des factures dues ; les documents de test portent un filigrane.</td>
 <td>Commencer dans un espace de test, déployer quand tout est prêt.</td>
 </tr>
 <tr>
@@ -1147,7 +1147,7 @@
 <li>Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit <strong>Ajouter votre premier emplacement</strong> et <strong>Ajouter votre premier article</strong> sur la page Stock.</li>
 <li>Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.</li>
 <li>Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir <a href="#d%C3%A9sactiver-ne-supprime-rien">Désactiver ne supprime rien</a>.</li>
-<li><strong>Commandes avec des entreprises liées.</strong> Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent <strong>Commandes avec des entreprises liées</strong>. Il faut en plus au vendeur <strong>Commandes clients</strong>, et <strong>Devis clients</strong> pour les devis ; à l’acheteur <strong>Achats</strong> et <strong>Commander auprès des fournisseurs</strong>. Peut répondre qui peut écrire la commande. Voir <a href="fr.html">Commandes avec des entreprises liées</a>.</li>
+<li><strong>Commandes avec des entreprises liées.</strong> Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent <strong>Commandes avec des entreprises liées</strong>. Il faut en plus au vendeur <strong>Commandes clients</strong>, et <strong>Devis clients</strong> pour les devis ; à l’acheteur <strong>Achats</strong> et <strong>Commander auprès des fournisseurs</strong>. Peut répondre qui peut écrire la commande. Voir <a href="fr.html">Commandes avec des entreprises liées</a>. Ce qu’un côté modifie ou annule ensuite est soumis à l’autre, qui répond : voir <a href="fr.html#user.money.orders.changes">Quand une commande commune change</a>.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi :</strong> <a href="#setup.features.order">L’ordre pour activer les fonctions</a> · <a href="#les-fonctionnalit%C3%A9s-qui-en-n%C3%A9cessitent-dautres">Des fonctions qui en demandent d’autres</a></p>
 </div></article><article class="section" id="setup.features.order" data-roles="owner coowner"><header><h3>L’ordre d’activation <a class="permalink" href="#setup.features.order" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span><span class="role role-coowner">Copropriétaire</span></div></header><div class="body"><p>Vous voulez éviter le jour où tout est activé et où rien ne marche. Avancez un processus à la fois, et regardez chacun du côté d’un membre avant de passer au suivant.</p>
@@ -2081,11 +2081,11 @@
 </tr>
 <tr>
 <td>Les deux côtés d’un espace</td>
-<td><strong>Déployer en développement</strong>, <strong>Entrer dans l'espace de production</strong></td>
+<td><strong>Déployer vers le côté test</strong>, <strong>Entrer dans l'espace réel</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Un administrateur ne détient pas <strong>Gérer les rôles et permissions</strong>, <strong>Configurer les règles de validation</strong>, <strong>Modifier les réglages de l'espace</strong>, <strong>Gérer les tarifs et règles de facturation</strong>, <strong>Concevoir les documents</strong>, <strong>Gérer les intégrations</strong>, <strong>Gérer la configuration</strong> ni <strong>Déployer en production</strong>. Un copropriétaire les détient toutes, jusqu’à ce que vous en décochiez. Le propriétaire les détient toujours toutes.</p>
+<p>Un administrateur ne détient pas <strong>Gérer les rôles et permissions</strong>, <strong>Configurer les règles de validation</strong>, <strong>Modifier les réglages de l'espace</strong>, <strong>Gérer les tarifs et règles de facturation</strong>, <strong>Concevoir les documents</strong>, <strong>Gérer les intégrations</strong>, <strong>Gérer la configuration</strong> ni <strong>Déployer vers le côté réel</strong>. Un copropriétaire les détient toutes, jusqu’à ce que vous en décochiez. Le propriétaire les détient toujours toutes.</p>
 <blockquote class="warn"><p><strong>Attention</strong> Dans un nouvel espace, la carte <strong>Utilisateur</strong> est vide. Les six permissions de tous les jours (<strong>Utiliser la messagerie</strong>, <strong>Réserver et utiliser les réservations</strong>, <strong>Voir le calendrier</strong>, <strong>Voir l'annuaire des membres</strong>, <strong>Voir son propre compte et ses factures</strong>, <strong>Voir les documents partagés</strong>) ne sont détenues que par la matrice ou par un rôle. Tant que vous ne les cochez pas, un membre qui arrive ne peut pas ouvrir le plan. La démonstration les montre déjà cochées, ce qui masque ce point. <strong>Mise en place de cet espace</strong> affiche <strong>Ce que les membres peuvent faire</strong> comme <strong>Nécessaire pour une première réservation</strong> tant que la carte <strong>Utilisateur</strong> ne détient pas <strong>Réserver et utiliser les réservations</strong> ; elle ne vérifie pas les cinq autres. Cochez-les pour la carte <strong>Utilisateur</strong>, et pour la carte <strong>Administrateur·rice</strong> si les administrateurs réservent aussi, puis testez avec un second compte.</p>
 </blockquote>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
@@ -2810,14 +2810,14 @@
 <ul>
 <li>Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que <strong>Devis clients</strong> et <strong>Commandes clients</strong> sont activées.</li>
 <li>Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.</li>
-<li>Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir <a href="#une-r%C3%A9p%C3%A9tition-sans-risque-dans-un-espace-de-test">une répétition sans risque</a>.</li>
+<li>Les deux états d'un espace, test et réel, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir <a href="#une-r%C3%A9p%C3%A9tition-sans-risque-dans-un-espace-de-test">une répétition sans risque</a>.</li>
 <li>La référence de paiement d'une facture est faite des lettres et chiffres de son numéro, 21 au plus, et fixée à l'émission : elle est imprimée sur la facture, montrée au membre dans Mes finances et lue par le rapprochement bancaire. Quand le préfixe et le suffixe ne lui laissent pas de place, la série des factures le dit sous son aperçu.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="fr.html#user.invoicing.register">Le registre des factures</a> · <a href="fr.html#user.workspace.settings.currency-timezone">Devise et fuseau horaire</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-numbering.fr.b8fa17aa9.jpg" alt="Ce qui ne se défait pas"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Ce qui ne se défait pas">⤢</button></figure></div></article><article class="section no-media" id="setup.money.dry-run" data-roles="owner"><header><h3>Une répétition sans risque dans un espace de test <a class="permalink" href="#setup.money.dry-run" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous répétez une fois toute la routine financière, sans rien risquer de réel.</p>
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
-<li>Créez ou ouvrez un espace de test (<strong>Un espace de test</strong>, ou le côté DEV d'une paire liée) ; voir <a href="fr.html">Espace de test</a> et <a href="fr.html">Environnements</a>.</li>
+<li>Créez ou ouvrez un espace de test (<strong>Un espace de test</strong>, ou le côté test d'une paire liée) ; voir <a href="fr.html">Espace de test</a> et <a href="fr.html">Environnements</a>.</li>
 <li>Saisissez l'identité légale, les taux, le tarif et les instructions de paiement tels que vous comptez les utiliser.</li>
 <li>Invitez deux ou trois personnes à réserver quelques jours ; ajoutez un service pour l'une d'elles.</li>
 <li>Parcourez l'<a href="fr.html">assistant de clôture du mois</a> du début à la fin et lisez le PDF de la facture.</li>
@@ -2827,7 +2827,7 @@
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Un espace de test met un filigrane sur chaque document et indique qu'il s'agit d'un test ; rien n'est dû.</li>
-<li>Déclarer un espace en production retire le filigrane ; les factures déjà émises gardent le leur.</li>
+<li>Déclarer un espace réel retire le filigrane ; les factures déjà émises gardent le leur.</li>
 <li>La paire peut tirer la configuration d'un côté vers l'autre, mais les identifiants ne voyagent pas.</li>
 </ul>
 <h4 class="lbl lbl-result">Résultat</h4>
@@ -4090,7 +4090,7 @@
 <li>Décidez si vous gardez votre espace de test comme côté de répétition ou si vous créez l'espace réel. Si l'espace a deux côtés, déployez du côté test vers le côté réel. Voir <a href="fr.html">Déployer entre les deux côtés</a>.</li>
 <li>Si vous créez plutôt l'espace réel, refaites ce qui a marché : même pays, même devise et même fuseau horaire, même plan, mêmes règles, mêmes tarifs et mêmes rôles. Un modèle, un transfert de configuration ou un déploiement entre les deux côtés en reprend l'essentiel. Voir <a href="fr.html#user.workspace.export.space-xml">Export, import et configuration</a>.</li>
 <li>Saisissez de nouveau votre identité légale dans l'espace réel. Un modèle ne la reprend jamais ; un déploiement entre les deux côtés, si, mais jamais les identifiants. Vérifiez-la dans tous les cas.</li>
-<li>Déclarez l'espace en production seulement quand les factures qui en sortent sont réellement dues. Voir <a href="fr.html">Entrer du côté réel ou du côté test</a>.</li>
+<li>Déclarez l'espace réel seulement quand les factures qui en sortent sont réellement dues. Voir <a href="fr.html">Entrer du côté réel ou du côté test</a>.</li>
 <li>Invitez cinq personnes, pas cinquante. Voir <a href="fr.html#user.workspace.settings.invitation-message">Le message d'invitation</a>.</li>
 <li>Regardez leurs premières réservations. Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/reserve">Réserver</a> et lisez ce que la carte <strong>Premiers pas</strong> demande encore.</li>
 <li>Après une semaine, faites le bilan : quelle question ont-elles posée, quelle règle les a surprises, quel réglage voulez-vous maintenant changer.</li>
@@ -4300,7 +4300,7 @@
 <td>13. Espace réel ou déploiement</td>
 <td><a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/me">Moi</a></td>
 <td>1 heure</td>
-<td>Attention : la production signifie que les factures sont dues</td>
+<td>Attention : réel signifie que les factures sont dues</td>
 </tr>
 <tr>
 <td>14. Inviter les cinq premières personnes</td>

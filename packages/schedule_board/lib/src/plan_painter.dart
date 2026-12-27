@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:schedule_board_core/schedule_board_core.dart';
 
+import 'plan_chart.dart';
 import 'words.dart';
 
 /// A plan as its views show it.
@@ -15,6 +16,7 @@ class PlanSight {
     required this.range,
     required this.deadline,
     required this.promised,
+    this.marks = const [],
   });
 
   final PlanDraft draft;
@@ -26,6 +28,9 @@ class PlanSight {
 
   /// The days milestones were first promised for.
   final Map<String, Day> promised;
+
+  /// The days that count for the project beside its tasks.
+  final List<PlanMark> marks;
 
   /// Whether [id] is a day, not work.
   bool isMilestone(String id) => draft.tasks.any((task) => task.id == id && task.days == 0);
@@ -84,6 +89,9 @@ class PlanPainter extends CustomPainter {
       canvas.drawLine(Offset(0, top), Offset(size.width, top), faint);
     }
     if (range.contains(now.day)) upright(x(now.day) + now.minute / minutesPerDay * extent, todayPen(scheme));
+    for (final mark in sight.marks) {
+      upright(x(mark.day) + extent / 2, faint);
+    }
     if (sight.deadline case final deadline?) upright(x(deadline + 1), criticalPen(scheme));
 
     for (final MapEntry(key: id, value: rect) in rects.entries) {

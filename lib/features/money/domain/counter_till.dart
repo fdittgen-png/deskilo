@@ -12,6 +12,7 @@ import 'till_line.dart';
 import 'till_sold.dart' show TillSold;
 
 export 'till_commissioning.dart';
+export 'till_customer.dart';
 export 'till_discount_approval.dart';
 export 'till_line.dart';
 export 'till_lots.dart';
@@ -314,20 +315,6 @@ class TillDraft {
 
 /// #4583 -- the longest customer's note a sale keeps, in characters: the server refuses a longer one.
 const tillNoteMaxLength = 500;
-
-/// #4583 -- the customer a counter sale is made to: one of the business's members, by id and the name the till shows.
-class TillCustomer {
-  const TillCustomer({required this.id, required this.name});
-
-  final String id;
-  final String name;
-
-  @override
-  bool operator ==(Object other) => other is TillCustomer && other.id == id && other.name == name;
-
-  @override
-  int get hashCode => Object.hash(id, name);
-}
 
 /// What a draft carries besides its lines: the till the sale is made on, and (#4583) its customer and the customer's note.
 class TillDraftHeader {

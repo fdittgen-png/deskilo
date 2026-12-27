@@ -395,7 +395,7 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 - Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può scrivermi?**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
-- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
+- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **Prova**, come ogni conversazione al suo interno.
 - Chi gestisce i membri legge anche quante persone dello spazio non hanno un account: non ricevono messaggi. **Invitarle** le elenca, **Scrivere un’e-mail** apre il Suo programma di posta con i loro indirizzi in copia nascosta.
 
 **Vedi anche:** [Richieste di messaggio](help:user.collaborate.message-requests)

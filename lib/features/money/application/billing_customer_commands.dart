@@ -120,6 +120,27 @@ class BillingCustomerCommands {
     what: 'customer not made a member',
   );
 
+  /// Reads what decides whether [memberId], who leaves or left, is proposed as a customer.
+  Future<CommandOutcome<FormerMemberFacts>> formerMemberFacts(String workspaceId, String memberId) =>
+      runCommand(() => _repository.formerMemberFacts(workspaceId, memberId), what: 'former member not read');
+
+  /// Keeps [memberId], who left, as a customer at the revision [facts] were read; done with whether the choice waits for a
+  /// validator. [attempt] is the page's memory: sent again after an answer that never came, it is the same request.
+  Future<CommandOutcome<bool>> staysCustomer(
+    String workspaceId,
+    String memberId, {
+    required FormerMemberFacts facts,
+    required BillingCustomerCreateAttempt attempt,
+  }) => runCommand(
+    () => _repository.staysCustomer(
+      workspaceId,
+      memberId,
+      expectedRevision: facts.revision,
+      requestId: attempt._idFor(['stays', memberId, facts.revision].join('|')),
+    ),
+    what: 'former member not kept as a customer',
+  );
+
   /// Reads the customer [subjectId] again, after somebody else changed the record; null when they are no longer listed.
   Future<CommandOutcome<BillingParty?>> readAgain(String workspaceId, String subjectId) => runCommand(
     () async => (await _repository.fetch(workspaceId)).where((c) => c.subjectId == subjectId).firstOrNull,

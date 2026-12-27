@@ -381,7 +381,7 @@ You want to know whom to call for what. Three people can be involved, and the re
 - Administrators act within the permissions the owner gave them in the [role matrix](User-Guide#the-role-matrix).
 - If a section says **The server operator**, the app cannot do it from your screen.
 
-**See also:** [Decide who may do what](User-Guide#the-role-matrix) · [Deploy permissions](User-Guide#who-may-deploy-and-enter-production)
+**See also:** [Decide who may do what](User-Guide#the-role-matrix) · [Deploy permissions](User-Guide#who-may-deploy-and-enter-the-real-side)
 
 <!-- anchor: setup.place.overview -->
 ## Build the place
@@ -878,7 +878,7 @@ Then receive a delivery, move goods to a shelf, and take one out: the Stock page
 - A business that has switched the goods ledger on but has no place or item yet is shown **Add your first place** and **Add your first item** on the Stock page.
 - Switching a function off deletes nothing: what was recorded stays and can be read again.
 - Try it first in the Demo, where the shop keeps stock already. See [Switching off deletes nothing](#switching-off-deletes-nothing).
-- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](User-Guide#orders-with-linked-businesses).
+- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](User-Guide#orders-with-linked-businesses). What one side changes or cancels later goes to the other, which answers it: see [When a shared order changes](User-Guide#when-a-shared-order-changes).
 
 **See also:** [The order to switch things on](#the-order-to-switch-things-on) · [Features that need other features](#features-that-need-other-features)
 
@@ -1212,9 +1212,9 @@ You want each role to hold what it needs and nothing else. That is the principle
 | The till | **Lay out the tills**, **Change a price at the till**, **Approve a discount above the limit at the till** |
 | Classes | **See the rosters of classes**, **Check people in to classes** |
 | Documents and figures | **Manage the document library**, **Read the workspace figures** |
-| Two sides of a space | **Deploy to development**, **Enter the production workspace** |
+| Two sides of a space | **Deploy to the test side**, **Enter the real workspace** |
 
-An administrator does not hold **Manage roles & permissions**, **Configure validation policies**, **Edit workspace settings**, **Manage tariffs and billing rules**, **Design the documents**, **Manage integrations**, **Manage the configuration** or **Deploy to production**. A co-owner holds all of them until you untick some. The owner always holds all of them.
+An administrator does not hold **Manage roles & permissions**, **Configure validation policies**, **Edit workspace settings**, **Manage tariffs and billing rules**, **Design the documents**, **Manage integrations**, **Manage the configuration** or **Deploy to the real side**. A co-owner holds all of them until you untick some. The owner always holds all of them.
 
 > **Careful** In a new space the **User** card is empty. The six everyday permissions (**Use the messenger**, **Book and use reservations**, **See the calendar**, **See the member directory**, **See their own account and invoices**, **See the shared documents**) are held only through the matrix or a role. Until you tick them, a member who joins cannot open the plan. The demo shows them already ticked, which hides this. **Setting up this space** shows **What members may do** as **Needed for a first booking** until the **User** card holds **Book and use reservations**; it does not check the five others. Tick them for the **User** card, and for the **Administrator** card if administrators also book, then test with a second account.
 
@@ -1879,7 +1879,7 @@ You want to know, before the first invoice, what you will not be able to change 
 
 - A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
-- The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](#a-safe-dry-run-in-a-test-space).
+- The two states of a space, test and real, exist so that nothing here is tried for real; see [a safe dry run](#a-safe-dry-run-in-a-test-space).
 - An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.
 
 **See also:** [The invoice register](User-Guide#the-invoice-register) · [Currency and time zone](User-Guide#currency-and-time-zone)
@@ -1893,7 +1893,7 @@ You rehearse the whole money routine once, with nothing real at stake.
 
 **Steps**
 
-1. Create or open a test workspace (**One test workspace**, or the DEV side of a linked pair); see [Test space](User-Guide#what-a-test-space-is-for) and [Environments](User-Guide#a-space-has-two-sides).
+1. Create or open a test workspace (**One test workspace**, or the test side of a linked pair); see [Test space](User-Guide#what-a-test-space-is-for) and [Environments](User-Guide#a-space-has-two-sides).
 2. Enter the legal identity, the rates, the tariff and the payment instructions as you intend to run them.
 3. Invite two or three people to book a few days; add a service for one of them.
 4. Run the [month-close wizard](User-Guide#the-month-close-wizard) from start to end and read the invoice PDF.
@@ -1903,7 +1903,7 @@ You rehearse the whole money routine once, with nothing real at stake.
 **Good to know**
 
 - A test space watermarks every document and says it is a test; nothing is owed.
-- Declaring a space production removes the watermark; invoices already issued keep theirs.
+- Declaring a space real removes the watermark; invoices already issued keep theirs.
 - The pair can pull the configuration from one side to the other, but credentials do not travel.
 
 **Result**
@@ -2756,7 +2756,7 @@ You move from rehearsal to the real space, and you do not do it alone: five peop
 1. Decide whether you keep your test space as your rehearsal side or create the real space. If the space has two sides, deploy from the test side to the real one. See [Deploy between the two sides](User-Guide#deploy-between-the-two-sides).
 2. If you create the real space instead, repeat what worked: the same country, currency and time zone, the same plan, rules, tariffs and roles. A template, a configuration transfer or a deployment between the two sides carries most of it. See [Export, import and configuration](User-Guide#export-the-space-xml).
 3. Enter your legal identity again in the real space. A template never carries it; a deployment between the two sides does, but never credentials. Check it either way.
-4. Declare the space production only when the invoices that leave it are really owed. See [Enter the real side or the test side](User-Guide#enter-the-real-side-or-the-test-side).
+4. Declare the space real only when the invoices that leave it are really owed. See [Enter the real side or the test side](User-Guide#enter-the-real-side-or-the-test-side).
 5. Invite five people, not fifty. See [The invitation message](User-Guide#invitation-message).
 6. Watch their first bookings. Open [Reserve](https://fdittgen-png.github.io/deskilo/#/reserve) and read what the **Get started** card still asks for.
 7. After one week, review: which question did they ask, which rule surprised them, which setting do you now want to change.
@@ -2848,7 +2848,7 @@ The whole setup on one page. *Reversible* tells you whether you can change your 
 | 10. Invitation message | Workspace settings | 10 minutes | Yes |
 | 11. Notifications test | Messages, requests | 20 minutes | Yes |
 | 12. Trial invoice on the test side | Invoicing | 1 hour | The test side only |
-| 13. Real space or deploy | [Me](https://fdittgen-png.github.io/deskilo/#/me) | 1 hour | Careful: production means invoices are owed |
+| 13. Real space or deploy | [Me](https://fdittgen-png.github.io/deskilo/#/me) | 1 hour | Careful: real means invoices are owed |
 | 14. Invite the first five | Workspace settings | 10 minutes | Yes |
 
 **See also:** [The sequence to follow](#the-sequence-to-follow)

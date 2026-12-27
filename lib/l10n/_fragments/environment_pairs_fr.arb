@@ -1,14 +1,14 @@
 {
   "@@locale": "fr",
-  "permDeployToProd": "Déployer en production",
+  "permDeployToProd": "Déployer vers le côté réel",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
-  "permDeployToDev": "Déployer en développement",
+  "permDeployToDev": "Déployer vers le côté test",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permAccessProd": "Entrer dans l'espace de production",
+  "permAccessProd": "Entrer dans l'espace réel",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
@@ -16,11 +16,11 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "Un espace et son jumeau — le côté développement et le côté production — comme un couple : une carte dans Profils avec un interrupteur, et le jumeau créé à la demande avec la configuration copiée. Désactivé : deux entrées sans lien.",
+  "featureEnvironmentPairsDesc": "Un espace et son jumeau — le côté test et le côté réel — comme un couple : une carte dans Profils avec un interrupteur, et le jumeau créé à la demande avec la configuration copiée. Désactivé : deux entrées sans lien.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
-  "onboardingWithTwin": "Créer la paire développement et production",
+  "onboardingWithTwin": "Créer la paire test et réel",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -32,15 +32,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "Un espace de développement et un de production du même nom ; la configuration est copiée une fois.",
+  "environmentPairsCreateTwinDesc": "Un espace de test et un espace réel du même nom ; la configuration est copiée une fois.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Apparié à son jumeau de développement",
+  "environmentPairsPairedDev": "Apparié à son jumeau de test",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Apparié à son jumeau de production",
+  "environmentPairsPairedProd": "Apparié à son jumeau réel",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -48,11 +48,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Test",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Réel",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },

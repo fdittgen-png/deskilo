@@ -120,7 +120,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 **Étapes**
 
 1. Ouvrez la [page d'un membre](help:user.members.page) et allez à **Gérer**.
-2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](help:user.members.co-ownership), ou choisissez **Transformer en borne**.
+2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](help:user.members.co-ownership), choisissez **Transformer en borne** ou **Mettre fin à l’adhésion** (voir [Mettre fin à une adhésion](help:user.members.leaving)).
 3. Dans **Règles de réservation**, réglez la [Limite de réservations](help:user.members.reservation-limit), les [Réservations simultanées](help:user.members.simultaneous) et le [Traitement TVA](help:user.members.vat-treatment) ; l'interrupteur **Réservations d'un espace entier** apparaît quand la fonctionnalité est activée.
 4. Dans **Facturation**, réglez l'[Abonnement](help:user.members.subscription), [Quand les jours sont épuisés](help:user.members.overage-policy) et la [Négociation tarifaire](help:user.members.negotiation).
 5. Dans **Badges et accès**, ouvrez **Badges** pour délivrer ou révoquer les badges de la personne.
@@ -157,6 +157,29 @@ Un nouvel arrivant attend votre décision, ou un membre fait une pause, et vous 
 - Une suspension et un changement de part comptent par mois entiers, à partir du premier mois dont le premier jour tombe à leur date ou après ; rien n'est calculé au prorata. Un mois déjà facturé garde ce que dit sa facture ; un changement compte à partir du premier mois pas encore facturé. Un mois suspendu dès son premier jour ne doit aucun abonnement et n'inclut aucune demi-journée ; une suspension qui commence le 15 laisse ce mois facturé en entier et libère le suivant. L'onglet **Formule** d'un membre liste les changements programmés, avec les mois facturés et libérés, et le premier relevé où figure un changement de part. Pour changer une formule, choisissez **Dès que possible** ou **À partir du premier d'un mois** ; une suspension prend le jour où elle commence et, s'il est connu, le jour **De nouveau actif le**. Avant d'appliquer, la tâche dit ce que le changement signifie en argent et combien de réservations tombent dans les mois libérés ; une date impossible est refusée avec la plus proche possible.
 
 **Voir aussi:** [Inviter un membre](help:user.members.invite)
+
+<!-- anchor: user.members.leaving -->
+### Mettre fin à une adhésion
+
+**Public:** Administrateur·rice · Propriétaire
+
+Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si vous continuez à lui adresser des factures.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](help:user.members.page), allez à **Gérer** et choisissez **Mettre fin à l’adhésion**. Il vous faut le droit de gérer les membres.
+2. Lisez ce qui prend fin et ce qui reste. L'adhésion prend fin aujourd'hui : la personne ne peut plus ouvrir l'espace, y utiliser un badge ni réserver, et un changement de formule ou une pause prévus sont annulés. Les factures émises et les montants dus restent tels quels ; les réservations déjà faites restent jusqu'à ce que quelqu'un les annule.
+3. Sous **Toujours client ?**, choisissez **Oui, garder comme client** pour continuer à facturer la personne sur la même fiche, ou **Non, plus client**. Oui est proposé quand une facture est encore ouverte ou une commande encore en cours, et la raison figure sous la question.
+4. Choisissez **Mettre fin à l’adhésion**.
+
+**Bon à savoir**
+
+- La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
+- Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
+- Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.
+- Personne ne met fin ici à sa propre adhésion, et un propriétaire transmet d'abord l'espace.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Membres en attente et en pause](help:user.members.pending)
 
 <!-- anchor: user.members.subscription -->
 ### L'abonnement d'un membre
@@ -626,7 +649,7 @@ Vous voulez que les membres règlent une facture en cours en ligne, sur votre pr
 
 Les clés viennent du tableau de bord du prestataire : **Client ID**, **Secret**, **Environnement**, **ID du webhook** et **URL de retour** pour PayPal ; **Clé secrète**, **Secret de signature du webhook** et **URL de retour** pour Stripe ; **Clé API** et **URL de retour** pour Mollie et Wero. Gardez les clés de test et de production séparées : toutes les clés que vous saisissez doivent appartenir au même mode.
 
-Un espace de production n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
+Un espace réel n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
 
 Une installation qui ne fait que répéter les paiements peut définir `DESKILO_ALLOW_TEST_PAYMENTS=true` dans l'environnement de ses fonctions : les commandes s'ouvrent alors avec des clés de test et les événements en mode test sont traités ; ce réglage ne doit jamais être défini sur une installation qui encaisse de vrais paiements.
 

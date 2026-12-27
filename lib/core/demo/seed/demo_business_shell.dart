@@ -61,13 +61,13 @@ DemoBusinessRow demoBusinessRow(DemoBusinessFacts facts, Map<String, bool> profi
 
 /// [owner] owns the business [workspaceId] (ownership is the membership of THIS business), and each of [customers]
 /// (id, name) is a member of it with no account: a space is never one person. [dates] says of a customer when they joined,
-/// and whether they have left since.
+/// and when they left, null for whoever is here.
 void seedDemoBusinessPeople(
   FakeWorkspaceRepository space,
   String workspaceId,
   DemoPerson owner,
   List<(String id, String name)> customers, {
-  Map<String, ({DateTime joined, bool left})> dates = const {},
+  Map<String, ({DateTime joined, DateTime? left})> dates = const {},
 }) {
   space
     ..myMember = Member(
@@ -91,11 +91,13 @@ void seedDemoBusinessPeople(
           userId: '',
           isAdmin: false,
           isOwner: false,
-          status: dates[id]?.left ?? false ? MemberStatus.exited : MemberStatus.active,
+          status: dates[id]?.left == null ? MemberStatus.active : MemberStatus.exited,
           joinedAt: dates[id]?.joined,
           subscriptionPct: 0,
         ),
       )
       ..memberNames[id] = name;
+    // kept as the server keeps the day a membership ended: it is read as "Was a member until …"
+    if (dates[id]?.left case final left?) space.membersLeftOn[id] = left;
   }
 }

@@ -23,6 +23,7 @@ import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
 import 'data/demo_overview_kpi_repository.dart';
 import 'data/demo_session_analysis.dart';
+import 'data/demo_session_clients.dart' show DemoBookableCustomers;
 import 'data/demo_session_fees.dart' show demoClassFeesOf;
 import 'data/demo_session_kpi.dart';
 import 'data/demo_session_sales.dart';
@@ -162,7 +163,11 @@ Override _overviewOverride(
 DemoSessionAnalysis _analysisOf(Ref ref, DateTime Function() now, String Function(String) timezoneOf) =>
     DemoSessionAnalysis(
       booking: ref.watch(sessionBookingPortProvider),
-      customers: ref.watch(deskCustomersPortProvider),
+      // the figures of the years count whoever was there, also who has left since
+      customers: switch (ref.watch(deskCustomersPortProvider)) {
+        final DemoBookableCustomers desk => desk.everybody,
+        final desk => desk,
+      },
       now: now,
       zoneOf: timezoneOf,
     );

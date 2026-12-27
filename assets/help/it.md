@@ -361,8 +361,8 @@ Vuole vedere in un solo punto ciò che viene dopo, ciò che La aspetta e quanto 
 **Passaggi**
 
 1. Apra [Io](app:/me). Si apre su **Oggi**. **In arrivo** mostra la prenotazione o la lezione che viene per prima, con il colore dell'attività, e sotto le lezioni per cui è in lista d'attesa.
-2. Legga **La aspetta**: le fatture da pagare, le richieste in attesa e i messaggi non letti, ciascuno con il pulsante per occuparsene. **Denaro** somma ciò che ha da pagare, un importo per valuta; l'elenco si trova in **Le mie finanze**.
-3. Apra [I miei posti](app:/me/spaces) per entrare in un'attività. Tocchi **Apri**, oppure **Apri l'attività di prova** per il lato su cui esercitarsi. Lo schermo si riempie del colore, del motivo e del logo dell'attività, poi l'attività si apre.
+2. Legga **La aspetta**: le fatture da pagare, le richieste in attesa e i messaggi non letti, ciascuno con il pulsante per occuparsene. **Denaro** somma ciò che ha da pagare, un importo per valuta; l'elenco si trova in **Le mie finanze**. Tocchi l'occhio per mostrare le somme; si nascondono di nuovo appena lascia l'app.
+3. Apra [I miei posti](app:/me/spaces) per entrare in un'attività. Tocchi **Apri**, oppure **Apri l'attività di prova** per il lato su cui esercitarsi. Lo schermo si riempie del colore, del motivo e del logo dell'attività, poi l'attività si apre. La ricerca restringe i suoi posti per nome e dice quanti ne mostra; se non ne trova, **Cerca in Scopri** chiede lì le stesse parole.
 4. Per aggiungere un posto, scelga **Entra con un codice** in alto, oppure **Crea un'attività** nel menu a tre puntini.
 
 ![](assets/help/images/user-me-home--card.it.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 
 **Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** in alto: indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
 
-**Lezioni.** In Io › **Scopri**, **Lezioni** mostra i corsi che può prenotare, una settimana alla volta, come **Elenco** o come **Calendario**. **Filtri** li restringe a un corso, un professionista o un livello, quando c’è una scelta. **Prenotare** prenota subito il Suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Tocchi un corso per leggerne tutto e per salvarlo di nuovo. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
+**Lezioni.** In Io › **Scopri**, **Lezioni** mostra i corsi che può prenotare, una settimana alla volta, come **Elenco** o come **Calendario**. **Filtri** li restringe a un corso, un professionista o un livello, quando c’è una scelta. **Prenotare** prenota subito il Suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al calendario di questo dispositivo** salva il corso come file di calendario. Tocchi un corso per leggerne tutto e per salvarlo di nuovo. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
 **Le sue lezioni nel suo elenco.** In [I miei dati](app:/me/data?view=reservations) › **Prenotazioni**, le sue lezioni stanno sotto le prenotazioni dei posti, in **Lezioni**. **In arrivo**, **Passate** e **Annullate**, il periodo e l’attività restringono entrambi gli elenchi. Ogni lezione mostra giorno e orario nel fuso orario della sua attività, chi la tiene, dove, e a che punto è lei: prenotata (con fino a quando la cancellazione è gratuita), il suo numero in lista d’attesa, un posto tenuto per lei fino a un’ora, **Frequentata** o **Persa**. Tocchi una lezione per leggerla e per usare **Annullare la prenotazione** o **Rinuncia**; **Prendi il posto** sta sulla lezione stessa. Tutti e tre agiscono nell’attività da cui la lezione è stata letta, dopo aver detto quale corso, in quale attività e quando; **Tenere il posto** non cambia nulla. Se l’attività rifiuta, la lezione dice perché con **Riprova**; se la risposta non è arrivata, **Invia di nuovo** invia la stessa richiesta, mai una seconda prenotazione. Un’attività le cui lezioni non sono state lette lo dice con **Riprova**. Con un lettore di schermo, ogni pulsante nomina la sua lezione, il giorno, l’orario e l’attività.
 
@@ -494,12 +494,12 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 1. Apra [Profili](app:/profiles), oppure scelga **Gestisci le attività di questo server** nel menu a tre puntini di [I miei posti](app:/me/spaces).
 2. Legga ogni riga: il nome dello spazio, il suo ruolo e l'ambiente in cui si trova.
 3. Tocchi una riga per passare a quel profilo. Il segno di spunta indica il **Profilo attivo**. La prossima volta l'app si apre con esso, su ogni dispositivo.
-4. Per rendere predefinito un profilo senza passare ad esso, tocchi la stella (**Usa come predefinito all'avvio**); un secondo tocco lo toglie.
+4. Perché l'app apra per prima un profilo senza passarci ora, tocchi la casa (**Apri per prima**); si riempie e dice **Si apre per prima**. Un secondo tocco lo toglie.
 5. Per aderire a un altro spazio o crearne uno, passi da [I miei posti](app:/me/spaces).
 
 **Da sapere**
 
-- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Sviluppo — per provare** e **Produzione — le fatture sono dovute**. Tocchi quella che vuole; il segno di spunta la segue.
+- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Prova — per esercitarsi** e **Reale — le fatture sono dovute**. Tocchi quella che vuole; il segno di spunta la segue.
 - Tutto ciò che vede nell'app appartiene allo spazio attivo.
 - Il suo account, la sua foto e la sua lingua non fanno parte di un profilo: sono in Io e sono uguali ovunque.
 
@@ -1678,7 +1678,7 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 - Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può scrivermi?**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
-- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
+- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **Prova**, come ogni conversazione al suo interno.
 - Chi gestisce i membri legge anche quante persone dello spazio non hanno un account: non ricevono messaggi. **Invitarle** le elenca, **Scrivere un’e-mail** apre il Suo programma di posta con i loro indirizzi in copia nascosta.
 
 **Vedi anche:** [Richieste di messaggio](help:user.collaborate.message-requests)
@@ -2336,7 +2336,7 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 - Nulla è pubblico se non lo sceglie Lei.
 - Allargare un pubblico Le chiede prima una conferma.
 - **Persone bloccate**, più in basso, elenca chi ha bloccato; queste persone non possono vederla né raggiungerla e Lei non può raggiungerle. Tocchi **Sblocca** per annullare.
-- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **Chi può vedere i miei recapiti?** e **Oggi sul posto** non vanno mai oltre i suoi posti.
+- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **Chi può vedere i miei recapiti?** e **Oggi sul posto** non vanno mai oltre i suoi posti. Anche con **Nessuno**, gli amministratori delle sue attività vedono ciò che serve alla sua iscrizione; **Vedere quali attività mi conoscono**, sotto la risposta, porta alla lista.
 
 **Vedi anche:** [Profilo pubblico](help:user.privacy.public-profile) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 
@@ -3674,6 +3674,8 @@ Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **A
 
 **Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
 
+Chi è uscito come membro ed è ancora cliente compare nello stesso elenco, con la riga «Era membro fino a» e il mese. È proposto ovunque Lei scelga un cliente e riceve le fatture sulla scheda che aveva; non può prenotare nulla. Come ci si arriva: [Terminare un'iscrizione](help:user.members.leaving).
+
 **Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
 
 **Altri indirizzi.** La scheda di un cliente elenca, sotto **Altri indirizzi**, i luoghi tenuti oltre all’indirizzo di fatturazione, come un magazzino o un secondo negozio. Scegliere **Nuovo indirizzo** e indicare il **Nome dell’indirizzo**, il **Destinatario**, l’indirizzo postale, il paese e, se serve, un telefono e una nota. Attivare **Predefinito per la consegna** su quello dove vanno di solito le merci: un cliente ha al massimo un indirizzo predefinito, e uno nuovo lo sostituisce. **Archivia** tiene l’indirizzo nella scheda, segnato come **Archiviato**; un predefinito archiviato lascia il cliente senza alcuno, e **Ripristina** lo riporta senza renderlo di nuovo predefinito. Questi indirizzi non cambiano mai una fattura: essa nomina l’indirizzo di fatturazione del cliente. Aggiungerli e modificarli richiede il diritto di gestire i clienti fatturati.
@@ -3713,6 +3715,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - **I suoi dati.** Se la scheda dice altro da ciò che l’azienda dichiara di sé, mostra **I suoi dati sono diversi**, con i due valori uno accanto all’altro. **Usa quelli dell’azienda** li salva nella Sua scheda; nulla cambia da solo. Una fattura già emessa conserva ciò che diceva. I dati bancari non arrivano mai da un collegamento: li prenda dalla fattura. Una scheda nuova creata alla conferma di un collegamento contiene subito i suoi dati se lo ha chiesto l’amministratore dell’altra azienda; altrimenti contiene solo il nome finché quell’amministratore non è d’accordo.
 - **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
 - **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
+- **Ordini di un’azienda collegata.** Nel collegamento di un cliente o di un fornitore, un interruttore riprende automaticamente ciò che quell’azienda invia sugli ordini. All’inizio è disattivato: veda [Riprendere automaticamente ciò che invia un’azienda collegata](help:user.money.orders.automatic).
 - **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto, l’orario e quanto addebitato. Per leggerlo serve il permesso di gestire gli acquisti.
 - Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
@@ -4055,7 +4058,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 
 **Da sapere**
 
-- **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre.
+- **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre. Da quel momento la scheda dice se i due documenti concordano: veda [Quando cambia un ordine condiviso](help:user.money.orders.changes).
 - **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
 - **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
 - **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
@@ -4066,7 +4069,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 
 **Destinatari:** Amministratore · Proprietario
 
-Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un cliente collegato ha ordinato da Lei. Lei legge, risponde, e da lì nasce il Suo ordine.
+Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un cliente collegato ha ordinato da Lei. Lei legge, risponde, e da lì nasce il Suo ordine. Ciò che una di loro chiede di modificare in un ordine che avete entrambi attende nello stesso posto: veda [Quando cambia un ordine condiviso](help:user.money.orders.changes).
 
 <!-- image: user-money-orders-received -->
 
@@ -4085,6 +4088,91 @@ Un fornitore collegato Le ha inviato un preventivo o un ordine, oppure un client
 - **Nella demo,** con lo sguardo di **Proprietario**, un preventivo di Kessler Conseil inviato due volte attende tra gli ordini di acquisto dell’Atelier du Marché.
 
 **Vedi anche:** [Ordini con aziende collegate](help:user.money.orders.linked) · [Registrare una consegna](help:user.money.purchases.delivery) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
+
+### Quando cambia un ordine condiviso
+
+**Destinatari:** Amministratore · Proprietario
+
+Un’azienda collegata e Lei avete ciascuno il proprio documento dello stesso ordine. Quando una parte modifica o annulla il suo, l’altra viene interpellata e risponde.
+
+**Passaggi**
+
+1. Apra [Ordini di acquisto](app:/money/purchase-orders) oppure [Ordini clienti](app:/money/orders). Ciò che attende la Sua risposta si trova sopra l’elenco, sotto **Inviato da aziende collegate**. Se fa parte di più aziende, **La aspetta** in Io lo conta tra ciò che c’è da decidere in questa.
+2. Lo tocchi. Si apre il Suo ordine, e la scheda con il nome dell’azienda dice che cosa deve cambiare e perché. In un ordine di acquisto la scheda si trova sopra le righe.
+3. Scelga **Accetta**. Un ordine di acquisto viene modificato subito. Per un ordine di vendita nasce una bozza modificata; vale quando qualcuno sceglie **Conferma l'ordine**.
+4. Oppure scelga **Rimanda indietro** e scriva perché sotto **Il Suo motivo**. L’altra azienda lo legge, e il Suo ordine resta com’è.
+
+**Da sapere**
+
+- **Che cosa dice la scheda.** I due documenti dicono la stessa cosa, una parte attende la risposta dell’altra, oppure i due sono diversi e perché.
+- **Quando modifica il Suo.** Confermi l’ordine di vendita modificato come sempre: l’acquirente viene interpellato. Per un ordine di acquisto inviato, veda [Chiedere a un fornitore di modificare un ordine](help:user.money.orders.wish).
+- **Annullare e chiudere il resto.** Scelga **Annulla l’ordine** o **Chiudi il resto** come sempre. All’altra azienda viene chiesto di fare altrettanto, e legge il motivo che Lei ha scritto. Se viene chiesto a Lei di annullare, scelga **Annulla anche il mio ordine**. È possibile solo finché nulla è arrivato, è stato consegnato o figura su una fattura; altrimenti l’ordine resta.
+- **Nella demo,** con lo sguardo di **Proprietario**, Kessler Conseil chiede di modificare un ordine di acquisto dell’Atelier du Marché, quello il cui numero finisce con 0007: 16 cuscini da meditazione («Meditation cushion») invece di 20, e una settimana più tardi.
+
+**Vedi anche:** [Quando i due documenti sono diversi](help:user.money.orders.differ) · [Riprendere automaticamente ciò che invia un’azienda collegata](help:user.money.orders.automatic) · [Inviato da aziende collegate](help:user.money.orders.received)
+
+### Chiedere a un fornitore di modificare un ordine
+
+**Destinatari:** Amministratore · Proprietario
+
+Ha inviato un ordine a un fornitore collegato e Le serve di più, di meno o un’altra data. Il Suo ordine resta com’è finché il fornitore non conferma la modifica.
+
+**Passaggi**
+
+1. Apra l’ordine in [Ordini di acquisto](app:/money/purchase-orders) e scelga **Chiedi una modifica** sulla scheda con il nome del fornitore.
+2. Cambi una **Quantità** o la data sotto **Desiderato entro il**, tolga una riga con **Rimuovi la riga** o ne aggiunga una con **Aggiungi una riga**. Non indica alcun prezzo: i prezzi vengono dal fornitore.
+3. Scelga **Invia a …**. La scheda dice allora che la Sua modifica attende la risposta.
+
+**Da sapere**
+
+- **Quando è accettata.** Il fornitore ha una bozza modificata del suo ordine di vendita. Quando la conferma come Lei ha chiesto, il Suo ordine è modificato. Se conferma qualcosa di diverso, questo attende la Sua risposta.
+- **Quando è rifiutata.** La scheda mostra il motivo del fornitore, e il Suo ordine resta com’è.
+- **Che cosa non è più possibile.** Una quantità inferiore a ciò che è arrivato o figura su una fattura. Una riga di cui è arrivato qualcosa resta nell’ordine.
+- **Un’altra modifica.** Finché una attende, il modulo parte da quella, e ciò che invia allora prende il suo posto.
+
+**Vedi anche:** [Quando cambia un ordine condiviso](help:user.money.orders.changes) · [Registrare una consegna](help:user.money.purchases.delivery)
+
+### Quando i due documenti sono diversi
+
+**Destinatari:** Amministratore · Proprietario
+
+Una modifica è stata rifiutata, oppure uno dei due ordini non ha potuto riceverla. La scheda mostra allora i due documenti e dice che cosa lo impedisce, per esempio merce arrivata o una fattura.
+
+**Passaggi**
+
+1. Apra l’ordine e confronti **Il mio documento** con quello dell’altra azienda.
+2. Se è giusto il loro, scelga **Riprendi la loro versione**. Un ordine di acquisto viene modificato subito; per un ordine di vendita nasce una bozza modificata, che qualcuno conferma.
+3. Se è giusto il Suo, scelga **Invia la mia versione**. L’altra azienda viene interpellata e risponde.
+4. Se uno dei due è annullato, scelga **Annulla anche il mio ordine**, oppure **Chiedi a … di annullare** quando quello annullato è il Suo.
+
+**Da sapere**
+
+- **Se non fa nulla,** i due documenti restano come sono, e la scheda continua a dire che sono diversi.
+- **Manca un pulsante.** C’è solo finché il passo è possibile. Concordi il resto con l’altra azienda.
+- **Nella demo,** con lo sguardo di **Proprietario**, è l’ordine di acquisto dell’Atelier du Marché il cui numero finisce con 0008: 30 bande elastiche («Exercise band»), ordinate a 6,50 e confermate da Kessler Conseil a 7,20. Ogni parte legge il motivo dato dall’altra.
+
+**Vedi anche:** [Quando cambia un ordine condiviso](help:user.money.orders.changes) · [Ordini con aziende collegate](help:user.money.orders.linked)
+
+### Riprendere automaticamente ciò che invia un’azienda collegata
+
+**Destinatari:** Amministratore · Proprietario
+
+Accetta comunque ogni ordine e ogni modifica di un’azienda collegata. Un interruttore nel collegamento lo fa senza che nessuno prema un pulsante.
+
+**Passaggi**
+
+1. Apra il cliente o il fornitore e scelga **Gestire** in **Azienda collegata**.
+2. Attivi **Riprendere automaticamente ciò che … invia sugli ordini**. Sotto è scritto da quando è attivo e da chi è stato attivato.
+3. Lo disattivi nello stesso posto quando vuole.
+
+**Da sapere**
+
+- **Chi può attivarlo.** All’inizio è disattivato. Per un cliente Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un fornitore il diritto **Registrare le fatture dei fornitori**.
+- **Che cosa viene ripreso.** Un ordine che arriva diventa la Sua bozza. La modifica di un fornitore entra nel Suo ordine di acquisto; quella di un cliente crea una bozza modificata del Suo ordine di vendita. Un annullamento viene seguito. La scheda dice allora **Ripreso automaticamente.**
+- **Che cosa aspetta Lei.** Un preventivo, sempre; e nulla viene confermato automaticamente. Aspetta anche ciò che non si può riprendere, per esempio una modifica di merce che figura su una fattura, e aspetta tutto quando la persona che l’ha attivato non c’è più o ha perso il diritto.
+- **Quando termina.** Termina con il collegamento.
+
+**Vedi anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Quando cambia un ordine condiviso](help:user.money.orders.changes)
 
 ### Scegliere una riga tra i propri servizi
 
@@ -6516,7 +6604,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 - L'app mantiene il proprio contrasto. Se un colore risultasse illeggibile da qualche parte, viene rifiutato e la schermata indica la coppia interessata.
 - Sotto **Colori delle sale** può aggiungere fino a otto colori suoi per le sale sulla piantina.
-- Il marchio DesKilo, i colori degli stati dei posti e il banner di produzione non vengono mai ridisegnati.
+- Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova non vengono mai ridisegnati.
 
 **Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Simbolo ed emblema](help:user.workspace.settings.branding)
 
@@ -7088,7 +7176,7 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 **Passaggi**
 
 1. Apra una [pagina del membro](help:user.members.page) e vada a **Gestisci**.
-2. In **Iscrizione**, scelga **Sospendi l'iscrizione** o **Riattiva l'iscrizione**, imposti la [Comproprietà](help:user.members.co-ownership), oppure **Trasforma in chiosco**.
+2. In **Iscrizione**, scelga **Sospendi l'iscrizione** o **Riattiva l'iscrizione**, imposti la [Comproprietà](help:user.members.co-ownership), scelga **Trasforma in chiosco** oppure **Termina l’iscrizione** (vedi [Terminare un'iscrizione](help:user.members.leaving)).
 3. In **Regole di prenotazione**, imposti il [Limite di prenotazioni](help:user.members.reservation-limit), le [Prenotazioni simultanee](help:user.members.simultaneous) e il [Trattamento IVA](help:user.members.vat-treatment); l'interruttore **Prenotazioni di uno spazio intero** compare quando la funzione è attiva.
 4. In **Fatturazione**, imposti l'[Abbonamento](help:user.members.subscription), [Quando i giorni finiscono](help:user.members.overage-policy) e la [Negoziazione di prezzo](help:user.members.negotiation).
 5. In **Badge e accesso**, apra **Badge** per emettere o revocare i badge della persona.
@@ -7124,6 +7212,28 @@ Un nuovo arrivato attende la Sua decisione, oppure un membro si prende una pausa
 - Una sospensione e una modifica della quota contano a mesi interi, dal primo mese il cui primo giorno cade alla loro data o dopo; nulla è calcolato pro rata. Un mese già fatturato mantiene quanto indica la sua fattura; una modifica conta dal primo mese non ancora fatturato. Un mese sospeso dal primo giorno non deve alcuna quota di abbonamento e non include mezze giornate; una sospensione che inizia il 15 lascia quel mese addebitato per intero e libera il successivo. La scheda **Piano** di un membro elenca le modifiche programmate, con i mesi addebitati e liberi, e il primo estratto in cui compare una modifica della quota. Per cambiare un piano, scegliete **Il prima possibile** o **Dal primo di un mese**; una sospensione prende il giorno in cui inizia e, se noto, il giorno **Di nuovo attivo il**. Prima di applicare, l'attività dice cosa significa il cambiamento in denaro e quante prenotazioni cadono nei mesi liberati; una data impossibile viene rifiutata con la più vicina possibile.
 
 **Vedi anche:** [Invitare un membro](help:user.members.invite)
+
+### Terminare un'iscrizione
+
+**Destinatari:** Amministratore · Proprietario
+
+Qualcuno lascia il Suo spazio. Lei termina la sua iscrizione e decide se continuare a fatturargli.
+
+**Passaggi**
+
+1. Apra la [pagina del membro](help:user.members.page), vada a **Gestisci** e scelga **Termina l’iscrizione**. Serve il diritto di gestire i membri.
+2. Legga che cosa termina e che cosa resta. L'iscrizione termina oggi: la persona non può più aprire lo spazio, usare qui un badge né prenotare, e un cambio di piano o una pausa previsti vengono annullati. Le fatture emesse e gli importi aperti restano come sono; le prenotazioni già fatte restano finché qualcuno non le annulla.
+3. Sotto **Ancora cliente?**, scelga **Sì, mantieni come cliente** per continuare a fatturare alla persona sulla stessa scheda, oppure **No, non più cliente**. Sì è proposto quando una fattura è ancora aperta o un ordine è ancora in corso, e il motivo sta sotto la domanda.
+4. Scelga **Termina l’iscrizione**.
+
+**Da sapere**
+
+- La domanda compare quando **Clienti fatturati** è attivo e Lei può gestire sia i membri sia i clienti fatturati. Chi è già cliente lo resta, e l'attività lo dice. Un cliente non ha accesso allo spazio e non può prenotare nulla.
+- Se il Suo spazio vuole la conferma di un validatore, la persona resta membro fino alla decisione. La Sua scelta attende con la richiesta; se la richiesta viene rifiutata, decade.
+- Può decidere più tardi: sulla pagina della persona uscita, scelga **Mantieni come cliente**, oppure **Riporta tra i clienti** quando la sua scheda è stata archiviata. L'iscrizione resta terminata. Non è proposto se i dati della persona sono stati cancellati.
+- Nessuno termina qui la propria iscrizione, e un proprietario cede prima lo spazio.
+
+**Vedi anche:** [Clienti fatturati](help:user.money.customers.billing) · [Membri in attesa e in pausa](help:user.members.pending)
 
 ### L'abbonamento di un membro
 
@@ -7561,7 +7671,7 @@ Vuole che i membri paghino online un conto aperto, sul Suo account presso il for
 
 Le chiavi provengono dalla dashboard del fornitore: **Client ID**, **Secret**, **Ambiente**, **ID webhook** e **URL di ritorno** per PayPal; **Chiave segreta**, **Segreto di firma webhook** e **URL di ritorno** per Stripe; **Chiave API** e **URL di ritorno** per Mollie e Wero. Tenga separate le chiavi di prova e quelle reali: tutte le chiavi che inserisce devono appartenere alla stessa modalità.
 
-Uno spazio di produzione incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Finché nessuno che vede le finanze lo segna come **Esaminato** sotto **Stornati dal fornitore** nella schermata dei pagamenti, la panoramica indica quanti storni attendono.
+Uno spazio reale incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Finché nessuno che vede le finanze lo segna come **Esaminato** sotto **Stornati dal fornitore** nella schermata dei pagamenti, la panoramica indica quanti storni attendono.
 
 Un'installazione che si limita a provare i pagamenti può impostare `DESKILO_ALLOW_TEST_PAYMENTS=true` nell'ambiente delle sue funzioni: gli ordini si aprono allora con chiavi di prova e gli eventi in modalità di prova vengono elaborati; non deve mai essere impostato su un'installazione che incassa pagamenti reali.
 
@@ -8717,7 +8827,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Da sapere**
 
-- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto, i membri e i fornitori. Su uno schermo ampio la pagina si apre accanto all'elenco.
+- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto, i membri e i fornitori. Su uno schermo ampio la pagina si apre accanto all'elenco. Finché **Traguardi del progetto** è attivo, ce n'è una quarta: [Traguardi](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.it.b6547715b.jpg)
 
@@ -8814,6 +8924,33 @@ Vuole sapere quando un progetto può finire e quale attività lo decide. La pian
 - La pianificazione c'è non appena **Pianificazione dei progetti** è attiva, in [Funzionalità](app:/features). **Salva come file di calendario** passa i suoi giorni a Outlook, Calendario Apple o Google Calendar.
 
 **Vedi anche:** [Seguire un progetto cliente](help:user.invoicing.projects) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
+
+### Traguardi e prezzi fissi
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Ha concordato con un cliente che cosa consegna un progetto ed entro quando, forse ogni parte a un prezzo fisso. I traguardi dicono quanto è consegnato e portano il prezzo su una fattura quando la parte è finita.
+
+**Passaggi**
+
+1. Attivi **Traguardi del progetto** in [Funzioni](app:/features). La pagina di un progetto ha allora la scheda **Traguardi**.
+2. Apra un progetto, tocchi **Traguardi**, poi **Aggiungi il primo traguardo**.
+3. Dica in **Cosa si consegna** di che cosa si tratta. Il giorno in **Scadenza** è compreso nelle date del progetto; può ometterlo.
+4. Gli dia un **Peso**, un numero intero. La riga sotto dice quale percentuale del progetto è oggi.
+5. Se ha concordato un prezzo, inserisca il **Prezzo fisso IVA esclusa**. Attivi **Il cliente lo accetta** se nulla si fattura prima del sì del cliente.
+6. Quando è finito, tocchi **Segna come raggiunto** e poi, se il cliente lo accetta, **Registra accettazione**. Tocchi quindi **Controlla** per portare il prezzo su una fattura.
+
+**Da sapere**
+
+- **Quanto è consegnato.** La panoramica mostra il peso dei traguardi raggiunti rispetto al peso di tutti e quale viene dopo. Un traguardo con il triplo del peso conta il triplo.
+- **Che cosa comprende il prezzo.** Il tempo registrato per un traguardo con un prezzo fa parte di quel prezzo e non si fattura. Attivi **Fatturalo oltre al prezzo** per un'ora che si aggiunge. Se fissa un prezzo più tardi, l'app dice quante ore aperte ne fanno ora parte.
+- **Per quale traguardo è un lavoro.** Lo chiede il modulo di un nuovo tempo, evento o vendita. Per un lavoro già registrato tocchi **Scegli traguardo** sulla sua scheda. La scelta di ciò che va in fattura elenca il lavoro per traguardo.
+- **Una volta su una bozza o una fattura**, il prezzo e l'accettazione restano come sono. Tolga la riga dalla bozza per cambiarli.
+- **Riapri** annulla il raggiungimento. **Archivia** mette da parte un traguardo, **Ripristina** lo riporta. **Rimuovi** c'è solo finché non è mai stato raggiunto e nessun lavoro lo nomina.
+- **Chiudere il progetto.** Finché un traguardo con un prezzo attende il cliente, il progetto resta aperto e lo dice.
+- Un traguardo con un giorno compare anche nel calendario, per chi fattura, e come segno nella **Pianificazione**. Le tappe che lì pianifica come attività sono cosa a parte: decidono quando finisce il progetto.
+
+**Vedi anche:** [Seguire un progetto cliente](help:user.invoicing.projects) · [Pianificare un progetto](help:user.invoicing.project-schedule)
 
 ### Seguire una fattura
 
@@ -9379,14 +9516,14 @@ Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Un
 
 **Passaggi**
 
-1. Quando crea uno spazio, lasci spuntato **Crea la coppia sviluppo e produzione**. Entrambi i lati Le appartengono fin dal primo secondo.
+1. Quando crea uno spazio, lasci spuntato **Crea la coppia prova e reale**. Entrambi i lati Le appartengono fin dal primo secondo.
 2. Ha già uno spazio isolato? Apra [Impostazioni](app:/settings), vada a **Governance** e tocchi **Crea il suo gemello**. La configurazione viene copiata una sola volta.
 3. Da quel momento i due lati sono indipendenti. Solo una distribuzione sposta qualcosa dall'uno all'altro.
 
 **Da sapere**
 
-- Il lato di sviluppo si chiama **Sviluppo — per provare**. Il lato di produzione è **Produzione — le fatture sono dovute**.
-- Ogni documento stampato sul lato di sviluppo porta una filigrana, così non può essere scambiato per uno reale.
+- Il lato di prova si chiama **Prova — per esercitarsi**. Il lato reale è **Reale — le fatture sono dovute**.
+- Ogni documento stampato sul lato di prova porta una filigrana, così non può essere scambiato per uno reale.
 - **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
 - Membri, prenotazioni, fatture e pagamenti non vengono mai copiati tra i lati.
 
@@ -9402,7 +9539,7 @@ Vuole aprire uno spazio dal lato che Le serve. Il Suo account vede entrambi i la
 
 1. Apra [I miei posti](app:/me/spaces) e trovi l'attività.
 2. Tocchi **Apri** per il lato reale, oppure **Apri l'attività di prova** per il lato su cui esercitarsi.
-3. Oppure apra [Profili](app:/profiles): la coppia è una sola scheda. La tocchi, poi **Scegli un ambiente** tra **DEV** e **PROD**.
+3. Oppure apra [Profili](app:/profiles): la coppia è una sola scheda. La tocchi, poi **Scegli un ambiente** tra **Prova** e **Reale**.
 
 **Da sapere**
 
@@ -9427,16 +9564,16 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 **Da sapere**
 
 - L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
-- Dichiarare uno spazio di produzione fa comparire **Dichiarare questo spazio di produzione?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
-- Dichiari la produzione solo quando le fatture che escono dallo spazio sono davvero dovute.
+- Dichiarare reale uno spazio fa comparire **Dichiarare reale questo spazio?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
+- Lo dichiari reale solo quando le fatture che escono dallo spazio sono davvero dovute.
 - **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
 - Una fattura, un sollecito o un ordine d'acquisto che Lei invia per e-mail dal lato di prova arriva a Lei, mai al cliente o al fornitore. Il suo oggetto comincia con [Test], e la pagina lo dice prima dell'invio. Una notifica dal lato di prova dice all'inizio che è una prova.
 - Sotto l'interruttore **Tipo di spazio**, il lato di prova di una coppia dice che cosa contiene. **Mostrare qui nomi inventati** sostituisce sullo schermo nomi, indirizzi e foto con altri inventati, solo su questo lato; nulla di ciò che è salvato cambia.
-- Quando invita qualcuno, può scegliere se raggiunge anche lo spazio di produzione: **Spazio di prova** o **Spazio di produzione**. In ogni caso la persona entra nello spazio di prova.
+- Quando invita qualcuno, può scegliere se raggiunge anche lo spazio reale: **Dare anche accesso allo spazio reale**. In ogni caso la persona entra nello spazio di prova.
 
 **Vedi anche:** [Uno spazio ha due lati](help:user.advanced.environments)
 
-### Chi può distribuire ed entrare in produzione
+### Chi può distribuire ed entrare nel lato reale
 
 **Destinatari:** Proprietario · Comproprietario
 
@@ -9445,14 +9582,14 @@ Decide chi può toccare il lato reale. Lo controllano tre permessi nella matrice
 **Passaggi**
 
 1. Apra [Ruoli](app:/roles).
-2. Trovi **Entrare nello spazio di produzione**, **Distribuire in sviluppo** e **Distribuire in produzione**.
+2. Trovi **Entrare nello spazio reale**, **Distribuire nel lato di prova** e **Distribuire nel lato reale**.
 3. Attivi ciascuno per i ruoli che ne hanno bisogno.
 
 **Da sapere**
 
-- Proprietari e comproprietari li hanno tutti e tre. Gli amministratori hanno **Distribuire in sviluppo** ed **Entrare nello spazio di produzione**. I membri non ne hanno nessuno finché Lei non glielo concede.
-- Chi può distribuire in produzione può sempre distribuire in sviluppo.
-- Un ruolo entra nel lato di produzione solo finché possiede **Entrare nello spazio di produzione**: altrimenti un invito o un'adesione alla produzione viene rifiutato e l'app ne spiega il motivo.
+- Proprietari e comproprietari li hanno tutti e tre. Gli amministratori hanno **Distribuire nel lato di prova** ed **Entrare nello spazio reale**. I membri non ne hanno nessuno finché Lei non glielo concede.
+- Chi può distribuire nel lato reale può sempre distribuire nel lato di prova.
+- Un ruolo entra nel lato reale solo finché possiede **Entrare nello spazio reale**: altrimenti un invito o un'adesione al lato reale viene rifiutato e l'app ne spiega il motivo.
 
 **Vedi anche:** [La matrice dei ruoli](help:user.roles.matrix) · [Distribuire tra i lati](help:user.advanced.deploy)
 
@@ -9466,9 +9603,9 @@ Ha messo a punto la configurazione su un lato e vuole che l'altro la riceva.
 
 1. Si posizioni sul lato che vuole scrivere e apra [Impostazioni](app:/settings) → **Governance** → [Distribuzione](app:/deployment).
 2. Spunti ciò che deve viaggiare. Le entità sono raggruppate in **Configurazione**, **Dati anagrafici** e **Report**; ciò che un'entità **richiede** viene spuntato insieme a essa.
-3. Tocchi **Tira da PROD…** (dal lato di sviluppo) o **Tira da DEV…** (dal lato di produzione).
-4. Legga l'anteprima: **Cosa cambia sul lato produzione**, oppure sul lato di sviluppo. Quando i due lati coincidono, riporta **Nessuna modifica**.
-5. Confermi. La domanda indica il lato che viene scritto: **Distribuire in questo DEV?** oppure **Distribuire in questo PROD?**
+3. Tocchi **Tira da Reale…** (dal lato di prova) o **Tira da Prova…** (dal lato reale).
+4. Legga l'anteprima: **Cosa cambia sul lato reale**, oppure sul lato di prova. Quando i due lati coincidono, riporta **Nessuna modifica**.
+5. Confermi. La domanda indica il lato che viene scritto: **Distribuire in questa attività di prova?** oppure **Distribuire in questa attività reale?**
 
 **Da sapere**
 
@@ -9496,7 +9633,7 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 
 - **Netto** non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.
 - La situazione compare quando la funzione **Situazione dello spazio** è attiva.
-- Uno spazio di sviluppo produce file contrassegnati DEV: non sono la contabilità reale.
+- Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.
 
 **Vedi anche:** [Report dello spazio](help:user.workspace.export.workspace-report)
 
@@ -10041,7 +10178,7 @@ Le parole che incontra più spesso e che cosa significano qui.
 | **Chiosco** | Un tablet condiviso all'ingresso dove le persone effettuano il check-in con un badge. |
 | **Funzionalità** | Una funzione che il proprietario attiva o disattiva per l'intero spazio. |
 | **Ruolo** | Ciò che una persona può fare in uno spazio. I permessi si impostano per ruolo. |
-| **Ambiente** | Il lato di sviluppo (prova) o il lato di produzione (reale) di uno spazio. |
+| **Ambiente** | Il lato di prova o il lato reale di uno spazio. |
 | **Gemello** | L'altro lato di una coppia. |
 | **Distribuzione** | Spostare la configurazione da un lato di una coppia all'altro. |
 | **Assistente** | Uno strumento di intelligenza artificiale collegato al Suo account, che agisce solo come Lei consente. |
@@ -10435,7 +10572,7 @@ Vuole sapere su quali scelte rallentare. La maggior parte delle impostazioni si 
 | Paese, valuta, fuso orario | Gli importi sono memorizzati come numeri, senza conversione. Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di valuta o paese. Il fuso orario non è mai bloccato, ma ogni giorno si conta in esso. | Li scelga bene il primo giorno; veda [Costruire il luogo](help:setup.place.overview). |
 | Sostituzione della planimetria | L’importazione di una pianta viene rifiutata quando esistono prenotazioni. | Modifichi piani e sale uno per uno nell’editor. |
 | ID dello spazio | È ciò che i membri digitano e ciò a cui puntano i codici QR stampati. Può cambiarlo (da 4 a 20 lettere o cifre) con **Cambia l'ID dello spazio**, ma il vecchio ID smette subito di funzionare. | Scelga un ID breve e facile da ricordare prima di stampare qualsiasi cosa; se deve, lo cambi presto. |
-| Prova o reale | Uno spazio reale emette fatture dovute; i documenti di sviluppo portano una filigrana. | Cominci in uno spazio di prova, poi rilasci quando è pronto. |
+| Prova o reale | Uno spazio reale emette fatture dovute; i documenti di prova portano una filigrana. | Cominci in uno spazio di prova, poi rilasci quando è pronto. |
 | Una regola che richiede più validatori di quanti ne abbia | Le richieste restano in attesa per sempre. | Conti i suoi validatori prima di richiederne due. |
 
 **Da sapere**
@@ -10942,7 +11079,7 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 - Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
 - Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
 - Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](help:setup.features.off).
-- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](help:user.money.orders.linked).
+- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](help:user.money.orders.linked). Ciò che una parte modifica o annulla in seguito arriva all’altra, che risponde: veda [Quando cambia un ordine condiviso](help:user.money.orders.changes).
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](help:setup.features.order) · [Funzioni che ne richiedono altre](help:setup.features.dependencies)
 
@@ -11269,9 +11406,9 @@ Vuole che ogni ruolo detenga ciò che gli serve e nient’altro. È il principio
 | La cassa | **Organizzare le casse**, **Modificare un prezzo alla cassa**, **Approvare uno sconto oltre il limite alla cassa** |
 | Lezioni | **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** |
 | Documenti e dati | **Gestire la libreria dei documenti**, **Consultare i dati dello spazio** |
-| I due lati di uno spazio | **Distribuire in sviluppo**, **Entrare nello spazio di produzione** |
+| I due lati di uno spazio | **Distribuire nel lato di prova**, **Entrare nello spazio reale** |
 
-Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le regole di convalida**, **Modificare le impostazioni dello spazio**, **Gestire tariffe e regole di fatturazione**, **Progettare i documenti**, **Gestire le integrazioni**, **Gestire la configurazione** né **Distribuire in produzione**. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.
+Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le regole di convalida**, **Modificare le impostazioni dello spazio**, **Gestire tariffe e regole di fatturazione**, **Progettare i documenti**, **Gestire le integrazioni**, **Gestire la configurazione** né **Distribuire nel lato reale**. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.
 
 > **Attenzione** In un nuovo spazio la scheda **Utente** è vuota. I sei permessi quotidiani (**Usare la messaggistica**, **Prenotare e usare le prenotazioni**, **Vedere il calendario**, **Vedere l'elenco dei membri**, **Vedere il proprio conto e le proprie fatture**, **Vedere i documenti condivisi**) si detengono solo tramite la matrice o un ruolo. Finché non li spunta, un membro che entra non può aprire la planimetria. La demo li mostra già spuntati, e questo lo nasconde. **Configurazione di questo spazio** mostra **Cosa possono fare i membri** come **Necessario per una prima prenotazione** finché la scheda **Utente** non possiede **Prenotare e usare le prenotazioni**; gli altri cinque non li controlla. Li spunti per la scheda **Utente** e, se anche gli amministratori prenotano, per la scheda **Amministratore**, poi provi con un secondo account.
 
@@ -11914,7 +12051,7 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 
 - Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
-- I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](help:setup.money.dry-run).
+- I due stati di uno spazio, prova e reale, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](help:setup.money.dry-run).
 - Il riferimento di pagamento di una fattura è formato dalle lettere e cifre del suo numero, al massimo 21, ed è fissato all'emissione: è stampato sulla fattura, il membro lo vede in Le mie finanze e la riconciliazione bancaria lo legge. Quando prefisso e suffisso non gli lasciano spazio, la serie delle fatture lo dice sotto la sua anteprima.
 
 **Vedi anche:** [Il registro fatture](help:user.invoicing.register) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone)
@@ -11927,7 +12064,7 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 
 **Passaggi**
 
-1. Crei o apra uno spazio di prova (**Uno spazio di prova**, oppure il lato DEV di una coppia collegata); vedi [Spazio di prova](help:user.advanced.test-space) e [Ambienti](help:user.advanced.environments).
+1. Crei o apra uno spazio di prova (**Uno spazio di prova**, oppure il lato di prova di una coppia collegata); vedi [Spazio di prova](help:user.advanced.test-space) e [Ambienti](help:user.advanced.environments).
 2. Inserisca l'identità legale, le aliquote, la tariffa e le istruzioni di pagamento come intende gestirle.
 3. Inviti due o tre persone a prenotare qualche giorno; aggiunga un servizio per una di loro.
 4. Esegua l'[assistente di chiusura mensile](help:user.invoicing.wizard) dall'inizio alla fine e legga il PDF della fattura.
@@ -11937,7 +12074,7 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 **Da sapere**
 
 - Uno spazio di prova mette una filigrana su ogni documento e dichiara di essere una prova; nulla è dovuto.
-- Dichiarare uno spazio in produzione toglie la filigrana; le fatture già emesse conservano la propria.
+- Dichiarare reale uno spazio toglie la filigrana; le fatture già emesse conservano la propria.
 - La coppia può trasferire la configurazione da un lato all'altro, ma le credenziali non viaggiano.
 
 **Risultato**
@@ -12761,7 +12898,7 @@ Passa dalla prova allo spazio reale e non lo fa da solo: cinque persone Lei invi
 1. Decida se mantenere il Suo spazio di prova come lato di prova oppure creare lo spazio reale. Se lo spazio ha due lati, distribuisca dal lato di prova a quello reale. Vedi [Distribuire tra i due lati](help:user.advanced.deploy).
 2. Se crea invece lo spazio reale, ripeta ciò che ha funzionato: stesso paese, stessa valuta e stesso fuso orario, stessa planimetria, stesse regole, tariffe e ruoli. Un modello, un trasferimento di configurazione o una distribuzione tra i due lati porta con sé la maggior parte di tutto ciò. Vedi [Esportazione, importazione e configurazione](help:user.workspace.export.space-xml).
 3. Inserisca di nuovo la Sua identità legale nello spazio reale. Un modello non la porta mai con sé; una distribuzione tra i due lati sì, ma mai le credenziali. La controlli in ogni caso.
-4. Dichiari lo spazio in produzione solo quando le fatture che ne escono sono davvero dovute. Vedi [Entrare nel lato reale o nel lato di prova](help:user.advanced.enter-environment).
+4. Dichiari reale lo spazio solo quando le fatture che ne escono sono davvero dovute. Vedi [Entrare nel lato reale o nel lato di prova](help:user.advanced.enter-environment).
 5. Inviti cinque persone, non cinquanta. Vedi [Il messaggio di invito](help:user.workspace.settings.invitation-message).
 6. Osservi le loro prime prenotazioni. Apra [Prenota](app:/reserve) e legga che cosa la scheda **Primi passi** chiede ancora.
 7. Dopo una settimana, faccia il bilancio: quale domanda hanno posto, quale regola li ha sorpresi, quale impostazione vuole ora cambiare.
@@ -12850,7 +12987,7 @@ L'intera configurazione su una pagina. *Reversibile* Le dice se può cambiare id
 | 10. Messaggio di invito | Impostazioni dello spazio | 10 minuti | Sì |
 | 11. Prova delle notifiche | Messaggi, richieste | 20 minuti | Sì |
 | 12. Fattura di prova sul lato di prova | Fatturazione | 1 ora | Solo il lato di prova |
-| 13. Spazio reale o distribuzione | [Io](app:/me) | 1 ora | Attenzione: la produzione significa che le fatture sono dovute |
+| 13. Spazio reale o distribuzione | [Io](app:/me) | 1 ora | Attenzione: reale significa che le fatture sono dovute |
 | 14. Invitare i primi cinque | Impostazioni dello spazio | 10 minuti | Sì |
 
 **Vedi anche:** [La sequenza da seguire](help:setup.reports.sequence)

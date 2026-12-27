@@ -1,12 +1,4 @@
 {
-  "meLeaveSide": "Salir de {side}",
-  "@meLeaveSide": {
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
   "meLeavePlace": "{sides, plural, one{Salir de este lugar} other{Salir de {name}}}",
   "@meLeavePlace": {
     "placeholders": {

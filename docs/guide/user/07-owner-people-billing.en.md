@@ -120,7 +120,7 @@ You want to know which setting lives where, and who may change it.
 **Steps**
 
 1. Open a [member page](help:user.members.page) and go to **Manage**.
-2. In **Membership**, choose **Pause membership** or **Reactivate membership**, set [Co-ownership](help:user.members.co-ownership), or **Make kiosk device**.
+2. In **Membership**, choose **Pause membership** or **Reactivate membership**, set [Co-ownership](help:user.members.co-ownership), choose **Make kiosk device**, or choose **End membership** (see [End a membership](help:user.members.leaving)).
 3. In **Booking rules**, set the [Reservation limit](help:user.members.reservation-limit), the [Simultaneous reservations](help:user.members.simultaneous) and the [VAT treatment](help:user.members.vat-treatment); the **Whole-space bookings** switch appears when the feature is on.
 4. In **Billing**, set the [Subscription](help:user.members.subscription), [When days run out](help:user.members.overage-policy) and [Price negotiation](help:user.members.negotiation).
 5. In **Badges & access**, open **Badges** to issue or revoke the person's badges.
@@ -157,6 +157,29 @@ A newcomer waits for your decision, or a member takes a break, and you want the 
 - A pause and a share change count in whole months, from the first month whose first day is on or after their date; nothing is prorated. A month already invoiced keeps what its invoice says; a change counts from the first month not yet invoiced. A month paused on its first day owes no subscription fee and includes no half-days; a pause starting on the 15th leaves that month charged in full and frees the next. A member's **Plan** tab lists the scheduled changes with the months they charge and free, and the first statement a share change shows on. When you change a plan, choose **As soon as possible** or **From the first of a month**; a pause takes the day it starts and, if known, the day the member is **Active again on**. Before you apply, the task says what the change means in money and how many bookings fall in the freed months; a date that cannot be taken is refused with the earliest one.
 
 **See also:** [Invite a member](help:user.members.invite)
+
+<!-- anchor: user.members.leaving -->
+### End a membership
+
+**Audience:** Administrator · Owner
+
+Somebody leaves your space. You end their membership and decide whether you go on invoicing them.
+
+**Steps**
+
+1. Open the [member page](help:user.members.page), go to **Manage** and choose **End membership**. You need the right to manage members.
+2. Read what ends and what stays. The membership ends today: the person can no longer open the space, use a badge here or make a booking, and a change of plan or a pause that was planned is dropped. Issued invoices and open amounts stay as they are; bookings already made stay until somebody cancels them.
+3. Under **Still a customer?**, choose **Yes, keep as a customer** to go on invoicing the person on the same record, or **No, not a customer any more**. Yes is proposed when an invoice is still open or an order is still running, and the reason stands below the question.
+4. Choose **End membership**.
+
+**Good to know**
+
+- The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
+- Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
+- You can decide later: on the page of the person who left, choose **Keep as a customer**, or **Bring back as a customer** when their record was archived. The membership stays ended. This is not offered once the person's data were erased.
+- Nobody ends their own membership here, and an owner hands the space over first.
+
+**See also:** [Billing customers](help:user.money.customers.billing) · [Pending and paused members](help:user.members.pending)
 
 <!-- anchor: user.members.subscription -->
 ### A member's subscription
@@ -626,7 +649,7 @@ You want members to pay an outstanding bill online, into your own provider accou
 
 The keys come from the provider's own dashboard: **Client ID**, **Secret**, **Environment**, **Webhook ID** and **Return URL** for PayPal; **Secret key**, **Webhook signing secret** and **Return URL** for Stripe; **API key** and **Return URL** for Mollie and Wero. Keep test and live keys apart: all keys you enter must belong to the same mode.
 
-A production workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
+A real workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
 
 An installation that only rehearses payments can set `DESKILO_ALLOW_TEST_PAYMENTS=true` in the environment of its functions, so that orders open under test keys and test-mode events are processed; it must never be set on an installation that takes real payments.
 

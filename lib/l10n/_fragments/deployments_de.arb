@@ -12,11 +12,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentIntroToProd": "Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Produktionszwilling ausgerollt.",
+  "deploymentIntroToProd": "Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den echten Zwilling ausgerollt.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
-  "deploymentIntroToDev": "Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Entwicklungszwilling ausgerollt.",
+  "deploymentIntroToDev": "Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Testzwilling ausgerollt.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
@@ -24,11 +24,11 @@
   "@deploymentNoTwin": {
     "description": "#988/#990 deployments: deploymentNoTwin"
   },
-  "deploymentNeedsProdPermission": "Für die Ausrollung in die Produktion braucht es die Berechtigung „In die Produktion ausrollen“.",
+  "deploymentNeedsProdPermission": "Für die Ausrollung auf die echte Seite braucht es die Berechtigung „Auf die echte Seite ausrollen“.",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
-  "deploymentNeedsDevPermission": "Für die Ausrollung in die Entwicklung braucht es die Berechtigung „In die Entwicklung ausrollen“.",
+  "deploymentNeedsDevPermission": "Für die Ausrollung auf die Testseite braucht es die Berechtigung „Auf die Testseite ausrollen“.",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
@@ -41,11 +41,11 @@
     "description": "#988/#990 deployments: deploymentKindConfiguration"
   },
   "deploymentRequiresList": "braucht {entities}",
-  "deploymentToProd": "In die PROD ausrollen…",
+  "deploymentToProd": "In den echten Betrieb ausrollen…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
-  "deploymentToDev": "In die DEV ausrollen…",
+  "deploymentToDev": "In den Testbetrieb ausrollen…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
@@ -57,11 +57,11 @@
   "@deploymentJournalEmpty": {
     "description": "#988/#990 deployments: deploymentJournalEmpty"
   },
-  "deploymentDirectionToProd": "In die Produktion",
+  "deploymentDirectionToProd": "Auf die echte Seite",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
-  "deploymentDirectionToDev": "In die Entwicklung",
+  "deploymentDirectionToDev": "Auf die Testseite",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
@@ -73,11 +73,11 @@
   "@deploymentRollback": {
     "description": "#988/#990 deployments: deploymentRollback"
   },
-  "deploymentPreviewToProd": "Was sich auf der Produktionsseite ändert",
+  "deploymentPreviewToProd": "Was sich auf der echten Seite ändert",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPreviewToDev": "Was sich auf der Entwicklungsseite ändert",
+  "deploymentPreviewToDev": "Was sich auf der Testseite ändert",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },

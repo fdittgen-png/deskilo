@@ -61,10 +61,10 @@ void main() {
     );
   });
 
-  testWidgets('a page with no place in the business: the app alone', (
+  testWidgets('the start page of Me is Today, and never the greeting with the name of the person', (
     tester,
   ) async {
-    expect(await _titleAt(tester, '/me'), 'DesKilo');
+    expect(await _titleAt(tester, '/me'), 'Today — DesKilo');
   });
 
   testWidgets('#4795 row 13: an account page is named by its own name', (

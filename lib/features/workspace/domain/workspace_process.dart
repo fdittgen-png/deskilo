@@ -296,6 +296,7 @@ const workspaceProcesses = <WorkspaceProcess>[
             WorkspaceFeature.serviceFulfilment,
       WorkspaceFeature.projectSchedule,
       WorkspaceFeature.projectTime,
+      WorkspaceFeature.projectMilestones,
       WorkspaceFeature.deliveryCharges,
       WorkspaceFeature.customerItemCodes,
       WorkspaceFeature.interWorkspaceOrders,

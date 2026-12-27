@@ -54,9 +54,10 @@ class DemoMyWaiting implements MyWaitingPort {
     );
     final orders = [
       for (final c in await demoCounterparts(_fixture).of(id) ?? const <Counterpart>[])
-        if (c.canAnswer) c,
+        // what was proposed, or a change of an order both have; one the seller took into its draft was answered
+        if (c.sync?.toAnswer case final ask? when ask.agreedAt == null) ask.madeAt else if (c.canAnswer) c.proposedAt,
     ];
-    final times = [for (final e in waiting) e.createdAt, for (final c in orders) c.proposedAt]..sort();
+    final times = [for (final e in waiting) e.createdAt, ...orders]..sort();
     return BusinessWaiting(workspaceId: id, count: waiting.length + orders.length, since: times.firstOrNull);
   }
 }

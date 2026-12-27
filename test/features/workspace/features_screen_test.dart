@@ -139,13 +139,14 @@ void main() {
     // sessionFreelanceFees: asked for.
     // memberAbsences: asked for.
     // employees: asked for.
+    // projectMilestones: asked for.
     // projectSchedule: asked for.
     // deliveryCharges: asked for.
     // customerItemCodes: asked for.
     // interWorkspaceOrders: asked for, at both businesses.
     // projectTime: asked for.
     // stockRecipes: asked for.
-    expect(onCount, featureManifest.length - 118);
+    expect(onCount, featureManifest.length - 119);
   });
 
   testWidgets(
