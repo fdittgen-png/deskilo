@@ -624,7 +624,7 @@ Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen
 
 1. Öffnen Sie **Mein Kalender**, **Plätze** oder **Kurse** und tippen Sie auf **Filter**.
 2. Wählen Sie in **Mein Kalender** eine oder mehrere Arten, etwa **Buchungen**, **Kurse** oder **Fällige Zahlungen**; **Alle** zeigt jede Art. In **Plätze** wählen Sie die Ebene, die Art des Platzes, das Mitglied oder den Status, in **Kurse** den Kurs, die Fachkraft oder den Raum.
-3. Was Sie gewählt haben, steht über den Tagen. Tippen Sie auf das Kreuz daran, um es wieder wegzunehmen.
+3. Was Sie gewählt haben, steht über den Tagen. Tippen Sie auf das Kreuz daran, um es wieder wegzunehmen. Kommen Sie von einem einzelnen Ort, etwa aus dem Mietvertrag, steht dort **Ort** mit seinem Namen.
 
 **Gut zu wissen**
 

@@ -5,6 +5,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:schedule_board_core/schedule_board_core.dart';
 
+import '../../core/places/plan_places.dart';
 import '../../core/ui/board/board_preferences.dart' show boardPeriodWords;
 import '../../features/calendar/providers/calendar_view_request.dart' show CalendarAddressWords, memberOfAddress;
 
@@ -25,9 +26,9 @@ enum CalendarTab {
 
 @immutable
 class CalendarAddress {
-  const CalendarAddress({this.tab, this.day, this.period, this.form, this.rows, this.bookingId, this.memberId});
+  const CalendarAddress({this.tab, this.day, this.period, this.form, this.rows, this.bookingId, this.memberId, this.place});
 
-  static const _path = '/calendar', _board = 'board', _day = 'day', _rows = 'cols', _booking = 'res';
+  static const _path = '/calendar', _board = 'board', _day = 'day', _rows = 'cols', _booking = 'res', _place = 'place';
 
   static const _forms = {
     'times': BoardForm.times,
@@ -53,6 +54,17 @@ class CalendarAddress {
   /// The member the calendar opens on, from their "All bookings".
   final String? memberId;
 
+  /// The one place the places are narrowed to: a site, a floor, a room, a table or a seat.
+  final PlaceRef? place;
+
+  /// The place [word] names as kind:id; null for anything else.
+  static PlaceRef? _placeOf(String? word) {
+    final cut = word?.indexOf(':') ?? -1;
+    if (word == null || cut < 0 || cut == word.length - 1) return null;
+    final kind = word.substring(0, cut);
+    return PlaceKind.of(kind) == PlaceKind.unknown ? null : (kind: kind, id: word.substring(cut + 1));
+  }
+
   factory CalendarAddress.parse(Map<String, String> query) {
     final view = query[CalendarAddressWords.view], mode = query[CalendarAddressWords.mode], rows = query[_rows];
     final agenda = mode == CalendarAddressWords.agenda || view == CalendarAddressWords.agenda;
@@ -64,7 +76,7 @@ class CalendarAddress {
       tab: view == CalendarAddressWords.alerts || mode == CalendarAddressWords.alerts
           ? CalendarTab.alerts
           : CalendarTab.values.asNameMap()[query[_board]] ??
-                (booking != null || mode == 'table'
+                (booking != null || mode == 'table' || _placeOf(query[_place]) != null
                     ? CalendarTab.places
                     : mode == CalendarAddressWords.agenda
                     ? CalendarTab.mine
@@ -76,6 +88,7 @@ class CalendarAddress {
       rows: rows,
       bookingId: booking,
       memberId: memberOfAddress(query),
+      place: _placeOf(query[_place]),
     );
   }
 
@@ -89,6 +102,10 @@ class CalendarAddress {
       _rows: ?(form == BoardForm.resources ? rows : null),
       _booking: ?bookingId,
       CalendarAddressWords.member: ?memberId,
+      _place: ?switch (place) {
+        (:final kind, :final id) => '$kind:$id',
+        null => null,
+      },
     };
     return Uri(path: _path, queryParameters: query.isEmpty ? null : query).toString();
   }

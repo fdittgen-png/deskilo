@@ -43,13 +43,16 @@ class _ReferenceLinkScreenState extends ConsumerState<ReferenceLinkScreen> {
 
   Future<void> _open() async {
     if (!mounted) return;
+    final address = GoRouter.of(context).routeInformationProvider;
+    final here = address.value.uri;
     final kind = widget.kind;
     if (kind == null) {
       await openReservationById(context, ref, widget.id);
     } else {
       await openSpaceById(context, ref, kind: kind, id: widget.id);
     }
-    if (!mounted) return;
+    // the sheet may have led somewhere else, to the calendar of the place: that stands
+    if (!mounted || address.value.uri != here) return;
     context.go(Routes.reserve);
   }
 

@@ -624,7 +624,7 @@ Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le ser
 
 1. Apra **Il mio calendario**, **Posti** o **Corsi** e tocchi **Filtri**.
 2. In **Il mio calendario** scelga uno o più tipi, come **Prenotazioni**, **Lezioni** o **Scadenze**; **Tutti** mostra ogni tipo. In **Posti** scelga il livello, il tipo di posto, il membro o lo stato; in **Corsi** la lezione, il professionista o la sala.
-3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo.
+3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo. Se arriva da un singolo luogo, per esempio dal contratto di locazione, vi sta **Luogo** con il suo nome.
 
 **Da sapere**
 

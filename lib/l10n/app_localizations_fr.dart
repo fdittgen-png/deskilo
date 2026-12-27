@@ -11030,6 +11030,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get calendarFilterPlace => 'Lieu';
+
+  @override
   String get calendarFilters => 'Filtres';
 
   @override
@@ -11107,6 +11110,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get calendarNothingHere => 'Rien à ces dates.';
+
+  @override
+  String get calendarPlaceGone =>
+      'Le lieu de ce lien n’est plus sur le plan. Tous les lieux sont affichés.';
 
   @override
   String get calendarPrevious => 'Précédent';
@@ -32331,6 +32338,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get leaseAddTerm => 'Nouveau montant';
 
   @override
+  String get leaseAfterHeld =>
+      'La résiliation attend une décision. La liste vaut pour la fin demandée.';
+
+  @override
+  String get leaseAfterIntro =>
+      'Ceci reste prévu dans les lieux après leur dernier jour. Rien n’a été annulé et personne n’a été prévenu. Vous décidez de la suite.';
+
+  @override
+  String get leaseAfterNothing =>
+      'Enregistré. Aucun cours et aucune réservation ne sont concernés.';
+
+  @override
+  String get leaseAfterNothingHeld =>
+      'La résiliation attend une décision. Aucun cours et aucune réservation ne seraient concernés.';
+
+  @override
+  String get leaseAfterTitle => 'Ce qui se termine avec lui';
+
+  @override
+  String leaseAfterWeekly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours hebdomadaires',
+      one: '$count cours hebdomadaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String leaseAfterWeeklyWhen(String weekday, String time, String from) {
+    return 'chaque $weekday, $time, à partir du $from';
+  }
+
+  @override
   String get leaseAmountNotAdded =>
       'Le premier montant n’a pas été ajouté. Réessayez dans un instant.';
 
@@ -32593,6 +32635,16 @@ class AppLocalizationsFr extends AppLocalizations {
           '$count échéance a déjà été présentées pour une date postérieure à la fin.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String leaseOfPlace(String lease) {
+    return 'Couvert par le bail « $lease »';
+  }
+
+  @override
+  String leaseOfPlaceUntil(String lease, String day) {
+    return 'Couvert par le bail « $lease » jusqu’au $day';
   }
 
   @override
@@ -32859,6 +32911,85 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaseTitle => 'Bail des locaux';
+
+  @override
+  String get leaseUseBookable => 'Peut être réservé';
+
+  @override
+  String leaseUseBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réservations',
+      one: '$count réservation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseCalendar => 'Voir dans le calendrier';
+
+  @override
+  String get leaseUseClassUnnamed => 'Cours';
+
+  @override
+  String leaseUseClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours',
+      one: '$count cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseDay => 'Choisir un jour';
+
+  @override
+  String leaseUseMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres éléments ne sont pas affichés.',
+      one: '$count autre élément n’est pas affiché.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseNext => 'Semaine suivante';
+
+  @override
+  String get leaseUseNoPlaces => 'Le bail ne couvre aucun lieu cette semaine.';
+
+  @override
+  String get leaseUseNotBookable => 'Ne peut pas être réservé';
+
+  @override
+  String get leaseUsePrevious => 'Semaine précédente';
+
+  @override
+  String leaseUseRooms(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salles de cours : $names',
+      one: '$count salle de cours : $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseTitle => 'Comment il est utilisé';
+
+  @override
+  String get leaseUseUnused => 'Inutilisé cette semaine';
+
+  @override
+  String leaseUseWeek(String from, String to) {
+    return 'Du $from au $to';
+  }
 
   @override
   String get leaseVarianceAccept => 'Accepter l\'écart';
@@ -55270,7 +55401,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'salles que nous louons, propriétaire, bailleur, locataire';
+      'salles que nous louons, propriétaire, bailleur, locataire, quelles salles utilisons-nous, que se passe-t-il à la fin du bail';
 
   @override
   String get searchWordsFunctionProjectMilestones =>
@@ -64068,6 +64199,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get siteLegalId => 'SIRET de l\'établissement';
+
+  @override
+  String get siteMoveCovered =>
+      'Deux baux en cours couvriraient alors le même lieu. Demandez à une personne qui peut lire les baux.';
+
+  @override
+  String siteMoveRefused(String reason) {
+    return 'Rien n’a été modifié. $reason';
+  }
 
   @override
   String get siteName => 'Nom du site';

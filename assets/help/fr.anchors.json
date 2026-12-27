@@ -144,6 +144,7 @@
   "user.money.purchases.recurring-change": "Changer le prix d'un coût récurrent, ou y mettre fin",
   "user.money.purchases.lease": "Le bail des locaux",
   "user.money.purchases.lease.places": "Les lieux couverts par un bail",
+  "user.money.purchases.lease.use": "Comment les lieux d'un bail sont utilisés",
   "user.money.purchases.commitments": "Les échéances de loyer et les factures qui les règlent",
   "user.money.purchases.rented-rooms": "Salles louées",
   "user.money.purchases.equipment": "Le registre des équipements",

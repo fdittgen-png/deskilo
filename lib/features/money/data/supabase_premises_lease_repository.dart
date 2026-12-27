@@ -12,7 +12,7 @@ import '../domain/premises_lease.dart';
 /// applied until they confirm.
 PremisesLease _leaseOrPending(Object? answer) {
   if (answer is Map && answer['pending'] == true) {
-    throw PendingValidationException('${answer['event_id']}');
+    throw PendingValidationException('${answer['event_id']}', said: LeaseAfter.inAnswer(answer));
   }
   return PremisesLease.fromJson(answer);
 }
@@ -36,6 +36,14 @@ class SupabasePremisesLeaseRepository implements PremisesLeaseRepository {
         PremisesLease.fromJson(l),
     ];
   }
+
+  @override
+  Future<LeaseUse> placesUse(String workspaceId, String leaseId, {required DateTime on}) async => LeaseUse.fromJson(
+    await _client.rpc<Object?>(
+      'lease_places_use_v1',
+      params: {'p_workspace_id': workspaceId, 'p_lease_id': leaseId, 'p_on': isoDay(on)},
+    ),
+  );
 
   @override
   Future<PremisesLease> saveLease(String workspaceId, LeaseDraft draft) async =>

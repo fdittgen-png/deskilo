@@ -74,7 +74,8 @@ FrSupply _supplyOf(
       continue;
     }
     if (facts == null) continue; // a legacy line: the service-only reading
-    final isGoods = facts.supply == CommercialSupply.goods;
+    // The materials of work on a building abroad are part of that work: no goods that are sent anywhere.
+    final isGoods = facts.supply == CommercialSupply.goods && !line.isWorkAbroad;
     goods = goods || isGoods;
     services = services || !isGoods;
     if (!isGoods) {
