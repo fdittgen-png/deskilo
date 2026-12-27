@@ -149,6 +149,7 @@ signed-out on  /p/:id -> (open)
 signed-out on  /payment-config -> /auth
 signed-out on  /payment-methods -> /auth
 signed-out on  /pending -> /auth
+signed-out on  /place/:kind/:id -> /auth
 signed-out on  /plan -> /auth
 signed-out on  /privacy -> (open)
 signed-out on  /profiles -> /auth
@@ -399,6 +400,7 @@ signed-out off /p/:id -> (open)
 signed-out off /payment-config -> /auth
 signed-out off /payment-methods -> /auth
 signed-out off /pending -> /auth
+signed-out off /place/:kind/:id -> /auth
 signed-out off /plan -> /auth
 signed-out off /privacy -> (open)
 signed-out off /profiles -> /auth
@@ -649,6 +651,7 @@ no-space on  /p/:id -> (open)
 no-space on  /payment-config -> /me
 no-space on  /payment-methods -> /me
 no-space on  /pending -> /me
+no-space on  /place/:kind/:id -> /me
 no-space on  /plan -> /me
 no-space on  /privacy -> (open)
 no-space on  /profiles -> (open)
@@ -899,6 +902,7 @@ no-space off /p/:id -> (open)
 no-space off /payment-config -> /me
 no-space off /payment-methods -> /me
 no-space off /pending -> /me
+no-space off /place/:kind/:id -> /me
 no-space off /plan -> /me
 no-space off /privacy -> (open)
 no-space off /profiles -> (open)
@@ -1149,6 +1153,7 @@ member on  /p/:id -> (open)
 member on  /payment-config -> /reserve
 member on  /payment-methods -> /reserve
 member on  /pending -> /reserve
+member on  /place/:kind/:id -> (open)
 member on  /plan -> /reserve
 member on  /privacy -> (open)
 member on  /profiles -> (open)
@@ -1399,6 +1404,7 @@ member off /p/:id -> (open)
 member off /payment-config -> /messages
 member off /payment-methods -> /messages
 member off /pending -> /messages
+member off /place/:kind/:id -> /messages
 member off /plan -> /messages
 member off /privacy -> (open)
 member off /profiles -> (open)
@@ -1649,6 +1655,7 @@ admin on  /p/:id -> (open)
 admin on  /payment-config -> /calendar
 admin on  /payment-methods -> /calendar
 admin on  /pending -> /calendar
+admin on  /place/:kind/:id -> (open)
 admin on  /plan -> /reserve
 admin on  /privacy -> (open)
 admin on  /profiles -> (open)
@@ -1900,6 +1907,7 @@ admin off /p/:id -> (open)
 admin off /payment-config -> /messages
 admin off /payment-methods -> /messages
 admin off /pending -> /messages
+admin off /place/:kind/:id -> /messages
 admin off /plan -> /messages
 admin off /privacy -> (open)
 admin off /profiles -> (open)
@@ -2150,6 +2158,7 @@ owner on  /p/:id -> (open)
 owner on  /payment-config -> /calendar
 owner on  /payment-methods -> (open)
 owner on  /pending -> /calendar
+owner on  /place/:kind/:id -> (open)
 owner on  /plan -> /reserve
 owner on  /privacy -> (open)
 owner on  /profiles -> (open)
@@ -2401,6 +2410,7 @@ owner off /p/:id -> (open)
 owner off /payment-config -> /messages
 owner off /payment-methods -> /messages
 owner off /pending -> /messages
+owner off /place/:kind/:id -> /messages
 owner off /plan -> /messages
 owner off /privacy -> (open)
 owner off /profiles -> (open)

@@ -120,7 +120,10 @@ class _WayDown extends StatelessWidget {
           ),
           ExcludeSemantics(child: Text(PlanPlaces.pathMark, style: style)),
         ],
-        Text(placeWord(context.l10n, place), style: style),
+        Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Text(placeWord(context.l10n, place), style: style),
+        ),
       ],
     );
   }
