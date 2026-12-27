@@ -302,6 +302,7 @@ party_link_decisions authenticated select
 party_links authenticated select
 payment_intents authenticated select
 payment_term_profiles authenticated select
+people_told_apart authenticated select
 personal_invoice_group_items authenticated delete
 personal_invoice_group_items authenticated insert
 personal_invoice_group_items authenticated select
