@@ -61905,6 +61905,10 @@
       }
     }
   },
+  "purchaseOrderLineSayWhich": "Say in the text which size you want: the supplier has a code for each",
+  "@purchaseOrderLineSayWhich": {
+    "description": "at a line of a purchase order for a linked supplier that has a code for each size of the item: the order names none, so the text of the line has to"
+  },
   "purchaseOrderMailInvalid": "A sender address, a name without < > or quotes, and on the first save the API key",
   "@purchaseOrderMailInvalid": {
     "description": "#3307 purchase order e-mail"

@@ -46919,6 +46919,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get purchaseOrderLineSayWhich =>
+      'Précisez dans le texte la taille souhaitée : le fournisseur a un code pour chacune';
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API';
 

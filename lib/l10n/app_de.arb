@@ -23727,6 +23727,7 @@
   },
   "purchaseOrderLine": "Position {n}",
   "purchaseOrderLineReceived": "{description}: {received} von {ordered} erhalten",
+  "purchaseOrderLineSayWhich": "Geben Sie im Text an, welche Größe Sie möchten: Der Lieferant hat für jede einen eigenen Code",
   "purchaseOrderMailInvalid": "Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel",
   "purchaseOrderMailKey": "Resend-API-Schlüssel",
   "purchaseOrderMailKeyKept": "Ein Schlüssel ist gespeichert. Leer lassen, um ihn zu behalten; er wird nie wieder angezeigt.",

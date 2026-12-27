@@ -3135,6 +3135,7 @@ Map<String, _Getter> _part4() => {
   'purchaseLinkInboxTitle': (l) => l.purchaseLinkInboxTitle,
   'purchaseMatchSkipNotOnOrder': (l) => l.purchaseMatchSkipNotOnOrder,
   'purchaseOrderCancelReason': (l) => l.purchaseOrderCancelReason,
+  'purchaseOrderLineSayWhich': (l) => l.purchaseOrderLineSayWhich,
   'purchaseOrderMailInvalid': (l) => l.purchaseOrderMailInvalid,
   'purchaseOrderSendAgain': (l) => l.purchaseOrderSendAgain,
   'purchaseReceiptIntro': (l) => l.purchaseReceiptIntro,
