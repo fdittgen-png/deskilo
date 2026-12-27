@@ -17,35 +17,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/ui/business_icon.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../providers/workspace_providers.dart';
 
+/// The picture of the business that is open, with the corners of its icon; nothing while it has none.
 class WorkspaceEmblem extends ConsumerWidget {
-  const WorkspaceEmblem({super.key, this.height = 28, this.workspaceId});
+  const WorkspaceEmblem({super.key, this.height = 28});
 
   /// The drawn height; the width follows the image's aspect.
   final double height;
 
-  /// Which space's emblem; the active one when null.
-  final String? workspaceId;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bytes = workspaceId == null
-        ? ref.watch(workspaceEmblemProvider).value
-        : ref.watch(workspaceEmblemOfProvider(workspaceId!)).value;
+    final bytes = ref.watch(workspaceEmblemProvider).value;
     if (bytes == null || bytes.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: KitMetrics.chipInset),
-      child: Image.memory(
-        bytes,
-        height: height,
-        fit: BoxFit.contain,
-        alignment: Alignment.centerLeft,
-        // A stored image that will not decode is not an error a member
-        // can act on: the space simply shows no emblem.
-        errorBuilder: (_, _, _) => const SizedBox.shrink(),
-        semanticLabel: '',
+      child: ClipRRect(
+        borderRadius: BusinessIcon.cornersOf(height),
+        child: Image.memory(
+          bytes,
+          height: height,
+          fit: BoxFit.contain,
+          alignment: Alignment.centerLeft,
+          // A stored image that will not decode is not an error a member
+          // can act on: the space simply shows no emblem.
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          semanticLabel: '',
+        ),
       ),
     );
   }

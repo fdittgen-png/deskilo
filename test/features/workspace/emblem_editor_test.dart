@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:deskilo/core/files/file_picker.dart';
+import 'package:deskilo/core/ui/business_icon.dart';
 import 'package:deskilo/features/workspace/presentation/screens/colours_screen.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -86,6 +87,16 @@ void main() {
     expect(stored, isNot(source),
         reason: 'the file is decoded and re-encoded, never passed through');
     expect(stored!.sublist(1, 4), 'PNG'.codeUnits);
+  });
+
+  testWidgets('the picture is seen as the icon that others see, in a square with round corners', (tester) async {
+    late Uint8List stored;
+    await tester.runAsync(() async => stored = await _png(128));
+    await _pump(tester, existing: stored);
+
+    final preview = tester.widget<BusinessIcon>(find.byKey(const ValueKey('emblem-preview')));
+    expect(preview.picture, stored);
+    expect(tester.getSize(find.byKey(const ValueKey('emblem-preview'))), Size.square(preview.size));
   });
 
   testWidgets('removing an emblem leaves the space with none', (tester) async {

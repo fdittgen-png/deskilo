@@ -21,10 +21,10 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/business_icon.dart';
 import '../../application/set_workspace_emblem.dart';
 import '../../providers/workspace_providers.dart';
 import 'picture_section_sheet.dart';
-import 'workspace_emblem.dart';
 
 class EmblemEditor extends ConsumerStatefulWidget {
   const EmblemEditor({super.key, required this.workspaceId});
@@ -139,6 +139,9 @@ class _EmblemEditorState extends ConsumerState<EmblemEditor> {
     final theme = Theme.of(context);
     final stored = ref.watch(workspaceEmblemOfProvider(widget.workspaceId));
     final has = stored.value?.isNotEmpty ?? false;
+    final name = ref.watch(
+      myWorkspacesProvider.select((mine) => mine.value?.where((w) => w.id == widget.workspaceId).firstOrNull?.name ?? ''),
+    );
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -149,11 +152,8 @@ class _EmblemEditorState extends ConsumerState<EmblemEditor> {
           style: theme.textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.sm),
-        WorkspaceEmblem(
-          key: const ValueKey('emblem-preview'),
-          height: 40,
-          workspaceId: widget.workspaceId,
-        ),
+        // as everybody sees it: the icon, not the bare picture
+        if (has) BusinessIcon(key: const ValueKey('emblem-preview'), name: name, picture: stored.value, size: 48),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           spacing: AppSpacing.sm,

@@ -14,6 +14,7 @@ import 'package:deskilo/features/workspace/application/workspace_symbol.dart';
 import 'package:deskilo/features/workspace/domain/workspace_branding.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/business_icon_tile.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/workspace_avatar.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/workspace_emblem.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -124,6 +125,16 @@ void main() {
     await tester.pumpWidget(pageOf(repo, [WorkspaceAvatar(workspace: repo.workspaces.first)]));
     await tester.pumpAndSettle();
     expect(find.text('DK'), findsOneWidget);
+  });
+
+  testWidgets('the picture in the menu has the corners of the icon', (tester) async {
+    final repo = FakeWorkspaceRepository.withWorkspace();
+    repo.emblems[repo.workspaces.first.id] = demoLogoPng;
+    await showPictures(tester, pageOf(repo, [const WorkspaceEmblem()]));
+    final edge = tester.widget<ClipRRect>(
+      find.descendant(of: find.byType(WorkspaceEmblem), matching: find.byType(ClipRRect)),
+    );
+    expect(edge.borderRadius, BusinessIcon.cornersOf(tester.getSize(find.byType(Image)).height));
   });
 
   testWidgets('names of one sign, of emoji and in Arabic, and two that begin alike', (tester) async {
