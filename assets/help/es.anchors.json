@@ -447,7 +447,7 @@
   "user.advanced.environments": "Un espacio tiene dos caras",
   "user.advanced.enter-environment": "Entre en la cara real o en la de pruebas",
   "user.advanced.test-space": "Para qué sirve un espacio de prueba",
-  "user.advanced.deploy-permissions": "Quién puede desplegar y entrar en producción",
+  "user.advanced.deploy-permissions": "Quién puede desplegar y entrar en la cara real",
   "user.advanced.deploy": "Despliegue entre las dos caras",
   "user.advanced.status-archive": "Situación del espacio y archivo del ejercicio",
   "user.advanced.own-server": "Gestione su propio servidor",

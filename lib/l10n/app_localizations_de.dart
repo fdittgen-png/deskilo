@@ -53190,6 +53190,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag';
 
   @override
+  String get searchWordsFunctionDeployments =>
+      'DEV, PROD, Entwicklung, Produktion, live schalten, Änderungen übertragen';
+
+  @override
   String get searchWordsFunctionDocuments => 'dateien, verträge, ordner';
 
   @override
@@ -53203,6 +53207,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'mitarbeiter, personal, gehalt, arbeitsvertrag';
+
+  @override
+  String get searchWordsFunctionEnvironmentPairs =>
+      'DEV, PROD, Entwicklung, Produktion, Zwilling, Spielwiese';
 
   @override
   String get searchWordsFunctionGoodsDelivery =>
@@ -53219,6 +53227,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionMemberDataExport =>
       'daten löschen, konto löschen';
+
+  @override
+  String get searchWordsFunctionMemberEnvironments =>
+      'DEV, PROD, Entwicklung, Produktion';
 
   @override
   String get searchWordsFunctionMultiSite =>

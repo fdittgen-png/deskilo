@@ -464,7 +464,7 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 
 **Gut zu wissen**
 
-- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Entwicklung — zum Ausprobieren** und **Produktion — die Rechnungen sind geschuldet**. Tippen Sie auf die gewünschte; das Häkchen folgt.
+- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Test — zum Ausprobieren** und **Echt — die Rechnungen sind geschuldet**. Tippen Sie auf die gewünschte; das Häkchen folgt.
 - Alles, was Sie in der App sehen, gehört zum aktiven Space.
 - Ihr Konto, Ihr Foto und Ihre Sprache gehören nicht zu einem Profil: Sie liegen in Ich und sind überall gleich.
 

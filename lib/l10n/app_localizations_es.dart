@@ -53010,6 +53010,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'gastos de envío, portes, embalaje, transporte, mensajería';
 
   @override
+  String get searchWordsFunctionDeployments =>
+      'DEV, PROD, desarrollo, producción, puesta en marcha, publicar';
+
+  @override
   String get searchWordsFunctionDocuments => 'archivos, contratos, carpeta';
 
   @override
@@ -53022,6 +53026,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'trabajador, nómina, salario, contrato de trabajo';
+
+  @override
+  String get searchWordsFunctionEnvironmentPairs =>
+      'DEV, PROD, desarrollo, producción, gemelo, ensayo';
 
   @override
   String get searchWordsFunctionGoodsDelivery =>
@@ -53038,6 +53046,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsFunctionMemberDataExport =>
       'borrar mis datos, eliminar mi cuenta';
+
+  @override
+  String get searchWordsFunctionMemberEnvironments =>
+      'DEV, PROD, desarrollo, producción';
 
   @override
   String get searchWordsFunctionMultiSite => 'sucursal, filial, segunda tienda';

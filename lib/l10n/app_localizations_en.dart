@@ -52664,6 +52664,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'shipping, postage, freight, packing, handling, surcharge';
 
   @override
+  String get searchWordsFunctionDeployments =>
+      'DEV, PROD, development, production, go live, publish changes';
+
+  @override
   String get searchWordsFunctionDocuments => 'files, contracts, folder';
 
   @override
@@ -52676,6 +52680,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'staff, salary, wages, payroll, work contract';
+
+  @override
+  String get searchWordsFunctionEnvironmentPairs =>
+      'DEV, PROD, development, production, twin, sandbox';
 
   @override
   String get searchWordsFunctionGoodsDelivery =>
@@ -52691,6 +52699,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionMemberDataExport => 'delete my data';
+
+  @override
+  String get searchWordsFunctionMemberEnvironments =>
+      'DEV, PROD, development, production';
 
   @override
   String get searchWordsFunctionMultiSite => 'branch, second shop';

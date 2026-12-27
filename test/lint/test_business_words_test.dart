@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A business to try things out in is called a test business and marked "Test"; the other one is the real business. No text
-// of the app calls either of them by a word of software makers: DEV, PROD, development or production. This holds the
-// texts of the five languages to it.
+// of the app and no page of the guide calls either of them by a word of software makers: DEV, PROD, development or
+// production. This holds the texts and the guides of the five languages to it.
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +45,37 @@ const Map<String, String> _otherMeaning = {
   'sessionStarterPersonal': 'a kind of session: personal development',
 };
 
+/// The sentences of the guide that hold one of the words and speak of something else: a part of the line, and of what.
+const Map<String, String> _otherMeaningInGuide = {
+  'production authorisation of the national platform': 'the authorisation a national platform gives',
+  'Produktivzulassung der nationalen Plattform': 'the authorisation a national platform gives',
+  'autorisation de production de la plateforme nationale': 'the authorisation a national platform gives',
+  'autorización de producción de la plataforma nacional': 'the authorisation a national platform gives',
+  'autorizzazione di produzione della piattaforma nazionale': 'the authorisation a national platform gives',
+  'A second test endpoint, for development.': 'a test address of the tax office',
+  'Ein zweiter Test-Endpunkt, für die Entwicklung.': 'a test address of the tax office',
+  'Un second point de terminaison de test, pour le développement.': 'a test address of the tax office',
+  'Un segundo endpoint de prueba, para desarrollo.': 'a test address of the tax office',
+  'Un secondo endpoint di prova, per lo sviluppo.': 'a test address of the tax office',
+  'the production endpoint': 'the live address of the tax office',
+  'den Produktiv-Endpunkt': 'the live address of the tax office',
+  'le point de terminaison de production': 'the live address of the tax office',
+  'al endpoint de producción': 'the live address of the tax office',
+  "all'endpoint di produzione": 'the live address of the tax office',
+  'files marked DEV': 'the mark in the name of the file itself',
+  'mit DEV gekennzeichnete Dateien': 'the mark in the name of the file itself',
+  'des fichiers marqués DEV': 'the mark in the name of the file itself',
+  'archivos marcados DEV': 'the mark in the name of the file itself',
+  'file contrassegnati DEV': 'the mark in the name of the file itself',
+  'choisit **Test** ou **Production**': 'the security device of a till',
+  'elige **Prueba** o **Producción**': 'the security device of a till',
+  'sceglie **Test** o **Produzione**': 'the security device of a till',
+  'une TSE connectée en production': 'the security device of a till',
+  'una TSE collegata in produzione': 'the security device of a till',
+  'clés de test et de production': 'the live keys of a payment provider, as French names them',
+  'des clés de production': 'the live keys of a payment provider, as French names them',
+};
+
 void main() {
   for (final MapEntry(key: language, value: words) in _words.entries) {
     test('no text calls a business DEV, PROD, development or production ($language)', () {
@@ -60,6 +91,19 @@ void main() {
       }
       expect(found, isEmpty, reason: 'Say "Test" and "Real" in the words of the language.\n${found.join('\n')}');
     });
+
+    test('no page of the guide calls a business DEV, PROD, development or production ($language)', () {
+      final found = <String>[];
+      for (final page in markdownFiles('docs/guide')) {
+        if (!page.path.endsWith('.$language.md')) continue;
+        for (final (index, line) in page.readAsLinesSync().indexed) {
+          if (words.hasMatch(line) && !_otherMeaningInGuide.keys.any(line.contains)) {
+            found.add('${page.path}:${index + 1}: $line');
+          }
+        }
+      }
+      expect(found, isEmpty, reason: 'Say "Test" and "Real" in the words of the language.\n${found.join('\n')}');
+    });
   }
 
   test('every exception still holds one of the words', () {
@@ -71,5 +115,7 @@ void main() {
       }
     }
     expect(_otherMeaning.keys.where((key) => !texts.containsKey(key)), isEmpty);
+    final guide = [for (final page in markdownFiles('docs/guide')) page.readAsStringSync()].join('\n');
+    expect(_otherMeaningInGuide.keys.where((part) => !guide.contains(part)), isEmpty);
   });
 }

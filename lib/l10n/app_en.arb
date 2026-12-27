@@ -69661,6 +69661,10 @@
   "@searchWordsFunctionDeliveryCharges": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Delivery charges\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeployments": "DEV, PROD, development, production, go live, publish changes",
+  "@searchWordsFunctionDeployments": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "files, contracts, folder",
   "@searchWordsFunctionDocuments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
@@ -69677,6 +69681,10 @@
   "@searchWordsFunctionEmployees": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionEnvironmentPairs": "DEV, PROD, development, production, twin, sandbox",
+  "@searchWordsFunctionEnvironmentPairs": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
+  },
   "searchWordsFunctionGoodsDelivery": "serial number, batch, hand over goods, dispatch",
   "@searchWordsFunctionGoodsDelivery": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Goods deliveries\"; words a person would type, not a translation"
@@ -69692,6 +69700,10 @@
   "searchWordsFunctionMemberDataExport": "delete my data",
   "@searchWordsFunctionMemberDataExport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Export & erasure\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionMemberEnvironments": "DEV, PROD, development, production",
+  "@searchWordsFunctionMemberEnvironments": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
   },
   "searchWordsFunctionMultiSite": "branch, second shop",
   "@searchWordsFunctionMultiSite": {

@@ -80769,6 +80769,12 @@ abstract class AppLocalizations {
   /// **'shipping, postage, freight, packing, handling, surcharge'**
   String get searchWordsFunctionDeliveryCharges;
 
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production, go live, publish changes'**
+  String get searchWordsFunctionDeployments;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -80793,6 +80799,12 @@ abstract class AppLocalizations {
   /// **'staff, salary, wages, payroll, work contract'**
   String get searchWordsFunctionEmployees;
 
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production, twin, sandbox'**
+  String get searchWordsFunctionEnvironmentPairs;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Goods deliveries"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -80816,6 +80828,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'delete my data'**
   String get searchWordsFunctionMemberDataExport;
+
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production'**
+  String get searchWordsFunctionMemberEnvironments;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Sites"; words a person would type, not a translation
   ///
