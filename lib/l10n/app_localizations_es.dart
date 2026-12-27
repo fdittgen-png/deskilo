@@ -64593,6 +64593,147 @@ class AppLocalizationsEs extends AppLocalizations {
   String get siteExemptionReason => 'Mención de exención (esta entidad)';
 
   @override
+  String get siteFiguresBookingsHelp =>
+      'Facturado por reservas, sin impuestos, por el mes de la factura.';
+
+  @override
+  String get siteFiguresClasses => 'Clases';
+
+  @override
+  String get siteFiguresClassesHelp =>
+      'Lo que valían las clases dadas, con impuestos, por el día de la clase.';
+
+  @override
+  String get siteFiguresCompare => 'Comparar las sedes';
+
+  @override
+  String get siteFiguresCosts => 'Costes';
+
+  @override
+  String get siteFiguresCostsHelp =>
+      'Lo que paga el negocio, como en las cifras de costes, por el día del documento.';
+
+  @override
+  String siteFiguresDeleted(String name) {
+    return '$name (eliminada)';
+  }
+
+  @override
+  String get siteFiguresDeletedUnnamed => 'Una sede eliminada';
+
+  @override
+  String get siteFiguresEmpty =>
+      'En este periodo no se facturó, gastó ni reservó nada en ninguna sede.';
+
+  @override
+  String get siteFiguresFixClasses => 'Situar las salas de clase';
+
+  @override
+  String get siteFiguresFixCosts => 'Añadir una regla de costes';
+
+  @override
+  String get siteFiguresFixGoods => 'Situar los lugares de almacén';
+
+  @override
+  String get siteFiguresGoods => 'Existencias hoy';
+
+  @override
+  String get siteFiguresGoodsHelp =>
+      'Lo que costaron las existencias, a día de hoy y no del periodo.';
+
+  @override
+  String get siteFiguresHours => 'Horas usadas';
+
+  @override
+  String siteFiguresHoursAmount(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get siteFiguresHoursHelp =>
+      'Horas en que hubo plazas reservadas dentro del horario de apertura.';
+
+  @override
+  String get siteFiguresMeaning => 'Qué cuentan las cifras';
+
+  @override
+  String get siteFiguresNoSiteBookings =>
+      'líneas de factura de un mes en que alguien reservó en varias sedes, o una reserva sin plaza. Nadie puede decir a qué sede pertenecen.';
+
+  @override
+  String get siteFiguresNoSiteClasses =>
+      'clases en una sala que no indica ningún lugar del plano.';
+
+  @override
+  String get siteFiguresNoSiteCosts =>
+      'costes que no indican lugar y que ninguna regla reparte, o que dos reglas reclaman.';
+
+  @override
+  String get siteFiguresNoSiteGoods =>
+      'existencias en un lugar de almacén que no está en ningún sitio.';
+
+  @override
+  String get siteFiguresNoSiteHours => 'horas en una planta que se eliminó.';
+
+  @override
+  String get siteFiguresNoSiteRentals =>
+      'alquileres cuya plaza ya no se conoce.';
+
+  @override
+  String get siteFiguresNoneOpen =>
+      'Ninguna cifra de las sedes le está abierta.';
+
+  @override
+  String get siteFiguresNotOver =>
+      'El periodo sigue en curso; las cifras pueden cambiar.';
+
+  @override
+  String get siteFiguresNotPlaced => 'Sin sede';
+
+  @override
+  String siteFiguresNotPlacedMeaning(String figure, String why) {
+    return '$figure: $why';
+  }
+
+  @override
+  String get siteFiguresOneSite =>
+      'Solo hay una sede, así que no hay nada que comparar.';
+
+  @override
+  String siteFiguresPartly(String figures) {
+    return 'Faltan algunos importes en: $figures.';
+  }
+
+  @override
+  String get siteFiguresRentals => 'Alquileres';
+
+  @override
+  String get siteFiguresRentalsHelp =>
+      'Plazas y salas alquiladas, con impuestos, por el primer día del alquiler.';
+
+  @override
+  String get siteFiguresRoomHours => 'Horas de salas';
+
+  @override
+  String get siteFiguresRoomHoursHelp =>
+      'Horas en que hubo salas sin plazas reservadas dentro del horario de apertura.';
+
+  @override
+  String get siteFiguresSearchWords =>
+      'comparar sedes, qué sede ingresa más, ingresos por sede, costes por sede, sucursales';
+
+  @override
+  String get siteFiguresSum => 'Total';
+
+  @override
+  String siteFiguresTakenOver(String day) {
+    return 'Las sedes de las plantas se conocen día a día desde el $day. Para el tiempo anterior, cada planta cuenta en la sede que tenía ese día.';
+  }
+
+  @override
+  String get siteFiguresTitle => 'Sedes una junto a otra';
+
+  @override
   String get siteLegalId => 'Registro del establecimiento';
 
   @override

@@ -114,7 +114,7 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
   );
   final fixed = <SearchOffer>[];
   final seen = <String>{};
-  void offer(String key, String title, String? group, VoidCallback open) {
+  void offer(String key, String title, String? group, VoidCallback open, {String? words}) {
     if (!seen.add(key)) return;
     fixed.add(
       SearchOffer(
@@ -128,13 +128,14 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
               : '${l10n.searchKindPage} · $group',
         ),
         open,
+        words: words,
       ),
     );
   }
 
   void page(DrawerEntry e, String? group) {
     final route = e.route;
-    offer(e.key, e.label, group, route == null ? e.onTap : () => unawaited(router.push(route)));
+    offer(e.key, e.label, group, route == null ? e.onTap : () => unawaited(router.push(route)), words: e.words);
     // a tab with an address of its own is no menu entry, but still found by its name
     for (final t in e.tabs) {
       offer(t.key, t.label, group, () => unawaited(router.push(t.route)));

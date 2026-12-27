@@ -53,6 +53,8 @@ abstract final class Routes {
   static const openingDays = '/opening-days';
   static const badgeKiosks = '/badge-kiosks';
   static const bi = '/bi';
+  // the figures of the sites side by side; outside the analytics, because rentals and goods ask for other rights
+  static const siteFigures = '/site-figures';
   static const billing = '/billing';
   static const calendar = '/calendar';
   /// #3636 -- the calendar on its sessions board (the planner of the classes).

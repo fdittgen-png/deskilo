@@ -64901,6 +64901,147 @@ class AppLocalizationsFr extends AppLocalizations {
   String get siteExemptionReason => 'Mention d\'exonération (cette entité)';
 
   @override
+  String get siteFiguresBookingsHelp =>
+      'Facturé pour les réservations, hors taxe, au mois de la facture.';
+
+  @override
+  String get siteFiguresClasses => 'Cours';
+
+  @override
+  String get siteFiguresClassesHelp =>
+      'Ce que valaient les cours donnés, taxe comprise, au jour du cours.';
+
+  @override
+  String get siteFiguresCompare => 'Comparer les sites';
+
+  @override
+  String get siteFiguresCosts => 'Coûts';
+
+  @override
+  String get siteFiguresCostsHelp =>
+      'Ce que paie l’entreprise, comme dans les chiffres des coûts, au jour du document.';
+
+  @override
+  String siteFiguresDeleted(String name) {
+    return '$name (supprimé)';
+  }
+
+  @override
+  String get siteFiguresDeletedUnnamed => 'Un site supprimé';
+
+  @override
+  String get siteFiguresEmpty =>
+      'Rien n’a été facturé, dépensé ni réservé sur aucun site pendant cette période.';
+
+  @override
+  String get siteFiguresFixClasses => 'Situer les salles de cours';
+
+  @override
+  String get siteFiguresFixCosts => 'Ajouter une règle de coûts';
+
+  @override
+  String get siteFiguresFixGoods => 'Situer les emplacements de stock';
+
+  @override
+  String get siteFiguresGoods => 'Stock du jour';
+
+  @override
+  String get siteFiguresGoodsHelp =>
+      'Ce qu’a coûté le stock, au jour d’aujourd’hui et non de la période.';
+
+  @override
+  String get siteFiguresHours => 'Heures utilisées';
+
+  @override
+  String siteFiguresHoursAmount(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get siteFiguresHoursHelp =>
+      'Heures où des places étaient réservées pendant les heures d’ouverture.';
+
+  @override
+  String get siteFiguresMeaning => 'Ce que comptent les chiffres';
+
+  @override
+  String get siteFiguresNoSiteBookings =>
+      'lignes de facture d’un mois où quelqu’un a réservé sur plusieurs sites, ou réservation sans place. Personne ne peut dire de quel site elles relèvent.';
+
+  @override
+  String get siteFiguresNoSiteClasses =>
+      'cours dans une salle de cours qui n’indique aucun lieu du plan.';
+
+  @override
+  String get siteFiguresNoSiteCosts =>
+      'coûts qui n’indiquent aucun lieu et qu’aucune règle ne répartit, ou que deux règles revendiquent.';
+
+  @override
+  String get siteFiguresNoSiteGoods =>
+      'marchandises dans un emplacement de stock qui n’est situé nulle part.';
+
+  @override
+  String get siteFiguresNoSiteHours => 'heures à un étage qui a été supprimé.';
+
+  @override
+  String get siteFiguresNoSiteRentals =>
+      'locations dont la place n’est plus connue.';
+
+  @override
+  String get siteFiguresNoneOpen =>
+      'Aucun chiffre des sites ne vous est accessible.';
+
+  @override
+  String get siteFiguresNotOver =>
+      'La période est en cours ; les chiffres peuvent changer.';
+
+  @override
+  String get siteFiguresNotPlaced => 'Sans site';
+
+  @override
+  String siteFiguresNotPlacedMeaning(String figure, String why) {
+    return '$figure : $why';
+  }
+
+  @override
+  String get siteFiguresOneSite =>
+      'Il n’y a qu’un seul site, donc rien à comparer.';
+
+  @override
+  String siteFiguresPartly(String figures) {
+    return 'Des montants manquent dans : $figures.';
+  }
+
+  @override
+  String get siteFiguresRentals => 'Locations';
+
+  @override
+  String get siteFiguresRentalsHelp =>
+      'Places et salles louées, taxe comprise, au premier jour de la location.';
+
+  @override
+  String get siteFiguresRoomHours => 'Heures des salles';
+
+  @override
+  String get siteFiguresRoomHoursHelp =>
+      'Heures où des salles sans place étaient réservées pendant les heures d’ouverture.';
+
+  @override
+  String get siteFiguresSearchWords =>
+      'comparer les sites, quel site rapporte le plus, chiffre d’affaires par site, coûts par site, agences';
+
+  @override
+  String get siteFiguresSum => 'Total';
+
+  @override
+  String siteFiguresTakenOver(String day) {
+    return 'Les sites des étages sont connus jour par jour depuis le $day. Avant cette date, chaque étage compte au site qu’il avait ce jour-là.';
+  }
+
+  @override
+  String get siteFiguresTitle => 'Sites côte à côte';
+
+  @override
   String get siteLegalId => 'SIRET de l\'établissement';
 
   @override

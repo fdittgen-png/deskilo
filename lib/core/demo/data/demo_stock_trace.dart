@@ -173,6 +173,18 @@ class DemoStockTrace implements StockTraceReader {
     );
   }
 
+  /// The value of what lies at each storage place now, as [valuation] counts it, and whether some goods have no known cost.
+  Future<({String currency, Map<String, int> places, bool partly})> valueByPlace(String workspaceId) async {
+    final worth = await valuation(workspaceId);
+    final value = {for (final l in worth.lines) (l.itemId, l.lotId, l.quantity.micro): l.valueMinor};
+    final places = <String, int>{};
+    for (final r in await _ledger.onHand()) {
+      final minor = value[(r.itemId, r.lotId, r.quantity.micro)];
+      if (minor != null) places[r.locationId] = (places[r.locationId] ?? 0) + minor;
+    }
+    return (currency: worth.currency, places: places, partly: !worth.complete);
+  }
+
   @override
   Future<StockValuation> valuation(String workspaceId, {DateTime? at}) async {
     if (!_mine(workspaceId)) throw const StockConfigRefused('workspace', StockRefusal.malformed);

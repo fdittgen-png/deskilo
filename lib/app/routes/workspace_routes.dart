@@ -58,6 +58,7 @@ import 'settings_values_routes.dart';
 import 'setup_grow_pages.dart';
 import 'setup_pages.dart';
 import 'setup_run_pages.dart';
+import 'site_figures_route.dart';
 
 /// Routes of the workspace feature.
 List<RouteBase> workspaceRoutes(RouteEnv env) => [
@@ -460,6 +461,7 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
         ),
       ],
     ),
+    siteFiguresRoute(env),
     // #3618 — '/members' and its records are in members_routes.dart, after
     // '/members/managed' and '/members/privacy', so ':id' never takes them.
     // #2085 — what my roles give me here (or, for whoever administers
