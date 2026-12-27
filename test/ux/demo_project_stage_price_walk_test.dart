@@ -5,7 +5,6 @@
 // again.
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/seed/demo_member_time_seed.dart' show demoOpenHouseId;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'project_walk_kit.dart';

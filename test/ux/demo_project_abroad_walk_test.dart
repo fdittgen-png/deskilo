@@ -5,7 +5,6 @@
 // customer owes the VAT of the one, the business charges its own on the other. What is right for a building in a third
 // country is not decided here.
 import 'package:deskilo/core/demo/demo_space_ids.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'project_walk_kit.dart';
