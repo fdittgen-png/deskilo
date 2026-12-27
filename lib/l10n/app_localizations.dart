@@ -29529,6 +29529,42 @@ abstract class AppLocalizations {
   /// **'What erasing does here'**
   String get erasurePreviewTitle;
 
+  /// Before erasing: said under the reasons why the profile stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The profile is cleared when you erase your data in your last business and nothing else needs it.'**
+  String get erasureProfileCleared;
+
+  /// Before erasing: why the profile stays; the business is not named, since the person may not be in it.
+  ///
+  /// In en, this message translates to:
+  /// **'You were given access to invoices.'**
+  String get erasureProfileInvoices;
+
+  /// Before erasing: why the profile stays; business is the name of another business of the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a member of {business}.'**
+  String erasureProfileMember(String business);
+
+  /// Before erasing: why the profile stays, for a reason this app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else of yours needs it.'**
+  String get erasureProfileOther;
+
+  /// Before erasing: why the profile stays; business is the name of another business of the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership of {business} is paused.'**
+  String erasureProfilePaused(String business);
+
+  /// Before erasing: why the profile stays; the business is not named, since the person is not in it.
+  ///
+  /// In en, this message translates to:
+  /// **'A request of yours to join a business waits for its answer.'**
+  String get erasureProfileRequest;
+
   /// an erasure preview: the absences of the person, which go
   ///
   /// In en, this message translates to:
@@ -29592,7 +29628,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreMessages
   ///
   /// In en, this message translates to:
-  /// **'Messages you sent'**
+  /// **'Messages you sent in this business'**
   String get erasureStoreMessages;
 
   /// #1915 rights requests: erasureStoreOpenBookings
@@ -29616,7 +29652,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreProfile
   ///
   /// In en, this message translates to:
-  /// **'Your profile (when this is your last business)'**
+  /// **'Your profile: name, contact details, address, birthday, numbers and photo'**
   String get erasureStoreProfile;
 
   /// #1241 a request that never reached the server — the attempt was not made, which is a different thing from a failure
@@ -67526,7 +67562,7 @@ abstract class AppLocalizations {
   /// #719 - privacy & data
   ///
   /// In en, this message translates to:
-  /// **'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
+  /// **'Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
   String get privacyEraseHint;
 
   /// Privacy & data: the row that leaves one business and erases the person's data there; business is its name.
@@ -74704,6 +74740,12 @@ abstract class AppLocalizations {
   /// **'If somebody was given access to the invoices of {name}, that access ends.'**
   String recordJoinAccessEnds(String name);
 
+  /// What happens on a joining: numbers that are not taken over because the record that stays has an account; fields are their names, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays with the record that goes: {fields}. The one that stays has a sign-in, and only that person fills in their profile.'**
+  String recordJoinApart(String fields);
+
   /// a record changed while the page was open; the page was read again
   ///
   /// In en, this message translates to:
@@ -74959,7 +75001,7 @@ abstract class AppLocalizations {
   /// why two records cannot be joined and what can be done: the reason the server names details_not_seen
   ///
   /// In en, this message translates to:
-  /// **'You do not see all the details that must be compared. Ask somebody who sees both records in full.'**
+  /// **'You do not see all the details that must be compared. Ask an owner, or somebody who sees both records in full.'**
   String get recordJoinReasonDetailsNotSeen;
 
   /// why two records cannot be joined and what can be done: the reason the server names hire_open
@@ -75093,6 +75135,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name or number'**
   String get recordJoinSearch;
+
+  /// What happens on a joining: the numbers the record that stays takes over; fields are their names, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over from the record that goes, because the one that stays has none: {fields}.'**
+  String recordJoinTakes(String fields);
 
   /// title of the page that shows two records side by side before they are joined
   ///

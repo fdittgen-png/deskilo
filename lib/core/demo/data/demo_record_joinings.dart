@@ -54,6 +54,8 @@ class DemoRecordJoinings implements RecordJoinings {
     this.parts = const [],
     this.refusedBy,
     this.mark,
+    this.billed,
+    this.enter,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
 
@@ -69,6 +71,15 @@ class DemoRecordJoinings implements RecordJoinings {
 
   /// Writes on the record [goes] that it went into [stays], or that it stands for itself again (null).
   final void Function(String workspaceId, String goes, String? stays)? mark;
+
+  /// Whether a record has billing details, where its numbers can be written also when it has a login.
+  final bool Function(String workspaceId, String id)? billed;
+
+  /// Writes the numbers of a record by the server's names; an empty one is taken out. Null writes nothing.
+  final void Function(String workspaceId, String id, Map<String, String> numbers)? enter;
+
+  /// The numbers the record that stays took over, by joining.
+  final Map<String, Map<String, String>> _taken = {};
 
   /// What moved, by joining.
   final Map<String, List<_Moved>> _moved = {};
@@ -133,6 +144,10 @@ class DemoRecordJoinings implements RecordJoinings {
       for (final part in parts)
         for (final row in part.moving(workspaceId, stays: stays, goes: goes)) _moveTo(workspaceId, part, row, stays),
     ];
+    final from = _record(workspaceId, goes).fields;
+    final taken = {for (final key in way.effect.takes) key: from[key]!};
+    if (taken.isNotEmpty) enter?.call(workspaceId, stays, taken);
+    _taken[id] = taken;
     mark?.call(workspaceId, goes, stays);
     final number = _record(workspaceId, goes).number;
     (_open[workspaceId] ??= []).insert(0, (id: id, stays: stays, goes: goes, number: number, by: me, at: _now()));
@@ -157,6 +172,13 @@ class DemoRecordJoinings implements RecordJoinings {
       m.part.move(workspaceId, m.row, held.goes);
     }
     _moved.remove(joiningId);
+    // a number that was changed since is somebody's own entry
+    final now = _record(workspaceId, held.stays).fields;
+    final back = {
+      for (final MapEntry(:key, :value) in (_taken.remove(joiningId) ?? const <String, String>{}).entries)
+        if (now[key] == value) key: '',
+    };
+    if (back.isNotEmpty) enter?.call(workspaceId, held.stays, back);
     mark?.call(workspaceId, held.goes, null);
     _open[workspaceId]!.remove(held);
     _separations.add(requestId);
@@ -230,9 +252,21 @@ class DemoRecordJoinings implements RecordJoinings {
       for (final MapEntry(key: part, value: ahead) in rows.entries)
         for (final row in ahead) '$row ${part.stands(workspaceId, row)}',
     ];
+    final lacks = [
+      for (final key in const ['legal_id', 'vat_id'])
+        if ((s.fields[key] ?? '').isEmpty && (g.fields[key] ?? '').isNotEmpty) key,
+    ];
+    // an account fills its own profile
+    final takes = !s.hasLogin || (billed?.call(workspaceId, stays) ?? false);
     return RecordJoinWay(
       refused: _reasons(workspaceId, stays: stays, goes: goes, employed: employed),
-      effect: RecordJoinEffect(moves: moves, invoices: g.invoices, pastClasses: g.pastClasses),
+      effect: RecordJoinEffect(
+        moves: moves,
+        invoices: g.invoices,
+        pastClasses: g.pastClasses,
+        takes: takes ? lacks : const [],
+        apart: takes ? const [] : lacks,
+      ),
       open: null,
       revision: '$stays|$goes|${s.fields}|${g.fields}|$moves|$stand',
     );

@@ -44,7 +44,7 @@
   "recordJoinReasonLoginGoes": "La ficha que pasa a la otra tiene el acceso. Deje que se quede esa ficha.",
   "recordJoinReasonMemberGoes": "La ficha que pasa a la otra es de un miembro. Deje que se quede o termine primero la membresía.",
   "recordJoinReasonOwnRecord": "Una de las dos es su propia ficha. Pídaselo a otra persona que gestione miembros y clientes.",
-  "recordJoinReasonDetailsNotSeen": "Usted no ve todos los datos que hay que comparar. Pídaselo a alguien que vea las dos fichas completas.",
+  "recordJoinReasonDetailsNotSeen": "Usted no ve todos los datos que hay que comparar. Pídaselo a un propietario o a alguien que vea las dos fichas completas.",
   "recordJoinReasonVatId": "Los números de IVA son diferentes. Si uno es incorrecto, corríjalo en su ficha.",
   "recordJoinReasonLegalId": "Los números de registro son diferentes. Si uno es incorrecto, corríjalo en su ficha.",
   "recordJoinReasonPersonAndCompany": "Una es una persona y la otra una empresa. Si son lo mismo, indique la empresa en las dos fichas o en ninguna.",
@@ -83,5 +83,7 @@
   "recordWentIntoOther": "Esta ficha se unió con otra",
   "recordWentIntoHint": "Allí encontrará todo lo de ambas.",
   "recordWentIntoOpen": "Ir a esa ficha",
-  "helpTopicTwoRecords": "Dos fichas de una misma persona"
+  "helpTopicTwoRecords": "Dos fichas de una misma persona",
+  "recordJoinTakes": "Se toma de la ficha que desaparece, porque la que queda no lo tiene: {fields}.",
+  "recordJoinApart": "Se queda en la ficha que desaparece: {fields}. La que queda tiene acceso propio, y solo esa persona rellena su perfil."
 }

@@ -58,7 +58,7 @@
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseHint": "Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).",
+  "privacyEraseHint": "Annulla le sue prenotazioni, elimina i suoi messaggi in quell’attività e cancella il suo profilo quando nient’altro ne ha bisogno. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },

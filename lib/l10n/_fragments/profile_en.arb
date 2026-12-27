@@ -141,7 +141,7 @@
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseHint": "Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).",
+  "privacyEraseHint": "Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },

@@ -44,7 +44,7 @@
   "recordJoinReasonLoginGoes": "La scheda che confluisce ha l’accesso. Lasci che resti quella scheda.",
   "recordJoinReasonMemberGoes": "La scheda che confluisce è di un membro. La lasci restare, oppure termini prima l’iscrizione.",
   "recordJoinReasonOwnRecord": "Una delle due è la Sua scheda. Chieda a un’altra persona che gestisce membri e clienti.",
-  "recordJoinReasonDetailsNotSeen": "Lei non vede tutti i dati da confrontare. Chieda a chi vede entrambe le schede per intero.",
+  "recordJoinReasonDetailsNotSeen": "Lei non vede tutti i dati da confrontare. Chieda a un proprietario o a chi vede entrambe le schede per intero.",
   "recordJoinReasonVatId": "Le partite IVA sono diverse. Se una è sbagliata, la corregga nella sua scheda.",
   "recordJoinReasonLegalId": "I numeri di registro sono diversi. Se uno è sbagliato, lo corregga nella sua scheda.",
   "recordJoinReasonPersonAndCompany": "Una è una persona, l’altra un’azienda. Se sono la stessa, indichi l’azienda in entrambe le schede o in nessuna.",
@@ -83,5 +83,7 @@
   "recordWentIntoOther": "Questa scheda è stata unita a un’altra",
   "recordWentIntoHint": "Lì trova tutto ciò che riguarda entrambe.",
   "recordWentIntoOpen": "Andare a quella scheda",
-  "helpTopicTwoRecords": "Due schede di una stessa persona"
+  "helpTopicTwoRecords": "Due schede di una stessa persona",
+  "recordJoinTakes": "Ripreso dalla scheda che va via, perché quella che resta non ne ha: {fields}.",
+  "recordJoinApart": "Resta nella scheda che va via: {fields}. Quella che resta ha un accesso proprio, e solo quella persona compila il suo profilo."
 }

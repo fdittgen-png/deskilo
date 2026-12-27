@@ -58,7 +58,7 @@
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseHint": "Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
+  "privacyEraseHint": "Storniert Ihre Buchungen, löscht Ihre Nachrichten dort und leert Ihr Profil, wenn nichts anderes von Ihnen es braucht. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },

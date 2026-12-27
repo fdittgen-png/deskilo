@@ -58,7 +58,7 @@
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseHint": "Annule vos réservations, vide vos messages, efface votre profil. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).",
+  "privacyEraseHint": "Annule vos réservations, supprime vos messages dans cette entreprise et efface votre profil quand rien d’autre n’en a besoin. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },

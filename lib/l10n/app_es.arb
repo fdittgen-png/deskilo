@@ -10085,6 +10085,12 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureProfileCleared": "El perfil se borra cuando usted borra sus datos en su último negocio y nada más lo necesita.",
+  "erasureProfileInvoices": "Usted recibió acceso a facturas.",
+  "erasureProfileMember": "Usted es miembro de {business}.",
+  "erasureProfileOther": "Otra cosa suya lo necesita.",
+  "erasureProfilePaused": "Su membresía en {business} está en pausa.",
+  "erasureProfileRequest": "Una solicitud suya para unirse a un negocio espera respuesta.",
   "erasureStoreAbsences": "Sus ausencias y solicitudes de ausencia",
   "erasureStoreAccounts": "Facturas y libro — prueba contable, conservada durante el plazo legal; los documentos emitidos no se reescriben",
   "@erasureStoreAccounts": {
@@ -10113,7 +10119,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreMessages": "Mensajes que envió",
+  "erasureStoreMessages": "Mensajes que envió en este negocio",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -10129,7 +10135,7 @@
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Su perfil (si es su último negocio)",
+  "erasureStoreProfile": "Su perfil: nombre, datos de contacto, dirección, cumpleaños, números y foto",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -22790,7 +22796,7 @@
       }
     }
   },
-  "privacyEraseHint": "Cancela sus reservas, vacía sus mensajes, borra su perfil. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).",
+  "privacyEraseHint": "Cancela sus reservas, borra sus mensajes en ese negocio y borra su perfil cuando nada más lo necesita. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -25011,6 +25017,7 @@
   "recordHoldsOldServer": "Las retenciones y la asignación de una política no se ofrecen aquí: primero hay que actualizar el servidor del negocio.",
   "recordHoldsTitle": "Retenciones vigentes",
   "recordJoinAccessEnds": "Si alguien tenía acceso a las facturas de {name}, ese acceso termina.",
+  "recordJoinApart": "Se queda en la ficha que desaparece: {fields}. La que queda tiene acceso propio, y solo esa persona rellena su perfil.",
   "recordJoinChanged": "Una de las fichas se ha modificado mientras tanto. Así están ahora: revíselas y vuelva a unirlas.",
   "recordJoinChooseOther": "Elegir otra ficha",
   "recordJoinChooseTitle": "¿Qué ficha es también {name}?",
@@ -25053,7 +25060,7 @@
   "recordJoinReasonBothLogin": "Las dos tienen su propio acceso. Dos accesos no pueden convertirse en uno, así que siguen separadas.",
   "recordJoinReasonClientRecord": "Una de las dos tiene expedientes que usted no puede leer. Pídaselo a alguien que pueda.",
   "recordJoinReasonDecisionOpen": "Una solicitud de la ficha que pasa a la otra espera una decisión. Decídala primero.",
-  "recordJoinReasonDetailsNotSeen": "Usted no ve todos los datos que hay que comparar. Pídaselo a alguien que vea las dos fichas completas.",
+  "recordJoinReasonDetailsNotSeen": "Usted no ve todos los datos que hay que comparar. Pídaselo a un propietario o a alguien que vea las dos fichas completas.",
   "recordJoinReasonHireOpen": "La ficha que pasa a la otra ha alquilado una sala para un día próximo. Espere a que pase o cancele el alquiler.",
   "recordJoinReasonJoined": "Una de las dos ya está unida a otra ficha. Elija la ficha a la que pasó o sepárela primero.",
   "recordJoinReasonLegalHold": "Algo de una de las fichas debe conservarse sin cambios por ley. Esa retención tiene que terminar primero.",
@@ -25076,6 +25083,7 @@
   "recordJoinRefused": "{name} no puede quedarse por ahora:",
   "recordJoinSame": "Las dos fichas contienen los mismos datos.",
   "recordJoinSearch": "Buscar por nombre o número",
+  "recordJoinTakes": "Se toma de la ficha que desaparece, porque la que queda no lo tiene: {fields}.",
   "recordJoinTitle": "Unir dos fichas",
   "recordJoinUsed": "{table, select, session_entitlements{un bono} session_bookings{una reserva de clase} session_enrolments{un curso} session_subscriptions{una suscripción} reservations{una plaza reservada} standalone_invoice_drafts{un borrador de factura} customer_quotes{un presupuesto} customer_orders{un pedido} customer_contacts{una persona de contacto} customer_addresses{una dirección} customer_item_codes{un código de artículo} other{otro elemento}}",
   "recordJoinWhatHappens": "Qué ocurre",

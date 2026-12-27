@@ -19484,6 +19484,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get erasurePreviewTitle => 'Was die Löschung hier bewirkt';
 
   @override
+  String get erasureProfileCleared =>
+      'Das Profil wird geleert, wenn Sie Ihre Daten in Ihrem letzten Betrieb löschen und nichts anderes es braucht.';
+
+  @override
+  String get erasureProfileInvoices =>
+      'Sie haben einen Zugang zu Rechnungen erhalten.';
+
+  @override
+  String erasureProfileMember(String business) {
+    return 'Sie sind Mitglied bei $business.';
+  }
+
+  @override
+  String get erasureProfileOther => 'Etwas anderes von Ihnen braucht es.';
+
+  @override
+  String erasureProfilePaused(String business) {
+    return 'Ihre Mitgliedschaft bei $business pausiert.';
+  }
+
+  @override
+  String get erasureProfileRequest =>
+      'Eine Ihrer Beitrittsanfragen an einen Betrieb wartet auf die Antwort.';
+
+  @override
   String get erasureStoreAbsences =>
       'Ihre Abwesenheiten und Anträge auf freie Zeit';
 
@@ -19524,7 +19549,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Mitgliedschaftszeile — verknüpft die aufbewahrten Daten; pseudonym, nicht anonym';
 
   @override
-  String get erasureStoreMessages => 'Von Ihnen gesendete Nachrichten';
+  String get erasureStoreMessages =>
+      'In diesem Betrieb von Ihnen gesendete Nachrichten';
 
   @override
   String get erasureStoreOpenBookings => 'Offene Buchungen — storniert';
@@ -19539,7 +19565,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get erasureStoreProfile =>
-      'Ihr Profil (wenn dies Ihr letzter Betrieb ist)';
+      'Ihr Profil: Name, Kontaktdaten, Adresse, Geburtstag, Nummern und Foto';
 
   @override
   String get errorOffline =>
@@ -44386,7 +44412,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyEraseHint =>
-      'Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).';
+      'Storniert Ihre Buchungen, löscht Ihre Nachrichten dort und leert Ihr Profil, wenn nichts anderes von Ihnen es braucht. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).';
 
   @override
   String privacyEraseNamed(String business) {
@@ -49092,6 +49118,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String recordJoinApart(String fields) {
+    return 'Bleibt bei dem Eintrag, der geht: $fields. Der bleibende hat eine Anmeldung, und nur diese Person füllt ihr Profil aus.';
+  }
+
+  @override
   String get recordJoinChanged =>
       'Einer der Einträge wurde inzwischen geändert. So sind sie jetzt: Prüfen Sie sie und führen Sie sie noch einmal zusammen.';
 
@@ -49370,7 +49401,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recordJoinReasonDetailsNotSeen =>
-      'Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.';
+      'Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie einen Inhaber oder jemanden, der beide Einträge ganz sieht.';
 
   @override
   String get recordJoinReasonHireOpen =>
@@ -49458,6 +49489,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recordJoinSearch => 'Name oder Nummer suchen';
+
+  @override
+  String recordJoinTakes(String fields) {
+    return 'Aus dem Eintrag übernommen, der geht, weil der bleibende keine Angabe hat: $fields.';
+  }
 
   @override
   String get recordJoinTitle => 'Zwei Einträge zusammenführen';

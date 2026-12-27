@@ -120,6 +120,7 @@ class ErasureStore {
     this.period,
     this.note,
     this.retention,
+    this.keptFor = const [],
   });
 
   factory ErasureStore._read(JsonReader r) => ErasureStore(
@@ -129,6 +130,7 @@ class ErasureStore {
     period: r.stringOrNull('period'),
     note: r.stringOrNull('note'),
     retention: RetentionAssessment.fromJson(r.raw('retention')),
+    keptFor: r.objects('kept_for', ProfileNeed._read),
   );
 
   final String store;
@@ -140,6 +142,39 @@ class ErasureStore {
   /// #2571 — what retention says of the records this store keeps (invoices,
   /// the ledger): held, kept until a day, or for a person to review.
   final RetentionAssessment? retention;
+
+  /// What a profile that stays is needed for; empty for every other store and on an older server.
+  final List<ProfileNeed> keptFor;
+}
+
+/// One thing a person's profile is still needed for when they erase their data in one business: [why], and the name of the
+/// [business] where they are a member of it. A business they are not in is never named.
+class ProfileNeed {
+  const ProfileNeed(this.why, {this.business});
+
+  /// Reads one entry of `kept_for`.
+  factory ProfileNeed._read(JsonReader r) =>
+      ProfileNeed(ProfileNeedKind.fromWire(r.stringOr('why')), business: r.stringOrNull('business'));
+
+  final ProfileNeedKind why;
+  final String? business;
+}
+
+/// The kinds of [ProfileNeed], as the server names them; one this app does not know is [unknown].
+enum ProfileNeedKind {
+  member('member'),
+  paused('paused'),
+  request('request'),
+  invoices('invoices'),
+  unknown('');
+
+  const ProfileNeedKind(this.wire);
+
+  final String wire;
+
+  /// The kind the server calls [wire].
+  static ProfileNeedKind fromWire(String wire) =>
+      values.firstWhere((kind) => kind.wire == wire, orElse: () => unknown);
 }
 
 /// `preview_my_erasure`: what erasing would remove, restrict, keep (with

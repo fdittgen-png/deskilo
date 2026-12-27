@@ -19411,6 +19411,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get erasurePreviewTitle => 'Qué hace la supresión aquí';
 
   @override
+  String get erasureProfileCleared =>
+      'El perfil se borra cuando usted borra sus datos en su último negocio y nada más lo necesita.';
+
+  @override
+  String get erasureProfileInvoices => 'Usted recibió acceso a facturas.';
+
+  @override
+  String erasureProfileMember(String business) {
+    return 'Usted es miembro de $business.';
+  }
+
+  @override
+  String get erasureProfileOther => 'Otra cosa suya lo necesita.';
+
+  @override
+  String erasureProfilePaused(String business) {
+    return 'Su membresía en $business está en pausa.';
+  }
+
+  @override
+  String get erasureProfileRequest =>
+      'Una solicitud suya para unirse a un negocio espera respuesta.';
+
+  @override
   String get erasureStoreAbsences => 'Sus ausencias y solicitudes de ausencia';
 
   @override
@@ -19450,7 +19474,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'La fila de membresía — enlaza los registros conservados; seudónima, no anónima';
 
   @override
-  String get erasureStoreMessages => 'Mensajes que envió';
+  String get erasureStoreMessages => 'Mensajes que envió en este negocio';
 
   @override
   String get erasureStoreOpenBookings => 'Reservas abiertas — canceladas';
@@ -19464,7 +19488,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Reservas pasadas — el registro de ocupación del negocio';
 
   @override
-  String get erasureStoreProfile => 'Su perfil (si es su último negocio)';
+  String get erasureStoreProfile =>
+      'Su perfil: nombre, datos de contacto, dirección, cumpleaños, números y foto';
 
   @override
   String get errorOffline =>
@@ -44236,7 +44261,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacyEraseHint =>
-      'Cancela sus reservas, vacía sus mensajes, borra su perfil. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).';
+      'Cancela sus reservas, borra sus mensajes en ese negocio y borra su perfil cuando nada más lo necesita. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).';
 
   @override
   String privacyEraseNamed(String business) {
@@ -48927,6 +48952,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String recordJoinApart(String fields) {
+    return 'Se queda en la ficha que desaparece: $fields. La que queda tiene acceso propio, y solo esa persona rellena su perfil.';
+  }
+
+  @override
   String get recordJoinChanged =>
       'Una de las fichas se ha modificado mientras tanto. Así están ahora: revíselas y vuelva a unirlas.';
 
@@ -49206,7 +49236,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recordJoinReasonDetailsNotSeen =>
-      'Usted no ve todos los datos que hay que comparar. Pídaselo a alguien que vea las dos fichas completas.';
+      'Usted no ve todos los datos que hay que comparar. Pídaselo a un propietario o a alguien que vea las dos fichas completas.';
 
   @override
   String get recordJoinReasonHireOpen =>
@@ -49294,6 +49324,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recordJoinSearch => 'Buscar por nombre o número';
+
+  @override
+  String recordJoinTakes(String fields) {
+    return 'Se toma de la ficha que desaparece, porque la que queda no lo tiene: $fields.';
+  }
 
   @override
   String get recordJoinTitle => 'Unir dos fichas';

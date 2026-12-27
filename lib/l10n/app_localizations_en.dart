@@ -19288,6 +19288,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get erasurePreviewTitle => 'What erasing does here';
 
   @override
+  String get erasureProfileCleared =>
+      'The profile is cleared when you erase your data in your last business and nothing else needs it.';
+
+  @override
+  String get erasureProfileInvoices => 'You were given access to invoices.';
+
+  @override
+  String erasureProfileMember(String business) {
+    return 'You are a member of $business.';
+  }
+
+  @override
+  String get erasureProfileOther => 'Something else of yours needs it.';
+
+  @override
+  String erasureProfilePaused(String business) {
+    return 'Your membership of $business is paused.';
+  }
+
+  @override
+  String get erasureProfileRequest =>
+      'A request of yours to join a business waits for its answer.';
+
+  @override
   String get erasureStoreAbsences => 'Your absences and requests for time away';
 
   @override
@@ -19326,7 +19350,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The membership row — links the records kept; pseudonymous, not anonymous';
 
   @override
-  String get erasureStoreMessages => 'Messages you sent';
+  String get erasureStoreMessages => 'Messages you sent in this business';
 
   @override
   String get erasureStoreOpenBookings => 'Open bookings — cancelled';
@@ -19341,7 +19365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get erasureStoreProfile =>
-      'Your profile (when this is your last business)';
+      'Your profile: name, contact details, address, birthday, numbers and photo';
 
   @override
   String get errorOffline =>
@@ -43956,7 +43980,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyEraseHint =>
-      'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).';
+      'Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).';
 
   @override
   String privacyEraseNamed(String business) {
@@ -48610,6 +48634,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String recordJoinApart(String fields) {
+    return 'Stays with the record that goes: $fields. The one that stays has a sign-in, and only that person fills in their profile.';
+  }
+
+  @override
   String get recordJoinChanged =>
       'One of the records was changed meanwhile. This is how they are now: check them and join again.';
 
@@ -48888,7 +48917,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordJoinReasonDetailsNotSeen =>
-      'You do not see all the details that must be compared. Ask somebody who sees both records in full.';
+      'You do not see all the details that must be compared. Ask an owner, or somebody who sees both records in full.';
 
   @override
   String get recordJoinReasonHireOpen =>
@@ -48976,6 +49005,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordJoinSearch => 'Search by name or number';
+
+  @override
+  String recordJoinTakes(String fields) {
+    return 'Taken over from the record that goes, because the one that stays has none: $fields.';
+  }
 
   @override
   String get recordJoinTitle => 'Join two records';
