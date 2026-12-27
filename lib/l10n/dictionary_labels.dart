@@ -233,6 +233,7 @@ extension DictionaryLabels on AppLocalizations {
     'expense_repartitions' => exportSheetNameExpenseRepartitions,
     'premises_leases' => exportSheetNamePremisesLeases,
     'lease_terms' => exportSheetNameLeaseTerms,
+    'lease_places' => exportSheetNameLeasePlaces,
     'lease_settlements' => exportSheetNameLeaseSettlements,
     'room_rentals' => exportSheetNameRoomRentals,
     'room_rental_fees' => exportSheetNameRoomRentalFees,

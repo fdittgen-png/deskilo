@@ -31888,6 +31888,12 @@ abstract class AppLocalizations {
   /// **'Reminders'**
   String get exportSheetNameInvoiceReminders;
 
+  /// exportSheetName: the label for case 'lease_places', the sites, floors, rooms, tables and seats a lease covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Leased places'**
+  String get exportSheetNameLeasePlaces;
+
   /// #3485 exportSheetName: the label for case 'lease_settlements'.
   ///
   /// In en, this message translates to:

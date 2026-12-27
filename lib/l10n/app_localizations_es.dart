@@ -20875,6 +20875,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportSheetNameInvoiceReminders => 'Recordatorios';
 
   @override
+  String get exportSheetNameLeasePlaces => 'Lugares del alquiler';
+
+  @override
   String get exportSheetNameLeaseSettlements => 'Liquidaciones del alquiler';
 
   @override

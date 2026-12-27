@@ -10852,6 +10852,7 @@
   "exportSheetNameInvoiceLinkDeliveries": "Consegne ai clienti collegati",
   "exportSheetNameInvoiceMatches": "Saldo delle fatture",
   "exportSheetNameInvoiceReminders": "Solleciti",
+  "exportSheetNameLeasePlaces": "Luoghi della locazione",
   "exportSheetNameLeaseSettlements": "Conguagli di locazione",
   "exportSheetNameLeaseTerms": "Condizioni di locazione",
   "exportSheetNameLedger": "Conti dei membri",

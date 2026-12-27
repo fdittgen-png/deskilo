@@ -10852,6 +10852,7 @@
   "exportSheetNameInvoiceLinkDeliveries": "An verknüpfte Kunden zugestellt",
   "exportSheetNameInvoiceMatches": "Rechnungsausgleich",
   "exportSheetNameInvoiceReminders": "Mahnungen",
+  "exportSheetNameLeasePlaces": "Gemietete Orte",
   "exportSheetNameLeaseSettlements": "Mietabrechnungen",
   "exportSheetNameLeaseTerms": "Mietbedingungen",
   "exportSheetNameLedger": "Mitgliederkonten",

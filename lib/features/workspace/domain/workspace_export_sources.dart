@@ -454,6 +454,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('expense_repartitions'),
   ExportSource.everyColumn('premises_leases'),
   ExportSource.everyColumn('lease_terms'),
+  ExportSource.everyColumn('lease_places'),
   ExportSource.everyColumn('lease_settlements'),
   ExportSource.everyColumn('room_rentals'),
   ExportSource.everyColumn('room_rental_fees'),

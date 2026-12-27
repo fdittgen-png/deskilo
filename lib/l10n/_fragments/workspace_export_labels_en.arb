@@ -211,6 +211,10 @@
   "@exportSheetNameLeaseTerms": {
     "description": "#3485 exportSheetName: the label for case 'lease_terms'."
   },
+  "exportSheetNameLeasePlaces": "Leased places",
+  "@exportSheetNameLeasePlaces": {
+    "description": "exportSheetName: the label for case 'lease_places', the sites, floors, rooms, tables and seats a lease covers."
+  },
   "exportSheetNameLeaseSettlements": "Lease settlements",
   "@exportSheetNameLeaseSettlements": {
     "description": "#3485 exportSheetName: the label for case 'lease_settlements'."

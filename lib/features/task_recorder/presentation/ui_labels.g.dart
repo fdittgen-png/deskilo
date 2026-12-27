@@ -11580,6 +11580,7 @@ Map<String, _Getter> _part17() => {
   'exportSheetNameEinvoiceInbox': (l) => l.exportSheetNameEinvoiceInbox,
   'exportSheetNameGuestParticipations': (l) => l.exportSheetNameGuestParticipations,
   'exportSheetNameInvoiceDunningHolds': (l) => l.exportSheetNameInvoiceDunningHolds,
+  'exportSheetNameLeasePlaces': (l) => l.exportSheetNameLeasePlaces,
   'exportSheetNamePurchaseOrderReceiptLines': (l) => l.exportSheetNamePurchaseOrderReceiptLines,
   'exportSheetNamePurchaseOrderSends': (l) => l.exportSheetNamePurchaseOrderSends,
   'exportSheetNameRoomRentalFees': (l) => l.exportSheetNameRoomRentalFees,

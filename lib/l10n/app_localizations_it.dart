@@ -20917,6 +20917,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportSheetNameInvoiceReminders => 'Solleciti';
 
   @override
+  String get exportSheetNameLeasePlaces => 'Luoghi della locazione';
+
+  @override
   String get exportSheetNameLeaseSettlements => 'Conguagli di locazione';
 
   @override
