@@ -32,6 +32,9 @@ import '../../helpers/test_workspace_context.dart';
 /// own documents are at home, and on which one those of the open business are.
 const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installation_id ': 2};
 
+/// How many requests one opening of every source takes.
+const _requests = 45;
+
 /// A server that has nothing waiting and notes every request. It holds its
 /// answers until [answerNext] hands them out, so no two arrive together.
 class _Server {
@@ -120,6 +123,13 @@ void main() {
     for (final request in server.asked) {
       times.update(request, (n) => n + 1, ifAbsent: () => 1);
     }
+    // a bare "eq." or an empty id in the body: the business was not known yet
+    expect(
+      [for (final r in times.keys) if (RegExp(r'workspace_id=eq\.(&| |$)|"p_workspace(_id)?":""').hasMatch(r)) r],
+      isEmpty,
+      reason: 'nothing is asked before the business is known',
+    );
+    expect(server.asked, hasLength(_requests), reason: 'the requests of one opening');
     final payments = times.keys.where((r) => r.contains('payment_intents')).toList();
     expect(payments, hasLength(1), reason: 'the reversed payments are read, and by one request');
     expect(
