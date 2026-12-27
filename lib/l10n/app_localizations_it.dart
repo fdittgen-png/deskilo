@@ -47931,6 +47931,31 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scelga ogni giorno della settimana una sola volta.';
 
   @override
+  String refusalComponentExpired(String component) {
+    return 'Di $component ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.';
+  }
+
+  @override
+  String refusalComponentPieces(String component) {
+    return '$component è tracciato pezzo per pezzo, e in un articolo composto i suoi pezzi non si possono indicare. Venda $component su una riga a parte. Non è stato venduto né prelevato nulla.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'Per questa vendita $component non basta. Non è stato venduto né prelevato nulla.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return '$component non basta: ce ne sono $held, ne servono $asked. Non è stato venduto né prelevato nulla.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'La quantità di $component non si può più convertire nella sua unità di magazzino. Aggiunga la conversione nella pagina di $component, poi ripeta la vendita.';
+  }
+
+  @override
   String get refusalCounterCashEntry =>
       'Questa registrazione di contante non è accettata: il motivo non è nell\'elenco, l\'importo supera il Suo limite, oppure i conteggi non tornano.';
 
@@ -62474,6 +62499,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get standaloneFieldLot => 'un lotto di questo articolo';
+
+  @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (componente): $fact';
+  }
 
   @override
   String get standaloneFieldPieces =>

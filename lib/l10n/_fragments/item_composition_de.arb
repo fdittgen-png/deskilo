@@ -31,5 +31,11 @@
   "itemCompositionStale": "Die Bestandteile wurden inzwischen gespeichert. Ihre Eingaben stehen noch hier; wenn Sie neu lesen, tritt das Gespeicherte an ihre Stelle.",
   "stockReasonCompositionVariant": "Dieser Bestandteil hat Varianten: Wählen Sie eine aus.",
   "stockReasonCompositionChoose": "Wählen Sie einen Bestandteil aus.",
+  "refusalComponentShortBy": "Zu wenig {component}: {held} vorhanden, {asked} nötig. Es wurde nichts verkauft und nichts entnommen.",
+  "refusalComponentShort": "Für diesen Verkauf ist zu wenig {component} vorhanden. Es wurde nichts verkauft und nichts entnommen.",
+  "refusalComponentExpired": "Von {component} ist zu wenig noch haltbar, und Abgelaufenes wird nie verkauft. Es wurde nichts verkauft und nichts entnommen.",
+  "refusalComponentUnit": "Die Menge von {component} lässt sich nicht mehr in die Lagereinheit umrechnen. Tragen Sie die Umrechnung auf der Seite von {component} ein und verkaufen Sie dann erneut.",
+  "refusalComponentPieces": "{component} wird stückweise verfolgt, und in einem zusammengesetzten Artikel lassen sich die Stücke nicht nennen. Verkaufen Sie {component} auf einer eigenen Zeile. Es wurde nichts verkauft und nichts entnommen.",
+  "standaloneFieldOfComponent": "{component} (Bestandteil): {fact}",
   "stockReasonCompositionNotStocked": "Dieser Artikel besteht aus anderen und wird nicht selbst geführt. Wählen Sie stattdessen seine Bestandteile: Sie liegen im Regal."
 }

@@ -447,7 +447,7 @@ void main() {
 
     test('a key from the future is unknown and shown as itself; an invoice essential keeps its words', () {
       expect(standaloneLineMissing('line_3_colour_future'),
-          (position: '3', fact: StandaloneLineFact.unknown, raw: 'colour_future'));
+          (position: '3', fact: StandaloneLineFact.unknown, raw: 'colour_future', component: null));
       expect(standaloneMissingList(_en, ['line_3_colour_future']),
           _en.standaloneInvoiceMissingLine('3', 'colour_future'));
       expect(standaloneLineMissing('due_on'), isNull);

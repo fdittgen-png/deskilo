@@ -14,6 +14,10 @@ begin
   if not exists (select 1 from public.item_composition_in_use(p_item_id, p_variant_id, p_day)) then
     return null;
   end if;
+  -- which components leave depends on the variant: it is named, never guessed
+  if p_variant_id is null and exists (select 1 from public.item_variants v where v.item_id = p_item_id and v.active) then
+    raise exception 'this item has variants: the sale must name its variant' using errcode = 'DKG12';
+  end if;
   for c in select * from public.sold_components(p_item_id, p_variant_id, p_unit, p_quantity, p_day) loop
     begin
       v_parts := v_parts || (

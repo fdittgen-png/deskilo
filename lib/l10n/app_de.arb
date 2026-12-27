@@ -24652,6 +24652,11 @@
   "refusalClassOwnNameMissing": "Ihr Konto hat noch keinen Namen. Tragen Sie ihn in Ihrem Profil ein und speichern Sie noch einmal.",
   "refusalClassTeacherUnknown": "Diese Person gibt hier keine Kurse mehr. Wählen Sie jemand anderen.",
   "refusalClassWeekdays": "Wählen Sie jeden Wochentag nur einmal.",
+  "refusalComponentExpired": "Von {component} ist zu wenig noch haltbar, und Abgelaufenes wird nie verkauft. Es wurde nichts verkauft und nichts entnommen.",
+  "refusalComponentPieces": "{component} wird stückweise verfolgt, und in einem zusammengesetzten Artikel lassen sich die Stücke nicht nennen. Verkaufen Sie {component} auf einer eigenen Zeile. Es wurde nichts verkauft und nichts entnommen.",
+  "refusalComponentShort": "Für diesen Verkauf ist zu wenig {component} vorhanden. Es wurde nichts verkauft und nichts entnommen.",
+  "refusalComponentShortBy": "Zu wenig {component}: {held} vorhanden, {asked} nötig. Es wurde nichts verkauft und nichts entnommen.",
+  "refusalComponentUnit": "Die Menge von {component} lässt sich nicht mehr in die Lagereinheit umrechnen. Tragen Sie die Umrechnung auf der Seite von {component} ein und verkaufen Sie dann erneut.",
   "refusalCounterCashEntry": "Diese Bargeldbuchung wird nicht angenommen: Der Grund steht nicht auf der Liste, der Betrag liegt über Ihrer Grenze, oder die Zahlen ergeben nicht den Betrag.",
   "refusalCounterChanged": "Dieser Beleg hat sich inzwischen geändert: Öffnen Sie ihn erneut.",
   "refusalCounterCorrectionBeyond": "Eine Korrektur kann nicht über das hinausgehen, was von der ursprünglichen Zeile übrig ist.",
@@ -32089,6 +32094,7 @@
   "@standaloneFieldLot": {
     "description": "#4433 goods sold on an invoice: standaloneFieldLot"
   },
+  "standaloneFieldOfComponent": "{component} (Bestandteil): {fact}",
   "standaloneFieldPieces": "die Etiketten der Stücke als Etikettcodes",
   "@standaloneFieldPieces": {
     "description": "#4433 goods sold on an invoice: standaloneFieldPieces"

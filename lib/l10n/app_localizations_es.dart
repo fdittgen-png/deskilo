@@ -47848,6 +47848,31 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija cada día de la semana una sola vez.';
 
   @override
+  String refusalComponentExpired(String component) {
+    return 'Queda muy poco $component sin caducar, y lo caducado nunca se vende. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentPieces(String component) {
+    return '$component se sigue pieza a pieza, y dentro de un artículo compuesto no se pueden nombrar sus piezas. Venda $component en una línea propia. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'No hay suficiente $component para esta venta. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return 'No hay suficiente $component: hay $held y hacen falta $asked. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'La cantidad de $component ya no se puede convertir a su unidad de existencias. Añada la conversión en la página de $component y repita la venta.';
+  }
+
+  @override
   String get refusalCounterCashEntry =>
       'Este apunte de efectivo no se acepta: el motivo no está en la lista, el importe supera su límite, o las cuentas no suman.';
 
@@ -62376,6 +62401,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get standaloneFieldLot => 'un lote de este artículo';
+
+  @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (componente): $fact';
+  }
 
   @override
   String get standaloneFieldPieces =>

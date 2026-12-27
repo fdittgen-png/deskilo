@@ -69,6 +69,12 @@ enum StandaloneLineFact {
   /// The fact as the key names it.
   final String wire;
 
+  /// The facts of a goods line that a component of its item can be the cause of.
+  static const _ofComponent = {stockNotEnough, stockPieces, stockLot, stockLotExpired, stock, variant, unit};
+
+  /// Whether a component of the item the line sells can be what lacks this.
+  bool get canNameComponent => _ofComponent.contains(this);
+
   /// [raw] as this app reads it; a fact it does not know is [unknown].
   static StandaloneLineFact fromWire(String? raw) {
     for (final f in values) {
@@ -126,15 +132,21 @@ enum StandaloneDraftFact {
 final _lineKey = RegExp(r'^line_(\d+)_(.+)$');
 
 /// A missing key that names one line: its position as the server counts it,
-/// the fact decoded, and the fact as sent (kept for a fact this app does not know).
-typedef StandaloneLineMissing = ({String position, StandaloneLineFact fact, String raw});
+/// the fact decoded, the fact as sent (kept for a fact this app does not know), and the component of the item the line
+/// was refused for, when the key names one.
+typedef StandaloneLineMissing = ({String position, StandaloneLineFact fact, String raw, String? component});
 
 /// [key] read as a line's fact, or null when it names the draft.
 StandaloneLineMissing? standaloneLineMissing(String key) {
   final m = _lineKey.firstMatch(key);
   if (m == null) return null;
   final raw = m.group(2)!;
-  return (position: m.group(1)!, fact: StandaloneLineFact.fromWire(raw), raw: raw);
+  final cut = raw.indexOf(':');
+  final named = cut < 0 ? StandaloneLineFact.unknown : StandaloneLineFact.fromWire(raw.substring(0, cut));
+  // a price that moved carries colons too (`unit_price:12:13`): only behind a goods fact is what follows a component
+  return named.canNameComponent
+      ? (position: m.group(1)!, fact: named, raw: raw.substring(0, cut), component: raw.substring(cut + 1))
+      : (position: m.group(1)!, fact: StandaloneLineFact.fromWire(raw), raw: raw, component: null);
 }
 
 /// #5002 -- what a quote or an order names as missing of its own, beside the facts an invoice draft names.
