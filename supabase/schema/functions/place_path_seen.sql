@@ -10,6 +10,7 @@ AS $function$
     from (select jsonb_agg(p.name order by p.depth) as names,
                  (array_agg(p.id) filter (where p.kind = 'office'))[1] as office_id,
                  (array_agg(p.id) filter (where p.kind = 'level'))[1] as level_id
+            -- now: where goods stand has no past
             from public.place_path(p_workspace_id, p_kind, p_id, null) p
           having count(*) > 0) x
 $function$

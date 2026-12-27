@@ -56,7 +56,7 @@ function timetable() {
   ];
 }
 
-/** What is offered, by whom, where and when. */
+/** What is offered, by whom, where and when. Answers the weekday of the third class. */
 async function openStudio(owner, t) {
   const classes = [t('featureSessionsTitle')];
   const setup = [...classes, t('navLevelSetup')];
@@ -119,7 +119,8 @@ async function openStudio(owner, t) {
   };
   // before the hours of the three classes are worked out: from then on every minute counts
   await owner.measure('Entry of the timetable', { fill: (app) => typeEntry(app, timetable()[0]), button: SAVE });
-  for (const entry of timetable()) {
+  const plan = timetable();
+  for (const entry of plan) {
     await owner.step('puts "' + entry.service + '" on the timetable', async (app) => {
       await typeEntry(app, entry);
       await app.tap(SAVE);
@@ -151,6 +152,7 @@ async function openStudio(owner, t) {
       await app.see(product.name);
     });
   }
+  return plan.at(-1).weekday;
 }
 
 /**
@@ -231,10 +233,12 @@ async function bePaid(owner, t) {
 }
 
 /** Only who booked can cancel late; what the desk cancels for a client never is. So the owner books a place. */
-async function cancelLate(owner, t) {
+async function cancelLate(owner, t, laterDay) {
   const act = (key) => t('sessionActOn', { action: t(key), target: LATER }); // "Book: Open practice, Tue, …"
-  await owner.step('books a place in a class of today', async (app) => {
+  await owner.step('books a place in a class of the next hours', async (app) => {
     await open(app, [t('featureSessionsTitle')], t('navBookClass'));
+    // the page shows this week, and late on a Sunday the class in three hours is one of the next
+    if (clock().weekday === 'Sunday' && laterDay === 'Monday') await app.tap(t('calendarNext'));
     await app.tap(act('sessionBookingBook'), { nth: 0 });
     await app.see(act('sessionBookingCancel'));
   });
@@ -257,12 +261,12 @@ export default {
     // With the service business came invoices and the VAT return, with the studio its classes and passes.
     await switchOn(owner, t, ['featureBankImportTitle']);
     await registerForVat(owner, t);
-    await openStudio(owner, t);
+    const laterDay = await openStudio(owner, t);
     await sellPasses(owner, t);
     await bePaid(owner, t);
     // In France VAT on services falls due when they are paid: the return of this period holds the four sales.
     await expectVatReturn(owner, t, { net: NET, vat: VAT });
-    await cancelLate(owner, t);
+    await cancelLate(owner, t, laterDay);
     const [camille, , , theo] = SALES;
     await walkIn(owner, t, SECOND, camille, false);
     await walkIn(owner, t, SECOND, theo, false);

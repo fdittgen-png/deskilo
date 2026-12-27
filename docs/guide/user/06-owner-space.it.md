@@ -2192,12 +2192,15 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 1. Attivi **Sedi** in [Funzionalità](app:/features).
 2. Apra [Sedi](app:/settings/sites) e tocchi **Aggiungi una sede**.
 3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Il modulo inizia con l'indirizzo della sua attività: lo sostituisca con quello della sede. Solo il nome è obbligatorio.
-4. Salvi, poi scelga i piani che le appartengono.
+4. Salvi, poi scelga i piani che le appartengono. **Da quando?** chiede il giorno in cui il piano cambia sede; è proposto oggi.
 
 **Da sapere**
 
 - **Sedi** non ha bisogno di posti: anche uno studio o un negozio con un secondo indirizzo la attiva. Solo un’attività con posti ha livelli da scegliere.
 - La sede predefinita porta l'indirizzo dello spazio di lavoro. La sede di un membro è l'indirizzo che compare sui suoi documenti.
 - Un piano resta nella sua sede se due contratti di locazione in corso coprissero poi lo stesso luogo. Dia prima al luogo un ultimo giorno in uno dei contratti: veda [I luoghi compresi in un contratto di locazione](help:user.money.purchases.lease.places).
+- Quanto precede quel giorno resta alla vecchia sede: i suoi costi e le sue prenotazioni. **Sedi precedenti**, sotto il piano, indica ciascuna con i suoi giorni.
+- Un piano cambia sede oggi o in un giorno passato, mai in un periodo chiuso dei libri. Il rifiuto indica il primo giorno aperto.
+- **Noto dal** significa che la sede prima di quel giorno non è stata registrata. I costi di un giorno precedente figurano nella prima sede nota.
 - **Elimina questa sede** riporta i suoi piani e i suoi membri alla sede predefinita.
 - Una sede che è una persona giuridica a sé può avere la propria registrazione e la propria partita IVA.

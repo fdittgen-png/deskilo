@@ -63,5 +63,86 @@
   "memberHomeSiteDefault": "Workspace address",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
+  },
+  "floorSiteMoveTitle": "{floor} moves to {site}",
+  "@floorSiteMoveTitle": {
+    "description": "title of the form that moves a floor to another site",
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "floorSiteFrom": "From when?",
+  "@floorSiteFrom": {
+    "description": "label of the first day of a floor at its new site"
+  },
+  "floorSiteFromHelp": "What was before this day stays with the old site: its costs and its bookings.",
+  "@floorSiteFromHelp": {
+    "description": "under the day of a move"
+  },
+  "floorSiteDayMissing": "Say from which day on.",
+  "@floorSiteDayMissing": {
+    "description": "said when no day is given"
+  },
+  "floorSiteDayAhead": "A floor moves today or on a day that is over. Choose an earlier day.",
+  "@floorSiteDayAhead": {
+    "description": "the server refuses a day in the future"
+  },
+  "floorSiteDayClosed": "The books are closed for that day. The first open day is {day}.",
+  "@floorSiteDayClosed": {
+    "description": "the server refuses a day in a closed period",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "floorSiteEarlier": "Earlier sites",
+  "@floorSiteEarlier": {
+    "description": "above the sites a floor had before"
+  },
+  "floorSiteUntil": "{site}, until {to}",
+  "@floorSiteUntil": {
+    "description": "a site a floor had since always, with its last day",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "floorSiteBetween": "{site}, {from} to {to}",
+  "@floorSiteBetween": {
+    "description": "a site a floor had, with its first and last day",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "floorSiteKnownFrom": "Known since {day}. The site before that day was not recorded.",
+  "@floorSiteKnownFrom": {
+    "description": "under a site that was taken over when the days began to be kept",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "floorSiteMoveFailed": "The floor was not moved. Try again.",
+  "@floorSiteMoveFailed": {
+    "description": "said in the form when the move of a floor failed for no reason the server names"
   }
 }

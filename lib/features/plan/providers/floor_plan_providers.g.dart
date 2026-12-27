@@ -152,6 +152,102 @@ final class LevelsProvider
 
 String _$levelsHash() => r'2375fc3fa295ae9cf60fdd671433cf374a9bac27';
 
+/// The sites the floors of the current business had, with the days a move may count from.
+
+@ProviderFor(floorSites)
+final floorSitesProvider = FloorSitesProvider._();
+
+/// The sites the floors of the current business had, with the days a move may count from.
+
+final class FloorSitesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<FloorSites?>,
+          FloorSites?,
+          FutureOr<FloorSites?>
+        >
+    with $FutureModifier<FloorSites?>, $FutureProvider<FloorSites?> {
+  /// The sites the floors of the current business had, with the days a move may count from.
+  FloorSitesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'floorSitesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$floorSitesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<FloorSites?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<FloorSites?> create(Ref ref) {
+    return floorSites(ref);
+  }
+}
+
+String _$floorSitesHash() => r'a7e81c8dbac9f158f43844186214f22576312637';
+
+/// The moves of the floors between the sites.
+
+@ProviderFor(floorSiteCommands)
+final floorSiteCommandsProvider = FloorSiteCommandsProvider._();
+
+/// The moves of the floors between the sites.
+
+final class FloorSiteCommandsProvider
+    extends
+        $FunctionalProvider<
+          FloorSiteCommands,
+          FloorSiteCommands,
+          FloorSiteCommands
+        >
+    with $Provider<FloorSiteCommands> {
+  /// The moves of the floors between the sites.
+  FloorSiteCommandsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'floorSiteCommandsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$floorSiteCommandsHash();
+
+  @$internal
+  @override
+  $ProviderElement<FloorSiteCommands> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  FloorSiteCommands create(Ref ref) {
+    return floorSiteCommands(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FloorSiteCommands value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FloorSiteCommands>(value),
+    );
+  }
+}
+
+String _$floorSiteCommandsHash() => r'a26da78725777042acc8f7aee99b0c97746f8d9b';
+
 /// Everything drawn on one level. Family-keyed by level id.
 
 @ProviderFor(floorPlan)

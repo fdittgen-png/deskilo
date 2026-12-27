@@ -1,0 +1,6 @@
+# Restates erase_my_membership and preview_my_erasure from their snapshots (supabase/schema/functions, pg_get_functiondef of the
+# schema replayed up to 1455), which carry every patch at an anchor before. Compared line by line, the change is which membership
+# is taken (active or paused), what decides whether the profile is cleared, and the profile named among what is kept.
+# pgTAP 113, 306, 350, 351, 425, 899, 954 and 980 run the earlier rules, 1459_erase_keeps_other_house the new ones.
+erase_my_membership@1459
+preview_my_erasure@1459

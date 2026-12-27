@@ -16,6 +16,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_designs.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_kind.dart';
+import '../../providers/own_prices_provider.dart';
 import '../design_trial.dart';
 import '../report_defaults.dart';
 import '../report_kind_labels.dart';
@@ -113,6 +114,10 @@ mixin ReportTemplateEditorActions on ReportDraftActions, ReportDraftDocuments {
       ];
 
   Widget editorEditorArea(AppLocalizations l10n, {required bool sideBySide}) {
+    // the preview of the agreement shows the person's own prices as soon as they answered, and keeps them
+    if (ReportDocument.fromId(editorDoc) == ReportDocument.agreement) {
+      if (ref.watch(myMemberProvider).value case final me?) ref.watch(agreementFactsProvider(me.id));
+    }
     if (editorVisual) {
       // #548 — the page-true design surface: one A4 page, the
       // document's margins, band strips, page-break guides, zoom, and

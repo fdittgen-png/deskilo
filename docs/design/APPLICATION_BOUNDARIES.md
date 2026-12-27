@@ -141,6 +141,7 @@ The budget line of `test/lint/file_length_test.dart`. A file here is not necessa
 - `lib/core/demo/data/fake_billing_customers.dart`
 - `lib/core/demo/data/fake_counterparts.dart`
 - `lib/core/demo/data/fake_customer_orders.dart`
+- `lib/core/demo/data/floor_plan_repository.dart`
 - `lib/core/demo/data/premises_lease_repository.dart`
 - `lib/core/demo/data/purchase_order_repository.dart`
 - `lib/core/demo/demo_space_stores.dart`

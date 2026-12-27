@@ -205,6 +205,21 @@ const _sampleBill = <String, Object?>{
   'balance_state': '',
   'balance_amount': '',
   'balance_note': '',
+  'document_title': 'Accord',
+  'terms_from': 'Ces prix s’appliquent depuis le 1 sept. 2026.',
+  'price_basis': 'Les prix comprennent la TVA.',
+  'terms_discount': '',
+  'next_terms': '',
+  'monthly_prices': [
+    {'label': 'Abonnement', 'amount': '100,00 €', 'when': ''},
+  ],
+  'use_prices': [
+    {'label': 'Demi-journée supplémentaire', 'amount': '12,00 €', 'when': 'par demi-journée au-delà de celles comprises'},
+    {'label': 'Bureau 4 — Réservations de bureau', 'amount': '30,00 €', 'when': 'par demi-journée, réservé en entier'},
+  ],
+  'included_items': [
+    {'label': '22 demi-journées en septembre 2026', 'amount': '', 'when': ''},
+  ],
 };
 
 /// The general ledger's sample: one account, its heading and its total.

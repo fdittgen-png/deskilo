@@ -11,6 +11,7 @@ import '../domain/report_kind.dart';
 import '../domain/report_letter_layouts.dart';
 import '../domain/report_order_heading.dart';
 import 'report_defaults.dart';
+import 'report_defaults_letters.dart' show agreementTitle;
 import 'report_kind_labels.dart';
 
 export '../domain/report_letter_layouts.dart'
@@ -30,7 +31,9 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       invoice: l10n.invoicePdfTitle,
       proforma: l10n.invoicePdfProforma,
       statement: l10n.invoiceTemplateDocStatement,
-      agreement: l10n.reportDocAgreement,
+      everyMonth: l10n.ownPricesEveryMonth,
+      onlyWhenUsed: l10n.ownPricesOnUse,
+      included: l10n.ownPricesIncluded,
       payments: l10n.reportDocPayments,
       reminder: l10n.invoiceTemplateDocReminder(0).replaceAll(' 0', '').trim(),
       issuedOn: l10n.invoicePdfIssuedOn,
@@ -124,7 +127,12 @@ String? resolveLayoutXmlFor({
   final bands = defaultBandsForDoc(kindId, l10n);
   final label = reportKindLabel(l10n, kind);
   // an order is headed by its own kind, as its bands are
-  final heading = kind.document == ReportDocument.order ? orderHeading(label) : label;
+  final heading = switch (kind.document) {
+    ReportDocument.order => orderHeading(label),
+    // a member's prices name themselves, as in the bands
+    ReportDocument.agreement => agreementTitle,
+    _ => label,
+  };
   final content = '## $heading\n'
       '${_underTitle(reminder: kind.isReminder)}\n'
       '${kind.document == ReportDocument.status ? '{{ status_from }} → {{ status_to }}' : ''}'

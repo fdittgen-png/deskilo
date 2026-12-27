@@ -11,6 +11,8 @@ import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 /// FNV-1a (32-bit) over the UTF-16 code units — stable across runs
 /// and platforms, unlike `Object.hash`.
 int _fnv1a(String s) {
@@ -40,6 +42,9 @@ const _pins = <String, int>{
   // service. Two sections were added (Messages, Push notifications), so
   // everybody is asked again.
   '2026-10-10': 196460937,
+  // 2026-12-27 (#5665) -- how long the profile stays: it goes with the last business only when nothing else of the
+  // person needs it, for example a request that waits or access to invoices. Everybody is asked again.
+  '2026-12-27': 3296302241,
 };
 
 void main() {
@@ -58,6 +63,20 @@ void main() {
           'add "<version>: $hash" to _pins, and mirror the text in the '
           'help ×5, the user guide ×5 and web/privacy.html.',
     );
+  });
+
+  test('the server publishes the version of the text: the last migration that ships a notice names it', () {
+    // The gate asks for the version the server publishes, so a new version of the app alone would ask nobody.
+    final ships = RegExp(
+        r"insert into public\.privacy_notices \(space_id, version, manifest, status, published_at\)\s+"
+        r"(?:select |values \()null, '(\d{4}-\d{2}-\d{2})'");
+    final files = sqlFiles('supabase/migrations').toList()..sort((a, b) => a.path.compareTo(b.path));
+    final shipped = [
+      for (final f in files) ...ships.allMatches(f.readAsStringSync()).map((m) => m.group(1)),
+    ];
+    expect(shipped, isNotEmpty);
+    expect(shipped.last, kPrivacyPolicyVersion,
+        reason: 'Publish the notice under the new version in a migration, as 1459 does.');
   });
 
   test('the version is a date and the guide link points at the privacy '
