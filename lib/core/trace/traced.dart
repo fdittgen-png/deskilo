@@ -13,15 +13,20 @@ import 'trace_logger.dart';
 /// record; it never swallows the failure. Shared here (#709) so every
 /// data provider traces the same way rather than each feature keeping
 /// its own copy that is one refactor away from being dropped.
+///
+/// [what] is a phrase for the trace. [source] is a name of the program, the
+/// provider's or the server function's, and may leave the device with an error
+/// report: hand over a constant, never anything a person typed.
 Future<T> traced<T>(
   String domain,
   String what,
-  Future<T> Function() body,
-) async {
+  Future<T> Function() body, {
+  String? source,
+}) async {
   try {
     return await body();
   } catch (e, st) {
-    TraceLogger.instance.error(domain, '$what failed', error: e, stackTrace: st);
+    TraceLogger.instance.error(domain, '$what failed', error: e, stackTrace: st, source: source);
     rethrow;
   }
 }

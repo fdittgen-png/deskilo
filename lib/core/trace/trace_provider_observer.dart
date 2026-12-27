@@ -12,6 +12,8 @@ import 'trace_logger.dart';
 final class TraceProviderObserver extends ProviderObserver {
   const TraceProviderObserver();
 
+  /// Records the failure under the provider's name. Only the name goes into the entry's source: the provider itself
+  /// prints its argument too, which can be the id of a person or a record.
   @override
   void providerDidFail(
     ProviderObserverContext context,
@@ -24,6 +26,7 @@ final class TraceProviderObserver extends ProviderObserver {
       '${provider.name ?? provider.runtimeType} failed',
       error: error,
       stackTrace: stackTrace,
+      source: provider.name,
     );
   }
 }
