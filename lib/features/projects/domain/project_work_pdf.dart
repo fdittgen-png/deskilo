@@ -53,7 +53,8 @@ Future<Uint8List> projectWorkPdf(
           pw.SizedBox(height: reportSpacerSize),
           _rows(sheet.table),
           pw.SizedBox(height: reportSpacerSize),
-          _pairs(sheet.totals, figures: true),
+          // the totals are read together: they go to the next page rather than part
+          pw.Inseparable(child: _pairs(sheet.totals, figures: true)),
           for (final note in sheet.notes) PdfText(note, style: _muted),
         ],
       ),
@@ -129,6 +130,7 @@ double _share(ProjectWorkColumn column) => switch (column) {
   ProjectWorkColumn.person ||
   ProjectWorkColumn.milestone ||
   ProjectWorkColumn.supplier => 1.55,
-  ProjectWorkColumn.minutes || ProjectWorkColumn.quantity => 1.2,
+  ProjectWorkColumn.minutes => 1.6,
+  ProjectWorkColumn.quantity => 1.2,
   _ => 1.45,
 };

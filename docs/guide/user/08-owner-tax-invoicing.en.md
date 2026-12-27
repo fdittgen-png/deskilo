@@ -1289,7 +1289,7 @@ You agreed with a customer what a project delivers and by when, perhaps each par
 
 **Audience:** Owner · Billing administrator
 
-You want to know what was done on a project in a week or a month, by whom and for which part, hand that to the customer, or bill it. The list of the work answers it: narrow it, read what it comes to, then print it, export it or invoice it.
+You want to know what was done on a project in a week or a month, by whom and for which part, or bill it. The list of the work answers it: narrow it, read what it comes to, then print it, export it or invoice it.
 
 **Steps**
 
@@ -1306,7 +1306,7 @@ You want to know what was done on a project in a week or a month, by whom and fo
 - **By work day.** Work counts on the day it was done, not on the day it was recorded or invoiced. What is planned for a later day is not counted; a line below says how much it is.
 - **Only finished work can be ticked**, that is work in the state **To invoice**. A row that cannot be ticked says why.
 - **Milestone** is there while the business uses milestones. A filter for a milestone or a person that is gone says so and leaves the list empty.
-- **Who sees what.** **Print (PDF)** and **Export (CSV)** need the right **Export accounting and data**. **Cost before VAT** and the work of suppliers are there with the right **Capture supplier bills**, on the page and on paper.
+- **Who sees what.** **Print (PDF)** and **Export (CSV)** need the right **Export accounting and data**. **Cost before VAT** and the work of suppliers are there with the right **Capture supplier bills**, on the page, in the file and on paper. Look at the columns before you give a sheet to a customer: it shows your costs if you may read them.
 - The address of the page keeps the filters: a link you share opens the same list for whoever may see it.
 - **For your own time**, the page **Time** has the same choice of days. It says how many hours of the days shown count; time that still waits for an answer does not.
 

@@ -103,6 +103,24 @@ void main() {
     expect(pages.last, contains('(61h)'));
   });
 
+  test('the totals stay together, wherever the last row ends', () async {
+    for (var rows = 14; rows < 40; rows++) {
+      final sheet = _sheet([for (var i = 0; i < rows; i++) _time('t-$i')]);
+      final pages = await _pages(
+        ProjectWorkSheet(
+          business: sheet.business,
+          title: sheet.title,
+          head: sheet.head,
+          table: sheet.table,
+          totals: const [('First', '1h'), ('Second', '2h'), ('Third', '3h')],
+          notes: const [],
+        ),
+      );
+      final first = pages.indexWhere((page) => page.contains('(First)'));
+      expect(pages[first], contains('(Third)'), reason: '$rows rows');
+    }
+  });
+
   test('nothing stands outside the sheet, also on US Letter with the longest texts', () async {
     final sheet = _sheet([_time('t-1', label: 'A long description of what was done ' * 20)], milestones: true);
     for (final paper in [Paper.a4, Paper.letter]) {
