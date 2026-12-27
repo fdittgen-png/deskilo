@@ -9,9 +9,9 @@ import '../../../../core/links/link_launcher.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/task_session.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_text_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../domain/whatsapp_handover.dart';
 
 /// Shows what goes along to WhatsApp before it goes, and opens the chat with [entry]. Answers whether WhatsApp was opened.
@@ -133,24 +133,16 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
           Text([widget.who, number].where((s) => s.isNotEmpty).join(' · '), key: const ValueKey('whatsapp-handover-to')),
           const SizedBox(height: AppSpacing.md),
           if (most > 0)
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
+            AppChoiceChips<int>(
+              choices: [
                 for (final n in {0, 1, most})
-                  ChoiceChip(
-                    key: ValueKey('whatsapp-handover-count-$n'),
-                    label: Text(l10n.whatsappHandoverCount(n)),
-                    selected: _count == n,
-                    onSelected: (_) {
-                      TaskSession.maybeOf(context)?.markChanged();
-                      setState(() {
-                        _count = n;
-                        _write();
-                      });
-                    },
-                  ),
+                  AppChoice(value: n, label: l10n.whatsappHandoverCount(n), key: ValueKey('whatsapp-handover-count-$n')),
               ],
+              selected: _count,
+              onSelected: (n) => setState(() {
+                _count = n;
+                _write();
+              }),
             ),
           if (left > 0)
             Text(l10n.whatsappHandoverLeftOut(left), key: const ValueKey('whatsapp-handover-left'), style: small),
