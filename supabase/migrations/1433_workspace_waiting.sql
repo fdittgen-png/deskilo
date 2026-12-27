@@ -150,11 +150,10 @@ begin
              and me.status = 'active' and b.state = 'offered' and b.offered_until > now();
       end case;
       v_figures := v_figures || jsonb_build_object(v_source, jsonb_strip_nulls(v_said));
-    exception when others then
-      -- a refusal of this source, by a code of the business rules (DK...) or of the server; anything else ends the call
-      if sqlstate not in ('P0001', '22023', '42501') and sqlstate not like 'DK%' then
-        raise;
-      end if;
+    exception
+      -- the codes the functions above refuse with; anything else ends the call
+      when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '0A000' or sqlstate '54000'
+        or sqlstate 'DKN01' or sqlstate 'DKG01' or sqlstate 'DKG07' or sqlstate 'DKL02' then
       v_failed := v_failed || to_jsonb(v_source);
     end;
   end loop;

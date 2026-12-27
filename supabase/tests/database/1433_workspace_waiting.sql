@@ -42,7 +42,7 @@ begin
     v_row := v_row || jsonb_build_object(c.name, case
       when c.t = 'uuid' then to_jsonb(gen_random_uuid()) when c.t in ('int4', 'int8', 'numeric', 'int2') then '1'::jsonb
       when c.t = 'bool' then 'false' when c.t = 'jsonb' then '{}' when c.t like 'timestamp%' then to_jsonb(now())
-      when c.t = 'date' then to_jsonb(current_date) else to_jsonb(left(md5(random()::text), 8)) end);
+      when c.t = 'date' then '"2026-12-01"' else to_jsonb(left(md5(random()::text), 8)) end);
   end loop;
   execute format('insert into public.%1$I (%2$s) select %2$s from jsonb_populate_record(null::public.%1$I, $1)', p_table,
     (select string_agg(quote_ident(k), ', ') from jsonb_object_keys(v_row) k)) using v_row;
