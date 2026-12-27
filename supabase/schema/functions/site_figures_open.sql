@@ -21,5 +21,6 @@ AS $function$
        and (public.has_permission(p_workspace_id, 'viewStock') or public.has_permission(p_workspace_id, 'manageStock'))
        and exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active'))
     ) f(figure, functions, allowed)
-   where f.allowed and (select bool_and(public.feature_effective(p_workspace_id, k)) from unnest(f.functions) k)
+   where auth.uid() is not null and not public.mcp_is_delegated() and public.feature_effective(p_workspace_id, 'multiSite')
+     and f.allowed and (select bool_and(public.feature_effective(p_workspace_id, k)) from unnest(f.functions) k)
 $function$

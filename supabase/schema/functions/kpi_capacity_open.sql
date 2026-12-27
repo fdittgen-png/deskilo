@@ -22,7 +22,7 @@ begin
     into open_time
     from generate_series((p_from at time zone v_tz)::date::timestamp,
                          (p_to at time zone v_tz)::date::timestamp,
-                         interval '1 day') g(d)
+                         make_interval(days => 1)) g(d)
     join public.opening_hours_history h
       on h.workspace_id = p_workspace_id
      and h.valid && tstzrange(p_from, p_to, '[)')

@@ -6558,8 +6558,8 @@ routine public.kiosk_devices_v1(p_workspace_id uuid) -> jsonb | function | defin
 routine public.kiosk_identify(p_workspace_id uuid, p_badge_token text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:464ff4e0c0a9
 routine public.kpi_appointments_ahead(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:07ddfeac99ef
 routine public.kpi_bank_movements(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7c80ce3e7ba2
-routine public.kpi_capacity_open(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, OUT covered tstzmultirange, OUT open_time tstzmultirange) -> record | function | definer | stable | exec:service_role | body:09a0f89c0328
-routine public.kpi_capacity_rooms(p_workspace_id uuid, p_level_id uuid, p_open tstzmultirange) -> TABLE(office_id uuid, level_id uuid, used tstzmultirange) | function | definer | stable | exec:service_role | body:2760be2be4e1
+routine public.kpi_capacity_open(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, OUT covered tstzmultirange, OUT open_time tstzmultirange) -> record | function | definer | stable | exec:service_role | body:77b694299c0f
+routine public.kpi_capacity_rooms(p_workspace_id uuid, p_level_id uuid, p_open tstzmultirange) -> TABLE(office_id uuid, level_id uuid, used tstzmultirange) | function | definer | stable | exec:service_role | body:e38eef3d834b
 routine public.kpi_capacity_seats(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_level_id uuid, p_covered tstzmultirange, p_open tstzmultirange) -> TABLE(seat_id uuid, open_time tstzmultirange, offered tstzmultirange, reserved tstzmultirange, raw_hours numeric) | function | definer | stable | exec:service_role | body:3a9f2a061f2c
 routine public.kpi_class_places(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7943426c4d71
 routine public.kpi_cost_allocation(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d17686ddbd7e
@@ -8293,8 +8293,8 @@ routine public.shared_workspaces_of_group(p_group uuid) -> TABLE(id uuid, name t
 routine public.shared_workspaces_with(p_user uuid) -> TABLE(id uuid, name text) | function | definer | stable | exec:authenticated,service_role | body:ab5de07c3a62
 routine public.shares_workspace_with(other uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e85ad0fc6fb5
 routine public.site_day_open_from(p_workspace_id uuid, p_day date) -> date | function | definer | stable | exec:service_role | body:98861cad5e76
-routine public.site_figures_open(p_workspace_id uuid) -> text[] | function | definer | stable | exec:service_role | body:9c3dbe38462c
-routine public.site_figures_v1(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dec666001141
+routine public.site_figures_open(p_workspace_id uuid) -> text[] | function | definer | stable | exec:service_role | body:d31667a46995
+routine public.site_figures_v1(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c56574e1ef11
 routine public.site_needs_house(p_site sites) -> boolean | function | definer | stable | exec:service_role | body:03418cac4142
 routine public.site_offices_on(p_workspace_id uuid, p_site_id uuid, p_on date) -> SETOF uuid | function | definer | stable | exec:service_role | body:f04deb7c83b9
 routine public.site_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_site_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_levels jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:28f982be8fb4

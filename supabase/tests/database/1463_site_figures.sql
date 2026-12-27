@@ -332,6 +332,7 @@ select throws_ok(format('select public.site_figures_v1(%L, ''2025-05'', ''2025-0
 select ok(not has_function_privilege('anon', 'public.site_figures_v1(uuid,text,text)', 'execute')
           and not has_function_privilege('authenticated', 'public.site_figures_open(uuid)', 'execute')
           and not has_function_privilege('authenticated', 'public.kpi_sales_lines(uuid,text,text)', 'execute')
+          and not has_function_privilege('authenticated', 'public.kpi_capacity_open(uuid,timestamptz,timestamptz)', 'execute')
           and not has_function_privilege('authenticated', 'public.booking_floors(uuid,uuid[])', 'execute'), 'only a signed-in person asks, and only for the answer');
 
 select * from finish();

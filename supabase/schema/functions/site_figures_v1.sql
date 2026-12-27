@@ -13,9 +13,6 @@ declare
   v_covered tstzmultirange; v_hours tstzmultirange;
   v_taken date; v_figures jsonb; v_sites jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or public.feature_effective(p_workspace_id, 'multiSite') is not true then
-    perform public.refuse('DKN01', '{"reason": "not_allowed"}'::jsonb, 'not allowed to read the figures of the sites');
-  end if;
   v_open := public.site_figures_open(p_workspace_id);
   if cardinality(v_open) = 0 then
     perform public.refuse('DKN01', '{"reason": "not_allowed"}'::jsonb, 'not allowed to read the figures of the sites');
@@ -24,7 +21,7 @@ begin
     perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'the figures of the sites ask for whole months, the first not after the last');
   end if;
   v_start := to_date(p_from, 'YYYY-MM');
-  v_end := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date;
+  v_end := (to_date(p_to, 'YYYY-MM') + make_interval(months => 1))::date;
   if v_end - v_start > v_days then
     perform public.refuse('DKO14', jsonb_build_object('reason', 'span', 'max', v_days), 'the period is too long');
   end if;
@@ -56,7 +53,7 @@ begin
       from (select distinct s.member_id, s.period from sales s where s.of_month) m
       join public.reservations r on r.workspace_id = p_workspace_id and r.member_id = m.member_id
        and r.starts_at >= to_date(m.period, 'YYYY-MM')::timestamp at time zone v_tz
-       and r.starts_at < (to_date(m.period, 'YYYY-MM') + interval '1 month') at time zone v_tz
+       and r.starts_at < (to_date(m.period, 'YYYY-MM') + make_interval(months => 1)) at time zone v_tz
   ), booked as materialized (
     select b.reservation_id, b.latest, s.site_id
       from public.booking_floors(p_workspace_id, array(select c.reservation_id from charges c where c.reservation_id is not null
