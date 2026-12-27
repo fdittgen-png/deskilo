@@ -25,7 +25,6 @@ const _byHand = {
   'create_sample_data': 'reads all seats of the business in one read',
   'create_series': 'asks at each step whether the place is of the business and may be booked',
   'delete_plan_object': 'counts the bookings of all that hangs on a place in one read',
-  'kpi_seat_capacity': 'reads all rooms of the business in one read',
   'mcp_place_v1': 'gives each step with its own columns to the assistant',
   'mcp_read_v1': 'reads all places of the business in one read',
   'place_visible_to': 'judges each step by its own hidden mark, for one person',

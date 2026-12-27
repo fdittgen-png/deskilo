@@ -42,94 +42,7 @@ begin
   select a.since into v_since from public.analytics_history a
    where a.workspace_id = p_workspace_id;
   v_since := coalesce(v_since, now());
-  v_covered := case when greatest(p_from, v_since) < p_to
-                    then tstzmultirange(tstzrange(greatest(p_from, v_since), p_to, '[)'))
-                    else '{}'::tstzmultirange end;
-  select coalesce(range_agg(tstzrange(
-           (g.d + make_interval(mins => h.work_start_minutes)) at time zone v_tz,
-           (g.d + make_interval(mins => h.work_end_minutes)) at time zone v_tz, '[)')
-           * h.valid), '{}'::tstzmultirange) * v_covered
-    into v_open
-    from generate_series((p_from at time zone v_tz)::date::timestamp,
-                         (p_to at time zone v_tz)::date::timestamp,
-                         interval '1 day') g(d)
-    join public.opening_hours_history h
-      on h.workspace_id = p_workspace_id
-     and h.valid && tstzrange(p_from, p_to, '[)')
-   where h.work_end_minutes > h.work_start_minutes
-     and extract(isodow from g.d)::int = any (h.open_weekdays)
-     and not exists (select 1 from public.closure_days c
-                      where c.workspace_id = p_workspace_id
-                        and c.day = g.d::date);
-  with scope as (
-    select h.seat_id, h.desk_id, h.office_id, h.level_id,
-           tstzmultirange(h.valid) * v_covered as held,
-           case when h.blocked_from is null then '{}'::tstzmultirange
-                else tstzmultirange(tstzrange(h.blocked_from, h.blocked_to, '[)'))
-           end as blocked
-      from public.seat_history h
-     where h.workspace_id = p_workspace_id
-       and h.valid && tstzrange(p_from, p_to, '[)')
-       and (p_level_id is null or h.level_id = p_level_id)
-  ), targets as (
-    select r.starts_at, r.ends_at,
-           case when t.reservation_id is null then r.seat_id else t.seat_id end as seat_id,
-           case when t.reservation_id is null then r.desk_id else t.desk_id end as desk_id,
-           case when t.reservation_id is null then r.office_id else t.office_id end as office_id,
-           case when t.reservation_id is null then r.level_id else t.level_id end as level_id
-      from public.reservations r
-      left join lateral (
-        select x.reservation_id, x.seat_id, x.desk_id, x.office_id, x.level_id
-          from public.reservation_target_history x
-         where x.reservation_id = r.id
-         order by x.recorded_at desc, x.id desc limit 1) t on true
-     where r.workspace_id = p_workspace_id
-       and r.status in ('reserved', 'checked_in', 'completed')
-       and r.starts_at < p_to and r.ends_at > p_from
-  ), bound as (
-    select sc.seat_id,
-           tstzmultirange(tstzrange(tg.starts_at, tg.ends_at, '[)')) * sc.held as rng
-      from targets tg
-      join scope sc on tg.seat_id = sc.seat_id
-    union all
-    select sc.seat_id,
-           tstzmultirange(tstzrange(tg.starts_at, tg.ends_at, '[)')) * sc.held
-      from targets tg
-      join scope sc on tg.desk_id = sc.desk_id
-     where not coalesce(tg.seat_id = sc.seat_id, false)
-    union all
-    select sc.seat_id,
-           tstzmultirange(tstzrange(tg.starts_at, tg.ends_at, '[)')) * sc.held
-      from targets tg
-      join scope sc on tg.office_id = sc.office_id
-     where not coalesce(tg.seat_id = sc.seat_id, false)
-       and not coalesce(tg.desk_id = sc.desk_id, false)
-    union all
-    select sc.seat_id,
-           tstzmultirange(tstzrange(tg.starts_at, tg.ends_at, '[)')) * sc.held
-      from targets tg
-      join scope sc on tg.level_id = sc.level_id
-     where not coalesce(tg.seat_id = sc.seat_id, false)
-       and not coalesce(tg.desk_id = sc.desk_id, false)
-       and not coalesce(tg.office_id = sc.office_id, false)
-  ), per_seat as (
-    select sc.seat_id,
-           range_agg(v_open * sc.held) as open_time,
-           range_agg((v_open * sc.held) - sc.blocked) as offered
-      from scope sc
-     group by sc.seat_id
-  ), bound_seat as (
-    select b.seat_id, range_agg(b.rng) as reserved,
-           sum(public.kpi_multirange_hours(b.rng)) as raw_hours
-      from bound b
-     group by b.seat_id
-  ), measured as (
-    select p.seat_id, p.open_time, p.offered,
-           coalesce(bs.reserved, '{}'::tstzmultirange) as reserved,
-           coalesce(bs.raw_hours, 0) as raw_hours
-      from per_seat p
-      left join bound_seat bs on bs.seat_id = p.seat_id
-  )
+  select c.covered, c.open_time into v_covered, v_open from public.kpi_capacity_open(p_workspace_id, p_from, p_to) c;
   select count(*)::int,
          coalesce(sum(public.kpi_multirange_hours(m.open_time)), 0),
          coalesce(sum(public.kpi_multirange_hours(m.offered)), 0),
@@ -137,27 +50,10 @@ begin
          coalesce(sum(public.kpi_multirange_hours(m.reserved - m.offered)), 0),
          coalesce(sum(m.raw_hours - public.kpi_multirange_hours(m.reserved)), 0)
     into v_seats, v_physical, v_offered, v_reserved, v_outside, v_overlap
-    from measured m;
-  with rooms as (
-    select o.id, o.level_id
-      from public.offices o
-     where o.workspace_id = p_workspace_id
-       and (p_level_id is null or o.level_id = p_level_id)
-       and not exists (select 1 from public.desks d
-                         join public.seats s on s.desk_id = d.id
-                        where d.office_id = o.id)
-  )
-  select count(*)::int,
-         count(*) * public.kpi_multirange_hours(v_open),
-         coalesce(sum(public.kpi_multirange_hours(
-           coalesce((select range_agg(tstzrange(r.starts_at, r.ends_at, '[)'))
-                       from public.reservations r
-                      where r.workspace_id = p_workspace_id
-                        and (r.office_id = rm.id or r.level_id = rm.level_id)
-                        and r.status in ('reserved', 'checked_in', 'completed')),
-                    '{}'::tstzmultirange) * v_open)), 0)
+    from public.kpi_capacity_seats(p_workspace_id, p_from, p_to, p_level_id, v_covered, v_open) m;
+  select count(*)::int, count(*) * public.kpi_multirange_hours(v_open), coalesce(sum(public.kpi_multirange_hours(rm.used)), 0)
     into v_rooms, v_room_offered, v_room_reserved
-    from rooms rm;
+    from public.kpi_capacity_rooms(p_workspace_id, p_level_id, v_open) rm;
   select count(*)::int into v_unattributed
     from public.reservations r
    where r.workspace_id = p_workspace_id and p_level_id is null
