@@ -1,5 +1,5 @@
 # restates add_lease_term_v1 (0474, patched by 0506 and 1365) from its snapshot (supabase/schema/functions, pg_get_functiondef
 # of the replayed schema), which carries both patches: the change of a rent that waits for a second person, and the cut of
 # the dates planned after an amount ends. Against it the change is the check of the places before a draft becomes active, and
-# a code for each refusal, whose words stay. pgTAP 218, 225, 408 and 1445 run them.
-add_lease_term_v1@1445
+# a code for each refusal, whose words stay. pgTAP 218, 225, 408 and 1444 run them.
+add_lease_term_v1@1444
