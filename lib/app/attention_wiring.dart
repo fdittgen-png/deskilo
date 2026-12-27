@@ -9,6 +9,7 @@
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../core/privacy/recording_providers.dart' show recordingPrivacyProvider;
 import '../features/workspace/data/supabase_waiting_figures.dart';
 import '../features/workspace/providers/attention_changes.dart';
 import '../features/workspace/providers/attention_providers.dart' show pageDrawnProvider;
@@ -43,6 +44,8 @@ final List<Override> attentionFromFeatures = [
   ]),
   attentionTablesProvider.overrideWithValue(_attentionTables),
   attentionWritesProvider.overrideWithValue(attentionWrites),
+  // While the app is filmed a sender carries the invented name the pages give it, which only the list knows.
+  sourcesReadByListProvider.overrideWith((ref) => {if (ref.watch(recordingPrivacyProvider)) 'linkedInvoices'}),
 ];
 
 /// Has the figures of What needs you come from the server of the open business, in one read (main.dart). Not in the Demo, which

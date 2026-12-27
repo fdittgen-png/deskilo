@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/own_writes.dart';
+import '../../../core/failure/app_failure.dart' show Refusal;
 import '../domain/waiting_figures.dart';
 import 'attention_changes.dart';
 
@@ -19,20 +20,12 @@ const waitingFiguresTogether = Duration(milliseconds: 250);
 /// Who gives the figures of the open business. lib/app gives the server's; until then each source reads its own list.
 final waitingFiguresProvider = Provider<WaitingFigures>((ref) => const NoWaitingFigures());
 
+/// The ids of the sources that read their own list now although the server gives figures. Given by lib/app; none until then.
+final sourcesReadByListProvider = Provider<Set<String>>((ref) => const {});
+
 /// The writes of this app that touch each source, by the source's id: the functions and tables they name. Given by lib/app,
 /// which knows the features; none until then.
 final attentionWritesProvider = Provider<Map<String, Set<String>>>((ref) => const {});
-
-/// Says that the server could not read the figure of [source]; the other figures stand.
-class WaitingFigureUnread implements Exception {
-  const WaitingFigureUnread(this.source);
-
-  /// The id of the source.
-  final String source;
-
-  @override
-  String toString() => 'the figure of $source was not read';
-}
 
 /// The figure of one source in one business, or null when the server gives none, so that the source reads its own list.
 ///
@@ -45,7 +38,9 @@ final waitingFigureProvider = FutureProvider.autoDispose
       _hearChanges(ref, key.source);
       final answer = await reader.ask(key.source);
       if (answer == null) return null;
-      if (answer.failed.contains(key.source)) throw WaitingFigureUnread(key.source);
+      if (answer.failed.contains(key.source)) {
+        throw Refusal(message: 'the server read no figure of ${key.source}');
+      }
       return answer.figures[key.source] ?? WaitingFigure.none;
     }, retry: (_, _) => null);
 

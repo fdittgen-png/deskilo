@@ -32,7 +32,7 @@ final peopleAttentionSources = [
 /// right: it never leads someone to a page that sends them back.
 final _rightsRequestsAttention = figuredAttentionSource(
   id: 'rightsRequests',
-  feature: WorkspaceFeature.memberDataExport,
+  features: const [WorkspaceFeature.memberDataExport],
   permissions: const {
     WorkspacePermission.managePrivacy,
     WorkspacePermission.manageMembers,

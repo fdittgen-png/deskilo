@@ -2,13 +2,14 @@
 //
 // The figures of What needs you from the server: what the lines say, how often the server is asked, and which source is read
 // again after which change.
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/app/attention_wiring.dart';
 import 'package:deskilo/app/attention_writes.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/core/backend/own_writes.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/privacy/recording_providers.dart' show recordingPrivacyProvider;
 import 'package:deskilo/core/realtime/invalidation_map.dart' show kResyncSignal;
 import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/core/time/clock.dart';
@@ -92,10 +93,10 @@ class _Server {
   _Server({this.has = true});
 
   /// Whether it has the read of the figures.
-  bool has;
+  final bool has;
 
   /// Whether it cannot be reached.
-  var gone = false;
+  bool gone = false;
 
   /// The sources it says it could not read.
   final failed = <String>{};
@@ -107,7 +108,7 @@ class _Server {
   final businesses = <String>[];
 
   /// How many other requests came.
-  var others = 0;
+  int others = 0;
 
   late final client = SupabaseClient(
     'https://figures.example',
@@ -128,7 +129,7 @@ class _Server {
     final only = {for (final s in asked['p_only'] as List) '$s'};
     reads.add(only);
     businesses.add('${asked['p_workspace_id']}');
-    if (!has) return said({'code': 'PGRST202', 'message': 'no such function'}, 404);
+    if (!has) return said({'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'}, 404);
     return said({
       'figures': {
         for (final MapEntry(:key, :value) in _figures().entries)
@@ -151,8 +152,10 @@ class _Business extends Notifier<String> {
 final _business = NotifierProvider<_Business, String>(_Business.new);
 
 /// The sixteen sources of the app that have a figure, held as a page holds them.
-ProviderContainer _open(_Server server, {bool list = true}) {
-  final app = ProviderContainer(overrides: attentionFromFeatures);
+ProviderContainer _open(_Server server, {bool filmed = false}) {
+  final app = ProviderContainer(
+    overrides: [...attentionFromFeatures, recordingPrivacyProvider.overrideWithValue(filmed)],
+  );
   final container = ProviderContainer(
     retry: (_, _) => null,
     overrides: [
@@ -162,6 +165,7 @@ ProviderContainer _open(_Server server, {bool list = true}) {
       ]),
       attentionTablesProvider.overrideWithValue(app.read(attentionTablesProvider)),
       attentionWritesProvider.overrideWithValue(app.read(attentionWritesProvider)),
+      sourcesReadByListProvider.overrideWithValue(app.read(sourcesReadByListProvider)),
       invalidationLookupProvider.overrideWithValue(invalidationFor),
       waitingFiguresProvider.overrideWithValue(SupabaseWaitingFigures(server.client)),
       clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
@@ -183,7 +187,7 @@ ProviderContainer _open(_Server server, {bool list = true}) {
   );
   app.dispose();
   addTearDown(container.dispose);
-  if (list) container.listen(attentionProvider, (_, _) {});
+  container.listen(attentionProvider, (_, _) {});
   return container;
 }
 
@@ -255,10 +259,17 @@ void main() {
     expect(server.reads, hasLength(1));
   });
 
+  test('while the app is filmed no sender comes from the server: the linked invoices read their own list', () async {
+    final server = _Server();
+    final container = _open(server, filmed: true);
+    final lines = await container.read(attentionProvider.future);
+    expect(server.reads, [attentionWrites.keys.toSet().difference({'linkedInvoices'})]);
+    expect(lines.where((l) => l.document?.sender == 'Sender'), isEmpty);
+  });
+
   test('another business shows nothing of the one before', () async {
     final server = _Server();
-    final container = _open(server);
-    container.listen(shownAttentionProvider, (_, _) {});
+    final container = _open(server)..listen(shownAttentionProvider, (_, _) {});
     await container.read(attentionProvider.future);
     container.read(_business.notifier).open('ws-2');
     await container.read(currentWorkspaceProvider.future);

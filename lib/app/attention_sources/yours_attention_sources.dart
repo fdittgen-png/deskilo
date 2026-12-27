@@ -56,7 +56,7 @@ String _personalAddress(Ref ref, String legacy) =>
 /// lets in.
 final _placeOffersAttention = figuredAttentionSource(
   id: 'placeOffers',
-  feature: WorkspaceFeature.sessions,
+  features: const [WorkspaceFeature.sessions],
   permissions: const {WorkspacePermission.makeReservations},
   reads: [myMemberProvider, memberSessionBookingsProvider],
   // The bookings are read up to 1,000: above that the server's figure is the right one.

@@ -9,7 +9,6 @@
 // money nor the workspace imports the other for it.
 
 import '../../core/navigation/routes.dart';
-import '../../core/privacy/recording_providers.dart' show recordingPrivacyProvider;
 import '../../features/money/domain/bank/bank_records.dart' show BankStatementsToDo;
 import '../../features/money/domain/einvoice_inbox.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
@@ -64,7 +63,7 @@ List<Attention> _one(
 /// approval is a document, not an event, so no decision line says it too.
 final _purchaseApprovalsAttention = figuredAttentionSource(
   id: 'purchaseApprovals',
-  feature: WorkspaceFeature.purchases,
+  features: const [WorkspaceFeature.purchases],
   permissions: const {WorkspacePermission.approveExpenses},
   reads: [purchaseApprovalPageProvider],
   single: (ref, workspaceId) async => WaitingFigure(
@@ -83,7 +82,7 @@ final _purchaseApprovalsAttention = figuredAttentionSource(
 /// nobody has handled yet, as the payment settings list them.
 final _settlementReviewsAttention = figuredAttentionSource(
   id: 'settlementReviews',
-  feature: WorkspaceFeature.onlinePayments,
+  features: const [WorkspaceFeature.onlinePayments],
   permissions: const {WorkspacePermission.manageIntegrations},
   reads: [settlementReviewListProvider],
   // The list is read up to 100 reports: above that the server's figure is the right one.
@@ -104,11 +103,9 @@ final _settlementReviewsAttention = figuredAttentionSource(
 /// or in a purchase that waits for its decision is not among them. It needs the purchases, and nothing of the e-invoicing.
 final _linkedInvoicesAttention = figuredAttentionSource(
   id: 'linkedInvoices',
-  feature: WorkspaceFeature.purchases,
+  features: const [WorkspaceFeature.purchases],
   permissions: const {WorkspacePermission.approveExpenses, WorkspacePermission.viewFinances},
   reads: [waitingLinkedInvoicesProvider],
-  // While the app is filmed the sender carries the invented name the pages give it, which only the list knows.
-  fromList: (ref) => ref.watch(recordingPrivacyProvider),
   // The inbox is read up to 100 entries: above that the server's figure is the right one.
   single: (ref, workspaceId) async {
     final waiting = await ref.watch(waitingLinkedInvoicesProvider(workspaceId).future);
@@ -159,8 +156,7 @@ final _linkedInvoicesAttention = figuredAttentionSource(
 /// sits behind invoicing as well, so without it the line is not offered.
 final _eInvoiceInboxAttention = figuredAttentionSource(
   id: 'eInvoiceInbox',
-  feature: WorkspaceFeature.einvoiceCustomerDelivery,
-  alsoNeeds: const {WorkspaceFeature.invoicing},
+  features: const [WorkspaceFeature.einvoiceCustomerDelivery, WorkspaceFeature.invoicing],
   permissions: const {WorkspacePermission.approveExpenses, WorkspacePermission.viewFinances},
   reads: [eInvoiceInboxProvider, eInvoiceDeliveriesProvider, waitingLinkedInvoicesProvider],
   // The inbox is read up to 100 entries: above that the server's figure is the right one.
@@ -189,7 +185,7 @@ final _eInvoiceInboxAttention = figuredAttentionSource(
 /// when its movements began to wait, so the line prints no age.
 final _bankLinesAttention = figuredAttentionSource(
   id: 'bankLines',
-  feature: WorkspaceFeature.bankImport,
+  features: const [WorkspaceFeature.bankImport],
   permissions: const {WorkspacePermission.viewFinances},
   reads: [bankStatementsProvider],
   single: (ref, workspaceId) async =>
@@ -208,8 +204,7 @@ final _bankLinesAttention = figuredAttentionSource(
 /// alone), so the line is the owner's; the page itself sits behind invoicing.
 final _vatReturnsAttention = figuredAttentionSource(
   id: 'vatReturns',
-  feature: WorkspaceFeature.vatDeclarations,
-  alsoNeeds: const {WorkspaceFeature.invoicing},
+  features: const [WorkspaceFeature.vatDeclarations, WorkspaceFeature.invoicing],
   permissions: const {WorkspacePermission.viewFinances},
   reads: [vatDeclarationsProvider, myMemberProvider],
   single: (ref, workspaceId) async {
@@ -236,8 +231,7 @@ final _vatReturnsAttention = figuredAttentionSource(
 /// whoever may connect one; the accounting page sits behind the money tab.
 final _accountingConnectionsAttention = figuredAttentionSource(
   id: 'accountingConnections',
-  feature: WorkspaceFeature.accountingConnectors,
-  alsoNeeds: const {WorkspaceFeature.moneyTab},
+  features: const [WorkspaceFeature.accountingConnectors, WorkspaceFeature.moneyTab],
   permissions: const {WorkspacePermission.manageBilling},
   reads: [accountingConnectionsProvider],
   single: (ref, workspaceId) async {

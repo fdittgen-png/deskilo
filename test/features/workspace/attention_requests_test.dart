@@ -11,6 +11,7 @@ import 'dart:convert';
 
 import 'package:deskilo/app/attention_wiring.dart';
 import 'package:deskilo/core/backend/own_writes.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/auth_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
@@ -73,7 +74,7 @@ class _Server {
         jsonEncode(switch (request.url.path.split('/').last) {
           'installation_identity' => {'installation_id': 'inst-1'},
           'workspace_waiting_v1' when figures => {'figures': <String, Object?>{}, 'failed': <String>[]},
-          'workspace_waiting_v1' => {'code': 'PGRST202', 'message': 'no such function'},
+          'workspace_waiting_v1' => {'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'},
           _ => const <Object?>[],
         }),
         waiting && !figures ? 404 : 200,

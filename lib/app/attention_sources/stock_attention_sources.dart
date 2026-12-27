@@ -55,8 +55,7 @@ List<Attention> _work(
 /// the oldest is the line's age.
 final _lowStockAttention = figuredAttentionSource(
   id: 'stockLow',
-  feature: WorkspaceFeature.stockReorder,
-  alsoNeeds: const {WorkspaceFeature.stockManagement},
+  features: const [WorkspaceFeature.stockReorder, WorkspaceFeature.stockManagement],
   permissions: const {WorkspacePermission.managePurchases},
   reads: [stockLowProvider],
   single: (ref, workspaceId) async {
@@ -77,8 +76,7 @@ final _lowStockAttention = figuredAttentionSource(
 /// no day it was recorded, so the line prints no age.
 final _recordedCountsAttention = figuredAttentionSource(
   id: 'stockCounts',
-  feature: WorkspaceFeature.stockCounts,
-  alsoNeeds: const {WorkspaceFeature.stockManagement},
+  features: const [WorkspaceFeature.stockCounts, WorkspaceFeature.stockManagement],
   permissions: const {WorkspacePermission.approveStockAdjustments},
   reads: [stockCountsProvider],
   single: (ref, workspaceId) async {
@@ -99,8 +97,7 @@ final _recordedCountsAttention = figuredAttentionSource(
 /// the list of tasks, as a tap on a row of that list does.
 final _dueCountTasksAttention = figuredAttentionSource(
   id: 'stockCountTasks',
-  feature: WorkspaceFeature.stockCycleCounts,
-  alsoNeeds: const {WorkspaceFeature.stockManagement, WorkspaceFeature.stockCounts},
+  features: const [WorkspaceFeature.stockCycleCounts, WorkspaceFeature.stockManagement, WorkspaceFeature.stockCounts],
   permissions: const {WorkspacePermission.countStock},
   reads: [stockCountTasksProvider],
   single: (ref, workspaceId) async {
@@ -142,7 +139,7 @@ DateTime _businessToday(Ref ref) {
 /// them, for whoever may receive them; the oldest load is the line's age.
 final _openTransfersAttention = figuredAttentionSource(
   id: 'stockTransfers',
-  feature: WorkspaceFeature.stockManagement,
+  features: const [WorkspaceFeature.stockManagement],
   permissions: const {WorkspacePermission.manageStock},
   reads: [openTransfersProvider],
   single: (ref, workspaceId) async {

@@ -33,7 +33,7 @@ final moneyAttentionSources = [
 /// still need correcting. None when nothing waits.
 final _reversalsAttention = figuredAttentionSource(
   id: 'reversals',
-  feature: WorkspaceFeature.moneyTab,
+  features: const [WorkspaceFeature.moneyTab],
   permissions: const {WorkspacePermission.viewFinances},
   reads: [paymentReversalsProvider],
   single: (ref, workspaceId) async {
