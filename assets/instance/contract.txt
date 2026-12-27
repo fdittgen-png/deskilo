@@ -6954,6 +6954,7 @@ routine public.my_identity_status() -> jsonb | function | definer | stable | exe
 routine public.my_inbox() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ff5c69dadd1
 routine public.my_inquiries() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:91cf56b4d10b
 routine public.my_instance_notices() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:da5e446e7c43
+routine public.my_joined_records_v1(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f80bf18f7a7e
 routine public.my_mcp_connections() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f9722c099712
 routine public.my_me_functions_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d88ef9968bb6
 routine public.my_message_requests() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f04fa74b6d8e
@@ -8470,7 +8471,7 @@ routine public.take_on_batch_held(p_workspace uuid, p_batch uuid, p_alone boolea
 routine public.take_on_batch_read(p_workspace uuid, p_batch uuid) -> take_on_batches | function | definer | stable | exec:service_role | body:a18e11f2bff0
 routine public.take_on_bring_customer(p_row take_on_rows, p_member uuid) -> uuid | function | definer | volatile | exec:service_role | body:d32501972661
 routine public.take_on_bring_item(p_row take_on_rows, p_item uuid) -> uuid | function | definer | volatile | exec:service_role | body:7c6b1587fbeb
-routine public.take_on_check_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7853411b5dbc
+routine public.take_on_check_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0bd470641a11
 routine public.take_on_columns_v1(p_kind text) -> text[] | function | invoker | stable | exec:authenticated,service_role | body:2a0a815d0fb0
 routine public.take_on_counter(p_row take_on_rows) -> uuid | function | definer | volatile | exec:service_role | body:80debc937508
 routine public.take_on_decimal(p_text text, p_field text, p_decimals integer) -> numeric | function | invoker | immutable | exec:service_role | body:559d6273b14a

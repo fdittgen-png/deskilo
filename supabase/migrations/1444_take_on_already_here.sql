@@ -495,6 +495,37 @@ revoke execute on function public.take_on_remarked_v1(uuid, uuid) from public, a
 grant execute on function public.take_on_remarked_v1(uuid, uuid) to authenticated;
 comment on function public.take_on_remarked_v1(uuid, uuid) is 'How many lines of a file have a remark for the caller.';
 
+-- ── 5. a call of the check ──────────────────────────────────────────────────────────────────────────────────────────
+
+-- The comparison takes longer than the check of the values alone: a call looks at 100 lines and the app asks again while
+-- lines are left.
+do $$
+declare
+  v_def text := pg_get_functiondef('public.take_on_check_v1(uuid,uuid)'::regprocedure);
+  v_old constant text := 'verdict is null order by line limit 200)';
+begin
+  if (length(v_def) - length(replace(v_def, v_old, ''))) <> length(v_old) then
+    raise exception 'anchor not found once in take_on_check_v1' using errcode = 'XX000';
+  end if;
+  execute replace(v_def, v_old, 'verdict is null order by line limit 100)');
+end $$;
+
+-- ── 6. the records that were joined into one's own ──────────────────────────────────────────────────────────────────
+
+-- A member reads the invoices of a customer record that was joined into theirs, but not its row in members.
+create function public.my_joined_records_v1(p_workspace uuid)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select coalesce(jsonb_agg(jsonb_build_object('record_id', j.id, 'joined_into', j.joined_into) order by j.id), '[]'::jsonb)
+    from public.members me
+    cross join lateral unnest(public.member_records(me.id)) r(id)
+    join public.members j on j.id = r.id and j.joined_into is not null
+   where me.workspace_id = p_workspace and me.user_id = auth.uid() and j.id <> me.id;
+$fn$;
+revoke execute on function public.my_joined_records_v1(uuid) from public, anon;
+grant execute on function public.my_joined_records_v1(uuid) to authenticated;
+comment on function public.my_joined_records_v1(uuid) is
+  'The records of a business that were joined into the caller''s own membership, each with the record it was joined into. An empty list for anybody else.';
+
 notify pgrst, 'reload schema';
 
 select public.set_deskilo_schema_version(1444);

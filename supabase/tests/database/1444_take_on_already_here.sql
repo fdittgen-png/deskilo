@@ -2,7 +2,7 @@
 -- A file that is taken over marks the lines of people and companies who are here already, by the rules of the forms (1444): what is
 -- marked, what one reader alone is told, and that a line says nothing at all of a record its reader does not see.
 begin;
-select plan(43);
+select plan(50);
 
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text; j jsonb;
@@ -162,6 +162,26 @@ select is(pg_temp.marks(1, (select seen from asked where what = 'teacher')), 'na
 update public.take_on_rows set data = null, remarks = null where batch_id = (select seen from asked where what = 'teacher');
 select is((select count(*) from public.take_on_row_remarks x join public.take_on_rows r on r.id = x.row_id where r.batch_id = (select seen from asked where what = 'teacher')),
   0::bigint, 'emptying a line takes along what its reader was told');
+
+-- ── the records that were joined into one's own ──
+insert into public.members (id, workspace_id, status, origin) select pg_temp.u(n), pg_temp.u(101), 'customer', 'delegated' from generate_series(310, 313) n;
+-- 310 and 311 end at person 4, one behind the other, and 312 at person 2; 313 is nobody's but another customer's
+set local session_replication_role = replica;
+update public.members m set joined_into = pg_temp.u(x.into_) from (values (311, 204), (310, 311), (312, 202), (313, 302)) x(id, into_) where m.id = pg_temp.u(x.id);
+set local session_replication_role = origin;
+create function pg_temp.joined(p_user int, p_space int default 101) returns text language sql as $f$
+  select replace(pg_temp.run_as(p_user, format($q$select concat(jsonb_typeof(x), ' ', (select string_agg(right(e ->> 'record_id', 3) || ' into ' || right(e ->> 'joined_into', 3), ', ' order by e ->> 'record_id')
+    from jsonb_array_elements(x) e)) from public.my_joined_records_v1(%L) x$q$, pg_temp.u(p_space))), 'array ', '') $f$;
+select is(pg_temp.joined(2), '312 into 202', 'a person is told which record was joined into their own');
+select is(pg_temp.joined(4), '310 into 311, 311 into 204', 'and of a chain each step, but nothing of the records of others');
+select is(pg_temp.joined(1), '', 'whoever runs the business has none of their own: the list is empty');
+select is(pg_temp.joined(5), '', 'and so it is for somebody who does not belong to it');
+select is(pg_temp.joined(4, 102), '', 'or asks another business');
+set local session_replication_role = replica;
+update public.members set joined_into = null where id = pg_temp.u(311);
+set local session_replication_role = origin;
+select is(pg_temp.joined(4), '', 'once the records are separated again it says nothing any more');
+select ok(not has_function_privilege('anon', 'public.my_joined_records_v1(uuid)', 'execute'), 'nobody asks without an account');
 
 select * from finish();
 rollback;

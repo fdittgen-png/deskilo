@@ -4,7 +4,7 @@
 -- verdicts; a key brought before is known; what resembles an existing record is a remark. Whoever may not write what a
 -- file brings neither brings it nor reads it, an assistant never. Rolled back.
 begin;
-select plan(74);
+select plan(75);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-1381%s', lpad(n::text, 8, '0'))::uuid $f$;
@@ -176,12 +176,13 @@ end $d$;
 select is((select concat_ws(' ', verdict, refusal ->> 'code', refusal::text like '%Secret%') from public.take_on_rows where batch_id = pg_temp.batch('suppliers', 'c')),
   'refused 23514 f', 'a value the table itself does not take is refused, and the refusal repeats nothing of the record');
 
--- ── 200 lines a call ──
+-- ── 100 lines a call ──
 select is(pg_temp.brief(pg_temp.stage(1, 6, 'customers', 'd', (select jsonb_agg(jsonb_build_object('key', 'N' || n, 'company', 'Company ' || n) order by n) from generate_series(1, 201) n))),
   '201 0 0 0 201', 'a longer file is staged');
-select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 200 0 0 1', 'one call checks 200 lines');
-select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'the next call the rest');
-select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'and one more changes nothing');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 100 0 0 101', 'one call checks 100 lines and says how many are left');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 200 0 0 1', 'the next call the 100 after them');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'and one more the rest');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'a call with nothing left changes nothing');
 
 -- ── a key brought before (the record is noted by hand; 1381_take_on_write.sql writes one) ──
 update public.take_on_rows set record_id = (select id from had where what = 'customer'), applied_at = now()
