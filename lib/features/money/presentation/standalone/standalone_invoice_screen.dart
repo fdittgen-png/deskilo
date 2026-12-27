@@ -43,6 +43,7 @@ import '../widgets/linked_delivery.dart';
 import '../widgets/seller_facts_way.dart';
 import 'document_buyer.dart';
 import 'document_composer.dart';
+import 'line_asks.dart';
 import 'line_pricing.dart';
 import 'line_unit_text.dart';
 import 'previewed_document_card.dart';
@@ -208,7 +209,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
 
   /// Makes the new invoice out to [customer] as a choice by hand does.
   void _startFor(String customer) {
-    _doc.subject = customer;
+    _doc..customerChosen(customer)..subject = customer;
     _edited();
   }
 
@@ -255,6 +256,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     if (draft == null) return;
     _priceMoved = false;
     await _attempt.check(() => ref.read(standaloneIssuanceProvider).check(workspaceId: workspaceId, draft: draft));
+    if (mounted) setState(() => _doc.takeMissing(_attempt.missing, const []));
     // the identities the server kept for the lines, so the next save keeps them
     if (widget.projectDraft != null) _projectBasis = _attempt.basis ?? _projectBasis;
     if (mounted) _doc.takeLineIds(_attempt.basis?.lines ?? const <StandaloneLine>[]);
@@ -431,9 +433,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         return RentalInvoicedBanner(billed);
       }
     }
-    if (_attempt.stopped) {
-      return InlineBanner(key: const ValueKey('standalone-stopped'), icon: Icons.error_outline, text: l.failureServerTooSlow);
-    }
+    if (_attempt.stopped) return InlineBanner(key: const ValueKey('standalone-stopped'), icon: Icons.error_outline, text: l.failureServerTooSlow);
     if (!_attempt.refused && !_attempt.checkUnreached) return null;
     return InlineBanner(
       key: const ValueKey('standalone-missing'),
@@ -442,8 +442,8 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
         ?way.note,
       ].join('\n'),
-      actionLabel: way.label,
-      onAction: way.open,
+      actionLabel: way.label ?? (_doc.firstAsk == null ? null : l.draftShowMissing),
+      onAction: way.open ?? (_doc.firstAsk == null ? null : _doc.leadToMissing),
     );
   }
 

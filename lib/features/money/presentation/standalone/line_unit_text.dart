@@ -2,6 +2,10 @@
 //
 // #4442 -- how a unit of a line reads: the label the business gave it, else its symbol (km, kg, m²), else the app's word
 // for a piece.
+import 'package:flutter/material.dart';
+import '../../../../core/format/decimal_input.dart' show parseDecimalInput;
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart'
@@ -39,3 +43,11 @@ String freeLineUnitName(AppLocalizations l10n, LineUnit unit) {
     final code => lineUnitName(l10n, code: code),
   };
 }
+
+/// How many units a price is for, in words, from the [baseQuantity] of its line; null for the usual one.
+String? linePriceBase(BuildContext context, String baseQuantity) => baseQuantity == '1'
+    ? null
+    : context.l10n.lineBaseQuantity(switch (parseDecimalInput(baseQuantity, locale: 'en', grouping: false)) {
+        final units? => appFormatOf(context).number(units),
+        null => baseQuantity,
+      });

@@ -39,6 +39,8 @@ class ProjectCustomerField extends ConsumerWidget {
 
   /// Keeps [id] as the project's customer.
   void _choose(String? id) {
+    // who owes the VAT abroad was said for the customer before
+    if (id != editor.customer) editor.placeVatReviewed = false;
     editor.customer = id;
     onChosen();
   }

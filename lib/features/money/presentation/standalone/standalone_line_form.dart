@@ -40,6 +40,8 @@ class StandaloneLineForm {
       serviceId = from?.serviceId,
       serviceSupply = from?.serviceId == null ? null : from?.supply,
       sellsAnswer = from?.sells,
+      placeCountry = from?.placeCountry,
+      placeVatReviewed = from?.placeVatReviewed ?? false,
       goodsUnit = from != null && from.isGoods ? (code: from.unitCode, label: from.unitLabel, un: from.unEceCode) : null,
       description = TextEditingController(text: from?.description),
       quantityField = TextEditingController(text: withoutEmptyDecimals(from?.quantity ?? '')),
@@ -120,6 +122,8 @@ class StandaloneLineForm {
   /// Every field stays editable and is what the line saves: the catalogue is read to fill the line in, never to compute it.
   /// With [keepTyped] (a service made from this line) a price and a unit the person gave the line stay.
   void pick(InvoiceService? service, {required String priceText, bool keepTyped = false}) {
+    final onBuilding = (service?.supply ?? (_from ?? _newLine).supply) == 'property';
+    if (onBuilding != onProperty) askPlaceAnew();
     final typed = description.text.trim();
     final priceOfTheirs = keepTyped && price.text.trim().isNotEmpty && price.text.trim() != autoPrice;
     unitNotOffered = null;
@@ -210,6 +214,24 @@ class StandaloneLineForm {
   /// Whether what the line sells is asked: an item, a catalogue service, a rental and work on a property say it themselves.
   bool get asksWhatItSells => rental == null && !sells && !(_from ?? _newLine).onProperty;
 
+  /// The country the building of the line stands in, null for one at home, and whether the customer owes the VAT there.
+  String? placeCountry;
+  bool placeVatReviewed;
+
+  /// Takes back that the customer owes the VAT abroad, which was said for another customer or kind of service. A line that
+  /// was closed opens where it asks this, so that the person sees it.
+  void askPlaceAnew() {
+    if (!placeVatReviewed) return;
+    placeVatReviewed = false;
+    if (more.value == false) more.value = null;
+  }
+
+  /// Whether the line is work on a building or land, as its service says it, else as it was opened.
+  bool get onProperty =>
+      rental == null &&
+      itemId == null &&
+      (serviceId == null ? (_from ?? _newLine).onProperty : (serviceSupply ?? _from?.supply) == 'property');
+
   /// Whether the line sells something of the catalogue, which may have a configured price.
   bool get sells => itemId != null || serviceId != null;
 
@@ -231,6 +253,7 @@ class StandaloneLineForm {
   /// takes the item's name. The unit is first the item's code alone; its label and UN/ECE code are the workspace unit's, set once the
   /// units of the business are read (`startGoodsLine`), never a table of this file.
   void sell(InvoiceGoodsItem? item) {
+    if (item != null) askPlaceAnew();
     if (item?.id != itemId) {
       variantId = null;
       // the rate of what the line sold before is not the new item's
@@ -281,7 +304,7 @@ class StandaloneLineForm {
       unitPrice: priceText(locale),
       grossPrice: gross,
       vatRateId: () => rateId,
-    ).withPrice(priced).withSells(sellsAnswer).withRequestedOn(requestedOn).withPolicies(policies).withDeliveryAddress(deliveryAddress).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
+    ).withPrice(priced).withSells(sellsAnswer).withRequestedOn(requestedOn).withPolicies(policies).withDeliveryAddress(deliveryAddress).withGoods((itemId: itemId, tags: itemId == null ? const <String>[] : pieceTagsOf(tags.text))).withVariant(variantId).withService(serviceId, supply: serviceSupply).withPlace(placeCountry, owes: placeVatReviewed).withLineId(lineId).withLineNo(lineNo.text.trim().isEmpty ? null : lineNo.text.trim());
   }
 }
 

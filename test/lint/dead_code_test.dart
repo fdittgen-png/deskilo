@@ -18,9 +18,6 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
-  // The app's half of a rule the server has already: the table of cases keeps the two one until the draft's page asks it.
-  'packages/deskilo_invoice_model/lib/src/building_vat.dart::buildingVat':
-      '#5652 — the checked draft and the Demo read it in the app part of the same issue',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':

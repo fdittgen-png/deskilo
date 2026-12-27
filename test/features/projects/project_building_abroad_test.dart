@@ -137,6 +137,27 @@ void main() {
     expect(door.callsOf('update').single.$2, containsPair('place_vat_reviewed', false));
   });
 
+  testWidgets('another customer clears the switch, in sight and as sent', (tester) async {
+    final door = FakeProjectDoor(projects: [_onBuilding(holds: {'customer': null, 'place_country': 'AT', 'place_vat_reviewed': true})]);
+    await _pump(tester, door);
+    await _edit(tester);
+    expect(_isOn(tester), isTrue);
+    await _tap(tester, find.byKey(const ValueKey('project-field-customer')));
+    await tester.tap(find.text('Atelier Lumi').last);
+    await settle(tester);
+    expect(_isOn(tester), isFalse);
+    await _save(tester);
+    expect(door.callsOf('update').single.$2, containsPair('place_vat_reviewed', false));
+  });
+
+  testWidgets('another kind of service and back again asks anew', (tester) async {
+    await _pump(tester, FakeProjectDoor(projects: [_onBuilding(holds: {'place_country': 'AT', 'place_vat_reviewed': true})]));
+    await _edit(tester);
+    await _supply(tester, en.projectsSupplyGeneral);
+    await _supply(tester, en.projectsSupplyProperty);
+    expect(_isOn(tester), isFalse);
+  });
+
   testWidgets('with another kind of service both are gone and sent as none', (tester) async {
     final door = FakeProjectDoor(projects: [_onBuilding(holds: {'place_country': 'DE', 'place_vat_reviewed': true})]);
     await _pump(tester, door);

@@ -61,6 +61,7 @@ List<String> _lineMissing(
   required String currency,
   required DemoInvoiceGoods? goods,
   String category = '',
+  String place = '',
 }) {
   final percent = category.isEmpty ? rate : 0.0;
   final qty = parseCommercialDecimal(l.quantity);
@@ -102,6 +103,7 @@ List<String> _lineMissing(
         'line_id': l.lineId,
         if (l.serviceId != null) 'service_id': l.serviceId,
         'sells': ?l.frozenSells,
+        if (place.isNotEmpty) 'place_country': place,
         if (l.reservationChargeId != null) 'reservation_charge_id': l.reservationChargeId,
         'quantity': qty.value!.text,
         'unit': {

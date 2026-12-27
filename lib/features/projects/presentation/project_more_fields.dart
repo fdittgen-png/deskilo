@@ -192,6 +192,8 @@ class _SupplyField extends StatelessWidget {
       ],
       // recorder-key-exempt: the field is keyed where it is built
       onChanged: (supply) {
+        // who owes the VAT abroad was said for the kind of service before
+        if (supply != editor.supply) editor.placeVatReviewed = false;
         editor.supply = supply ?? ProjectSupply.general;
         onChosen();
       },
