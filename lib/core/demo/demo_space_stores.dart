@@ -21,6 +21,7 @@ import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_customer_to_member.dart';
 import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
+import 'data/demo_record_joinings.dart';
 import 'data/demo_workspace_domain.dart';
 import 'data/einvoice_inbox_repository.dart';
 import 'data/fake_billing_customers.dart';
@@ -41,6 +42,7 @@ import 'demo_purchase_order_overrides.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_orders.dart' show demoCustomerOrders;
 import 'demo_space_quotes.dart';
+import 'demo_space_record_joinings.dart';
 import 'demo_spaces.dart';
 import 'demo_trade_city_commerce.dart';
 import 'demo_trade_city_space.dart';
@@ -163,6 +165,9 @@ class DemoSpaceStores {
       (i) => i.memberId == memberId && !i.isVoided && i.creditOfInvoiceId == null && demoStillDue(money, i) > 0,
     );
   }
+
+  /// The records of this space that were joined.
+  late final DemoRecordJoinings recordJoinings = demoSpaceRecordJoinings(fixture, key, billingCustomers);
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
   late final billingAccess = seedDemoBillingAccess(fixture);
