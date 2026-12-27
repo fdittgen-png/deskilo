@@ -8237,6 +8237,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esto no parece un número de IVA. Solo se comprueba su forma, no su existencia.';
 
   @override
+  String get billingCustomerWasMember => 'Era miembro';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'Era miembro hasta $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Añadir un cliente';
 
   @override

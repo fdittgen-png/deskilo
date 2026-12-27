@@ -15302,6 +15302,7 @@ Map<String, _Getter> _part23() => {
   'billingAccessPaymentSoon': (l) => l.billingAccessPaymentSoon,
   'billingCustomerLastName': (l) => l.billingCustomerLastName,
   'billingCustomerPaymentMethod': (l) => l.billingCustomerPaymentMethod,
+  'billingCustomerWasMember': (l) => l.billingCustomerWasMember,
   'billingPlacePricesNone': (l) => l.billingPlacePricesNone,
   'billingRulesSubtitle': (l) => l.billingRulesSubtitle,
   'billingSaved': (l) => l.billingSaved,

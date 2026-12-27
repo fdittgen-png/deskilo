@@ -4318,6 +4318,8 @@
   "billingCustomerUnstated": "Sin indicar",
   "billingCustomerVatId": "Número de IVA",
   "billingCustomerVatInvalid": "Esto no parece un número de IVA. Solo se comprueba su forma, no su existencia.",
+  "billingCustomerWasMember": "Era miembro",
+  "billingCustomerWasMemberUntil": "Era miembro hasta {month}",
   "billingCustomersAdd": "Añadir un cliente",
   "billingCustomersEmpty": "Aún no hay clientes facturados. Añada el primero para facturarle sin pedirle que cree una cuenta.",
   "billingCustomersEmptyReader": "Aún no hay clientes facturados.",

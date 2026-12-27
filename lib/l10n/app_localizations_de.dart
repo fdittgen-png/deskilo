@@ -8267,6 +8267,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das sieht nicht wie eine USt-IdNr. aus. Geprüft wird nur die Form, nicht das Bestehen.';
 
   @override
+  String get billingCustomerWasMember => 'War Mitglied';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'War Mitglied bis $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Kunden hinzufügen';
 
   @override

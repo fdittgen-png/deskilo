@@ -4318,6 +4318,8 @@
   "billingCustomerUnstated": "Non précisé",
   "billingCustomerVatId": "Numéro de TVA",
   "billingCustomerVatInvalid": "Ceci ne ressemble pas à un numéro de TVA. Seule sa forme est vérifiée, pas son existence.",
+  "billingCustomerWasMember": "Était membre",
+  "billingCustomerWasMemberUntil": "Était membre jusqu'en {month}",
   "billingCustomersAdd": "Ajouter un client",
   "billingCustomersEmpty": "Aucun client facturé pour l'instant. Ajoutez le premier pour le facturer sans lui demander de créer un compte.",
   "billingCustomersEmptyReader": "Aucun client facturé pour l’instant.",

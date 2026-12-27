@@ -8273,6 +8273,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ceci ne ressemble pas à un numéro de TVA. Seule sa forme est vérifiée, pas son existence.';
 
   @override
+  String get billingCustomerWasMember => 'Était membre';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'Était membre jusqu\'en $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Ajouter un client';
 
   @override

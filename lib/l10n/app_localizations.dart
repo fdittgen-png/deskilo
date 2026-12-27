@@ -12175,6 +12175,18 @@ abstract class AppLocalizations {
   /// **'This does not look like a VAT number. It is only checked for its shape, not verified.'**
   String get billingCustomerVatInvalid;
 
+  /// Beside a customer who left as a member on a day that is not known, in lists, on the record and where a customer is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member'**
+  String get billingCustomerWasMember;
+
+  /// Beside a customer who left as a member, in lists, on the record and where a customer is chosen. month: the month and year they left, as March 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member until {month}'**
+  String billingCustomerWasMemberUntil(String month);
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:

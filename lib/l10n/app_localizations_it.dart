@@ -8250,6 +8250,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non sembra una partita IVA. Si controlla solo la forma, non l\'esistenza.';
 
   @override
+  String get billingCustomerWasMember => 'Era membro';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'Era membro fino a $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Aggiungere un cliente';
 
   @override

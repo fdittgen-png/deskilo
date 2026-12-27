@@ -189,6 +189,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: current.archived,
       paymentMethod: current.paymentMethod,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
   }
 
@@ -212,6 +214,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     paymentMethod: p.paymentMethod,
     oneTime: oneTime,
     group: group,
+    formerMember: p.formerMember,
+    leftOn: p.leftOn,
   );
 
   /// What each request made, by request id (1099): its content and its customer.
@@ -298,6 +302,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: current.archived,
       paymentMethod: current.paymentMethod,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
     rows[at] = saved;
     return saved;
@@ -316,8 +322,10 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     _check();
     if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
     final rows = of(workspaceId);
-    final at = _at(rows, subjectId, expectedRevision, customerOnly: true);
+    final at = _at(rows, subjectId, expectedRevision);
     final current = rows[at];
+    // who left as a member is archived as any customer, a member's identity is not
+    if (!current.isCustomerOnly && !current.formerMember) _refuse(BillingCustomerRefusalKind.unknownCustomer);
     rows[at] = BillingParty(
       subjectId: current.subjectId,
       revision: current.revision + 1,
@@ -327,6 +335,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: archived,
       paymentMethod: current.paymentMethod,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
   }
 
@@ -401,6 +411,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: current.archived,
       paymentMethod: method,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
   }
 

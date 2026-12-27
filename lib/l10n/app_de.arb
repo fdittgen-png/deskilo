@@ -4318,6 +4318,8 @@
   "billingCustomerUnstated": "Nicht angegeben",
   "billingCustomerVatId": "USt-IdNr.",
   "billingCustomerVatInvalid": "Das sieht nicht wie eine USt-IdNr. aus. Geprüft wird nur die Form, nicht das Bestehen.",
+  "billingCustomerWasMember": "War Mitglied",
+  "billingCustomerWasMemberUntil": "War Mitglied bis {month}",
   "billingCustomersAdd": "Kunden hinzufügen",
   "billingCustomersEmpty": "Noch keine Rechnungskunden. Legen Sie den ersten an, um ihm eine Rechnung zu stellen, ohne dass er ein Konto anlegen muss.",
   "billingCustomersEmptyReader": "Noch keine Rechnungskunden.",

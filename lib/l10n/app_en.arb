@@ -10901,6 +10901,19 @@
   "@billingCustomerVatInvalid": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerWasMember": "Was a member",
+  "@billingCustomerWasMember": {
+    "description": "Beside a customer who left as a member on a day that is not known, in lists, on the record and where a customer is chosen."
+  },
+  "billingCustomerWasMemberUntil": "Was a member until {month}",
+  "@billingCustomerWasMemberUntil": {
+    "description": "Beside a customer who left as a member, in lists, on the record and where a customer is chosen. month: the month and year they left, as March 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "billingCustomersAdd": "Add a customer",
   "@billingCustomersAdd": {
     "description": "the billing customers screen and editor (#4164)"

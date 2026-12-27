@@ -20,6 +20,7 @@ import '../../providers/billing_customer_names.dart' show billingCustomersReadab
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../customer_name_text.dart';
+import '../was_member_text.dart';
 
 /// The customer whose payment money in is, of the workspace [workspaceId]; null when cancelled.
 Future<String?> showBankPayerDialog(BuildContext context, {String workspaceId = ''}) =>
@@ -78,11 +79,18 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
     final all = {
       for (final p in partiesRead.requireValue)
         if (!p.archived) p.subjectId: p.displayName,
-      // Someone still in the space: the server refuses a member who left.
+      // Someone still in the space: the server refuses a member who left and is no customer.
       for (final m in membersRead.requireValue)
         if (m.status != MemberStatus.exited && !m.isKiosk) m.id: customerNameText(l10n, names[m.id]),
     };
-    final gone = {for (final m in membersRead.requireValue) if (m.status == MemberStatus.exited || m.isKiosk) m.id};
+    final were = {
+      for (final p in partiesRead.requireValue)
+        if (p.formerMember && !p.archived) p.subjectId: wasMemberText(context, p.wasMember),
+    };
+    final gone = {
+      for (final m in membersRead.requireValue)
+        if (m.isKiosk || (m.status == MemberStatus.exited && !were.containsKey(m.id))) m.id,
+    };
     final shown = [
       for (final MapEntry(:key, :value) in all.entries)
         if (!gone.contains(key) && foldForSearch(value).contains(wanted)) (id: key, name: value),
@@ -111,7 +119,16 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
             }),
             child: Column(
               children: [
-                for (final c in shown) RadioRow<String>(key: ValueKey('bank-payer-${c.id}'), value: c.id, title: Text(c.name)),
+                for (final c in shown)
+                  RadioRow<String>(
+                    key: ValueKey('bank-payer-${c.id}'),
+                    value: c.id,
+                    title: Text(c.name),
+                    subtitle: switch (were[c.id]) {
+                      final was? => Text(was),
+                      null => null,
+                    },
+                  ),
               ],
             ),
           ),

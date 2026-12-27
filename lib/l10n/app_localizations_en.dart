@@ -8182,6 +8182,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This does not look like a VAT number. It is only checked for its shape, not verified.';
 
   @override
+  String get billingCustomerWasMember => 'Was a member';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'Was a member until $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Add a customer';
 
   @override

@@ -21,6 +21,7 @@ import '../../providers/billing_customer_names.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../customer_name_text.dart';
+import '../was_member_text.dart';
 import '../widgets/billing_customer_opener.dart';
 import 'document_buyer.dart';
 import 'list_field_face.dart';
@@ -204,7 +205,10 @@ class _CustomerListState extends State<DocumentCustomerList> {
   Widget _row(BuildContext context, DocumentCustomer c) => ListTile(
     key: ValueKey('customer-pick-${c.id}'),
     title: Text(customerNameText(context.l10n, c.name)),
-    subtitle: c.town.isEmpty ? null : Text(c.town),
+    subtitle: switch ([if (c.town.isNotEmpty) c.town, ?wasMemberText(context, c.wasMember)]) {
+      [] => null,
+      final line => Text(line.join(' · ')),
+    },
     selected: c.id == widget.chosenId,
     onTap: () => Navigator.of(context).pop(_Pick(c)),
   );
