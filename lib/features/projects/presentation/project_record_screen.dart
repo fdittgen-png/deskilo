@@ -45,6 +45,7 @@ import 'project_contacts.dart';
 import 'project_documents.dart';
 import 'project_editor.dart';
 import 'project_figures.dart';
+import 'project_milestone_choice.dart';
 import 'project_milestones_part.dart';
 import 'project_orders.dart';
 import 'project_overview_head.dart';
@@ -329,6 +330,9 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
         setBillable: project.closed
             ? null
             : (e, {required billable}) => onEntry(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)),
+        milestone: project.closed || !_parts.contains(ProjectTab.milestones)
+            ? null
+            : (e) => unawaited(openProjectEntryMilestone(context, w, e)),
         order: mayOrderFromProject(ref) ? (e) => orderGoods(w, orderFor, supplier: e.supplier) : null,
       ),
     );

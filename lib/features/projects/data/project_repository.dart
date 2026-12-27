@@ -151,8 +151,7 @@ class ProjectRepository {
     'unit': ?d.unit,
     'item': ?d.item,
     'variant': ?d.variant,
-    'milestone': ?d.milestone,
-    if (d.extra) 'extra': true,
+    if (d.milestone case final pick?) ...{'milestone': pick.id, if (pick.extra) 'extra': true},
   });
 
   /// Files the booking [reservation] of a place as an event of [project] called [label], under the new entry id [id]. Its

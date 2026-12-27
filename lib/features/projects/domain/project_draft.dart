@@ -8,6 +8,7 @@ import '../../../core/format/decimal_input.dart' show withoutEmptyDecimals;
 import 'project.dart';
 import 'project_amount.dart' show projectAmountText;
 import 'project_dates.dart' show projectDay;
+import 'project_milestone_pick.dart';
 
 /// What a person can change of a project, in the order its form shows it.
 enum ProjectPart {
@@ -210,7 +211,6 @@ class ProjectEntryDraft {
     this.item,
     this.variant,
     this.milestone,
-    this.extra = false,
   });
 
   final String id, label;
@@ -236,11 +236,8 @@ class ProjectEntryDraft {
   /// The ids of the business's item that is sold, and of its variant.
   final String? item, variant;
 
-  /// The id of the milestone it is for; null for none, and an event that becomes time then keeps its own.
-  final String? milestone;
-
-  /// Whether time under a milestone with a price is invoiced beside that price.
-  final bool extra;
+  /// The milestone picked for it; null where nobody picked, and an event that becomes time then keeps its own.
+  final ProjectMilestonePick? milestone;
 
   /// The same entry filed under [id].
   ProjectEntryDraft under(String id) => ProjectEntryDraft(
@@ -260,7 +257,6 @@ class ProjectEntryDraft {
     item: item,
     variant: variant,
     milestone: milestone,
-    extra: extra,
   );
 }
 

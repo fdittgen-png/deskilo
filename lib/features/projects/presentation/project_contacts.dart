@@ -81,7 +81,11 @@ class ProjectEntryActions {
     required this.assign,
     this.order,
     this.setBillable,
+    this.milestone,
   });
+
+  /// Asks which milestone an entry is for; null on a closed project, and while the business has no milestones.
+  final ValueChanged<ProjectEntry>? milestone;
 
   /// Turns a scheduled event into billable time; null on a closed project, which takes no new work.
   final ValueChanged<ProjectEntry>? logTime;

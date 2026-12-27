@@ -11,6 +11,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/kit/dashboard_grid.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project_overview.dart';
+import 'project_delivered.dart';
 import 'project_time_words.dart';
 
 /// Where a project stands in figures.
@@ -29,6 +30,7 @@ class ProjectFigures extends StatelessWidget {
       key: const ValueKey('project-figures'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ProjectDelivered(overview: o),
         DashboardGrid(
           minTileWidth: kpiTileMinWidth,
           children: [

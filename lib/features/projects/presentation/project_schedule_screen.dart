@@ -12,7 +12,10 @@ import 'package:schedule_board/schedule_board.dart';
 
 import '../../../core/calendar/calendar_uid.dart';
 import '../../../core/failure/problem_report.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/list_detail_route.dart' show openRecordFrom;
+import '../../../core/navigation/routes.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/shortcuts/app_shortcuts.dart';
 import '../../../core/shortcuts/shortcut_scope.dart';
@@ -123,13 +126,16 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
         body: AsyncReadBody<ProjectSchedule>(
           value: read,
           onRetry: () => ref.invalidate(projectScheduleProvider(key)),
-          data: (schedule) => schedule.tasks.isEmpty
-              ? EmptyState(
-                  key: const ValueKey('project-schedule-none'),
-                  icon: Icons.view_timeline_outlined,
-                  title: l10n.projectScheduleNone,
-                )
-              : _chart(schedule, board),
+          data: (schedule) => _underMilestones(
+            schedule,
+            schedule.tasks.isEmpty
+                ? EmptyState(
+                    key: const ValueKey('project-schedule-none'),
+                    icon: Icons.view_timeline_outlined,
+                    title: l10n.projectScheduleNone,
+                  )
+                : _chart(schedule, board),
+          ),
         ),
       ),
     );
@@ -157,6 +163,10 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
           itemOf: (id, placement) => _item(schedule.task(id)!, placement),
           deadline: schedule.ends,
           promised: {for (final task in schedule.tasks) task.id: ?task.promised},
+          marks: [
+            for (final m in schedule.milestones)
+              if (m.due case final due?) PlanMark(Day.fromDate(DateTime.parse(due)), m.title),
+          ],
           editing: _editing,
           onOpen: _open,
         )),
@@ -177,6 +187,39 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
           ],
         )
       : chart;
+
+  /// [body], and over it the project's milestones with their days, where it has some: the chart marks the days, here they
+  /// have their names. Each leads to the milestones on the project's page.
+  Widget _underMilestones(ProjectSchedule schedule, Widget body) {
+    final dated = [for (final m in schedule.milestones) if (m.due != null) m];
+    if (dated.isEmpty) return body;
+    final format = appFormatOf(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SingleChildScrollView(
+          key: const ValueKey('project-schedule-milestones'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.md, top: AppSpacing.sm),
+          child: Row(
+            children: [
+              for (final m in dated)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                  child: ActionChip(
+                    key: ValueKey('project-schedule-milestone-${m.id}'),
+                    label: Text([format.isoDay(m.due!), m.title].join(' · ')),
+                    onPressed: () =>
+                        openRecordFrom(context, Routes.moneyProject(widget.projectId, tab: ProjectTab.milestones)),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Expanded(child: body),
+      ],
+    );
+  }
 
   /// A finished task stays on the days it took; it is changed in its form.
   static BoardItem<ScheduleTask> _item(ScheduleTask task, Placement placement, {String detail = ''}) => BoardItem(

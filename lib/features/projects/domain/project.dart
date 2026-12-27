@@ -301,7 +301,13 @@ class ProjectBook {
 
   /// These projects with the entries of [work], which was read apart from them.
   ProjectBook withWork(ProjectBook work) =>
-      ProjectBook(projects: projects, entries: work.entries, waiting: work.waiting, lastCosts: work.lastCosts);
+      ProjectBook(
+        projects: projects,
+        entries: work.entries,
+        waiting: work.waiting,
+        lastCosts: work.lastCosts,
+        milestones: work.milestones,
+      );
 
   /// The time on [project] that does not count yet, what waits before what was returned.
   List<ProjectWaitingTime> waitingOf(String project) {

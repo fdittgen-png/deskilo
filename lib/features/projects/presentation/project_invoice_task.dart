@@ -32,7 +32,6 @@ import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart' show projectDay;
 import '../domain/project_invoice_choice.dart';
-import '../domain/project_milestone.dart';
 import '../domain/project_rules.dart';
 import '../providers/project_milestone_providers.dart';
 import '../providers/project_providers.dart';
@@ -127,6 +126,9 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     today: _today,
     milestone: widget.request.milestone,
   );
+
+  /// The titles of the project's milestones by their id, in their order.
+  Map<String, String> _milestones = const {};
 
   /// Whether the bills of the suppliers are made with the draft.
   bool _bills = true;
@@ -264,7 +266,11 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final read = ref.watch(openProjectBookProvider((workspaceId: widget.workspaceId, project: widget.project)));
+    final key = (workspaceId: widget.workspaceId, project: widget.project);
+    final read = ref.watch(openProjectBookProvider(key));
+    // #4414 kept: without the names the work stands in one group, as it does without milestones
+    final milestones = ref.watch(projectMilestonesProvider(key)).value ?? const [];
+    _milestones = {for (final m in milestones) m.id: m.title};
     // a choice that was sent and got no answer stays as it was, so that it can be sent again as the same request
     if (read.value case final book? when read.isCurrent && !identical(book, _book) && !_busy && !_unanswered) {
       _adopt(book);
@@ -331,12 +337,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     final digits = Currencies.minorDigits(format.currencyCode);
     final people = project == null ? const ProjectPeopleShown() : watchProjectPeople(ref, l10n, _book, project);
     final choice = _choice;
-    final key = (workspaceId: widget.workspaceId, project: widget.project);
-    // #4414 kept: without the names the work stands in one group, as it does without milestones
-    final milestones = {
-      for (final m in ref.watch(projectMilestonesProvider(key)).value ?? const <ProjectMilestone>[]) m.id: m.title,
-    };
-    final groups = choice.nowBy(milestones.keys);
+    final groups = choice.nowBy(_milestones.keys);
     String line(ProjectEntry e) =>
         projectEntryLine(l10n, format, calendar, e, contacts.suppliers[e.supplier], who: people.whoDoes(l10n, e));
     Widget offered(ProjectEntry e) => ProjectChoiceLine(
@@ -361,7 +362,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
             onChanged: (on) => _tick(_choice.withAll(ticked: on)),
           ),
         for (final (:milestone, :work) in groups) ...[
-          if (groups.length > 1 || milestone != null) heading(milestones[milestone] ?? l10n.projectMilestoneNone),
+          if (groups.length > 1 || milestone != null) heading(_milestones[milestone] ?? l10n.projectMilestoneNone),
           for (final e in work) offered(e),
         ],
         if (choice.later.isNotEmpty) heading(l10n.projectsSalesPlanned),

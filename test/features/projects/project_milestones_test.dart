@@ -43,6 +43,7 @@ Future<_Door> _open(
   WidgetTester tester, {
   Size size = _wide,
   bool on = true,
+  String part = 'milestones',
   _Door? door,
   Locale locale = const Locale('en'),
 }) async {
@@ -50,7 +51,7 @@ Future<_Door> _open(
   await pumpProjects(
     tester,
     shown,
-    at: '${Routes.moneyProjects}/$_p?part=milestones',
+    at: '${Routes.moneyProjects}/$_p?part=$part',
     size: size,
     locale: locale,
     features: {
@@ -219,5 +220,59 @@ void main() {
     final door = await _open(tester, on: false);
     expect(find.text('Milestones'), findsNothing);
     expect(door.callsOf('milestones'), isEmpty);
+  });
+
+  testWidgets('the overview says how much is delivered and what comes next', (tester) async {
+    await _open(tester, part: 'overview', size: _phone);
+    expect(find.text('20 % delivered'), findsOneWidget);
+    expect(tester.widget<LinearProgressIndicator>(_key('project-delivered')).value, 0.2);
+    expect(find.textContaining('Next milestone: First workshop'), findsOneWidget);
+  });
+
+  testWidgets('without the function the overview says neither', (tester) async {
+    await _open(tester, part: 'overview', on: false);
+    expect(find.byKey(const ValueKey('project-figures')), findsOneWidget);
+    expect(_key('project-delivered'), findsNothing);
+    expect(find.textContaining('Next milestone'), findsNothing);
+  });
+
+  testWidgets('new time names a milestone, and under a price whether it is invoiced beside it', (tester) async {
+    final door = await _open(tester);
+    await _press(tester, 'milestone-menu-$_plan');
+    await _press(tester, 'milestone-$_plan-archive');
+    await _open(tester, part: 'overview', door: door);
+    await _press(tester, 'project-add-time');
+    await _press(tester, 'project-field-milestone');
+    expect(find.text('Without a milestone'), findsWidgets);
+    expect(find.textContaining('Rooms planned'), findsNothing, reason: 'an archived one takes no work');
+    await tester.tap(find.text('First workshop').last);
+    await settle(tester);
+    expect(find.text('Invoice it beside the price'), findsOneWidget);
+    await _press(tester, 'project-field-milestone-extra');
+    await _type(tester, 'project-field-label', 'Extra chairs');
+    await _type(tester, 'project-field-minutes', '1:00');
+    await _type(tester, 'project-field-sell', '60');
+    await _press(tester, 'project-editor-save');
+    final (_, sent) = door.calls.lastWhere((c) => c.$1 == 'add');
+    expect((sent['milestone'], sent['extra']), (_workshop, true));
+  });
+
+  testWidgets('an entry that stands is put under a milestone, and a refusal keeps the form', (tester) async {
+    final door = await _open(tester, part: 'work');
+    final choose = find.byWidgetPredicate(
+      (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('project-entry-milestone-'),
+    );
+    await tester.ensureVisible(choose.first);
+    await tester.pumpAndSettle();
+    await tester.tap(choose.first);
+    await settle(tester);
+    await _press(tester, 'project-field-milestone');
+    await tester.tap(find.text('First workshop').last);
+    await settle(tester);
+    door.answers['set_milestone'] = const {};
+    await _press(tester, 'entry-milestone-save');
+    final (_, sent) = door.calls.lastWhere((c) => c.$1 == 'set_milestone');
+    expect(sent['milestone'], _workshop);
+    expect(_key('entry-milestone-save'), findsNothing);
   });
 }
