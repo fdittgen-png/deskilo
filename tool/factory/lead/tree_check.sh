@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # tree_check.sh <int sha> <item sha> <merged sha> <round>: Asked by
 # merge_item_regen.sh before it pushes to int, only for merges of the queue (TREE_CHECK is set there).
-# When int holds commits that touch lib/, test/ or supabase/ and that the green run of the item did not contain, the merged
+# When int holds commits that the green run of the item did not contain, whatever they touch, the merged
 # commit runs the source rules and the test files the item itself adds or changes (at most five) before it is pushed.
 #   TC_NAME  the item's name    TC_RUN  its green run    TC_NO_FREEZE=1  a trial by hand: do not ask whether int is frozen
 # Prints one line that begins with TREE-CHECK, last. Exit: 0 push it, 1 red, 75 no verdict (the item stays READY).
@@ -23,7 +23,9 @@ cd "${FACTORY_ROOT:-$HOME/orgcowrk}" || end "NO VERDICT" "no repository" 75
 T=""
 [ -n "${TC_RUN:-}" ] && T=$(gh run view "$TC_RUN" --json headSha --jq .headSha 2>/dev/null)
 [ -n "$T" ] && { git cat-file -e "$T^{commit}" 2>/dev/null || git fetch -q origin "$T" 2>/dev/null; }
-code=(lib test supabase ':(exclude)supabase/APPLIED.sha256')   # that list only records what the reference project has applied
+# Everything counts, because the source rules read workflows, the wiki and the tools as well. Left out is only what the step
+# after a merged batch writes by itself: the list of the migrations applied to the reference project, and the dictionary.
+code=(. ':(exclude)supabase/APPLIED.sha256' ':(exclude)docs/database')
 if [ -n "$T" ] && git cat-file -e "$T^{commit}" 2>/dev/null; then
   new=$(git rev-list --no-merges --full-history "$T..$I" -- "${code[@]}" | wc -l | tr -d ' ')
   # The bridge onto master brings a batch as one new commit with the content int had already: no difference, no check.
