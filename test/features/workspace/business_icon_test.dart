@@ -4,7 +4,7 @@
 import 'dart:typed_data';
 
 import 'package:deskilo/core/demo/seed/demo_logo.dart';
-import 'package:deskilo/core/ui/me_kit/business_icon.dart';
+import 'package:deskilo/core/ui/business_icon.dart';
 import 'package:deskilo/core/ui/me_kit/me_face.dart';
 import 'package:deskilo/core/ui/me_kit/me_peek.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
@@ -12,13 +12,16 @@ import 'package:deskilo/features/directory/presentation/messenger/conversation_f
 import 'package:deskilo/features/workspace/application/set_workspace_emblem.dart';
 import 'package:deskilo/features/workspace/application/workspace_symbol.dart';
 import 'package:deskilo/features/workspace/domain/workspace_branding.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/business_icon_tile.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/workspace_avatar.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 
 /// The outermost decorated ground below [face]: what a person sees of its shape.
 BoxDecoration shapeOf(WidgetTester tester, Finder face) => tester
@@ -97,8 +100,11 @@ void main() {
     final repo = FakeWorkspaceRepository.withWorkspace();
     repo.emblems[repo.workspaces.first.id] = Uint8List.fromList('no picture'.codeUnits);
     await tester.pumpWidget(pageOf(repo, [WorkspaceAvatar(workspace: repo.workspaces.first)]));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
-    await tester.pumpAndSettle();
+    await untilRealAndPumped(
+      tester,
+      () => tester.any(find.byKey(const ValueKey('business-icon-letters'))),
+      what: 'the letters stand where the picture cannot be read',
+    );
     tester.takeException();
     expect(find.byKey(const ValueKey('business-icon-letters')), findsOneWidget);
   });
@@ -131,7 +137,7 @@ void main() {
         BusinessFace(id: 'e', name: 'Studio Sud', here: true, size: 24),
       ]),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(tester.takeException(), isNull);
     final icons = tester.widgetList<BusinessIcon>(find.byType(BusinessIcon)).toList();
     expect(find.text('X'), findsOneWidget);
@@ -139,6 +145,27 @@ void main() {
     expect(find.text('با'), findsNothing, reason: 'two Arabic initials do not join into a word');
     expect([find.text('SN').evaluate().length, find.text('SS').evaluate().length], [1, 1]);
     expect(icons, hasLength(5));
+  });
+
+  testWidgets('the icon is chosen from its row; nobody without the right sees the row', (tester) async {
+    final repo = FakeWorkspaceRepository.withWorkspace();
+    await tester.pumpWidget(pageOf(repo, const [BusinessIconTile()]));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('business-icon-tile')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BusinessIconEditor), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('business-icon-done')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BusinessIconEditor), findsNothing);
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [...standardTestOverrides(workspace: repo), myPermissionsProvider.overrideWithValue(const {})],
+        child: const MaterialApp(home: Scaffold(body: BusinessIconTile())),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('business-icon-tile')), findsNothing);
   });
 
   testWidgets('a screen reader says the name once', (tester) async {

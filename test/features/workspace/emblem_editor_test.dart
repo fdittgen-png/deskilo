@@ -67,26 +67,18 @@ void main() {
     await tester.runAsync(() async => source = await _png(900));
     final workspace = await _pump(tester, picked: source);
 
-    // The re-draw goes through the engine's codec, which does not run
-    // under fake async — the seat-photo lesson again (#618).
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('emblem-pick')));
-      // Poll the observable result, never a fixed delay (#1334): the
-      // codec takes as long as the machine takes.
-      final use = find.byKey(const ValueKey('picture-section-use'));
-      for (var turn = 0; turn < 200 && !tester.any(use); turn++) {
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      await tester.pump(const Duration(seconds: 1));
-      expect(workspace.emblems['ws-1'], isNull, reason: 'nothing is stored before the square is set');
-      await tester.tap(use);
-      await tester.pump();
-      await untilReal(
-        () => workspace.emblems['ws-1'] != null,
-        what: 'the emblem was decoded, re-drawn and stored',
-      );
-    });
+    // The picture is read and re-drawn by the engine's codec, in real time.
+    await tester.tap(find.byKey(const ValueKey('emblem-pick')));
+    final use = find.byKey(const ValueKey('picture-section-use'));
+    await untilRealAndPumped(tester, () => tester.any(use), what: 'the square of the picture is asked for');
+    await tester.pumpAndSettle();
+    expect(workspace.emblems['ws-1'], isNull, reason: 'nothing is stored before the square is set');
+    await tester.tap(use);
+    await untilRealAndPumped(
+      tester,
+      () => workspace.emblems['ws-1'] != null,
+      what: 'the emblem was decoded, re-drawn and stored',
+    );
     await tester.pumpAndSettle();
 
     final stored = workspace.emblems['ws-1'];

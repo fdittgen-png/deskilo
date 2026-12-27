@@ -11,10 +11,9 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/business_icon.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
-import '../../../../core/ui/me_kit/business_icon.dart';
-import '../../../../core/ui/me_kit/me_face.dart';
 import '../../application/workspace_symbol.dart';
 import '../../domain/workspace_branding.dart';
 import '../../providers/workspace_providers.dart';
@@ -118,8 +117,8 @@ class _SymbolEditorState extends ConsumerState<SymbolEditor> {
               // the letters and the colour as they are chosen, before they are saved
               ListenableBuilder(
                 listenable: _text,
-                builder: (context, _) => MeFace.business(
-                  workspace.name,
+                builder: (context, _) => BusinessIcon(
+                  name: workspace.name,
                   hue: Color(parseHexColor(_colour)!),
                   letters: _text.text.trim().isEmpty ? null : _text.text.trim().toUpperCase(),
                   size: 48,

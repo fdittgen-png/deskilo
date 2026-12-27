@@ -15,6 +15,9 @@ import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 /// couple is the unit the owner thinks in; two unrelated entries were
 /// two chances to bill real people from the wrong one.
 class WorkspacePairCard extends StatelessWidget {
+  /// The icon of one side of a pair, and of a business that stands alone beside the pairs.
+  static Widget faceOf(Workspace side) => WorkspaceAvatar(workspace: side);
+
   const WorkspacePairCard({
     super.key,
     required this.dev,
@@ -65,7 +68,7 @@ class WorkspacePairCard extends StatelessWidget {
         title: dev.name,
         hue: hue,
         open: active,
-        face: WorkspaceAvatar(workspace: dev),
+        face: faceOf(dev),
         lines: [
           if (roleLabel case final role?) Text(role),
           MeChips(

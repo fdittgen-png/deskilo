@@ -3,7 +3,7 @@
 // A workspace's symbol: one or two letters on a colour, unique as a
 // pair. A taken pair is refused with the advice to change colour or use a
 // photo.
-import 'package:deskilo/core/ui/me_kit/business_icon.dart';
+import 'package:deskilo/core/ui/business_icon.dart';
 import 'package:deskilo/features/workspace/domain/workspace_branding.dart';
 import 'package:deskilo/features/workspace/presentation/screens/colours_screen.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/workspace_avatar.dart';

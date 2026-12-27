@@ -4,7 +4,7 @@
 // it has in the rest of Me, so a place the person belongs to is known again among those they only look at.
 import 'package:flutter/material.dart';
 
-import '../../../core/ui/me_kit/business_icon.dart';
+import '../../../core/ui/business_icon.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/presentation/business_kind_names.dart';

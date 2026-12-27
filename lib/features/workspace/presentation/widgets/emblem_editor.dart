@@ -19,6 +19,7 @@ import '../../../../core/images/emblem_bytes.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../application/set_workspace_emblem.dart';
 import '../../providers/workspace_providers.dart';
@@ -53,8 +54,8 @@ class _EmblemEditorState extends ConsumerState<EmblemEditor> {
     final ui.Image picture;
     try {
       picture = await pictureOf(bytes);
-    } on EmblemException {
-      // trace-exempt: a stated refusal the member reads.
+    } on EmblemException catch (e, st) {
+      TraceLogger.instance.warn('workspace', 'picture refused: ${e.refusal.name}', error: e, stackTrace: st);
       if (mounted) AppSnack.error(context, context.l10n.emblemNotAnImage);
       return null;
     }

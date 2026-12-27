@@ -5,23 +5,38 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../text/initials.dart';
-import 'me_tokens.dart';
+import '../text/initials.dart';
+import '../theme/app_radius.dart';
+import '../theme/entity_hues.dart';
+
+/// Shows the business [id] that [installation] named, for a page that knows no more of it than that.
+typedef BusinessIconOf =
+    Widget Function({required String id, required String name, required String installation, required double size});
+
+/// The letters of its name, until the app puts in the icon the business chose: a feature that shows businesses need not
+/// know where the choice is kept.
+final businessIconOfProvider = Provider<BusinessIconOf>(
+  (ref) => ({required id, required name, required installation, required size}) =>
+      BusinessIcon(id: id, name: name, size: size),
+  name: 'businessIconOfProvider',
+);
 
 /// The one drawing of a business: its picture, else the letters it chose, else the first letters of its name.
 class BusinessIcon extends StatelessWidget {
   const BusinessIcon({
     super.key,
     required this.name,
-    required this.hue,
+    this.id = '',
+    this.hue,
     this.letters,
     this.picture,
-    this.size = MeLayout.faceSize,
+    this.size = _usual,
   });
 
-  /// How round its corners are, as a share of it: a fixed corner would make a circle of a small one.
-  static const double _corner = 0.28;
+  /// How large it is in a list.
+  static const double _usual = 40;
 
   /// How tall its letters are, as a share of it; a small one needs them larger to be read.
   static const double _letters = 0.35, _smallLetters = 0.45, _small = 32;
@@ -31,8 +46,14 @@ class BusinessIcon extends StatelessWidget {
 
   final String name;
 
-  /// The colour of the business, the ground of its letters.
-  final Color hue;
+  /// Its id, which gives it a colour where it chose none.
+  final String id;
+
+  /// The colour of the business, the ground of its letters; null for the one of its [id].
+  final Color? hue;
+
+  /// The corners of an icon of [size], for what is drawn in its place.
+  static BorderRadius cornersOf(double size) => AppRadius.iconOf(size);
 
   /// The one or two letters it chose with that colour; null for the first letters of its name.
   final String? letters;
@@ -40,9 +61,6 @@ class BusinessIcon extends StatelessWidget {
   /// The bytes of its picture; null or empty while there is none.
   final Uint8List? picture;
   final double size;
-
-  /// The corners of an icon of [size], for what is drawn in its place.
-  static BorderRadius cornersOf(double size) => BorderRadius.circular(size * _corner);
 
   /// The letters as they are drawn: two Arabic ones stand apart, as initials do, instead of growing into a word.
   String get _shown {
@@ -54,13 +72,14 @@ class BusinessIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = MeTokens.of(context), corners = cornersOf(size), picture = this.picture;
-    final edge = Border.all(color: Theme.of(context).colorScheme.outline);
+    final theme = Theme.of(context), colours = theme.colorScheme, corners = cornersOf(size), picture = this.picture;
+    final edge = Border.all(color: colours.outline);
+    final hues = theme.brightness == Brightness.dark ? EntityHues.dark : EntityHues.light;
     final lettered = Container(
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: hue, borderRadius: corners, border: edge),
+      decoration: BoxDecoration(color: hue ?? hues[EntityHues.indexOf(id.split(':').last)], borderRadius: corners, border: edge),
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(
@@ -68,9 +87,10 @@ class BusinessIcon extends StatelessWidget {
           key: const ValueKey('business-icon-letters'),
           textScaler: TextScaler.noScaling,
           maxLines: 1,
-          style: Theme.of(context).textTheme.labelLarge?.meSelected.copyWith(
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
             // the colours a business can choose are the same in the light and in the dark, and all of them carry white
-            color: letters == null ? t.surface : Colors.white,
+            color: letters == null ? colours.surface : Colors.white,
             fontSize: size * (size < _small ? _smallLetters : _letters),
           ),
         ),
@@ -94,7 +114,7 @@ class BusinessIcon extends StatelessWidget {
                   : Container(
                       width: size,
                       height: size,
-                      decoration: BoxDecoration(color: t.surface, borderRadius: corners),
+                      decoration: BoxDecoration(color: colours.surface, borderRadius: corners),
                       // the edge is drawn over the picture, which may fill the square to its rim
                       foregroundDecoration: BoxDecoration(borderRadius: corners, border: edge),
                       clipBehavior: Clip.antiAlias,

@@ -5,8 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/ui/me_kit/me_face.dart';
-import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../../core/ui/business_icon.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_branding.dart';
 import '../../providers/workspace_providers.dart';
@@ -22,9 +21,10 @@ class WorkspaceAvatar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final symbol = WorkspaceSymbol.of(workspace.branding);
-    return MeFace.business(
-      workspace.name,
-      hue: symbol == null ? MeTokens.of(context).sourceHueOf(workspace.id) : Color(symbol.argb),
+    return BusinessIcon(
+      name: workspace.name,
+      id: workspace.id,
+      hue: symbol == null ? null : Color(symbol.argb),
       letters: symbol?.text,
       picture: ref.watch(workspaceEmblemOfProvider(workspace.id)).value,
       size: radius * 2,
@@ -40,7 +40,7 @@ class BusinessFace extends ConsumerWidget {
     required this.id,
     required this.name,
     required this.here,
-    this.size = MeLayout.faceSize,
+    this.size = 40,
   });
 
   /// Its id, alone or behind the installation it is on.
@@ -55,7 +55,7 @@ class BusinessFace extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final plain = MeFace.business(name, hue: MeTokens.of(context).sourceHueOf(id), size: size);
+    final plain = BusinessIcon(name: name, id: id, size: size);
     if (!here) return plain;
     final local = id.split(':').last;
     final own = ref.watch(

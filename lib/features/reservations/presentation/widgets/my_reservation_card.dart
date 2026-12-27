@@ -19,6 +19,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/business_icon.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
@@ -26,8 +27,6 @@ import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/presentation/widgets/workspace_avatar.dart';
-import '../../../workspace/providers/operation_context_providers.dart';
 import '../../domain/my_reservations.dart';
 import '../../domain/my_reservations_composition.dart';
 import '../../domain/own_booking_removal.dart';
@@ -383,10 +382,10 @@ class _ViewSheetState extends ConsumerState<_ViewSheet> with _Acting {
       ),
       if (zone != null) MeFact(Icons.public, l10n.myReservationsTimesIn(zone)),
       MeFact.faced(
-        BusinessFace(
+        ref.watch(businessIconOfProvider)(
           id: item.workspaceId,
           name: item.workspaceName,
-          here: ref.watch(personalContextProvider).value?.homeInstallationId == facts.entry.source,
+          installation: facts.entry.source,
           size: MeFact.faceSize,
         ),
         item.workspaceName,

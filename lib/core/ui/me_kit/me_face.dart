@@ -8,7 +8,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../../text/initials.dart';
-import 'business_icon.dart';
+import '../business_icon.dart';
 import 'me_tokens.dart';
 
 class MeFace extends StatelessWidget {

@@ -12,8 +12,9 @@ import '../../../../app/theme.dart';
 import '../../../../core/images/emblem_bytes.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/business_icon.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/me_kit/business_icon.dart';
 
 /// Asks which square of [picture] is kept; null when the person leaves without one.
 Future<SquareSection?> askPictureSection(BuildContext context, ui.Image picture) async {
@@ -42,6 +43,7 @@ Future<SquareSection?> askPictureSection(BuildContext context, ui.Image picture)
 }
 
 /// The square, what moves it, and how the icon looks with it.
+@visibleForTesting
 class PictureSectionField extends StatelessWidget {
   const PictureSectionField({super.key, required this.picture, required this.section, required this.onChange});
 
@@ -130,13 +132,11 @@ class PictureSectionField extends StatelessWidget {
           min: 1,
           max: SquareSection.closest,
           value: section.zoom,
-          semanticFormatterCallback: (zoom) => '${(zoom * 100).round()} %',
           onChanged: section.whole ? null : (zoom) => onChange((was) => was.zoomed(zoom)),
         ),
-        SwitchListTile(
+        AppSwitchRow(
           key: const ValueKey('picture-section-whole'),
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.pictureSectionWhole),
+          title: l10n.pictureSectionWhole,
           value: section.whole,
           onChanged: (whole) => onChange((was) => was.keeping(whole: whole)),
         ),

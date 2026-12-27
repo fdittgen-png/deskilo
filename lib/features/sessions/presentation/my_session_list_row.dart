@@ -20,6 +20,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/business_icon.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
@@ -27,8 +28,6 @@ import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../workspace/presentation/widgets/workspace_avatar.dart';
-import '../../workspace/providers/operation_context_providers.dart';
 import '../application/session_booking_commands.dart';
 import '../domain/my_sessions.dart';
 import '../domain/my_sessions_list.dart';
@@ -316,10 +315,10 @@ class _SessionSheetState extends ConsumerState<_SessionSheet> with _Acting {
             if (facts.leaders.isNotEmpty) MeFact(Icons.person_outline, facts.leaders),
             if (item.roomName.isNotEmpty) MeFact(Icons.meeting_room_outlined, item.roomName),
             MeFact.faced(
-              BusinessFace(
+              ref.watch(businessIconOfProvider)(
           id: item.workspaceId,
           name: item.workspaceName,
-          here: ref.watch(personalContextProvider).value?.homeInstallationId == entry.source,
+          installation: entry.source,
           size: MeFact.faceSize,
         ),
               item.workspaceName,

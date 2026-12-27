@@ -30,7 +30,6 @@ import '../../../workspace/domain/workspace_overview.dart';
 import '../../../workspace/presentation/member_admin_actions.dart';
 import '../../../workspace/presentation/member_labels.dart';
 import '../../../workspace/presentation/widgets/application_requests_entry.dart';
-import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/pair_card.dart';
 import '../widgets/platform_tools_entries.dart';
@@ -76,7 +75,7 @@ class ProfilesScreen extends ConsumerWidget {
             title: workspace.name,
             hue: hue,
             open: isActive,
-            face: WorkspaceAvatar(workspace: workspace),
+            face: WorkspacePairCard.faceOf(workspace),
             lines: [
               Text([
                 if (member != null) memberRoleLabel(l10n, member),
