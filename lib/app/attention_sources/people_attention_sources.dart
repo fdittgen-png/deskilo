@@ -11,10 +11,10 @@ import '../../features/money/domain/billing_party_link.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/profile/application/privacy_admin.dart';
 import '../../features/workspace/domain/attention.dart';
+import '../../features/workspace/domain/waiting_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
-import '../../features/workspace/providers/attention_sources.dart';
-import '../../features/workspace/providers/workspace_providers.dart';
+import '../../features/workspace/providers/figured_attention_source.dart';
 
 /// The people's sources, in the order lib/app registers them.
 final peopleAttentionSources = [
@@ -30,53 +30,52 @@ final peopleAttentionSources = [
 /// The page's address lies under the members' pages, whose door asks for
 /// managing the members, so the line asks for that as well as the privacy
 /// right: it never leads someone to a page that sends them back.
-final _rightsRequestsAttention = AttentionSource(
+final _rightsRequestsAttention = figuredAttentionSource(
   id: 'rightsRequests',
-  feature: WorkspaceFeature.memberDataExport,
+  features: const [WorkspaceFeature.memberDataExport],
   permissions: const {
     WorkspacePermission.managePrivacy,
     WorkspacePermission.manageMembers,
   },
   reads: [workspaceRightsRequestsProvider],
-  lines: (ref) async {
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
+  single: (ref, workspaceId) async {
     final open = [
-      for (final r in await ref.watch(
-        workspaceRightsRequestsProvider(id).future,
-      ))
+      for (final r in await ref.watch(workspaceRightsRequestsProvider(workspaceId).future))
         if (r.status == 'received' || r.status == 'extended') r,
     ];
-    if (open.isEmpty) return const [];
-    return [
+    return WaitingFigure(
+      count: open.length,
+      since: oldestOf([for (final r in open) r.receivedAt]),
+      due: oldestOf([for (final r in open) r.answerBy]),
+    );
+  },
+  lines: (_) => (figure) => [
+    if (figure.count > 0)
       Attention(
         kind: AttentionKind.person,
         subject: 'rightsRequests',
         action: AttentionAction.answerRightsRequests,
-        count: open.length,
+        count: figure.count,
         route: '/members/privacy',
-        waitingSince: oldestOf([for (final r in open) r.receivedAt]),
-        dueOn: oldestOf([for (final r in open) r.answerBy]),
+        waitingSince: figure.since,
+        dueOn: figure.due,
       ),
-    ];
-  },
+  ],
 );
 
 /// The links other businesses asked of this one and nobody has confirmed or
 /// refused: a customer's, and a teacher's or a supplier's, the two lists of
 /// the business links page, counted together because one page answers both.
 /// For whoever may answer them, which is who may open that page.
-final _linkRequestsAttention = AttentionSource(
+final _linkRequestsAttention = figuredAttentionSource(
   id: 'linkRequests',
   permissions: const {WorkspacePermission.manageMembers},
   reads: [askedBillingPartyLinksProvider, askedPartyLinksProvider],
-  lines: (ref) async {
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
+  single: (ref, workspaceId) async {
     // Both lists are read at once; either failing is this part not read.
     final (customers, parties) = await (
-      ref.watch(askedBillingPartyLinksProvider(id).future),
-      ref.watch(askedPartyLinksProvider(id).future),
+      ref.watch(askedBillingPartyLinksProvider(workspaceId).future),
+      ref.watch(askedPartyLinksProvider(workspaceId).future),
     ).wait;
     final asked = [
       for (final l in customers)
@@ -84,16 +83,17 @@ final _linkRequestsAttention = AttentionSource(
       for (final l in parties)
         if (l.state == BillingPartyLinkState.requested) l.requestedAt,
     ];
-    if (asked.isEmpty) return const [];
-    return [
+    return WaitingFigure(count: asked.length, since: oldestOf(asked));
+  },
+  lines: (_) => (figure) => [
+    if (figure.count > 0)
       Attention(
         kind: AttentionKind.person,
         subject: 'linkRequests',
         action: AttentionAction.answerLinkRequests,
-        count: asked.length,
+        count: figure.count,
         route: '/settings/customer-links',
-        waitingSince: oldestOf(asked),
+        waitingSince: figure.since,
       ),
-    ];
-  },
+  ],
 );

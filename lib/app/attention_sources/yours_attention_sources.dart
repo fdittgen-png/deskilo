@@ -20,9 +20,11 @@ import '../../features/sessions/domain/session_booking.dart'
     show SessionBookingState;
 import '../../features/sessions/providers/session_booking_providers.dart';
 import '../../features/workspace/domain/attention.dart';
+import '../../features/workspace/domain/waiting_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/attention_sources.dart';
+import '../../features/workspace/providers/figured_attention_source.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../routes/me_adapters.dart' show personalShellAddressOf;
 
@@ -52,42 +54,36 @@ String _personalAddress(Ref ref, String legacy) =>
 ///
 /// Whoever may book a class may take one, which is who the classes page
 /// lets in.
-final _placeOffersAttention = AttentionSource(
+final _placeOffersAttention = figuredAttentionSource(
   id: 'placeOffers',
-  feature: WorkspaceFeature.sessions,
+  features: const [WorkspaceFeature.sessions],
   permissions: const {WorkspacePermission.makeReservations},
   reads: [myMemberProvider, memberSessionBookingsProvider],
-  lines: (ref) async {
+  // The bookings are read up to 1,000: above that the server's figure is the right one.
+  single: (ref, workspaceId) async {
     final now = ref.watch(clockProvider).now();
-    final (workspaceId, member) = await (
-      currentWorkspaceId(ref),
-      ref.watch(myMemberProvider.future),
-    ).wait;
-    if (workspaceId == null || member == null) return const [];
+    final member = await ref.watch(myMemberProvider.future);
+    if (member == null) return WaitingFigure.none;
     final bookings = await ref.watch(
-      memberSessionBookingsProvider((
-        workspaceId: workspaceId,
-        memberId: member.id,
-      )).future,
+      memberSessionBookingsProvider((workspaceId: workspaceId, memberId: member.id)).future,
     );
     final until = [
       for (final b in bookings)
-        if (b.state == SessionBookingState.offered &&
-            (b.offeredUntil?.isAfter(now) ?? false))
-          b.offeredUntil,
+        if (b.state == SessionBookingState.offered && (b.offeredUntil?.isAfter(now) ?? false)) b.offeredUntil,
     ];
-    if (until.isEmpty) return const [];
-    return [
+    return WaitingFigure(count: until.length, due: oldestOf(until));
+  },
+  lines: (_) => (figure) => [
+    if (figure.count > 0)
       Attention(
         kind: AttentionKind.yours,
         subject: 'placeOffers',
         action: AttentionAction.takeOfferedPlaces,
-        count: until.length,
+        count: figure.count,
         route: Routes.sessionBooking,
-        dueOn: oldestOf(until),
+        dueOn: figure.due,
       ),
-    ];
-  },
+  ],
 );
 
 /// The bookings this device sent in this business whose answer it never

@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../net/net_timeouts.dart';
 import '../trace/timings/timing_hooks.dart';
 import '../trace/timings/timing_recorder.dart' show TimingKind;
+import 'own_writes.dart';
 
 /// Never follow a redirect carrying any installation's key or bearer elsewhere.
 class OriginOnlyClient extends http.BaseClient {
@@ -17,8 +18,10 @@ class OriginOnlyClient extends http.BaseClient {
     }
     request.followRedirects = false;
     final recorder = TimingHooks.recorder;
-    if (recorder == null) return inner.send(request).timeout(NetTimeouts.request);
-    return _timed(request, recorder.now());
+    final sent = recorder == null
+        ? inner.send(request).timeout(NetTimeouts.request)
+        : _timed(request, recorder.now());
+    return ownWrites.tell(request.method, request.url, sent);
   }
 
   // #4731 T2: while form timings are on, how long the server took to answer (its headers), named by its function or table.
