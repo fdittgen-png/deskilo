@@ -10,7 +10,6 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
-import 'package:deskilo/features/money/domain/lease_use.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/room_rental.dart';

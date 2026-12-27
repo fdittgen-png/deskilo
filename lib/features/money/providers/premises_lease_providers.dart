@@ -8,7 +8,6 @@ import '../application/lease_commands.dart';
 import '../data/supabase_lease_commitment_repository.dart';
 import '../data/supabase_premises_lease_repository.dart';
 import '../domain/lease_commitment.dart';
-import '../domain/lease_use.dart';
 import '../domain/premises_lease.dart';
 import 'credit_providers.dart';
 import 'recorded_suppliers.dart';

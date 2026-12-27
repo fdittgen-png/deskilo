@@ -9,7 +9,6 @@ import 'package:deskilo/core/demo/seed/demo_lease_seed.dart';
 import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
-import 'package:deskilo/features/money/domain/lease_use.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
 import 'package:deskilo/features/money/presentation/widgets/lease_date_button.dart';
 import 'package:deskilo/features/money/presentation/widgets/premises_lease_after.dart';
