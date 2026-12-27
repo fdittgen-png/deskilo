@@ -176,7 +176,7 @@ void main() {
     );
     expect(doc.one('P_13_9'), '100.00');
     expect(doc.one('P_12'), 'np II');
-    expect(doc.one('P_18'), '2');
+    expect(doc.one('P_18'), '1', reason: 'the customer owes the VAT, and the printed invoice says so');
     expect(doc.one('KodUE'), 'DE');
     expect(doc.one('NrVatUE'), '123456789');
   });
