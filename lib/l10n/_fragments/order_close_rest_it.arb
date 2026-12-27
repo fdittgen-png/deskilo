@@ -16,5 +16,8 @@
   "orderRestRefusedCancelled": "L’ordine è annullato: non c’è un resto da chiudere.",
   "orderRestRefusedInvoiced": "Tutto l’ordine è fatturato, perciò conserva il suo resto.",
   "orderRestRefusedAdvance": "Il cliente ha versato in anticipo {amount} in più del costo della merce consegnata. Rimborsi prima la differenza.",
-  "orderEventClosed": "Resto chiuso"
+  "orderEventClosed": "Resto chiuso",
+  "orderRestTotalNow": "Totale attuale dell’ordine: {amount}",
+  "orderRestTotalAfter": "Totale dopo la chiusura: {amount}",
+  "orderRestTotalChanged": "L’ordine è cambiato nel frattempo, quindi non è stato chiuso nulla. Controlli il nuovo totale e confermi di nuovo."
 }

@@ -2,6 +2,7 @@
 //
 // The page of the kinds of delivery charge: who may change them, what a save sends, and where a refusal stands.
 import 'package:deskilo/app/master_data/master_data_kinds.dart';
+import 'package:deskilo/features/money/domain/charge_code.dart';
 import 'package:deskilo/features/money/presentation/screens/charge_codes_screen.dart';
 import 'package:deskilo/features/money/providers/charge_code_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
@@ -12,6 +13,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -79,6 +81,51 @@ void main() {
     expect((saved.label, saved.vatRateId, saved.auto, saved.amountMinor, saved.freeFromMinor, saved.active),
         ('Handling', 'r-55', true, 750, 20000, true));
     expect(find.byKey(const ValueKey('charge-code-open-HANDLING')), findsOneWidget);
+  });
+
+  testWidgets('one with a rate of its own belongs to the goods until it is made a service of its own', (tester) async {
+    final codes = InMemoryChargeCodes.starter();
+    await _pump(tester, codes);
+    ChargeCode packing() => codes.codes.singleWhere((c) => c.code == 'PACKING');
+    await _tap(tester, 'charge-code-open-PACKING');
+    expect(find.byKey(const ValueKey('charge-code-with')), findsNothing, reason: 'one that follows the goods has no choice');
+    await _tap(tester, 'charge-code-vat');
+    await _tap(tester, 'charge-code-vat-own');
+    await _tap(tester, 'charge-code-rate');
+    await _tap(tester, 'charge-code-rate-r-55');
+    expect(find.text(_en.chargeCodeWithGoods), findsOneWidget);
+    expect(find.text(_en.chargeCodeWithHint), findsOneWidget);
+    await _tap(tester, 'charge-code-with');
+    await _tap(tester, 'charge-code-with-service');
+    await _tap(tester, 'charge-code-save');
+    expect((packing().goesWith, packing().toWire()['vat_with']), (ChargeGoesWith.service, 'service'));
+
+    // back to the rates of the goods: the choice is gone, also when a rate of its own comes back
+    await _tap(tester, 'charge-code-open-PACKING');
+    expect(find.text(_en.chargeCodeWithService), findsOneWidget);
+    await _tap(tester, 'charge-code-vat');
+    await _tap(tester, 'charge-code-vat-follow');
+    await _tap(tester, 'charge-code-vat');
+    await _tap(tester, 'charge-code-vat-own');
+    expect(find.text(_en.chargeCodeWithGoods), findsOneWidget);
+    await _tap(tester, 'charge-code-vat');
+    await _tap(tester, 'charge-code-vat-follow');
+    await _tap(tester, 'charge-code-save');
+    expect((packing().goesWith, packing().toWire().containsKey('vat_with')), (ChargeGoesWith.goods, false));
+  });
+
+  testWidgets('a choice the server refuses is said at its field', (tester) async {
+    final codes = InMemoryChargeCodes.starter();
+    await _pump(tester, codes);
+    await _tap(tester, 'charge-code-open-PACKING');
+    await _tap(tester, 'charge-code-vat');
+    await _tap(tester, 'charge-code-vat-own');
+    await _tap(tester, 'charge-code-rate');
+    await _tap(tester, 'charge-code-rate-r-55');
+    codes.failNext = const PostgrestException(message: 'refused', code: 'DKQ06', details: 'vat_with');
+    await _tap(tester, 'charge-code-save');
+    expect(find.descendant(of: find.byKey(const ValueKey('charge-code-with')), matching: find.text(_en.chargeCodeWithInvalid)), findsOneWidget);
+    expect(codes.codes.singleWhere((c) => c.code == 'PACKING').vatRateId, isNull);
   });
 
   testWidgets('one is switched off at the revision it was read, and its code stays', (tester) async {

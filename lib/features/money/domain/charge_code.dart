@@ -5,6 +5,20 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+/// What a delivery charge is for the VAT: part of the price of the goods it goes with, or a service of its own.
+enum ChargeGoesWith {
+  goods('goods'),
+  service('service');
+
+  const ChargeGoesWith(this.wire);
+
+  /// The word the server keeps it by.
+  final String wire;
+
+  /// The one [word] names; null for any other word and for none.
+  static ChargeGoesWith? of(Object? word) => values.where((v) => v.wire == word).firstOrNull;
+}
+
 /// One charge code, as `charge_codes_v1` reads it and `save_charge_code_v1` takes it.
 @immutable
 class ChargeCode {
@@ -14,6 +28,7 @@ class ChargeCode {
     this.id,
     this.revision,
     this.vatRateId,
+    this.goesWith = ChargeGoesWith.goods,
     this.auto = false,
     this.amountMinor,
     this.freeFromMinor,
@@ -26,6 +41,7 @@ class ChargeCode {
     code: r.stringOr('code'),
     label: r.stringOr('label'),
     vatRateId: r.stringOrNull('vat_rate_id'),
+    goesWith: ChargeGoesWith.of(r.stringOrNull('vat_with')) ?? ChargeGoesWith.goods,
     auto: r.stringOr('auto') == _perOrder,
     amountMinor: r.intOrNull('amount_minor'),
     freeFromMinor: r.intOrNull('free_from_minor'),
@@ -45,6 +61,12 @@ class ChargeCode {
   /// The VAT rate of its own; null: it follows the rates of the goods it goes with.
   final String? vatRateId;
 
+  /// What the charge is where it has a rate of its own; one that follows the goods always belongs to them.
+  final ChargeGoesWith goesWith;
+
+  /// What a line made from this code says it goes with; null where the code has no choice. The twin of `document_charge_choice`.
+  ChargeGoesWith? get lineGoesWith => vatRateId == null ? null : goesWith;
+
   /// Whether every delivered quote and order gets it when it is saved.
   final bool auto;
   final int? amountMinor;
@@ -61,6 +83,8 @@ class ChargeCode {
     'label': label,
     'vat_mode': vatRateId == null ? 'follow' : 'own_rate',
     'vat_rate_id': vatRateId,
+    // the choice stands only beside a rate of its own
+    'vat_with': ?lineGoesWith?.wire,
     'auto': auto ? _perOrder : 'none',
     'amount_minor': amountMinor,
     'free_from_minor': freeFromMinor,
@@ -71,6 +95,7 @@ class ChargeCode {
 /// The fields of a charge code's form, as its problems name them.
 abstract final class ChargeCodeFields {
   static const code = 'code', label = 'label', rate = 'vat_rate_id', amount = 'amount_minor', freeFrom = 'free_from_minor';
+  static const goesWith = 'vat_with';
 }
 
 /// How long the word and the name of a charge code may be, as the server takes them.
@@ -84,6 +109,7 @@ enum ChargeCodeProblem {
   codeTaken(ChargeCodeFields.code),
   labelInvalid(ChargeCodeFields.label),
   rateMissing(ChargeCodeFields.rate),
+  goesWithInvalid(ChargeCodeFields.goesWith),
   amountInvalid(ChargeCodeFields.amount),
   freeFromInvalid(ChargeCodeFields.freeFrom),
 

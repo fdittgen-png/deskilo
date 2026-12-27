@@ -45,5 +45,10 @@
   "chargeCodeRateMissing": "Scelga un’aliquota IVA in uso.",
   "chargeCodeAmountInvalid": "Questo importo non si può usare. Ne indichi uno maggiore di zero.",
   "chargeCodeStale": "Questa spesa di consegna è cambiata da quando l’ha aperta. La chiuda e la riapra; non è stato salvato nulla.",
-  "chargeCodeNotSaved": "La spesa di consegna non è stata salvata. Riprovi."
+  "chargeCodeNotSaved": "La spesa di consegna non è stata salvata. Riprovi.",
+  "chargeCodeWith": "Tipo di spesa",
+  "chargeCodeWithGoods": "Fa parte della merce",
+  "chargeCodeWithService": "Un servizio a sé",
+  "chargeCodeWithHint": "È un servizio a sé quando la merce viaggia a rischio del cliente e Lei riaddebita il trasporto esattamente al suo costo. La sua IVA attende allora il pagamento dove lo attende l’IVA dei servizi.",
+  "chargeCodeWithInvalid": "Scelga se la spesa fa parte della merce o è un servizio a sé."
 }

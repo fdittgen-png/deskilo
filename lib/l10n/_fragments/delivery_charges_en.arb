@@ -230,5 +230,25 @@
   "chargeCodeNotSaved": "The delivery charge was not saved. Try again.",
   "@chargeCodeNotSaved": {
     "description": "A delivery charge could not be saved"
+  },
+  "chargeCodeWith": "Kind of charge",
+  "@chargeCodeWith": {
+    "description": "Label of the choice what a delivery charge with a rate of its own is"
+  },
+  "chargeCodeWithGoods": "Belongs to the goods",
+  "@chargeCodeWithGoods": {
+    "description": "Choice: the charge is part of the price of the goods"
+  },
+  "chargeCodeWithService": "A service of its own",
+  "@chargeCodeWithService": {
+    "description": "Choice: the charge is a service apart from the goods"
+  },
+  "chargeCodeWithHint": "It is a service of its own when the goods travel at the customer’s risk and you pass the transport on at exactly its cost. Its VAT then waits for the payment where the VAT on services does.",
+  "@chargeCodeWithHint": {
+    "description": "Help under the choice: when a delivery charge is a service of its own, and what that means for its VAT"
+  },
+  "chargeCodeWithInvalid": "Choose whether the charge belongs to the goods or is a service of its own.",
+  "@chargeCodeWithInvalid": {
+    "description": "The server refused the choice what a delivery charge is"
   }
 }

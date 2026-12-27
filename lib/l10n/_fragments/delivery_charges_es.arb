@@ -45,5 +45,10 @@
   "chargeCodeRateMissing": "Elija un tipo de IVA en uso.",
   "chargeCodeAmountInvalid": "Este importe no se puede usar. Indique uno mayor que cero.",
   "chargeCodeStale": "Este gasto de entrega cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.",
-  "chargeCodeNotSaved": "El gasto de entrega no se guardó. Inténtelo de nuevo."
+  "chargeCodeNotSaved": "El gasto de entrega no se guardó. Inténtelo de nuevo.",
+  "chargeCodeWith": "Tipo de gasto",
+  "chargeCodeWithGoods": "Forma parte de la mercancía",
+  "chargeCodeWithService": "Un servicio propio",
+  "chargeCodeWithHint": "Es un servicio propio cuando la mercancía viaja por cuenta y riesgo del cliente y usted repercute el transporte exactamente a su coste. Su IVA espera entonces al pago allí donde lo hace el IVA de los servicios.",
+  "chargeCodeWithInvalid": "Elija si el gasto forma parte de la mercancía o es un servicio propio."
 }

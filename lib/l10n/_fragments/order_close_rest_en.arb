@@ -93,5 +93,27 @@
   "orderEventClosed": "Rest closed",
   "@orderEventClosed": {
     "description": "History of an order: its rest was closed"
+  },
+  "orderRestTotalNow": "Total of the order now: {amount}",
+  "@orderRestTotalNow": {
+    "description": "Before the rest of a sales order is closed: its total as it stands; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestTotalAfter": "Total after closing: {amount}",
+  "@orderRestTotalAfter": {
+    "description": "Before the rest of a sales order is closed: the total it will have then; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestTotalChanged": "The order changed in the meantime, so nothing was closed. Check the new total and confirm again.",
+  "@orderRestTotalChanged": {
+    "description": "The rest was not closed because the total is no longer the one that was shown"
   }
 }
