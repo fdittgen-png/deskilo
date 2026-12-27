@@ -248,6 +248,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/conversation/:conversationId', RouteClass.workspace, place: 'drawer-tab-${ShellBranch.messages}', measure: PageMeasure.reading),
   RouteRule('/res/:id', RouteClass.workspace, place: 'drawer-tab-${ShellBranch.calendar}', measure: PageMeasure.reading),
   RouteRule('/space/:kind/:id', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.reading),
+  RouteRule('/place/:kind/:id', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.reading), // the page of a place
   RouteRule('/library', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/workspace-code', RouteClass.workspace, place: 'drawer-settings', measure: PageMeasure.reading),
   RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work),

@@ -17,6 +17,8 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/place_page_button.dart';
+import '../../../../core/ui/place_use_line.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../money/domain/space_rental.dart' show RentalPlace, RentalPlaceKind;
@@ -248,6 +250,9 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
     return id == null ? null : (kind: kind, id: id);
   }
 
+  /// Whether the place has a page of its own: a chair and a parking space have none.
+  bool get _hasPage => widget.kind != SpaceKind.seat || widget.space.seat?.resourceKind == ResourceKind.room;
+
   /// The sheet's title: the scanned space's name (a double tap may open the
   /// sheet without the plan or the level, both are found from the office).
   String _title(FloorPlan? plan) {
@@ -393,8 +398,22 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
           priceLine: priceLine,
           officeId: widget.kind == SpaceKind.office ? office?.id : null,
         ),
-        if ((ref.watch(placeNoteProvider), _rentalPlace()) case (final note?, final place?))
-          note((kind: place.kind.name, id: place.id)),
+        if (_rentalPlace() case final place?) ...[
+          PlaceUseLine(
+            key: const ValueKey('place-lease'),
+            kind: PlaceUseKind.lease,
+            place: (kind: place.kind.name, id: place.id),
+          ),
+          if (_hasPage)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: PlacePageButton(
+                key: const ValueKey('space-place-page'),
+                place: (kind: place.kind.name, id: place.id),
+                onLeave: Navigator.of(context).pop,
+              ),
+            ),
+        ],
         if (wholeTarget != null)
           ...SpaceWholeSection(
             bookability: space,

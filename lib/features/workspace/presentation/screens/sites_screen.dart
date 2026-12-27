@@ -8,11 +8,14 @@ import 'dart:async';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceLegal;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/action_stopped.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/place_seams.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/parties/party_values.dart';
+import '../../../../core/places/plan_places.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -63,6 +66,15 @@ class SitesScreen extends ConsumerWidget {
   Widget _table(BuildContext context, WidgetRef ref, AsyncValue<List<Site>> sites) {
     final l10n = context.l10n;
     String address(Site s) => s.hasAddress ? s.postalBlock.replaceAll('\n', ' · ') : '';
+    final actions = [
+      if (ref.watch(placePagesProvider))
+        RecordAction<Site>(
+          id: 'place',
+          label: l10n.placePageOpen,
+          icon: Icons.place_outlined,
+          onRun: (s) => unawaited(context.push(Routes.place(PlaceKind.site.name, s.id))),
+        ),
+    ];
     return RecordsTable<Site>(
       tableId: 'sites',
       rows: sites.recordRows,
@@ -73,6 +85,7 @@ class SitesScreen extends ConsumerWidget {
       searchText: (s) => '${s.name} ${address(s)} ${s.legalId}',
       onOpen: (s) => unawaited(_editSite(context, ref, s)),
       empty: Center(child: Text(l10n.sitesEmpty, key: const ValueKey('sites-none'))),
+      rowActions: (_) => actions,
       columns: [
         RecordColumn(
           id: 'name',
@@ -95,6 +108,8 @@ class SitesScreen extends ConsumerWidget {
         key: ValueKey('site-${s.id}'),
         row: s,
         title: s.name,
+        actions: actions,
+        keyOf: (action) => ValueKey('site-${action.id}-${s.id}'),
         subtitle: [if (s.isDefault) l10n.sitesDefault, if (s.hasAddress) address(s), if (s.legalId.isNotEmpty) s.legalId]
             .join('\n'),
       ),
