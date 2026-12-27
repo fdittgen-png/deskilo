@@ -8,16 +8,19 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
-import '../../../core/places/plan_places.dart' show PlaceKind, PlaceRef;
+import '../../../core/places/plan_places.dart' show PlaceKind, PlaceRef, PlanPlace;
 import 'practitioner_engagements.dart' show EngagementChanges;
 
 /// A room of the business.
-/// #4690 -- the place a class room is: one office, desk (a table) or level of the business ([kind] is its wire name).
+/// #4690 -- the place a class room is: one office, desk (a table), level or meeting room of the business ([kind] is its wire name).
 typedef RoomPlace = PlaceRef;
 
-/// #4690 -- the kinds of place a class room may be: a whole office, table or level, never a seat (the owner, 7 Dec;
-/// the server refuses a seat since 1112).
-const Set<PlaceKind> roomPlaceKinds = {PlaceKind.office, PlaceKind.desk, PlaceKind.level};
+/// The kinds of place a class room may be: a whole room, table or floor, and of the seats only a meeting room
+/// ([mayHoldClasses]).
+const Set<PlaceKind> roomPlaceKinds = {PlaceKind.office, PlaceKind.desk, PlaceKind.level, PlaceKind.seat};
+
+/// Whether a class room may be [place]: no chair and no parking space, which the server refuses too.
+bool mayHoldClasses(PlanPlace place) => place.kind != PlaceKind.seat || place.isMeetingRoom;
 
 @immutable
 class SessionRoom {

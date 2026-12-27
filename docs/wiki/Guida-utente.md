@@ -4572,6 +4572,8 @@ Apra **Magazzino → Configurazione → Ubicazioni**. Un’ubicazione ha un live
 
 Ogni ubicazione ha un **indirizzo**, scritto con i codici dei suoi livelli superiori: `MAIN-SALES-A03-B02-S4` è il negozio principale, l’area di vendita, la corsia 3, la campata 2, lo scaffale 4. Il codice di un’ubicazione deve solo differire da quelli accanto sotto lo stesso livello superiore, quindi ogni campata può avere il proprio scaffale `S4`. Se rinomina un’ubicazione, gli indirizzi sotto di esso lo seguono. Digiti una parte di un indirizzo, un nome o un codice a barre nella ricerca per trovare un’ubicazione. Un’ubicazione si legge con il suo indirizzo ovunque compaia: nel magazzino, nei movimenti, nel percorso di un trasferimento e nelle ubicazioni che un movimento propone. **Stampa le etichette** crea un PDF delle ubicazioni mostrate, un’etichetta ciascuna: l’indirizzo in grande, il nome sotto e un codice a barre (quello dell’ubicazione, altrimenti il suo indirizzo) che una scansione ritrova.
 
+**Dove si trova** indica in quale parte dell’edificio è un’ubicazione: un piano, una sala o un tavolo della sua pianta, per esempio l’armadio dello studio. Un’ubicazione che non è dentro un’altra può trovarsi anche in una sede intera. Un’ubicazione dentro un’altra si trova dove si trova quella, finché non ne sceglie una per lei. Se un luogo della pianta ha lo stesso nome, il modulo lo propone e basta un tocco. L’elenco mostra dove si trova ogni ubicazione. Questo non sposta merce e non dà diritti a nessuno. A un’azienda senza pianta non viene chiesto.
+
 **Da sapere**
 - Una sede indica se **riceve dai fornitori**; disattivato, la merce vi arriva solo per trasferimento da un’altra sede.
 - Un’ubicazione sotto una sede è **prelievo** (area di vendita) o **riserva** (scorta); è un’indicazione, mai una quantità.
@@ -6021,6 +6023,7 @@ Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone acco
 - La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
 - Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
 - Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con **Nuovo tipo**; due grafie della stessa parola sono un solo tipo.
+- **Questa sala è uno spazio** indica quale piano, sala, tavolo o **Sala riunioni** della sua pianta è; una lezione al suo interno e una prenotazione di quel luogo non si sovrappongono mai.
 
 **Vedi anche:** [Professionisti](#professionisti)
 

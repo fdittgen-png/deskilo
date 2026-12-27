@@ -13,6 +13,20 @@ meaning; it does not repeat the schema — the schema has its own
 representation (`docs/ci/SQL_CONTRACT.md`, the generated dictionary) and
 repeating it here would be a second copy to keep true.
 
+## The pages
+
+| Page | What it is about |
+|---|---|
+| [capability-lifecycle.md](capability-lifecycle.md) | Stopping new work of a function without losing the work it has taken in |
+| [commercial-line.md](commercial-line.md) | What a new line states exactly, and what a reader does that cannot read it |
+| [data-integrity.md](data-integrity.md) | What a read may answer, what an edit may change, and what a failure is called |
+| [e-invoice-transmission.md](e-invoice-transmission.md) | An invoice sent to a platform, and what happens when no answer comes |
+| [people.md](people.md) | Who a person or a company is to the business |
+| [places.md](places.md) | Sites, floor plan, storage and machines, and the links between them |
+| [regional-exceptions.md](regional-exceptions.md) | Which rule applies to an operation, and why |
+| [sales-order.md](sales-order.md) | An order of a customer |
+| [stock_operations.md](stock_operations.md) | Reading and changing the goods ledger |
+
 ## What a page holds, and why in that order
 
 | Section | Meaning |

@@ -706,6 +706,7 @@ Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie vi
 - Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
 - Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art. Wählen Sie eine aus der Liste oder legen Sie mit **Neue Raumart** eine weitere an; zwei Schreibweisen desselben Wortes sind eine Raumart.
+- **Dieser Raum ist ein Platz** sagt, welche Etage, welcher Raum, welcher Tisch oder welcher **Besprechungsraum** Ihres Plans er ist; ein Kurs darin und eine Buchung dieses Ortes überschneiden sich dann nie.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners)
 

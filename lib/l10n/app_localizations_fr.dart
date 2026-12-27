@@ -15518,6 +15518,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameSize => 'Taille';
 
   @override
+  String get demoNameStudioCupboard => 'Placard du studio';
+
+  @override
   String get demoNameSyrup => 'Sirop';
 
   @override
@@ -55527,7 +55530,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventaire, entrepôt, produits';
+      'inventaire, entrepôt, produits, placard, réserve';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58510,7 +58513,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d\'un espace au-dessus ou à l\'intérieur, ne se chevauchent jamais.';
+      'Une salle de cours est un bureau, une table, un étage entier ou une salle de réunion, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d\'un espace au-dessus ou à l\'intérieur, ne se chevauchent jamais.';
 
   @override
   String get sessionRoomPlanClass => 'Planifier un cours ici';
@@ -66962,6 +66965,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlaceRoleReserve => 'Réserve (surstock)';
 
   @override
+  String get stockPlaceStands => 'Où il se trouve';
+
+  @override
+  String get stockPlaceStandsHidden =>
+      'Dans un lieu qui ne vous est pas ouvert';
+
+  @override
+  String get stockPlaceStandsNone => 'Non précisé';
+
+  @override
+  String stockPlaceStandsSuggest(String place) {
+    return 'Il se trouve ici : $place';
+  }
+
+  @override
+  String stockPlaceStandsTaken(String place) {
+    return 'Comme l’emplacement qui le contient : $place';
+  }
+
+  @override
   String get stockPlaceVirtual => 'Tenu par le système';
 
   @override
@@ -67508,6 +67531,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockReasonSiteUnknown =>
       'Choisissez un site de cette entreprise.';
+
+  @override
+  String get stockReasonStandsAgain => 'Choisissez à nouveau où il se trouve.';
+
+  @override
+  String get stockReasonStandsSiteInside =>
+      'Seul un emplacement qui n’est dans aucun autre se rattache à un site entier. Choisissez un étage, une salle ou une table.';
+
+  @override
+  String get stockReasonStandsUnknown =>
+      'Le lieu où il se trouve n’est pas sur le plan. Choisissez-en un autre.';
 
   @override
   String get stockReasonStockOnHand => 'Il y a du stock : sortez-le d’abord.';

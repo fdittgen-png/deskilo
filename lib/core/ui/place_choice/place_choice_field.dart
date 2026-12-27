@@ -43,7 +43,9 @@ class PlaceChoiceField extends StatefulWidget {
     required this.kinds,
     required this.chosen,
     required this.onChanged,
+    this.offers,
     this.noneLabel,
+    this.unchosenText,
     this.problemKey,
     this.retryKey,
     this.hiddenWhenEmpty = false,
@@ -54,6 +56,9 @@ class PlaceChoiceField extends StatefulWidget {
   final PlaceLineLook look;
   final String label;
   final Set<PlaceKind> kinds;
+
+  /// Which places of [kinds] the form takes; null takes them all.
+  final bool Function(PlanPlace place)? offers;
   final PlaceRef? chosen;
 
   /// Gives the place chosen, or null for none.
@@ -61,6 +66,9 @@ class PlaceChoiceField extends StatefulWidget {
 
   /// The words for no place; null where the form needs one.
   final String? noneLabel;
+
+  /// What the field says while the form gives no place, where that is something else than none; null says [noneLabel].
+  final String? unchosenText;
 
   /// The key the form reports this field's problem under.
   final String? problemKey;
@@ -90,7 +98,7 @@ class _PlaceChoiceFieldState extends State<PlaceChoiceField> {
   /// The field over the places of [plan], with the tree under it while it is open.
   Widget _field(BuildContext context, PlanPlaces plan) {
     final chosen = widget.chosen;
-    final choice = PlaceChoice(plan: plan, kinds: widget.kinds, chosen: [?chosen]);
+    final choice = PlaceChoice(plan: plan, kinds: widget.kinds, offers: widget.offers, chosen: [?chosen]);
     if (widget.hiddenWhenEmpty && choice.isEmpty && chosen == null) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -99,7 +107,7 @@ class _PlaceChoiceFieldState extends State<PlaceChoiceField> {
           controlKey: widget.look.keyPrefix,
           label: widget.label,
           text: chosen == null
-              ? widget.noneLabel ?? ''
+              ? widget.unchosenText ?? widget.noneLabel ?? ''
               : placeText(context.l10n, plan, chosen, name: widget.look.nameOf?.call(chosen)),
           icon: _open ? Icons.expand_less : Icons.expand_more,
           fieldKey: widget.problemKey,

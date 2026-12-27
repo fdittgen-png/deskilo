@@ -4379,6 +4379,8 @@ Abra **Existencias → Configuración → Ubicaciones**. Una ubicación tiene un
 
 Cada ubicación tiene una **dirección**, escrita con los códigos de sus superiores: `MAIN-SALES-A03-B02-S4` es la tienda principal, la sala de ventas, el pasillo 3, el módulo 2, el estante 4. El código de una ubicación solo debe diferir de sus vecinos bajo la misma superior, así que cada módulo puede tener su estante `S4`. Si cambia el nombre de una ubicación, las direcciones de debajo lo siguen. Escriba parte de una dirección, un nombre o un código de barras en la búsqueda para encontrar una ubicación. Una ubicación se lee por su dirección dondequiera que aparezca: en las existencias, los movimientos, el recorrido de un traslado y las ubicaciones que ofrece un movimiento. **Imprimir etiquetas** crea un PDF de las ubicaciones mostradas, una etiqueta cada una: la dirección en grande, el nombre debajo y un código de barras (el de la ubicación, si no su dirección) que un escaneo vuelve a encontrar.
 
+**Dónde está** indica en qué parte del edificio está una ubicación: una planta, una sala o una mesa de su plano, por ejemplo el armario del estudio. Una ubicación que no está dentro de otra también puede estar en una sede entera. Una ubicación dentro de otra está donde esté esa, hasta que elija un lugar para ella. Si un lugar del plano tiene el mismo nombre, el formulario lo propone y basta un toque. La lista muestra dónde está cada ubicación. Esto no mueve mercancía ni da ningún derecho a nadie. A una empresa sin plano no se le pregunta.
+
 **Conviene saber**
 - Una sede indica si **recibe de proveedores**; desactivado, la mercancía llega solo por traslado desde otra sede.
 - Una ubicación bajo una sede es **picking** (zona de venta) o **reserva** (excedente); es una indicación, nunca una cantidad.
@@ -5743,6 +5745,7 @@ Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en 
 - La tarjeta aparece cuando la función **Clases y citas** está activa y puede gestionar los servicios.
 - Dos salas en uso nunca comparten nombre. Una sala nunca se borra: retírela y recupérela desde la lista de retiradas.
 - El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera. Elija uno de la lista o cree otro con **Nuevo tipo**; dos formas de escribir la misma palabra son un solo tipo.
+- **Esta sala es un espacio** indica qué planta, sala, mesa o **Sala de reuniones** de su plano es; una clase en ella y una reserva de ese lugar no se solapan nunca.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners)
 

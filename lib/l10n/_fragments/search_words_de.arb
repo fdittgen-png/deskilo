@@ -47,7 +47,7 @@
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung",
   "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung",
   "searchWordsFunctionSupplyExpenses": "beleg, quittung, auslagen, erstatten",
-  "searchWordsFunctionStockManagement": "inventar, inventur, produkte",
+  "searchWordsFunctionStockManagement": "inventar, inventur, produkte, schrank, lagerraum",
   "searchWordsFunctionStockReorder": "nachbestellen, ausverkauft",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",

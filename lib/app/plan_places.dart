@@ -6,6 +6,7 @@ import '../core/places/plan_places.dart';
 import '../features/money/domain/space_rental.dart' show RentalPlaceKind;
 import '../features/plan/domain/floor_plan.dart';
 import '../features/plan/domain/level.dart';
+import '../features/plan/domain/seat.dart';
 import '../features/reservations/domain/rent_out_places.dart' show RentablePlace;
 import '../features/workspace/domain/site.dart';
 
@@ -37,12 +38,20 @@ List<RentablePlace> placesOfFloors(Iterable<({Level level, FloorPlan plan})> flo
   return out;
 }
 
+/// The ids of the seats of [floors] that are meeting rooms.
+Set<String> meetingRoomsOf(Iterable<({Level level, FloorPlan plan})> floors) => {
+  for (final floor in floors)
+    for (final seat in floor.plan.seats)
+      if (seat.resourceKind == ResourceKind.room) seat.id,
+};
+
 /// The [sites] with the [places] under them, each floor under the site [levels] names for it. A floor without a site
-/// belongs to the default one, and stands alone in a business without sites.
+/// belongs to the default one, and stands alone in a business without sites. [meetingRooms] are the seats that are one.
 PlanPlaces planPlacesOf({
   required List<Site> sites,
   required List<Level> levels,
   required List<RentablePlace> places,
+  Set<String> meetingRooms = const {},
 }) {
   final byDefault = sites.where((s) => s.isDefault).firstOrNull ?? sites.firstOrNull;
   final siteOf = {
@@ -57,6 +66,7 @@ PlanPlaces planPlacesOf({
         id: p.place.id,
         name: p.name,
         path: p.path,
+        isMeetingRoom: meetingRooms.contains(p.place.id),
         parent: switch ((p.parent, siteOf[p.place.id])) {
           (final up?, _) => (kind: up.place.kind.name, id: up.place.id),
           (null, final site?) => (kind: PlaceKind.site.name, id: site.id),

@@ -7,6 +7,7 @@
 // screen can show it under that field.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/places/plan_places.dart' show PlaceRef, PlanPlaces;
 import 'stock_refusal.dart';
 
 export 'stock_refusal.dart';
@@ -235,6 +236,7 @@ class StockPlaceConfig {
     required this.virtual,
     this.receivesFromSuppliers = true,
     this.pickRole,
+    this.standing,
     String? addressPath,
   }) : addressPath = addressPath ?? code;
 
@@ -272,6 +274,29 @@ class StockPlaceConfig {
   /// A place below a site: `picking` (front of house) or `reserve` (overstock); null: not said.
   final String? pickRole;
 
+  /// Where the place stands, as it says itself or as the nearest place around it says; null where none of them says it.
+  final StockPlaceStanding? standing;
+
+  /// Where the place itself says that it stands; null where it takes that from a place around it.
+  StockPlaceStanding? get ownStanding => standing?.givenBy == id ? standing : null;
+
+  /// This place, standing where [at] says.
+  StockPlaceConfig standingAt(StockPlaceStanding? at) => StockPlaceConfig(
+    id: id,
+    revision: revision,
+    kind: kind,
+    code: code,
+    name: name,
+    barcode: barcode,
+    parentId: parentId,
+    active: active,
+    virtual: virtual,
+    receivesFromSuppliers: receivesFromSuppliers,
+    pickRole: pickRole,
+    standing: at,
+    addressPath: addressPath,
+  );
+
   /// The codes of the place and of everything above it, joined by [stockAddressJoint]: the
   /// server's composed address. The person reads it through [stockAddress].
   final String addressPath;
@@ -290,7 +315,36 @@ class StockPlaceConfig {
       virtual: r.boolOr('virtual', fallback: false),
       receivesFromSuppliers: r.boolOr('receives_from_suppliers', fallback: true),
       pickRole: r.stringOrNull('pick_role'),
+      standing: r.raw('standing') == null ? null : StockPlaceStanding.fromJson(r.raw('standing')),
       addressPath: r.stringOrNull('address_path'),
+    );
+  }
+}
+
+/// Where a storage place stands: a place of the floor plan, or a site. It moves no goods and gives no right.
+class StockPlaceStanding {
+  const StockPlaceStanding({required this.place, required this.names, required this.givenBy});
+
+  /// The place of the plan or the site; null where it is not open to this member.
+  final PlaceRef? place;
+
+  /// The names from the site down to [place]; empty where it is not open to this member.
+  final List<String> names;
+
+  /// The id of the storage place that says so: the one that stands there, or one around it.
+  final String givenBy;
+
+  /// The names as one path.
+  String get path => names.join(PlanPlaces.pathMark);
+
+  /// One row of the server's answer.
+  factory StockPlaceStanding.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'stock_places_standing');
+    final hidden = r.boolOr('hidden', fallback: false);
+    return StockPlaceStanding(
+      place: hidden ? null : (kind: r.string('kind'), id: r.string('id')),
+      names: r.strings('names'),
+      givenBy: r.string('given_by'),
     );
   }
 }

@@ -15360,6 +15360,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameSize => 'Size';
 
   @override
+  String get demoNameStudioCupboard => 'Studio cupboard';
+
+  @override
   String get demoNameSyrup => 'Syrup';
 
   @override
@@ -54922,7 +54925,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventory, warehouse, products';
+      'inventory, warehouse, products, cupboard, storage room';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -57855,7 +57858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
+      'A class room is a whole office, table, level or meeting room, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
 
   @override
   String get sessionRoomPlanClass => 'Plan a class here';
@@ -66173,6 +66176,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlaceRoleReserve => 'Reserve (overstock)';
 
   @override
+  String get stockPlaceStands => 'Where it stands';
+
+  @override
+  String get stockPlaceStandsHidden => 'At a place that is not open to you';
+
+  @override
+  String get stockPlaceStandsNone => 'Not said';
+
+  @override
+  String stockPlaceStandsSuggest(String place) {
+    return 'It stands here: $place';
+  }
+
+  @override
+  String stockPlaceStandsTaken(String place) {
+    return 'Like the place it is inside: $place';
+  }
+
+  @override
   String get stockPlaceVirtual => 'Kept by the system';
 
   @override
@@ -66706,6 +66728,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonSiteUnknown => 'Choose a site of this business.';
+
+  @override
+  String get stockReasonStandsAgain => 'Choose again where it stands.';
+
+  @override
+  String get stockReasonStandsSiteInside =>
+      'Only a storage place that is inside no other stands at a whole site. Choose a floor, a room or a table.';
+
+  @override
+  String get stockReasonStandsUnknown =>
+      'The place it stands at is not on the plan. Choose another.';
 
   @override
   String get stockReasonStockOnHand =>
