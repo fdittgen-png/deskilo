@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/members/providers/employment_providers.dart';
 import '../features/profile/domain/rights_request.dart';
-import '../features/profile/providers/business_rights_providers.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 

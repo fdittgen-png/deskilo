@@ -8,6 +8,7 @@ import 'package:deskilo/features/members/domain/employment_repository.dart';
 import 'package:deskilo/features/members/providers/employment_providers.dart';
 import 'package:deskilo/features/profile/domain/privacy_notice.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
+import 'package:deskilo/features/profile/presentation/widgets/privacy_erase_tile.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -155,7 +156,7 @@ Future<void> _tap(WidgetTester tester, String key) async {
 Finder _onRow(String words) => find.descendant(of: _key('privacy-erase'), matching: find.text(words));
 
 /// Whether the row that leaves the business can be tapped.
-bool _open(WidgetTester tester) => tester.widget<ListTile>(_key('privacy-erase')).onTap != null;
+bool _open(WidgetTester tester) => find.byType(PrivacyEraseTile).evaluate().isNotEmpty && tester.widget<ListTile>(_key('privacy-erase')).onTap != null;
 
 void main() {
   testWidgets('the row, the question and the request name the business chosen, while the other one is open', (tester) async {
@@ -197,6 +198,7 @@ void main() {
     await tester.tap(_key('privacy-erase-confirm'));
     await tester.pumpAndSettle();
     expect(fakes.server.erased, isFalse);
+    expect(find.text('Erasing your data in Atelier Nord failed. Please try again.'), findsOneWidget);
     expect(_onRow('Leave Atelier Nord and erase my data'), findsOneWidget);
     expect(_open(tester), isTrue, reason: 'it can be asked again');
   });

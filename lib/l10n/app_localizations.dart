@@ -65634,6 +65634,12 @@ abstract class AppLocalizations {
   /// **'ERASE'**
   String get privacyEraseConfirmPhrase;
 
+  /// Privacy & data: said when the request to erase the person's data in one business failed; business is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Erasing your data in {business} failed. Please try again.'**
+  String privacyEraseFailed(String business);
+
   /// #719 - privacy & data
   ///
   /// In en, this message translates to:

@@ -22,16 +22,18 @@ import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/me_kit/me_narrow.dart';
 import '../../../../core/ui/row_sign.dart';
 import '../../../calendar/presentation/widgets/access_sheet.dart';
-import '../../../calendar/providers/calendar_providers.dart';
-import '../../../workspace/domain/workspace.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../application/rights_requests.dart';
 import '../widgets/privacy_choice_tiles.dart';
 import '../widgets/privacy_erase_tile.dart';
 import '../widgets/rights_requests_tile.dart';
 
 /// The policy the store listings, the README and the help all point at.
 const _kPrivacyPolicyUrl = '${ExternalHosts.projectSite}privacy.html';
+
+/// A business as the page names it, and whether it is a test.
+typedef _Business = ({String id, String name, bool test});
 
 /// Where the privacy page stands, which decides whose matters it holds.
 enum PrivacyPlace {
@@ -87,10 +89,12 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final open = ref.watch(currentWorkspaceProvider).value;
-    final businesses = {
-      for (final w in [...?ref.watch(myWorkspacesProvider).value, ?open]) w.id: w,
+    final now = ref.watch(currentWorkspaceProvider).value;
+    final businesses = <String, _Business>{
+      for (final w in [...?ref.watch(myWorkspacesProvider).value, ?now])
+        w.id: (id: w.id, name: w.name, test: w.env.isDevelopment),
     };
+    final open = businesses[now?.id];
     return Scaffold(
       appBar: pageBar(context, title: l10n.privacyTitle),
       body: SectionedPage(
@@ -102,12 +106,12 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   }
 
   /// What is about the person and this device, and after it the business chosen.
-  List<PageSection> _inMe(Workspace? open, Map<String, Workspace> businesses) {
+  List<PageSection> _inMe(_Business? open, Map<String, _Business> businesses) {
     final l10n = context.l10n;
     final list = ref.watch(myWorkspacesProvider);
     final names = {for (final w in businesses.values) w.id: w.name};
     // one the person has left meanwhile is no longer there to be chosen
-    final chosen = businesses[_chosen] ?? businesses[open?.id] ?? businesses.values.firstOrNull;
+    final chosen = businesses[_chosen] ?? open ?? businesses.values.firstOrNull;
     return [
       PageSection(
         id: 'me',
@@ -123,19 +127,19 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
               : MeBusinessLine(
                   keys: 'privacy-business',
                   businesses: names,
-                  tests: {for (final w in businesses.values) if (w.isDevelopment) w.id},
+                  tests: {for (final w in businesses.values) if (w.test) w.id},
                   chosen: chosen.id,
                   onChosen: (id) => setState(() => _chosen = id),
                   all: false,
                 ),
-          title: chosen.isDevelopment ? '${chosen.name} · ${l10n.profilesPairDev}' : chosen.name,
+          title: chosen.test ? '${chosen.name} · ${l10n.profilesPairDev}' : chosen.name,
           children: [
             RightsRequestsTile(workspaceId: chosen.id, spaceNames: names),
             SpaceNoticeTile(workspaceId: chosen.id),
-            PrivacyEraseTile(business: chosen),
+            PrivacyEraseTile(id: chosen.id, name: chosen.name),
           ],
         )
-      else if (list.hasError)
+      else if (!list.hasValue)
         PageSection(
           id: 'business',
           title: l10n.privacySectionRequests,
@@ -152,7 +156,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   }
 
   /// The page about the one business that is open.
-  List<PageSection> _ofTheOpen(Workspace? open, Map<String, Workspace> businesses) {
+  List<PageSection> _ofTheOpen(_Business? open, Map<String, _Business> businesses) {
     final l10n = context.l10n;
     final exportOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.memberDataExport);
     return [
@@ -164,7 +168,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
           _whoCanSee(),
           ?_takeWithMe(),
           // #4661 — erasure whatever the export feature says: the server asks only the self-service setting.
-          if (open != null) PrivacyEraseTile(business: open),
+          if (open != null) PrivacyEraseTile(id: open.id, name: open.name),
         ],
       ),
       PageSection(
@@ -276,14 +280,14 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    Map<String, dynamic>? data;
+    Map<String, Object?>? data;
     final ok = await runGuarded(
       context,
       domain: 'privacy',
       message: 'export my data failed',
       errorText: l10n.workspaceGenericError,
       action: () async {
-        data = await ref.read(calendarRepositoryProvider).exportMyData(workspace.id);
+        data = await exportMyDataOf(ref, workspace.id);
       },
     );
     // #4661 — the page may have closed during the read: nothing is shared from a page no longer shown

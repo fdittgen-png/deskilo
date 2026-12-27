@@ -42977,6 +42977,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'CANCELLA';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'La cancellazione dei suoi dati in $business non è riuscita. Riprovi.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
 

@@ -22407,6 +22407,15 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "L’effacement de vos données dans {business} a échoué. Veuillez réessayer.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Annule vos réservations, vide vos messages, efface votre profil. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"

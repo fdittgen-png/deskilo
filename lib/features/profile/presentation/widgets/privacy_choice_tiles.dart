@@ -18,7 +18,7 @@ import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/row_sign.dart';
 import '../../application/privacy_choices.dart';
 import '../../domain/privacy_notice.dart';
-import '../../providers/business_rights_providers.dart';
+import '../../providers/profile_providers.dart';
 import 'privacy_notice_view.dart';
 
 /// The notice of the business [workspaceId], when it publishes one.
@@ -30,7 +30,7 @@ class SpaceNoticeTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final notices = ref.watch(businessNoticesProvider(workspaceId)).value;
+    final notices = ref.watch(privacyNoticesOfProvider(workspaceId)).value;
     final notice = notices?.workspace;
     if (notice == null) return const SizedBox.shrink();
     final acknowledged = notices!.acknowledgedWorkspace(workspaceId);

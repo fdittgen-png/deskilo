@@ -43040,6 +43040,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'LÖSCHEN';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'Das Löschen Ihrer Daten in $business ist fehlgeschlagen. Bitte versuchen Sie es erneut.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).';
 

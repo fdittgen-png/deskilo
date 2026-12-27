@@ -42893,6 +42893,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'BORRAR';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'No se han podido borrar sus datos en $business. Inténtelo de nuevo.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Cancela sus reservas, vacía sus mensajes, borra su perfil. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).';
 

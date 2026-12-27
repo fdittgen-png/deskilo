@@ -16,18 +16,20 @@ import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/row_sign.dart';
 import '../../../auth/providers/sign_out.dart';
-import '../../../workspace/domain/workspace.dart';
 import '../../application/rights_requests.dart';
 import '../../domain/rights_request.dart' show ErasurePreview;
-import '../../providers/business_rights_providers.dart';
+import '../../providers/profile_providers.dart';
 import 'erasure_preview_view.dart';
 
-/// The row that leaves [business] and erases the person's data there: closed for its owner, who hands it over first.
+/// The row that leaves the business [id] and erases the person's data there: closed for its owner, who hands it over first.
 class PrivacyEraseTile extends ConsumerStatefulWidget {
-  const PrivacyEraseTile({super.key, required this.business});
+  const PrivacyEraseTile({super.key, required this.id, required this.name});
 
-  /// The business the row names and the request goes to, whichever one is open.
-  final Workspace business;
+  /// The business the request goes to, whichever one is open.
+  final String id;
+
+  /// What the row and the question call it.
+  final String name;
 
   @override
   ConsumerState<PrivacyEraseTile> createState() => _PrivacyEraseTileState();
@@ -42,15 +44,15 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final error = Theme.of(context).colorScheme.error;
-    final member = ref.watch(myMemberOfProvider(widget.business.id));
-    final isOwner = member.value?.isOwner ?? false;
+    final owns = ref.watch(ownsBusinessProvider(widget.id));
+    final isOwner = owns.value ?? false;
     // Closed until the ownership is read. A read that failed takes nobody's right away: the server refuses an owner.
-    final closed = isOwner || !(member.hasValue || member.hasError);
+    final closed = owns.value ?? owns.isLoading;
     return ListTile(
       key: const ValueKey('privacy-erase'),
       leading: RowSign(Icons.person_remove_outlined, color: error),
       // #1185 — the destructive row keeps its error colour AND the help symbol where the other rows have theirs
-      title: Text(l10n.privacyEraseNamed(widget.business.name), style: TextStyle(color: error)),
+      title: Text(l10n.privacyEraseNamed(widget.name), style: TextStyle(color: error)),
       trailing: HelpColumn(topic: l10n.helpHintPrivacyTopic, anchor: HelpAnchor.privacyErase),
       subtitle: Text(isOwner ? l10n.privacyEraseOwner : l10n.privacyEraseHint),
       enabled: !closed,
@@ -74,28 +76,28 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
   Future<void> _ask() async {
     final l10n = context.l10n;
     // Held for the whole act: another choice on the page meanwhile changes neither the question nor the request.
-    final workspace = widget.business;
+    final PrivacyEraseTile(:id, :name) = widget;
     // #1915 — say what goes and what stays before anything is asked.
-    final preview = await previewErasureOrNull(ref, workspace.id);
+    final preview = await previewErasureOrNull(ref, id);
     if (!mounted) return;
     final confirmed = await showAppDialog<bool>(
       context: context,
       // An irreversible question is closed by Cancel, never by a stray tap beside it.
       barrierDismissible: false,
       builder: (_) =>
-          _EraseQuestion(spaceName: workspace.name, preview: preview),
+          _EraseQuestion(spaceName: name, preview: preview),
     );
     if (confirmed != true || !mounted) return;
-    final erase = prepareErasure(ref, workspace.id);
+    final erase = prepareErasure(ref, id);
     final ok = await runGuarded(
       context,
       domain: 'privacy',
       message: 'erase my membership failed',
-      errorText: l10n.workspaceGenericError,
+      errorText: l10n.privacyEraseFailed(name),
       action: erase,
     );
     if (!ok || !mounted) return;
-    AppSnack.success(context, l10n.privacyErasedIn(workspace.name));
+    AppSnack.success(context, l10n.privacyErasedIn(name));
     await signOutAndForget(ref);
     if (mounted) context.go(Routes.auth);
   }
