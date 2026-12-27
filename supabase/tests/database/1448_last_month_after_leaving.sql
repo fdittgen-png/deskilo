@@ -4,9 +4,10 @@
 --  * whether somebody was there in a month, for somebody who came back or left twice, who erased the membership, who only asked;
 --  * the lines of the last month are the same before and after the leaving: share, agreed price, pause;
 --  * what the run cannot issue is kept with its reason and shown, also for a case nobody thought of;
+--  * the bills of a month name who left and still owes it, beside the members and with the part that may be invoiced;
 --  * an invoice makes no customer, opens no access and reads nothing that was erased. Rolled back.
 begin;
-select plan(57);
+select plan(66);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005658' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -34,13 +35,13 @@ select pg_temp.u(100 + n), 'Last month ' || n, 'FR', 'EUR', 'Europe/Paris', pg_t
        'vat_registered', 'FR123456789', 'REG-FR', now(), '{"subscription_advance_days": 0, "usage_auto": true, "usage_when_zero": true}',
        '{"invoicing": true, "moneyTab": true, "subscriptionInvoices": true, "usageInvoices": true, "standaloneInvoicing": true,
          "services": true, "invoiceCreditNotes": true, "priceNegotiations": true, "billingCustomers": true}'
-  from generate_series(1, 2) n;
-update public.workspaces set vat_regime_confirmed_at = now() where id in (pg_temp.u(101), pg_temp.u(102));
+  from generate_series(1, 3) n;
+update public.workspaces set vat_regime_confirmed_at = now() where id in (pg_temp.u(101), pg_temp.u(102), pg_temp.u(103));
 insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, valid_from)
-select pg_temp.u(100 + n), 'Synthetic standard', 20, 'S', true, true, '2000-01-01' from generate_series(1, 2) n on conflict do nothing;
-delete from public.fee_bands where workspace_id in (pg_temp.u(101), pg_temp.u(102));
+select pg_temp.u(100 + n), 'Synthetic standard', 20, 'S', true, true, '2000-01-01' from generate_series(1, 3) n on conflict do nothing;
+delete from public.fee_bands where workspace_id in (pg_temp.u(101), pg_temp.u(102), pg_temp.u(103));
 insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage_fee_cents)
-select pg_temp.u(100 + n), b.a, b.z, b.fee, 1000 from generate_series(1, 2) n, (values (0, 50, 2500), (50, 100, 4000)) b(a, z, fee);
+select pg_temp.u(100 + n), b.a, b.z, b.fee, 1000 from generate_series(1, 3) n, (values (0, 50, 2500), (50, 100, 4000)) b(a, z, fee);
 update public.profiles set first_name = 'Synthetic', last_name = 'Person ' || right(id::text, 2), country_code = 'FR',
        street = '2 Synthetic Street', city = 'Capital', postal_code = '1000', legal_id = 'REG-CUSTOMER'
  where id in (select pg_temp.u(n) from generate_series(1, 40) n);
@@ -332,6 +333,46 @@ update public.profiles set street = '2 Synthetic Street', city = 'Capital', post
 select is(pg_temp.night(102) || ' ' || pg_temp.invoices(307) || ' / ' || pg_temp.invoices(308) || ' / ' || pg_temp.refusals(102),
   '3 usage last 1500 / subscription this 4000, usage last 1500 / none', 'the night after the address is entered issues all three');
 select is(pg_temp.night(102), 0, 'and the next night none');
+
+-- ── the list to invoice ──
+do $$ begin
+  perform pg_temp.join_(103, 401, 1);
+  perform pg_temp.join_(103, 400 + n, n), pg_temp.used(400 + n, -1), pg_temp.used(400 + n, 0) from generate_series(2, 9) n;
+  perform pg_temp.applied(403, pg_temp.first(-1), 'active', 'exited');
+  perform pg_temp.applied(404, pg_temp.first(-2) + 3, 'active', 'paused');
+  perform pg_temp.applied(404, pg_temp.first(-1) + 9, 'paused', 'exited');
+  perform pg_temp.applied(405, pg_temp.first(-1) - 1, 'active', 'exited');
+  perform pg_temp.applied(406, pg_temp.first(-1) + 4, 'active', 'exited');
+  perform pg_temp.applied(406, pg_temp.first(-1) + 6, 'exited', 'pending');
+  perform pg_temp.applied(407, pg_temp.first(), 'active', 'exited');
+  perform pg_temp.applied(408, pg_temp.first(-1) + 4, 'active', 'exited');
+  perform pg_temp.applied(408, pg_temp.first(-1) + 6, 'exited', 'active');
+end $$;
+-- the bills of a month asked for the people p_ids: each with part, total and, of who left, the last day in days from that month's first
+create function pg_temp.bills(p_months int, p_list text, p_ids int[]) returns text language plpgsql as $f$
+declare a text;
+begin
+  select pg_temp.run_as(1, format('select public.preview_invoices_v1(%L, %L, %L::uuid[])', pg_temp.u(103), pg_temp.month(p_months),
+                                  array(select pg_temp.u(i) from unnest(p_ids) i))) into a;
+  if a like 'ERR%' then return a; end if;
+  return (select coalesce(string_agg(right(l ->> 'member_id', 3) || coalesce(' ' || (l ->> 'kind'), '') || ' ' || coalesce(l ->> 'total_cents', 'failed')
+                                     || coalesce(' day ' || ((l ->> 'until')::date - pg_temp.first(p_months)), ''), ', ' order by l ->> 'member_id'), 'none')
+            from jsonb_array_elements(a::jsonb -> p_list) l);
+end $f$;
+select is(pg_temp.bills(-1, 'left', array[402]), '403 full 5500 day 0, 404 usage 1500 day 9, 406 full 5500 day 4, 407 full 5500 day ' || (pg_temp.first() - pg_temp.first(-1)),
+  'who left and still owes the month is named with it: the plan as on its first day, and the use alone of who was paused then');
+select is(pg_temp.bills(0, 'left', array[402]), '407 full 5500 day 0', 'and for this month only who left in it');
+select is(pg_temp.bills(1, 'left', array[402]), 'none', 'and for a month that began after the last day nobody');
+select is(pg_temp.bills(-1, 'left', '{}'), pg_temp.bills(-1, 'left', array[402]), 'also of a business that asks for no member');
+select is(pg_temp.bills(-1, 'members', array[402, 403, 405, 408]), '402 5500, 403 5500, 408 5500',
+  'under the members nobody who left before the month has a bill, who came back has one');
+select is(pg_temp.bills(0, 'members', array[402, 403, 405, 407]), '402 5500, 407 5500', 'also of a month with use that was entered after they left');
+select is((select l ->> 'name' from jsonb_array_elements(pg_temp.run_as(1, format('select public.preview_invoices_v1(%L, %L, ''{}'')', pg_temp.u(103), pg_temp.month(-1)))::jsonb -> 'left') l
+            where l ->> 'member_id' = pg_temp.u(403)::text), public.billing_customer_name(pg_temp.u(403)), 'with the name an invoice of theirs carries');
+select is(pg_temp.run_as(2, format('select public.preview_invoices_v1(%L, %L, ''{}'')', pg_temp.u(103), pg_temp.month(-1))), 'ERR DKN01', 'not for a member');
+select is(pg_temp.bills(-2, 'left', array[402]), '403 full 4000 day ' || (pg_temp.first(-1) - pg_temp.first(-2)) || ', 404 full 4000 day ' || (pg_temp.first(-1) + 9 - pg_temp.first(-2))
+  || ', 405 full 4000 day ' || (pg_temp.first(-1) - 1 - pg_temp.first(-2)) || ', 406 full 4000 day ' || (pg_temp.first(-1) + 4 - pg_temp.first(-2))
+  || ', 407 full 4000 day ' || (pg_temp.first() - pg_temp.first(-2)), 'a month before is asked for by the same rule, whoever left since');
 
 -- ── a case nobody thought of ──
 -- the invoice says no to somebody who was there and has use: before, neither the run nor the list said a word
