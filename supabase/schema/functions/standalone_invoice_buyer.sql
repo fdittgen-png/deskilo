@@ -26,9 +26,9 @@ begin
          v_legal, v_email, v_phone, v_person, v_courtesy
     from jsonb_populate_record(null::public.profiles,
            coalesce(public.billing_party_buyer(p_workspace_id, v_subject.id),
-                    (select to_jsonb(p) from public.profiles p where p.id = v_subject.user_id),
+                    (select to_jsonb(p) from public.profiles p where p.id = v_subject.user_id and not public.member_profile_closed(v_subject.id)),
                     coalesce((select mi.identity from public.managed_identities mi
-                               where mi.member_id = v_subject.id), '{}'::jsonb))) pr;
+                               where mi.member_id = v_subject.id and not public.member_profile_closed(v_subject.id)), '{}'::jsonb))) pr;
   return jsonb_build_object(
     'name', v_name, 'company', v_company, 'person', v_person, 'courtesy', v_courtesy,
     'street', case when v_street <> '' then v_street else v_address end,

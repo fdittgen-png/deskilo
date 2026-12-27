@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart' show demoIrisMoreau;
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
 import 'package:deskilo/features/money/providers/invoicing_overview_providers.dart';
@@ -43,14 +44,16 @@ Future<ProviderContainer> _open(DemoSpaceKey key) async {
   return container;
 }
 
-/// What of [period] is still to invoice for each active customer of the business, by the previews: the total the
+/// What of [period] is still to invoice for each active customer of the business, and for the one who left in it, by the previews: the total the
 /// overview must propose.
 Future<Map<String, int>> _expected(ProviderContainer container, String workspaceId, String period) async {
   final members = await container.read(workspaceMembersProvider.future);
   final invoices = await container.read(invoicesProvider.future);
   final queries = container.read(invoiceQueriesProvider);
+  // the twin holds a copy of the people without the days they left on, so nobody who left owes it a month
+  final home = workspaceId == DemoSpaceKey.home.id;
   final out = <String, int>{};
-  for (final m in members.where((m) => m.status == MemberStatus.active && !m.isKiosk)) {
+  for (final m in members.where((m) => (m.status == MemberStatus.active || (home && m.id == demoIrisMoreau)) && !m.isKiosk)) {
     final kind = remainingKindOf(invoices, m.id, period);
     if (kind == null) continue;
     final preview = await queries.previewInvoice(workspaceId: workspaceId, memberId: m.id, period: period);

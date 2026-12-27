@@ -7407,6 +7407,7 @@ Alguien deja su espacio. Usted termina su membresía y decide si le sigue factur
 
 **Conviene saber**
 
+- **El último mes todavía se factura.** A quien se va se le factura el mes de su último día: la tarifa que tenía el primer día de ese mes, por el mes entero, y el uso tal como se reservó. Quien se va el día uno de un mes debe ese mes; quien estaba en pausa el día uno debe solo el uso. Los meses posteriores no se facturan. Terminado el mes, la persona aparece en [Facturar el mes](help:user.invoicing.month) hasta que se factura; si faltan datos, la lista lo dice.
 - Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 - La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
 - Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.
@@ -8964,6 +8965,7 @@ El mes que acaba de terminar tiene clientes por facturar, y los factura de una v
 - Un mes cuyos abonos superan sus cargos emite una nota de crédito: la empresa la debe, y espera en **Pagar reembolsos**.
 - Un dato que falta a su empresa se dice una sola vez, arriba, con un solo **Completar**; no se emite nada mientras falte.
 - Lo que no se hizo queda en **Pendiente**, y **Reintentar para estas** lo intenta de nuevo sin emitir nada dos veces.
+- Quien se fue también aparece en la lista, con «Era miembro hasta» y el mes, hasta que se factura su último mes. Qué se factura por él: [Termine una membresía](help:user.members.leaving).
 - **Ver la proforma** muestra la factura de un cliente antes de que exista.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub) · [Pagar una nota de crédito](help:user.invoicing.refunds)
@@ -8987,6 +8989,7 @@ Factura un mes a un miembro.
 
 - Las facturas se derivan de datos registrados y no se pueden componer a mano. La línea final es el **Saldo**.
 - Un mes solo se puede facturar una vez por miembro, y un mes aún en curso le avisa de que las partidas pueden cambiar.
+- Puede elegir a quien se fue para los meses en que era miembro. Los meses posteriores no se facturan aquí: hágale una [factura de bienes o servicios](help:user.money.invoices.standalone).
 - Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá).
 - En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
 - Una factura emitida está firmada y es inmutable.

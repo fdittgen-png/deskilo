@@ -1111,6 +1111,7 @@ Le mois qui vient de s'achever a des clients encore à facturer, et vous les fac
 - Un mois dont les crédits dépassent les frais émet un avoir : l'entreprise le doit, et il attend dans **Rembourser les avoirs**.
 - Une information qui manque à votre entreprise est dite une seule fois, en haut, avec un seul **Compléter** ; rien n'est émis tant qu'elle manque.
 - Ce qui n'a pas été fait reste dans **À faire**, et **Réessayer pour celles-ci** réessaie sans rien émettre deux fois.
+- Qui est parti figure aussi dans la liste, avec « Était membre jusqu'en » et le mois, jusqu'à ce que son dernier mois soit facturé. Ce qui est facturé pour ce mois : [Mettre fin à une adhésion](help:user.members.leaving).
 - **Voir la proforma** montre la facture d'un client avant qu'elle n'existe.
 
 **Voir aussi:** [L'écran Facturation](help:user.invoicing.hub) · [Rembourser un avoir](help:user.invoicing.refunds)
@@ -1135,6 +1136,7 @@ Vous facturez un membre pour un mois.
 
 - Les factures sont dérivées des données suivies et ne se composent pas à la main. La dernière ligne est le **Solde**.
 - Un mois ne peut être facturé qu'une fois par membre, et un mois encore en cours vous avertit que les positions peuvent changer.
+- Vous pouvez choisir une personne partie pour les mois où elle était membre. Les mois suivants ne sont pas facturés ici : faites-lui une [facture de biens ou de services](help:user.money.invoices.standalone).
 - Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être un État membre de l'Union européenne, le Royaume-Uni, la Suisse ou le Canada).
 - Dans cette version, l'émission dans l'app est disponible pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
 - Une facture émise est signée et immuable.

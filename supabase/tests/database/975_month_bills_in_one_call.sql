@@ -126,7 +126,7 @@ select ok(coalesce(not has_function_privilege('anon', to_regprocedure('public.pr
 select is(pg_temp.month(1, array[212], '2026-13'), 'ERR DKG11 {"field": "period", "reason": "not_a_month"}', 'a period that is no month is refused');
 select is(pg_temp.run_as(1, format('select public.preview_invoices_v1(%L, %L, (select array_agg(gen_random_uuid()) from generate_series(1, 101)))::text', pg_temp.u(101), '2026-09')),
   'ERR DKG11 {"field": "member_ids", "reason": "too_many"}', 'more than 100 people are refused');
-select is(pg_temp.month(1, null), '{"members": []}', 'nobody asked, nobody answered');
+select is(pg_temp.month(1, null), '{"left": [], "members": []}', 'nobody asked, nobody answered');
 select is((select count(*)::int from regexp_matches(pg_temp.month(1, array[212, 212]), 'member_id', 'g')), 1, 'a person named twice is answered once');
 
 -- 26-28. what is computed: with every computation broken, whoever may have something fails, whoever has nothing is spared,

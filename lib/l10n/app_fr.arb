@@ -15218,9 +15218,18 @@
   "invoiceMonthIssued": "Émise",
   "invoiceMonthIssuing": "Émission…",
   "invoiceMonthLeaveBlocked": "L'émission est en cours. Attendez qu'elle se termine.",
-  "invoiceMonthLeftMember": "Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.",
+  "invoiceMonthLeftMember": "Cette personne n’est plus membre. Ici, un mois n’est facturé que jusqu’au dernier où elle était membre : pour la suite, faites-lui une facture de biens ou de services.",
   "@invoiceMonthLeftMember": {
-    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+    "description": "The bill of a month that began after a person left as a member, when their last day is not known; names the other kind of invoice"
+  },
+  "invoiceMonthLeftMemberUntil": "Cette personne était membre jusqu’en {month}. Les mois suivants ne sont pas facturés ici : pour la suite, faites-lui une facture de biens ou de services.",
+  "@invoiceMonthLeftMemberUntil": {
+    "description": "The bill of a month that began after a person left as a member; names the other kind of invoice. month: the month and year they left, as March 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
   },
   "invoiceMonthNeedsFix": "À compléter",
   "invoiceMonthNeedsFixCount": "{count, plural, one{{count} à compléter} other{{count} à compléter}}",

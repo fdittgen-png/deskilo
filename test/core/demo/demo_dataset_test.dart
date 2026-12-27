@@ -27,11 +27,11 @@ void main() {
     };
 
     // #2327 — the cast and the space's kiosk tablet; #3674 — and the two
-    // customers who joined last month.
+    // customers who joined last month and the one who left in it.
     expect(
       memberIds,
       hasLength(
-        demoMemberships.length + [demoStudioNord, demoFaridHaddad].length,
+        demoMemberships.length + [demoStudioNord, demoFaridHaddad, demoIrisMoreau].length,
       ),
     );
     for (final reservation in fixture.reservations.reservations) {

@@ -59,6 +59,7 @@ class _Queries extends DemoInvoiceQueries {
           id: (lines: [InvoiceLine(label: 'Desk', amountCents: _money.cents)], totalCents: _money.cents),
       },
       failed: const <String>{},
+      left: const <LeftMonth>[],
     );
   }
 }
