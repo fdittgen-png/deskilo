@@ -1,0 +1,79 @@
+{
+  "@@locale": "en",
+  "personRolesTitle": "Roles here",
+  "@personRolesTitle": {
+    "description": "the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier"
+  },
+  "personRolesNoAccess": "A role gives no access to anything by itself.",
+  "@personRolesNoAccess": {
+    "description": "under the heading of the roles of a person: a role is no right"
+  },
+  "personRoleCustomer": "Customer",
+  "@personRoleCustomer": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleMember": "Member",
+  "@personRoleMember": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleTeacher": "Teacher",
+  "@personRoleTeacher": {
+    "description": "a role of a person in the business: gives classes"
+  },
+  "personRoleEmployed": "Employed here",
+  "@personRoleEmployed": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleSince": "Since {date}",
+  "@personRoleSince": {
+    "description": "since when a person has a role",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleUntil": "Until {date}",
+  "@personRoleUntil": {
+    "description": "the last day of a role that ended or will end",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleFromTo": "{from} to {until}",
+  "@personRoleFromTo": {
+    "description": "the first and the last day of a role",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleEnded": "Ended",
+  "@personRoleEnded": {
+    "description": "a role that is over, without a known day"
+  },
+  "personRoleTeacherNotLinked": "The teacher is saved, but not yet linked to {name}. Save again to link them.",
+  "@personRoleTeacherNotLinked": {
+    "description": "the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleSupplierNotLinked": "The supplier is saved, but not yet linked to {name}.",
+  "@personRoleSupplierNotLinked": {
+    "description": "after a new supplier was saved for a person: the link to the person did not go through",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

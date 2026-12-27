@@ -63,6 +63,26 @@ class SessionResourceCommands {
   Future<SessionRefused<SessionResourceProblem>?> agreeToBeNamed(String workspaceId, String id) =>
       _do('agree to be named failed', () => _repository.agreeToBeNamed(workspaceId, id));
 
+  /// Links the practitioner just saved as [name], found [among] those read since, to the member [memberId]; whether it went
+  /// through. The save answers no id,
+  /// but no two practitioners in use have one name, and a second try finds the same one.
+  Future<bool> linkNewPractitioner(
+    String workspaceId, {
+    required Future<List<SessionPractitioner>> among,
+    required String name,
+    required String memberId,
+  }) async {
+    SessionPractitioner? made;
+    final unread = await _do('read a new practitioner failed', () async {
+      return made = (await among).where((p) => !p.retired && p.displayName == name).firstOrNull;
+    });
+    final found = made;
+    if (unread != null || found == null) return false;
+    if (found.memberId == memberId) return true;
+    final link = await setPractitionerAccount(workspaceId, found.id, memberId: memberId, expectedRevision: found.revision);
+    return link.refused == null;
+  }
+
   /// Links the practitioner [id] to the member [memberId], or takes the link back when it is null; answers the account they
   /// have now with their new revision, or what was refused.
   Future<({PractitionerAccount? saved, SessionRefused<SessionResourceProblem>? refused})> setPractitionerAccount(

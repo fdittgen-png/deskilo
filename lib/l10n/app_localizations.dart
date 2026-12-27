@@ -64296,6 +64296,78 @@ abstract class AppLocalizations {
   /// **'Write in client records'**
   String get permWriteClientRecords;
 
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get personRoleCustomer;
+
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Employed here'**
+  String get personRoleEmployed;
+
+  /// a role that is over, without a known day
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get personRoleEnded;
+
+  /// the first and the last day of a role
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {until}'**
+  String personRoleFromTo(String from, String until);
+
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get personRoleMember;
+
+  /// since when a person has a role
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String personRoleSince(String date);
+
+  /// after a new supplier was saved for a person: the link to the person did not go through
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier is saved, but not yet linked to {name}.'**
+  String personRoleSupplierNotLinked(String name);
+
+  /// a role of a person in the business: gives classes
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get personRoleTeacher;
+
+  /// the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher is saved, but not yet linked to {name}. Save again to link them.'**
+  String personRoleTeacherNotLinked(String name);
+
+  /// the last day of a role that ended or will end
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String personRoleUntil(String date);
+
+  /// under the heading of the roles of a person: a role is no right
+  ///
+  /// In en, this message translates to:
+  /// **'A role gives no access to anything by itself.'**
+  String get personRolesNoAccess;
+
+  /// the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Roles here'**
+  String get personRolesTitle;
+
   /// Shown as the text in birthday field (profile), and 2 other places.
   ///
   /// In en, this message translates to:

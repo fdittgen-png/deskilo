@@ -1,0 +1,15 @@
+{
+  "@@locale": "de",
+  "personRolesTitle": "Rollen hier",
+  "personRolesNoAccess": "Eine Rolle allein gibt keinen Zugriff.",
+  "personRoleCustomer": "Kundschaft",
+  "personRoleMember": "Mitgliedschaft",
+  "personRoleTeacher": "Unterricht",
+  "personRoleEmployed": "Hier angestellt",
+  "personRoleSince": "Seit {date}",
+  "personRoleUntil": "Bis {date}",
+  "personRoleFromTo": "{from} bis {until}",
+  "personRoleEnded": "Beendet",
+  "personRoleTeacherNotLinked": "Die Lehrkraft ist gespeichert, aber noch nicht mit {name} verbunden. Speichern Sie erneut, um beide zu verbinden.",
+  "personRoleSupplierNotLinked": "Der Lieferant ist gespeichert, aber noch nicht mit {name} verbunden."
+}

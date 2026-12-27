@@ -1,0 +1,15 @@
+{
+  "@@locale": "fr",
+  "personRolesTitle": "Rôles ici",
+  "personRolesNoAccess": "Un rôle ne donne à lui seul aucun accès.",
+  "personRoleCustomer": "Client",
+  "personRoleMember": "Membre",
+  "personRoleTeacher": "Enseignement",
+  "personRoleEmployed": "Emploi ici",
+  "personRoleSince": "Depuis le {date}",
+  "personRoleUntil": "Jusqu’au {date}",
+  "personRoleFromTo": "Du {from} au {until}",
+  "personRoleEnded": "Terminé",
+  "personRoleTeacherNotLinked": "La fiche d’enseignement est enregistrée, mais pas encore liée à {name}. Enregistrez à nouveau pour la lier.",
+  "personRoleSupplierNotLinked": "Le fournisseur est enregistré, mais pas encore lié à {name}."
+}

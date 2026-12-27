@@ -7,6 +7,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/linked_details.dart';
 
 /// Why the details of a linked business were not taken over in a supplier.
@@ -72,6 +73,17 @@ class SupplierCommands {
       _repository.linkToMember(supplierId, memberId, expectedPersonId: expectedPersonId);
 
   /// Unlinks [supplierId] from its person, over the link seen.
+  /// Links the supplier just made to its person; whether it went through. Sent again, the same link changes nothing.
+  Future<bool> linkedToMember(String supplierId, String memberId) async {
+    try {
+      await linkToMember(supplierId, memberId);
+      return true;
+    } on Object catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.warn, 'money', 'new supplier not linked', error: e, stackTrace: st);
+      return false;
+    }
+  }
+
   Future<void> unlinkMember(String supplierId, String expectedPersonId) =>
       _repository.unlinkMember(supplierId, expectedPersonId);
 

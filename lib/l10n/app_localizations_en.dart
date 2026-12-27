@@ -41779,6 +41779,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permWriteClientRecords => 'Write in client records';
 
   @override
+  String get personRoleCustomer => 'Customer';
+
+  @override
+  String get personRoleEmployed => 'Employed here';
+
+  @override
+  String get personRoleEnded => 'Ended';
+
+  @override
+  String personRoleFromTo(String from, String until) {
+    return '$from to $until';
+  }
+
+  @override
+  String get personRoleMember => 'Member';
+
+  @override
+  String personRoleSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String personRoleSupplierNotLinked(String name) {
+    return 'The supplier is saved, but not yet linked to $name.';
+  }
+
+  @override
+  String get personRoleTeacher => 'Teacher';
+
+  @override
+  String personRoleTeacherNotLinked(String name) {
+    return 'The teacher is saved, but not yet linked to $name. Save again to link them.';
+  }
+
+  @override
+  String personRoleUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get personRolesNoAccess =>
+      'A role gives no access to anything by itself.';
+
+  @override
+  String get personRolesTitle => 'Roles here';
+
+  @override
   String get personalBirthday => 'Birthday';
 
   @override

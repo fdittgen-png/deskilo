@@ -88,7 +88,6 @@
     "lib/features/money/presentation/widgets/billing_package_sheet.dart::showTask>inline": 1,
     "lib/features/money/presentation/widgets/billing_party_link_dialog.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/billing_party_link_dialog.dart::showTask>_BillingPartyLinkDialog": 1,
-    "lib/features/money/presentation/widgets/billing_rules_dialog.dart::showAppDialog>_BillingDialog": 1,
     "lib/features/money/presentation/widgets/book_periods_sheet.dart::showAppDialog>_CloseDialog": 1,
     "lib/features/money/presentation/widgets/book_periods_sheet.dart::showAppDialog>_ReopenDialog": 1,
     "lib/features/money/presentation/widgets/book_profile_sheet.dart::showTask>_BookProfileSheet": 1,

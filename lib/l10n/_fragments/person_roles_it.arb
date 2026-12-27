@@ -1,0 +1,15 @@
+{
+  "@@locale": "it",
+  "personRolesTitle": "Ruoli qui",
+  "personRolesNoAccess": "Un ruolo da solo non dà alcun accesso.",
+  "personRoleCustomer": "Cliente",
+  "personRoleMember": "Membro",
+  "personRoleTeacher": "Insegnamento",
+  "personRoleEmployed": "Impiego qui",
+  "personRoleSince": "Dal {date}",
+  "personRoleUntil": "Fino al {date}",
+  "personRoleFromTo": "Dal {from} al {until}",
+  "personRoleEnded": "Terminato",
+  "personRoleTeacherNotLinked": "La scheda di insegnamento è salvata, ma non ancora collegata a {name}. Salvi di nuovo per collegarla.",
+  "personRoleSupplierNotLinked": "Il fornitore è salvato, ma non ancora collegato a {name}."
+}

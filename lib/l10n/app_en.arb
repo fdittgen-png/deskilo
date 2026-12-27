@@ -55724,6 +55724,82 @@
   "@permWriteClientRecords": {
     "description": "#4182 the roles page: the right to write notes in a client record"
   },
+  "personRoleCustomer": "Customer",
+  "@personRoleCustomer": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEmployed": "Employed here",
+  "@personRoleEmployed": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEnded": "Ended",
+  "@personRoleEnded": {
+    "description": "a role that is over, without a known day"
+  },
+  "personRoleFromTo": "{from} to {until}",
+  "@personRoleFromTo": {
+    "description": "the first and the last day of a role",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleMember": "Member",
+  "@personRoleMember": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleSince": "Since {date}",
+  "@personRoleSince": {
+    "description": "since when a person has a role",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleSupplierNotLinked": "The supplier is saved, but not yet linked to {name}.",
+  "@personRoleSupplierNotLinked": {
+    "description": "after a new supplier was saved for a person: the link to the person did not go through",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleTeacher": "Teacher",
+  "@personRoleTeacher": {
+    "description": "a role of a person in the business: gives classes"
+  },
+  "personRoleTeacherNotLinked": "The teacher is saved, but not yet linked to {name}. Save again to link them.",
+  "@personRoleTeacherNotLinked": {
+    "description": "the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleUntil": "Until {date}",
+  "@personRoleUntil": {
+    "description": "the last day of a role that ended or will end",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRolesNoAccess": "A role gives no access to anything by itself.",
+  "@personRolesNoAccess": {
+    "description": "under the heading of the roles of a person: a role is no right"
+  },
+  "personRolesTitle": "Roles here",
+  "@personRolesTitle": {
+    "description": "the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier"
+  },
   "personalBirthday": "Birthday",
   "@personalBirthday": {
     "description": "Shown as the text in birthday field (profile), and 2 other places."

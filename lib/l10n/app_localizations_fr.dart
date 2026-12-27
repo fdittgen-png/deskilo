@@ -42239,6 +42239,52 @@ class AppLocalizationsFr extends AppLocalizations {
   String get permWriteClientRecords => 'Écrire dans les dossiers clients';
 
   @override
+  String get personRoleCustomer => 'Client';
+
+  @override
+  String get personRoleEmployed => 'Emploi ici';
+
+  @override
+  String get personRoleEnded => 'Terminé';
+
+  @override
+  String personRoleFromTo(String from, String until) {
+    return 'Du $from au $until';
+  }
+
+  @override
+  String get personRoleMember => 'Membre';
+
+  @override
+  String personRoleSince(String date) {
+    return 'Depuis le $date';
+  }
+
+  @override
+  String personRoleSupplierNotLinked(String name) {
+    return 'Le fournisseur est enregistré, mais pas encore lié à $name.';
+  }
+
+  @override
+  String get personRoleTeacher => 'Enseignement';
+
+  @override
+  String personRoleTeacherNotLinked(String name) {
+    return 'La fiche d’enseignement est enregistrée, mais pas encore liée à $name. Enregistrez à nouveau pour la lier.';
+  }
+
+  @override
+  String personRoleUntil(String date) {
+    return 'Jusqu’au $date';
+  }
+
+  @override
+  String get personRolesNoAccess => 'Un rôle ne donne à lui seul aucun accès.';
+
+  @override
+  String get personRolesTitle => 'Rôles ici';
+
+  @override
   String get personalBirthday => 'Date de naissance';
 
   @override

@@ -23,23 +23,21 @@ import '../../domain/billing_party_link.dart';
 import '../../domain/linked_details.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_item_code_providers.dart' show customerCodesReadableProvider;
+import '../../providers/customer_roles_seam.dart';
 import '../customer_codes/customer_codes_section.dart';
 import '../customer_name_text.dart';
 import '../screens/money_view_data.dart';
-import '../was_member_text.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customer_sheet.dart' show billingCustomerProblemText;
 import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
 import 'billing_party_link_texts.dart';
 import 'customer_addresses_section.dart';
-import 'customer_becomes_member.dart';
 import 'customer_contacts_section.dart';
 import 'customer_figures_section.dart';
 import 'held_classes_card.dart';
 import 'linked_business_details.dart';
 import 'linked_business_write.dart';
-import 'supplier_party_member_card.dart';
 
 /// A line of a section: what it is and its value.
 typedef _Field = (String label, String value);
@@ -142,13 +140,10 @@ class BillingCustomerRecord extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Text(l10n.billingCustomerArchivedNote, key: const ValueKey('billing-customer-archived-note')),
           ),
-        if (wasMemberText(context, customer.wasMember) case final was?)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-            child: Text(was, key: const ValueKey('billing-customer-was-member')),
-          ),
-        if (!customer.isCustomer) CustomerIsMemberNote(memberId: id),
-        if (canManage) _actions(context, ref, mayChange: mayChange),
+        if (canManage) _actions(context, ref),
+        // what the person is here, on top of the figures: a member among the customers says so first
+        if (ref.watch(customerRolesSectionProvider) case final roles?)
+          roles(workspaceId, customer, mayChange ? onEdit : null),
         CustomerFiguresSection(workspaceId: workspaceId, customer: customer),
         _Section(
           title: l10n.billingCustomerIdentity,
@@ -221,8 +216,6 @@ class BillingCustomerRecord extends ConsumerWidget {
               ),
           ],
         ),
-        // the supplier the customer also is: drawn only for who may open suppliers, so no heading stands over nothing
-        SupplierRoleTile(workspaceId: workspaceId, memberId: id, customer: customer),
         // a list that grows: below what is known of the customer itself, so that it pushes none of it away
         if (customer.keepsRecord && ref.watch(customerCodesReadableProvider))
           CustomerCodesSection(
@@ -275,9 +268,8 @@ class BillingCustomerRecord extends ConsumerWidget {
     );
   }
 
-  /// What who manages the customers does to this one: edit it, make it a member while [mayChange], and archive it or take
-  /// it back.
-  Widget _actions(BuildContext context, WidgetRef ref, {required bool mayChange}) {
+  /// What who manages the customers does to this one: edit it, and archive it or take it back.
+  Widget _actions(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Wrap(
       spacing: AppSpacing.sm,
@@ -289,8 +281,6 @@ class BillingCustomerRecord extends ConsumerWidget {
           icon: const Icon(Icons.edit_outlined),
           label: Text(l10n.taskWizardEdit),
         ),
-        if (mayChange && customer.isCustomerOnly && !customer.archived && MoneyViewData.mayMakeMembers(ref))
-          MakeMemberButton(workspaceId: workspaceId, customer: customer, onEdit: onEdit),
         // #4642 -- a customer added by mistake is archived, never deleted; a member's identity is not
         if (customer.isCustomerOnly || customer.formerMember)
           OutlinedButton.icon(

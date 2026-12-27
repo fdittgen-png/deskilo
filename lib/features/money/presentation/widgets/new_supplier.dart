@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A new supplier made from the field that picks one.
+import 'dart:async';
+
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/party_values.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../domain/billing_customer.dart';
 import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
@@ -35,7 +39,7 @@ class NewSupplierFlow {
 
   /// Opens the form and gives the id of the supplier that was made, or of the one already there that the form met; null
   /// when the form was left.
-  Future<String?> add(BuildContext context) async {
+  Future<String?> add(BuildContext context, {SupplierStart? start}) async {
     final reference = workspaceTaxReference(_ref);
     if (reference == null) {
       AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
@@ -46,9 +50,9 @@ class NewSupplierFlow {
     if (!context.mounted) return null;
     final lookupOn = MoneyViewData.gates(_ref).supplierLookupOn;
     final byCode = NewByCode(_ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.supplier);
-    final result = await showSupplierDialog(
+    final result = await showSupplierDialogFor(
       context,
-      null,
+      start,
       reference: reference,
       business: (country: MoneyViewData.homeCountry(_ref), lookupWorkspaceId: lookupOn ? workspaceId : null, byCode: byCode.ask),
       compared: compared,
@@ -68,10 +72,61 @@ class NewSupplierFlow {
     }
   }
 
+  /// Opens the form for the person [personId], called [name], filled in with their billing [details] where the reader has
+  /// them, and links the supplier to the person. A link that failed is said and can be tried again; the supplier stays.
+  Future<void> addForPerson(
+    BuildContext context, {
+    required String personId,
+    required String name,
+    BillingPartyDraft? details,
+  }) async {
+    final d = details;
+    final id = await add(
+      context,
+      start: (
+        party: d == null
+            ? PartyValues(name: name, address: PartyValues.startingIn(MoneyViewData.homeCountry(_ref)).address)
+            : PartyValues(
+                name: name,
+                vatId: d.vatId,
+                address: (
+                  street: d.street,
+                  postalCode: d.postalCode,
+                  city: d.city,
+                  country: d.countryCode,
+                  subdivision: d.subdivision,
+                ),
+              ),
+        contact: d == null ? '' : [d.email, d.phone].where((v) => v.trim().isNotEmpty).firstOrNull ?? '',
+      ),
+    );
+    if (id == null || !context.mounted) return;
+    await _link(context, id, personId: personId, name: name);
+  }
+
+  /// Links the supplier [id] to the person; when it does not go through, says so with the way to try again.
+  Future<void> _link(BuildContext context, String id, {required String personId, required String name}) async {
+    final linked = await _ref.read(supplierCommandProvider).linkedToMember(id, personId);
+    if (!context.mounted) return;
+    _ref.invalidate(supplierPartyMembersProvider(workspaceId));
+    if (linked) return;
+    AppSnack.error(
+      context,
+      context.l10n.personRoleSupplierNotLinked(name),
+      action: SnackBarAction(
+        key: const ValueKey('person-role-supplier-link-again'),
+        label: context.l10n.billingCustomersRetry,
+        onPressed: () {
+          if (context.mounted) unawaited(_link(context, id, personId: personId, name: name));
+        },
+      ),
+    );
+  }
+
   /// Reads the suppliers again, now with the one made, and gives its [id].
   Future<String> _read(String id) async {
-    _ref.invalidate(suppliersProvider(workspaceId));
-    await _ref.read(suppliersProvider(workspaceId).future);
+    final read = _ref.refresh(suppliersProvider(workspaceId).future);
+    await read;
     return id;
   }
 }
