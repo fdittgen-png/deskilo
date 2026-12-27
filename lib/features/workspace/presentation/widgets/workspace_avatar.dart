@@ -32,24 +32,35 @@ class WorkspaceAvatar extends ConsumerWidget {
   }
 }
 
-/// The icon of the business [id], called [name] here: the one it chose where the person belongs to it, else the first
-/// letters of its name in the colour of its id, since nobody else is given its picture.
+/// The icon of the business [id], called [name] here: the one it chose where it is one of the person's own, else the
+/// first letters of its name in the colour of its id, since nobody else is given its picture.
 class BusinessFace extends ConsumerWidget {
-  const BusinessFace({super.key, required this.id, required this.name, this.size = MeLayout.faceSize});
+  const BusinessFace({
+    super.key,
+    required this.id,
+    required this.name,
+    required this.here,
+    this.size = MeLayout.faceSize,
+  });
 
   /// Its id, alone or behind the installation it is on.
   final String id;
   final String name;
+
+  /// Whether the business is known to be of the installation the person is signed in to, which is where their own
+  /// businesses are read. Another one gives its ids itself, and one of them may be that of a business of theirs: so the
+  /// caller says it from where it read the business, and says false where it does not know.
+  final bool here;
   final double size;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final plain = MeFace.business(name, hue: MeTokens.of(context).sourceHueOf(id), size: size);
+    if (!here) return plain;
     final local = id.split(':').last;
     final own = ref.watch(
       myWorkspacesProvider.select((mine) => mine.value?.where((space) => space.id == local).firstOrNull),
     );
-    return own == null
-        ? MeFace.business(name, hue: MeTokens.of(context).sourceHueOf(id), size: size)
-        : WorkspaceAvatar(workspace: own.copyWith(name: name), radius: size / 2);
+    return own == null ? plain : WorkspaceAvatar(workspace: own.copyWith(name: name), radius: size / 2);
   }
 }

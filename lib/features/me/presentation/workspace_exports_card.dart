@@ -181,7 +181,7 @@ class _WorkspaceExportRowState extends ConsumerState<_WorkspaceExportRow> {
     return MeEntry(
       title: test ? '$name · ${l10n.profilesPairDev}' : name,
       hue: hue,
-      face: test ? MeFace.sign(Icons.science_outlined, hue: hue) : BusinessFace(id: id, name: name),
+      face: test ? MeFace.sign(Icons.science_outlined, hue: hue) : BusinessFace(id: id, name: name, here: widget.source.hostedHere),
       lines: [
         if (_busy)
           Padding(

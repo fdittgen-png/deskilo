@@ -199,7 +199,7 @@ class _LinkedPlace extends StatelessWidget {
       key: ValueKey('linked-place-$host-${main.id}'),
       title: main.name,
       hue: hue,
-      face: BusinessFace(id: '$host:${main.id}', name: main.name),
+      face: BusinessFace(id: '$host:${main.id}', name: main.name, here: false),
       standing: switch (main.standing) {
         MySpaceStanding.member => MeStanding.settled,
         MySpaceStanding.pending => MeStanding.waiting,

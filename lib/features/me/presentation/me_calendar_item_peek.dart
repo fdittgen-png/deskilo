@@ -72,7 +72,7 @@ class MeCalendarItemPeek extends ConsumerWidget {
           line(Icons.label_outline, meCalendarItemKind(l10n, item), 'me-calendar-peek-kind'),
           if (item.business.isNotEmpty)
             MeFact.faced(
-              BusinessFace(id: item.businessId, name: item.business, size: MeFact.faceSize),
+              BusinessFace(id: item.businessId, name: item.business, here: false, size: MeFact.faceSize),
               item.business,
               key: const ValueKey('me-calendar-peek-place'),
             ),

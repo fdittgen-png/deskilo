@@ -104,7 +104,8 @@ List<Color> workspaceOfficePalette(Ref ref) {
 /// one download per space rather than one per widget.
 @Riverpod(keepAlive: true)
 Future<Uint8List?> workspaceEmblemOf(Ref ref, String workspaceId) async {
-  final repository = ref.watch(workspaceRepositoryProvider);
+  // read where the list of the person's businesses is, not where the open one happens to be
+  final repository = ref.watch(workspaceListRepositoryProvider);
   return repository.fetchWorkspaceEmblem(workspaceId);
 }
 

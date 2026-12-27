@@ -126,7 +126,7 @@ class _InquirySheetState extends ConsumerState<_InquirySheet> {
     return MeSheet(
       key: const ValueKey('inquiry-sheet'),
       title: l10n.messengerWriteToHosts,
-      face: BusinessFace(id: widget.workspace.id, name: name),
+      face: BusinessFace(id: widget.workspace.id, name: name, here: false),
       about: Text(name),
       closeKey: const ValueKey('inquiry-sheet-close'),
       button: hosts.isEmpty ? null : _message(l10n),

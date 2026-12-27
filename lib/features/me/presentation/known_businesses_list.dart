@@ -101,7 +101,7 @@ class KnownBusinessesList extends ConsumerWidget {
       key: ValueKey('known-business-${business.workspaceId}'),
       title: name,
       hue: hue,
-      face: BusinessFace(id: business.workspaceId, name: name),
+      face: BusinessFace(id: business.workspaceId, name: name, here: false),
       lines: [Text(businessCapacitySummary(l10n, business))],
       onTap: () => unawaited(
         MePeek.show<void>(context, builder: (_) => KnownBusinessPeek(business: business)),

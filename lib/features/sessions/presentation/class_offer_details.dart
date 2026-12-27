@@ -232,7 +232,10 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
       _Fact(Icons.person_outline, classLeadersText(l10n, offer, activity: widget.desk.activityOf(ref, offer))),
       if (session.roomName.isNotEmpty) _Fact(Icons.place_outlined, session.roomName),
       if (offer.business case final business? when business.name.isNotEmpty)
-        _Fact.faced(BusinessFace(id: business.id, name: business.name, size: _Fact.signSize), business.name),
+        _Fact.faced(
+          BusinessFace(id: business.id, name: business.name, here: false, size: _Fact.signSize),
+          business.name,
+        ),
       if (offer.course case final course?)
         _Fact(Icons.event_repeat_outlined, course.title, key: const ValueKey('class-offer-course')),
       if (session.level.isNotEmpty) _Fact(Icons.stairs_outlined, session.level),

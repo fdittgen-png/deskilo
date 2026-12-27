@@ -108,7 +108,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
           RefStatus.paused || RefStatus.exited => MeStanding.past,
           _ => MeStanding.settled,
         },
-        face: BusinessFace(id: id, name: name),
+        face: BusinessFace(id: id, name: name, here: main.ref.hostedHere),
         corner: stars == null && waiting == 0
             ? null
             : Row(

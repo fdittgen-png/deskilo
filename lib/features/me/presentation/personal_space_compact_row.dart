@@ -57,7 +57,7 @@ class PersonalSpaceCompactRow extends ConsumerWidget {
         title: name,
         hue: hue,
         standing: pending ? MeStanding.waiting : MeStanding.settled,
-        face: BusinessFace(id: id, name: name),
+        face: BusinessFace(id: id, name: name, here: entry.ref.hostedHere),
         corner: waiting == 0 ? null : PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
         lines: [Text(stand(l10n, entry, member))],
         // the test side of a business is entered, never booked from here

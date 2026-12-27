@@ -51,6 +51,8 @@ class PlaceFace extends StatelessWidget {
       key: ValueKey('$keys-initial'),
       id: place.id,
       name: place.name,
+      // what is listed may come from any server, and the id is only that server's word
+      here: false,
       size: size,
     );
     final picture = _placePictureOf(place);

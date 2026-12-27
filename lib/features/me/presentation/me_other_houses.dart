@@ -58,7 +58,7 @@ class MeOtherHouses extends ConsumerWidget {
           key: ValueKey('me-other-house-${house.workspaceId}'),
           title: house.name,
           hue: t.sourceHueOf(house.workspaceId),
-          face: BusinessFace(id: house.workspaceId, name: house.name),
+          face: BusinessFace(id: house.workspaceId, name: house.name, here: false),
           standing: house.asked ? MeStanding.waiting : MeStanding.settled,
           lines: [
             Text(l10n.houseJoinWhere(localizedCountryName(l10n, house.countryCode), house.currencyCode)),

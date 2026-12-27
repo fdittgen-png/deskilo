@@ -136,7 +136,7 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
       value: chosen,
       secondary: test
           ? MeFace.sign(Icons.science_outlined, hue: hue)
-          : BusinessFace(id: id, name: audienceSpaceLabel(l10n, space)),
+          : BusinessFace(id: id, name: audienceSpaceLabel(l10n, space), here: space?.hostedHere ?? false),
       title: Text(audienceSpaceLabel(l10n, space)),
       subtitle: notes.isEmpty ? null : Text(notes.join(' · ')),
       enabled: enabled,

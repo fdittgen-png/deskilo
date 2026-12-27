@@ -130,7 +130,7 @@ class _BusinessRow extends ConsumerWidget {
         key: ValueKey('me-needs-business-${business.id}'),
         title: business.name,
         hue: hue,
-        face: BusinessFace(id: business.id, name: business.name),
+        face: WorkspaceAvatar(workspace: business),
         lines: [Text(words.join(' · '))],
         button: MeNeedsVerb(
           buttonKey: ValueKey('me-needs-business-open-${business.id}'),

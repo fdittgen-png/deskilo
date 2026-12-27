@@ -63,12 +63,13 @@ void main() {
         tester,
         pageOf(repo, [
           WorkspaceAvatar(key: const ValueKey('switcher'), workspace: repo.workspaces.first, radius: 12),
-          BusinessFace(key: const ValueKey('me'), id: 'desk.example:$id', name: name),
+          BusinessFace(key: const ValueKey('me'), id: 'desk.example:$id', name: name, here: true),
           ConversationFace(
             key: const ValueKey('message'),
             kind: MessageContextKind.inquiryOut,
             title: name,
             business: id,
+            here: true,
           ),
           const MeFace.person('Ada Martin', key: ValueKey('person')),
         ]),
@@ -123,11 +124,11 @@ void main() {
     final repo = FakeWorkspaceRepository.withWorkspace();
     await tester.pumpWidget(
       pageOf(repo, const [
-        BusinessFace(id: 'a', name: 'X'),
-        BusinessFace(id: 'b', name: '🧘 🌿'),
-        BusinessFace(id: 'c', name: 'بيت العمل'),
-        BusinessFace(id: 'd', name: 'Studio Nord', size: 24),
-        BusinessFace(id: 'e', name: 'Studio Sud', size: 24),
+        BusinessFace(id: 'a', name: 'X', here: true),
+        BusinessFace(id: 'b', name: '🧘 🌿', here: true),
+        BusinessFace(id: 'c', name: 'بيت العمل', here: true),
+        BusinessFace(id: 'd', name: 'Studio Nord', here: true, size: 24),
+        BusinessFace(id: 'e', name: 'Studio Sud', here: true, size: 24),
       ]),
     );
     await tester.pumpAndSettle();
@@ -145,7 +146,7 @@ void main() {
     final repo = FakeWorkspaceRepository.withWorkspace();
     await tester.pumpWidget(
       pageOf(repo, const [
-        MeFact.faced(BusinessFace(id: 'a', name: 'Studio Nord', size: MeFact.faceSize), 'Studio Nord'),
+        MeFact.faced(BusinessFace(id: 'a', name: 'Studio Nord', here: true, size: MeFact.faceSize), 'Studio Nord'),
       ]),
     );
     await tester.pumpAndSettle();

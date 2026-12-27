@@ -99,7 +99,7 @@ class _MyVisitSheetState extends ConsumerState<MyVisitSheet> {
     return MeSheet(
       key: const ValueKey('me-visit-sheet'),
       title: _visit.workspaceName,
-      face: BusinessFace(id: _visit.workspaceId, name: _visit.workspaceName),
+      face: BusinessFace(id: _visit.workspaceId, name: _visit.workspaceName, here: true),
       closeKey: const ValueKey('me-visit-sheet-close'),
       button: _visit.status.cancellable
           ? OutlinedButton(

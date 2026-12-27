@@ -49,7 +49,7 @@ class KnownBusinessPeek extends StatelessWidget {
         backgroundColor: MeTokens.none,
         body: MeSheet(
           title: name,
-          face: BusinessFace(id: business.workspaceId, name: name),
+          face: BusinessFace(id: business.workspaceId, name: name, here: false),
           closeKey: const ValueKey('known-business-peek-close'),
           fills: true,
           child: SingleChildScrollView(
