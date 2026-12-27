@@ -16,7 +16,9 @@ begin
       when 'appointment' then v_missing := public.setup_goal_appointment_missing(p_workspace_id);
       when 'place_booking' then v_missing := public.setup_goal_place_missing(p_workspace_id);
       when 'membership_fee' then v_missing := public.setup_goal_fee_missing(p_workspace_id);
-      when 'invoice' then v_missing := public.setup_goal_customer_missing(p_workspace_id);
+      -- a quote is sent only when the invoice it would become is complete
+      when 'invoice', 'quote' then v_missing := public.setup_goal_customer_missing(p_workspace_id);
+      when 'time' then v_missing := public.setup_goal_time_missing(p_workspace_id);
     end case;
   exception
     -- Whole classes by their first name: a fault or a refusal (any DK code) from inside the check. The reader has been

@@ -79,7 +79,7 @@ select is(pg_temp.goal('studio'), 'invoice legal_identity+payment_methods 0 fals
 delete from public.setting_values where workspace_id = (select id from business where kind = 'practice') and key = 'business.kind';
 select is(public.setup_first_goal((select id from business where kind = 'practice'), '[{"step": "session_services", "state": "blocked", "value": "missing"}, {"step": "places", "state": "not_applicable"}]') ->> 'goal',
   'class_booking', 'without a kind, the first goal of the usual order that has its function and a step that applies');
-select is(public.setup_first_goal((select id from business where kind = 'practice'), '[{"step": "basics", "state": "ready", "value": "usual"}]'), null, 'no goal where none has a step');
+select is(public.setup_first_goal((select id from business where kind = 'practice'), '[{"step": "basics", "state": "ready", "value": "usual"}]') -> 'goal', 'null'::jsonb, 'no goal where none has a step, only what may be chosen');
 
 -- the service company on its way to the first invoice
 update public.workspaces set legal_id = '30326504500017', vat_id = 'FR40303265045', street = '1 rue du Test', city = 'Paris', postal_code = '75001'

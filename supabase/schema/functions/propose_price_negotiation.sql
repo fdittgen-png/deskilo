@@ -61,7 +61,7 @@ begin
               where member_id = p_member_id and status = 'pending') then
     raise exception 'a proposal is already awaiting validation';
   end if;
-  v_valid_from := coalesce(p_valid_from, date_trunc('month', now())::date);
+  v_valid_from := coalesce(p_valid_from, date_trunc('month', public.workspace_today(v_member.workspace_id))::date);
 
   insert into public.events
     (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
