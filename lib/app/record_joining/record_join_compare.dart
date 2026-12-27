@@ -74,6 +74,16 @@ class RecordJoinCompare extends StatelessWidget {
               AppRadioRow(value: id, key: ValueKey('record-join-stays-$id'), title: Text(tags[id]!)),
           ],
         ),
+        if (way.refused.isEmpty && preview.staying(goes).refused.isNotEmpty)
+          Column(
+            key: const ValueKey('record-join-not-this-way'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const FormGap.small(),
+              Text(l10n.recordJoinRefused(tags[goes]!)),
+              for (final text in recordJoinReasonTexts(l10n, preview.staying(goes).refused)) _point(Icons.info_outline, text),
+            ],
+          ),
         const FormGap(),
         if (way.refused.isEmpty) ...[
           Text(l10n.recordJoinWhatHappens, style: title),
