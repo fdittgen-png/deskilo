@@ -2,7 +2,7 @@
 -- Two records of one person or company are joined (1441): the invoices of before stay as they are, the statement adds up over
 -- both, what lies ahead moves, every reason against it is said at once, and the joining is taken back until something is used.
 begin;
-select plan(94);
+select plan(96);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001436' || lpad(n::text, 4, '0'))::uuid;
@@ -229,13 +229,17 @@ select is(pg_temp.why(210, 304, 4), '["own_record"]'::jsonb, 'their own record a
 select ok(pg_temp.why(304, 210, 4) ? 'own_record', 'and as the one that goes');
 select is(pg_temp.joins(210, 304, 622, 'x', 4) -> 'detail', '{"reasons": ["own_record"]}'::jsonb, 'the joining refuses it');
 select is(pg_temp.why(210, 304, 1), '[]'::jsonb, 'somebody else may');
+insert into public.billing_access_grants (workspace_id, financial_subject_id, inviter_user_id, code, request_id, expires_at)
+values (pg_temp.u(101), pg_temp.u(304), pg_temp.u(1), 'join-code-1441-back', pg_temp.u(702), now() + interval '5 days');
 select is(pg_temp.joins(210, 304, 623) ->> 'goes', pg_temp.u(304)::text, 'and joins them');
+select is((select count(*)::int from public.billing_access_grants where financial_subject_id = pg_temp.u(304) and revoked_at is null), 0, 'an access somebody had to their invoices ends with it');
 create function pg_temp.back(p_goes int, p_as int, p_req int) returns jsonb language sql as $$
   select pg_temp.q(p_as, format('select public.records_separate_v1(%L, %L, %L)', pg_temp.u(101),
     (select id from public.record_joinings where goes_id = pg_temp.u(p_goes) and separated_at is null), pg_temp.u(p_req)));
 $$;
 select is(pg_temp.back(304, 4, 624) -> 'detail', '{"reasons": ["own_record"]}'::jsonb, 'their own is not separated by them');
 select is(pg_temp.back(304, 1, 625) ->> 'returned', '0', 'and by somebody else it is');
+select is((select count(*) || ' ' || count(*) filter (where revoked_at is null) from public.billing_access_grants where financial_subject_id = pg_temp.u(304)), '1 0', 'and an access that ended stays ended, none is made anew');
 
 -- a person with a login, a customer joined into them, and one that was joined into that customer before
 insert into public.customer_addresses (workspace_id, member_id, label, recipient, street, postal_code, city, country_code)
