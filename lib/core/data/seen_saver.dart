@@ -35,6 +35,7 @@ class SeenSaver {
   Future<Object?> _send(String function, Map<String, Object?> record, SeenChanges changes) async {
     final said = jsonEncode([function, record, changes.seen, changes.changed]);
     try {
+      // consumer-contract: save_supplier_v2, save_supplier_terms_v2, supplier_contact_save_v2
       final saved = await _client.rpc<Object?>(function, params: {
         ...record,
         'p_request_id': _open[said] ??= newRequestId(),
