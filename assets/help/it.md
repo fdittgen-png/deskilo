@@ -7182,7 +7182,7 @@ Lei aggiunge una persona o un'azienda che la Sua attività forse conosce già. I
 
 **Da sapere**
 
-- Non si unisce nulla: nessuno dei due pulsanti riunisce due schede.
+- Non si unisce nulla: nessuno dei due pulsanti riunisce due schede. Per unire due schede già esistenti, veda [Due schede di una stessa persona](help:user.members.two-records).
 - Quando coincide solo il nome, la riga è piccola e non chiede nulla, perché molte persone hanno lo stesso nome. Usi la scheda se è quella giusta, oppure prosegua semplicemente.
 - La riga non La ferma mai: può salvare senza rispondere.
 - Un'azienda per cui la persona forse lavora, o una persona che forse è un contatto dell'azienda, viene solo nominata.
@@ -7277,7 +7277,6 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 - **Clienti fatturati** deve essere attivo, e Le servono i diritti **Gestire i membri** e **Gestire i clienti fatturati**. Chi gestisce solo i membri vede le unioni, ma non può modificarle.
 - Nessun accesso e nessun ruolo passa all'altra scheda. Se qualcuno aveva [accesso alle fatture](help:user.money.customers.access) della scheda che confluisce, quell'accesso termina, e la separazione non lo ripristina.
 - La scheda unita non è più proposta negli elenchi e nelle ricerche. Un vecchio link a essa dice che è stata unita, e **Andare a quella scheda** apre quella che resta.
-- Un'e-mail su una vecchia fattura, come un sollecito, va all'indirizzo e-mail della scheda che resta, se ne ha uno.
 
 **Vedi anche:** [Ruoli qui](help:user.members.roles-here) · [Clienti fatturati](help:user.money.customers.billing) · [Terminare un'iscrizione](help:user.members.leaving)
 

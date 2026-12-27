@@ -7527,7 +7527,7 @@ You add a person or a company your business may know already. The form says so b
 
 **Good to know**
 
-- Nothing is joined: neither button puts two records together.
+- Nothing is joined: neither button puts two records together. To join two records that exist already, see [Two records of one person](#two-records-of-one-person).
 - When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
 - The line never stops you: you can save without an answer.
 - A company the person may work for, or a person who may be a contact of the company, is only named.
@@ -7625,7 +7625,6 @@ The same person or company stands in your lists twice, for instance as a member 
 - You need **Billing customers** switched on and the rights **Manage members** and **Manage billing customers**. Whoever only manages members sees the joinings, but cannot change them.
 - No sign-in, role or access passes to the other record. If somebody had [access to the invoices](#account-access-for-a-billing-customer) of the record that goes, that access ends, and separating does not bring it back.
 - The joined record is no longer offered in lists and searches. An old link to it says that it was joined, and **Go to that record** opens the one that stays.
-- An e-mail about an old invoice, such as a reminder, goes to the e-mail address of the record that stays, if it has one.
 
 **See also:** [Roles here](#roles-here) · [Billing customers](#billing-customers) · [End a membership](#end-a-membership)
 
