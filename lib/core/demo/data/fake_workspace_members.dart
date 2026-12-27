@@ -8,6 +8,7 @@ import 'package:deskilo/features/workspace/domain/invitation_answer.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/membership_repository.dart';
+import 'package:deskilo/features/workspace/domain/my_joined_records_repository.dart';
 import 'package:deskilo/features/workspace/domain/new_member_defaults.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -15,12 +16,13 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show easAddres
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import '../../parties/joined_records.dart';
 import 'demo_feature_gate.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeWorkspaceMembers on FakeWorkspaceState
-    implements MembershipRepository {
+    implements MembershipRepository, MyJoinedRecordsRepository {
   /// Mirrors the server rules (0051): admins mint member invites, only
   /// owners mint admin invites.
   @override
@@ -209,9 +211,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     myMember,
     for (final m in otherMembers)
       if (joinedInto[m.id] case final into?) m.copyWith(joinedInto: into) else m,
-    // a customer has no row of their own here until their record is joined: the pages learn from it where it went
+    // a customer has no row of their own here until their record is joined: the pages learn from it where it went. As on
+    // the server, only whoever may read the customers finds it among the members.
     for (final MapEntry(key: id, value: into) in joinedInto.entries)
-      if (!otherMembers.any((m) => m.id == id))
+      if (!otherMembers.any((m) => m.id == id) && _readsCustomers(workspaceId))
         Member(
           id: id,
           workspaceId: workspaceId,
@@ -225,6 +228,22 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
 
   /// The records joined into another, each with the one it went into.
   final Map<String, String> joinedInto = {};
+
+  @override
+  Future<JoinedRecords> fetchMyJoinedRecords(String workspaceId) async {
+    final me = (await fetchMyMember(workspaceId))?.id;
+    final mine = JoinedRecords(joinedInto).recordsOf(me ?? '');
+    return JoinedRecords({
+      for (final MapEntry(key: goes, value: stays) in joinedInto.entries)
+        if (mine.contains(stays)) goes: stays,
+    });
+  }
+
+  /// Whether the person holds one of the rights the server asks for before it shows a customer's record.
+  bool _readsCustomers(String workspaceId) => effectivePermissions(
+    myMember,
+    workspaces.where((w) => w.id == workspaceId).firstOrNull,
+  ).any(customerReadingRights.contains);
 
   @override
   Future<List<Member>> fetchMyMembers() async => [

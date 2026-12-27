@@ -69,6 +69,7 @@ void main() {
         workspaceMembersProvider.overrideWith(
           (ref) async => ownRecordsOf([_member('a'), _member('b', into: 'a'), _member('d')]),
         ),
+        myJoinedRecordsProvider.overrideWith((ref) async => JoinedRecords.none),
         shownInvoicesReadProvider.overrideWith(
           (ref) async => [
             _invoice('i1', 'a', 'Sophie Martin', 1),
