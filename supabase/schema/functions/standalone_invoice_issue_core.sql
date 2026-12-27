@@ -44,6 +44,8 @@ declare
   v_reverse_charge boolean;
   v_goods jsonb;
   v_rentals jsonb;
+  v_place text; -- the other country the building of a line stands in; null at home and where nothing was said
+  v_place_vat text;
 begin
   if p_draft.status <> 'draft' then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'draft_closed';
@@ -134,6 +136,20 @@ begin
                   v_buyer_country, v_capacity,
                   coalesce((v_ws.invoice_legal ->> 'reverse_charge')::boolean, true))
               else '' end;
+    -- work on a building is taxed where the building stands: abroad that is not this seller's VAT, and nobody guesses whose it is
+    v_place := case when v_supply = 'property' then nullif(public.eu_country_code(v_in ->> 'place_country'), '') end;
+    if v_place = public.eu_country_code(v_seller_country) then v_place := null; end if;
+    if v_place is not null then
+      v_place_vat := public.building_vat_category(v_treatment, v_regime, v_seller_country, v_place, public.country_known(v_place, 'postal'),
+                                                  coalesce(v_in ->> 'place_vat_reviewed', '') = 'true', v_capacity);
+      if v_place_vat like 'place%' then
+        v_missing := v_missing || ('line_' || v_idx || '_' || v_place_vat);
+        continue;
+      end if;
+      if v_place_vat <> '' then v_cat := v_place_vat; end if;
+      -- where nothing is asked, a word that is no country is not frozen as one
+      if not public.country_known(v_place, 'postal') then v_place := null; end if;
+    end if;
     if v_cat <> '' then v_pct := 0; end if;
     v_out := public.standalone_invoice_line_v1(
       case when v_supply = 'goods' then v_in || jsonb_build_object('supply', 'general') else v_in end, v_idx, v_ws.currency_code, v_pct,
@@ -147,6 +163,9 @@ begin
       if nullif(v_in ->> 'reservation_charge_id', '') is not null then
         v_out := jsonb_set(jsonb_set(v_out, '{line,commercial,reservation_charge_id}', v_in -> 'reservation_charge_id'),
                            '{line,text}', v_in -> 'text');
+      end if;
+      if v_place is not null then
+        v_out := jsonb_set(v_out, '{line,commercial,place_country}', to_jsonb(v_place));
       end if;
       if p_draft.deposit_quote_id is not null then
         v_out := jsonb_set(v_out, '{line,commercial,deposit}', jsonb_build_object('role', 'asked', 'for', v_in #>> '{deposit,for}'));
@@ -166,7 +185,9 @@ begin
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_missing, ',');
   end if;
 
-  v_reverse_charge := exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' = 'AE');
+  -- a building abroad is no service of the EC sales list: the check of the buyer's number is asked for the other lines alone
+  v_reverse_charge := exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' = 'AE'
+                                and l #>> '{commercial,place_country}' is null);
   v_capacity_unknown :=
         v_capacity not in ('business', 'consumer')
     and v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
@@ -222,10 +243,20 @@ begin
 
   v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);
   if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
+  -- the business has judged the VAT of its buildings abroad line by line, and their reason is the law's own: what the totals ask about
+  -- a category stays asked only where another line has it too
+  if v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
+     and exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('AE', 'G') and l #>> '{commercial,place_country}' is not null)
+     and not exists (select 1 from jsonb_array_elements(v_lines) l where l #>> '{commercial,place_country}' is null
+                      and (l ->> 'vat_category' = 'G' or (l ->> 'vat_category' = 'E' and public.vat_zero_exemption_reason(p_workspace_id, v_tp) = ''))) then
+    v_essentials := array_remove(v_essentials, 'exemption_reason'::text);
+    if not v_reverse_charge then v_essentials := array_remove(v_essentials, 'vat_treatment_unreviewed'::text); end if;
+  end if;
   if public.feature_effective(p_workspace_id, 'viesVerification')
      and v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
      and v_reverse_charge
-     and not exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('G', 'E')) then
+     and not exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('G', 'E')
+                       and l #>> '{commercial,place_country}' is null) then
     v_essentials := array_remove(v_essentials, 'vat_treatment_unreviewed'::text);
     if not public.member_vies_verified(v_subject.id, coalesce(v_buyer ->> 'vat_id', '')) then
       v_essentials := array_append(v_essentials, 'vies_unverified'::text);

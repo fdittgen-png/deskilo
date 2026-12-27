@@ -39,6 +39,10 @@ begin
   when not entry and data->>'lead' is not null and (data->>'lead')::uuid is distinct from kept.lead and not exists(select from public.members m
     where m.workspace_id=w and m.id=(data->>'lead')::uuid and m.status='active' and not m.is_kiosk) then '{"field": "lead", "reason": "unknown"}'
   when not entry and data->>'supply' not in ('general','property') then '{"field": "supply", "reason": "unknown"}'
+  when not entry and nullif(btrim(data->>'place_country'),'') is not null and (case when data ? 'supply' then data->>'supply' else kept.supply end) is distinct from 'property' then
+   '{"field": "place_country", "reason": "unexpected"}'
+  when not entry and nullif(btrim(data->>'place_country'),'') is not null and public.country_known(public.eu_country_code(data->>'place_country'),'postal') is not true then
+   '{"field": "place_country", "reason": "unknown"}'
   when not entry and data->>'vat_rate_id' is not null and (data->>'vat_rate_id')::uuid is distinct from kept.vat_rate_id and not exists(select
     from public.vat_rates r where r.workspace_id=w and r.id=(data->>'vat_rate_id')::uuid and r.active) then '{"field": "vat_rate_id", "reason": "unknown"}' end;
  if wrong is null and entry and data->>'item' is not null then
