@@ -348,7 +348,7 @@ $patch$;
 
 -- A payment begun through the access to the invoices is gone on with as resume_payment_claim allows it: a membership that
 -- ended pays no more, the access of a customer does.
--- restates 1203
+-- restates 1203: 4 of 168 lines change
 CREATE OR REPLACE FUNCTION public.my_finance_overview_v2()
  RETURNS jsonb
  LANGUAGE plpgsql
