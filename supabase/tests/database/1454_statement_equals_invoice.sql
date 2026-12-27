@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --
 -- What a member reads on the statement is what the invoice lines charge, in every month, with a deal, a discount or a
--- package (1453). Every amount is written "statement = invoice lines".
+-- package (1454). Every amount is written "statement = invoice lines".
 begin;
 select plan(35);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$ select ('00000000-0000-4000-8000-00001451' || lpad(n::text, 4, '0'))::uuid; $$;

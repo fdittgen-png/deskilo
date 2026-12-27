@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo's twin of supabase/tests/database/1453_statement_equals_invoice.sql: the statement and the invoice lines of a
+// The Demo's twin of supabase/tests/database/1454_statement_equals_invoice.sql: the statement and the invoice lines of a
 // month charge the same with a deal, a discount or a package.
 import 'package:deskilo/core/demo/data/accessory_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
