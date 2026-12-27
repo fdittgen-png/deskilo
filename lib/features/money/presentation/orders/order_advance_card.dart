@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart' show causeUnknown;
@@ -89,6 +90,8 @@ class OrderAdvanceCard extends ConsumerWidget {
             customer: (workspaceId: workspaceId, id: order.subjectId, name: customer),
             ask: (amountMinor) => commands.paymentDeposit(workspaceId, order.id, amountMinor: amountMinor),
           );
+    // the form's own record: the shared one forgets a request whose refusal the form words itself
+    final sent = SentRequests();
     // a payment was sent and nobody knows whether it was recorded: the order is read again when the form closes
     var unsure = false;
     final done = await showRegisterPaymentSheet(
@@ -103,17 +106,20 @@ class OrderAdvanceCard extends ConsumerWidget {
         answer: answer,
         instead: mayAsk ? (label: l10n.quoteDepositAsk, open: () => _askDeposit(context)) : null,
         record: (entry, requestId) async {
-          final outcome = await commands.recordPayment(
-            workspaceId,
-            order.id,
-            input: OrderPaymentInput(
-              amountMinor: entry.amountMinor,
-              method: entry.method,
-              paidOn: entry.paidOn,
-              note: entry.note,
-              depositVatMinor: answer?.shownVatMinor,
+          final outcome = sent.read(
+            requestId,
+            await commands.recordPayment(
+              workspaceId,
+              order.id,
+              input: OrderPaymentInput(
+                amountMinor: entry.amountMinor,
+                method: entry.method,
+                paidOn: entry.paidOn,
+                note: entry.note,
+                depositVatMinor: answer?.shownVatMinor,
+              ),
+              requestId: requestId,
             ),
-            requestId: requestId,
           );
           if (outcome case CommandRefused(refusal: Refusal(cause: OrderRefusal(kind: OrderRefusalKind.depositVatChanged)))) {
             answer?.askAgain(vatChanged: true);

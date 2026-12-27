@@ -225,6 +225,52 @@ void main() {
       expect(find.text(_en.orderDepositWhenConfirmed), findsOneWidget);
     });
 
+    testWidgets('a lost answer keeps the form unsure when the server stops the next press; the same payment is then done', (tester) async {
+      server.answers['record_order_payment_v1'] = (_) => lostAnswer();
+      await _open(tester, server);
+      await _openForm(tester);
+      await _tap(tester, 'register-payment-submit');
+      // this press did nothing for certain, and says nothing of the first one
+      server.answers['record_order_payment_v1'] = (_) => refusal(PgCode.queryCanceled, status: 500);
+      await _tap(tester, 'register-payment-submit');
+      expect(find.text(_en.orderPaymentUnreached), findsOneWidget);
+      expect(find.textContaining(_en.orderPaymentNotRecorded), findsNothing);
+      expect(_key('register-payment-leave'), findsOneWidget);
+      server.answers['record_order_payment_v1'] = (_) => (200, 'event-1');
+      await _tap(tester, 'register-payment-submit');
+      expect(_key('register-payment-submit'), findsNothing);
+      final sent = server.sent('record_order_payment_v1');
+      expect(sent, hasLength(3));
+      expect(sent, everyElement(sent.first));
+    });
+
+    testWidgets('a definite refusal after a lost answer settles it: nothing was recorded', (tester) async {
+      server.answers['record_order_payment_v1'] = (_) => lostAnswer();
+      await _open(tester, server);
+      await _openForm(tester);
+      await _tap(tester, 'register-payment-submit');
+      server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkc18, details: '1000');
+      await _tap(tester, 'register-payment-submit');
+      expect(find.text(_en.orderAdvanceTooHigh('€10.00')), findsOneWidget);
+      expect(_key('register-payment-leave'), findsNothing);
+      server.answers['record_order_payment_v1'] = (_) => refusal(PgCode.queryCanceled, status: 500);
+      await _tap(tester, 'register-payment-submit');
+      expect(find.textContaining(_en.orderPaymentNotRecorded), findsOneWidget);
+      expect(_key('register-payment-leave'), findsNothing);
+    });
+
+    testWidgets('a request id that holds another payment settles nothing: the form stays unsure', (tester) async {
+      server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkc15);
+      await _open(tester, server);
+      await _openForm(tester);
+      await _tap(tester, 'register-payment-submit');
+      expect(find.text(_en.orderPaymentAlreadySent), findsOneWidget);
+      server.answers['record_order_payment_v1'] = (_) => refusal(PgCode.queryCanceled, status: 500);
+      await _tap(tester, 'register-payment-submit');
+      expect(find.text(_en.orderPaymentUnreached), findsOneWidget);
+      expect(_key('register-payment-leave'), findsOneWidget);
+    });
+
     testWidgets('a refusal for good offers no way out: nothing was recorded', (tester) async {
       server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkc18, details: '1000');
       await _open(tester, server);
