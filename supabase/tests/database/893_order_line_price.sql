@@ -133,7 +133,8 @@ select is(pg_temp.since('c.ten', 402), '-', 'a promotion that is lower names no 
 select is(pg_temp.since('c.none', 401), '-', 'nor does the list price');
 
 -- ── negotiations not in force ──
-select is(pg_temp.price('c.wait', 401), '10|10|-|list', 'one waiting, refused, replaced or not started yet is ignored');
+select is(pg_temp.price('c.wait', 401), '5|10|50|negotiated_discount',
+  'one waiting, refused or not started yet is ignored; the replaced one holds until the next one starts');
 select is(pg_temp.price('c.wait', 401, 'piece', null, 5), '8|10|20|negotiated_discount', 'it counts for a document dated on its first day');
 
 -- ── units ──

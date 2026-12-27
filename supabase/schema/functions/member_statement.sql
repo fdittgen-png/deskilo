@@ -108,9 +108,7 @@ begin
     v_default_fee int := v_base;
     v_default_overage int := v_overage_rate;
   begin
-    select * into v_neg from public.price_negotiations n
-     where n.member_id = p_member_id and n.status = 'active'
-       and n.valid_from <= v_month_first;
+    v_neg := public.member_deal_in(p_member_id, v_month_first);
     -- #5248: the deal is applied only while Price negotiations is on; off, it is reported, not applied
     v_negotiated := jsonb_build_object(
       'default_fee_cents', v_default_fee,
@@ -152,7 +150,8 @@ begin
 
   -- #5157: v_used is member_month_units' (above)
 
-  v_extra_half_days := greatest(0, v_used - v_included - public.member_credit_uses_in_period(p_member_id, v_period_start, v_period_end));
+  v_extra_half_days := public.member_units_charged(p_member_id, p_period,
+    v_used - v_included - public.member_credit_uses_in_period(p_member_id, v_period_start, v_period_end));
   v_overage := v_extra_half_days * v_overage_rate;
 
   -- #5157: v_granted is member_month_units' extended units (above)
@@ -344,7 +343,13 @@ begin
     and le.allocation_mode = 'legacy';
 
   if v_discount > 0 then
-    v_supplement := round(v_supplement * (100 - v_discount) / 100)::int;
+    -- by rate first: the invoice lines read the parts, and their sum is the supplement of the statement
+    select coalesce(jsonb_agg(jsonb_build_object('percent', x.percent, 'cents', x.cents) order by x.o), '[]'::jsonb),
+           coalesce(sum(x.cents), 0)
+      into v_supp_by_rate, v_supplement
+      from (select e.o, e.value -> 'percent' as percent,
+                   round((e.value ->> 'cents')::int * (100 - v_discount) / 100)::int as cents
+              from jsonb_array_elements(v_supp_by_rate) with ordinality e(value, o)) x;
     v_level_supplement := round(v_level_supplement * (100 - v_discount) / 100)::int;
     v_office_supplement := round(v_office_supplement * (100 - v_discount) / 100)::int;
     v_desk_supplement := round(v_desk_supplement * (100 - v_discount) / 100)::int;
