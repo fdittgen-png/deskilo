@@ -513,7 +513,7 @@ Un profesional independiente lee aquí lo que le han reportado sus sesiones de u
 
 Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfil: su rol y sus propios datos. La lista de perfiles los muestra todos y decide con cuál se abre la app.
 
-<p><img src="images/user-profile-profiles--row.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-profiles--row.es.b7202cc01.jpg" width="280"></p>
 
 **Pasos**
 
@@ -612,7 +612,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos** le indica un siguiente paso, y unos consejos breves explican cada pantalla.
 
-<p><img src="images/user-start-get-started--card.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-get-started--card.es.b7202cc01.jpg" width="280"></p>
 
 **Pasos**
 
@@ -636,9 +636,9 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 La guía de configuración lleva su empresa a su primer objetivo, por ejemplo la primera factura, la primera reserva o el primer presupuesto. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
 
-<p><img src="images/user-start-guide-goal.es.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-start-guide-goal.es.b7202cc01.jpg" width="280"></p>
 
-<p><img src="images/user-start-guide-goal--wide.es.b52c27427.jpg" width="560"></p>
+<p><img src="images/user-start-guide-goal--wide.es.b7202cc01.jpg" width="560"></p>
 
 **Pasos**
 

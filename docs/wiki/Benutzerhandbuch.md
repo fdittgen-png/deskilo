@@ -513,7 +513,7 @@ Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben
 
 Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil: Ihre Rolle und Ihre eigenen Daten. Die Profilliste zeigt alle und entscheidet, mit welchem die App sich öffnet.
 
-<p><img src="images/user-profile-profiles--row.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-profiles--row.de.b7202cc01.jpg" width="280"></p>
 
 **Schritte**
 
@@ -612,7 +612,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte **Erste Schritte** nennt Ihnen einen nächsten Schritt, und kurze Tipps erklären jeden Bildschirm.
 
-<p><img src="images/user-start-get-started--card.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-get-started--card.de.b7202cc01.jpg" width="280"></p>
 
 **Schritte**
 
@@ -636,9 +636,9 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel, zum Beispiel der ersten Rechnung, der ersten Buchung oder dem ersten Angebot. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
 
-<p><img src="images/user-start-guide-goal.de.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-start-guide-goal.de.b7202cc01.jpg" width="280"></p>
 
-<p><img src="images/user-start-guide-goal--wide.de.b52c27427.jpg" width="560"></p>
+<p><img src="images/user-start-guide-goal--wide.de.b7202cc01.jpg" width="560"></p>
 
 **Schritte**
 

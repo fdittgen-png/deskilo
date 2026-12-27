@@ -513,7 +513,7 @@ Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rappor
 
 Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un profil : votre rôle et vos propres données. La liste des profils les affiche tous et décide avec lequel l'application s'ouvre.
 
-<p><img src="images/user-profile-profiles--row.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-profiles--row.fr.b7202cc01.jpg" width="280"></p>
 
 **Étapes**
 
@@ -612,7 +612,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas** vous indique une prochaine étape, et de courtes astuces expliquent chaque écran.
 
-<p><img src="images/user-start-get-started--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-get-started--card.fr.b7202cc01.jpg" width="280"></p>
 
 **Étapes**
 
@@ -636,9 +636,9 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
-<p><img src="images/user-start-guide-goal.fr.b13625c10.jpg" width="280"></p>
+<p><img src="images/user-start-guide-goal.fr.b7202cc01.jpg" width="280"></p>
 
-<p><img src="images/user-start-guide-goal--wide.fr.b13625c10.jpg" width="560"></p>
+<p><img src="images/user-start-guide-goal--wide.fr.b7202cc01.jpg" width="560"></p>
 
 **Étapes**
 

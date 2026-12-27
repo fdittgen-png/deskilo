@@ -487,7 +487,7 @@ A freelance teacher reads here what their sessions of a month earned them, as so
 
 One account can belong to many spaces. Each space gives you a profile there: your role and your own data. The Profiles list shows them all and decides which one the app opens with.
 
-![](assets/help/images/user-profile-profiles--row.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -583,7 +583,7 @@ You open the space and want to see first what needs you, then the figures you ma
 
 You open a space and are not sure what to do first. The **Get started** card names one next step for you, and short tips explain each screen.
 
-![](assets/help/images/user-start-get-started--card.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -606,9 +606,9 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most two steps stand before it. Everything else can wait.
 
-![](assets/help/images/user-start-guide-goal.en.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.en.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.en.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -10681,7 +10681,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 You want proof that the space is ready, before you invite anyone. Two cards say so.
 
-![](assets/help/images/setup-place-get-started--card.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.en.b7202cc01.jpg)
 
 **Steps**
 
