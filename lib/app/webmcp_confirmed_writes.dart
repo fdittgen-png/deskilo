@@ -244,7 +244,7 @@ Future<Map<String, Object?>> _memberStatus(
     before,
     () => ref
         .read(workspaceRepositoryProvider)
-        .updateMemberStatus(before.id, status),
+        .updateMemberStatus(before.id, status, requestId: input['request_id'] as String?),
   );
 }
 

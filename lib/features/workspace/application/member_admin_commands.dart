@@ -4,10 +4,25 @@
 // mean: pause or resume, kiosk on or off, the whole-level grant flipped, admin
 // asked for or taken away, the home site set (the default site stored as none).
 // The member admin actions call these; none reaches the repository itself.
+import '../../../core/failure/app_failure.dart' show CommandOutcome, CommandRefused;
+import '../../../core/ids/request_id.dart';
 import '../domain/badge_repository.dart';
 import '../domain/member.dart';
 import '../domain/overage_policy.dart';
 import '../domain/workspace_repository.dart';
+
+/// The request that ends one membership, across the tries of whoever asks. After a lost answer the same request goes again,
+/// for the first one may have reached the server; only a refusal, which is an answer, is followed by a new one.
+class EndMembershipAttempt {
+  /// The id the next try carries.
+  String get requestId => _requestId;
+  String _requestId = newRequestId();
+
+  /// Takes a new request where [outcome] says that the last one was refused.
+  void settled(CommandOutcome<void> outcome) {
+    if (outcome is CommandRefused) _requestId = newRequestId();
+  }
+}
 
 class MemberAdminCommands {
   const MemberAdminCommands(this._members);
@@ -25,8 +40,9 @@ class MemberAdminCommands {
         : MemberStatus.paused,
   );
 
-  /// Ends the membership of [memberId]; a validator may have to decide it first.
-  Future<void> endMembership(String memberId) => _members.updateMemberStatus(memberId, MemberStatus.exited);
+  /// Ends the membership of [memberId]; a validator may have to decide it first. [attempt] holds the request across the tries.
+  Future<void> endMembership(String memberId, EndMembershipAttempt attempt) =>
+      _members.updateMemberStatus(memberId, MemberStatus.exited, requestId: attempt.requestId);
 
   Future<void> toggleKiosk(Member member) =>
       _members.setMemberKiosk(member.id, isKiosk: !member.isKiosk);
