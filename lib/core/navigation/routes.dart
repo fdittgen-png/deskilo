@@ -331,7 +331,7 @@ abstract final class Routes {
 
   /// The work of the project [id] between the days [from] and [to], `yyyy-mm-dd` and both included.
   static String moneyProjectWork(String id, {required String from, required String to}) =>
-      '${moneyProject(id, tab: ProjectTab.work)}&from=$from&to=$to';
+      '/money/projects/$id${ProjectTab.work.query}&from=$from&to=$to';
   static String projectSchedule(String id) => '/money/projects/$id/schedule';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
