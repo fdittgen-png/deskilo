@@ -20,9 +20,8 @@ begin
   if billing_link_id is null or party_link_id is null then
     raise exception 'the two businesses are not linked both ways' using errcode = 'DKQ22', detail = 'no_link';
   end if;
-  if exists (select 1 from public.workspaces s join public.workspaces b on b.id = p_buyer
-              where s.id = p_seller and (s.environment = 'dev') <> (b.environment = 'dev')) then
-    raise exception 'a copy of a business hands nothing to a live one' using errcode = 'DKQ22', detail = 'copy';
+  if not public.businesses_share_environment(p_seller, p_buyer) then
+    raise exception 'a live business and a test business exchange nothing' using errcode = 'DKQ22', detail = 'copy';
   end if;
   if (public.feature_effective(p_seller, 'interWorkspaceOrders') and public.feature_effective(p_seller, 'salesOrders')
       and (not p_quote or public.feature_effective(p_seller, 'customerQuotes'))
