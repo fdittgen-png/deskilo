@@ -16,12 +16,14 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/supplier_prefill.dart';
+import 'supplier_here_already.dart';
 
 /// How a message names a supplier that is already there.
 typedef SupplierLabel = String Function(Supplier supplier);
 
-/// The suppliers a draft is compared with, and how a message names one of them.
-typedef SuppliersCompared = ({List<Supplier> existing, SupplierLabel labelOf});
+/// The suppliers a draft is compared with, how a message names one of them, and where the form of a new one asks who else
+/// is here already; null does not ask.
+typedef SuppliersCompared = ({List<Supplier> existing, SupplierLabel labelOf, SupplierAsksIn? asksIn});
 
 /// The number and the name [supplier] itself holds.
 String supplierOwnLabel(Supplier supplier) => '${supplier.number} · ${supplier.name}';

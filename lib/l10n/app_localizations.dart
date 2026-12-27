@@ -2312,6 +2312,108 @@ abstract class AppLocalizations {
   /// **'Sites (never added to the resources)'**
   String get allocationSitesHeading;
 
+  /// part of a list of what somebody is here, after a colon: somebody who was booked in at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'client at the desk'**
+  String get alreadyHereClient;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'contact at {company}'**
+  String alreadyHereContactAt(String company);
+
+  /// the form makes a company and the record found is a person
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a person who may be a contact of this company: {what}'**
+  String alreadyHereContactOf(String name, String what);
+
+  /// above a record found by the same telephone number, or the same name and postal code
+  ///
+  /// In en, this message translates to:
+  /// **'Could be the same'**
+  String get alreadyHereCouldBe;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'customer'**
+  String get alreadyHereCustomer;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'customer since {month}'**
+  String alreadyHereCustomerSince(String month);
+
+  /// a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here already: {what}'**
+  String alreadyHereIs(String name, String what);
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'member since {month}'**
+  String alreadyHereMemberSince(String month);
+
+  /// under the ten records shown
+  ///
+  /// In en, this message translates to:
+  /// **'There are more like these.'**
+  String get alreadyHereMore;
+
+  /// button: the record found is not the one of the form
+  ///
+  /// In en, this message translates to:
+  /// **'It is somebody else'**
+  String get alreadyHereOther;
+
+  /// above a record found by the same VAT number, registration number or e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'Probably the same'**
+  String get alreadyHereProbably;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'supplier'**
+  String get alreadyHereSupplier;
+
+  /// button: goes on with the record that is here instead of making a second one
+  ///
+  /// In en, this message translates to:
+  /// **'Take this one'**
+  String get alreadyHereTake;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'teaches here'**
+  String get alreadyHereTeaches;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'was a member'**
+  String get alreadyHereWasMember;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'was a member until {month}'**
+  String alreadyHereWasMemberUntil(String month);
+
+  /// the form makes a person and the record found is a company
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a company the person may work for: {what}'**
+  String alreadyHereWorksFor(String name, String what);
+
   /// Seat amenity chip
   ///
   /// In en, this message translates to:
@@ -39696,6 +39798,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accounting exports'**
   String get helpTopicAccounting;
+
+  /// what the help symbol beside a record found by the form is about; the heading of that section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Who is here already'**
+  String get helpTopicAlreadyHere;
 
   /// Shown as the topic of a help symbol in billing editor sections (money).
   ///

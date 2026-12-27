@@ -69,7 +69,7 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 **Steps**
 
 1. In [Members & plans](app:/members), tap **Add a managed profile**.
-2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
+2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month. If the person may be here already, the form says so: [Who is here already](help:user.members.already-here).
 3. To correct the details later, open the member page and choose **Edit identity**.
 4. When the person is ready, choose **Hand over to the person**. It creates a personal code bound to this profile.
 5. Changed your mind before the code was used? Choose **Revoke handover**.
@@ -82,6 +82,29 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 - The feature must be switched on in [Features](help:user.features.switch).
 
 **See also:** [The member page](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Who is here already
+
+**Audience:** Administrator · Owner
+
+You add a person or a company your business may know already. The form says so before you save, so that nobody stands in your lists twice.
+
+**Steps**
+
+1. Fill in the form of a new billing customer, managed profile, client, practitioner or supplier. Each time you leave a field, DesKilo compares what you entered with the records of your business.
+2. Read the line below the field. It says who is here already, and as what: “Sophie Martin is here already: customer since March 2026, 3 invoices”. **Probably the same** stands above it when the VAT number, the registration number or the e-mail address agrees; **Could be the same** when the phone number agrees, or the name and the postal code.
+3. If it is the same, choose **Take this one**. You go on with the record that is here instead of making a second one. If the person is here in another role, you add the role that is missing to them.
+4. If it is not, choose **It is somebody else**. The line disappears, and once you save, DesKilo remembers that the two are not the same.
+
+**Good to know**
+
+- Nothing is joined: neither button puts two records together.
+- When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
+- The line never stops you: you can save without an answer.
+- A company the person may work for, or a person who may be a contact of the company, is only named.
+
+**See also:** [Billing customers](help:user.money.customers.billing) · [Add a managed profile](help:user.members.managed) · [Practitioners](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### The member page

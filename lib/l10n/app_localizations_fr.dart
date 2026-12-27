@@ -1378,6 +1378,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String get allocationSitesHeading => 'Sites (jamais ajoutés aux ressources)';
 
   @override
+  String get alreadyHereClient => 'client à l’accueil';
+
+  @override
+  String alreadyHereContactAt(String company) {
+    return 'contact chez $company';
+  }
+
+  @override
+  String alreadyHereContactOf(String name, String what) {
+    return '$name est ici comme personne qui est peut-être un contact de cette entreprise : $what';
+  }
+
+  @override
+  String get alreadyHereCouldBe => 'Peut-être la même personne ou entreprise';
+
+  @override
+  String get alreadyHereCustomer => 'client';
+
+  @override
+  String alreadyHereCustomerSince(String month) {
+    return 'client depuis $month';
+  }
+
+  @override
+  String alreadyHereIs(String name, String what) {
+    return '$name est déjà ici : $what';
+  }
+
+  @override
+  String alreadyHereMemberSince(String month) {
+    return 'membre depuis $month';
+  }
+
+  @override
+  String get alreadyHereMore => 'Il y a d’autres fiches semblables.';
+
+  @override
+  String get alreadyHereOther => 'C’est quelqu’un d’autre';
+
+  @override
+  String get alreadyHereProbably =>
+      'Probablement la même personne ou entreprise';
+
+  @override
+  String get alreadyHereSupplier => 'fournisseur';
+
+  @override
+  String get alreadyHereTake => 'Prendre cette fiche';
+
+  @override
+  String get alreadyHereTeaches => 'enseigne ici';
+
+  @override
+  String get alreadyHereWasMember => 'a été membre';
+
+  @override
+  String alreadyHereWasMemberUntil(String month) {
+    return 'a été membre jusqu’à $month';
+  }
+
+  @override
+  String alreadyHereWorksFor(String name, String what) {
+    return '$name est ici comme entreprise pour laquelle la personne travaille peut-être : $what';
+  }
+
+  @override
   String get amenityDock => 'Station d\'accueil';
 
   @override
@@ -26135,6 +26201,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpTopicAccounting => 'Exports comptables';
+
+  @override
+  String get helpTopicAlreadyHere => 'Qui est déjà ici';
 
   @override
   String get helpTopicBilling => 'Facturation';

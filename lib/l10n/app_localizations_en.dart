@@ -1364,6 +1364,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allocationSitesHeading => 'Sites (never added to the resources)';
 
   @override
+  String get alreadyHereClient => 'client at the desk';
+
+  @override
+  String alreadyHereContactAt(String company) {
+    return 'contact at $company';
+  }
+
+  @override
+  String alreadyHereContactOf(String name, String what) {
+    return '$name is here as a person who may be a contact of this company: $what';
+  }
+
+  @override
+  String get alreadyHereCouldBe => 'Could be the same';
+
+  @override
+  String get alreadyHereCustomer => 'customer';
+
+  @override
+  String alreadyHereCustomerSince(String month) {
+    return 'customer since $month';
+  }
+
+  @override
+  String alreadyHereIs(String name, String what) {
+    return '$name is here already: $what';
+  }
+
+  @override
+  String alreadyHereMemberSince(String month) {
+    return 'member since $month';
+  }
+
+  @override
+  String get alreadyHereMore => 'There are more like these.';
+
+  @override
+  String get alreadyHereOther => 'It is somebody else';
+
+  @override
+  String get alreadyHereProbably => 'Probably the same';
+
+  @override
+  String get alreadyHereSupplier => 'supplier';
+
+  @override
+  String get alreadyHereTake => 'Take this one';
+
+  @override
+  String get alreadyHereTeaches => 'teaches here';
+
+  @override
+  String get alreadyHereWasMember => 'was a member';
+
+  @override
+  String alreadyHereWasMemberUntil(String month) {
+    return 'was a member until $month';
+  }
+
+  @override
+  String alreadyHereWorksFor(String name, String what) {
+    return '$name is here as a company the person may work for: $what';
+  }
+
+  @override
   String get amenityDock => 'Docking station';
 
   @override
@@ -25851,6 +25916,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicAccounting => 'Accounting exports';
+
+  @override
+  String get helpTopicAlreadyHere => 'Who is here already';
 
   @override
   String get helpTopicBilling => 'Billing';
