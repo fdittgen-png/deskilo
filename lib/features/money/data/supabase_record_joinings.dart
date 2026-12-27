@@ -58,6 +58,7 @@ class SupabaseRecordJoinings implements RecordJoinings {
 
   @override
   Future<List<RecordJoining>> open(String workspaceId) async {
+    final joined = _joined(workspaceId, 'id, member_number');
     final rows = await fetchAllPages(
       table: 'record_joinings',
       build: () => _client
@@ -68,6 +69,7 @@ class SupabaseRecordJoinings implements RecordJoinings {
           .order('joined_at', ascending: false)
           .order('id', ascending: true),
     );
+    final numbers = {for (final row in await joined) row['id']: '${row['member_number'] ?? ''}'};
     return [
       for (final row in rows)
         if (JsonReader.of(row, context: 'record_joinings') case final r)
@@ -75,6 +77,7 @@ class SupabaseRecordJoinings implements RecordJoinings {
             id: r.string('id'),
             stays: r.string('stays_id'),
             goes: r.string('goes_id'),
+            number: numbers[r.string('goes_id')] ?? '',
             by: r.stringOrNull('joined_by'),
             at: r.dateTime('joined_at'),
           ),
@@ -82,18 +85,20 @@ class SupabaseRecordJoinings implements RecordJoinings {
   }
 
   @override
-  Future<Map<String, String>> joinedInto(String workspaceId) async {
-    final rows = await fetchAllPages(
-      table: ServerTable.members,
-      build: () => _client
-          .from(ServerTable.members)
-          .select('id, joined_into')
-          .eq('workspace_id', workspaceId)
-          .not('joined_into', 'is', null)
-          .order('id', ascending: true),
-    );
-    return {for (final row in rows) row['id'] as String: row['joined_into'] as String};
-  }
+  Future<Map<String, String>> joinedInto(String workspaceId) async => {
+    for (final row in await _joined(workspaceId, 'id, joined_into')) row['id'] as String: row['joined_into'] as String,
+  };
+
+  /// The records that went into another one, with their [columns].
+  Future<List<Map<String, dynamic>>> _joined(String workspaceId, String columns) => fetchAllPages(
+    table: ServerTable.members,
+    build: () => _client
+        .from(ServerTable.members)
+        .select(columns)
+        .eq('workspace_id', workspaceId)
+        .not('joined_into', 'is', null)
+        .order('id', ascending: true),
+  );
 
   /// Runs [body]; what fails is thrown as the failure the app knows, with the server's code and detail.
   static Future<T> _typed<T>(Future<T> Function() body) async {

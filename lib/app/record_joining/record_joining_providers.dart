@@ -7,6 +7,14 @@ import '../../core/parties/record_joining.dart';
 import '../../features/money/data/supabase_record_joinings.dart';
 import '../../features/money/providers/credit_providers.dart' show moneyClientProvider;
 
+/// The name under which the joinings are read again after a write; the registry of the app says which reads that means.
+const recordJoiningsTable = 'record_joinings';
+
+/// What a joining or a separation changes besides itself: the people, and the rows that go from one record to the other.
+const recordJoinTables = [
+  recordJoiningsTable, 'members', 'reservations', 'invoices', 'customer_quotes', 'customer_orders', 'customer_item_codes',
+];
+
 /// Where records are joined and separated.
 final recordJoiningsProvider = Provider<RecordJoinings>(
   (ref) => SupabaseRecordJoinings(ref.watch(moneyClientProvider)),

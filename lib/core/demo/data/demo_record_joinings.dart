@@ -75,7 +75,7 @@ class DemoRecordJoinings implements RecordJoinings {
     if (way.refused.isNotEmpty) throw recordJoinRefused(way.refused);
     if (way.revision != revision) throw recordJoinStale();
     final id = 'joining-$requestId';
-    (_open[workspaceId] ??= []).insert(0, (id: id, stays: stays, goes: goes, by: me, at: _now()));
+    (_open[workspaceId] ??= []).insert(0, (id: id, stays: stays, goes: goes, number: _record(workspaceId, goes).number, by: me, at: _now()));
     return _answers[requestId] = RecordJoined(id: id, stays: stays, goes: goes, effect: way.effect);
   }
 

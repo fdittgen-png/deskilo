@@ -48303,6 +48303,315 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recordHoldsTitle => 'Aufbewahrungssperren';
 
   @override
+  String recordJoinAccessEnds(String name) {
+    return 'Hat jemand Zugang zu den Rechnungen von $name bekommen, endet dieser Zugang.';
+  }
+
+  @override
+  String get recordJoinChanged =>
+      'Einer der Einträge wurde inzwischen geändert. So sind sie jetzt: Prüfen Sie sie und führen Sie sie noch einmal zusammen.';
+
+  @override
+  String get recordJoinChooseOther => 'Anderen Eintrag wählen';
+
+  @override
+  String recordJoinChooseTitle(String name) {
+    return 'Welcher Eintrag ist auch $name?';
+  }
+
+  @override
+  String get recordJoinDiffers => 'Worin sich die beiden unterscheiden';
+
+  @override
+  String get recordJoinDo => 'Zusammenführen';
+
+  @override
+  String recordJoinDone(String goes, String stays, String moved) {
+    return '$goes ist in $stays aufgegangen. $moved';
+  }
+
+  @override
+  String get recordJoinEmpty => 'nicht angegeben';
+
+  @override
+  String get recordJoinFormerMember => 'Früheres Mitglied';
+
+  @override
+  String get recordJoinHeading => 'Doppelt vorhanden?';
+
+  @override
+  String get recordJoinHint =>
+      'Hat dieselbe Person oder Firma zwei Einträge, führen Sie sie zu einem zusammen.';
+
+  @override
+  String get recordJoinIntro =>
+      'Ein Eintrag bleibt, der andere geht in ihm auf. Der Eintrag, der bleibt, behält seine eigenen Angaben. Sie können die beiden wieder trennen, solange nichts benutzt wurde, was gewechselt hat.';
+
+  @override
+  String get recordJoinInvoicesNotShown =>
+      'Rechnungen bleiben, wie sie gestellt wurden. Wie viele es sind, ist für Sie nicht sichtbar.';
+
+  @override
+  String recordJoinInvoicesStay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n Rechnungen bleiben, wie sie gestellt wurden, und stehen beim Eintrag, der bleibt.',
+      one: '1 Rechnung bleibt, wie sie gestellt wurde, und steht beim Eintrag, der bleibt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKind(String kind, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kommende Stunden',
+      one: '1 kommende Stunde',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kurse',
+      one: '1 Kurs',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten',
+      one: '1 Karte',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abos',
+      one: '1 Abo',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gebuchte Plätze',
+      one: '1 gebuchter Platz',
+    );
+    String _temp5 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Rechnungsentwürfe',
+      one: '1 Rechnungsentwurf',
+    );
+    String _temp6 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Angebotsentwürfe',
+      one: '1 Angebotsentwurf',
+    );
+    String _temp7 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Auftragsentwürfe',
+      one: '1 Auftragsentwurf',
+    );
+    String _temp8 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kontaktpersonen',
+      one: '1 Kontaktperson',
+    );
+    String _temp9 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weitere Adressen',
+      one: '1 weitere Adresse',
+    );
+    String _temp10 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Artikelnummern',
+      one: '1 Artikelnummer',
+    );
+    String _temp11 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weitere Angaben',
+      one: '1 weitere Angabe',
+    );
+    String _temp12 = intl.Intl.selectLogic(kind, {
+      'bookings': '$_temp0',
+      'courses': '$_temp1',
+      'passes': '$_temp2',
+      'subscriptions': '$_temp3',
+      'places': '$_temp4',
+      'drafts': '$_temp5',
+      'quote_drafts': '$_temp6',
+      'order_drafts': '$_temp7',
+      'contacts': '$_temp8',
+      'addresses': '$_temp9',
+      'item_codes': '$_temp10',
+      'other': '$_temp11',
+    });
+    return '$_temp12';
+  }
+
+  @override
+  String recordJoinMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weitere Einträge passen. Geben Sie mehr vom Namen ein.',
+      one: '1 weiterer Eintrag passt. Geben Sie mehr vom Namen ein.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinMoves(String what, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$what wechseln.',
+      one: '$what wechselt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinMovesNothing => 'Es muss nichts wechseln.';
+
+  @override
+  String get recordJoinNoAnswer =>
+      'Es kam keine Antwort. Versuchen Sie es noch einmal: Es geschieht nur einmal.';
+
+  @override
+  String get recordJoinNoMatch => 'Kein anderer Eintrag passt dazu.';
+
+  @override
+  String get recordJoinNotDone => 'Es wurde nichts geändert.';
+
+  @override
+  String recordJoinNotShown(String fields) {
+    return 'Für Sie nicht sichtbar: $fields. Dort können sich die beiden unterscheiden.';
+  }
+
+  @override
+  String recordJoinNumber(String number) {
+    return 'Nr. $number';
+  }
+
+  @override
+  String get recordJoinOpen => 'Mit einem anderen Eintrag zusammenführen';
+
+  @override
+  String recordJoinOpenAmount(String amounts) {
+    return 'Dort noch offen: $amounts.';
+  }
+
+  @override
+  String recordJoinOtherWay(String name) {
+    return 'Es geht, wenn $name bleibt.';
+  }
+
+  @override
+  String recordJoinPastClasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n vergangene Stunden bleiben beim Eintrag, der aufgeht.',
+      one: '1 vergangene Stunde bleibt beim Eintrag, der aufgeht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'same_record':
+          'Das ist zweimal derselbe Eintrag. Wählen Sie einen anderen.',
+      'joined': 'Einer der beiden ist schon mit einem anderen Eintrag zusammengeführt. Wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.',
+      'nobody': 'Einer der beiden steht für keine Person oder Firma. Wählen Sie einen anderen Eintrag.',
+      'both_login': 'Beide haben eine eigene Anmeldung. Zwei Anmeldungen lassen sich nicht zu einer machen, die beiden bleiben getrennt.',
+      'login_goes': 'Der Eintrag, der aufgeht, hat die Anmeldung. Lassen Sie diesen Eintrag bleiben.',
+      'member_goes': 'Der Eintrag, der aufgeht, ist Mitglied. Lassen Sie ihn bleiben oder beenden Sie zuerst die Mitgliedschaft.',
+      'own_record': 'Einer der beiden ist Ihr eigener Eintrag. Bitten Sie jemand anderen, der Mitglieder und Kundschaft verwaltet.',
+      'details_not_seen': 'Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.',
+      'vat_id': 'Die USt-IdNr. sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.',
+      'legal_id': 'Die Registernummern sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.',
+      'person_and_company': 'Das eine ist eine Person, das andere eine Firma. Sind sie dasselbe, tragen Sie die Firma in beiden Einträgen ein oder in keinem.',
+      'both_linked': 'Beide sind mit einem Betrieb in DesKilo verbunden. Beenden Sie zuerst eine der beiden Verbindungen.',
+      'client_record': 'Einer der beiden hat Klientenakten, die Sie nicht lesen dürfen. Bitten Sie jemanden, der es darf.',
+      'place_booked': 'Ein gebuchter Platz passt nicht zu den Buchungen des Eintrags, der bleibt. Verlegen oder stornieren Sie eine davon.',
+      'both_booked': 'Beide sind in derselben Stunde gebucht. Stornieren Sie eine der beiden Buchungen.',
+      'order_open': 'Der Eintrag, der aufgeht, hat einen offenen Auftrag. Schließen Sie ihn zuerst ab oder stornieren Sie ihn.',
+      'quote_open': 'Der Eintrag, der aufgeht, hat ein gesendetes oder angenommenes Angebot. Erledigen Sie es zuerst.',
+      'teaches': 'Einer der beiden unterrichtet hier, mit Vereinbarungen und Honoraren auf diesen Namen. Die beiden bleiben getrennt.',
+      'works_here': 'Einer der beiden ist hier angestellt, oder der Eintrag, der aufgeht, hat eine Rolle mit Rechten. Nehmen Sie zuerst die Rolle weg; eine Anstellung kann nicht wechseln.',
+      'unbilled': 'Der Eintrag, der aufgeht, hat Kosten, die noch auf keiner Rechnung stehen. Stellen Sie sie zuerst in Rechnung.',
+      'decision_open': 'Eine Anfrage des Eintrags, der aufgeht, wartet auf eine Entscheidung. Entscheiden Sie zuerst.',
+      'legal_hold': 'Etwas in einem der Einträge muss von Gesetzes wegen unverändert bleiben. Diese Sperre muss zuerst enden.',
+      'payment_open': 'Eine Zahlung des Eintrags, der aufgeht, läuft noch. Warten Sie, bis sie abgeschlossen ist.',
+      'hire_open': 'Der Eintrag, der aufgeht, hat einen Raum für einen kommenden Tag gemietet. Warten Sie, bis er vorbei ist, oder stornieren Sie die Miete.',
+      'other': 'Etwas spricht dagegen, wofür diese App keine Worte hat. Aktualisieren Sie die App und sehen Sie noch einmal nach.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinRefused(String name) {
+    return '$name kann so nicht bleiben:';
+  }
+
+  @override
+  String get recordJoinSame => 'Beide Einträge enthalten dieselben Angaben.';
+
+  @override
+  String get recordJoinSearch =>
+      'Mitglieder, frühere Mitglieder und Kundschaft suchen';
+
+  @override
+  String get recordJoinTitle => 'Zwei Einträge zusammenführen';
+
+  @override
+  String recordJoinUsed(String table) {
+    String _temp0 = intl.Intl.selectLogic(table, {
+      'session_entitlements': 'eine Karte',
+      'session_bookings': 'eine Kursbuchung',
+      'session_enrolments': 'ein Kurs',
+      'session_subscriptions': 'ein Abo',
+      'reservations': 'ein gebuchter Platz',
+      'standalone_invoice_drafts': 'ein Rechnungsentwurf',
+      'customer_quotes': 'ein Angebot',
+      'customer_orders': 'ein Auftrag',
+      'customer_contacts': 'eine Kontaktperson',
+      'customer_addresses': 'eine Adresse',
+      'customer_item_codes': 'eine Artikelnummer',
+      'other': 'etwas anderes',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinWhatHappens => 'Was geschieht';
+
+  @override
+  String get recordJoinWhoStays => 'Welcher Eintrag bleibt?';
+
+  @override
+  String recordJoinedLine(String name) {
+    return '$name ist in diesem Eintrag aufgegangen';
+  }
+
+  @override
+  String recordJoinedOn(String day) {
+    return 'Zusammengeführt am $day';
+  }
+
+  @override
+  String recordJoinedOnBy(String day, String who) {
+    return 'Zusammengeführt am $day von $who';
+  }
+
+  @override
   String get recordPolicyChanged =>
       'Jemand hat diese Akte inzwischen geändert, daher wurde keine Richtlinie zugewiesen. Die Seite zeigt sie jetzt, wie sie ist.';
 
@@ -48354,6 +48663,31 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get recordPolicySays =>
       'Das Zuweisen sondert nichts aus. Von da an bestimmt die Richtlinie, wann die Akte fällig wird.';
+
+  @override
+  String get recordSeparate => 'Wieder trennen';
+
+  @override
+  String get recordSeparateAlready => 'Die beiden wurden schon getrennt.';
+
+  @override
+  String recordSeparateAsk(String name) {
+    return '$name wird wieder ein eigener Eintrag, und was gewechselt hat, geht dorthin zurück.';
+  }
+
+  @override
+  String get recordSeparateBusy =>
+      'Gerade ändert jemand einen der Einträge. Versuchen Sie es gleich noch einmal.';
+
+  @override
+  String recordSeparateUsed(String list) {
+    return 'Die beiden bleiben zusammen, weil seither Folgendes benutzt oder geändert wurde: $list.';
+  }
+
+  @override
+  String recordSeparated(String name) {
+    return '$name ist wieder ein eigener Eintrag.';
+  }
 
   @override
   String get recordedPaymentsColMatched => 'Zugeordnet am';

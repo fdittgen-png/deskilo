@@ -140,8 +140,9 @@ class RecordJoined {
   final RecordJoinEffect effect;
 }
 
-/// A joining that holds: [goes] went into [stays], done by the member [by] at the moment [at].
-typedef RecordJoining = ({String id, String stays, String goes, String? by, DateTime at});
+/// A joining that holds: [goes], the record with the [number], went into [stays], done by the member [by] at the moment [at].
+/// The number is empty where the reader does not see that record.
+typedef RecordJoining = ({String id, String stays, String goes, String number, String? by, DateTime at});
 
 /// The refusal of a joining as the server words it, for [reasons].
 Refusal recordJoinRefused(List<String> reasons) =>
