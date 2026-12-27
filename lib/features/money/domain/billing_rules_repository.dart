@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'billing_rules.dart';
-import 'billing_run_overview.dart';
 import 'workspace_status.dart';
 
 /// #2591 — when the automatic invoice runs happen, the remembered
