@@ -755,7 +755,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 3. In **Was dazugehört** haken Sie die Stockwerke oder Räume an, die Sie mieten: siehe [Die Orte, die zu einem Mietvertrag gehören](help:user.money.purchases.lease.places).
 4. In **Beginn und Miete** geben Sie den **Beginn**, den **Erster Betrag** und den Rhythmus (**Zahlung**) an. **Die ersten Zeiträume** zeigen, was für welche Tage fällig wird. Tippen Sie auf **Mietvertrag aktivieren**, und der Vertrag läuft. Oder tippen Sie auf **Entwurf speichern** und machen Sie ihn an einem anderen Tag mit **Entwurf fortsetzen** fertig.
 5. Für die Nebenkosten, oder wenn sich die Miete ändert, tippen Sie unter **Miete und Nebenkosten** auf **Neuer Betrag**. Wählen Sie die **Kostenart** (**Miete**, **Nebenkostenvorauszahlung** oder **Andere Kosten**), den **Betrag**, den Rhythmus (**Zahlung**) und den Starttag (**Ab**). Er ersetzt den geltenden Betrag derselben Kostenart; der frühere bleibt im Verlauf.
-6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein.
+6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein. Was dann noch auf den Orten steht, wird aufgeführt: siehe [Wie die Orte eines Mietvertrags genutzt werden](help:user.money.purchases.lease.use).
 7. Rechnet der Vermieter die Nebenkosten des Jahres ab, tippen Sie auf **Nebenkosten abrechnen**. Geben Sie den Zeitraum, den **Abgerechneter Betrag** und den Zahltag (**Fällig am**) ein.
 
 **Gut zu wissen**
@@ -764,6 +764,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 - Nach der Kündigung enden die geplanten Beträge am Vertragsende. Bereits vorgelegte Fälligkeiten bleiben erhalten.
 - Eine Abrechnung zieht die im Zeitraum gezahlten Vorauszahlungen ab: Ein Saldo ist am gewählten Tag fällig, ein Überschuss wird als Gutschrift erfasst. Ein Zeitraum wird nur einmal abgerechnet.
 - Den Vertrag zu erfassen braucht **Mietvertrag der Räume erfassen**; der Raum muss **Mietvertrag der Räume** eingeschaltet haben.
+- **Verteilung der Miete** bei einem laufenden Mietvertrag sagt, welche Regel die Miete auf Ihre Räume aufteilt, oder dass es keine tut, dass zwei Regeln sie beanspruchen oder dass die Rechnung selbst den Platz nennt. Das wird aus der neuesten genehmigten Rechnung gelesen, die mit der Miete verknüpft ist. Tippen Sie darauf, um die Regel zu öffnen, wenn Sie Regeln ändern dürfen. Sie sehen die Zeile, wenn Sie den Mietvertrag und die Kostenzahlen lesen dürfen. Mehr im [Leitfaden für Inhaber](help:user.invoicing.bi-costs).
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments) · [Lieferantensalden](help:user.money.suppliers.balance)
 
@@ -788,7 +789,33 @@ Sie möchten wissen, welcher Raum zu welchem Mietvertrag gehört, und keinen Rau
 - Orte zu nennen teilt die Miete nicht unter ihnen auf. Die Miete bleibt ein einziger Kostenbetrag des Vertrags.
 - Ein Ort, den Sie einem laufenden Vertrag hinzufügen, gehört ab heute dazu. Tritt er an die Stelle eines Ortes, der den Vertrag verlässt, beginnt er am Tag danach.
 
-**Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Gemietete Räume](help:user.money.purchases.rented-rooms)
+**Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Wie die Orte eines Mietvertrags genutzt werden](help:user.money.purchases.lease.use) · [Gemietete Räume](help:user.money.purchases.rented-rooms)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Wie die Orte eines Mietvertrags genutzt werden
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie möchten wissen, wofür ein gemieteter Raum genutzt wird und was dort noch steht, wenn der Vertrag endet.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf **Mietvertrag**. Tippen Sie bei einem laufenden Vertrag, der seine Orte nennt, auf **Wie er genutzt wird**. Es öffnet sich die Woche von heute.
+2. Zu einer anderen Woche kommen Sie mit den Pfeilen **Vorige Woche** und **Nächste Woche** oder mit **Tag wählen**.
+3. Lesen Sie, was unter jedem Ort steht: ob er gebucht werden kann, seine Kursräume und die Kurse und Buchungen der Woche mit Tag und Uhrzeit. **Diese Woche ungenutzt** heißt, dass dort nichts steht.
+4. Tippen Sie auf **Im Kalender zeigen**, um einen Ort im Kalender zu öffnen, in derselben Woche. Sie sehen diesen Ort, was zu ihm gehört und die Buchungen, die ihn mitnehmen. Über den Tagen steht **Ort** mit seinem Namen; tippen Sie auf das Kreuz daran, um wieder alle Orte zu sehen.
+5. Nachdem Sie gekündigt oder einem laufenden Vertrag einen Ort genommen haben, öffnet sich **Was damit endet**. Dort stehen die Kurse, die wöchentlichen Kurse und die Buchungen, die nach dem letzten Tag noch auf den Orten stehen.
+
+**Gut zu wissen**
+
+- Nichts wird abgesagt und niemand wird benachrichtigt. Sie entscheiden, was mit den Kursen und Buchungen geschieht.
+- Was ein anderer laufender Vertrag oder ein anderer Ort dieses Vertrags noch umfasst, steht nicht in der Liste. Ein Entwurf umfasst nichts.
+- Sie können die Liste unter **Wie er genutzt wird** wieder lesen, unterhalb der Orte.
+- Wartet die Kündigung auf eine Entscheidung, sehen Sie die Liste für das gewünschte Ende. Der Vertrag läuft weiter, bis die Kündigung angenommen ist.
+- Wer gebucht hat, sehen Sie hier nicht, nur den Ort und die Zeit.
+- Die Seite eines Ortes nennt den Mietvertrag, zu dem er gehört, und den letzten Tag, wenn es einen gibt. Das sehen nur Personen, die den Mietvertrag lesen dürfen.
+
+**Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Die Orte, die zu einem Mietvertrag gehören](help:user.money.purchases.lease.places) · [Den Kalender filtern](help:user.reserve.calendar-filters)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Mietfälligkeiten und die Rechnungen, die sie decken
@@ -1804,6 +1831,8 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 **Die Vorlage.** Ihre erste Zeile benennt die Spalten; lassen Sie sie, wie sie ist. Die zwei Zeilen darunter beginnen mit # und werden nicht gelesen: die Titel in Ihrer Sprache und ein Beispiel. Schreiben Sie Ihre eigenen Zeilen darunter.
 
 **Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
+
+**Wer schon hier ist.** Eine Zeile über jemanden, den Ihr Betrieb kennt, sagt es in den Worten der Formulare, und wer es ist und als was: **Wahrscheinlich dieselbe Person oder Firma**, **Könnte dieselbe Person oder Firma sein**, oder nur der Name als kleine Zeile. Tippen Sie darauf, um den vorhandenen Eintrag zu öffnen, und wählen Sie **Mit Hinweis**, um nur diese Zeilen zu sehen. Der Hinweis führt nichts zusammen und lehnt nichts ab: Die Zeile wird übernommen, wenn Sie sie nicht aus der Datei nehmen. Siehe [Wer schon hier ist](help:user.members.already-here).
 
 **Artikel ohne Preis.** Eine Zeile mit leerem Preis wird als nicht verkäuflich übernommen. Das Ergebnis sagt, wie viele es sind, und nennt die ersten. Schreiben Sie 0 für das, was kostenlos ist. Möchten Sie einen solchen Artikel später verkaufen, öffnen Sie ihn, wählen **Artikel bearbeiten** und schalten **Ich verkaufe das** ein: Das Formular fragt nach dem Preis.
 

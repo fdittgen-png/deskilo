@@ -172,6 +172,23 @@ void main() {
     expect(find.text('The line names this place'), findsOneWidget);
   });
 
+  testWidgets('a part a rule left on a site names the rule', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace()),
+          costAllocationRepositoryProvider.overrideWithValue(_OnSite()),
+        ],
+        child: MaterialApp(home: Scaffold(body: CostAllocationLinesDialog(kpi: costAllocationFromJson(_v2())))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Quai Bas'));
+    await tester.pumpAndSettle();
+    expect(find.text('By site, revision 2; stays on the site, which has no room'), findsOneWidget);
+    expect(find.text('Placed on the site'), findsNothing);
+  });
+
   testWidgets('no amount: the button is not offered', (tester) async {
     final empty = costAllocationFromJson({
       ..._v2(),
@@ -185,8 +202,34 @@ void main() {
   });
 }
 
+/// Answers one part that a rule left on a site without rooms.
+class _OnSite extends _Lines {
+  @override
+  Future<CostAllocationLines> lines(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+    required String resourceKind,
+    required String resourceId,
+  }) async => CostAllocationLines(
+    currency: 'EUR',
+    lineCount: 1,
+    truncated: false,
+    lines: [
+      CostAllocationLine(
+        purchaseLineId: 'line-9', purchaseId: 'bill-9', lineNo: 1, description: 'Rent', reference: 'P-9',
+        dated: DateTime(2026, 3, 5), lineCostMinor: 5000, shareMinor: 5000, outcome: AllocationOutcome.rule,
+        ruleId: 'r-9', revision: 2, basis: 'By site', resourceKind: 'site', resourceId: resourceId,
+      ),
+    ],
+  );
+}
+
 /// Answers [_lines] for any resource, and records what was asked.
 class _Lines implements CostAllocationRepository {
+  @override
+  Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId) => throw UnimplementedError();
+
   final asked = <String>[];
 
   @override

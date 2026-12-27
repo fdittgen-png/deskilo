@@ -103,6 +103,7 @@ Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das
 - Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
 - Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
 - Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
+- Die Zeilen [einer Datei, die Sie übernehmen](help:user.money.from-file), werden ebenso verglichen, und jede sagt, wer schon hier ist.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Ein verwaltetes Profil anlegen](help:user.members.managed) · [Fachkräfte](help:user.sessions.practitioners)
 
@@ -197,6 +198,7 @@ Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitgl
 - **Rechnungskunden** muss eingeschaltet sein, und Sie brauchen die Rechte **Mitglieder verwalten** und **Rechnungskunden verwalten**. Wer nur Mitglieder verwaltet, sieht die Zusammenführungen, kann sie aber nicht ändern.
 - Keine Anmeldung, keine Rolle und kein Zugang geht auf den anderen Eintrag über. Hatte jemand [Zugang zu den Rechnungen](help:user.money.customers.access) des Eintrags, der aufgeht, endet dieser Zugang, und das Trennen bringt ihn nicht zurück.
 - Der aufgegangene Eintrag wird in Listen und Suchen nicht mehr angeboten. Ein alter Link zu ihm sagt, dass er aufgegangen ist, und **Zu diesem Eintrag** öffnet den, der bleibt.
+- Eine E-Mail zu einer alten Rechnung, etwa eine Mahnung, geht an die E-Mail-Adresse des Eintrags, der bleibt, wenn er eine hat.
 
 **Siehe auch:** [Rollen hier](help:user.members.roles-here) · [Rechnungskunden](help:user.money.customers.billing) · [Eine Mitgliedschaft beenden](help:user.members.leaving)
 

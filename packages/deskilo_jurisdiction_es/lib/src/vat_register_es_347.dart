@@ -52,7 +52,7 @@ const _elsewhere = {'E2', 'E5'};
     final country = invoice.buyerParty?.country ?? '';
     final cents = invoice.vatTotals
         .where((t) {
-          final op = esOperationOf(t.category, country);
+          final op = esOperationOf(t.category, country, nature: t.nature);
           return op.qualification != 'N2' && !_elsewhere.contains(op.exemption);
         })
         .fold(0, (sum, t) => sum + t.grossCents);

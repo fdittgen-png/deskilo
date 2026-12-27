@@ -4,6 +4,7 @@ import 'booking_rules_repository.dart';
 import 'conversation_repository.dart';
 import 'managed_identity_repository.dart';
 import 'membership_repository.dart';
+import 'my_joined_records_repository.dart';
 import 'role_permission_repository.dart';
 import 'site_repository.dart';
 import 'template_repository.dart';
@@ -20,6 +21,7 @@ abstract class WorkspaceRepository
     implements
         SiteRepository,
         MembershipRepository,
+        MyJoinedRecordsRepository,
         ManagedIdentityRepository,
         UnchosenPlansRepository,
         BadgeRepository,

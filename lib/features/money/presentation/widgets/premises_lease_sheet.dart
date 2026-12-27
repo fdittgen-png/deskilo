@@ -15,18 +15,22 @@ import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/lease_entries.dart';
+import '../../domain/lease_use.dart';
 import '../../domain/premises_lease.dart';
+import '../../providers/lease_rent_seam.dart';
 import '../../providers/premises_lease_providers.dart';
 import '../settlement_texts.dart';
 import 'lease_commitments_sheet.dart';
+import 'premises_lease_after.dart';
 import 'premises_lease_dialogs.dart';
 import 'premises_lease_flow.dart';
 import 'premises_lease_notice_dialog.dart';
 import 'premises_lease_places.dart';
 import 'premises_lease_settlement_dialog.dart';
 import 'premises_lease_term_dialogs.dart';
+import 'premises_lease_use.dart';
 
-/// Opens the premises lease of [workspaceId]. The caller decides when to offer
+/// Opens the premises lease of [workspaceId], or only the lease [leaseId] of it. The caller decides when to offer
 /// it; the server decides who reads and who writes.
 Future<void> showPremisesLeaseSheet(
   BuildContext context,
@@ -34,6 +38,7 @@ Future<void> showPremisesLeaseSheet(
   required String currencyCode,
   required bool canManage,
   bool canMatch = false,
+  String? leaseId,
 }) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -42,6 +47,7 @@ Future<void> showPremisesLeaseSheet(
     currencyCode: currencyCode,
     canManage: canManage,
     canMatch: canMatch,
+    leaseId: leaseId,
   ),
 );
 
@@ -62,6 +68,7 @@ class PremisesLeaseView extends ConsumerWidget {
     required this.currencyCode,
     required this.canManage,
     this.canMatch = false,
+    this.leaseId,
     super.key,
   });
 
@@ -72,6 +79,9 @@ class PremisesLeaseView extends ConsumerWidget {
   /// Whether the signed-in person may link supplier bills (managePurchases).
   final bool canMatch;
 
+  /// The one lease to show, for whoever comes from a place it covers; null shows all.
+  final String? leaseId;
+
   Future<void> _open(
     BuildContext context,
     WidgetRef ref,
@@ -81,6 +91,14 @@ class PremisesLeaseView extends ConsumerWidget {
     if (saved != true) return;
     ref.invalidate(premisesLeasesProvider(workspaceId));
     if (context.mounted) AppSnack.success(context, context.l10n.leaseSaved);
+  }
+
+  /// Makes a change that may end a place's time, reads the leases again and says what ends with it.
+  Future<void> _change(BuildContext context, WidgetRef ref, Future<LeaseEnding?> Function() dialog) async {
+    final ending = await dialog();
+    if (ending == null) return;
+    ref.invalidate(premisesLeasesProvider(workspaceId));
+    if (context.mounted) await sayLeaseEnding(context, ending);
   }
 
   /// Records a lease, or goes on with the draft [lease] at the step [at], and says what came of it.
@@ -95,14 +113,24 @@ class PremisesLeaseView extends ConsumerWidget {
   Widget _card(BuildContext context, WidgetRef ref, PremisesLease lease) => _LeaseCard(
     lease: lease,
     currencyCode: currencyCode,
-    onCommitments: () => showLeaseCommitmentsSheet(
-      context,
-      workspaceId,
-      lease.id,
-      currencyCode: currencyCode,
-      canMatch: canMatch,
-      lessorSupplierId: lease.supplierId,
-    ),
+    rentLine: lease.status == LeaseStatus.active || lease.status == LeaseStatus.noticeGiven
+        ? ref.watch(leaseRentLineProvider)?.line(workspaceId, lease.id)
+        : null,
+    onCommitments: () async {
+      await showLeaseCommitmentsSheet(
+        context,
+        workspaceId,
+        lease.id,
+        currencyCode: currencyCode,
+        canMatch: canMatch,
+        lessorSupplierId: lease.supplierId,
+      );
+      // a bill may have been linked there, or taken back
+      if (context.mounted) ref.read(leaseRentLineProvider)?.readAgain(workspaceId, lease.id);
+    },
+    onUse: lease.status == LeaseStatus.draft || lease.places.isEmpty
+        ? null
+        : () => showLeaseUseSheet(context, workspaceId, lease),
     onTerm: !canManage || lease.terminated
         ? null
         : lease.status == LeaseStatus.draft
@@ -119,7 +147,7 @@ class PremisesLeaseView extends ConsumerWidget {
     onNotice:
         !canManage || lease.status != LeaseStatus.active
         ? null
-        : () => _open(
+        : () => _change(
             context,
             ref,
             () => showLeaseNoticeDialog(
@@ -150,7 +178,7 @@ class PremisesLeaseView extends ConsumerWidget {
         ? null
         : lease.status == LeaseStatus.draft
         ? () => _record(context, lease: lease)
-        : () => _open(
+        : () => _change(
             context,
             ref,
             () => showLeaseDialog(
@@ -169,7 +197,7 @@ class PremisesLeaseView extends ConsumerWidget {
       title: l10n.leaseTitle,
       children: [
         Text(l10n.leaseIntro, style: Theme.of(context).textTheme.bodySmall),
-        if (canManage)
+        if (canManage && leaseId == null)
           NeedsFunction(
             function: NeededFunction.expenses,
             button: (context, {required ready}) => FilledButton.icon(
@@ -187,20 +215,13 @@ class PremisesLeaseView extends ConsumerWidget {
             error: e,
             onRetry: () => ref.invalidate(premisesLeasesProvider(workspaceId)),
           ),
-          data: (rows) => rows.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.md),
-                  child: Text(
-                    l10n.leaseEmpty,
-                    key: const ValueKey('lease-empty'),
-                  ),
-                )
-              : Column(
-                  children: [
-                    for (final lease in rows)
-                      _card(context, ref, lease),
-                  ],
-                ),
+          data: (all) => switch ([for (final l in all) if (leaseId == null || l.id == leaseId) l]) {
+            [] => Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.md),
+              child: Text(l10n.leaseEmpty, key: const ValueKey('lease-empty')),
+            ),
+            final rows => Column(children: [for (final lease in rows) _card(context, ref, lease)]),
+          },
         ),
       ],
     );
@@ -216,8 +237,12 @@ class _LeaseCard extends StatelessWidget {
     required this.onSettle,
     required this.onEdit,
     required this.onCommitments,
+    required this.rentLine,
+    required this.onUse,
   });
 
+  /// What spreads the rent; null for a lease that does not run, and for whoever may not read it.
+  final Widget? rentLine;
   final PremisesLease lease;
   final String currencyCode;
   final VoidCallback? onTerm;
@@ -225,6 +250,9 @@ class _LeaseCard extends StatelessWidget {
   final VoidCallback? onSettle;
   final VoidCallback? onEdit;
   final VoidCallback onCommitments;
+
+  /// Shows how its places are used; null while there is nothing to show.
+  final VoidCallback? onUse;
 
   /// Whether the card offers any change of the lease.
   bool get _changes => [onEdit, onTerm, onSettle, onNotice].any((change) => change != null);
@@ -241,6 +269,8 @@ class _LeaseCard extends StatelessWidget {
           onPressed: onCommitments,
           child: Text(l10n.leaseCommitments),
         ),
+        if (onUse != null)
+          TextButton(key: ValueKey('lease-use-${lease.id}'), onPressed: onUse, child: Text(l10n.leaseUseTitle)),
         for (final (key, change, label) in [
           ('lease-edit', onEdit, draft ? l10n.leaseContinue : l10n.taskWizardEdit),
           ('lease-term-add', onTerm, draft ? l10n.leaseActivate : l10n.leaseAddTerm),
@@ -320,6 +350,7 @@ class _LeaseCard extends StatelessWidget {
                         ),
                 ),
               ),
+            ?rentLine,
             _SettlementLines(lease: lease, money: money),
             if (lease.terminated) ...[
               Text(

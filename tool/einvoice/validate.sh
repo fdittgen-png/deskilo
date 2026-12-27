@@ -251,6 +251,12 @@ for paid in card cash wallet; do
   xsd "ksef-fa3-$paid.xml" "KSeF schema FA(3) 1-0E (paid by $paid)" "$work/xsd/fa3.xsd"
 done
 
+# Work on buildings abroad for a customer at home, one in the Union and one outside it.
+for buyer in home eu world; do
+  xsd "fatturapa-abroad-$buyer.xml" "SdI schema FPR12 1.2.3 (a building abroad, customer: $buyer)" "$work/xsd/fpr12.xsd"
+  xsd "ksef-fa3-abroad-$buyer.xml" "KSeF schema FA(3) 1-0E (a building abroad, customer: $buyer)" "$work/xsd/fa3.xsd"
+done
+
 xsd_refuses() { # xsd_refuses <sample> <label> <element> <schema>
   local accepted=no
   if xmllint --noout --schema "$4" "$samples/$1" 2>"$work/reports/$1.xsd.log"; then accepted=yes; fi

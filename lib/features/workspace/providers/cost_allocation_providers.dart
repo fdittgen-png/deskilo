@@ -59,3 +59,10 @@ Future<CostAllocationLines> costAllocationLines(
 @Riverpod(retry: kpiRetry)
 Future<List<AllocationRule>> allocationRules(Ref ref, String workspaceId) =>
     ref.watch(costAllocationRepositoryProvider).rules(workspaceId);
+
+/// What spreads the rent of one lease; a saved rule and a linked bill make it stale.
+@Riverpod(retry: kpiRetry)
+Future<LeaseRentSpread> leaseRentSpread(Ref ref, String workspaceId, String leaseId) {
+  watchReaderRights(ref);
+  return ref.watch(costAllocationRepositoryProvider).rentSpread(workspaceId, leaseId);
+}

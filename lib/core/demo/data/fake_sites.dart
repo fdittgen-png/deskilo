@@ -12,6 +12,9 @@ import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeSites on FakeWorkspaceState implements SiteRepository {
+  /// Gives the floors of a site that is deleted to the default one, or refuses it; the Demo wires it to its plan.
+  void Function(String siteId)? leaveSite;
+
   @override
   Future<List<Site>> fetchSites(String workspaceId) async => sitesOf(workspaceId);
 
@@ -54,6 +57,7 @@ mixin FakeSites on FakeWorkspaceState implements SiteRepository {
 
   @override
   Future<void> deleteSite(String siteId) async {
+    leaveSite?.call(siteId);
     sites.removeWhere((s) => s.id == siteId && !s.isDefault);
     siteWrites.add('delete:$siteId');
   }

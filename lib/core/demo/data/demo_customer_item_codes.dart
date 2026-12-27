@@ -4,6 +4,7 @@
 // a tag with our number, the customer's code) and refuses for the server's reasons.
 import '../../text/collation.dart' show compareNames;
 import 'demo_orders_domain.dart';
+import 'demo_preferred_on_move.dart';
 
 /// The codes a business keeps. Its orders read them for their lines, its port reads and changes them.
 class DemoCustomerCodeStore {
@@ -22,6 +23,37 @@ class DemoCustomerCodeStore {
 
   /// Every code, in the order it was made.
   Iterable<CustomerItemCode> get all => _codes.values;
+
+  final _preferred = DemoPreferredOnMove();
+
+  /// The codes [customerId] orders by, by id: what goes with them when two records are joined.
+  List<String> usedBy(String customerId) => [for (final c in all) if (c.active && c.customerId == customerId) c.id];
+
+  /// Whether [customerId] has the code [id] too.
+  bool hasTwin(String id, String customerId) {
+    final c = _codes[id];
+    return all.any((o) => o.customerId == customerId && o.kind == c?.kind && o.code == c?.code);
+  }
+
+  /// Gives the code [id] to [customerId], named [name]; whoever has a preferred code for that article keeps theirs.
+  void move(String id, String customerId, String name) {
+    final c = _codes[id];
+    if (c == null) return;
+    final taken = all.any((o) =>
+        o.id != id && o.customerId == customerId && o.preferred && o.active && o.article.id == c.article.id &&
+        o.variant?.id == c.variant?.id && o.unit == c.unit);
+    _codes[id] = CustomerItemCode(
+      id: id, customerId: customerId, customerName: name, article: c.article, variant: c.variant, unit: c.unit,
+      code: c.code, kind: c.kind, perUnit: c.perUnit, active: c.active, revision: c.revision,
+      preferred: _preferred.after(id, c.revision, preferred: c.preferred, taken: taken),
+    );
+  }
+
+  /// How the code [id] stands: how often it was saved, and whether it is the preferred one.
+  String stands(String id) => switch (_codes[id]) {
+    final c? => '${c.revision} ${c.preferred}',
+    null => '',
+  };
 
   /// What an order for [customerId] names on [lines], in the shape of `line_customer_code`: the preferred code of the
   /// line's unit, else the one without a unit. Null while the codes are switched off.

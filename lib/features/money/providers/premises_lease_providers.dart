@@ -34,6 +34,13 @@ final premisesLeasesProvider = FutureProvider.autoDispose
       name: 'premisesLeasesProvider',
     );
 
+/// How the places of one lease are used in the week that begins on [monday], and what ends with it.
+final leaseUseProvider = FutureProvider.autoDispose
+    .family<LeaseUse, ({String workspaceId, String leaseId, DateTime monday})>(
+      (ref, key) => ref.watch(premisesLeaseRepositoryProvider).placesUse(key.workspaceId, key.leaseId, on: key.monday),
+      name: 'leaseUseProvider',
+    );
+
 final leaseCommitmentRepositoryProvider = Provider<LeaseCommitmentRepository>(
   (ref) => SupabaseLeaseCommitmentRepository(ref.watch(moneyClientProvider)),
 );

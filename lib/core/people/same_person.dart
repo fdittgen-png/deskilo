@@ -99,6 +99,7 @@ class PersonHit {
     this.invoices,
     this.roles = const {},
     this.of,
+    this.ofId,
   });
 
   final PersonHitKind kind;
@@ -121,8 +122,9 @@ class PersonHit {
   /// What the person is besides: customer, teacher, supplier.
   final Set<String> roles;
 
-  /// Whose contact it is.
+  /// Whose contact it is: the name of the customer or supplier, and the id of their record.
   final String? of;
+  final String? ofId;
 }
 
 /// The hits, and whether there are more of those the reader may see.

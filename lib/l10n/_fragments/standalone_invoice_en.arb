@@ -405,6 +405,10 @@
   "@invoiceNewMemberMonth": {
     "description": "Second choice of New invoice: the bill of one month of a member"
   },
+  "invoiceMonthLeftMember": "This person is no longer a member. A month is invoiced here for members only. If they are still your customer, write them an invoice for goods or services.",
+  "@invoiceMonthLeftMember": {
+    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+  },
   "lineSellsQuestion": "Goods or service?",
   "@lineSellsQuestion": {
     "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"

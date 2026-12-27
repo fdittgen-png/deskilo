@@ -36,6 +36,7 @@ import 'data/workspace_asset_repository.dart';
 import 'demo_city_commerce_overrides.dart' show demoOpenPayables, demoOpenQuotes, demoOpenReceivables;
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
+import 'demo_space_stores.dart';
 import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder;
 import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 import 'seed/demo_course_features.dart'
@@ -68,8 +69,22 @@ DemoCostAllocationRepository demoCostAllocation(
   siteNameOf: (id) =>
       fixture.workspaces.sites.where((s) => s.id == id).firstOrNull?.name ??
       '',
+  defaultSiteId: fixture.workspaces.sites.where((s) => s.workspaceId == key.id && s.isDefault).firstOrNull?.id,
+  rentBillsOf: (workspaceId, leaseId) => _rentBills(fixture.stores.at(key), workspaceId, leaseId),
   now: fixture.seededAt,
 );
+
+/// The bills linked to a period of the rent of the lease [leaseId], without the links that were taken back.
+Future<Set<String>> _rentBills(DemoSpaceStores space, String workspaceId, String leaseId) async {
+  final rents = await space.figures.contracts.lease.rentTerms(workspaceId, leaseId);
+  final page = await space.figures.commitments.fetchCommitments(workspaceId, leaseId);
+  return {
+    for (final o in page.occurrences)
+      if (rents.contains(o.termId))
+        for (final m in o.matches)
+          if (!m.reversed) m.purchaseId,
+  };
+}
 
 /// The cost figures and the cost allocation of each space, from [costs],
 /// and the overview's own figures.

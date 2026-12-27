@@ -27,6 +27,17 @@ void main() {
     expect((read.bookingId, read.memberId), ('b 1', 'm&1'));
   });
 
+  test('an address names one place by its kind and id, and leaves out what is none', () {
+    const place = (kind: 'desk', id: 'd 1');
+    final written = const CalendarAddress(tab: CalendarTab.places, place: place).location;
+    expect(_of(written).place, place);
+    // a place alone is one of the places
+    expect(_of('/calendar?place=site:s').tab, CalendarTab.places);
+    for (final none in ['desk', 'desk:', 'planet:x', '']) {
+      expect(_of('/calendar?place=$none').place, isNull, reason: none);
+    }
+  });
+
   test('nothing named is left to the page', () {
     final read = _of('/calendar');
     expect(

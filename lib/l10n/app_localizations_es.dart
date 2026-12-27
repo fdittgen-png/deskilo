@@ -1273,6 +1273,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get allocationLinePlaced => 'La línea nombra este lugar';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, revisión $revision; se queda en la sede, que no tiene ninguna sala';
+  }
+
+  @override
   String get allocationLinesButton => 'Líneas detrás de los importes';
 
   @override
@@ -1343,6 +1348,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La regla no se guardó. Puede que haya cambiado entretanto: vuelva a abrirla e inténtelo de nuevo.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Su parte va a las salas de la sede a partes iguales. Mientras la sede no tenga ninguna sala, se queda en la sede.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -10980,6 +10989,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get calendarFilterPlace => 'Lugar';
+
+  @override
   String get calendarFilters => 'Filtros';
 
   @override
@@ -11057,6 +11069,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get calendarNothingHere => 'Nada en estas fechas.';
+
+  @override
+  String get calendarPlaceGone =>
+      'El lugar de este enlace ya no está en el plano. Se muestran todos los lugares.';
 
   @override
   String get calendarPrevious => 'Anterior';
@@ -29211,6 +29227,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La emisión está en curso. Espere a que termine.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Esta persona ya no es miembro. Aquí solo se factura el mes de los miembros. Si sigue siendo cliente suyo, hágale una factura de bienes o servicios.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Hay que completarlo';
 
   @override
@@ -32187,6 +32207,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get leaseAddTerm => 'Nuevo importe';
 
   @override
+  String get leaseAfterHeld =>
+      'La rescisión espera una decisión. La lista vale para el fin solicitado.';
+
+  @override
+  String get leaseAfterIntro =>
+      'Esto sigue previsto en los lugares después de su último día. No se ha cancelado nada ni se ha avisado a nadie. Usted decide qué hacer.';
+
+  @override
+  String get leaseAfterNothing =>
+      'Guardado. No afecta a ninguna clase ni reserva.';
+
+  @override
+  String get leaseAfterNothingHeld =>
+      'La rescisión espera una decisión. No afectaría a ninguna clase ni reserva.';
+
+  @override
+  String get leaseAfterTitle => 'Lo que termina con él';
+
+  @override
+  String leaseAfterWeekly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases semanales',
+      one: '$count clase semanal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String leaseAfterWeeklyWhen(String weekday, String time, String from) {
+    return 'cada $weekday, $time, desde el $from';
+  }
+
+  @override
   String get leaseAmountNotAdded =>
       'El primer importe no se ha añadido. Inténtelo de nuevo en un momento.';
 
@@ -32451,6 +32506,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String leaseOfPlace(String lease) {
+    return 'Cubierto por el contrato «$lease»';
+  }
+
+  @override
+  String leaseOfPlaceUntil(String lease, String day) {
+    return 'Cubierto por el contrato «$lease» hasta el $day';
+  }
+
+  @override
   String leaseOldLevels(String text) {
     return 'Anotado antes: $text';
   }
@@ -32574,6 +32639,44 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get leaseRefused =>
       'No se guardó. Compruebe el arrendador, las fechas y que el contrato no esté ya terminado.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Dos reglas reclaman el alquiler, así que ninguna lo reparte';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Las líneas de la última factura del alquiler se reparten de formas distintas';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Todavía no hay ninguna factura aprobada vinculada al alquiler';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'El alquiler no se reparte: ninguna regla lo cubre';
+
+  @override
+  String get leaseRentSpreadPlaced => 'Está en el lugar que nombra su factura';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Según la regla «$basis»';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'No se pudo leer la regla. Inténtelo de nuevo.';
+
+  @override
+  String get leaseRentSpreadSite => 'Está en la sede que nombra su factura';
+
+  @override
+  String get leaseRentSpreadTitle => 'Reparto del alquiler';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Esta versión de la aplicación no puede mostrar el reparto del alquiler';
 
   @override
   String get leaseRuns => 'El contrato está en vigor.';
@@ -32713,6 +32816,86 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get leaseTitle => 'Contrato de alquiler';
+
+  @override
+  String get leaseUseBookable => 'Se puede reservar';
+
+  @override
+  String leaseUseBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reservas',
+      one: '$count reserva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseCalendar => 'Ver en el calendario';
+
+  @override
+  String get leaseUseClassUnnamed => 'Clase';
+
+  @override
+  String leaseUseClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases',
+      one: '$count clase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseDay => 'Elegir un día';
+
+  @override
+  String leaseUseMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hay $count más que no se muestran.',
+      one: 'Hay $count más que no se muestra.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseNext => 'Semana siguiente';
+
+  @override
+  String get leaseUseNoPlaces =>
+      'El contrato no cubre ningún lugar esta semana.';
+
+  @override
+  String get leaseUseNotBookable => 'No se puede reservar';
+
+  @override
+  String get leaseUsePrevious => 'Semana anterior';
+
+  @override
+  String leaseUseRooms(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salas de clases: $names',
+      one: '$count sala de clases: $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseTitle => 'Cómo se usa';
+
+  @override
+  String get leaseUseUnused => 'Sin uso esta semana';
+
+  @override
+  String leaseUseWeek(String from, String to) {
+    return 'Del $from al $to';
+  }
 
   @override
   String get leaseVarianceAccept => 'Aceptar la diferencia';
@@ -51184,11 +51367,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pago registrado: el socio lo confirma por su parte.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Pago registrado. La persona se ha ido, así que lo confirma su empresa.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Pago registrado.';
 
   @override
   String get registerPaymentHint =>
-      'Un pago que llegó al espacio: lo confirma el socio; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.';
+      'Un pago que llegó al espacio: lo confirma el socio; para una persona que se ha ido, lo confirma su empresa; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.';
 
   @override
   String get registerPaymentMember => 'Socio';
@@ -53061,6 +53248,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String requestSince(String when) {
     return 'En espera desde: $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'No se preguntó a la persona a la que se refiere: ya se había ido.';
 
   @override
   String get requestWithdraw => 'Retirar';
@@ -55008,7 +55199,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'salas que alquilamos, casero, arrendador, inquilino';
+      'salas que alquilamos, casero, arrendador, inquilino, qué salas usamos, qué pasa cuando termina el contrato';
 
   @override
   String get searchWordsFunctionProjectMilestones =>
@@ -63754,6 +63945,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get siteLegalId => 'Registro del establecimiento';
 
   @override
+  String get siteMoveCovered =>
+      'Dos contratos en curso cubrirían entonces el mismo lugar. Pregunte a alguien que pueda leer los contratos.';
+
+  @override
+  String siteMoveRefused(String reason) {
+    return 'No se ha cambiado nada. $reason';
+  }
+
+  @override
   String get siteName => 'Nombre de la sede';
 
   @override
@@ -69252,18 +69452,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String takeOnAlike(String alike, String who) {
-    String _temp0 = intl.Intl.selectLogic(alike, {
-      'name': 'Mismo nombre que $who',
-      'email': 'Mismo correo electrónico que $who',
-      'other': 'Se parece a $who',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String takeOnAlikeUnnamed(String alike) {
     String _temp0 = intl.Intl.selectLogic(alike, {
+      'vat_id': 'Mismo NIF-IVA que un registro ya existente',
+      'legal_id': 'Mismo número de registro que un registro ya existente',
+      'phone': 'Mismo teléfono que un registro ya existente',
       'name': 'Mismo nombre que un registro ya existente',
       'email': 'Mismo correo electrónico que un registro ya existente',
       'other': 'Se parece a un registro ya existente',

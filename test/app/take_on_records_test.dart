@@ -7,6 +7,7 @@ import 'package:deskilo/app/take_on_wiring.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/navigation/from_file_page.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/people/same_person.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -134,6 +135,20 @@ void main() {
     expect(page(all, TakeOnKind.stock), Routes.stockMovement('a b'));
     final some = scope(_Registry(), held: {WorkspacePermission.manageBillingCustomers});
     expect([for (final kind in TakeOnKind.values) page(some, kind) != null], [true, false, false, false]);
+  });
+
+  test('whoever a line resembles opens on the page of their kind, a contact on the one they belong to', () {
+    List<String?> ways(Set<WorkspacePermission>? held) {
+      final page = (held == null ? scope(_Registry()) : scope(_Registry(), held: held)).read(takeOnRemarkPageProvider);
+      return [for (final kind in PersonHitKind.values) page(PersonHit(kind: kind, id: 'a b', name: 'A', ofId: 'c'))];
+    }
+
+    final [customer, member, supplier] = [Routes.moneyCustomer('a b'), Routes.member('a b'), '/money/suppliers/a%20b'];
+    final [ofCustomer, ofSupplier] = [Routes.moneyCustomer('c'), '/money/suppliers/c'];
+    expect(ways(null), [customer, member, member, member, null, supplier, ofCustomer, ofSupplier]);
+    expect(ways({WorkspacePermission.manageBillingCustomers}), [
+      customer, member, member, member, null, null, ofCustomer, null, //
+    ]);
   });
 
   test('the pages of other features get the way to the files of what the person may bring', () {

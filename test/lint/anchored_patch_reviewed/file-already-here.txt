@@ -1,0 +1,5 @@
+# restates take_on_remark (1381, patched by 1382) from its snapshot (supabase/schema/functions, pg_get_functiondef of the
+# replayed schema). The patch left out the records a file had made and that were taken back: they are read once now, for
+# customers and suppliers, and kept out of both comparisons. 1381_take_on_again.sql runs it: no line resembles somebody
+# who was taken back.
+take_on_remark@1446

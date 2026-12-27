@@ -102,6 +102,10 @@ class UnavailableCostAllocationRepository implements CostAllocationRepository {
   const UnavailableCostAllocationRepository();
 
   @override
+  Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId) async =>
+      throw const KpiUnavailable('no server in this mode');
+
+  @override
   Future<CostAllocationKpi> summary(
     String workspaceId, {
     required String fromMonth,

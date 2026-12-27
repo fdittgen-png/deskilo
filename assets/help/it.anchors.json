@@ -144,6 +144,7 @@
   "user.money.purchases.recurring-change": "Cambiare il prezzo di un costo ricorrente o terminarlo",
   "user.money.purchases.lease": "Il contratto di locazione dei locali",
   "user.money.purchases.lease.places": "I luoghi compresi in un contratto di locazione",
+  "user.money.purchases.lease.use": "Come vengono usati i luoghi di un contratto di locazione",
   "user.money.purchases.commitments": "Le scadenze del canone e le fatture che le coprono",
   "user.money.purchases.rented-rooms": "Sale in affitto",
   "user.money.purchases.equipment": "Il registro delle attrezzature",

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/navigation/from_file_page.dart';
 import '../core/navigation/routes.dart';
+import '../core/people/same_person.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/money/providers/billing_customer_providers.dart';
 import '../features/money/providers/supplier_providers.dart';
@@ -22,6 +23,7 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'record_rights.dart';
+import 'route_access.dart';
 
 /// The kinds whoever holds [held] may bring from a file in a business with [features], in the order they are brought:
 /// those of which the person may make one record by hand. None while the function is off.
@@ -47,6 +49,11 @@ final List<Override> takeOnFromApp = [
   takeOnRecordPageProvider.overrideWith(
     (ref, kind) => ref.watch(takeOnKindsProvider).contains(kind) ? (id) => _pageOf(kind, id) : null,
   ),
+  takeOnRemarkPageProvider.overrideWith((ref) {
+    final features = ref.watch(enabledFeaturesSyncProvider);
+    final held = ref.watch(myPermissionsProvider);
+    return (hit) => _personPageOf(hit, features, held);
+  }),
   takeOnRecordsProvider.overrideWith(_recordsOf),
   fromFilePageProvider.overrideWith((ref, records) => _fromFilePage(ref.watch(takeOnKindsProvider), records)),
 ];
@@ -73,6 +80,28 @@ String _pageOf(TakeOnKind kind, String id) => switch (kind) {
   TakeOnKind.items => '${Routes.stockItems}/${Uri.encodeComponent(id)}',
   TakeOnKind.stock => Routes.stockMovement(id),
 };
+
+/// The page of [hit] for whoever holds [held] in a business with [features]; for a contact the one of the customer or supplier
+/// they belong to. A teacher has no page of their own.
+String? _personPageOf(PersonHit hit, Set<WorkspaceFeature> features, Set<WorkspacePermission> held) {
+  String? open(TakeOnKind kind, String? id) {
+    final opens = switch (kind) {
+      TakeOnKind.customers =>
+        features.contains(WorkspaceFeature.billingCustomers) && mayOpen(Routes.moneyCustomers, held),
+      _ => suppliersOpenWith(features) && mayOpen(Routes.moneySuppliers, held),
+    };
+    return opens && id != null ? _pageOf(kind, id) : null;
+  }
+
+  return switch (hit.kind) {
+    PersonHitKind.customer => open(TakeOnKind.customers, hit.id),
+    PersonHitKind.customerContact => open(TakeOnKind.customers, hit.ofId),
+    PersonHitKind.supplier => open(TakeOnKind.suppliers, hit.id),
+    PersonHitKind.supplierContact => open(TakeOnKind.suppliers, hit.ofId),
+    PersonHitKind.member || PersonHitKind.client || PersonHitKind.formerMember => Routes.member(hit.id),
+    PersonHitKind.teacher => null,
+  };
+}
 
 /// What the business calls the records [key] asks for, read from the lists of the features that own them. A list that
 /// cannot be read fails as every read of take_on does.

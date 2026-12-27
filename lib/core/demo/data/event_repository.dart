@@ -243,10 +243,7 @@ class FakeEventRepository implements EventRepository {
     _addDecision(eventId, respondingMemberId, accept: accept);
     if (alone) _recordAlone(event, accept: accept);
     if (!accept) {
-      events[i] = event.copyWith(
-        status: EventStatus.rejected,
-        decidedAt: _clock(),
-      );
+      events[i] = _decidedAs(event, EventStatus.rejected);
       await onDecided?.call(events[i], accepted: false);
       return;
     }
@@ -255,10 +252,7 @@ class FakeEventRepository implements EventRepository {
         decisions.where((d) => d.eventId == eventId && d.accept).length;
     // where the owner decides alone on the test side, their yes is all their own request needs
     if (accepts >= required || (alone && practises())) {
-      events[i] = event.copyWith(
-        status: EventStatus.confirmed,
-        decidedAt: _clock(),
-      );
+      events[i] = _decidedAs(event, EventStatus.confirmed);
       await onDecided?.call(events[i], accepted: true);
     }
   }
@@ -446,10 +440,17 @@ class FakeEventRepository implements EventRepository {
     if (_rules.hasRule(event)) _recordAlone(event, accept: true);
   }
 
+  /// [event] decided now with [status]; it keeps that the person it is about was not asked because they had left.
+  WorkspaceEvent _decidedAs(WorkspaceEvent event, EventStatus status) => event.copyWith(
+    status: status,
+    decidedAt: _clock(),
+    payload: _rules.notAskedAsLeft(event) ? {...event.payload, 'subject_left': true} : event.payload,
+  );
+
   /// Confirms [event] and lets the other stores follow.
   Future<void> _confirm(WorkspaceEvent event) async {
     final i = _at(event.id);
-    events[i] = event.copyWith(status: EventStatus.confirmed, decidedAt: _clock());
+    events[i] = _decidedAs(event, EventStatus.confirmed);
     await onDecided?.call(events[i], accepted: true);
   }
 
@@ -897,9 +898,20 @@ class _RequestRules {
 
   Member? _member(String id) => people.where((p) => p.member.id == id).firstOrNull?.member;
 
-  /// Whether the person [e] is about has the say on it: only with a login. Without one the rule decides alone.
+  /// Whether the person [e] is about has the say on it: only with a login, and until they leave. Otherwise the rule decides
+  /// alone.
   bool _subjectDecides(WorkspaceEvent e) =>
-      e.subjectDecides && !(_member(e.subjectMemberId)?.isManaged ?? false);
+      e.subjectDecides && !(_member(e.subjectMemberId)?.isManaged ?? false) && !_hasLeft(e.subjectMemberId);
+
+  /// Whether the member [id] has left.
+  bool _hasLeft(String id) => _member(id)?.status == MemberStatus.exited;
+
+  /// Whether [e] is decided without the yes of the person it is about because they left, as request_marks_subject_left.
+  bool notAskedAsLeft(WorkspaceEvent e) =>
+      e.subjectDecides &&
+      _hasLeft(e.subjectMemberId) &&
+      !(_member(e.subjectMemberId)?.isManaged ?? true) &&
+      !decisions.any((d) => d.eventId == e.id && d.memberId == e.subjectMemberId);
 
   /// Whether the business has a rule for requests like [e].
   bool hasRule(WorkspaceEvent e) => policies.any((p) => p.eventType == e.type.dbName || p.eventType == null);

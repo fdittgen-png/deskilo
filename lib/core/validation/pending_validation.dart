@@ -7,9 +7,13 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 /// decides. Thrown by the repositories whose server function answered
 /// `{pending: true}`; `runGuarded` turns it into one calm notice.
 class PendingValidationException implements Exception {
-  const PendingValidationException(this.eventId);
+  const PendingValidationException(this.eventId, {this.said});
 
   final String eventId;
+
+  /// What the server said beside the event, as the repository read it: what a held end of a lease would bring, for one. Null
+  /// where it said nothing more.
+  final Object? said;
 
   @override
   String toString() => 'PendingValidationException($eventId)';

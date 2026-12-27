@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/people/same_person.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
 import 'package:deskilo/features/take_on/domain/read_take_on_file.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
@@ -176,9 +177,17 @@ void main() {
 
   test('the old key stands beside the number of today, and a record that was there says so', () {
     final (l10n, of) = words['en']!;
+    const hit = PersonHit(kind: PersonHitKind.member, id: 'm', name: 'Mia', reason: 'email');
+    const quiet = PersonHit(
+      kind: PersonHitKind.supplier,
+      id: 's',
+      name: 'Meier',
+      reason: 'name',
+      strength: PersonHitStrength.nameOnly,
+    );
     const rows = [
       TakeOnRow(line: 4, key: '007', verdict: TakeOnVerdict.accepted, recordId: 'a'),
-      TakeOnRow(line: 5, key: '008', verdict: TakeOnVerdict.known, recordId: 'b'),
+      TakeOnRow(line: 5, key: '008', verdict: TakeOnVerdict.known, recordId: 'b', remarks: [hit, quiet]),
       TakeOnRow(line: 6, key: '009', verdict: TakeOnVerdict.refused),
     ];
     const records = {'a': (number: 'K-1', name: 'Müller'), 'b': (number: 'K-2', name: 'Meier')};
@@ -188,7 +197,12 @@ void main() {
       [for (final row in cells.skip(1)) row.where((c) => c.isNotEmpty).toList()],
       [
         ['007', 'K-1', 'Müller'],
-        ['008', 'K-2', 'Meier', l10n.takeOnWasThere],
+        [
+          '008',
+          'K-2',
+          'Meier',
+          '${l10n.takeOnWasThere}; Probably the same · Mia is here already: member; Meier is here already: supplier',
+        ],
       ],
     );
     final items = _cells(takeOnNumbersFile(TakeOnKind.items, rows, records, of(TakeOnKind.items)));
@@ -236,6 +250,8 @@ void main() {
       ]),
     );
     expect(pairs, hasLength(greaterThan(30)));
+    // which lines are shown is chosen by the app, never typed by a person
+    expect(pairs.remove(('filter', 'unknown')), isTrue);
 
     for (final MapEntry(key: language, value: (l10n, of)) in words.entries) {
       for (final (field, reason) in pairs) {

@@ -987,6 +987,8 @@ public.suppliers.suppliers_select
 public.take_on_batches.mcp_delegated_deny
 public.take_on_batches.take_on_batches_kind
 public.take_on_batches.take_on_batches_select
+public.take_on_row_remarks.mcp_delegated_deny
+public.take_on_row_remarks.take_on_row_remarks_select
 public.take_on_rows.mcp_delegated_deny
 public.take_on_rows.take_on_rows_of_batch
 public.take_on_rows.take_on_rows_select

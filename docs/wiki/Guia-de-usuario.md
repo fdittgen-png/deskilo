@@ -1320,7 +1320,7 @@ Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita 
 
 1. Abra **Mi calendario**, **Plazas** o **Clases** y toque **Filtros**.
 2. En **Mi calendario**, elija uno o varios tipos, como **Reservas**, **Clases** o **Pagos por vencer**; **Todos** muestra todos los tipos. En **Plazas**, elija el nivel, el tipo de plaza, el miembro o el estado; en **Clases**, la clase, el profesional o la sala.
-3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo.
+3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo. Si viene de un lugar concreto, por ejemplo desde el contrato de alquiler, ahí aparece **Lugar** con su nombre.
 
 **Conviene saber**
 
@@ -3436,7 +3436,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 3. En **Qué incluye**, marque las plantas o salas que alquila: vea [Los lugares que incluye un contrato de alquiler](#los-lugares-que-incluye-un-contrato-de-alquiler).
 4. En **Inicio y alquiler**, indique el **Inicio**, el **Primer importe** y la periodicidad (**Pago**). **Los primeros periodos** muestran qué se deberá y por qué días. Toque **Activar el contrato** y el contrato queda en vigor. O toque **Guardar borrador** y termínelo otro día con **Continuar el borrador**.
 5. Para los gastos, o cuando la renta cambie, toque **Nuevo importe** en **Renta y gastos**. Elija el **Concepto** (**Renta**, **Anticipo de gastos** u **Otro concepto**), el **Importe**, la periodicidad (**Pago**) y el día de inicio (**Desde**). Sustituye al importe vigente del mismo concepto; el anterior queda en el historial.
-6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**.
+6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**. Se muestra entonces lo que sigue previsto en los lugares: véase [Cómo se usan los lugares de un contrato de alquiler](#cómo-se-usan-los-lugares-de-un-contrato-de-alquiler).
 7. Cuando el arrendador facture los gastos del año, toque **Liquidar gastos**. Introduzca el período, el **Importe facturado** y el día de pago (**Vence el**).
 
 **Conviene saber**
@@ -3445,6 +3445,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 - Tras el preaviso, los importes programados se detienen el día en que termina el contrato. Los vencimientos ya presentados se conservan.
 - Una liquidación descuenta los anticipos pagados en el período: un saldo se debe el día elegido, un excedente se registra como crédito. Un período se liquida una sola vez.
 - Registrar el contrato requiere **Registrar el contrato de alquiler**; el espacio debe tener activado **Contrato de alquiler del local**.
+- **Reparto del alquiler**, en un contrato en curso, dice qué regla reparte el alquiler entre sus salas, o que ninguna lo hace, que dos reglas lo reclaman o que la propia factura nombra el lugar. Se lee en la última factura aprobada vinculada al alquiler. Toque la línea para abrir la regla, si puede cambiar reglas. Ve la línea si puede leer el contrato y las cifras de costes. Más en la [guía del propietario](#costes-vencimientos-y-costes-compartidos-en-el-análisis).
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](#los-vencimientos-de-renta-y-las-facturas-que-los-cubren) · [Saldos de proveedores](#saldos-de-proveedores)
 
@@ -3469,7 +3470,33 @@ Quiere saber qué sala pertenece a qué contrato y no alquilar nunca dos veces l
 - Indicar lugares no reparte la renta entre ellos. La renta sigue siendo un solo coste del contrato.
 - Un lugar que añade a un contrato en vigor pertenece a él desde hoy. Si toma el relevo de otro que se va, empieza al día siguiente.
 
-**Véase también:** [El contrato de alquiler del local](#el-contrato-de-alquiler-del-local) · [Salas alquiladas](#salas-alquiladas)
+**Véase también:** [El contrato de alquiler del local](#el-contrato-de-alquiler-del-local) · [Cómo se usan los lugares de un contrato de alquiler](#cómo-se-usan-los-lugares-de-un-contrato-de-alquiler) · [Salas alquiladas](#salas-alquiladas)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Cómo se usan los lugares de un contrato de alquiler
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Quiere saber para qué se usa una sala alquilada y qué sigue previsto en ella cuando termina el contrato.
+
+**Pasos**
+
+1. Abra [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) y toque **Contrato de alquiler**. En un contrato en vigor que indica sus lugares, toque **Cómo se usa**. Se abre la semana de hoy.
+2. Pase a otra semana con las flechas **Semana anterior** y **Semana siguiente**, o toque **Elegir un día**.
+3. Lea lo que figura debajo de cada lugar: si se puede reservar, sus salas de clases, y las clases y reservas de la semana con su día y hora. **Sin uso esta semana** indica que no hay nada previsto.
+4. Toque **Ver en el calendario** para abrir un lugar en el calendario, en la misma semana. Verá ese lugar, lo que forma parte de él y las reservas que lo ocupan también. Encima de los días aparece **Lugar** con su nombre; toque su cruz para volver a ver todos los lugares.
+5. Después de dar el preaviso, o de quitar un lugar de un contrato en vigor, se abre **Lo que termina con él**. Ahí figuran las clases, las clases semanales y las reservas que siguen previstas en los lugares después de su último día.
+
+**Conviene saber**
+
+- No se cancela nada ni se avisa a nadie. Usted decide qué hacer con las clases y las reservas.
+- Lo que otro contrato en vigor, u otro lugar de este contrato, sigue cubriendo no aparece en la lista. Un borrador no cubre nada.
+- Puede volver a leer la lista en **Cómo se usa**, debajo de los lugares.
+- Si el preaviso espera una decisión, verá la lista para el fin solicitado. El contrato sigue en vigor hasta que se acepte el preaviso.
+- Aquí no se ve quién ha reservado, solo el lugar y la hora.
+- La página de un lugar indica el contrato que lo cubre, y su último día si lo hay. Solo lo ven las personas que pueden leer el contrato.
+
+**Véase también:** [El contrato de alquiler del local](#el-contrato-de-alquiler-del-local) · [Los lugares que incluye un contrato de alquiler](#los-lugares-que-incluye-un-contrato-de-alquiler) · [Filtrar el Calendario](#filtrar-el-calendario)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Los vencimientos de renta y las facturas que los cubren
@@ -4485,6 +4512,8 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 **La plantilla.** Su primera fila nombra las columnas; déjela como está. Las dos filas siguientes empiezan por # y no se leen: los títulos en su idioma y un ejemplo. Escriba sus propias líneas debajo.
 
 **Las líneas rechazadas.** Cada una dice por qué, por ejemplo porque falta un nombre o porque un número aparece dos veces. Las demás líneas se pueden importar sin ella. **Guardar las líneas rechazadas** le da una tabla solo con esas líneas, cada una con su fila en el archivo y el motivo. Corríjalas en esa tabla e impórtela como cualquier otra.
+
+**Quién ya está aquí.** Una línea sobre alguien que su negocio conoce lo dice con las palabras de los formularios, con quién es y como qué: **Probablemente la misma persona o empresa**, **Podría ser la misma persona o empresa**, o solo el nombre en una línea pequeña. Tóquela para abrir el registro que ya existe y elija **Con una nota** para ver solo estas líneas. La nota no une ni rechaza nada: la línea se importa si usted no la quita del archivo. Consulte [Quién ya está aquí](#quién-ya-está-aquí).
 
 **Artículos sin precio.** Una línea con el precio vacío se importa como artículo no destinado a la venta. El resultado dice cuántos hay y nombra los primeros. Escriba 0 para lo que es gratuito. Para vender más tarde un artículo así, ábralo, elija **Editar el artículo** y active **Vendo este artículo**: el formulario pide el precio.
 
@@ -7452,6 +7481,7 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 - **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
+- Una planta se queda en su sede si dos contratos de alquiler en vigor fueran a cubrir entonces el mismo lugar. Dé primero al lugar un último día en uno de los contratos: véase [Los lugares que incluye un contrato de alquiler](#los-lugares-que-incluye-un-contrato-de-alquiler).
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
 
@@ -7560,6 +7590,7 @@ Usted añade una persona o una empresa que su negocio quizá ya conoce. El formu
 - Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
 - La línea nunca le detiene: puede guardar sin responder.
 - Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
+- Las líneas de [un archivo que usted importa](#importar-datos-de-un-archivo) se comparan del mismo modo, y cada una dice quién ya está aquí.
 
 **Véase también:** [Clientes facturados](#clientes-facturados) · [Añada un perfil gestionado](#añada-un-perfil-gestionado) · [Profesionales](#profesionales)
 
@@ -7654,6 +7685,7 @@ La misma persona o empresa está dos veces en sus listas, por ejemplo como miemb
 - **Clientes facturados** debe estar activado, y usted necesita los derechos **Gestionar miembros** y **Gestionar clientes facturados**. Quien solo gestiona miembros ve las uniones, pero no puede cambiarlas.
 - Ningún acceso y ningún rol pasa a la otra ficha. Si alguien tenía [acceso a las facturas](#acceso-por-cuenta-de-un-cliente-facturado) de la ficha que pasa a la otra, ese acceso termina, y separar las fichas no lo devuelve.
 - La ficha unida ya no se ofrece en listas ni búsquedas. Un enlace antiguo a ella dice que se unió, e **Ir a esa ficha** abre la que se queda.
+- Un correo sobre una factura antigua, como un recordatorio, va a la dirección de correo de la ficha que se queda, si tiene una.
 
 **Véase también:** [Roles aquí](#roles-aquí) · [Clientes facturados](#clientes-facturados) · [Termine una membresía](#termine-una-membresía)
 
@@ -10179,6 +10211,8 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 
 **Conviene saber**
 
+- Una regla puede nombrar una **sede** entera, no solo una planta, una sala, una mesa o un puesto. La parte de la sede va a sus salas a partes iguales, al céntimo; una sala que además tiene su propio peso recibe las dos. Una planta que no nombra ninguna sede cuenta para la sede predeterminada. Para repartir de otro modo el alquiler de un edificio, por ejemplo por superficie, quite la sede de la regla y dé un peso a cada sala.
+- Una sede sin ninguna sala conserva su parte. En las líneas detrás de los importes figura bajo la sede, con la regla que la dejó ahí. Las salas de una sede son las del plano de hoy, también para los meses anteriores.
 - Las cifras dicen lo que cuentan. **Facturado menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones ni nóminas, y de las comisiones bancarias solo las que registró. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado. Debajo, la tarjeta dice cuánto confirmó el banco: la parte de esos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró cada pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.
 - La amortización solo se conoce si los valores contables confirmados por su asesor cubren exactamente los meses elegidos; si no, es desconocida, nunca 0.
 - Un coste que ninguna regla reparte queda sin asignar, nunca dividido a partes iguales. El reparto es un análisis: no se factura a ningún miembro ni cambia ningún documento.

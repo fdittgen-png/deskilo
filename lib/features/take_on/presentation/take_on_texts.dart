@@ -5,6 +5,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/country/postal_geography.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
+import '../../../core/people/person_hit_text.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/presentation/courtesy_words.dart';
@@ -99,6 +100,17 @@ TakeOnFileWords takeOnFileWords(AppLocalizations l10n, TakeOnKind kind, TakeOnWo
   newNumber: l10n.takeOnColumnNewNumber,
   remark: l10n.takeOnColumnRemark,
   wasThere: l10n.takeOnWasThere,
+  alike: (remark) => switch (takeOnRemarkText(l10n, remark)) {
+    (sure: final sure?, :final text) => l10n.dotPair(sure, text),
+    (:final text, sure: _) => text,
+  },
+);
+
+/// What is said of [remark]: how sure it is, null for a name alone, and who it is. While its name is not known, or not
+/// [named] because the app is being filmed, the fact that agrees is said instead.
+({String? sure, String text}) takeOnRemarkText(AppLocalizations l10n, TakeOnRemark remark, {bool named = true}) => (
+  sure: personHitSureness(l10n, remark),
+  text: named && remark.name.isNotEmpty ? personHitText(l10n, remark) : l10n.takeOnAlikeUnnamed(remark.reason),
 );
 
 /// Why a line or a file is refused, by the field and the reason and never by the words of the server. A refusal of the

@@ -5,6 +5,8 @@
 // month's first day after the last invoiced month, as soon as possible or
 // scheduled; a pause from a day until a day or until resumed), on the
 // server's rules.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/failure/app_failure.dart' show Refusal;
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/validation/pending_validation.dart' show PendingValidationException;
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -66,20 +68,42 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   /// What the next change of a status answers instead of making it, once.
   Object? failNextStatus;
 
-  /// Changes a status as the server does: the day a membership ends is kept, and a leaving that needs a decision waits.
+  /// The request id of each change of a status that was asked for, in order; null for a call without one.
+  final List<String?> statusRequests = [];
+
+  /// What each request id asked for, and the event that waits for its decision; null when the change was made at once.
+  final Map<String, ({String memberId, MemberStatus status, String? eventId})> _statusAnswers = {};
+
+  /// Changes a status as the server does: the day a membership ends is kept, a leaving that needs a decision waits, and a
+  /// request that was answered before gets that answer again.
   @override
-  Future<void> updateMemberStatus(String memberId, MemberStatus status) async {
+  Future<void> updateMemberStatus(String memberId, MemberStatus status, {String? requestId}) async {
+    statusRequests.add(requestId);
     final failure = failNextStatus;
     failNextStatus = null;
     if (failure != null) Error.throwWithStackTrace(failure, StackTrace.current);
+    if (_statusAnswers[requestId] case final kept?) {
+      if (kept.memberId != memberId || kept.status != status) {
+        throw const Refusal(code: DkCode.dkg30, message: 'this request id already holds another request');
+      }
+      if (kept.eventId case final eventId?) throw PendingValidationException(eventId);
+      return;
+    }
+    void keep(String? eventId) {
+      if (requestId != null) _statusAnswers[requestId] = (memberId: memberId, status: status, eventId: eventId);
+    }
+
     final before = [myMember, ...otherMembers].where((m) => m.id == memberId).firstOrNull?.status;
     final leaves =
         status == MemberStatus.exited && (before == MemberStatus.active || before == MemberStatus.paused);
     if (leaves && leavingNeedsValidator) {
       leavingWaits.add(memberId);
-      throw PendingValidationException('leaving-$memberId');
+      final eventId = 'leaving-$memberId';
+      keep(eventId);
+      throw PendingValidationException(eventId);
     }
-    await super.updateMemberStatus(memberId, status);
+    await super.updateMemberStatus(memberId, status, requestId: requestId);
+    keep(null);
     if (leaves) membersLeftOn[memberId] = _termToday;
   }
 

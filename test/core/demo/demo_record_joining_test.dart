@@ -71,7 +71,7 @@ void main() {
     final joinings = DemoRecordJoinings(
       me: 'me',
       recordOf: (_, id) => (
-        number: id, fields: const {}, moves: const {}, invoices: 0, pastClasses: 0, hasLogin: false, isMember: false, worksHere: false,
+        number: id, fields: const {}, moves: const {}, invoices: 0, pastClasses: 0, hasLogin: false, isMember: false,
       ),
       parts: [
         DemoJoinPart(

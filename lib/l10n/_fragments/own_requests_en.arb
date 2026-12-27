@@ -166,5 +166,9 @@
         "type": "int"
       }
     }
+  },
+  "requestSubjectLeft": "The person it is about was not asked: they had left.",
+  "@requestSubjectLeft": {
+    "description": "Under the decisions of a request: the person it is about had left the workspace and was not asked"
   }
 }

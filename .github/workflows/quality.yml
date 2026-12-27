@@ -1196,13 +1196,14 @@ jobs:
         id: tests
         if: steps.scope.outputs.run == 'true'
         continue-on-error: true
-        # Three processes, in nine bundles: with four, the runner had 719 MB
-        # left at its lowest on 24 Dec 2026, and with one more feature it ran
-        # out of memory three times, which is reported as a shutdown that
-        # names no test.
+        # Three processes: with four, the runner had 719 MB left at its lowest
+        # on 24 Dec 2026, and with one more feature it ran out of memory three
+        # times, which is reported as a shutdown that names no test. Twelve
+        # bundles: a process grows with every file of its bundle, and with nine
+        # the lowest was 1,032 and 966 MB on 27 Dec 2026.
         env:
           TEST_CONCURRENCY: 3
-          TEST_BUNDLES_PER_CORE: 3
+          TEST_BUNDLES_PER_CORE: 4
         run: bash scripts/test_shard_run.sh core
 
       - name: Shard envelope

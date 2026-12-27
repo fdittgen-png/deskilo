@@ -16,6 +16,7 @@ import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/former_member_providers.dart';
 import '../../features/money/providers/supplier_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
+import '../../features/workspace/application/member_admin_commands.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/providers/member_admin_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -43,10 +44,13 @@ List<RoleKept> rolesKept(PersonRoles roles, String personId, {required PersonRol
 /// Sends the commands that end the roles of the person [who]. Each looks first at what is there now: a role that ended
 /// meanwhile, or whose answer got lost, is done, and one that was changed is ended as it stands now.
 class RoleEndings {
-  const RoleEndings(this._scope, this.who);
+  RoleEndings(this._scope, this.who);
 
   final ProviderContainer _scope;
   final PersonKey who;
+
+  /// Keeps the request that ends the membership across the tries.
+  final _leaving = EndMembershipAttempt();
 
   /// Ends [kept] and has everything that shows it read again.
   Future<CommandOutcome<void>> end(RoleKept kept) async {
@@ -105,11 +109,15 @@ class RoleEndings {
   }
 
   /// Ends the membership, unless it has ended.
-  Future<CommandOutcome<void>> _membership() => _command(() async {
-    final all = await _scope.refresh(workspaceMembersProvider.future);
-    if (all.any((m) => m.id == who.personId && m.status == MemberStatus.exited)) return;
-    await _scope.read(memberAdminCommandsProvider).endMembership(who.personId);
-  });
+  Future<CommandOutcome<void>> _membership() async {
+    final outcome = await _command(() async {
+      final all = await _scope.refresh(workspaceMembersProvider.future);
+      if (all.any((m) => m.id == who.personId && m.status == MemberStatus.exited)) return;
+      await _scope.read(memberAdminCommandsProvider).endMembership(who.personId, _leaving);
+    });
+    _leaving.settled(outcome);
+    return outcome;
+  }
 
   /// Has the pages that show [role] read it again.
   void _readAgain(PersonRole role) {

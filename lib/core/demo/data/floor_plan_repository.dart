@@ -12,6 +12,7 @@ import 'package:deskilo/features/plan/domain/seat_context.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestException;
 
+import '../../places/plan_places.dart';
 import '../demo_names.dart';
 import 'demo_workspace_domain.dart';
 
@@ -73,15 +74,56 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
     );
   }
 
+  /// What can be booked on the plan: every seat, the meeting [rooms] and the [parking] slots where they are on, and with [whole]
+  /// each table, room and floor that is booked as a whole.
+  List<PlaceRef> bookable({required bool whole, required bool rooms, required bool parking}) {
+    bool isOn(ResourceKind kind) => switch (kind) {
+      ResourceKind.seat => true,
+      ResourceKind.room => rooms,
+      ResourceKind.parking => parking,
+    };
+    return [
+      for (final s in seats)
+        if (isOn(s.resourceKind)) (kind: PlaceKind.seat.name, id: s.id),
+      if (whole) ...[
+        for (final d in desks) if (d.bookableAsWhole) (kind: PlaceKind.desk.name, id: d.id),
+        for (final o in offices) if (o.bookableAsWhole) (kind: PlaceKind.office.name, id: o.id),
+        for (final l in levels) if (l.bookableAsWhole) (kind: PlaceKind.level.name, id: l.id),
+      ],
+    ];
+  }
+
   /// #945 — level → site as the fake records it.
   final levelSites = <String, String?>{};
+
+  /// Refuses, by throwing, when a floor cannot stand where it was just put; the Demo wires it to the leases.
+  void Function()? floorsMoved;
+
+  /// Gives the floors [levelIds] the site [siteId], all or none: when it is refused each stands where it stood.
+  void moveFloors(Iterable<String> levelIds, String? siteId) {
+    final had = {for (final id in levelIds) id: levelSites[id] ?? levels.where((l) => l.id == id).firstOrNull?.siteId};
+    for (final id in had.keys) {
+      _putFloor(id, siteId);
+    }
+    try {
+      floorsMoved?.call();
+    } on Object {
+      had.forEach(_putFloor);
+      rethrow;
+    }
+  }
+
+  /// Writes the site of one floor.
+  void _putFloor(String levelId, String? siteId) {
+    levelSites[levelId] = siteId;
+    final i = levels.indexWhere((l) => l.id == levelId);
+    if (i >= 0) levels[i] = levels[i].copyWith(siteId: siteId);
+  }
 
   @override
   Future<void> setLevelSite(String levelId, String? siteId) async {
     if (siteId != null) requireFunction?.call(WorkspaceFeature.multiSite);
-    levelSites[levelId] = siteId;
-    final i = levels.indexWhere((l) => l.id == levelId);
-    if (i >= 0) levels[i] = levels[i].copyWith(siteId: siteId);
+    moveFloors([levelId], siteId);
   }
 
   @override

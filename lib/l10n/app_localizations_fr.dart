@@ -1279,6 +1279,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get allocationLinePlaced => 'La ligne nomme ce lieu';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, révision $revision ; reste sur le site, qui n’a pas de salle';
+  }
+
+  @override
   String get allocationLinesButton => 'Lignes derrière les montants';
 
   @override
@@ -1349,6 +1354,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La règle n\'a pas été enregistrée. Elle a peut-être changé entre-temps : rouvrez-la et réessayez.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Sa part va aux salles du site à parts égales. Tant que le site n’a pas de salle, elle reste sur le site.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -11030,6 +11039,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get calendarFilterPlace => 'Lieu';
+
+  @override
   String get calendarFilters => 'Filtres';
 
   @override
@@ -11107,6 +11119,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get calendarNothingHere => 'Rien à ces dates.';
+
+  @override
+  String get calendarPlaceGone =>
+      'Le lieu de ce lien n’est plus sur le plan. Tous les lieux sont affichés.';
 
   @override
   String get calendarPrevious => 'Précédent';
@@ -29338,6 +29354,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'émission est en cours. Attendez qu\'elle se termine.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.';
+
+  @override
   String get invoiceMonthNeedsFix => 'À compléter';
 
   @override
@@ -32327,6 +32347,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get leaseAddTerm => 'Nouveau montant';
 
   @override
+  String get leaseAfterHeld =>
+      'La résiliation attend une décision. La liste vaut pour la fin demandée.';
+
+  @override
+  String get leaseAfterIntro =>
+      'Ceci reste prévu dans les lieux après leur dernier jour. Rien n’a été annulé et personne n’a été prévenu. Vous décidez de la suite.';
+
+  @override
+  String get leaseAfterNothing =>
+      'Enregistré. Aucun cours et aucune réservation ne sont concernés.';
+
+  @override
+  String get leaseAfterNothingHeld =>
+      'La résiliation attend une décision. Aucun cours et aucune réservation ne seraient concernés.';
+
+  @override
+  String get leaseAfterTitle => 'Ce qui se termine avec lui';
+
+  @override
+  String leaseAfterWeekly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours hebdomadaires',
+      one: '$count cours hebdomadaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String leaseAfterWeeklyWhen(String weekday, String time, String from) {
+    return 'chaque $weekday, $time, à partir du $from';
+  }
+
+  @override
   String get leaseAmountNotAdded =>
       'Le premier montant n’a pas été ajouté. Réessayez dans un instant.';
 
@@ -32592,6 +32647,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String leaseOfPlace(String lease) {
+    return 'Couvert par le bail « $lease »';
+  }
+
+  @override
+  String leaseOfPlaceUntil(String lease, String day) {
+    return 'Couvert par le bail « $lease » jusqu’au $day';
+  }
+
+  @override
   String leaseOldLevels(String text) {
     return 'Noté auparavant : $text';
   }
@@ -32715,6 +32780,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get leaseRefused =>
       'Non enregistré. Vérifiez le bailleur, les dates et que le bail n’est pas déjà résilié.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Deux règles visent le loyer, aucune ne le répartit donc';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Les lignes de la dernière facture de loyer sont réparties de façons différentes';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Aucune facture approuvée n’est encore liée au loyer';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'Le loyer n’est pas réparti : aucune règle ne le couvre';
+
+  @override
+  String get leaseRentSpreadPlaced =>
+      'Il est porté par le lieu que nomme sa facture';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Selon la règle « $basis »';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'La règle n’a pas pu être lue. Réessayez.';
+
+  @override
+  String get leaseRentSpreadSite =>
+      'Il est porté par le site que nomme sa facture';
+
+  @override
+  String get leaseRentSpreadTitle => 'Répartition du loyer';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Cette version de l’application ne sait pas montrer la répartition du loyer';
 
   @override
   String get leaseRuns => 'Le bail est en cours.';
@@ -32855,6 +32960,85 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaseTitle => 'Bail des locaux';
+
+  @override
+  String get leaseUseBookable => 'Peut être réservé';
+
+  @override
+  String leaseUseBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réservations',
+      one: '$count réservation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseCalendar => 'Voir dans le calendrier';
+
+  @override
+  String get leaseUseClassUnnamed => 'Cours';
+
+  @override
+  String leaseUseClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours',
+      one: '$count cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseDay => 'Choisir un jour';
+
+  @override
+  String leaseUseMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres éléments ne sont pas affichés.',
+      one: '$count autre élément n’est pas affiché.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseNext => 'Semaine suivante';
+
+  @override
+  String get leaseUseNoPlaces => 'Le bail ne couvre aucun lieu cette semaine.';
+
+  @override
+  String get leaseUseNotBookable => 'Ne peut pas être réservé';
+
+  @override
+  String get leaseUsePrevious => 'Semaine précédente';
+
+  @override
+  String leaseUseRooms(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salles de cours : $names',
+      one: '$count salle de cours : $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseTitle => 'Comment il est utilisé';
+
+  @override
+  String get leaseUseUnused => 'Inutilisé cette semaine';
+
+  @override
+  String leaseUseWeek(String from, String to) {
+    return 'Du $from au $to';
+  }
 
   @override
   String get leaseVarianceAccept => 'Accepter l\'écart';
@@ -51409,11 +51593,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Paiement enregistré — le membre le confirme de son côté.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Paiement enregistré. La personne est partie : votre entreprise le confirme.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Paiement enregistré.';
 
   @override
   String get registerPaymentHint =>
-      'Un paiement arrivé à l\'espace — le membre le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l\'accord de quelqu\'un d\'autre. Il peut ensuite être rapproché d\'une facture.';
+      'Un paiement arrivé à l\'espace — le membre le confirme ; pour une personne qui est partie, votre entreprise le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l\'accord de quelqu\'un d\'autre. Il peut ensuite être rapproché d\'une facture.';
 
   @override
   String get registerPaymentMember => 'Membre';
@@ -53297,6 +53485,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String requestSince(String when) {
     return 'En attente depuis : $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'La personne concernée n\'a pas été consultée : elle était déjà partie.';
 
   @override
   String get requestWithdraw => 'Retirer';
@@ -55258,7 +55450,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'salles que nous louons, propriétaire, bailleur, locataire';
+      'salles que nous louons, propriétaire, bailleur, locataire, quelles salles utilisons-nous, que se passe-t-il à la fin du bail';
 
   @override
   String get searchWordsFunctionProjectMilestones =>
@@ -64058,6 +64250,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get siteLegalId => 'SIRET de l\'établissement';
 
   @override
+  String get siteMoveCovered =>
+      'Deux baux en cours couvriraient alors le même lieu. Demandez à une personne qui peut lire les baux.';
+
+  @override
+  String siteMoveRefused(String reason) {
+    return 'Rien n’a été modifié. $reason';
+  }
+
+  @override
   String get siteName => 'Nom du site';
 
   @override
@@ -69588,18 +69789,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String takeOnAlike(String alike, String who) {
-    String _temp0 = intl.Intl.selectLogic(alike, {
-      'name': 'Même nom que $who',
-      'email': 'Même adresse e-mail que $who',
-      'other': 'Ressemble à $who',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String takeOnAlikeUnnamed(String alike) {
     String _temp0 = intl.Intl.selectLogic(alike, {
+      'vat_id': 'Même numéro de TVA qu’une fiche déjà présente',
+      'legal_id': 'Même numéro d’immatriculation qu’une fiche déjà présente',
+      'phone': 'Même numéro de téléphone qu’une fiche déjà présente',
       'name': 'Même nom qu’une fiche déjà présente',
       'email': 'Même adresse e-mail qu’une fiche déjà présente',
       'other': 'Ressemble à une fiche déjà présente',

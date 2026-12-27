@@ -12,15 +12,25 @@ import '../../features/reservations/presentation/widgets/resource_row_info.dart'
 import '../../l10n/app_localizations.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskFilter;
 
-/// The choices of [filter]; [members] are the names by member id.
+/// The choices of [filter]; [members] are the names by member id. The one place it names is called [placeName] and can only be
+/// taken off: it is chosen where a place links to its calendar.
 List<BoardFilterChoice<DeskFilter>> placeChoices(
   AppLocalizations l10n,
   DeskFilter filter, {
   required List<Level> levels,
   required Map<String, String> members,
+  String? placeName,
 }) {
   final byName = members.entries.toList()..sort((a, b) => compareNames(a.value, b.value));
   return [
+    if ((filter.place, placeName) case (final place?, final name?))
+      BoardFilterChoice(
+        'place',
+        l10n.calendarFilterPlace,
+        {place.id: name},
+        chosen: place.id,
+        choose: (id) => filter.withPlace(id == null ? null : place),
+      ),
     BoardFilterChoice(
       'level',
       l10n.calendarDeskFilterLevel,

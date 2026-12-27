@@ -19,12 +19,14 @@ import 'invoice_unknown_outcome_dialog.dart';
 /// Returns whether the invoice is known to exist (the caller refreshes).
 /// #3853 — [afterIssue] runs once the invoice exists, in the same flow: it
 /// keeps the invoice's original. [onAnswered] runs once the outcome is known, whatever it is.
+/// [refusedText] is asked first for the words of a refusal; null from it leaves the words every issue has.
 Future<bool> runInvoiceIssue(
   BuildContext context,
   InvoiceIssuance issuance,
   InvoiceIssueAttempt attempt, {
   Future<void> Function(String invoiceId)? afterIssue,
   VoidCallback? onAnswered,
+  Future<String?> Function(Refusal refusal)? refusedText,
 }) async {
   final l10n = context.l10n;
   var outcome = await issuance.issue(attempt);
@@ -54,7 +56,9 @@ Future<bool> runInvoiceIssue(
         'invoice issue refused',
         error: refusal,
       );
-      AppSnack.error(context, invoiceRefusalText(l10n, refusal));
+      final own = await refusedText?.call(refusal);
+      if (!context.mounted) return false;
+      AppSnack.error(context, own ?? invoiceRefusalText(l10n, refusal));
     case CommandUnreached():
       AppSnack.error(context, l10n.failureServerTooSlow);
   }

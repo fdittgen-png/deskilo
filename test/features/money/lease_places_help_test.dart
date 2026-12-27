@@ -38,16 +38,17 @@ void main() {
     expect(find.byTooltip(tester.element(symbol).l10n.helpDotTooltipFor('Places it covers')), findsOneWidget);
   });
 
-  test('the rooms we rent lead to the lease, in each language', () {
+  test('the rooms we rent, which of them we use and what happens when the lease ends lead to the lease, in each language', () {
     for (final (language, words) in [
-      ('en', 'rooms we rent'),
-      ('de', 'gemietete räume'),
-      ('fr', 'salles que nous louons'),
-      ('es', 'salas que alquilamos'),
-      ('it', 'sale che affittiamo'),
+      ('en', ['rooms we rent', 'which rooms do we use', 'what happens when the lease ends']),
+      ('de', ['gemietete räume', 'welche räume nutzen wir', 'was passiert am ende des mietvertrags']),
+      ('fr', ['salles que nous louons', 'quelles salles utilisons-nous', 'que se passe-t-il à la fin du bail']),
+      ('es', ['salas que alquilamos', 'qué salas usamos', 'qué pasa cuando termina el contrato']),
+      ('it', ['sale che affittiamo', 'quali sale usiamo', 'cosa succede quando finisce il contratto']),
     ]) {
       final l10n = lookupAppLocalizations(Locale(language));
-      expect(featureWords(l10n, WorkspaceFeature.premisesLease)?.split(', '), contains(words), reason: language);
+      final known = featureWords(l10n, WorkspaceFeature.premisesLease) ?? '';
+      expect(words.where((w) => !known.contains(w)), isEmpty, reason: language);
     }
   });
 }

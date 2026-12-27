@@ -1320,7 +1320,7 @@ Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le ser
 
 1. Apra **Il mio calendario**, **Posti** o **Corsi** e tocchi **Filtri**.
 2. In **Il mio calendario** scelga uno o più tipi, come **Prenotazioni**, **Lezioni** o **Scadenze**; **Tutti** mostra ogni tipo. In **Posti** scelga il livello, il tipo di posto, il membro o lo stato; in **Corsi** la lezione, il professionista o la sala.
-3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo.
+3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo. Se arriva da un singolo luogo, per esempio dal contratto di locazione, vi sta **Luogo** con il suo nome.
 
 **Da sapere**
 
@@ -3436,7 +3436,7 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 3. In **Che cosa comprende**, selezioni i piani o le sale che prende in affitto: veda [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione).
 4. In **Inizio e affitto**, indichi l'**Inizio**, il **Primo importo** e la frequenza (**Pagamento**). **I primi periodi** mostrano che cosa sarà dovuto e per quali giorni. Tocchi **Attiva il contratto** e il contratto è in corso. Oppure tocchi **Salva bozza** e lo finisca un altro giorno con **Continua la bozza**.
 5. Per le spese, o quando il canone cambia, tocchi **Nuovo importo** in **Canone e spese**. Scelga la **Voce** (**Canone**, **Anticipo spese** o **Altra voce**), l'**Importo**, la frequenza (**Pagamento**) e il giorno di inizio (**Dal**). Sostituisce l'importo in vigore della stessa voce; il precedente resta nella storia.
-6. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**.
+6. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**. Viene poi elencato ciò che è ancora previsto nei luoghi: veda [Come vengono usati i luoghi di un contratto di locazione](#come-vengono-usati-i-luoghi-di-un-contratto-di-locazione).
 7. Quando il locatore fattura le spese dell'anno, tocchi **Conguagliare le spese**. Inserisca il periodo, l'**Importo fatturato** e il giorno di pagamento (**Scadenza il**).
 
 **Da sapere**
@@ -3445,6 +3445,7 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 - Dopo la disdetta, gli importi programmati si fermano al giorno in cui il contratto termina. Le scadenze già presentate restano.
 - Un conguaglio detrae gli anticipi pagati nel periodo: un saldo è dovuto nel giorno scelto, un'eccedenza è registrata come credito. Un periodo si conguaglia una sola volta.
 - Registrare il contratto richiede **Registrare il contratto di locazione**; lo spazio deve avere attivato **Contratto di locazione dei locali**.
+- **Ripartizione dell'affitto**, su un contratto in corso, dice quale regola divide l'affitto fra le sue sale, o che nessuna lo fa, che due regole lo reclamano o che è la fattura stessa a indicare il posto. Si legge dall'ultima fattura approvata collegata all'affitto. Tocchi la riga per aprire la regola, se può modificare le regole. Vede la riga se può leggere il contratto e le cifre dei costi. Altro nella [guida del titolare](#costi-scadenze-e-costi-condivisi-nellanalisi).
 
 **Vedi anche:** [Le scadenze del canone e le fatture che le coprono](#le-scadenze-del-canone-e-le-fatture-che-le-coprono) · [Saldi dei fornitori](#saldi-dei-fornitori)
 
@@ -3469,7 +3470,33 @@ Vuole sapere quale sala fa parte di quale contratto e non prendere mai in affitt
 - Indicare i luoghi non ripartisce il canone tra loro. Il canone resta un solo costo del contratto.
 - Un luogo aggiunto a un contratto in corso ne fa parte da oggi. Se subentra a uno che se ne va, comincia il giorno dopo.
 
-**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [Sale in affitto](#sale-in-affitto)
+**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [Come vengono usati i luoghi di un contratto di locazione](#come-vengono-usati-i-luoghi-di-un-contratto-di-locazione) · [Sale in affitto](#sale-in-affitto)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Come vengono usati i luoghi di un contratto di locazione
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Vuole sapere a che cosa serve una sala in affitto e che cosa vi è ancora previsto quando il contratto termina.
+
+**Passaggi**
+
+1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi **Contratto di locazione**. Su un contratto in corso che indica i suoi luoghi, tocchi **Come viene usato**. Si apre la settimana di oggi.
+2. Passi a un'altra settimana con le frecce **Settimana precedente** e **Settimana successiva**, oppure tocchi **Scegli un giorno**.
+3. Legga che cosa sta sotto ogni luogo: se si può prenotare, le sue sale dei corsi, le lezioni e le prenotazioni della settimana con giorno e ora. **Non usato questa settimana** indica che non vi è previsto nulla.
+4. Tocchi **Mostra nel calendario** per aprire un luogo nel calendario, nella stessa settimana. Vede questo luogo, ciò che ne fa parte e le prenotazioni che lo occupano insieme ad altro. Sopra i giorni sta **Luogo** con il suo nome; tocchi la sua croce per rivedere tutti i luoghi.
+5. Dopo aver dato la disdetta, o tolto un luogo da un contratto in corso, si apre **Cosa finisce con esso**. Vi trova le lezioni, le lezioni settimanali e le prenotazioni ancora previste nei luoghi dopo il loro ultimo giorno.
+
+**Da sapere**
+
+- Nulla viene annullato e nessuno viene avvisato. Decide Lei che cosa fare delle lezioni e delle prenotazioni.
+- Ciò che un altro contratto in corso, o un altro luogo di questo contratto, copre ancora non è nell'elenco. Una bozza non copre nulla.
+- Può rileggere l'elenco in **Come viene usato**, sotto i luoghi.
+- Se la disdetta attende una decisione, vede l'elenco per la fine richiesta. Il contratto prosegue finché la disdetta non è accettata.
+- Qui non si vede chi ha prenotato, solo il luogo e l'ora.
+- La pagina di un luogo indica il contratto che lo copre, e il suo ultimo giorno se c'è. Lo vede solo chi può leggere il contratto.
+
+**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione) · [Filtrare il Calendario](#filtrare-il-calendario)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Le scadenze del canone e le fatture che le coprono
@@ -4485,6 +4512,8 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 **Il modello.** La prima riga dà il nome alle colonne; la lasci com’è. Le due righe seguenti cominciano con # e non vengono lette: i titoli nella Sua lingua e un esempio. Scriva le Sue righe sotto di esse.
 
 **Le righe rifiutate.** Ognuna dice perché, per esempio perché manca un nome o perché un numero compare due volte. Le altre righe si possono importare senza di essa. **Salva le righe rifiutate** Le dà una tabella con queste sole righe, ognuna con la sua riga nel file e il motivo. Le corregga in quella tabella e la importi come ogni altra.
+
+**Chi è già qui.** Una riga su qualcuno che la Sua attività conosce lo dice con le parole dei moduli, con chi è e a che titolo: **Probabilmente la stessa persona o azienda**, **Potrebbe essere la stessa persona o azienda**, oppure solo il nome in una riga piccola. La tocchi per aprire la scheda che c’è già e scelga **Con una nota** per vedere solo queste righe. La nota non unisce e non rifiuta nulla: la riga viene importata se Lei non la toglie dal file. Vedi [Chi è già qui](#chi-è-già-qui).
 
 **Articoli senza prezzo.** Una riga con il prezzo vuoto viene importata come articolo non in vendita. Il risultato dice quanti sono e nomina i primi. Scriva 0 per ciò che è gratuito. Per vendere più tardi un articolo del genere, lo apra, scelga **Modifica l’articolo** e attivi **Vendo questo articolo**: il modulo chiede il prezzo.
 
@@ -7452,6 +7481,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 - **Sedi** non ha bisogno di posti: anche uno studio o un negozio con un secondo indirizzo la attiva. Solo un’attività con posti ha livelli da scegliere.
 - La sede predefinita porta l'indirizzo dello spazio di lavoro. La sede di un membro è l'indirizzo che compare sui suoi documenti.
+- Un piano resta nella sua sede se due contratti di locazione in corso coprissero poi lo stesso luogo. Dia prima al luogo un ultimo giorno in uno dei contratti: veda [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione).
 - **Elimina questa sede** riporta i suoi piani e i suoi membri alla sede predefinita.
 - Una sede che è una persona giuridica a sé può avere la propria registrazione e la propria partita IVA.
 
@@ -7560,6 +7590,7 @@ Lei aggiunge una persona o un'azienda che la Sua attività forse conosce già. I
 - Quando coincide solo il nome, la riga è piccola e non chiede nulla, perché molte persone hanno lo stesso nome. Usi la scheda se è quella giusta, oppure prosegua semplicemente.
 - La riga non La ferma mai: può salvare senza rispondere.
 - Un'azienda per cui la persona forse lavora, o una persona che forse è un contatto dell'azienda, viene solo nominata.
+- Le righe di [un file che importa](#importare-dati-da-un-file) sono confrontate allo stesso modo, e ognuna dice chi è già qui.
 
 **Vedi anche:** [Clienti fatturati](#clienti-fatturati) · [Aggiungere un profilo gestito](#aggiungere-un-profilo-gestito) · [Professionisti](#professionisti)
 
@@ -7654,6 +7685,7 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 - **Clienti fatturati** deve essere attivo, e Le servono i diritti **Gestire i membri** e **Gestire i clienti fatturati**. Chi gestisce solo i membri vede le unioni, ma non può modificarle.
 - Nessun accesso e nessun ruolo passa all'altra scheda. Se qualcuno aveva [accesso alle fatture](#accesso-con-account-per-un-cliente-fatturato) della scheda che confluisce, quell'accesso termina, e la separazione non lo ripristina.
 - La scheda unita non è più proposta negli elenchi e nelle ricerche. Un vecchio link a essa dice che è stata unita, e **Andare a quella scheda** apre quella che resta.
+- Un'e-mail su una vecchia fattura, come un sollecito, va all'indirizzo e-mail della scheda che resta, se ne ha uno.
 
 **Vedi anche:** [Ruoli qui](#ruoli-qui) · [Clienti fatturati](#clienti-fatturati) · [Terminare un'iscrizione](#terminare-uniscrizione)
 
@@ -10179,6 +10211,8 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 
 **Da sapere**
 
+- Una regola può indicare un'intera **sede**, non solo un piano, una sala, un tavolo o un posto. La quota della sede va alle sue sale in parti uguali, al centesimo; una sala che ha anche un proprio peso riceve entrambe. Un piano che non indica alcuna sede conta per la sede predefinita. Per dividere diversamente l'affitto di un edificio, per esempio in base alla superficie, tolga la sede dalla regola e dia un peso a ogni sala.
+- Una sede senza sale tiene la sua quota. Nelle righe dietro gli importi si trova sotto la sede, con la regola che l'ha lasciata lì. Le sale di una sede sono quelle della pianta di oggi, anche per i mesi passati.
 - Le cifre dicono che cosa contano. **Fatturato meno costi operativi registrati** non è un utile: non contiene ammortamenti né stipendi, e delle spese bancarie solo quelle registrate. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato. Sotto, la scheda dice quanto ne ha confermato la banca: la parte di quei pagamenti che le righe bancarie importate riportano, contata nel mese in cui ogni pagamento è stato dichiarato, anche se la banca l'ha registrato più tardi. Un pagamento tornato indietro non è confermato.
 - Gli ammortamenti sono noti solo se i valori contabili confermati dal Suo commercialista coprono esattamente i mesi scelti; altrimenti sono sconosciuti, mai 0.
 - Un costo che nessuna regola ripartisce resta non attribuito, mai diviso in parti uguali. La ripartizione è un'analisi: nessun membro viene fatturato e nessun documento cambia.

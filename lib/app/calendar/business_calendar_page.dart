@@ -132,7 +132,11 @@ class _CalendarState extends ConsumerState<_Calendar> {
   @override
   void didUpdateWidget(_Calendar old) {
     super.didUpdateWidget(old);
-    if (!mapEquals(widget.query, old.query)) _follow(CalendarAddress.parse(widget.query));
+    if (mapEquals(widget.query, old.query)) return;
+    final address = CalendarAddress.parse(widget.query);
+    // the way back to an address of all places takes the one place off
+    if (address.tab == CalendarTab.places && address.place == null) _places = _places.withPlace(null);
+    _follow(address);
   }
 
   @override
@@ -178,6 +182,7 @@ class _CalendarState extends ConsumerState<_Calendar> {
       _mine = MyCalendarFilter(memberId: member, kinds: const {CalendarKind.reservation});
       _places = _places.withMember(member);
     }
+    if (address.place case final place?) _places = _places.withPlace(place);
     _showDays(address.day ?? _board.anchor, address.period ?? _board.period);
     // the board asked for, which may stand under its tab only once the person's rights are read
     final board = _boards[_asked];
@@ -231,6 +236,7 @@ class _CalendarState extends ConsumerState<_Calendar> {
       form: _boards.containsKey(_tab) ? _board.form : null,
       rows: _board.rows,
       bookingId: _booking,
+      place: _tab == CalendarTab.places ? _places.place : null,
     ).location;
     context.go(location);
   }
@@ -239,6 +245,13 @@ class _CalendarState extends ConsumerState<_Calendar> {
     if (tab == _tab) return;
     _follow(CalendarAddress(tab: tab));
     _go();
+  }
+
+  /// Takes [next] over; the address names the place, so it follows when that was taken off.
+  void _filterPlaces(DeskFilter next) {
+    final samePlace = next.place == _places.place;
+    _places = next;
+    samePlace ? setState(() {}) : _go();
   }
 
   void _openBooking(String? id) {
@@ -292,7 +305,7 @@ class _CalendarState extends ConsumerState<_Calendar> {
       controller: _board,
       board: widget.board,
       filter: _places,
-      onFilter: (next) => setState(() => _places = next),
+      onFilter: _filterPlaces,
       bookingId: _booking,
       onBooking: _openBooking,
     ),

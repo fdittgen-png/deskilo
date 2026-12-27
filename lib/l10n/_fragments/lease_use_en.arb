@@ -1,0 +1,179 @@
+{
+  "leaseUseTitle": "How it is used",
+  "@leaseUseTitle": {
+    "description": "The button and the page that show how the places of a lease are used in a week"
+  },
+  "leaseUseWeek": "{from} to {to}",
+  "@leaseUseWeek": {
+    "description": "The week shown; both days arrive formatted",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseUsePrevious": "Previous week",
+  "@leaseUsePrevious": {
+    "description": "One week back"
+  },
+  "leaseUseNext": "Next week",
+  "@leaseUseNext": {
+    "description": "One week ahead"
+  },
+  "leaseUseDay": "Choose a day",
+  "@leaseUseDay": {
+    "description": "Opens the week of a chosen day"
+  },
+  "leaseUseNoPlaces": "The lease covers no place in this week.",
+  "@leaseUseNoPlaces": {
+    "description": "No place of the lease is covered in the week shown"
+  },
+  "leaseUseBookable": "Can be booked",
+  "@leaseUseBookable": {
+    "description": "The place, or something in it, can be booked"
+  },
+  "leaseUseNotBookable": "Cannot be booked",
+  "@leaseUseNotBookable": {
+    "description": "Nothing in the place can be booked"
+  },
+  "leaseUseRooms": "{count, plural, one{{count} class room: {names}} other{{count} class rooms: {names}}}",
+  "@leaseUseRooms": {
+    "description": "The class rooms on a place, by name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseUseUnused": "Unused this week",
+  "@leaseUseUnused": {
+    "description": "No class and no booking stands on the place in the week shown"
+  },
+  "leaseUseClasses": "{count, plural, one{{count} class} other{{count} classes}}",
+  "@leaseUseClasses": {
+    "description": "How many classes stand on the place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseUseBookings": "{count, plural, one{{count} booking} other{{count} bookings}}",
+  "@leaseUseBookings": {
+    "description": "How many bookings stand on the place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseUseMore": "{count, plural, one{{count} more is not listed.} other{{count} more are not listed.}}",
+  "@leaseUseMore": {
+    "description": "How many the list does not hold",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseUseClassUnnamed": "Class",
+  "@leaseUseClassUnnamed": {
+    "description": "A class whose service has no name"
+  },
+  "leaseUseCalendar": "Show in the calendar",
+  "@leaseUseCalendar": {
+    "description": "Opens the calendar on this place and week"
+  },
+  "leaseAfterTitle": "What ends with it",
+  "@leaseAfterTitle": {
+    "description": "The classes and bookings that stand on places after the lease has ended there"
+  },
+  "leaseAfterIntro": "These still stand on the places after their last day. Nothing was cancelled and nobody was told. You decide what happens with them.",
+  "@leaseAfterIntro": {
+    "description": "Nothing was done with the classes and bookings listed below"
+  },
+  "leaseAfterHeld": "The notice waits for a decision. The list is for the end you asked for.",
+  "@leaseAfterHeld": {
+    "description": "The notice is held until somebody decides"
+  },
+  "leaseAfterNothing": "Saved. No class and no booking is affected.",
+  "@leaseAfterNothing": {
+    "description": "Said after a lease was saved or notice was given"
+  },
+  "leaseAfterNothingHeld": "The notice waits for a decision. No class and no booking would be affected.",
+  "@leaseAfterNothingHeld": {
+    "description": "Said after a notice that is held for a decision"
+  },
+  "leaseAfterWeekly": "{count, plural, one{{count} weekly class} other{{count} weekly classes}}",
+  "@leaseAfterWeekly": {
+    "description": "How many weekly classes go on after the end",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseAfterWeeklyWhen": "every {weekday}, {time}, from {from}",
+  "@leaseAfterWeeklyWhen": {
+    "description": "When a weekly class is given; all parts arrive formatted",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseOfPlace": "Covered by the lease “{lease}”",
+  "@leaseOfPlace": {
+    "description": "On the page of a place: the lease that covers it",
+    "placeholders": {
+      "lease": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseOfPlaceUntil": "Covered by the lease “{lease}” until {day}",
+  "@leaseOfPlaceUntil": {
+    "description": "On the page of a place: the lease that covers it and the last day",
+    "placeholders": {
+      "lease": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarFilterPlace": "Place",
+  "@calendarFilterPlace": {
+    "description": "The filter of the calendar that shows one place"
+  },
+  "calendarPlaceGone": "The place of this link is no longer on the plan. All places are shown.",
+  "@calendarPlaceGone": {
+    "description": "The address names a place that is not on the plan any more"
+  },
+  "siteMoveRefused": "Nothing was changed. {reason}",
+  "@siteMoveRefused": {
+    "description": "A floor was not moved, a site not deleted or not made the default one",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "siteMoveCovered": "Two running leases would then cover the same place. Ask somebody who can read the leases.",
+  "@siteMoveCovered": {
+    "description": "Said to somebody who may not read the leases"
+  }
+}
