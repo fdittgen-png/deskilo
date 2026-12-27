@@ -2,13 +2,14 @@
 //
 // Every page of Me stands in one frame, the calendar's (docs/design/ME_DESIGN_LANGUAGE.md §4): its name and its tools on
 // one line, under it what it is narrowed by, then what could not be read, then the things themselves. Who knows one page
-// knows where to look on the next.
+// knows where to look on the next. The window, or the browser's tab, is called as the page is.
 import 'package:flutter/material.dart';
 import 'package:schedule_board/schedule_board.dart' show FirstThatFits, ToolbarRoom;
 
 import '../../navigation/routes.dart';
 import '../board/board_tools.dart';
 import '../kit/page_back_button.dart';
+import '../kit/page_title.dart';
 import '../kit/search_field.dart';
 import '../under_tools.dart';
 import 'me_tokens.dart';
@@ -139,7 +140,7 @@ class MePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context);
-    return Scaffold(
+    final page = Scaffold(
       backgroundColor: inPanel ? t.surface : t.canvas,
       body: SafeArea(
         bottom: false,
@@ -152,6 +153,9 @@ class MePage extends StatelessWidget {
         ),
       ),
     );
+    // under a shell that says the name of the page, the window hears it from there too
+    final named = MePageScope.maybeOf(context)?.titled ?? true;
+    return named ? NamesPage(title, inPanel: inPanel, child: page) : page;
   }
 }
 
