@@ -2919,6 +2919,7 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 - «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
 - Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](#negociación-de-precios).
 
 **Véase también:** [Consulte su extracto](#consulte-su-extracto)
@@ -7903,6 +7904,7 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 - Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio).
+- Para un mes entero vale un solo acuerdo: el último confirmado entre los que ya habían empezado el primer día del mes. Un acuerdo posterior vale desde su propio primer mes, con su ocupación; los meses anteriores conservan el suyo. El extracto y la factura de un mes cobran lo mismo.
 - Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
 

@@ -2797,6 +2797,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 - «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
 - Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](help:user.members.negotiation).
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement)
@@ -7544,6 +7545,7 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 - Una riga uguale alla tariffa non propone nulla. Quanto è concordato oggi torna come righe, con la tariffa accanto. Il nuovo canone mensile sta sopra il pulsante.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](help:user.validation.overview).
+- Per un mese intero vale un solo accordo: l'ultimo confermato tra quelli già iniziati il primo giorno del mese. Un accordo successivo vale dal suo primo mese, con la sua occupazione; i mesi precedenti mantengono il loro. L'estratto e la fattura di un mese addebitano lo stesso.
 - Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
 
