@@ -31,6 +31,7 @@ import '../../providers/money_providers.dart' show memberLabelsProvider;
 import '../../providers/supplier_balance_provider.dart';
 import '../../providers/supplier_providers.dart';
 import '../screens/money_view_data.dart';
+import '../was_member_text.dart';
 
 /// On a supplier's record: the members and billing customers the supplier also is, or, for who may link, the question
 /// whether it is one.
@@ -111,7 +112,7 @@ class SupplierPartyMemberCard extends ConsumerWidget {
     String? line(SupplierPartyMember link) {
       final id = link.memberId;
       if (id == null) return l10n.supplierPartyNoMember;
-      final customer = customers.where((c) => c.subjectId == id && c.isCustomerOnly).firstOrNull;
+      final customer = customers.where((c) => c.subjectId == id && c.isCustomer).firstOrNull;
       if (customer != null) return l10n.supplierPartyIsCustomer(customer.displayName);
       final name = names[id] ?? '';
       return name.isEmpty ? null : l10n.supplierPartyIsMember(name);
@@ -131,8 +132,9 @@ class SupplierPartyMemberCard extends ConsumerWidget {
     // a member who chose a billing identity is in both lists: they stay a member, once
     final billed = {
       for (final c in customers)
-        if (c.isCustomerOnly && !c.archived && !c.oneTime) c.subjectId: c.displayName,
+        if (c.isCustomer && !c.archived && !c.oneTime) c.subjectId: c.displayName,
     };
+    final were = {for (final c in customers) c.subjectId: wasMemberText(context, c.wasMember)};
     final picked = await _pickParty(
       context,
       title: l10n.supplierPartyPickTitle,
@@ -143,7 +145,7 @@ class SupplierPartyMemberCard extends ConsumerWidget {
             (
               id: id,
               name: name,
-              note: billed.containsKey(id) ? l10n.supplierPartyCustomerTag : null,
+              note: were[id] ?? (billed.containsKey(id) ? l10n.supplierPartyCustomerTag : null),
               suggestion: _sameName(name, [supplier.name, supplier.contact]) ? l10n.supplierPartySuggested : null,
             ),
       ],

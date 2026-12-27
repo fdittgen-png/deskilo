@@ -3839,6 +3839,8 @@ A customer added by mistake is never deleted: open it and choose **Archive**. Af
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
+Somebody who left as a member and is still a customer stands in the same list, with the line “Was a member until” and the month. They are offered wherever you choose a customer, and invoiced on the record they had; they can book nothing. How they get there: [End a membership](#end-a-membership).
+
 **Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
 
 **Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
@@ -7519,7 +7521,7 @@ You want to know which setting lives where, and who may change it.
 **Steps**
 
 1. Open a [member page](#the-member-page) and go to **Manage**.
-2. In **Membership**, choose **Pause membership** or **Reactivate membership**, set [Co-ownership](#co-ownership), or **Make kiosk device**.
+2. In **Membership**, choose **Pause membership** or **Reactivate membership**, set [Co-ownership](#co-ownership), choose **Make kiosk device**, or choose **End membership** (see [End a membership](#end-a-membership)).
 3. In **Booking rules**, set the [Reservation limit](#reservation-limit), the [Simultaneous reservations](#simultaneous-reservations) and the [VAT treatment](#vat-treatment); the **Whole-space bookings** switch appears when the feature is on.
 4. In **Billing**, set the [Subscription](#a-members-subscription), [When days run out](#when-days-run-out) and [Price negotiation](#price-negotiation).
 5. In **Badges & access**, open **Badges** to issue or revoke the person's badges.
@@ -7556,6 +7558,29 @@ A newcomer waits for your decision, or a member takes a break, and you want the 
 - A pause and a share change count in whole months, from the first month whose first day is on or after their date; nothing is prorated. A month already invoiced keeps what its invoice says; a change counts from the first month not yet invoiced. A month paused on its first day owes no subscription fee and includes no half-days; a pause starting on the 15th leaves that month charged in full and frees the next. A member's **Plan** tab lists the scheduled changes with the months they charge and free, and the first statement a share change shows on. When you change a plan, choose **As soon as possible** or **From the first of a month**; a pause takes the day it starts and, if known, the day the member is **Active again on**. Before you apply, the task says what the change means in money and how many bookings fall in the freed months; a date that cannot be taken is refused with the earliest one.
 
 **See also:** [Invite a member](#invite-a-member)
+
+<!-- anchor: user.members.leaving -->
+### End a membership
+
+**Audience:** Administrator · Owner
+
+Somebody leaves your space. You end their membership and decide whether you go on invoicing them.
+
+**Steps**
+
+1. Open the [member page](#the-member-page), go to **Manage** and choose **End membership**. You need the right to manage members.
+2. Read what ends and what stays. The membership ends today: the person can no longer open the space, use a badge here or make a booking, and a change of plan or a pause that was planned is dropped. Issued invoices and open amounts stay as they are; bookings already made stay until somebody cancels them.
+3. Under **Still a customer?**, choose **Yes, keep as a customer** to go on invoicing the person on the same record, or **No, not a customer any more**. Yes is proposed when an invoice is still open or an order is still running, and the reason stands below the question.
+4. Choose **End membership**.
+
+**Good to know**
+
+- The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
+- Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
+- You can decide later: on the page of the person who left, choose **Keep as a customer**, or **Bring back as a customer** when their record was archived. The membership stays ended. This is not offered once the person's data were erased.
+- Nobody ends their own membership here, and an owner hands the space over first.
+
+**See also:** [Billing customers](#billing-customers) · [Pending and paused members](#pending-and-paused-members)
 
 <!-- anchor: user.members.subscription -->
 ### A member's subscription
@@ -9252,7 +9277,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Good to know**
 
-- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list.
+- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list. While **Project milestones** is on, there is a fourth: [Milestones](#milestones-and-fixed-prices).
 
 <p><img src="images/user-invoicing-project-overview.en.b6547715b.jpg" width="280"></p>
 
@@ -9351,6 +9376,34 @@ You want to know when a project can end, and which task decides it. The schedule
 - The schedule is there once **Project schedule** is on, under [Features](https://fdittgen-png.github.io/deskilo/#/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
 
 **See also:** [Run a customer project](#run-a-customer-project) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
+
+<!-- anchor: user.invoicing.project-milestones -->
+### Milestones and fixed prices
+
+**Audience:** Owner · Billing administrator
+
+You agreed with a customer what a project delivers and by when, perhaps each part for a fixed price. Milestones say how much is delivered, and put the price on an invoice once the part is done.
+
+**Steps**
+
+1. Switch on **Project milestones** under [Features](https://fdittgen-png.github.io/deskilo/#/features). A project's page then has the tab **Milestones**.
+2. Open a project, tap **Milestones**, then **Add the first milestone**.
+3. Say under **What is delivered** what it is. The day under **Due** lies within the dates of the project; you may leave it out.
+4. Give it a **Weight**, a whole number. The line below says how many percent of the project that is today.
+5. If you agreed a price, enter the **Fixed price before VAT**. Switch on **The customer accepts it** when nothing is invoiced before the customer says yes.
+6. When it is done, tap **Mark as achieved**, and later **Record acceptance** if the customer accepts it. Then tap **Review** to put the price on an invoice.
+
+**Good to know**
+
+- **How much is delivered.** The overview shows the weight of the milestones achieved against the weight of all, and which one comes next. A milestone with three times the weight counts three times as much.
+- **What the price includes.** Time recorded for a milestone with a price belongs to that price and is not billed. Switch on **Invoice it beside the price** for an hour that comes on top. When you set a price later, the app says how many open hours now belong to it.
+- **Which work it is for.** The form of new time, events and sales asks for the milestone. For work that stands, tap **Choose milestone** on its card. The choice of what goes on an invoice lists the work by milestone.
+- **Once it is on a draft or an invoice**, the price and the acceptance stay as they are. Take it off the draft to change them.
+- **Open again** takes an achievement back. **Archive** puts a milestone aside, **Restore** brings it back. **Remove** is there only while it was never achieved and no work names it.
+- **Closing the project.** While a milestone with a price waits for the customer, the project stays open and says so.
+- A milestone with a day also stands in the calendar for whoever invoices, and as a mark on the **Schedule**. The milestones you plan as tasks there are separate: they decide when the project ends.
+
+**See also:** [Run a customer project](#run-a-customer-project) · [Plan a project](#plan-a-project)
 
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice

@@ -10,6 +10,7 @@ import '../../../core/realtime/saved_to.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/project_refusal.dart';
@@ -42,20 +43,20 @@ class _ProjectClosingButtonState extends ConsumerState<ProjectClosingButton> {
   /// the person may go on to the choice.
   Future<void> _close() async {
     if (!await _confirmClosing(context) || !mounted) return;
-    ProjectOpenWork? open;
+    ProjectStaysOpen? open;
     await _change('close', (w) async => open = await ref.read(projectActionsProvider).close(w, widget.project.id));
     final left = open;
     if (left == null || !mounted) return;
-    if (left.ready + left.inReview == 0) return _sayWaiting(left);
+    if (left.work.ready + left.work.inReview == 0) return _sayWaiting(left);
     if (await _askToInvoice(context, left) && mounted) widget.onInvoice();
   }
 
-  /// Says that nothing but time of members keeps the project open, and that it is decided first.
-  Future<void> _sayWaiting(ProjectOpenWork left) => showAppDialog<void>(
+  /// Says that nothing but time of members or milestones without their acceptance keep the project open.
+  Future<void> _sayWaiting(ProjectStaysOpen left) => showAppDialog<void>(
     context: context,
     builder: (context) => ProjectClosingDialog(
       title: context.l10n.projectsStaysOpen,
-      body: context.l10n.projectOpenTime(left.awaiting),
+      body: _waitingTexts(context.l10n, left).join('\n\n'),
     ),
   );
 
@@ -119,15 +120,21 @@ Future<bool> _confirmClosing(BuildContext context) {
   );
 }
 
+/// What of [open] waits for somebody's word before it can be invoiced: members' time, and milestones with a price.
+List<String> _waitingTexts(AppLocalizations l10n, ProjectStaysOpen open) => [
+  if (open.work.awaiting > 0) l10n.projectOpenTime(open.work.awaiting),
+  if (open.milestones > 0) l10n.projectMilestonesWait(open.milestones),
+];
+
 /// Says how much work is still [open], so that the project was not closed; true when the person goes on to invoice it.
-Future<bool> _askToInvoice(BuildContext context, ProjectOpenWork open) {
+Future<bool> _askToInvoice(BuildContext context, ProjectStaysOpen open) {
   final l10n = context.l10n;
   return _ask(
     context,
     title: l10n.projectsStaysOpen,
     body: [
-      l10n.projectsOpenWork(open.ready, open.inReview),
-      if (open.awaiting > 0) l10n.projectOpenTime(open.awaiting),
+      l10n.projectsOpenWork(open.work.ready, open.work.inReview),
+      ..._waitingTexts(l10n, open),
     ].join('\n\n'),
     confirmKey: const ValueKey('project-close-invoice'),
     confirm: l10n.projectsInvoice,

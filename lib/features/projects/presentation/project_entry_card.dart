@@ -15,6 +15,7 @@ import '../providers/project_places.dart';
 import 'project_booking_line.dart';
 import 'project_contacts.dart';
 import 'project_entry_line.dart';
+import 'project_milestone_choice.dart';
 import 'project_people_shown.dart';
 import 'project_team_rate.dart';
 import 'project_words.dart';
@@ -136,6 +137,7 @@ class ProjectEntryCard extends ConsumerWidget {
                 child: ProjectBookingLine(booking: booking),
               ),
             ),
+          ProjectEntryMilestone(entry: e, onChoose: actions.milestone),
           // of an entry this app does not know nobody can say what an action would do
           if (e.kind != ProjectKind.unknown) Wrap(
             children: [

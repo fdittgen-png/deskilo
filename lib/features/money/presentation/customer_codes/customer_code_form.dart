@@ -27,6 +27,7 @@ import '../../providers/line_unit_offer.dart' show refreshItemUnits, watchItemUn
 import '../../providers/pickable_units_provider.dart' show ItemOrderUnits;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider;
 import '../customer_name_text.dart';
+import '../was_member_text.dart';
 import 'customer_code_text.dart';
 
 /// Opens the form of [code], or of a new one of [owner]: the customer or the article the card stands on is given, the
@@ -251,7 +252,8 @@ class _CustomerCodeFormState extends ConsumerState<CustomerCodeForm> {
     final held = widget.code;
     final offered = [
       for (final c in read.settled ?? const <BillingParty>[]) // empty-ok: a failed read is told under the field
-        if (c.isCustomerOnly && !c.archived) (c.subjectId, customerNameText(l10n, c.displayName)),
+        if (c.isCustomer && !c.archived)
+          (c.subjectId, nameWithWasMember(context, customerNameText(l10n, c.displayName), c.wasMember)),
     ];
     final items = [
       if (held != null && !offered.any((c) => c.$1 == held.customerId))

@@ -146,10 +146,13 @@ class SessionLink extends CalendarLink {
 
 /// #5012 -- a project's dated work: the project's record.
 class ProjectLink extends CalendarLink {
-  const ProjectLink(this.id);
+  const ProjectLink(this.id, {this.milestones = false});
 
   /// The project's id.
   final String id;
+
+  /// Whether it leads to the project's milestones, not to its work.
+  final bool milestones;
 }
 
 /// A member's own work on a project: their page Time, where they record it.

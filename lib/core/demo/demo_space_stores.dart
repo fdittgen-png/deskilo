@@ -27,6 +27,7 @@ import 'data/fake_billing_customers.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/lease_commitment_repository.dart';
 import 'data/money/demo_customer_statement.dart';
+import 'data/money/demo_payment_apply.dart' show demoStillDue;
 import 'data/premises_lease_repository.dart';
 import 'data/purchase_order_repository.dart';
 import 'data/purchase_repository.dart';
@@ -38,6 +39,7 @@ import 'demo_fixture.dart';
 import 'demo_guest_pass_overrides.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_space_ids.dart';
+import 'demo_space_orders.dart' show demoCustomerOrders;
 import 'demo_space_quotes.dart';
 import 'demo_spaces.dart';
 import 'demo_trade_city_commerce.dart';
@@ -66,6 +68,7 @@ import 'seed/demo_shared_order_seed.dart';
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_activities.dart' show demoStudioTutorSupplier;
 import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
+import 'seed/demo_studio_former_customer.dart' show seedStudioBillingCustomers;
 import 'seed/demo_studio_history_money.dart' show demoStudioHistoryOf;
 import 'seed/demo_take_on_seed.dart' show demoPracticeSuppliers;
 import 'seed/demo_trade_city_seed.dart';
@@ -141,12 +144,25 @@ class DemoSpaceStores {
     // #4168 — the freelancer's customers, none with an account here.
     DemoSpaceKey.freelancer => seedFreelancerBillingCustomers(),
     DemoSpaceKey.shop => seedShopBillingCustomers(),
+    // whoever left the studio and still buys from it
+    DemoSpaceKey.studio => seedStudioBillingCustomers(),
     _ => FakeBillingCustomerRepository(),
   }
     // a customer who becomes a member stands among the members of the same business
     ..members = DemoCustomerToMember(fixture.space(key).workspaces)
+    ..hasOpenInvoice = _hasOpenInvoice
+    ..hasRunningOrder = ((id) => demoCustomerOrders(fixture, key).running(key.id, id))
     ..requireCustomers = (id) => DemoMoneyFunctions(fixture.space(key).workspaces)
       .require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageBillingCustomers]);
+
+  /// Whether an invoice of [memberId] is still to be paid, as the server reads it: one that was voided, and a credit note,
+  /// is no invoice to pay.
+  bool _hasOpenInvoice(String memberId) {
+    final money = fixture.space(key).money;
+    return money.invoices.any(
+      (i) => i.memberId == memberId && !i.isVoided && i.creditOfInvoiceId == null && demoStillDue(money, i) > 0,
+    );
+  }
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
   late final billingAccess = seedDemoBillingAccess(fixture);
