@@ -2306,7 +2306,7 @@ Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guarda
 **Passaggi**
 
 1. Apra [Privacy e dati](app:/privacy).
-2. Tocchi **Chi può vedere i miei dati**.
+2. Tocchi **Chi può vedere i miei dati**. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività: il pannello la nomina e risponde per essa, qualunque sia quella aperta.
 3. Legga la regola per ogni categoria, le persone che indica oggi, e **Chi ha consultato i suoi dati**.
 
 **Da sapere**
@@ -2428,6 +2428,8 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 **Da sapere**
 
 - Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
+- Se appartiene a più attività e ne lascia una che non è aperta, resta collegato e nell'attività che ha aperto. Se lascia quella aperta, o l'unica che ha, viene scollegato.
+- Ciò che questo dispositivo conservava dell'attività lasciata se ne va con essa, anche un cronometro in corso e i tempi non ancora salvati. Li salvi prima, se l'attività deve averli.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
 - La riga c'è sempre, che l'esportazione dei dati sia attiva o no. **Cancella** è offerto solo quando la parola di conferma è digitata esattamente; una parola sbagliata non invia nulla. Se il suo spazio gestisce da sé le richieste sui dati, le viene indicato di presentare una richiesta di diritti. La riga è in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
 

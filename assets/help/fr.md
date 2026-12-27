@@ -2306,7 +2306,7 @@ Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regar
 **Étapes**
 
 1. Ouvrez [Confidentialité et données](app:/privacy).
-2. Touchez **Qui peut voir mes données**.
+2. Touchez **Qui peut voir mes données**. Si vous appartenez à plusieurs entreprises, ouvrez **Confidentialité et données** depuis Moi et choisissez-y d'abord l'entreprise : le panneau la nomme et répond pour elle, quelle que soit celle qui est ouverte.
 3. Lisez la règle de chaque catégorie, les personnes qu'elle désigne aujourd'hui, et **Qui a consulté vos données**.
 
 **Bon à savoir**
@@ -2428,6 +2428,8 @@ Vous voulez quitter un espace et faire effacer vos données.
 **Bon à savoir**
 
 - Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
+- Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
+- Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
 - La ligne est toujours là, que l'export des données soit activé ou non. **Effacer** n'est proposé qu'une fois le mot de confirmation tapé exactement ; un mot erroné n'envoie rien. Si votre espace traite lui-même les demandes sur les données, il vous est indiqué de déposer plutôt une demande d'exercice de droits. La ligne est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
 

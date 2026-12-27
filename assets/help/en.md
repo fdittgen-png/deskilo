@@ -2306,7 +2306,7 @@ You want to know who can read what about you, and who actually looked.
 **Steps**
 
 1. Open [Privacy & data](app:/privacy).
-2. Tap **Who can see my data**.
+2. Tap **Who can see my data**. If you belong to several businesses, open **Privacy & data** from Me and choose the business there first: the panel names it and answers for it, whichever one is open.
 3. Read the rule for each category, the people it names today, and **Who accessed your data**.
 
 **Good to know**
@@ -2428,6 +2428,8 @@ You want to leave a workspace and have your data erased.
 **Good to know**
 
 - It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
+- If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
+- What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.
 - The row is always there, whether or not data export is on. **Erase** is offered only once the confirmation word is typed exactly; a wrong word sends nothing. If your workspace handles data requests itself, you are told to file a rights request instead. The row is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
 
