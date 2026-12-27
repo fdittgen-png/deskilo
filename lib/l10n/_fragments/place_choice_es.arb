@@ -1,0 +1,12 @@
+{
+  "placeKindFloor": "Planta",
+  "placeKindRoom": "Sala",
+  "placeKindTable": "Mesa",
+  "placeKindSeat": "Puesto",
+  "placeSearch": "Buscar un lugar",
+  "placeNoMatch": "Ningún lugar con este nombre.",
+  "placeNoPlaces": "Su plano todavía está vacío. Añada primero una planta.",
+  "placeIncludedIn": "Incluido en {place}",
+  "placeOffPlan": "Ya no está en el plano",
+  "placeTakeOff": "Quitar"
+}

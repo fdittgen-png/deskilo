@@ -42606,6 +42606,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get placeFeedbackZero => '0 Sterne';
 
   @override
+  String placeIncludedIn(String place) {
+    return 'In $place enthalten';
+  }
+
+  @override
   String placeInquiryAbout(String service) {
     return 'Guten Tag, ich möchte mehr über „$service“ erfahren.';
   }
@@ -42623,7 +42628,32 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get placeKindFloor => 'Etage';
+
+  @override
+  String get placeKindRoom => 'Raum';
+
+  @override
+  String get placeKindSeat => 'Platz';
+
+  @override
+  String get placeKindTable => 'Tisch';
+
+  @override
+  String get placeNoMatch => 'Nichts im Plan heißt so.';
+
+  @override
+  String get placeNoPlaces =>
+      'Ihr Plan ist noch leer. Legen Sie zuerst eine Etage an.';
+
+  @override
+  String get placeOffPlan => 'Nicht mehr im Plan';
+
+  @override
   String get placePreviewContact => 'Kontakt aufnehmen';
+
+  @override
+  String get placeSearch => 'Im Plan suchen';
 
   @override
   String placeServiceAsk(String service) {
@@ -42638,6 +42668,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get placeServicesTitle => 'Leistungen';
+
+  @override
+  String get placeTakeOff => 'Entfernen';
 
   @override
   String get planAccessorySupplementHint => 'Aufpreise gelten pro halbem Tag.';
@@ -63254,13 +63287,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.';
 
   @override
-  String get spaceRentalNoMatch => 'Kein Mietobjekt mit diesem Namen.';
-
-  @override
-  String get spaceRentalNoPlaces =>
-      'Sie haben noch nichts zu vermieten. Legen Sie zuerst eine Etage in Ihrem Plan an.';
-
-  @override
   String get spaceRentalOff =>
       'Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.';
 
@@ -63285,9 +63311,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalPlaceColumn => 'Platz';
-
-  @override
-  String get spaceRentalPlaceSearch => 'Mietobjekt suchen';
 
   @override
   String get spaceRentalPlaceToRent => 'Mietobjekt';

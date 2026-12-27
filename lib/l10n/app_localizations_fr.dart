@@ -42657,6 +42657,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get placeFeedbackZero => '0 étoile';
 
   @override
+  String placeIncludedIn(String place) {
+    return 'Compris dans $place';
+  }
+
+  @override
   String placeInquiryAbout(String service) {
     return 'Bonjour, j’aimerais en savoir plus sur « $service ».';
   }
@@ -42674,7 +42679,32 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get placeKindFloor => 'Étage';
+
+  @override
+  String get placeKindRoom => 'Pièce';
+
+  @override
+  String get placeKindSeat => 'Place';
+
+  @override
+  String get placeKindTable => 'Table';
+
+  @override
+  String get placeNoMatch => 'Aucun lieu de ce nom.';
+
+  @override
+  String get placeNoPlaces =>
+      'Votre plan est encore vide. Ajoutez d’abord un étage.';
+
+  @override
+  String get placeOffPlan => 'N’est plus sur le plan';
+
+  @override
   String get placePreviewContact => 'Prendre contact';
+
+  @override
+  String get placeSearch => 'Rechercher un lieu';
 
   @override
   String placeServiceAsk(String service) {
@@ -42689,6 +42719,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get placeServicesTitle => 'Prestations';
+
+  @override
+  String get placeTakeOff => 'Retirer';
 
   @override
   String get planAccessorySupplementHint =>
@@ -63369,13 +63402,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.';
 
   @override
-  String get spaceRentalNoMatch => 'Aucun espace de ce nom.';
-
-  @override
-  String get spaceRentalNoPlaces =>
-      'Vous n’avez pas encore d’espace à louer. Ajoutez d’abord un étage à votre plan.';
-
-  @override
   String get spaceRentalOff =>
       'La location d’espaces est désactivée dans cette entreprise.';
 
@@ -63400,9 +63426,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalPlaceColumn => 'Espace';
-
-  @override
-  String get spaceRentalPlaceSearch => 'Rechercher un espace';
 
   @override
   String get spaceRentalPlaceToRent => 'Espace à louer';

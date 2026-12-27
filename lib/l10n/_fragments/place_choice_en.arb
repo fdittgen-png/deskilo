@@ -1,0 +1,47 @@
+{
+  "placeKindFloor": "Floor",
+  "@placeKindFloor": {
+    "description": "Kind of a place in the choice of places: a floor (a level)"
+  },
+  "placeKindRoom": "Room",
+  "@placeKindRoom": {
+    "description": "Kind of a place in the choice of places: a room (an office)"
+  },
+  "placeKindTable": "Table",
+  "@placeKindTable": {
+    "description": "Kind of a place in the choice of places: a table (a desk)"
+  },
+  "placeKindSeat": "Seat",
+  "@placeKindSeat": {
+    "description": "Kind of a place in the choice of places: a seat"
+  },
+  "placeSearch": "Search for a place",
+  "@placeSearch": {
+    "description": "Label of the search box over the places of the plan"
+  },
+  "placeNoMatch": "No place with this name.",
+  "@placeNoMatch": {
+    "description": "Shown when the search finds no place of the plan"
+  },
+  "placeNoPlaces": "There is nothing on your plan yet. Add a floor to it first.",
+  "@placeNoPlaces": {
+    "description": "Shown instead of the places to choose from while the business has no floor plan"
+  },
+  "placeIncludedIn": "Included in {place}",
+  "@placeIncludedIn": {
+    "description": "Beside a place that needs no tick, because the place it is part of is chosen",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeOffPlan": "No longer on the plan",
+  "@placeOffPlan": {
+    "description": "Beside a chosen place that was taken off the floor plan since"
+  },
+  "placeTakeOff": "Take off",
+  "@placeTakeOff": {
+    "description": "Button beside a chosen place that is no longer on the plan: the record names it no more"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "placeKindFloor": "Étage",
+  "placeKindRoom": "Pièce",
+  "placeKindTable": "Table",
+  "placeKindSeat": "Place",
+  "placeSearch": "Rechercher un lieu",
+  "placeNoMatch": "Aucun lieu de ce nom.",
+  "placeNoPlaces": "Votre plan est encore vide. Ajoutez d’abord un étage.",
+  "placeIncludedIn": "Compris dans {place}",
+  "placeOffPlan": "N’est plus sur le plan",
+  "placeTakeOff": "Retirer"
+}

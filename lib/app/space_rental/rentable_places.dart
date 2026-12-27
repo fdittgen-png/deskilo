@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../core/data/read_to_end.dart';
+import '../../core/places/plan_places_provider.dart';
+import '../../core/state/read_again.dart';
 import '../../features/money/domain/space_rental.dart';
 import '../../features/money/providers/space_rental_providers.dart';
 import '../../features/plan/domain/floor_plan.dart';
@@ -16,7 +18,9 @@ import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/rent_out_places.dart';
 import '../../features/reservations/providers/rent_out_places_provider.dart';
 import '../../features/sessions/providers/session_providers.dart';
+import '../../features/workspace/domain/site.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../plan_places.dart';
 import 'rate_card_access.dart';
 
 export '../../features/reservations/domain/rent_out_places.dart' show RentablePlace;
@@ -57,9 +61,14 @@ final hiredRoomsProvider = FutureProvider.autoDispose.family<HiredRooms, String>
   );
 }, name: 'hiredRoomsProvider');
 
-/// Each floor with its plan, in the order of the floors; held until the plans of the floors are asked for.
+/// Each floor with its plan, in the order of the floors; held until the plans of the floors are asked for. What could not be
+/// read the last time is asked for again.
 Future<List<({Level level, FloorPlan plan})>> _floors(Ref ref) => readToEnd(ref, () async {
+  readAgainIfFailed(ref, levelsProvider);
   final levels = await ref.watch(levelsProvider.future);
+  for (final level in levels) {
+    readAgainIfFailed(ref, floorPlanProvider(level.id));
+  }
   final plans = await Future.wait([for (final level in levels) ref.watch(floorPlanProvider(level.id).future)]);
   return [for (final (i, plan) in plans.indexed) (level: levels[i], plan: plan)];
 });
@@ -99,26 +108,45 @@ final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async
       if (office.areaKind == AreaKind.parking) office.id,
 }, name: 'parkingAreasProvider');
 
+/// The sites, the floors and what stands on them, as the choice of places and the form that rents one out both take them: one
+/// read of the plan, asked for before anything is waited for. The first failure is the one said.
+Future<({List<Site> sites, List<Level> levels, List<RentablePlace> places})> _planParts(Ref ref) async {
+  readAgainIfFailed(ref, sitesProvider);
+  readAgainIfFailed(ref, rentablePlacesProvider);
+  final reads = (
+    ref.watch(sitesProvider.future),
+    ref.watch(levelsProvider.future),
+    ref.watch(rentablePlacesProvider.future),
+  );
+  await Future.wait<Object?>([reads.$1, reads.$2, reads.$3]);
+  return (sites: await reads.$1, levels: await reads.$2, places: await reads.$3);
+}
+
+/// Gives every field that chooses a place the plan of the business.
+final Override planPlacesFromApp = planPlacesProvider.overrideWith((ref) async {
+  final plan = await _planParts(ref);
+  return planPlacesOf(sites: plan.sites, levels: plan.levels, places: plan.places);
+});
+
 /// Gives the form that rents a place out what the business can rent: its whole sites and its places, and what has a price.
 final Override rentOutPlacesFromApp = rentOutPlacesProvider.overrideWith((ref, workspaceId) async {
   final wholeSites = ref.watch(spaceRentalRepositoryProvider) is SiteRentalRepository;
   final reads = (
-    ref.watch(rentablePlacesProvider.future),
+    _planParts(ref),
     ref.watch(spaceRentalLinesProvider(workspaceId).future),
     ref.watch(spaceRentalFallbacksProvider(workspaceId).future),
-    ref.watch(levelsProvider.future),
-    ref.watch(sitesProvider.future),
   );
   // waited for together: the first failure is the one said
-  await Future.wait<Object?>([reads.$1, reads.$2, reads.$3, reads.$4, reads.$5]);
-  final levels = await reads.$4;
+  await Future.wait<Object?>([reads.$1, reads.$2, reads.$3]);
+  final (:sites, :levels, :places) = await reads.$1;
   return RentOutPlaces.of(
-    places: await reads.$1,
+    plan: planPlacesOf(sites: sites, levels: levels, places: places),
+    places: places,
     lines: await reads.$2,
     fallbacks: await reads.$3,
     sites: [
       if (wholeSites)
-        for (final site in await reads.$5)
+        for (final site in sites)
           // a floor without a site belongs to the default one
           if ({
             for (final level in levels)

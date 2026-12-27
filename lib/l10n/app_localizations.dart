@@ -64902,6 +64902,12 @@ abstract class AppLocalizations {
   /// **'0 stars'**
   String get placeFeedbackZero;
 
+  /// Beside a place that needs no tick, because the place it is part of is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Included in {place}'**
+  String placeIncludedIn(String place);
+
   /// #3554 Inquiry sheet: the first message, prefilled when the person tapped a service; names the service only, never its price; {service} is its name
   ///
   /// In en, this message translates to:
@@ -64926,11 +64932,59 @@ abstract class AppLocalizations {
   /// **'Send to {business}'**
   String placeInquirySendTo(String business);
 
+  /// Kind of a place in the choice of places: a floor (a level)
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get placeKindFloor;
+
+  /// Kind of a place in the choice of places: a room (an office)
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get placeKindRoom;
+
+  /// Kind of a place in the choice of places: a seat
+  ///
+  /// In en, this message translates to:
+  /// **'Seat'**
+  String get placeKindSeat;
+
+  /// Kind of a place in the choice of places: a table (a desk)
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get placeKindTable;
+
+  /// Shown when the search finds no place of the plan
+  ///
+  /// In en, this message translates to:
+  /// **'No place with this name.'**
+  String get placeNoMatch;
+
+  /// Shown instead of the places to choose from while the business has no floor plan
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing on your plan yet. Add a floor to it first.'**
+  String get placeNoPlaces;
+
+  /// Beside a chosen place that was taken off the floor plan since
+  ///
+  /// In en, this message translates to:
+  /// **'No longer on the plan'**
+  String get placeOffPlan;
+
   /// #3554 A business's page: the button that opens an inquiry to a business that is not a coworking space
   ///
   /// In en, this message translates to:
   /// **'Get in touch'**
   String get placePreviewContact;
+
+  /// Label of the search box over the places of the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place'**
+  String get placeSearch;
 
   /// #3554 A business's page: what a service row does, read by assistive technology; {service} is the service's name
   ///
@@ -64955,6 +65009,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get placeServicesTitle;
+
+  /// Button beside a chosen place that is no longer on the plan: the record names it no more
+  ///
+  /// In en, this message translates to:
+  /// **'Take off'**
+  String get placeTakeOff;
 
   /// Unit hint under the booking sheet's accessory chips when the accessorySupplements toggle shows (+price) suffixes (#169)
   ///
@@ -96193,18 +96253,6 @@ abstract class AppLocalizations {
   /// **'This place has no rental price for this length. Set its rental prices first.'**
   String get spaceRentalNoFee;
 
-  /// Shown when the search finds nothing in the list of places to rent out
-  ///
-  /// In en, this message translates to:
-  /// **'No place with this name.'**
-  String get spaceRentalNoMatch;
-
-  /// Shown in the rent-out form when the business has no floor plan yet
-  ///
-  /// In en, this message translates to:
-  /// **'You have no place to rent out yet. Add a floor to your plan first.'**
-  String get spaceRentalNoPlaces;
-
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -96252,12 +96300,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place'**
   String get spaceRentalPlaceColumn;
-
-  /// Label of the search box over the list of places to rent out
-  ///
-  /// In en, this message translates to:
-  /// **'Search for a place'**
-  String get spaceRentalPlaceSearch;
 
   /// #4994 the label of the rental form field choosing the place or site a business rents out.
   ///

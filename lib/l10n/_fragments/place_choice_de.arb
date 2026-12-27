@@ -1,0 +1,12 @@
+{
+  "placeKindFloor": "Etage",
+  "placeKindRoom": "Raum",
+  "placeKindTable": "Tisch",
+  "placeKindSeat": "Platz",
+  "placeSearch": "Im Plan suchen",
+  "placeNoMatch": "Nichts im Plan heißt so.",
+  "placeNoPlaces": "Ihr Plan ist noch leer. Legen Sie zuerst eine Etage an.",
+  "placeIncludedIn": "In {place} enthalten",
+  "placeOffPlan": "Nicht mehr im Plan",
+  "placeTakeOff": "Entfernen"
+}
