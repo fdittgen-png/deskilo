@@ -117,6 +117,7 @@ void main() {
       'at_time',
       'minutes',
       'label',
+      'place',
       'done_on',
     });
   });
