@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
+import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../domain/messenger.dart';
 
 /// Whom a conversation is with, the same in the list and over the thread: a person, a group, or the business that was asked.
@@ -22,10 +23,7 @@ class ConversationFace extends StatelessWidget {
   Widget build(BuildContext context) => switch ((kind, business)) {
     (MessageContextKind.accountGroup, _) => const MeFace.group(),
     (MessageContextKind.space, _) when group => const MeFace.group(),
-    (MessageContextKind.inquiryOut, final business?) => MeFace.business(
-      title,
-      hue: MeTokens.of(context).sourceHueOf(business),
-    ),
+    (MessageContextKind.inquiryOut, final business?) => BusinessFace(id: business, name: title),
     _ => MeFace.person(title),
   };
 }

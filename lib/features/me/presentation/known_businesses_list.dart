@@ -16,10 +16,10 @@ import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../domain/business_capacities.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/business_capacities_provider.dart';
@@ -101,7 +101,7 @@ class KnownBusinessesList extends ConsumerWidget {
       key: ValueKey('known-business-${business.workspaceId}'),
       title: name,
       hue: hue,
-      face: MeFace.business(name, hue: hue),
+      face: BusinessFace(id: business.workspaceId, name: name),
       lines: [Text(businessCapacitySummary(l10n, business))],
       onTap: () => unawaited(
         MePeek.show<void>(context, builder: (_) => KnownBusinessPeek(business: business)),

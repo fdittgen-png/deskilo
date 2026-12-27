@@ -74,6 +74,7 @@ import 'seed/demo_decision_seed.dart';
 import 'seed/demo_flags.dart';
 import 'seed/demo_french_reporting_seed.dart';
 import 'seed/demo_history_seed.dart';
+import 'seed/demo_logo.dart';
 import 'seed/demo_member_numbers_seed.dart';
 import 'seed/demo_member_time_seed.dart';
 import 'seed/demo_money_finish.dart';
@@ -187,6 +188,8 @@ class DemoFixture implements DemoSpaceParts {
     final today = now ?? demoSeedNow;
     // #2313 — the features a fresh space keeps off are on in the demo.
     final workspaces = FakeWorkspaceRepository.withWorkspace(featureFlags: demoFeatureFlags);
+    // the first business has a logo, the others stand there with their letters
+    workspaces.emblems[workspaces.workspaces.first.id] = demoLogoPng;
     final floorPlan = FakeFloorPlanRepository();
     seedDemoPlan(floorPlan);
     seedDemoSpace(floorPlan);

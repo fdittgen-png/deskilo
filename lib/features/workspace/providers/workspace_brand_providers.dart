@@ -99,17 +99,12 @@ List<Color> workspaceOfficePalette(Ref ref) {
   ];
 }
 
-/// #1289 — one workspace's emblem, or null when it has none or the flag
-/// is off. Kept alive and keyed, so the drawer and the switcher share
+/// One workspace's emblem, or null when it has none. Which business is meant is no matter of taste, so the picture
+/// needs no switch: colours, pattern and palettes keep theirs. Kept alive and keyed, so the drawer and the switcher share
 /// one download per space rather than one per widget.
 @Riverpod(keepAlive: true)
 Future<Uint8List?> workspaceEmblemOf(Ref ref, String workspaceId) async {
-  // #2313 — the space's OWN flag: Me and the entry show other spaces'.
   final repository = ref.watch(workspaceRepositoryProvider);
-  final activeOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.workspaceBranding);
-  final spaces = await ref.watch(myWorkspacesProvider.future);
-  final space = spaces.where((w) => w.id == workspaceId).firstOrNull;
-  if (!(space == null ? activeOn : brandingOn(space))) return null;
   return repository.fetchWorkspaceEmblem(workspaceId);
 }
 

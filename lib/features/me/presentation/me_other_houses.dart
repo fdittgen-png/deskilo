@@ -18,12 +18,12 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/me_kit/me_columns.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../workspace/domain/organisation.dart';
 import '../../workspace/presentation/widgets/organisation_sheet.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/organisation_providers.dart';
 
 /// The houses of [organisationId] the person may ask to join; nothing while
@@ -58,7 +58,7 @@ class MeOtherHouses extends ConsumerWidget {
           key: ValueKey('me-other-house-${house.workspaceId}'),
           title: house.name,
           hue: t.sourceHueOf(house.workspaceId),
-          face: MeFace.business(house.name, hue: t.sourceHueOf(house.workspaceId)),
+          face: BusinessFace(id: house.workspaceId, name: house.name),
           standing: house.asked ? MeStanding.waiting : MeStanding.settled,
           lines: [
             Text(l10n.houseJoinWhere(localizedCountryName(l10n, house.countryCode), house.currencyCode)),

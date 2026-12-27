@@ -10412,6 +10412,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zum Beispiel: Ihre Rechnungen weisen Umsatzsteuer aus, und Sie geben Umsatzsteuererklärungen ab.';
 
   @override
+  String get businessIconHint =>
+      'Ein Bild oder ein bis zwei Buchstaben auf einer Farbe. Es steht überall neben dem Namen.';
+
+  @override
+  String get businessIconTitle => 'Symbol des Betriebs';
+
+  @override
   String get businessKindBetaOnce =>
       'Diese Funktionen sind in der Beta: Sagen Sie uns, wenn etwas nicht stimmt.';
 
@@ -18702,7 +18709,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get emblemHint =>
-      'Ein kleines Bild unter dem Namen der App im Menü. Es wird auf höchstens 512 Pixel neu gezeichnet und ohne die Metadaten der Datei gespeichert.';
+      'Ein Logo oder ein Foto. Es steht in einem Quadrat mit runden Ecken und geht den Buchstaben vor.';
 
   @override
   String get emblemNotAnImage => 'Diese Datei ist kein Bild.';
@@ -18717,11 +18724,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emblemSaved => 'Emblem gespeichert.';
 
   @override
-  String get emblemTitle => 'Emblem';
+  String get emblemTitle => 'Bild';
 
   @override
   String get emblemTooHeavy =>
-      'Dieses Bild ist zu schwer für ein Zeichen, das mit 28 Pixeln angezeigt wird.';
+      'Dieses Bild ist zu groß für ein Symbol. Wählen Sie ein einfacheres.';
 
   @override
   String get employeesAdd => 'Person hinzufügen';
@@ -43127,6 +43134,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get phoneNotValidForCountry =>
       'Dies kann keine Telefonnummer des gewählten Landes sein.';
+
+  @override
+  String get pictureSectionHint =>
+      'Ziehen Sie das Bild oder bewegen Sie es mit den Pfeiltasten. Plus und Minus ändern die Größe.';
+
+  @override
+  String get pictureSectionSize => 'Größe des Bildes';
+
+  @override
+  String get pictureSectionTitle => 'Quadrat festlegen';
+
+  @override
+  String get pictureSectionUse => 'Dieses Bild verwenden';
+
+  @override
+  String get pictureSectionWhole => 'Ganzes Bild zeigen, mit Rand daneben';
 
   @override
   String placeFeedbackAverage(String average, int count) {
@@ -69462,7 +69485,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get symbolHint =>
-      'Ein rundes Zeichen aus einem oder zwei Buchstaben auf einer Farbe, einmalig für diesen Arbeitsbereich — oder stattdessen unten ein Foto verwenden.';
+      'Ein oder zwei Buchstaben auf einer Farbe, die kein anderer Betrieb hat. Sie stehen da, solange es kein Bild gibt.';
 
   @override
   String get symbolLetters => 'Buchstaben';
@@ -69483,7 +69506,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein anderer Arbeitsbereich nutzt diese Buchstaben bereits in dieser Farbe. Wählen Sie eine andere Farbe oder andere Buchstaben — oder verwenden Sie ein Foto.';
 
   @override
-  String get symbolTitle => 'Symbol';
+  String get symbolTitle => 'Buchstaben';
 
   @override
   String get tabCalendar => 'Kalender';

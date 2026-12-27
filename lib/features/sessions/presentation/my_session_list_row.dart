@@ -27,6 +27,7 @@ import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../application/session_booking_commands.dart';
 import '../domain/my_sessions.dart';
 import '../domain/my_sessions_list.dart';
@@ -313,7 +314,10 @@ class _SessionSheetState extends ConsumerState<_SessionSheet> with _Acting {
             if (entry.foreignZone case final zone?) MeFact(Icons.public, l10n.myReservationsTimesIn(zone)),
             if (facts.leaders.isNotEmpty) MeFact(Icons.person_outline, facts.leaders),
             if (item.roomName.isNotEmpty) MeFact(Icons.meeting_room_outlined, item.roomName),
-            MeFact(Icons.storefront_outlined, item.workspaceName),
+            MeFact.faced(
+              BusinessFace(id: item.workspaceId, name: item.workspaceName, size: MeFact.faceSize),
+              item.workspaceName,
+            ),
             MeFact(facts.standing.sign ?? Icons.event_available_outlined, facts.stands),
             if (facts.cancelBy case final by? when !inCourse) MeFact(Icons.undo_rounded, by),
             if (ended case (final act, final outcome))

@@ -22,6 +22,7 @@ import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/workspace_directory_providers.dart';
 import '../application/workspace_exports.dart';
 import '../domain/workspace_export.dart';
@@ -180,7 +181,7 @@ class _WorkspaceExportRowState extends ConsumerState<_WorkspaceExportRow> {
     return MeEntry(
       title: test ? '$name · ${l10n.profilesPairDev}' : name,
       hue: hue,
-      face: test ? MeFace.sign(Icons.science_outlined, hue: hue) : MeFace.business(name, hue: hue),
+      face: test ? MeFace.sign(Icons.science_outlined, hue: hue) : BusinessFace(id: id, name: name),
       lines: [
         if (_busy)
           Padding(

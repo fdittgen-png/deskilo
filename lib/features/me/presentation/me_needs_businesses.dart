@@ -14,12 +14,12 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_item_keys.dart';
 import '../../../core/ui/me_kit/me_stagger.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/my_waiting.dart';
 import '../domain/space_pairs.dart';
@@ -130,7 +130,7 @@ class _BusinessRow extends ConsumerWidget {
         key: ValueKey('me-needs-business-${business.id}'),
         title: business.name,
         hue: hue,
-        face: MeFace.business(business.name, hue: hue),
+        face: BusinessFace(id: business.id, name: business.name),
         lines: [Text(words.join(' · '))],
         button: MeNeedsVerb(
           buttonKey: ValueKey('me-needs-business-open-${business.id}'),

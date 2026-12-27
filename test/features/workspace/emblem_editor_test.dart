@@ -71,9 +71,17 @@ void main() {
     // under fake async — the seat-photo lesson again (#618).
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const ValueKey('emblem-pick')));
-      await tester.pump();
       // Poll the observable result, never a fixed delay (#1334): the
       // codec takes as long as the machine takes.
+      final use = find.byKey(const ValueKey('picture-section-use'));
+      for (var turn = 0; turn < 200 && !tester.any(use); turn++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.pump(const Duration(seconds: 1));
+      expect(workspace.emblems['ws-1'], isNull, reason: 'nothing is stored before the square is set');
+      await tester.tap(use);
+      await tester.pump();
       await untilReal(
         () => workspace.emblems['ws-1'] != null,
         what: 'the emblem was decoded, re-drawn and stored',

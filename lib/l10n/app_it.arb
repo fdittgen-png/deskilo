@@ -5179,6 +5179,14 @@
   "businessExampleTakesOrders": "Per esempio: si ordinano venti sedie, otto si consegnano oggi e le altre la settimana prossima.",
   "businessExampleTracksPurchases": "Per esempio: l’affitto, le pulizie, la macchina del caffè.",
   "businessExampleVatRegistered": "Per esempio: le Sue fatture riportano l'IVA e Lei presenta le dichiarazioni IVA.",
+  "businessIconHint": "Un’immagine, o una o due lettere su un colore. Accompagna il nome ovunque.",
+  "@businessIconHint": {
+    "description": "Line below the row that opens the choice of the icon."
+  },
+  "businessIconTitle": "Icona dell’azienda",
+  "@businessIconTitle": {
+    "description": "Row and sheet where the icon of the business is chosen."
+  },
   "businessKindBetaOnce": "Queste funzioni sono in beta: ci dica se qualcosa non va.",
   "businessKindBrings": "Spuntato anche, perché {feature} ne ha bisogno: {features}",
   "businessKindComesOn": "Si attiva",
@@ -9528,7 +9536,7 @@
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
-  "emblemHint": "Una piccola immagine mostrata sotto il nome dell’app nel menu. Viene ridisegnata a un massimo di 512 pixel e salvata senza i metadati del file.",
+  "emblemHint": "Un logo o una foto. È mostrata in un quadrato con gli angoli arrotondati e viene prima delle lettere.",
   "@emblemHint": {
     "description": "#1289 emblem: what it is and what happens to the file"
   },
@@ -9548,11 +9556,11 @@
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemTitle": "Emblema",
+  "emblemTitle": "Immagine",
   "@emblemTitle": {
     "description": "#1289 emblem: the section heading"
   },
-  "emblemTooHeavy": "Quell’immagine è troppo pesante per un segno mostrato a 28 pixel.",
+  "emblemTooHeavy": "Questa immagine è troppo pesante per un’icona. Ne scelga una più semplice.",
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
@@ -22274,6 +22282,26 @@
   "phoneNoCountry": "Scegli il paese di questo numero o scrivilo con il suo prefisso +.",
   "phoneNotANumber": "Scrivi solo cifre, con un interno alla fine se c'è.",
   "phoneNotValidForCountry": "Questo non può essere un numero di telefono del paese scelto.",
+  "pictureSectionHint": "Trascini l’immagine o la sposti con le frecce. Più e meno cambiano la dimensione.",
+  "@pictureSectionHint": {
+    "description": "How the square section is moved."
+  },
+  "pictureSectionSize": "Dimensione dell’immagine",
+  "@pictureSectionSize": {
+    "description": "Label of the slider that brings the picture closer."
+  },
+  "pictureSectionTitle": "Scegliere il quadrato",
+  "@pictureSectionTitle": {
+    "description": "Sheet where the square section of a chosen picture is set."
+  },
+  "pictureSectionUse": "Usare questa immagine",
+  "@pictureSectionUse": {
+    "description": "Button that takes the square section."
+  },
+  "pictureSectionWhole": "Mostrare l’immagine intera, con spazio intorno",
+  "@pictureSectionWhole": {
+    "description": "Switch: fit the whole picture into the square instead of cutting it."
+  },
   "placeFeedbackAverage": "{average} · {count, plural, one{1 valutazione} other{{count} valutazioni}}",
   "@placeFeedbackAverage": {
     "description": "#2185 place feedback",
@@ -35723,7 +35751,7 @@
     }
   },
   "supportTitle": "Dettagli per l’assistenza",
-  "symbolHint": "Un segno rotondo di una o due lettere su un colore, unico per questo spazio — oppure usi una foto qui sotto.",
+  "symbolHint": "Una o due lettere su un colore che nessun’altra azienda ha. Sono mostrate finché non c’è un’immagine.",
   "@symbolHint": {
     "description": "workspace symbol"
   },
@@ -35747,7 +35775,7 @@
   "@symbolTaken": {
     "description": "workspace symbol"
   },
-  "symbolTitle": "Simbolo",
+  "symbolTitle": "Lettere",
   "@symbolTitle": {
     "description": "workspace symbol"
   },

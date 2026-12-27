@@ -314,15 +314,15 @@ final class WorkspaceOfficePaletteProvider
 String _$workspaceOfficePaletteHash() =>
     r'779fc713f7248d5558aa6e267ff4b154c2c53f86';
 
-/// #1289 — one workspace's emblem, or null when it has none or the flag
-/// is off. Kept alive and keyed, so the drawer and the switcher share
+/// One workspace's emblem, or null when it has none. Which business is meant is no matter of taste, so the picture
+/// needs no switch: colours, pattern and palettes keep theirs. Kept alive and keyed, so the drawer and the switcher share
 /// one download per space rather than one per widget.
 
 @ProviderFor(workspaceEmblemOf)
 final workspaceEmblemOfProvider = WorkspaceEmblemOfFamily._();
 
-/// #1289 — one workspace's emblem, or null when it has none or the flag
-/// is off. Kept alive and keyed, so the drawer and the switcher share
+/// One workspace's emblem, or null when it has none. Which business is meant is no matter of taste, so the picture
+/// needs no switch: colours, pattern and palettes keep theirs. Kept alive and keyed, so the drawer and the switcher share
 /// one download per space rather than one per widget.
 
 final class WorkspaceEmblemOfProvider
@@ -333,8 +333,8 @@ final class WorkspaceEmblemOfProvider
           FutureOr<Uint8List?>
         >
     with $FutureModifier<Uint8List?>, $FutureProvider<Uint8List?> {
-  /// #1289 — one workspace's emblem, or null when it has none or the flag
-  /// is off. Kept alive and keyed, so the drawer and the switcher share
+  /// One workspace's emblem, or null when it has none. Which business is meant is no matter of taste, so the picture
+  /// needs no switch: colours, pattern and palettes keep theirs. Kept alive and keyed, so the drawer and the switcher share
   /// one download per space rather than one per widget.
   WorkspaceEmblemOfProvider._({
     required WorkspaceEmblemOfFamily super.from,
@@ -379,10 +379,10 @@ final class WorkspaceEmblemOfProvider
   }
 }
 
-String _$workspaceEmblemOfHash() => r'2bce7f4aaa26727350af47ff640b434ae4ef2ea4';
+String _$workspaceEmblemOfHash() => r'981f4793934062605c48d97c6a90a03821ad4148';
 
-/// #1289 — one workspace's emblem, or null when it has none or the flag
-/// is off. Kept alive and keyed, so the drawer and the switcher share
+/// One workspace's emblem, or null when it has none. Which business is meant is no matter of taste, so the picture
+/// needs no switch: colours, pattern and palettes keep theirs. Kept alive and keyed, so the drawer and the switcher share
 /// one download per space rather than one per widget.
 
 final class WorkspaceEmblemOfFamily extends $Family
@@ -396,8 +396,8 @@ final class WorkspaceEmblemOfFamily extends $Family
         isAutoDispose: false,
       );
 
-  /// #1289 — one workspace's emblem, or null when it has none or the flag
-  /// is off. Kept alive and keyed, so the drawer and the switcher share
+  /// One workspace's emblem, or null when it has none. Which business is meant is no matter of taste, so the picture
+  /// needs no switch: colours, pattern and palettes keep theirs. Kept alive and keyed, so the drawer and the switcher share
   /// one download per space rather than one per widget.
 
   WorkspaceEmblemOfProvider call(String workspaceId) =>

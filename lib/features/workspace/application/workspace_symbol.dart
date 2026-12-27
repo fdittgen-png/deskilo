@@ -32,8 +32,6 @@ class WorkspaceSymbols {
       // trace-exempt: a stated outcome the member reads.
       return SymbolOutcome.taken;
     }
-    // One mark at a time: a symbol replaces the photo.
-    await _workspaces.clearWorkspaceEmblem(workspaceId);
     return SymbolOutcome.saved;
   }
 

@@ -15289,6 +15289,18 @@ abstract class AppLocalizations {
   /// **'For example: your invoices show VAT and you file VAT returns.'**
   String get businessExampleVatRegistered;
 
+  /// Line below the row that opens the choice of the icon.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture, or one or two letters on a colour. It stands beside the name everywhere.'**
+  String get businessIconHint;
+
+  /// Row and sheet where the icon of the business is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon of the business'**
+  String get businessIconTitle;
+
   /// once above the lists of the kind sheet: the functions are in beta
   ///
   /// In en, this message translates to:
@@ -28260,7 +28272,7 @@ abstract class AppLocalizations {
   /// #1289 emblem: what it is and what happens to the file
   ///
   /// In en, this message translates to:
-  /// **'A small image shown beneath the app’s own name in the menu. It is redrawn at most 512 pixels wide and stored without the file’s metadata.'**
+  /// **'A logo or a photo. It is shown in a square with round corners and goes before the letters.'**
   String get emblemHint;
 
   /// #1289 emblem: the file could not be decoded
@@ -28290,13 +28302,13 @@ abstract class AppLocalizations {
   /// #1289 emblem: the section heading
   ///
   /// In en, this message translates to:
-  /// **'Emblem'**
+  /// **'Picture'**
   String get emblemTitle;
 
   /// #1289 emblem: still too heavy after re-encoding
   ///
   /// In en, this message translates to:
-  /// **'That image is too heavy for a mark shown at 28 pixels.'**
+  /// **'That picture is too heavy for an icon. Choose a simpler one.'**
   String get emblemTooHeavy;
 
   /// opens the employment of somebody who has none yet
@@ -65662,6 +65674,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This cannot be a phone number of the chosen country.'**
   String get phoneNotValidForCountry;
+
+  /// How the square section is moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the picture, or move it with the arrow keys. Plus and minus change the size.'**
+  String get pictureSectionHint;
+
+  /// Label of the slider that brings the picture closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of the picture'**
+  String get pictureSectionSize;
+
+  /// Sheet where the square section of a chosen picture is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the square'**
+  String get pictureSectionTitle;
+
+  /// Button that takes the square section.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this picture'**
+  String get pictureSectionUse;
+
+  /// Switch: fit the whole picture into the square instead of cutting it.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole picture, with space beside it'**
+  String get pictureSectionWhole;
 
   /// #2185 place feedback
   ///
@@ -105378,7 +105420,7 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'A round mark of one or two letters on a colour, unique to this workspace — or use a photo below instead.'**
+  /// **'One or two letters on a colour that no other business has. They are shown while there is no picture.'**
   String get symbolHint;
 
   /// workspace symbol
@@ -105414,7 +105456,7 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol'**
+  /// **'Letters'**
   String get symbolTitle;
 
   /// Bottom-navigation label for the reservations calendar tab

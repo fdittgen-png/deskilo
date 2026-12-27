@@ -10,11 +10,11 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/member.dart';
 import '../../workspace/presentation/member_labels.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_spaces_view.dart';
 import '../domain/personal_workspace_refs.dart';
@@ -57,7 +57,7 @@ class PersonalSpaceCompactRow extends ConsumerWidget {
         title: name,
         hue: hue,
         standing: pending ? MeStanding.waiting : MeStanding.settled,
-        face: MeFace.business(name, hue: hue),
+        face: BusinessFace(id: id, name: name),
         corner: waiting == 0 ? null : PlaceWaiting(key: ValueKey('my-space-waiting-$id'), waiting),
         lines: [Text(stand(l10n, entry, member))],
         // the test side of a business is entered, never booked from here

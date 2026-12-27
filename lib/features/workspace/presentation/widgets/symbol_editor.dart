@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A workspace's symbol: one or two letters on a colour, round like the
-// profile photo. The pair is unique across workspaces; when it is taken the
+// A workspace's symbol: one or two letters on a colour, in the rounded square
+// every business stands in, never the circle of a person. The pair is unique across workspaces; when it is taken the
 // owner is told to pick another colour or use a photo instead.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,11 +13,12 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/me_kit/business_icon.dart';
+import '../../../../core/ui/me_kit/me_face.dart';
 import '../../application/workspace_symbol.dart';
 import '../../domain/workspace_branding.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_symbol_provider.dart';
-import 'workspace_avatar.dart';
 
 class SymbolEditor extends ConsumerStatefulWidget {
   const SymbolEditor({super.key, required this.workspaceId});
@@ -114,7 +115,16 @@ class _SymbolEditorState extends ConsumerState<SymbolEditor> {
         Row(
           children: [
             if (workspace != null)
-              WorkspaceAvatar(workspace: workspace, radius: 24),
+              // the letters and the colour as they are chosen, before they are saved
+              ListenableBuilder(
+                listenable: _text,
+                builder: (context, _) => MeFace.business(
+                  workspace.name,
+                  hue: Color(parseHexColor(_colour)!),
+                  letters: _text.text.trim().isEmpty ? null : _text.text.trim().toUpperCase(),
+                  size: 48,
+                ),
+              ),
             const SizedBox(width: AppSpacing.md),
             SizedBox(
               width: 160,
@@ -141,14 +151,14 @@ class _SymbolEditorState extends ConsumerState<SymbolEditor> {
                 label: hex,
                 child: InkWell(
                   key: ValueKey('symbol-colour-$hex'),
-                  customBorder: const CircleBorder(),
+                  borderRadius: BusinessIcon.cornersOf(KitMetrics.minTarget),
                   onTap: () => setState(() => _colour = hex),
                   // #3947 — a target of the kit's minimum size.
                   child: Container(
                     width: KitMetrics.minTarget,
                     height: KitMetrics.minTarget,
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
+                      borderRadius: BusinessIcon.cornersOf(KitMetrics.minTarget),
                       color: Color(parseHexColor(hex)!),
                       border: Border.all(
                         width: hex == _colour ? 3 : 1,

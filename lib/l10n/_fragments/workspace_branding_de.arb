@@ -129,11 +129,11 @@
       }
     }
   },
-  "emblemTitle": "Emblem",
+  "emblemTitle": "Bild",
   "@emblemTitle": {
     "description": "#1289 emblem: the section heading"
   },
-  "emblemHint": "Ein kleines Bild unter dem Namen der App im Menü. Es wird auf höchstens 512 Pixel neu gezeichnet und ohne die Metadaten der Datei gespeichert.",
+  "emblemHint": "Ein Logo oder ein Foto. Es steht in einem Quadrat mit runden Ecken und geht den Buchstaben vor.",
   "@emblemHint": {
     "description": "#1289 emblem: what it is and what happens to the file"
   },
@@ -161,15 +161,15 @@
   "@emblemNotAnImage": {
     "description": "#1289 emblem: the file could not be decoded"
   },
-  "emblemTooHeavy": "Dieses Bild ist zu schwer für ein Zeichen, das mit 28 Pixeln angezeigt wird.",
+  "emblemTooHeavy": "Dieses Bild ist zu groß für ein Symbol. Wählen Sie ein einfacheres.",
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
-  "symbolTitle": "Symbol",
+  "symbolTitle": "Buchstaben",
   "@symbolTitle": {
     "description": "workspace symbol"
   },
-  "symbolHint": "Ein rundes Zeichen aus einem oder zwei Buchstaben auf einer Farbe, einmalig für diesen Arbeitsbereich — oder stattdessen unten ein Foto verwenden.",
+  "symbolHint": "Ein oder zwei Buchstaben auf einer Farbe, die kein anderer Betrieb hat. Sie stehen da, solange es kein Bild gibt.",
   "@symbolHint": {
     "description": "workspace symbol"
   },
@@ -201,5 +201,33 @@
   "coloursPatternGrid": "Raster",
   "coloursPatternWaves": "Wellen",
   "coloursPatternSaved": "Muster gespeichert.",
-  "coloursLogoHint": "Ihr Logo erscheint auch, während jemand diesen Bereich öffnet."
+  "coloursLogoHint": "Ihr Logo erscheint auch, während jemand diesen Bereich öffnet.",
+  "businessIconTitle": "Symbol des Betriebs",
+  "@businessIconTitle": {
+    "description": "Row and sheet where the icon of the business is chosen."
+  },
+  "businessIconHint": "Ein Bild oder ein bis zwei Buchstaben auf einer Farbe. Es steht überall neben dem Namen.",
+  "@businessIconHint": {
+    "description": "Line below the row that opens the choice of the icon."
+  },
+  "pictureSectionTitle": "Quadrat festlegen",
+  "@pictureSectionTitle": {
+    "description": "Sheet where the square section of a chosen picture is set."
+  },
+  "pictureSectionHint": "Ziehen Sie das Bild oder bewegen Sie es mit den Pfeiltasten. Plus und Minus ändern die Größe.",
+  "@pictureSectionHint": {
+    "description": "How the square section is moved."
+  },
+  "pictureSectionSize": "Größe des Bildes",
+  "@pictureSectionSize": {
+    "description": "Label of the slider that brings the picture closer."
+  },
+  "pictureSectionWhole": "Ganzes Bild zeigen, mit Rand daneben",
+  "@pictureSectionWhole": {
+    "description": "Switch: fit the whole picture into the square instead of cutting it."
+  },
+  "pictureSectionUse": "Dieses Bild verwenden",
+  "@pictureSectionUse": {
+    "description": "Button that takes the square section."
+  }
 }

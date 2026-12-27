@@ -6,18 +6,23 @@
 // it, redraws it at most 512 px across and re-encodes it as PNG, which
 // bounds the bytes and strips every metadata block — including, for a
 // photograph, where it was taken.
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:file_selector/file_selector.dart' show XFile, XTypeGroup;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/images/emblem_bytes.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../application/set_workspace_emblem.dart';
 import '../../providers/workspace_providers.dart';
+import 'picture_section_sheet.dart';
 import 'workspace_emblem.dart';
 
 class EmblemEditor extends ConsumerStatefulWidget {
@@ -43,12 +48,32 @@ class _EmblemEditorState extends ConsumerState<EmblemEditor> {
     await _take(file);
   }
 
-  /// Stores [file] as the emblem — picked or dropped alike (#3623).
+  /// Asks for the square of [bytes] that is kept; null when the person leaves, or when it is no picture, which is said.
+  Future<SquareSection?> _sectionOf(Uint8List bytes) async {
+    final ui.Image picture;
+    try {
+      picture = await pictureOf(bytes);
+    } on EmblemException {
+      // trace-exempt: a stated refusal the member reads.
+      if (mounted) AppSnack.error(context, context.l10n.emblemNotAnImage);
+      return null;
+    }
+    try {
+      return mounted ? await askPictureSection(context, picture) : null;
+    } finally {
+      // the sheet still paints it while it slides away
+      WidgetsBinding.instance.addPostFrameCallback((_) => Future<void>.delayed(kThemeAnimationDuration * 2, picture.dispose));
+    }
+  }
+
+  /// Stores the square of [file] the person sets — picked or dropped alike (#3623).
   Future<void> _take(XFile file) async {
     final l10n = context.l10n;
     final emblems = ref.read(emblemsProvider);
     final bytes = await file.readAsBytes();
     if (!mounted) return;
+    final section = await _sectionOf(bytes);
+    if (section == null || !mounted) return;
     setState(() => _busy = true);
     EmblemOutcome? outcome;
     final ok = await runGuarded(
@@ -59,6 +84,7 @@ class _EmblemEditorState extends ConsumerState<EmblemEditor> {
       action: () async => outcome = await emblems.choose(
         workspaceId: widget.workspaceId,
         bytes: bytes,
+        section: section,
       ),
     );
     if (!mounted) return;

@@ -4,10 +4,11 @@
 // it has in the rest of Me, so a place the person belongs to is known again among those they only look at.
 import 'package:flutter/material.dart';
 
-import '../../../core/ui/me_kit/me_face.dart';
+import '../../../core/ui/me_kit/business_icon.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/presentation/business_kind_names.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../domain/place_summary.dart';
 import '../domain/public_workspace.dart';
 
@@ -46,16 +47,16 @@ class PlaceFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final letters = MeFace.business(
-      place.name,
+    final letters = BusinessFace(
       key: ValueKey('$keys-initial'),
-      hue: placeHueOf(context, place),
+      id: place.id,
+      name: place.name,
       size: size,
     );
     final picture = _placePictureOf(place);
     if (picture == null) return letters;
     return ClipRRect(
-      borderRadius: MeRadius.controlAll,
+      borderRadius: BusinessIcon.cornersOf(size),
       child: Image.network(
         picture.toString(),
         key: ValueKey('$keys-image'),

@@ -19,7 +19,6 @@ import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/kit/row_menu.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_menu.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
@@ -27,6 +26,7 @@ import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/presentation/business_kind_names.dart';
 import '../../workspace/presentation/member_labels.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/my_business_kind_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_spaces_view.dart';
@@ -108,7 +108,7 @@ class _MePlaceState extends ConsumerState<MePlace> {
           RefStatus.paused || RefStatus.exited => MeStanding.past,
           _ => MeStanding.settled,
         },
-        face: MeFace.business(name, hue: hue),
+        face: BusinessFace(id: id, name: name),
         corner: stars == null && waiting == 0
             ? null
             : Row(

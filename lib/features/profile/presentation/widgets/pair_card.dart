@@ -5,7 +5,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
-import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_source_chip.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../workspace/domain/workspace.dart';
@@ -66,7 +65,7 @@ class WorkspacePairCard extends StatelessWidget {
         title: dev.name,
         hue: hue,
         open: active,
-        face: MeFace.business(dev.name, hue: hue),
+        face: WorkspaceAvatar(workspace: dev),
         lines: [
           if (roleLabel case final role?) Text(role),
           MeChips(

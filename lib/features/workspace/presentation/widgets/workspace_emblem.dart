@@ -3,8 +3,8 @@
 // #1289 — the space's own mark, shown beneath the product's.
 //
 // Where it appears is a product decision, written down here and in the
-// guides rather than sprinkled: the drawer header and the workspace
-// switcher, always; nowhere else. Not the app bar of every screen —
+// guides rather than sprinkled: the drawer header, always; everywhere else
+// the business stands in its icon (workspace_avatar.dart). Not the app bar of every screen —
 // that is where this kind of feature goes to die — and not the boot
 // splash, whose own comment says boot must not wait on a logo.
 // #2313 adds one place: the curtain that plays while a person opens the

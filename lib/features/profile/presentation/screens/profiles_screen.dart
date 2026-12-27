@@ -18,7 +18,6 @@ import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
-import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../core/ui/row_sign.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -31,6 +30,7 @@ import '../../../workspace/domain/workspace_overview.dart';
 import '../../../workspace/presentation/member_admin_actions.dart';
 import '../../../workspace/presentation/member_labels.dart';
 import '../../../workspace/presentation/widgets/application_requests_entry.dart';
+import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/pair_card.dart';
 import '../widgets/platform_tools_entries.dart';
@@ -76,7 +76,7 @@ class ProfilesScreen extends ConsumerWidget {
             title: workspace.name,
             hue: hue,
             open: isActive,
-            face: MeFace.business(workspace.name, hue: hue),
+            face: WorkspaceAvatar(workspace: workspace),
             lines: [
               Text([
                 if (member != null) memberRoleLabel(l10n, member),

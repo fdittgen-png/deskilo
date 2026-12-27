@@ -14,12 +14,12 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../domain/guest_participation.dart';
 import '../providers/visits_providers.dart';
 
@@ -99,7 +99,7 @@ class _MyVisitSheetState extends ConsumerState<MyVisitSheet> {
     return MeSheet(
       key: const ValueKey('me-visit-sheet'),
       title: _visit.workspaceName,
-      face: MeFace.business(_visit.workspaceName, hue: MeTokens.of(context).sourceHueOf(_visit.workspaceId)),
+      face: BusinessFace(id: _visit.workspaceId, name: _visit.workspaceName),
       closeKey: const ValueKey('me-visit-sheet-close'),
       button: _visit.status.cancellable
           ? OutlinedButton(
