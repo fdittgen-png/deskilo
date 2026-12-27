@@ -8,6 +8,9 @@ import '../../../core/time/calendar_days.dart';
 // importers of this file keep reading it here until the sweep.
 export 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+// What the runs of these rules did last, read by whoever reads the rules.
+export 'billing_run_overview.dart';
+
 /// When the two automatic invoice runs happen, stored in
 /// `workspaces.billing_rules` (migration 0142).
 ///

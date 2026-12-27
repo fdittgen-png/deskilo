@@ -4,7 +4,8 @@
 // month, so "Invoice the month" has a month to invoice:
 //  * Studio Nord, a business customer the owner manages, with no postal
 //    address on file: its invoice needs a fix, and adding the address on
-//    its member page clears it;
+//    its member page clears it. Its half subscription started this month,
+//    and the run could not issue that invoice for the same reason;
 //  * Farid Haddad, who prepaid the space's 5-day pack and paid it, then
 //    released it: the pack is credited back, so his month derives negative
 //    and its invoice is a credit note the business pays out.
@@ -27,6 +28,7 @@ import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
 import 'demo_course_features.dart' show PersonalInfo;
+import 'demo_flags.dart' show demoInvoicesByItself;
 import 'demo_space_seed.dart';
 
 /// The business customer whose invoice needs a fix.
@@ -64,6 +66,7 @@ void seedDemoNewcomers(
   _bookings(reservations, now);
   final room = plan.offices.firstWhere((o) => o.id == DemoSpace.meetingRoom);
   final pack = money.packages.firstWhere((p) => p.id == demoReleasedPack.id);
+  _runs(money, workspaces);
   _money(
     money,
     workspaces,
@@ -86,7 +89,7 @@ void _people(FakeWorkspaceRepository workspaces, DateTime now) {
       isAdmin: false,
       isOwner: false,
       status: MemberStatus.active,
-      subscriptionPct: 0,
+      subscriptionPct: 50,
       customerCapacity: 'business',
       joinedAt: joined,
       managedIdentity: nord,
@@ -134,6 +137,36 @@ void _bookings(FakeReservationRepository reservations, DateTime now) {
     room('demo-nord-room-2', demoStudioNord, 23, 14, 18),
     room('demo-farid-released', demoFaridHaddad, 17, 9, 13),
   ]);
+}
+
+/// The runs that issue invoices by themselves: the last one took place this
+/// morning and could not issue Studio Nord's subscription. The use of a month
+/// is issued by hand here, which is what "Invoice the month" shows.
+void _runs(DemoMoney money, FakeWorkspaceRepository workspaces) {
+  final today = demoDateOf(money.clock());
+  money.billingRules = money.billingRules.copyWith(usageAuto: false);
+  money.billingRun
+    ..source = (
+      customers: () => [
+        for (final m in [workspaces.myMember, ...workspaces.otherMembers])
+          if (m.workspaceId == workspaces.workspaces.first.id && !m.isKiosk)
+            (
+              id: m.id,
+              joinedAt: m.joinedAt,
+              active: m.status == MemberStatus.active,
+              paused: m.status == MemberStatus.paused,
+            ),
+      ],
+      name: (id) => workspaces.memberNames[id] ?? '',
+      today: () => demoDateOf(money.clock()),
+      issues: () => demoInvoicesByItself(workspaces.workspaces.first.featureFlags),
+    )
+    ..seedRefused(
+      demoStudioNord,
+      _period(today),
+      const ['buyer_address'],
+      ranAt: demoAt(today.year, today.month, today.day, 2),
+    );
 }
 
 /// The newcomers' month: their own statement (no subscription), what they

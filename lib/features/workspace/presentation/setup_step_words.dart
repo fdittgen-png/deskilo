@@ -6,21 +6,16 @@ import '../../../l10n/app_localizations.dart';
 import '../../../l10n/dictionary_labels.dart';
 import '../domain/setup_status.dart';
 
-/// The first goal of a business as a person reads it, on the guide's page and on its banner.
-String setupGoalTitle(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
-  SetupGoal.invoice => l10n.setupFirstGoalInvoice,
-  SetupGoal.classBooking || SetupGoal.appointment || SetupGoal.placeBooking => l10n.setupFirstGoalBooking,
-  SetupGoal.membershipFee => l10n.setupFirstGoalFee,
-  SetupGoal.quote => l10n.setupFirstGoalQuote,
-  SetupGoal.time => l10n.setupFirstGoalTime,
-};
-
-/// The name of [goal] in a list of goals, where a class, an appointment and a place stand beside each other.
+/// The name of [goal] as a person reads it, the same in the question, in the heading under it, on the banner and in the
+/// settings.
 String setupGoalName(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
+  SetupGoal.invoice => l10n.setupFirstGoalInvoice,
   SetupGoal.classBooking => l10n.setupGoalNameClass,
   SetupGoal.appointment => l10n.setupGoalNameAppointment,
   SetupGoal.placeBooking => l10n.setupGoalNamePlace,
-  _ => setupGoalTitle(l10n, goal),
+  SetupGoal.membershipFee => l10n.setupFirstGoalFee,
+  SetupGoal.quote => l10n.setupFirstGoalQuote,
+  SetupGoal.time => l10n.setupFirstGoalTime,
 };
 
 /// That [goal] has happened, in one sentence.

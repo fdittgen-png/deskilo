@@ -634,7 +634,7 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **Audience:** Owner
 
-The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
+The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most two steps stand before it. Everything else can wait.
 
 <p><img src="images/user-start-guide-goal.en.b52c27427.jpg" width="280"></p>
 
@@ -643,21 +643,40 @@ The setup guide leads your business to its first goal: the first invoice, the fi
 **Steps**
 
 1. Create or open your business in the app.
-2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands how far you are: "0 of 2 done".
+2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands, for a goal with steps, how far you are: "0 of 2 done".
 3. The next step stands on a card. Tap **Continue**, fill in the page and save.
 4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
 5. Do the other step of the goal. The line now says "1 of 2 done".
-6. When the card says **You can take your first booking.** or the same about your invoice or your fee, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+6. When the card says **You can take your first booking.** or the same about another goal, tap its button. It opens the page where you do it: a new invoice, a new quote, the calendar, the plan, the fees or the page where time is recorded.
 
-The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
+**Ready** means that the first thing can really be done now. A sentence such as **You can take your first booking.** stands there only when DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
-*The first goal of each kind of business*
+**Choose another first goal**
 
-| Kind of business | First goal | Its steps |
+The kind of your business only suggests a goal. You decide.
+
+1. In the setup guide, go to the card **What do you want to do first?** and tap **Change**. The card is missing where there is no other goal to choose, and once the suggested goal is reached.
+2. Mark a goal. **Suggested** stands under the one that is usual for your kind of business.
+3. Tap **Start with this**. The guide now leads to this goal.
+
+The list holds the goals whose function is on. Choosing a goal switches no function on. Two goals need a function that not every business has:
+
+- **Send your first quote** needs **Customer quotes**. Its step is **Legal identity**, and there must be a customer.
+- **Record your first time** needs **Members' time**. It has no step; there must be a project that is open.
+
+A freelancer and a service business find these two directly after the invoice.
+
+Your choice is also a setting: **Settings values** > **Business** > **What to do first**. There you can go back to **What suits the kind of business** or take **No goal any more**.
+
+When your goal is reached, a card says so, for example **Your first quote is sent.**, and offers the next one. Tap **Next: Send your first invoice** to go on, or **Nothing more** for a guide without a goal. Nothing opens by itself.
+
+*The goal the app suggests for each kind of business*
+
+| Kind of business | Suggested goal | Its steps |
 |---|---|---|
-| **Coworking space** | Take the first booking | **Places on the plan** · **Prices and plans** |
-| **Studio** | Take the first booking | **Classes and appointments** · **Weekly timetable** |
-| **Practice** · **Salon** | Take the first booking | **Classes and appointments** · **Teachers and their hours** |
+| **Coworking space** | Take your first booking of a place | **Places on the plan** · **Prices and plans** |
+| **Studio** | Take your first class booking | **Classes and appointments** · **Weekly timetable** |
+| **Practice** · **Salon** | Take your first appointment | **Classes and appointments** · **Teachers and their hours** |
 | **Shop** · **Freelancer** · **Service business** | Send your first invoice | **Legal identity** · **How you get paid** |
 | **Association** | Charge the first membership fee | **Prices and plans** · **Invite members** |
 
@@ -666,7 +685,7 @@ The guide also says whether that first booking or invoice is really possible. A 
 - A step that waits for another one says which. If a function is off, its steps fall away and the next goal that fits your business takes its place.
 - **Later** holds the steps that can wait, **Done** the ones that are finished. Both are folded; the number behind the name says how many there are.
 - After **Keep**, **Undo** takes your yes back until you close the app.
-- Once the goal is reached, the heading goes. The steps under **Later** stay for whenever you need them.
+- Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
@@ -2509,7 +2528,7 @@ You want to leave a workspace and have your data erased.
 **Steps**
 
 1. Open [Privacy & data](https://fdittgen-png.github.io/deskilo/#/privacy).
-2. Tap **Leave this workspace and erase my data**.
+2. Tap **Leave … and erase my data**. The row names the business it is about. If you belong to several, open **Privacy & data** from Me and choose the business there first; the one you have open stays open.
 3. Read what it will do, type the confirmation word and tap **Erase**.
 
 **Good to know**
@@ -3552,7 +3571,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Steps**
 
-1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**. The task **Match 17 bank movements** under **Needs attention**, and **Bank lines to match** in the books, take you straight to this work: when only one statement has movements to do, it opens with them on top and the done ones below. When several have some, those statements come first, each with its number to do.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
@@ -7769,6 +7788,9 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 - Each half needs its feature switched on in [Features](#a-feature-switch): "Subscription invoices" and "End-of-month invoices".
 - The subscription invoice can therefore name a month that has not started yet.
+- The invoices come at night, by themselves. A night on which the run did not take place is made up while the month lasts. Nothing is issued for the months before it: invoice those yourself in [The Invoicing screen](#the-invoicing-screen).
+- Below the days you read when the last run was, how many invoices it issued and how many it could not. Tap that number, or **Show the reasons**, to see for whom and why. The next run tries again.
+- The same list names planned expenses that were not entered and runs that failed. You see planned expenses only when you may see the expenses.
 
 **See also:** [Reminder rules](#reminder-rules) · [Fee bands](#fee-bands)
 
@@ -9052,6 +9074,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 **Good to know**
 
 - A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
+- An invoice that was not issued by itself has an entry under **To do**; planned expenses and runs that did not go through have a second one. **Show the reasons** opens the list: the customer, the month, the reason and one button. **Open customer** leads to the missing address; back in the list, tap **Issue**. The line goes once the invoice is there. See [Invoice schedule](#invoice-schedule).
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.

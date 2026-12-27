@@ -1,0 +1,9 @@
+# 1433 restates two functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carry every earlier patch.
+#   billing_customers_v1 (1253): two more facts in a row (former_member, left_on) and one more condition, 4 lines added, none
+#     removed.
+#   my_finance_overview_v2 (1203, patched before by 1214 and 1419): the two places that say whether a payment begun can be gone
+#     on with, for a customer who was a member and holds an access; the rest is the snapshot's text.
+# pgTAP 1433 reads both for such a person.
+billing_customers_v1@1433
+my_finance_overview_v2@1433

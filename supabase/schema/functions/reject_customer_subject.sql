@@ -13,7 +13,11 @@ begin
     return new;
   end if;
   if v_member is not null and exists (
-       select 1 from public.members m where m.id = v_member and m.status = 'customer') then
+       select 1 from public.members m where m.id = v_member
+          and (m.status = 'customer'
+               -- employment and what was agreed as a member are not taken away: these places alone would let them in again
+               or (tg_table_name in ('reservations', 'reservation_requests', 'member_badges', 'guest_passes', 'invitations')
+                   and public.former_member_is_customer(m)))) then
     raise exception 'a billing customer holds no booking, badge, role or community place'
       using errcode = 'DKU01';
   end if;

@@ -4180,6 +4180,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String bankLinesDone(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString',
+      one: '$countString',
+    );
+    return 'Erledigt ($_temp0)';
+  }
+
+  @override
   String get bankMarkAmount => 'Betrag gleich';
 
   @override
@@ -5117,6 +5132,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankUnmatchTitle => 'Diese Zuordnung rückgängig machen?';
+
+  @override
+  String get bankWorkCompleted => 'Erledigte Auszüge';
+
+  @override
+  String bankWorkNext(String statement, int open) {
+    final intl.NumberFormat openNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String openString = openNumberFormat.format(open);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$openString offen',
+      one: '$openString offen',
+    );
+    return 'Weiter: $statement, $_temp0';
+  }
+
+  @override
+  String get bankWorkNone => 'Es ist nichts mehr zuzuordnen.';
+
+  @override
+  String get bankWorkStatementDone =>
+      'In diesem Auszug ist nichts mehr zuzuordnen.';
 
   @override
   String get baseRoleNote =>
@@ -8064,6 +8105,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das sieht nicht wie eine E-Mail-Adresse aus.';
 
   @override
+  String get billingCustomerErased =>
+      'Die Daten dieser Person wurden beim Austritt gelöscht. Sie kann nicht als Kunde behalten werden.';
+
+  @override
   String get billingCustomerGone =>
       'Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.';
 
@@ -8243,6 +8288,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Kunde wurde seit dem Öffnen geändert. Schließen Sie ihn und öffnen Sie ihn erneut; nichts wurde gespeichert.';
 
   @override
+  String get billingCustomerStillMember =>
+      'Diese Person ist noch Mitglied. Sie kann als Kunde behalten werden, sobald sie ausgetreten ist.';
+
+  @override
   String get billingCustomerStreet => 'Straße und Hausnummer';
 
   @override
@@ -8289,6 +8338,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingFeeBands => 'Gebührenbänder';
 
   @override
+  String get billingFirstOfMonth => 'Am Ersten des Monats';
+
+  @override
+  String billingLastRun(String day, int issued) {
+    String _temp0 = intl.Intl.pluralLogic(
+      issued,
+      locale: localeName,
+      other: '$issued Rechnungen ausgestellt',
+      one: '$issued Rechnung ausgestellt',
+      zero: 'keine Rechnung ausgestellt',
+    );
+    return 'Letzter Lauf am $day: $_temp0';
+  }
+
+  @override
+  String billingLastRunMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nicht ausgestellt',
+      one: '$count nicht ausgestellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get billingLevelKind => 'Art';
 
   @override
@@ -8322,6 +8397,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingNewPackage => 'Neues Paket';
+
+  @override
+  String get billingNoRunYet => 'Der Lauf hat noch nicht stattgefunden.';
 
   @override
   String get billingOnColumn => 'Im Verkauf';
@@ -30156,6 +30234,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoicingTodoNotIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen wurden nicht von selbst ausgestellt',
+      one: '$count Rechnung wurde nicht von selbst ausgestellt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoicingTodoNotThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Läufe oder geplante Ausgaben sind nicht durchgelaufen',
+      one: '$count Lauf oder geplante Ausgabe ist nicht durchgelaufen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingTodoRefunds => 'Erstattungen auszahlen';
 
   @override
@@ -37916,8 +38016,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String mySpacesCountOf(int shown, int count) {
-    return '$shown von $count';
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown von $total';
   }
 
   @override
@@ -38317,6 +38417,98 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notFoundTitle => 'Seite nicht gefunden';
+
+  @override
+  String get notIssuedAgain => 'Erneut starten';
+
+  @override
+  String get notIssuedApproval => 'Das Ausstellen braucht eine Freigabe.';
+
+  @override
+  String get notIssuedAsk => 'Freigabe anfragen';
+
+  @override
+  String get notIssuedBusiness => 'Angaben des Betriebs öffnen';
+
+  @override
+  String get notIssuedClosed =>
+      'Das Ausstellen von Rechnungen ist ausgeschaltet.';
+
+  @override
+  String notIssuedConfirm(String month, String name) {
+    return 'Rechnung für $name, $month, ausstellen?';
+  }
+
+  @override
+  String get notIssuedCustomer => 'Kunde öffnen';
+
+  @override
+  String get notIssuedEmpty => 'Hier ist nichts mehr auszustellen.';
+
+  @override
+  String get notIssuedExpenses => 'Nicht eingetragene geplante Ausgaben';
+
+  @override
+  String notIssuedFault(String code) {
+    return 'Auf dem Server ist ein Fehler aufgetreten ($code).';
+  }
+
+  @override
+  String notIssuedInMonth(String month) {
+    return 'Kunden vom $month stehen auch beim Monat, der abzurechnen ist; dort stellen Sie die Rechnungen gemeinsam aus.';
+  }
+
+  @override
+  String get notIssuedIssue => 'Ausstellen';
+
+  @override
+  String get notIssuedKindExpense => 'Geplante Ausgabe';
+
+  @override
+  String get notIssuedKindOther => 'Andere Rechnung';
+
+  @override
+  String get notIssuedKindRoomHire => 'Raummiete';
+
+  @override
+  String get notIssuedKindRun => 'Lauf des Betriebs';
+
+  @override
+  String get notIssuedKindStudio => 'Studio-Abonnement';
+
+  @override
+  String get notIssuedKindSubscription => 'Abonnement';
+
+  @override
+  String get notIssuedKindUsage => 'Nutzung des Monats';
+
+  @override
+  String notIssuedMissing(String details) {
+    return 'Es fehlt: $details';
+  }
+
+  @override
+  String get notIssuedOther => 'Diese Version der App kennt den Grund nicht.';
+
+  @override
+  String get notIssuedPlanned => 'Geplante Ausgaben öffnen';
+
+  @override
+  String notIssuedRefused(String code) {
+    return 'Eine Regel des Betriebs hat es abgelehnt ($code).';
+  }
+
+  @override
+  String get notIssuedRuns => 'Nicht durchgelaufene Läufe';
+
+  @override
+  String get notIssuedShow => 'Gründe anzeigen';
+
+  @override
+  String get notIssuedTitle => 'Nicht von selbst ausgestellt';
+
+  @override
+  String get notIssuedVat => 'Die USt-IdNr. des Kunden ist noch nicht geprüft.';
 
   @override
   String get noteRefAlert => 'Hinweis';
@@ -43136,8 +43328,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'LÖSCHEN';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'Das Löschen Ihrer Daten in $business ist fehlgeschlagen. Bitte versuchen Sie es erneut.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).';
+
+  @override
+  String privacyEraseNamed(String business) {
+    return '$business verlassen und meine Daten löschen';
+  }
 
   @override
   String get privacyEraseOwner =>
@@ -43327,6 +43529,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'Auf diesem Gerät';
+
+  @override
+  String get privacySectionMe => 'Ich und dieses Gerät';
 
   @override
   String get privacySectionPolicy => 'Einwilligung und Richtlinie';
@@ -59816,9 +60021,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupEmployeesRoles => 'Rollen öffnen';
-
-  @override
-  String get setupFirstGoalBooking => 'Nehmen Sie die erste Buchung an';
 
   @override
   String setupFirstGoalCount(int done, int total) {

@@ -1647,6 +1647,7 @@
   "bankLineSetAside": "Mis de côté : {kind}",
   "bankLineSuggested": "Proposé : {number} ({why})",
   "bankLineToClarify": "À éclaircir : {note}",
+  "bankLinesDone": "Traités ({count, plural, one{{count}} other{{count}}})",
   "bankMarkAmount": "montant égal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2199,6 +2200,10 @@
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
   },
+  "bankWorkCompleted": "Relevés terminés",
+  "bankWorkNext": "Suivant : {statement}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
+  "bankWorkNone": "Il ne reste rien à rapprocher.",
+  "bankWorkStatementDone": "Il ne reste rien à rapprocher dans ce relevé.",
   "baseRoleNote": "Chacun a exactement un rôle de base : Utilisateur, Administrateur, Copropriétaire ou Propriétaire. Les autres rôles s'y ajoutent ; aucun ne retire quoi que ce soit.",
   "@baseRoleNote": {
     "description": "the mandatory base role"
@@ -4263,6 +4268,7 @@
   "billingCustomerEditTitle": "Modifier le client facturé",
   "billingCustomerEmail": "E-mail de facturation",
   "billingCustomerEmailInvalid": "Ceci ne ressemble pas à une adresse e-mail.",
+  "billingCustomerErased": "Les données de cette personne ont été effacées à son départ. Elle ne peut pas être gardée comme client.",
   "billingCustomerGone": "Ce client n'est plus l'un des vôtres. Rien n'a été enregistré.",
   "billingCustomerGroup": "Groupe de clients",
   "billingCustomerGroupArchived": "{name} (archivé)",
@@ -4311,6 +4317,7 @@
   "billingCustomerPhone": "Téléphone",
   "billingCustomerSaveFailed": "Le client n'a pas été enregistré.",
   "billingCustomerStale": "Ce client a changé depuis son ouverture. Fermez-le et rouvrez-le ; rien n'a été enregistré.",
+  "billingCustomerStillMember": "Cette personne est encore membre. Vous pourrez la garder comme client une fois qu'elle sera partie.",
   "billingCustomerStreet": "Rue et numéro",
   "billingCustomerUnarchive": "Reprendre",
   "billingCustomerUnstated": "Non précisé",
@@ -4325,6 +4332,9 @@
   "billingCustomersTitle": "Clients facturés",
   "billingCustomersUnavailable": "Les clients facturés ne sont pas encore disponibles sur cette installation. Rien n'a été modifié.",
   "billingFeeBands": "Paliers tarifaires",
+  "billingFirstOfMonth": "Le premier du mois",
+  "billingLastRun": "Dernier passage le {day} : {issued, plural, =0{aucune facture émise} one{{issued} facture émise} other{{issued} factures émises}}",
+  "billingLastRunMissed": "{count, plural, one{{count} non émise} other{{count} non émises}}",
   "billingLevelKind": "Type",
   "billingLevelListed": "Ce niveau figure déjà dans la liste.",
   "billingLevelNotOffered": "Non proposé",
@@ -4342,6 +4352,7 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingNoRunYet": "Le passage n’a pas encore eu lieu.",
   "billingOnColumn": "En vente",
   "billingOneFeeHint": "Ce qu’un membre paie chaque mois.",
   "billingPackageDays": "Jours",
@@ -16165,6 +16176,8 @@
       }
     }
   },
+  "invoicingTodoNotIssued": "{count, plural, one{{count} facture n’a pas été émise d’elle-même} other{{count} factures n’ont pas été émises d’elles-mêmes}}",
+  "invoicingTodoNotThrough": "{count, plural, one{{count} passage ou dépense prévue n’a pas abouti} other{{count} passages ou dépenses prévues n’ont pas abouti}}",
   "invoicingTodoRefunds": "Rembourser les avoirs",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"
@@ -20120,7 +20133,7 @@
   },
   "mySpacesAll": "Tous mes lieux",
   "mySpacesCount": "{count, plural, =0{Aucun lieu} one{1 lieu} other{{count} lieux}}",
-  "mySpacesCountOf": "{shown} sur {count}",
+  "mySpacesCountOf": "{shown} sur {total}",
   "mySpacesDiscover": "Découvrir des lieux",
   "mySpacesFilterActive": "Actifs",
   "mySpacesFilterAll": "Tous",
@@ -20354,6 +20367,33 @@
   "@notFoundTitle": {
     "description": "#4695 the title of the page an unknown address leads to"
   },
+  "notIssuedAgain": "Relancer",
+  "notIssuedApproval": "L’émission demande une approbation.",
+  "notIssuedAsk": "Demander l’approbation",
+  "notIssuedBusiness": "Ouvrir les données de l’entreprise",
+  "notIssuedClosed": "L’émission de factures est désactivée.",
+  "notIssuedConfirm": "Émettre la facture de {name}, {month} ?",
+  "notIssuedCustomer": "Ouvrir le client",
+  "notIssuedEmpty": "Il ne reste rien à émettre ici.",
+  "notIssuedExpenses": "Dépenses prévues non saisies",
+  "notIssuedFault": "Le serveur a rencontré une erreur ({code}).",
+  "notIssuedInMonth": "Les clients de {month} figurent aussi dans le mois à facturer, où vous les émettez ensemble.",
+  "notIssuedIssue": "Émettre",
+  "notIssuedKindExpense": "Dépense prévue",
+  "notIssuedKindOther": "Autre facture",
+  "notIssuedKindRoomHire": "Location de salle",
+  "notIssuedKindRun": "Passage de l’entreprise",
+  "notIssuedKindStudio": "Abonnement du studio",
+  "notIssuedKindSubscription": "Abonnement",
+  "notIssuedKindUsage": "Consommation du mois",
+  "notIssuedMissing": "Il manque : {details}",
+  "notIssuedOther": "Cette version de l’application ne connaît pas la raison.",
+  "notIssuedPlanned": "Ouvrir les dépenses prévues",
+  "notIssuedRefused": "Une règle de l’entreprise l’a refusé ({code}).",
+  "notIssuedRuns": "Passages qui n’ont pas abouti",
+  "notIssuedShow": "Voir les raisons",
+  "notIssuedTitle": "Non émises d’elles-mêmes",
+  "notIssuedVat": "Le numéro de TVA du client n’est pas encore vérifié.",
   "noteRefAlert": "Alerte",
   "noteRefFilterCount": "{shown} sur {total}",
   "noteRefFilterEmpty": "Aucun résultat.",
@@ -22423,9 +22463,27 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "L’effacement de vos données dans {business} a échoué. Veuillez réessayer.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Annule vos réservations, vide vos messages, efface votre profil. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
+  },
+  "privacyEraseNamed": "Quitter {business} et effacer mes données",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "privacyEraseOwner": "Un propriétaire transmet d'abord l'entreprise (Membres et forfaits → Copropriété).",
   "@privacyEraseOwner": {
@@ -22621,6 +22679,10 @@
   },
   "privacySectionData": "Vos données",
   "privacySectionDevice": "Sur cet appareil",
+  "privacySectionMe": "Moi et cet appareil",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
+  },
   "privacySectionPolicy": "Consentement et politique",
   "privacySectionRequests": "Demandes relatives à vos droits",
   "privacySelfServiceOff": "Cet espace traite lui-même les demandes sur les données. Déposez une demande de droits : l’administrateur des données personnelles y répondra.",
@@ -31089,7 +31151,6 @@
   "setupEmployeesNoRight": "Vous n’avez encore aucun des deux droits. La page des salariés s’ouvre dès que votre rôle a l’un d’eux.",
   "setupEmployeesOpen": "Ouvrir les salariés",
   "setupEmployeesRoles": "Ouvrir les rôles",
-  "setupFirstGoalBooking": "Prenez la première réservation",
   "setupFirstGoalCount": "{done} sur {total} fait",
   "setupFirstGoalFee": "Facturez la première cotisation",
   "setupFirstGoalInvoice": "Envoyez votre première facture",

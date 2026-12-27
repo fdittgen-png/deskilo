@@ -239,9 +239,9 @@ select is(pg_temp.usage(5), '1', 'and what they used themselves');
 select is(pg_temp.become(1, 218, 1, 932, false)::jsonb ->> 'subject_id', pg_temp.u(218)::text, 'a customer becomes a member and the access given before ends');
 select is((select count(*) || ' ' || count(*) filter (where g.revoked_at is not null and g.revoked_by_user_id = pg_temp.u(1))
              from public.billing_access_grants g where g.financial_subject_id = pg_temp.u(218)), '2 2', 'the access and the open invitation are ended by whoever did it');
--- ── who left has no record that is kept up ──────────────────────────────────────────────────────────────────────────
+-- ── who left keeps the record of the customer they were ───────────────────────────────────────────────────────────────────────────
 update public.members set status = 'exited' where id = pg_temp.u(215);
-select is(left(pg_temp.q(1, format('select public.billing_party_save_v1(%L, %L, %L::jsonb, 1)::text', pg_temp.u(101), pg_temp.u(215), '{"company": "X"}')), 9), 'ERR DKU04', 'who left is no customer');
+select is(pg_temp.q(1, format('select public.billing_party_save_v1(%L, %L, %L::jsonb, 1)::text', pg_temp.u(101), pg_temp.u(215), '{"company": "X"}'))::jsonb ->> 'company', 'X', 'who left stays the customer they were');
 select ok(not has_function_privilege('authenticated', 'public.customer_record_kept(public.members)', 'execute')
       and not has_function_privilege('anon', 'public.billing_customer_becomes_member_v1(uuid, uuid, integer, uuid, boolean)', 'execute'), 'nobody asks the inner question, and nobody signed out the command');
 select * from finish();

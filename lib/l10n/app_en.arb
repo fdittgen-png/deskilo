@@ -5375,6 +5375,16 @@
       }
     }
   },
+  "bankLinesDone": "Done ({count, plural, one{{count}} other{{count}}})",
+  "@bankLinesDone": {
+    "description": "Heading above the movements of a bank statement that wait for nobody any more, below those still to do. The placeholder count is how many they are.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "bankMarkAmount": "amount equal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -6674,6 +6684,31 @@
   "bankUnmatchTitle": "Undo this match?",
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
+  },
+  "bankWorkCompleted": "Completed statements",
+  "@bankWorkCompleted": {
+    "description": "Bank statements page opened to match what is left: heading of the statements in which nothing is to do, below those with work."
+  },
+  "bankWorkNext": "Next: {statement}, {open, plural, one{{open} to do} other{{open} to do}}",
+  "@bankWorkNext": {
+    "description": "Button above the movements of a statement in which nothing is left: opens the next statement with work. The placeholder statement is its account and its days, open how many of its movements are to do.",
+    "placeholders": {
+      "statement": {
+        "type": "String"
+      },
+      "open": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bankWorkNone": "Nothing is left to match.",
+  "@bankWorkNone": {
+    "description": "Bank statements page opened to match what is left: no movement of any statement waits for a person any more."
+  },
+  "bankWorkStatementDone": "Nothing is left to match in this statement.",
+  "@bankWorkStatementDone": {
+    "description": "Bank statements page, above the movements of a statement: none of them waits any more, but another statement may still have some."
   },
   "baseRoleNote": "Everyone has exactly one base role: User, Administrator, Co-owner or Owner. Other roles add to it; none takes anything away.",
   "@baseRoleNote": {
@@ -10658,6 +10693,10 @@
   "@billingCustomerEmailInvalid": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerErased": "This person had their data erased when they left. They cannot be kept as a customer.",
+  "@billingCustomerErased": {
+    "description": "Why somebody who left was not kept as a customer: their data were erased with the membership."
+  },
   "billingCustomerGone": "This customer is no longer one of yours. Nothing was saved.",
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
@@ -10873,6 +10912,10 @@
   "@billingCustomerStale": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerStillMember": "This person is still a member. They can be kept as a customer once they have left.",
+  "@billingCustomerStillMember": {
+    "description": "Why somebody was not kept as a customer: they have not left as a member yet."
+  },
   "billingCustomerStreet": "Street and number",
   "@billingCustomerStreet": {
     "description": "the billing customers screen and editor (#4164)"
@@ -10929,6 +10972,31 @@
   "@billingFeeBands": {
     "description": "Section header of the fee-band editor"
   },
+  "billingFirstOfMonth": "On the first of the month",
+  "@billingFirstOfMonth": {
+    "description": "Invoice schedule: zero days before the month"
+  },
+  "billingLastRun": "Last run on {day}: {issued, plural, =0{no invoice issued} one{{issued} invoice issued} other{{issued} invoices issued}}",
+  "@billingLastRun": {
+    "description": "Invoice schedule: day of the last run and what it issued",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "issued": {
+        "type": "int"
+      }
+    }
+  },
+  "billingLastRunMissed": "{count, plural, one{{count} not issued} other{{count} not issued}}",
+  "@billingLastRunMissed": {
+    "description": "Invoice schedule: how many the last run could not issue; opens the list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "billingLevelKind": "Kind",
   "@billingLevelKind": {
     "description": "#4689 the pricing page at the desk"
@@ -10977,6 +11045,10 @@
   "billingNewPackage": "New package",
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
+  },
+  "billingNoRunYet": "The run has not taken place yet.",
+  "@billingNoRunYet": {
+    "description": "Invoice schedule: before the first run"
   },
   "billingOnColumn": "On sale",
   "@billingOnColumn": {
@@ -39676,6 +39748,24 @@
       }
     }
   },
+  "invoicingTodoNotIssued": "{count, plural, one{{count} invoice was not issued by itself} other{{count} invoices were not issued by themselves}}",
+  "@invoicingTodoNotIssued": {
+    "description": "To do on Invoicing: invoices the night run could not issue",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoicingTodoNotThrough": "{count, plural, one{{count} run or planned expense did not go through} other{{count} runs or planned expenses did not go through}}",
+  "@invoicingTodoNotThrough": {
+    "description": "To do on Invoicing: runs of the business and planned expenses that failed at night, apart from the invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingTodoRefunds": "Pay out refunds",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"
@@ -50122,14 +50212,14 @@
       }
     }
   },
-  "mySpacesCountOf": "{shown} of {count}",
+  "mySpacesCountOf": "{shown} of {total}",
   "@mySpacesCountOf": {
-    "description": "My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, count]",
+    "description": "My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]",
     "placeholders": {
       "shown": {
         "type": "int"
       },
-      "count": {
+      "total": {
         "type": "int"
       }
     }
@@ -50648,6 +50738,142 @@
   "notFoundTitle": "Page not found",
   "@notFoundTitle": {
     "description": "#4695 the title of the page an unknown address leads to"
+  },
+  "notIssuedAgain": "Run again",
+  "@notIssuedAgain": {
+    "description": "Button: start the run again"
+  },
+  "notIssuedApproval": "Issuing needs an approval.",
+  "@notIssuedApproval": {
+    "description": "Reason: issuing needs an approval"
+  },
+  "notIssuedAsk": "Ask for approval",
+  "@notIssuedAsk": {
+    "description": "Button: start the approval as by hand"
+  },
+  "notIssuedBusiness": "Open business details",
+  "@notIssuedBusiness": {
+    "description": "Button: open the details of the business"
+  },
+  "notIssuedClosed": "Issuing invoices is switched off.",
+  "@notIssuedClosed": {
+    "description": "Reason: invoicing is switched off"
+  },
+  "notIssuedConfirm": "Issue the invoice for {name}, {month}?",
+  "@notIssuedConfirm": {
+    "description": "Question before one invoice is issued by hand",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notIssuedCustomer": "Open customer",
+  "@notIssuedCustomer": {
+    "description": "Button: open the customer"
+  },
+  "notIssuedEmpty": "Nothing is left to issue here.",
+  "@notIssuedEmpty": {
+    "description": "The list holds nothing"
+  },
+  "notIssuedExpenses": "Planned expenses not entered",
+  "@notIssuedExpenses": {
+    "description": "Heading: planned expenses the run could not enter"
+  },
+  "notIssuedFault": "The server had an error ({code}).",
+  "@notIssuedFault": {
+    "description": "Reason: an error of the server, with its code",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notIssuedInMonth": "Customers of {month} also stand under the month to invoice, where you issue them together.",
+  "@notIssuedInMonth": {
+    "description": "Hint in the list: some rows are also counted by the month to invoice",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "notIssuedIssue": "Issue",
+  "@notIssuedIssue": {
+    "description": "Button: issue the invoice as by hand"
+  },
+  "notIssuedKindExpense": "Planned expense",
+  "@notIssuedKindExpense": {
+    "description": "What it is: a planned expense"
+  },
+  "notIssuedKindOther": "Other invoice",
+  "@notIssuedKindOther": {
+    "description": "What it is: a kind this version does not know"
+  },
+  "notIssuedKindRoomHire": "Room hire",
+  "@notIssuedKindRoomHire": {
+    "description": "What it is: the hire of a room"
+  },
+  "notIssuedKindRun": "Run of the business",
+  "@notIssuedKindRun": {
+    "description": "What it is: the whole run of the business"
+  },
+  "notIssuedKindStudio": "Studio subscription",
+  "@notIssuedKindStudio": {
+    "description": "What it is: a monthly subscription of the studio"
+  },
+  "notIssuedKindSubscription": "Subscription",
+  "@notIssuedKindSubscription": {
+    "description": "What it is: a subscription invoice"
+  },
+  "notIssuedKindUsage": "Use of the month",
+  "@notIssuedKindUsage": {
+    "description": "What it is: the invoice of what the month cost"
+  },
+  "notIssuedMissing": "Missing: {details}",
+  "@notIssuedMissing": {
+    "description": "Reason: details are missing, named",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "notIssuedOther": "The reason is not known to this version of the app.",
+  "@notIssuedOther": {
+    "description": "Reason this version does not know"
+  },
+  "notIssuedPlanned": "Open planned expenses",
+  "@notIssuedPlanned": {
+    "description": "Button: open the planned expenses"
+  },
+  "notIssuedRefused": "A rule of the business refused it ({code}).",
+  "@notIssuedRefused": {
+    "description": "Reason: refused by a rule, with its code",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notIssuedRuns": "Runs that did not go through",
+  "@notIssuedRuns": {
+    "description": "Heading: runs that failed for the whole business"
+  },
+  "notIssuedShow": "Show the reasons",
+  "@notIssuedShow": {
+    "description": "Button that opens the list of what was not issued"
+  },
+  "notIssuedTitle": "Not issued by themselves",
+  "@notIssuedTitle": {
+    "description": "Title of the list of what the runs could not issue"
+  },
+  "notIssuedVat": "The customer’s VAT number is not checked yet.",
+  "@notIssuedVat": {
+    "description": "Reason: the VAT number is not checked"
   },
   "noteRefAlert": "Alert",
   "@noteRefAlert": {
@@ -56908,9 +57134,27 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "Erasing your data in {business} failed. Please try again.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
+  },
+  "privacyEraseNamed": "Leave {business} and erase my data",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "privacyEraseOwner": "An owner hands the business over first (Members & plans → Co-ownership).",
   "@privacyEraseOwner": {
@@ -57168,6 +57412,10 @@
   "privacySectionDevice": "On this device",
   "@privacySectionDevice": {
     "description": "#4608 - privacy & data: the heading of the section with the push and error-report switches of this device"
+  },
+  "privacySectionMe": "Me and this device",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
   },
   "privacySectionPolicy": "Consent and policy",
   "@privacySectionPolicy": {
@@ -77862,10 +78110,6 @@
   "setupEmployeesRoles": "Open the roles",
   "@setupEmployeesRoles": {
     "description": "the button of the setup step to the page where a role gets a right"
-  },
-  "setupFirstGoalBooking": "Take the first booking",
-  "@setupFirstGoalBooking": {
-    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
   },
   "setupFirstGoalCount": "{done} of {total} done",
   "@setupFirstGoalCount": {

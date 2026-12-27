@@ -14,7 +14,7 @@ In questo capitolo:
 
 **Destinatari:** Proprietario · Comproprietario
 
-Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. L’app pone questa domanda quando crea l’attività. In seguito si trova nel passo **Nome, paese e fuso orario** della guida alla configurazione. La risposta decide anche il Suo [primo obiettivo](help:user.start.questionnaire).
+Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. L’app pone questa domanda quando crea l’attività. In seguito si trova nel passo **Nome, paese e fuso orario** della guida alla configurazione. La risposta suggerisce anche il Suo [primo obiettivo](help:user.start.questionnaire); può sceglierne un altro.
 
 <!-- image: setup-kind-choose -->
 

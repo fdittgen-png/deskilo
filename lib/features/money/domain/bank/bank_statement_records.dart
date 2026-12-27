@@ -70,6 +70,18 @@ class StoredBankStatement {
   final int? closingCents;
 }
 
+/// The work left in several statements: the task, the accounting status and the page they open all say this count.
+extension BankStatementsToDo on Iterable<StoredBankStatement> {
+  /// The statements with a movement that still waits for a person, in their order.
+  List<StoredBankStatement> get withWork => [for (final s in this) if (s.openCount > 0) s];
+
+  /// The statements in which nothing waits any more, in their order.
+  List<StoredBankStatement> get completed => [for (final s in this) if (s.openCount == 0) s];
+
+  /// How many movements wait for a person in all of them together.
+  int get toDoCount => fold(0, (sum, s) => sum + s.openCount);
+}
+
 /// What an import did: the statement, whether the very same file had been
 /// imported before (then nothing was added), and the movements created,
 /// already known by their bank id, and kept for a review.

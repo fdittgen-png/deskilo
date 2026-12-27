@@ -604,7 +604,7 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 **Público:** Propietario
 
-La guía de configuración lleva su empresa a su primer objetivo: la primera factura, la primera reserva o la primera cuota de socio. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
+La guía de configuración lleva su empresa a su primer objetivo, por ejemplo la primera factura, la primera reserva o el primer presupuesto. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
 
 ![](assets/help/images/user-start-guide-goal.es.b52c27427.jpg)
 
@@ -613,21 +613,40 @@ La guía de configuración lleva su empresa a su primer objetivo: la primera fac
 **Pasos**
 
 1. Cree o abra su empresa en la aplicación.
-2. Abra **Configurar el espacio** > **Configurar el espacio**. El título nombra su primer objetivo y debajo se lee hasta dónde ha llegado: «0 de 2 hechos».
+2. Abra **Configurar el espacio** > **Configurar el espacio**. El título nombra su primer objetivo y debajo, si el objetivo tiene pasos, se lee hasta dónde ha llegado: «0 de 2 hechos».
 3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
 4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
 5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
-6. Cuando la tarjeta diga **Ya puede recibir su primera reserva.** o lo mismo sobre su factura o su cuota, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+6. Cuando la tarjeta diga **Ya puede recibir su primera reserva.** o lo mismo sobre otro objetivo, toque su botón. Abre la página donde lo hace: una factura nueva, un presupuesto nuevo, el calendario, el plano, las cuotas o la página donde se registra tiempo.
 
-La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
+**Listo** significa que lo primero se puede hacer de verdad ahora. Una frase como **Ya puede recibir su primera reserva.** solo aparece cuando DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
-*El primer objetivo de cada tipo de negocio*
+**Elegir otro primer objetivo**
 
-| Tipo de negocio | Primer objetivo | Sus pasos |
+El tipo de su negocio solo sugiere un objetivo. Usted decide.
+
+1. En la guía de configuración, vaya a la tarjeta **¿Qué quiere hacer primero?** y toque **Cambiar**. La tarjeta no aparece cuando no hay otro objetivo que elegir ni una vez alcanzado el objetivo sugerido.
+2. Marque un objetivo. **Sugerido** está debajo del que es habitual para su tipo de negocio.
+3. Toque **Empezar por esto**. La guía lleva ahora a ese objetivo.
+
+La lista contiene los objetivos cuya función está activada. Elegir un objetivo no activa ninguna función. Dos objetivos necesitan una función que no todas las empresas tienen:
+
+- **Envíe su primer presupuesto** necesita **Presupuestos de clientes**. Su paso es **Identidad legal**, y tiene que haber un cliente.
+- **Registre su primer tiempo** necesita **Tiempo de los miembros**. No tiene ningún paso; tiene que haber un proyecto abierto.
+
+Un profesional independiente y una empresa de servicios encuentran estos dos justo después de la factura.
+
+Su elección es también un ajuste: **Valores de los ajustes** > **Negocio** > **Qué hacer primero**. Ahí puede volver a **Lo que conviene al tipo de negocio** o tomar **Ningún objetivo más**.
+
+Cuando alcanza su objetivo, una tarjeta lo dice, por ejemplo **Su primer presupuesto está enviado.**, y ofrece el siguiente. Toque **A continuación: Envíe su primera factura** para seguir, o **Nada más** para una guía sin objetivo. Nada se abre por sí solo.
+
+*El objetivo que la aplicación sugiere a cada tipo de negocio*
+
+| Tipo de negocio | Objetivo sugerido | Sus pasos |
 |---|---|---|
-| **Espacio de coworking** | Reciba la primera reserva | **Puestos en el plano** · **Precios y planes** |
-| **Estudio** | Reciba la primera reserva | **Clases y citas** · **Horario semanal** |
-| **Consulta** · **Salón** | Reciba la primera reserva | **Clases y citas** · **Profesores y horarios** |
+| **Espacio de coworking** | Reciba la primera reserva de una plaza | **Puestos en el plano** · **Precios y planes** |
+| **Estudio** | Reciba la primera reserva de una clase | **Clases y citas** · **Horario semanal** |
+| **Consulta** · **Salón** | Reciba su primera cita | **Clases y citas** · **Profesores y horarios** |
 | **Tienda** · **Profesional independiente** · **Empresa de servicios** | Envíe su primera factura | **Identidad legal** · **Cómo le pagan** |
 | **Asociación** | Cobre la primera cuota de socio | **Precios y planes** · **Invitar a miembros** |
 
@@ -636,7 +655,7 @@ La guía dice también si esa primera reserva o factura es realmente posible. Un
 - Un paso que espera a otro dice a cuál. Si una función está desactivada, sus pasos desaparecen y ocupa su lugar el siguiente objetivo que encaja con su empresa.
 - **Más tarde** contiene los pasos que pueden esperar y **Hecho**, los terminados. Ambos están plegados; el número tras el nombre dice cuántos hay.
 - Después de **Conservar**, **Deshacer** retira su sí hasta que cierre la aplicación.
-- Una vez alcanzado el objetivo, el título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
+- Una vez alcanzado el objetivo, su título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
 - Abrir un paso no lo termina. Lo que usted guarda, sí.
 - Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
 - En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
@@ -2403,7 +2422,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 **Pasos**
 
 1. Abra [Privacidad y datos](app:/privacy).
-2. Toque **Abandonar este espacio y borrar mis datos**.
+2. Toque **Abandonar … y borrar mis datos**. La fila nombra el negocio del que se trata. Si pertenece a varios, abra **Privacidad y datos** desde Yo y elija allí primero el negocio; el que tiene abierto sigue abierto.
 3. Lea lo que va a hacer, escriba la palabra de confirmación y toque **Borrar**.
 
 **Conviene saber**
@@ -3397,7 +3416,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 
 **Pasos**
 
-1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**.
+1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**. La tarea **Conciliar 17 movimientos bancarios** en **Pendiente**, y **Movimientos bancarios por conciliar** en la contabilidad, llevan directamente a este trabajo: si solo un extracto tiene movimientos pendientes, se abre con ellos arriba y los ya tratados debajo. Si varios los tienen, esos extractos aparecen primero, cada uno con su número de pendientes.
 2. Dinero recibido: toque el movimiento y elija la factura que paga. Las probables aparecen primero, cada una con su motivo: *Importe igual, número en el texto, 2 días de diferencia*. Se abre **Revisar el pago**, que muestra para cada factura lo que está pendiente, lo que cubre este pago y lo que queda. Compruébelo y toque el botón que nombra el importe, por ejemplo **Confirmar 150,00 € para 2 facturas**. Si varias facturas suman exactamente el importe recibido, ya están elegidas. Cuando DesKilo está seguro de algunos movimientos, un botón los nombra con su total, por ejemplo **Confirmar las 3 conciliaciones seguras · 1.234,00 €**. Seguro quiere decir: el texto del banco nombra una sola factura abierta, por su número o su referencia, y el importe es exactamente lo que aún debe. La lista se abre antes de escribir nada; quite la marca de lo que no quiera y confirme. Una conciliación que falla se nombra con su motivo, las demás quedan hechas y **Reintentar** envía solo lo que falta.
 3. Dinero recibido de un cliente aún sin factura: toque el movimiento, luego **No es una factura** y **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
 4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
@@ -7406,6 +7425,9 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 - Cada mitad necesita tener su función activada en [Funciones](help:user.features.switch): «Facturas de suscripción» y «Facturas de fin de mes».
 - Por tanto, la factura de suscripción puede nombrar un mes que aún no ha empezado.
+- Las facturas salen de noche, por sí solas. Una noche en la que la ejecución no tuvo lugar se recupera mientras dure el mes. No se emite nada de los meses anteriores: facture esos usted mismo en [La pantalla de Facturación](help:user.invoicing.hub).
+- Debajo de los días lee cuándo fue la última ejecución, cuántas facturas emitió y cuántas no. Pulse ese número, o **Ver los motivos**, para ver para quién y por qué. La siguiente ejecución lo intenta de nuevo.
+- La misma lista nombra los gastos previstos que no se registraron y las ejecuciones que fallaron. Solo ve los gastos previstos si puede ver los gastos.
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules) · [Tramos de tarifas](help:user.money.billing.fee-bands)
 
@@ -8617,6 +8639,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 **Conviene saber**
 
 - Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en **Pendiente**: su nombre, el número de alquileres, el importe y **Facturar**. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.
+- Una factura que no se emitió por sí sola tiene una entrada en **Pendiente**; los gastos previstos y las ejecuciones que no se completaron tienen otra. **Ver los motivos** abre la lista: el cliente, el mes, el motivo y un botón. **Abrir cliente** lleva a la dirección que falta; de vuelta en la lista, pulse **Emitir**. La línea desaparece en cuanto existe la factura. Consulte [Calendario de facturación](help:user.money.billing.schedule).
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
 - Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
@@ -10131,7 +10154,7 @@ En este capítulo:
 
 **Público:** Propietario · Copropietario
 
-Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta decide también su [primer objetivo](help:user.start.questionnaire).
+Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta sugiere también su [primer objetivo](help:user.start.questionnaire); puede elegir otro.
 
 <!-- image: setup-kind-choose -->
 

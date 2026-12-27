@@ -573,7 +573,7 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Destinatari:** Proprietario
 
-La guida alla configurazione porta la Sua attività al suo primo obiettivo: la prima fattura, la prima prenotazione o la prima quota associativa. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
+La guida alla configurazione porta la Sua attività al suo primo obiettivo, per esempio la prima fattura, la prima prenotazione o il primo preventivo. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
 
 <p><img src="images/user-start-guide-goal.it.jpg" width="280"></p>
 
@@ -582,21 +582,40 @@ La guida alla configurazione porta la Sua attività al suo primo obiettivo: la p
 **Passaggi**
 
 1. Crei o apra la Sua attività nell'app.
-2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto si legge a che punto è: «0 di 2 fatti».
+2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto, se l'obiettivo ha dei passi, si legge a che punto è: «0 di 2 fatti».
 3. Il passo successivo si trova su una scheda. Tocchi **Continua**, compili la pagina e salvi.
 4. Dove la scheda mostra **Valori abituali**, l'app ha scelto ciò che prende la maggior parte delle attività del Suo tipo. Tocchi **Mantieni** per accettare o **Modifica** per indicare i Suoi.
 5. Faccia l'altro passo dell'obiettivo. Ora la riga dice «1 di 2 fatti».
-6. Quando la scheda dice **Può ricevere la Sua prima prenotazione.** o la stessa cosa per la fattura o la quota, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+6. Quando la scheda dice **Può ricevere la Sua prima prenotazione.** o la stessa cosa per un altro obiettivo, tocchi il suo pulsante. Apre la pagina in cui lo fa: una nuova fattura, un nuovo preventivo, il calendario, la pianta, le quote o la pagina in cui si registra il tempo.
 
-La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
+**Pronto** significa che la prima cosa si può fare davvero adesso. Una frase come **Può ricevere la Sua prima prenotazione.** compare solo quando DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
-*Il primo obiettivo di ogni tipo di attività*
+**Scegliere un altro primo obiettivo**
 
-| Tipo di attività | Primo obiettivo | I suoi passi |
+Il tipo della Sua attività suggerisce soltanto un obiettivo. Decide Lei.
+
+1. Nella guida alla configurazione, vada alla scheda **Che cosa vuole fare per prima?** e tocchi **Cambia**. La scheda manca quando non c'è un altro obiettivo da scegliere e una volta raggiunto l'obiettivo suggerito.
+2. Selezioni un obiettivo. **Suggerito** si trova sotto quello abituale per il Suo tipo di attività.
+3. Tocchi **Iniziare da qui**. La guida porta ora a questo obiettivo.
+
+L'elenco contiene gli obiettivi la cui funzione è attiva. Scegliere un obiettivo non attiva nessuna funzione. Due obiettivi richiedono una funzione che non tutte le attività hanno:
+
+- **Invii il Suo primo preventivo** richiede **Preventivi ai clienti**. Il suo passo è **Identità legale**, e ci deve essere un cliente.
+- **Registri il Suo primo tempo** richiede **Tempo dei membri**. Non ha nessun passo; ci deve essere un progetto aperto.
+
+Un libero professionista e un'impresa di servizi trovano questi due subito dopo la fattura.
+
+La Sua scelta è anche un'impostazione: **Valori delle impostazioni** > **Attività** > **Che cosa fare per prima**. Lì può tornare a **Ciò che si adatta al tipo di attività** o prendere **Nessun obiettivo**.
+
+Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo primo preventivo è inviato.**, e propone il successivo. Tocchi **Poi: Invii la Sua prima fattura** per continuare, o **Nient’altro** per una guida senza obiettivo. Nulla si apre da solo.
+
+*L'obiettivo che l'app suggerisce a ogni tipo di attività*
+
+| Tipo di attività | Obiettivo suggerito | I suoi passi |
 |---|---|---|
-| **Spazio di coworking** | Riceva la prima prenotazione | **Posti sulla pianta** · **Prezzi e piani** |
-| **Studio** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Orario settimanale** |
-| **Ambulatorio** · **Salone** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Insegnanti e orari** |
+| **Spazio di coworking** | Riceva la prima prenotazione di un posto | **Posti sulla pianta** · **Prezzi e piani** |
+| **Studio** | Riceva la prima prenotazione di una lezione | **Lezioni e appuntamenti** · **Orario settimanale** |
+| **Ambulatorio** · **Salone** | Riceva il Suo primo appuntamento | **Lezioni e appuntamenti** · **Insegnanti e orari** |
 | **Negozio** · **Libero professionista** · **Impresa di servizi** | Invii la Sua prima fattura | **Identità legale** · **Come riceve i pagamenti** |
 | **Associazione** | Addebiti la prima quota associativa | **Prezzi e piani** · **Invitare membri** |
 
@@ -605,9 +624,9 @@ La guida dice anche se quella prima prenotazione o fattura è davvero possibile.
 - Un passo che ne aspetta un altro dice quale. Se una funzione è disattivata, i suoi passi scompaiono e subentra l'obiettivo successivo adatto alla Sua attività.
 - **Più tardi** contiene i passi che possono aspettare, **Fatto** quelli conclusi. Entrambi sono chiusi; il numero dopo il nome dice quanti sono.
 - Dopo **Mantieni**, **Annulla** ritira il Suo sì finché non chiude l'app.
-- Raggiunto l'obiettivo, il titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
+- Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
-- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Verifichi e apra** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.

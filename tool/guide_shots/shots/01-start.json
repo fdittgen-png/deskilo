@@ -549,7 +549,7 @@
    "link": "space=practice&persona=owner&to=/setup",
    "persona": "owner",
    "view": "phone",
-   "shows": "the setup guide of a practice at its start: the first goal, its next step and the one after it",
+   "shows": "the setup guide of a practice at its start: the question what to do first with the goal that counts, its next step and the one after it",
    "full": false,
    "steps": [
     {

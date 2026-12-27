@@ -6135,6 +6135,12 @@ abstract class AppLocalizations {
   /// **'To clarify: {note}'**
   String bankLineToClarify(String note);
 
+  /// Heading above the movements of a bank statement that wait for nobody any more, below those still to do. The placeholder count is how many they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count, plural, one{{count}} other{{count}}})'**
+  String bankLinesDone(int count);
+
   /// Why an invoice fits, inside a list of reasons.
   ///
   /// In en, this message translates to:
@@ -7442,6 +7448,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo this match?'**
   String get bankUnmatchTitle;
+
+  /// Bank statements page opened to match what is left: heading of the statements in which nothing is to do, below those with work.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed statements'**
+  String get bankWorkCompleted;
+
+  /// Button above the movements of a statement in which nothing is left: opens the next statement with work. The placeholder statement is its account and its days, open how many of its movements are to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {statement}, {open, plural, one{{open} to do} other{{open} to do}}'**
+  String bankWorkNext(String statement, int open);
+
+  /// Bank statements page opened to match what is left: no movement of any statement waits for a person any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to match.'**
+  String get bankWorkNone;
+
+  /// Bank statements page, above the movements of a statement: none of them waits any more, but another statement may still have some.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to match in this statement.'**
+  String get bankWorkStatementDone;
 
   /// the mandatory base role
   ///
@@ -11845,6 +11875,12 @@ abstract class AppLocalizations {
   /// **'This does not look like an e-mail address.'**
   String get billingCustomerEmailInvalid;
 
+  /// Why somebody who left was not kept as a customer: their data were erased with the membership.
+  ///
+  /// In en, this message translates to:
+  /// **'This person had their data erased when they left. They cannot be kept as a customer.'**
+  String get billingCustomerErased;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -12133,6 +12169,12 @@ abstract class AppLocalizations {
   /// **'This customer changed since you opened it. Close it and open it again; nothing was saved.'**
   String get billingCustomerStale;
 
+  /// Why somebody was not kept as a customer: they have not left as a member yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is still a member. They can be kept as a customer once they have left.'**
+  String get billingCustomerStillMember;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -12217,6 +12259,24 @@ abstract class AppLocalizations {
   /// **'Fee bands'**
   String get billingFeeBands;
 
+  /// Invoice schedule: zero days before the month
+  ///
+  /// In en, this message translates to:
+  /// **'On the first of the month'**
+  String get billingFirstOfMonth;
+
+  /// Invoice schedule: day of the last run and what it issued
+  ///
+  /// In en, this message translates to:
+  /// **'Last run on {day}: {issued, plural, =0{no invoice issued} one{{issued} invoice issued} other{{issued} invoices issued}}'**
+  String billingLastRun(String day, int issued);
+
+  /// Invoice schedule: how many the last run could not issue; opens the list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} not issued} other{{count} not issued}}'**
+  String billingLastRunMissed(int count);
+
   /// #4689 the pricing page at the desk
   ///
   /// In en, this message translates to:
@@ -12282,6 +12342,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New package'**
   String get billingNewPackage;
+
+  /// Invoice schedule: before the first run
+  ///
+  /// In en, this message translates to:
+  /// **'The run has not taken place yet.'**
+  String get billingNoRunYet;
 
   /// #4689 the pricing page at the desk
   ///
@@ -45696,6 +45762,18 @@ abstract class AppLocalizations {
   /// **'Invoice {month}'**
   String invoicingTodoMonth(String month);
 
+  /// To do on Invoicing: invoices the night run could not issue
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice was not issued by itself} other{{count} invoices were not issued by themselves}}'**
+  String invoicingTodoNotIssued(int count);
+
+  /// To do on Invoicing: runs of the business and planned expenses that failed at night, apart from the invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} run or planned expense did not go through} other{{count} runs or planned expenses did not go through}}'**
+  String invoicingTodoNotThrough(int count);
+
   /// #3587 To do: credit notes owed
   ///
   /// In en, this message translates to:
@@ -57849,11 +57927,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No place} one{1 place} other{{count} places}}'**
   String mySpacesCount(int count);
 
-  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, count]
+  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]
   ///
   /// In en, this message translates to:
-  /// **'{shown} of {count}'**
-  String mySpacesCountOf(int shown, int count);
+  /// **'{shown} of {total}'**
+  String mySpacesCountOf(int shown, int total);
 
   /// #2554 My spaces: link to Discover
   ///
@@ -58550,6 +58628,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page not found'**
   String get notFoundTitle;
+
+  /// Button: start the run again
+  ///
+  /// In en, this message translates to:
+  /// **'Run again'**
+  String get notIssuedAgain;
+
+  /// Reason: issuing needs an approval
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing needs an approval.'**
+  String get notIssuedApproval;
+
+  /// Button: start the approval as by hand
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for approval'**
+  String get notIssuedAsk;
+
+  /// Button: open the details of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Open business details'**
+  String get notIssuedBusiness;
+
+  /// Reason: invoicing is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing invoices is switched off.'**
+  String get notIssuedClosed;
+
+  /// Question before one invoice is issued by hand
+  ///
+  /// In en, this message translates to:
+  /// **'Issue the invoice for {name}, {month}?'**
+  String notIssuedConfirm(String month, String name);
+
+  /// Button: open the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Open customer'**
+  String get notIssuedCustomer;
+
+  /// The list holds nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to issue here.'**
+  String get notIssuedEmpty;
+
+  /// Heading: planned expenses the run could not enter
+  ///
+  /// In en, this message translates to:
+  /// **'Planned expenses not entered'**
+  String get notIssuedExpenses;
+
+  /// Reason: an error of the server, with its code
+  ///
+  /// In en, this message translates to:
+  /// **'The server had an error ({code}).'**
+  String notIssuedFault(String code);
+
+  /// Hint in the list: some rows are also counted by the month to invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Customers of {month} also stand under the month to invoice, where you issue them together.'**
+  String notIssuedInMonth(String month);
+
+  /// Button: issue the invoice as by hand
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get notIssuedIssue;
+
+  /// What it is: a planned expense
+  ///
+  /// In en, this message translates to:
+  /// **'Planned expense'**
+  String get notIssuedKindExpense;
+
+  /// What it is: a kind this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Other invoice'**
+  String get notIssuedKindOther;
+
+  /// What it is: the hire of a room
+  ///
+  /// In en, this message translates to:
+  /// **'Room hire'**
+  String get notIssuedKindRoomHire;
+
+  /// What it is: the whole run of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Run of the business'**
+  String get notIssuedKindRun;
+
+  /// What it is: a monthly subscription of the studio
+  ///
+  /// In en, this message translates to:
+  /// **'Studio subscription'**
+  String get notIssuedKindStudio;
+
+  /// What it is: a subscription invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get notIssuedKindSubscription;
+
+  /// What it is: the invoice of what the month cost
+  ///
+  /// In en, this message translates to:
+  /// **'Use of the month'**
+  String get notIssuedKindUsage;
+
+  /// Reason: details are missing, named
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {details}'**
+  String notIssuedMissing(String details);
+
+  /// Reason this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The reason is not known to this version of the app.'**
+  String get notIssuedOther;
+
+  /// Button: open the planned expenses
+  ///
+  /// In en, this message translates to:
+  /// **'Open planned expenses'**
+  String get notIssuedPlanned;
+
+  /// Reason: refused by a rule, with its code
+  ///
+  /// In en, this message translates to:
+  /// **'A rule of the business refused it ({code}).'**
+  String notIssuedRefused(String code);
+
+  /// Heading: runs that failed for the whole business
+  ///
+  /// In en, this message translates to:
+  /// **'Runs that did not go through'**
+  String get notIssuedRuns;
+
+  /// Button that opens the list of what was not issued
+  ///
+  /// In en, this message translates to:
+  /// **'Show the reasons'**
+  String get notIssuedShow;
+
+  /// Title of the list of what the runs could not issue
+  ///
+  /// In en, this message translates to:
+  /// **'Not issued by themselves'**
+  String get notIssuedTitle;
+
+  /// Reason: the VAT number is not checked
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s VAT number is not checked yet.'**
+  String get notIssuedVat;
 
   /// #842 - attach-menu entry: reference an alert
   ///
@@ -65754,11 +65994,23 @@ abstract class AppLocalizations {
   /// **'ERASE'**
   String get privacyEraseConfirmPhrase;
 
+  /// Privacy & data: said when the request to erase the person's data in one business failed; business is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Erasing your data in {business} failed. Please try again.'**
+  String privacyEraseFailed(String business);
+
   /// #719 - privacy & data
   ///
   /// In en, this message translates to:
   /// **'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
   String get privacyEraseHint;
+
+  /// Privacy & data: the row that leaves one business and erases the person's data there; business is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {business} and erase my data'**
+  String privacyEraseNamed(String business);
 
   /// #719 - privacy & data
   ///
@@ -66071,6 +66323,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On this device'**
   String get privacySectionDevice;
+
+  /// Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business.
+  ///
+  /// In en, this message translates to:
+  /// **'Me and this device'**
+  String get privacySectionMe;
 
   /// #4608 - privacy & data: the heading of the section with the accepted text and the privacy policy
   ///
@@ -90835,12 +91093,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the roles'**
   String get setupEmployeesRoles;
-
-  /// Heading of the setup guide while nobody has booked a place, a class or an appointment yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Take the first booking'**
-  String get setupFirstGoalBooking;
 
   /// The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]
   ///

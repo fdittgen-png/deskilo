@@ -2,7 +2,7 @@
 -- An item made of others where its sale could go wrong unseen: a sale handed over by a till that was offline, a component
 -- whose unit lost its conversion, a variant with a composition of its own, and the margin. Rolled back.
 begin;
-select plan(46);
+select plan(47);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -287,6 +287,8 @@ end $d$;
 select is(left(current_setting('r.bowl'), 1) || ' ' || pg_temp.handover(array[pg_temp.osale(11, '-1 hour', 308, 2)]) || '|' || pg_temp.shelf(), '{ 11 accepted|Milk 8.84, Bean F2 4, Cup 8, Mug 3, Napkin -3, Bowl -2',
   'bowls sold offline before the composition was saved leave as bowls, below zero as any item here: ' || current_setting('r.bowl'));
 update public.setting_values set value = 'false'::jsonb where workspace_id = pg_temp.u(101) and key = 'stock.allow_negative';
+select is(pg_temp.handover(array[pg_temp.osale(15, '-1 hour', 308, 1)]) || '|' || pg_temp.shelf(), '15 refused refused:DKG03|Milk 8.84, Bean F2 4, Cup 8, Mug 3, Napkin -3, Bowl -2',
+  'where stock may not go below zero such a bowl is refused as any item that is not there, and no cup is taken for it');
 
 -- ── 2. a component whose unit lost its conversion ──
 -- A soup takes 200 g of milk, which is kept in kilograms, and a menu takes a soup. While a gram is a thousandth of a

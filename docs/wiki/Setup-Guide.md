@@ -61,7 +61,7 @@ In this chapter:
 
 **Audience:** Owner · Co-owner
 
-You want the app to match your business before you set anything up. The app asks this question when you create the business. Later it stands in the step **Name, country and time zone** of the setup guide. The answer also decides your [first goal](User-Guide#configure-a-business-with-the-in-app-setup-guide).
+You want the app to match your business before you set anything up. The app asks this question when you create the business. Later it stands in the step **Name, country and time zone** of the setup guide. The answer also suggests your [first goal](User-Guide#configure-a-business-with-the-in-app-setup-guide); you can choose another one.
 
 <!-- image: setup-kind-choose -->
 

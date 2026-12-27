@@ -1,7 +1,7 @@
 {
   "@@locale": "de",
   "mySpacesCount": "{count, plural, =0{Kein Ort} one{1 Ort} other{{count} Orte}}",
-  "mySpacesCountOf": "{shown} von {count}",
+  "mySpacesCountOf": "{shown} von {total}",
   "mySpacesHostHere": "Auf diesem Server",
   "mySpacesHostElsewhere": "Auf einer anderen Installation",
   "mySpacesOpen": "Öffnen",

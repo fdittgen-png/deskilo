@@ -479,6 +479,9 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 - Cada mitad necesita tener su función activada en [Funciones](help:user.features.switch): «Facturas de suscripción» y «Facturas de fin de mes».
 - Por tanto, la factura de suscripción puede nombrar un mes que aún no ha empezado.
+- Las facturas salen de noche, por sí solas. Una noche en la que la ejecución no tuvo lugar se recupera mientras dure el mes. No se emite nada de los meses anteriores: facture esos usted mismo en [La pantalla de Facturación](help:user.invoicing.hub).
+- Debajo de los días lee cuándo fue la última ejecución, cuántas facturas emitió y cuántas no. Pulse ese número, o **Ver los motivos**, para ver para quién y por qué. La siguiente ejecución lo intenta de nuevo.
+- La misma lista nombra los gastos previstos que no se registraron y las ejecuciones que fallaron. Solo ve los gastos previstos si puede ver los gastos.
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules) · [Tramos de tarifas](help:user.money.billing.fee-bands)
 

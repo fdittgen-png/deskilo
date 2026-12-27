@@ -612,7 +612,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 **Passaggi**
 
 1. Apra [Privacy e dati](app:/privacy).
-2. Tocchi **Lasciare questo spazio e cancellare i miei dati**.
+2. Tocchi **Lasciare … e cancellare i miei dati**. La riga nomina l'attività di cui si tratta. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività; quella aperta resta aperta.
 3. Legga ciò che farà, digiti la parola di conferma e tocchi **Cancella**.
 
 **Da sapere**
