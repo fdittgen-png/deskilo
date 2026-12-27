@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Leaving one business and erasing the person's data there: the row that names it, the question, the request.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -72,7 +75,8 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     }
   }
 
-  /// The question with what goes and what stays, then the request, the device and the way out.
+  /// The question with what goes and what stays, then the request and the device; after it the page about the businesses that
+  /// remain, or the way out.
   Future<void> _ask() async {
     final l10n = context.l10n;
     // Held for the whole act: another choice on the page meanwhile changes neither the question nor the request.
@@ -88,7 +92,9 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
           _EraseQuestion(spaceName: name, preview: preview),
     );
     if (confirmed != true || !mounted) return;
-    final erase = prepareErasure(ref, id);
+    // Asked before the request: afterwards the lists no longer name the business.
+    final stays = ref.read(goesOnAfterLeavingProvider(id));
+    final erase = prepareErasure(ref, id), lists = SavedTables(ref, const ['members', 'workspaces']);
     final ok = await runGuarded(
       context,
       domain: 'privacy',
@@ -96,8 +102,12 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
       errorText: l10n.privacyEraseFailed(name),
       action: erase,
     );
-    if (!ok || !mounted) return;
+    if (!ok) return;
+    // Read again even if the page was closed meanwhile: the business they left stands on no list.
+    if (stays) unawaited(lists.refresh());
+    if (!mounted) return;
     AppSnack.success(context, l10n.privacyErasedIn(name));
+    if (stays) return;
     await signOutAndForget(ref);
     if (mounted) context.go(Routes.auth);
   }

@@ -59,6 +59,11 @@ class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {
     await _set(_now.copyWith(favorites: favorites, groupOf: groupOf));
   }
 
+  /// Drops what the person chose for the place [key], which they have left.
+  Future<void> forget(String key) async {
+    if (await _ready()) await _set(_now.without(key));
+  }
+
   /// [stars] 1–5, or null to clear.
   Future<void> rate(String key, int? stars) async {
     if (!await _ready()) return;

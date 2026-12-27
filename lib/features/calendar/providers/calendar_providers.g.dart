@@ -156,12 +156,12 @@ final class CalendarItemsFamily extends $Family
   String toString() => r'calendarItemsProvider';
 }
 
-/// Who could look at my data (#719).
+/// Who could look at my data (#719) in [business], asked where it lives; in the open one without an id.
 
 @ProviderFor(whoCanAccessMe)
-final whoCanAccessMeProvider = WhoCanAccessMeProvider._();
+final whoCanAccessMeProvider = WhoCanAccessMeFamily._();
 
-/// Who could look at my data (#719).
+/// Who could look at my data (#719) in [business], asked where it lives; in the open one without an id.
 
 final class WhoCanAccessMeProvider
     extends
@@ -171,20 +171,27 @@ final class WhoCanAccessMeProvider
           FutureOr<AccessMap>
         >
     with $FutureModifier<AccessMap>, $FutureProvider<AccessMap> {
-  /// Who could look at my data (#719).
-  WhoCanAccessMeProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'whoCanAccessMeProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// Who could look at my data (#719) in [business], asked where it lives; in the open one without an id.
+  WhoCanAccessMeProvider._({
+    required WhoCanAccessMeFamily super.from,
+    required String? super.argument,
+  }) : super(
+         retry: null,
+         name: r'whoCanAccessMeProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$whoCanAccessMeHash();
+
+  @override
+  String toString() {
+    return r'whoCanAccessMeProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -193,19 +200,52 @@ final class WhoCanAccessMeProvider
 
   @override
   FutureOr<AccessMap> create(Ref ref) {
-    return whoCanAccessMe(ref);
+    final argument = this.argument as String?;
+    return whoCanAccessMe(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is WhoCanAccessMeProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
   }
 }
 
-String _$whoCanAccessMeHash() => r'fc613716daf68bd28c1f681803d06a1bddccf79b';
+String _$whoCanAccessMeHash() => r'e311f36f591dc280fe359830295847865aac5b02';
 
-/// Who DID look (#719): rows about me, or the workspace's for a member
+/// Who could look at my data (#719) in [business], asked where it lives; in the open one without an id.
+
+final class WhoCanAccessMeFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<AccessMap>, String?> {
+  WhoCanAccessMeFamily._()
+    : super(
+        retry: null,
+        name: r'whoCanAccessMeProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Who could look at my data (#719) in [business], asked where it lives; in the open one without an id.
+
+  WhoCanAccessMeProvider call([String? business]) =>
+      WhoCanAccessMeProvider._(argument: business, from: this);
+
+  @override
+  String toString() => r'whoCanAccessMeProvider';
+}
+
+/// Who DID look (#719) in [business], or in the open one without an id: rows about me, or the workspace's for a member
 /// who manages members — the server decides which.
 
 @ProviderFor(dataAccessLog)
-final dataAccessLogProvider = DataAccessLogProvider._();
+final dataAccessLogProvider = DataAccessLogFamily._();
 
-/// Who DID look (#719): rows about me, or the workspace's for a member
+/// Who DID look (#719) in [business], or in the open one without an id: rows about me, or the workspace's for a member
 /// who manages members — the server decides which.
 
 final class DataAccessLogProvider
@@ -218,21 +258,28 @@ final class DataAccessLogProvider
     with
         $FutureModifier<List<DataAccessEntry>>,
         $FutureProvider<List<DataAccessEntry>> {
-  /// Who DID look (#719): rows about me, or the workspace's for a member
+  /// Who DID look (#719) in [business], or in the open one without an id: rows about me, or the workspace's for a member
   /// who manages members — the server decides which.
-  DataAccessLogProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'dataAccessLogProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  DataAccessLogProvider._({
+    required DataAccessLogFamily super.from,
+    required String? super.argument,
+  }) : super(
+         retry: null,
+         name: r'dataAccessLogProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$dataAccessLogHash();
+
+  @override
+  String toString() {
+    return r'dataAccessLogProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -242,8 +289,43 @@ final class DataAccessLogProvider
 
   @override
   FutureOr<List<DataAccessEntry>> create(Ref ref) {
-    return dataAccessLog(ref);
+    final argument = this.argument as String?;
+    return dataAccessLog(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is DataAccessLogProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
   }
 }
 
-String _$dataAccessLogHash() => r'192444abdfd2a0cca38bc9aa8f12570e51b07fb6';
+String _$dataAccessLogHash() => r'cfcb840f27538dfce89ab14132e3b9f4d7228428';
+
+/// Who DID look (#719) in [business], or in the open one without an id: rows about me, or the workspace's for a member
+/// who manages members — the server decides which.
+
+final class DataAccessLogFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<DataAccessEntry>>, String?> {
+  DataAccessLogFamily._()
+    : super(
+        retry: null,
+        name: r'dataAccessLogProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Who DID look (#719) in [business], or in the open one without an id: rows about me, or the workspace's for a member
+  /// who manages members — the server decides which.
+
+  DataAccessLogProvider call([String? business]) =>
+      DataAccessLogProvider._(argument: business, from: this);
+
+  @override
+  String toString() => r'dataAccessLogProvider';
+}
