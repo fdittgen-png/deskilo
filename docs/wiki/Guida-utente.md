@@ -525,7 +525,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 **Da sapere**
 
-- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Sviluppo — per provare** e **Produzione — le fatture sono dovute**. Tocchi quella che vuole; il segno di spunta la segue.
+- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Prova — per esercitarsi** e **Reale — le fatture sono dovute**. Tocchi quella che vuole; il segno di spunta la segue.
 - Tutto ciò che vede nell'app appartiene allo spazio attivo.
 - Il suo account, la sua foto e la sua lingua non fanno parte di un profilo: sono in Io e sono uguali ovunque.
 
@@ -1751,7 +1751,7 @@ Vuole scrivere a qualcuno di nuovo, o a più persone insieme.
 - Trova le persone che hanno scelto di essere raggiungibili: ciascuna decide sotto **Chi può scrivermi?**.
 - In un gruppo, tocchi il suo nome per vedere i membri; un amministratore può aggiungere o rimuovere persone, rinominarlo o consentire di scrivere solo agli amministratori (**Solo gli admin possono scrivere**). Chiunque può **Esci dal gruppo**.
 - Un messaggio lungo è limitato a 4000 caratteri.
-- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **DEV**, come ogni conversazione al suo interno.
+- Uno spazio compare una sola volta. Se Lei ne condivide solo il lato di prova, il suo nome porta il segno **Prova**, come ogni conversazione al suo interno.
 - Chi gestisce i membri legge anche quante persone dello spazio non hanno un account: non ricevono messaggi. **Invitarle** le elenca, **Scrivere un’e-mail** apre il Suo programma di posta con i loro indirizzi in copia nascosta.
 
 **Vedi anche:** [Richieste di messaggio](#richieste-di-messaggio)
@@ -6918,7 +6918,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 - L'app mantiene il proprio contrasto. Se un colore risultasse illeggibile da qualche parte, viene rifiutato e la schermata indica la coppia interessata.
 - Sotto **Colori delle sale** può aggiungere fino a otto colori suoi per le sale sulla piantina.
-- Il marchio DesKilo, i colori degli stati dei posti e il banner di produzione non vengono mai ridisegnati.
+- Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova non vengono mai ridisegnati.
 
 **Vedi anche:** [Motivo](#motivo) · [Simbolo ed emblema](#simbolo-ed-emblema)
 
@@ -8025,7 +8025,7 @@ Vuole che i membri paghino online un conto aperto, sul Suo account presso il for
 
 Le chiavi provengono dalla dashboard del fornitore: **Client ID**, **Secret**, **Ambiente**, **ID webhook** e **URL di ritorno** per PayPal; **Chiave segreta**, **Segreto di firma webhook** e **URL di ritorno** per Stripe; **Chiave API** e **URL di ritorno** per Mollie e Wero. Tenga separate le chiavi di prova e quelle reali: tutte le chiavi che inserisce devono appartenere alla stessa modalità.
 
-Uno spazio di produzione incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Finché nessuno che vede le finanze lo segna come **Esaminato** sotto **Stornati dal fornitore** nella schermata dei pagamenti, la panoramica indica quanti storni attendono.
+Uno spazio reale incassa solo con chiavi reali: con chiavi di prova, il pagamento online di un membro viene rifiutato. Per Stripe, l'endpoint del webhook ascolta anche **charge.dispute.created** e **charge.refunded**: un pagamento che il fornitore storna (un rimborso o una contestazione) viene allora segnato come stornato, e lei corregge il saldo del membro. Finché nessuno che vede le finanze lo segna come **Esaminato** sotto **Stornati dal fornitore** nella schermata dei pagamenti, la panoramica indica quanti storni attendono.
 
 Un'installazione che si limita a provare i pagamenti può impostare `DESKILO_ALLOW_TEST_PAYMENTS=true` nell'ambiente delle sue funzioni: gli ordini si aprono allora con chiavi di prova e gli eventi in modalità di prova vengono elaborati; non deve mai essere impostato su un'installazione che incassa pagamenti reali.
 
@@ -9956,7 +9956,7 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 Ciò che sta attorno al lavoro di ogni giorno: il lato di prova di uno spazio e quello reale, gli assistenti, il registratore di attività e le sue visite guidate, la demo, le app su ogni dispositivo e che cosa fare quando qualcosa non funziona.
 
 In questo capitolo:
-- [Uno spazio ha due lati](#uno-spazio-ha-due-lati) · [Entrare in un lato](#entrare-nel-lato-reale-o-in-quello-di-prova) · [Uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova) · [Chi può distribuire](#chi-può-distribuire-ed-entrare-in-produzione) · [Distribuire tra i lati](#distribuire-tra-i-due-lati) · [Situazione dello spazio e archivio dell'esercizio](#situazione-dello-spazio-e-archivio-dellesercizio)
+- [Uno spazio ha due lati](#uno-spazio-ha-due-lati) · [Entrare in un lato](#entrare-nel-lato-reale-o-in-quello-di-prova) · [Uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova) · [Chi può distribuire](#chi-può-distribuire-ed-entrare-nel-lato-reale) · [Distribuire tra i lati](#distribuire-tra-i-due-lati) · [Situazione dello spazio e archivio dell'esercizio](#situazione-dello-spazio-e-archivio-dellesercizio)
 - [Il Suo server](#gestire-il-proprio-server) · [Quando un'installazione richiede un'app più recente](#quando-uninstallazione-richiede-unapp-più-recente) · [Pubblicare una nuova versione](#pubblicare-una-nuova-versione-prima-il-server)
 - [Assistenti](#assistenti-che-cosa-sono) · [Collegare un assistente](#collegare-un-assistente) · [Approvazioni](#approvazioni-e-conferme-per-gli-assistenti) · [Che cosa possono fare gli assistenti](#che-cosa-possono-fare-gli-assistenti-in-uno-spazio) · [Segnalazioni di errore](#segnalazioni-di-errore)
 - [Il registratore di attività](#il-registratore-di-attività-e-le-visite-guidate) · [Registrare un'attività](#registrare-unattività) · [Rivedere una registrazione](#rivedere-modificare-ed-esportare-una-registrazione) · [Creare una guida](#creare-una-guida-da-una-registrazione) · [Seguire una guida](#seguire-una-guida) · [Il menu circolare](#il-menu-circolare) · [Modificare una guida](#modificare-o-riparare-una-guida) · [Riservatezza delle registrazioni](#che-cosa-conserva-una-registrazione)
@@ -9975,14 +9975,14 @@ Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Un
 
 **Passaggi**
 
-1. Quando crea uno spazio, lasci spuntato **Crea la coppia sviluppo e produzione**. Entrambi i lati Le appartengono fin dal primo secondo.
+1. Quando crea uno spazio, lasci spuntato **Crea la coppia prova e reale**. Entrambi i lati Le appartengono fin dal primo secondo.
 2. Ha già uno spazio isolato? Apra [Impostazioni](https://fdittgen-png.github.io/deskilo/#/settings), vada a **Governance** e tocchi **Crea il suo gemello**. La configurazione viene copiata una sola volta.
 3. Da quel momento i due lati sono indipendenti. Solo una distribuzione sposta qualcosa dall'uno all'altro.
 
 **Da sapere**
 
-- Il lato di sviluppo si chiama **Sviluppo — per provare**. Il lato di produzione è **Produzione — le fatture sono dovute**.
-- Ogni documento stampato sul lato di sviluppo porta una filigrana, così non può essere scambiato per uno reale.
+- Il lato di prova si chiama **Prova — per esercitarsi**. Il lato reale è **Reale — le fatture sono dovute**.
+- Ogni documento stampato sul lato di prova porta una filigrana, così non può essere scambiato per uno reale.
 - **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
 - Membri, prenotazioni, fatture e pagamenti non vengono mai copiati tra i lati.
 
@@ -9999,7 +9999,7 @@ Vuole aprire uno spazio dal lato che Le serve. Il Suo account vede entrambi i la
 
 1. Apra [I miei posti](https://fdittgen-png.github.io/deskilo/#/me/spaces) e trovi l'attività.
 2. Tocchi **Apri** per il lato reale, oppure **Apri l'attività di prova** per il lato su cui esercitarsi.
-3. Oppure apra [Profili](https://fdittgen-png.github.io/deskilo/#/profiles): la coppia è una sola scheda. La tocchi, poi **Scegli un ambiente** tra **DEV** e **PROD**.
+3. Oppure apra [Profili](https://fdittgen-png.github.io/deskilo/#/profiles): la coppia è una sola scheda. La tocchi, poi **Scegli un ambiente** tra **Prova** e **Reale**.
 
 **Da sapere**
 
@@ -10007,7 +10007,7 @@ Vuole aprire uno spazio dal lato che Le serve. Il Suo account vede entrambi i la
 - Chi è membro del lato reale è sempre membro anche del lato di prova.
 - Le prenotazioni e le fatture del lato di prova servono per esercitarsi. **Io** segnala ogni attività con dati di prova e non conta mai le sue fatture in ciò che Lei deve.
 
-**Vedi anche:** [Chi può distribuire](#chi-può-distribuire-ed-entrare-in-produzione)
+**Vedi anche:** [Chi può distribuire](#chi-può-distribuire-ed-entrare-nel-lato-reale)
 
 <!-- anchor: user.advanced.test-space -->
 ### A che cosa serve uno spazio di prova
@@ -10025,17 +10025,17 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 **Da sapere**
 
 - L'interruttore **Tipo di spazio** in [Impostazioni](https://fdittgen-png.github.io/deskilo/#/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
-- Dichiarare uno spazio di produzione fa comparire **Dichiarare questo spazio di produzione?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
-- Dichiari la produzione solo quando le fatture che escono dallo spazio sono davvero dovute.
+- Dichiarare reale uno spazio fa comparire **Dichiarare reale questo spazio?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
+- Lo dichiari reale solo quando le fatture che escono dallo spazio sono davvero dovute.
 - **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
 - Una fattura, un sollecito o un ordine d'acquisto che Lei invia per e-mail dal lato di prova arriva a Lei, mai al cliente o al fornitore. Il suo oggetto comincia con [Test], e la pagina lo dice prima dell'invio. Una notifica dal lato di prova dice all'inizio che è una prova.
 - Sotto l'interruttore **Tipo di spazio**, il lato di prova di una coppia dice che cosa contiene. **Mostrare qui nomi inventati** sostituisce sullo schermo nomi, indirizzi e foto con altri inventati, solo su questo lato; nulla di ciò che è salvato cambia.
-- Quando invita qualcuno, può scegliere se raggiunge anche lo spazio di produzione: **Spazio di prova** o **Spazio di produzione**. In ogni caso la persona entra nello spazio di prova.
+- Quando invita qualcuno, può scegliere se raggiunge anche lo spazio reale: **Dare anche accesso allo spazio reale**. In ogni caso la persona entra nello spazio di prova.
 
 **Vedi anche:** [Uno spazio ha due lati](#uno-spazio-ha-due-lati)
 
 <!-- anchor: user.advanced.deploy-permissions -->
-### Chi può distribuire ed entrare in produzione
+### Chi può distribuire ed entrare nel lato reale
 
 **Destinatari:** Proprietario · Comproprietario
 
@@ -10044,14 +10044,14 @@ Decide chi può toccare il lato reale. Lo controllano tre permessi nella matrice
 **Passaggi**
 
 1. Apra [Ruoli](https://fdittgen-png.github.io/deskilo/#/roles).
-2. Trovi **Entrare nello spazio di produzione**, **Distribuire in sviluppo** e **Distribuire in produzione**.
+2. Trovi **Entrare nello spazio reale**, **Distribuire nel lato di prova** e **Distribuire nel lato reale**.
 3. Attivi ciascuno per i ruoli che ne hanno bisogno.
 
 **Da sapere**
 
-- Proprietari e comproprietari li hanno tutti e tre. Gli amministratori hanno **Distribuire in sviluppo** ed **Entrare nello spazio di produzione**. I membri non ne hanno nessuno finché Lei non glielo concede.
-- Chi può distribuire in produzione può sempre distribuire in sviluppo.
-- Un ruolo entra nel lato di produzione solo finché possiede **Entrare nello spazio di produzione**: altrimenti un invito o un'adesione alla produzione viene rifiutato e l'app ne spiega il motivo.
+- Proprietari e comproprietari li hanno tutti e tre. Gli amministratori hanno **Distribuire nel lato di prova** ed **Entrare nello spazio reale**. I membri non ne hanno nessuno finché Lei non glielo concede.
+- Chi può distribuire nel lato reale può sempre distribuire nel lato di prova.
+- Un ruolo entra nel lato reale solo finché possiede **Entrare nello spazio reale**: altrimenti un invito o un'adesione al lato reale viene rifiutato e l'app ne spiega il motivo.
 
 **Vedi anche:** [La matrice dei ruoli](#la-matrice-dei-ruoli) · [Distribuire tra i lati](#distribuire-tra-i-due-lati)
 
@@ -10066,9 +10066,9 @@ Ha messo a punto la configurazione su un lato e vuole che l'altro la riceva.
 
 1. Si posizioni sul lato che vuole scrivere e apra [Impostazioni](https://fdittgen-png.github.io/deskilo/#/settings) → **Governance** → [Distribuzione](https://fdittgen-png.github.io/deskilo/#/deployment).
 2. Spunti ciò che deve viaggiare. Le entità sono raggruppate in **Configurazione**, **Dati anagrafici** e **Report**; ciò che un'entità **richiede** viene spuntato insieme a essa.
-3. Tocchi **Tira da PROD…** (dal lato di sviluppo) o **Tira da DEV…** (dal lato di produzione).
-4. Legga l'anteprima: **Cosa cambia sul lato produzione**, oppure sul lato di sviluppo. Quando i due lati coincidono, riporta **Nessuna modifica**.
-5. Confermi. La domanda indica il lato che viene scritto: **Distribuire in questo DEV?** oppure **Distribuire in questo PROD?**
+3. Tocchi **Tira da Reale…** (dal lato di prova) o **Tira da Prova…** (dal lato reale).
+4. Legga l'anteprima: **Cosa cambia sul lato reale**, oppure sul lato di prova. Quando i due lati coincidono, riporta **Nessuna modifica**.
+5. Confermi. La domanda indica il lato che viene scritto: **Distribuire in questa attività di prova?** oppure **Distribuire in questa attività reale?**
 
 **Da sapere**
 
@@ -10078,7 +10078,7 @@ Ha messo a punto la configurazione su un lato e vuole che l'altro la riceva.
 - Membri, prenotazioni, fatture, pagamenti, eventi e credenziali non viaggiano mai.
 - La voce compare solo quando la funzione **Distribuzioni** è attiva, lo spazio ha un gemello e Lei possiede un permesso di distribuzione.
 
-**Vedi anche:** [Chi può distribuire](#chi-può-distribuire-ed-entrare-in-produzione)
+**Vedi anche:** [Chi può distribuire](#chi-può-distribuire-ed-entrare-nel-lato-reale)
 
 <!-- anchor: user.advanced.status-archive -->
 ### Situazione dello spazio e archivio dell'esercizio
@@ -10097,7 +10097,7 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 
 - **Netto** non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.
 - La situazione compare quando la funzione **Situazione dello spazio** è attiva.
-- Uno spazio di sviluppo produce file contrassegnati DEV: non sono la contabilità reale.
+- Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.
 
 **Vedi anche:** [Report dello spazio](#report-dello-spazio)
 
@@ -10666,7 +10666,7 @@ Le parole che incontra più spesso e che cosa significano qui.
 | **Chiosco** | Un tablet condiviso all'ingresso dove le persone effettuano il check-in con un badge. |
 | **Funzionalità** | Una funzione che il proprietario attiva o disattiva per l'intero spazio. |
 | **Ruolo** | Ciò che una persona può fare in uno spazio. I permessi si impostano per ruolo. |
-| **Ambiente** | Il lato di sviluppo (prova) o il lato di produzione (reale) di uno spazio. |
+| **Ambiente** | Il lato di prova o il lato reale di uno spazio. |
 | **Gemello** | L'altro lato di una coppia. |
 | **Distribuzione** | Spostare la configurazione da un lato di una coppia all'altro. |
 | **Assistente** | Uno strumento di intelligenza artificiale collegato al Suo account, che agisce solo come Lei consente. |

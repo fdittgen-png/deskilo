@@ -381,7 +381,7 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 
 - Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
-- I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](help:setup.money.dry-run).
+- I due stati di uno spazio, prova e reale, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](help:setup.money.dry-run).
 - Il riferimento di pagamento di una fattura è formato dalle lettere e cifre del suo numero, al massimo 21, ed è fissato all'emissione: è stampato sulla fattura, il membro lo vede in Le mie finanze e la riconciliazione bancaria lo legge. Quando prefisso e suffisso non gli lasciano spazio, la serie delle fatture lo dice sotto la sua anteprima.
 
 **Vedi anche:** [Il registro fatture](help:user.invoicing.register) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone)
@@ -395,7 +395,7 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 
 **Passaggi**
 
-1. Crei o apra uno spazio di prova (**Uno spazio di prova**, oppure il lato DEV di una coppia collegata); vedi [Spazio di prova](help:user.advanced.test-space) e [Ambienti](help:user.advanced.environments).
+1. Crei o apra uno spazio di prova (**Uno spazio di prova**, oppure il lato di prova di una coppia collegata); vedi [Spazio di prova](help:user.advanced.test-space) e [Ambienti](help:user.advanced.environments).
 2. Inserisca l'identità legale, le aliquote, la tariffa e le istruzioni di pagamento come intende gestirle.
 3. Inviti due o tre persone a prenotare qualche giorno; aggiunga un servizio per una di loro.
 4. Esegua l'[assistente di chiusura mensile](help:user.invoicing.wizard) dall'inizio alla fine e legga il PDF della fattura.
@@ -405,7 +405,7 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 **Da sapere**
 
 - Uno spazio di prova mette una filigrana su ogni documento e dichiara di essere una prova; nulla è dovuto.
-- Dichiarare uno spazio in produzione toglie la filigrana; le fatture già emesse conservano la propria.
+- Dichiarare reale uno spazio toglie la filigrana; le fatture già emesse conservano la propria.
 - La coppia può trasferire la configurazione da un lato all'altro, ma le credenziali non viaggiano.
 
 **Risultato**

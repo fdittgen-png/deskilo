@@ -464,7 +464,7 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 **Conviene saber**
 
-- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Desarrollo — para probar** y **Producción — las facturas se deben**. Toque la que quiera; la marca de verificación la sigue.
+- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Prueba — para ensayar** y **Real — las facturas se deben**. Toque la que quiera; la marca de verificación la sigue.
 - Todo lo que ve en la app pertenece al espacio activo.
 - Su cuenta, su foto y su idioma no forman parte de un perfil: están en Yo y son los mismos en todas partes.
 

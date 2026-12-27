@@ -1,14 +1,14 @@
 {
   "@@locale": "es",
-  "permDeployToProd": "Desplegar en producción",
+  "permDeployToProd": "Desplegar en el lado real",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
-  "permDeployToDev": "Desplegar en desarrollo",
+  "permDeployToDev": "Desplegar en el lado de prueba",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permAccessProd": "Entrar en el espacio de producción",
+  "permAccessProd": "Entrar en el espacio real",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
@@ -16,11 +16,11 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "Un espacio y su gemelo — el lado de desarrollo y el de producción — como una pareja: una tarjeta en Perfiles con un interruptor, y el gemelo creado a demanda con la configuración copiada. Desactivado: dos entradas sin relación.",
+  "featureEnvironmentPairsDesc": "Un espacio y su gemelo — el lado de prueba y el real — como una pareja: una tarjeta en Perfiles con un interruptor, y el gemelo creado a demanda con la configuración copiada. Desactivado: dos entradas sin relación.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
-  "onboardingWithTwin": "Crear la pareja desarrollo y producción",
+  "onboardingWithTwin": "Crear la pareja prueba y real",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -32,15 +32,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "Un espacio de desarrollo y uno de producción con el mismo nombre; la configuración se copia una vez.",
+  "environmentPairsCreateTwinDesc": "Un espacio de prueba y uno real con el mismo nombre; la configuración se copia una vez.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Emparejado con su gemelo de desarrollo",
+  "environmentPairsPairedDev": "Emparejado con su gemelo de prueba",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Emparejado con su gemelo de producción",
+  "environmentPairsPairedProd": "Emparejado con su gemelo real",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -48,11 +48,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Prueba",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Real",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },

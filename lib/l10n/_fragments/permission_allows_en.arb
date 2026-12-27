@@ -84,15 +84,15 @@
   "@permAllowsManageConfiguration": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
-  "permAllowsDeployToProd": "Push configuration and master data from development to production.",
+  "permAllowsDeployToProd": "Push configuration and master data from the test side to the real side.",
   "@permAllowsDeployToProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
-  "permAllowsDeployToDev": "Refresh the development space from production.",
+  "permAllowsDeployToDev": "Refresh the test space from the real one.",
   "@permAllowsDeployToDev": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
-  "permAllowsAccessProd": "Enter the production side of a development and production pair.",
+  "permAllowsAccessProd": "Enter the real side of a pair of test and real.",
   "@permAllowsAccessProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },

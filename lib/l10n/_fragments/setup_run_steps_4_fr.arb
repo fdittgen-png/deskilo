@@ -7,7 +7,7 @@
   "setupOnlineTestLiveKeys": "Clés de production : le paiement d’un membre débite une vraie carte.",
   "setupOnlineTestUnverified": "Ces clés n’indiquent pas si ce sont des clés de test ou de production. Vérifiez-les dans le tableau de bord du prestataire.",
   "setupOnlineTestRehearsal": "Cet espace est un espace de répétition : son paiement n’ouvre jamais de transaction, quelles que soient les clés.",
-  "setupOnlineTestLimits": "Ce que ce test ne voit pas : si le prestataire accepte les clés et signale à DesKilo qu’un paiement est arrivé. Seul un premier paiement fait avec des clés de test dans l’espace de production le prouve ; l’opérateur qui détient les clés le fait.",
+  "setupOnlineTestLimits": "Ce que ce test ne voit pas : si le prestataire accepte les clés et signale à DesKilo qu’un paiement est arrivé. Seul un premier paiement fait avec des clés de test dans l’espace réel le prouve ; l’opérateur qui détient les clés le fait.",
   "setupOnlineKeyTest": "Clé de test",
   "setupOnlineKeyLive": "Clé de production",
   "setupOnlineKeyUnknown": "Une clé de nature inconnue",

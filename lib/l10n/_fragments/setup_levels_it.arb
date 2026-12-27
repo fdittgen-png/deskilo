@@ -116,7 +116,7 @@
   "setupLevelOutcomePresentationPublic": "Potrà pubblicare una pagina pubblica e ricevere richieste da persone che non sono ancora membri.",
   "setupLevelOutcomeOperationsBasic": "Potrà seguire la guida di avvio, esportare documenti e dati e provare nella demo.",
   "setupLevelOutcomeOperationsInsight": "Potrà vedere una panoramica dell'attività e progettare i Suoi report.",
-  "setupLevelOutcomeOperationsAdvanced": "Potrà provare modifiche in una copia di sviluppo, distribuirle e trasferire la configurazione tra attività.",
+  "setupLevelOutcomeOperationsAdvanced": "Potrà provare modifiche in una copia di prova, distribuirle e trasferire la configurazione tra attività.",
   "setupLevelOutcomeAssistantOff": "Potrà gestire l'attività senza che alcun assistente acceda ai suoi dati.",
   "setupLevelOutcomeAssistantOn": "Potrà lasciare che un assistente di Sua scelta agisca per Lei, e registrare attività che guidino gli altri.",
   "setupLevelsOutcomeTitle": "Con questa modifica:"

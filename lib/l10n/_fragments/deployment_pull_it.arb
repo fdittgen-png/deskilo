@@ -1,34 +1,34 @@
 {
   "@@locale": "it",
-  "deploymentFlowToProd": "In PROD",
+  "deploymentFlowToProd": "In Reale",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentFlowToDev": "In DEV",
+  "deploymentFlowToDev": "In Prova",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowFromProd": "Da PROD",
+  "deploymentFlowFromProd": "Da Reale",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowFromDev": "Da DEV",
+  "deploymentFlowFromDev": "Da Prova",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentIntroFromProd": "È sul lato sviluppo. Ciò che spunta qui sotto viene tirato dal gemello di produzione in questo spazio, dopo un'anteprima.",
+  "deploymentIntroFromProd": "È sul lato di prova. Ciò che spunta qui sotto viene tirato dal gemello reale in questo spazio, dopo un'anteprima.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroFromDev": "È sul lato produzione. Ciò che spunta qui sotto viene tirato dal gemello di sviluppo in questo spazio, dopo un'anteprima.",
+  "deploymentIntroFromDev": "È sul lato reale. Ciò che spunta qui sotto viene tirato dal gemello di prova in questo spazio, dopo un'anteprima.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentPullFromProd": "Tira da PROD…",
+  "deploymentPullFromProd": "Tira da Reale…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
-  "deploymentPullFromDev": "Tira da DEV…",
+  "deploymentPullFromDev": "Tira da Prova…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },

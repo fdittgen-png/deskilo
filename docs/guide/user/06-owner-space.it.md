@@ -1689,7 +1689,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 
 - L'app mantiene il proprio contrasto. Se un colore risultasse illeggibile da qualche parte, viene rifiutato e la schermata indica la coppia interessata.
 - Sotto **Colori delle sale** può aggiungere fino a otto colori suoi per le sale sulla piantina.
-- Il marchio DesKilo, i colori degli stati dei posti e il banner di produzione non vengono mai ridisegnati.
+- Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova non vengono mai ridisegnati.
 
 **Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Simbolo ed emblema](help:user.workspace.settings.branding)
 

@@ -51,7 +51,6 @@ class ProfilesScreen extends ConsumerWidget {
     String? defaultId,
   ) {
     final l10n = context.l10n;
-    final labels = l10n;
         final member = memberships
             .where((m) => m.workspaceId == workspace.id)
             .firstOrNull;
@@ -98,11 +97,10 @@ class ProfilesScreen extends ConsumerWidget {
             // #917 — the environment, at a glance and before
             // the tap: green is a real workspace, orange one to
             // try things out in. Colour alone never carries a
-            // state (spec §11), so the tooltip names it too.
-            leading: Tooltip(
-              message: workspace.isDevelopment
-                  ? (l10n.environmentDev)
-                  : (l10n.environmentProd),
+            // state (spec §11), so a test says so in words too; a
+            // real one stands without a mark.
+            leading: _TestHint(
+              isTest: workspace.isDevelopment,
               child: CircleAvatar(
                 key: ValueKey('profile-env-${workspace.id}'),
                 backgroundColor: workspace.isDevelopment
@@ -121,8 +119,7 @@ class ProfilesScreen extends ConsumerWidget {
                 if (member != null)
                   Text(memberRoleLabel(l10n, member),
                       style: Theme.of(context).textTheme.metadata),
-                Text(workspace.isDevelopment
-                    ? labels.environmentDev : labels.environmentProd),
+                if (workspace.isDevelopment) Text(l10n.environmentDev),
                 // #974 — the home site, and a tap to change it,
                 // once the workspace has more than one.
                 if (sites) _HomeSiteLine(member: member),
@@ -175,8 +172,7 @@ class ProfilesScreen extends ConsumerWidget {
           leading: const RowSign(Icons.lock_outline),
           title: Text(group.first.name),
           subtitle: Text(
-            '${_environmentsLabel(l10n, group)}'
-            ' · ${l10n.profilesNotMember(group.first.memberCount)}',
+            [?_environmentsLabel(l10n, group), l10n.profilesNotMember(group.first.memberCount)].join(' · '),
           ),
           // The sheet is about who to write to, and a pair has
           // one set of owners — the dev side is the one that
@@ -361,16 +357,26 @@ List<List<WorkspaceOverview>> groupedOverviews(List<WorkspaceOverview> all) {
   return groups;
 }
 
-/// "Development" alone, or "Development + Production" for a pair — the
-/// two sides named rather than two cards.
-String _environmentsLabel(
+/// "Test" for a test business alone and "Test + Real" for a pair, whose two
+/// sides stand on one card; null for a real one alone, which has no mark.
+String? _environmentsLabel(
   AppLocalizations l10n,
   List<WorkspaceOverview> group,
 ) {
-  final dev = l10n.environmentDev;
-  final prod = l10n.environmentProd;
   if (group.length < 2) {
-    return group.first.isDevelopment ? dev : prod;
+    return group.first.isDevelopment ? l10n.profilesPairDev : null;
   }
-  return l10n.environmentsPair(dev, prod);
+  return l10n.environmentsPair(l10n.profilesPairDev, l10n.profilesPairProd);
+}
+
+/// The words of a test business on its picture in the list of profiles, for a pointer and a screen reader; a real one
+/// shows its picture alone.
+class _TestHint extends StatelessWidget {
+  const _TestHint({required this.isTest, required this.child});
+  final bool isTest;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      isTest ? Tooltip(message: context.l10n.environmentDev, child: child) : child;
 }

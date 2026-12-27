@@ -76,7 +76,7 @@ class _DevelopmentStrip extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(development ? Icons.construction_outlined : Icons.workspaces_outline,
+              Icon(development ? Icons.science_outlined : Icons.workspaces_outline,
                   size: 14, color: onInk),
               const SizedBox(width: AppSpacing.sm),
               Flexible(

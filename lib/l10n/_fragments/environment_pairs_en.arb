@@ -1,14 +1,14 @@
 {
   "@@locale": "en",
-  "permDeployToProd": "Deploy to production",
+  "permDeployToProd": "Deploy to the real side",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
-  "permDeployToDev": "Deploy to development",
+  "permDeployToDev": "Deploy to the test side",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permAccessProd": "Enter the production workspace",
+  "permAccessProd": "Enter the real workspace",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
@@ -16,11 +16,11 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "A workspace and its twin — the development and the production side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.",
+  "featureEnvironmentPairsDesc": "A workspace and its twin — the test side and the real side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
-  "onboardingWithTwin": "Create the development and production pair",
+  "onboardingWithTwin": "Create the test and real pair",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -32,15 +32,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "A development and a production workspace with the same name; the configuration is copied once.",
+  "environmentPairsCreateTwinDesc": "A test and a real workspace with the same name; the configuration is copied once.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Paired with its development twin",
+  "environmentPairsPairedDev": "Paired with its test twin",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Paired with its production twin",
+  "environmentPairsPairedProd": "Paired with its real twin",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -48,11 +48,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Test",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Real",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },

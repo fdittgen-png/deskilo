@@ -166,7 +166,7 @@ void main() {
 
     await _tap(tester, 'privacy-business-ws-2');
     expect(_onRow('Leave Atelier Nord and erase my data'), findsOneWidget);
-    expect(find.text('Atelier Nord · DEV'), findsNWidgets(2), reason: 'its chip and the heading say that it is a test');
+    expect(find.text('Atelier Nord · Test'), findsNWidgets(2), reason: 'its chip and the heading say that it is a test');
     expect(fakes.app.read(currentWorkspaceProvider).value?.id, 'ws-1', reason: 'choosing changes this page alone');
 
     await _tap(tester, 'privacy-erase');

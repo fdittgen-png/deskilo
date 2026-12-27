@@ -1,14 +1,14 @@
 {
   "@@locale": "de",
-  "permDeployToProd": "In die Produktion ausrollen",
+  "permDeployToProd": "Auf die echte Seite ausrollen",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
-  "permDeployToDev": "In die Entwicklung ausrollen",
+  "permDeployToDev": "Auf die Testseite ausrollen",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permAccessProd": "Den Produktionsraum betreten",
+  "permAccessProd": "Den echten Raum betreten",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
@@ -16,11 +16,11 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "Ein Raum und sein Zwilling — die Entwicklungs- und die Produktionsseite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.",
+  "featureEnvironmentPairsDesc": "Ein Raum und sein Zwilling — die Testseite und die echte Seite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
-  "onboardingWithTwin": "Das Paar Entwicklung und Produktion anlegen",
+  "onboardingWithTwin": "Das Paar Test und Echt anlegen",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -32,15 +32,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "Ein Entwicklungs- und ein Produktionsraum gleichen Namens; die Konfiguration wird einmal kopiert.",
+  "environmentPairsCreateTwinDesc": "Ein Testraum und ein echter Raum gleichen Namens; die Konfiguration wird einmal kopiert.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Gepaart mit seinem Entwicklungszwilling",
+  "environmentPairsPairedDev": "Gepaart mit seinem Testzwilling",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Gepaart mit seinem Produktionszwilling",
+  "environmentPairsPairedProd": "Gepaart mit seinem echten Zwilling",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -48,11 +48,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Test",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Echt",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },

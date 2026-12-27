@@ -48,7 +48,7 @@ void main() {
     expect(o.development({'ws-Lab'}).reminders.single.id, 'r');
   });
 
-  testWidgets('a development invoice is never counted and wears DEV', (
+  testWidgets('a development invoice is never counted and wears Test', (
     tester,
   ) async {
     await show(

@@ -160,7 +160,7 @@ void main() {
   testWidgets('a business of test data says so and wears no colour of a business', (tester) async {
     await pumpInMe(tester, width: 1440, _businesses(const {'w1': 'Atelier', 'w2': 'Trial'}, tests: {'w2'}));
     final trial = _chips(tester).last;
-    expect(trial.label, 'Trial · DEV');
+    expect(trial.label, 'Trial · Test');
     expect(trial.hue, isNull);
     expect(trial.icon, Icons.science_outlined);
   });

@@ -451,7 +451,7 @@
   "user.advanced.environments": "Ein Space hat zwei Seiten",
   "user.advanced.enter-environment": "Die echte oder die Testseite betreten",
   "user.advanced.test-space": "Wofür ein Testspace da ist",
-  "user.advanced.deploy-permissions": "Wer ausrollen und in die Produktion darf",
+  "user.advanced.deploy-permissions": "Wer ausrollen und auf die echte Seite darf",
   "user.advanced.deploy": "Zwischen den beiden Seiten ausrollen",
   "user.advanced.status-archive": "Status des Workspace und das Jahresarchiv",
   "user.advanced.own-server": "Einen eigenen Server betreiben",
