@@ -260,6 +260,8 @@ Future<List<Member>> workspaceMembers(Ref ref) async {
 /// Which records of the open business were joined into which, from the members the reader has. A read of the members that
 /// brings the same joinings reads nothing again.
 final joinedRecordsProvider = FutureProvider<JoinedRecords>((ref) {
+  // A change of business is said at once: the joinings of the one before are nobody's answer while the members are read.
+  currentWorkspaceId(ref).ignore();
   // As [currentWorkspacePart]: watched for a change, answered by the members' own read.
   ref.watch(workspaceMembersProvider.selectAsync((members) => members.joinedRecords)).ignore();
   return ref.read(workspaceMembersProvider.future).then((members) => members.joinedRecords)..ignore();

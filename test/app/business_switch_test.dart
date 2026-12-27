@@ -115,6 +115,7 @@ final Map<String, ProviderBase<AsyncValue<Object?>>> _followers = {
   'invoiceTransmissionsProvider': invoiceTransmissionsProvider,
   'invoicesProvider': invoicesProvider,
   'invoicingOverviewProvider': invoicingOverviewProvider,
+  'joinedRecordsProvider': joinedRecordsProvider,
   'levelBackgroundProvider': levelBackgroundProvider('level-1'),
   'levelsProvider': levelsProvider,
   'memberNamesProvider': memberNamesProvider,

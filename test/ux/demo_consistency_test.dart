@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_finances.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/seed/demo_two_records_seed.dart';
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/core/ui/loading_view.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
@@ -476,10 +477,14 @@ void main() {
         reason: 'the subscription is in the balance once, as the fee');
   });
 
-  test('every invoice names the member it belongs to', () {
+  test('every invoice names the member or customer it belongs to', () {
     final f = DemoFixture.build();
+    final names = {
+      ...f.workspaces.memberNames,
+      for (final c in demoTwiceRecords) c.subjectId: '${c.draft.firstName} ${c.draft.lastName}',
+    };
     for (final invoice in f.money.invoices) {
-      expect(invoice.memberName, f.workspaces.memberNames[invoice.memberId],
+      expect(invoice.memberName, names[invoice.memberId],
           reason: '${invoice.number} (${invoice.memberId})');
     }
   });
