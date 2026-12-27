@@ -10258,6 +10258,33 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get buildingPlaceAskBuyer =>
+      'Für ein Gebäude im Ausland kann nur einem Unternehmen eine Rechnung gestellt werden. Ist der Kunde eines, geben Sie das in seinen Angaben an';
+
+  @override
+  String get buildingPlaceAskOwes =>
+      'Bestätigen Sie, dass der Kunde die Mehrwertsteuer im Land des Gebäudes schuldet, oder ändern Sie das Land';
+
+  @override
+  String get buildingPlaceCountry => 'Land des Gebäudes';
+
+  @override
+  String get buildingPlaceNotExpected =>
+      'Das Land eines Gebäudes gehört nur zu Arbeiten an einem Gebäude oder Grundstück.';
+
+  @override
+  String get buildingPlaceOwes =>
+      'Der Kunde schuldet die Mehrwertsteuer in diesem Land';
+
+  @override
+  String get buildingPlaceOwesWhy =>
+      'Ohne diese Angabe kann keine Rechnung gestellt werden. Einem Privatkunden kann so keine Rechnung gestellt werden.';
+
+  @override
+  String get buildingPlaceUnknown =>
+      'Wählen Sie das Land des Gebäudes aus der Liste.';
+
+  @override
   String get businessActivitiesHint =>
       'Kreuzen Sie alles an, was Ihr Unternehmen gibt. Jede Aktivität wird eine Leistungskategorie mit eigenen Wörtern. Räume, Lehrkräfte und Buchungsregeln legen Sie später unter Leistungskategorien fest.';
 
@@ -39095,6 +39122,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was Sie Ihren Kundinnen und Kunden anbieten: jede Leistung, ihre Dauer und ihr Preis.';
 
   @override
+  String noVatBuildingAbroad(String country) {
+    return 'Das Gebäude steht in folgendem Land: $country. Die Steuer fällt dort an';
+  }
+
+  @override
+  String get noVatCustomerOwes => 'Der Kunde schuldet die Steuer';
+
+  @override
+  String get noVatSetOnCustomer => 'So für diesen Kunden festgelegt';
+
+  @override
   String get notFoundBody =>
       'Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.';
 
@@ -45641,6 +45679,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsFieldName => 'Bezeichnung';
+
+  @override
+  String get projectsFieldPlace => 'Ort (optional)';
 
   @override
   String get projectsFieldRole => 'Rolle';
@@ -76477,6 +76518,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get vatChangeNeedsSave =>
       'Speichern Sie den Satz zuerst; dann ändern Sie ihn per Gesetz.';
+
+  @override
+  String vatDeclAbroad(String amount) {
+    return 'Arbeiten an Gebäuden im Ausland: $amount ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld dieser Erklärung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt.';
+  }
 
   @override
   String get vatDeclAcquisitionTax => 'Bezugsteuer';

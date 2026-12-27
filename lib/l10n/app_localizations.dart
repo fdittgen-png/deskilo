@@ -15055,6 +15055,48 @@ abstract class AppLocalizations {
   /// **'The colour {color} was not applied: {pair} would be unreadable.'**
   String brandColorRefused(String color, String pair);
 
+  /// What to do about an invoice line on a building abroad for a customer who is no business; follows the number of the line
+  ///
+  /// In en, this message translates to:
+  /// **'Only a business can be invoiced for a building abroad. If the customer is one, say so in the customer’s details'**
+  String get buildingPlaceAskBuyer;
+
+  /// What to do about an invoice line on a building abroad while the switch is off; follows the number of the line
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that the customer owes the VAT in the country of the building, or change the country'**
+  String get buildingPlaceAskOwes;
+
+  /// Under the country field of work on a building, and the name of that fact in a list of changes
+  ///
+  /// In en, this message translates to:
+  /// **'Country of the building'**
+  String get buildingPlaceCountry;
+
+  /// Refusal at the kind of service: a country of a building came with another kind
+  ///
+  /// In en, this message translates to:
+  /// **'The country of a building is kept only for work on a building or land.'**
+  String get buildingPlaceNotExpected;
+
+  /// Switch below the country of a building abroad
+  ///
+  /// In en, this message translates to:
+  /// **'The customer owes the VAT in this country'**
+  String get buildingPlaceOwes;
+
+  /// Under that switch: what happens without it, and for whom it cannot be used
+  ///
+  /// In en, this message translates to:
+  /// **'Without this, no invoice can be issued. A private customer cannot be invoiced this way.'**
+  String get buildingPlaceOwesWhy;
+
+  /// Under the country field: the text in it is no country
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the country of the building from the list.'**
+  String get buildingPlaceUnknown;
+
   /// the kinds of activity ticked beside the kind of business
   ///
   /// In en, this message translates to:
@@ -59618,6 +59660,24 @@ abstract class AppLocalizations {
   /// **'What you offer your customers: each service, how long it takes and what it costs.'**
   String get noPlacesSetupServicesHint;
 
+  /// Reason in documentNoVatLine: the line is work on a building abroad
+  ///
+  /// In en, this message translates to:
+  /// **'the building stands in {country}, the VAT is owed there'**
+  String noVatBuildingAbroad(String country);
+
+  /// Reason in documentNoVatLine: reverse charge
+  ///
+  /// In en, this message translates to:
+  /// **'the customer owes the VAT'**
+  String get noVatCustomerOwes;
+
+  /// Reason in documentNoVatLine: the VAT treatment was set on the customer by hand
+  ///
+  /// In en, this message translates to:
+  /// **'set this way for this customer'**
+  String get noVatSetOnCustomer;
+
   /// #4695 says there is no page at the address shown under it
   ///
   /// In en, this message translates to:
@@ -69417,6 +69477,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get projectsFieldName;
+
+  /// Label of the field for where an event of a project takes place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get projectsFieldPlace;
 
   /// Label of the field naming a partner's role on a project.
   ///
@@ -115501,6 +115567,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save the rate first; then change it by law.'**
   String get vatChangeNeedsSave;
+
+  /// VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Work on buildings abroad: {amount} before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.'**
+  String vatDeclAbroad(String amount);
 
   /// #2360 input VAT: the note beside a return line of acquisition tax
   ///

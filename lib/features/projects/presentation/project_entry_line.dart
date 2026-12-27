@@ -20,7 +20,7 @@ import 'project_words.dart';
 /// "12 Dec 2026 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)" for [e]; [supplier] is the name of who does
 /// it, when the person may see it, and [who] says which member does it: "26 Dec 2026 · 09:00 · 1 h · Mia · done on
 /// 26 Dec 2026"; a sale with a quantity says it like the hours of a time: "4 pieces × €120.00 = €480.00". A cost from before, which holds the VAT, says so. An entry of a kind this app does not
-/// know says its day alone: what its other values mean is not known.
+/// know says its day alone; an event says its place after its hour: what its other values mean is not known.
 String projectEntryLine(
   AppLocalizations l10n,
   AppFormat format,
@@ -42,6 +42,7 @@ String projectEntryLine(
   return [
     day,
     if (e.atTime != null) projectEntryClock(calendar, e),
+    ?e.place,
     switch ((time ?? _quantityText(l10n, format, e), e.sell)) {
       (final t?, final price?) => l10n.projectsEntrySale(t, projectMoney(format, price), total(price)),
       (final t, final price) => t ?? (price == null ? null : total(price)),

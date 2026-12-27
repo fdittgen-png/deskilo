@@ -1,0 +1,13 @@
+{
+  "@@locale": "fr",
+  "buildingPlaceCountry": "Pays du bâtiment",
+  "buildingPlaceNotExpected": "Le pays d’un bâtiment ne concerne que les travaux sur un bâtiment ou un terrain.",
+  "buildingPlaceUnknown": "Choisissez le pays du bâtiment dans la liste.",
+  "buildingPlaceOwes": "Le client doit la TVA dans ce pays",
+  "buildingPlaceOwesWhy": "Sans cela, aucune facture ne peut être émise. Un client particulier ne peut pas être facturé ainsi.",
+  "buildingPlaceAskOwes": "Confirmez que le client doit la TVA dans le pays du bâtiment, ou changez de pays",
+  "buildingPlaceAskBuyer": "Seule une entreprise peut être facturée pour un bâtiment à l’étranger. Si le client en est une, indiquez-le dans sa fiche",
+  "noVatBuildingAbroad": "le bâtiment se trouve dans ce pays : {country}, la TVA y est due",
+  "noVatCustomerOwes": "le client doit la TVA",
+  "noVatSetOnCustomer": "réglé ainsi pour ce client"
+}

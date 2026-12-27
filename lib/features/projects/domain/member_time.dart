@@ -81,11 +81,15 @@ class MemberTask {
     this.doneOn,
     this.booking,
     this.removable = false,
+    this.place,
   });
 
   final String id, project, day, label;
   final int minutes;
   final DateTime? atTime;
+
+  /// Where it takes place, as it was typed; null where nobody said it.
+  final String? place;
 
   /// The day it was done; null while it is open.
   final String? doneOn;

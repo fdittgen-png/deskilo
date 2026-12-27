@@ -54,6 +54,9 @@ class TaxPointPayment {
   final int cents;
 }
 
+/// What an invoice's amounts are added up by: the rate, and whether it is work on buildings abroad, which stands apart in a return.
+typedef _Group = ({double percent, bool abroad});
+
 /// One dated amount of one invoice at one rate.
 class VatTaxPointAmount {
   const VatTaxPointAmount({
@@ -64,6 +67,7 @@ class VatTaxPointAmount {
     required this.netCents,
     required this.vatCents,
     this.atDelivery = false,
+    this.abroad = false,
   });
 
   final String invoiceId;
@@ -78,6 +82,9 @@ class VatTaxPointAmount {
   /// Whether the amount is of goods that fell due with their delivery. Only the parts ([vatTaxPointParts]) say so; in a
   /// sum per day and rate goods and services are one amount.
   final bool atDelivery;
+
+  /// Whether the amount is of work on buildings abroad, which no box of a return reads.
+  final bool abroad;
 
   /// Whether [on] lies in [start]..[end], both inclusive days.
   bool within(DateTime start, DateTime end) =>
@@ -103,16 +110,17 @@ List<VatTaxPointAmount> taxPointsOf(
 List<VatTaxPointAmount> _summed(List<VatTaxPointAmount> parts) {
   // only goods can meet another part on one day and at one rate
   if (!parts.any((p) => p.atDelivery)) return parts;
-  final sums = <(DateTime, double), VatTaxPointAmount>{};
+  final sums = <(DateTime, double, bool), VatTaxPointAmount>{};
   for (final p in parts) {
-    final before = sums[(p.on, p.percent)];
-    sums[(p.on, p.percent)] = VatTaxPointAmount(
+    final before = sums[(p.on, p.percent, p.abroad)];
+    sums[(p.on, p.percent, p.abroad)] = VatTaxPointAmount(
       invoiceId: p.invoiceId,
       on: p.on,
       percent: p.percent,
       grossCents: (before?.grossCents ?? 0) + p.grossCents,
       netCents: (before?.netCents ?? 0) + p.netCents,
       vatCents: (before?.vatCents ?? 0) + p.vatCents,
+      abroad: p.abroad,
     );
   }
   return [
@@ -140,14 +148,14 @@ List<VatTaxPointAmount> _taxPointPartsOf(
     return const [];
   }
   final declared = frozenTaxPointBasis(invoice, basis, reference: reference);
-  final gross = <double, int>{};
-  final net = <double, int>{};
+  final gross = <_Group, int>{};
+  final net = <_Group, int>{};
   for (final line in invoice.lines) {
-    gross[line.vatPercent] = (gross[line.vatPercent] ?? 0) + line.amountCents;
+    final group = (percent: line.vatPercent, abroad: line.isWorkAbroad);
+    gross[group] = (gross[group] ?? 0) + line.amountCents;
     // #4162 -- a commercial line contributes the net the server froze on
     // it, never a split recomputed from its gross; a legacy line splits.
-    net[line.vatPercent] =
-        (net[line.vatPercent] ?? 0) + line.authoritativeNetCents;
+    net[group] = (net[group] ?? 0) + line.authoritativeNetCents;
   }
   if (gross.isEmpty) return const [];
   final total = gross.values.fold(0, (s, c) => s + c);
@@ -158,8 +166,9 @@ List<VatTaxPointAmount> _taxPointPartsOf(
   final delivered = <VatTaxPointAmount>[];
   var rest = total;
   for (final due in invoice.goodsDue(issued)) {
-    gross[due.percent] = gross[due.percent]! - due.grossCents;
-    net[due.percent] = net[due.percent]! - due.netCents;
+    final group = (percent: due.percent, abroad: false);
+    gross[group] = gross[group]! - due.grossCents;
+    net[group] = net[group]! - due.netCents;
     rest -= due.grossCents;
     if (due.grossCents == 0 && due.netCents == 0) continue;
     delivered.add(
@@ -312,12 +321,14 @@ DateTime? _backstop(
 List<VatTaxPointAmount> _slices(
   String invoiceId,
   List<({DateTime on, int cents})> portions,
-  Map<double, int> gross,
-  Map<double, int> net, {
+  Map<_Group, int> gross,
+  Map<_Group, int> net, {
   required int rest,
   required int magnitude,
 }) {
-  final rates = gross.keys.toList()..sort((a, b) => b.compareTo(a));
+  // the higher rate first, and at one rate the work abroad last, as the server orders them
+  final rates = gross.keys.toList()
+    ..sort((a, b) => a.percent == b.percent ? (a.abroad ? 1 : -1) : b.percent.compareTo(a.percent));
   final widest = rates.reduce(
     (a, b) => gross[a]!.abs() >= gross[b]!.abs() ? a : b,
   );
@@ -328,7 +339,7 @@ List<VatTaxPointAmount> _slices(
   for (final portion in portions) {
     received += portion.cents;
     final complete = magnitude == 0 || received >= magnitude;
-    final cumGross = <double, int>{};
+    final cumGross = <_Group, int>{};
     if (complete) {
       cumGross.addAll(gross);
     } else {
@@ -341,7 +352,7 @@ List<VatTaxPointAmount> _slices(
       cumGross[widest] = cumGross[widest]! + (target - placed);
     }
     for (final r in rates) {
-      final cumNet = complete ? net[r]! : vatSplit(cumGross[r]!, r).netCents;
+      final cumNet = complete ? net[r]! : vatSplit(cumGross[r]!, r.percent).netCents;
       final g = cumGross[r]! - prevGross[r]!;
       final n = cumNet - prevNet[r]!;
       prevGross[r] = cumGross[r]!;
@@ -351,7 +362,8 @@ List<VatTaxPointAmount> _slices(
         VatTaxPointAmount(
           invoiceId: invoiceId,
           on: portion.on,
-          percent: r,
+          percent: r.percent,
+          abroad: r.abroad,
           grossCents: g,
           netCents: n,
           vatCents: g - n,
@@ -439,24 +451,27 @@ List<VatDeclarationLine> vatDeclarationLinesOf(
   DateTime start,
   DateTime end,
 ) {
-  final gross = <double, int>{};
-  final net = <double, int>{};
-  final count = <double, Set<String>>{};
+  final gross = <_Group, int>{};
+  final net = <_Group, int>{};
+  final count = <_Group, Set<String>>{};
   for (final a in amounts) {
     if (!a.within(start, end)) continue;
-    gross[a.percent] = (gross[a.percent] ?? 0) + a.grossCents;
-    net[a.percent] = (net[a.percent] ?? 0) + a.netCents;
-    count.putIfAbsent(a.percent, () => <String>{}).add(a.invoiceId);
+    final group = (percent: a.percent, abroad: a.abroad);
+    gross[group] = (gross[group] ?? 0) + a.grossCents;
+    net[group] = (net[group] ?? 0) + a.netCents;
+    count.putIfAbsent(group, () => <String>{}).add(a.invoiceId);
   }
-  final percents = gross.keys.toList()..sort((a, b) => b.compareTo(a));
+  final groups = gross.keys.toList()
+    ..sort((a, b) => a.percent == b.percent ? (a.abroad ? 1 : -1) : b.percent.compareTo(a.percent));
   return [
-    for (final p in percents)
+    for (final g in groups)
       VatDeclarationLine(
-        percent: p,
-        grossCents: gross[p]!,
-        netCents: net[p]!,
-        vatCents: gross[p]! - net[p]!,
-        invoiceCount: count[p]!.length,
+        percent: g.percent,
+        category: g.abroad ? vatAbroadCategory : '',
+        grossCents: gross[g]!,
+        netCents: net[g]!,
+        vatCents: gross[g]! - net[g]!,
+        invoiceCount: count[g]!.length,
       ),
   ];
 }

@@ -52,7 +52,11 @@ List<String> _lineMissing(
   return missing;
 }
 
-/// Line [n] frozen at [rate] in [currency], or the facts it lacks; a [category] the buyer decides (#4855: reverse
+/// How a line is taxed: the category its buyer or its building decides, empty for the seller's own VAT, and the country of a
+/// building abroad, empty for none.
+typedef DemoLineVat = ({String category, String place});
+
+/// Line [n] frozen at [rate] in [currency], or the facts it lacks; a category in [vat] the buyer decides (#4855: reverse
 /// charge, export, exempt) freezes it at no tax, as the issuer does.
 ({Map<String, Object?>? line, List<String> missing}) demoStandaloneLine(
   int n,
@@ -60,8 +64,9 @@ List<String> _lineMissing(
   double rate, {
   required String currency,
   required DemoInvoiceGoods? goods,
-  String category = '',
+  DemoLineVat vat = (category: '', place: ''),
 }) {
+  final (:category, :place) = vat;
   final percent = category.isEmpty ? rate : 0.0;
   final qty = parseCommercialDecimal(l.quantity);
   final price = parseCommercialDecimal(l.unitPrice, positive: false);
@@ -102,6 +107,7 @@ List<String> _lineMissing(
         'line_id': l.lineId,
         if (l.serviceId != null) 'service_id': l.serviceId,
         'sells': ?l.frozenSells,
+        if (place.isNotEmpty) 'place_country': place,
         if (l.reservationChargeId != null) 'reservation_charge_id': l.reservationChargeId,
         'quantity': qty.value!.text,
         'unit': {

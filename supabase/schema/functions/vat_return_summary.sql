@@ -120,9 +120,9 @@ AS $function$
                             j.percent desc, j.category)
                      from j), '[]'::jsonb),
          coalesce((select sum(l.net) from l
-                    where l.direction = 'output' and l.category <> 'acquisition'), 0)::int,
+                    where l.direction = 'output' and l.category not in ('acquisition', 'abroad')), 0)::int,
          coalesce((select sum(case when l.direction = 'output' then l.gross - l.net
                                    else l.net - l.gross end) from l), 0)::int,
          (select count(distinct a.invoice_id) from a
-           where a.direction = 'output' and a.category <> 'acquisition')::int;
+           where a.direction = 'output' and a.category not in ('acquisition', 'abroad'))::int;
 $function$
