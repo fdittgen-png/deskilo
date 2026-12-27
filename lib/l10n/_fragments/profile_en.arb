@@ -141,7 +141,7 @@
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseHint": "Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).",
+  "privacyEraseHint": "Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -230,7 +230,7 @@
   "@consentRetentionTitle": {
     "description": "Shown as the text in privacy policy (core)."
   },
-  "consentRetentionBody": "As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes with your last space. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.",
+  "consentRetentionBody": "As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes when nothing else of yours needs it. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.",
   "@consentRetentionBody": {
     "description": "Shown as the text in privacy policy (core)."
   },

@@ -57,15 +57,46 @@ class OrderClosedRest {
   final RestCount? count;
 }
 
+/// What closing the rest makes of the total of a sales order: as it stands, and once it holds only what was delivered.
+class OrderRestPreview {
+  const OrderRestPreview({
+    required this.revision,
+    required this.totalBefore,
+    required this.totalAfter,
+    required this.currency,
+  });
+
+  /// Reads the answer of `customer_order_rest_preview_v1`.
+  factory OrderRestPreview.fromJson(JsonReader r) => OrderRestPreview(
+    revision: r.integer('revision'),
+    totalBefore: r.integer('total_before'),
+    totalAfter: r.integer('total_after'),
+    currency: r.string('currency'),
+  );
+
+  /// The revision of the order it was worked out from.
+  final int revision;
+
+  /// The totals in minor units of [currency].
+  final int totalBefore, totalAfter;
+  final String currency;
+}
+
 /// Closes what is left to deliver of a sales order.
 abstract interface class OrderRestCloser {
+  /// What closing the rest of [orderId] at [revision] would make of its total. Nothing is kept, and it is refused as the
+  /// closing would be.
+  Future<OrderRestPreview> previewRest(String workspaceId, String orderId, {required int revision});
+
   /// Closes the rest of [orderId], read at [revision], with [reason]; the same [requestId] closes it once. From then on
-  /// the order holds what was delivered, which is what its invoice takes.
+  /// the order holds what was delivered, which is what its invoice takes. [totalMinor] is the total the person saw: when goods
+  /// left since and it is another one, the order counts as changed and nothing is closed.
   Future<void> closeRest(
     String workspaceId,
     String orderId, {
     required int revision,
     required String reason,
     required String requestId,
+    int? totalMinor,
   });
 }

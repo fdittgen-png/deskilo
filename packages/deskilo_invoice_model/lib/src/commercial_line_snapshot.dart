@@ -65,6 +65,7 @@ final class CommercialLineV1 extends CommercialLine {
     this.deposit,
     this.sells = '',
     this.placeCountry = '',
+    this.charge,
   });
 
   /// The line's own identity in its document, scoped to the seller.
@@ -84,6 +85,9 @@ final class CommercialLineV1 extends CommercialLine {
 
   /// The country the building of the line stands in, where that is another one than the seller's; empty on any other line.
   final String placeCountry;
+
+  /// What the line says of itself as a delivery charge, `{code, with}` as the server wrote it; null on a line that is none.
+  final Map<String, Object?>? charge;
   final CommercialDecimal quantity;
   final CommercialUnit unit;
   final CommercialUnitPrice unitPrice;
@@ -136,6 +140,7 @@ final class CommercialLineV1 extends CommercialLine {
     if (deposit != null) 'deposit': deposit!.raw,
     if (sells.isNotEmpty) 'sells': sells,
     if (placeCountry.isNotEmpty) 'place_country': placeCountry,
+    if (charge != null) 'charge': charge,
   };
 }
 
@@ -238,6 +243,7 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
     deposit: deposit,
     sells: _text(raw['sells']),
     placeCountry: _text(raw['place_country']),
+    charge: _map(raw['charge']),
   );
 }
 

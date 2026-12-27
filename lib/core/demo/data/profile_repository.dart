@@ -118,6 +118,10 @@ class FakeProfileRepository implements ProfileRepository {
   /// #1915 — requests filed through the fake, newest first.
   final rightsRequests = <RightsRequest>[];
 
+  /// What else of the person needs their profile when they erase in the business of an id; null where a test says it itself.
+  /// It names the other businesses the person is a member of.
+  List<String> Function(String workspaceId)? neededElsewhere;
+
   /// #1915 — what [previewMyErasure] answers.
   ErasurePreview erasurePreview = const ErasurePreview();
 
@@ -292,8 +296,13 @@ class FakeProfileRepository implements ProfileRepository {
       List.of(rightsRequests);
 
   @override
-  Future<ErasurePreview> previewMyErasure(String workspaceId) async =>
-      erasurePreview;
+  Future<ErasurePreview> previewMyErasure(String workspaceId) async {
+    final others = neededElsewhere?.call(workspaceId);
+    if (others == null) return erasurePreview;
+    final needs = [for (final name in others) ProfileNeed(ProfileNeedKind.member, business: name)];
+    final profile = [ErasureStore(store: ErasureStoreKind.profile.wire, count: 1, keptFor: needs)];
+    return erasurePreview.and(needs.isEmpty ? ErasurePreview(removed: profile) : ErasurePreview(retained: profile));
+  }
 
   @override
   Future<void> acknowledgeWorkspaceNotice(

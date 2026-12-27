@@ -102,7 +102,7 @@
   "@erasurePreviewOutside": {
     "description": "#1915 rights requests: erasurePreviewOutside"
   },
-  "erasureStoreMessages": "Messages que vous avez envoyés",
+  "erasureStoreMessages": "Messages que vous avez envoyés dans cette entreprise",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -110,7 +110,7 @@
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
-  "erasureStoreProfile": "Votre profil (si c'est votre dernière entreprise)",
+  "erasureStoreProfile": "Votre profil : nom, coordonnées, adresse, anniversaire, numéros et photo",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -206,5 +206,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "erasureProfileMember": "Vous êtes membre de {business}.",
+  "erasureProfilePaused": "Votre adhésion à {business} est en pause.",
+  "erasureProfileRequest": "Une de vos demandes d’adhésion à une entreprise attend sa réponse.",
+  "erasureProfileInvoices": "Vous avez reçu un accès à des factures.",
+  "erasureProfileOther": "Autre chose en a besoin.",
+  "erasureProfileCleared": "Le profil est effacé quand vous effacez vos données dans votre dernière entreprise et que rien d’autre n’en a besoin."
 }

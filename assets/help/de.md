@@ -2429,7 +2429,9 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
 **Gut zu wissen**
 
-- Es storniert Ihre offenen Buchungen und schwärzt Ihre Nachrichten in diesem Bereich. Ihr Profil wird geleert, wenn dies Ihr letzter Space ist; vergangene Buchungen bleiben als Belegungsnachweis des Bereichs.
+- Es storniert Ihre offenen Buchungen und löscht die Nachrichten, die Sie in diesem Betrieb gesendet haben. Nachrichten von Person zu Person außerhalb eines Betriebs bleiben, bis Sie sie löschen. Vergangene Buchungen bleiben als Belegungsnachweis des Betriebs.
+- Ihr Profil wird geleert, wenn nichts anderes von Ihnen es braucht. Es bleibt, solange Sie Mitglied in einem anderen Betrieb sind, auch wenn die Mitgliedschaft pausiert, solange eine Beitrittsanfrage auf die Antwort wartet oder solange Sie Zugang zu Rechnungen haben. Vor dem Löschen nennt die Frage, wofür es bleibt.
+- Um überall zu verschwinden, löschen Sie Ihre Daten in jedem Betrieb, auch wo Ihre Mitgliedschaft pausiert. Der letzte leert das Profil.
 - Gehören Sie zu mehreren Betrieben und verlassen einen, der nicht geöffnet ist, bleiben Sie angemeldet und in dem Betrieb, den Sie geöffnet haben. Verlassen Sie den geöffneten oder Ihren einzigen, werden Sie abgemeldet.
 - Was dieses Gerät von dem verlassenen Betrieb behalten hat, geht mit, auch eine laufende Zeitmessung und noch nicht gespeicherte Zeiten. Speichern Sie sie vorher, wenn der Betrieb sie haben soll.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
@@ -2790,15 +2792,15 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 **Schritte**
 
 1. Öffnen Sie [Meine Finanzen](app:/money) und wählen Sie **Dokumente**.
-2. Lesen Sie **Meine verhandelten Preise**: Bei **Monatsbeitrag**, **Überschreitung je halben Tag** und **Rabatt auf Zuschläge** zeigt **Tarif**, was alle zahlen, und **Meine**, was Sie zahlen.
+2. Lesen Sie **Meine verhandelten Preise**. Ihre Preise stehen in drei Gruppen: **Jeden Monat** ist, was Sie monatlich schulden, **Nur bei Nutzung** ist, was ein halber Tag über Ihren Anteil hinaus, eine Leistung, ein Paket oder ein Platz kostet und wann, **Enthalten** ist, was Sie ohne Aufpreis haben. **Meine Konditionen** druckt dieselben Gruppen; der Titel ist **Preisübersicht**, bis eine Vereinbarung bestätigt ist, danach **Vereinbarung**.
 3. Tippen Sie auf **Wer das sehen kann**, um zu erfahren, wer Ihre Preise lesen darf.
 
 **Gut zu wissen**
 
-- „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; Ihre Spalte zeigt einen Strich.
-- Gilt eine Vereinbarung, nennt die Karte den Monat, seit dem sie gilt, und der Tarifwert ist durchgestrichen.
+- „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; die Preise sind die des Workspace. **Nicht festgelegt** bedeutet, dass noch niemand diesen Preis festgelegt hat.
+- Gilt eine Vereinbarung, nennt die Karte den Tag, seit dem sie gilt, und Ihre eigenen Preise stehen anstelle des Tarifs.
 - Eine für Sie vorgeschlagene Vereinbarung wartet als „wartet auf Bestätigung“ und gilt erst nach der Bestätigung.
-- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter der Tabelle mit ihrem Monat angekündigt. Bis dahin gilt die Vereinbarung dieses Monats.
+- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter den Preisen mit ihrem Tag angekündigt. Bis dahin gelten die gezeigten Preise.
 - Eine Vereinbarung können Sie hier nicht ändern; eine Administrator:in schlägt sie vor. Siehe [Preisverhandlung](help:user.members.negotiation).
 
 **Siehe auch:** [Ihre Abrechnung lesen](help:user.money.statement)
@@ -4055,7 +4057,7 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 
 **Was noch offen ist.** Die Liste sagt bei jedem Auftrag **Teilweise geliefert** oder **Geliefert**, und der Filter **Teilweise geliefert** zeigt nur die Aufträge, die zum Teil hinausgingen. **Noch zu liefern** über der Liste macht daraus eine Reihe je Zeile, von der etwas offen ist, der früheste gewünschte Tag zuerst; tippen Sie auf eine Reihe, um den Auftrag zu öffnen. In der Demo hat Atelier Lumi, ein Kunde in einer Gruppe, sechs Tassen bestellt und vier erhalten: Zwei sind offen.
 
-**Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
+**Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Bevor Sie bestätigen, zeigt die App die Summe des Auftrags jetzt und nach dem Abschließen. Lieferkosten behalten den vereinbarten Betrag und werden neu auf die gelieferte Ware aufgeteilt. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
 
 **Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags. Die Bestätigung nennt auch den Code, den Ihr Kunde für einen Artikel verwendet: siehe [Codes der Kunden](help:user.money.customer-codes).
 
@@ -4075,6 +4077,7 @@ Sie möchten Fracht, Verpackung oder Handling auf Ihren Angeboten und Aufträgen
 **Gut zu wissen**
 
 - **MwSt. wie bei der Ware** heißt: Die Kosten haben den Satz der Ware, zu der sie gehören. Hat diese mehrere Sätze, werden die Kosten nach dem Warenwert aufgeteilt und stehen je Satz auf einer Position. Kosten mit **Ein eigener Satz** werden nie aufgeteilt.
+- Für die Umsatzsteuer gehören Lieferkosten zu der Ware, mit der sie kommen: Die Steuer entsteht am selben Tag, und die Berichte zählen sie mit ihr. Kosten mit einem eigenen Satz haben die Auswahl **Art der Kosten**. Wählen Sie **Eine eigene Leistung** nur, wenn die Ware auf Gefahr Ihres Kunden reist und Sie den Transport genau zu seinen Kosten weitergeben.
 - Lieferkosten sind eine Position wie jede andere: Sie werden mit dem Rest gedruckt, bestätigt und in Rechnung gestellt. Geliefert werden sie nie, und weder eine Preisliste noch ein Rabatt ändert sie.
 - Wo Lieferkosten gestoppt sind, sagt der Beleg, wodurch, und von Hand hinzugefügte werden beim Speichern abgelehnt. Für das ganze Unternehmen entscheidet die Einstellung **Lieferung berechnen**.
 - Ändern Sie Lieferkosten, die von selbst kommen, oder schalten Sie sie aus, übernimmt ein Entwurf das beim nächsten Speichern. Von Hand hinzugefügte behalten ihren Betrag. Ein bestätigter Auftrag behält, womit er bestätigt wurde, bis Sie ihn ändern.
@@ -7176,13 +7179,16 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 1. Schalten Sie **Standorte** in [Funktionen](app:/features) ein.
 2. Öffnen Sie [Standorte](app:/settings/sites) und tippen Sie auf **Standort hinzufügen**.
 3. Füllen Sie **Name des Standorts**, **Straße und Hausnummer**, **Postleitzahl**, **Ort** und **Land** aus. Das Formular beginnt mit der Adresse Ihres Unternehmens: Ändern Sie sie in die des Standorts. Nur der Name ist Pflicht.
-4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören.
+4. Speichern Sie und wählen Sie dann die Etagen, die dazugehören. **Ab wann?** fragt nach dem Tag, an dem die Etage wechselt; vorgegeben ist heute.
 
 **Gut zu wissen**
 
 - **Standorte** braucht keine Plätze: Auch ein Studio oder ein Laden mit einer zweiten Adresse schaltet die Funktion ein. Nur ein Unternehmen mit Plätzen hat Ebenen zu wählen.
 - Der Standardstandort trägt die Adresse des Workspace. Der Heimatstandort eines Mitglieds ist die Adresse auf seinen Dokumenten.
 - Eine Etage bleibt an ihrem Standort, wenn sonst zwei laufende Mietverträge denselben Ort umfassen würden. Geben Sie dem Ort zuerst in einem der Verträge einen letzten Tag: siehe [Die Orte, die zu einem Mietvertrag gehören](help:user.money.purchases.lease.places).
+- Was vor diesem Tag war, bleibt beim alten Standort: seine Kosten und seine Buchungen. **Frühere Standorte** unter der Etage nennt jeden mit seinen Tagen.
+- Eine Etage wechselt heute oder an einem vergangenen Tag, nie in einen abgeschlossenen Zeitraum der Bücher. Die Ablehnung nennt den ersten offenen Tag.
+- **Bekannt seit** heißt, dass der Standort vor diesem Tag nicht festgehalten wurde. Kosten eines früheren Tages stehen beim ersten bekannten Standort.
 - **Diesen Standort löschen** schickt seine Etagen und Mitglieder zurück an den Standardstandort.
 - Ein Standort, der eine eigene juristische Person ist, kann seine eigene Registrierung und Umsatzsteuernummer tragen.
 
@@ -7349,7 +7355,7 @@ Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitgl
 1. Öffnen Sie einen der beiden: seine [Mitgliederseite](help:user.members.page) oder seinen Eintrag unter den [Rechnungskunden](help:user.money.customers.billing). Wählen Sie unter **Doppelt vorhanden?** die Schaltfläche **Mit einem anderen Eintrag zusammenführen**.
 2. Wählen Sie den zweiten Eintrag. Suchen können Sie unter Mitgliedern, ehemaligen Mitgliedern und Rechnungskunden; wer ein Wort des Namens teilt, steht oben.
 3. Lesen Sie **Worin sich die beiden unterscheiden**. Verglichen werden Name, Firma, Anschrift, Land, USt-IdNr., Registernummer, E-Mail-Adresse, Telefonnummer und Zahlungsart. Was Sie nicht lesen dürfen, wird genannt, aber nicht gezeigt.
-4. Wählen Sie unter **Welcher Eintrag bleibt?**. Dieser Eintrag behält seine eigenen Angaben. Der andere geht in ihm auf und behält seine Angaben ebenfalls: Nichts darin wird gelöscht.
+4. Wählen Sie unter **Welcher Eintrag bleibt?**. Dieser Eintrag behält seine eigenen Angaben. Der andere geht in ihm auf und behält seine Angaben ebenfalls: Nichts darin wird gelöscht. Eine USt-IdNr. oder Registernummer, die dem bleibenden Eintrag fehlt, wird vom anderen übernommen. Hat der bleibende eine Anmeldung und keine Rechnungsangaben, bleibt die Nummer, wo sie ist: Nur diese Person füllt ihr Profil aus. Das Trennen nimmt sie wieder heraus, außer sie wurde seitdem geändert.
 5. Lesen Sie **Was geschieht** und wählen Sie dann **Zusammenführen**. Der Eintrag, der bleibt, öffnet sich, mit einer Zeile für den, der in ihm aufgegangen ist.
 
 **Was wechselt.** Was noch bevorsteht, geht an den Eintrag, der bleibt: kommende Stunden, Kurse mit kommenden Stunden, Karten mit übrigen Stunden, laufende Abos, gebuchte Plätze, Entwürfe von Rechnungen, Angeboten und Aufträgen, dazu Kontaktpersonen, weitere Adressen und Artikelnummern.
@@ -8347,6 +8353,7 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 Sie verkaufen in Frankreich Waren und Dienstleistungen und möchten wissen, in welchem Monat die Umsatzsteuer jeweils entsteht. Es sind zwei verschiedene Tage, auch wenn eine Rechnung beides enthält:
 
 - Waren: mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist.
+- Lieferkosten: mit der Ware, zu der sie gehören, außer sie sind **Eine eigene Leistung**: siehe [Lieferkosten](help:user.money.delivery-charges).
 - Dienstleistungen: mit der Zahlung. Ist ein Teil der Rechnung bezahlt, zählt er für die Dienstleistungen nach ihrem Anteil daran.
 - Eine Anzahlung: mit ihrer Zahlung, auch bei Waren.
 

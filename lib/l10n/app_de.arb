@@ -5868,6 +5868,11 @@
   "chargeCodeStale": "Diese Lieferkosten wurden seit dem Öffnen geändert. Schließen und öffnen Sie sie erneut; es wurde nichts gespeichert.",
   "chargeCodeVat": "MwSt.",
   "chargeCodeVatOwn": "Ein eigener Satz",
+  "chargeCodeWith": "Art der Kosten",
+  "chargeCodeWithGoods": "Gehört zur Ware",
+  "chargeCodeWithHint": "Eine eigene Leistung sind sie, wenn die Ware auf Gefahr des Kunden reist und Sie den Transport genau zu seinen Kosten weitergeben. Ihre MwSt. wartet dann auf die Zahlung, wo die MwSt. auf Leistungen das tut.",
+  "chargeCodeWithInvalid": "Wählen Sie, ob die Kosten zur Ware gehören oder eine eigene Leistung sind.",
+  "chargeCodeWithService": "Eine eigene Leistung",
   "chargeCodesEmpty": "Noch keine Lieferkosten.",
   "chargeCodesSubtitle": "Fracht, Verpackung und Handling, die auf Ihren Angeboten und Aufträgen stehen können",
   "chromeChipWithHint": "{label}, {hint}",
@@ -6275,7 +6280,7 @@
   "consentPushTitle": "Push-Benachrichtigungen",
   "consentReadInHelp": "In der Hilfe lesen",
   "consentReadOnWiki": "Im Online-Handbuch lesen",
-  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht mit Ihrem letzten Space. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
+  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht, sobald nichts anderes von Ihnen es noch braucht. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
   "consentRetentionTitle": "Wie lange",
   "consentReviewBody": "Dieser Text bleibt in Einstellungen → Datenschutz & Daten, in der App-Hilfe (Datenschutz) und im Online-Benutzerhandbuch verfügbar. Eine Änderung des Textes fragt erneut nach Ihrer Zustimmung.",
   "consentReviewHint": "Der Text, den Sie akzeptiert haben, mit Datum — jederzeit nachlesbar.",
@@ -10097,6 +10102,12 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureProfileCleared": "Das Profil wird geleert, wenn Sie Ihre Daten in Ihrem letzten Betrieb löschen und nichts anderes es braucht.",
+  "erasureProfileInvoices": "Sie haben einen Zugang zu Rechnungen erhalten.",
+  "erasureProfileMember": "Sie sind Mitglied bei {business}.",
+  "erasureProfileOther": "Etwas anderes von Ihnen braucht es.",
+  "erasureProfilePaused": "Ihre Mitgliedschaft bei {business} pausiert.",
+  "erasureProfileRequest": "Eine Ihrer Beitrittsanfragen an einen Betrieb wartet auf die Antwort.",
   "erasureStoreAbsences": "Ihre Abwesenheiten und Anträge auf freie Zeit",
   "erasureStoreAccounts": "Rechnungen und Buchungen — Buchhaltungsbelege, für die gesetzliche Frist aufbewahrt; ausgestellte Dokumente werden nicht geändert",
   "@erasureStoreAccounts": {
@@ -10125,7 +10136,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreMessages": "Von Ihnen gesendete Nachrichten",
+  "erasureStoreMessages": "In diesem Betrieb von Ihnen gesendete Nachrichten",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -10141,7 +10152,7 @@
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Betrieb ist)",
+  "erasureStoreProfile": "Ihr Profil: Name, Kontaktdaten, Adresse, Geburtstag, Nummern und Foto",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -12728,6 +12739,17 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "floorSiteBetween": "{site}, {from} bis {to}",
+  "floorSiteDayAhead": "Eine Etage zieht heute um oder an einem vergangenen Tag. Wählen Sie einen früheren Tag.",
+  "floorSiteDayClosed": "Die Bücher sind für diesen Tag geschlossen. Der erste offene Tag ist der {day}.",
+  "floorSiteDayMissing": "Sagen Sie, ab welchem Tag.",
+  "floorSiteEarlier": "Frühere Standorte",
+  "floorSiteFrom": "Ab wann?",
+  "floorSiteFromHelp": "Was vor diesem Tag war, bleibt beim alten Standort: seine Kosten und seine Buchungen.",
+  "floorSiteKnownFrom": "Bekannt seit {day}. Der Standort vor diesem Tag wurde nicht festgehalten.",
+  "floorSiteMoveFailed": "Die Etage wurde nicht verschoben. Versuchen Sie es erneut.",
+  "floorSiteMoveTitle": "{floor} zieht um zu {site}",
+  "floorSiteUntil": "{site}, bis {to}",
   "foreignSiteInvoicesEmpty": "Von einem solchen Standort wurde keine Rechnung ausgestellt.",
   "@foreignSiteInvoicesEmpty": {
     "description": "That list when it is empty"
@@ -20497,17 +20519,14 @@
   "@navigationTitle": {
     "description": "#969 navigation style: navigationTitle"
   },
-  "negotiationActiveSince": "Ihre Konditionen gelten seit {month}.",
   "negotiationAddService": "Leistung hinzufügen",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"
   },
   "negotiationCardTitle": "Meine verhandelten Preise",
-  "negotiationDefaultColumn": "Tarif",
   "negotiationDiscount": "Rabatt auf Zuschläge",
   "negotiationFee": "Monatsbeitrag",
   "negotiationKeepCurrent": "Aktuelle behalten",
-  "negotiationMineColumn": "Meine",
   "negotiationNewDiscount": "Neuer Rabatt",
   "@negotiationNewDiscount": {
     "description": "price table of a proposal: the field with the proposed discount in percent"
@@ -20516,7 +20535,6 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
-  "negotiationNextFrom": "Neue Konditionen sind bestätigt und beginnen im {month}.",
   "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
   "negotiationNothingDiffers": "Noch weicht nichts vom Tarif ab.",
   "@negotiationNothingDiffers": {
@@ -21105,6 +21123,9 @@
   "orderRestRefusedNothingLeft": "Alles ist vollständig: Es gibt keinen Rest zum Abschließen.",
   "orderRestRefusedNothingReceived": "Es ist noch nichts angekommen. Stornieren Sie stattdessen die Bestellung.",
   "orderRestStale": "Der Auftrag hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen Stand zu sehen.",
+  "orderRestTotalAfter": "Summe nach dem Abschließen: {amount}",
+  "orderRestTotalChanged": "Der Auftrag hat sich inzwischen geändert, deshalb wurde nichts abgeschlossen. Prüfen Sie die neue Summe und bestätigen Sie noch einmal.",
+  "orderRestTotalNow": "Summe des Auftrags jetzt: {amount}",
   "orderReturnExceeds": "Eine Rücksendung nimmt nur Positionen des zurückgegebenen Auftrags zurück und nicht mehr, als geliefert und noch nicht zurückgegeben wurde.",
   "orderReturnNotMoved": "Ein Rücksendeauftrag ist nur ein Beleg: Auf ihn wird keine Ware geliefert und er wird nicht berechnet.",
   "orderReturnsField": "Zurückgegebener Auftrag",
@@ -21460,6 +21481,28 @@
       }
     }
   },
+  "ownPricesAgreement": "Vereinbarung",
+  "ownPricesAsOf": "Preise vom {day}.",
+  "ownPricesDiscount": "Ein Rabatt von {rate} auf Plätze und Zubehör ist schon abgezogen.",
+  "ownPricesEveryMonth": "Jeden Monat",
+  "ownPricesFree": "Kostenlos",
+  "ownPricesHalfDays": "{count, plural, one{1 halber Tag im {month} ({share} der offenen Tage)} other{{count} halbe Tage im {month} ({share} der offenen Tage)}}",
+  "ownPricesIncluded": "Enthalten",
+  "ownPricesNext": "Eine neue Vereinbarung ist bestätigt und gilt ab dem {day}.",
+  "ownPricesNotRead": "Das Dokument wurde nicht erstellt: Die Preise dieses Mitglieds konnten nicht gelesen werden.",
+  "ownPricesNotSet": "Nicht festgelegt",
+  "ownPricesOnUse": "Nur bei Nutzung",
+  "ownPricesOverview": "Preisübersicht",
+  "ownPricesPlaces": "Buchung im Ganzen: {names}",
+  "ownPricesSince": "Diese Preise gelten seit dem {day}.",
+  "ownPricesWhenAccessory": "je halber Tag an einem Platz, der es hat",
+  "ownPricesWhenExtra": "je halber Tag über die enthaltenen hinaus",
+  "ownPricesWhenPackage": "{days, plural, one{für 1 Tag, beim Kauf} other{für {days} Tage, beim Kauf}}",
+  "ownPricesWhenPlace": "je halber Tag, im Ganzen gebucht",
+  "ownPricesWhenService": "jedes Mal, wenn Sie es nehmen",
+  "ownPricesWithSalesTax": "Die Preise enthalten die Verkaufssteuer.",
+  "ownPricesWithVat": "Die Preise enthalten die Mehrwertsteuer.",
+  "ownPricesWithoutVat": "Es wird keine Mehrwertsteuer berechnet.",
   "partialDeliveryAllow": "Erlaubt",
   "partialDeliveryField": "Teillieferung",
   "partialDeliveryInherit": "Übernommen",
@@ -22862,7 +22905,7 @@
       }
     }
   },
-  "privacyEraseHint": "Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
+  "privacyEraseHint": "Storniert Ihre Buchungen, löscht Ihre Nachrichten dort und leert Ihr Profil, wenn nichts anderes von Ihnen es braucht. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -25109,6 +25152,7 @@
   "recordHoldsOldServer": "Aufbewahrungssperren und das Zuweisen einer Richtlinie stehen hier nicht bereit: Der Server des Unternehmens muss zuerst aktualisiert werden.",
   "recordHoldsTitle": "Aufbewahrungssperren",
   "recordJoinAccessEnds": "Hat jemand Zugang zu den Rechnungen von {name} bekommen, endet dieser Zugang.",
+  "recordJoinApart": "Bleibt bei dem Eintrag, der geht: {fields}. Der bleibende hat eine Anmeldung, und nur diese Person füllt ihr Profil aus.",
   "recordJoinChanged": "Einer der Einträge wurde inzwischen geändert. So sind sie jetzt: Prüfen Sie sie und führen Sie sie noch einmal zusammen.",
   "recordJoinChooseOther": "Anderen Eintrag wählen",
   "recordJoinChooseTitle": "Welcher Eintrag ist auch {name}?",
@@ -25151,7 +25195,7 @@
   "recordJoinReasonBothLogin": "Beide haben eine eigene Anmeldung. Zwei Anmeldungen lassen sich nicht zu einer machen, die beiden bleiben getrennt.",
   "recordJoinReasonClientRecord": "Einer der beiden hat Klientenakten, die Sie nicht lesen dürfen. Bitten Sie jemanden, der es darf.",
   "recordJoinReasonDecisionOpen": "Eine Anfrage des Eintrags, der aufgeht, wartet auf eine Entscheidung. Entscheiden Sie zuerst.",
-  "recordJoinReasonDetailsNotSeen": "Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.",
+  "recordJoinReasonDetailsNotSeen": "Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie einen Inhaber oder jemanden, der beide Einträge ganz sieht.",
   "recordJoinReasonHireOpen": "Der Eintrag, der aufgeht, hat einen Raum für einen kommenden Tag gemietet. Warten Sie, bis er vorbei ist, oder stornieren Sie die Miete.",
   "recordJoinReasonJoined": "Einer der beiden ist schon mit einem anderen Eintrag zusammengeführt. Wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.",
   "recordJoinReasonLegalHold": "Etwas in einem der Einträge muss von Gesetzes wegen unverändert bleiben. Diese Sperre muss zuerst enden.",
@@ -25174,6 +25218,7 @@
   "recordJoinRefused": "{name} kann so nicht bleiben:",
   "recordJoinSame": "Beide Einträge enthalten dieselben Angaben.",
   "recordJoinSearch": "Name oder Nummer suchen",
+  "recordJoinTakes": "Aus dem Eintrag übernommen, der geht, weil der bleibende keine Angabe hat: {fields}.",
   "recordJoinTitle": "Zwei Einträge zusammenführen",
   "recordJoinUsed": "{table, select, session_entitlements{eine Karte} session_bookings{eine Kursbuchung} session_enrolments{ein Kurs} session_subscriptions{ein Abo} reservations{ein gebuchter Platz} standalone_invoice_drafts{ein Rechnungsentwurf} customer_quotes{ein Angebot} customer_orders{ein Auftrag} customer_contacts{eine Kontaktperson} customer_addresses{eine Adresse} customer_item_codes{eine Artikelnummer} other{etwas anderes}}",
   "recordJoinWhatHappens": "Was geschieht",
@@ -26732,6 +26777,7 @@
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"
   },
+  "reportFieldMeaningDocumentTitle": "Titel der Preise eines Mitglieds: Vereinbarung, sobald eine bestätigt ist, davor Preisübersicht",
   "reportFieldMeaningDueDate": "Das Fälligkeitsdatum",
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
@@ -26756,6 +26802,7 @@
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"
   },
+  "reportFieldMeaningIncludedItems": "Was für das Mitglied enthalten ist, je eine Zeile",
   "reportFieldMeaningInsurance": "Der Hinweis zur Berufshaftpflicht",
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
@@ -26785,10 +26832,12 @@
   "@reportFieldMeaningMember": {
     "description": "#966 report guide: meaning of member"
   },
+  "reportFieldMeaningMonthlyPrices": "Was das Mitglied jeden Monat schuldet, je eine Zeile",
   "reportFieldMeaningNetTotal": "Die Summe ohne MwSt.",
   "@reportFieldMeaningNetTotal": {
     "description": "#966 report guide: meaning of net_total"
   },
+  "reportFieldMeaningNextTerms": "Die bestätigte Vereinbarung, die noch nicht begonnen hat",
   "reportFieldMeaningNumber": "Die Nummer des Dokuments",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
@@ -26845,6 +26894,7 @@
   "@reportFieldMeaningPeriodYear": {
     "description": "#1002 report placeholders: reportFieldMeaningPeriodYear"
   },
+  "reportFieldMeaningPriceBasis": "Ob die Preise Steuer enthalten",
   "reportFieldMeaningProforma": "Wahr auf einer Proforma",
   "@reportFieldMeaningProforma": {
     "description": "#966 report guide: meaning of proforma"
@@ -26989,6 +27039,8 @@
   "@reportFieldMeaningTaxRules": {
     "description": "Report guide: meaning of tax_rules"
   },
+  "reportFieldMeaningTermsDiscount": "Der Rabatt der Vereinbarung, schon abgezogen",
+  "reportFieldMeaningTermsFrom": "Der Tag, ab dem die Preise eines Mitglieds gelten",
   "reportFieldMeaningTotal": "Der fällige Betrag, alles inklusive",
   "@reportFieldMeaningTotal": {
     "description": "#966 report guide: meaning of total"
@@ -27029,6 +27081,7 @@
   "@reportFieldMeaningUsageUsedHalfDays": {
     "description": "#966 report guide: meaning of usage_used_half_days"
   },
+  "reportFieldMeaningUsePrices": "Was das Mitglied nur bei Nutzung zahlt, mit Einheit und Anlass, je eine Zeile",
   "reportFieldMeaningVat": "MwSt. je Satz — eine Schleife",
   "@reportFieldMeaningVat": {
     "description": "#966 report guide: meaning of vat"

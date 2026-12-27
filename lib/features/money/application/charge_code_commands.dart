@@ -31,6 +31,7 @@ class ChargeCodeCommands {
     (DkCode.dkq06, 'code_taken') => ChargeCodeProblem.codeTaken,
     (DkCode.dkq06, 'label') => ChargeCodeProblem.labelInvalid,
     (DkCode.dkq06, 'vat_rate_id') => ChargeCodeProblem.rateMissing,
+    (DkCode.dkq06, 'vat_with') => ChargeCodeProblem.goesWithInvalid,
     (DkCode.dkq06, 'amount_minor') => ChargeCodeProblem.amountInvalid,
     (DkCode.dkq06, 'free_from_minor') => ChargeCodeProblem.freeFromInvalid,
     (DkCode.dkq01 || DkCode.dkq02, _) => ChargeCodeProblem.stale,

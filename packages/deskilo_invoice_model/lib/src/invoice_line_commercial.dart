@@ -53,8 +53,34 @@ extension InvoiceLineCommercial on InvoiceLine {
   bool get isWorkAbroad =>
       (vatCategory == uncl5305ReverseCharge || vatCategory == 'G') && (exactFacts?.placeCountry.isNotEmpty ?? false);
 
-  /// Whether the line sells goods; a line of a deposit is what the deposit is for.
+  /// Whether the line is a delivery charge that is part of the price of the goods beside it: its tax falls due with them and it is
+  /// reported with them. It is no goods line all the same: it is never delivered or returned, and its revenue stays a service's.
+  bool get chargeOfGoods => switch (switch (commercial) {
+    final CommercialLineV1 v1 => v1.charge,
+    final CommercialLineUnsupported u => u.raw['charge'],
+    null => null,
+  }) {
+    final Map<Object?, Object?> charge => charge['with'] == 'goods',
+    _ => false,
+  };
+
+  /// Whether the line sells goods; a line of a deposit is what the deposit is for. A charge that goes with goods is none.
   bool get sellsGoods => exactFacts?.supply == CommercialSupply.goods || deposit?.asksFor == 'goods';
+}
+
+/// What the lines of one invoice say together about their delivery charges.
+extension InvoiceChargesOfGoods on Iterable<InvoiceLine> {
+  /// Whether a charge among them can be part of the price of goods. It cannot where all the goods are materials of work on a
+  /// building abroad: those are part of that work. A credit note of the charge alone has no goods lines and keeps what its line
+  /// says. The server decides the same when it issues (`invoice_charges_settled`).
+  bool get chargesFollowGoods {
+    final goods = where((l) => switch (l.commercial) {
+      final CommercialLineV1 v1 => v1.supply == CommercialSupply.goods,
+      final CommercialLineUnsupported u => u.raw['supply'] == 'goods',
+      null => false,
+    });
+    return goods.isEmpty || goods.any((l) => !l.isWorkAbroad);
+  }
 }
 
 extension InvoiceLinePrinted on InvoiceLine {

@@ -2535,7 +2535,9 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 **Conviene saber**
 
-- Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
+- Cancela sus reservas abiertas y borra los mensajes que envió en este negocio. Los mensajes de persona a persona, fuera de cualquier negocio, se conservan hasta que usted los borre. Las reservas pasadas se conservan como registro de ocupación del negocio.
+- Su perfil se borra cuando nada más lo necesita. Se conserva mientras usted sea miembro de otro negocio, también si la membresía está en pausa, mientras una solicitud para unirse espere respuesta o mientras tenga acceso a facturas. Antes de borrar, la pregunta indica para qué se conserva.
+- Para desaparecer de todas partes, borre sus datos en cada negocio, también donde su membresía esté en pausa. El último borra el perfil.
 - Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
 - Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
@@ -2912,15 +2914,15 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 **Pasos**
 
 1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money) y elija **Documentos**.
-2. Lea **Mis precios negociados**: para **Cuota mensual**, **Exceso por medio día** y **Descuento en suplementos**, **Tarifa** muestra lo que paga todo el mundo y **Mía** lo que paga usted.
+2. Lea **Mis precios negociados**. Sus precios están en tres grupos: **Cada mes** es lo que debe todos los meses, **Solo si se usa** es lo que cuesta un medio día más allá de su parte, un servicio, un paquete o un puesto, y cuándo, **Incluido** es lo que tiene sin pagar más. **Mis condiciones** imprime los mismos grupos; su título es **Resumen de precios** hasta que se confirma un acuerdo, y después **Acuerdo**.
 3. Pulse **Quién puede ver esto** para saber quién puede leer sus precios.
 
 **Conviene saber**
 
-- «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
-- Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
+- «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; los precios son los del espacio. **Sin fijar** significa que nadie ha fijado aún ese precio.
+- Cuando se aplica un acuerdo, la tarjeta indica desde qué día, y sus propios precios sustituyen a la tarifa.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
-- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de los precios, con su día. Hasta entonces valen los precios mostrados.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](#negociación-de-precios).
 
 **Véase también:** [Consulte su extracto](#consulte-su-extracto)
@@ -4233,7 +4235,7 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 
 **Lo que queda.** La lista dice **Entregado en parte** o **Entregado** junto a cada pedido, y el filtro **Entregado en parte** muestra solo los pedidos que salieron en parte. **Pendiente de entrega**, encima de la lista, la convierte en una fila por línea de la que queda algo, primero el día deseado más próximo; toque una fila para abrir su pedido. En la Demo, Atelier Lumi, un cliente de un grupo, pidió seis tazas y recibió cuatro: quedan dos.
 
-**Cuando el resto ya no llega.** Un pedido confirmado y entregado en parte se puede cerrar: ábralo y elija **Cerrar el resto** en **Más**, con el motivo. El pedido dice entonces **Cerrado · 6 de 8 entregados**, sale de **Pendiente de entrega**, y su factura toma lo que se entregó. Un pedido que ya tiene factura conserva su resto. Si el cliente pagó por adelantado más de lo que cuestan los bienes entregados, la aplicación nombra la diferencia: devuélvala primero.
+**Cuando el resto ya no llega.** Un pedido confirmado y entregado en parte se puede cerrar: ábralo y elija **Cerrar el resto** en **Más**, con el motivo. El pedido dice entonces **Cerrado · 6 de 8 entregados**, sale de **Pendiente de entrega**, y su factura toma lo que se entregó. Antes de que confirme, la aplicación muestra el total del pedido, el actual y el de después del cierre. Los gastos de entrega conservan el importe acordado y se reparten de nuevo entre los bienes entregados. Un pedido que ya tiene factura conserva su resto. Si el cliente pagó por adelantado más de lo que cuestan los bienes entregados, la aplicación nombra la diferencia: devuélvala primero.
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido. La confirmación lleva también el código que su cliente da a un artículo: véase [Códigos de los clientes](#códigos-de-los-clientes).
 
@@ -4254,6 +4256,7 @@ Usted quiere el transporte, el embalaje o la manipulación en sus presupuestos y
 **Conviene saber**
 
 - **IVA como la mercancía** significa que el gasto lleva el tipo de la mercancía a la que acompaña. Si esta tiene varios tipos, el gasto se reparte según su valor y ocupa una línea por tipo. Un gasto con **Un tipo propio** nunca se reparte.
+- Para el IVA, un gasto de entrega forma parte de la mercancía a la que acompaña: se devenga el mismo día, y los informes lo cuentan con ella. Un gasto con un tipo propio tiene la opción **Tipo de gasto**. Elija **Un servicio propio** solo cuando la mercancía viaje por cuenta y riesgo del cliente y usted repercuta el transporte exactamente a su coste.
 - Un gasto es una línea como las demás: se imprime, se confirma y se factura con el resto. Nunca se entrega, y ni una lista de precios ni un descuento lo cambia.
 - Donde los gastos están detenidos, el documento dice por qué, y el que se añade a mano se rechaza al guardar. Para todo el negocio decide el ajuste **Cobrar la entrega**.
 - Cuando cambia o desactiva un gasto que se añade solo, un borrador lo recoge la próxima vez que se guarda. El añadido a mano conserva su importe. Un pedido confirmado conserva los gastos con los que se confirmó hasta que lo modifique.
@@ -7519,13 +7522,16 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 1. Active **Sedes** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features).
 2. Abra [Sedes](https://fdittgen-png.github.io/deskilo/#/settings/sites) y toque **Añadir una sede**.
 3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. El formulario empieza con la dirección de su empresa: cámbiela por la de la sede. Solo el nombre es obligatorio.
-4. Guarde y elija después las plantas que le pertenecen.
+4. Guarde y elija después las plantas que le pertenecen. **¿Desde cuándo?** pregunta el día en que la planta cambia de sede; se propone hoy.
 
 **Conviene saber**
 
 - **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
 - Una planta se queda en su sede si dos contratos de alquiler en vigor fueran a cubrir entonces el mismo lugar. Dé primero al lugar un último día en uno de los contratos: véase [Los lugares que incluye un contrato de alquiler](#los-lugares-que-incluye-un-contrato-de-alquiler).
+- Lo anterior a ese día se queda en la sede antigua: sus costes y sus reservas. **Sedes anteriores**, debajo de la planta, nombra cada una con sus días.
+- Una planta cambia de sede hoy o en un día pasado, nunca en un período cerrado de los libros. El rechazo indica el primer día abierto.
+- **Conocido desde** significa que la sede anterior a ese día no se registró. Los costes de un día anterior figuran en la primera sede conocida.
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
 
@@ -7700,7 +7706,7 @@ La misma persona o empresa está dos veces en sus listas, por ejemplo como miemb
 1. Abra una de las dos: su [ficha del miembro](#la-ficha-del-miembro) o su ficha entre los [clientes facturados](#clientes-facturados). En **¿Está dos veces?**, elija **Unir con otra ficha**.
 2. Elija la segunda ficha. Puede buscar entre los miembros, los antiguos miembros y los clientes facturados; quienes comparten una palabra del nombre aparecen primero.
 3. Lea **En qué se diferencian**. Se comparan el nombre, la empresa, la dirección, el país, el número de IVA, el número de registro, el correo electrónico, el teléfono y la forma de pago. Lo que usted no tiene derecho a leer se nombra, pero no se muestra.
-4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada.
+4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada. Un número de IVA o de registro que la ficha que se queda no tiene se toma de la otra. Si la ficha que se queda tiene acceso propio y ningún dato de facturación, el número sigue donde está: solo esa persona rellena su perfil. Al separar las fichas se retira, salvo que se haya cambiado desde entonces.
 5. Lea **Qué ocurre** y elija **Unir**. Se abre la ficha que se queda, con una línea para la que se ha unido a ella.
 
 **Lo que se traspasa.** Lo que está por venir pasa a la ficha que se queda: próximas clases, cursos con clases pendientes, bonos con sesiones restantes, suscripciones en curso, plazas reservadas, borradores de facturas, presupuestos y pedidos, y también las personas de contacto, direcciones adicionales y los códigos de artículo.
@@ -8760,6 +8766,7 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 Usted vende bienes y servicios en Francia y quiere saber en qué mes se devenga el IVA de cada uno. Siguen dos días distintos, también cuando una factura contiene ambos:
 
 - Bienes: con su entrega, aunque la factura no esté pagada.
+- Los gastos de entrega: con los bienes a los que acompañan, salvo que el gasto sea **Un servicio propio**: véase [Gastos de entrega](#gastos-de-entrega).
 - Servicios: con su cobro. El pago de una parte de la factura cuenta para los servicios según su proporción en ella.
 - Un anticipo: con su cobro, también para bienes.
 

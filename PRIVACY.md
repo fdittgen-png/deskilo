@@ -130,13 +130,22 @@ processes that payment under its own privacy policy.
 
 - You can leave a workspace at any time; the owner can pause or remove
   members.
-- **Leaving one workspace.** Your bookings there are cancelled, the
-  messages you sent are deleted, and your membership is marked exited —
-  it keeps no personal data of its own. Your ledger rows and invoices
+- **Erasing your data in one workspace.** Your open bookings there are
+  cancelled, the messages you sent in it are deleted, and your membership
+  is marked exited — it keeps no personal data of its own. If records of
+  you were joined there, the profile that workspace kept for you in them
+  is deleted too. Messages from person to person, outside any workspace,
+  stay until you delete them. Your ledger rows and invoices
   stay, because they are the workspace's accounting records and the law
   requires the community to keep them.
-- **Leaving your last workspace.** Your profile is cleared as well —
-  name, WhatsApp number, status, address, VAT id and photo.
+- **Your profile** — name, contact details, WhatsApp number, status,
+  address, birthday, VAT id, registration number and photo — is cleared
+  with it when nothing else of yours needs it. It stays while you are a
+  member of another workspace, also a paused one, while a request of
+  yours to join one waits for its answer, and while you have access to
+  invoices. The app names what it stays for before you erase.
+- **To be gone everywhere,** erase your data in each workspace, also
+  where your membership is paused. The last one clears the profile.
 - So a member of two spaces who leaves one keeps their profile, because
   the other space still needs it. Their ledger rows in the space they
   left remain readable to that space's owner, under the same accounting
@@ -148,10 +157,11 @@ processes that payment under its own privacy policy.
 
 | Data | Why it exists | Kept | When you erase |
 |---|---|---|---|
-| Profile — name, photo, WhatsApp, status, address, VAT id | to be a member of a space | while you are a member of any space | cleared when you leave your last one |
+| Profile — name, contact details, photo, WhatsApp, status, address, birthday, VAT id | to be a member of a space, or to read invoices you were given access to | while a membership (active, paused or requested) or an access to invoices needs it | cleared when nothing else needs it |
 | Membership row | your role and standing in one space | for the life of the space | marked exited; keeps no personal data |
 | Bookings | running the space | the workspace's configured booking-history limit | open ones cancelled; past ones kept as the space's occupancy record |
-| Messages you sent | conversation | until you erase | deleted |
+| Messages you sent in a space | conversation | until you erase | deleted |
+| Messages from person to person, outside any space | conversation | until you delete them | kept |
 | Ledger entries | the space's accounts | the statutory accounting period of the workspace's country | kept |
 | Invoices and credit notes | legal documents | the statutory accounting period of the workspace's country | kept, and immutable |
 | Audit and decision trail | proving who approved what | the statutory period | kept |

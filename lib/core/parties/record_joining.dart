@@ -16,23 +16,34 @@ const recordJoinKinds = {
 };
 
 /// What a joining would do, or did: [moves] by kind, and what stays with the record that goes. [invoices] is null where the
-/// reader does not see them.
+/// reader does not see them. [takes] names the numbers the record that stays has none of and takes over, [apart] those that stay
+/// with the record that goes, because an account fills its own profile; an older server names neither.
 class RecordJoinEffect {
-  const RecordJoinEffect({required this.moves, required this.invoices, required this.pastClasses});
+  const RecordJoinEffect({
+    required this.moves,
+    required this.invoices,
+    required this.pastClasses,
+    this.takes = const [],
+    this.apart = const [],
+  });
 
-  /// Reads the parts `moves` and `stay` of an answer.
+  /// Reads the parts `moves`, `stay`, `takes` and `apart` of an answer.
   factory RecordJoinEffect.fromJson(JsonReader json) {
     final stay = json.objectOrAbsent('stay');
     return RecordJoinEffect(
       moves: _counts(json.objectOrEmpty('moves')),
       invoices: stay.intOrNull('invoices'),
       pastClasses: stay.intOrAbsent('past_classes') ?? 0,
+      takes: json.strings('takes'),
+      apart: json.strings('apart'),
     );
   }
 
   final Map<String, int> moves;
   final int? invoices;
   final int pastClasses;
+  final List<String> takes;
+  final List<String> apart;
 }
 
 /// One of the two ways round: the reasons against it, what it would do, the open amounts of the record that goes by currency

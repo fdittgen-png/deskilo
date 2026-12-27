@@ -429,6 +429,54 @@ void main() {
     });
   }
 
+  /// The confirmation of the form; its press does nothing while it waits.
+  VoidCallback? confirmation(WidgetTester tester) => tester
+      .widget<ButtonStyleButton>(
+        find.descendant(
+          of: find.byKey(const ValueKey('close-rest-confirm')),
+          matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+          matchRoot: true,
+        ),
+      )
+      .onPressed;
+
+  testWidgets('the form shows the totals before the person confirms, and closes nothing when goods left meanwhile', (tester) async {
+    final orders = _sales();
+    await _openSales(tester, orders, const Size(390, 844));
+    await _tap(tester, const ValueKey('order-more'));
+    await _tap(tester, const ValueKey('order-close-rest'));
+    expect(find.text(_en.orderRestTotalNow('€96.00')), findsOneWidget);
+    expect(find.text(_en.orderRestTotalAfter('€72.00')), findsOneWidget);
+
+    // a seventh filter leaves, on another device
+    final line = orders.linesInForce(_ws, 'order-1').single.lineId!;
+    orders.deliveredOf = (_, _) => {line: _q(7)};
+    await _confirm(tester, 'Discontinued');
+    expect(find.text(_en.orderRestTotalChanged), findsOneWidget);
+    expect((await orders.orderById(_ws, 'order-1')).closed, isNull);
+    expect(find.text(_en.orderRestTotalAfter('€84.00')), findsOneWidget, reason: 'read again');
+    expect(find.text('Discontinued'), findsOneWidget, reason: 'what was typed stays');
+
+    await _tap(tester, const ValueKey('close-rest-confirm'));
+    final closed = await orders.orderById(_ws, 'order-1');
+    expect(closed.closed?.reason, 'Discontinued');
+    expect(closed.closed?.count?.done, _q(7));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('without the totals the confirmation waits, and they are read again on request', (tester) async {
+    final orders = _sales();
+    await _openSales(tester, orders, const Size(390, 844));
+    await _tap(tester, const ValueKey('order-more'));
+    orders.failNext = StateError('no connection');
+    await _tap(tester, const ValueKey('order-close-rest'));
+    expect(find.byKey(const ValueKey('close-rest-total-after')), findsNothing);
+    expect(confirmation(tester), isNull);
+    await _tap(tester, const ValueKey('close-rest-total-retry'));
+    expect(find.byKey(const ValueKey('close-rest-total-after')), findsOneWidget);
+    expect(confirmation(tester), isNotNull);
+  });
+
   testWidgets('the action is not offered where nothing came, nor without the right to write', (tester) async {
     final (nothing, suppliers) = await _purchase(received: 0);
     await _openPurchase(tester, nothing, suppliers, _desk);

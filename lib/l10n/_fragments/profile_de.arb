@@ -58,7 +58,7 @@
   "@privacyErase": {
     "description": "#719 - privacy & data"
   },
-  "privacyEraseHint": "Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
+  "privacyEraseHint": "Storniert Ihre Buchungen, löscht Ihre Nachrichten dort und leert Ihr Profil, wenn nichts anderes von Ihnen es braucht. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -102,7 +102,7 @@
   "consentControllerTitle": "Wer verantwortlich ist",
   "consentControllerBody": "Jeder Space wird von seinem Inhaber betrieben — Ihrer Gemeinschaft —, der Mitglieder, Preise und Zahlungsanbieter bestimmt. Jeder Server wird von seinem Betreiber betrieben: der gemeinsame Referenzserver von Florian Dittgen (Deutschland), der eigene Server einer Gemeinschaft von dem, der ihn betreibt. Die App ist freie Software (AGPL-3.0-or-later) und wird von Florian Dittgen veröffentlicht. Online-Zahlungen laufen über den vom Inhaber aktivierten Anbieter (PayPal, Stripe, Mollie, Wero) zu dessen Bedingungen.",
   "consentRetentionTitle": "Wie lange",
-  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht mit Ihrem letzten Space. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
+  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht, sobald nichts anderes von Ihnen es noch braucht. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
   "consentRightsTitle": "Ihre Rechte",
   "consentRightsBody": "Auskunft, Berichtigung, Export (Art. 20), Löschung (Art. 17) und Widerspruch — jedes ein Knopf in Einstellungen → Datenschutz & Daten. Für alles andere: fdittgen@gmail.com. Sie können diese Einwilligung jederzeit widerrufen, indem Sie den Workspace verlassen und Ihre Daten löschen.",
   "consentReviewTitle": "Jederzeit nachlesen",

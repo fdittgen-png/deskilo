@@ -301,7 +301,7 @@ class DemoFixture implements DemoSpaceParts {
       credits: credits,
       accessories: accessories,
       chargingStations: chargingStations,
-      profiles: _profilesForSpaces(listings, today),
+      profiles: _profilesForSpaces(listings, today, workspaces),
       deployments: deployments..requireDeployments = demoDeploymentsGate(workspaces),
       directory: directory,
       guests: demoGuestVisits(today),
@@ -501,8 +501,10 @@ class DemoFixture implements DemoSpaceParts {
   }
 }
 
-FakeProfileRepository _profilesForSpaces(DemoListings spaces, DateTime today) =>
-    seedDemoPhotos(seedDemoVatNumbers(demoProfiles(today: today)))..profiles.addAll([
+/// The profiles of everybody in the Demo. Whoever erases their data in one of [mine] keeps the profile for the others.
+FakeProfileRepository _profilesForSpaces(DemoListings spaces, DateTime today, FakeWorkspaceRepository mine) =>
+    seedDemoPhotos(seedDemoVatNumbers(demoProfiles(today: today)))
+    ..profiles.addAll([
       for (final p in demoSecondCast)
         if (p.userId.startsWith('user-de-'))
           Profile(id: p.userId, displayName: p.name, countryCode: 'DE'),
@@ -511,4 +513,8 @@ FakeProfileRepository _profilesForSpaces(DemoListings spaces, DateTime today) =>
       for (final (city, listing) in [(demoZurich, spaces.zurich), (demoMilan, spaces.milan)])
         ...demoCityProfiles(listing.workspaces, city.prefix),
       ...demoCityProfiles(spaces.practice.workspaces, 'practice'),
-    ]);
+    ])
+    ..neededElsewhere = (left) => [
+      for (final other in mine.workspaces)
+        if (other.id != left) other.name,
+    ];

@@ -16,17 +16,13 @@ import '../../../core/time/clock.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../events/providers/event_providers.dart';
-import '../../plan/domain/desk.dart';
 import '../../plan/domain/floor_plan.dart';
-import '../../plan/domain/office.dart';
-import '../../plan/providers/accessory_providers.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../../workspace/presentation/feature_names.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/bill_sections.dart';
 import '../domain/invoice_balance.dart';
 import '../domain/invoice_print_people.dart';
-import '../domain/package.dart';
 import '../domain/payment_term_profile.dart';
 import '../domain/report_data_bill.dart';
 import '../domain/report_data_sample.dart';
@@ -34,39 +30,14 @@ import '../domain/report_facts.dart';
 import '../domain/seller_address.dart';
 import '../domain/statement.dart';
 import '../providers/money_providers.dart';
+import '../providers/own_prices_provider.dart';
 import '../providers/payment_term_profile_providers.dart';
 import 'bill_words.dart';
 import 'document_policies.dart';
 
-AgreementFacts agreementFactsOf(WidgetRef ref) {
-  final levels = ref.read(levelsProvider).requireValue;
-  return AgreementFacts(
-    now: ref.read(clockProvider).now(),
-    workspace: ref.read(currentWorkspaceProvider).value,
-    bands: ref.read(feeBandsProvider).requireValue,
-    services: ref.read(servicesProvider).requireValue,
-    packages: (ref.read(packagesProvider).value?.where((p) => p.active) ??
-            const <Package>[])
-        .toList(),
-    levels: levels,
-    offices: [
-      for (final level in levels)
-        ...(ref.read(floorPlanProvider(level.id)).value?.offices ??
-            const <Office>[]),
-    ],
-    // #638 — DESKS are priced (0059), billed (`desk_supplement_cents`)
-    // and shown on the bill as "Desk reservations": the agreement
-    // disclosed every other scale but this one, so a member could be
-    // charged a price their own agreement never named.
-    desks: [
-      for (final level in levels)
-        ...(ref.read(floorPlanProvider(level.id)).value?.desks ??
-            const <Desk>[]),
-    ],
-    accessories: ref.read(accessoriesProvider()).requireValue,
-    association: ref.read(sellerIsAssociationProvider),
-  );
-}
+/// The agreement's facts of [memberId] as they stand now, for a preview; throws while one of its reads has not answered.
+AgreementFacts agreementFactsOf(WidgetRef ref, String memberId) =>
+    ref.read(agreementFactsProvider(memberId)).requireValue;
 
 PaymentsFacts paymentsFactsOf(WidgetRef ref, String period) => PaymentsFacts(
       now: ref.read(clockProvider).now(),
@@ -99,29 +70,17 @@ WorkspaceFacts workspaceFactsOf(WidgetRef ref, AppLocalizations l10n) {
   );
 }
 
-/// #3680 — the agreement's facts READ, for an action that prints it: each
-/// read is awaited (an auto-disposed read is not left half-loaded between a
-/// warm-up and the build), and a failed one fails the action.
-Future<AgreementFacts> readAgreementFacts(WidgetRef ref) async {
-  final levels = await ref.read(levelsProvider.future);
-  final plans = [
-    for (final level in levels) await ref.read(floorPlanProvider(level.id).future),
-  ];
-  return AgreementFacts(
-    now: ref.read(clockProvider).now(),
-    workspace: ref.read(currentWorkspaceProvider).value,
-    bands: await ref.read(feeBandsProvider.future),
-    services: await ref.read(servicesProvider.future),
-    packages: [
-      for (final p in await ref.read(packagesProvider.future))
-        if (p.active) p,
-    ],
-    levels: levels,
-    offices: [for (final plan in plans) ...plan.offices],
-    desks: [for (final plan in plans) ...plan.desks],
-    accessories: await ref.read(accessoriesProvider().future),
-    association: ref.read(sellerIsAssociationProvider),
-  );
+/// #3680 — the agreement's facts of [memberId] READ, for an action that prints it: each read is awaited, asked again when
+/// it had failed, and a failed one fails the action, so no document goes out with a price that could not be read.
+Future<AgreementFacts> readAgreementFacts(WidgetRef ref, String memberId) async {
+  final facts = agreementFactsProvider(memberId);
+  // held until it answered: a read without a listener is dropped between two of its steps
+  final held = ref.listenManual(facts, (_, _) {});
+  try {
+    return await ref.read(facts.future);
+  } finally {
+    held.close();
+  }
 }
 
 /// #3680 — the payments letter's facts READ, as [readAgreementFacts].

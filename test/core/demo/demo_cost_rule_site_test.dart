@@ -29,7 +29,7 @@ PurchaseDetail _bill(String id, DateTime day, int cents, {PurchaseKind kind = Pu
 );
 
 /// Quai has three offices on its floor; the floor Loft has one and names no site, so it belongs to Main; Vide has none.
-DemoCostAllocationRepository _repo(List<PurchaseDetail> bills) {
+DemoCostAllocationRepository _repo(List<PurchaseDetail> bills, {FakeFloorPlanRepository? floors}) {
   final purchases = FakePurchaseRepository();
   bills.forEach(purchases.add);
   Office office(String id, String level) => Office(
@@ -38,7 +38,7 @@ DemoCostAllocationRepository _repo(List<PurchaseDetail> bills) {
   );
   return DemoCostAllocationRepository(
     purchases: purchases,
-    plan: FakeFloorPlanRepository()
+    plan: (floors ?? FakeFloorPlanRepository())
       ..levels.addAll(const [
         Level(id: 'ground', workspaceId: _ws, name: 'Ground', sortOrder: 0, siteId: 'quai'),
         Level(id: 'loft', workspaceId: _ws, name: 'Loft', sortOrder: 1),
@@ -101,6 +101,21 @@ void main() {
     expect(k.placedMinor, 0, reason: 'only what a line names itself');
     final lines = await r.lines(_ws, fromMonth: '2026-03', toMonth: '2026-03', resourceKind: 'site', resourceId: 'vide');
     expect([for (final l in lines.lines) (l.outcome, l.basis, l.shareMinor)], [(AllocationOutcome.rule, 'By site', 1000)]);
+  });
+
+  test('a floor that moves leaves the costs of the days before where they were', () async {
+    final floors = FakeFloorPlanRepository()..siteToday = () => DateTime(2026, 12, 19);
+    final r = _repo([_bill('a', DateTime(2026, 3, 5), 9000), _bill('b', DateTime(2026, 7, 5), 9000)], floors: floors);
+    await _rule(r, [('site', 'quai', 1), ('site', 'vide', 1)]);
+    String sites(CostAllocationKpi k) => [for (final s in k.sites) '${s.name} ${(s.placedMinor ?? 0) + (s.resourcesMinor ?? 0)}'].join(', ');
+    final march = await _months(r, '2026-03', '2026-03');
+    await floors.setLevelSite('ground', 'vide', from: DateTime(2026, 6, 15));
+    expect(sites(await _months(r, '2026-03', '2026-03')), sites(march));
+    expect(_received(await _months(r, '2026-03', '2026-03')), _received(march));
+    expect(_received(await _months(r, '2026-07', '2026-07')), 'o-1 1500 o-2 1500 o-3 1500', reason: 'the floor stands at the other site');
+    final lines = await r.lines(_ws, fromMonth: '2026-03', toMonth: '2026-07', resourceKind: 'site', resourceId: 'vide');
+    expect({for (final l in lines.lines) l.dated.month}, {3, 7});
+    expect([for (final l in lines.lines) if (l.dated.month == 3) l.shareMinor], [4500], reason: 'its own part, no office was there');
   });
 
   test('a site nobody knows is refused', () {

@@ -95,8 +95,8 @@ List<ReportPreset> presetsForDoc(String docId, AppLocalizations l10n) {
         ReportStatementSlot() => statementPresetBands(l10n, style),
         // #494 — the further documents share the letter shape.
         ReportDocSlot(key: 'agreement') => simpleDocPresetBands(
-            l10n, style, l10n.reportDocAgreement,
-            subtitle: '{{ member }}'),
+            l10n, style, agreementTitle,
+            subtitle: '{{ member }}', content: agreementRows(l10n)),
         ReportDocSlot(key: 'payments') => defaultPaymentsBands(l10n),
         ReportDocSlot(key: 'usage') => defaultUsageBands(l10n),
         ReportDocSlot(key: 'workspace') => defaultWorkspaceBands(l10n),

@@ -2535,7 +2535,9 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 **Bon à savoir**
 
-- Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
+- Cela annule vos réservations en cours et supprime les messages que vous avez envoyés dans cette entreprise. Les messages de personne à personne, hors de toute entreprise, restent jusqu'à ce que vous les supprimiez. Les réservations passées restent comme registre d'occupation de l'entreprise.
+- Votre profil est effacé quand rien d'autre n'en a besoin. Il reste tant que vous êtes membre d'une autre entreprise, même en pause, tant qu'une demande d'adhésion attend sa réponse ou tant que vous avez accès à des factures. Avant d'effacer, la question indique pourquoi il reste.
+- Pour disparaître partout, effacez vos données dans chaque entreprise, même là où votre adhésion est en pause. La dernière efface le profil.
 - Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
 - Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
@@ -2912,15 +2914,15 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 **Étapes**
 
 1. Ouvrez [Mes finances](https://fdittgen-png.github.io/deskilo/#/money) et choisissez **Documents**.
-2. Lisez **Mes conditions négociées** : pour **Abonnement mensuel**, **Dépassement par demi-journée** et **Remise sur les suppléments**, **Tarif** indique ce que tout le monde paie et **La mienne** ce que vous payez.
+2. Lisez **Mes conditions négociées**. Vos prix se présentent en trois groupes : **Chaque mois** est ce que vous devez tous les mois, **Seulement à l’usage** est ce que coûte une demi-journée au-delà de votre part, un service, un forfait ou une place, et quand, **Compris** est ce que vous avez sans payer plus. **Mes conditions** imprime les mêmes groupes ; son titre est **Aperçu des prix** tant qu'aucun accord n'est confirmé, puis **Accord**.
 3. Touchez **Qui peut voir ceci** pour savoir qui peut lire vos prix.
 
 **Bon à savoir**
 
-- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
-- Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
+- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; les prix sont ceux de l'espace. **Non fixé** signifie que personne n'a encore fixé ce prix.
+- Quand un accord s'applique, la carte indique depuis quel jour, et vos propres prix remplacent le tarif.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
-- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous les prix, avec son jour. Jusque-là, les prix affichés s'appliquent.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](#négociation-tarifaire).
 
 **Voir aussi:** [Lire votre relevé](#lire-votre-relevé)
@@ -4233,7 +4235,7 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 
 **Ce qui reste.** La liste dit **Livrée en partie** ou **Livrée** à côté de chaque commande, et le filtre **Livrée en partie** ne montre que les commandes parties en partie. **Reste à livrer**, au-dessus de la liste, la change en une rangée par ligne dont il reste quelque chose, le jour souhaité le plus proche d'abord ; touchez une rangée pour ouvrir sa commande. Dans la Démo, Atelier Lumi, un client d'un groupe, a commandé six tasses et en a reçu quatre : il en reste deux.
 
-**Quand le reste ne viendra pas.** Une commande confirmée et livrée en partie peut être soldée : ouvrez-la et choisissez **Solder le reste** sous **Plus**, avec le motif. La commande indique alors **Soldée · 6 sur 8 livrés**, quitte **Reste à livrer**, et sa facture reprend ce qui a été livré. Une commande qui a déjà une facture garde son reste. Si le client a versé d'avance plus que le prix des biens livrés, l'application nomme la différence : remboursez-la d'abord.
+**Quand le reste ne viendra pas.** Une commande confirmée et livrée en partie peut être soldée : ouvrez-la et choisissez **Solder le reste** sous **Plus**, avec le motif. La commande indique alors **Soldée · 6 sur 8 livrés**, quitte **Reste à livrer**, et sa facture reprend ce qui a été livré. Avant que vous confirmiez, l'application montre le total de la commande, actuel et après la clôture. Les frais de livraison gardent le montant convenu et sont répartis de nouveau sur les biens livrés. Une commande qui a déjà une facture garde son reste. Si le client a versé d'avance plus que le prix des biens livrés, l'application nomme la différence : remboursez-la d'abord.
 
 **La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe. Quand un prix est inférieur au prix catalogue, celui-ci figure à côté, avec le pourcentage déduit s'il y en a un. S'il y a une remise sur la commande, elle est imprimée sous les dates de la commande. La confirmation porte aussi le code que votre client donne à un article : voir [Codes des clients](#codes-des-clients).
 
@@ -4254,6 +4256,7 @@ Vous voulez le port, l’emballage ou la manutention sur vos devis et vos comman
 **Bon à savoir**
 
 - **TVA comme les marchandises** signifie que les frais ont le taux des marchandises qu’ils accompagnent. Si celles-ci ont plusieurs taux, les frais sont répartis selon leur valeur et occupent une ligne par taux. Des frais avec **Un taux propre** ne sont jamais répartis.
+- Pour la TVA, des frais de livraison font partie des marchandises qu’ils accompagnent : leur TVA devient exigible le même jour, et les rapports les comptent avec elles. Des frais avec un taux propre ont le choix **Nature des frais**. Choisissez **Un service à part** seulement si les marchandises voyagent aux risques du client et que vous refacturez le transport exactement à son coût.
 - Les frais sont une ligne comme les autres : ils sont imprimés, confirmés et facturés avec le reste. Ils ne sont jamais livrés, et ni une liste de prix ni une remise ne les change.
 - Là où les frais sont bloqués, le document dit par quoi, et ceux ajoutés à la main sont refusés à l’enregistrement. Pour toute l’entreprise, c’est le réglage **Facturer la livraison** qui décide.
 - Quand vous modifiez ou désactivez des frais qui s’ajoutent tout seuls, un brouillon en tient compte au prochain enregistrement. Ceux ajoutés à la main gardent leur montant. Une commande confirmée garde ceux avec lesquels elle a été confirmée jusqu’à ce que vous la modifiiez.
@@ -7519,13 +7522,16 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 1. Activez **Sites** dans [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features).
 2. Ouvrez [Sites](https://fdittgen-png.github.io/deskilo/#/settings/sites) et touchez **Ajouter un site**.
 3. Remplissez **Nom du site**, **Rue et numéro**, **Code postal**, **Ville** et **Pays**. Le formulaire commence par l'adresse de votre entreprise : remplacez-la par celle du site. Seul le nom est obligatoire.
-4. Enregistrez, puis choisissez les étages qui en font partie.
+4. Enregistrez, puis choisissez les étages qui en font partie. **À partir de quand ?** demande le jour où l'étage change de site ; aujourd'hui est proposé.
 
 **Bon à savoir**
 
 - **Sites** n’a pas besoin de places : un studio ou un commerce qui a une deuxième adresse l’active aussi. Seule une activité avec des places a des niveaux à choisir.
 - Le site par défaut porte l'adresse de l'espace. Le site d'attache d'un membre est l'adresse figurant sur ses documents.
 - Un étage reste sur son site si deux baux en cours devaient alors couvrir le même lieu. Donnez d'abord au lieu un dernier jour dans l'un des baux : voir [Les lieux couverts par un bail](#les-lieux-couverts-par-un-bail).
+- Ce qui précède ce jour reste à l'ancien site : ses coûts et ses réservations. **Sites précédents**, sous l'étage, nomme chacun avec ses jours.
+- Un étage change de site aujourd'hui ou à un jour passé, jamais dans une période close des livres. Le refus indique le premier jour ouvert.
+- **Connu depuis** signifie que le site d'avant ce jour n'a pas été enregistré. Les coûts d'un jour antérieur figurent au premier site connu.
 - **Supprimer ce site** renvoie ses étages et ses membres au site par défaut.
 - Un site qui est sa propre entité juridique peut porter son propre numéro d'immatriculation et de TVA.
 
@@ -7700,7 +7706,7 @@ La même personne ou société figure deux fois dans vos listes, par exemple com
 1. Ouvrez l'une des deux : sa [page de membre](#la-page-du-membre), ou sa fiche parmi les [clients facturés](#clients-facturés). Sous **En double ?**, choisissez **Réunir avec une autre fiche**.
 2. Choisissez la seconde fiche. Vous pouvez chercher parmi les membres, les anciens membres et les clients facturés ; ceux qui partagent un mot du nom viennent en premier.
 3. Lisez **Ce qui diffère entre les deux**. Le nom, la société, l'adresse, le pays, le numéro de TVA, le numéro d'immatriculation, l'adresse e-mail, le téléphone et le moyen de paiement sont comparés. Ce que vous n'avez pas le droit de lire est nommé, mais pas montré.
-4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé.
+4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé. Un numéro de TVA ou d'immatriculation que la fiche qui reste n'a pas est repris de l'autre. Si la fiche qui reste a sa propre connexion et aucune donnée de facturation, le numéro reste où il est : seule cette personne remplit son profil. La séparation le retire, sauf s'il a été modifié depuis.
 5. Lisez **Ce qui se passe**, puis choisissez **Réunir**. La fiche qui reste s'ouvre, avec une ligne pour celle qui y a été intégrée.
 
 **Ce qui est transféré.** Ce qui est à venir passe à la fiche qui reste : cours à venir, cycles qui ont encore des cours, cartes avec des séances restantes, abonnements en cours, places réservées, brouillons de factures, de devis et de commandes, ainsi que les contacts, les autres adresses et les codes d'article.
@@ -8760,6 +8766,7 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 Vous vendez des biens et des services en France et vous voulez savoir quel mois la TVA de chacun devient exigible. Ils suivent deux jours différents, même quand une facture contient les deux :
 
 - Les biens : à leur livraison, même si la facture n'est pas payée.
+- Les frais de livraison : avec les biens qu'ils accompagnent, sauf si les frais sont **Un service à part** : voir [Frais de livraison](#frais-de-livraison).
 - Les services : à leur encaissement. Le paiement d'une partie de la facture compte pour les services selon leur part dans celle-ci.
 - Un acompte : à son encaissement, même pour des biens.
 
