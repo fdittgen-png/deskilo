@@ -917,6 +917,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindSupplierBill => 'Supplier bill';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Bill withdrawn, replaced by invoice';
+
+  @override
   String get acctKindSupplierCreditNote => 'Supplier credit note';
 
   @override
@@ -7889,6 +7893,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String billStateSupplierOwes(String amount) {
     return 'the supplier owes $amount';
+  }
+
+  @override
+  String get billStateWithdrawn => 'Withdrawn: replaced by an invoice';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Withdrawn: replaced by invoice $reference';
   }
 
   @override
@@ -47069,6 +47081,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseUnverified => 'Unverified (filed before purchases)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'The supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'On $day the supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'The withdrawn bill';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'The invoice that replaced it';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Invoice $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal => 'The withdrawal in the books';
+
+  @override
   String get purchasesAddBill => 'Add supplier bill';
 
   @override
@@ -47238,6 +47273,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Member receipt';
+
+  @override
+  String get purchasesKindWithdrawal => 'Withdrawal of a bill';
 
   @override
   String get purchasesLegacyTag =>
@@ -50458,7 +50496,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice';
+      'A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50521,6 +50559,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'This is no longer here. Open the fees again and choose once more';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -56576,6 +56618,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionFeeEveryService => 'Every service';
 
   @override
+  String get sessionFeeExchangeAhead =>
+      'If you link the supplier\'s invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'This invoice still has to be approved before it is owed.';
+
+  @override
   String sessionFeeFrom(String day) {
     return 'from $day';
   }
@@ -56668,6 +56722,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionFeeNoneYet(String month) {
     return 'No statement was made for $month yet. It lists every session the teachers gave, with its fee.';
   }
+
+  @override
+  String get sessionFeeOnConfirmScope =>
+      'This holds for everybody who teaches through this supplier';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'When a statement of this supplier is confirmed';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not';
 
   @override
   String get sessionFeeOpenRoster => 'Open the attendance';
@@ -63795,6 +63861,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'billRejected': 'Bill rejected',
       'holdReleased': 'Held bill released',
       'creditApplied': 'Credit note applied',
+      'billWithdrawn': 'Bill withdrawn for the invoice',
       'claimOffset': 'Own reimbursement offset',
       'claimPaid': 'Own reimbursement paid',
       'paymentReversed': 'Payment of own reimbursement reversed',

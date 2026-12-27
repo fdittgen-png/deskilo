@@ -31,7 +31,7 @@ PurchaseDetail demoWithNoteLinks(DemoPurchaseBook b, PurchaseDetail d, {CreditNo
   // the oldest paper first, one without a date last
   final notes = [
     for (final n in b.held)
-      if (n.originalDocumentId == d.summary.id && n.summary.kind == PurchaseKind.creditNote) n,
+      if (n.originalDocumentId == d.summary.id && n.summary.isCreditNote) n,
   ]..sort((x, y) => (x.summary.originalDate ?? DateTime(9999)).compareTo(y.summary.originalDate ?? DateTime(9999)));
   return demoWithObligations(
     d,

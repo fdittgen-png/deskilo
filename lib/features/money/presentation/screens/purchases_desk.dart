@@ -386,8 +386,8 @@ class _PurchasesTable extends StatelessWidget {
           staysBeside: false,
           flex: 3,
           cell: (_, r) => Text(
-            r.doc.reference.isEmpty
-                ? purchaseKindLabel(l, r.doc.kind)
+            r.doc.reference.isEmpty || r.doc.withdraws
+                ? purchaseDocumentLabel(l, r.doc)
                 : r.doc.reference,
             overflow: TextOverflow.ellipsis,
           ),

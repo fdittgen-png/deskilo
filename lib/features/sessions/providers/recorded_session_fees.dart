@@ -75,6 +75,7 @@ SessionFeeStatement _statement(
   invoice: s.invoice,
   differenceMinor: s.differenceMinor,
   acceptedDifferenceMinor: s.acceptedDifferenceMinor,
+  makesBill: s.makesBill,
 );
 
 /// What the desk reads of the fees, every supplier invented under the key it has in [keys], supplier id → key.

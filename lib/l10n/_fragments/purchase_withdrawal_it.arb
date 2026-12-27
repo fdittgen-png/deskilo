@@ -1,0 +1,14 @@
+{
+  "purchasesKindWithdrawal": "Ritiro di una fattura",
+  "billStateWithdrawn": "Ritirata: sostituita da una fattura",
+  "billStateWithdrawnFor": "Ritirata: sostituita dalla fattura {reference}",
+  "purchaseWithdrawnAbout": "La fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",
+  "purchaseWithdrawnAboutOn": "Il {day} la fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",
+  "purchaseWithdrawnToInvoice": "La fattura che la sostituisce",
+  "purchaseWithdrawnToInvoiceNumber": "Fattura {reference}",
+  "purchaseWithdrawnToBill": "La fattura ritirata",
+  "purchaseWithdrawnToWithdrawal": "Il ritiro nella contabilità",
+  "sessionFeeExchangeAhead": "Se collega la fattura del fornitore, la fattura approvata viene ritirata, purché non sia stato pagato o accreditato nulla. La fattura collegata deve poi ancora essere approvata.",
+  "sessionFeeExchangeRight": "Lei non può ritirare la fattura approvata: deve collegare quella nuova chi può approvare le spese.",
+  "sessionFeeExchangeWaits": "Questa fattura deve ancora essere approvata prima di essere dovuta."
+}

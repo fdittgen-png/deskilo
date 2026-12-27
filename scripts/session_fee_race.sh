@@ -3,8 +3,10 @@
 # A teacher's fees are owed once while two people work at the same moment. pgTAP 975 runs in one transaction and cannot show
 # it; here each side is its own psql process on CI's disposable database.
 #   (C) two people confirm the same statement. The second WAITS, then answers the bill the first one made;
-#   (A) the generated bill is being approved while the teacher's invoice is linked. The link WAITS, then files the invoice as
-#       the evidence of the approved bill, which stays the one that is owed;
+#   (A) the generated bill is being approved while the teacher's invoice is linked. The link WAITS, then withdraws the bill,
+#       which nobody paid: the invoice is what is owed once it is approved;
+#   (P) the approved bill is being paid in part while the invoice is linked. The link WAITS, then files the invoice as the
+#       evidence of the bill, which stays the one that is owed;
 #   (I) the invoice is being linked while the generated bill is approved. The approval WAITS, then is refused: the bill was
 #       withdrawn, and the invoice is what is owed once it is approved.
 # A holder that never took its lock, or a contender that never waited, fails the script: nothing here can pass empty.
@@ -14,6 +16,7 @@ url=${1:?usage: session_fee_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
 ws=$(uid); owner=$(uid); second=$(uid); service=$(uid)
 emil=$(uid); emil_contract=$(uid); emil_supplier=$(uid); noor=$(uid); noor_contract=$(uid); noor_supplier=$(uid)
+iva=$(uid); iva_contract=$(uid); iva_supplier=$(uid)
 scratch=$(mktemp -d)
 cleanup() {
   local original_status=$?
@@ -36,25 +39,27 @@ values ('$ws', 'Fee race', 'FR', 'EUR', 'Europe/Paris', '$owner',
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
 values ('$ws', '$owner', true, true, 'active'), ('$ws', '$second', false, true, 'active');
 insert into public.suppliers (id, workspace_id, supplier_number, name)
-values ('$emil_supplier', '$ws', '1', 'Emil Massage'), ('$noor_supplier', '$ws', '2', 'Noor Yoga');
+values ('$emil_supplier', '$ws', '1', 'Emil Massage'), ('$noor_supplier', '$ws', '2', 'Noor Yoga'), ('$iva_supplier', '$ws', '3', 'Iva Pilates');
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery)
 values ('$service', '$ws', 'Massage', 6000, 60, 'class', 10, 'online');
-insert into public.session_practitioners (id, workspace_id, display_name) values ('$emil', '$ws', 'Emil'), ('$noor', '$ws', 'Noor');
+insert into public.session_practitioners (id, workspace_id, display_name) values ('$emil', '$ws', 'Emil'), ('$noor', '$ws', 'Noor'), ('$iva', '$ws', 'Iva');
 insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id)
-values ('$ws', '$emil', '$service'), ('$ws', '$noor', '$service');
+values ('$ws', '$emil', '$service'), ('$ws', '$noor', '$service'), ('$ws', '$iva', '$service');
 -- a contract and its supplier are written together: the link is checked when the transaction ends
 begin;
 insert into public.session_practitioner_engagements (id, workspace_id, practitioner_id, kind, valid_from)
-values ('$emil_contract', '$ws', '$emil', 'contractor', '2026-01-01'), ('$noor_contract', '$ws', '$noor', 'contractor', '2026-01-01');
+values ('$emil_contract', '$ws', '$emil', 'contractor', '2026-01-01'), ('$noor_contract', '$ws', '$noor', 'contractor', '2026-01-01'),
+       ('$iva_contract', '$ws', '$iva', 'contractor', '2026-01-01');
 insert into public.session_practitioner_engagement_suppliers (engagement_id, workspace_id, supplier_id)
-values ('$emil_contract', '$ws', '$emil_supplier'), ('$noor_contract', '$ws', '$noor_supplier');
+values ('$emil_contract', '$ws', '$emil_supplier'), ('$noor_contract', '$ws', '$noor_supplier'), ('$iva_contract', '$ws', '$iva_supplier');
 commit;
 insert into public.session_fee_rules (workspace_id, engagement_id, basis, amount_minor, currency, valid_from)
-values ('$ws', '$emil_contract', 'session', 2500, 'EUR', '2026-01-01'), ('$ws', '$noor_contract', 'session', 2500, 'EUR', '2026-01-01');
+values ('$ws', '$emil_contract', 'session', 2500, 'EUR', '2026-01-01'), ('$ws', '$noor_contract', 'session', 2500, 'EUR', '2026-01-01'),
+       ('$ws', '$iva_contract', 'session', 2500, 'EUR', '2026-01-01');
 -- two hours each, on the tenth and the eleventh of the month before this one
 insert into public.sessions (workspace_id, service_id, practitioner_id, starts_at, ends_at, capacity, origin, state)
 select '$ws', '$service', p.id, d.at, d.at + interval '1 hour', 10, 'single', 'completed'
-  from (values ('$emil'::uuid, 9), ('$noor'::uuid, 14)) p(id, hour)
+  from (values ('$emil'::uuid, 9), ('$noor'::uuid, 14), ('$iva'::uuid, 17)) p(id, hour)
   cross join generate_series(9, 10) n
   cross join lateral (select (date_trunc('month', now() at time zone 'Europe/Paris') - interval '1 month'
                               + make_interval(days => n, hours => p.hour)) at time zone 'Europe/Paris' as at) d;
@@ -81,8 +86,21 @@ link() { echo "select public.session_fee_statement_link_invoice_v1('$ws', '$1', 
 approve() { echo "select public.decide_purchase_v1('$ws', '$1', 1, true, '', '$(uid)')::text;"; }
 bill_of() { q "select document_id from public.session_fee_statements where id = '$1'"; }
 state_of() { q "select state from public.purchase_documents where id = '$1'"; }
-# owed SUPPLIER: how many payables the business has with that supplier, and what they come to
-owed() { q "select count(*) || ' ' || coalesce(sum(amount_cents), 0) from public.purchase_obligations where workspace_id = '$ws' and creditor_supplier_id = '$1'"; }
+# pay BILL AMOUNT: a payment on the payable of that bill
+pay() {
+  q "select format('select public.record_supplier_payment_v1(%L, %L, $2, %s, %L, current_date)::text;', workspace_id, id, revision, '$(uid)')
+       from public.purchase_obligations where purchase_id = '$1' and creditor_kind = 'supplier'"
+}
+# owed SUPPLIER: how many payables of that supplier are not given back by a credit, and what they come to; a payment does not count
+owed() {
+  q "select count(*) || ' ' || coalesce(sum(x.due), 0)
+       from (select o.amount_cents - coalesce((select sum(a.amount_cents) from public.purchase_settlement_allocations a
+                                                where a.obligation_id = o.id and a.kind = 'credit'), 0) as due
+               from public.purchase_obligations o where o.workspace_id = '$ws' and o.creditor_supplier_id = '$1') x
+      where x.due > 0"
+}
+# withdrawn BILL: the invoice an approved bill gave way to, or none
+withdrawn() { q "select coalesce((select gives_way_to::text from public.purchase_documents where original_document_id = '$1' and gives_way_to is not null), 'none')"; }
 
 wait_marker() {
   local i=0
@@ -123,7 +141,8 @@ done_ok() { wait "$2" || { echo "::error::$1 failed" >&2; cat "$scratch/$1.log" 
 
 read -r emil_statement emil_revision emil_total <<<"$(propose "$emil_supplier")"
 read -r noor_statement noor_revision noor_total <<<"$(propose "$noor_supplier")"
-expect "both statements are of two hours" "$emil_total $noor_total" "5000 5000"
+read -r iva_statement iva_revision iva_total <<<"$(propose "$iva_supplier")"
+expect "the statements are of two hours" "$emil_total $noor_total $iva_total" "5000 5000 5000"
 
 # (C) two people confirm one statement
 hold first "$(as "$owner") $(confirm "$emil_statement" "$emil_revision")"; h=$!
@@ -146,10 +165,29 @@ contend linking "$owner" "$(link "$emil_statement" "$paper")"; l=$!
 wait_lock fee-race-linking || { cat "$scratch/linking.log" >&2; exit 1; }
 touch "$scratch/go"
 done_ok approval "$h"; done_ok linking "$l"
-expect "the approved bill stays the document" "$(bill_of "$emil_statement") $(state_of "$bill")" "$bill approved"
-expect "the invoice is no bill of its own" "$(state_of "$paper")" "cancelled"
+expect "the invoice is the document, the approved bill gave way" "$(bill_of "$emil_statement") $(state_of "$bill") $(withdrawn "$bill")" "$paper approved $paper"
+expect "nothing is owed before the invoice is approved" "$(owed "$emil_supplier")" "0 0"
+ask "$owner" "public.submit_purchase_v1('$ws', '$paper', 1, '$(uid)')" >/dev/null
+ask "$second" "public.decide_purchase_v1('$ws', '$paper', 1, true, '', '$(uid)')" >/dev/null
 expect "the fees are owed once" "$(owed "$emil_supplier")" "1 5000"
-echo "approval first: the link waited and filed the invoice with the approved bill"
+echo "approval first: the link waited and withdrew the approved bill, and the invoice is what is owed"
+
+# (P) the approved bill is paid in part while the invoice is linked
+ask "$owner" "public.session_fee_statement_confirm_v1('$ws', '$iva_statement', $iva_revision, '$(uid)')" >/dev/null
+bill=$(bill_of "$iva_statement")
+ask "$second" "public.decide_purchase_v1('$ws', '$bill', 1, true, '', '$(uid)')" >/dev/null
+expect "the bill is owed" "$(owed "$iva_supplier")" "1 5000"
+paper=$(invoice "$iva_supplier" IV-1)
+hold payment "$(as "$owner") $(pay "$bill" 1000)"; h=$!
+wait_marker "$scratch/ready" || { cat "$scratch/payment.log" >&2; exit 1; }
+contend filing "$second" "$(link "$iva_statement" "$paper")"; l=$!
+wait_lock fee-race-filing || { cat "$scratch/filing.log" >&2; exit 1; }
+touch "$scratch/go"
+done_ok payment "$h"; done_ok filing "$l"
+expect "the bill with a payment stays the document" "$(bill_of "$iva_statement") $(state_of "$bill") $(withdrawn "$bill")" "$bill approved none"
+expect "the invoice is no bill of its own" "$(state_of "$paper")" "cancelled"
+expect "the fees are owed once" "$(owed "$iva_supplier")" "1 5000"
+echo "payment first: the link waited and filed the invoice with the bill that is being paid"
 
 # (I) the invoice is linked while the bill is approved
 ask "$owner" "public.session_fee_statement_confirm_v1('$ws', '$noor_statement', $noor_revision, '$(uid)')" >/dev/null

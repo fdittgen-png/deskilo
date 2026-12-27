@@ -28,12 +28,16 @@ class SessionFeeSettleList extends StatelessWidget {
   const SessionFeeSettleList({
     super.key,
     required this.workspaceId,
+    required this.supplierId,
     required this.currency,
     required this.sessions,
     required this.onSettled,
   });
 
   final String workspaceId;
+
+  /// The supplier the statement is of.
+  final String supplierId;
   final String currency;
   final List<FeeSessionToSettle> sessions;
   final Future<void> Function() onSettled;
@@ -53,6 +57,7 @@ class SessionFeeSettleList extends StatelessWidget {
             // a session two teachers gave is to settle once for each
             key: ValueKey('fee-settle-${s.sessionId}-${s.practitionerId}'),
             workspaceId: workspaceId,
+            supplierId: supplierId,
             currency: currency,
             session: s,
             onSettled: onSettled,
@@ -67,12 +72,16 @@ class _ToSettle extends ConsumerWidget {
   const _ToSettle({
     super.key,
     required this.workspaceId,
+    required this.supplierId,
     required this.currency,
     required this.session,
     required this.onSettled,
   });
 
   final String workspaceId;
+
+  /// The supplier the statement is of.
+  final String supplierId;
   final String currency;
   final FeeSessionToSettle session;
   final Future<void> Function() onSettled;
@@ -113,6 +122,7 @@ class _ToSettle extends ConsumerWidget {
       context,
       FeeRuleTarget(
         workspaceId: workspaceId,
+        supplierId: supplierId,
         engagementId: engagementId,
         practitionerId: session.practitionerId,
         currency: currency,

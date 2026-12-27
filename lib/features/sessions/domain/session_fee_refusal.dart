@@ -58,6 +58,12 @@ enum SessionFeeRefusalReason {
   approvedOtherAmount('approved_other_amount'),
   twoPayables('two_payables'),
 
+  /// The invoice would withdraw an approved bill, which only somebody who may approve expenses does.
+  withdrawalRight('withdrawal_right'),
+
+  /// What a confirmed statement does is neither writing the bill nor waiting for the invoice.
+  onConfirm('on_confirm'),
+
   /// A reason this app does not know.
   other('');
 

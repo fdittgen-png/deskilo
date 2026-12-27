@@ -16,6 +16,7 @@ String postingKindLabel(AppLocalizations l10n, PostingKind kind) =>
       PostingKind.writeOff => l10n.acctKindWriteOff,
       PostingKind.expense => l10n.acctKindExpense,
       PostingKind.supplierBill => l10n.acctKindSupplierBill,
+      PostingKind.supplierBillWithdrawn => l10n.acctKindSupplierBillWithdrawn,
       PostingKind.supplierCreditNote => l10n.acctKindSupplierCreditNote,
       PostingKind.supplierPayment => l10n.acctKindSupplierPayment,
       PostingKind.vatRelease => l10n.acctKindVatRelease,

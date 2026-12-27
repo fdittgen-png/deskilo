@@ -200,6 +200,15 @@ begin
                   'nonrecoverable_tax_cents', l.nonrecoverable_tax_cents,
                   'recognition_kind', l.recognition_kind)
                   order by l.line_no) from pln l where l.purchase_id = d.id), '[]'::jsonb))
+              || coalesce((
+                  -- both sides of a withdrawal say so, from the period of the withdrawal on: what an export of an earlier
+                  -- period was made from stays as it was
+                  select jsonb_build_object('withdrawal', jsonb_build_object('id', x.id, 'date', x.original_date, 'bill_id', x.original_document_id,
+                                            'invoice_id', x.gives_way_to, 'invoice_reference', x.original_reference))
+                    from ws, public.purchase_documents x
+                   where x.workspace_id = ws.id and x.gives_way_to is not null
+                     and x.original_document_id = case when d.gives_way_to is null then d.id else d.original_document_id end
+                     and public.purchase_day(x, ws.tz) <= p_to), '{}'::jsonb)
               order by d.id) from pur d), '[]'::jsonb),
           'totals', jsonb_build_object(
             'invoices', jsonb_build_object('count', n.inv_n,

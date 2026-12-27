@@ -59,6 +59,7 @@
   "acctKindWriteOff": "Passage en perte",
   "acctKindExpense": "Dépense",
   "acctKindSupplierBill": "Facture fournisseur",
+  "acctKindSupplierBillWithdrawn": "Pièce retirée, remplacée par la facture",
   "acctKindSupplierCreditNote": "Avoir fournisseur",
   "acctKindSupplierPayment": "Paiement fournisseur",
   "acctKindVatRelease": "TVA devenue exigible",

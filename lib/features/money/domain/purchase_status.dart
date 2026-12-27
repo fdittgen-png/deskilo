@@ -113,6 +113,9 @@ enum BillStateKind {
   /// Nothing is left, and a credit note took the last of it.
   settledByCredit,
 
+  /// The supplier's invoice took the place of a bill the app wrote; said of the bill and of the document that withdraws it.
+  withdrawn,
+
   /// Approved, while what it made the space owe is not known to the reader.
   approved,
   rejected,
@@ -136,6 +139,7 @@ class BillState {
     this.paidOn,
     this.expectedCents,
     this.supplierOwesCents = 0,
+    this.replacedBy = '',
   });
 
   final BillStateKind kind;
@@ -160,11 +164,15 @@ class BillState {
 
   /// What the supplier still owes because the credit notes took more than was left.
   final int supplierOwesCents;
+
+  /// The number of the invoice that took the place of a withdrawn bill; '' when it has none.
+  final String replacedBy;
 }
 
 /// The one state of [bill], for its page, the list and the supplier's page. [claims] is what it made the space owe; null
 /// while that is not read. [waits] names who can approve it, where the server was asked.
 BillState billStateOf(PurchaseSummary bill, List<PurchaseObligation>? claims, {DateTime? dueOn, DecisionWaits? waits}) {
+  if (bill.withdrawal case final w?) return BillState(BillStateKind.withdrawn, replacedBy: w.invoiceReference);
   if (bill.kind != PurchaseKind.bill) return const BillState(BillStateKind.otherDocument);
   return switch (bill.state) {
     PurchaseState.draft => const BillState(BillStateKind.draft),
@@ -182,6 +190,9 @@ BillState billStateOf(PurchaseSummary bill, List<PurchaseObligation>? claims, {D
 /// The state of an approved bill that made the space owe [claims].
 BillState owedStateOf(List<PurchaseObligation> claims, [DateTime? dueOn]) {
   if (claims.isEmpty) return const BillState(BillStateKind.approved);
+  if (claims.map((c) => c.withdrawal).nonNulls.firstOrNull case final w?) {
+    return BillState(BillStateKind.withdrawn, replacedBy: w.invoiceReference);
+  }
   final left = claims.fold<int>(0, (sum, c) => sum + c.remainingCents);
   for (final c in claims) {
     if (c.state == ObligationState.held) {
