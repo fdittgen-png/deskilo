@@ -42981,6 +42981,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
 
   @override
+  String privacyEraseNamed(String business) {
+    return 'Lasciare $business e cancellare i miei dati';
+  }
+
+  @override
   String get privacyEraseOwner =>
       'Un proprietario prima cede l\'attività (Membri e piani → Comproprietà).';
 
@@ -43168,6 +43173,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'Su questo dispositivo';
+
+  @override
+  String get privacySectionMe => 'Io e questo dispositivo';
 
   @override
   String get privacySectionPolicy => 'Consenso e informativa';

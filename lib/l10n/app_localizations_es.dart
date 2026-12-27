@@ -42897,6 +42897,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cancela sus reservas, vacía sus mensajes, borra su perfil. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).';
 
   @override
+  String privacyEraseNamed(String business) {
+    return 'Abandonar $business y borrar mis datos';
+  }
+
+  @override
   String get privacyEraseOwner =>
       'Un propietario transfiere primero el negocio (Miembros y planes → Copropiedad).';
 
@@ -43084,6 +43089,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'En este dispositivo';
+
+  @override
+  String get privacySectionMe => 'Yo y este dispositivo';
 
   @override
   String get privacySectionPolicy => 'Consentimiento y política';

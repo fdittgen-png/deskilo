@@ -42619,6 +42619,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).';
 
   @override
+  String privacyEraseNamed(String business) {
+    return 'Leave $business and erase my data';
+  }
+
+  @override
   String get privacyEraseOwner =>
       'An owner hands the business over first (Members & plans → Co-ownership).';
 
@@ -42806,6 +42811,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'On this device';
+
+  @override
+  String get privacySectionMe => 'Me and this device';
 
   @override
   String get privacySectionPolicy => 'Consent and policy';

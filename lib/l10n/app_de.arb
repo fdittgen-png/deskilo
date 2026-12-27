@@ -22411,6 +22411,15 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseNamed": "{business} verlassen und meine Daten löschen",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseOwner": "Ein Eigentümer übergibt den Betrieb zuerst (Mitglieder & Tarife → Miteigentum).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
@@ -22605,6 +22614,10 @@
   },
   "privacySectionData": "Ihre Daten",
   "privacySectionDevice": "Auf diesem Gerät",
+  "privacySectionMe": "Ich und dieses Gerät",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
+  },
   "privacySectionPolicy": "Einwilligung und Richtlinie",
   "privacySectionRequests": "Anträge zu Ihren Rechten",
   "privacySelfServiceOff": "Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",

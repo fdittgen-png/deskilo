@@ -8,8 +8,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/push/push_opt_out.dart';
 import '../../../core/push/push_providers.dart';
 import '../../../core/push/push_status_tile.dart' show allowNotifications;
+import '../providers/business_rights_providers.dart';
 import '../providers/profile_providers.dart';
 
+/// Says that the person read the notice of the business [workspaceId] in its [version].
 Future<void> acknowledgeSpaceNotice(
   WidgetRef ref,
   String workspaceId,
@@ -17,9 +19,11 @@ Future<void> acknowledgeSpaceNotice(
 ) async {
   // #2564 — a space's notice is acknowledged on the host that holds the space.
   await ref
-      .read(memberProfileRepositoryProvider)
+      .read(businessProfileRepositoryProvider(workspaceId))
       .acknowledgeWorkspaceNotice(workspaceId, version);
-  ref.invalidate(privacyNoticesProvider);
+  ref
+    ..invalidate(businessNoticesProvider(workspaceId))
+    ..invalidate(privacyNoticesProvider);
 }
 
 /// Off: the server forgets this device first, then the choice is stored,

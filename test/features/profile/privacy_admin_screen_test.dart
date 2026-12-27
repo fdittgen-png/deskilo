@@ -13,12 +13,12 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/fake_calendar_repository.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
-import '../../helpers/open_my_account.dart';
 import '../../helpers/which_me.dart';
 
 RightsRequest _seed(String id, {String status = 'received'}) => RightsRequest(
@@ -79,7 +79,8 @@ Future<FakeProfileRepository> _pump(
 Finder _key(String k) => find.byKey(ValueKey(k));
 
 Future<void> _openScreen(WidgetTester tester) async {
-  await openMyPrivacy(tester);
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/business-privacy');
+  await tester.pumpAndSettle();
   final tile = _key('privacy-admin-open');
   await tester.ensureVisible(tile);
   await tester.tap(tile);
@@ -106,7 +107,9 @@ void main() {
   testWidgets('it is offered to a person who may decide requests, and to '
       'nobody else', (tester) async {
     await _pump(tester, owner: false);
-    await openMyPrivacy(tester);
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/business-privacy');
+    await tester.pumpAndSettle();
+    expect(_key('privacy-rights-requests'), findsOneWidget);
     expect(_key('privacy-admin-open'), findsNothing);
   });
 

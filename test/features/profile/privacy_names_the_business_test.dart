@@ -4,12 +4,16 @@
 // open business stays the open one, and whatever leaves the app carries the id of the chosen one.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
+import 'package:deskilo/features/members/domain/employment_repository.dart';
+import 'package:deskilo/features/members/providers/employment_providers.dart';
 import 'package:deskilo/features/profile/domain/privacy_notice.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -37,26 +41,40 @@ class _Notices extends FakeProfileRepository {
         profiles: [
           const Profile(id: 'user-1', displayName: 'Test User', privacyAcceptedVersion: kPrivacyPolicyVersion),
         ],
-      );
+      ) {
+    notices = PrivacyNotices(
+      installation: notices.installation,
+      workspace: const PrivacyNotice(
+        version: 'nord-1',
+        controllerName: 'Atelier Nord',
+        controllerContact: 'nord@atelier.test',
+        rightsContact: 'nord@atelier.test',
+        retention: 'ten years',
+        recipients: [],
+      ),
+    );
+  }
 
   @override
   Future<PrivacyNotices> fetchPrivacyNotices(String? workspaceId) async {
     final all = await super.fetchPrivacyNotices(workspaceId);
     return PrivacyNotices(
       installation: all.installation,
-      workspace: workspaceId != 'ws-2'
-          ? null
-          : const PrivacyNotice(
-              version: 'nord-1',
-              controllerName: 'Atelier Nord',
-              controllerContact: 'nord@atelier.test',
-              rightsContact: 'nord@atelier.test',
-              retention: 'ten years',
-              recipients: [],
-            ),
+      workspace: workspaceId == 'ws-2' ? all.workspace : null,
       workspaceId: workspaceId,
       acknowledgedVersions: all.acknowledgedVersions,
     );
+  }
+}
+
+/// An employment register that keeps whose terms it was asked for, and cannot be read.
+class _Employment implements EmploymentRepository {
+  final asked = <(String, String)>[];
+
+  @override
+  dynamic noSuchMethod(Invocation call) {
+    if (call.memberName == #of) asked.add((call.positionalArguments[0] as String, call.positionalArguments[1] as String));
+    throw StateError('not to be read');
   }
 }
 
@@ -78,11 +96,24 @@ Future<({_Eraser server, _Notices profile, ProviderContainer app})> _pump(
   String path = '/me/account/privacy',
   bool ownsOpen = false,
   bool businesses = true,
+  List<Override> more = const [],
   Size size = const Size(800, 2400),
 }) async {
-  final space = businesses ? FakeWorkspaceRepository.withWorkspace(featureFlags: const {'memberDataExport': true}) : FakeWorkspaceRepository();
+  final space = businesses
+      ? FakeWorkspaceRepository.withWorkspace(
+          featureFlags: {'memberDataExport': true, WorkspaceFeature.employees.dbKey: false},
+        )
+      : FakeWorkspaceRepository();
   if (businesses) {
-    space.workspaces.add(space.workspaces.single.copyWith(id: 'ws-2', name: 'Atelier Nord', environment: 'dev'));
+    final open = space.workspaces.single;
+    space.workspaces.add(
+      open.copyWith(
+        id: 'ws-2',
+        name: 'Atelier Nord',
+        environment: 'dev',
+        featureFlags: {...open.featureFlags, WorkspaceFeature.employees.dbKey: true},
+      ),
+    );
     space.myMember = _member('ws-1', owner: ownsOpen);
     space.extraMyMemberships.add(_member('ws-2'));
   }
@@ -101,6 +132,7 @@ Future<({_Eraser server, _Notices profile, ProviderContainer app})> _pump(
           floorPlan: FakeFloorPlanRepository()..seedSmallPlan(),
         ),
         newMe(),
+        ...more,
       ],
       child: const DeskiloApp(),
     ),
@@ -133,7 +165,7 @@ void main() {
 
     await _tap(tester, 'privacy-business-ws-2');
     expect(_onRow('Leave Atelier Nord and erase my data'), findsOneWidget);
-    expect(find.text('Atelier Nord · Test'), findsNWidgets(2), reason: 'its chip and the heading say that it is a test');
+    expect(find.text('Atelier Nord · DEV'), findsNWidgets(2), reason: 'its chip and the heading say that it is a test');
     expect(fakes.app.read(currentWorkspaceProvider).value?.id, 'ws-1', reason: 'choosing changes this page alone');
 
     await _tap(tester, 'privacy-erase');
@@ -153,6 +185,36 @@ void main() {
     expect(fakes.server.asked, isEmpty);
     expect(_onRow('Leave Atelier Nord and erase my data'), findsOneWidget);
     expect(_open(tester), isTrue);
+  });
+
+  testWidgets('a server that refuses leaves the person signed in, on the page, with the business still chosen', (tester) async {
+    final fakes = await _pump(tester);
+    fakes.server.eraseFailure = Exception('refused');
+    await _tap(tester, 'privacy-business-ws-2');
+    await _tap(tester, 'privacy-erase');
+    await tester.enterText(_key('privacy-erase-phrase'), 'ERASE');
+    await tester.pump();
+    await tester.tap(_key('privacy-erase-confirm'));
+    await tester.pumpAndSettle();
+    expect(fakes.server.erased, isFalse);
+    expect(_onRow('Leave Atelier Nord and erase my data'), findsOneWidget);
+    expect(_open(tester), isTrue, reason: 'it can be asked again');
+  });
+
+  testWidgets('what the question says of my employment is read with my membership of the business chosen', (tester) async {
+    final employment = _Employment();
+    await _pump(
+      tester,
+      more: [
+        employmentRepositoryProvider.overrideWithValue(employment),
+      ],
+    );
+    await _tap(tester, 'privacy-erase');
+    await _tap(tester, 'privacy-erase-cancel');
+    expect(employment.asked, isEmpty, reason: 'the open business keeps no employees');
+    await _tap(tester, 'privacy-business-ws-2');
+    await _tap(tester, 'privacy-erase');
+    expect(employment.asked, [('ws-2', 'member-ws-2')]);
   });
 
   testWidgets('the notice and a request about my rights go to the business chosen', (tester) async {
@@ -208,6 +270,7 @@ void main() {
   ]) {
     testWidgets('at ${width.toInt()} wide, text times $scale, in $language the whole page has room', (tester) async {
       tester.platformDispatcher
+        ..localesTestValue = [Locale(language)]
         ..localeTestValue = Locale(language)
         ..textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearAllTestValues);

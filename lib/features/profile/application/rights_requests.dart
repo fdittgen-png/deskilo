@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import '../domain/rights_request.dart';
+import '../providers/business_rights_providers.dart';
 import '../providers/erasure_beside_seam.dart';
 import '../providers/profile_providers.dart';
 
@@ -25,6 +26,7 @@ String newClientRequestId([Random? random]) {
   return '${hex(0, 4)}-${hex(4, 6)}-${hex(6, 8)}-${hex(8, 10)}-${hex(10, 16)}';
 }
 
+/// Files a request about the person's rights with the business [workspaceId], whichever one is open.
 Future<RightsRequest> submitRightsRequest(
   WidgetRef ref, {
   required String workspaceId,
@@ -35,7 +37,7 @@ Future<RightsRequest> submitRightsRequest(
   // #2564 — the request is addressed to a space's controller: it goes to the
   // host that holds the space, not to the root session.
   final request = await ref
-      .read(memberProfileRepositoryProvider)
+      .read(businessProfileRepositoryProvider(workspaceId))
       .submitRightsRequest(
         workspaceId: workspaceId,
         kind: kind,
@@ -49,7 +51,7 @@ Future<RightsRequest> submitRightsRequest(
 /// What the server's preview names, and beside it what the features of the app know of.
 Future<ErasurePreview> _previewErasure(WidgetRef ref, String workspaceId) async {
   final beside = ref.read(erasureBesideProvider)?.call(ref, workspaceId);
-  final named = await ref.read(memberProfileRepositoryProvider).previewMyErasure(workspaceId);
+  final named = await ref.read(businessProfileRepositoryProvider(workspaceId)).previewMyErasure(workspaceId);
   return beside == null ? named : named.and(await beside);
 }
 
@@ -66,6 +68,16 @@ Future<ErasurePreview?> previewErasureOrNull(
         error: e, stackTrace: st);
     return null;
   }
+}
+
+/// Prepares erasing the person's data in the business [workspaceId], on the server that holds it and then on this device.
+/// The device follows the server at once, whether or not the page is still open by then.
+Future<void> Function() prepareErasure(WidgetRef ref, String workspaceId) {
+  final server = ref.read(businessErasureRepositoryProvider(workspaceId)), eraseHere = prepareDeviceErasure(ref, workspaceId);
+  return () async {
+    await server.eraseMyMembership(workspaceId);
+    await eraseHere();
+  };
 }
 
 /// Prepares taking the person's work in the business [workspaceId] out of this device, for when the server has erased their

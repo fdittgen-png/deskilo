@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/backend/context_client_providers.dart' show personalClientProvider;
 import '../../../core/calendar/calendar_item.dart';
 import '../../../core/trace/traced.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -12,6 +14,13 @@ part 'calendar_providers.g.dart';
 @Riverpod(keepAlive: true)
 CalendarRepository calendarRepository(Ref ref) =>
     SupabaseCalendarRepository(ref.watch(selectedWorkspaceClientProvider));
+
+/// The same questions to the installation the person is signed in to, for a business there while the open one lives on
+/// another.
+final homeCalendarRepositoryProvider = Provider<CalendarRepository>(
+  (ref) => SupabaseCalendarRepository(ref.watch(personalClientProvider)),
+  name: 'homeCalendarRepositoryProvider',
+);
 
 /// One range of the hub (#718), cached per [query] — a re-tap of the
 /// same day costs nothing, a different day is a different key. Realtime

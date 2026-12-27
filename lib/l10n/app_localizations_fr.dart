@@ -43091,6 +43091,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Annule vos réservations, vide vos messages, efface votre profil. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).';
 
   @override
+  String privacyEraseNamed(String business) {
+    return 'Quitter $business et effacer mes données';
+  }
+
+  @override
   String get privacyEraseOwner =>
       'Un propriétaire transmet d\'abord l\'entreprise (Membres et forfaits → Copropriété).';
 
@@ -43279,6 +43284,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'Sur cet appareil';
+
+  @override
+  String get privacySectionMe => 'Moi et cet appareil';
 
   @override
   String get privacySectionPolicy => 'Consentement et politique';
