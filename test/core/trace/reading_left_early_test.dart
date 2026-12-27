@@ -205,6 +205,8 @@ void main() {
   ]);
 
   leftEarly('the list of what waits for me', attentionProvider, attentionProvider.future, (answer) => [
+    // The list lets the page of the open business ask first, so it needs to know which one is open.
+    currentWorkspaceProvider.overrideWith((ref) async => letterBusiness()),
     enabledFeaturesSyncProvider.overrideWithValue(const {}),
     myPermissionsProvider.overrideWithValue(const {}),
     attentionSourcesProvider.overrideWithValue([
