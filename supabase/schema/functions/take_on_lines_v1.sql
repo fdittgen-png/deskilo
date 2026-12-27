@@ -24,7 +24,7 @@ begin
   select jsonb_build_object('more', count(*) > v_limit, 'lines', coalesce(jsonb_agg(jsonb_build_object(
            'line', p.line, 'key', (p.line_row).key, 'data', (p.line_row).data, 'verdict', (p.line_row).verdict, 'refusal', (p.line_row).refusal,
            'record_id', (p.line_row).record_id, 'applied_at', (p.line_row).applied_at,
-           -- a remark of before 1444 says neither what the record is nor how sure it is
+           -- a remark of before 1445 says neither what the record is nor how sure it is
            'remarks', (select coalesce(jsonb_agg(d.known || e || coalesce(public.person_record_named(b.workspace_id,
                                 coalesce(e ->> 'kind', d.known ->> 'kind'), (e ->> 'record_id')::uuid), '{}'::jsonb) order by o), '[]'::jsonb)
                          from jsonb_array_elements(public.take_on_row_marks(p.line_row)) with ordinality m(e, o)
