@@ -82,4 +82,4 @@ final inboxMarksProvider =
 final sharedWorkspacesProvider = FutureProvider.autoDispose
     .family<List<({String id, String name})>, String>((ref, user) {
   return ref.watch(messengerRepositoryProvider()).sharedWorkspaces(user);
-});
+}, name: 'sharedWorkspacesProvider');

@@ -153,6 +153,7 @@ final pairingWaitsStoreProvider = Provider<PairingWaitsStore>((ref) => const _Sh
 final pairingWaitsProvider = AsyncNotifierProvider<_PairingWaitsController, PairingWaits>(
   _PairingWaitsController.new,
   retry: (_, _) => null,
+  name: 'pairingWaitsProvider',
 );
 
 class _PairingWaitsController extends AsyncNotifier<PairingWaits> {

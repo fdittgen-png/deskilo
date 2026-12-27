@@ -84,6 +84,7 @@ import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'billing_place_tariffs.dart';
 import 'credit_note_switch_on.dart';
+import 'device_erasure_wiring.dart';
 import 'goods_leave_from.dart';
 import 'item_customer_codes.dart';
 import 'member_time_deciders.dart';
@@ -96,7 +97,6 @@ import 'stock_expiry_print.dart';
 import 'stock_purchase_drafts.dart';
 import 'stock_service_creator.dart';
 import 'stored_plan_picture_wiring.dart';
-import 'time_drafts_wiring.dart';
 
 /// Puts the openers in a scope's overrides (main.dart, the demonstration,
 /// the widget tests' standard scope).
@@ -105,7 +105,7 @@ final List<Override> featureSheetsFromApp = [
   goodsLeaveFromApp,
   memberTimeDecidersFromApp,
   projectPlacesFromApp,
-  timeDraftErasureFromApp,
+  deviceErasureFromApp,
   goodsInStockApp,
   itemCustomerCodesFromApp,
   documentCodesFromStock,

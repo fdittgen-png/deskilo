@@ -20,4 +20,5 @@ final sessionHoldingsPortProvider = Provider<SessionHoldingsPort>(
 final memberSessionHoldingsProvider = FutureProvider.autoDispose
     .family<SessionHoldings, ({String workspaceId, String memberId})>(
       (ref, key) => ref.watch(sessionHoldingsPortProvider).holdingsOf(key.workspaceId, key.memberId),
+      name: 'memberSessionHoldingsProvider',
     );

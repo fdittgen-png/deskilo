@@ -23,4 +23,5 @@ final sessionNoticeChoicesProvider = FutureProvider.autoDispose
     .family<List<SessionNoticeChoice>, String>(
       (ref, workspaceId) =>
           ref.watch(sessionNoticeChoicesPortProvider).choices(workspaceId),
+      name: 'sessionNoticeChoicesProvider',
     );

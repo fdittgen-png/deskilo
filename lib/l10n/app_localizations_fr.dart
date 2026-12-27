@@ -343,6 +343,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tous les membres de l\'espace — le plan montre l\'occupation à tout le monde.';
 
   @override
+  String accessWhoCanSeeIn(String business) {
+    return 'Qui peut voir mes données chez $business';
+  }
+
+  @override
   String get accessoriesActive => 'Actif';
 
   @override

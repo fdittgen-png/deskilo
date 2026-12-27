@@ -8,7 +8,7 @@ part of 'attention_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Everything waiting on this person, in the order they should meet it.
+/// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
 ///
 /// Read by the attention screen and the Overview. Every source the person
 /// may see is asked at once; a source that fails gives one row naming it
@@ -18,7 +18,7 @@ part of 'attention_providers.dart';
 @ProviderFor(attention)
 final attentionProvider = AttentionProvider._();
 
-/// Everything waiting on this person, in the order they should meet it.
+/// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
 ///
 /// Read by the attention screen and the Overview. Every source the person
 /// may see is asked at once; a source that fails gives one row naming it
@@ -33,7 +33,7 @@ final class AttentionProvider
           FutureOr<List<Attention>>
         >
     with $FutureModifier<List<Attention>>, $FutureProvider<List<Attention>> {
-  /// Everything waiting on this person, in the order they should meet it.
+  /// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
   ///
   /// Read by the attention screen and the Overview. Every source the person
   /// may see is asked at once; a source that fails gives one row naming it
@@ -65,35 +65,38 @@ final class AttentionProvider
   }
 }
 
-String _$attentionHash() => r'e3a061c363aa52fa38ed413fe36c669df8624fc1';
+String _$attentionHash() => r'd3d6d86eb9393dacbd8d60fca41c77d10c29d24c';
 
 /// What a page shows of [attentionProvider]: its answer, except while another
-/// business has just been opened.
+/// business has just been opened or another account has signed in.
 ///
 /// The list keeps its last lines while it is read again, which is right for
 /// the same business and wrong for another one: the names and the amounts of
-/// the business before would stand under the new one's name. So from a change
-/// of business until the list answers, the pages have no line to show.
+/// the business before would stand under the new one's name, and what one person
+/// may see before the next. So from a change of business or of account until the
+/// list answers, the pages have no line to show.
 
 @ProviderFor(ShownAttention)
 final shownAttentionProvider = ShownAttentionProvider._();
 
 /// What a page shows of [attentionProvider]: its answer, except while another
-/// business has just been opened.
+/// business has just been opened or another account has signed in.
 ///
 /// The list keeps its last lines while it is read again, which is right for
 /// the same business and wrong for another one: the names and the amounts of
-/// the business before would stand under the new one's name. So from a change
-/// of business until the list answers, the pages have no line to show.
+/// the business before would stand under the new one's name, and what one person
+/// may see before the next. So from a change of business or of account until the
+/// list answers, the pages have no line to show.
 final class ShownAttentionProvider
     extends $NotifierProvider<ShownAttention, AsyncValue<List<Attention>>> {
   /// What a page shows of [attentionProvider]: its answer, except while another
-  /// business has just been opened.
+  /// business has just been opened or another account has signed in.
   ///
   /// The list keeps its last lines while it is read again, which is right for
   /// the same business and wrong for another one: the names and the amounts of
-  /// the business before would stand under the new one's name. So from a change
-  /// of business until the list answers, the pages have no line to show.
+  /// the business before would stand under the new one's name, and what one person
+  /// may see before the next. So from a change of business or of account until the
+  /// list answers, the pages have no line to show.
   ShownAttentionProvider._()
     : super(
         from: null,
@@ -121,15 +124,16 @@ final class ShownAttentionProvider
   }
 }
 
-String _$shownAttentionHash() => r'f59d54243322015e61506cc5a03572654d67e2b8';
+String _$shownAttentionHash() => r'13701e6bf24a2dbfd32fd81b308132c05cc0122e';
 
 /// What a page shows of [attentionProvider]: its answer, except while another
-/// business has just been opened.
+/// business has just been opened or another account has signed in.
 ///
 /// The list keeps its last lines while it is read again, which is right for
 /// the same business and wrong for another one: the names and the amounts of
-/// the business before would stand under the new one's name. So from a change
-/// of business until the list answers, the pages have no line to show.
+/// the business before would stand under the new one's name, and what one person
+/// may see before the next. So from a change of business or of account until the
+/// list answers, the pages have no line to show.
 
 abstract class _$ShownAttention extends $Notifier<AsyncValue<List<Attention>>> {
   AsyncValue<List<Attention>> build();
@@ -169,8 +173,8 @@ abstract class _$ShownAttention extends $Notifier<AsyncValue<List<Attention>>> {
 ///   [menuCountQuiet] has passed without another and never twice within
 ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
 ///   sources that no change reports on;
-/// - starts over, at once, when the business, the features or the
-///   permissions that decide which sources open change.
+/// - starts over, at once, when the business, the account, the features or
+///   the permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 
 @ProviderFor(AttentionMenuCount)
@@ -191,8 +195,8 @@ final attentionMenuCountProvider = AttentionMenuCountProvider._();
 ///   [menuCountQuiet] has passed without another and never twice within
 ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
 ///   sources that no change reports on;
-/// - starts over, at once, when the business, the features or the
-///   permissions that decide which sources open change.
+/// - starts over, at once, when the business, the account, the features or
+///   the permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 final class AttentionMenuCountProvider
     extends $NotifierProvider<AttentionMenuCount, int> {
@@ -211,8 +215,8 @@ final class AttentionMenuCountProvider
   ///   [menuCountQuiet] has passed without another and never twice within
   ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
   ///   sources that no change reports on;
-  /// - starts over, at once, when the business, the features or the
-  ///   permissions that decide which sources open change.
+  /// - starts over, at once, when the business, the account, the features or
+  ///   the permissions that decide which sources open change.
   /// Between those, it keeps its last value.
   AttentionMenuCountProvider._()
     : super(
@@ -242,7 +246,7 @@ final class AttentionMenuCountProvider
 }
 
 String _$attentionMenuCountHash() =>
-    r'0bb52a474bc8a8eaa9978e2702b2e95739b56654';
+    r'4d87c4fce94de4841cfe4b413fab37b5a3de8d19';
 
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.
@@ -259,8 +263,8 @@ String _$attentionMenuCountHash() =>
 ///   [menuCountQuiet] has passed without another and never twice within
 ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
 ///   sources that no change reports on;
-/// - starts over, at once, when the business, the features or the
-///   permissions that decide which sources open change.
+/// - starts over, at once, when the business, the account, the features or
+///   the permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 
 abstract class _$AttentionMenuCount extends $Notifier<int> {

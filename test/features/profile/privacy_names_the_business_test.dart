@@ -258,7 +258,7 @@ void main() {
 
   testWidgets('a person in no business sees what is about them and this device only', (tester) async {
     await _pump(tester, businesses: false);
-    expect(_key('privacy-who-can-see'), findsOneWidget);
+    expect(_key('privacy-who-can-see'), findsNothing, reason: 'there is no business to answer for');
     expect(_key('privacy-policy'), findsOneWidget);
     expect(_key('privacy-erase'), findsNothing);
     expect(_key('privacy-rights-requests'), findsNothing);

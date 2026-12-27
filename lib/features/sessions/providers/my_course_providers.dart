@@ -45,4 +45,5 @@ final myCoursesProvider = FutureProvider.autoDispose
           return const [];
         }
       },
+      name: 'myCoursesProvider',
     );

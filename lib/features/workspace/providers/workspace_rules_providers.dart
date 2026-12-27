@@ -74,8 +74,10 @@ Future<WorkHours> workHours(Ref ref) async =>
 @riverpod
 Future<WorkHoursProvenance> workHoursProvenance(Ref ref) async {
   final repository = ref.watch(workspaceRepositoryProvider);
+  // its failure is said where it is awaited, not while the hours still are
+  final business = currentWorkspaceId(ref)..ignore();
   await ref.watch(workHoursProvider.future);
-  final workspaceId = await currentWorkspaceId(ref);
+  final workspaceId = await business;
   if (workspaceId == null) return WorkHoursProvenance.productDefault;
   return repository.fetchWorkHoursProvenance(workspaceId);
 }

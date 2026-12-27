@@ -41,7 +41,7 @@ final purchaseOrdersAsSentProvider = FutureProvider.autoDispose.family<List<Purc
   if (!ref.watch(recordingPrivacyProvider)) return read;
   read.ignore();
   return ref.watch(purchaseOrderRepositoryProvider).fetchOrders(workspaceId);
-});
+}, name: 'purchaseOrdersAsSentProvider');
 
 /// #3307 — the space's e-mail attempts, the latest first, as the pages show them: while the app is filmed each names
 /// the invented address of its order.
@@ -74,6 +74,7 @@ final purchaseOrderMailSettingsProvider = FutureProvider.autoDispose
       (ref, workspaceId) => ref
           .watch(purchaseOrderRepositoryProvider)
           .fetchMailSettings(workspaceId),
+      name: 'purchaseOrderMailSettingsProvider',
     );
 
 /// #3307 — the space's deliveries, the latest first.
@@ -86,7 +87,7 @@ final purchaseOrderReceiptsProvider = FutureProvider.autoDispose
 
 /// #4964 -- how a quantity in one unit reads in another: the business's defined conversions, wired by the
 /// composition root from the stock (money never imports it); null without it, when only equal units compare.
-final purchaseUnitStepProvider = FutureProvider.autoDispose.family<UnitStep?, String>((ref, workspaceId) async => null);
+final purchaseUnitStepProvider = FutureProvider.autoDispose.family<UnitStep?, String>((ref, workspaceId) async => null, name: 'purchaseUnitStepProvider');
 
 /// #4964 -- an order with its deliveries and the bills charging it: what a bill being entered is compared with.
 final orderBillsProvider = FutureProvider.autoDispose.family<OrderBills?, ({String workspaceId, String orderId})>(

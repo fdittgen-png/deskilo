@@ -487,7 +487,7 @@ Un profesional independiente lee aquí lo que le han reportado sus sesiones de u
 
 Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfil: su rol y sus propios datos. La lista de perfiles los muestra todos y decide con cuál se abre la app.
 
-![](assets/help/images/user-profile-profiles--row.es.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.es.b7202cc01.jpg)
 
 **Pasos**
 
@@ -499,7 +499,7 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 
 **Conviene saber**
 
-- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Prueba — para ensayar** y **Real — las facturas se deben**. Toque la que quiera; la marca de verificación la sigue.
+- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Negocio de prueba** y **Negocio real**. Toque la que quiera; la marca de verificación la sigue.
 - Todo lo que ve en la app pertenece al espacio activo.
 - Su cuenta, su foto y su idioma no forman parte de un perfil: están en Yo y son los mismos en todas partes.
 
@@ -583,7 +583,7 @@ Abre el espacio y quiere ver primero lo que le espera, y después las cifras que
 
 Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos** le indica un siguiente paso, y unos consejos breves explican cada pantalla.
 
-![](assets/help/images/user-start-get-started--card.es.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.es.b7202cc01.jpg)
 
 **Pasos**
 
@@ -606,9 +606,9 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 La guía de configuración lleva su empresa a su primer objetivo, por ejemplo la primera factura, la primera reserva o el primer presupuesto. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
 
-![](assets/help/images/user-start-guide-goal.es.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.es.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.es.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.es.b7202cc01.jpg)
 
 **Pasos**
 
@@ -2306,7 +2306,7 @@ Usted quiere saber quién puede leer qué sobre usted, y quién ha mirado realme
 **Pasos**
 
 1. Abra [Privacidad y datos](app:/privacy).
-2. Toque **Quién puede ver mis datos**.
+2. Toque **Quién puede ver mis datos**. Si pertenece a varios negocios, abra **Privacidad y datos** desde Yo y elija allí primero el negocio: el panel lo nombra y responde por él, sea cual sea el que está abierto.
 3. Lea la regla de cada categoría, las personas que nombra hoy y **Quién accedió a sus datos**.
 
 **Conviene saber**
@@ -2428,6 +2428,8 @@ Usted quiere dejar un espacio y que se borren sus datos.
 **Conviene saber**
 
 - Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
+- Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
+- Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
 - La fila está siempre, esté o no activada la exportación de datos. **Borrar** solo se ofrece cuando la palabra de confirmación está escrita exactamente; una palabra errónea no envía nada. Si su espacio gestiona él mismo las solicitudes de datos, se le indica que presente una solicitud de derechos. La fila está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
 
@@ -10759,7 +10761,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. Lo dicen dos tarjetas.
 
-![](assets/help/images/setup-place-get-started--card.es.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.es.b7202cc01.jpg)
 
 **Pasos**
 

@@ -487,7 +487,7 @@ Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese
 
 Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo ruolo e i suoi dati. L'elenco dei profili li mostra tutti e decide con quale si apre l'app.
 
-![](assets/help/images/user-profile-profiles--row.it.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.it.b7202cc01.jpg)
 
 **Passaggi**
 
@@ -499,7 +499,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 **Da sapere**
 
-- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Prova — per esercitarsi** e **Reale — le fatture sono dovute**. Tocchi quella che vuole; il segno di spunta la segue.
+- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Attività di prova** e **Attività reale**. Tocchi quella che vuole; il segno di spunta la segue.
 - Tutto ciò che vede nell'app appartiene allo spazio attivo.
 - Il suo account, la sua foto e la sua lingua non fanno parte di un profilo: sono in Io e sono uguali ovunque.
 
@@ -583,7 +583,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica un passo successivo e brevi suggerimenti spiegano ogni schermata.
 
-![](assets/help/images/user-start-get-started--card.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.it.b7202cc01.jpg)
 
 **Passaggi**
 
@@ -606,9 +606,9 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 La guida alla configurazione porta la Sua attività al suo primo obiettivo, per esempio la prima fattura, la prima prenotazione o il primo preventivo. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
 
-![](assets/help/images/user-start-guide-goal.it.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.it.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.it.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.it.b7202cc01.jpg)
 
 **Passaggi**
 
@@ -2306,7 +2306,7 @@ Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guarda
 **Passaggi**
 
 1. Apra [Privacy e dati](app:/privacy).
-2. Tocchi **Chi può vedere i miei dati**.
+2. Tocchi **Chi può vedere i miei dati**. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività: il pannello la nomina e risponde per essa, qualunque sia quella aperta.
 3. Legga la regola per ogni categoria, le persone che indica oggi, e **Chi ha consultato i suoi dati**.
 
 **Da sapere**
@@ -2428,6 +2428,8 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 **Da sapere**
 
 - Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
+- Se appartiene a più attività e ne lascia una che non è aperta, resta collegato e nell'attività che ha aperto. Se lascia quella aperta, o l'unica che ha, viene scollegato.
+- Ciò che questo dispositivo conservava dell'attività lasciata se ne va con essa, anche un cronometro in corso e i tempi non ancora salvati. Li salvi prima, se l'attività deve averli.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
 - La riga c'è sempre, che l'esportazione dei dati sia attiva o no. **Cancella** è offerto solo quando la parola di conferma è digitata esattamente; una parola sbagliata non invia nulla. Se il suo spazio gestisce da sé le richieste sui dati, le viene indicato di presentare una richiesta di diritti. La riga è in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
 
@@ -10759,7 +10761,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono due schede.
 
-![](assets/help/images/setup-place-get-started--card.it.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.it.b7202cc01.jpg)
 
 **Passaggi**
 

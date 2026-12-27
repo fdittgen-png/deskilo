@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../data/supabase_purchase_approval_reads.dart';
 import '../data/supabase_purchase_decision_reads.dart';
 import '../domain/own_decision.dart';
@@ -40,11 +41,12 @@ final purchaseApprovalPageProvider = FutureProvider.autoDispose
     }, name: 'purchaseApprovalPageProvider');
 
 /// One document waiting for a decision, as the pages show it: its supplier is invented while the app is filmed.
+/// Read after the list that names it, so it is held until then.
 final purchaseApprovalDetailProvider = FutureProvider.autoDispose
     .family<PurchaseApprovalDetail, ({String workspaceId, String purchaseId})>((
       ref,
       key,
-    ) async {
+    ) => readToEnd(ref, () async {
       final instead = _insteadOfReading<PurchaseApprovalDetail>(ref, key.workspaceId);
       if (instead != null) return instead;
       final pendingPage = ref.watch(
@@ -66,7 +68,7 @@ final purchaseApprovalDetailProvider = FutureProvider.autoDispose
           fx: sent.fx,
         ),
       );
-    }, name: 'purchaseApprovalDetailProvider');
+    }), name: 'purchaseApprovalDetailProvider');
 
 /// Where the decision on a purchase document is read.
 final purchaseDecisionReadsProvider = Provider<PurchaseDecisionReads>(

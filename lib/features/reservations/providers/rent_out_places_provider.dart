@@ -10,4 +10,5 @@ import '../domain/rent_out_places.dart';
 final rentOutPlacesProvider = FutureProvider.autoDispose.family<RentOutPlaces, String>(
   (ref, workspaceId) => throw UnimplementedError('the app gives the places to rent out'),
   retry: (_, _) => null,
+  name: 'rentOutPlacesProvider',
 );

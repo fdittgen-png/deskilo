@@ -22,6 +22,7 @@ final deskCustomersPortProvider = Provider<DeskCustomersPort>(
 final deskCustomersProvider = FutureProvider.autoDispose.family<DeskCustomers, String>(
   (ref, workspaceId) =>
       shownWithClients(ref, ref.watch(deskCustomersPortProvider).read(workspaceId), recordingDeskCustomers),
+  name: 'deskCustomersProvider',
 );
 
 /// Where the desk's tasks on a customer are sent. The Demo and the tests override it.

@@ -43,6 +43,7 @@ final invoicesRoomHireProvider = Provider<bool>(
 final roomHireQuoteProvider = FutureProvider.autoDispose.family<RoomHireQuote, RoomHireAsk>(
   (ref, ask) => ref.watch(sessionRoomHirePortProvider).quote(ask),
   retry: (_, _) => null,
+  name: 'roomHireQuoteProvider',
 );
 
 /// The price kept with a reservation, for its practitioner and for finance.
@@ -50,12 +51,14 @@ final roomHireRecordProvider =
     FutureProvider.autoDispose.family<RoomHireRecord, ({String workspaceId, String reservationId})>(
       (ref, of) => ref.watch(sessionRoomHirePortProvider).record(of.workspaceId, of.reservationId),
       retry: (_, _) => null,
+      name: 'roomHireRecordProvider',
     );
 
 /// The customer each practitioner of the business is invoiced as: member ids by practitioner id.
 final roomHireCustomersProvider = FutureProvider.autoDispose.family<Map<String, String>, String>(
   (ref, workspaceId) => ref.watch(sessionRoomHirePortProvider).customers(workspaceId),
   retry: (_, _) => null,
+  name: 'roomHireCustomersProvider',
 );
 
 /// Opens the rate card of a room.

@@ -9,4 +9,5 @@ import '../domain/setting_service.dart';
 /// The services on offer in the business with the given id, by name.
 final settingServicesProvider = FutureProvider.autoDispose.family<List<SettingService>, String>(
   (ref, workspaceId) async => const <SettingService>[],
+  name: 'settingServicesProvider',
 );

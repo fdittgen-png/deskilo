@@ -27,12 +27,14 @@ final tillCommissioningPortProvider =
 /// #4369 -- the connection as the server tells it.
 final tseStatusProvider = FutureProvider.autoDispose.family<TseStatus, String>(
   (ref, workspaceId) => ref.watch(tseConnectionPortProvider).status(workspaceId),
+  name: 'tseStatusProvider',
 );
 
 /// #4367 -- the tills of the business with the session open on each, read again when a screen opens or an act changes them.
 final tillDrawerProvider = FutureProvider.autoDispose.family<List<DrawerTill>, String>(
   (ref, workspaceId) => ref.watch(tillDrawerPortProvider).tills(workspaceId),
   retry: (_, _) => null,
+  name: 'tillDrawerProvider',
 );
 
 /// #4367 -- what the open session should hold, or null when the server does not give it: the drawer is counted blind and
@@ -47,6 +49,7 @@ final drawerExpectedProvider = FutureProvider.autoDispose.family<DrawerCash?, ({
     }
   },
   retry: (_, _) => null,
+  name: 'drawerExpectedProvider',
 );
 
 /// #4367 -- how this business counts its drawer: by denomination or in total, the reasons of a cash entry and the largest
@@ -55,6 +58,7 @@ final drawerExpectedProvider = FutureProvider.autoDispose.family<DrawerCash?, ({
 final drawerSettingsProvider = FutureProvider.autoDispose<DrawerSettings>(
   (ref) => throw UnimplementedError('the drawer settings are wired by the app'),
   retry: (_, _) => null,
+  name: 'drawerSettingsProvider',
 );
 
 /// #4514 -- the business's cash reasons, archived ones included, in its order: the till offers the active ones of a
@@ -62,6 +66,7 @@ final drawerSettingsProvider = FutureProvider.autoDispose<DrawerSettings>(
 final cashReasonsProvider = FutureProvider.autoDispose.family<List<CashReason>, String>(
   (ref, workspaceId) => ref.watch(tillDrawerPortProvider).cashReasons(workspaceId),
   retry: (_, _) => null,
+  name: 'cashReasonsProvider',
 );
 
 /// #4530 -- the business's till categories, archived ones included, in its order: the till names and orders its chips by
@@ -69,6 +74,7 @@ final cashReasonsProvider = FutureProvider.autoDispose.family<List<CashReason>, 
 final tillCategoriesProvider = FutureProvider.autoDispose.family<List<TillCategory>, String>(
   (ref, workspaceId) => ref.watch(tillDrawerPortProvider).tillCategories(workspaceId),
   retry: (_, _) => null,
+  name: 'tillCategoriesProvider',
 );
 
 /// #4367 -- whether the business runs till sessions (a sale needs an open session on its till). Off until the app wires it from
@@ -87,4 +93,5 @@ final cashReasonsEditableProvider = Provider<bool>((ref) => false);
 final dayClosesProvider = FutureProvider.autoDispose.family<List<DayCloseRow>, String>(
   (ref, workspaceId) => ref.watch(tillDrawerPortProvider).dayCloses(workspaceId),
   retry: (_, _) => null,
+  name: 'dayClosesProvider',
 );
