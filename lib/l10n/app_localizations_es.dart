@@ -45238,6 +45238,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldName => 'Nombre';
 
   @override
+  String get projectsFieldPlace => 'Lugar (opcional)';
+
+  @override
   String get projectsFieldRole => 'Función';
 
   @override

@@ -31,6 +31,8 @@ begin
   when entry and data->>'worker' is not null and data->>'supplier' is not null then '{"field": "worker", "reason": "not_both"}'
   when entry and data->>'kind'<>'Sale' and coalesce(data->>'quantity',data->>'unit',data->>'item',data->>'variant') is not null then
    jsonb_build_object('field',(select f from unnest(array['quantity','unit','item','variant']) f where data->>f is not null limit 1),'reason','unexpected')
+  when entry and data->>'kind'<>'Event' and nullif(btrim(data->>'place'),'') is not null then '{"field": "place", "reason": "unexpected"}'
+  when entry and length(btrim(data->>'place'))>120 then '{"field": "place", "reason": "too_long"}'
   when entry and length(trim(data->>'unit'))>20 then '{"field": "unit", "reason": "too_long"}'
   when entry and data->>'item' is null and data->>'variant' is not null then '{"field": "item", "reason": "missing"}'
   -- a category picked from the list replaces the text beside it, so only a typed one is measured

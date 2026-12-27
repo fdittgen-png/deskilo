@@ -23215,6 +23215,7 @@
   "projectsFieldHours": "Geplante Stunden",
   "projectsFieldLead": "Leitung",
   "projectsFieldName": "Bezeichnung",
+  "projectsFieldPlace": "Ort (optional)",
   "projectsFieldRole": "Rolle",
   "projectsFieldSell": "Preis ohne MwSt.",
   "projectsFieldSellHourly": "Preis ohne MwSt. / h",

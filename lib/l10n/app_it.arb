@@ -23215,6 +23215,7 @@
   "projectsFieldHours": "Ore previste",
   "projectsFieldLead": "Responsabile",
   "projectsFieldName": "Nome",
+  "projectsFieldPlace": "Luogo (facoltativo)",
   "projectsFieldRole": "Ruolo",
   "projectsFieldSell": "Prezzo IVA esclusa",
   "projectsFieldSellHourly": "Prezzo IVA esclusa / h",

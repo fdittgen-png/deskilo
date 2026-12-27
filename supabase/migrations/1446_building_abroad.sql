@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (two columns that may be empty, two new keys in answers and on lines; an app of the last release saves and invoices its projects as before,
+-- (three columns that may be empty, three new keys in answers and on lines; an app of the last release saves and invoices its projects as before,
 --  and what it does not send about the building stays as it was)
 --
 -- Work on a building is taxed where the building stands, not where the business is.
@@ -10,14 +10,165 @@
 --   * An invoice never puts the seller's own VAT on such a line by itself: it asks for that word first (line_<n>_place_vat). With it, a
 --     business is invoiced without VAT, AE inside the Union, else G. For anybody else the seller would have to register there, which is
 --     refused by name (line_<n>_place_vat_buyer).
+--   * The VAT return keeps such work apart from what its boxes read.
 --   * A treatment set on the customer by hand decides as before, a seller without VAT is asked nothing, and a line at home, or one that
 --     names no country, is judged as before.
+
+-- An event of a project may say where it takes place.
+-- audience: all row readers
+alter table public.project_entries add column place text check (place is null or kind = 'Event' and char_length(place) between 1 and 120);
+comment on column public.project_entries.place is 'Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry.';
 
 -- audience: all row readers
 alter table public.freelance_projects add column place_country text
   check (place_country is null or public.country_code_ok(place_country, false)), add column place_vat_reviewed boolean;
 comment on column public.freelance_projects.place_country is 'The country the building stands in, for work on a building; empty means the country of the business.';
 comment on column public.freelance_projects.place_vat_reviewed is 'The business has said that the customer owes the VAT in the country of the building; empty means it has not.';
+
+-- A member sees where the events given to them take place, and nothing more of the project than before.
+-- restates 1420: 1 of 141 lines change
+CREATE OR REPLACE FUNCTION public.project_member_time(w uuid, op text, data jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+declare
+  me public.members; p public.freelance_projects;
+  was public.project_entries; e public.project_entries;
+  key_id uuid := (data->>'id')::uuid;
+  asked uuid := md5('add:'||key_id)::uuid; -- the request an issuer's add would be
+  booked jsonb;
+  zone_name text := (select coalesce(nullif(timezone,''),'UTC') from public.workspaces where id=w);
+begin
+  select * into me from public.members m where m.workspace_id=w and m.user_id=auth.uid() and m.status='active';
+  if me.id is null or me.is_kiosk or not public.has_permission(w,'recordProjectTime') or (op<>'mine' and public.mcp_is_delegated()) then
+    perform public.refuse('DKN01', '{"reason": "right"}'::jsonb, 'not allowed to record time');
+  end if;
+  if not public.feature_effective(w,'standaloneInvoicing') or not public.feature_effective(w,'projectTime') then
+    perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'members'' time is off');
+  end if;
+  if op='mine' then
+    return (with team as materialized (
+        select x.* from public.freelance_projects x where x.workspace_id=w
+          and exists(select from public.project_entries t where t.workspace_id=w and t.project=x.id and t.kind='Partner' and t.worker=me.id))
+      select jsonb_build_object(
+        'projects',(select coalesce(jsonb_agg(jsonb_build_object('id',t.id,'title',t.title,'starts',t.starts,'ends',t.ends,'closed_on',t.closed_on)
+          order by t.starts desc,t.id),'[]') from team t),
+        'entries',(select coalesce(jsonb_agg(jsonb_build_object('id',x.id,'project',x.project,'day',x.day,'at_time',x.at_time,'minutes',x.minutes,
+            'label',x.label,'state',coalesce(x.review,'posted'),
+            'reason',case when x.review='returned' then (select d.reason from public.event_decisions d where d.event_id=x.event and d.reason is not null limit 1) end)
+          order by x.day desc,x.at_time,x.id),'[]')
+          from public.project_entries x where x.workspace_id=w and x.kind='Time' and x.worker=me.id),
+        'events',(select coalesce(jsonb_agg(jsonb_build_object('id',x.id,'project',x.project,'day',x.day,'at_time',x.at_time,'minutes',x.minutes,
+            'label',x.label,'place',x.place,'done_on',x.done_on)||case when x.reservation is null then '{}' else jsonb_build_object('removable',x.created_by_user=me.user_id)||public.project_entry_booking(w,x.reservation,x.at_time,x.minutes) end order by x.day,x.at_time nulls first,x.id),'[]')
+          from public.project_entries x where x.workspace_id=w and x.kind='Event' and x.worker=me.id and x.project in (select t.id from team t))));
+  end if;
+  if key_id is null then perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required'); end if;
+  select * into was from public.project_entries x
+   where x.workspace_id=w and x.project=(data->>'project')::uuid and x.id=key_id and x.kind='Time' and x.worker=me.id;
+  if op='remove' and was.id is null then
+    -- an event they reserved a place for is theirs to take out again; the booking stays
+    delete from public.project_entries x where x.workspace_id=w and x.project=(data->>'project')::uuid and x.id=key_id and x.kind='Event'
+      and x.worker=me.id and x.reservation is not null and x.created_by_user=me.user_id;
+    if found then return '{}'; end if;
+  end if;
+  -- what is theirs stays theirs to take back or out after they left the team; everything else asks for the team, and a project that is
+  -- not theirs answers as one that does not exist
+  if was.id is null or op in ('add','submit') then
+    select * into p from public.freelance_projects x where x.workspace_id=w and x.id=(data->>'project')::uuid
+      and exists(select from public.project_entries t where t.workspace_id=w and t.project=x.id and t.kind='Partner' and t.worker=me.id) for update;
+    if p.id is null then perform public.refuse('DKN01', '{"reason": "team"}'::jsonb, 'not on the team of this project'); end if;
+  end if;
+  if op='withdraw' and was.review='awaiting' then
+    -- without a lock on the entry: a decision takes the request first and the entry after it, and so does this
+    if exists(select from public.events x where x.id=was.event and x.status='pending') then
+      perform public.withdraw_event_v1(w,md5('withdraw:'||was.event)::uuid,was.event);
+    else -- the request is gone, and with it everybody who could decide it
+      update public.project_entries set review='returned' where id=was.id and event is not distinct from was.event and review='awaiting';
+    end if;
+    return '{}';
+  end if;
+  if op='add' and data->>'kind'='Event' and data->>'reservation' is not null then
+    -- a place they reserved for themselves becomes an event of the project; a member plans nothing else there
+    if public.command_request_begin(w,asked,'project_add',md5(data::text)) is not null then return '{"replayed": true}'; end if;
+    booked:=public.project_booking_times(w,data);
+    if (booked->>'member')::uuid is distinct from me.id then perform public.refuse('DKN01', '{"reason": "booking"}'::jsonb, 'not your booking'); end if;
+    if exists(select from public.project_entries x where x.project=p.id and x.reservation=(booked->>'reservation')::uuid) then return public.command_request_end(w,asked,'{"replayed": true}'); end if;
+    if p.closed_on is not null then perform public.refuse('DKG11', '{"field": "project", "reason": "closed"}'::jsonb, 'the project is closed'); end if;
+    perform public.project_fields_check(w,'add',jsonb_build_object('kind','Event','label',data->>'label','worker',me.id)||(booked-'member'));
+    insert into public.project_entries(id,workspace_id,project,kind,label,worker,day,at_time,minutes,reservation)
+      values(key_id,w,p.id,'Event',data->>'label',me.id,(booked->>'day')::date,(booked->>'at_time')::timestamptz,(booked->>'minutes')::int,(booked->>'reservation')::uuid)
+      on conflict do nothing returning * into e;
+    if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
+    if e.day<p.starts or e.day>p.ends or ((e.at_time+make_interval(mins=>e.minutes)-make_interval(secs=>0.000001)) at time zone zone_name)::date>p.ends then
+      perform public.refuse('DKG11', '{"field": "day", "reason": "outside_project"}'::jsonb, 'outside the project dates');
+    end if;
+    return public.command_request_end(w,asked,'{}');
+  end if;
+  if op='add' then
+    if data->>'kind' is distinct from 'Time' then perform public.refuse('DKG11', '{"field": "kind", "reason": "unexpected"}'::jsonb, 'a member records time'); end if;
+    if public.command_request_begin(w,asked,'project_add',md5(data::text)) is not null then return '{"replayed": true}'; end if;
+    e.id:=key_id; e.workspace_id:=w; e.project:=p.id; e.kind:='Time'; e.worker:=me.id;
+    e.sell:=(select t.sell from public.project_entries t where t.workspace_id=w and t.project=p.id and t.kind='Partner' and t.worker=me.id
+      order by t.sell is null,t.created_datetime desc,t.id limit 1);
+    -- the member is told that something is missing on the team, never what
+    if e.sell is null then perform public.refuse('DKG11', '{"field": "team", "reason": "no_rate"}'::jsonb, 'the team row has no rate yet'); end if;
+  else
+    if was.id is null and op='remove' and not exists(select from public.project_entries x where x.workspace_id=w and x.project=p.id and x.id=key_id) then
+      return '{"replayed": true}'; -- it is out already
+    end if;
+    select * into e from public.project_entries x where x.id=was.id for update;
+    if e.id is null then perform public.refuse('DKG11', '{"field": "id", "reason": "unknown"}'::jsonb, 'no time of yours'); end if;
+    was:=e;
+  end if;
+  if op in ('add','submit') then
+    if data ? 'label' then e.label:=data->>'label'; end if;
+    if data ? 'day' then e.day:=(data->>'day')::date; end if;
+    if data ? 'at_time' then e.at_time:=(data->>'at_time')::timestamptz; end if;
+    if data ? 'minutes' then e.minutes:=(data->>'minutes')::int; end if;
+    -- the first answer was lost: what is sent stands already
+    if op='submit' and e.review is distinct from 'returned' and e is not distinct from was then return '{"replayed": true}'; end if;
+  end if;
+  if op in ('submit','remove','withdraw') and e.review is null then
+    perform public.refuse('DKG11', '{"field": "id", "reason": "posted"}'::jsonb, 'the time was accepted');
+  elsif op in ('submit','remove') and e.review='awaiting' then
+    perform public.refuse('DKG11', '{"field": "id", "reason": "not_ready", "state": "awaiting"}'::jsonb, 'the time awaits a decision: take it back first');
+  elsif op='withdraw' then
+    return '{"replayed": true}'; -- it is back already
+  elsif op='remove' then
+    delete from public.project_entries where id=e.id;
+    return '{}';
+  end if;
+  if p.closed_on is not null then perform public.refuse('DKG11', '{"field": "project", "reason": "closed"}'::jsonb, 'the project is closed'); end if;
+  perform public.project_fields_check(w,'add',jsonb_build_object('kind','Time','label',e.label,'day',e.day,'minutes',e.minutes,'sell',e.sell,'worker',me.id));
+  if e.minutes>1440 then perform public.refuse('DKG11', '{"field": "minutes", "reason": "too_large"}'::jsonb, 'a day has 24 hours'); end if;
+  if e.day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
+  if e.day<p.starts or e.day>p.ends or (e.at_time at time zone zone_name)::date<>e.day
+    or ((e.at_time+make_interval(mins=>e.minutes)-make_interval(secs=>0.000001)) at time zone zone_name)::date>p.ends then
+    perform public.refuse('DKG11', '{"field": "day", "reason": "outside_project"}'::jsonb, 'outside the project dates');
+  end if;
+  e.review:=null;
+  e.event:=null;
+  if (public.setting_value(w,'project.member_time_review')#>>'{}')::boolean then
+    e.review:='awaiting';
+    e.event:=gen_random_uuid();
+  end if;
+  if op='add' then
+    insert into public.project_entries(id,workspace_id,project,kind,label,worker,day,at_time,minutes,sell,review,event)
+      values(e.id,w,p.id,'Time',e.label,me.id,e.day,e.at_time,e.minutes,e.sell,e.review,e.event) on conflict do nothing;
+    if not found then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
+  else
+    update public.project_entries set label=e.label,day=e.day,at_time=e.at_time,minutes=e.minutes,review=e.review,event=e.event where id=e.id;
+  end if;
+  if e.event is not null then
+    -- 'submitted' expires after seven days; what is 'created' would be accepted by then
+    insert into public.events(id,workspace_id,type,action,actor_member_id,subject_member_id,payload,status)
+      values(e.event,w,'project_time','submitted',me.id,me.id,jsonb_build_object('project_id',p.id,'project',p.title,'entry_id',e.id,
+        'day',e.day,'minutes',e.minutes,'description',e.label),'pending');
+  end if;
+  return case when op='add' then public.command_request_end(w,asked,'{}') else '{}' end;
+end $function$;
+revoke execute on function public.project_member_time(uuid, text, jsonb) from public, anon, authenticated;
 
 -- What work on a building that stands in another country than the seller's comes to, one rule with buildingVat in the app. '' leaves the
 -- line to supply_vat_category_for; a category in capitals is the line's; a small word is what the invoice still has to be told.
@@ -38,7 +189,8 @@ as $function$
 $function$;
 revoke execute on function public.building_vat_category(text, text, text, text, boolean, boolean, text) from public, anon, authenticated;
 
--- What was sent for a project is checked: the country of the building is one, and only work on a building has one.
+-- What was sent for a project is checked: the country of the building is one, and only work on a building has one. Of its entries only an
+-- event has a place.
 -- restates 1398
 CREATE OR REPLACE FUNCTION public.project_fields_check(w uuid, op text, data jsonb)
  RETURNS void
@@ -71,6 +223,8 @@ begin
   when entry and data->>'worker' is not null and data->>'supplier' is not null then '{"field": "worker", "reason": "not_both"}'
   when entry and data->>'kind'<>'Sale' and coalesce(data->>'quantity',data->>'unit',data->>'item',data->>'variant') is not null then
    jsonb_build_object('field',(select f from unnest(array['quantity','unit','item','variant']) f where data->>f is not null limit 1),'reason','unexpected')
+  when entry and data->>'kind'<>'Event' and nullif(btrim(data->>'place'),'') is not null then '{"field": "place", "reason": "unexpected"}'
+  when entry and length(btrim(data->>'place'))>120 then '{"field": "place", "reason": "too_long"}'
   when entry and length(trim(data->>'unit'))>20 then '{"field": "unit", "reason": "too_long"}'
   when entry and data->>'item' is null and data->>'variant' is not null then '{"field": "item", "reason": "missing"}'
   -- a category picked from the list replaces the text beside it, so only a typed one is measured
@@ -194,6 +348,7 @@ begin
    ||case when s.state is null then '{}' else jsonb_build_object('state',s.state) end
    ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end
    ||case when marks and b.milestone is not null then jsonb_build_object('milestone',b.milestone) else '{}' end
+   ||case when b.place is null then '{}' else jsonb_build_object('place',b.place) end
    ||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end order by b.ordinality),'[]')
   into answer from unnest(page) with ordinality b cross join lateral (select states->>b.id::text state) s;
  return jsonb_build_object('entries',answer,'next',next,'total',in_all)
@@ -362,13 +517,13 @@ begin
   -- a worker who left may stay on the time their event becomes
   if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
   if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,(booked->>'member')::uuid,case when not me.is_kiosk then me.id end); end if;
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation,milestone,billable)
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation,milestone,billable,place)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
     (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric,(data->>'quantity')::numeric,
     -- the unit the price was said for stays, also when the item gets another one
     coalesce(nullif(btrim(data->>'unit'),''),(select i.inventory_unit from public.services i where i.workspace_id=w and i.id=(data->>'item')::uuid)),
     (data->>'item')::uuid,(data->>'variant')::uuid,(booked->>'reservation')::uuid,mark.id,
-    public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean))
+    public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean),nullif(btrim(data->>'place'),''))
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   select timezone into strict zone_name from public.workspaces where id=w;

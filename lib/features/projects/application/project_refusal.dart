@@ -17,6 +17,7 @@ import '../../../core/trace/trace_logger.dart';
 enum RefusedField {
   title('title'),
   label('label'),
+  place('place'),
   starts('starts'),
   day('day'),
   ends('ends'),

@@ -59879,6 +59879,10 @@
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
   },
+  "projectsFieldPlace": "Place (optional)",
+  "@projectsFieldPlace": {
+    "description": "Label of the field for where an event of a project takes place."
+  },
   "projectsFieldRole": "Role",
   "@projectsFieldRole": {
     "description": "Label of the field naming a partner's role on a project."

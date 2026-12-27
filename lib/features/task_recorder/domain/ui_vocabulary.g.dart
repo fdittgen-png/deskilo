@@ -20543,6 +20543,7 @@ const Set<String> uiLabelKeys = {
   'projectsFieldHours',
   'projectsFieldLead',
   'projectsFieldName',
+  'projectsFieldPlace',
   'projectsFieldRole',
   'projectsFieldSell',
   'projectsFieldSellHourly',

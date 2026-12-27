@@ -177,7 +177,7 @@ class MemberTimeScreen extends ConsumerWidget {
           MemberTaskCard(
             task: task,
             project: book.project(task.project),
-            onContinue: again(task.project, task.label),
+            onContinue: again(task.project, [task.label, ?task.place].join(', ')),
           ),
       ],
     ];

@@ -418,6 +418,7 @@ Map<String, _Getter> _part0() => {
   'projectScheduleFieldPhase': (l) => l.projectScheduleFieldPhase,
   'projectsBookingLinkHere': (l) => l.projectsBookingLinkHere,
   'projectsBookingStays': (l) => l.projectsBookingStays,
+  'projectsFieldPlace': (l) => l.projectsFieldPlace,
   'projectsFieldTime': (l) => l.projectsFieldTime,
   'projectsMenu': (l) => l.projectsMenu,
   'publicProfileTakesInquiries': (l) => l.publicProfileTakesInquiries,

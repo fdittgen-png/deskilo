@@ -45327,6 +45327,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsFieldName => 'Nome';
 
   @override
+  String get projectsFieldPlace => 'Luogo (facoltativo)';
+
+  @override
   String get projectsFieldRole => 'Ruolo';
 
   @override

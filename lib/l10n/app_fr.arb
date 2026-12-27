@@ -23215,6 +23215,7 @@
   "projectsFieldHours": "Heures prévues",
   "projectsFieldLead": "Responsable",
   "projectsFieldName": "Nom",
+  "projectsFieldPlace": "Lieu (facultatif)",
   "projectsFieldRole": "Rôle",
   "projectsFieldSell": "Prix HT",
   "projectsFieldSellHourly": "Prix HT / h",

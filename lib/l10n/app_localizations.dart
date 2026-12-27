@@ -69017,6 +69017,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get projectsFieldName;
 
+  /// Label of the field for where an event of a project takes place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get projectsFieldPlace;
+
   /// Label of the field naming a partner's role on a project.
   ///
   /// In en, this message translates to:

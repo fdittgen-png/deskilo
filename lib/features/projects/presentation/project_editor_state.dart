@@ -19,37 +19,13 @@ import '../domain/project_draft.dart';
 import '../domain/project_milestone_pick.dart';
 import '../domain/project_rules.dart';
 import '../domain/project_time.dart';
+import 'project_editor_keys.dart';
 import 'project_editor_request.dart';
 import 'project_words.dart';
 import 'project_worker_choice.dart';
 
+export 'project_editor_keys.dart';
 export 'project_editor_request.dart';
-
-/// The keys of the editor's fields, under which each one's problem is said.
-abstract final class ProjectField {
-  static const label = 'label', category = 'category', customer = 'customer';
-  static const start = 'start', end = 'end';
-  static const budget = 'budget', duration = 'duration', hours = 'hours', project = 'project';
-  static const minutes = 'minutes', at = 'at', sell = 'sell';
-  static const supplier = 'supplier', cost = 'cost', worker = 'worker';
-  static const quantity = 'quantity', saleUnit = 'sale-unit', item = 'item', variant = 'variant';
-  static const lead = 'lead', costBudget = 'cost-budget', supply = 'supply', vatRate = 'vat-rate';
-}
-
-/// What a sale is of: the chosen item of the stock with its variant, the unit it is counted in, and what the form filled
-/// in for it, which another choice may replace.
-class ProjectGoods {
-  String? item, variant, unit;
-
-  /// The name and the price the form itself put into their fields; empty for none.
-  String filledLabel = '', filledPrice = '';
-
-  /// Whether the configured price could not be read.
-  bool priceUnread = false;
-
-  /// The number of the last question for the price: only its answer counts.
-  int asked = 0;
-}
 
 /// What the editor holds while it is open: the typed fields and the choices.
 class ProjectEditorState {
@@ -64,7 +40,8 @@ class ProjectEditorState {
     final at = event.atTime;
     if (at != null) this.at = TimeOfDay.fromDateTime(projectWall(calendar, at));
     fields[ProjectField.minutes].text = projectTimeInput(event.minutes);
-    fields[ProjectField.label].text = event.label;
+    // time has no place of its own, so its note says where the event was
+    fields[ProjectField.label].text = [event.label, ?event.place].join(', ');
   }
 
   final ProjectEditorRequest request;
@@ -355,6 +332,9 @@ class ProjectEditorState {
     if (kind == ProjectKind.event && project == null) {
       errors[ProjectField.project] = l10n.projectsChooseProject;
     }
+    if (kind == ProjectKind.event && fields.text(ProjectField.place).length > longestProjectPlace) {
+      errors[ProjectField.place] = l10n.projectsTooLong(longestProjectPlace);
+    }
     if (timed && readProjectMinutes(fields.text(ProjectField.minutes)) == null) {
       errors[ProjectField.minutes] = l10n.projectsTimeUnread;
     }
@@ -390,6 +370,7 @@ class ProjectEditorState {
   static const _fieldOf = {
     RefusedField.title: ProjectField.label,
     RefusedField.label: ProjectField.label,
+    RefusedField.place: ProjectField.place,
     RefusedField.starts: ProjectField.start,
     RefusedField.day: ProjectField.start,
     RefusedField.ends: ProjectField.end,
@@ -438,7 +419,11 @@ class ProjectEditorState {
   };
 
   /// The most characters the text field [key] may hold: a category's name, a project's or an entry's.
-  int _longest(String key) => key == ProjectField.category ? 60 : (kind == ProjectKind.project ? 90 : 180);
+  int _longest(String key) => switch (key) {
+    ProjectField.category => 60,
+    ProjectField.place => longestProjectPlace,
+    _ => kind == ProjectKind.project ? 90 : 180,
+  };
 
   /// The decimals planned hours are kept with.
   static const _hourDecimals = 2;
@@ -489,5 +474,6 @@ class ProjectEditorState {
     item: goods.item,
     variant: goods.variant,
     milestone: milestone.picked ? milestone : null,
+    place: kind == ProjectKind.event && fields.text(ProjectField.place).isNotEmpty ? fields.text(ProjectField.place) : null,
   );
 }
