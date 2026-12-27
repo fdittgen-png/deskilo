@@ -326,7 +326,7 @@ end $do$;
 
 -- Marks an invoice erroneous; the goods it sold come back to the place they left.
 -- with 1043 and 1405
--- restates 0950: 2 of 54 lines change
+-- restates 0950
 CREATE OR REPLACE FUNCTION public.void_invoice(p_invoice_id uuid)
  RETURNS void
  LANGUAGE plpgsql
