@@ -148,19 +148,20 @@ class _Record {
     );
   }
 
-  /// Whether [t] is goods exported outside the Union: a delivery, no service.
-  bool _exportedGoods(RegisterVatLine t) => t.nature == SupplyNature.goods && op(t).key == '02';
+  /// Whether [t] is goods that leave Spain: a delivery, no service. The exemption of art. 25 (E5) is one of goods only.
+  bool _delivery(RegisterVatLine t) =>
+      op(t).exemption == 'E5' || (t.nature == SupplyNature.goods && op(t).exemption == 'E2');
 
   /// By invoice for a Spanish buyer or none; by type of operation for one
-  /// identified abroad: the services first, then the exported goods, as the
+  /// identified abroad: the services first, then the goods, as the
   /// schema orders them.
   void _desglose() {
     if (domestic || buyer.id.isEmpty) {
       b.element('sii:DesgloseFactura', nest: () => _breakdown(invoice.vatTotals));
       return;
     }
-    final goods = [for (final t in invoice.vatTotals) if (_exportedGoods(t)) t];
-    final services = [for (final t in invoice.vatTotals) if (!_exportedGoods(t)) t];
+    final goods = [for (final t in invoice.vatTotals) if (_delivery(t)) t];
+    final services = [for (final t in invoice.vatTotals) if (!_delivery(t)) t];
     b.element(
       'sii:DesgloseTipoOperacion',
       nest: () {

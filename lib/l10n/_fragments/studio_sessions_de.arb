@@ -419,7 +419,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.",
+  "sessionRoomPlaceNotice": "Ein Kursraum ist ein ganzes Büro, ein Tisch, eine Etage oder ein Besprechungsraum, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

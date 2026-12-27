@@ -26,6 +26,7 @@ import 'invoice_issuer_country.dart';
 import 'invoice_line_text.dart';
 import 'invoice_national_mentions.dart';
 import 'invoice_sales_tax.dart';
+import 'no_vat_notes.dart';
 import 'period_label.dart';
 import 'report_data_tax_rules.dart';
 import 'seller_address.dart';
@@ -118,7 +119,7 @@ Map<String, Object?> legalMentionData(
     'seller_legal_id': identity.legalId,
     // #878/#895/#896 — the statutory mentions: why no tax is charged and
     // when it falls due (#2478: the texts are reference data).
-    ...statutoryMentionData(reference: reference, (
+    ...statutoryMentionData(reference: reference, strings: strings, (
       workspace: workspace,
       seller: seller,
       buyer: buyer,
@@ -180,7 +181,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     counterpartyCategory: invoice.counterpartyCategory,
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
-  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: isoDay(invoice.issuedAt));
+  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: isoDay(invoice.issuedAt), strings: strings, sold: suppliesOutsideUnion(invoice));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
   return {
@@ -422,13 +423,16 @@ typedef StatutoryMentionInput = ({
 /// [lines] decide whether the first speaks of services alone: where an issued
 /// invoice froze a day of its own for goods, and on a preview where the
 /// invoice would freeze one on [asOf]. A document without [lines] has one
-/// sentence for everything.
+/// sentence for everything. [strings] are the words of the document's language,
+/// and [sold] is what a customer outside the Union buys.
 @visibleForTesting
 Map<String, Object?> statutoryMentionData(
   StatutoryMentionInput c, {
   Iterable<InvoiceLine> lines = const [],
   required TaxReferenceSet reference,
   String? asOf,
+  ReportStrings strings = const ReportStrings(),
+  InvoiceSupplies sold = InvoiceSupplies.services,
 }) {
   final country = c.seller?.country ?? c.workspace?.countryCode ?? '';
   final regime = vatRegimeFromWire(
@@ -439,9 +443,9 @@ Map<String, Object?> statutoryMentionData(
   final buyerReason = c.buyer?.taxExemptionReason.trim() ?? '';
   final own = (c.seller?.taxExemptionReason ?? c.workspace?.taxExemptionReason ?? '').trim();
   final reason = c.reverseCharged
-      ? reverseChargeMention(country, asOf: asOf, reference: reference)
+      ? printedReverseChargeNote(strings, country, asOf: asOf, reference: reference)
       : c.counterpartyCategory == 'G'
-          ? exportMention(country, asOf: asOf, reference: reference)
+          ? printedOutsideUnionNote(strings, country, sold: sold, asOf: asOf, reference: reference)
           : c.counterpartyCategory == 'E' && buyerReason.isNotEmpty
               ? buyerReason
               // #2440 — BT-120 per VAT category: each exempt subtotal

@@ -80,7 +80,7 @@ Future<ProviderContainer> _openLeipzig(
 }
 
 GettingStartedFacts _facts(WidgetTester tester) =>
-    tester.widget<ReserveHelpHost>(find.byType(ReserveHelpHost)).facts;
+    tester.widget<ReserveHelpHost>(find.byType(ReserveHelpHost, skipOffstage: false)).facts;
 
 void main() {
   testWidgets('Leipzig has its first booking: its owner sees no setup banner, and the guide keeps pricing', (
@@ -149,7 +149,9 @@ void main() {
       tester,
       workspace: workspace,
       localSetup: FakeLocalSetupRepository(status: status),
+      settles: false,
     );
+    expect(find.byKey(const ValueKey('page-waits')), findsOneWidget);
     expect(_facts(tester).membership.known, isFalse);
     expect(find.byKey(_card), findsNothing);
     expect(find.byKey(_banner), findsNothing);

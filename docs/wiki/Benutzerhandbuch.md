@@ -4298,6 +4298,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 
 - **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**. Von da an sagt die Karte, ob die beiden Dokumente übereinstimmen: siehe [Wenn sich eine gemeinsame Bestellung ändert](#wenn-sich-eine-gemeinsame-bestellung-ändert).
 - **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
+- **Ein Artikel, mehrere Größen.** Hat der Lieferant für jede Größe einen Code und keinen für den Artikel, nennt Ihre Bestellung keinen Code. Die Position bittet Sie dann, im Text die gewünschte Größe anzugeben; sind Sie der Lieferant, wartet eine Position, deren Artikel mehrere Größen hat, in Ihrem Entwurf, bis Sie eine gewählt haben.
 - **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
 
@@ -4369,6 +4370,7 @@ Ein verbundener Lieferant sagt, an welchem Tag er Ihre Bestellung versendet und 
 - **Nichts geschieht von selbst.** Was der Lieferant sagt, ändert weder Ihre Bestellung noch Ihren Bestand.
 - **Wenn alles angekommen ist.** Die Lieferungen bleiben auf der Bestellung, nun unter **Was versendet wurde**.
 - **Zurückgesendete Ware.** Die Lieferung, mit der sie kam, sagt, wie viel davon zurückgesendet wurde.
+- **Abgelehnte Waren.** Was Sie abgelehnt haben und der Lieferant zurückgenommen hat, zählt einmal: Sendet er weitere Waren, lesen Sie alle davon als unterwegs.
 - **Wenn Sie der Lieferant sind.** Öffnen Sie den Auftrag unter [Kundenaufträge](https://fdittgen-png.github.io/deskilo/#/money/orders), wählen Sie **Versandtermine festlegen** und tragen Sie jede Lieferung mit **Liefern** ein. **Transporteur und Sendungsnummer** an der Lieferung nimmt die Nummer auf, sobald Sie sie haben. Der verbundene Kunde liest alles drei, und die Formulare sagen es mit seinem Namen.
 - **In der Demo** sind, mit dem Blick von **Inhaber**, auf der Bestellung, deren Nummer auf 0009 endet, drei von fünf Schaumstoffrollen („Foam roller“) unterwegs.
 
@@ -4571,6 +4573,8 @@ Sie möchten festlegen, wo etwas lagert, damit Wareneingang, Zählung und Kommis
 Öffnen Sie **Lager → Einrichtung → Lagerorte**. Ein Lagerort hat eine Ebene: **Standort** (eine Filiale oder ein Zentrallager), **Zone** (Verkaufsfläche, Lagerraum, Hof), **Gang**, **Regalfeld** und **Fach** oder **Behälter**. Ein Lagerort liegt nur direkt unter der darüberliegenden Ebene: eine Zone unter einem Standort, ein Gang unter einer Zone, ein Regalfeld unter einem Gang, ein Fach unter einem Regalfeld. Eine Theke, eine Küche, ein Fahrzeug, eine Maschine oder ein Fach-Slot lässt sich überall einordnen. Ein Lager, das vor den Ebenen angelegt wurde, gilt als Standort.
 
 Jeder Lagerort hat eine **Adresse** aus den Codes seiner übergeordneten Lagerorte: `MAIN-SALES-A03-B02-S4` ist das Hauptgeschäft, die Verkaufsfläche, Gang 3, Regalfeld 2, Fach 4. Der Code eines Lagerorts muss sich nur von den Nachbarn unter demselben übergeordneten Lagerort unterscheiden, daher kann jedes Regalfeld sein Fach `S4` haben. Benennen Sie einen Lagerort um, folgen die Adressen darunter. Geben Sie einen Teil einer Adresse, einen Namen oder einen Barcode in die Suche ein, um einen Lagerort zu finden. Ein Lagerort wird überall, wo er erscheint, mit seiner Adresse gelesen: im Lager, in den Bewegungen, auf dem Weg einer Umlagerung und bei den Lagerorten, die eine Bewegung anbietet. **Etiketten drucken** erstellt ein PDF der angezeigten Lagerorte, je ein Etikett: die Adresse groß, darunter den Namen und einen Barcode (den des Lagerorts, sonst seine Adresse), den ein Scan wiederfindet.
+
+**Wo er steht** sagt, in welchem Teil des Gebäudes ein Lagerort ist: eine Etage, ein Raum oder ein Tisch Ihres Plans, zum Beispiel der Schrank im Studio. Ein Lagerort, der in keinem anderen liegt, kann auch an einem ganzen Standort stehen. Ein Lagerort in einem anderen steht dort, wo dieser steht, bis Sie für ihn etwas wählen. Heißt ein Ort des Plans genauso, bietet das Formular ihn an, und ein Tippen übernimmt ihn. Die Liste zeigt, wo jeder Lagerort steht. Dadurch wird keine Ware bewegt und niemand erhält ein Recht. Ein Unternehmen ohne Plan wird nicht gefragt.
 
 **Gut zu wissen**
 - Ein Standort legt fest, ob er **Lieferungen von Lieferanten annimmt**; ausgeschaltet kommt Ware nur per Umlagerung von einem anderen Standort an.
@@ -6021,6 +6025,7 @@ Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie vi
 - Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
 - Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art. Wählen Sie eine aus der Liste oder legen Sie mit **Neue Raumart** eine weitere an; zwei Schreibweisen desselben Wortes sind eine Raumart.
+- **Dieser Raum ist ein Platz** sagt, welche Etage, welcher Raum, welcher Tisch oder welcher **Besprechungsraum** Ihres Plans er ist; ein Kurs darin und eine Buchung dieses Ortes überschneiden sich dann nie.
 
 **Siehe auch:** [Fachkräfte](#fachkräfte)
 

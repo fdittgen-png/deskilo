@@ -4117,6 +4117,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 
 - **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours. Dès lors, la carte dit si les deux documents concordent : voir [Quand une commande commune change](help:user.money.orders.changes).
 - **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
+- **Un article, plusieurs tailles.** Quand le fournisseur a un code pour chaque taille et aucun pour l’article, votre commande n’indique aucun code. La ligne vous demande alors de préciser la taille dans le texte ; si vous êtes le fournisseur, une ligne dont l’article a plusieurs tailles attend dans votre brouillon que vous en ayez choisi une.
 - **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
 
@@ -4185,6 +4186,7 @@ Un fournisseur lié indique quel jour il expédie votre commande et ce qu’il a
 - **Rien ne se fait tout seul.** Ce que le fournisseur indique ne change ni votre commande ni votre stock.
 - **Quand tout est arrivé.** Les livraisons restent sur la commande, désormais sous **Ce qui a été expédié**.
 - **Marchandise renvoyée.** La livraison avec laquelle elle est venue dit combien en a été renvoyé.
+- **Marchandises refusées.** Ce que vous avez refusé et que le fournisseur a repris compte une seule fois : quand il en envoie d’autres, vous les lisez toutes comme en route.
 - **Quand le fournisseur, c’est vous.** Ouvrez la commande dans [Commandes clients](app:/money/orders), choisissez **Fixer les dates d'expédition** et saisissez chaque livraison avec **Livrer**. **Transporteur et numéro de suivi**, sur la livraison, reçoit le numéro dès que vous l’avez. Le client lié lit les trois, et les formulaires le disent avec son nom.
 - **Dans la démo,** avec le regard **Le propriétaire**, le bon de commande dont le numéro finit par 0009 a trois rouleaux de massage sur cinq (« Foam roller ») en route.
 
@@ -4378,6 +4380,8 @@ Vous voulez dire où les choses sont rangées, pour que la réception, l’inven
 Ouvrez **Stock → Paramétrage → Emplacements**. Un emplacement a un niveau : **Site** (une succursale ou un dépôt central), **Zone** (une surface de vente, une réserve, une cour), **Allée**, **Travée** et **Étagère** ou **Bac**. Un emplacement se place seulement sous le niveau juste au-dessus : une zone sous un site, une allée sous une zone, une travée sous une allée, une étagère sous une travée. Un comptoir, une cuisine, un véhicule, une machine ou un casier se place n’importe où. Un entrepôt créé avant les niveaux compte comme un site.
 
 Chaque emplacement a une **adresse**, écrite avec les codes de ses parents : `MAIN-SALES-A03-B02-S4` est le magasin principal, la surface de vente, l’allée 3, la travée 2, l’étagère 4. Le code d’un emplacement doit seulement différer de ses voisins sous le même parent : chaque travée peut avoir son étagère `S4`. Renommez un emplacement et les adresses en dessous suivent. Saisissez une partie d’une adresse, un nom ou un code-barres dans la recherche pour trouver un emplacement. Un emplacement est lu par son adresse partout où il apparaît : dans le stock, les mouvements, le trajet d’un transfert et les emplacements qu’un déplacement propose. **Imprimer les étiquettes** crée un PDF des emplacements affichés, une étiquette chacun : l’adresse en grand, le nom dessous et un code-barres (celui de l’emplacement, sinon son adresse) qu’un scan retrouve.
+
+**Où il se trouve** indique dans quelle partie du bâtiment est un emplacement : un étage, une salle ou une table de votre plan, par exemple le placard du studio. Un emplacement qui n’est dans aucun autre peut aussi se trouver sur un site entier. Un emplacement placé dans un autre se trouve là où est celui-ci, tant que vous n’en choisissez pas un pour lui. Si un lieu du plan porte le même nom, le formulaire le propose et un toucher suffit. La liste montre où se trouve chaque emplacement. Cela ne déplace aucune marchandise et ne donne aucun droit. Une entreprise sans plan n’est pas interrogée.
 
 **Bon à savoir**
 - Un site indique s’il **reçoit des fournisseurs** ; désactivé, les marchandises n’y arrivent que par transfert depuis un autre site.
@@ -5743,6 +5747,7 @@ Vous tenez les salles où se donnent vos séances : leur type et le nombre de pe
 - La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
 - Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
 - Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type. Choisissez-en un dans la liste ou créez-en un autre avec **Nouveau type** ; deux graphies du même mot sont un seul type.
+- **Cette salle est un espace** indique quel étage, quelle salle, quelle table ou quelle **Salle de réunion** de votre plan elle est ; un cours dans cette salle et une réservation de ce lieu ne se chevauchent alors jamais.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners)
 

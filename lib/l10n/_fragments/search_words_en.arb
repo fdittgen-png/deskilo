@@ -191,7 +191,7 @@
   "@searchWordsFunctionSupplyExpenses": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Supplies from expenses\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionStockManagement": "inventory, warehouse, products",
+  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room",
   "@searchWordsFunctionStockManagement": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
   },

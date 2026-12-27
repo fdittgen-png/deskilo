@@ -1618,6 +1618,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 
 - **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever. From then on the card says whether the two documents agree: see [When a shared order changes](help:user.money.orders.changes).
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **One item, several sizes.** When the supplier has a code for each size and none for the item, your order names no code. The line then asks you to say in the text which size you want; if you are the supplier, a line whose item has several sizes waits in your draft until you have chosen one.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
@@ -1689,6 +1690,7 @@ A linked supplier says on which day it ships your order, and what it has sent al
 - **Nothing happens by itself.** What the supplier says changes neither your order nor your stock.
 - **When all of it has arrived.** The deliveries stay on the order, now under **What was sent**.
 - **Goods that went back.** The delivery they came with says how much of it was sent back.
+- **Goods you refused.** What you refused and the supplier took back counts once: when it sends more, you read all of it as on its way.
 - **When you are the supplier.** Open the order in [Sales orders](app:/money/orders), choose **Set ship days**, and enter each delivery with **Deliver**. **Carrier and tracking code** on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.
 - **In the demo,** looking through **The owner**, the purchase order whose number ends in 0009 has three of five foam rollers on their way.
 
@@ -1891,6 +1893,8 @@ You want to say where things are kept, so that receiving, counting and picking k
 Open **Stock → Setup → Places**. A place has a level: **Site** (a branch or a central depot), **Zone** (a sales floor, a back room, a yard), **Aisle**, **Bay** and **Shelf** or **Bin**. A place sits only under the level directly above it: a zone under a site, an aisle under a zone, a bay under an aisle, a shelf under a bay. A counter, a kitchen, a vehicle, a machine or a slot is placed anywhere. A warehouse made before the levels counts as a site.
 
 Each place has an **address**, written from its parents' codes: `MAIN-SALES-A03-B02-S4` is the main store, the sales floor, aisle 3, bay 2, shelf 4. The code of a place only has to differ from its neighbours under the same parent, so every bay can have its shelf `S4`. Rename a place and the addresses below it follow. Type any part of an address, a name or a barcode in the search to find a place. A place is read by its address wherever it appears: in the stock, the movements, a transfer's route and the places a move offers. **Print labels** makes a PDF of the places shown, one label each: the address in large type, the name beneath and a barcode (the place's own barcode, else its address) that a scan finds again.
+
+**Where it stands** says in which part of the building a storage place is: a floor, a room or a table of your plan, for example the cupboard in the studio. A place inside no other may also stand at a whole site. A place inside another stands where that one stands until you choose one for it. If a place of the plan has the same name, the form offers it and one tap takes it. The list shows where each place stands. This moves no goods and gives nobody a right. A business without a plan is not asked.
 
 **Good to know**
 - A site says whether it **receives from suppliers**; switch it off and goods arrive there only by transfer from another site.

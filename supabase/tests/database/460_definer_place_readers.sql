@@ -106,11 +106,13 @@ insert into listed (sig, tables, reason) values
    'the time and the place of the bookings on what a lease covers, without the person, for who reads or writes the lease under the finance or the lease right; no client calls it, only the lease''s own functions'),
   ('site_offices_on(uuid,uuid,date)', 'levels,offices',
    'the ids of the offices of a site, without a name, by which the share of a site is spread; no client calls it, only the cost allocation, for who reads it under the finance and the analysis right'),
+  ('place_path(uuid,text,uuid,date)', 'desks,levels,offices,seats',
+   'the names from the site down to a place; no client calls it, only the lease''s own functions and the read of where the storage places stand, for who reads the stock under the stock rights'),
   ('lease_place_spot(uuid,text,uuid)', 'desks,levels,offices,seats',
    'the names of the places a lease covers, for who reads or writes the lease under the finance or the lease right; no client calls it, only the lease''s own functions'),
   ('purchase_place_name(purchase_lines)', 'desks,levels,offices,seats',
    'callable by the service role only'),
-  ('purchase_resource_site(uuid,text,uuid)', 'desks,levels,offices,seats',
+  ('purchase_resource_site(uuid,text,uuid)', 'levels',
    'callable by the service role only'),
   ('rebalance_member_credits(uuid,timestamp with time zone,uuid)', 'reservations',
    'callable by the service role only'),
@@ -122,7 +124,7 @@ insert into listed (sig, tables, reason) values
    'callable by the service role only'),
   ('reservation_request_outcome(uuid,uuid)', 'reservations',
    'the caller''s own request'),
-  ('reservation_site(reservations)', 'desks,levels,offices,seats',
+  ('reservation_site(reservations)', 'levels',
    'callable by the service role only'),
   ('reservation_uses_seat_quota(reservations)', 'seats',
    'callable by the service role only'),
@@ -243,7 +245,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 92, 'the list holds 92 reasoned exceptions');
+select ok((select count(*) from listed) = 93, 'the list holds 93 reasoned exceptions');
 
 select * from finish();
 rollback;

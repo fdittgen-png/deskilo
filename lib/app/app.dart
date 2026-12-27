@@ -35,6 +35,7 @@ import 'design_fallback_notice.dart';
 import 'notification_tap_routing.dart';
 import 'open_pages.dart';
 import 'page_frame.dart';
+import 'page_waits.dart';
 import 'route_classes.dart';
 import 'routed_builder.dart';
 import 'router.dart';
@@ -168,7 +169,7 @@ class DeskiloApp extends ConsumerWidget {
                     );
                     // #2869 — the way back to the setup guide.
                     // The keyboard stays in what lies in front of it.
-                    final page = ViewFocusKeeper(child: _withBars(router, child));
+                    final page = ViewFocusKeeper(child: PageWaitsHost(path: path, child: _withBars(router, child)));
                     // #3610 — the app's keys and search, in a business
                     // page while search and keys are on.
                     final keys =

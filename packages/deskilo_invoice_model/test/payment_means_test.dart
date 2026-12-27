@@ -60,6 +60,7 @@ EInvoiceInput _input(Invoice invoice, {String iban = _iban}) => EInvoiceInput(
     exemptionReasonCodes: {},
     ciusNotesCountries: {},
     legalIdSchemes: {},
+    reverseChargeWords: {},
   ),
 );
 

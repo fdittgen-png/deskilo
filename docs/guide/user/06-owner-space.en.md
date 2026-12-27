@@ -706,6 +706,7 @@ You keep the rooms your sessions are given in: their kind and how many people ea
 - The card shows when the **Classes and appointments** feature is on and you may manage the services.
 - Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
 - **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with **New kind**; two spellings of the same word are one kind.
+- **This room is a place** says which floor, room, table or **Meeting room** of your plan it is; a class in it and a booking of that place then never overlap.
 
 **See also:** [Practitioners](help:user.sessions.practitioners)
 

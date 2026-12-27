@@ -21,6 +21,14 @@ const vatAcquisitionCategory = 'acquisition';
 /// reads it; the server writes it (`vat_return_parts`).
 const vatAbroadCategory = 'abroad';
 
+/// The category of goods that left the Union in a return that keeps them apart from services for a customer there; the document
+/// itself says G for both.
+const vatExportCategory = 'Z';
+
+/// The category of a reverse charge to a customer in the seller's own country, in a return that keeps it apart from sales inside
+/// the Union; the document itself says AE for both.
+const vatDomesticReverseCategory = 'domestic_reverse';
+
 /// One per-rate line of a VAT declaration (#534): everything the period's
 /// issued invoices taxed at [percent].
 class VatDeclarationLine {

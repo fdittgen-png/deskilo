@@ -47,7 +47,7 @@
   "searchWordsFunctionCustomerQuotes": "estimation, proposition, acompte, arrhes, avance",
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",
-  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",
+  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",
