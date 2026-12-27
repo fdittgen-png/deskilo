@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,11 +11,23 @@ import 'credit_providers.dart';
 import 'recorded_purchases.dart';
 import 'supplier_providers.dart' show shownWithSuppliers;
 
-export 'credit_providers.dart' show purchaseApprovalAccessProvider;
+export 'credit_providers.dart' show purchaseApprovalAccessPendingProvider, purchaseApprovalAccessProvider;
 
 final purchaseApprovalReadsProvider = Provider<PurchaseApprovalReads>(
   (ref) => SupabasePurchaseApprovalReads(ref.watch(moneyClientProvider)),
 );
+
+/// What a read of the approvals of [workspaceId] answers instead of asking the
+/// server; null when the person may read them.
+///
+/// While the business or the membership is still loading, an answer that stays
+/// open: the read is built again as soon as they are known. A person without
+/// the right is refused with an error.
+Future<T>? _insteadOfReading<T>(Ref ref, String workspaceId) {
+  if (ref.watch(purchaseApprovalAccessProvider(workspaceId))) return null;
+  if (ref.watch(purchaseApprovalAccessPendingProvider)) return Completer<T>().future;
+  throw StateError('purchase approvals are not available');
+}
 
 /// The first page supplies the badge count; errors are never converted to zero.
 final purchaseApprovalPageProvider = FutureProvider.autoDispose
@@ -22,12 +35,8 @@ final purchaseApprovalPageProvider = FutureProvider.autoDispose
       PurchaseApprovalPage,
       ({String workspaceId, PurchaseApprovalCursor? after})
     >((ref, key) {
-      if (!ref.watch(purchaseApprovalAccessProvider(key.workspaceId))) {
-        throw StateError('purchase approvals are not available');
-      }
-      return ref
-          .watch(purchaseApprovalReadsProvider)
-          .page(key.workspaceId, after: key.after);
+      return _insteadOfReading<PurchaseApprovalPage>(ref, key.workspaceId) ??
+          ref.watch(purchaseApprovalReadsProvider).page(key.workspaceId, after: key.after);
     }, name: 'purchaseApprovalPageProvider');
 
 /// One document waiting for a decision, as the pages show it: its supplier is invented while the app is filmed.
@@ -36,9 +45,8 @@ final purchaseApprovalDetailProvider = FutureProvider.autoDispose
       ref,
       key,
     ) async {
-      if (!ref.watch(purchaseApprovalAccessProvider(key.workspaceId))) {
-        throw StateError('purchase approvals are not available');
-      }
+      final instead = _insteadOfReading<PurchaseApprovalDetail>(ref, key.workspaceId);
+      if (instead != null) return instead;
       final pendingPage = ref.watch(
         purchaseApprovalPageProvider((
           workspaceId: key.workspaceId,

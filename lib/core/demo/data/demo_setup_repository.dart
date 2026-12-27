@@ -14,6 +14,8 @@ import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
+import '../../settings/settings.dart' show SettingsStore;
+import '../demo_setting_seed.dart' show demoKindOf, demoStoredSetting;
 import '../demo_spaces.dart' show DemoSpaceKey;
 import '../seed/demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionRooms, demoSessionSetupEvidence, demoSessionTimetable;
@@ -105,8 +107,8 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
     required this.rows,
     this.spaces = const {},
     this.sourcesOf,
-    this.kindOf,
     this.workOf,
+    this.settings,
     Map<String, Set<String>> acknowledged = const {},
   }) : _acknowledged = {
          for (final e in acknowledged.entries) e.key: {...e.value},
@@ -122,12 +124,22 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
   /// read, for the spaces [spaces] does not list.
   final DemoSetupSources? Function(String workspaceId)? sourcesOf;
 
-  /// The code of a space's main kind; null for one that has not said it.
-  final String? Function(String workspaceId)? kindOf;
-
   /// What a space keeps of quotes and projects; null for a guide without either, which then has none.
   final Future<DemoSetupWork> Function(String workspaceId)? workOf;
+
+  /// The settings of the Demo, which hold a space's main kind and the owner's choice of the first goal, so that the guide
+  /// and the editor of the settings show the same; null for a guide without settings, which keeps the choice itself and
+  /// knows no kind.
+  final SettingsStore? settings;
   final Map<String, Set<String>> _acknowledged;
+
+  /// Stores the choice as the server's setting `business.first_goal` does.
+  @override
+  Future<void> chooseFirstGoal(String workspaceId, SetupGoal? goal) async {
+    final store = settings;
+    if (store == null) return super.chooseFirstGoal(workspaceId, goal);
+    await store.setValue(workspaceId: workspaceId, key: setupGoalSettingKey, value: goal?.code ?? 'none');
+  }
 
   @override
   Future<SetupStatus> setupStatus(String workspaceId) async {
@@ -141,14 +153,14 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
       country: row.countryCode,
       ready: ready,
       acknowledged: {...?_acknowledged[workspaceId]},
-      kind: kindOf?.call(workspaceId),
+      kind: await demoKindOf(settings, workspaceId),
       goals: (
         reached: {
           ..._reachedGoals(workspaceId, sources.money),
           if (work.quoteSent) SetupGoal.quote,
           if (work.timed) SetupGoal.time,
         },
-        wish: firstGoals[workspaceId] ?? '',
+        wish: await demoStoredSetting(settings, workspaceId, setupGoalSettingKey) ?? firstGoals[workspaceId] ?? '',
       ),
     );
     final first = status.firstGoal;

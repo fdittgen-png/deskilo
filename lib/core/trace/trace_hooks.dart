@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../data/server_error.dart';
+import '../failure/app_failure.dart' show ReadRefusal;
 import '../files/pdf_glyph_gap_notice.dart';
 import 'redaction.dart';
 import 'trace_logger.dart';
@@ -13,8 +14,18 @@ import 'trace_place.dart';
 /// `<application support>/deskilo-trace.log` (#144).
 TraceLogger createAppTraceLogger() => TraceLogger(
   directoryProvider: getApplicationSupportDirectory,
-  errorCodeOf: serverErrorCode,
+  errorCodeOf: traceErrorCode,
 );
+
+/// The code the trace keeps of [error]: the server's own, or, for a refusal a
+/// feature has already read, the code of its meaning and else the code of the
+/// answer behind it.
+@visibleForTesting
+String? traceErrorCode(Object error) => switch (error) {
+  ReadRefusal(:final meaningCode?) => meaningCode,
+  ReadRefusal(:final cause?) => serverErrorCode(cause),
+  _ => serverErrorCode(error),
+};
 
 /// Routes framework and platform errors through [logger] without changing
 /// existing crash semantics: the previous [FlutterError.onError] handler

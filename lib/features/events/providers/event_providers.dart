@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../../../core/data/sweep_throttle.dart';
 import '../../../core/realtime/invalidation_map.dart';
 import '../../../core/realtime/saved_to.dart';
@@ -119,36 +120,36 @@ Future<List<ValidationPolicy>> validationPolicies(Ref ref) async {
 /// app-icon badge and the notification mirror (#432) all derive from
 /// this one list. Same decider rule as the pending cards (#107, #130).
 @riverpod
-Future<List<WorkspaceEvent>> myPendingEvents(Ref ref) async {
-  ref.watch(decidedHereProvider);
-  final decided = ref.read(decidedHereProvider.notifier);
-  final member = await ref.watch(myMemberProvider.future);
-  if (member == null) return const [];
-  final policies = await ref.watch(validationPoliciesProvider.future);
-  final decisions = await ref.watch(eventDecisionsProvider.future);
-  final all = await ref.watch(eventsProvider.future);
-  // only an owner with a waiting request of their own can be alone with it: nobody else asks the server
-  final alone = mayDecideAlone(member, all)
-      ? (await ref.watch(decisionOverviewProvider.future)).alone
-      : const <String>{};
-  return [
-    for (final e in eventsAwaitingDecisionBy(member, all, policies: policies, decisions: decisions, alone: alone))
-      // decided here, and the lists do not show it yet
-      if (!decided.holds(e.id, all, decisions)) e,
-  ];
-}
+Future<List<WorkspaceEvent>> myPendingEvents(Ref ref) => readToEnd(ref, () async {
+    ref.watch(decidedHereProvider);
+    final decided = ref.read(decidedHereProvider.notifier);
+    final member = await ref.watch(myMemberProvider.future);
+    if (member == null) return const [];
+    final policies = await ref.watch(validationPoliciesProvider.future);
+    final decisions = await ref.watch(eventDecisionsProvider.future);
+    final all = await ref.watch(eventsProvider.future);
+    // only an owner with a waiting request of their own can be alone with it: nobody else asks the server
+    final alone = mayDecideAlone(member, all)
+        ? (await ref.watch(decisionOverviewProvider.future)).alone
+        : const <String>{};
+    return [
+      for (final e in eventsAwaitingDecisionBy(member, all, policies: policies, decisions: decisions, alone: alone))
+        // decided here, and the lists do not show it yet
+        if (!decided.holds(e.id, all, decisions)) e,
+    ];
+  });
 
 /// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
 /// only while something waits.
 @riverpod
-Future<DecisionOverview> decisionOverview(Ref ref) async {
-  final repository = ref.watch(eventRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const DecisionOverview();
-  final all = await ref.watch(eventsProvider.future);
-  if (!all.any((e) => e.isPending)) return const DecisionOverview();
-  return repository.fetchDecisionOverview(workspace.id);
-}
+Future<DecisionOverview> decisionOverview(Ref ref) => readToEnd(ref, () async {
+    final repository = ref.watch(eventRepositoryProvider);
+    final workspace = await ref.watch(currentWorkspaceProvider.future);
+    if (workspace == null) return const DecisionOverview();
+    final all = await ref.watch(eventsProvider.future);
+    if (!all.any((e) => e.isPending)) return const DecisionOverview();
+    return repository.fetchDecisionOverview(workspace.id);
+  });
 
 /// How many pending events await MY decision — drives the Events tab
 /// badge.

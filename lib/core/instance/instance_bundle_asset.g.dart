@@ -124,7 +124,7 @@ String _$supabaseManagementFactoryHash() =>
     r'bcbd0aae5e27d8adacee756e6fe3d06cb5db50ca';
 
 /// #1308 S3 — the in-app doctor: the same `InstanceDoctor.examine` the CLI
-/// runs, judged against the bundle and the policy list this app carries.
+/// runs, judged against the bundle and the lists of policies and rights this app carries.
 /// One runner for the wizard's finish and the Server screen's full check
 /// (#1309); tests replace it with canned findings.
 
@@ -132,7 +132,7 @@ String _$supabaseManagementFactoryHash() =>
 final instanceDoctorRunnerProvider = InstanceDoctorRunnerProvider._();
 
 /// #1308 S3 — the in-app doctor: the same `InstanceDoctor.examine` the CLI
-/// runs, judged against the bundle and the policy list this app carries.
+/// runs, judged against the bundle and the lists of policies and rights this app carries.
 /// One runner for the wizard's finish and the Server screen's full check
 /// (#1309); tests replace it with canned findings.
 
@@ -160,7 +160,7 @@ final class InstanceDoctorRunnerProvider
           )
         > {
   /// #1308 S3 — the in-app doctor: the same `InstanceDoctor.examine` the CLI
-  /// runs, judged against the bundle and the policy list this app carries.
+  /// runs, judged against the bundle and the lists of policies and rights this app carries.
   /// One runner for the wizard's finish and the Server screen's full check
   /// (#1309); tests replace it with canned findings.
   InstanceDoctorRunnerProvider._()
@@ -218,4 +218,4 @@ final class InstanceDoctorRunnerProvider
 }
 
 String _$instanceDoctorRunnerHash() =>
-    r'0899694816f5aeb5c6c06ab7ecea6ea86a6d0a07';
+    r'efa01256c9cb7fe48074a3de539104e8062a233c';

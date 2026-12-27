@@ -61,7 +61,7 @@ In questo capitolo:
 
 **Destinatari:** Proprietario · Comproprietario
 
-Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. L’app pone questa domanda quando crea l’attività. In seguito si trova nel passo **Nome, paese e fuso orario** della guida alla configurazione. La risposta decide anche il Suo [primo obiettivo](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
+Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi cosa. L’app pone questa domanda quando crea l’attività. In seguito si trova nel passo **Nome, paese e fuso orario** della guida alla configurazione. La risposta suggerisce anche il Suo [primo obiettivo](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp); può sceglierne un altro.
 
 <!-- image: setup-kind-choose -->
 
@@ -230,7 +230,7 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 
 **Destinatari:** Proprietario · Comproprietario · Amministratore
 
-La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > **Configurare lo spazio**. Indica il primo obiettivo della Sua attività e i passi che lo precedono, al massimo due, con una riga come «1 di 2 fatti». Solo questi servono per cominciare. Ciò che può aspettare si trova sotto **Più tardi**, ciò che è concluso sotto **Fatto**. Raggiunto l’obiettivo, il suo titolo scompare. **Verifichi e apra** mostra che cosa è pronto e che cosa resta da fare. Veda [il primo obiettivo di ogni tipo di attività](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
+La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > **Configurare lo spazio**. Indica il primo obiettivo della Sua attività e i passi che lo precedono, al massimo due, con una riga come «1 di 2 fatti». Solo questi servono per cominciare. Ciò che può aspettare si trova sotto **Più tardi**, ciò che è concluso sotto **Fatto**. Raggiunto l’obiettivo, il suo titolo scompare. **Controlla e apri** mostra che cosa è pronto e che cosa resta da fare. Veda [il primo obiettivo di ogni tipo di attività](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
 
 La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 

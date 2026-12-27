@@ -82,7 +82,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       minorDigits: minorDigits, drawer: drawer, clock: clock, pricing: pricing, tse: tse, reducedRates: reducedRates);
   late final _passes = DemoTillPasses(passes);
   late final _sale = DemoTillSale(_setup, _s, this, _passes, _line, () => goods?.call());
-  late final _correction = DemoTillCorrection(_setup, _s, _passes);
+  late final _correction = DemoTillCorrection(_setup, _s, _passes, () => goods?.call());
   late final _tenders = DemoTillTenders(_setup, _s, _sale, _line);
   late final _seeded = DemoTillSeed(_setup, _s);
 

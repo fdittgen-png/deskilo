@@ -64,7 +64,7 @@ final class ConversationsProvider
   }
 }
 
-String _$conversationsHash() => r'753e2f745d42c50e2beeac6396fc0542a82f7dd8';
+String _$conversationsHash() => r'cbe6e1c0186b51fbdf372f3eeea539741c4e422e';
 
 /// #821 — the composer's unsent text per conversation, kept for the
 /// session so a thread closed mid-sentence reopens on that sentence.
@@ -250,7 +250,7 @@ final class ConversationMessagesProvider
 }
 
 String _$conversationMessagesHash() =>
-    r'd84b38e6bd9ce6c257c6b63bf0716a7ecf4e2cb2';
+    r'6b3a1c34e7776a09a14bdb05592585f4ce471a10';
 
 /// The messages of one conversation, oldest first.
 
@@ -338,7 +338,7 @@ final class ConversationParticipantsProvider
 }
 
 String _$conversationParticipantsHash() =>
-    r'0e664b8435bbae535dfb4f19f7f5319d7b8c7a32';
+    r'3a5a711082f2b6652567692a50575962307e1d8e';
 
 /// The roster of one conversation.
 
@@ -435,7 +435,7 @@ final class MessageSearchProvider
   }
 }
 
-String _$messageSearchHash() => r'4ce414fa59cbedf9d771886dbd2ecfe08de6358f';
+String _$messageSearchHash() => r'aba70fd4eccbaa874b797d88d002543cca1ab77c';
 
 /// Full-text search over messages I can see (#687).
 ///

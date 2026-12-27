@@ -1165,6 +1165,7 @@ defined,public.stock_movement_handling_units,workspace_id unit_id,public.stock_h
 defined,public.stock_movement_units,movement_id,public.stock_movements,id,stock_movement_units_movement_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movement_units,workspace_id,public.workspaces,id,stock_movement_units_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.stock_movement_units,workspace_id unit_id,public.stock_tagged_units,workspace_id id,stock_movement_units_workspace_id_unit_id_fkey,CASCADE,NO ACTION,true
+defined,public.stock_movements,composition_id,public.item_compositions,id,stock_movements_composition_id_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movements,item_id variant_id,public.item_variants,item_id id,stock_movements_variant_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movements,reason,public.stock_reasons,key,stock_movements_reason_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movements,workspace_id,public.workspaces,id,stock_movements_workspace_id_fkey,CASCADE,NO ACTION,true

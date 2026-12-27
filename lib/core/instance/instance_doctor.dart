@@ -26,6 +26,7 @@ import 'app_url_setting.dart';
 import 'doctor_finding.dart';
 import 'instance_auth_check.dart';
 import 'instance_builder.dart';
+import 'instance_grants.dart';
 import 'instance_security_checks.dart';
 import 'management_api.dart';
 import 'schema_compatibility.dart';
@@ -59,6 +60,7 @@ class InstanceDoctor {
     List<String> bundleMigrations = const [],
     int required = requiredSchemaVersion,
     Set<String> expectedPolicies = const {},
+    Set<String> expectedGrants = const {},
   }) async =>
       [
         ...await _probe(DoctorProbe.auth,
@@ -77,6 +79,8 @@ class InstanceDoctor {
             DoctorProbe.policies,
             () async => checkPolicyDrift(
                 await api.query(ref, policyDriftSql), expectedPolicies)),
+        ...await _probe(DoctorProbe.grants,
+            () async => checkGrantDrift(await api.query(ref, publicGrantsSql), expectedGrants)),
         ...await _probe(
             DoctorProbe.storage,
             () async =>

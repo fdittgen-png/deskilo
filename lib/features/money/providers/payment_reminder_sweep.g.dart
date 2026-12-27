@@ -78,7 +78,7 @@ final class PaymentReminderSweepProvider
 }
 
 String _$paymentReminderSweepHash() =>
-    r'01eea627e2ea5368175ef26ca72bd71d43fc009e';
+    r'57caba581adeb1d4c5f76472b89c484b4f6159c0';
 
 /// #726 — the client-side clock for automatic payment reminders: the
 /// first admin who opens Finances in a session runs the sweep for the

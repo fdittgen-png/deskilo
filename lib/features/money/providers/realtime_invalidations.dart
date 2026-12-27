@@ -16,6 +16,7 @@ import 'former_member_providers.dart';
 import 'goods_delivery_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
+import 'payment_reversals_provider.dart';
 import 'pickable_units_provider.dart';
 import 'premises_lease_providers.dart';
 import 'purchase_approval_provider.dart';
@@ -57,6 +58,9 @@ final moneyInvalidations = [
       myAccountProvider,
     ],
   ),
+  // A payment the provider reversed, or one somebody looked at. After a lost
+  // connection it is read again too: either may have been missed.
+  InvalidationContribution(const ['payment_intents', kResyncSignal], [paymentReversalsProvider]),
   // #4843 -- a decided request for extra half-days (an event) and every money change move the month's allowance and
   // what a member holds: the member's statement and holdings refetch beside one's own.
   // A decided or withdrawn price deal changes the member's prices.

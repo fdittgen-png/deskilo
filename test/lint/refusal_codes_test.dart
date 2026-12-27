@@ -61,6 +61,15 @@ final _raiseAny = RegExp(
   r'raise\s+(?!notice\b|warning\b|info\b|log\b|debug\b)[^;\$]*;',
   caseSensitive: false,
 );
+/// The catch-all handlers a file may hold, by its name without the number, with the reason. Everything else handles a named
+/// exception.
+const Map<String, int> _catchAllReviewed = {
+  // a run over many businesses and customers: a fault of the server at one of them may not stop the others. Each handler
+  // leaves a collision of two runs to the next run and writes every other error down with its code, for whoever issues
+  // invoices to read; none is silent. pgTAP 918 and 954 run them.
+  'invoices_by_themselves.sql': 8,
+};
+
 final _whenOthers = RegExp(r'exception\s+when\s+others\b', caseSensitive: false);
 final _intervalLiteral = RegExp(r"\binterval\s+'", caseSensitive: false);
 
@@ -215,7 +224,9 @@ void main() {
       for (final r in genericRaises(sql)) {
         found.add('$name: $r');
       }
-      if (whenOthersCount(sql) > 0) found.add('$name: exception when others');
+      if (whenOthersCount(sql) != (_catchAllReviewed[name.substring(name.indexOf('_') + 1)] ?? 0)) {
+        found.add('$name: exception when others');
+      }
       if (intervalLiteralCount(sql) > 0) found.add("$name: a literal interval '...'");
     }
     expect(

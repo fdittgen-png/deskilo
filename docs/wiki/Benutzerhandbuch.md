@@ -633,7 +633,7 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 **Zielgruppe:** Inhaber
 
-Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der ersten Rechnung, der ersten Buchung oder dem ersten Mitgliedsbeitrag. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
+Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel, zum Beispiel der ersten Rechnung, der ersten Buchung oder dem ersten Angebot. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
 
 <p><img src="images/user-start-guide-goal.de.b52c27427.jpg" width="280"></p>
 
@@ -642,21 +642,40 @@ Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der erst
 **Schritte**
 
 1. Legen Sie Ihr Unternehmen in der App an oder öffnen Sie es.
-2. Öffnen Sie **Workspace einrichten** > **Bereich konfigurieren**. Die Überschrift nennt Ihr erstes Ziel, darunter steht, wie weit Sie sind: „0 von 2 erledigt“.
+2. Öffnen Sie **Workspace einrichten** > **Bereich konfigurieren**. Die Überschrift nennt Ihr erstes Ziel, darunter steht bei einem Ziel mit Schritten, wie weit Sie sind: „0 von 2 erledigt“.
 3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
 4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
 5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
-6. Wenn auf der Karte **Sie können die erste Buchung annehmen.** oder dasselbe über Ihre Rechnung oder Ihren Beitrag steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+6. Wenn auf der Karte **Sie können die erste Buchung annehmen.** oder dasselbe über ein anderes Ziel steht, tippen Sie auf ihren Knopf. Er öffnet die Seite dafür: eine neue Rechnung, ein neues Angebot, den Kalender, den Plan, die Beiträge oder die Seite, auf der Zeit erfasst wird.
 
-Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
+**Bereit** heißt: Das Erste lässt sich jetzt wirklich tun. Ein Satz wie **Sie können die erste Buchung annehmen.** steht nur da, wenn DesKilo es gerade geprüft hat. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
-*Das erste Ziel jeder Art von Unternehmen*
+**Ein anderes erstes Ziel wählen**
 
-| Art des Unternehmens | Erstes Ziel | Seine Schritte |
+Die Art Ihres Unternehmens schlägt ein Ziel nur vor. Sie entscheiden.
+
+1. Gehen Sie im Einrichtungsassistenten zur Karte **Was möchten Sie zuerst tun?** und tippen Sie auf **Ändern**. Die Karte fehlt, wenn es kein anderes Ziel zu wählen gibt, und sobald das vorgeschlagene Ziel erreicht ist.
+2. Markieren Sie ein Ziel. Unter dem, das für Ihre Art von Unternehmen üblich ist, steht **Vorgeschlagen**.
+3. Tippen Sie auf **Damit beginnen**. Der Assistent führt jetzt zu diesem Ziel.
+
+Die Liste enthält die Ziele, deren Funktion an ist. Ein Ziel zu wählen, schaltet keine Funktion ein. Zwei Ziele brauchen eine Funktion, die nicht jedes Unternehmen hat:
+
+- **Verschicken Sie Ihr erstes Angebot** braucht **Kundenangebote**. Der Schritt dazu ist **Rechtliche Angaben**, und es muss einen Kunden geben.
+- **Erfassen Sie Ihre erste Arbeitszeit** braucht **Zeit der Mitglieder**. Dazu gehört kein Schritt; es muss ein Projekt geben, das offen ist.
+
+Freiberufler:innen und Dienstleistungsunternehmen finden diese beiden direkt nach der Rechnung.
+
+Ihre Wahl ist auch eine Einstellung: **Einstellungswerte** > **Geschäft** > **Was zuerst geschehen soll**. Dort können Sie zu **Was zur Art des Betriebs passt** zurückkehren oder **Kein Ziel mehr** nehmen.
+
+Ist Ihr Ziel erreicht, sagt es eine Karte, zum Beispiel **Ihr erstes Angebot ist verschickt.**, und bietet das nächste an. Tippen Sie auf **Als Nächstes: Verschicken Sie Ihre erste Rechnung**, um weiterzumachen, oder auf **Nichts weiter** für einen Assistenten ohne Ziel. Von selbst öffnet sich nichts.
+
+*Das Ziel, das die App jeder Art von Unternehmen vorschlägt*
+
+| Art des Unternehmens | Vorgeschlagenes Ziel | Seine Schritte |
 |---|---|---|
-| **Coworking-Space** | Nehmen Sie die erste Buchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
-| **Studio** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Wochenplan** |
-| **Praxis** · **Salon** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Kursleitung und Zeiten** |
+| **Coworking-Space** | Nehmen Sie die erste Platzbuchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
+| **Studio** | Nehmen Sie die erste Kursbuchung an | **Kurse und Termine** · **Wochenplan** |
+| **Praxis** · **Salon** | Nehmen Sie den ersten Termin an | **Kurse und Termine** · **Kursleitung und Zeiten** |
 | **Laden** · **Freiberufler:in** · **Dienstleistungsunternehmen** | Verschicken Sie Ihre erste Rechnung | **Rechtliche Angaben** · **Wie Sie bezahlt werden** |
 | **Verein** | Berechnen Sie den ersten Mitgliedsbeitrag | **Preise und Tarife** · **Mitglieder einladen** |
 
@@ -665,7 +684,7 @@ Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich 
 - Ein Schritt, der auf einen anderen wartet, sagt, auf welchen. Ist eine Funktion aus, fallen ihre Schritte weg, und das nächste Ziel, das zu Ihrem Unternehmen passt, tritt an die Stelle.
 - Unter **Später** stehen die Schritte, die warten können, unter **Erledigt** die fertigen. Beide sind zugeklappt; die Zahl hinter dem Namen sagt, wie viele es sind.
 - Nach **Beibehalten** nimmt **Rückgängig** Ihr Ja zurück, bis Sie die App schließen.
-- Ist das Ziel erreicht, verschwindet die Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
+- Ist das Ziel erreicht, verschwindet seine Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
 - Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
 - Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
 - Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
@@ -2579,7 +2598,8 @@ Sie möchten wissen, was die App sendet, wenn etwas schiefgeht, oder es abstelle
 **Gut zu wissen**
 
 - Ein Bericht geht nur an die Installation, bei der Sie angemeldet sind, nie an ein anderes Unternehmen. Ihr Betreiber liest ihn; die Unternehmen, bei denen Sie Mitglied sind, sehen ihn nicht.
-- Er nennt die App-Version, die Plattform, die Art des Fehlers und die Stelle der App, an der er auftrat. Er enthält nie, was Sie eingegeben haben, den Text des Fehlers, eine E-Mail-Adresse, einen Namen oder einen Schlüssel.
+- Er nennt die App-Version, die Plattform, die Art des Fehlers, die Stelle der App, an der er auftrat, und den Namen, den das Programm selbst dem fehlgeschlagenen Teil gibt. Er enthält nie, was Sie eingegeben haben, den Text des Fehlers, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.
+- Eine Ablehnung, mit der die App rechnet, etwa ein schon vergebener Platz, ist kein Fehler und wird nicht gesendet.
 - Jede Person sendet höchstens eine festgelegte Zahl von Berichten pro Stunde, ein Bericht hat eine Größengrenze, und die Installation löscht Berichte nach einer festgelegten Zahl von Tagen. Alle drei legt der Betreiber fest.
 - Ist es aus, verlässt nichts das Gerät: Der Fehler bleibt im Protokoll dieses Geräts. Ein mit Ihrem Konto verbundener Assistent sendet nie einen Bericht.
 - Wo ein Unternehmen **Formularzeiten** einschaltet, erlaubt derselbe Schalter der App auch zu senden, wie lange jedes Formular zum Anzeigen brauchte und worauf es wartete: das Adressmuster des Formulars, die Namen dessen, was es geladen hat, und wie lange jeder Teil dauerte. Nie eine Kennung, eine Eingabe, eine E-Mail-Adresse oder einen Namen; die Installation bereinigt sie vor dem Speichern noch einmal. Aus, verlässt keine Zeit das Gerät.
@@ -4481,7 +4501,10 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 **Gut zu wissen**
 
-- Der Verkauf eines solchen Artikels nimmt seine Bestandteile noch nicht aus dem Bestand.
+- Verkaufen Sie einen solchen Artikel, gehen seine Bestandteile aus dem Bestand: an der Kasse, auf einer Rechnung, bei einer Lieferung oder wenn eine Buchung bestätigt wird. Es gelten die Bestandteile vom Tag des Verkaufs. Was zuerst abläuft, geht zuerst.
+- Reicht ein Bestandteil nicht, wird nichts verkauft und nichts entnommen. Die Meldung nennt den Bestandteil.
+- Eine Rückgabe bringt zurück, was beim Verkauf entnommen wurde, auch wenn Sie die Bestandteile inzwischen geändert haben.
+- Der Artikel selbst wird nie angenommen, gezählt oder umgelagert. Das tun Sie mit seinen Bestandteilen.
 - Gespeicherte Bestandteile werden nie überschrieben: Jedes Speichern ergibt eine neue Liste, die ab ihrem Tag gilt.
 - Die Bestandteile zu ändern braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest die Karte ohne die Schaltfläche.
 - Hat jemand anderes die Bestandteile inzwischen gespeichert, bleiben Ihre Eingaben im Formular stehen. **Bestandteile neu lesen** zeigt die gespeicherten.
@@ -10189,7 +10212,7 @@ Sie betreiben die Installation und möchten sehen, was in den angemeldeten Apps 
 
 **Gut zu wissen**
 
-- Ein Bericht nennt die Stelle in der App und die Art des Fehlers, seinen Code, die App-Version, die Plattform und die Zeit. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, einen Namen oder einen Schlüssel.
+- Über einem Bericht steht der Name, den das Programm dem fehlgeschlagenen Teil gibt; eine ältere App sendet keinen, dann steht dort die Art des Fehlers. Darunter stehen die Art des Fehlers und die Stelle in der App, die App-Version, die Plattform, die Zeit und sein Code. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.
 - Nur der Betreiber der Installation liest sie; die Unternehmen der Installation sehen sie nie.
 - In den Einstellungen legen **Fehlerberichte pro Person und Stunde**, **Größter Fehlerbericht** und **Fehlerberichte aufbewahren für** fest, wie viele ankommen, wie groß und wie lange. Jede Person kann Berichte auf ihrem Gerät ausschalten.
 

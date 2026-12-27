@@ -138,3 +138,15 @@ bool isReportableFailure(AppFailure failure) =>
 /// reaches a command's outcome as a [Refusal] whose [AppFailure.cause] is the
 /// typed refusal itself.
 abstract interface class TypedRefusal implements Exception {}
+
+/// A refusal a feature's own boundary has already read, for the trace: it
+/// names the code of its meaning, so that nobody has to know the feature's
+/// class to tell an expected answer from a fault.
+abstract interface class ReadRefusal implements Exception {
+  /// The server's code for what this refusal means, or null when the feature
+  /// could not read it, or read it by words that more than one answer uses.
+  String? get meaningCode;
+
+  /// The error the transport raised, kept for the trace.
+  Object? get cause;
+}

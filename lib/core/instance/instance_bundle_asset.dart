@@ -74,7 +74,7 @@ SupabaseManagement Function(String accessToken) supabaseManagementFactory(
     DioSupabaseManagement.new;
 
 /// #1308 S3 — the in-app doctor: the same `InstanceDoctor.examine` the CLI
-/// runs, judged against the bundle and the policy list this app carries.
+/// runs, judged against the bundle and the lists of policies and rights this app carries.
 /// One runner for the wizard's finish and the Server screen's full check
 /// (#1309); tests replace it with canned findings.
 @Riverpod(keepAlive: true)
@@ -82,10 +82,12 @@ Future<List<DoctorFinding>> Function(SupabaseManagement api, String projectRef)
     instanceDoctorRunner(Ref ref) => (api, projectRef) async {
           final bundle = await ref.read(instanceBundleLoaderProvider)();
           final policies = await loadInstancePoliciesAsset();
+          final grants = await loadInstanceGrantsAsset();
           return InstanceDoctor(api, expectedAuth: instanceAuthPatchForRuntime()).examine(
             projectRef,
             required: int.tryParse(bundle.schemaVersion) ?? requiredSchemaVersion,
             bundleMigrations: [for (final m in bundle.schema) m.name],
             expectedPolicies: policies,
+            expectedGrants: grants,
           );
         };

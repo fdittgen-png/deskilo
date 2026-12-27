@@ -12,6 +12,11 @@ abstract interface class PaymentGatewayRepository {
   /// online-payments rows. Admin-readable by the 0045 policy.
   Future<List<PaymentIntent>> fetchPaymentIntents(String workspaceId);
 
+  /// The reversed payments of the workspace nobody has looked at yet, newest
+  /// first. The server selects them, so the answer stays small however many
+  /// payments there are.
+  Future<List<PaymentIntent>> fetchReversalsAwaitingReview(String workspaceId);
+
   /// #3925 — marks a payment the provider reversed as looked at by someone
   /// who sees the finances (RPC `review_payment_reversal_v1`); refused for
   /// anyone else and for a payment that was not reversed.
