@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../core/demo/demo_persona.dart';
@@ -70,6 +71,13 @@ class DemoEmployment extends InMemoryEmploymentRepository {
     return {for (final employment in await read) employment.memberId};
   }
 }
+
+/// Reads who is or was employed by a business of the Demo that [ref] looks at; null where the employment is not the Demo's.
+Future<Set<String>> Function(String workspaceId)? demoEmployeesOf(Ref ref) =>
+    switch (ref.watch(employmentRepositoryProvider)) {
+      final DemoEmployment employment => employment.employees,
+      _ => null,
+    };
 
 /// The seeded employment, its days counted from [today].
 @visibleForTesting
