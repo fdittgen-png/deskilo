@@ -44,8 +44,8 @@ begin
        and (exists (select 1 from public.ledger_entries le where le.member_id = m.id and le.period = p_period)
          or exists (select 1 from public.reservations r
                      where r.member_id = m.id
-                       and r.starts_at >= v_first - interval '1 day'
-                       and r.starts_at < v_first + interval '1 month 1 day')
+                       and r.starts_at >= v_first - make_interval(days => 1)
+                       and r.starts_at < v_first + make_interval(months => 1, days => 1))
          or exists (select 1 from public.member_period_terms t where t.member_id = m.id and t.period = p_period)
          -- nobody owes a fee for a month before they joined
          or ((p_period < to_char(m.joined_at at time zone v_tz, 'YYYY-MM')) is not true

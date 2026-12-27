@@ -154,8 +154,12 @@ class MonthBills extends _$MonthBills {
   Future<_MonthAnswer> _ask(InvoiceQueries queries, Map<String, InvoiceKind> batch) async {
     try {
       final month = await queries.previewMonth(workspaceId: workspaceId, period: period, memberIds: [...batch.keys]);
-      if (month.failed.isNotEmpty) {
-        TraceLogger.instance.warn('invoicing', 'overview: ${month.failed.length} of ${batch.length} bills failed');
+      final leftFailed = month.left.where((l) => l.bill == null).length;
+      if (month.failed.isNotEmpty || leftFailed > 0) {
+        TraceLogger.instance.warn(
+          'invoicing',
+          'overview: ${month.failed.length} of ${batch.length} bills failed, and $leftFailed of who left',
+        );
       }
       return (
         bills: {

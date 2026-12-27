@@ -83,48 +83,11 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
     );
   }
   final period = previousPeriodOf(today);
-  final everyone = await ref.watch(workspaceMembersProvider.future);
-  final members = everyone
-      .where((m) => m.status == MemberStatus.active && !m.isKiosk)
-      .toList();
-  final names = await ref.watch(memberNamesProvider.future);
+  final (:toInvoice, :unchecked) = await _toInvoice(ref, workspaceId, period, invoices);
 
   final replacedIds = {
     for (final invoice in invoices) ?invoice.replacesInvoiceId,
   };
-
-  // The bills are kept per person (MonthBills): only the people of whom something is left to invoice and whose bill is
-  // not known are asked, in one request. Read, not watched (past the awaits above): the archive is watched here, and
-  // whoever drops a kept bill reads this overview again.
-  final month = ref.read(monthBillsProvider(workspaceId, period).notifier);
-  final bills = await month.read({for (final m in members) m.id: remainingKindOf(invoices, m.id, period)});
-  // Who left stands here until their last month is invoiced, named by the same request; who came back is a member.
-  // A list without a single person, not even whoever reads it, has nobody who could have left.
-  final gone = everyone.isEmpty ? const <({LeftMonth person, MonthBill bill})>[] : await month.readLeft((id) => remainingKindOf(invoices, id, period));
-  final left = [
-    for (final g in gone ?? const <({LeftMonth person, MonthBill bill})>[])
-      if (!bills.containsKey(g.person.memberId) && members.every((m) => m.id != g.person.memberId)) g,
-  ];
-  // #4946 -- a person whose bill could not be read is named, never taken for one with nothing to bill.
-  final unchecked = {
-    for (final MapEntry(key: id, value: bill) in bills.entries) if (!bill.checked) id,
-    for (final g in left) if (!g.bill.checked) g.person.memberId,
-  };
-  // Nobody could say who left: the month is not complete, which an unread member says already.
-  if (gone == null && unchecked.isEmpty) unchecked.add(leftUnread);
-  final toInvoice = [
-    for (final MapEntry(key: id, value: bill) in bills.entries)
-      if (bill.line case final line?) (memberId: id, name: names[id] ?? '', totalCents: line.totalCents, kind: line.kind, wasMember: null),
-    for (final (:person, :bill) in left)
-      if (bill.line case final line?)
-        (
-          memberId: person.memberId,
-          name: person.name,
-          totalCents: line.totalCents,
-          kind: line.kind,
-          wasMember: (until: person.until),
-        ),
-  ]..sort((a, b) => compareNames(a.name, b.name));
 
   // 0067/#504 — the lifecycle is EXPLICIT: an invoice stays open until
   // FULLY settled. A pending match awaits its quorum here; a standing
@@ -150,6 +113,57 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   ]..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt));
 
   return (period: period, toInvoice: toInvoice, open: open, unchecked: unchecked);
+}
+
+/// What of [period] is still to invoice in the business [workspaceId], member by member and for who left, by name; and
+/// whose bill could not be read, never taken for nothing to bill.
+Future<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> _toInvoice(
+  Ref ref,
+  String workspaceId,
+  String period,
+  List<Invoice> invoices,
+) async {
+  final everyone = await ref.watch(workspaceMembersProvider.future);
+  final members = everyone
+      .where((m) => m.status == MemberStatus.active && !m.isKiosk)
+      .toList();
+  final names = await ref.watch(memberNamesProvider.future);
+
+  // The bills are kept per person (MonthBills): only the people of whom something is left to invoice and whose bill is
+  // not known are asked, in one request. Read, not watched (past the awaits above): the archive is watched here, and
+  // whoever drops a kept bill reads this overview again.
+  final month = ref.read(monthBillsProvider(workspaceId, period).notifier);
+  final bills = await month.read({for (final m in members) m.id: remainingKindOf(invoices, m.id, period)});
+  // Who left stands here until their last month is invoiced, named by the same request; who came back is a member.
+  // A list without a single person, not even whoever reads it, has nobody who could have left.
+  final gone = everyone.isEmpty
+      ? const <({LeftMonth person, MonthBill bill})>[]
+      : await month.readLeft((id) => remainingKindOf(invoices, id, period));
+  final left = [
+    for (final g in gone ?? const <({LeftMonth person, MonthBill bill})>[])
+      if (!bills.containsKey(g.person.memberId) && members.every((m) => m.id != g.person.memberId)) g,
+  ];
+  // #4946 -- a person whose bill could not be read is named, never taken for one with nothing to bill.
+  final unchecked = {
+    for (final MapEntry(key: id, value: bill) in bills.entries) if (!bill.checked) id,
+    for (final g in left) if (!g.bill.checked) g.person.memberId,
+  };
+  // Nobody could say who left: the month is not complete, which an unread member says already.
+  if (gone == null && unchecked.isEmpty) unchecked.add(leftUnread);
+  final toInvoice = [
+    for (final MapEntry(key: id, value: bill) in bills.entries)
+      if (bill.line case final line?) (memberId: id, name: names[id] ?? '', totalCents: line.totalCents, kind: line.kind, wasMember: null),
+    for (final (:person, :bill) in left)
+      if (bill.line case final line?)
+        (
+          memberId: person.memberId,
+          name: person.name,
+          totalCents: line.totalCents,
+          kind: line.kind,
+          wasMember: (until: person.until),
+        ),
+  ]..sort((a, b) => compareNames(a.name, b.name));
+  return (toInvoice: toInvoice, unchecked: unchecked);
 }
 
 /// Reads a provider once, as a widget and a container both offer it.

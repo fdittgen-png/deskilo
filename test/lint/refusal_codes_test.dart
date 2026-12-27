@@ -68,6 +68,9 @@ const Map<String, int> _catchAllReviewed = {
   // leaves a collision of two runs to the next run and writes every other error down with its code, for whoever issues
   // invoices to read; none is silent. pgTAP 918 and 954 run them.
   'invoices_by_themselves.sql': 8,
+  // the bills of a month (preview_invoices_v1): a bill that cannot be computed is answered as failed, with a warning, and
+  // leaves the others readable. The handler is the one the function always had; pgTAP 975 runs it.
+  'last_month_after_leaving.sql': 1,
 };
 
 final _whenOthers = RegExp(r'exception\s+when\s+others\b', caseSensitive: false);

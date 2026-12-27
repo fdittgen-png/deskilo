@@ -34,8 +34,9 @@ Future<MonthPreviews> wizardPreviews(Ref ref, String period) async {
     final month = await repo.previewMonth(workspaceId: workspaceId, period: period, memberIds: batch);
     left = [for (final l in month.left) if (!ids.contains(l.memberId)) l];
     failed.addAll(month.failed);
-    if (month.failed.isNotEmpty) {
-      TraceLogger.instance.warn('money', 'wizard: ${month.failed.length} of ${batch.length} bills failed');
+    final leftFailed = left.where((l) => l.bill == null).length;
+    if (month.failed.isNotEmpty || leftFailed > 0) {
+      TraceLogger.instance.warn('money', 'wizard: ${month.failed.length} of ${batch.length} bills failed, and $leftFailed of who left');
     }
     for (final id in batch) {
       if (!month.failed.contains(id)) out[id] = month.bills[id] ?? (lines: const [], totalCents: 0);
