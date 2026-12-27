@@ -18723,6 +18723,7 @@
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
   },
   "meAvatarMenu": "Il Suo account",
+  "meCalendarActivityHelp": "Mostra anche le Sue richieste e le decisioni prese",
   "meCalendarAllBusinesses": "Tutte le attività",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -18805,6 +18806,11 @@
   },
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
+  "meCalendarRequestAccepted": "{what} · accettato",
+  "meCalendarRequestExpired": "{what} · scaduto",
+  "meCalendarRequestRefused": "{what} · rifiutato",
+  "meCalendarRequestWaiting": "{what} · in attesa",
+  "meCalendarRequestWithdrawn": "{what} · ritirato",
   "meCalendarSiteTime": "{times} a {place}",
   "meCalendarSubscribe": "Si abboni da un altro calendario",
   "meCalendarTitle": "Calendario",

@@ -420,7 +420,7 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 1. En Yo, abra el [Calendario](app:/me/calendar).
 2. Elija **Día**, **3 días**, **Semana** o **Mes**, como **Calendario** o como **Lista**, y avance con las flechas o **Hoy**.
 3. Cada fecha nombra su empresa, con el color de esta. Una reunión que usted aún no ha respondido lleva **Aún sin confirmar**, una anulada **Cancelado**.
-4. Acote las fechas a un negocio (o **Todos los negocios**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**.
+4. Acote las fechas a un negocio (o **Todos los negocios**) y con **Reservas y presencia**, **Avisos y mensajes** o **Finanzas**. Sus solicitudes y las decisiones tomadas solo aparecen en **Avisos y mensajes**.
 5. Toque una fecha para leer su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí: en su empresa, o en **Mis finanzas** cuando se la envió otra empresa.
 
 Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase que organiza**. En una empresa cuyos proyectos puede leer, aparecen también sus fechas: el trabajo con hora, a esa hora; el demás trabajo y el primer y el último día de un proyecto, al principio del día, como **Todo el día**, **Primer día** o **Último día**. Cada una indica el título y la empresa, nunca un importe ni un cliente. **Proyectos** limita el calendario a ellas, y al abrir una se llega al proyecto en su empresa. La dirección de su calendario transmite esos días como fechas sin hora, y los omite mientras solo muestra cuándo está ocupado.
@@ -440,6 +440,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 **Conviene saber**
 
 - Una factura recibida muestra su número y su importe. No se muestra nada más de esa empresa.
+- Un archivo de calendario y la dirección de su calendario no contienen solicitudes ni decisiones.
 - Solo usted lee su calendario. Un asistente que actúa por usted no lo lee.
 - Un asistente que actúa por usted no puede crear, cambiar ni responder a una reunión.
 - Si las fechas no pueden leerse, el calendario lo dice y ofrece **Reintentar**.

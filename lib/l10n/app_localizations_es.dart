@@ -34942,6 +34942,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meAvatarMenu => 'Su cuenta';
 
   @override
+  String get meCalendarActivityHelp =>
+      'Muestra también sus solicitudes y las decisiones tomadas';
+
+  @override
   String get meCalendarAllBusinesses => 'Todos los negocios';
 
   @override
@@ -35077,6 +35081,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Abrir tal como se recibió';
+
+  @override
+  String meCalendarRequestAccepted(String what) {
+    return '$what · aceptado';
+  }
+
+  @override
+  String meCalendarRequestExpired(String what) {
+    return '$what · caducado';
+  }
+
+  @override
+  String meCalendarRequestRefused(String what) {
+    return '$what · rechazado';
+  }
+
+  @override
+  String meCalendarRequestWaiting(String what) {
+    return '$what · en espera';
+  }
+
+  @override
+  String meCalendarRequestWithdrawn(String what) {
+    return '$what · retirado';
+  }
 
   @override
   String meCalendarSiteTime(String times, String place) {

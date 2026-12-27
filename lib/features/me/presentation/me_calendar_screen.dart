@@ -194,14 +194,15 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     return result;
   }
 
-  /// The dates on screen as a calendar file: it stays with the person.
+  /// The dates on screen as a calendar file: it stays with the person. Requests and decisions stay out, as in the file
+  /// other calendars subscribe to: they are nothing to keep free.
   Future<void> _save(List<BoardItem<MeCalendarItem>> items) {
     final days = _board!.range;
     return saveBoardFile(
       context,
       ref,
       events: eventsOf(
-        items,
+        [for (final item in items) if (!item.data.kind.onRequest) item],
         days: days,
         zone: _zone,
         uid: (item) => meCalendarUid(item.data),
