@@ -2,16 +2,19 @@
 //
 // What "New invoice" opens: the itemised invoice first, then the bill of a member's month, each only where the business
 // can use it, and at once where only one is possible.
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/invoice_queries.dart';
 import 'package:deskilo/features/money/presentation/widgets/new_invoice_choice.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,6 +36,7 @@ Future<void> _new(
   List<Member> members = const [],
   bool unreadable = false,
   void Function(FakeBillingCustomerRepository customers)? seed,
+  DemoMoney? money,
 }) async {
   final customers = FakeBillingCustomerRepository();
   seed?.call(customers);
@@ -59,7 +63,7 @@ Future<void> _new(
     null,
     router: router,
     size: const Size(390, 844),
-    overrides: replacingOverrides(standardTestOverrides(), [
+    overrides: replacingOverrides(standardTestOverrides(money: money), [
       enabledFeatureKeysProvider.overrideWithValue({if (itemised) 'standaloneInvoicing'}),
       billingCustomersReadableProvider.overrideWithValue(true),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
@@ -75,6 +79,30 @@ Future<void> _new(
 }
 
 final _choice = find.byType(NewInvoiceChoice);
+
+/// A business where somebody who left still owes a month.
+class _LeftOwes extends DemoMoney {
+  @override
+  DemoInvoiceQueries get invoiceQueries => _queries;
+  late final _queries = _LeftMonths(this);
+}
+
+/// The bills of [_LeftOwes].
+class _LeftMonths extends DemoInvoiceQueries {
+  // ignore: use_super_parameters
+  _LeftMonths(DemoMoney money) : super(money);
+
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async => (
+    bills: const <String, InvoicePreview>{},
+    failed: const <String>{},
+    left: const [(memberId: 'm-gone', name: 'Anna Berg', until: null, kind: InvoiceKind.full, bill: null)],
+  );
+}
 final _month = find.byKey(const ValueKey('invoice-member-dropdown'));
 
 void main() {
@@ -103,6 +131,11 @@ void main() {
     );
     expect(_choice, findsNothing);
     expect(find.text('itemised invoice'), findsOneWidget);
+  });
+
+  testWidgets('with nobody but somebody who left and still owes a month, the month is offered', (tester) async {
+    await _new(tester, money: _LeftOwes(), members: [_member('m-gone', status: MemberStatus.exited)]);
+    expect(_choice, findsOneWidget);
   });
 
   testWidgets('a member with a billing identity still has months to bill', (tester) async {
