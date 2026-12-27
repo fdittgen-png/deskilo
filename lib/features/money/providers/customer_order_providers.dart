@@ -10,6 +10,7 @@ import '../application/quote_deposit_commands.dart';
 import '../data/supabase_customer_order_repository.dart';
 import '../data/supabase_quote_deposits.dart';
 import '../domain/customer_order.dart';
+import '../domain/customer_quote.dart' show QuoteDepositPort;
 import '../domain/order_project_choice.dart';
 import 'credit_providers.dart';
 import 'money_workspace_seam.dart';
@@ -25,12 +26,14 @@ final customerOrderCommandProvider = Provider<CustomerOrderCommands>(
   (ref) => CustomerOrderCommands(ref.watch(customerOrderRepositoryProvider)),
 );
 
+/// The deposits asked of confirmed orders.
+final orderDepositPortProvider = Provider<QuoteDepositPort>(
+  (ref) => SupabaseQuoteDeposits.ofOrder(ref.watch(moneyClientProvider)),
+);
+
 /// What the issuer does about a deposit asked of an order.
 final orderDepositCommandProvider = Provider<QuoteDepositCommands>(
-  (ref) => QuoteDepositCommands.ofOrder(
-    SupabaseQuoteDeposits.ofOrder(ref.watch(moneyClientProvider)),
-    ref.watch(customerOrderCommandProvider),
-  ),
+  (ref) => QuoteDepositCommands.ofOrder(ref.watch(orderDepositPortProvider), ref.watch(customerOrderCommandProvider)),
 );
 
 /// The kind of order the order list shows, chosen above it; null shows every
