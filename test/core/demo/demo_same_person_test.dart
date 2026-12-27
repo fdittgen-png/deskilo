@@ -5,16 +5,16 @@ import 'package:deskilo/core/demo/data/demo_same_person.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/people/same_person.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
-import 'package:[exit 1] No matches found';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier, SupplierRepository;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A business without suppliers.
 class _NoSuppliers extends Fake implements SupplierRepository {
   @override
-  Future<List<Never>> fetchSuppliers(String workspaceId) async => const [];
+  Future<List<Supplier>> fetchSuppliers(String workspaceId) async => const [];
 }
 
 void main() {
