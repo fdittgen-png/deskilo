@@ -137,15 +137,16 @@ SQL
 holder=$!
 wait_marker "$scratch/ready"
 # the refusal is what is looked for here: it is printed by its code and does not end this process
+# the month is read before the session takes the role of the owner: workspace_today is a helper of the server
+last_month=$(q "select to_char(date_trunc('month', public.workspace_today('$ws'))::date - 1, 'YYYY-MM')")
 PGAPPNAME="last-month-race" psql "$url" -X -qAt -v ON_ERROR_STOP=0 -v VERBOSITY=sqlstate >"$scratch/contender" 2>&1 <<SQL &
 begin;
 $as_owner
-select 'by hand ' || public.create_invoice('$ws', '$left_member',
-  to_char(date_trunc('month', public.workspace_today('$ws'))::date - 1, 'YYYY-MM'), null, false, 'usage');
+select 'by hand ' || public.create_invoice('$ws', '$left_member', '$last_month', null, false, 'usage');
 commit;
 SQL
 contender=$!
-wait_lock "last-month-race"
+wait_lock "last-month-race" || { cat "$scratch/contender" >&2; exit 1; }
 wait "$holder" || { echo "::error::the run for who left failed" >&2; cat "$scratch/holder" >&2; exit 1; }
 wait "$contender" || true
 expect "the run issued the last month of who left" "$(grep '^issued ' "$scratch/holder")" "issued 1"
