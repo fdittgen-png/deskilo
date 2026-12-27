@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
+import 'package:deskilo/features/sessions/providers/session_booking_providers.dart' show sessionClientsPortProvider;
 import 'package:deskilo/features/sessions/providers/session_desk_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
@@ -147,6 +148,11 @@ void main() {
     // a customer is not somebody the studio books: neither at the desk nor as the member she was
     final desk = await demo.read(deskCustomersPortProvider).read(demoStudioSpaceId);
     expect(desk.customers.map((c) => c.memberId), allOf(isNotEmpty, isNot(contains(ellie))));
+    // the search of a class booked and a pass sold for somebody
+    final clients = demo.read(sessionClientsPortProvider);
+    for (final name in ['Ellie', 'Callum']) {
+      expect(await clients.find(demoStudioSpaceId, name), isEmpty, reason: '$name left');
+    }
     expect(find.byKey(const ValueKey('former-member-customer')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

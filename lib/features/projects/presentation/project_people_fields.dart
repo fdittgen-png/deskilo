@@ -15,6 +15,7 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/dropdown_new_item.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart' show FormGap;
+import '../../money/presentation/was_member_text.dart';
 import '../../money/presentation/widgets/new_billing_customer.dart';
 import '../../money/presentation/widgets/new_supplier.dart';
 import '../../money/providers/billing_customer_providers.dart';
@@ -47,7 +48,8 @@ class ProjectCustomerField extends ConsumerWidget {
     final l10n = context.l10n;
     final w = editor.request.workspaceId;
     final read = ref.watch(projectCustomersProvider(w));
-    final names = offeredContacts({...?read.value}, held: editor.held?.customer);
+    final all = {...?read.value};
+    final names = offeredContacts(all, held: editor.held?.customer);
     return _NamesRead(
       read: read,
       retryKey: const ValueKey('project-customers-retry'),
@@ -60,7 +62,10 @@ class ProjectCustomerField extends ConsumerWidget {
           label: l10n.invoicingColCustomer,
           helper: read.isLoading && !read.hasValue ? l10n.projectsCustomersLoading : null,
           value: names.containsKey(editor.customer) ? editor.customer : null,
-          items: [for (final c in names.entries) (c.key, c.value)],
+          items: [
+            for (final MapEntry(key: id, value: name) in names.entries)
+              (id, nameWithWasMember(context, name, all[id]?.wasMember)),
+          ],
           newLabel: l10n.spaceRentalNewCustomer,
           onNew: read.hasValue ? add : null,
           onChanged: _choose,
