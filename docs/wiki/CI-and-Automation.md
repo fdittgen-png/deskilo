@@ -275,6 +275,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 26 December 2026 | The registry of the server images answered 503 for a quarter of a minute, and a journey of the browser walk was red because its local server did not start | An answer of that kind starts the server again, up to three times, as a fault of the network of the runner does |
 | 26 December 2026 | The tests of money n to z, me and auth had less free memory from batch to batch: 1,538, 1,115 and 1,081 MB at the lowest. A test process grows with every file of its bundle, and two of them stood at 4 GB at once | Twelve bundles instead of nine for this group; three processes as before |
 | 27 December 2026 | Items merge side by side, and an item proved on one state of the integration branch joins a newer one | The merge queue checks the merged commit before it pushes it, see [below](#the-merged-commit). The first trials took 2.5 to 4.5 minutes, and seconds when nothing new had come |
+| 27 December 2026 | The tests of core, app, profile and accessibility had 1,032 and 966 MB of free memory at the lowest, in a job of 12 minutes | Twelve bundles instead of nine for this group too; three processes as before |
 
 ### The merged commit
 
