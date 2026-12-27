@@ -5,7 +5,6 @@ CREATE OR REPLACE FUNCTION public.same_person_hits(p_workspace uuid, p_facts jso
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
- SET enable_seqscan TO 'off'
 AS $function$
 declare
   -- Asked as text so that no index of the workspace answers it: right after a file was loaded a table has no statistics, and the
