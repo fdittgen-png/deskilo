@@ -125,7 +125,12 @@ class _VatDeclarationsScreenState
       workspaceName: workspace?.name ?? '',
       vatId: workspace?.vatId ?? '',
       countryCode: workspace?.countryCode ?? '',
-      disclaimer: l10n.vatDeclDisclaimerWithBasis(_basisNote(l10n, reference)),
+      // Every template prints this note, also one a business has made its own, so the work abroad is said in it.
+      disclaimer: [
+        if (declaration.abroadNetCents != 0)
+          vatWords(l10n).vatDeclAbroad(appFormatOf(context).moneyIn(declaration.currency).formatMinor(declaration.abroadNetCents)),
+        l10n.vatDeclDisclaimerWithBasis(_basisNote(l10n, reference)),
+      ].join(' '),
       statusLabel: _statusLabel(l10n, declaration),
       rate: appFormatOf(context).ratePercent,
       lineNote: (line) => _lineNote(l10n, line),

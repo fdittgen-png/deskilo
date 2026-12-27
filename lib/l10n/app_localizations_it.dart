@@ -75667,6 +75667,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Salvi prima l\'aliquota; poi la modifichi per legge.';
 
   @override
+  String vatDeclAbroad(String amount) {
+    return 'Lavori su immobili all\'estero: $amount IVA esclusa. Sono tassati dove si trova l\'immobile e non sono in nessun rigo di questa dichiarazione. Indichi l\'importo dove il Suo ufficio fiscale lo richiede.';
+  }
+
+  @override
   String get vatDeclAcquisitionTax => 'Imposta sull\'acquisto';
 
   @override

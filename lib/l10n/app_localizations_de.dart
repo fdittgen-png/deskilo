@@ -75782,6 +75782,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Speichern Sie den Satz zuerst; dann ändern Sie ihn per Gesetz.';
 
   @override
+  String vatDeclAbroad(String amount) {
+    return 'Arbeiten an Gebäuden im Ausland: $amount ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld dieser Erklärung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt.';
+  }
+
+  @override
   String get vatDeclAcquisitionTax => 'Bezugsteuer';
 
   @override

@@ -10465,6 +10465,7 @@ const List<String> uiKeyPatterns = [
   'valuation-rows-{}',
   'valuation-status-{}',
   'valuation-{}',
+  'vat-decl-abroad-{}',
   'vat-decl-balance-{}',
   'vat-decl-correction-{}-{}',
   'vat-decl-filed-{}',

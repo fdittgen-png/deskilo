@@ -74989,6 +74989,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Save the rate first; then change it by law.';
 
   @override
+  String vatDeclAbroad(String amount) {
+    return 'Work on buildings abroad: $amount before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.';
+  }
+
+  @override
   String get vatDeclAcquisitionTax => 'Acquisition tax';
 
   @override

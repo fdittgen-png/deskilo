@@ -38802,6 +38802,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Lavori su immobili all'estero: {amount} IVA esclusa. Sono tassati dove si trova l'immobile e non sono in nessun rigo di questa dichiarazione. Indichi l'importo dove il Suo ufficio fiscale lo richiede.",
   "vatDeclAcquisitionTax": "Imposta sull'acquisto",
   "vatDeclAeat303": "File AEAT (Modelo 303)",
   "@vatDeclAeat303": {

@@ -54,7 +54,8 @@ FilingContext filingContextOf({
   number: declaration.number,
   generatedAt: now,
   lines: [
-    for (final l in declaration.lines)
+    // work on buildings abroad is in no box, so no file for an authority carries it
+    for (final l in declaration.boxLines)
       FilingLine(
         percent: l.percent,
         netCents: l.netCents,

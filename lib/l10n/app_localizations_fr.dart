@@ -75969,6 +75969,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Enregistrez d\'abord le taux ; puis changez-le par la loi.';
 
   @override
+  String vatDeclAbroad(String amount) {
+    return 'Travaux sur des immeubles à l\'étranger : $amount hors TVA. Ils sont taxés là où se trouve l\'immeuble et ne figurent dans aucune case de cette déclaration. Inscrivez ce montant là où votre administration fiscale le demande.';
+  }
+
+  @override
   String get vatDeclAcquisitionTax => 'Impôt sur les acquisitions';
 
   @override

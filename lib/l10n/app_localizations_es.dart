@@ -75535,6 +75535,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Guarde primero el tipo; después cámbielo por ley.';
 
   @override
+  String vatDeclAbroad(String amount) {
+    return 'Trabajos en inmuebles en el extranjero: $amount sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de esta declaración. Indique el importe donde su oficina tributaria lo pida.';
+  }
+
+  @override
   String get vatDeclAcquisitionTax => 'Impuesto por adquisición';
 
   @override

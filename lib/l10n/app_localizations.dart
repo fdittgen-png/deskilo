@@ -114621,6 +114621,12 @@ abstract class AppLocalizations {
   /// **'Save the rate first; then change it by law.'**
   String get vatChangeNeedsSave;
 
+  /// VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains.
+  ///
+  /// In en, this message translates to:
+  /// **'Work on buildings abroad: {amount} before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.'**
+  String vatDeclAbroad(String amount);
+
   /// #2360 input VAT: the note beside a return line of acquisition tax
   ///
   /// In en, this message translates to:
