@@ -22397,6 +22397,8 @@
   "portalSavePreview": "Speichern und externe Ansicht öffnen",
   "portalSearch": "Orte suchen",
   "portalSendCode": "Anmeldecode senden",
+  "portalTestBusiness": "Ein Testbetrieb: Hier wird nichts wirklich gebucht oder berechnet.",
+  "portalTestPublish": "Das ist ein Testbetrieb. Alle können ihn sehen, sobald er im öffentlichen Verzeichnis sichtbar ist.",
   "portalUseCode": "E-Mail-Code verwenden",
   "portalUseWorkspaceInfo": "Arbeitsbereichsangaben verwenden",
   "portalVisibilityLink": "Wer mich finden und mir schreiben darf",

@@ -42801,6 +42801,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portalSendCode => 'Send sign-in code';
 
   @override
+  String get portalTestBusiness =>
+      'A test business: nothing here is booked or invoiced for real.';
+
+  @override
+  String get portalTestPublish =>
+      'This is a test business. Everybody can see it once it is visible in the public directory.';
+
+  @override
   String get portalUseCode => 'Use an email code';
 
   @override

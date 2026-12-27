@@ -65910,6 +65910,18 @@ abstract class AppLocalizations {
   /// **'Send sign-in code'**
   String get portalSendCode;
 
+  /// Under the name of a published test business, on its public page (directory).
+  ///
+  /// In en, this message translates to:
+  /// **'A test business: nothing here is booked or invoiced for real.'**
+  String get portalTestBusiness;
+
+  /// Before the switch that makes a test business visible in the public directory (public page editor, setup).
+  ///
+  /// In en, this message translates to:
+  /// **'This is a test business. Everybody can see it once it is visible in the public directory.'**
+  String get portalTestPublish;
+
   /// Shown as the title in connection dialog (directory).
   ///
   /// In en, this message translates to:

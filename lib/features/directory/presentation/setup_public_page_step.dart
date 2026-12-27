@@ -33,6 +33,7 @@ import '../domain/public_workspace.dart';
 import '../domain/publication_draft.dart';
 import '../providers/directory_providers.dart';
 import '../providers/discovery_listing_providers.dart';
+import 'test_place.dart';
 
 /// The fields this step edits, in the order the page shows them, and how
 /// each is typed; [name] is the field the page stores.
@@ -227,6 +228,7 @@ class _SetupPublicPageStepState extends ConsumerState<SetupPublicPageStep> {
         children: [
           Text(l10n.setupStepHint('public_page')),
           const SizedBox(height: AppSpacing.md),
+          PublishTestLine(widget.workspaceId),
           ValueListenableBuilder<bool>(
             valueListenable: _published,
             builder: (context, published, _) => SwitchListTile(

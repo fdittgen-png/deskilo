@@ -43223,6 +43223,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get portalSendCode => 'Anmeldecode senden';
 
   @override
+  String get portalTestBusiness =>
+      'Ein Testbetrieb: Hier wird nichts wirklich gebucht oder berechnet.';
+
+  @override
+  String get portalTestPublish =>
+      'Das ist ein Testbetrieb. Alle können ihn sehen, sobald er im öffentlichen Verzeichnis sichtbar ist.';
+
+  @override
   String get portalUseCode => 'E-Mail-Code verwenden';
 
   @override
