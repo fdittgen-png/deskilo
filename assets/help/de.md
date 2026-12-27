@@ -420,7 +420,7 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 1. Öffnen Sie in Ich den [Kalender](app:/me/calendar).
 2. Wählen Sie **Tag**, **3 Tage**, **Woche** oder **Monat**, als **Kalender** oder als **Liste**, und blättern Sie mit den Pfeilen oder **Heute**.
 3. Jeder Termin nennt sein Unternehmen, in dessen Farbe. Eine Besprechung, auf die Sie noch nicht geantwortet haben, trägt **Noch nicht bestätigt**, eine abgesagte **Abgesagt**.
-4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
+4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein. Ihre Anträge und die Entscheidungen darüber zeigt nur **Hinweise & Nachrichten**.
 5. Tippen Sie auf einen Termin, um sein Unternehmen, seine Uhrzeit und bei einem erhaltenen Dokument Nummer und Betrag zu lesen, und öffnen Sie ihn von dort: in seinem Unternehmen, oder in **Meine Finanzen**, wenn ein anderes Unternehmen ihn Ihnen gesendet hat.
 
 Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Kurs, den Sie organisieren**. In einem Unternehmen, dessen Projekte Sie lesen dürfen, stehen auch deren Termine: Arbeit mit Uhrzeit zu dieser Uhrzeit, andere Arbeit sowie der erste und der letzte Tag eines Projekts als **Ganztägig**, **Erster Tag** oder **Letzter Tag** oben am Tag. Jeder nennt den Titel und das Unternehmen, nie einen Betrag oder einen Kunden. **Projekte** grenzt den Kalender darauf ein, und ein geöffneter Termin führt zum Projekt in seinem Unternehmen. Ihre Kalenderadresse gibt solche Tage als Datum ohne Uhrzeit weiter und lässt sie weg, solange sie nur zeigt, wann Sie beschäftigt sind.
@@ -440,6 +440,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 **Gut zu wissen**
 
 - Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.
+- Eine Kalenderdatei und Ihre Kalenderadresse enthalten keine Anträge und keine Entscheidungen.
 - Nur Sie lesen Ihren Kalender. Ein Assistent, der für Sie handelt, liest ihn nicht.
 - Ein Assistent, der für Sie handelt, kann keine Besprechung anlegen, ändern oder beantworten.
 - Können die Termine nicht gelesen werden, sagt der Kalender es und bietet **Erneut versuchen** an.
@@ -3415,7 +3416,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 
 **Schritte**
 
-1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
+1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**. Die Aufgabe **17 Kontobewegungen zuordnen** unter **Zu erledigen** und **Zuzuordnende Bankbuchungen** in der Buchhaltung führen direkt zu dieser Arbeit: Hat nur ein Auszug offene Bewegungen, öffnet er sich mit ihnen zuoberst, die erledigten stehen darunter. Haben mehrere welche, stehen diese Auszüge zuerst, jeder mit der Zahl der offenen Bewegungen.
 2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.

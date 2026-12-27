@@ -72,6 +72,7 @@ import 'routing/demo_routing_features.dart'
         linkedInvoiceRepositoryProvider,
         partyLinkRepositoryProvider,
         personalBillingAccessRepositoryProvider;
+import 'routing/demo_space_stock_kit.dart' show DemoStocks;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
 import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
@@ -337,6 +338,8 @@ List<Override> _kpiOverrides(
     itemKpiRepositoryProvider.overrideWith((ref) {
       final key = demoOpenSpace(ref);
       final money = fixture.spaceMoney.at(key);
+      // what an item is made of, where the business keeps stock
+      final stock = key == DemoSpaceKey.home || key == DemoSpaceKey.shop ? DemoStocks.on(fixture).of(ref).ledger : null;
       return DemoItemKpiRepository(
         purchases: buying.at(key).purchases,
         invoices: () => money.invoices,
@@ -344,6 +347,8 @@ List<Override> _kpiOverrides(
         now: now,
         currency: key.currency,
         ready: demoStockSeeded(ref),
+        madeOf: stock?.madeOf,
+        inStockUnit: stock?.inInventoryUnit,
       );
     }),
     // #3294 step 2 — the vendor figures over each space's own purchases and

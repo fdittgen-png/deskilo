@@ -443,7 +443,7 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 1. In Io, apra il [Calendario](https://fdittgen-png.github.io/deskilo/#/me/calendar).
 2. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese**, come **Calendario** o come **Elenco**, e si sposti con le frecce o **Oggi**.
 3. Ogni data nomina la sua attività, nel colore di questa. Una riunione a cui non ha ancora risposto porta **Non ancora confermato**, una annullata **Annullato**.
-4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
+4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**. Le Sue richieste e le decisioni prese compaiono solo in **Avvisi e messaggi**.
 5. Tocchi una data per leggerne l'attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì: nella sua attività, oppure in **Le mie finanze** quando gliel'ha inviata un'altra attività.
 
 Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
@@ -463,6 +463,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 **Buono a sapersi**
 
 - Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.
+- Un file di calendario e l'indirizzo del Suo calendario non contengono richieste né decisioni.
 - Solo lei legge il suo calendario. Un assistente che agisce per lei non lo legge.
 - Un assistente che agisce per Lei non può creare, modificare né rispondere a una riunione.
 - Se le date non possono essere lette, il calendario lo dice e propone **Riprova**.
@@ -3570,7 +3571,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 
 **Passaggi**
 
-1. Apri [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
+1. Apri [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**. L'attività **Abbinare 17 movimenti bancari** sotto **Da fare**, e **Movimenti bancari da abbinare** nella contabilità, portano direttamente a questo lavoro: se un solo estratto ha movimenti da trattare, si apre con questi in alto e quelli già trattati sotto. Se più estratti ne hanno, questi vengono per primi, ciascuno con il numero da trattare.
 2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. Quando DesKilo è sicuro di alcuni movimenti, un pulsante li indica con il loro totale, per esempio **Confermi i 3 abbinamenti sicuri · 1.234,00 €**. Sicuro vuol dire: il testo della banca indica una sola fattura aperta, con il suo numero o il suo riferimento, e l'importo è esattamente quanto deve ancora. L'elenco si apre prima che si scriva qualcosa; tolga la spunta a ciò che non vuole e confermi. Un abbinamento che non riesce è indicato con il suo motivo, gli altri restano fatti e **Riprova** invia solo ciò che resta.
 3. Denaro in entrata da un cliente ancora senza fattura: tocchi il movimento, poi **Non è una fattura** e **Ancora nessuna fattura: pagamento di un cliente**, scelga il **Cliente** e tocchi **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.

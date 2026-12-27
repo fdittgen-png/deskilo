@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4735 M1: the person's own calendar. In the business where they are a member they read their bookings (not a
--- cancelled one, not another member's), the request they wait on and the decision taken on another; from the business
+-- cancelled one, not another member's), the request they wait on and the decision taken on another, each without a title and with what it is about; from the business
 -- that bills them through a grant they accepted they read the invoice on its issue and due days and its reminder, with
 -- its amount; not an invoice voided, not one of a subject they hold no grant for, not one behind a revoked grant.
 -- A stranger reads nothing; an assistant, an anonymous caller and a period that is no period are refused; pages follow
@@ -8,7 +8,7 @@
 -- read the project book and the book is on, the dated work and the first and last day of each project, by title alone.
 -- Rolled back.
 begin;
-select plan(41);
+select plan(44);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -105,6 +105,11 @@ create or replace function pg_temp.kinds(p_title text) returns text language sql
   select coalesce(string_agg(i ->> 'kind', ',' order by i ->> 'kind'), '')
     from jsonb_array_elements(pg_temp.cal() -> 'items') i where i ->> 'title' = p_title
 $$;
+-- what the calendar says of the dates of [p_kind]: the title, what each is about, how it stands
+create or replace function pg_temp.about(p_kind text) returns text language sql as $$
+  select string_agg((i ->> 'title') || '|' || coalesce(i ->> 'about', 'nothing') || '|' || (i ->> 'state'), ',' order by i ->> 'key')
+    from jsonb_array_elements(pg_temp.cal() -> 'items') i where i ->> 'kind' = p_kind
+$$;
 create or replace function pg_temp.refusal_code(p_sql text) returns text language plpgsql as $$
 begin execute p_sql; return null; exception when others then return sqlstate; end $$;
 grant execute on all functions in schema pg_temp to authenticated;
@@ -116,8 +121,16 @@ set local role authenticated;
 select is(pg_temp.kinds('Desk 4'), 'booking', 'the person reads their booking');
 select is(pg_temp.kinds('Desk 5'), '', 'not their cancelled one');
 select is(pg_temp.kinds('Desk 6'), '', 'nor another member''s');
-select is(pg_temp.kinds('expense.submitted'), 'request', 'the request they wait on');
-select is(pg_temp.kinds('quota.submitted'), 'decision', 'and the decision taken on another');
+select is(pg_temp.about('request'), '|{"type": "expense", "action": "submitted"}|pending',
+          'the request they wait on: no title, and beside it what it is about');
+select is(pg_temp.about('decision'), '|{"type": "quota", "action": "submitted"}|confirmed', 'and the decision taken on another');
+select is((select count(*) from jsonb_array_elements(pg_temp.cal() -> 'items') i where i ->> 'title' ~ '^[a-z_]+\.[a-z_]+$'), 0::bigint,
+          'no date is titled by a type and an action');
+select is((select count(*) from jsonb_array_elements(pg_temp.cal() -> 'items') i
+            where i ->> 'kind' not in ('request', 'decision') and i -> 'about' <> 'null'::jsonb), 0::bigint,
+          'no other date is about a request');
+select is((select count(*) from jsonb_array_elements(pg_temp.cal() -> 'items') i where not i ? 'about'), 0::bigint,
+          'and every date has the key, so that a reader finds it');
 select is((select bool_and((i ->> 'member')::boolean) and bool_and(i ->> 'amount_minor' is null)
              from jsonb_array_elements(pg_temp.cal() -> 'items') i where i ->> 'business' = 'Calendar home'),
           true, 'there, as a member, with no amount');

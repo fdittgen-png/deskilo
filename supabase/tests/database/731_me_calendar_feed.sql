@@ -1,12 +1,13 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4735 M2: the person's calendar address. Made, it is shown once and kept as its hash only; its feed shows the busy
--- times by default, each called by the person's word and nothing else, and the full dates when the person asks; a new
+-- times by default, each called by the person's word and nothing else, and the full dates when the person asks, without the
+-- requests and the decisions, a booking without a label under the name of its business; a new
 -- address replaces the old one, which no longer answers, and a removed one answers nothing; a text that is not an
 -- address, the stored hash itself and nothing at all answer nothing. A project's days are days without an hour: named in the
 -- full feed, absent from the busy one, where only its work at an hour shows, by the person's word. A person manages only their own address; an
 -- assistant, an anonymous caller and a member cannot read a feed. Rolled back.
 begin;
-select plan(25);
+select plan(29);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -73,7 +74,38 @@ reset role;
 select is((select string_agg(i ->> 'title' || '@' || (i ->> 'business'), ',' order by i ->> 'title')
              from jsonb_array_elements(
                public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')) -> 'items') i),
-          'Desk 4@Feed home,expense.submitted@Feed home', 'full: every date with its title and business');
+          'Desk 4@Feed home', 'full: the booking with its title and business; the request that waits is not a date to keep free');
+
+-- ── whoever books often: a second booking without a label, and a decision taken on every day of a month ──
+do $seed$
+declare v_ws uuid; v_m uuid; t timestamptz := date_trunc('day', now()) + make_interval(hours => 9);
+begin
+  select w.id, m.id into v_ws, v_m from public.workspaces w join public.members m on m.workspace_id = w.id where w.name = 'Feed home';
+  insert into public.reservations (id, workspace_id, member_id, starts_at, ends_at, status, space_label)
+  values ('00000000-0000-4000-8000-0000047351c1', v_ws, v_m, t + make_interval(days => 2), t + make_interval(days => 2, hours => 8), 'reserved', '');
+  insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status, created_at, decided_at)
+  select v_ws, 'reservation', 'created', v_m, v_m, '{}'::jsonb, 'confirmed', t - make_interval(days => n), t - make_interval(days => n)
+    from generate_series(1, 30) n;
+end $seed$;
+create function pg_temp.titles() returns text language sql as $f$
+  select string_agg(i ->> 'title', ',' order by i ->> 'start') from jsonb_array_elements(
+           public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')) -> 'items') i
+$f$;
+select is((select count(*) from jsonb_array_elements(public.me_calendar_page('00000000-0000-4000-8000-0000047351a1', now() - make_interval(days => 40),
+             now() + make_interval(days => 5)) -> 'items') i where i ->> 'kind' = 'decision'), 30::bigint, 'the calendar itself holds the thirty decisions');
+select is(pg_temp.titles(), 'Desk 4,Feed home', 'full: the two bookings, the one without a label under the name of its business');
+select pg_temp.act('a1');
+set local role authenticated;
+do $$ begin perform public.me_calendar_feed_set_v1('busy'); end $$;
+reset role;
+select is(pg_temp.titles(), 'Occupé,Occupé', 'busy: the same two');
+select pg_temp.act('a1');
+set local role authenticated;
+do $$ begin perform public.me_calendar_feed_set_v1('full'); end $$;
+reset role;
+select is(position('reservation.created' in public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first'))::text), 0,
+          'and no code of a request');
+delete from public.reservations where id = '00000000-0000-4000-8000-0000047351c1';
 
 -- ── the days and the work of a project ───────────────────────────────────
 do $seed$
@@ -107,7 +139,7 @@ select is(position('Fair' in pg_temp.feed()::text) + position('Kick' in pg_temp.
 set local role authenticated;
 do $$ begin perform public.me_calendar_feed_set_v1('full'); end $$;
 reset role;
-select is(jsonb_array_length(pg_temp.feed()), 5, 'full again: every date');
+select is(jsonb_array_length(pg_temp.feed()), 4, 'full again: the booking and the dates of the project');
 
 -- ── addresses that answer nothing ────────────────────────────────────────
 select is(public.me_calendar_feed_read_v1(

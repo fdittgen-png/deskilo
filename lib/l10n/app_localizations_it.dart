@@ -4169,6 +4169,21 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bankLinesDone(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString',
+      one: '$countString',
+    );
+    return 'Trattati ($_temp0)';
+  }
+
+  @override
   String get bankMarkAmount => 'importo uguale';
 
   @override
@@ -5106,6 +5121,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankUnmatchTitle => 'Annullare questo abbinamento?';
+
+  @override
+  String get bankWorkCompleted => 'Estratti completati';
+
+  @override
+  String bankWorkNext(String statement, int open) {
+    final intl.NumberFormat openNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String openString = openNumberFormat.format(open);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$openString da trattare',
+      one: '$openString da trattare',
+    );
+    return 'Prossimo: $statement, $_temp0';
+  }
+
+  @override
+  String get bankWorkNone => 'Non resta nulla da abbinare.';
+
+  @override
+  String get bankWorkStatementDone =>
+      'In questo estratto non resta nulla da abbinare.';
 
   @override
   String get baseRoleNote =>
@@ -34725,6 +34766,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meAvatarMenu => 'Il Suo account';
 
   @override
+  String get meCalendarActivityHelp =>
+      'Mostra anche le Sue richieste e le decisioni prese';
+
+  @override
   String get meCalendarAllBusinesses => 'Tutte le attività';
 
   @override
@@ -34861,6 +34906,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Apri come ricevuto';
+
+  @override
+  String meCalendarRequestAccepted(String what) {
+    return '$what · accettato';
+  }
+
+  @override
+  String meCalendarRequestExpired(String what) {
+    return '$what · scaduto';
+  }
+
+  @override
+  String meCalendarRequestRefused(String what) {
+    return '$what · rifiutato';
+  }
+
+  @override
+  String meCalendarRequestWaiting(String what) {
+    return '$what · in attesa';
+  }
+
+  @override
+  String meCalendarRequestWithdrawn(String what) {
+    return '$what · ritirato';
+  }
 
   @override
   String meCalendarSiteTime(String times, String place) {
