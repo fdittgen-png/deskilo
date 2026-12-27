@@ -78,6 +78,16 @@ bool demoTseOffered(String? country) {
 bool demoIssuesInvoices(Map<String, Object?> featureFlags) =>
     resolveEnabledFeatures(featureFlags).contains(WorkspaceFeature.invoicing);
 
+/// Which invoices a business with [featureFlags] lets the run issue by itself: the subscription before the month, the use
+/// of the month after it.
+({bool subscriptions, bool usage}) demoInvoicesByItself(Map<String, Object?> featureFlags) {
+  final on = effectiveFeatures(resolveEnabledFeatures(featureFlags));
+  return (
+    subscriptions: on.contains(WorkspaceFeature.invoicing) && on.contains(WorkspaceFeature.subscriptionInvoices),
+    usage: on.contains(WorkspaceFeature.invoicing) && on.contains(WorkspaceFeature.usageInvoices),
+  );
+}
+
 /// Whether a business with [featureFlags] keeps purchases, the features that need another one switched off with it.
 bool demoKeepsPurchases(Map<String, Object?> featureFlags) =>
     effectiveFeatures(resolveEnabledFeatures(featureFlags)).contains(WorkspaceFeature.purchases);

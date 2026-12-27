@@ -2,5 +2,5 @@
 # 1411) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry the patches;
 # against them the change is, of the receipt, the state asked of purchase_order_arrival_state and mapped codes with the same
 # sentences, and of what waits, the changes of linked orders beside the proposals. pgTAP 361, 751, 901, 1004 and 1418 run both.
-record_purchase_order_receipt_v1@1435
-my_waiting_v1@1435
+record_purchase_order_receipt_v1@1436
+my_waiting_v1@1437

@@ -122,6 +122,8 @@ insert into listed (sig, reason) values
    'makes a member of a billing customer, for whoever manages the customers and the members: the customer is its purpose, and a member gets the answer of an unknown record'),
   ('former_member_customer_facts_v1(uuid,uuid)',
    'answers whoever manages the customers and the members whether somebody who leaves is a customer, owes an invoice or has an order: the person who left is its purpose'),
+  ('same_person_v1(uuid,jsonb,text,uuid)',
+   'who is here already with the facts of a form: for whoever may make one of the records, and only from what the caller reads, asked kind by kind'),
   ('former_member_stays_customer_v1(uuid,uuid,integer,uuid)',
    'keeps somebody who left as a customer, for whoever manages the customers and the members: the person who left is its purpose'),
   ('billing_party_save_v1(uuid,uuid,jsonb,integer,text)',
@@ -321,7 +323,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 110, 'the list holds 110 reasoned exceptions');
+select ok((select count(*) from listed) = 111, 'the list holds 111 reasoned exceptions');
 
 select * from finish();
 rollback;

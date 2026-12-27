@@ -229,6 +229,7 @@ class MeBusinessLine extends StatelessWidget {
     required this.onChosen,
     this.tests = const {},
     this.more = const [],
+    this.all = true,
   });
 
   /// What the keys of its chips begin with: `<keys>-all`, `<keys>-<business>`.
@@ -244,6 +245,9 @@ class MeBusinessLine extends StatelessWidget {
   /// The ids of those that hold test data.
   final Set<String> tests;
   final List<Widget> more;
+
+  /// Whether the line begins with all of them together; false on a page that is always about one.
+  final bool all;
 
   /// The chips of [businesses]: all of them first, then each by its name, so that they stand in one order on every page. A
   /// business of the [tests] holds test data: it has the sign and the colour of that in place of a hue, and says so.
@@ -300,7 +304,7 @@ class MeBusinessLine extends StatelessWidget {
       tests: tests,
       chosen: chosen,
       onChosen: onChosen,
-    );
+    ).skip(all ? 0 : 1).toList(); // "all of them" is the first
     return MeChipLine(
       label: context.l10n.meCalendarBusinessFilter,
       chosen: math.max(0, chosenOf(chips, keys: keys)),

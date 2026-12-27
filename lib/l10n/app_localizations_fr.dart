@@ -8345,6 +8345,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingFeeBands => 'Paliers tarifaires';
 
   @override
+  String get billingFirstOfMonth => 'Le premier du mois';
+
+  @override
+  String billingLastRun(String day, int issued) {
+    String _temp0 = intl.Intl.pluralLogic(
+      issued,
+      locale: localeName,
+      other: '$issued factures émises',
+      one: '$issued facture émise',
+      zero: 'aucune facture émise',
+    );
+    return 'Dernier passage le $day : $_temp0';
+  }
+
+  @override
+  String billingLastRunMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non émises',
+      one: '$count non émise',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get billingLevelKind => 'Type';
 
   @override
@@ -8378,6 +8404,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billingNewPackage => 'Nouveau forfait';
+
+  @override
+  String get billingNoRunYet => 'Le passage n’a pas encore eu lieu.';
 
   @override
   String get billingOnColumn => 'En vente';
@@ -30405,6 +30434,28 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invoicingTodoNotIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures n’ont pas été émises d’elles-mêmes',
+      one: '$count facture n’a pas été émise d’elle-même',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoicingTodoNotThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passages ou dépenses prévues n’ont pas abouti',
+      one: '$count passage ou dépense prévue n’a pas abouti',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingTodoRefunds => 'Rembourser les avoirs';
 
   @override
@@ -38634,6 +38685,99 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notFoundTitle => 'Page introuvable';
 
   @override
+  String get notIssuedAgain => 'Relancer';
+
+  @override
+  String get notIssuedApproval => 'L’émission demande une approbation.';
+
+  @override
+  String get notIssuedAsk => 'Demander l’approbation';
+
+  @override
+  String get notIssuedBusiness => 'Ouvrir les données de l’entreprise';
+
+  @override
+  String get notIssuedClosed => 'L’émission de factures est désactivée.';
+
+  @override
+  String notIssuedConfirm(String month, String name) {
+    return 'Émettre la facture de $name, $month ?';
+  }
+
+  @override
+  String get notIssuedCustomer => 'Ouvrir le client';
+
+  @override
+  String get notIssuedEmpty => 'Il ne reste rien à émettre ici.';
+
+  @override
+  String get notIssuedExpenses => 'Dépenses prévues non saisies';
+
+  @override
+  String notIssuedFault(String code) {
+    return 'Le serveur a rencontré une erreur ($code).';
+  }
+
+  @override
+  String notIssuedInMonth(String month) {
+    return 'Les clients de $month figurent aussi dans le mois à facturer, où vous les émettez ensemble.';
+  }
+
+  @override
+  String get notIssuedIssue => 'Émettre';
+
+  @override
+  String get notIssuedKindExpense => 'Dépense prévue';
+
+  @override
+  String get notIssuedKindOther => 'Autre facture';
+
+  @override
+  String get notIssuedKindRoomHire => 'Location de salle';
+
+  @override
+  String get notIssuedKindRun => 'Passage de l’entreprise';
+
+  @override
+  String get notIssuedKindStudio => 'Abonnement du studio';
+
+  @override
+  String get notIssuedKindSubscription => 'Abonnement';
+
+  @override
+  String get notIssuedKindUsage => 'Consommation du mois';
+
+  @override
+  String notIssuedMissing(String details) {
+    return 'Il manque : $details';
+  }
+
+  @override
+  String get notIssuedOther =>
+      'Cette version de l’application ne connaît pas la raison.';
+
+  @override
+  String get notIssuedPlanned => 'Ouvrir les dépenses prévues';
+
+  @override
+  String notIssuedRefused(String code) {
+    return 'Une règle de l’entreprise l’a refusé ($code).';
+  }
+
+  @override
+  String get notIssuedRuns => 'Passages qui n’ont pas abouti';
+
+  @override
+  String get notIssuedShow => 'Voir les raisons';
+
+  @override
+  String get notIssuedTitle => 'Non émises d’elles-mêmes';
+
+  @override
+  String get notIssuedVat =>
+      'Le numéro de TVA du client n’est pas encore vérifié.';
+
+  @override
   String get noteRefAlert => 'Alerte';
 
   @override
@@ -43463,8 +43607,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'EFFACER';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'L’effacement de vos données dans $business a échoué. Veuillez réessayer.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Annule vos réservations, vide vos messages, efface votre profil. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).';
+
+  @override
+  String privacyEraseNamed(String business) {
+    return 'Quitter $business et effacer mes données';
+  }
 
   @override
   String get privacyEraseOwner =>
@@ -43655,6 +43809,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'Sur cet appareil';
+
+  @override
+  String get privacySectionMe => 'Moi et cet appareil';
 
   @override
   String get privacySectionPolicy => 'Consentement et politique';

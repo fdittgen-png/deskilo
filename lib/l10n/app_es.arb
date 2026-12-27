@@ -4332,6 +4332,9 @@
   "billingCustomersTitle": "Clientes facturados",
   "billingCustomersUnavailable": "Los clientes facturados aún no están disponibles en esta instalación. No se cambió nada.",
   "billingFeeBands": "Tramos de tarifas",
+  "billingFirstOfMonth": "El primer día del mes",
+  "billingLastRun": "Última ejecución el {day}: {issued, plural, =0{ninguna factura emitida} one{{issued} factura emitida} other{{issued} facturas emitidas}}",
+  "billingLastRunMissed": "{count, plural, one{{count} no emitida} other{{count} no emitidas}}",
   "billingLevelKind": "Tipo",
   "billingLevelListed": "Este nivel ya figura en la lista.",
   "billingLevelNotOffered": "No ofrecido",
@@ -4349,6 +4352,7 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingNoRunYet": "La ejecución aún no ha tenido lugar.",
   "billingOnColumn": "A la venta",
   "billingOneFeeHint": "Lo que paga un miembro cada mes.",
   "billingPackageDays": "Días",
@@ -16216,6 +16220,8 @@
       }
     }
   },
+  "invoicingTodoNotIssued": "{count, plural, one{{count} factura no se emitió por sí sola} other{{count} facturas no se emitieron por sí solas}}",
+  "invoicingTodoNotThrough": "{count, plural, one{{count} ejecución o gasto previsto no se completó} other{{count} ejecuciones o gastos previstos no se completaron}}",
   "invoicingTodoRefunds": "Pagar reembolsos",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"
@@ -20421,6 +20427,33 @@
   "@notFoundTitle": {
     "description": "#4695 the title of the page an unknown address leads to"
   },
+  "notIssuedAgain": "Ejecutar de nuevo",
+  "notIssuedApproval": "La emisión necesita una aprobación.",
+  "notIssuedAsk": "Pedir aprobación",
+  "notIssuedBusiness": "Abrir datos del negocio",
+  "notIssuedClosed": "La emisión de facturas está desactivada.",
+  "notIssuedConfirm": "¿Emitir la factura de {name}, {month}?",
+  "notIssuedCustomer": "Abrir cliente",
+  "notIssuedEmpty": "No queda nada por emitir aquí.",
+  "notIssuedExpenses": "Gastos previstos no registrados",
+  "notIssuedFault": "El servidor tuvo un error ({code}).",
+  "notIssuedInMonth": "Los clientes de {month} están también en el mes por facturar, donde usted las emite juntas.",
+  "notIssuedIssue": "Emitir",
+  "notIssuedKindExpense": "Gasto previsto",
+  "notIssuedKindOther": "Otra factura",
+  "notIssuedKindRoomHire": "Alquiler de sala",
+  "notIssuedKindRun": "Ejecución del negocio",
+  "notIssuedKindStudio": "Suscripción del estudio",
+  "notIssuedKindSubscription": "Suscripción",
+  "notIssuedKindUsage": "Uso del mes",
+  "notIssuedMissing": "Falta: {details}",
+  "notIssuedOther": "Esta versión de la aplicación no conoce el motivo.",
+  "notIssuedPlanned": "Abrir gastos previstos",
+  "notIssuedRefused": "Una regla del negocio lo rechazó ({code}).",
+  "notIssuedRuns": "Ejecuciones que no terminaron",
+  "notIssuedShow": "Ver los motivos",
+  "notIssuedTitle": "No emitidas por sí solas",
+  "notIssuedVat": "El número de IVA del cliente aún no está comprobado.",
   "noteRefAlert": "Aviso",
   "noteRefFilterCount": "{shown} de {total}",
   "noteRefFilterEmpty": "Sin resultados.",
@@ -22490,9 +22523,27 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "No se han podido borrar sus datos en {business}. Inténtelo de nuevo.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Cancela sus reservas, vacía sus mensajes, borra su perfil. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
+  },
+  "privacyEraseNamed": "Abandonar {business} y borrar mis datos",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "privacyEraseOwner": "Un propietario transfiere primero el negocio (Miembros y planes → Copropiedad).",
   "@privacyEraseOwner": {
@@ -22688,6 +22739,10 @@
   },
   "privacySectionData": "Sus datos",
   "privacySectionDevice": "En este dispositivo",
+  "privacySectionMe": "Yo y este dispositivo",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
+  },
   "privacySectionPolicy": "Consentimiento y política",
   "privacySectionRequests": "Solicitudes de derechos",
   "privacySelfServiceOff": "Este espacio gestiona él mismo las solicitudes de datos. Presente una solicitud de derechos y el administrador de datos personales la responderá.",

@@ -17,7 +17,7 @@ A repository read from `presentation/` is **not** a defect by itself. What #1234
 | Finance | `money` | 6 |
 | Workspace configuration | `workspace` | 24 |
 | Workspace configuration | `members` | 3 |
-| Workspace configuration | `profile` | 7 |
+| Workspace configuration | `profile` | 6 |
 | — | `auth` | 4 |
 | — | `events` | 1 |
 | — | `kiosk` | 1 |
