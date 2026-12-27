@@ -5,10 +5,13 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart';
+
 import '../data/workspace_repository.dart';
 import 'demo_flags.dart';
 
 /// The picture as a business stores it: a small square PNG.
+@visibleForTesting
 final Uint8List demoLogoPng = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAA10lEQVR42u3awQ2AIAwF0G7gYo7gGE7nbkYXUA8qUuSRf4e8cCgt'
     'MYyTXCQQAAIECBAgQIAACSBAgAABAgQIkAACBKhXoHWZAR2gnKV3oAuaJEyRX6euUTShU9EoWtGpZQQoH9BtnSpGgAAB+hXQQ53v'
