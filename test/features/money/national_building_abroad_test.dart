@@ -273,7 +273,7 @@ void main() {
       ]) {
         final invoice = abroadInvoice('PL', buyer, [line]);
         final reason = '$buyer ${line.vatCategory} ${line.exactFacts?.supply}';
-        expect(_printedReason(invoice).contains('Reverse charge'), owes, reason: 'printed, $reason');
+        expect(_printedReason(invoice).contains('odwrotne obciążenie'), owes, reason: 'printed, $reason');
         expect(_ksef(invoice).reverse, owes ? '1' : '2', reason: reason);
       }
     });

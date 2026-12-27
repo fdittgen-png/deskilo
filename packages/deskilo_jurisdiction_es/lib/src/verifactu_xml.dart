@@ -30,6 +30,24 @@ class VerifactuSystem {
   final String installationNumber;
 }
 
+/// One entry of the breakdown: [total] for a buyer in [buyerCountry], written with [el]. Its key and its cause are those of the SII
+/// ([esOperationOf]), so that both name one cause.
+void _breakdownEntry(RegisterVatLine total, String buyerCountry, void Function(String name, String text) el) {
+  final op = esOperationOf(total.category, buyerCountry, nature: total.nature);
+  // Only what is subject and not exempt states a rate and a tax (S1 the seller's, S2 the customer's).
+  final stated = op.exemption.isEmpty && op.qualification.startsWith('S');
+  el('Impuesto', '01');
+  el('ClaveRegimen', op.key);
+  if (op.exemption.isEmpty) {
+    el('CalificacionOperacion', op.qualification);
+  } else {
+    el('OperacionExenta', op.exemption);
+  }
+  if (stated) el('TipoImpositivo', total.percent.toStringAsFixed(2));
+  el('BaseImponibleOimporteNoSujeto', verifactuAmount(total.netCents));
+  if (stated) el('CuotaRepercutida', verifactuAmount(total.vatCents));
+}
+
 /// The record as the AEAT's RegistroAlta element, in the schema's
 /// element order (an out-of-order record is refused before any rule).
 String verifactuRecordXml(
@@ -90,25 +108,7 @@ String verifactuRecordXml(
         'sum1:Desglose',
         nest: () {
           for (final t in r.breakdown) {
-            // the table of the SII, so that both name one cause
-            final op = esOperationOf(t.category, r.buyerCountry, nature: t.nature);
-            b.element(
-              'sum1:DetalleDesglose',
-              nest: () {
-                el('Impuesto', '01');
-                el('ClaveRegimen', op.key);
-                if (op.exemption.isNotEmpty) {
-                  el('OperacionExenta', op.exemption);
-                } else {
-                  el('CalificacionOperacion', op.qualification);
-                }
-                // Only what is subject and not exempt states a rate and a tax (S1 the seller's, S2 the customer's).
-                final stated = op.exemption.isEmpty && op.qualification.startsWith('S');
-                if (stated) el('TipoImpositivo', t.percent.toStringAsFixed(2));
-                el('BaseImponibleOimporteNoSujeto', verifactuAmount(t.netCents));
-                if (stated) el('CuotaRepercutida', verifactuAmount(t.vatCents));
-              },
-            );
+            b.element('sum1:DetalleDesglose', nest: () => _breakdownEntry(t, r.buyerCountry, el));
           }
         },
       );

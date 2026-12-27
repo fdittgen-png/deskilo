@@ -38743,6 +38743,22 @@
   "@invoiceNoOpen": {
     "description": "Open tab empty state"
   },
+  "invoiceNoVatGoodsAndServicesOutside": "No VAT charged: goods exported and services supplied outside the European Union.",
+  "@invoiceNoVatGoodsAndServicesOutside": {
+    "description": "Printed on an invoice without VAT: goods and services for a customer outside the European Union"
+  },
+  "invoiceNoVatGoodsExported": "No VAT charged: goods exported outside the European Union.",
+  "@invoiceNoVatGoodsExported": {
+    "description": "Printed on an invoice without VAT: goods for a customer outside the European Union"
+  },
+  "invoiceNoVatReverseCharge": "Reverse charge: the customer owes the VAT.",
+  "@invoiceNoVatReverseCharge": {
+    "description": "Printed on an invoice or a quote under a reverse charge, beside the words of the seller's country"
+  },
+  "invoiceNoVatServicesOutside": "No VAT charged: services supplied outside the European Union.",
+  "@invoiceNoVatServicesOutside": {
+    "description": "Printed on an invoice without VAT, beside the words of the seller's country: services for a customer outside the European Union"
+  },
   "invoiceNothingToInvoice": "Nothing tracked for this month — nothing to invoice.",
   "@invoiceNothingToInvoice": {
     "description": "Issue form: the picked month has no tracked positions (0062)"

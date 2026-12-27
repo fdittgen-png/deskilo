@@ -182,7 +182,7 @@ void main() {
               sellerCountry: 'FR',
               sellerReason: 'x',
               buyerReason: 'y',
-              regime: VatRegime.vatRegistered, reference: ActiveTaxReference.current),
+              regime: VatRegime.vatRegistered, reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules),
           'x');
     });
   });

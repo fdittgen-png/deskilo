@@ -1,0 +1,6 @@
+{
+  "invoiceNoVatGoodsExported": "Sans TVA : biens exportés hors de l'Union européenne.",
+  "invoiceNoVatServicesOutside": "Sans TVA : services fournis hors de l'Union européenne.",
+  "invoiceNoVatGoodsAndServicesOutside": "Sans TVA : biens exportés et services fournis hors de l'Union européenne.",
+  "invoiceNoVatReverseCharge": "Autoliquidation : la TVA est due par le client."
+}

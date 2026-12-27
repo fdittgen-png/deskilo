@@ -15244,6 +15244,10 @@
     "description": "Second choice of New invoice: the bill of one month of a member"
   },
   "invoiceNoOpen": "Aucune facture en cours.",
+  "invoiceNoVatGoodsAndServicesOutside": "Sans TVA : biens exportés et services fournis hors de l'Union européenne.",
+  "invoiceNoVatGoodsExported": "Sans TVA : biens exportés hors de l'Union européenne.",
+  "invoiceNoVatReverseCharge": "Autoliquidation : la TVA est due par le client.",
+  "invoiceNoVatServicesOutside": "Sans TVA : services fournis hors de l'Union européenne.",
   "invoiceNothingToInvoice": "Rien de suivi pour ce mois — rien à facturer.",
   "invoiceOpenAge": "{days, plural, one{{days} jour} other{{days} jours}}",
   "@invoiceOpenAge": {

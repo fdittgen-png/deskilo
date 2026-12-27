@@ -85,13 +85,47 @@ bool looksLikeEuVatId(String vatId, {String? asOf, required TaxReferenceSet refe
   return RegExp('^(?:$pattern)\$').hasMatch(body);
 }
 
-/// The mention such a document must carry (BT-120), in the seller's
-/// language — the customer reads it as the reason no tax is charged.
-String reverseChargeMention(String sellerCountry,
-        {String? asOf, required TaxReferenceSet reference}) =>
-    reference
-        .mentionFor('reverse_charge', sellerCountry, asOf: asOf) ??
-    '';
+/// A statutory note, the languages of the country it is written in, and whether the country has these words of its own: the text
+/// every other country shares is English.
+typedef StatutoryNote = ({String text, List<String> languages, bool own});
+
+/// The note [regime] of a seller in [country]: its row of the tax reference, else the [prescribed] words of its add-on, else the
+/// shared text.
+StatutoryNote statutoryNote(
+  String regime,
+  String country, {
+  String prescribed = '',
+  String? asOf,
+  required TaxReferenceSet reference,
+}) {
+  final own = reference.ownMentionFor(regime, country, asOf: asOf) ?? prescribed;
+  return own.isEmpty
+      ? (text: reference.mentionFor(regime, country, asOf: asOf) ?? '', languages: const ['en'], own: false)
+      : (text: own, languages: reference.documentLanguagesOf(country, asOf: asOf)?.languages ?? const [], own: true);
+}
+
+/// The note a document of a seller in [sellerCountry] carries (BT-120) where the customer owes the VAT: the customer reads it as
+/// the reason no tax is charged. [rules] knows the words the law of a country prescribes.
+StatutoryNote reverseChargeNote(
+  String sellerCountry, {
+  String? asOf,
+  required TaxReferenceSet reference,
+  required NationalInvoiceRules rules,
+}) => statutoryNote(
+  'reverse_charge',
+  sellerCountry,
+  prescribed: rules.reverseChargeWordsOf(sellerCountry),
+  asOf: asOf,
+  reference: reference,
+);
+
+/// The text of [reverseChargeNote].
+String reverseChargeMention(
+  String sellerCountry, {
+  String? asOf,
+  required TaxReferenceSet reference,
+  required NationalInvoiceRules rules,
+}) => reverseChargeNote(sellerCountry, asOf: asOf, reference: reference, rules: rules).text;
 
 /// The VATEX code for a category, when the code lists have one.
 String exemptionCodeForCategory(
@@ -126,10 +160,11 @@ String exemptionMentionFor({
   required String buyerReason,
   required VatRegime regime,
   required TaxReferenceSet reference,
+  required NationalInvoiceRules rules,
   String? asOf,
 }) =>
     switch (category) {
-      uncl5305ReverseCharge => reverseChargeMention(sellerCountry, asOf: asOf, reference: reference),
+      uncl5305ReverseCharge => reverseChargeMention(sellerCountry, asOf: asOf, reference: reference, rules: rules),
       'G' => exportMention(sellerCountry, asOf: asOf, reference: reference),
       'E' when regime == VatRegime.vatRegistered &&
               buyerReason.trim().isNotEmpty =>

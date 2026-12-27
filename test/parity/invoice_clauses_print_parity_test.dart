@@ -331,7 +331,7 @@ String _vatCompliance() {
         out.writeln(
           '[$category / ${regime.name} / $country] '
           'code="${exemptionCodeForCategory(category, country, regime, installedNationalInvoiceRules)}" '
-          'mention="${exemptionMentionFor(category: category, sellerCountry: country, sellerReason: 'own reason', buyerReason: 'buyer reason', regime: regime, reference: _reference)}"',
+          'mention="${exemptionMentionFor(category: category, sellerCountry: country, sellerReason: 'own reason', buyerReason: 'buyer reason', regime: regime, reference: _reference, rules: installedNationalInvoiceRules)}"',
         );
       }
     }

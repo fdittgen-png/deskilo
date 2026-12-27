@@ -2296,7 +2296,7 @@
    "exempt_ex": "VAT exempt — small enterprise scheme for a supplier established in another member state (art. 284 of Council Directive 2006/112/EC), identification number FR12345678901EX.",
    "not_subject": "Not subject to VAT — outside the scope of Council Directive 2006/112/EC.",
    "registered": "",
-   "reverse_charge": "Reverse charge — VAT due by the customer (art. 196 of Council Directive 2006/112/EC).",
+   "reverse_charge": "odwrotne obciążenie",
    "export": "VAT not applicable — service supplied outside the European Union (art. 44 of Council Directive 2006/112/EC).",
    "receipts": "VAT accounted for on receipts (cash accounting).",
    "invoices": "VAT accounted for on invoices (accrual accounting).",

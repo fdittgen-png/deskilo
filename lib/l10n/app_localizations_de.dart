@@ -29458,6 +29458,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoiceNoOpen => 'Keine offenen Rechnungen.';
 
   @override
+  String get invoiceNoVatGoodsAndServicesOutside =>
+      'Keine Umsatzsteuer: Die Waren werden aus der Europäischen Union ausgeführt, die Dienstleistungen außerhalb der Europäischen Union erbracht.';
+
+  @override
+  String get invoiceNoVatGoodsExported =>
+      'Keine Umsatzsteuer: Die Waren werden aus der Europäischen Union ausgeführt.';
+
+  @override
+  String get invoiceNoVatReverseCharge =>
+      'Umkehrung der Steuerschuld: Der Kunde schuldet die Umsatzsteuer.';
+
+  @override
+  String get invoiceNoVatServicesOutside =>
+      'Keine Umsatzsteuer: Die Dienstleistung wird außerhalb der Europäischen Union erbracht.';
+
+  @override
   String get invoiceNothingToInvoice =>
       'Für diesen Monat wurde nichts erfasst — nichts zu berechnen.';
 

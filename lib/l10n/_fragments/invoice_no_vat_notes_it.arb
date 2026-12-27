@@ -1,0 +1,6 @@
+{
+  "invoiceNoVatGoodsExported": "Senza IVA: beni esportati fuori dall'Unione europea.",
+  "invoiceNoVatServicesOutside": "Senza IVA: servizi prestati fuori dall'Unione europea.",
+  "invoiceNoVatGoodsAndServicesOutside": "Senza IVA: beni esportati e servizi prestati fuori dall'Unione europea.",
+  "invoiceNoVatReverseCharge": "Inversione contabile: l'IVA è dovuta dal cliente."
+}

@@ -65,6 +65,7 @@ void main() {
         'invoice_mentions.FR',
         'invoice_mentions.GB',
         'invoice_mentions.IT',
+        'invoice_mentions.PL',
         'invoice_mentions.US',
       });
     },
@@ -85,7 +86,7 @@ void main() {
   test(
     'a country with no add-on states none, and never another country\'s',
     () {
-      for (final code in ['AT', 'PL', '', null, '  ']) {
+      for (final code in ['AT', 'NL', '', null, '  ']) {
         expect(
           resolveInvoiceMentions(
             LegalContext(countryCode: code),
