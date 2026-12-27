@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'the refused list is read from the answer; an unknown code is not a reason',
+    'the refused list is read from the answer; an unknown code is kept, and named',
     () {
       final all = ConfigurationRefusal.listFrom({
         'refused': [
@@ -28,10 +28,11 @@ void main() {
           {'entity': 'x', 'code': 'weather'},
         ],
       });
-      expect(all.map((r) => r.entity), ['tariffs', 'services', 'vat']);
-      expect(ConfigurationRefusal.perReason(all).map((r) => r.code), [
+      expect(all.map((r) => r.entity), ['tariffs', 'services', 'vat', 'x']);
+      expect(ConfigurationRefusal.byReason(all).keys, [
         ConfigurationRefusalCode.currency,
         ConfigurationRefusalCode.country,
+        ConfigurationRefusalCode.other,
       ]);
       expect(
         ConfigurationRefusal.listFrom({'workspace': <String, Object?>{}}),

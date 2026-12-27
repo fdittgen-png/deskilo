@@ -2,12 +2,17 @@
 //
 // The pages of a saved configuration say, row by row, what arrives and what does not: before it is applied, after it,
 // and when a save is refused because a text names a person.
-import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/demo/data/demo_configuration_fence.dart';
+import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
 import 'package:deskilo/features/workspace/domain/template_publication.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/deployment_preview_task.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/save_template_sheet.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/template_apply_sheet.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,6 +73,7 @@ Future<FakeWorkspaceRepository> _pumpApply(
   WidgetTester tester,
   TemplatePreview preview, {
   TemplateApplyResult? result,
+  FakeLocalSetupRepository? localSetup,
 }) async {
   tester.view.physicalSize = const Size(800, 1600);
   tester.view.devicePixelRatio = 1.0;
@@ -81,7 +87,7 @@ Future<FakeWorkspaceRepository> _pumpApply(
     const Scaffold(
       body: TemplateApplySheet(workspaceId: 'ws-1', template: _template),
     ),
-    overrides: standardTestOverrides(workspace: workspace),
+    overrides: standardTestOverrides(workspace: workspace, localSetup: localSetup),
   );
   await tester.pumpAndSettle();
   return workspace;
@@ -111,6 +117,75 @@ class _RefusingSave extends FakeWorkspaceRepository {
 }
 
 void main() {
+  test('what a configuration brings has a word for every part', () {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    for (final key in ['business_kinds', 'setup_answers', 'business_settings', 'units', 'class_rooms', 'activities', 'passes']) {
+      expect(deploymentEntityName(l10n, key), isNot(key));
+    }
+  });
+
+  test('the needs name their rows, and a teacher is chosen in the timetable', () {
+    final needs = LocalSlot.listFromJson([
+      {'slot': 'class_teacher', 'required': true, 'route': '/services', 'names': ['Yoga', 'Dance']},
+      {'slot': 'prices', 'required': true, 'route': '/services', 'currency': 'GBP', 'names': ['Yoga']},
+    ]);
+    expect([for (final n in needs) n.route], [Routes.sessionTimetable, Routes.services]);
+    expect(needs.first.names, ['Yoga', 'Dance']);
+    expect(needs.last.currency, 'GBP');
+  });
+
+  test('the Demo takes rows of another currency without their prices, each named', () {
+    final fenced = fenceDemoConfiguration(
+      {
+        'workspace': {'currency_code': 'GBP', 'country_code': 'FR'},
+        'tables': {
+          'services': [
+            {'row_key': 'r1', 'name': 'Yoga', 'price_cents': 1200, 'active': true},
+          ],
+          'packages': [
+            {'name': 'Old'},
+          ],
+        },
+      },
+      currency: 'EUR',
+      country: 'FR',
+    );
+    expect([for (final r in fenced.refused) (r.entity, r.name)], [('packages', ''), ('services', 'Yoga')]);
+    final rows = (fenced.configuration['tables']! as Map)['services'] as List;
+    expect(rows.single, {'row_key': 'r1', 'name': 'Yoga', 'active': false});
+  });
+
+  testWidgets('after the apply the classes without a teacher are named, with the way to the page', (tester) async {
+    final localSetup = FakeLocalSetupRepository(
+      needs: {
+        'tpl-1': LocalSlot.listFromJson([
+          {'slot': 'class_teacher', 'names': ['Yoga']},
+        ]),
+      },
+    );
+    await _pumpApply(
+      tester,
+      TemplatePreview.fromJson({
+        'compatibility': 'supported',
+        'groups': [
+          {
+            'group': 'pricing_credits',
+            'state': 'new',
+            'items': [_item('services', 'Yoga', op: 'add', before: null)],
+          },
+        ],
+      }),
+      localSetup: localSetup,
+    );
+    await tester.tap(find.byKey(const ValueKey('library-apply-confirm')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('library-apply-sensitive-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.text('Still to be done here'), findsOneWidget);
+    expect(find.text('Who teaches: Yoga'), findsOneWidget);
+    expect(find.byKey(const ValueKey('configuration-left-open-/sessions/timetable')), findsOneWidget);
+  });
+
   testWidgets('the preview says in a sentence what stays as it is here, and that group stands first', (tester) async {
     await _pumpApply(tester, _previewOf([
       _item('services', 'Yoga', reason: 'clash'),
@@ -190,7 +265,7 @@ void main() {
     addTearDown(tester.view.reset);
     final workspace = _RefusingSave('services.description')
       ..publication = const TemplatePublication(
-        published: [PublishedEntity(entity: 'services', group: TemplateGroup.pricingCredits, stripped: [])],
+        published: [PublishedEntity(entity: 'services', group: TemplateGroup.pricingCredits)],
         neverPublished: [],
         planNames: [],
       );

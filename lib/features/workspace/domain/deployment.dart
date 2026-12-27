@@ -42,6 +42,13 @@ enum DeploymentEntity {
   fieldDefinitions('field_definitions'),
   workspaceRoles('workspace_roles'),
   creditProducts('credit_products'),
+  businessKinds('business_kinds'),
+  setupAnswers('setup_answers'),
+  businessSettings('business_settings'),
+  units('units'),
+  classRooms('class_rooms'),
+  activities('activities'),
+  passes('passes'),
 
   /// An entity this app does not name.
   unknown('');

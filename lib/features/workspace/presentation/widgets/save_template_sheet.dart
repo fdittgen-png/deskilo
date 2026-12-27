@@ -18,6 +18,7 @@ import '../../domain/invitation_message.dart';
 import '../../domain/template_preview.dart';
 import '../../domain/template_publication.dart';
 import '../../domain/workspace_template.dart';
+import '../configuration_words.dart';
 import 'template_group_label.dart';
 import 'template_publish_summary.dart';
 
@@ -61,6 +62,9 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
   // #1656 — invitation texts: an explicit choice, off until ticked.
   var _invitationTexts = false;
   var _wordingRefused = false;
+
+  /// The text that names a person, as the last refused save told it.
+  ({String table, String field})? _namesAPerson;
   // #1658 — one request per opened sheet: a retry after a lost response
   // is the same publication, never a second version.
   late final String _requestId = newRequestId();
@@ -87,7 +91,10 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
     final all = publication.groups.toSet();
     final chosen = _groups ?? all;
     final withTexts = _invitationTexts && chosen.contains(TemplateGroup.wording);
-    setState(() => _wordingRefused = false);
+    setState(() {
+      _wordingRefused = false;
+      _namesAPerson = null;
+    });
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -111,13 +118,36 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
         requestId: _requestId,
       ).catchError((Object e, StackTrace st) {
         // trace-exempt: shown in the sheet; any other failure rethrows.
-        if (!isInvitationTextRefusal(e)) Error.throwWithStackTrace(e, st);
-        if (mounted) setState(() => _wordingRefused = true);
+        final person = namesAPersonRefusal(e);
+        final wording = isInvitationTextRefusal(e);
+        if (person == null && !wording) Error.throwWithStackTrace(e, st);
+        if (mounted) {
+          setState(() {
+            _wordingRefused = wording;
+            _namesAPerson = person;
+          });
+        }
         Error.throwWithStackTrace(e, st);
       }),
     );
     if (ok && mounted) Navigator.of(context).pop(true);
   }
+
+  /// Why the last save was refused, above what is to be changed.
+  Widget _refusal(String key, String text) => Text(
+        text,
+        key: ValueKey(key),
+        style: TextStyle(color: Theme.of(context).colorScheme.error),
+      );
+
+  /// Which text names a person, after a save that was refused for it; nothing otherwise.
+  Widget _personRefusal(AppLocalizations l10n) => switch (_namesAPerson) {
+        null => const SizedBox.shrink(),
+        final where => Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: _refusal('save-template-names-a-person', configurationNamesAPerson(l10n, where)),
+          ),
+      };
 
   /// Who may see the saved template.
   Widget _visibilityChips(AppLocalizations l10n) => AppChoiceChips<TemplateVisibility>(
@@ -220,11 +250,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
                     ),
                   ],
                   if (_wordingRefused)
-                    Text(
-                      l10n.libraryInvitationTextsRefused,
-                      key: const ValueKey('save-template-invitations-refused'),
-                      style: TextStyle(color: theme.colorScheme.error),
-                    ),
+                    _refusal('save-template-invitations-refused', l10n.libraryInvitationTextsRefused),
                   if (names.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.xs),
                     Text(
@@ -262,6 +288,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
                         ?.copyWith(color: theme.colorScheme.error),
                   ),
                 ],
+                _personRefusal(l10n),
                 const SizedBox(height: AppSpacing.md),
                 FilledButton.icon(
                   key: const ValueKey('save-template-confirm'),

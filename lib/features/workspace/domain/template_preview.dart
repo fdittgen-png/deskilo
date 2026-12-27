@@ -6,6 +6,8 @@
 // The client never compares configurations itself: the server's
 // change-set is the one the apply will perform, so a preview drawn from
 // anything else could promise a change that does not happen.
+import 'dart:convert';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
@@ -78,6 +80,34 @@ enum TemplateGroupState {
       };
 }
 
+/// Why a row of a configuration asks for a look before it is applied.
+enum TemplateRowReason {
+  /// This business has its own row of this name, and it stays.
+  clash('clash'),
+
+  /// Some fields were changed here and in the configuration; those stay.
+  changedHere('changed_here'),
+
+  /// This business said it itself, and keeps it.
+  keptHere('kept_here'),
+
+  /// A reason a newer server gives, or one that is about more than the row.
+  other('');
+
+  const TemplateRowReason(this.wire);
+
+  /// The reason the server sends.
+  final String wire;
+
+  /// [raw] as this app reads it; one it does not know is [other].
+  static TemplateRowReason fromWire(String? raw) =>
+      values.firstWhere((r) => r != other && r.wire == raw, orElse: () => other);
+}
+
+/// One row that does not simply arrive: its part and name, why, and for a change made here the fields that stay.
+typedef TemplateRowNote = ({String entity, String name, TemplateRowReason reason, List<String> fields});
+
+/// One group of a configuration as the server compared it with this business.
 class TemplateGroupPreview {
   const TemplateGroupPreview({
     required this.group,
@@ -87,6 +117,7 @@ class TemplateGroupPreview {
     this.reason,
     this.customized = false,
     this.featureChanges = const {},
+    this.notes = const [],
   });
 
   final TemplateGroup group;
@@ -95,7 +126,12 @@ class TemplateGroupPreview {
   /// this build does not know it.
   final String wire;
   final TemplateGroupState state;
+
+  /// How many rows and settings applying the group changes; a row that stays as it is here does not count.
   final int itemCount;
+
+  /// The rows that stay as they are here, wholly or in part.
+  final List<TemplateRowNote> notes;
 
   /// The server's reason code for [TemplateGroupState.needsAttention].
   final String? reason;
@@ -110,10 +146,18 @@ class TemplateGroupPreview {
   /// key is its default), against the map after. Only what differs.
   final Map<String, bool> featureChanges;
 
+  /// Whether all that needs a look is rows that stay as they are here: applying the rest harms none of them.
+  bool get _onlyStays => notes.isNotEmpty && notes.every((n) => n.reason != TemplateRowReason.other);
+
   /// Offered for selection at all.
   bool get selectable =>
       group != TemplateGroup.unknown &&
-      (state == TemplateGroupState.isNew || state == TemplateGroupState.change);
+      (state == TemplateGroupState.isNew ||
+          state == TemplateGroupState.change ||
+          state == TemplateGroupState.needsAttention && _onlyStays && itemCount > 0);
+
+  /// Whether a person should look at it before the others.
+  bool get needsLook => state == TemplateGroupState.needsAttention || notes.isNotEmpty;
 
   /// Ticked when the sheet opens.
   bool get selectedByDefault =>
@@ -130,6 +174,12 @@ class TemplatePreview {
   final TemplateCompatibility compatibility;
   final String? reason;
   final List<TemplateGroupPreview> groups;
+
+  /// The groups as they are read: what needs a look first, each half in the server's order.
+  List<TemplateGroupPreview> get lookFirst => [
+    ...groups.where((g) => g.needsLook),
+    ...groups.where((g) => !g.needsLook),
+  ];
 
   /// Every feature flip the whole template would make, across groups.
   Map<String, bool> get featureChanges => {
@@ -167,13 +217,30 @@ class TemplatePreview {
       group: TemplateGroup.fromWire(g.stringOrNull('group')),
       wire: g.stringOr('group'),
       state: TemplateGroupState.fromWire(g.stringOrNull('state')),
-      itemCount: g.list('items').length,
+      itemCount: g.list('items').where((i) => !_staysWhole(i)).length,
+      notes: [
+        for (final i in g.list('items'))
+          if (i is Map && i['attention'] == true)
+            (
+              entity: '${i['entity'] ?? ''}',
+              name: '${i['key'] ?? ''}',
+              reason: TemplateRowReason.fromWire(i['reason'] is String ? i['reason'] as String : null),
+              fields: [if (i['fields'] is List) for (final f in i['fields'] as List) '$f'],
+            ),
+      ],
       reason: g.stringOrNull('reason'),
       customized: g.boolOr('customized', fallback: false),
       featureChanges: featureChangesOf(items is List ? items : null),
     );
   }
 }
+
+/// Whether [item] only says that a row stays: its reason is one of a row that is kept, and nothing of it changes.
+bool _staysWhole(Object? item) =>
+    item is Map &&
+    item['attention'] == true &&
+    TemplateRowReason.fromWire(item['reason'] is String ? item['reason'] as String : null) != TemplateRowReason.other &&
+    jsonEncode(item['before']) == jsonEncode(item['after']);
 
 /// The flips a group's items announce for `feature_flags`, or nothing.
 ///

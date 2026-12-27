@@ -20,9 +20,9 @@ import 'workspace_readiness_card.dart';
 String eventTypeWord(AppLocalizations l10n, String dbName) =>
     eventTypeLabel(l10n, EventType.fromDb(dbName));
 
-String localSlotLabel(AppLocalizations l10n, LocalSlotKind kind,
-        [String? eventType]) =>
-    switch (kind) {
+/// What [slot] asks for, in words, with the names of the rows it is about.
+String localSlotLabel(AppLocalizations l10n, LocalSlot slot) =>
+    switch (slot.kind) {
       LocalSlotKind.legalIdentity =>
         l10n.localSlotLegalIdentity,
       LocalSlotKind.paymentDetails =>
@@ -33,7 +33,9 @@ String localSlotLabel(AppLocalizations l10n, LocalSlotKind kind,
         l10n.localSlotEinvoicePlatform,
       LocalSlotKind.site => l10n.localSlotSite,
       LocalSlotKind.namedValidators => l10n.localSlotNamedValidators(
-              eventTypeLabel(l10n, EventType.fromDb(eventType ?? ''))),
+              eventTypeLabel(l10n, EventType.fromDb(slot.eventType ?? ''))),
+      LocalSlotKind.classTeacher => l10n.localSlotClassTeacher(slot.names.join(', ')),
+      LocalSlotKind.prices => l10n.localSlotPrices(slot.currency, slot.names.join(', ')),
       LocalSlotKind.unknown => '',
     };
 
@@ -69,7 +71,7 @@ class TemplateLocalNeedsView extends ConsumerWidget {
             dense: true,
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.edit_note_outlined),
-            title: Text(localSlotLabel(l10n, s.kind, s.eventType)),
+            title: Text(localSlotLabel(l10n, s)),
             subtitle: s.required
                 ? null
                 : Text(l10n.localSlotRecommended),
@@ -123,7 +125,7 @@ class LocalReadinessCard extends ConsumerWidget {
                 leading: Icon(
                   s.required ? Icons.error_outline : Icons.info_outline,
                 ),
-                title: Text(localSlotLabel(l10n, s.kind, s.eventType)),
+                title: Text(localSlotLabel(l10n, s)),
                 subtitle: s.required
                     ? null
                     : Text(l10n.localSlotRecommended),

@@ -18532,6 +18532,114 @@ abstract class AppLocalizations {
   /// **'Mention someone'**
   String get composerMention;
 
+  /// Name of a field: what a pass covers
+  ///
+  /// In en, this message translates to:
+  /// **'What it covers'**
+  String get configurationFieldCovers;
+
+  /// A field of a configuration without a name of its own
+  ///
+  /// In en, this message translates to:
+  /// **'another detail'**
+  String get configurationFieldOther;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'Changed here and in the configuration; what stands here stays:'**
+  String get configurationLeftChangedHere;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'This business has its own of this name, and it stays:'**
+  String get configurationLeftClash;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'Priced in another currency; give a price here:'**
+  String get configurationLeftCurrency;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'This business does not use what this belongs to, so it did not arrive:'**
+  String get configurationLeftFeature;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'This business said this itself, and keeps it:'**
+  String get configurationLeftKeptHere;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'A configuration does not carry this, so it stays as it is:'**
+  String get configurationLeftNotCarried;
+
+  /// Reason over rows left out with a code this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'This did not arrive:'**
+  String get configurationLeftOther;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'You may not change this, so it stays as it is:'**
+  String get configurationLeftPermission;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'The configuration states no price; give one here:'**
+  String get configurationLeftPrice;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'Not known here, so it did not arrive:'**
+  String get configurationLeftUnknownHere;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'What it refers to did not arrive; choose it here:'**
+  String get configurationLeftUnlinked;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'The value is not allowed here, so it stays as it is:'**
+  String get configurationLeftValue;
+
+  /// Reason over the rows left out
+  ///
+  /// In en, this message translates to:
+  /// **'This business has no such tax rate; choose one here:'**
+  String get configurationLeftVatRate;
+
+  /// A save is refused because a text of a part names a person
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {field}: a text names a person or holds an address, a number or an account. Take it out there, then save again.'**
+  String configurationNamesAPerson(String part, String field);
+
+  /// A save is refused because a text typed in the sheet names a person
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: this text names a person or holds an address, a number or an account. Take it out above, then save again.'**
+  String configurationNamesAPersonHere(String field);
+
+  /// Restore preview: rows of the same name stay, and the answer tells what stayed out
+  ///
+  /// In en, this message translates to:
+  /// **'What this business has under the same name stays as it is. Afterwards you read what did not arrive.'**
+  String get configurationPreviewStays;
+
   /// #4028 A restored file counts in another currency; source and target are currency codes (EUR, GBP)
   ///
   /// In en, this message translates to:
@@ -18561,6 +18669,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not applied'**
   String get configurationRefusedTitle;
+
+  /// Preview: the fields of a row that were changed here stay
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: « {name} » was changed here. These stay as they are: {fields}.'**
+  String configurationRowChangedHere(String part, String name, String fields);
+
+  /// Preview: a row stays because the business has its own of the name
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: « {name} » stays as it is. This business has its own of this name.'**
+  String configurationRowClash(String part, String name);
+
+  /// Preview: what the business said itself stays
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: what this business said itself stays as it is.'**
+  String configurationRowKeptHere(String part);
+
+  /// Preview: a row needs a look for a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: « {name} » needs a look.'**
+  String configurationRowOther(String part, String name);
+
+  /// Title over what a person still does after a configuration arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be done here'**
+  String get configurationStillToDo;
 
   /// #3282 the one drawer entry for the workspace's whole configuration (guide, settings, features, plan).
   ///
@@ -23498,6 +23636,12 @@ abstract class AppLocalizations {
   /// **'501;Willowbrook Paper;Ines Hartwell;12 Quarry Lane;BN8 5AA;Lewes;GB\n502;Fennimore Coffee Roasters;Piet Fennimore;5 Dock Road;TN34 1AB;Hastings;GB\n503;;Lena Marsh;40 Field End;BN1 9QA;Brighton;GB\n504;Oakhurst Office Furniture;Karl Oakhurst;27 Station Yard;BN21 3XE;Eastbourne;GB\n505;Brightwell Cleaning;Rosa Brightwell;8 Priory Close;BN25 4AA;Seaford;GB'**
   String get demoTakeOnSuppliers;
 
+  /// Part of a configuration: the activities services are sorted under
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get deployEntityActivities;
+
   /// #988/#990 deployments: deployEntityBookingRules
   ///
   /// In en, this message translates to:
@@ -23575,6 +23719,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get deployEntityServices;
+
+  /// Part of a configuration: what was answered in the setup
+  ///
+  /// In en, this message translates to:
+  /// **'Answers of the setup'**
+  String get deployEntitySetupAnswers;
 
   /// #988/#990 deployments: deployEntityTariffs
   ///
@@ -52280,6 +52430,12 @@ abstract class AppLocalizations {
   /// **'You will add these yourself; a template never carries them:'**
   String get localNeedsTitle;
 
+  /// Still to be done: the classes that need a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'Who teaches: {names}'**
+  String localSlotClassTeacher(String names);
+
   /// #1656 local_setup
   ///
   /// In en, this message translates to:
@@ -52315,6 +52471,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An online payment provider'**
   String get localSlotPaymentProvider;
+
+  /// Still to be done: prices stated in another currency
+  ///
+  /// In en, this message translates to:
+  /// **'Your prices, if you do not count in {currency}: {names}'**
+  String localSlotPrices(String currency, String names);
 
   /// #1656 local_setup
   ///

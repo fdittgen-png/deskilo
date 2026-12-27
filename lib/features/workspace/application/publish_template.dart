@@ -2,8 +2,14 @@
 //
 // #1280 S3 — publishing this workspace as a template (ADR 0024: the sheet
 // says what was chosen; this decides the request and what it makes stale).
+import 'dart:convert';
+
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
+
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/server_error.dart';
 
 import '../domain/template_publication.dart';
 import '../domain/workspace_template.dart';
@@ -23,6 +29,22 @@ const invitationTextsChoice = 'invitation_texts';
 /// names the source space or its people.
 bool isInvitationTextRefusal(Object error) =>
     '$error'.contains('invitation text still names');
+
+/// Where the save was refused because a text names a person or holds an address, a number or an account: the table and
+/// the field, or null when [error] is another failure.
+({String table, String field})? namesAPersonRefusal(Object error) {
+  final details = serverErrorDetails(error);
+  if (serverErrorCode(error) != DkCode.dkg11 || details == null) return null;
+  try {
+    final r = JsonReader.of(jsonDecode(details), context: DkCode.dkg11);
+    final where = r.stringOr('field').split('.');
+    if (r.stringOrNull('reason') != 'names_a_person' || where.length != 2) return null;
+    return (table: where.first, field: where.last);
+  } on FormatException {
+    // a detail that is not our JSON is no hint: the general words stand
+    return null;
+  }
+}
 
 /// Publishes [name] with the ticked [groups]; every group ticked is sent as
 /// null, so a template publishes whatever the server allows today.

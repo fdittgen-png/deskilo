@@ -12534,6 +12534,77 @@ class AppLocalizationsIt extends AppLocalizations {
   String get composerMention => 'Menziona qualcuno';
 
   @override
+  String get configurationFieldCovers => 'Che cosa copre';
+
+  @override
+  String get configurationFieldOther => 'un altro dettaglio';
+
+  @override
+  String get configurationLeftChangedHere =>
+      'Modificato qui e nella configurazione; ciò che c\'è qui resta:';
+
+  @override
+  String get configurationLeftClash =>
+      'Questa attività ha già il suo con questo nome, e resta:';
+
+  @override
+  String get configurationLeftCurrency =>
+      'Prezzo in un\'altra valuta; indichi un prezzo qui:';
+
+  @override
+  String get configurationLeftFeature =>
+      'Questa attività non usa la funzione a cui appartiene, quindi non è arrivato:';
+
+  @override
+  String get configurationLeftKeptHere =>
+      'Questa attività lo ha indicato e lo mantiene:';
+
+  @override
+  String get configurationLeftNotCarried =>
+      'Una configurazione non porta questo, quindi resta com\'è:';
+
+  @override
+  String get configurationLeftOther => 'Questo non è arrivato:';
+
+  @override
+  String get configurationLeftPermission =>
+      'Non può modificare questo, quindi resta com\'è:';
+
+  @override
+  String get configurationLeftPrice =>
+      'La configurazione non indica un prezzo; ne indichi uno qui:';
+
+  @override
+  String get configurationLeftUnknownHere =>
+      'Non conosciuto qui, quindi non è arrivato:';
+
+  @override
+  String get configurationLeftUnlinked =>
+      'Ciò a cui si riferisce non è arrivato; lo scelga qui:';
+
+  @override
+  String get configurationLeftValue =>
+      'Il valore non è ammesso qui, quindi resta com\'è:';
+
+  @override
+  String get configurationLeftVatRate =>
+      'Questa attività non ha questa aliquota; ne scelga una qui:';
+
+  @override
+  String configurationNamesAPerson(String part, String field) {
+    return '$part, $field: un testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga lì, poi salvi di nuovo.';
+  }
+
+  @override
+  String configurationNamesAPersonHere(String field) {
+    return '$field: questo testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga qui sopra, poi salvi di nuovo.';
+  }
+
+  @override
+  String get configurationPreviewStays =>
+      'Ciò che questa attività ha con lo stesso nome resta com\'è. Dopo legge che cosa non è arrivato.';
+
+  @override
   String configurationRefusedPricesFile(String source, String target) {
     return 'I prezzi non sono stati applicati: questo file è in $source e questa impresa conta in $target.';
   }
@@ -12555,6 +12626,29 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get configurationRefusedTitle => 'Non applicato';
+
+  @override
+  String configurationRowChangedHere(String part, String name, String fields) {
+    return '$part: « $name » è stato modificato qui. Questo resta com\'è: $fields.';
+  }
+
+  @override
+  String configurationRowClash(String part, String name) {
+    return '$part: « $name » resta com\'è. Questa attività ha già il suo con questo nome.';
+  }
+
+  @override
+  String configurationRowKeptHere(String part) {
+    return '$part: ciò che questa attività ha indicato resta com\'è.';
+  }
+
+  @override
+  String configurationRowOther(String part, String name) {
+    return '$part: « $name » è da controllare.';
+  }
+
+  @override
+  String get configurationStillToDo => 'Ancora da fare qui';
 
   @override
   String get configureWorkspaceTitle => 'Configurare lo spazio';
@@ -15665,6 +15759,9 @@ class AppLocalizationsIt extends AppLocalizations {
       '501;Cartoleria Salicebruno;Ines Artelli;Via della Cava 12;22100;Como;IT\n502;Torrefazione Finocchiara;Piero Finocchiara;Molo delle Barche 5;28921;Verbania;IT\n503;;Lena Maresca;Via dei Campi 40;21100;Varese;IT\n504;Mobili Querciaverde;Carlo Querciaverde;Cortile della Stazione 27;24121;Bergamo;IT\n505;Pulizie Fontechiara;Rosa Fontechiara;Via del Priorato 8;23900;Lecco;IT';
 
   @override
+  String get deployEntityActivities => 'Attività';
+
+  @override
   String get deployEntityBookingRules => 'Regole di prenotazione';
 
   @override
@@ -15703,6 +15800,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deployEntityServices => 'Servizi';
+
+  @override
+  String get deployEntitySetupAnswers =>
+      'Risposte della configurazione iniziale';
 
   @override
   String get deployEntityTariffs => 'Tariffe';
@@ -34447,6 +34548,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Li aggiungerà Lei; un modello non li trasporta mai:';
 
   @override
+  String localSlotClassTeacher(String names) {
+    return 'Chi insegna: $names';
+  }
+
+  @override
   String get localSlotEinvoicePlatform =>
       'Il suo account sulla piattaforma di fatturazione elettronica';
 
@@ -34468,6 +34574,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get localSlotPaymentProvider => 'Un fornitore di pagamenti online';
+
+  @override
+  String localSlotPrices(String currency, String names) {
+    return 'I suoi prezzi, se non conta in $currency: $names';
+  }
 
   @override
   String get localSlotRecommended => 'Consigliato';

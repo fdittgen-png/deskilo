@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -15,11 +19,14 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/apply_template.dart';
+import '../../domain/local_setup.dart';
 import '../../domain/template_preview.dart';
 import '../../domain/template_process_view.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_template.dart';
+import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../configuration_words.dart';
 import '../feature_names.dart';
 import '../process_names.dart';
 import '../template_words.dart';
@@ -165,11 +172,55 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
                 .join(', ')),
     ];
     if (notes.isNotEmpty) AppSnack.info(context, notes.join('\n'));
-    // #4028 — prices or rates the template could not bring here.
-    await showConfigurationRefusals(
-        context, result.refused, ConfigurationOrigin.template);
+    final needs = selected.contains(TemplateGroup.pricingCredits.wire) ? await _teachersToChoose() : const <LocalSlot>[];
     if (!mounted) return;
+    // What did not arrive and what is still to be done, with the way to its page.
+    final route = await showConfigurationRefusals(
+        context, result.refused, ConfigurationOrigin.template, needs: needs);
+    if (!mounted) return;
+    final router = route == null ? null : GoRouter.of(context);
     Navigator.of(context).pop(count);
+    if (route != null) unawaited(router!.push<void>(route));
+  }
+
+  /// The row of the group [g]: its state, the rows that stay as they are here, and the functions it switches.
+  Widget _groupRow(
+    AppLocalizations l10n,
+    TemplateGroupPreview g,
+    Set<String> selected,
+    Map<WorkspaceFeature, WorkspaceFeature> unmet,
+  ) {
+    // The rows say why themselves; that the price list is replaced is about the group, not about a row.
+    final whole = g.reason?.split(',').contains(_feeScheduleReplaced) ?? false;
+    return _GroupRow(
+      key: ValueKey('template-group-${g.wire}'),
+      title: templateGroupLabel(l10n, g.group),
+      state: [stateLabel(l10n, g.state), if (g.customized) l10n.libraryCustomizedHere].join(' · '),
+      reason: whole ? l10n.libraryReasonFeeSchedule : (g.notes.isEmpty ? reasonText(l10n, g.reason) : null),
+      notes: [
+        for (final n in g.notes)
+          if (!whole || n.reason != TemplateRowReason.other) configurationRowSentence(l10n, n),
+      ],
+      enabled: g.selectable && !_busy,
+      value: g.selectable ? selected.contains(g.wire) : null,
+      onChanged: (on) => setState(() => on ? selected.add(g.wire) : selected.remove(g.wire)),
+      // The functions this group switches, by process.
+      detail: g.featureChanges.isEmpty
+          ? null
+          : _ProcessChanges(groups: processViewOf(g.featureChanges), wire: g.wire, unmet: unmet),
+    );
+  }
+
+  /// The classes that arrived without a teacher. The prices are named with what stayed out, so they are not asked for
+  /// twice; a list that cannot be read holds nothing back, because the configuration is applied by then.
+  Future<List<LocalSlot>> _teachersToChoose() async {
+    try {
+      final needs = await ref.read(templateLocalNeedsProvider(widget.template.id).future);
+      return [for (final s in needs) if (s.kind == LocalSlotKind.classTeacher) s];
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('workspace', 'local needs of a template not read', error: e, stackTrace: st);
+      return const [];
+    }
   }
 
   @override
@@ -243,30 +294,8 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
                       l10n.libraryNothingToApply,
                       key: const ValueKey('template-apply-nothing'),
                     ),
-                  for (final g in preview.groups)
-                    _GroupRow(
-                      key: ValueKey('template-group-${g.wire}'),
-                      title: templateGroupLabel(l10n, g.group),
-                      state: [
-                        stateLabel(l10n, g.state),
-                        if (g.customized)
-                          l10n.libraryCustomizedHere,
-                      ].join(' · '),
-                      reason: reasonText(l10n, g.reason),
-                      enabled: g.selectable && !_busy,
-                      value: g.selectable ? selected.contains(g.wire) : null,
-                      onChanged: (on) => setState(() => on
-                          ? selected.add(g.wire)
-                          : selected.remove(g.wire)),
-                      // #1330 — the flips this group makes, by process.
-                      detail: g.featureChanges.isEmpty
-                          ? null
-                          : _ProcessChanges(
-                              groups: processViewOf(g.featureChanges),
-                              wire: g.wire,
-                              unmet: unmetFor(g.featureChanges),
-                            ),
-                    ),
+                  for (final g in preview.lookFirst)
+                    _groupRow(l10n, g, selected, unmetFor(g.featureChanges)),
                   const SizedBox(height: AppSpacing.md),
                   FilledButton(
                     key: const ValueKey('library-apply-confirm'),
@@ -294,8 +323,12 @@ class _GroupRow extends StatelessWidget {
     required this.enabled,
     required this.value,
     required this.onChanged,
+    this.notes = const [],
     this.detail,
   });
+
+  /// One sentence for each row that stays as it is here.
+  final List<String> notes;
 
   final String title;
   final String state;
@@ -333,10 +366,18 @@ class _GroupRow extends StatelessWidget {
         onChanged: enabled ? (v) => onChanged(v ?? false) : null,
       );
     }
-    if (detail == null) return row;
+    if (detail == null && notes.isEmpty) return row;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [row, detail!],
+      children: [
+        row,
+        for (final note in notes)
+          Padding(
+            padding: const EdgeInsets.only(left: AppSpacing.xl, bottom: AppSpacing.xs),
+            child: Text(note),
+          ),
+        ?detail,
+      ],
     );
   }
 }
