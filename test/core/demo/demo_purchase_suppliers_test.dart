@@ -38,7 +38,8 @@ void main() {
   test('coffee, mugs and milk are ordered from the roaster, and nothing from the landlord', () async {
     final orders = await DemoFixture.build().stores.at(DemoSpaceKey.home).orders.fetchOrders(demoFirstSpaceId);
     final sellers = {for (final o in orders) o.supplierName};
-    expect(sellers, {'Torréfacteur du Midi', 'Net & Clair SARL'});
+    // Bruno Kessler's business has the two orders it shares with the Atelier
+    expect(sellers, {'Torréfacteur du Midi', 'Net & Clair SARL', 'Bruno Kessler'});
     for (final o in orders.where((o) => o.lines.any((l) => l.serviceId == 'demo-item-beans'))) {
       expect(o.supplierName, 'Torréfacteur du Midi', reason: o.reference);
     }
