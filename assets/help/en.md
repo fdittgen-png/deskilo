@@ -420,7 +420,7 @@ One calendar holds the dates of every business you are connected to: your bookin
 1. In Me, open [Calendar](app:/me/calendar).
 2. Choose **Day**, **3 days**, **Week** or **Month**, as a **Calendar** or as a **List**, and move with the arrows or **Today**.
 3. Each date names its business, in that business's colour. A meeting you have not answered reads **Not confirmed yet**, one that was called off **Cancelled**.
-4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**.
+4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**. Your requests and the decisions on them show only under **Alerts & messages**.
 5. Tap a date to read its business, its time and, for a document received, its number and amount, and open it from there: in its business, or in **My finances** when another business sent it to you.
 
 A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
@@ -440,6 +440,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
+- A calendar file and your calendar address hold no requests and no decisions.
 - Only you read your calendar. An assistant acting for you does not.
 - An assistant acting for you cannot set, change or answer a meeting.
 - If the dates cannot be read, the calendar says so and offers **Try again**.
@@ -3415,7 +3416,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Steps**
 
-1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**. The task **Match 17 bank movements** under **Needs attention**, and **Bank lines to match** in the books, take you straight to this work: when only one statement has movements to do, it opens with them on top and the done ones below. When several have some, those statements come first, each with its number to do.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.

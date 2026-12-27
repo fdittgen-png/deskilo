@@ -14,6 +14,8 @@
 // something says so in words and is outlined. Below, under "Reference", what
 // only states a figure (the last export, the next invoice number) and then
 // the doors of the books.
+import 'dart:async';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +30,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/bank/bank_records.dart' show BankStatementsToDo;
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/book_period_providers.dart';
 import '../../providers/money_providers.dart';
@@ -106,7 +109,7 @@ _AccountingStatus _accountingStatusOf(WidgetRef ref, String workspaceId) {
     }),
     bankToMatch: statements.whenData(
       (all) => (
-        count: all.fold(0, (sum, s) => sum + s.openCount),
+        count: all.toDoCount,
         incomplete: bankStatementsLeftOut(workspaceId),
       ),
     ),
@@ -269,6 +272,6 @@ class AccountingStatusGrid extends ConsumerWidget {
 /// The export history's address.
 const String _accountingExportsPath = '/money/accounting/exports';
 
-/// #5136 -- opens the bank statements: their page.
+/// Opens the bank statements at the movements the tile counts, over the page of the tile: back returns to it.
 VoidCallback bankStatementsDoor(BuildContext context) =>
-    () => context.go(Routes.moneyBank);
+    () => unawaited(context.push(Routes.moneyBankToMatch));

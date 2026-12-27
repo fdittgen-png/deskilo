@@ -47,13 +47,16 @@ class MeCalendarFilters extends StatelessWidget {
       onChosen: onBusiness,
       more: [
         for (final filter in offered)
-          MeSourceChip(
-            chipKey: ValueKey('me-calendar-group-${filter.name}'),
-            label: filter.label(l10n),
-            icon: filter.icon,
-            iconColor: calendarGroupColor(scheme, filter.group),
-            selected: kinds == filter,
-            onSelected: () => onKinds(kinds == filter ? null : filter),
+          Tooltip(
+            message: filter.help(l10n) ?? '',
+            child: MeSourceChip(
+              chipKey: ValueKey('me-calendar-group-${filter.name}'),
+              label: filter.label(l10n),
+              icon: filter.icon,
+              iconColor: calendarGroupColor(scheme, filter.group),
+              selected: kinds == filter,
+              onSelected: () => onKinds(kinds == filter ? null : filter),
+            ),
           ),
       ],
     );

@@ -5,6 +5,7 @@
 
 import '../../../core/calendar/class_role.dart';
 import '../../../core/time/personal_day.dart';
+import '../../events/domain/workspace_event.dart' show EventType;
 
 /// What a date of the person's calendar is. A kind this app does not know is read as [unknown]: shown with its words
 /// left out, never as a known kind.
@@ -38,6 +39,10 @@ enum MeCalendarKind {
 
   /// A date of a document a business sent the person (not as its member).
   bool get received => this == invoice || this == invoiceDue || this == reminder;
+
+  /// What the person asked for, or what somebody decided on it: a record on the day it was written, and no day the person
+  /// has to be somewhere, to pay or to work.
+  bool get onRequest => this == request || this == decision;
 }
 
 /// How a date stands, read from the server's word for it; a word this app does not know leaves it settled.
@@ -93,6 +98,7 @@ class MeCalendarItem {
     this.number,
     this.role,
     this.day,
+    this.about,
   });
 
   final MeCalendarKind kind;
@@ -123,6 +129,9 @@ class MeCalendarItem {
   /// The date of an all-day item, which is a day of its business and no hour: the same day on every clock. Null for an
   /// item at an hour.
   final DateTime? day;
+
+  /// What a request or a decision is about; null for any other item, and where the server does not say.
+  final EventType? about;
 
   /// Whether the item is a day without an hour.
   bool get allDay => day != null;

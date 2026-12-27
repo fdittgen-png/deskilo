@@ -1647,6 +1647,7 @@
   "bankLineSetAside": "Beiseitegelegt: {kind}",
   "bankLineSuggested": "Vorschlag: {number} ({why})",
   "bankLineToClarify": "Zu klären: {note}",
+  "bankLinesDone": "Erledigt ({count, plural, one{{count}} other{{count}}})",
   "bankMarkAmount": "Betrag gleich",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2199,6 +2200,10 @@
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
   },
+  "bankWorkCompleted": "Erledigte Auszüge",
+  "bankWorkNext": "Weiter: {statement}, {open, plural, one{{open} offen} other{{open} offen}}",
+  "bankWorkNone": "Es ist nichts mehr zuzuordnen.",
+  "bankWorkStatementDone": "In diesem Auszug ist nichts mehr zuzuordnen.",
   "baseRoleNote": "Jede Person hat genau eine Basisrolle: Benutzer, Administrator, Mit-Eigentümer oder Eigentümer. Weitere Rollen kommen hinzu; keine nimmt etwas weg.",
   "@baseRoleNote": {
     "description": "the mandatory base role"
@@ -18660,6 +18665,7 @@
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
   },
   "meAvatarMenu": "Ihr Konto",
+  "meCalendarActivityHelp": "Zeigt auch Ihre Anträge und die Entscheidungen darüber",
   "meCalendarAllBusinesses": "Alle Betriebe",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -18742,6 +18748,11 @@
   },
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
+  "meCalendarRequestAccepted": "{what} · angenommen",
+  "meCalendarRequestExpired": "{what} · abgelaufen",
+  "meCalendarRequestRefused": "{what} · abgelehnt",
+  "meCalendarRequestWaiting": "{what} · wartet",
+  "meCalendarRequestWithdrawn": "{what} · zurückgezogen",
   "meCalendarSiteTime": "{times} Ortszeit {place}",
   "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
   "meCalendarTitle": "Kalender",

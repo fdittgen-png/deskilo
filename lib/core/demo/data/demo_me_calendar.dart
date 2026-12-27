@@ -3,7 +3,8 @@
 // #4735 M1 -- the Demo person's own calendar, read from the Demo itself as me_calendar_v1 reads the server: in each
 // house where the persona is an active member, their bookings (not a cancelled one); from a business that bills them
 // through a grant they accepted and that stands (Kessler Conseil, for Lindner Beratung), the invoices they received on
-// their issue and due days, with their amounts, and the reminders sent for them. Ordered by when, then kind, then id,
+// their issue and due days, with their amounts, and the reminders sent for them. And what they asked for in a house, while it
+// waits and once it is decided, with what it is about and no title. Ordered by when, then kind, then id,
 // one page at a time. And the persona's meetings (#4735 M3); the classes they lead; and in a house of their own whose
 // project book is on, its projects' work, first and last days.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
@@ -61,6 +62,33 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
           title: r.spaceLabel ?? '',
           state: r.status.name,
           key: '${MeCalendarKind.booking.wire}:${r.id}',
+        );
+      }
+    }
+  }
+
+  /// What the persona asked for in each house where it is an active member: a request that waits, on the day it was made,
+  /// and one that was decided, on the day of the decision. Each says what it is about and has no title.
+  Iterable<MeCalendarItem> _asked(DateTime from, DateTime to) sync* {
+    for (final key in DemoSpaceKey.values) {
+      if (!_memberOf(key)) continue;
+      final space = fixture.space(key), mine = space.workspaces.myMember;
+      for (final e in space.events.events) {
+        final at = e.isPending ? e.createdAt : e.decidedAt;
+        if (e.actorMemberId != mine.id || e.workspaceId != key.id) continue;
+        if (at == null || at.isBefore(from) || !at.isBefore(to)) continue;
+        final kind = e.isPending ? MeCalendarKind.request : MeCalendarKind.decision;
+        yield MeCalendarItem(
+          kind: kind,
+          id: e.id,
+          businessId: key.id,
+          business: _name(key.id),
+          member: true,
+          at: at,
+          title: '',
+          state: e.status.name,
+          about: e.type,
+          key: '${kind.wire}:${e.id}',
         );
       }
     }
@@ -181,7 +209,7 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
   Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async {
     final all = [
       ...await _attending(from, to),
-      ..._bookings(from, to), ..._received(from, to), ..._meetings(from, to),
+      ..._bookings(from, to), ..._asked(from, to), ..._received(from, to), ..._meetings(from, to),
       ...await _teaching(from, to), ...await _projects(from, to)]
       ..sort((a, b) {
         final c = a.at.compareTo(b.at);
