@@ -11,7 +11,7 @@
   "invitationApprovalRequired": "Un administrateur approuve les nouveaux membres avant l’ouverture de l’espace.",
   "invitationApprovalUnknown": "On ne sait pas si un administrateur doit approuver.",
   "invitationEnvironmentTest": "Espace de test",
-  "invitationEnvironmentProduction": "Espace de production",
+  "invitationEnvironmentProduction": "Espace réel",
   "invitationJoinButton": "Rejoindre l’espace",
   "invitationChangeAccount": "Changer de compte",
   "invitationCheckAnother": "Utiliser une autre invitation",

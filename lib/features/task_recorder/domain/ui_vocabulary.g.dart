@@ -14965,6 +14965,7 @@ const Set<String> uiLabelKeys = {
   'environmentProdConfirmAction',
   'environmentProdConfirmBody',
   'environmentProdConfirmTitle',
+  'environmentRealAlone',
   'environmentSaved',
   'equipmentCostUnknown',
   'equipmentDecide',

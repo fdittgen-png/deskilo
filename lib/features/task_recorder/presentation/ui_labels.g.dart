@@ -14103,6 +14103,7 @@ Map<String, _Getter> _part21() => {
   'employmentHolder': (l) => l.employmentHolder,
   'engagementLinkInvoice': (l) => l.engagementLinkInvoice,
   'entitlementBlockedFull': (l) => l.entitlementBlockedFull,
+  'environmentRealAlone': (l) => l.environmentRealAlone,
   'equipmentDecideRefused': (l) => l.equipmentDecideRefused,
   'eventPaymentAttemptNoticeSettled': (l) => l.eventPaymentAttemptNoticeSettled,
   'eventTypeExpense': (l) => l.eventTypeExpense,

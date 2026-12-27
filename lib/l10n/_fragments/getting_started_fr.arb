@@ -9,8 +9,8 @@
     "description": "#1654 getting started: featureMemberGettingStartedDesc"
   },
   "gettingStartedTitle": "Premiers pas dans {workspace}",
-  "gettingStartedEnvDev": "Espace de développement",
-  "gettingStartedEnvProd": "Espace de production",
+  "gettingStartedEnvDev": "Espace de test",
+  "gettingStartedEnvProd": "Espace réel",
   "gettingStartedStandingMember": "Vous êtes membre ici.",
   "gettingStartedStandingAdmin": "Vous êtes administrateur ici.",
   "gettingStartedStandingOwner": "Vous êtes propriétaire de cet espace.",

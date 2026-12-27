@@ -17,11 +17,11 @@
       }
     }
   },
-  "gettingStartedEnvDev": "Development workspace",
+  "gettingStartedEnvDev": "Test workspace",
   "@gettingStartedEnvDev": {
     "description": "#1654 getting started card: gettingStartedEnvDev"
   },
-  "gettingStartedEnvProd": "Production workspace",
+  "gettingStartedEnvProd": "Real workspace",
   "@gettingStartedEnvProd": {
     "description": "#1654 getting started card: gettingStartedEnvProd"
   },
