@@ -6,6 +6,8 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/help/help_dot.dart';
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/standalone_line.dart';
@@ -218,6 +220,13 @@ void main() {
       );
     });
   }
+
+  testWidgets('the form opens its own section of the guide', (tester) async {
+    await _open(tester, _Server());
+    await _press(tester, _wish);
+    final help = find.descendant(of: find.byType(AppFormSheet), matching: find.byType(HelpDot));
+    expect(tester.widget<HelpDot>(help).anchor, 'user.money.orders.wish');
+  });
 
   testWidgets('what cannot be asked is said at its field and nothing is sent', (tester) async {
     final server = _Server();

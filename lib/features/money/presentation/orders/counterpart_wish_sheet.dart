@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
@@ -64,7 +66,13 @@ Future<CommandOutcome<void>?> showCounterpartWish(
         return said;
       },
       builder: (context, refresh) => [
-        Text(l10n.counterpartWishHint(name)),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: Text(l10n.counterpartWishHint(name))),
+            HelpDot(l10n.counterpartWish, anchor: MoneyHelpAnchor.moneyOrdersWish),
+          ],
+        ),
         if (form.replaces) ...[const FormGap.small(), Text(l10n.counterpartWishReplaces)],
         const FormGap(),
         AppDateField(

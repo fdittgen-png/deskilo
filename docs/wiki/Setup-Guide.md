@@ -876,7 +876,7 @@ Then receive a delivery, move goods to a shelf, and take one out: the Stock page
 - A business that has switched the goods ledger on but has no place or item yet is shown **Add your first place** and **Add your first item** on the Stock page.
 - Switching a function off deletes nothing: what was recorded stays and can be read again.
 - Try it first in the Demo, where the shop keeps stock already. See [Switching off deletes nothing](#switching-off-deletes-nothing).
-- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](User-Guide#orders-with-linked-businesses).
+- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](User-Guide#orders-with-linked-businesses). What one side changes or cancels later goes to the other, which answers it: see [When a shared order changes](User-Guide#when-a-shared-order-changes).
 
 **See also:** [The order to switch things on](#the-order-to-switch-things-on) · [Features that need other features](#features-that-need-other-features)
 

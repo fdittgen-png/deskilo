@@ -5,6 +5,7 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/presentation/orders/counterpart_card.dart';
 import 'package:deskilo/features/money/presentation/orders/counterpart_send_back.dart';
@@ -245,6 +246,17 @@ void main() {
       expect((_accept.evaluate().length, _key('counterpart-said').evaluate().length), (0, 0));
     });
   }
+
+  testWidgets('the help of the card is about a change, or about what differs', (tester) async {
+    Future<String?> anchor(CounterpartSync sync) async {
+      await _open(tester, _Server(sync));
+      return tester.widget<HelpDot>(find.descendant(of: _key('counterpart-card'), matching: find.byType(HelpDot))).anchor;
+    }
+
+    final agreed = CounterpartSync(state: CounterpartSyncState.inSync, mine: _mine, theirs: _theirs);
+    expect(await anchor(agreed), 'user.money.orders.changes');
+    expect(await anchor(_differs()), 'user.money.orders.differ');
+  });
 
   testWidgets('a change goes back with a reason, and not without one', (tester) async {
     final server = _Server(CounterpartSync(

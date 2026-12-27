@@ -3,12 +3,14 @@
 // The switch at a confirmed link: what the linked business sends about orders is taken over by itself. It stands where a
 // supplier's link and where a customer's link is managed, for whoever writes the orders of that side.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart' show BillingPartyLink;
 import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_party_link_dialog.dart';
+import 'package:deskilo/features/money/presentation/widgets/link_auto_accept_row.dart';
 import 'package:deskilo/features/money/presentation/widgets/party_link_card.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/counterpart_providers.dart';
@@ -191,6 +193,14 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  }
+
+  for (final place in [_Place.supplier, _Place.customer]) {
+    testWidgets('its help symbol at the link of a ${place.name} opens its own section of the guide', (tester) async {
+      await _open(tester, _Server(), place: place);
+      final help = find.descendant(of: find.byType(LinkAutoAcceptRow), matching: find.byType(HelpDot));
+      expect(tester.widget<HelpDot>(help).anchor, 'user.money.orders.automatic');
+    });
   }
 
   testWidgets('it stands at a confirmed link only, never at a teacher\'s, and for whoever writes these orders', (tester) async {

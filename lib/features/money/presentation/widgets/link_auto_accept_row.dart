@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -62,15 +64,22 @@ class LinkAutoAcceptRow extends ConsumerWidget {
     };
     if (!may || (!exchanges && on == null)) return const SizedBox.shrink();
     final name = filmedName(ref, subjectId, business);
-    return AppCommitSwitchRow(
-      key: const ValueKey('link-auto-accept'),
-      title: l10n.linkAutoAccept(name),
-      subtitle: [
-        if (on != null) _since(context, ref, on),
-        if (exchanges) l10n.linkAutoAcceptHint(name) else l10n.linkAutoAcceptResting,
-      ].join('\n'),
-      value: on != null,
-      onCommit: (next) => _save(context, ref, on: next),
+    return Row(
+      children: [
+        Expanded(
+          child: AppCommitSwitchRow(
+            key: const ValueKey('link-auto-accept'),
+            title: l10n.linkAutoAccept(name),
+            subtitle: [
+              if (on != null) _since(context, ref, on),
+              if (exchanges) l10n.linkAutoAcceptHint(name) else l10n.linkAutoAcceptResting,
+            ].join('\n'),
+            value: on != null,
+            onCommit: (next) => _save(context, ref, on: next),
+          ),
+        ),
+        HelpDot(l10n.linkAutoAccept(name), anchor: MoneyHelpAnchor.moneyOrdersAutomatic),
+      ],
     );
   }
 

@@ -117,6 +117,13 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
     });
   }
 
+  /// The section of the guide for what the card says of [row]: sending, or how the two documents of an order both have stand.
+  String _guideOf(Counterpart? row) => switch (row?.sync?.state) {
+    null || CounterpartSyncState.unknown => MoneyHelpAnchor.moneyOrdersLinked,
+    CounterpartSyncState.diverged => MoneyHelpAnchor.moneyOrdersDiffer,
+    _ => MoneyHelpAnchor.moneyOrdersChanges,
+  };
+
   @override
   Widget build(BuildContext context) {
     if (!MoneyViewData.gates(ref).linkedOrdersOn ||
@@ -154,7 +161,7 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
                     style: theme.textTheme.titleSmall,
                   ),
                 ),
-                HelpDot(l10n.featureInterWorkspaceOrdersTitle, anchor: MoneyHelpAnchor.moneyOrdersLinked),
+                HelpDot(l10n.featureInterWorkspaceOrdersTitle, anchor: _guideOf(row)),
               ],
             ),
             for (final words in (name == null ? [l10n.counterpartSendHintSeveral] : _standing(l10n, appFormatOf(context), row, name, revision))) ...[
