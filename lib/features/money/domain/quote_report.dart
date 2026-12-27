@@ -16,6 +16,7 @@ import 'package:intl/intl.dart';
 import '../../../core/i18n/money_format.dart';
 import 'customer_quote.dart';
 import 'customer_quote_lines.dart';
+import 'no_vat_notes.dart';
 import 'previewed_document.dart';
 import 'standalone_invoice.dart';
 
@@ -60,13 +61,16 @@ QuoteFormats quoteFormatsFor({
 String? _noUnitWords(String unitCode, num count) => null;
 
 /// #4855 -- why [revision] charges no tax when its buyer self-assesses it (its frozen lines are reverse-charged): the
-/// mention an invoice prints, in the words of [sellerCountry] on the day it was issued; '' for any other revision.
+/// mention an invoice prints, in the words of [sellerCountry] on the day it was issued and in those of the document's language
+/// ([strings]); '' for any other revision.
 String quoteExemptionReason(
+  ReportStrings strings,
   QuoteRevision revision, {
   required String sellerCountry,
   required TaxReferenceSet reference,
 }) => revision.frozen.any((l) => l.vatCategory == uncl5305ReverseCharge)
-    ? reverseChargeMention(
+    ? printedReverseChargeNote(
+        strings,
         sellerCountry,
         asOf: isoDay(revision.issuedOn),
         reference: reference,

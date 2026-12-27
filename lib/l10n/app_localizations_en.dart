@@ -29162,6 +29162,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceNoOpen => 'No open invoices.';
 
   @override
+  String get invoiceNoVatGoodsAndServicesOutside =>
+      'No VAT charged: goods exported and services supplied outside the European Union.';
+
+  @override
+  String get invoiceNoVatGoodsExported =>
+      'No VAT charged: goods exported outside the European Union.';
+
+  @override
+  String get invoiceNoVatReverseCharge =>
+      'Reverse charge: the customer owes the VAT.';
+
+  @override
+  String get invoiceNoVatServicesOutside =>
+      'No VAT charged: services supplied outside the European Union.';
+
+  @override
   String get invoiceNothingToInvoice =>
       'Nothing tracked for this month — nothing to invoice.';
 
@@ -46562,6 +46578,10 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$description: $received of $ordered received';
   }
+
+  @override
+  String get purchaseOrderLineSayWhich =>
+      'Say in the text which size you want: the supplier has a code for each';
 
   @override
   String get purchaseOrderMailInvalid =>

@@ -29404,6 +29404,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoiceNoOpen => 'Nessuna fattura aperta.';
 
   @override
+  String get invoiceNoVatGoodsAndServicesOutside =>
+      'Senza IVA: beni esportati e servizi prestati fuori dall\'Unione europea.';
+
+  @override
+  String get invoiceNoVatGoodsExported =>
+      'Senza IVA: beni esportati fuori dall\'Unione europea.';
+
+  @override
+  String get invoiceNoVatReverseCharge =>
+      'Inversione contabile: l\'IVA è dovuta dal cliente.';
+
+  @override
+  String get invoiceNoVatServicesOutside =>
+      'Senza IVA: servizi prestati fuori dall\'Unione europea.';
+
+  @override
   String get invoiceNothingToInvoice =>
       'Nessun dato registrato per questo mese — niente da fatturare.';
 
@@ -46949,6 +46965,10 @@ class AppLocalizationsIt extends AppLocalizations {
   ) {
     return '$description: $received di $ordered ricevuti';
   }
+
+  @override
+  String get purchaseOrderLineSayWhich =>
+      'Indichi nel testo quale taglia desidera: il fornitore ha un codice per ognuna';
 
   @override
   String get purchaseOrderMailInvalid =>

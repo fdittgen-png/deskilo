@@ -247,6 +247,9 @@ Set<WorkspacePermission>? _permissionsFor(String path) {
   return null;
 }
 
+/// Whether [path] asks for a right that not every member has.
+bool asksForRight(String path) => _permissionsFor(path) != null;
+
 /// The screens that ask for every one of their permissions; the others ask for one of them.
 const Set<String> _allOf = {'/stock/opening'};
 

@@ -161,6 +161,7 @@ EInvoiceInput depositInput(Invoice invoice, {PrecedingInvoice? preceding, List<P
     exemptionReasonCodes: {},
     ciusNotesCountries: {},
     legalIdSchemes: {},
+    reverseChargeWords: {},
   ),
   preceding: preceding,
   deposits: deposits,

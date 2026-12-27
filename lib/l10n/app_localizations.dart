@@ -44634,6 +44634,30 @@ abstract class AppLocalizations {
   /// **'No open invoices.'**
   String get invoiceNoOpen;
 
+  /// Printed on an invoice without VAT: goods and services for a customer outside the European Union
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT charged: goods exported and services supplied outside the European Union.'**
+  String get invoiceNoVatGoodsAndServicesOutside;
+
+  /// Printed on an invoice without VAT: goods for a customer outside the European Union
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT charged: goods exported outside the European Union.'**
+  String get invoiceNoVatGoodsExported;
+
+  /// Printed on an invoice or a quote under a reverse charge, beside the words of the seller's country
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse charge: the customer owes the VAT.'**
+  String get invoiceNoVatReverseCharge;
+
+  /// Printed on an invoice without VAT, beside the words of the seller's country: services for a customer outside the European Union
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT charged: services supplied outside the European Union.'**
+  String get invoiceNoVatServicesOutside;
+
   /// Issue form: the picked month has no tracked positions (0062)
   ///
   /// In en, this message translates to:
@@ -71363,6 +71387,12 @@ abstract class AppLocalizations {
     String received,
     String ordered,
   );
+
+  /// at a line of a purchase order for a linked supplier that has a code for each size of the item: the order names none, so the text of the line has to
+  ///
+  /// In en, this message translates to:
+  /// **'Say in the text which size you want: the supplier has a code for each'**
+  String get purchaseOrderLineSayWhich;
 
   /// #3307 purchase order e-mail
   ///

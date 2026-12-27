@@ -15250,6 +15250,10 @@
     "description": "Second choice of New invoice: the bill of one month of a member"
   },
   "invoiceNoOpen": "Nessuna fattura aperta.",
+  "invoiceNoVatGoodsAndServicesOutside": "Senza IVA: beni esportati e servizi prestati fuori dall'Unione europea.",
+  "invoiceNoVatGoodsExported": "Senza IVA: beni esportati fuori dall'Unione europea.",
+  "invoiceNoVatReverseCharge": "Inversione contabile: l'IVA è dovuta dal cliente.",
+  "invoiceNoVatServicesOutside": "Senza IVA: servizi prestati fuori dall'Unione europea.",
   "invoiceNothingToInvoice": "Nessun dato registrato per questo mese — niente da fatturare.",
   "invoiceOpenAge": "{days, plural, one{{days} giorno} other{{days} giorni}}",
   "@invoiceOpenAge": {
@@ -23750,6 +23754,7 @@
   },
   "purchaseOrderLine": "Riga {n}",
   "purchaseOrderLineReceived": "{description}: {received} di {ordered} ricevuti",
+  "purchaseOrderLineSayWhich": "Indichi nel testo quale taglia desidera: il fornitore ha un codice per ognuna",
   "purchaseOrderMailInvalid": "Un indirizzo del mittente, un nome senza < > o virgolette e, al primo salvataggio, la chiave API",
   "purchaseOrderMailKey": "Chiave API di Resend",
   "purchaseOrderMailKeyKept": "Una chiave è salvata. Lascia vuoto per mantenerla; non viene più mostrata.",

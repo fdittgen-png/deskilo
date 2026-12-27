@@ -4117,6 +4117,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 
 - **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre. Da quel momento la scheda dice se i due documenti concordano: veda [Quando cambia un ordine condiviso](help:user.money.orders.changes).
 - **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
+- **Un articolo, più taglie.** Quando il fornitore ha un codice per ogni taglia e nessuno per l’articolo, il Suo ordine non indica alcun codice. La riga Le chiede allora di indicare la taglia nel testo; se Lei è il fornitore, una riga il cui articolo ha più taglie attende nella Sua bozza finché non ne ha scelta una.
 - **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
 - **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
 
@@ -4185,6 +4186,7 @@ Un fornitore collegato dichiara in quale giorno spedisce il Suo ordine e che cos
 - **Nulla avviene da solo.** Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.
 - **Quando tutto è arrivato.** Le consegne restano sull’ordine, ora in **Quanto è stato spedito**.
 - **Merce rispedita.** La consegna con cui è arrivata dice quanto ne è stato rispedito.
+- **Merci rifiutate.** Ciò che Lei ha rifiutato e il fornitore ha ripreso conta una sola volta: quando ne invia altre, Lei le legge tutte come in arrivo.
 - **Quando il fornitore è Lei.** Apra l’ordine in [Ordini clienti](app:/money/orders), scelga **Fissa le date di spedizione** e inserisca ogni consegna con **Consegnare**. **Corriere e codice di tracciamento**, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.
 - **Nella demo,** con lo sguardo di **Proprietario**, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).
 

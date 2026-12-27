@@ -7,6 +7,7 @@
 // complètes du vendeur, N° TVA, détail des lignes, totaux par taux,
 // modalités de règlement, mentions particulières).
 
+import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_report.dart';
@@ -94,7 +95,7 @@ void main() {
         expect(defaultExemptionMention(country, VatRegime.exempt, reference: ActiveTaxReference.current), isNotEmpty);
         expect(defaultExemptionMention(country, VatRegime.notSubject, reference: ActiveTaxReference.current), isNotEmpty);
         expect(defaultExemptionMention(country, VatRegime.vatRegistered, reference: ActiveTaxReference.current), isEmpty);
-        expect(reverseChargeMention(country, reference: ActiveTaxReference.current), contains('196'));
+        expect(reverseChargeMention(country, reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules), contains('196'));
       });
     }
     test('outside the Union, and where a national e-invoicing channel is '
