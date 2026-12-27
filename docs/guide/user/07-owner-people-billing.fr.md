@@ -411,6 +411,7 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 
 - Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](help:user.validation.overview).
+- Un seul accord vaut pour un mois entier : le dernier confirmé parmi ceux qui avaient commencé au premier jour du mois. Un accord ultérieur prend le relais à partir de son propre premier mois, avec son taux d'occupation ; les mois précédents gardent le leur. Le relevé et la facture d'un mois comptent la même chose.
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
 

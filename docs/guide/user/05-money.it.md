@@ -238,6 +238,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 - «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
 - Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](help:user.members.negotiation).
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement)

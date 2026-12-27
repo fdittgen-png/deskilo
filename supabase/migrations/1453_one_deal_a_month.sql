@@ -174,4 +174,4 @@ revoke execute on function public.negotiated_item_price(uuid, text, uuid) from p
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1451);
+select public.set_deskilo_schema_version(1453);
