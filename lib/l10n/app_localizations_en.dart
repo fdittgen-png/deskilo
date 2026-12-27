@@ -7896,6 +7896,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawn => 'Withdrawn: replaced by an invoice';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Withdrawn: replaced by invoice $reference';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Subscription $pct';
   }
@@ -46857,6 +46865,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseUnverified => 'Unverified (filed before purchases)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'The supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'On $day the supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'The withdrawn bill';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'The invoice that replaced it';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Invoice $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal => 'The withdrawal in the books';
+
+  @override
   String get purchasesAddBill => 'Add supplier bill';
 
   @override
@@ -47026,6 +47057,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Member receipt';
+
+  @override
+  String get purchasesKindWithdrawal => 'Withdrawal of a bill';
 
   @override
   String get purchasesLegacyTag =>
@@ -56366,6 +56400,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionFeeEveryService => 'Every service';
+
+  @override
+  String get sessionFeeExchangeAhead =>
+      'If you link the supplier\'s invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'This invoice still has to be approved before it is owed.';
 
   @override
   String sessionFeeFrom(String day) {

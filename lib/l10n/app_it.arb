@@ -4227,6 +4227,8 @@
   "billStatePaidOn": "Pagata il {date}",
   "billStateSettledByCredit": "Saldata con nota di credito",
   "billStateSupplierOwes": "il fornitore deve {amount}",
+  "billStateWithdrawn": "Ritirata: sostituita da una fattura",
+  "billStateWithdrawnFor": "Ritirata: sostituita dalla fattura {reference}",
   "billSubscription": "Abbonamento {pct}",
   "billSubscriptionMonth": "Abbonamento {month} {pct}",
   "@billSubscriptionMonth": {
@@ -23971,6 +23973,12 @@
   "purchaseTaxState": "Indicare l'IVA detraibile",
   "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non verificato (archiviato prima degli acquisti)",
+  "purchaseWithdrawnAbout": "La fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",
+  "purchaseWithdrawnAboutOn": "Il {day} la fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",
+  "purchaseWithdrawnToBill": "La fattura ritirata",
+  "purchaseWithdrawnToInvoice": "La fattura che la sostituisce",
+  "purchaseWithdrawnToInvoiceNumber": "Fattura {reference}",
+  "purchaseWithdrawnToWithdrawal": "Il ritiro nella contabilità",
   "purchasesAddBill": "Aggiungi fattura fornitore",
   "@purchasesAddBill": {
     "description": "#2573 purchases"
@@ -24129,6 +24137,7 @@
   "@purchasesKindReceipt": {
     "description": "#2573 purchases"
   },
+  "purchasesKindWithdrawal": "Ritiro di una fattura",
   "purchasesLegacyTag": "Registrato prima dei documenti di acquisto: fornitore, data e classificazione non verificati.",
   "@purchasesLegacyTag": {
     "description": "#2573 purchases"
@@ -29280,6 +29289,9 @@
   "sessionFeeEnd": "Termina il compenso",
   "sessionFeeEndHint": "Un rendiconto confermato ha usato questo compenso fino al {day}. Può terminarlo e fissarne un altro da allora in poi.",
   "sessionFeeEveryService": "Tutti i servizi",
+  "sessionFeeExchangeAhead": "Se collega la fattura del fornitore, la fattura approvata viene ritirata, purché non sia stato pagato o accreditato nulla. La fattura collegata deve poi ancora essere approvata.",
+  "sessionFeeExchangeRight": "Lei non può ritirare la fattura approvata: deve collegare quella nuova chi può approvare le spese.",
+  "sessionFeeExchangeWaits": "Questa fattura deve ancora essere approvata prima di essere dovuta.",
   "sessionFeeFrom": "dal {day}",
   "sessionFeeFromTo": "dal {from} al {until}",
   "sessionFeeGapCurrency": "pagamenti in un’altra valuta",

@@ -11647,6 +11647,18 @@ abstract class AppLocalizations {
   /// **'the supplier owes {amount}'**
   String billStateSupplierOwes(String amount);
 
+  /// State of a bill that gave way to an invoice without a number
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by an invoice'**
+  String get billStateWithdrawn;
+
+  /// State of a bill that gave way to an invoice; reference is the number of the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by invoice {reference}'**
+  String billStateWithdrawnFor(String reference);
+
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -71902,6 +71914,42 @@ abstract class AppLocalizations {
   /// **'Unverified (filed before purchases)'**
   String get purchaseUnverified;
 
+  /// On the page of a withdrawn bill: what happened, where the day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String get purchaseWithdrawnAbout;
+
+  /// On the page of a withdrawn bill: what happened and on which day; the day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'On {day} the supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String purchaseWithdrawnAboutOn(String day);
+
+  /// Opens the bill that was withdrawn, from the document that withdraws it
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawn bill'**
+  String get purchaseWithdrawnToBill;
+
+  /// Opens the invoice that took the place of a withdrawn bill, where it has no number
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice that replaced it'**
+  String get purchaseWithdrawnToInvoice;
+
+  /// Opens the invoice that took the place of a withdrawn bill; reference is its number
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {reference}'**
+  String purchaseWithdrawnToInvoiceNumber(String reference);
+
+  /// Opens the document that withdraws the bill, from the page of the bill
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawal in the books'**
+  String get purchaseWithdrawnToWithdrawal;
+
   /// #2573 purchases
   ///
   /// In en, this message translates to:
@@ -72183,6 +72231,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member receipt'**
   String get purchasesKindReceipt;
+
+  /// What the document is that the app wrote to withdraw a bill of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal of a bill'**
+  String get purchasesKindWithdrawal;
 
   /// #2573 purchases
   ///
@@ -86115,6 +86169,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every service'**
   String get sessionFeeEveryService;
+
+  /// On a fee statement whose bill is approved, before the invoice of the teacher is linked
+  ///
+  /// In en, this message translates to:
+  /// **'If you link the supplier\'s invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.'**
+  String get sessionFeeExchangeAhead;
+
+  /// Beside the exchange of an approved bill: the reader has no right to approve expenses
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.'**
+  String get sessionFeeExchangeRight;
+
+  /// On a fee statement whose bill is the supplier's invoice, while it waits for approval
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice still has to be approved before it is owed.'**
+  String get sessionFeeExchangeWaits;
 
   /// since when a fee applies; day arrives formatted
   ///

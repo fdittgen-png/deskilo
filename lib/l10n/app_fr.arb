@@ -4227,6 +4227,8 @@
   "billStatePaidOn": "Payée le {date}",
   "billStateSettledByCredit": "Réglée par avoir",
   "billStateSupplierOwes": "le fournisseur doit {amount}",
+  "billStateWithdrawn": "Retirée : remplacée par une facture",
+  "billStateWithdrawnFor": "Retirée : remplacée par la facture {reference}",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -23971,6 +23973,12 @@
   "purchaseTaxState": "Indiquer la TVA déductible",
   "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non vérifié (classé avant les achats)",
+  "purchaseWithdrawnAbout": "La facture du fournisseur a pris la place de celle que l'application avait écrite. Plus rien n'est dû pour celle-ci.",
+  "purchaseWithdrawnAboutOn": "Le {day}, la facture du fournisseur a pris la place de celle que l'application avait écrite. Plus rien n'est dû pour celle-ci.",
+  "purchaseWithdrawnToBill": "La facture retirée",
+  "purchaseWithdrawnToInvoice": "La facture qui la remplace",
+  "purchaseWithdrawnToInvoiceNumber": "Facture {reference}",
+  "purchaseWithdrawnToWithdrawal": "Le retrait dans la comptabilité",
   "purchasesAddBill": "Ajouter une facture fournisseur",
   "@purchasesAddBill": {
     "description": "#2573 purchases"
@@ -24129,6 +24137,7 @@
   "@purchasesKindReceipt": {
     "description": "#2573 purchases"
   },
+  "purchasesKindWithdrawal": "Retrait d'une facture",
   "purchasesLegacyTag": "Saisi avant les documents d'achat : fournisseur, date et classement non vérifiés.",
   "@purchasesLegacyTag": {
     "description": "#2573 purchases"
@@ -29280,6 +29289,9 @@
   "sessionFeeEnd": "Mettre fin aux honoraires",
   "sessionFeeEndHint": "Un relevé confirmé a appliqué ces honoraires jusqu’au {day}. Vous pouvez y mettre fin, puis en fixer d’autres.",
   "sessionFeeEveryService": "Tous les services",
+  "sessionFeeExchangeAhead": "Si vous liez la facture du fournisseur, la facture approuvée est retirée, tant que rien n'a été payé ni crédité dessus. La facture liée doit ensuite encore être approuvée.",
+  "sessionFeeExchangeRight": "Vous ne pouvez pas retirer la facture approuvée : une personne qui peut approuver les dépenses doit lier la nouvelle.",
+  "sessionFeeExchangeWaits": "Cette facture doit encore être approuvée avant d'être due.",
   "sessionFeeFrom": "à partir du {day}",
   "sessionFeeFromTo": "du {from} au {until}",
   "sessionFeeGapCurrency": "paiements dans une autre devise",

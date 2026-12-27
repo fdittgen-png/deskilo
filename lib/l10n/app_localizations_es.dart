@@ -7951,6 +7951,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawn => 'Anulada: sustituida por una factura';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Anulada: sustituida por la factura $reference';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Suscripción $pct';
   }
@@ -47153,6 +47161,29 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sin verificar (archivado antes de las compras)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'La factura del proveedor ha ocupado el lugar de la que escribió la aplicación. Por esta ya no se debe nada.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'El $day la factura del proveedor ocupó el lugar de la que escribió la aplicación. Por esta ya no se debe nada.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'La factura anulada';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'La factura que la sustituye';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Factura $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal => 'La anulación en la contabilidad';
+
+  @override
   String get purchasesAddBill => 'Añadir factura de proveedor';
 
   @override
@@ -47321,6 +47352,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Recibo de miembro';
+
+  @override
+  String get purchasesKindWithdrawal => 'Anulación de una factura';
 
   @override
   String get purchasesLegacyTag =>
@@ -56752,6 +56786,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionFeeEveryService => 'Todos los servicios';
+
+  @override
+  String get sessionFeeExchangeAhead =>
+      'Si vincula la factura del proveedor, la factura aprobada se anula, siempre que no se haya pagado ni abonado nada de ella. Después aún hay que aprobar la factura vinculada.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'Usted no puede anular la factura aprobada: debe vincular la nueva alguien que pueda aprobar gastos.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'Esta factura aún debe aprobarse antes de que se deba.';
 
   @override
   String sessionFeeFrom(String day) {

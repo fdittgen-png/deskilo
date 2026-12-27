@@ -1,0 +1,14 @@
+{
+  "purchasesKindWithdrawal": "Rücknahme einer Rechnung",
+  "billStateWithdrawn": "Zurückgezogen: durch eine Rechnung ersetzt",
+  "billStateWithdrawnFor": "Zurückgezogen: durch Rechnung {reference} ersetzt",
+  "purchaseWithdrawnAbout": "Die Rechnung des Lieferanten ist an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.",
+  "purchaseWithdrawnAboutOn": "Am {day} ist die Rechnung des Lieferanten an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.",
+  "purchaseWithdrawnToInvoice": "Die Rechnung, die sie ersetzt",
+  "purchaseWithdrawnToInvoiceNumber": "Rechnung {reference}",
+  "purchaseWithdrawnToBill": "Die zurückgezogene Rechnung",
+  "purchaseWithdrawnToWithdrawal": "Die Rücknahme in der Buchhaltung",
+  "sessionFeeExchangeAhead": "Wenn Sie die Rechnung des Lieferanten verknüpfen, wird die genehmigte Rechnung zurückgezogen, solange nichts darauf gezahlt oder gutgeschrieben ist. Die neue Rechnung muss danach noch genehmigt werden.",
+  "sessionFeeExchangeRight": "Sie können die genehmigte Rechnung nicht zurückziehen: Die neue Rechnung muss jemand verknüpfen, der Ausgaben genehmigen darf.",
+  "sessionFeeExchangeWaits": "Diese Rechnung muss noch genehmigt werden, bevor sie zu zahlen ist."
+}

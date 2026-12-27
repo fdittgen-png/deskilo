@@ -47,6 +47,7 @@ const _kindLabels = {
   PostingKind.writeOff: 'Créance irrécouvrable',
   PostingKind.expense: 'Dépense',
   PostingKind.supplierBill: 'Facture fournisseur',
+  PostingKind.supplierBillWithdrawn: 'Facture fournisseur retirée',
   PostingKind.supplierCreditNote: 'Avoir fournisseur',
   PostingKind.supplierPayment: 'Règlement fournisseur',
   PostingKind.vatRelease: 'TVA exigible',

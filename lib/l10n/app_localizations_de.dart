@@ -7976,6 +7976,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawn => 'Zurückgezogen: durch eine Rechnung ersetzt';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Zurückgezogen: durch Rechnung $reference ersetzt';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abo $pct';
   }
@@ -47317,6 +47325,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseUnverified => 'Ungeprüft (vor dem Einkauf abgelegt)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'Die Rechnung des Lieferanten ist an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'Am $day ist die Rechnung des Lieferanten an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'Die zurückgezogene Rechnung';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'Die Rechnung, die sie ersetzt';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Rechnung $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal =>
+      'Die Rücknahme in der Buchhaltung';
+
+  @override
   String get purchasesAddBill => 'Lieferantenrechnung hinzufügen';
 
   @override
@@ -47486,6 +47518,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Mitgliedsbeleg';
+
+  @override
+  String get purchasesKindWithdrawal => 'Rücknahme einer Rechnung';
 
   @override
   String get purchasesLegacyTag =>
@@ -56952,6 +56987,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionFeeEveryService => 'Alle Leistungen';
+
+  @override
+  String get sessionFeeExchangeAhead =>
+      'Wenn Sie die Rechnung des Lieferanten verknüpfen, wird die genehmigte Rechnung zurückgezogen, solange nichts darauf gezahlt oder gutgeschrieben ist. Die neue Rechnung muss danach noch genehmigt werden.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'Sie können die genehmigte Rechnung nicht zurückziehen: Die neue Rechnung muss jemand verknüpfen, der Ausgaben genehmigen darf.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'Diese Rechnung muss noch genehmigt werden, bevor sie zu zahlen ist.';
 
   @override
   String sessionFeeFrom(String day) {

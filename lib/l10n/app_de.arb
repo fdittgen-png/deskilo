@@ -4227,6 +4227,8 @@
   "billStatePaidOn": "Bezahlt am {date}",
   "billStateSettledByCredit": "Durch Gutschrift ausgeglichen",
   "billStateSupplierOwes": "der Lieferant schuldet {amount}",
+  "billStateWithdrawn": "Zurückgezogen: durch eine Rechnung ersetzt",
+  "billStateWithdrawnFor": "Zurückgezogen: durch Rechnung {reference} ersetzt",
   "billSubscription": "Abo {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -23971,6 +23973,12 @@
   "purchaseTaxState": "Vorsteuer angeben",
   "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Ungeprüft (vor dem Einkauf abgelegt)",
+  "purchaseWithdrawnAbout": "Die Rechnung des Lieferanten ist an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.",
+  "purchaseWithdrawnAboutOn": "Am {day} ist die Rechnung des Lieferanten an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.",
+  "purchaseWithdrawnToBill": "Die zurückgezogene Rechnung",
+  "purchaseWithdrawnToInvoice": "Die Rechnung, die sie ersetzt",
+  "purchaseWithdrawnToInvoiceNumber": "Rechnung {reference}",
+  "purchaseWithdrawnToWithdrawal": "Die Rücknahme in der Buchhaltung",
   "purchasesAddBill": "Lieferantenrechnung hinzufügen",
   "@purchasesAddBill": {
     "description": "#2573 purchases"
@@ -24129,6 +24137,7 @@
   "@purchasesKindReceipt": {
     "description": "#2573 purchases"
   },
+  "purchasesKindWithdrawal": "Rücknahme einer Rechnung",
   "purchasesLegacyTag": "Vor den Einkaufsbelegen erfasst: Lieferant, Datum und Einordnung sind nicht geprüft.",
   "@purchasesLegacyTag": {
     "description": "#2573 purchases"
@@ -29280,6 +29289,9 @@
   "sessionFeeEnd": "Honorar beenden",
   "sessionFeeEndHint": "Eine bestätigte Abrechnung hat dieses Honorar bis {day} verwendet. Es kann beendet und danach ein neues festgelegt werden.",
   "sessionFeeEveryService": "Alle Leistungen",
+  "sessionFeeExchangeAhead": "Wenn Sie die Rechnung des Lieferanten verknüpfen, wird die genehmigte Rechnung zurückgezogen, solange nichts darauf gezahlt oder gutgeschrieben ist. Die neue Rechnung muss danach noch genehmigt werden.",
+  "sessionFeeExchangeRight": "Sie können die genehmigte Rechnung nicht zurückziehen: Die neue Rechnung muss jemand verknüpfen, der Ausgaben genehmigen darf.",
+  "sessionFeeExchangeWaits": "Diese Rechnung muss noch genehmigt werden, bevor sie zu zahlen ist.",
   "sessionFeeFrom": "ab {day}",
   "sessionFeeFromTo": "vom {from} bis {until}",
   "sessionFeeGapCurrency": "Zahlungen in einer anderen Währung",

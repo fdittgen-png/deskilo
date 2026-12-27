@@ -102,6 +102,7 @@ class PaidOutPurchases {
         for (final p in purchases)
           if (p.currency == currency &&
               p.kind != PurchaseKind.creditNote &&
+              !p.withdrawn &&
               p.state != PurchaseState.rejected &&
               p.state != PurchaseState.cancelled)
             p,

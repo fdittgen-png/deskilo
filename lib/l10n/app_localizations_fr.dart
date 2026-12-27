@@ -7985,6 +7985,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawn => 'Retirée : remplacée par une facture';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Retirée : remplacée par la facture $reference';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abonnement $pct';
   }
@@ -47368,6 +47376,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'La facture du fournisseur a pris la place de celle que l\'application avait écrite. Plus rien n\'est dû pour celle-ci.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'Le $day, la facture du fournisseur a pris la place de celle que l\'application avait écrite. Plus rien n\'est dû pour celle-ci.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'La facture retirée';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'La facture qui la remplace';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Facture $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal => 'Le retrait dans la comptabilité';
+
+  @override
   String get purchasesAddBill => 'Ajouter une facture fournisseur';
 
   @override
@@ -47537,6 +47568,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Reçu de membre';
+
+  @override
+  String get purchasesKindWithdrawal => 'Retrait d\'une facture';
 
   @override
   String get purchasesLegacyTag =>
@@ -57006,6 +57040,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionFeeEveryService => 'Tous les services';
+
+  @override
+  String get sessionFeeExchangeAhead =>
+      'Si vous liez la facture du fournisseur, la facture approuvée est retirée, tant que rien n\'a été payé ni crédité dessus. La facture liée doit ensuite encore être approuvée.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'Vous ne pouvez pas retirer la facture approuvée : une personne qui peut approuver les dépenses doit lier la nouvelle.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'Cette facture doit encore être approuvée avant d\'être due.';
 
   @override
   String sessionFeeFrom(String day) {

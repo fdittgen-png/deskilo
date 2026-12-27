@@ -71,6 +71,8 @@ class PurchaseDecisionSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, purchaseId: detail.summary.id);
+    // a withdrawn bill and its withdrawal are decided: only who did it alone is told
+    final over = detail.summary.withdrawal != null;
     if (!_asks) return _bar(null);
     final read = ref.watch(purchaseDecisionProvider(key));
     if (read.hasError) {
@@ -89,8 +91,8 @@ class PurchaseDecisionSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _bar(state),
-        if (live != null) Text(live, key: const ValueKey('purchase-live-decides')),
+        if (!over) _bar(state),
+        if (live != null && !over) Text(live, key: const ValueKey('purchase-live-decides')),
         // the state line of a bill names them already
         if (waits && detail.summary.kind != PurchaseKind.bill)
           Text(
