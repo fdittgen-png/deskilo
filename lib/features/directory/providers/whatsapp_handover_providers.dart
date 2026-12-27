@@ -14,7 +14,7 @@ final whatsappHandoverProvider = FutureProvider.autoDispose.family<WhatsappHando
     TraceLogger.instance.warn('messages', 'whatsapp handover not answered', error: e, stackTrace: st);
     return null;
   }
-});
+}, name: 'whatsappHandoverProvider');
 
 /// The conversations somebody went on from in WhatsApp and has not come back to yet: each offers one time to write down what
 /// was agreed.

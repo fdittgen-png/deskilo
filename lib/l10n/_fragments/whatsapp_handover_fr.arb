@@ -7,7 +7,7 @@
   "whatsappHandoverQuoteMine": "Moi : {text}",
   "whatsappHandoverQuoteTheirs": "{name} : {text}",
   "whatsappHandoverCount": "{count, plural, =0{Aucun message} one{Dernier message} other{{count} derniers messages}}",
-  "whatsappHandoverLeftOut": "{count, plural, one{1 message ne peut pas être transféré et reste ici.} other{{count} messages ne peuvent pas être transférés et restent ici.}}",
+  "whatsappHandoverLeftOut": "{count, plural, one{{count} message ne peut pas être transféré et reste ici.} other{{count} messages ne peuvent pas être transférés et restent ici.}}",
   "whatsappHandoverText": "Texte",
   "whatsappHandoverPrivacy": "Vous l'envoyez vous-même dans WhatsApp. DesKilo ne sait pas ce qui y est écrit.",
   "whatsappHandoverOpen": "Ouvrir WhatsApp",

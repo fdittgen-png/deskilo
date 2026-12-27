@@ -4,7 +4,6 @@ import 'group_details.dart';
 import 'inbox_sources.dart';
 import 'message_marks.dart';
 import 'messenger.dart';
-import 'whatsapp_handover.dart';
 
 /// #1824 — the context-bound messenger on ONE server.
 ///

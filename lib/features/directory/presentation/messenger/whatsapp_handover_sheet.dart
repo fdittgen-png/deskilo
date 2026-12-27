@@ -9,7 +9,7 @@ import '../../../../core/links/link_launcher.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_text_field.dart';
 import '../../domain/whatsapp_handover.dart';
 
@@ -23,15 +23,15 @@ Future<bool> showWhatsappHandoverSheet(
   List<WhatsappMessage> messages = const [],
   String link = '',
 }) async =>
-    await showAppSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
+    await showTask<bool>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => WhatsappHandoverSheet(entry: entry, who: who, about: about, messages: messages, link: link),
     ) ??
     false;
 
 /// The sheet itself: whom, how many of the last messages, the text to change, and the one sentence about WhatsApp.
+@visibleForTesting
 class WhatsappHandoverSheet extends ConsumerStatefulWidget {
   const WhatsappHandoverSheet({
     super.key,

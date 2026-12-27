@@ -101646,7 +101646,7 @@
   "@whatsappHandoverGoOn": {
     "description": "Going on in WhatsApp from a conversation: GoOn"
   },
-  "whatsappHandoverLeftOut": "{count, plural, one{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}",
+  "whatsappHandoverLeftOut": "{count, plural, one{{count} message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}",
   "@whatsappHandoverLeftOut": {
     "description": "Going on in WhatsApp from a conversation: LeftOut",
     "placeholders": {

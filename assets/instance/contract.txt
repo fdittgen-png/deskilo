@@ -7079,7 +7079,7 @@ routine public.new_member_share(p_workspace_id uuid) -> integer | function | def
 routine public.next_document_number(p_workspace_id uuid, p_journal text) -> text | function | definer | volatile | exec:service_role | body:fd6010808751
 routine public.normalized_country_codes(p_codes text[]) -> text[] | function | invoker | stable | exec:service_role | body:cc902bbc03c7
 routine public.note_push_mentions(p_note uuid) -> uuid[] | function | definer | stable | exec:service_role | body:323630271acb
-routine public.notify_member_note() -> trigger | function | definer | volatile | exec:service_role | body:944b7fa27265
+routine public.notify_member_note() -> trigger | function | definer | volatile | exec:service_role | body:c29f35cbeacb
 routine public.notify_pending_event() -> trigger | function | definer | volatile | exec:service_role | body:b182ee6c02a1
 routine public.number_sequence_date_rank(p_date_part text) -> integer | function | invoker | immutable | exec:authenticated,service_role | body:4bd74f2dbf51
 routine public.number_sequence_defaults(p_journal text) -> TABLE(prefix text, date_part text, reset text) | function | invoker | immutable | exec:authenticated,service_role | body:654f71c7bf78
@@ -9430,7 +9430,7 @@ trigger member_notes.member_not_joined_from_member_id CREATE TRIGGER member_not_
 trigger member_notes.member_not_joined_to_member_id CREATE TRIGGER member_not_joined_to_member_id BEFORE INSERT OR UPDATE OF to_member_id ON public.member_notes FOR EACH ROW EXECUTE FUNCTION member_not_joined('to_member_id')
 trigger member_notes.member_notes_announce_guard CREATE TRIGGER member_notes_announce_guard BEFORE INSERT ON public.member_notes FOR EACH ROW EXECUTE FUNCTION member_notes_announce_guard()
 trigger member_notes.member_notes_mentions_guard CREATE TRIGGER member_notes_mentions_guard BEFORE INSERT OR UPDATE OF body ON public.member_notes FOR EACH ROW EXECUTE FUNCTION member_notes_mentions_guard()
-trigger member_notes.member_notes_push CREATE TRIGGER member_notes_push AFTER INSERT ON public.member_notes FOR EACH ROW EXECUTE FUNCTION notify_member_note()
+trigger member_notes.member_notes_push CREATE TRIGGER member_notes_push AFTER INSERT ON public.member_notes FOR EACH ROW WHEN (((new.notice ->> 'kind'::text) IS DISTINCT FROM 'whatsapp'::text)) EXECUTE FUNCTION notify_member_note()
 trigger member_notes.member_notes_refs_guard CREATE TRIGGER member_notes_refs_guard BEFORE INSERT OR UPDATE OF body ON public.member_notes FOR EACH ROW EXECUTE FUNCTION member_notes_refs_guard()
 trigger member_notes.member_notes_touch_conversation CREATE TRIGGER member_notes_touch_conversation AFTER INSERT ON public.member_notes FOR EACH ROW EXECUTE FUNCTION touch_conversation()
 trigger member_notes.member_notes_unarchive CREATE TRIGGER member_notes_unarchive AFTER INSERT ON public.member_notes FOR EACH ROW EXECUTE FUNCTION unarchive_conversation_on_message()

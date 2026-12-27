@@ -205,27 +205,8 @@ grant execute on function public.whatsapp_ask_v1(text, uuid, text, uuid) to auth
 
 -- The push of a message in a conversation of a business. The line "went on in WhatsApp" has none: the telephone of the other
 -- one rings when the message in WhatsApp arrives.
-create or replace function public.notify_member_note()
-returns trigger language plpgsql security definer set search_path = public as $fn$
-declare
-  v_cfg public.push_config;
-begin
-  if new.notice ->> 'kind' = 'whatsapp' then return new; end if;
-  select * into v_cfg from public.push_config where id;
-  if v_cfg.functions_url is not null then
-    begin
-      perform net.http_post(
-        url := v_cfg.functions_url || '/send-push',
-        headers := public.push_delivery_headers(v_cfg.anon_key),
-        body := jsonb_build_object('note_id', new.id),
-        timeout_milliseconds := 5000
-      );
-    exception when others then
-      null;  -- best-effort: push must never fail the note
-    end;
-  end if;
-  return new;
-end;
-$fn$;
+create or replace trigger member_notes_push
+  after insert on public.member_notes
+  for each row when (new.notice ->> 'kind' is distinct from 'whatsapp') execute function public.notify_member_note();
 
 select public.set_deskilo_schema_version(1464);

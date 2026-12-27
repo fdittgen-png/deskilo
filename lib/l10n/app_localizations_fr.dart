@@ -78761,7 +78761,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages ne peuvent pas être transférés et restent ici.',
-      one: '1 message ne peut pas être transféré et reste ici.',
+      one: '$count message ne peut pas être transféré et reste ici.',
     );
     return '$_temp0';
   }

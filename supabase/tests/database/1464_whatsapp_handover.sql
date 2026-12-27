@@ -135,7 +135,7 @@ select is((select unread from public.my_conversations(pg_temp.id('f1'),true) whe
 select is((public.my_account_conversations()->0->>'unread')::int,0,'nor between two people');
 select is(public.whatsapp_handover_note_v1('account_conversation',pg_temp.id('e5')),true,'the other one going on as well has a line of their own');
 reset role;
-select ok(position('whatsapp' in pg_get_functiondef('public.notify_member_note()'::regprocedure)) > 0,'the push of a message leaves the line out');
+select ok((select pg_get_triggerdef(g.oid) ~ 'whatsapp' from pg_trigger g where g.tgname = 'member_notes_push'),'the push of a message leaves the line out');
 -- An hour later the line may stand again. The table keeps its dates by itself, so the old line is moved back here.
 update public.member_notes set created_at = created_at - interval '1 hour' where conversation_id = pg_temp.id('e1');
 set local role authenticated;

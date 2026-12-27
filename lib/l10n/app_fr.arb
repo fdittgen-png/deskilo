@@ -40130,7 +40130,7 @@
   "whatsappHandoverCount": "{count, plural, =0{Aucun message} one{Dernier message} other{{count} derniers messages}}",
   "whatsappHandoverFilmed": "Tant que l'écran est enregistré, DesKilo ne passe pas à WhatsApp.",
   "whatsappHandoverGoOn": "Continuer sur WhatsApp",
-  "whatsappHandoverLeftOut": "{count, plural, one{1 message ne peut pas être transféré et reste ici.} other{{count} messages ne peuvent pas être transférés et restent ici.}}",
+  "whatsappHandoverLeftOut": "{count, plural, one{{count} message ne peut pas être transféré et reste ici.} other{{count} messages ne peuvent pas être transférés et restent ici.}}",
   "whatsappHandoverNotOpened": "WhatsApp n'a pas pu s'ouvrir ici. Copiez plutôt le texte et le numéro.",
   "whatsappHandoverNotice": "{name} a continué sur WhatsApp",
   "whatsappHandoverOpen": "Ouvrir WhatsApp",

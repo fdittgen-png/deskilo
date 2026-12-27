@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import '../../workspace/domain/member_note_refs.dart';
 import 'messenger_kinds.dart';
 
 /// What the server says about going on in WhatsApp from a conversation. A number that is missing, hidden or of somebody who
@@ -12,8 +13,11 @@ enum WhatsappState {
   /// The business has switched WhatsApp off.
   off('off'),
 
-  /// Not a conversation of two people, or an answer of a newer server this app does not know.
-  notTwo('not_two');
+  /// Not a conversation of two people.
+  notTwo('not_two'),
+
+  /// An answer of a newer server this app does not know; it offers nothing.
+  unknown('');
 
   const WhatsappState(this.wire);
 
@@ -21,19 +25,15 @@ enum WhatsappState {
   final String wire;
 
   /// Whether the conversation shows the way to WhatsApp at all.
-  bool get offered => this != off && this != notTwo;
+  bool get offered => this == ready || this == mineMissing || this == theirsMissing;
 
   /// [raw] as this app reads it; anything unknown offers nothing.
-  static WhatsappState fromWire(Object? raw) => values.firstWhere((s) => s.wire == raw, orElse: () => notTwo);
+  static WhatsappState fromWire(Object? raw) => values.firstWhere((s) => s.wire == raw, orElse: () => unknown);
 }
 
 /// The answer of the server: the state, and the number of the other one when it is [WhatsappState.ready].
 class WhatsappHandover {
   const WhatsappHandover(this.state, {this.number = ''});
-
-  /// Reads the row `whatsapp_handover_v1` answers.
-  factory WhatsappHandover.fromRow(Map<String, dynamic> row) =>
-      WhatsappHandover(WhatsappState.fromWire(row['state']), number: row['number'] as String? ?? '');
 
   final WhatsappState state;
   final String number;
@@ -84,3 +84,21 @@ String cutAtWord(String text, int max) {
   final space = part.lastIndexOf(RegExp(r'\s'));
   return '${space > 0 ? part.substring(0, space) : part}…';
 }
+
+/// What the conversation is about: the name of the newest order, booking, class or invoice its messages carry. Only words
+/// the two have before them already, and never of a message its author locked.
+String whatsappSubject(Iterable<WhatsappMessage> newestFirst) {
+  for (final message in newestFirst.where((m) => !m.locked)) {
+    for (final segment in parseNoteBody(message.text)) {
+      if (segment is NoteRecordRef) return segment.label;
+      if (segment is NoteReservationRef) return segment.label;
+    }
+  }
+  return '';
+}
+
+/// The words of a message as they go along, without the message it quotes: that one may be locked, and its lock does not
+/// travel with the quotation. A quotation cut off in the middle goes as well.
+String whatsappBody(String body) => notePlainText(body.replaceAll(_quotation, '')).trim();
+
+final _quotation = RegExp(r'\[quote:[^\]\n]*(?:\]|$)', multiLine: true);

@@ -11,12 +11,12 @@ import '../domain/group_details.dart';
 import '../domain/message_marks.dart';
 import '../domain/messenger.dart';
 import '../domain/messenger_repository.dart';
-import '../domain/whatsapp_handover.dart';
 import 'message_send.dart';
 import 'supabase_inbox_pages.dart';
+import 'supabase_whatsapp_handover.dart';
 
 /// #1824 — the messenger RPCs on one server, through its own session ([ConnectedInstallations.use]); '' is this one.
-class SupabaseMessengerRepository with SupabaseInboxPages implements MessengerRepository {
+class SupabaseMessengerRepository with SupabaseInboxPages, SupabaseWhatsappHandover implements MessengerRepository {
   const SupabaseMessengerRepository(this.connections, this.source);
   @override final ConnectedInstallations connections;
   @override final String source;
@@ -419,33 +419,6 @@ class SupabaseMessengerRepository with SupabaseInboxPages implements MessengerRe
       _rpc<void>('record_screen_capture', {
         'p_kind': kind.targetWire,
         'p_context_id': contextId,
-      });
-
-  @override
-  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId) async {
-    try {
-      return WhatsappHandover.fromRow(await _rpc<Map<String, dynamic>>('whatsapp_handover_v1', {
-        'p_kind': kind.targetWire,
-        'p_conversation': contextId,
-      }));
-    } on PostgrestException catch (e) {
-      // An installation of before does not have the function: the way to WhatsApp is simply not there.
-      if (e.code == 'PGRST202') return null;
-      rethrow;
-    }
-  }
-
-  @override
-  Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId) =>
-      _rpc<void>('whatsapp_handover_note_v1', {'p_kind': kind.targetWire, 'p_conversation': contextId});
-
-  @override
-  Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId}) =>
-      _rpc<void>('whatsapp_ask_v1', {
-        'p_kind': kind.targetWire,
-        'p_conversation': contextId,
-        'p_body': body,
-        'p_request_id': requestId,
       });
 
   @override

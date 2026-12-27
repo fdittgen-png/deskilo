@@ -118600,7 +118600,7 @@ abstract class AppLocalizations {
   /// Going on in WhatsApp from a conversation: LeftOut
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}'**
+  /// **'{count, plural, one{{count} message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}'**
   String whatsappHandoverLeftOut(int count);
 
   /// Going on in WhatsApp from a conversation: NotOpened

@@ -78531,11 +78531,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsappHandoverAskBody =>
-      'DesKilo kann dir für dieses Gespräch keine Nummer zeigen. Du kannst mit einer Nachricht danach fragen, einmal in der Woche.';
+      'DesKilo kann Ihnen für dieses Gespräch keine Nummer zeigen. Sie können mit einer Nachricht danach fragen, einmal in der Woche.';
 
   @override
   String whatsappHandoverAskMessage(String link) {
-    return 'Wollen wir in WhatsApp weiterschreiben? Hier kannst du deine Nummer eintragen und wählen, wer sie sieht: $link';
+    return 'Wollen wir in WhatsApp weiterschreiben? Hier können Sie Ihre Nummer eintragen und wählen, wer sie sieht: $link';
   }
 
   @override
@@ -78580,14 +78580,14 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           '$count Nachrichten dürfen nicht weitergeleitet werden und bleiben hier.',
-      one: '1 Nachricht darf nicht weitergeleitet werden und bleibt hier.',
+      one: '$count Nachricht darf nicht weitergeleitet werden und bleibt hier.',
     );
     return '$_temp0';
   }
 
   @override
   String get whatsappHandoverNotOpened =>
-      'WhatsApp ließ sich hier nicht öffnen. Kopiere stattdessen den Text und die Nummer.';
+      'WhatsApp ließ sich hier nicht öffnen. Kopieren Sie stattdessen den Text und die Nummer.';
 
   @override
   String whatsappHandoverNotice(String name) {
@@ -78599,7 +78599,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsappHandoverPrivacy =>
-      'Du sendest es selbst in WhatsApp. DesKilo erfährt nicht, was dort geschrieben wird.';
+      'Sie senden es selbst in WhatsApp. DesKilo erfährt nicht, was dort geschrieben wird.';
 
   @override
   String whatsappHandoverQuoteMine(String text) {
@@ -78612,7 +78612,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get whatsappHandoverText => 'Dein Text';
+  String get whatsappHandoverText => 'Ihr Text';
 
   @override
   String get whatsappHandoverTitle => 'Das geht mit zu WhatsApp';

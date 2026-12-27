@@ -19,6 +19,7 @@ import 'messenger_kinds.dart';
 import 'messenger_wire.dart';
 
 export 'messenger_kinds.dart';
+export 'whatsapp_handover.dart';
 
 /// One row of the unified inbox: a conversation on ONE server.
 class InboxEntry {

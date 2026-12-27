@@ -9,7 +9,6 @@ AS $function$
 declare
   v_cfg public.push_config;
 begin
-  if new.notice ->> 'kind' = 'whatsapp' then return new; end if;
   select * into v_cfg from public.push_config where id;
   if v_cfg.functions_url is not null then
     begin

@@ -447,7 +447,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
         openGroup: openGroup,
         block: widget.kind == MessageContextKind.account && widget.peer != null ? _block : null,
       ),
-      said: [?widget.banner, if (widget.kind == MessageContextKind.account && _contextId.isNotEmpty) accountWhatsappStrip(id: _contextId, source: widget.source, who: widget.title, messages: messages.value ?? const [], write: (text) { _body.text = text; return _send(); })],
+      said: [?widget.banner, if (widget.kind == MessageContextKind.account && _contextId.isNotEmpty && messages.hasValue) accountWhatsappStrip(id: _contextId, source: widget.source, who: widget.title, messages: messages.requireValue, write: (text) { _body.text = text; return _send(); })],
       child: CaptureShield(
         onScreenshot: _recordCapture,
         child: Column(

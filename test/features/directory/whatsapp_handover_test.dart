@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Going on in WhatsApp: a person sees what leaves DesKilo before it leaves, a message its author locked never does, in no
+// form, and nobody is asked, and nothing is written into the conversation, without a tap that says so.
 
 import 'package:deskilo/core/demo/data/messenger_repository.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
@@ -48,6 +51,49 @@ Future<void> _pumpSheet(WidgetTester tester, {required bool there, required List
       ),
     );
 
+/// A server that writes down what it was asked to send.
+class _Server extends FakeMessengerRepository {
+  final asked = <String>[];
+
+  @override
+  Future<void> askForWhatsapp(
+    MessageContextKind kind,
+    String contextId,
+    String body, {
+    required String requestId,
+  }) async =>
+      asked.add(body);
+}
+
+const _place = (kind: MessageContextKind.account, id: 'c1', source: '');
+
+/// Shows the header line of a conversation of two; what the person writes down lands in [written].
+Future<ProviderContainer> _pumpStrip(WidgetTester tester, _Server server, List<String> written) async {
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      recordingPrivacyProvider.overrideWithValue(false),
+      messengerRepositoryProvider.overrideWith((ref, _) => server),
+    ],
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: WhatsappHandoverStrip(
+          place: _place,
+          who: 'Bea',
+          messages: const [],
+          onWrite: (body) async {
+            written.add(body);
+            return true;
+          },
+        ),
+      ),
+    ),
+  ));
+  await tester.pumpAndSettle();
+  return ProviderScope.containerOf(tester.element(find.byType(WhatsappHandoverStrip)));
+}
+
 /// Opens the menu of one message whose conversation offers the way to WhatsApp; [asked] counts the questions to the server.
 Future<void> _openMenu(WidgetTester tester, {required bool locked, required List<int> asked}) async {
   const place = (kind: MessageContextKind.account, id: 'c1', source: '');
@@ -92,6 +138,39 @@ Future<void> _openMenu(WidgetTester tester, {required bool locked, required List
 }
 
 void main() {
+  testWidgets('no number to show: nobody is asked before the person says so', (tester) async {
+    final server = _Server()..whatsappAnswer = const WhatsappHandover(WhatsappState.theirsMissing);
+    await _pumpStrip(tester, server, []);
+    await tester.tap(find.byKey(const ValueKey('whatsapp-handover')));
+    await tester.pumpAndSettle();
+    expect(server.asked, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('whatsapp-ask-send')));
+    await tester.pumpAndSettle();
+    expect(server.asked.single, contains('#/settings'));
+  });
+
+  testWidgets('switched off in the business: nothing is offered', (tester) async {
+    final server = _Server()..whatsappAnswer = const WhatsappHandover(WhatsappState.off);
+    await _pumpStrip(tester, server, []);
+    expect(find.byKey(const ValueKey('whatsapp-handover')), findsNothing);
+  });
+
+  testWidgets('after the return the person writes down what was agreed, one time', (tester) async {
+    final written = <String>[];
+    final container = await _pumpStrip(tester, _Server(), written);
+    expect(find.byKey(const ValueKey('whatsapp-agreed')), findsNothing);
+    container.read(whatsappReturnsProvider.notifier).left(_place);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('whatsapp-agreed')));
+    await tester.pumpAndSettle();
+    expect(written, isEmpty);
+    await tester.enterText(find.byKey(const ValueKey('whatsapp-agreed-field')), 'From WhatsApp: Monday at nine');
+    await tester.tap(find.byKey(const ValueKey('whatsapp-agreed-send')));
+    await tester.pumpAndSettle();
+    expect(written, ['From WhatsApp: Monday at nine']);
+    expect(find.byKey(const ValueKey('whatsapp-agreed')), findsNothing);
+  });
+
   testWidgets('a locked message has no way to WhatsApp in its menu, and nobody asks for a number', (tester) async {
     final asked = <int>[];
     await _openMenu(tester, locked: true, asked: asked);
@@ -176,7 +255,7 @@ void main() {
   });
 
   test('an answer or a line this app does not know offers nothing', () {
-    expect(WhatsappHandover.fromRow(const {'state': 'later'}).state.offered, isFalse);
+    expect(WhatsappState.fromWire('later').offered, isFalse);
     expect(MessageNotice.fromJson(const {'kind': 'whatsapp', 'actor_name': 'Bea'})?.kind, NoticeKind.whatsapp);
   });
 }

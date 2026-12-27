@@ -77752,7 +77752,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages may not be forwarded and stay here.',
-      one: '1 message may not be forwarded and stays here.',
+      one: '$count message may not be forwarded and stays here.',
     );
     return '$_temp0';
   }

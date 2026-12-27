@@ -14,7 +14,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_text_field.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../workspace/domain/member_note_refs.dart';
 import '../../domain/conversation_link.dart';
 import '../../domain/whatsapp_handover.dart';
 import '../../providers/messenger_providers.dart';
@@ -22,34 +21,17 @@ import '../../providers/whatsapp_handover_providers.dart';
 import 'refusal_text.dart';
 import 'whatsapp_handover_sheet.dart';
 
-/// The page of Me on which the own WhatsApp number is written.
-const whatsappNumberRoute = '/me/account';
+/// The page on which the own WhatsApp number is written.
+const _numberRoute = '/settings';
 
 /// The address that opens the conversation [place] again. None for a conversation another installation holds: its name on
 /// this device means nothing on the device of the other one.
+@visibleForTesting
 String whatsappBackLink(WhatsappPlace place) {
   if (place.source.isNotEmpty) return '';
   final key = ConversationLink(source: '', kind: place.kind, contextId: place.id).key;
   return '${InstanceAuthConfig.siteUrl}#/me/messages?${ConversationLink.parameter}=${Uri.encodeQueryComponent(key)}';
 }
-
-/// What the conversation is about: the name of the newest order, booking, class or invoice its messages carry. Only words
-/// the two have before them already, and never of a message its author locked.
-String whatsappSubject(Iterable<WhatsappMessage> newestFirst) {
-  for (final message in newestFirst.where((m) => !m.locked)) {
-    for (final segment in parseNoteBody(message.text)) {
-      if (segment is NoteRecordRef) return segment.label;
-      if (segment is NoteReservationRef) return segment.label;
-    }
-  }
-  return '';
-}
-
-/// The words of a message as they go along, without the message it quotes: that one may be locked, and its lock does not
-/// travel with the quotation. A quotation cut off in the middle goes as well.
-String whatsappBody(String body) => notePlainText(body.replaceAll(_quotation, '')).trim();
-
-final _quotation = RegExp(r'\[quote:[^\]\n]*(?:\]|$)', multiLine: true);
 
 /// The way from a conversation to WhatsApp: [start] leads to the own number when it is missing, to the question when the
 /// other one has none to show, and else to the sheet with [bodies], the messages with their stored text, the newest first.
@@ -69,7 +51,7 @@ class WhatsappWay {
     final answer = await ref.refresh(whatsappHandoverProvider(place).future);
     if (!context.mounted || answer == null || !answer.state.offered) return;
     if (answer.state == WhatsappState.mineMissing) {
-      await context.push(whatsappNumberRoute);
+      await context.push(_numberRoute);
       if (context.mounted) ref.invalidate(whatsappHandoverProvider(place));
       return;
     }
@@ -128,7 +110,7 @@ class WhatsappWay {
       action: () => ref.read(messengerActionsProvider(source: place.source)).askForWhatsapp(
             place.kind,
             place.id,
-            l10n.whatsappHandoverAskMessage('${InstanceAuthConfig.siteUrl}#$whatsappNumberRoute'),
+            l10n.whatsappHandoverAskMessage('${InstanceAuthConfig.siteUrl}#$_numberRoute'),
             requestId: newRequestId(),
           ),
     );

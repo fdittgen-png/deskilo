@@ -9,7 +9,6 @@
 // (demo_messenger_inbox.dart), the inquiries (demo_messenger_inquiries.dart), the forwards
 // (demo_messenger_forwards.dart) and the direct conversations (demo_messenger_direct.dart). The directory's domain
 // comes in through one door (demo_messenger_domain.dart).
-import '../../../features/directory/domain/whatsapp_handover.dart';
 import 'demo_account_blocks.dart';
 import 'demo_inbox_pages.dart';
 import 'messenger/demo_messenger_book.dart';

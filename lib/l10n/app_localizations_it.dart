@@ -78406,11 +78406,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whatsappHandoverAskBody =>
-      'DesKilo non può mostrarti un numero per questa conversazione. Puoi chiederlo con un messaggio, una volta alla settimana.';
+      'DesKilo non può mostrarLe un numero per questa conversazione. Può chiederlo con un messaggio, una volta alla settimana.';
 
   @override
   String whatsappHandoverAskMessage(String link) {
-    return 'Continuiamo su WhatsApp? Qui puoi inserire il tuo numero e scegliere chi lo vede: $link';
+    return 'Continuiamo su WhatsApp? Qui può inserire il Suo numero e scegliere chi lo vede: $link';
   }
 
   @override
@@ -78454,14 +78454,14 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messaggi non possono essere inoltrati e restano qui.',
-      one: '1 messaggio non può essere inoltrato e resta qui.',
+      one: '$count messaggio non può essere inoltrato e resta qui.',
     );
     return '$_temp0';
   }
 
   @override
   String get whatsappHandoverNotOpened =>
-      'Non è stato possibile aprire WhatsApp qui. Copia il testo e il numero.';
+      'Non è stato possibile aprire WhatsApp qui. Copi il testo e il numero.';
 
   @override
   String whatsappHandoverNotice(String name) {
@@ -78473,7 +78473,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whatsappHandoverPrivacy =>
-      'Lo invii tu in WhatsApp. DesKilo non sa che cosa vi si scrive.';
+      'Lo invia Lei stesso in WhatsApp. DesKilo non sa che cosa vi si scrive.';
 
   @override
   String whatsappHandoverQuoteMine(String text) {
