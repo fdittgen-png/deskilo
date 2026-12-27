@@ -224,7 +224,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     if (workspaceId == null || !members.any((m) => m.status == MemberStatus.exited)) return null;
     if (!ref.watch(billingCustomersReadableProvider)) return null;
-    return ref.watch(billingCustomersProvider(workspaceId));
+    return ref.watch(billingCustomersProvider(workspaceId)).settledRead;
   }
 
   /// The choice of whose payment it is: the active members, then who left and is still one of the [customers].

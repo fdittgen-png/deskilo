@@ -84,7 +84,7 @@ class _Payments extends Fake implements Payments {
     PaymentMethod? method,
   }) async {
     recorded.add((memberId, amountCents));
-    return CommandDone(const PaymentRecorded(eventId: 'e-1', period: '2026-12'));
+    return const CommandDone(PaymentRecorded(eventId: 'e-1', period: '2026-12'));
   }
 }
 
