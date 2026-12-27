@@ -16,10 +16,9 @@
 -- a weekly class {title, room, kind, place, weekday, time, from}. The bookings say nothing about who booked, and the classes
 -- nothing about who gives them or who comes: whoever reads a lease has a right to the finances, not to the people.
 --
--- Nothing is cancelled, moved or told to anybody, and no booking is locked.
---
--- A floor that would come to another site and be covered by two running leases there stays where it is: the change is refused as
--- a lease would be (DKG11). Whoever may not read the leases is told so without the lease, its places and its lessor.
+-- Nothing is cancelled, moved or told to anybody, and no booking is locked. A floor that two running leases would cover at
+-- another site stays where it is: the change is refused as a lease would be (DKG11), and whoever may not read the leases is told
+-- so without the lease, its places and its lessor.
 
 -- a definition with one passage replaced; null when the passage is not there exactly once
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
@@ -141,8 +140,9 @@ begin
       select distinct on (s.what, s.what_id) s.what, s.what_id, s.item, s.starts_at, s.ends_at
         from standing s
         join covered c on c.inner_ids = s.inner_ids
+       cross join lateral (select s.ends_at at time zone v_tz as at) e
        where not c.days @> daterange(greatest((s.starts_at at time zone v_tz)::date, s.last + 1),
-                                     ((s.ends_at - interval '1 microsecond') at time zone v_tz)::date, '[]')
+                                     e.at::date - (e.at::time = '00:00')::int, '[]') -- an end at midnight is the day before
        order by s.what, s.what_id
     )
     select array_agg(l.item order by l.starts_at, l.ends_at, l.what_id) filter (where l.what = 'class'),
@@ -428,8 +428,7 @@ begin
        and exists (select 1 from public.lease_places p
                     cross join lateral public.lease_place_spot(p.workspace_id, p.kind, p.place_id) s
                     where p.lease_id = x.id and s.ids && p_levels)
-     order by x.starts_on, x.id
-  loop
+     order by x.starts_on, x.id loop
     begin
       perform public.lease_places_check(l);
     exception when sqlstate 'DKG11' then
@@ -459,8 +458,9 @@ create trigger lease_floor_moved after update on public.levels for each row
 create trigger lease_default_site_moved after update on public.sites for each row
   when (new.is_default and not old.is_default) execute function public.lease_floor_moved();
 
--- Gives a floor its site, or none: then it belongs to the default one. The lock of the business comes before the floor is
--- written, in the order in which the leases take it. Its refusals keep their words and carry a code now.
+-- Gives a floor its site, or none: then it belongs to the default one. The lock of the business comes before the floor, in the
+-- order in which the leases take it. Its refusals keep their words and carry a code now.
+-- restates 0168: with the patches of 0180, 0745 and 1403
 create or replace function public.set_level_site(p_level_id uuid, p_site_id uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare v_ws uuid;
@@ -479,6 +479,7 @@ $fn$;
 revoke execute on function public.set_level_site(uuid, uuid) from public, anon;
 
 -- Deletes a site other than the default one, which its floors and members go to. The lock of the business comes first, as above.
+-- restates 0168: with the patches of 0180 and 0745
 create or replace function public.delete_site(p_site_id uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare v_site public.sites;

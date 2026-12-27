@@ -15,8 +15,7 @@ begin
        and exists (select 1 from public.lease_places p
                     cross join lateral public.lease_place_spot(p.workspace_id, p.kind, p.place_id) s
                     where p.lease_id = x.id and s.ids && p_levels)
-     order by x.starts_on, x.id
-  loop
+     order by x.starts_on, x.id loop
     begin
       perform public.lease_places_check(l);
     exception when sqlstate 'DKG11' then

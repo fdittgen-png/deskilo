@@ -41,8 +41,9 @@ begin
       select distinct on (s.what, s.what_id) s.what, s.what_id, s.item, s.starts_at, s.ends_at
         from standing s
         join covered c on c.inner_ids = s.inner_ids
+       cross join lateral (select s.ends_at at time zone v_tz as at) e
        where not c.days @> daterange(greatest((s.starts_at at time zone v_tz)::date, s.last + 1),
-                                     ((s.ends_at - interval '1 microsecond') at time zone v_tz)::date, '[]')
+                                     e.at::date - (e.at::time = '00:00')::int, '[]') -- an end at midnight is the day before
        order by s.what, s.what_id
     )
     select array_agg(l.item order by l.starts_at, l.ends_at, l.what_id) filter (where l.what = 'class'),

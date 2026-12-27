@@ -6568,13 +6568,13 @@ routine public.kpi_stock_below_minimum(p_workspace_id uuid, p_from text, p_to te
 routine public.kpi_vendor_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4d8555a26e40
 routine public.label_format_guard() -> trigger | function | definer | volatile | exec:service_role | body:8f8212b1ec68
 routine public.lease_actor(p_workspace_id uuid, p_write boolean) -> uuid | function | definer | stable | exec:service_role | body:60a893c64c97
-routine public.lease_after_json(p_lease premises_leases, p_left jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5c31ca8b82f5
+routine public.lease_after_json(p_lease premises_leases, p_left jsonb) -> jsonb | function | definer | stable | exec:service_role | body:8e247d0bc71a
 routine public.lease_apply_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:b19ccb1abbac
 routine public.lease_change_apply() -> trigger | function | definer | volatile | exec:service_role | body:052842acae0d
 routine public.lease_days_covered(p_lease premises_leases, p_ids uuid[]) -> datemultirange | function | definer | stable | exec:service_role | body:c78614e43521
 routine public.lease_first_amount_save(p_lease premises_leases, p_payload jsonb) -> premises_leases | function | definer | volatile | exec:service_role | body:41fdee32903f
 routine public.lease_floor_moved() -> trigger | function | definer | volatile | exec:service_role | body:c7c429b23fbf
-routine public.lease_floors_check(p_workspace_id uuid, p_levels uuid[]) -> void | function | definer | volatile | exec:service_role | body:a0afbc566318
+routine public.lease_floors_check(p_workspace_id uuid, p_levels uuid[]) -> void | function | definer | volatile | exec:service_role | body:72bd671eb00d
 routine public.lease_left_json(p_lease premises_leases, p_before jsonb) -> jsonb | function | definer | stable | exec:service_role | body:d75700cc45a6
 routine public.lease_notice_held(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:1b2c22dfe859
 routine public.lease_place_bookable(p_workspace_id uuid, p_id uuid) -> boolean | function | definer | stable | exec:service_role | body:f63899938a1a
