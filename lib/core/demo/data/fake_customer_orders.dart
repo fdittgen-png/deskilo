@@ -316,8 +316,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Whom the order [id] of [workspaceId] is for; null for an order it does not hold.
   String? customerOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.subjectId;
 
-  /// The number of the order [id] of [workspaceId]; null for an order it does not hold.
-  String? numberOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.reference;
+  /// The order of [workspaceId] that has the line [lineId], by its id and its number: how a seed finds one it laid down.
+  ({String id, String number}) seededWithLine(String workspaceId, String lineId) {
+    final o = _of(workspaceId).firstWhere((o) => o.revisions.any((r) => r.lines.any((l) => l.lineId == lineId)));
+    return (id: o.id, number: o.reference ?? '');
+  }
 
   DemoTable<DemoOrderRow> _of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<DemoOrderRow>((o) => o.id));
@@ -369,10 +372,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// Seeds a confirmed order (revision 1) for [subjectId], taken on [orderedOn], with the day it is wanted by, the
-  /// customer's reference and the notes in [extras]. [id] is for an order that is named elsewhere in the seed.
+  /// customer's reference and the notes in [extras].
   void seedConfirmed(
     String workspaceId, {
-    String? id,
     required String subjectId,
     required List<StandaloneLine> lines,
     required DateTime orderedOn,
@@ -389,7 +391,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..notes = extras.notes;
     // confirmed as the server confirms: with what the customer calls the articles
     _freeze(rev..customerCodes = customerCodes?.call(subjectId, rev.lines));
-    final o = DemoOrderRow(id ?? 'order-${_next++}', subjectId)
+    final o = DemoOrderRow('order-${_next++}', subjectId)
       ..revisions.add(rev)
       ..reference = _newReference(orderedOn)
       ..status = OrderStatus.confirmed

@@ -25,7 +25,6 @@ class DemoSharedOrder {
   const DemoSharedOrder({
     required this.number,
     required this.purchaseId,
-    required this.saleId,
     required this.sentDaysAgo,
     required this.confirmedDaysAgo,
     required this.wantedInDays,
@@ -36,7 +35,7 @@ class DemoSharedOrder {
 
   /// Its number among the Atelier's orders of the year.
   final int number;
-  final String purchaseId, saleId;
+  final String purchaseId;
   final int sentDaysAgo, confirmedDaysAgo, wantedInDays;
   final List<DemoSharedLine> lines;
   final DemoSoldOtherwise sold;
@@ -58,7 +57,6 @@ class DemoSharedOrder {
 const demoCushionOrder = DemoSharedOrder(
   number: 7,
   purchaseId: 'demo-order-cushions',
-  saleId: 'kessler-order-cushions',
   sentDaysAgo: 6,
   confirmedDaysAgo: 5,
   changedDaysAgo: 1,
@@ -74,7 +72,6 @@ const demoCushionOrder = DemoSharedOrder(
 const demoBandOrder = DemoSharedOrder(
   number: 8,
   purchaseId: 'demo-order-bands',
-  saleId: 'kessler-order-bands',
   sentDaysAgo: 12,
   confirmedDaysAgo: 10,
   wantedInDays: 5,
@@ -129,7 +126,6 @@ void seedDemoSharedSalesOrders(FakeCustomerOrderRepository orders, DateTime now,
     final changed = o.changedDaysAgo;
     orders.seedConfirmed(
       demoFreelancerSpaceId,
-      id: o.saleId,
       subjectId: atelier,
       lines: changed == null ? otherwise : ordered,
       orderedOn: addCalendarDays(today, -o.confirmedDaysAgo),

@@ -101,7 +101,12 @@ class _DemoCounterparts {
   void _seedCushions() {
     final row = _joined(demoCushionOrder);
     _sentAt = _daysAgo(demoCushionOrder.changedDaysAgo!);
-    _shared.seedChange(row, CounterpartSide.seller, _saleTerms(demoCushionOrder), revision: demoCushionOrder.saleRevision);
+    _shared.seedChange(
+      row,
+      CounterpartSide.seller,
+      _saleTerms(demoCushionOrder),
+      revision: demoCushionOrder.saleRevision,
+    );
   }
 
   /// The exercise bands both have an order of, at two prices: the Atelier refused the one of Kessler Conseil, which refused
@@ -133,7 +138,7 @@ class _DemoCounterparts {
     return _shared.seedJoined(
       between: (seller: demoFreelancerSpaceId, buyer: demoFirstSpaceId),
       purchaseId: order.purchaseId,
-      saleId: order.saleId,
+      saleId: _saleOf(order).id,
       terms: demoPurchaseTerms(_purchaseOf(order)),
       matches: order.matches,
     );
@@ -143,13 +148,20 @@ class _DemoCounterparts {
   PurchaseOrder _purchaseOf(DemoSharedOrder order) =>
       _fixture.stores.at(DemoSpaceKey.home).orders.orders.byId(order.purchaseId)!;
 
+  /// Kessler Conseil's own document of [order], from its store, by its id and its number.
+  ({String id, String number}) _saleOf(DemoSharedOrder order) => demoCustomerOrders(
+    _fixture,
+    DemoSpaceKey.freelancer,
+  ).seededWithLine(demoFreelancerSpaceId, order.lines.first.saleId);
+
   /// What Kessler Conseil's own document of [order] states, from its store.
   CounterpartTerms _saleTerms(DemoSharedOrder order) {
     final sales = demoCustomerOrders(_fixture, DemoSpaceKey.freelancer);
+    final (:id, :number) = _saleOf(order);
     return demoSharedTerms(
-      sales.numberOf(demoFreelancerSpaceId, order.saleId) ?? '',
+      number,
       _currency(demoFreelancerSpaceId),
-      demoSoldLines(sales.linesInForce(demoFreelancerSpaceId, order.saleId)),
+      demoSoldLines(sales.linesInForce(demoFreelancerSpaceId, id)),
       wantedOn: addCalendarDays(order.wantedOn(_fixture.seededAt), order.sold.laterDays),
     );
   }
