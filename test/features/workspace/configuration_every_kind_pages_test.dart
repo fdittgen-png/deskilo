@@ -6,10 +6,12 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_configuration_fence.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
 import 'package:deskilo/features/workspace/domain/template_publication.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/configuration_refusals_dialog.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/deployment_preview_task.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/save_template_sheet.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/template_apply_sheet.dart';
@@ -94,6 +96,12 @@ Future<FakeWorkspaceRepository> _pumpApply(
   return workspace;
 }
 
+/// Taps the control with [key] and waits for what it opens.
+Future<void> _tap(WidgetTester tester, Key key) async {
+  await tester.tap(find.byKey(key));
+  await tester.pumpAndSettle();
+}
+
 /// A server that refuses the save because a text of the configuration names a person.
 class _RefusingSave extends FakeWorkspaceRepository {
   _RefusingSave(this.field);
@@ -156,6 +164,33 @@ void main() {
     expect(rows.single, {'row_key': 'r1', 'name': 'Yoga', 'active': false});
   });
 
+  testWidgets('after a restore the way beside a row leads to the page where it is completed', (tester) async {
+    String? chosen;
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          key: const ValueKey('open'),
+          onPressed: () async => chosen = await showConfigurationRefusals(
+            context,
+            const [
+              ConfigurationRefusal(entity: 'passes', code: ConfigurationRefusalCode.price, name: 'Month', field: 'price'),
+              ConfigurationRefusal(entity: 'services', code: ConfigurationRefusalCode.clash, name: 'Yoga'),
+            ],
+            ConfigurationOrigin.file,
+          ),
+          child: const Text('go'),
+        ),
+      ),
+      overrides: standardTestOverrides(),
+    );
+    await _tap(tester, const ValueKey('open'));
+    expect(find.text('Passes: Month'), findsOneWidget);
+    expect(find.byType(TextButton).evaluate().length, 3, reason: 'a row that stays has nothing to complete');
+    await _tap(tester, const ValueKey('configuration-left-open-/sessions/products'));
+    expect(chosen, Routes.sessionProducts);
+  });
+
   testWidgets('after the apply the classes without a teacher are named, with the way to the page', (tester) async {
     final localSetup = FakeLocalSetupRepository(
       needs: {
@@ -178,10 +213,8 @@ void main() {
       }),
       localSetup: localSetup,
     );
-    await tester.tap(find.byKey(const ValueKey('library-apply-confirm')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('library-apply-sensitive-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, const ValueKey('library-apply-confirm'));
+    await _tap(tester, const ValueKey('library-apply-sensitive-confirm'));
     expect(find.text('Still to be done here'), findsOneWidget);
     expect(find.text('Who teaches: Yoga'), findsOneWidget);
     expect(find.byKey(const ValueKey('configuration-left-open-/sessions/timetable')), findsOneWidget);
@@ -212,10 +245,8 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('Apply 2 changes'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('library-apply-confirm')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('library-apply-sensitive-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, const ValueKey('library-apply-confirm'));
+    await _tap(tester, const ValueKey('library-apply-sensitive-confirm'));
     expect(workspace.appliedTemplates.single.groups, containsAll(['space', 'pricing_credits']));
   });
 
@@ -243,8 +274,7 @@ void main() {
         ],
       }),
     );
-    await tester.tap(find.byKey(const ValueKey('library-apply-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, const ValueKey('library-apply-confirm'));
     final dialog = find.byKey(const Key('configurationRefusals'));
     expect(dialog, findsOneWidget);
     final said = tester
@@ -286,8 +316,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('save-template-name')), 'My studio');
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('save-template-confirm')));
-    await tester.pumpAndSettle();
+    await _tap(tester, const ValueKey('save-template-confirm'));
     final said = tester.widget<Text>(find.byKey(const ValueKey('save-template-names-a-person'))).data!;
     expect(said, contains('Services'));
     expect(said, contains('Description'));

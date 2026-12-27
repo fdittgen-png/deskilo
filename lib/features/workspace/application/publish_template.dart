@@ -11,6 +11,7 @@ import 'package:meta/meta.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 
+import '../domain/configuration_field.dart';
 import '../domain/template_publication.dart';
 import '../domain/workspace_template.dart';
 import '../providers/workspace_providers.dart';
@@ -30,16 +31,17 @@ const invitationTextsChoice = 'invitation_texts';
 bool isInvitationTextRefusal(Object error) =>
     '$error'.contains('invitation text still names');
 
-/// Where the save was refused because a text names a person or holds an address, a number or an account: the table and
-/// the field, or null when [error] is another failure.
-({String table, String field})? namesAPersonRefusal(Object error) {
+/// Where the text stands that names a person or holds an address, a number or an account, when the save was refused
+/// for it; null when [error] is another failure.
+ConfigurationTextPlace? namesAPersonRefusal(Object error) {
   final details = serverErrorDetails(error);
   if (serverErrorCode(error) != DkCode.dkg11 || details == null) return null;
   try {
     final r = JsonReader.of(jsonDecode(details), context: DkCode.dkg11);
-    final where = r.stringOr('field').split('.');
-    if (r.stringOrNull('reason') != 'names_a_person' || where.length != 2) return null;
-    return (table: where.first, field: where.last);
+    return switch (ConfigurationSaveRefusal.fromWire(r.stringOrNull('reason'))) {
+      ConfigurationSaveRefusal.namesAPerson => configurationTextPlace(r.stringOr('field')),
+      ConfigurationSaveRefusal.unknown => null,
+    };
   } on FormatException {
     // trace-exempt: a detail that is not our JSON is no hint, and the failure itself is told by the caller
     return null;

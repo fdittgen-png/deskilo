@@ -5,6 +5,7 @@
 import '../../../core/failure/problem_report.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/configuration_field.dart';
 import '../domain/configuration_refusal.dart';
 import '../domain/deployment.dart';
 import '../domain/template_preview.dart';
@@ -12,25 +13,26 @@ import 'business_kind_names.dart';
 import 'settings_labels.dart';
 import 'widgets/deployment_preview_task.dart';
 
-/// What the field [wire] of a configuration is called on the pages; one without a word of its own is "another detail".
-String configurationFieldName(AppLocalizations l10n, String wire) => switch (wire) {
-  'name' || 'label' || 'code' => l10n.servicesName,
-  'description' => l10n.servicesDescription,
-  'price' || 'price_cents' || 'price_minor' => l10n.servicesPrice,
-  'vat_rate' => l10n.vatServiceRate,
-  'duration_minutes' => l10n.planDurationLabel,
-  'capacity' || 'usual_capacity' || 'session_max_places' => l10n.sessionTimetableCapacity,
-  'activity' || 'activities' => l10n.deployEntityActivities,
-  'service' => l10n.servicesTitle,
-  'rooms' => l10n.setupStepTitleSessionRooms,
-  'sessions' => l10n.sessionProductSessions,
-  'covers' => l10n.configurationFieldCovers,
-  _ => l10n.configurationFieldOther,
+/// What [field] is called on the pages; one without a word of its own is "another detail".
+String _fieldName(AppLocalizations l10n, ConfigurationField field) => switch (field) {
+  ConfigurationField.name => l10n.servicesName,
+  ConfigurationField.description => l10n.servicesDescription,
+  ConfigurationField.price => l10n.servicesPrice,
+  ConfigurationField.vatRate => l10n.vatServiceRate,
+  ConfigurationField.duration => l10n.planDurationLabel,
+  ConfigurationField.places => l10n.sessionTimetableCapacity,
+  ConfigurationField.activity => l10n.deployEntityActivities,
+  ConfigurationField.service => l10n.servicesTitle,
+  ConfigurationField.rooms => l10n.setupStepTitleSessionRooms,
+  ConfigurationField.sessions => l10n.sessionProductSessions,
+  ConfigurationField.covers => l10n.configurationFieldCovers,
+  ConfigurationField.tags => l10n.librarySaveTags,
+  ConfigurationField.unknown => l10n.configurationFieldOther,
 };
 
 /// The name a person knows for the row [name] of the part [entity]: a setting and a kind of business have words of
 /// their own, any other row carries its name.
-String configurationRowName(AppLocalizations l10n, String entity, String name) =>
+String _rowName(AppLocalizations l10n, String entity, String name) =>
     switch (DeploymentEntity.fromWire(entity)) {
       DeploymentEntity.businessKinds => businessKindLabel(l10n, name) ?? name,
       DeploymentEntity.businessSettings => settingLabel(l10n, name),
@@ -40,13 +42,13 @@ String configurationRowName(AppLocalizations l10n, String entity, String name) =
 /// The sentence for a row that asks for a look before the configuration is applied.
 String configurationRowSentence(AppLocalizations l10n, TemplateRowNote note) {
   final part = deploymentEntityName(l10n, note.entity);
-  final name = configurationRowName(l10n, note.entity, note.name);
+  final name = _rowName(l10n, note.entity, note.name);
   return switch (note.reason) {
     TemplateRowReason.clash => l10n.configurationRowClash(part, name),
     TemplateRowReason.changedHere => l10n.configurationRowChangedHere(
       part,
       name,
-      {for (final f in note.fields) configurationFieldName(l10n, f)}.join(', '),
+      {for (final f in note.fields) _fieldName(l10n, ConfigurationField.fromWire(f))}.join(', '),
     ),
     TemplateRowReason.keptHere => l10n.configurationRowKeptHere(part),
     TemplateRowReason.unknown => l10n.configurationRowOther(part, name),
@@ -91,9 +93,9 @@ List<({String text, String? route})> configurationLeftRows(AppLocalizations l10n
   for (final r in refused) {
     final rows = names.putIfAbsent(r.entity, () => {});
     if (r.name.isEmpty || r.entity == DeploymentEntity.setupAnswers.wire) continue;
-    final name = configurationRowName(l10n, r.entity, r.name);
+    final name = _rowName(l10n, r.entity, r.name);
     final onlyField = r.code == ConfigurationRefusalCode.changedHere || r.code == ConfigurationRefusalCode.unlinked;
-    rows.add(onlyField && r.field.isNotEmpty ? '$name (${configurationFieldName(l10n, r.field)})' : name);
+    rows.add(onlyField && r.field.isNotEmpty ? '$name (${_fieldName(l10n, ConfigurationField.fromWire(r.field))})' : name);
   }
   return [
     for (final MapEntry(key: entity, value: rows) in names.entries)
@@ -104,22 +106,16 @@ List<({String text, String? route})> configurationLeftRows(AppLocalizations l10n
   ];
 }
 
-/// Where a save was refused for a name, an address, a number or an account: [table] and [field] as the server names
-/// them, in the words of the sheet for its own fields and of the part for a row.
-String configurationNamesAPerson(AppLocalizations l10n, ({String table, String field}) where) {
-  if (where.table == 'template') {
-    return l10n.configurationNamesAPersonHere(switch (where.field) {
-      'name' => l10n.librarySaveName,
-      'tags' => l10n.librarySaveTags,
-      _ => l10n.librarySaveDescription,
-    });
+/// Where a save was refused for a name, an address, a number or an account: in the words of the sheet for its own
+/// fields, and with the part for a row.
+String configurationNamesAPerson(AppLocalizations l10n, ConfigurationTextPlace where) {
+  final part = where.part;
+  if (part != null) {
+    return l10n.configurationNamesAPerson(deploymentEntityName(l10n, part.wire), _fieldName(l10n, where.field));
   }
-  final part = switch (where.table) {
-    'workspace_units' => DeploymentEntity.units.wire,
-    'session_rooms' => DeploymentEntity.classRooms.wire,
-    'service_categories' => DeploymentEntity.activities.wire,
-    'session_entitlement_products' => DeploymentEntity.passes.wire,
-    final table => table,
-  };
-  return l10n.configurationNamesAPerson(deploymentEntityName(l10n, part), configurationFieldName(l10n, where.field));
+  return l10n.configurationNamesAPersonHere(switch (where.field) {
+    ConfigurationField.name => l10n.librarySaveName,
+    ConfigurationField.description => l10n.librarySaveDescription,
+    final field => _fieldName(l10n, field),
+  });
 }

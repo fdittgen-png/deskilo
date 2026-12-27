@@ -14,6 +14,7 @@ import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/publish_template.dart';
+import '../../domain/configuration_field.dart';
 import '../../domain/invitation_message.dart';
 import '../../domain/template_preview.dart';
 import '../../domain/template_publication.dart';
@@ -64,7 +65,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
   var _wordingRefused = false;
 
   /// The text that names a person, as the last refused save told it.
-  ({String table, String field})? _namesAPerson;
+  ConfigurationTextPlace? _namesAPerson;
   // #1658 — one request per opened sheet: a retry after a lost response
   // is the same publication, never a second version.
   late final String _requestId = newRequestId();

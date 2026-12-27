@@ -226,6 +226,9 @@ class TemplatePreview {
   }
 }
 
+/// What stands here and what would stand here after the apply, as [item] of the change set says it.
+({Object? before, Object? after}) _sides(Map<Object?, Object?> item) => (before: item['before'], after: item['after']);
+
 /// What [item] says about a row that asks for a look; null for one that simply arrives.
 TemplateRowNote? _noteOf(Object? item) {
   if (item is! Map) return null;
@@ -243,8 +246,8 @@ TemplateRowNote? _noteOf(Object? item) {
 bool _staysWhole(Object? item) {
   final note = _noteOf(item);
   if (item is! Map || note == null || note.reason == TemplateRowReason.unknown) return false;
-  final json = JsonReader.of(item, context: 'template_preview_item').json;
-  return jsonEncode(json['before']) == jsonEncode(json['after']);
+  final (:before, :after) = _sides(item);
+  return jsonEncode(before) == jsonEncode(after);
 }
 
 /// The flips a group's items announce for `feature_flags`, or nothing.
@@ -257,8 +260,9 @@ Map<String, bool> featureChangesOf(List<dynamic>? items) {
   final out = <String, bool>{};
   for (final item in items ?? const <Object?>[]) {
     if (item is! Map || item['key'] != 'feature_flags') continue;
-    final before = resolveEnabledFeatures(_flagMap(item['before']));
-    final after = resolveEnabledFeatures(_flagMap(item['after']));
+    final sides = _sides(item);
+    final before = resolveEnabledFeatures(_flagMap(sides.before));
+    final after = resolveEnabledFeatures(_flagMap(sides.after));
     for (final f in WorkspaceFeature.values) {
       final was = before.contains(f);
       final will = after.contains(f);

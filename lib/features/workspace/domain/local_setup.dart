@@ -76,23 +76,23 @@ class LocalSlot {
   /// One slot as the server sends it; a slot this app does not name is [LocalSlotKind.unknown].
   factory LocalSlot._fromJson(Map<Object?, Object?> json) {
     final r = JsonReader.of(json, context: 'local_slot');
-    final kind = _kinds[json['slot']] ?? LocalSlotKind.unknown;
+    final kind = _kinds[r.stringOrNull('slot')] ?? LocalSlotKind.unknown;
     return LocalSlot(
       kind: kind,
-      required: json['required'] != false,
-      route: _routeOf(kind, json['route']),
+      required: r.boolOr('required', fallback: true),
+      route: _routeOf(kind, r.stringOrNull('route')),
       filled: json['filled'] is bool ? json['filled'] as bool : null,
-      eventType: json['event_type'] is String ? json['event_type'] as String : null,
+      eventType: r.stringOrNull('event_type'),
       names: [for (final n in r.list('names')) ?n?.toString()],
-      currency: json['currency'] is String ? json['currency'] as String : '',
+      currency: r.stringOr('currency'),
     );
   }
 
   /// Where [kind] is filled in. The server names the services page for a teacher, but who gives a class is chosen in
   /// the timetable; for the rest its [route] stands, and the settings where it is none.
-  static String _routeOf(LocalSlotKind kind, Object? route) {
+  static String _routeOf(LocalSlotKind kind, String? route) {
     if (kind == LocalSlotKind.classTeacher) return '/sessions/timetable';
-    return route is String && route.startsWith('/') ? route : '/settings';
+    return route != null && route.startsWith('/') ? route : '/settings';
   }
 
   /// The slots in the server's answer [json], in its order.
