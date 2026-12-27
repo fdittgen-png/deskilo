@@ -396,6 +396,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
 - El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
 - Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
+- Una empresa aparece en un cuadrado de esquinas redondeadas, una persona en un círculo. Una empresa de otro servidor muestra solo las primeras letras de su nombre, nunca su imagen (véase [Icono de la empresa](#icono-de-la-empresa)).
 
 **Véase también:** [Mantener sus lugares en orden](#mantener-sus-lugares-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 
@@ -5886,6 +5887,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 - **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
 - **Asociación** es para un club, una asociación o una cooperativa. Mantiene los lugares desactivados y propone una cuota por socio, las facturas, las compras, los mensajes, los documentos y los eventos. Un gasto o un pago espera una decisión; quien está solo decide solo.
 - Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.
+- La misma sección tiene la línea **Icono de la empresa**, una imagen o unas letras que acompañan a su nombre: véase [Icono de la empresa](#icono-de-la-empresa).
 
 **Véase también:** [Funciones](#activar-o-desactivar-procesos-enteros)
 
@@ -7038,7 +7040,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 - En **Colores de las salas** puede añadir hasta ocho colores propios para las salas del plano.
 - La marca DesKilo, los colores de los estados de los asientos y la franja que dice si un espacio es real o de prueba nunca se modifican.
 
-**Véase también:** [Motivo](#motivo) · [Símbolo y emblema](#símbolo-y-emblema)
+**Véase también:** [Motivo](#motivo) · [Icono de la empresa](#icono-de-la-empresa)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motivo
@@ -7062,27 +7064,32 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 **Véase también:** [Colores](#colores)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Símbolo y emblema
+### Icono de la empresa
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Usted quiere una pequeña marca que represente al espacio: letras sobre un color, o su propio logotipo.
+Usted quiere que se vea de un vistazo de qué empresa se trata. Cada empresa tiene un solo icono: su imagen, o una o dos letras sobre un color, o, mientras no se elige nada, las primeras letras de su nombre.
 
-<p><img src="images/user-workspace-settings-colours--branding.es.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.es.bc048e278.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Colores](https://fdittgen-png.github.io/deskilo/#/settings/colours) y vaya a **Símbolo**.
-2. Escriba una o dos **Letras**, elija un color y toque **Guardar**.
-3. En **Emblema**, toque **Elegir una imagen** para añadir su logotipo. **Quitar** lo retira.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sección **Negocio**, y toque **Icono de la empresa**. El paso **Nombre, país y zona horaria** de la [guía de configuración](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación) tiene la misma línea, y [Colores](https://fdittgen-png.github.io/deskilo/#/settings/colours) ofrece la misma elección más abajo.
+2. Para una imagen, vaya a **Imagen**, toque **Elegir una imagen** y tome un logotipo o una foto.
+3. Se abre **Elegir el cuadrado**. Arrastre la imagen o muévala con las flechas, y cambie el **Tamaño de la imagen**, hasta que el cuadrado contenga lo importante. Para un logotipo ancho, active **Mostrar la imagen entera, con espacio alrededor**. Debajo ve el icono en tres tamaños, en **Claro** y en **Oscuro**. Toque **Usar esta imagen**.
+4. Para unas letras, escriba una o dos en **Letras**, toque un color y después **Guardar**.
+5. **Quitar** retira la imagen o las letras. **Listo** cierra el formulario.
+
+<p><img src="images/user-workspace-settings-branding-square.es.bc048e278.jpg" width="280"></p>
 
 **Conviene saber**
 
-- Las letras sobre un color son únicas en un espacio. Si otro espacio ya tiene las mismas, la app le pide cambiar el color o las letras.
-- El emblema se muestra bajo el nombre de la app en el menú y mientras alguien abre este espacio. Se redibuja con un máximo de 512 píxeles de ancho, y los datos propios de la foto, como dónde se tomó, no se conservan.
-- El emblema nunca sustituye al logotipo de DesKilo.
+- La imagen va antes que las letras, y las letras van antes que las primeras letras del nombre. Puede elegir ambas: una vez quitada la imagen, vuelven sus letras.
+- El icono acompaña al nombre en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces), donde pasa de una empresa a otra, en los mensajes, y junto a las reservas, las fechas y las clases. El menú muestra también la imagen bajo el nombre de la empresa. Nunca sustituye al logotipo de DesKilo.
+- Una empresa es siempre un cuadrado de esquinas redondeadas, una persona es un círculo. El icono ayuda a distinguir las empresas; no prueba nada sobre quién es una empresa.
+- Dos empresas nunca tienen las mismas letras sobre el mismo color: la app pide entonces otras. Quien no pertenece a la empresa ve solo las primeras letras de su nombre. Los datos propios de una foto, como dónde se tomó, no se conservan.
 
-**Véase también:** [Colores](#colores)
+**Véase también:** [Colores](#colores) · [Mis lugares](#yo-su-día-y-sus-lugares)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Transparencia de mesas

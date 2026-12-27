@@ -426,12 +426,51 @@
     {
      "id": "pattern",
      "from": "@coloursPatternTitle",
-     "to": "@symbolTitle"
+     "to": "@emblemTitle"
+    }
+   ]
+  },
+  {
+   "id": "user-workspace-settings-branding",
+   "persona": "owner",
+   "shows": "the form of the icon of a business: its picture, then its letters and their colour",
+   "cut": {
+    "from": "@businessIconTitle",
+    "below": "@commonDone"
+   },
+   "steps": [
+    {
+     "hash": "#/workspace-settings?section=business",
+     "wait": 5000
     },
     {
-     "id": "branding",
-     "from": "@symbolTitle",
-     "below": "@coloursLogoHint"
+     "click": "@businessIconTitle",
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "id": "user-workspace-settings-branding-square",
+   "persona": "owner",
+   "shows": "the sheet that sets the square of a chosen picture, with the icon in three sizes, light and dark",
+   "cut": {
+    "from": "@pictureSectionTitle",
+    "below": "@pictureSectionUse"
+   },
+   "steps": [
+    {
+     "hash": "#/workspace-settings?section=business",
+     "wait": 5000
+    },
+    {
+     "click": "@businessIconTitle",
+     "wait": 2500
+    },
+    {
+     "file": [
+      "@emblemChoose",
+      "tool/guide_shots/files/market-stall.png"
+     ]
     }
    ]
   },

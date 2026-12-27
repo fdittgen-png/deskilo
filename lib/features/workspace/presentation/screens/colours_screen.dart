@@ -24,10 +24,9 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../application/workspace_colours.dart';
 import '../../domain/workspace_branding.dart';
 import '../../providers/workspace_providers.dart';
-import '../widgets/emblem_editor.dart';
+import '../widgets/business_icon_tile.dart';
 import '../widgets/office_palette_editor.dart';
 import '../widgets/pattern_picker.dart';
-import '../widgets/symbol_editor.dart';
 
 /// Colours an owner can reach in one tap. Not a restriction — the field
 /// takes any `#RRGGBB` — but a colour wheel answers "which of the
@@ -289,9 +288,7 @@ class _ColoursScreenState extends ConsumerState<ColoursScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           if (workspace != null) ...[
-            SymbolEditor(workspaceId: workspace.id),
-            const SizedBox(height: AppSpacing.lg),
-            EmblemEditor(workspaceId: workspace.id),
+            BusinessIconEditor(workspaceId: workspace.id),
             Text(
               l10n.coloursLogoHint,
               key: const ValueKey('colours-logo-hint'),

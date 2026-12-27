@@ -13,6 +13,7 @@ import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../domain/messenger.dart';
 import '../../domain/public_workspace.dart';
 import '../../providers/messenger_providers.dart';
@@ -125,7 +126,7 @@ class _InquirySheetState extends ConsumerState<_InquirySheet> {
     return MeSheet(
       key: const ValueKey('inquiry-sheet'),
       title: l10n.messengerWriteToHosts,
-      face: MeFace.business(name, hue: hue),
+      face: BusinessFace(id: widget.workspace.id, name: name, here: false),
       about: Text(name),
       closeKey: const ValueKey('inquiry-sheet-close'),
       button: hosts.isEmpty ? null : _message(l10n),

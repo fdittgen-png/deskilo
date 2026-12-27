@@ -375,6 +375,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 - Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
 - Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.
+- Une entreprise figure dans un carré aux coins arrondis, une personne dans un cercle. Une entreprise d’un autre serveur ne montre que les premières lettres de son nom, jamais son image (voir [Icône de l’entreprise](help:user.workspace.settings.branding)).
 
 **Voir aussi:** [Mettre de l'ordre dans vos lieux](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 
@@ -5618,6 +5619,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 - **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - **Association** est pour un club, une association ou une coopérative. Elle garde les lieux désactivés et propose une cotisation par membre, les factures, les achats, les messages, les documents et les événements. Une dépense ou un paiement attend une décision ; qui est seul décide seul.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
+- La même rubrique a la ligne **Icône de l’entreprise**, une image ou des lettres qui accompagnent son nom : voir [Icône de l’entreprise](help:user.workspace.settings.branding).
 
 **Voir aussi:** [Fonctions](help:user.features.processes)
 
@@ -6718,7 +6720,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 - Sous **Couleurs des salles**, vous pouvez ajouter jusqu'à huit couleurs à vous pour les pièces du plan.
 - Le logo DesKilo, les couleurs des états des places et le bandeau qui dit si un espace est réel ou de test ne sont jamais modifiés.
 
-**Voir aussi:** [Motif](help:user.workspace.settings.pattern) · [Symbole et emblème](help:user.workspace.settings.branding)
+**Voir aussi:** [Motif](help:user.workspace.settings.pattern) · [Icône de l’entreprise](help:user.workspace.settings.branding)
 
 ### Motif
 
@@ -6740,27 +6742,32 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
 
-### Symbole et emblème
+### Icône de l’entreprise
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez une petite marque qui représente l'espace : des lettres sur une couleur, ou votre propre logo.
+Vous voulez que l’on voie d’un coup d’œil de quelle entreprise il s’agit. Chaque entreprise a une seule icône : son image, ou une ou deux lettres sur une couleur, ou, tant que rien n’est choisi, les premières lettres de son nom.
 
-![](assets/help/images/user-workspace-settings-colours--branding.fr.b254ff59b.jpg)
+![](assets/help/images/user-workspace-settings-branding.fr.bc048e278.jpg)
 
 **Étapes**
 
-1. Ouvrez [Couleurs](app:/settings/colours) et allez à **Symbole**.
-2. Saisissez une ou deux **Lettres**, choisissez une couleur et touchez **Enregistrer**.
-3. Sous **Emblème**, touchez **Choisir une image** pour ajouter votre logo. **Retirer** l'enlève.
+1. Ouvrez [Espace](app:/workspace-settings?section=business), rubrique **Activité**, et touchez **Icône de l’entreprise**. L’étape **Nom, pays et fuseau horaire** du [guide de mise en place](help:user.start.questionnaire) a la même ligne, et [Couleurs](app:/settings/colours) propose le même choix plus bas.
+2. Pour une image, allez à **Image**, touchez **Choisir une image** et prenez un logo ou une photo.
+3. **Choisir le carré** s’ouvre. Faites glisser l’image ou déplacez-la avec les flèches, et changez la **Taille de l’image**, jusqu’à ce que le carré contienne l’essentiel. Pour un logo large, activez **Montrer l’image entière, avec de l’espace autour**. En dessous, vous voyez l’icône en trois tailles, en **Clair** et en **Sombre**. Touchez **Utiliser cette image**.
+4. Pour des lettres, saisissez-en une ou deux sous **Lettres**, touchez une couleur, puis **Enregistrer**.
+5. **Retirer** enlève l’image ou les lettres. **Terminé** ferme le formulaire.
+
+![](assets/help/images/user-workspace-settings-branding-square.fr.bc048e278.jpg)
 
 **Bon à savoir**
 
-- Les lettres sur une couleur sont uniques pour un espace. Si un autre espace a déjà les mêmes, l'application vous demande de changer la couleur ou les lettres.
-- L'emblème s'affiche sous le nom de l'application dans le menu, et pendant que l'on ouvre cet espace. Il est redessiné à 512 pixels de large au plus, et les détails propres à la photo, comme le lieu de la prise de vue, ne sont pas conservés.
-- L'emblème ne remplace jamais le logo DesKilo.
+- L’image passe avant les lettres, et les lettres passent avant les premières lettres du nom. Vous pouvez choisir les deux : une fois l’image retirée, vos lettres reviennent.
+- L’icône accompagne le nom dans [Mes lieux](app:/me/spaces), là où vous passez d’une entreprise à l’autre, dans les messages, et à côté des réservations, des dates et des cours. Le menu montre aussi l’image sous le nom de l’entreprise. Elle ne remplace jamais le logo DesKilo.
+- Une entreprise est toujours un carré aux coins arrondis, une personne un cercle. L’icône aide à distinguer les entreprises ; elle ne prouve rien sur l’identité d’une entreprise.
+- Deux entreprises n’ont jamais les mêmes lettres sur la même couleur : l’application en demande alors d’autres. Qui ne fait pas partie de l’entreprise ne voit que les premières lettres de son nom. Les détails propres à une photo, comme le lieu de la prise de vue, ne sont pas conservés.
 
-**Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
+**Voir aussi:** [Couleurs](help:user.workspace.settings.colours) · [Mes lieux](help:user.me.home)
 
 ### Transparence des tables
 
@@ -10891,6 +10898,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 - L’application liste de nombreux pays, mais l’émission de factures dans DesKilo fonctionne pour les États membres de l’Union européenne, le Royaume-Uni, la Suisse et le Canada. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d’abord être ouverte pour votre entreprise. Ailleurs, vous gardez les relevés ici et émettez les factures en dehors de l’application.
 - Ce que chaque pays permet dans cette version, opération par opération (déclaration de TVA, factures électroniques, la caisse), figure dans le [tableau de couverture par pays](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Un site dans un autre pays avec la devise de l’espace reste un site de cet espace ; une autre devise en fait une maison, une entreprise à part entière avec les règles de son pays : utilisez **Ajouter une maison à l’étranger** (voir [Organisation](help:user.workspace.settings.organisation)).
 - La langue de l’espace n’est pas la langue de votre propre application, qui se trouve dans vos réglages personnels.
+- L’étape **Nom, pays et fuseau horaire** du guide de mise en place propose aussi l’**Icône de l’entreprise**. Vous pouvez la laisser pour plus tard : d’ici là, les premières lettres du nom s’affichent. Voir [Icône de l’entreprise](help:user.workspace.settings.branding).
 
 **Voir aussi :** [Pays](help:user.workspace.settings.country) · [Devise et fuseau horaire](help:user.workspace.settings.currency-timezone) · [Langue de l’espace](help:user.workspace.settings.language)
 
