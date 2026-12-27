@@ -23,6 +23,7 @@ import 'data/demo_customer_to_member.dart';
 import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
 import 'data/demo_record_joinings.dart';
+import 'data/demo_record_numbers.dart';
 import 'data/demo_sessions.dart' show demoDeskHoldingsOf;
 import 'data/demo_workspace_domain.dart';
 import 'data/einvoice_inbox_repository.dart';
@@ -739,6 +740,8 @@ DemoRecordJoinings _spaceRecordJoinings(
       final party = customers.of(workspaceId).where((p) => p.subjectId == goes).firstOrNull;
       if (party != null) space.workspaces.memberNames = {...space.workspaces.memberNames, goes: party.displayName};
     },
+    billed: (workspaceId, id) => customers.of(workspaceId).any((p) => p.subjectId == id),
+    enter: (workspaceId, id, numbers) => demoEnterNumbers(space.workspaces, customers, workspaceId, id, numbers),
     me: space.workspaces.myMember.id,
     // both rights are needed, so each is asked for by itself
     guard: (id) {
@@ -750,17 +753,10 @@ DemoRecordJoinings _spaceRecordJoinings(
       final member = [space.workspaces.myMember, ...space.workspaces.otherMembers].where((m) => m.id == id).firstOrNull;
       final party = customers.of(workspaceId).where((p) => p.subjectId == id).firstOrNull;
       if (member == null && party == null) return null;
-      final d = party?.draft;
       return (
         number: member?.memberNumber ??
             _customerNumber(space.workspaces, customers.of(workspaceId).map((p) => p.subjectId), id),
-        fields: {
-          if (d != null) ...{
-            'first_name': d.firstName, 'last_name': d.lastName, 'company': d.company, 'street': d.street,
-            'postal_code': d.postalCode, 'city': d.city, 'country_code': d.countryCode, 'vat_id': d.vatId,
-            'legal_id': d.legalId, 'email': d.email, 'phone': d.phone,
-          },
-        },
+        fields: demoJoinFields(party?.draft, space.workspaces.keptFields(id)),
         moves: const {},
         pastClasses: book.pastClassesOf(id),
         invoices: space.money.invoices.where((i) => i.memberId == id).length,

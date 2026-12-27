@@ -18721,7 +18721,7 @@ abstract class AppLocalizations {
   /// Shown as the text in privacy policy (core).
   ///
   /// In en, this message translates to:
-  /// **'As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes with your last space. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.'**
+  /// **'As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes when nothing else of yours needs it. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.'**
   String get consentRetentionBody;
 
   /// Shown as the text in privacy policy (core).
@@ -29565,6 +29565,42 @@ abstract class AppLocalizations {
   /// **'What erasing does here'**
   String get erasurePreviewTitle;
 
+  /// Before erasing: said under the reasons why the profile stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The profile is cleared when you erase your data in your last business and nothing else needs it.'**
+  String get erasureProfileCleared;
+
+  /// Before erasing: why the profile stays; the business is not named, since the person may not be in it.
+  ///
+  /// In en, this message translates to:
+  /// **'You were given access to invoices.'**
+  String get erasureProfileInvoices;
+
+  /// Before erasing: why the profile stays; business is the name of another business of the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a member of {business}.'**
+  String erasureProfileMember(String business);
+
+  /// Before erasing: why the profile stays, for a reason this app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else of yours needs it.'**
+  String get erasureProfileOther;
+
+  /// Before erasing: why the profile stays; business is the name of another business of the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership of {business} is paused.'**
+  String erasureProfilePaused(String business);
+
+  /// Before erasing: why the profile stays; the business is not named, since the person is not in it.
+  ///
+  /// In en, this message translates to:
+  /// **'A request of yours to join a business waits for its answer.'**
+  String get erasureProfileRequest;
+
   /// an erasure preview: the absences of the person, which go
   ///
   /// In en, this message translates to:
@@ -29628,7 +29664,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreMessages
   ///
   /// In en, this message translates to:
-  /// **'Messages you sent'**
+  /// **'Messages you sent in this business'**
   String get erasureStoreMessages;
 
   /// #1915 rights requests: erasureStoreOpenBookings
@@ -29652,7 +29688,7 @@ abstract class AppLocalizations {
   /// #1915 rights requests: erasureStoreProfile
   ///
   /// In en, this message translates to:
-  /// **'Your profile (when this is your last business)'**
+  /// **'Your profile: name, contact details, address, birthday, numbers and photo'**
   String get erasureStoreProfile;
 
   /// #1241 a request that never reached the server — the attempt was not made, which is a different thing from a failure
@@ -39696,6 +39732,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.'**
   String get handoverTaxPlaceWarning;
+
+  /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.'**
+  String heldClassesNoEngagement(String teacher);
 
   /// Shown when no class was held in the month chosen.
   ///
@@ -63097,6 +63139,48 @@ abstract class AppLocalizations {
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
 
+  /// The field for the first day whose hours are shared.
+  ///
+  /// In en, this message translates to:
+  /// **'First shared day'**
+  String get partyLinkHoursDay;
+
+  /// Under the switch that shares a teacher's hours: the first day entered is later than today at the business.
+  ///
+  /// In en, this message translates to:
+  /// **'That day has not come yet. Nothing was saved.'**
+  String get partyLinkHoursDayAhead;
+
+  /// On a teacher's link whose hours are shared: no engagement of the teacher names a supplier, so the business reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.'**
+  String partyLinkHoursNoEngagement(String business);
+
+  /// On a teacher's link whose hours are shared: the supplier in the engagement is not linked with the business, so it reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.'**
+  String partyLinkHoursNoSupplierLink(String business);
+
+  /// Under the switch that shares a teacher's hours, and beside a teacher's classes: the first day whose hours are shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared from {date} on'**
+  String partyLinkHoursSince(String date);
+
+  /// The button that leads from the link to the engagements of the teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the engagements'**
+  String get partyLinkHoursToEngagements;
+
+  /// The button that leads from the link to the suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get partyLinkHoursToSuppliers;
+
   /// Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code.
   ///
   /// In en, this message translates to:
@@ -67850,7 +67934,7 @@ abstract class AppLocalizations {
   /// #719 - privacy & data
   ///
   /// In en, this message translates to:
-  /// **'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
+  /// **'Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
   String get privacyEraseHint;
 
   /// Privacy & data: the row that leaves one business and erases the person's data there; business is its name.
@@ -75184,6 +75268,12 @@ abstract class AppLocalizations {
   /// **'If somebody was given access to the invoices of {name}, that access ends.'**
   String recordJoinAccessEnds(String name);
 
+  /// What happens on a joining: numbers that are not taken over because the record that stays has an account; fields are their names, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays with the record that goes: {fields}. The one that stays has a sign-in, and only that person fills in their profile.'**
+  String recordJoinApart(String fields);
+
   /// a record changed while the page was open; the page was read again
   ///
   /// In en, this message translates to:
@@ -75439,7 +75529,7 @@ abstract class AppLocalizations {
   /// why two records cannot be joined and what can be done: the reason the server names details_not_seen
   ///
   /// In en, this message translates to:
-  /// **'You do not see all the details that must be compared. Ask somebody who sees both records in full.'**
+  /// **'You do not see all the details that must be compared. Ask an owner, or somebody who sees both records in full.'**
   String get recordJoinReasonDetailsNotSeen;
 
   /// why two records cannot be joined and what can be done: the reason the server names hire_open
@@ -75573,6 +75663,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by name or number'**
   String get recordJoinSearch;
+
+  /// What happens on a joining: the numbers the record that stays takes over; fields are their names, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over from the record that goes, because the one that stays has none: {fields}.'**
+  String recordJoinTakes(String fields);
 
   /// title of the page that shows two records side by side before they are joined
   ///

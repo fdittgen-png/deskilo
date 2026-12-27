@@ -20,7 +20,6 @@ import '../../../../core/trace/server_answer_text.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/form_commit_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/supplier_commands.dart';
@@ -34,6 +33,7 @@ import 'billing_party_link_texts.dart';
 import 'link_auto_accept_row.dart';
 import 'linked_business_details.dart';
 import 'linked_business_write.dart';
+import 'shared_hours_row.dart';
 
 /// Where [live] stands, in words; the business has an invented name while the app is being filmed.
 String _liveText(BuildContext context, WidgetRef ref, PartyLink live) => liveLinkText(
@@ -126,6 +126,11 @@ class PartyLinkCard extends ConsumerWidget {
               region: mine.subdivision,
               onUse: (taken) => _useTheirs(context, ref, mine, taken),
             ),
+          ),
+        if (live case final PartyLink link when link.hoursMissing != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.sm),
+            child: SharedHoursMissing(link: link),
           ),
         if (kind == PartyLinkKind.supplier)
           Padding(
@@ -226,15 +231,6 @@ class _PartyLinkTaskState extends ConsumerState<_PartyLinkTask> {
     await _busyWith<void>(() => ref.read(partyLinkCommandProvider).revoke(link.id));
   }
 
-  /// #4690 step 4 -- the host shares (or withdraws) a teacher's classes held with the teacher's business.
-  /// #4795 -- saved the moment the switch changes: null when saved, else the sentence shown under the switch.
-  Future<String?> _shareHours(PartyLink link, {required bool share}) async {
-    final l10n = context.l10n;
-    final outcome = await ref.read(partyLinkCommandProvider).shareHours(link.id, share: share);
-    ref.invalidate(partyLinksProvider(_key));
-    return billingPartyLinkProblemText<void>(l10n, outcome);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -274,11 +270,12 @@ class _PartyLinkTaskState extends ConsumerState<_PartyLinkTask> {
                   ),
                   // #4690 step 4 -- a teacher's classes held, read by their business only when the host says so
                   if (live.kind == PartyLinkKind.teacher && live.state == BillingPartyLinkState.confirmed)
-                    AppCommitSwitchRow(
-                      key: const ValueKey('party-link-share-hours'),
-                      title: l10n.partyLinkShareHours(live.business),
-                      value: live.hoursShared,
-                      onCommit: _busy ? null : (share) => _shareHours(live, share: share),
+                    SharedHoursRow(
+                      workspaceId: widget.workspaceId,
+                      link: live,
+                      enabled: !_busy,
+                      // the engagements stand on the teacher's record under this task
+                      onEngagements: () => Navigator.of(context).maybePop(),
                     ),
                   if (live.kind == PartyLinkKind.supplier && live.state == BillingPartyLinkState.confirmed)
                     LinkAutoAcceptRow(

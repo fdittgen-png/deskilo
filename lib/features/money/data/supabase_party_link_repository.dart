@@ -13,6 +13,9 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
 
   final SupabaseClient _client;
 
+  /// The calendar day under [key]; null when the server does not say it.
+  static DateTime? _dayOrNull(JsonReader r, String key) => DateTime.tryParse(r.stringOrNull(key) ?? '');
+
   static PartyLink _linkOf(JsonReader r) => PartyLink(
     id: r.string('link_id'),
     kind: PartyLinkKind.fromWire(r.stringOrNull('subject_kind')),
@@ -24,6 +27,8 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
     revokedAt: r.dateTimeOrNull('revoked_at'),
     business: r.stringOr('business'),
     hoursShared: r.boolOr('hours_shared', fallback: false),
+    hoursSharedFrom: _dayOrNull(r, 'hours_shared_from'),
+    hoursMissing: HoursMissing.fromWire(r.stringOrNull('hours_missing')),
     autoAccept: LinkAutoAccept.of(r),
   );
 
@@ -90,12 +95,17 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
   Future<void> revoke(String linkId) => _client.rpc<Object?>('revoke_party_link_v1', params: {'p_link_id': linkId});
 
   @override
-  Future<void> shareHours(String linkId, {required bool share}) =>
-      _client.rpc<Object?>('share_party_link_hours_v1', params: {'p_link_id': linkId, 'p_share': share});
+  Future<void> shareHours(String linkId, {required bool share, DateTime? from}) => _client.rpc<Object?>(
+    'share_party_link_hours_v1',
+    // the day only when one is named: the server decides the first day of a new share
+    params: {'p_link_id': linkId, 'p_share': share, if (from != null) 'p_from': isoDay(from)},
+  );
 
   static TeacherHours _hoursOf(JsonReader r) => TeacherHours(
     linkId: r.string('link_id'),
     teacher: r.stringOr('teacher'),
+    sharedFrom: _dayOrNull(r, 'shared_from'),
+    engagementMissing: r.stringOrNull('missing') != null,
     classes: r.objects(
       'classes',
       (c) => (

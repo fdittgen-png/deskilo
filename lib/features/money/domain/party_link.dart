@@ -26,6 +26,22 @@ enum PartyLinkKind {
   static PartyLinkKind fromWire(Object? word) => word == 'supplier' ? supplier : teacher;
 }
 
+/// What a shared teacher still needs at the host before any hour belongs to the linked business.
+enum HoursMissing {
+  /// No engagement of the teacher names a supplier.
+  engagement,
+
+  /// The supplier in the teacher's engagement is not linked with that business.
+  supplierLink;
+
+  /// The word of the server; null when nothing is missing, or when it says something this app does not know.
+  static HoursMissing? fromWire(String? word) => switch (word) {
+    'engagement' => engagement,
+    'supplier_link' => supplierLink,
+    _ => null,
+  };
+}
+
 /// A link as the host reads it.
 class PartyLink {
   const PartyLink({
@@ -39,6 +55,8 @@ class PartyLink {
     this.revokedAt,
     this.business = '',
     this.hoursShared = false,
+    this.hoursSharedFrom,
+    this.hoursMissing,
     this.autoAccept,
   });
 
@@ -59,6 +77,12 @@ class PartyLink {
   /// #4690 step 4 -- whether the host shares the teacher's classes held with the business.
   final bool hoursShared;
 
+  /// The first day whose hours are shared, in the host's calendar; null while none are, or when the server does not say it.
+  final DateTime? hoursSharedFrom;
+
+  /// Why the business reads no hour although they are shared; null when nothing is missing.
+  final HoursMissing? hoursMissing;
+
   /// Whether the open business takes over by itself what the linked supplier sends about orders; null when it is off.
   final LinkAutoAccept? autoAccept;
 
@@ -76,6 +100,7 @@ class PartyLink {
     revokedAt: next == BillingPartyLinkState.revoked ? at : revokedAt,
     business: next == BillingPartyLinkState.confirmed ? business : this.business,
     hoursShared: next == BillingPartyLinkState.confirmed && hoursShared,
+    hoursSharedFrom: next == BillingPartyLinkState.confirmed ? hoursSharedFrom : null,
   );
 
   /// The same link with [setting] as what is taken over by itself; null is off.
@@ -90,10 +115,13 @@ class PartyLink {
     revokedAt: revokedAt,
     business: business,
     hoursShared: hoursShared,
+    hoursSharedFrom: hoursSharedFrom,
+    hoursMissing: hoursMissing,
     autoAccept: setting,
   );
 
-  PartyLink withHoursShared({required bool shared}) => PartyLink(
+  /// The same link with its hours [shared] since [from], and what is [missing] for them.
+  PartyLink withHoursShared({required bool shared, DateTime? from, HoursMissing? missing}) => PartyLink(
     id: id,
     kind: kind,
     subjectId: subjectId,
@@ -104,6 +132,9 @@ class PartyLink {
     revokedAt: revokedAt,
     business: business,
     hoursShared: shared,
+    hoursSharedFrom: shared ? from : null,
+    hoursMissing: shared ? missing : null,
+    autoAccept: autoAccept,
   );
 }
 
@@ -136,11 +167,23 @@ typedef HeldClass = ({DateTime day, DateTime startsAt, DateTime endsAt, int minu
 
 /// The classes one teacher held for a host that shares them with the teacher's business.
 class TeacherHours {
-  const TeacherHours({required this.linkId, required this.teacher, required this.classes});
+  const TeacherHours({
+    required this.linkId,
+    required this.teacher,
+    required this.classes,
+    this.sharedFrom,
+    this.engagementMissing = false,
+  });
 
   final String linkId;
   final String teacher;
   final List<HeldClass> classes;
+
+  /// The first day whose hours the host shares; null when the server does not say it.
+  final DateTime? sharedFrom;
+
+  /// Whether the host has no engagement of this teacher that runs through the business that reads.
+  final bool engagementMissing;
 
   int get minutes => classes.fold(0, (sum, c) => sum + c.minutes);
 }
@@ -167,8 +210,9 @@ abstract class PartyLinkRepository {
   /// Either side ends a link.
   Future<void> revoke(String linkId);
 
-  /// The host shares (or withdraws) a confirmed teacher link's classes held with the teacher's business.
-  Future<void> shareHours(String linkId, {required bool share});
+  /// The host shares (or withdraws) a confirmed teacher link's classes held with the teacher's business, from the day
+  /// [from] on; without one a new share starts today and one that stands keeps its day.
+  Future<void> shareHours(String linkId, {required bool share, DateTime? from});
 
   /// The classes held for [hostWorkspaceId] by the teachers it shares with [workspaceId], from [from] to [to] (days).
   Future<List<TeacherHours>> hoursOf(String workspaceId, String hostWorkspaceId, DateTime from, DateTime to);

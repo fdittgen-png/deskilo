@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1449</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1455</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 490 tables, 7952 columns, 0 domains, 0 partitions, 1366 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>7e052b4b4179bdaa1df00e7bd4268fbd98f2821dad38e697b03e7eaca6d61d3e</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 490 tables, 7955 columns, 0 domains, 0 partitions, 1366 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>3738b47ab9d0b81aa6e2c0e9f3a4f399acc12eb05fe4beff475ee2b6899b029d</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -3322,6 +3322,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr><td><code>system_company_present</code></td><td>check</td><td><code>CHECK ((company_id IS NOT NULL))</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
+<tr><td><code>client_record_disposals_erased</code></td><td><code>CREATE INDEX client_record_disposals_erased ON public.client_record_disposals USING btree (workspace_id, disposed_at) WHERE ((record_id IS NULL) AND (cause = 'membership_erasure'::text))</code></td></tr>
 <tr><td><code>client_record_disposals_member</code></td><td><code>CREATE INDEX client_record_disposals_member ON public.client_record_disposals USING btree (workspace_id, member_id)</code></td></tr>
 <tr><td><code>client_record_disposals_pkey</code></td><td><code>CREATE UNIQUE INDEX client_record_disposals_pkey ON public.client_record_disposals USING btree (id)</code></td></tr>
 </tbody></table>
@@ -8396,7 +8397,7 @@ END)</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="96" viewBox="0 0 720 96" aria-label="Relations of public.invoice_line_tracks"><rect x="245.0" y="36.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="53.0" font-size="12" fill="currentColor">public.invoice_line_tracks</text><a href="#t-public__invoices"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.invoices</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="48.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__workspaces"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.workspaces</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="48.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__invoice_link_deliveries" data-s="public.invoice_link_deliveries table which invoices reached a linked customer, and when: written by deliver_linked_invoice_v1, says nothing of what the customer did. id uuid workspace_id uuid invoice_id uuid link_id uuid request_id uuid delivered_at timestamp with time zone created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<section class="obj" id="t-public__invoice_link_deliveries" data-s="public.invoice_link_deliveries table which invoices reached a linked customer, and when: written by deliver_linked_invoice_v1, says nothing of what the customer did. id uuid workspace_id uuid invoice_id uuid link_id uuid request_id uuid delivered_at timestamp with time zone created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid target_workspace_id uuid">
 <h2>public.invoice_link_deliveries <span class="kind">table</span></h2>
 <p>Which invoices reached a linked customer, and when: written by deliver_linked_invoice_v1, says nothing of what the customer did.</p>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
@@ -8412,6 +8413,7 @@ END)</code></td></tr>
 <tr id="c-public__invoice_link_deliveries__site_id"><td>10</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__invoice_link_deliveries__created_by_user"><td>11</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__invoice_link_deliveries__modified_by_user"><td>12</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__invoice_link_deliveries__target_workspace_id"><td>13</td><td><code>target_workspace_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The business it was delivered to. No foreign key: a delivery stays said when that business goes.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>invoice_link_deliveries_invoice_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE</code></td></tr>
@@ -11055,6 +11057,7 @@ END)</code></td></tr>
 </tbody></table>
 <h3>Indexes</h3><table><tbody>
 <tr><td><code>member_term_changes_due_idx</code></td><td><code>CREATE INDEX member_term_changes_due_idx ON public.member_term_changes USING btree (state, due_on) WHERE (state = 'scheduled'::text)</code></td></tr>
+<tr><td><code>member_term_changes_left</code></td><td><code>CREATE INDEX member_term_changes_left ON public.member_term_changes USING btree (workspace_id, due_on) WHERE ((kind = 'status'::text) AND (state = 'applied'::text) AND (to_status = 'exited'::text))</code></td></tr>
 <tr><td><code>member_term_changes_member_idx</code></td><td><code>CREATE INDEX member_term_changes_member_idx ON public.member_term_changes USING btree (member_id, kind, state, due_on)</code></td></tr>
 <tr><td><code>member_term_changes_pkey</code></td><td><code>CREATE UNIQUE INDEX member_term_changes_pkey ON public.member_term_changes USING btree (id)</code></td></tr>
 <tr><td><code>member_term_changes_request_uq</code></td><td><code>CREATE UNIQUE INDEX member_term_changes_request_uq ON public.member_term_changes USING btree (request_id, kind, COALESCE(to_status, ''::text), COALESCE(to_pct, '-1'::integer)) WHERE (request_id IS NOT NULL)</code></td></tr>
@@ -18525,7 +18528,7 @@ END))</code></td></tr>
 <tr><td><code>session_rooms_kind_check</code></td><td>check</td><td><code>CHECK (((char_length(btrim(kind)) &gt;= 1) AND (char_length(btrim(kind)) &lt;= 40)))</code></td></tr>
 <tr><td><code>session_rooms_name_check</code></td><td>check</td><td><code>CHECK (((char_length(btrim(name)) &gt;= 1) AND (char_length(btrim(name)) &lt;= 80)))</code></td></tr>
 <tr><td><code>session_rooms_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
-<tr><td><code>session_rooms_place_shape</code></td><td>check</td><td><code>CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_kind IS NULL) OR (place_kind = ANY (ARRAY['desk'::text, 'office'::text, 'level'::text])))))</code></td></tr>
+<tr><td><code>session_rooms_place_shape</code></td><td>check</td><td><code>CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_kind IS NULL) OR (place_kind = ANY (ARRAY['seat'::text, 'desk'::text, 'office'::text, 'level'::text])))))</code></td></tr>
 <tr><td><code>session_rooms_reserve_ahead_days_check</code></td><td>check</td><td><code>CHECK (((reserve_ahead_days &gt;= 1) AND (reserve_ahead_days &lt;= 730)))</code></td></tr>
 <tr><td><code>session_rooms_reserve_approval_check</code></td><td>check</td><td><code>CHECK ((reserve_approval = ANY (ARRAY['none'::text, 'own_work'::text, 'always'::text])))</code></td></tr>
 <tr><td><code>session_rooms_reserve_cancel_hours_check</code></td><td>check</td><td><code>CHECK (((reserve_cancel_hours &gt;= 0) AND (reserve_cancel_hours &lt;= 720)))</code></td></tr>
@@ -20050,7 +20053,7 @@ END)</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="68" viewBox="0 0 720 68" aria-label="Relations of public.stock_location_kinds"><rect x="245.0" y="22.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="39.0" font-size="12" fill="currentColor">public.stock_location_kinds</text><a href="#t-public__stock_locations"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.stock_locations</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="34.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__stock_locations" data-s="public.stock_locations table  id uuid workspace_id uuid parent_id uuid kind text code text name text barcode text active boolean created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid revision integer receives_from_suppliers boolean pick_role text address_path text">
+<section class="obj" id="t-public__stock_locations" data-s="public.stock_locations table  id uuid workspace_id uuid parent_id uuid kind text code text name text barcode text active boolean created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid revision integer receives_from_suppliers boolean pick_role text address_path text stands_kind text stands_id uuid">
 <h2>public.stock_locations <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__stock_locations__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -20071,6 +20074,8 @@ END)</code></td></tr>
 <tr id="c-public__stock_locations__receives_from_suppliers"><td>16</td><td><code>receives_from_suppliers</code></td><td>boolean</td><td>NOT NULL</td><td><code>true</code></td><td></td></tr>
 <tr id="c-public__stock_locations__pick_role"><td>17</td><td><code>pick_role</code></td><td>text</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__stock_locations__address_path"><td>18</td><td><code>address_path</code></td><td>text</td><td>NOT NULL</td><td><code></code></td><td></td></tr>
+<tr id="c-public__stock_locations__stands_kind"><td>19</td><td><code>stands_kind</code></td><td>text</td><td>null</td><td><code></code></td><td>where the storage place stands, with stands_id: a place of the plan, or a site; it moves no goods and gives no right</td></tr>
+<tr id="c-public__stock_locations__stands_id"><td>20</td><td><code>stands_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>stock_locations_barcode_check</code></td><td>check</td><td><code>CHECK (((barcode IS NULL) OR (barcode ~ '^[0-9A-Za-z._/-]{1,64}$'::text)))</code></td></tr>
@@ -20079,6 +20084,7 @@ END)</code></td></tr>
 <tr><td><code>stock_locations_name_check</code></td><td>check</td><td><code>CHECK ((char_length(name) &lt;= 120))</code></td></tr>
 <tr><td><code>stock_locations_pick_role_check</code></td><td>check</td><td><code>CHECK ((pick_role = ANY (ARRAY['picking'::text, 'reserve'::text])))</code></td></tr>
 <tr><td><code>stock_locations_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>stock_locations_stands_shape</code></td><td>check</td><td><code>CHECK ((((stands_kind IS NULL) = (stands_id IS NULL)) AND ((stands_kind IS NULL) OR (stands_kind = ANY (ARRAY['site'::text, 'level'::text, 'office'::text, 'desk'::text, 'seat'::text])))))</code></td></tr>
 <tr><td><code>stock_locations_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
 <tr><td><code>stock_locations_workspace_id_id_key</code></td><td>unique</td><td><code>UNIQUE (workspace_id, id)</code></td></tr>
 <tr><td><code>stock_locations_workspace_id_parent_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id, parent_id) REFERENCES stock_locations(workspace_id, id)</code></td></tr>
@@ -20093,6 +20099,7 @@ END)</code></td></tr>
 <tr><td><code>stock_locations_one_virtual</code></td><td><code>CREATE UNIQUE INDEX stock_locations_one_virtual ON public.stock_locations USING btree (workspace_id, kind) WHERE (kind = ANY (ARRAY['supplier'::text, 'customer'::text, 'loss'::text, 'opening'::text]))</code></td></tr>
 <tr><td><code>stock_locations_pkey</code></td><td><code>CREATE UNIQUE INDEX stock_locations_pkey ON public.stock_locations USING btree (id)</code></td></tr>
 <tr><td><code>stock_locations_sibling_code</code></td><td><code>CREATE UNIQUE INDEX stock_locations_sibling_code ON public.stock_locations USING btree (workspace_id, COALESCE(parent_id, '00000000-0000-0000-0000-000000000000'::uuid), code)</code></td></tr>
+<tr><td><code>stock_locations_stands</code></td><td><code>CREATE INDEX stock_locations_stands ON public.stock_locations USING btree (stands_id) WHERE (stands_id IS NOT NULL)</code></td></tr>
 <tr><td><code>stock_locations_workspace_id_id_key</code></td><td><code>CREATE UNIQUE INDEX stock_locations_workspace_id_id_key ON public.stock_locations USING btree (workspace_id, id)</code></td></tr>
 </tbody></table>
 <h3>Relationships</h3><table><thead><tr><th>Kind</th><th>From</th><th>To</th><th>On delete</th></tr></thead><tbody>

@@ -9,13 +9,11 @@ AS $function$
 declare
   v_me public.members;
   v_country text;
-  v_last boolean;
+  v_needs jsonb;
 begin
-  v_me := public.my_active_member(p_workspace_id);
+  v_me := public.my_erasable_member(p_workspace_id);
   select w.country_code into v_country from public.workspaces w where w.id = p_workspace_id;
-  v_last := not exists (select 1 from public.members
-                         where user_id = v_me.user_id and status = 'active'
-                           and id <> v_me.id);
+  v_needs := public.profile_needs(v_me.user_id, v_me.id);
   return jsonb_build_object(
     'removed', jsonb_build_array(
       jsonb_build_object('store', 'messages_sent', 'count',
@@ -27,9 +25,9 @@ begin
                              where h.definition_id = v.definition_id))),
       jsonb_build_object('store', 'absences', 'count',
         (select count(*) from public.member_absences where member_id = any (public.member_records(v_me.id)))),
-      jsonb_build_object('store', 'profile', 'count', case when v_last then 1 else 0 end,
-        'note', case when v_last then 'name, contact and identity details, address, birthday, photo, WhatsApp, status and VAT id are cleared'
-                     else 'kept while you are a member of another space' end)),
+      jsonb_build_object('store', 'profile', 'count', case when v_needs = '[]'::jsonb then 1 else 0 end,
+        'note', case when v_needs = '[]'::jsonb then 'name, contact and identity details, address, birthday, photo, WhatsApp, status and VAT id are cleared'
+                     else 'kept while something else of yours needs it' end)),
     'restricted', jsonb_build_array(
       jsonb_build_object('store', 'open_reservations', 'count',
         (select count(*) from public.reservations
@@ -74,7 +72,10 @@ begin
           join public.workspace_field_retention_holds h on h.definition_id = v.definition_id
           where v.member_id = any (public.member_records(v_me.id))),
         'basis', 'a retention hold the owner documented for that question',
-        'period', 'the hold''s own period, then deleted')),
+        'period', 'the hold''s own period, then deleted'))
+      -- why the profile stays; one that goes is named among what is removed
+      || case when v_needs = '[]'::jsonb then '[]'::jsonb
+              else jsonb_build_array(jsonb_build_object('store', 'profile', 'count', 1, 'kept_for', v_needs)) end,
     'pending_external', jsonb_build_array(
       jsonb_build_object('store', 'other_installations',
         'note', 'another DesKilo installation is a separate controller; ask it directly'),

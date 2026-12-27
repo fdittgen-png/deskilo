@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4690 step 4 (practitioner hours grant): a teacher's link to the business they run reads nothing by itself. The host
 -- shares, explicitly, the classes the teacher held; the business reads them beside the host as its customer: the
--- teacher's name, and per class held (ended, not cancelled) its day, times, minutes and service, nothing else. Without
+-- teacher's name, and per class held its day, times, minutes and service, nothing else, where the
+-- class was completed under an engagement through that business and since the day the host names (1458). Without
 -- a shared, confirmed teacher link it is refused (DKU04); a reader needs a billing customers' right; an assistant
 -- shares nothing. A span is at most a year. Withdrawn, or the link ended, the read is refused again. Rolled back.
 begin;
@@ -63,12 +64,20 @@ insert into public.session_practitioners (id, workspace_id, display_name) values
 insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
   (pg_temp.u(101), pg_temp.u(401), pg_temp.u(301)), (pg_temp.u(101), pg_temp.u(402), pg_temp.u(301));
 insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(451), pg_temp.u(101), '1', 'Mats');
--- the classes: two held (one completed, one still scheduled but ended), one cancelled, one ahead, one of another
+-- Inès works for the studio through her business, its supplier
+do $d$
+begin
+  insert into public.session_practitioner_engagements (id, workspace_id, practitioner_id, kind, valid_from) values
+    (pg_temp.u(471), pg_temp.u(101), pg_temp.u(401), 'contractor', '2026-10-01');
+  insert into public.session_practitioner_engagement_suppliers (engagement_id, workspace_id, supplier_id) values
+    (pg_temp.u(471), pg_temp.u(101), pg_temp.u(451));
+end $d$;
+-- the classes: two held, one cancelled, one ahead, one of another
 -- teacher, one before the span
 insert into public.session_rooms (id, workspace_id, name, kind, capacity) values (pg_temp.u(351), pg_temp.u(101), 'Studio', 'yoga', 12);
 insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state) values
   (pg_temp.u(501), pg_temp.u(101), pg_temp.u(301), pg_temp.u(401), pg_temp.u(351), '2026-11-03 09:30+01', '2026-11-03 10:30+01', 12, 'single', 'completed'),
-  (pg_temp.u(502), pg_temp.u(101), pg_temp.u(301), pg_temp.u(401), pg_temp.u(351), '2026-11-10 09:30+01', '2026-11-10 10:15+01', 12, 'single', 'scheduled'),
+  (pg_temp.u(502), pg_temp.u(101), pg_temp.u(301), pg_temp.u(401), pg_temp.u(351), '2026-11-10 09:30+01', '2026-11-10 10:15+01', 12, 'single', 'completed'),
   (pg_temp.u(503), pg_temp.u(101), pg_temp.u(301), pg_temp.u(401), pg_temp.u(351), '2026-11-17 09:30+01', '2026-11-17 10:30+01', 12, 'single', 'cancelled'),
   (pg_temp.u(504), pg_temp.u(101), pg_temp.u(301), pg_temp.u(401), pg_temp.u(351), now() + interval '1 day', now() + interval '1 day 1 hour', 12, 'single', 'scheduled'),
   (pg_temp.u(505), pg_temp.u(101), pg_temp.u(301), pg_temp.u(402), pg_temp.u(351), '2026-11-04 09:30+01', '2026-11-04 10:30+01', 12, 'single', 'completed'),
@@ -93,8 +102,9 @@ select is(pg_temp.j(pg_temp.as_user(4, format('select public.party_links_v1(%L, 
             -> 0 ->> 'hours_shared', 'true', 'the host reads that the teacher''s hours are shared');
 
 -- ── the read ──
+update public.party_links set hours_shared_from = '2026-10-01' where id = pg_temp.u(601);
 select is(jsonb_array_length(pg_temp.j(pg_temp.hours(2, 102)) -> 0 -> 'classes'), 2,
-  'the business reads the classes held in the span: ended and not cancelled, of this teacher, nothing ahead');
+  'the business reads the classes held in the span: completed, of this teacher, nothing ahead');
 select is(pg_temp.j(pg_temp.hours(2, 102)) -> 0 ->> 'teacher', 'Inès', 'with the teacher''s name');
 select is((select array_agg(k order by k) from jsonb_object_keys(pg_temp.j(pg_temp.hours(2, 102)) -> 0 -> 'classes' -> 0) k),
   array['day', 'ends_at', 'minutes', 'service', 'starts_at'], 'a class says its day, times, minutes and service, nothing else');

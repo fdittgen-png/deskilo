@@ -44,7 +44,7 @@
   "recordJoinReasonLoginGoes": "Der Eintrag, der aufgeht, hat die Anmeldung. Lassen Sie diesen Eintrag bleiben.",
   "recordJoinReasonMemberGoes": "Der Eintrag, der aufgeht, ist Mitglied. Lassen Sie ihn bleiben oder beenden Sie zuerst die Mitgliedschaft.",
   "recordJoinReasonOwnRecord": "Einer der beiden ist Ihr eigener Eintrag. Bitten Sie jemand anderen, der Mitglieder und Kundschaft verwaltet.",
-  "recordJoinReasonDetailsNotSeen": "Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.",
+  "recordJoinReasonDetailsNotSeen": "Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie einen Inhaber oder jemanden, der beide Einträge ganz sieht.",
   "recordJoinReasonVatId": "Die USt-IdNr. sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.",
   "recordJoinReasonLegalId": "Die Registernummern sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.",
   "recordJoinReasonPersonAndCompany": "Das eine ist eine Person, das andere eine Firma. Sind sie dasselbe, tragen Sie die Firma in beiden Einträgen ein oder in keinem.",
@@ -83,5 +83,7 @@
   "recordWentIntoOther": "Dieser Eintrag ist in einem anderen aufgegangen",
   "recordWentIntoHint": "Dort finden Sie alles zu beiden.",
   "recordWentIntoOpen": "Zu diesem Eintrag",
-  "helpTopicTwoRecords": "Zwei Einträge einer Person"
+  "helpTopicTwoRecords": "Zwei Einträge einer Person",
+  "recordJoinTakes": "Aus dem Eintrag übernommen, der geht, weil der bleibende keine Angabe hat: {fields}.",
+  "recordJoinApart": "Bleibt bei dem Eintrag, der geht: {fields}. Der bleibende hat eine Anmeldung, und nur diese Person füllt ihr Profil aus."
 }

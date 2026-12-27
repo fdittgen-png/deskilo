@@ -6275,7 +6275,7 @@
   "consentPushTitle": "Notifiche push",
   "consentReadInHelp": "Leggi nell'aiuto",
   "consentReadOnWiki": "Leggi nella guida online",
-  "consentRetentionBody": "Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va con il suo ultimo spazio. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.",
+  "consentRetentionBody": "Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va quando nient’altro di suo ne ha bisogno. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.",
   "consentRetentionTitle": "Per quanto tempo",
   "consentReviewBody": "Questo testo resta disponibile in Impostazioni → Privacy e dati, nell'aiuto dell'app (Privacy) e nella guida utente online. Una modifica del testo richiede di nuovo la sua accettazione.",
   "consentReviewHint": "Il testo che ha accettato, con la data — lo rilegga quando vuole.",
@@ -10097,6 +10097,12 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureProfileCleared": "Il profilo viene cancellato quando lei cancella i suoi dati nella sua ultima attività e nient’altro ne ha bisogno.",
+  "erasureProfileInvoices": "Lei ha ricevuto un accesso a delle fatture.",
+  "erasureProfileMember": "Lei è membro di {business}.",
+  "erasureProfileOther": "Qualcos’altro di suo ne ha bisogno.",
+  "erasureProfilePaused": "La sua iscrizione a {business} è in pausa.",
+  "erasureProfileRequest": "Una sua richiesta di adesione a un’attività attende la risposta.",
   "erasureStoreAbsences": "Le sue assenze e richieste di assenza",
   "erasureStoreAccounts": "Fatture e registro — prova contabile, conservata per il periodo di legge; i documenti emessi non vengono riscritti",
   "@erasureStoreAccounts": {
@@ -10125,7 +10131,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreMessages": "Messaggi che ha inviato",
+  "erasureStoreMessages": "Messaggi che ha inviato in questa attività",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -10141,7 +10147,7 @@
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Il suo profilo (se è la sua ultima attività)",
+  "erasureStoreProfile": "Il suo profilo: nome, contatti, indirizzo, compleanno, numeri e foto",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -13583,6 +13589,7 @@
   "handoverModePickup": "Ritiro da parte del cliente",
   "handoverModeUnsaid": "Senza scelta: {mode}",
   "handoverTaxPlaceWarning": "La merce va in un paese diverso da quello del cliente. L’IVA resta quella del cliente: verificare che sia corretta.",
+  "heldClassesNoEngagement": "Nessuna ora di {teacher}: presso questo cliente nessun rapporto di lavoro passa per la Sua azienda. Chieda al cliente di aggiungerlo.",
   "heldClassesNone": "Nessuna lezione tenuta in questo mese.",
   "heldClassesTitle": "Lezioni tenute per questo cliente",
   "heldClassesTotal": "{hours, plural, one{{hours} ora} other{{hours} ore}} {minutes, plural, one{{minutes} minuto} other{{minutes} minuti}} in tutto",
@@ -21510,6 +21517,13 @@
   "partyLinkAskedSupplier": "{host} chiede di collegare il suo fornitore {name} a questa attività",
   "partyLinkAskedTeacher": "{host} chiede di collegare il suo insegnante {name} a questa attività",
   "partyLinkEndAsk": "Terminare il collegamento di {name} con la sua attività?",
+  "partyLinkHoursDay": "Primo giorno condiviso",
+  "partyLinkHoursDayAhead": "Quel giorno non è ancora arrivato. Non è stato salvato nulla.",
+  "partyLinkHoursNoEngagement": "{business} non legge ancora nessuna ora: nessun rapporto di lavoro di questo insegnante passa per questa azienda. Aggiunga un rapporto con questa azienda come fornitore.",
+  "partyLinkHoursNoSupplierLink": "{business} non legge ancora nessuna ora: il fornitore nel rapporto di lavoro di questo insegnante non è collegato a questa azienda. Colleghi quel fornitore all’azienda.",
+  "partyLinkHoursSince": "Condivise dal {date}",
+  "partyLinkHoursToEngagements": "Vai ai rapporti di lavoro",
+  "partyLinkHoursToSuppliers": "Aprire i fornitori",
   "partyLinkIntroSupplier": "Un fornitore con una propria azienda su DesKilo: inserisca il codice di collegamento che quell’azienda Le ha dato; il suo amministratore conferma. Poi ciascuna parte vede i dati che l’altra stampa sulle proprie fatture, nient’altro.",
   "partyLinkIntroTeacher": "Un insegnante con una propria attività su DesKilo: inserisca il codice di collegamento che quell'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è l'insegnante; non legge nulla e non concede nulla.",
   "partyLinkShareHours": "Condividere le lezioni tenute e le loro ore con {business}",
@@ -22865,7 +22879,7 @@
       }
     }
   },
-  "privacyEraseHint": "Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).",
+  "privacyEraseHint": "Annulla le sue prenotazioni, elimina i suoi messaggi in quell’attività e cancella il suo profilo quando nient’altro ne ha bisogno. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -25112,6 +25126,7 @@
   "recordHoldsOldServer": "I blocchi e l’assegnazione di una politica non sono disponibili qui: prima va aggiornato il server dell’attività.",
   "recordHoldsTitle": "Blocchi in vigore",
   "recordJoinAccessEnds": "Se qualcuno aveva accesso alle fatture di {name}, quell’accesso termina.",
+  "recordJoinApart": "Resta nella scheda che va via: {fields}. Quella che resta ha un accesso proprio, e solo quella persona compila il suo profilo.",
   "recordJoinChanged": "Una delle schede è stata modificata nel frattempo. Ora sono così: le controlli e le unisca di nuovo.",
   "recordJoinChooseOther": "Scegliere un’altra scheda",
   "recordJoinChooseTitle": "Quale scheda è anche {name}?",
@@ -25154,7 +25169,7 @@
   "recordJoinReasonBothLogin": "Entrambe hanno un proprio accesso. Due accessi non possono diventare uno: le schede restano separate.",
   "recordJoinReasonClientRecord": "Una delle due ha fascicoli che Lei non può leggere. Chieda a chi può farlo.",
   "recordJoinReasonDecisionOpen": "Una richiesta della scheda che confluisce attende una decisione. Prima la decida.",
-  "recordJoinReasonDetailsNotSeen": "Lei non vede tutti i dati da confrontare. Chieda a chi vede entrambe le schede per intero.",
+  "recordJoinReasonDetailsNotSeen": "Lei non vede tutti i dati da confrontare. Chieda a un proprietario o a chi vede entrambe le schede per intero.",
   "recordJoinReasonHireOpen": "La scheda che confluisce ha noleggiato una sala per un giorno futuro. Attenda che sia passato o annulli il noleggio.",
   "recordJoinReasonJoined": "Una delle due è già unita a un’altra scheda. Scelga la scheda in cui è confluita, oppure la separi prima.",
   "recordJoinReasonLegalHold": "Qualcosa in una delle schede deve restare invariato per legge. Questo vincolo deve prima terminare.",
@@ -25177,6 +25192,7 @@
   "recordJoinRefused": "{name} per ora non può restare:",
   "recordJoinSame": "Le due schede contengono gli stessi dati.",
   "recordJoinSearch": "Cercare per nome o numero",
+  "recordJoinTakes": "Ripreso dalla scheda che va via, perché quella che resta non ne ha: {fields}.",
   "recordJoinTitle": "Unire due schede",
   "recordJoinUsed": "{table, select, session_entitlements{una tessera} session_bookings{una prenotazione di lezione} session_enrolments{un corso} session_subscriptions{un abbonamento} reservations{un posto prenotato} standalone_invoice_drafts{una bozza di fattura} customer_quotes{un preventivo} customer_orders{un ordine} customer_contacts{una persona di contatto} customer_addresses{un indirizzo} customer_item_codes{un codice articolo} other{un altro elemento}}",
   "recordJoinWhatHappens": "Che cosa succede",

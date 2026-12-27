@@ -2429,7 +2429,9 @@ You want to leave a workspace and have your data erased.
 
 **Good to know**
 
-- It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
+- It cancels your open bookings and deletes the messages you sent in this business. Messages from person to person, outside any business, stay until you delete them. Past bookings stay as the business's occupancy record.
+- Your profile is cleared when nothing else of yours needs it. It stays while you are a member of another business, also a paused one, while a request to join waits for its answer, or while you have access to invoices. Before you erase, the question names what it stays for.
+- To be gone everywhere, erase your data in each business, also where your membership is paused. The last one clears the profile.
 - If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
 - What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.
@@ -3714,7 +3716,9 @@ A supplier who is also one of your members or billing customers (a teacher who s
 
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](help:user.money.customers.link).
 
-Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each class held (ended and not cancelled) with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
+Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each completed class held for it with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
+
+The classes held for a business are those the teacher gave under an engagement that has this business as its supplier, inside the days of that engagement. Two things lead there: under **Engagements** on the teacher's record, an engagement with that supplier, and on the supplier's record its own link with the business. While one of them is missing, the teacher's link says which, with the way to it, and the business reads that there is no engagement yet. The switch starts with today and says **Shared from … on**; in **First shared day** you enter an earlier day and choose **Save**. A share from before you could choose a day counts from the day the link was confirmed. A link that ended and was made again shares nothing until you switch it on again.
 
 ### Billing customers
 
@@ -3770,7 +3774,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
 - **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
 - **Orders of a linked business.** At the link of a customer or a supplier, a switch takes over by itself what that business sends about orders. It is off at first: see [Take over by itself what a linked business sends](help:user.money.orders.automatic).
-- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
+- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place booked as a rental or with a rental charge, the time and what was charged, from the day the link was confirmed. Reading it needs the right to manage purchases.
 - Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
@@ -7371,7 +7375,7 @@ The same person or company stands in your lists twice, for instance as a member 
 1. Open one of the two: its [member page](help:user.members.page), or its record among the [billing customers](help:user.money.customers.billing). Under **Here twice?**, choose **Join with another record**.
 2. Choose the second record. You can search members, former members and billing customers; those who share a word of the name come first.
 3. Read **Where the two differ**. Name, company, address, country, VAT number, registration number, e-mail address, phone number and payment method are compared. What you have no right to read is named, but not shown.
-4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted.
+4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted. A VAT or registration number that the record that stays does not have is taken over from the other one. If the record that stays has a sign-in and no billing details, the number stays where it is: only that person fills in their profile. Separating takes it out again, unless it was changed since.
 5. Read **What happens**, then choose **Join**. The record that stays opens, with a line for the one that was joined into it.
 
 **What moves.** What lies ahead goes to the record that stays: coming classes, courses with classes ahead, passes with sessions left, running subscriptions, booked places, drafts of invoices, quotes and orders, and also contact persons, further addresses and item codes.

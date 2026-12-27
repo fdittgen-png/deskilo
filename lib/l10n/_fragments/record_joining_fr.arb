@@ -44,7 +44,7 @@
   "recordJoinReasonLoginGoes": "La fiche intégrée possède la connexion. Faites rester cette fiche.",
   "recordJoinReasonMemberGoes": "La fiche intégrée est celle d’un membre. Faites-la rester, ou mettez d’abord fin à l’adhésion.",
   "recordJoinReasonOwnRecord": "L’une des deux est votre propre fiche. Demandez à une autre personne qui gère les membres et les clients.",
-  "recordJoinReasonDetailsNotSeen": "Vous ne voyez pas toutes les données à comparer. Demandez à une personne qui voit les deux fiches en entier.",
+  "recordJoinReasonDetailsNotSeen": "Vous ne voyez pas toutes les données à comparer. Demandez à un propriétaire ou à une personne qui voit les deux fiches en entier.",
   "recordJoinReasonVatId": "Les numéros de TVA diffèrent. Si l’un est faux, corrigez-le sur sa fiche.",
   "recordJoinReasonLegalId": "Les numéros d’immatriculation diffèrent. Si l’un est faux, corrigez-le sur sa fiche.",
   "recordJoinReasonPersonAndCompany": "L’une est une personne, l’autre une société. Si c’est la même, indiquez la société sur les deux fiches ou sur aucune.",
@@ -83,5 +83,7 @@
   "recordWentIntoOther": "Cette fiche a été réunie avec une autre",
   "recordWentIntoHint": "Vous y trouverez tout ce qui concerne les deux.",
   "recordWentIntoOpen": "Aller à cette fiche",
-  "helpTopicTwoRecords": "Deux fiches d’une même personne"
+  "helpTopicTwoRecords": "Deux fiches d’une même personne",
+  "recordJoinTakes": "Repris de la fiche qui disparaît, car celle qui reste n’en a pas : {fields}.",
+  "recordJoinApart": "Reste sur la fiche qui disparaît : {fields}. Celle qui reste a un accès, et seule cette personne remplit son profil."
 }

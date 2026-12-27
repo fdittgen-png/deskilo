@@ -2535,7 +2535,9 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 **Da sapere**
 
-- Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
+- Annulla le sue prenotazioni aperte ed elimina i messaggi che ha inviato in questa attività. I messaggi da persona a persona, fuori da ogni attività, restano finché lei non li elimina. Le prenotazioni passate restano come registro di occupazione dell'attività.
+- Il suo profilo viene cancellato quando nient'altro ne ha bisogno. Resta finché lei è membro di un'altra attività, anche in pausa, finché una richiesta di adesione attende la risposta o finché ha accesso a delle fatture. Prima di cancellare, la domanda indica per che cosa resta.
+- Per sparire ovunque, cancelli i suoi dati in ogni attività, anche dove la sua iscrizione è in pausa. L'ultima cancella il profilo.
 - Se appartiene a più attività e ne lascia una che non è aperta, resta collegato e nell'attività che ha aperto. Se lascia quella aperta, o l'unica che ha, viene scollegato.
 - Ciò che questo dispositivo conservava dell'attività lasciata se ne va con essa, anche un cronometro in corso e i tempi non ancora salvati. Li salvi prima, se l'attività deve averli.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
@@ -3880,7 +3882,9 @@ Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante
 
 Un fornitore o un insegnante con una propria azienda su DesKilo può essere collegato anche a quell’azienda, con il suo consenso. La scheda la mostra allora in **Azienda collegata**: veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata).
 
-Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione tenuta (terminata e non annullata) con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
+Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione completata e tenuta per essa, con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
+
+Le lezioni tenute per un'attività sono quelle che l'insegnante ha dato con un rapporto di lavoro che ha quell'attività come fornitore, entro i giorni di quel rapporto. Servono due cose: sulla scheda dell'insegnante, in **Rapporti di lavoro**, un rapporto con quel fornitore, e sulla scheda del fornitore il suo collegamento con l'attività. Finché ne manca una, il collegamento dell'insegnante dice quale, con la strada per arrivarci, e l'attività legge che non c'è ancora un rapporto di lavoro. La condivisione comincia da oggi e mostra **Condivise dal …**; in **Primo giorno condiviso** inserisca un giorno precedente e scelga **Salva**. Una condivisione di prima di questa scelta conta dal giorno in cui il collegamento è stato confermato. Un collegamento terminato e rifatto non condivide nulla finché non lo riattiva.
 
 <!-- anchor: user.money.customers.billing -->
 ### Clienti fatturati
@@ -3939,7 +3943,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
 - **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
 - **Ordini di un’azienda collegata.** Nel collegamento di un cliente o di un fornitore, un interruttore riprende automaticamente ciò che quell’azienda invia sugli ordini. All’inizio è disattivato: veda [Riprendere automaticamente ciò che invia un’azienda collegata](#riprendere-automaticamente-ciò-che-invia-unazienda-collegata).
-- **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto, l’orario e quanto addebitato. Per leggerlo serve il permesso di gestire gli acquisti.
+- **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto prenotato come noleggio o con un addebito di noleggio, l’orario e quanto addebitato, dal giorno in cui il collegamento è stato confermato. Per leggerlo serve il permesso di gestire gli acquisti.
 - Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
@@ -7723,7 +7727,7 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 1. Apra una delle due: la sua [pagina del membro](#la-pagina-del-membro) o la sua scheda tra i [clienti fatturati](#clienti-fatturati). Sotto **Presente due volte?**, scelga **Unire a un’altra scheda**.
 2. Scelga la seconda scheda. Può cercare tra i membri, gli ex membri e i clienti fatturati; chi condivide una parola del nome compare per primo.
 3. Legga **In che cosa differiscono**. Si confrontano nome, azienda, indirizzo, Paese, partita IVA, numero di registro, indirizzo e-mail, telefono e metodo di pagamento. Ciò che Lei non ha il diritto di leggere è nominato, ma non mostrato.
-4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla.
+4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla. Una partita IVA o un numero di registro che manca alla scheda che resta viene ripreso dall'altra. Se la scheda che resta ha un proprio accesso e nessun dato di fatturazione, il numero resta dov'è: solo quella persona compila il suo profilo. La separazione lo toglie di nuovo, a meno che sia stato modificato nel frattempo.
 5. Legga **Che cosa succede**, poi scelga **Unire**. Si apre la scheda che resta, con una riga per quella che vi è confluita.
 
 **Che cosa passa.** Ciò che deve ancora avvenire passa alla scheda che resta: lezioni future, corsi con lezioni ancora da tenere, tessere con sedute residue, abbonamenti in corso, posti prenotati, bozze di fatture, preventivi e ordini, e inoltre le persone di contatto, gli altri indirizzi e i codici articolo.

@@ -12653,7 +12653,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get consentRetentionBody =>
-      'Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va con il suo ultimo spazio. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.';
+      'Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va quando nient’altro di suo ne ha bisogno. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.';
 
   @override
   String get consentRetentionTitle => 'Per quanto tempo';
@@ -19466,6 +19466,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get erasurePreviewTitle => 'Cosa fa qui la cancellazione';
 
   @override
+  String get erasureProfileCleared =>
+      'Il profilo viene cancellato quando lei cancella i suoi dati nella sua ultima attività e nient’altro ne ha bisogno.';
+
+  @override
+  String get erasureProfileInvoices =>
+      'Lei ha ricevuto un accesso a delle fatture.';
+
+  @override
+  String erasureProfileMember(String business) {
+    return 'Lei è membro di $business.';
+  }
+
+  @override
+  String get erasureProfileOther => 'Qualcos’altro di suo ne ha bisogno.';
+
+  @override
+  String erasureProfilePaused(String business) {
+    return 'La sua iscrizione a $business è in pausa.';
+  }
+
+  @override
+  String get erasureProfileRequest =>
+      'Una sua richiesta di adesione a un’attività attende la risposta.';
+
+  @override
   String get erasureStoreAbsences => 'Le sue assenze e richieste di assenza';
 
   @override
@@ -19505,7 +19530,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'La riga di iscrizione — collega i dati conservati; pseudonima, non anonima';
 
   @override
-  String get erasureStoreMessages => 'Messaggi che ha inviato';
+  String get erasureStoreMessages =>
+      'Messaggi che ha inviato in questa attività';
 
   @override
   String get erasureStoreOpenBookings => 'Prenotazioni aperte — annullate';
@@ -19520,7 +19546,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get erasureStoreProfile =>
-      'Il suo profilo (se è la sua ultima attività)';
+      'Il suo profilo: nome, contatti, indirizzo, compleanno, numeri e foto';
 
   @override
   String get errorOffline =>
@@ -26079,6 +26105,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get handoverTaxPlaceWarning =>
       'La merce va in un paese diverso da quello del cliente. L’IVA resta quella del cliente: verificare che sia corretta.';
+
+  @override
+  String heldClassesNoEngagement(String teacher) {
+    return 'Nessuna ora di $teacher: presso questo cliente nessun rapporto di lavoro passa per la Sua azienda. Chieda al cliente di aggiungerlo.';
+  }
 
   @override
   String get heldClassesNone => 'Nessuna lezione tenuta in questo mese.';
@@ -41432,6 +41463,34 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get partyLinkHoursDay => 'Primo giorno condiviso';
+
+  @override
+  String get partyLinkHoursDayAhead =>
+      'Quel giorno non è ancora arrivato. Non è stato salvato nulla.';
+
+  @override
+  String partyLinkHoursNoEngagement(String business) {
+    return '$business non legge ancora nessuna ora: nessun rapporto di lavoro di questo insegnante passa per questa azienda. Aggiunga un rapporto con questa azienda come fornitore.';
+  }
+
+  @override
+  String partyLinkHoursNoSupplierLink(String business) {
+    return '$business non legge ancora nessuna ora: il fornitore nel rapporto di lavoro di questo insegnante non è collegato a questa azienda. Colleghi quel fornitore all’azienda.';
+  }
+
+  @override
+  String partyLinkHoursSince(String date) {
+    return 'Condivise dal $date';
+  }
+
+  @override
+  String get partyLinkHoursToEngagements => 'Vai ai rapporti di lavoro';
+
+  @override
+  String get partyLinkHoursToSuppliers => 'Aprire i fornitori';
+
+  @override
   String get partyLinkIntroSupplier =>
       'Un fornitore con una propria azienda su DesKilo: inserisca il codice di collegamento che quell’azienda Le ha dato; il suo amministratore conferma. Poi ciascuna parte vede i dati che l’altra stampa sulle proprie fatture, nient’altro.';
 
@@ -44583,7 +44642,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyEraseHint =>
-      'Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
+      'Annulla le sue prenotazioni, elimina i suoi messaggi in quell’attività e cancella il suo profilo quando nient’altro ne ha bisogno. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
 
   @override
   String privacyEraseNamed(String business) {
@@ -49378,6 +49437,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String recordJoinApart(String fields) {
+    return 'Resta nella scheda che va via: $fields. Quella che resta ha un accesso proprio, e solo quella persona compila il suo profilo.';
+  }
+
+  @override
   String get recordJoinChanged =>
       'Una delle schede è stata modificata nel frattempo. Ora sono così: le controlli e le unisca di nuovo.';
 
@@ -49656,7 +49720,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recordJoinReasonDetailsNotSeen =>
-      'Lei non vede tutti i dati da confrontare. Chieda a chi vede entrambe le schede per intero.';
+      'Lei non vede tutti i dati da confrontare. Chieda a un proprietario o a chi vede entrambe le schede per intero.';
 
   @override
   String get recordJoinReasonHireOpen =>
@@ -49744,6 +49808,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recordJoinSearch => 'Cercare per nome o numero';
+
+  @override
+  String recordJoinTakes(String fields) {
+    return 'Ripreso dalla scheda che va via, perché quella che resta non ne ha: $fields.';
+  }
 
   @override
   String get recordJoinTitle => 'Unire due schede';

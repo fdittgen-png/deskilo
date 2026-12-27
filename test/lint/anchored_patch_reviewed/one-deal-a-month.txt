@@ -1,0 +1,5 @@
+# 1454 restates member_price_negotiation (0137, patched by 0139) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries that patch: the read guard is may_view_member_negotiations.
+# Against it the change is the deal of the month, the key next, and the code DKN01 on its two
+# refusals, as member_account has it. pgTAP 1454 and 475 run it.
+member_price_negotiation@1454

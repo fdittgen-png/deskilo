@@ -102,7 +102,7 @@
   "@erasurePreviewOutside": {
     "description": "#1915 rights requests: erasurePreviewOutside"
   },
-  "erasureStoreMessages": "Messages you sent",
+  "erasureStoreMessages": "Messages you sent in this business",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -110,7 +110,7 @@
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
-  "erasureStoreProfile": "Your profile (when this is your last business)",
+  "erasureStoreProfile": "Your profile: name, contact details, address, birthday, numbers and photo",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -206,5 +206,39 @@
         "type": "String"
       }
     }
+  },
+  "erasureProfileMember": "You are a member of {business}.",
+  "@erasureProfileMember": {
+    "description": "Before erasing: why the profile stays; business is the name of another business of the person.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "erasureProfilePaused": "Your membership of {business} is paused.",
+  "@erasureProfilePaused": {
+    "description": "Before erasing: why the profile stays; business is the name of another business of the person.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "erasureProfileRequest": "A request of yours to join a business waits for its answer.",
+  "@erasureProfileRequest": {
+    "description": "Before erasing: why the profile stays; the business is not named, since the person is not in it."
+  },
+  "erasureProfileInvoices": "You were given access to invoices.",
+  "@erasureProfileInvoices": {
+    "description": "Before erasing: why the profile stays; the business is not named, since the person may not be in it."
+  },
+  "erasureProfileOther": "Something else of yours needs it.",
+  "@erasureProfileOther": {
+    "description": "Before erasing: why the profile stays, for a reason this app does not know."
+  },
+  "erasureProfileCleared": "The profile is cleared when you erase your data in your last business and nothing else needs it.",
+  "@erasureProfileCleared": {
+    "description": "Before erasing: said under the reasons why the profile stays."
   }
 }

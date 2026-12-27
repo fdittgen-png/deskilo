@@ -6275,7 +6275,7 @@
   "consentPushTitle": "Push-Benachrichtigungen",
   "consentReadInHelp": "In der Hilfe lesen",
   "consentReadOnWiki": "Im Online-Handbuch lesen",
-  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht mit Ihrem letzten Space. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
+  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht, sobald nichts anderes von Ihnen es noch braucht. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
   "consentRetentionTitle": "Wie lange",
   "consentReviewBody": "Dieser Text bleibt in Einstellungen → Datenschutz & Daten, in der App-Hilfe (Datenschutz) und im Online-Benutzerhandbuch verfügbar. Eine Änderung des Textes fragt erneut nach Ihrer Zustimmung.",
   "consentReviewHint": "Der Text, den Sie akzeptiert haben, mit Datum — jederzeit nachlesbar.",
@@ -10097,6 +10097,12 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureProfileCleared": "Das Profil wird geleert, wenn Sie Ihre Daten in Ihrem letzten Betrieb löschen und nichts anderes es braucht.",
+  "erasureProfileInvoices": "Sie haben einen Zugang zu Rechnungen erhalten.",
+  "erasureProfileMember": "Sie sind Mitglied bei {business}.",
+  "erasureProfileOther": "Etwas anderes von Ihnen braucht es.",
+  "erasureProfilePaused": "Ihre Mitgliedschaft bei {business} pausiert.",
+  "erasureProfileRequest": "Eine Ihrer Beitrittsanfragen an einen Betrieb wartet auf die Antwort.",
   "erasureStoreAbsences": "Ihre Abwesenheiten und Anträge auf freie Zeit",
   "erasureStoreAccounts": "Rechnungen und Buchungen — Buchhaltungsbelege, für die gesetzliche Frist aufbewahrt; ausgestellte Dokumente werden nicht geändert",
   "@erasureStoreAccounts": {
@@ -10125,7 +10131,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreMessages": "Von Ihnen gesendete Nachrichten",
+  "erasureStoreMessages": "In diesem Betrieb von Ihnen gesendete Nachrichten",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -10141,7 +10147,7 @@
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Betrieb ist)",
+  "erasureStoreProfile": "Ihr Profil: Name, Kontaktdaten, Adresse, Geburtstag, Nummern und Foto",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -13583,6 +13589,7 @@
   "handoverModePickup": "Abholung durch den Kunden",
   "handoverModeUnsaid": "Ohne Auswahl: {mode}",
   "handoverTaxPlaceWarning": "Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.",
+  "heldClassesNoEngagement": "Keine Stunden von {teacher}: Bei diesem Kunden läuft kein Tätigkeitsverhältnis über Ihr Unternehmen. Bitten Sie den Kunden, es hinzuzufügen.",
   "heldClassesNone": "In diesem Monat wurde kein Kurs gehalten.",
   "heldClassesTitle": "Für diesen Kunden gehaltene Kurse",
   "heldClassesTotal": "{hours, plural, one{{hours} Stunde} other{{hours} Stunden}} {minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}} insgesamt",
@@ -21510,6 +21517,13 @@
   "partyLinkAskedSupplier": "{host} möchte den Lieferanten {name} mit diesem Unternehmen verknüpfen",
   "partyLinkAskedTeacher": "{host} möchte die Lehrkraft {name} mit diesem Unternehmen verknüpfen",
   "partyLinkEndAsk": "Verknüpfung von {name} mit dem Unternehmen beenden?",
+  "partyLinkHoursDay": "Erster geteilter Tag",
+  "partyLinkHoursDayAhead": "Dieser Tag ist noch nicht gekommen. Es wurde nichts gespeichert.",
+  "partyLinkHoursNoEngagement": "{business} liest noch keine Stunden: Kein Tätigkeitsverhältnis dieser Lehrkraft läuft über das Unternehmen. Fügen Sie ein Tätigkeitsverhältnis mit diesem Unternehmen als Lieferant hinzu.",
+  "partyLinkHoursNoSupplierLink": "{business} liest noch keine Stunden: Der Lieferant im Tätigkeitsverhältnis dieser Lehrkraft ist nicht mit dem Unternehmen verknüpft. Verknüpfen Sie diesen Lieferanten mit dem Unternehmen.",
+  "partyLinkHoursSince": "Geteilt ab {date}",
+  "partyLinkHoursToEngagements": "Zu den Tätigkeitsverhältnissen",
+  "partyLinkHoursToSuppliers": "Lieferanten öffnen",
   "partyLinkIntroSupplier": "Ein Lieferant mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Danach sieht jede Seite die Angaben, die die andere auf ihre Rechnungen druckt, sonst nichts.",
   "partyLinkIntroTeacher": "Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.",
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
@@ -22865,7 +22879,7 @@
       }
     }
   },
-  "privacyEraseHint": "Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
+  "privacyEraseHint": "Storniert Ihre Buchungen, löscht Ihre Nachrichten dort und leert Ihr Profil, wenn nichts anderes von Ihnen es braucht. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -25112,6 +25126,7 @@
   "recordHoldsOldServer": "Aufbewahrungssperren und das Zuweisen einer Richtlinie stehen hier nicht bereit: Der Server des Unternehmens muss zuerst aktualisiert werden.",
   "recordHoldsTitle": "Aufbewahrungssperren",
   "recordJoinAccessEnds": "Hat jemand Zugang zu den Rechnungen von {name} bekommen, endet dieser Zugang.",
+  "recordJoinApart": "Bleibt bei dem Eintrag, der geht: {fields}. Der bleibende hat eine Anmeldung, und nur diese Person füllt ihr Profil aus.",
   "recordJoinChanged": "Einer der Einträge wurde inzwischen geändert. So sind sie jetzt: Prüfen Sie sie und führen Sie sie noch einmal zusammen.",
   "recordJoinChooseOther": "Anderen Eintrag wählen",
   "recordJoinChooseTitle": "Welcher Eintrag ist auch {name}?",
@@ -25154,7 +25169,7 @@
   "recordJoinReasonBothLogin": "Beide haben eine eigene Anmeldung. Zwei Anmeldungen lassen sich nicht zu einer machen, die beiden bleiben getrennt.",
   "recordJoinReasonClientRecord": "Einer der beiden hat Klientenakten, die Sie nicht lesen dürfen. Bitten Sie jemanden, der es darf.",
   "recordJoinReasonDecisionOpen": "Eine Anfrage des Eintrags, der aufgeht, wartet auf eine Entscheidung. Entscheiden Sie zuerst.",
-  "recordJoinReasonDetailsNotSeen": "Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.",
+  "recordJoinReasonDetailsNotSeen": "Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie einen Inhaber oder jemanden, der beide Einträge ganz sieht.",
   "recordJoinReasonHireOpen": "Der Eintrag, der aufgeht, hat einen Raum für einen kommenden Tag gemietet. Warten Sie, bis er vorbei ist, oder stornieren Sie die Miete.",
   "recordJoinReasonJoined": "Einer der beiden ist schon mit einem anderen Eintrag zusammengeführt. Wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.",
   "recordJoinReasonLegalHold": "Etwas in einem der Einträge muss von Gesetzes wegen unverändert bleiben. Diese Sperre muss zuerst enden.",
@@ -25177,6 +25192,7 @@
   "recordJoinRefused": "{name} kann so nicht bleiben:",
   "recordJoinSame": "Beide Einträge enthalten dieselben Angaben.",
   "recordJoinSearch": "Name oder Nummer suchen",
+  "recordJoinTakes": "Aus dem Eintrag übernommen, der geht, weil der bleibende keine Angabe hat: {fields}.",
   "recordJoinTitle": "Zwei Einträge zusammenführen",
   "recordJoinUsed": "{table, select, session_entitlements{eine Karte} session_bookings{eine Kursbuchung} session_enrolments{ein Kurs} session_subscriptions{ein Abo} reservations{ein gebuchter Platz} standalone_invoice_drafts{ein Rechnungsentwurf} customer_quotes{ein Angebot} customer_orders{ein Auftrag} customer_contacts{eine Kontaktperson} customer_addresses{eine Adresse} customer_item_codes{eine Artikelnummer} other{etwas anderes}}",
   "recordJoinWhatHappens": "Was geschieht",
