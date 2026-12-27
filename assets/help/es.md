@@ -4291,7 +4291,10 @@ Abra el artículo en **Stock → Artículos** (requiere la función *De qué se 
 
 **Conviene saber**
 
-- La venta de un artículo así todavía no retira sus componentes de las existencias.
+- Al vender un artículo así, sus componentes salen de las existencias: en la caja, en una factura, con una entrega o al confirmar un cargo. Valen los componentes del día de la venta. Lo que caduca antes sale antes.
+- Si falta un componente, no se vende ni se retira nada. El mensaje dice qué componente falta.
+- Una devolución repone lo que salió con la venta, aunque usted haya cambiado los componentes después.
+- El artículo en sí nunca se recibe, se cuenta ni se traslada. Hágalo con sus componentes.
 - Los componentes guardados nunca se sobrescriben: cada vez que guarda se crea una lista nueva, que rige desde su día.
 - Cambiar los componentes requiere el derecho de gestionar los servicios o el de gestionar el stock. Quien solo puede ver el stock lee la tarjeta, sin el botón.
 - Si otra persona ha guardado los componentes mientras tanto, lo que usted ha escrito sigue en el formulario. **Volver a leer los componentes** muestra los suyos.

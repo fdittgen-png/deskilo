@@ -39,7 +39,7 @@ class DemoTillLots implements TillLotsPort {
 
 /// #4520 -- the stock the Demo's till keys show.
 class DemoTillStock implements TillStockPort {
-  DemoTillStock(this._ledger, this._groups, {this.ready});
+  DemoTillStock(this._ledger, this._groups, {this.ready, this.enoughFor});
 
   final DemoStockLedger _ledger;
   final DemoItemGroups _groups;
@@ -47,6 +47,9 @@ class DemoTillStock implements TillStockPort {
   /// #4812 -- what the business's seed still writes into the ledger (its deliveries): the keys wait for it, as the stock
   /// pages do, so the first figure a key shows is the one it keeps (never 52, then 34 without a sale).
   final Future<void>? ready;
+
+  /// How many of an item made of others can be made; null when that cannot be said.
+  final Future<int?> Function(String itemId)? enoughFor;
 
   @override
   Future<Map<String, String>> stockOnKeys(
@@ -67,6 +70,11 @@ class DemoTillStock implements TillStockPort {
               )).params['till_shows_stock']?.value ==
               true;
       if (!shown) continue;
+      if (_ledger.isComposed(item.id)) {
+        // it has no stock: the key says how many can be made, and nothing when that cannot be said
+        if (await enoughFor?.call(item.id) case final enough?) out[item.id] = '$enough';
+        continue;
+      }
       var total = ExactQuantity.zero;
       for (final row in await _ledger.onHand(itemId: item.id)) {
         final place = places[row.locationId];

@@ -16565,6 +16565,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no hay lugares guardados en este dispositivo.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Faltan por el momento los lugares de otras instalaciones.';
+
+  @override
   String get discoveryRemoveBookmark => 'Quitar de guardados';
 
   @override
@@ -26646,6 +26650,55 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hay hechos de pertenencia que esperan más de un periodo de actualización';
 
   @override
+  String instanceDoctorGrantsAdditionalDetail(String names) {
+    return '$names\n        Ninguna otra instalación lo tiene. Hay que escribir la migración que lo da, o retirarlo.';
+  }
+
+  @override
+  String get instanceDoctorGrantsAdditionalTitle =>
+      'Un permiso de lectura o escritura que ninguna migración da';
+
+  @override
+  String instanceDoctorGrantsMatchDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count permisos, exactamente los que dan las migraciones',
+      one: '1 permiso, exactamente el que dan las migraciones',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorGrantsMatchTitle =>
+      'Los permisos de lectura y escritura coinciden con las migraciones';
+
+  @override
+  String instanceDoctorGrantsMissingDetail(String names) {
+    return '$names\n        Las migraciones lo dan y este servidor no lo tiene: se rechaza una página que lo necesita. Una nueva migración lo vuelve a dar.';
+  }
+
+  @override
+  String get instanceDoctorGrantsMissingTitle =>
+      'Falta un permiso de lectura o escritura';
+
+  @override
+  String get instanceDoctorGrantsSkippedDetail =>
+      'la lista esperada está vacía: no se leyó assets/instance/grants.txt, así que no se pueden comparar los permisos';
+
+  @override
+  String get instanceDoctorGrantsSkippedTitle =>
+      'Permisos de lectura y escritura no comprobados';
+
+  @override
+  String get instanceDoctorGrantsUnansweredDetail =>
+      'el servidor no ha nombrado ningún permiso, así que no se sabe nada de ellos';
+
+  @override
+  String get instanceDoctorGrantsUnansweredTitle =>
+      'Sin respuesta sobre los permisos de lectura y escritura';
+
+  @override
   String instanceDoctorGuardAnonViewDetail(String names) {
     return '$names\n        Sin security_invoker, la vista lee con los derechos del propietario y esquiva las políticas de las tablas que hay debajo.';
   }
@@ -26777,6 +26830,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String instanceDoctorProbeFailedTitle(String probe) {
     return 'Falló la consulta «$probe»';
   }
+
+  @override
+  String get instanceDoctorProbeGrants => 'Permisos de lectura y escritura';
 
   @override
   String get instanceDoctorProbeHardening => 'Endurecimiento';
@@ -44600,6 +44656,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get publicProfileTitle => 'Perfil público';
 
   @override
+  String get publicReadRefused =>
+      'Esta instalación no responde a esta pregunta en este momento.';
+
+  @override
   String get purchaseApprovalApplied => 'Aprobado';
 
   @override
@@ -47859,6 +47919,31 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalClassWeekdays =>
       'Elija cada día de la semana una sola vez.';
+
+  @override
+  String refusalComponentExpired(String component) {
+    return 'Queda muy poco $component sin caducar, y lo caducado nunca se vende. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentPieces(String component) {
+    return '$component se sigue pieza a pieza, y dentro de un artículo compuesto no se pueden nombrar sus piezas. Venda $component en una línea propia. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'No hay suficiente $component para esta venta. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return 'No hay suficiente $component: hay $held y hacen falta $asked. No se ha vendido ni retirado nada.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'La cantidad de $component ya no se puede convertir a su unidad de existencias. Añada la conversión en la página de $component y repita la venta.';
+  }
 
   @override
   String get refusalCounterCashEntry =>
@@ -62389,6 +62474,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get standaloneFieldLot => 'un lote de este artículo';
+
+  @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (componente): $fact';
+  }
 
   @override
   String get standaloneFieldPieces =>

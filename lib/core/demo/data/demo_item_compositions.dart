@@ -12,6 +12,7 @@ import '../../../features/stock/domain/item_composition.dart';
 import '../../../features/stock/domain/stock_variants.dart';
 import '../../../features/stock/domain/unit_conversions.dart';
 import '../../codes/dk_code.dart';
+import 'demo_sold_parts.dart';
 import 'demo_stock_config_commands.dart';
 import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
@@ -26,11 +27,16 @@ final BigInt _million = BigInt.from(10).pow(exactQuantityScale);
 /// An item, or one of its variants.
 typedef _Goods = (String itemId, String? variantId);
 
+/// A saved composition and the day it counts from.
+typedef _Revision = ({DateTime from, ItemComposition made});
+
 /// The compositions of one Demo business.
-class DemoItemCompositions implements ItemCompositions {
+class DemoItemCompositions implements ItemCompositions, DemoMadeOf {
   DemoItemCompositions(this._ledger, this._config, this._conversions, {required this.permissions, required this.isOn}) {
+    _ledger.madeOf = this;
+    // the set was packed this way before anything the Demo tells of
     _saved[(DemoStockLedger.coffeeSetId, null)] = [
-      ItemComposition(
+      (from: DateTime(2000), made: ItemComposition(
         variantId: null,
         revision: 1,
         parts: [
@@ -46,7 +52,7 @@ class DemoItemCompositions implements ItemCompositions {
               wastePercent: ExactQuantity.parse(waste),
             ),
         ],
-      ),
+      )),
     ];
   }
 
@@ -60,8 +66,8 @@ class DemoItemCompositions implements ItemCompositions {
   /// Whether the function is switched on in the business.
   final bool Function() isOn;
 
-  /// Every revision of each item and variant, the newest last.
-  final Map<_Goods, List<ItemComposition>> _saved = {};
+  /// Every revision of each item and variant with the day it counts from, the newest last.
+  final Map<_Goods, List<_Revision>> _saved = {};
   final Map<String, (String digest, int revision)> _answers = {};
 
   /// Refuses whoever may not see or [write] a composition, then a function that is switched off, as the server does.
@@ -79,7 +85,7 @@ class DemoItemCompositions implements ItemCompositions {
     _actor(write: false);
     final held = permissions();
     final sees = held.contains(WorkspacePermission.viewStock) || held.contains(WorkspacePermission.manageStock);
-    final mine = [for (final e in _saved.entries) if (e.key.$1 == itemId) e.value.last]
+    final mine = [for (final e in _saved.entries) if (e.key.$1 == itemId) e.value.last.made]
       ..sort((a, b) => (a.variantId ?? '').compareTo(b.variantId ?? ''));
     return [
       for (final c in mine)
@@ -88,7 +94,7 @@ class DemoItemCompositions implements ItemCompositions {
           revision: c.revision,
           parts: [for (final p in c.parts) await _named(workspaceId, p)],
           enoughSaid: sees && c.parts.isNotEmpty,
-          enoughFor: sees && c.parts.isNotEmpty ? await _enoughFor(workspaceId, (itemId, c.variantId)) : null,
+          enoughFor: sees && c.parts.isNotEmpty ? await enoughFor(itemId, c.variantId) : null,
         ),
     ];
   }
@@ -118,7 +124,7 @@ class DemoItemCompositions implements ItemCompositions {
       throw const StockConfigRefused('variant_id', StockRefusal.variantUnknown);
     }
     final key = (itemId, variantId);
-    final last = _saved[key]?.last;
+    final last = _saved[key]?.last.made;
     if ((last?.revision ?? 0) != expectedRevision) throw const StockConfigStale();
     if (parts.isEmpty) {
       if (last == null || last.parts.isEmpty) throw const StockConfigRefused('parts', StockRefusal.malformed);
@@ -142,8 +148,9 @@ class DemoItemCompositions implements ItemCompositions {
       }
     }
     final revision = expectedRevision + 1;
+    final today = _ledger.today;
     (_saved[key] ??= []).add(
-      ItemComposition(
+      (from: DateTime(today.year, today.month, today.day), made: ItemComposition(
         variantId: variantId,
         revision: revision,
         parts: [
@@ -157,7 +164,7 @@ class DemoItemCompositions implements ItemCompositions {
               wastePercent: p.wastePercent ?? ExactQuantity.zero,
             ),
         ],
-      ),
+      )),
     );
     _answers[requestId] = (digest, revision);
     return revision;
@@ -191,7 +198,7 @@ class DemoItemCompositions implements ItemCompositions {
     if (component == itemId) return true;
     if (!seen.add(component)) return false;
     return _saved.entries.any(
-      (e) => e.key.$1 == component && e.value.last.parts.any((p) => _reaches(p.itemId, itemId, seen)),
+      (e) => e.key.$1 == component && e.value.last.made.parts.any((p) => _reaches(p.itemId, itemId, seen)),
     );
   }
 
@@ -234,42 +241,72 @@ class DemoItemCompositions implements ItemCompositions {
     return held;
   }
 
-  /// The parts [goods] is made of now: the variant's own, else the item's; none for an ordinary item.
-  List<CompositionPart> _inUse(_Goods goods) {
-    final own = _saved[goods]?.last.parts ?? const []; // empty-ok: nothing was saved for it
-    return own.isNotEmpty ? own : _saved[(goods.$1, null)]?.last.parts ?? const []; // empty-ok: an ordinary item
+  /// The newest composition [goods] has on [day], or now: the variant's own, else the item's; null for an ordinary item.
+  ItemComposition? _inUse(_Goods goods, DateTime? day) {
+    // a day is compared as a date: a clock of another zone would shift it
+    final on = day == null ? null : DateTime(day.year, day.month, day.day);
+    ItemComposition? newest(_Goods key) {
+      final made = _saved[key]?.where((r) => on == null || !r.from.isAfter(on)).lastOrNull?.made;
+      return made == null || made.parts.isEmpty ? null : made;
+    }
+
+    return newest(goods) ?? newest((goods.$1, null));
   }
 
-  /// Adds to [out] the goods with stock in [quantity] of [goods]; false when a unit has no conversion any more.
-  Future<bool> _takeApart(String workspaceId, _Goods goods, _Fraction quantity, Map<_Goods, _Fraction> out) async {
-    final parts = _inUse(goods);
-    if (parts.isEmpty) {
+  @override
+  bool composed(String itemId, {DateTime? day}) => _inUse((itemId, null), day) != null;
+
+  @override
+  ({List<DemoPart> parts, String? unread}) partsOf(String itemId, ExactQuantity quantity, DateTime day) {
+    final made = _inUse((itemId, null), day);
+    if (made == null) {
+      return (parts: [(itemId: itemId, variantId: null, quantity: quantity, revision: null)], unread: null);
+    }
+    final needs = <_Goods, _Fraction>{};
+    final unread = _takeApart((itemId, null), (quantity.micro, _million), needs, day);
+    if (unread != null) return (parts: const [], unread: unread);
+    final parts = <DemoPart>[
+      for (final MapEntry(key: (item, variant), value: (num, den)) in needs.entries)
+        if (_rounded(num, den) case final micro when micro > BigInt.zero)
+          (itemId: item, variantId: variant, quantity: ExactQuantity.fromMicro(micro), revision: made.revision),
+    ]..sort((a, b) => a.itemId.compareTo(b.itemId));
+    return (parts: parts, unread: null);
+  }
+
+  /// The millionths in [num] / [den], half up.
+  static BigInt _rounded(BigInt num, BigInt den) => (num * _million * BigInt.two + den) ~/ (den * BigInt.two);
+
+  /// Adds to [out] the goods with stock in [quantity] of [goods] on [day], or now; answers the component whose unit has no
+  /// conversion any more, else null.
+  String? _takeApart(_Goods goods, _Fraction quantity, Map<_Goods, _Fraction> out, DateTime? day) {
+    final parts = _inUse(goods, day)?.parts;
+    if (parts == null) {
       final (n, d) = out[goods] ?? (BigInt.zero, BigInt.one);
       out[goods] = (n * quantity.$2 + quantity.$1 * d, d * quantity.$2);
-      return true;
+      return null;
     }
     for (final p in parts) {
-      final item = await _config.item(workspaceId, p.itemId);
+      final item = _config.itemNow(p.itemId);
       final factor = item == null ? null : _factor(item, p.unit);
-      if (factor == null) return false;
+      if (factor == null) return p.itemId;
       final each = (
         quantity.$1 * p.quantity.micro * BigInt.from(factor.num) * (BigInt.from(100) * _million + p.wastePercent.micro),
         quantity.$2 * _million * BigInt.from(factor.den) * BigInt.from(100) * _million,
       );
-      if (!await _takeApart(workspaceId, (p.itemId, p.variantId), each, out)) return false;
+      if (_takeApart((p.itemId, p.variantId), each, out, day) case final unread?) return unread;
     }
-    return true;
+    return null;
   }
 
-  /// The largest number of [goods] whose parts, each rounded to six decimals, are in stock.
-  Future<int?> _enoughFor(String workspaceId, _Goods goods) async {
+  /// The largest number of [itemId] whose parts, each rounded to six decimals, are in stock; null when that cannot be said.
+  Future<int?> enoughFor(String itemId, [String? variantId]) async {
     final needs = <_Goods, _Fraction>{};
-    if (!await _takeApart(workspaceId, goods, (BigInt.one, BigInt.one), needs)) return null;
+    if (_takeApart((itemId, variantId), (BigInt.one, BigInt.one), needs, null) != null) return null;
     BigInt? enough;
     for (final MapEntry(key: (item, variant), value: (num, den)) in needs.entries) {
-      final held = (await _heldOf(workspaceId, item, variant)).micro;
+      final held = (await _heldOf(_ledger.workspaceId, item, variant)).micro;
       final whole = held.isNegative ? BigInt.zero : held * den ~/ (num * _million);
-      final next = ((whole + BigInt.one) * num * _million * BigInt.two + den) ~/ (den * BigInt.two);
+      final next = _rounded((whole + BigInt.one) * num, den);
       final possible = next <= held ? whole + BigInt.one : whole;
       if (enough == null || possible < enough) enough = possible;
     }

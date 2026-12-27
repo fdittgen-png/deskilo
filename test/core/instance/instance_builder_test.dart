@@ -7,6 +7,7 @@
 import 'package:deskilo/core/instance/instance_builder.dart';
 import 'package:deskilo/core/instance/instance_bundle.dart';
 import 'package:deskilo/core/instance/instance_doctor.dart';
+import 'package:deskilo/core/instance/instance_grants.dart';
 import 'package:deskilo/core/instance/instance_security_checks.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -234,6 +235,11 @@ void main() {
             {'policies': 'public.invoices.invoices_select'},
           ];
         }
+        if (sql == publicGrantsSql) {
+          return [
+            {'line': 'deskilo_schema_version anon select'},
+          ];
+        }
         if (sql == pushConfigSql) {
           return [
             {'functions_url': 'https://$ref.supabase.co/functions/v1'},
@@ -281,6 +287,7 @@ void main() {
         required: int.parse(bundle.schemaVersion),
         bundleMigrations: [for (final m in bundle.schema) m.name],
         expectedPolicies: const {'public.invoices.invoices_select'},
+        expectedGrants: const {'deskilo_schema_version anon select'},
       );
       expect(findings.where((f) => f.isProblem), isEmpty,
           reason: findings.join('\n'));

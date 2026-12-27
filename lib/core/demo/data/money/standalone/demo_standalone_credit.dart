@@ -125,7 +125,7 @@ class DemoStandaloneCredit {
     );
     if (goods?.to != CreditGoodsTo.customer) {
       final back = _goodsOf(invoiceId, credited);
-      if (back.isNotEmpty) await _b.goods?.returnOnCredit(id, back, to: goods?.placeId);
+      if (back.isNotEmpty) await _b.goods?.returnOnCredit(id, back, to: goods?.placeId, soldOn: invoiceId);
     }
     _m.invoiceReceipts[key] = id;
     return StandaloneIssued(

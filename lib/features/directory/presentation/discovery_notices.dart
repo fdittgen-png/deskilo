@@ -18,6 +18,15 @@ List<Widget> discoveryNotices(
 }) {
   final l10n = context.l10n, refused = results.refused, uncovered = results.uncovered;
   return [
+    // the installation does not say where the list of the others is: its own places stand below
+    if (results.ownOnly)
+      MeNotice(
+        key: const ValueKey('directory-own-only'),
+        text: l10n.discoveryOwnOnly,
+        action: l10n.commonRetry,
+        actionKey: const ValueKey('directory-own-only-retry'),
+        onAction: onRetry,
+      ),
     if (refused.isNotEmpty)
       MeNotice(
         key: const ValueKey('directory-portal-directory-unavailable'),

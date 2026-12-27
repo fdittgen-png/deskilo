@@ -85,7 +85,8 @@ class DemoStockOperations implements StockOperations {
         return (requestId: requestId, movements: moved.length, transferId: null, status: null);
       });
 
-  /// What stock_never_moved_v1 answers: an item, or one variant of it, without a movement.
+  /// What stock_never_moved_v1 answers: an item, or one variant of it, without a movement. An item made of others
+  /// has no stock of its own and is left out.
   @override
   Future<List<StockNeverMoved>> neverMoved(String workspaceId) async {
     if (!_ledger.mine(workspaceId)) return const [];
@@ -93,7 +94,7 @@ class DemoStockOperations implements StockOperations {
     final moved = {for (final m in _ledger.movements) (m.itemId, m.variantId)};
     return [
       for (final item in items)
-        if ((await config.item(workspaceId, item.id))?.stockable ?? false)
+        if (!_ledger.isComposed(item.id) && ((await config.item(workspaceId, item.id))?.stockable ?? false))
           for (final v in await _kinds(workspaceId, item.id))
             if (!moved.any((m) => m.$1 == item.id && (v.id == null || m.$2 == null || m.$2 == v.id)))
               (itemId: item.id, variantId: v.id, variantLabel: v.label),
@@ -145,6 +146,7 @@ class DemoStockOperations implements StockOperations {
     if (item == null) throw StockConfigRefused('lines[$i].item_id', StockRefusal.itemForeign);
     if (!_core.isReal(l.toLocationId)) throw StockConfigRefused('lines[$i]', StockRefusal.locationForeign);
     if (_core.places[from]?.kind != 'opening') throw StockConfigRefused('lines[$i]', StockRefusal.reasonPlaces);
+    _core.refuseComposed(item.id);
     final entered = StockLedger.quantityOf(l.quantity, 'lines[$i].quantity');
     final quantity = _core.toInventory(item, entered, l.unit, i);
     if (!kinds.any((k) => k.id == l.variantId)) {

@@ -4,6 +4,7 @@
 // once, and its refusals.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ids.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -43,6 +44,11 @@ void main() {
     await open(line, 'req-1');
     expect((await value()).knownTotalMinor - before, 168000);
     expect((await operations().neverMoved(ws)).map((n) => n.itemId), isNot(contains(item)));
+  });
+
+  test('an item made of others has no stock of its own and is not offered', () async {
+    await start(DemoPersona.owner);
+    expect((await operations().neverMoved(ws)).map((n) => n.itemId), isNot(contains(DemoStockLedger.coffeeSetId)));
   });
 
   test('goods of unknown cost count, and are not valued at 0', () async {

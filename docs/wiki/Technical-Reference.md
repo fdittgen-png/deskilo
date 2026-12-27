@@ -619,7 +619,7 @@ More on how the pieces fit: [Architecture](Architecture).
 | Tests | 159 pgTAP files in `supabase/tests/database`, run in the `quality · database` job on a replay of every migration from an empty database. |
 | System columns | Six on every table: `created_datetime`, `modified_datetime`, `company_id`, `site_id`, `created_by_user`, `modified_by_user`. A trigger stamps them; the client cannot forge them (ADR 0018, `system_columns_test`). |
 | Registries in SQL | The feature, KPI and template-field registries are generated from the Dart sources and checked for drift. |
-| Instance bundle | `assets/instance/bundle.json` carries every migration and edge function so the in-app wizard can build a new instance. `contract.txt` and `policies.txt` sit beside it; `instance_bundle_test` fails when the bundle lags. |
+| Instance bundle | `assets/instance/bundle.json` carries every migration and edge function so the in-app wizard can build a new instance. `contract.txt`, `policies.txt` and `grants.txt` (who may read or write a table or a column) sit beside it; `instance_bundle_test` fails when the bundle lags. |
 | Templates | `supabase/templates`: built-in workspace templates (for example an association template). |
 
 <details>
@@ -734,6 +734,7 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 | `booking_rules_single_key` | booking_rules is written one key at a time, merged in the database |
 | `database_clock` | a database test never depends on the hour the pipeline runs |
 | `feature_registry_sql` | the server's feature registry is the Dart manifest |
+| `grants_manifest` | the doctor asks for the read and write rights with the statement that writes `grants.txt` |
 | `instance_bundle` | the instance bundle never lags the migrations or the functions |
 | `kpi_registry_sql` | the server's KPI registry is the Dart catalogue |
 | `local_stack_harness` | one local stack per job; nothing order-dependent on it |

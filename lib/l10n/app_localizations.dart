@@ -24933,6 +24933,12 @@ abstract class AppLocalizations {
   /// **'No places saved on this device yet.'**
   String get discoveryNoSaved;
 
+  /// Discover: one line above the places of this installation when the list of the other installations could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Places of other installations are missing at the moment.'**
+  String get discoveryOwnOnly;
+
   /// Shown as a tooltip in saved place button (directory).
   ///
   /// In en, this message translates to:
@@ -40746,6 +40752,66 @@ abstract class AppLocalizations {
   /// **'Membership facts wait longer than a refresh period'**
   String get instanceDoctorFactBacklogTitle;
 
+  /// Detail: {names} lists the rights as table.column role right.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}\n        No other installation has it. Write the migration that gives it, or take it back.'**
+  String instanceDoctorGrantsAdditionalDetail(String names);
+
+  /// Alarm: the server has a right no migration gives.
+  ///
+  /// In en, this message translates to:
+  /// **'A read or write right no migration gives'**
+  String get instanceDoctorGrantsAdditionalTitle;
+
+  /// Detail: number of rights.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 right, exactly the one the migrations give} other{{count} rights, exactly those the migrations give}}'**
+  String instanceDoctorGrantsMatchDetail(int count);
+
+  /// The read and write rights equal the migrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write rights match the migrations'**
+  String get instanceDoctorGrantsMatchTitle;
+
+  /// Detail: {names} lists the rights as table.column role right.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}\n        The migrations give it and this server lacks it: a page that needs it is refused. A new migration gives it again.'**
+  String instanceDoctorGrantsMissingDetail(String names);
+
+  /// Alarm: the server lacks a right the migrations give.
+  ///
+  /// In en, this message translates to:
+  /// **'A read or write right is missing'**
+  String get instanceDoctorGrantsMissingTitle;
+
+  /// Detail: the expected list of rights is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'the expected list is empty — assets/instance/grants.txt was not read, so the rights cannot be compared'**
+  String get instanceDoctorGrantsSkippedDetail;
+
+  /// The read and write rights could not be compared.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write rights not checked'**
+  String get instanceDoctorGrantsSkippedTitle;
+
+  /// Detail: no right was named.
+  ///
+  /// In en, this message translates to:
+  /// **'the server named no right at all, so nothing is known about them'**
+  String get instanceDoctorGrantsUnansweredDetail;
+
+  /// The server answered the question about the rights with nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'The read and write rights were not answered'**
+  String get instanceDoctorGrantsUnansweredTitle;
+
   /// #3489 Detail of the alarm: a view readable by anon runs as its owner; {names} lists the objects.
   ///
   /// In en, this message translates to:
@@ -40883,6 +40949,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{probe} query failed'**
   String instanceDoctorProbeFailedTitle(String probe);
+
+  /// Doctor probe name: who may read or write a table or a column.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write rights'**
+  String get instanceDoctorProbeGrants;
 
   /// #3489 Doctor probe name: hardening.
   ///
@@ -68152,6 +68224,12 @@ abstract class AppLocalizations {
   /// **'Public profile'**
   String get publicProfileTitle;
 
+  /// A public page whose read the installation refused; beside it stands Try again. No administrator of a workspace can change it.
+  ///
+  /// In en, this message translates to:
+  /// **'This installation does not answer this question at the moment.'**
+  String get publicReadRefused;
+
   /// #3615 outcome: the document was approved
   ///
   /// In en, this message translates to:
@@ -73186,6 +73264,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose each day of the week once.'**
   String get refusalClassWeekdays;
+
+  /// A sale of an item made of others was refused because what is missing of a component is there but past its date
+  ///
+  /// In en, this message translates to:
+  /// **'Too little {component} is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.'**
+  String refusalComponentExpired(String component);
+
+  /// A sale of an item made of others was refused because a component is tracked piece by piece and nobody can name its pieces there
+  ///
+  /// In en, this message translates to:
+  /// **'{component} is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell {component} on a line of its own. Nothing was sold or taken out of stock.'**
+  String refusalComponentPieces(String component);
+
+  /// A sale of an item made of others was refused because a component is short, when the quantities are not told
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough {component} for this sale. Nothing was sold or taken out of stock.'**
+  String refusalComponentShort(String component);
+
+  /// A sale of an item made of others was refused: the component that is short, how much of it there is, how much the sale needs
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough {component}: {held} there, {asked} needed. Nothing was sold or taken out of stock.'**
+  String refusalComponentShortBy(String component, String held, String asked);
+
+  /// A sale of an item made of others was refused because the unit a component is counted in has lost its conversion
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {component} can no longer be converted into the unit it is stocked in. Add the conversion on the page of {component}, then sell again.'**
+  String refusalComponentUnit(String component);
 
   /// #4367 setting label/hint or refusal
   ///
@@ -95310,6 +95418,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a lot of this item'**
   String get standaloneFieldLot;
+
+  /// What a line of an invoice lacks, when a component of the item it sells is the cause: the component and the missing fact, as in Milk: enough on hand
+  ///
+  /// In en, this message translates to:
+  /// **'{component} (a component): {fact}'**
+  String standaloneFieldOfComponent(String component, String fact);
 
   /// #4433 goods sold on an invoice: standaloneFieldPieces
   ///

@@ -57,6 +57,7 @@ import 'package:deskilo/core/instance/app_url_setting.dart';
 import 'package:deskilo/core/instance/instance_builder.dart';
 import 'package:deskilo/core/instance/instance_bundle.dart';
 import 'package:deskilo/core/instance/instance_doctor.dart';
+import 'package:deskilo/core/instance/instance_grants.dart';
 import 'package:deskilo/core/instance/instance_policy_parser.dart';
 import 'package:deskilo/core/instance/management_api.dart';
 
@@ -196,7 +197,8 @@ Future<int> run(List<String> argv, {
                 required: int.parse(bundle.schemaVersion),
                 bundleMigrations: [for (final m in bundle.schema) m.name],
                 expectedPolicies: policies.existsSync()
-                    ? parseInstancePolicies(policies.readAsStringSync()) : const {});
+                    ? parseInstancePolicies(policies.readAsStringSync()) : const {},
+                expectedGrants: _expectedGrants());
           }, evidence: evidence);
         }
         // #1313 — the expected policies come from the file CI's replay
@@ -212,6 +214,7 @@ Future<int> run(List<String> argv, {
           expectedPolicies: policiesFile.existsSync()
               ? parseInstancePolicies(policiesFile.readAsStringSync())
               : const {},
+          expectedGrants: _expectedGrants(),
         );
         onDoctorFindings?.call(findings);
         // A run whose log is public publishes counts, never names.
@@ -255,6 +258,15 @@ Future<int> run(List<String> argv, {
     stderr.writeln('Supabase answered ${e.status}: ${e.message}');
     return 1;
   }
+}
+
+/// The rights the migrations give, from the list the replay wrote; empty when
+/// this checkout has none, and the doctor then says that it compared nothing.
+Set<String> _expectedGrants() {
+  final file = File(instanceGrantsAssetPath);
+  return file.existsSync()
+      ? parseInstanceGrants(file.readAsStringSync())
+      : const {};
 }
 
 Future<int> _install(InstanceBuilder builder, String ref, int? skip,
