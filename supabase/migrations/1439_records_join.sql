@@ -778,7 +778,11 @@ select pg_temp.patch_all('public.my_finance_overview_v2()', 'pi.member_id = i.me
 select pg_temp.patch('public.my_finance_overview_v2()', 'e.subject_member_id = i.member_id', 'e.subject_member_id = any (public.member_records(mem.id))');
 select pg_temp.patch('public.invoice_payment_received(uuid)', 'pi.member_id = i.member_id', 'pi.member_id = any (public.member_records(public.member_record_kept(i.member_id)))');
 
--- what is left to pay of a class that was attended is invoiced to the record that stays
+-- what is still owed for a class or a course that was attended, whole or after a deposit, is charged to the record that stays, or
+-- taken from its passes
+select pg_temp.patch('public.session_place_invoice(uuid,uuid,uuid)', 'p_request_id, b.member_id,', 'p_request_id, public.member_record_kept(b.member_id),');
+select pg_temp.patch('public.session_enrolment_invoice(uuid,uuid,uuid)', 'p_request_id, e.member_id,', 'p_request_id, public.member_record_kept(e.member_id),');
+select pg_temp.patch('public.session_entitlement_take(uuid,uuid)', 'p_workspace_id, v_booking.member_id, v_booking.session_id', 'p_workspace_id, public.member_record_kept(v_booking.member_id), v_booking.session_id');
 select pg_temp.patch('public.session_deposit_remainder(uuid)', 'select v_s.workspace_id, b.member_id,', 'select v_s.workspace_id, public.member_record_kept(b.member_id),');
 -- A payment or credit of one record settles an invoice of the other.
 select pg_temp.patch('public.payment_invoice_capacity_v1(uuid,uuid)', 'i.member_id = v_payment.member_id', 'i.member_id = any (public.member_records(public.member_record_kept(v_payment.member_id)))');

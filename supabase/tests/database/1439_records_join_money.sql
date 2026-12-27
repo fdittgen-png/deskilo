@@ -3,7 +3,7 @@
 -- transfer pays both, an online payment is opened over both, the figures count one customer, and what is kept or left to pay of
 -- a deposit finds its customer. The record that goes has the smaller id, so that a list that takes the first one is seen.
 begin;
-select plan(32);
+select plan(40);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001439' || lpad(n::text, 4, '0'))::uuid;
@@ -164,6 +164,44 @@ select is((select concat_ws(' ', d.outcome, d.outcome_problem) from public.sessi
 select is((select i.member_id::text || ' ' || i.total_cents from public.session_deposits d join deposits x on x.id = d.id join public.invoices i on i.id = d.remainder_invoice_id where x.k = 'rest'),
           pg_temp.u(307) || ' 4500', 'the rest is invoiced to the record that stays');
 select is((select sum(amount_cents)::bigint from public.customer_statement_items(pg_temp.u(101), pg_temp.u(307), 'infinity')), 4500::bigint, 'whose statement holds the deposit, its payment and the rest');
+
+-- ── a class and a course that were attended and are still owed ──
+insert into public.members (id, workspace_id, status) select pg_temp.u(n), pg_temp.u(101), 'customer' from generate_series(308, 309) n;
+insert into public.billing_parties (member_id, workspace_id, first_name, last_name, street, postal_code, city, country_code)
+select pg_temp.u(n), pg_temp.u(101), 'Lena', 'Owed', '1 rue Haute', '69001', 'Lyon', 'FR' from generate_series(308, 309) n;
+insert into public.services (id, workspace_id, name, price_cents, vat_rate_id, duration_minutes, offered_as, usual_capacity, delivery)
+values (pg_temp.u(610), pg_temp.u(101), 'Yoga', 2000, pg_temp.u(601), 60, 'class', 12, 'on_site');
+insert into public.session_rooms (id, workspace_id, name, kind, capacity) values (pg_temp.u(611), pg_temp.u(101), 'Hall', 'yoga', 12);
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values (pg_temp.u(101), pg_temp.u(604), pg_temp.u(610));
+insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state, offered_price_minor, currency)
+select pg_temp.u(612 + n), pg_temp.u(101), pg_temp.u(610), pg_temp.u(604), pg_temp.u(611), pg_temp.at('15:00') + n * interval '1 day', pg_temp.at('16:00') + n * interval '1 day', 12, 'single', 'scheduled', 2000, 'EUR'
+  from generate_series(0, 1) n;
+select is(pg_temp.q(format('select public.book_session_once(%L, gen_random_uuid(), %L, %L)', pg_temp.u(101), pg_temp.u(612 + n), pg_temp.u(308))) ->> 'said', null, 'a class is booked for the one that will go: ' || n) from generate_series(0, 1) n;
+update public.sessions s set starts_at = s.starts_at - interval '9 days', ends_at = s.ends_at - interval '9 days' where s.id in (pg_temp.u(612), pg_temp.u(613));
+set local session_replication_role = replica;
+insert into public.session_course_series (id, workspace_id, company_id, site_id, service_id, title, occurrences)
+select pg_temp.u(614), m.workspace_id, m.company_id, m.site_id, pg_temp.u(610), 'Beginners', 5 from public.members m where m.id = pg_temp.u(201);
+insert into public.session_enrolments (id, workspace_id, company_id, site_id, member_id, course_series_id, state, price_minor, currency, first_starts_at)
+select pg_temp.u(615), m.workspace_id, m.company_id, m.site_id, pg_temp.u(308), pg_temp.u(614), 'active', 9000, 'EUR', now() - interval '30 days' from public.members m where m.id = pg_temp.u(201);
+set local session_replication_role = origin;
+select is(pg_temp.joins(309, 308), null, 'then the two are joined');
+create function pg_temp.settle(n int, p_how text) returns text language sql as $$
+  select coalesce(j ->> 'code', j #>> '{paid_by,kind}') from pg_temp.q(format('select public.session_place_settle_v1(%L, gen_random_uuid(), (select id from public.session_bookings where session_id = %L), %L)', pg_temp.u(101), pg_temp.u(612 + n), p_how)) j;
+$$;
+create function pg_temp.owed() returns text language sql as $$
+  select string_agg(concat_ws(' ', right(i.member_id::text, 3), i.total_cents), ',' order by i.total_cents) from public.invoices i where i.member_id in (pg_temp.u(308), pg_temp.u(309));
+$$;
+select is(pg_temp.settle(0, 'invoice'), 'invoice', 'the class the joined record attended is charged');
+select is(pg_temp.owed(), '309 2000', 'to the record that stays');
+insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency)
+values (pg_temp.u(616), pg_temp.u(101), 'session_pass', 'Ten classes', 10, 180, 12000, 'EUR');
+insert into public.session_entitlements (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until, state, source_kind, granted_by_member_id, grant_reason)
+values (pg_temp.u(101), pg_temp.u(309), pg_temp.u(616), '{"kind": "session_pass", "name": "Ten classes", "sessions": 10, "category_ids": []}', 10, public.workspace_today(pg_temp.u(101)) - 30,
+        public.workspace_today(pg_temp.u(101)) + 60, 'active', 'grant', pg_temp.u(201), 'gift');
+update public.workspaces set feature_flags = feature_flags || '{"sessionPasses": true}' where id = pg_temp.u(101);
+select is(pg_temp.settle(1, 'pass'), 'session_pass', 'the other one is paid by the pass of the record that stays');
+select is(jsonb_typeof(pg_temp.q(format('select to_jsonb(public.session_enrolment_invoice(%L, gen_random_uuid(), %L))', pg_temp.u(101), pg_temp.u(615)))), 'string', 'and the course is invoiced');
+select is(pg_temp.owed(), '309 2000,309 9000', 'to the record that stays as well');
 
 select * from finish();
 rollback;
