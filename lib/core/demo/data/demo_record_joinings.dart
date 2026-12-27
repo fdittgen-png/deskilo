@@ -18,7 +18,7 @@ typedef DemoJoinRecord = ({
 
 /// One kind of rows that a joining moves in the Demo, by the server's [kind] and [table]. [ahead] names the rows of a record
 /// that lie ahead, [move] writes one for another record, and [stands] says how a row is now, so that a separation sees
-/// whether it was used since.
+/// whether it was used since. [twin] says whether the record that stays has the same as a row already: that one stays where it is.
 class DemoJoinPart {
   const DemoJoinPart({
     required this.kind,
@@ -26,6 +26,7 @@ class DemoJoinPart {
     required this.ahead,
     required this.move,
     required this.stands,
+    this.twin,
   });
 
   final String kind;
@@ -33,6 +34,13 @@ class DemoJoinPart {
   final List<String> Function(String workspaceId, String id) ahead;
   final void Function(String workspaceId, String row, String to) move;
   final String Function(String workspaceId, String row) stands;
+  final bool Function(String workspaceId, String row, String stays)? twin;
+
+  /// The rows of [goes] that move when it is joined into [stays].
+  List<String> moving(String workspaceId, {required String stays, required String goes}) => [
+    for (final row in ahead(workspaceId, goes))
+      if (!(twin?.call(workspaceId, row, stays) ?? false)) row,
+  ];
 }
 
 /// A row that moved with a joining and how it stood right after it.
@@ -118,7 +126,7 @@ class DemoRecordJoinings implements RecordJoinings {
     final id = 'joining-$requestId';
     _moved[id] = [
       for (final part in parts)
-        for (final row in part.ahead(workspaceId, goes)) _moveTo(workspaceId, part, row, stays),
+        for (final row in part.moving(workspaceId, stays: stays, goes: goes)) _moveTo(workspaceId, part, row, stays),
     ];
     mark?.call(workspaceId, goes, stays);
     final number = _record(workspaceId, goes).number;
@@ -197,7 +205,7 @@ class DemoRecordJoinings implements RecordJoinings {
     final (s, g) = (_record(workspaceId, stays), _record(workspaceId, goes));
     final rows = {
       for (final part in parts)
-        if (part.ahead(workspaceId, goes) case final ahead when ahead.isNotEmpty) part: ahead,
+        if (part.moving(workspaceId, stays: stays, goes: goes) case final ahead when ahead.isNotEmpty) part: ahead,
     };
     final moves = {...g.moves, for (final MapEntry(key: part, value: ahead) in rows.entries) part.kind: ahead.length};
     final stand = [

@@ -46,7 +46,7 @@ import 'demo_fixture.dart';
 import 'demo_guest_pass_overrides.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_space_ids.dart';
-import 'demo_space_orders.dart' show demoCustomerOrders;
+import 'demo_space_orders.dart' show demoCustomerCodes, demoCustomerOrders;
 import 'demo_space_quotes.dart';
 import 'demo_spaces.dart';
 import 'demo_trade_city_commerce.dart';
@@ -178,6 +178,7 @@ class DemoSpaceStores {
     key,
     billingCustomers,
     demoCustomerOrders(fixture, key),
+    customerQuotes,
   );
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
@@ -613,14 +614,23 @@ String _customerNumber(FakeWorkspaceRepository workspaces, Iterable<String> cust
 }
 
 /// The joinings of the space [key], over the same members, customers and invoices its pages show.
-/// Its classes, passes and drafts of orders go to the record that stays; all else keeps the record it was written with.
+/// Its classes, passes, drafts of orders, quotes and invoices, its codes and its other addresses go to the record that stays;
+/// all else keeps the record it was written with.
 DemoRecordJoinings _spaceRecordJoinings(
   DemoFixture fixture,
   DemoSpaceKey key,
   FakeBillingCustomerRepository customers,
   FakeCustomerOrderRepository orders,
+  FakeCustomerQuoteRepository quotes,
 ) {
   final space = fixture.space(key);
+  final invoices = space.money.standaloneInvoiceCommands;
+  final codes = demoCustomerCodes(fixture, key);
+  final addresses = customers.addresses;
+  // a code names its customer, who may be a member or have a billing record only
+  String nameOf(String workspaceId, String id) =>
+      customers.of(workspaceId).where((p) => p.subjectId == id).firstOrNull?.displayName ??
+      space.workspaces.memberNames[id] ?? '';
   final functions = DemoMoneyFunctions(space.workspaces);
   final into = space.workspaces.joinedInto;
   final book = demoClassesOf(space.money).book;
@@ -648,10 +658,42 @@ DemoRecordJoinings _spaceRecordJoinings(
         move: orders.moveDraft,
         stands: orders.draftStands,
       ),
+      DemoJoinPart(
+        kind: 'quote_drafts',
+        table: 'customer_quotes',
+        ahead: quotes.draftsOf,
+        move: quotes.moveDraft,
+        stands: quotes.draftStands,
+      ),
+      DemoJoinPart(
+        kind: 'drafts',
+        table: 'standalone_invoice_drafts',
+        ahead: (_, id) => invoices.draftsOf(id),
+        move: (_, row, to) => invoices.moveDraft(row, to),
+        stands: (_, row) => invoices.draftStands(row),
+      ),
+      DemoJoinPart(
+        kind: 'item_codes',
+        table: 'customer_item_codes',
+        ahead: (_, id) => codes.usedBy(id),
+        move: (workspaceId, row, to) => codes.move(row, to, nameOf(workspaceId, to)),
+        stands: (_, row) => codes.stands(row),
+        twin: (_, row, stays) => codes.hasTwin(row, stays),
+      ),
+      DemoJoinPart(
+        kind: 'addresses',
+        table: 'customer_addresses',
+        ahead: (workspaceId, id) => [for (final a in addresses.inUse(workspaceId, id)) a.id],
+        move: addresses.move,
+        stands: addresses.stands,
+        twin: addresses.hasTwin,
+      ),
     ],
     refusedBy: (workspaceId, {required stays, required goes}) => [
       if (book.bothBooked(stays, goes)) 'both_booked',
       if (orders.running(workspaceId, goes)) 'order_open',
+      // an offer is made to one customer, and only they can take it
+      if (quotes.offered(workspaceId, goes)) 'quote_open',
       // whoever teaches here has engagements and fees written for that record
       if (const {demoStudioDaliaMemberId, demoStudioEmilMemberId}.any({stays, goes}.contains)) 'teaches',
     ],

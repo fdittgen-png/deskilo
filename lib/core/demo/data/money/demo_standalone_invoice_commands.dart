@@ -31,6 +31,15 @@ class DemoStandaloneInvoiceCommands extends DemoStandaloneBook
     required StandaloneDraft draft,
   }) async => _drafts.save(draft);
 
+  /// The drafts for [memberId] that were not issued, by id.
+  List<String> draftsOf(String memberId) => _drafts.of(memberId);
+
+  /// Writes the draft [id] for [memberId], when two records are joined or separated.
+  void moveDraft(String id, String memberId) => _drafts.move(id, memberId);
+
+  /// How the draft [id] stands, to see whether it was used since.
+  String draftStands(String id) => _drafts.stands(id);
+
   @override
   Future<PreviewedDocument> preview({
     required String workspaceId,
