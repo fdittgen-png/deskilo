@@ -489,6 +489,7 @@ Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 - Écrire à quelqu'un ou demander à rejoindre vous connecte d'abord au serveur de cette entreprise, et vous demande votre accord avant que quoi que ce soit soit envoyé.
 - Vos messages avec des personnes d'autres serveurs apparaissent dans [Messages](help:user.collaborate.messages) ; gérez ces serveurs sous **Serveurs connectés** dans [Confidentialité et compte](app:/me/account).
 - Les propriétaires publient leur page depuis leurs réglages.
+- Une entreprise de test porte la marque **Test** : rien n'y est réservé ni facturé pour de vrai. Une entreprise publiée avec son côté de test apparaît une seule fois, comme la vraie.
 
 **Voir aussi:** [Trouver un espace](help:user.start.find) · [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 

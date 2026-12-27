@@ -719,14 +719,14 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 **Passaggi**
 
 1. Apra **Dati anagrafici** e tocchi **Professionisti**.
-2. Tocchi **Aggiungi un professionista**, compili **Nome mostrato** e **Qualche riga di presentazione**, e scelga i **Servizi offerti**.
+2. Tocchi **Aggiungi un professionista**, compili **Nome mostrato** e **Qualche riga di presentazione**, e scelga i **Servizi offerti**. Se la persona è forse già qui, il modulo lo dice: [Chi è già qui](help:user.members.already-here).
 3. Aggiunga orari ed eccezioni (sotto) e salvi.
 
 **Da sapere**
 
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
-- Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+- Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here).
 - **Account del membro** collega la persona alla sua iscrizione: la apra, tocchi **Cambia** e scelga un membro attivo che non sia ancora un professionista. La persona trova allora le lezioni che tiene tra le proprie e viene avvisata; **Togli il collegamento** lo termina, e i rendiconti confermati per lei restano suoi. È scritto subito, non con **Salva**, e richiede il diritto di gestire i servizi e il diritto di gestire i membri.
 - Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](help:user.money.customers.link)).
 
@@ -1140,7 +1140,7 @@ Con la funzione «Dipendenti» attiva, la scheda di un membro ha la sezione **Im
 
 - **Aggiungi condizioni** da un giorno. Quelle ancora aperte terminano il giorno prima; il modulo lo dice prima di salvare.
 - **Correggi queste condizioni** quando qualcosa è stato indicato male.
-- **Termina l’impiego** nel suo ultimo giorno. Le condizioni che inizierebbero dopo vengono ritirate; il modulo le nomina.
+- **Termina l’impiego** nel suo ultimo giorno. Le condizioni che inizierebbero dopo vengono ritirate; il modulo le nomina. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here).
 - **Indica il conto bancario**, o di’ che non c’è più. Un conto che non supera il controllo resta ed è contrassegnato.
 
 La cronologia conserva ogni versione. Un importo che nessuno ha indicato si legge «Importo non indicato» e non conta mai come zero. Se qualcun altro ha modificato l’impiego mentre scrivevi, il modulo lo dice, rilegge e conserva i tuoi dati.
@@ -1177,7 +1177,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
 - Un posto di un corso indica il corso e il suo unico importo, **Corso: Breathwork · 90,00 £ da pagare per l'intero corso**. **Addebita questo corso** emette una sola fattura dell'intero corso; saldato da una sera, è pagato in tutte. Una tessera non paga un corso. Un corso che qualcuno ha annullato e deve ancora sta sotto le persone della sua prima sessione, in **Corsi annullati, ancora da pagare**, e si addebita lì.
 - Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato. Un corso conta una volta, con il suo intero importo.
-- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo. Se qualcuno con questo nome è forse già qui, il modulo lo dice: [Chi è già qui](help:user.members.already-here).
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -1284,7 +1284,7 @@ Il personale prenota per qualsiasi cliente una lezione in arrivo, o un appuntame
 - La ricerca mostra solo nomi, con l'ultima volta che ha avuto il cliente in una sessione. Non mostra alcun saldo né alcuna scheda cliente.
 - Una prenotazione che fa per un cliente, a cui il cliente non ha partecipato né l'ha confermata, non Le apre alcuna scheda cliente.
 - Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
-- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Se qualcuno con questo nome è forse già qui, il modulo lo dice: [Chi è già qui](help:user.members.already-here).
 - Al banco, su una finestra grande, tocchi un appuntamento futuro e poi **Riassegna** per affidarlo a un altro professionista alla stessa ora: scelga il **Professionista** tra quelli che offrono il servizio, mantenga la sala o ne scelga un'altra libera dello stesso tipo in **Sala**, e tocchi **Riassegna**. Il cliente mantiene la stessa prenotazione. Può anche trascinare l'appuntamento sulla riga dell'altro professionista.
 - Riassegnare richiede **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti**. Il server rifiuta un professionista che non offre il servizio, che non lavora o non è libero a quell'ora (indica il suo prossimo orario libero), e una sala che non è libera; quando rifiuta, non cambia nulla.
 
@@ -1782,6 +1782,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 - I campi contrassegnati **Dalle informazioni dello spazio** seguono i dati propri dello spazio. **Usa le informazioni dello spazio** li ripristina dopo che li ha modificati.
 - **Ripristina tutti i dati pubblici dalle informazioni dello spazio** sostituisce ogni campo che ha un corrispondente nello spazio.
 - Gli amministratori possono scegliere da sé se essere mostrati come amministratori pubblici.
+- La pagina di un'attività di prova porta il segno **Prova** per ogni visitatore. Finché è pubblicato anche il lato reale, Scoprire mostra solo quello; la pagina del lato di prova si apre comunque dal suo indirizzo.
 
 **Vedi anche:** [Scoprire e la rete pubblica](help:user.collaborate.discover)
 

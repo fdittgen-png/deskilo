@@ -599,6 +599,23 @@
   "allocationRulesTitle": "Reglas de reparto",
   "allocationSiteSummary": "{placed} en la sede, {received} recibidos por sus recursos",
   "allocationSitesHeading": "Sedes (nunca sumadas a los recursos)",
+  "alreadyHereClient": "cliente en recepción",
+  "alreadyHereContactAt": "contacto en {company}",
+  "alreadyHereContactOf": "{name} está aquí como persona que quizá sea un contacto de esta empresa: {what}",
+  "alreadyHereCouldBe": "Podría ser la misma persona o empresa",
+  "alreadyHereCustomer": "cliente",
+  "alreadyHereCustomerSince": "cliente desde {month}",
+  "alreadyHereIs": "{name} ya está aquí: {what}",
+  "alreadyHereMemberSince": "miembro desde {month}",
+  "alreadyHereMore": "Hay más registros parecidos.",
+  "alreadyHereOther": "Es otra persona",
+  "alreadyHereProbably": "Probablemente la misma persona o empresa",
+  "alreadyHereSupplier": "proveedor",
+  "alreadyHereTake": "Usar este registro",
+  "alreadyHereTeaches": "enseña aquí",
+  "alreadyHereWasMember": "fue miembro",
+  "alreadyHereWasMemberUntil": "fue miembro hasta {month}",
+  "alreadyHereWorksFor": "{name} está aquí como empresa para la que quizá trabaja la persona: {what}",
   "amenityDock": "Estación de acoplamiento",
   "amenityErgonomicChair": "Silla ergonómica",
   "amenityMonitor": "Monitor",
@@ -2409,6 +2426,7 @@
   "@biBasisDocumentDate": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisInvoiceAndWorkDay": "ventas según el mes de la factura, costes según el día del trabajo",
   "biBasisInvoiceDue": "fecha de vencimiento de la factura",
   "biBasisInvoiceMonth": "mes de la factura",
   "@biBasisInvoiceMonth": {
@@ -2439,6 +2457,7 @@
   "@biBasisSessionTime": {
     "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
   },
+  "biBasisWorkDay": "día del trabajo",
   "biBookingBasis": "La capacidad reservada mide reservas, no la asistencia real.",
   "biCards": "Análisis mostrados",
   "biCardsDragHandle": "Arrastrar para reordenar",
@@ -2695,6 +2714,7 @@
   "@biEditorBasisDocumentDate": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisInvoiceAndWorkDay": "según el mes de factura, costes según el día del trabajo",
   "biEditorBasisInvoiceDue": "según el vencimiento de la factura",
   "biEditorBasisInvoiceMonth": "según el mes de factura",
   "@biEditorBasisInvoiceMonth": {
@@ -2725,6 +2745,7 @@
   "@biEditorBasisSessionTime": {
     "description": "The same in the report editor, after the name of a figure"
   },
+  "biEditorBasisWorkDay": "según el día del trabajo",
   "biEditorChangeFigure": "Cambiar",
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
@@ -3253,6 +3274,7 @@
   "@biEditorUnitPercent": {
     "description": "#2580 BI report editor"
   },
+  "biEditorUnitTime": "Horas y minutos",
   "biEditorValueLabels": "Valores escritos en las marcas",
   "@biEditorValueLabels": {
     "description": "#2580 BI report editor"
@@ -3723,6 +3745,19 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biProjectHoursBasis": "{billable} facturables, en {count, plural, one{{count} proyecto} other{{count} proyectos}}",
+  "biProjectHoursDefinition": "Las horas cuentan según el día del trabajo, hasta hoy. El tiempo que aún espera su aprobación no se cuenta. Es facturable todo el tiempo que no está marcado como no facturable, esté ya facturado o no.",
+  "biProjectHoursNone": "En este periodo no se registraron horas en proyectos.",
+  "biProjectHoursPart": "{time}, de las cuales {billable} facturables",
+  "biProjectHoursPeople": "Por persona",
+  "biProjectHoursTitle": "Horas en proyectos",
+  "biProjectMarginBasis": "Ventas {sales}, costes {cost}, sin IVA",
+  "biProjectMarginDefinition": "Las ventas cuentan en el mes de la factura, una factura rectificativa en su propio mes, un coste en el día del trabajo y la factura de un proveedor en su fecha. El margen son las ventas menos los costes, todo sin IVA.",
+  "biProjectMarginNone": "Ningún proyecto tiene facturas ni costes en este periodo.",
+  "biProjectMarginParts": "Ventas y costes por proyecto",
+  "biProjectMarginTitle": "Margen de los proyectos",
+  "biProjectMarginWhole": "Una factura cuenta entera, también sus líneas escritas a mano. Por eso este margen puede diferir del que muestra la página del proyecto.",
+  "biProjectMarginWithVat": "{count, plural, one{El margen no se conoce: {count} coste se introdujo con IVA y no indica el importe sin IVA} other{El margen no se conoce: {count} costes se introdujeron con IVA y no indican el importe sin IVA}}",
   "biProjectionBasis": "Una recta trazada sobre {count, plural, one{el último periodo completo} other{los últimos {count} periodos completos}}, prolongada. La banda sombreada es el rango probable. Una estimación, no una promesa.",
   "@biProjectionBasis": {
     "description": "Business analytics dashboard: biProjectionBasis",
@@ -13599,6 +13634,7 @@
   "helpSearchPosition": "{current} de {total}",
   "helpTitle": "Ayuda",
   "helpTopicAccounting": "Exportaciones contables",
+  "helpTopicAlreadyHere": "Quién ya está aquí",
   "helpTopicBilling": "Facturación",
   "helpTopicBookingLimits": "Límites de reserva",
   "helpTopicDeployment": "Desplegar",
@@ -22066,6 +22102,19 @@
     "description": "Permission label (#513)"
   },
   "permWriteClientRecords": "Escribir en expedientes de clientes",
+  "personRoleCustomer": "Cliente",
+  "personRoleEmployed": "Con empleo aquí",
+  "personRoleEnded": "Terminado",
+  "personRoleFromTo": "Del {from} al {until}",
+  "personRoleMember": "Miembro",
+  "personRoleSince": "Desde el {date}",
+  "personRoleSupplierNotLinked": "El proveedor está guardado, pero aún no está vinculado a {name}.",
+  "personRoleTeacher": "Docente",
+  "personRoleTeacherNotLinked": "La ficha de docente está guardada, pero aún no está vinculada a {name}. Guarde de nuevo para vincularla.",
+  "personRoleTeacherOfAnother": "Esta ficha de docente pertenece a otro miembro. No se ha vinculado a {name} y no se ha cambiado nada.",
+  "personRoleUntil": "Hasta el {date}",
+  "personRolesNoAccess": "Un rol por sí solo no da acceso a nada.",
+  "personRolesTitle": "Roles aquí",
   "personalBirthday": "Fecha de nacimiento",
   "personalBirthdayClear": "Quitar la fecha de nacimiento",
   "personalBirthdayHelp": "Solo usted, las personas autorizadas a ver los datos personales de los miembros y el administrador de datos personales del negocio pueden leerla. Quien solo emite facturas, no.",
@@ -22495,6 +22544,8 @@
   "portalSavePreview": "Guardar y ver la vista externa",
   "portalSearch": "Buscar lugares",
   "portalSendCode": "Enviar código de acceso",
+  "portalTestBusiness": "Un negocio de prueba: aquí nada se reserva ni se factura de verdad.",
+  "portalTestPublish": "Este es un negocio de prueba. Todo el mundo puede verlo en cuanto es visible en el directorio público.",
   "portalUseCode": "Usar un código por correo",
   "portalUseWorkspaceInfo": "Usar la información del espacio",
   "portalVisibilityLink": "Quién puede encontrarme y escribirme",
@@ -23107,6 +23158,31 @@
   "projectTeamRateSet": "Fijar tarifa",
   "projectTimeReturned": "Devuelto al miembro",
   "projectWaitingHelp": "Este tiempo no cuenta en ningún total hasta que se acepte.",
+  "projectWorkAllDates": "Todas las fechas",
+  "projectWorkBasis": "Base",
+  "projectWorkBillableHours": "Horas facturables",
+  "projectWorkByDay": "Por día de trabajo",
+  "projectWorkCost": "Coste sin IVA",
+  "projectWorkCostWithVat": "Coste con IVA",
+  "projectWorkCounted": "{time} contadas, por día de trabajo",
+  "projectWorkExport": "Exportar (CSV)",
+  "projectWorkFilters": "{count, plural, =0{Filtrar} one{Filtrar ({count})} other{Filtrar ({count})}}",
+  "projectWorkFrom": "Desde el {day}",
+  "projectWorkGone": "Ya no existe",
+  "projectWorkInvoiceSelected": "{count, plural, =0{Facturar la selección} one{Facturar la selección ({count})} other{Facturar la selección ({count})}}",
+  "projectWorkLater": "Previsto para más tarde y no contado: {time}, {amount}",
+  "projectWorkMilestoneGone": "Este hito ya no existe.",
+  "projectWorkMinutes": "Tiempo en minutos",
+  "projectWorkNet": "Ventas netas",
+  "projectWorkNoSuppliers": "El trabajo de los proveedores no está en esta lista. Para verlo hace falta el derecho a las compras.",
+  "projectWorkNoneFound": "Ningún trabajo coincide con estos filtros.",
+  "projectWorkNotOnInvoice": "Solo el tiempo y las ventas van en una factura.",
+  "projectWorkPersonGone": "Esta persona ya no está en el proyecto.",
+  "projectWorkPrice": "Precio sin IVA",
+  "projectWorkPrint": "Imprimir (PDF)",
+  "projectWorkPrintFailed": "No se pudo preparar la lista para imprimir. Inténtelo de nuevo.",
+  "projectWorkThisWeek": "Esta semana",
+  "projectWorkUntil": "Hasta el {day}",
   "projectsAddKind": "+ {kind}",
   "projectsAddToTeam": "Añadir al equipo",
   "projectsAllDocuments": "{count, plural, one{Todos los documentos ({count})} other{Todos los documentos ({count})}}",
@@ -24865,6 +24941,11 @@
   "recordsDropped": "{count, plural, one{1 fila seleccionada ya no está y se ha dejado fuera} other{{count} filas seleccionadas ya no están y se han dejado fuera}}",
   "recordsFailed": "No se ha podido leer la lista.",
   "recordsFilter": "Filtrar",
+  "recordsJoinChanged": "Una de las dos fichas ha cambiado entretanto. Vuelva a abrir la vista previa y compruébela.",
+  "recordsJoinDetailsNotSeen": "Algunos datos de estas fichas no se le muestran. Tiene que compararlos alguien que pueda leerlos.",
+  "recordsJoinOwnRecord": "Tiene que hacerlo otra persona: una de estas fichas es la suya.",
+  "recordsJoinRefused": "Estas dos fichas no se pueden unir.",
+  "recordsJoinUsed": "Esta unión ya no se puede deshacer: algo que se trasladó se ha usado o modificado desde entonces.",
   "recordsLocationAoNotice": "Una empresa alemana lleva sus libros electrónicos en Alemania o en otro Estado miembro de la UE (§ 146 apdo. 2a AO). Nada declara esta instalación allí.",
   "recordsLocationAoOutside": "Una empresa alemana lleva sus libros electrónicos en Alemania o en otro Estado miembro de la UE; fuera de ella necesita la autorización de la oficina tributaria (§ 146 apdo. 2b AO). Esta instalación está declarada fuera de la UE.",
   "recordsLocationCraNone": "No hay ninguna autorización de la CRA registrada. Un gestor de facturación la registra en los ajustes del espacio.",
@@ -27703,6 +27784,8 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "Terminar el rol",
+  "roleEndTitle": "{role, select, customer{{name} deja de ser cliente} teacher{{name} deja de dar clases} supplier{{name} deja de ser proveedor} other{Termina un rol de {name}}}",
   "roleGiveFailed": "El rol no se asignó.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -27760,6 +27843,13 @@
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
   },
+  "rolesLeftClasses": "{count, plural, one{{count} clase prevista} other{{count} clases previstas}}",
+  "rolesLeftClassesUnread": "No se pudieron leer las clases previstas.",
+  "rolesLeftHint": "Marque un rol para terminarlo hoy también.",
+  "rolesLeftLead": "{name} sigue aquí como:",
+  "rolesLeftNotEnded": "Aún no terminado",
+  "rolesLeftRetry": "No se terminaron todos los roles. Lo que se hizo se mantiene. Inténtelo de nuevo con el resto.",
+  "rolesLeftUnread": "No se pudieron leer todos los roles. Puede quedar más de lo que se indica aquí.",
   "rolesOfSpaceAdd": "Añadir un rol",
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
@@ -28369,7 +28459,7 @@
   "searchWordsFunctionPremisesLease": "salas que alquilamos, casero, arrendador, inquilino",
   "searchWordsFunctionProjectMilestones": "hitos, avance, precio cerrado, aceptación, entregables",
   "searchWordsFunctionProjectSchedule": "gantt, cronograma, plazo, calendario",
-  "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas",
+  "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas",
   "searchWordsFunctionPromotions": "rebajas, oferta, descuento",
   "searchWordsFunctionPublicHolidays": "feriado, puente, navidad, cerrado",
   "searchWordsFunctionPurchaseOrders": "comprar, compra, reponer",
@@ -28381,6 +28471,7 @@
   "searchWordsFunctionSessionRoomHire": "alquilar una sala, alquilar, estudio",
   "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
+  "searchWordsFunctionStandaloneInvoicing": "margen por proyecto, horas por proyecto, rentabilidad de proyectos",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos",
   "searchWordsFunctionStockRecipes": "receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",

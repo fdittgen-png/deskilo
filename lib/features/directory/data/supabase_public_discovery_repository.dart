@@ -9,6 +9,7 @@ import '../../../core/backend/connected_installations.dart';
 import '../../../core/backend/personal_home.dart';
 import '../../../core/public_network/data/public_network_client.dart';
 import '../../../core/public_network/public_network_codec.dart';
+import '../../../core/public_network/public_network_negotiator.dart';
 import '../../../core/public_network/public_network_operations.dart';
 import '../../../core/public_network/public_network_spec.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -54,7 +55,34 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
 
   static const _sources = PublicNetworkOperations.directorySourcesList;
   static const _search = PublicNetworkOperations.directoryWorkspacesSearch;
+  static const _listed = PublicNetworkOperations.directoryWorkspacesListed;
   static const _detail = PublicNetworkOperations.directoryWorkspacesDetail;
+
+  /// Which read answered the first page of a listing. The two reads differ in order and in what they leave out, so a
+  /// later page asked of the other one would skip or repeat a business.
+  final _begun = <(String, DiscoveryFilter), PublicOperationSpec>{};
+
+  /// The read that lists the cards of [source]: the one that leaves out the test side of a published business where the
+  /// source offers it, the plain search of the cards on a server of before or one that does not say what it offers.
+  Future<PublicOperationSpec> _listFor(DirectorySource source, DiscoveryFilter filter, int page) async {
+    final listing = (source.origin, filter);
+    if (page > 0) {
+      if (_begun[listing] case final begun?) return begun;
+    }
+    try {
+      await negotiator.negotiate(source.origin, source.key, _listed);
+      return _begun[listing] = _listed;
+    } on PublicActionRefusal catch (e, st) {
+      TraceLogger.instance.log(
+        TraceLevel.debug,
+        'directory',
+        'a source does not leave out test sides: its cards are read as they are',
+        error: e.reason.name,
+        stackTrace: st,
+      );
+      return _begun[listing] = _search;
+    }
+  }
 
   SupabaseClient _anonymous(String url, String key) => SupabaseClient(
     url,
@@ -69,7 +97,7 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
   ) {
     for (final term in op.order) {
       final parts = term.split('.');
-      query = query.order(parts.first, ascending: parts.last == 'asc');
+      query = query.order(parts.first, ascending: parts.contains('asc'), nullsFirst: parts.last == 'nullsfirst');
     }
     return query;
   }
@@ -181,10 +209,19 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
             !await negotiator.advertises(source.origin, source.key, profileFacets))) {
       return const SourceCardsPage([], uncovered: true, more: false);
     }
-    final size = _search.pageSize!;
+    final list = await _listFor(
+      source,
+      DiscoveryFilter(query, kind: kind, amenities: amenities, accessibility: accessibility),
+      page,
+    );
+    final size = list.pageSize!;
     final client = _anonymous(source.origin, source.key);
     try {
-      var request = client.from(_search.relation!).select(_search.selectClause);
+      final rpc = list.rpc;
+      var request = rpc == null
+          ? client.from(list.relation!).select(list.selectClause)
+          // consumer-contract: public_workspace_listing
+          : client.rpc<PostgrestList>(rpc, params: const {}, get: true);
       if (kind != null) {
         request = request.filter('document->kinds', 'cs', jsonEncode([kind]));
       }
@@ -201,8 +238,9 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
         );
       }
       final rows = await _read(
-        _ordered(request, _search).range(page * size, page * size + size - 1),
-        _search,
+        _ordered(rpc == null ? request : request.select(list.selectClause), list)
+            .range(page * size, page * size + size - 1),
+        list,
       );
       final cards = <PublicWorkspace>[];
       var incompatible = false;

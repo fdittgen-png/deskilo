@@ -197,10 +197,12 @@ select is((select issued || ' ' || not_issued from public.billing_runs where wor
 drop trigger synthetic_failure on public.billing_runs;
 create trigger synthetic_failure before insert or update on public.billing_runs for each row
   when (new.workspace_id = '00000000-0000-4000-8000-000056190102') execute function pg_temp.fails('40P01');
+-- when the failure of the second business was last written down: the run that is met must not touch it
+create temp table written_before as select last_at from public.billing_refusals where workspace_id = pg_temp.u(102);
 select is(pg_temp.night(), 0, 'a second run in the same night issues nothing');
 select is((select issued || ' ' || not_issued from public.billing_runs where workspace_id = pg_temp.u(101)), '6 2', 'and the figures of the day stay');
-select is((select b.looked_through - public.workspace_today(b.workspace_id) || ' ' || (r.last_at = r.first_at) from public.billing_runs b
-             join public.billing_refusals r using (workspace_id) where b.workspace_id = pg_temp.u(102)), '-40 true',
+select is((select b.looked_through - public.workspace_today(b.workspace_id) || ' ' || (r.last_at = w.last_at) from public.billing_runs b
+             join public.billing_refusals r using (workspace_id) cross join written_before w where b.workspace_id = pg_temp.u(102)), '-40 true',
   'two runs that meet are no failure: the business is left to the next run');
 drop trigger synthetic_failure on public.billing_runs;
 select is(pg_temp.night(), 2, 'the next night makes up the business that was left out');

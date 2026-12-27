@@ -47,7 +47,7 @@ class _Resources extends InMemorySessionResources {
   String? refuse;
 
   @override
-  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) {
+  Future<String> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) {
     sent.add(draft.engagements.toJson());
     if (refuse case final detail?) throw PostgrestException(message: 'no', code: DkCode.dko01, details: detail);
     return super.savePractitioner(workspaceId, draft, id: id, expectedRevision: expectedRevision);

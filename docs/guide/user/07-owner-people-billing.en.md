@@ -69,7 +69,7 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 **Steps**
 
 1. In [Members & plans](app:/members), tap **Add a managed profile**.
-2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
+2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month. If the person may be here already, the form says so: [Who is here already](help:user.members.already-here).
 3. To correct the details later, open the member page and choose **Edit identity**.
 4. When the person is ready, choose **Hand over to the person**. It creates a personal code bound to this profile.
 5. Changed your mind before the code was used? Choose **Revoke handover**.
@@ -82,6 +82,29 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 - The feature must be switched on in [Features](help:user.features.switch).
 
 **See also:** [The member page](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Who is here already
+
+**Audience:** Administrator · Owner
+
+You add a person or a company your business may know already. The form says so before you save, so that nobody stands in your lists twice.
+
+**Steps**
+
+1. Fill in the form of a new billing customer, managed profile, client, practitioner or supplier. Each time you leave a field, DesKilo compares what you entered with the records of your business.
+2. Read the line below the field. It says who is here already, and as what: “Sophie Martin is here already: customer since March 2026, 3 invoices”. **Probably the same** stands above it when the VAT number, the registration number or the e-mail address agrees; **Could be the same** when the phone number agrees, or the name and the postal code.
+3. If it is the same, choose **Take this one**. You go on with the record that is here instead of making a second one. If the person is here in another role, you add the role that is missing to them.
+4. If it is not, choose **It is somebody else**. The line disappears, and once you save, DesKilo remembers that the two are not the same.
+
+**Good to know**
+
+- Nothing is joined: neither button puts two records together.
+- When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
+- The line never stops you: you can save without an answer.
+- A company the person may work for, or a person who may be a contact of the company, is only named.
+
+**See also:** [Billing customers](help:user.money.customers.billing) · [Add a managed profile](help:user.members.managed) · [Practitioners](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### The member page
@@ -104,9 +127,33 @@ You want everything about one person on a single page: who they are, what they b
 - Every setting row shows its current value, so you rarely need to open it to know the answer.
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
-- The page also names the teacher and the supplier the person also is, when you may read the teachers or the suppliers; when a member leaves, those who manage members are told which roles stay without them.
+- **Roles here** shows what the person is to your business and lets you add a role; see [Roles here](help:user.members.roles-here). When a member leaves, those who manage members are told which roles stay without them.
 
 **See also:** [The member's actions](help:user.members.actions) · [Roles and co-owners](help:user.roles.matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Roles here
+
+**Audience:** Administrator · Owner
+
+One person can be several things to your business: a member, a customer, a teacher, an employee, a supplier. You want to see them together, add one without typing the name again, and end one without touching the others.
+
+**Steps**
+
+1. Open the [member page](help:user.members.page), or the record of a [billing customer](help:user.money.customers.billing), and find **Roles here**. Each role has a line, with its dates where they are known; tap a line with an arrow to open the record.
+2. To give the person one more role, choose it under **Add a role**. The form you know opens, already filled in and linked to the person.
+3. To end a role, go where it always ended. Before it ends, the task lists the roles that stay, and for a teacher how many classes are still ahead.
+4. Tick a role in that list to end it today as well. The boxes start empty: what you do not tick stays as it is.
+
+**Good to know**
+
+- You see only the roles you have the right to read. **Add a role** offers only what is missing, switched on and yours to give.
+- A role gives no access to the space and no right in the app.
+- A teacher and an employee are members first: these two are offered on the page of an active member.
+- If a role you ticked cannot be ended, it is named and you can try again. What already ended stays ended.
+- When a member leaves, their teacher record stays, no longer linked to them.
+
+**See also:** [End a membership](help:user.members.leaving) · [Employment and employees](help:user.members.employment)
 
 <!-- anchor: user.members.actions -->
 ### The member's actions
@@ -174,6 +221,7 @@ Somebody leaves your space. You end their membership and decide whether you go o
 
 **Good to know**
 
+- Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
 - Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
 - You can decide later: on the page of the person who left, choose **Keep as a customer**, or **Bring back as a customer** when their record was archived. The membership stays ended. This is not offered once the person's data were erased.

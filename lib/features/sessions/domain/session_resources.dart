@@ -271,7 +271,8 @@ abstract interface class SessionResourceRepository {
   Future<List<SessionPractitioner>> practitioners(String workspaceId);
 
   /// #4801 -- a change of [id] is saved over [expectedRevision] only; another one is refused as changed (DKO05).
-  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision});
+  /// It answers the id of the practitioner saved, a new one's too: whatever follows a save goes by it.
+  Future<String> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision});
 
   /// The practitioner [id] agrees to be named to clients: only the person themselves may, the server refuses anybody
   /// else.

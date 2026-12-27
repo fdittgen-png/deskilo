@@ -1372,6 +1372,71 @@ class AppLocalizationsEs extends AppLocalizations {
   String get allocationSitesHeading => 'Sedes (nunca sumadas a los recursos)';
 
   @override
+  String get alreadyHereClient => 'cliente en recepción';
+
+  @override
+  String alreadyHereContactAt(String company) {
+    return 'contacto en $company';
+  }
+
+  @override
+  String alreadyHereContactOf(String name, String what) {
+    return '$name está aquí como persona que quizá sea un contacto de esta empresa: $what';
+  }
+
+  @override
+  String get alreadyHereCouldBe => 'Podría ser la misma persona o empresa';
+
+  @override
+  String get alreadyHereCustomer => 'cliente';
+
+  @override
+  String alreadyHereCustomerSince(String month) {
+    return 'cliente desde $month';
+  }
+
+  @override
+  String alreadyHereIs(String name, String what) {
+    return '$name ya está aquí: $what';
+  }
+
+  @override
+  String alreadyHereMemberSince(String month) {
+    return 'miembro desde $month';
+  }
+
+  @override
+  String get alreadyHereMore => 'Hay más registros parecidos.';
+
+  @override
+  String get alreadyHereOther => 'Es otra persona';
+
+  @override
+  String get alreadyHereProbably => 'Probablemente la misma persona o empresa';
+
+  @override
+  String get alreadyHereSupplier => 'proveedor';
+
+  @override
+  String get alreadyHereTake => 'Usar este registro';
+
+  @override
+  String get alreadyHereTeaches => 'enseña aquí';
+
+  @override
+  String get alreadyHereWasMember => 'fue miembro';
+
+  @override
+  String alreadyHereWasMemberUntil(String month) {
+    return 'fue miembro hasta $month';
+  }
+
+  @override
+  String alreadyHereWorksFor(String name, String what) {
+    return '$name está aquí como empresa para la que quizá trabaja la persona: $what';
+  }
+
+  @override
   String get amenityDock => 'Estación de acoplamiento';
 
   @override
@@ -5357,6 +5422,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biBasisDocumentDate => 'fecha del documento';
 
   @override
+  String get biBasisInvoiceAndWorkDay =>
+      'ventas según el mes de la factura, costes según el día del trabajo';
+
+  @override
   String get biBasisInvoiceDue => 'fecha de vencimiento de la factura';
 
   @override
@@ -5383,6 +5452,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biBasisSessionTime => 'hora de la clase';
+
+  @override
+  String get biBasisWorkDay => 'día del trabajo';
 
   @override
   String get biBookingBasis =>
@@ -5889,6 +5961,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biEditorBasisDocumentDate => 'según la fecha del documento';
 
   @override
+  String get biEditorBasisInvoiceAndWorkDay =>
+      'según el mes de factura, costes según el día del trabajo';
+
+  @override
   String get biEditorBasisInvoiceDue => 'según el vencimiento de la factura';
 
   @override
@@ -5915,6 +5991,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biEditorBasisSessionTime => 'por hora de la clase';
+
+  @override
+  String get biEditorBasisWorkDay => 'según el día del trabajo';
 
   @override
   String get biEditorChangeFigure => 'Cambiar';
@@ -6305,6 +6384,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biEditorUnitPercent => 'Porcentaje';
+
+  @override
+  String get biEditorUnitTime => 'Horas y minutos';
 
   @override
   String get biEditorValueLabels => 'Valores escritos en las marcas';
@@ -6861,6 +6943,72 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biPrintWorkspace => 'Espacio';
+
+  @override
+  String biProjectHoursBasis(String billable, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count proyectos',
+      one: '$count proyecto',
+    );
+    return '$billable facturables, en $_temp0';
+  }
+
+  @override
+  String get biProjectHoursDefinition =>
+      'Las horas cuentan según el día del trabajo, hasta hoy. El tiempo que aún espera su aprobación no se cuenta. Es facturable todo el tiempo que no está marcado como no facturable, esté ya facturado o no.';
+
+  @override
+  String get biProjectHoursNone =>
+      'En este periodo no se registraron horas en proyectos.';
+
+  @override
+  String biProjectHoursPart(String time, String billable) {
+    return '$time, de las cuales $billable facturables';
+  }
+
+  @override
+  String get biProjectHoursPeople => 'Por persona';
+
+  @override
+  String get biProjectHoursTitle => 'Horas en proyectos';
+
+  @override
+  String biProjectMarginBasis(String sales, String cost) {
+    return 'Ventas $sales, costes $cost, sin IVA';
+  }
+
+  @override
+  String get biProjectMarginDefinition =>
+      'Las ventas cuentan en el mes de la factura, una factura rectificativa en su propio mes, un coste en el día del trabajo y la factura de un proveedor en su fecha. El margen son las ventas menos los costes, todo sin IVA.';
+
+  @override
+  String get biProjectMarginNone =>
+      'Ningún proyecto tiene facturas ni costes en este periodo.';
+
+  @override
+  String get biProjectMarginParts => 'Ventas y costes por proyecto';
+
+  @override
+  String get biProjectMarginTitle => 'Margen de los proyectos';
+
+  @override
+  String get biProjectMarginWhole =>
+      'Una factura cuenta entera, también sus líneas escritas a mano. Por eso este margen puede diferir del que muestra la página del proyecto.';
+
+  @override
+  String biProjectMarginWithVat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'El margen no se conoce: $count costes se introdujeron con IVA y no indican el importe sin IVA',
+      one:
+          'El margen no se conoce: $count coste se introdujo con IVA y no indica el importe sin IVA',
+    );
+    return '$_temp0';
+  }
 
   @override
   String biProjectionBasis(int count) {
@@ -26021,6 +26169,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpTopicAccounting => 'Exportaciones contables';
 
   @override
+  String get helpTopicAlreadyHere => 'Quién ya está aquí';
+
+  @override
   String get helpTopicBilling => 'Facturación';
 
   @override
@@ -42472,6 +42623,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String get permWriteClientRecords => 'Escribir en expedientes de clientes';
 
   @override
+  String get personRoleCustomer => 'Cliente';
+
+  @override
+  String get personRoleEmployed => 'Con empleo aquí';
+
+  @override
+  String get personRoleEnded => 'Terminado';
+
+  @override
+  String personRoleFromTo(String from, String until) {
+    return 'Del $from al $until';
+  }
+
+  @override
+  String get personRoleMember => 'Miembro';
+
+  @override
+  String personRoleSince(String date) {
+    return 'Desde el $date';
+  }
+
+  @override
+  String personRoleSupplierNotLinked(String name) {
+    return 'El proveedor está guardado, pero aún no está vinculado a $name.';
+  }
+
+  @override
+  String get personRoleTeacher => 'Docente';
+
+  @override
+  String personRoleTeacherNotLinked(String name) {
+    return 'La ficha de docente está guardada, pero aún no está vinculada a $name. Guarde de nuevo para vincularla.';
+  }
+
+  @override
+  String personRoleTeacherOfAnother(String name) {
+    return 'Esta ficha de docente pertenece a otro miembro. No se ha vinculado a $name y no se ha cambiado nada.';
+  }
+
+  @override
+  String personRoleUntil(String date) {
+    return 'Hasta el $date';
+  }
+
+  @override
+  String get personRolesNoAccess => 'Un rol por sí solo no da acceso a nada.';
+
+  @override
+  String get personRolesTitle => 'Roles aquí';
+
+  @override
   String get personalBirthday => 'Fecha de nacimiento';
 
   @override
@@ -43401,6 +43603,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get portalSendCode => 'Enviar código de acceso';
+
+  @override
+  String get portalTestBusiness =>
+      'Un negocio de prueba: aquí nada se reserva ni se factura de verdad.';
+
+  @override
+  String get portalTestPublish =>
+      'Este es un negocio de prueba. Todo el mundo puede verlo en cuanto es visible en el directorio público.';
 
   @override
   String get portalUseCode => 'Usar un código por correo';
@@ -44723,6 +44933,111 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectWaitingHelp =>
       'Este tiempo no cuenta en ningún total hasta que se acepte.';
+
+  @override
+  String get projectWorkAllDates => 'Todas las fechas';
+
+  @override
+  String get projectWorkBasis => 'Base';
+
+  @override
+  String get projectWorkBillableHours => 'Horas facturables';
+
+  @override
+  String get projectWorkByDay => 'Por día de trabajo';
+
+  @override
+  String get projectWorkCost => 'Coste sin IVA';
+
+  @override
+  String get projectWorkCostWithVat => 'Coste con IVA';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time contadas, por día de trabajo';
+  }
+
+  @override
+  String get projectWorkExport => 'Exportar (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtrar ($count)',
+      one: 'Filtrar ($count)',
+      zero: 'Filtrar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'Desde el $day';
+  }
+
+  @override
+  String get projectWorkGone => 'Ya no existe';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Facturar la selección ($count)',
+      one: 'Facturar la selección ($count)',
+      zero: 'Facturar la selección',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Previsto para más tarde y no contado: $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone => 'Este hito ya no existe.';
+
+  @override
+  String get projectWorkMinutes => 'Tiempo en minutos';
+
+  @override
+  String get projectWorkNet => 'Ventas netas';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'El trabajo de los proveedores no está en esta lista. Para verlo hace falta el derecho a las compras.';
+
+  @override
+  String get projectWorkNoneFound =>
+      'Ningún trabajo coincide con estos filtros.';
+
+  @override
+  String get projectWorkNotOnInvoice =>
+      'Solo el tiempo y las ventas van en una factura.';
+
+  @override
+  String get projectWorkPersonGone => 'Esta persona ya no está en el proyecto.';
+
+  @override
+  String get projectWorkPrice => 'Precio sin IVA';
+
+  @override
+  String get projectWorkPrint => 'Imprimir (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'No se pudo preparar la lista para imprimir. Inténtelo de nuevo.';
+
+  @override
+  String get projectWorkThisWeek => 'Esta semana';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Hasta el $day';
+  }
 
   @override
   String projectsAddKind(String kind) {
@@ -48454,6 +48769,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recordsFilter => 'Filtrar';
+
+  @override
+  String get recordsJoinChanged =>
+      'Una de las dos fichas ha cambiado entretanto. Vuelva a abrir la vista previa y compruébela.';
+
+  @override
+  String get recordsJoinDetailsNotSeen =>
+      'Algunos datos de estas fichas no se le muestran. Tiene que compararlos alguien que pueda leerlos.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Tiene que hacerlo otra persona: una de estas fichas es la suya.';
+
+  @override
+  String get recordsJoinRefused => 'Estas dos fichas no se pueden unir.';
+
+  @override
+  String get recordsJoinUsed =>
+      'Esta unión ya no se puede deshacer: algo que se trasladó se ha usado o modificado desde entonces.';
 
   @override
   String get recordsLocationAoNotice =>
@@ -52851,6 +53185,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get roleEditorSaveFailed => 'El rol no se ha guardado.';
 
   @override
+  String get roleEndConfirm => 'Terminar el rol';
+
+  @override
+  String roleEndTitle(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'customer': '$name deja de ser cliente',
+      'teacher': '$name deja de dar clases',
+      'supplier': '$name deja de ser proveedor',
+      'other': 'Termina un rol de $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get roleGiveFailed => 'El rol no se asignó.';
 
   @override
@@ -52900,6 +53248,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rolesIntroReadOnly =>
       'Solo lectura: estos son los permisos de cada rol. Su rol está resaltado.';
+
+  @override
+  String rolesLeftClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases previstas',
+      one: '$count clase prevista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesLeftClassesUnread =>
+      'No se pudieron leer las clases previstas.';
+
+  @override
+  String get rolesLeftHint => 'Marque un rol para terminarlo hoy también.';
+
+  @override
+  String rolesLeftLead(String name) {
+    return '$name sigue aquí como:';
+  }
+
+  @override
+  String get rolesLeftNotEnded => 'Aún no terminado';
+
+  @override
+  String get rolesLeftRetry =>
+      'No se terminaron todos los roles. Lo que se hizo se mantiene. Inténtelo de nuevo con el resto.';
+
+  @override
+  String get rolesLeftUnread =>
+      'No se pudieron leer todos los roles. Puede quedar más de lo que se indica aquí.';
 
   @override
   String get rolesOfSpaceAdd => 'Añadir un rol';
@@ -54140,7 +54522,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'hoja de horas, horas, tiempo de trabajo, anotar horas';
+      'hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas';
 
   @override
   String get searchWordsFunctionPromotions => 'rebajas, oferta, descuento';
@@ -54183,6 +54565,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsFunctionSpaceRental =>
       'alquilar una sala, alquilar, arrendar';
+
+  @override
+  String get searchWordsFunctionStandaloneInvoicing =>
+      'margen por proyecto, horas por proyecto, rentabilidad de proyectos';
 
   @override
   String get searchWordsFunctionStockManagement =>

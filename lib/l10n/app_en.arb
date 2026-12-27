@@ -1830,6 +1830,118 @@
   "@allocationSitesHeading": {
     "description": "#5208 cost allocation lines"
   },
+  "alreadyHereClient": "client at the desk",
+  "@alreadyHereClient": {
+    "description": "part of a list of what somebody is here, after a colon: somebody who was booked in at the desk"
+  },
+  "alreadyHereContactAt": "contact at {company}",
+  "@alreadyHereContactAt": {
+    "description": "part of a list of what somebody is here, after a colon",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereContactOf": "{name} is here as a person who may be a contact of this company: {what}",
+  "@alreadyHereContactOf": {
+    "description": "the form makes a company and the record found is a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereCouldBe": "Could be the same",
+  "@alreadyHereCouldBe": {
+    "description": "above a record found by the same telephone number, or the same name and postal code"
+  },
+  "alreadyHereCustomer": "customer",
+  "@alreadyHereCustomer": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereCustomerSince": "customer since {month}",
+  "@alreadyHereCustomerSince": {
+    "description": "part of a list of what somebody is here, after a colon; month such as March 2026",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereIs": "{name} is here already: {what}",
+  "@alreadyHereIs": {
+    "description": "a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereMemberSince": "member since {month}",
+  "@alreadyHereMemberSince": {
+    "description": "part of a list of what somebody is here, after a colon; month such as March 2026",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereMore": "There are more like these.",
+  "@alreadyHereMore": {
+    "description": "under the ten records shown"
+  },
+  "alreadyHereOther": "It is somebody else",
+  "@alreadyHereOther": {
+    "description": "button: the record found is not the one of the form"
+  },
+  "alreadyHereProbably": "Probably the same",
+  "@alreadyHereProbably": {
+    "description": "above a record found by the same VAT number, registration number or e-mail address"
+  },
+  "alreadyHereSupplier": "supplier",
+  "@alreadyHereSupplier": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereTake": "Take this one",
+  "@alreadyHereTake": {
+    "description": "button: goes on with the record that is here instead of making a second one"
+  },
+  "alreadyHereTeaches": "teaches here",
+  "@alreadyHereTeaches": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereWasMember": "was a member",
+  "@alreadyHereWasMember": {
+    "description": "part of a list of what somebody is here, after a colon"
+  },
+  "alreadyHereWasMemberUntil": "was a member until {month}",
+  "@alreadyHereWasMemberUntil": {
+    "description": "part of a list of what somebody is here, after a colon; month such as March 2026",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHereWorksFor": "{name} is here as a company the person may work for: {what}",
+  "@alreadyHereWorksFor": {
+    "description": "the form makes a person and the record found is a company",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "amenityDock": "Docking station",
   "@amenityDock": {
     "description": "Seat amenity chip"
@@ -7009,6 +7121,10 @@
   "@biBasisDocumentDate": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisInvoiceAndWorkDay": "sales by the month of the invoice, cost by the day of the work",
+  "@biBasisInvoiceAndWorkDay": {
+    "description": "Export: the two dates a figure counts by"
+  },
   "biBasisInvoiceDue": "invoice due date",
   "@biBasisInvoiceDue": {
     "description": "#3294 customer analytics"
@@ -7044,6 +7160,10 @@
   "biBasisSessionTime": "time of the class",
   "@biBasisSessionTime": {
     "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
+  },
+  "biBasisWorkDay": "day of the work",
+  "@biBasisWorkDay": {
+    "description": "Export: the date a figure counts by"
   },
   "biBookingBasis": "Reserved capacity measures bookings, not actual attendance.",
   "@biBookingBasis": {
@@ -7718,6 +7838,10 @@
   "@biEditorBasisDocumentDate": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisInvoiceAndWorkDay": "by invoice month, cost by the day of the work",
+  "@biEditorBasisInvoiceAndWorkDay": {
+    "description": "Report editor: the two dates a figure counts by"
+  },
   "biEditorBasisInvoiceDue": "by invoice due date",
   "@biEditorBasisInvoiceDue": {
     "description": "#3294 customer analytics"
@@ -7753,6 +7877,10 @@
   "biEditorBasisSessionTime": "by time of the class",
   "@biEditorBasisSessionTime": {
     "description": "The same in the report editor, after the name of a figure"
+  },
+  "biEditorBasisWorkDay": "by the day of the work",
+  "@biEditorBasisWorkDay": {
+    "description": "Report editor: the date a figure counts by"
   },
   "biEditorChangeFigure": "Change",
   "@biEditorChangeFigure": {
@@ -8281,6 +8409,10 @@
   "biEditorUnitPercent": "Percentage",
   "@biEditorUnitPercent": {
     "description": "#2580 BI report editor"
+  },
+  "biEditorUnitTime": "Hours and minutes",
+  "@biEditorUnitTime": {
+    "description": "Report editor: the unit of a figure that is a length of time"
   },
   "biEditorValueLabels": "Values written on the marks",
   "@biEditorValueLabels": {
@@ -8997,6 +9129,87 @@
   "biPrintWorkspace": "Workspace",
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
+  },
+  "biProjectHoursBasis": "{billable} billable, on {count, plural, one{{count} project} other{{count} projects}}",
+  "@biProjectHoursBasis": {
+    "description": "Under the hours: the part of them that is billed for, a length of time as \"12 h 30 min\", and on how many projects",
+    "placeholders": {
+      "billable": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biProjectHoursDefinition": "Hours count by the day of the work, up to today. Time that still waits for its approval is left out. Billable is all time that is not marked as not billable, whether it is invoiced yet or not.",
+  "@biProjectHoursDefinition": {
+    "description": "How the hours are counted"
+  },
+  "biProjectHoursNone": "No hours were recorded on projects in this period.",
+  "@biProjectHoursNone": {
+    "description": "Under the hours: the period has none"
+  },
+  "biProjectHoursPart": "{time}, of which {billable} billable",
+  "@biProjectHoursPart": {
+    "description": "A line of the list by person or project: the time, and the part that is billed for; both a length of time as \"12 h 30 min\"",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "billable": {
+        "type": "String"
+      }
+    }
+  },
+  "biProjectHoursPeople": "By person",
+  "@biProjectHoursPeople": {
+    "description": "Heading of the list of the hours by person"
+  },
+  "biProjectHoursTitle": "Hours on projects",
+  "@biProjectHoursTitle": {
+    "description": "Title of the analysis: the hours worked on projects"
+  },
+  "biProjectMarginBasis": "Sales {sales}, cost {cost}, before VAT",
+  "@biProjectMarginBasis": {
+    "description": "Under the margin, and on the line of a project: the sales and the cost, formatted amounts",
+    "placeholders": {
+      "sales": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "biProjectMarginDefinition": "Sales count in the month of the invoice, a credit note in its own month, a cost on the day of the work and a supplier’s bill on its date. The margin is the sales less the cost, all before VAT.",
+  "@biProjectMarginDefinition": {
+    "description": "How the margin is counted: which date places an amount"
+  },
+  "biProjectMarginNone": "No project has an invoice or a cost in this period.",
+  "@biProjectMarginNone": {
+    "description": "Under the margin: the period has neither sales nor costs of a project"
+  },
+  "biProjectMarginParts": "Sales and cost by project",
+  "@biProjectMarginParts": {
+    "description": "Heading of the list of the sales and the cost of each project"
+  },
+  "biProjectMarginTitle": "Margin of the projects",
+  "@biProjectMarginTitle": {
+    "description": "Title of the analysis: what the invoices of the projects leave over their costs"
+  },
+  "biProjectMarginWhole": "An invoice counts whole, also its lines typed by hand. That is why this margin can differ from the one on the page of the project.",
+  "@biProjectMarginWhole": {
+    "description": "How the margin is counted: why it can differ from the page of the project"
+  },
+  "biProjectMarginWithVat": "{count, plural, one{The margin is not known: {count} cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}",
+  "@biProjectMarginWithVat": {
+    "description": "Why no margin is shown: costs were typed only with VAT",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "biProjectionBasis": "A straight line through {count, plural, one{the last complete period} other{the last {count} complete periods}}, carried forward. The shaded band is the likely range. An estimate, not a promise.",
   "@biProjectionBasis": {
@@ -34561,6 +34774,10 @@
   "@helpTopicAccounting": {
     "description": "Shown as the topic of a help symbol in accounting capability card (money), and 1 other place."
   },
+  "helpTopicAlreadyHere": "Who is here already",
+  "@helpTopicAlreadyHere": {
+    "description": "what the help symbol beside a record found by the form is about; the heading of that section of the guide"
+  },
   "helpTopicBilling": "Billing",
   "@helpTopicBilling": {
     "description": "Shown as the topic of a help symbol in billing editor sections (money)."
@@ -56394,6 +56611,91 @@
   "@permWriteClientRecords": {
     "description": "#4182 the roles page: the right to write notes in a client record"
   },
+  "personRoleCustomer": "Customer",
+  "@personRoleCustomer": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEmployed": "Employed here",
+  "@personRoleEmployed": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEnded": "Ended",
+  "@personRoleEnded": {
+    "description": "a role that is over, without a known day"
+  },
+  "personRoleFromTo": "{from} to {until}",
+  "@personRoleFromTo": {
+    "description": "the first and the last day of a role",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleMember": "Member",
+  "@personRoleMember": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleSince": "Since {date}",
+  "@personRoleSince": {
+    "description": "since when a person has a role",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleSupplierNotLinked": "The supplier is saved, but not yet linked to {name}.",
+  "@personRoleSupplierNotLinked": {
+    "description": "after a new supplier was saved for a person: the link to the person did not go through",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleTeacher": "Teacher",
+  "@personRoleTeacher": {
+    "description": "a role of a person in the business: gives classes"
+  },
+  "personRoleTeacherNotLinked": "The teacher is saved, but not yet linked to {name}. Save again to link them.",
+  "@personRoleTeacherNotLinked": {
+    "description": "the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleTeacherOfAnother": "This teacher record belongs to another member. It was not linked to {name}, and nothing was changed.",
+  "@personRoleTeacherOfAnother": {
+    "description": "the form of a new teacher: the saved record was linked to another member meanwhile, so it is not linked to the person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleUntil": "Until {date}",
+  "@personRoleUntil": {
+    "description": "the last day of a role that ended or will end",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRolesNoAccess": "A role gives no access to anything by itself.",
+  "@personRolesNoAccess": {
+    "description": "under the heading of the roles of a person: a role is no right"
+  },
+  "personRolesTitle": "Roles here",
+  "@personRolesTitle": {
+    "description": "the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier"
+  },
   "personalBirthday": "Birthday",
   "@personalBirthday": {
     "description": "Shown as the text in birthday field (profile), and 2 other places."
@@ -57611,6 +57913,14 @@
   "portalSendCode": "Send sign-in code",
   "@portalSendCode": {
     "description": "Shown as the text in connection dialog (directory)."
+  },
+  "portalTestBusiness": "A test business: nothing here is booked or invoiced for real.",
+  "@portalTestBusiness": {
+    "description": "Under the name of a published test business, on its public page (directory)."
+  },
+  "portalTestPublish": "This is a test business. Everybody can see it once it is visible in the public directory.",
+  "@portalTestPublish": {
+    "description": "Before the switch that makes a test business visible in the public directory (public page editor, setup)."
   },
   "portalUseCode": "Use an email code",
   "@portalUseCode": {
@@ -59245,6 +59555,139 @@
   "projectWaitingHelp": "This time counts in no total until it is accepted.",
   "@projectWaitingHelp": {
     "description": "Under the heading of the time that waits, on the page of a project"
+  },
+  "projectWorkAllDates": "All dates",
+  "@projectWorkAllDates": {
+    "description": "The period of a list of work that is not narrowed; a press chooses the days."
+  },
+  "projectWorkBasis": "Basis",
+  "@projectWorkBasis": {
+    "description": "Names, in an exported file, what the days of the list are."
+  },
+  "projectWorkBillableHours": "Billable hours",
+  "@projectWorkBillableHours": {
+    "description": "A total over the work shown."
+  },
+  "projectWorkByDay": "By work day",
+  "@projectWorkByDay": {
+    "description": "What the totals of a list of work count by."
+  },
+  "projectWorkCost": "Cost before VAT",
+  "@projectWorkCost": {
+    "description": "A total and a column over the work shown."
+  },
+  "projectWorkCostWithVat": "Cost with VAT",
+  "@projectWorkCostWithVat": {
+    "description": "A column of the exported work, for costs recorded with VAT."
+  },
+  "projectWorkCounted": "{time} counted, by work day",
+  "@projectWorkCounted": {
+    "description": "Over a member's own time: the hours of the entries shown that count for their projects. time is formatted with its unit.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectWorkExport": "Export (CSV)",
+  "@projectWorkExport": {
+    "description": "Saves the work shown as a file."
+  },
+  "projectWorkFilters": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "@projectWorkFilters": {
+    "description": "The button that opens the filters of a project’s work on a phone; count is how many are set.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectWorkFrom": "From {day}",
+  "@projectWorkFrom": {
+    "description": "The period of a list of work that has no last day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectWorkGone": "No longer there",
+  "@projectWorkGone": {
+    "description": "Stands in a filter for a milestone or a person that is gone."
+  },
+  "projectWorkInvoiceSelected": "{count, plural, =0{Invoice selected} one{Invoice selected ({count})} other{Invoice selected ({count})}}",
+  "@projectWorkInvoiceSelected": {
+    "description": "Opens the choice of work for an invoice with the ticked rows; count is how many are ticked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectWorkLater": "Planned for later and not counted: {time}, {amount}",
+  "@projectWorkLater": {
+    "description": "Under the totals of the work shown: what has a day after today. time and amount are formatted with their units.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectWorkMilestoneGone": "This milestone is no longer there.",
+  "@projectWorkMilestoneGone": {
+    "description": "Said above the work of a project when the filter names a milestone that is gone."
+  },
+  "projectWorkMinutes": "Time in minutes",
+  "@projectWorkMinutes": {
+    "description": "A column of the exported work."
+  },
+  "projectWorkNet": "Net sales",
+  "@projectWorkNet": {
+    "description": "A total over the work shown, before VAT."
+  },
+  "projectWorkNoSuppliers": "Work done by suppliers is not in this list. You need the right to purchases to see it.",
+  "@projectWorkNoSuppliers": {
+    "description": "Said under the totals of a project’s work to a person who may not see purchases."
+  },
+  "projectWorkNoneFound": "No work matches these filters.",
+  "@projectWorkNoneFound": {
+    "description": "Shown when work was recorded and the filters keep none of it."
+  },
+  "projectWorkNotOnInvoice": "Only time and sales go on an invoice.",
+  "@projectWorkNotOnInvoice": {
+    "description": "Why a row of a project’s work cannot be ticked."
+  },
+  "projectWorkPersonGone": "This person is no longer on the project.",
+  "@projectWorkPersonGone": {
+    "description": "Said above the work of a project when the filter names a person who left."
+  },
+  "projectWorkPrice": "Price before VAT",
+  "@projectWorkPrice": {
+    "description": "A column of the exported work: for one hour or one piece."
+  },
+  "projectWorkPrint": "Print (PDF)",
+  "@projectWorkPrint": {
+    "description": "Makes a PDF of the work shown, to print."
+  },
+  "projectWorkPrintFailed": "The list could not be made ready to print. Try again.",
+  "@projectWorkPrintFailed": {
+    "description": "The PDF of the work shown could not be made."
+  },
+  "projectWorkThisWeek": "This week",
+  "@projectWorkThisWeek": {
+    "description": "Narrows a list of work to the days of the present week."
+  },
+  "projectWorkUntil": "Until {day}",
+  "@projectWorkUntil": {
+    "description": "The period of a list of work that has no first day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "projectsAddKind": "+ {kind}",
   "@projectsAddKind": {
@@ -64180,6 +64623,26 @@
   "recordsFilter": "Filter",
   "@recordsFilter": {
     "description": "#3606 records table"
+  },
+  "recordsJoinChanged": "One of the two records changed in the meantime. Open the preview again and check it.",
+  "@recordsJoinChanged": {
+    "description": "the preview of joining two records is out of date"
+  },
+  "recordsJoinDetailsNotSeen": "Some details of these records are not shown to you. They have to be compared by somebody who may read them.",
+  "@recordsJoinDetailsNotSeen": {
+    "description": "the person joining two records does not read every detail that decides"
+  },
+  "recordsJoinOwnRecord": "Somebody else has to do this: one of these records is your own.",
+  "@recordsJoinOwnRecord": {
+    "description": "one of the two records belongs to the person who joins or separates them"
+  },
+  "recordsJoinRefused": "These two records cannot be joined.",
+  "@recordsJoinRefused": {
+    "description": "two records of a person or company cannot be joined"
+  },
+  "recordsJoinUsed": "This joining cannot be taken back any more: something that moved was used or changed since.",
+  "@recordsJoinUsed": {
+    "description": "a joining of two records cannot be undone after use"
   },
   "recordsLocationAoNotice": "A German business keeps its electronic books in Germany or another EU member state (§ 146 Abs. 2a AO). Nothing declares this installation there.",
   "@recordsLocationAoNotice": {
@@ -69504,6 +69967,22 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "End role",
+  "@roleEndConfirm": {
+    "description": "the button that ends the role"
+  },
+  "roleEndTitle": "{role, select, customer{{name} stops being a customer} teacher{{name} stops being a teacher} supplier{{name} stops being a supplier} other{A role of {name} ends}}",
+  "@roleEndTitle": {
+    "description": "the title of the task that ends one role of a person; role is customer, teacher, supplier or another word",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "roleGiveFailed": "The role was not given.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -69563,6 +70042,44 @@
   "rolesIntroReadOnly": "Read-only: these are the permissions each role holds. Your role is highlighted.",
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
+  },
+  "rolesLeftClasses": "{count, plural, one{{count} class ahead} other{{count} classes ahead}}",
+  "@rolesLeftClasses": {
+    "description": "under a teacher in the list of roles that stay: how many planned classes they still give, never zero",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesLeftClassesUnread": "The classes ahead could not be read.",
+  "@rolesLeftClassesUnread": {
+    "description": "the planned classes of a teacher could not be read"
+  },
+  "rolesLeftHint": "Tick a role to end it today too.",
+  "@rolesLeftHint": {
+    "description": "under the lead: each role in the list has a box"
+  },
+  "rolesLeftLead": "{name} stays here as:",
+  "@rolesLeftLead": {
+    "description": "before a role ends: over the list of the other roles the person keeps",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesLeftNotEnded": "Not ended yet",
+  "@rolesLeftNotEnded": {
+    "description": "under a role that should have ended and did not"
+  },
+  "rolesLeftRetry": "Not every role was ended. What went through stays. Try again for the rest.",
+  "@rolesLeftRetry": {
+    "description": "several roles were ended and some failed; the button tries those again"
+  },
+  "rolesLeftUnread": "Not every role could be read. More may stay than is named here.",
+  "@rolesLeftUnread": {
+    "description": "before a role ends: a list of roles could not be read"
   },
   "rolesOfSpaceAdd": "Add a role",
   "@rolesOfSpaceAdd": {
@@ -71243,7 +71760,7 @@
   "@searchWordsFunctionProjectSchedule": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours",
+  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours, hours report",
   "@searchWordsFunctionProjectTime": {
     "description": "everyday words that lead the search to the function projectTime"
   },
@@ -71290,6 +71807,10 @@
   "searchWordsFunctionSpaceRental": "rent a room",
   "@searchWordsFunctionSpaceRental": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Renting out spaces\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionStandaloneInvoicing": "margin per project, hours per project, project profit",
+  "@searchWordsFunctionStandaloneInvoicing": {
+    "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },
   "searchWordsFunctionStockManagement": "inventory, warehouse, products",
   "@searchWordsFunctionStockManagement": {

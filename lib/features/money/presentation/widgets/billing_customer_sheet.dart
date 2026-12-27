@@ -5,6 +5,8 @@
 // the invoice. Domain-first: the pure rules run before anything is sent; the
 // server's own refusals (a stale revision, no right) come back as a closed
 // outcome of the command and are worded here, the sheet staying open.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,7 +14,10 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/customer_capacity.dart';
+import '../../../../core/people/already_here.dart';
+import '../../../../core/people/same_person.dart';
 import '../../../../core/trace/server_answer_text.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -49,7 +54,7 @@ Future<bool> showBillingCustomerSheet(
     Set<SalesPolicy> policies,
     OfferedCustomerGroups groups,
   }) may,
-  ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked})? heard,
+  ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked, TakesHit take})? heard,
 }) async {
   final l10n = context.l10n;
   final workspaceId = business.id;
@@ -73,6 +78,14 @@ Future<bool> showBillingCustomerSheet(
     },
     readOnly: readOnly,
   );
+  if (existing == null) {
+    form.here = AlreadyHere.within(
+      ProviderScope.containerOf(context, listen: false),
+      workspaceId: workspaceId,
+      facts: form.facts,
+      take: (hit) => heard?.take(hit, () => form.close()),
+    );
+  }
   final submitLabel = readOnly ? MaterialLocalizations.of(context).closeButtonLabel : l10n.commonSave;
   final done = await showScopedFormSheet(
     context,
@@ -88,11 +101,21 @@ Future<bool> showBillingCustomerSheet(
       // the party's own problems, worded as the one identity form words them
       validate: readOnly ? null : () => form.byCode ? const {} : form.party.problems(l10n),
       onSubmit: readOnly ? () async => null : () => form.submit(ref, l10n, commands, workspaceId),
-      builder: (context, refresh) => form.widgets(context, l10n, refresh),
+      builder: (context, refresh) {
+        form.close = () {
+          // the person chose this way out: what was typed is not asked about
+          TaskSession.maybeOf(context)?.completed();
+          Navigator.of(context).pop(false);
+        };
+        return form.widgets(context, l10n, refresh);
+      },
     ),
   );
   return done && !readOnly;
 }
+
+/// How the opener goes on with somebody who is here already, once `close` left the form; null when it cannot.
+typedef TakesHit = VoidCallback? Function(PersonHit hit, VoidCallback close);
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
@@ -110,11 +133,34 @@ class _BillingCustomerForm {
   /// Told the customer that was made from a code.
   final ValueChanged<NewLinkedRecord>? onLinked;
 
+  /// Who is here already with what is typed; null while a customer is edited.
+  AlreadyHere? here;
+
+  /// Leaves the form without saving, for a customer who is here.
+  VoidCallback close = () {};
+
+  /// What a second record of the same customer is found by.
+  PersonFacts facts() {
+    final d = read();
+    return PersonFacts(
+      firstName: d.firstName,
+      lastName: d.lastName,
+      company: d.company,
+      vatId: d.vatId,
+      legalId: d.legalId,
+      email: d.email,
+      phone: d.phone,
+      postalCode: d.postalCode,
+      country: d.countryCode,
+    );
+  }
+
   /// Whether a code is typed.
   bool get byCode => code?.typed ?? false;
 
   /// Lets go of what the fields hold.
   void dispose() {
+    here?.dispose();
     party.dispose();
     code?.dispose();
   }
@@ -212,7 +258,11 @@ class _BillingCustomerForm {
     )) {
       onStale?.call(ref);
     }
-    if (outcome case CommandDone(value: final subjectId)) onSaved?.call(subjectId);
+    if (outcome case CommandDone(value: final subjectId)) {
+      onSaved?.call(subjectId);
+      // the save does not wait for it, and stands whatever comes of it
+      unawaited(here?.saved(PersonHitKind.customer, subjectId));
+    }
     // the usual method is its own command: sent once the identity is saved, for the customer it was saved as
     if (outcome case CommandDone(value: final subjectId) when canSetPaymentMethod && _paymentMethodChanged) {
       final method = await commands.setPaymentMethod(workspaceId, subjectId, paymentMethod);
@@ -257,6 +307,7 @@ class _BillingCustomerForm {
     ...party.widgets(
       l10n,
       refresh,
+      here: here,
       enabled: !readOnly,
       lookupWorkspaceId: asksRegister && !readOnly ? workspaceId : null,
     ),

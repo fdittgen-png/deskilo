@@ -1768,6 +1768,7 @@ Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 - Écrire à quelqu'un ou demander à rejoindre vous connecte d'abord au serveur de cette entreprise, et vous demande votre accord avant que quoi que ce soit soit envoyé.
 - Vos messages avec des personnes d'autres serveurs apparaissent dans [Messages](help:user.collaborate.messages) ; gérez ces serveurs sous **Serveurs connectés** dans [Confidentialité et compte](app:/me/account).
 - Les propriétaires publient leur page depuis leurs réglages.
+- Une entreprise de test porte la marque **Test** : rien n'y est réservé ni facturé pour de vrai. Une entreprise publiée avec son côté de test apparaît une seule fois, comme la vraie.
 
 **Voir aussi:** [Trouver un espace](help:user.start.find) · [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
@@ -3659,7 +3660,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 **Étapes**
 
-1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur.
+1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur. Pour un fournisseur que vous n'avez pas encore, touchez **Ajouter un fournisseur**. Si le fournisseur est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 2. Touchez **Nouveau contact**, indiquez **Nom**, **Rôle**, **E-mail** et **Téléphone**, et activez **Contact d’achat préféré** pour la personne à qui une nouvelle commande est adressée. Un autre contact préféré ne l’est plus.
 3. Sous **Conditions convenues avec ce fournisseur**, saisissez **Devise de ses commandes**, **Jours d’échéance d’une facture après sa date** et **Jours de livraison attendus d’une commande après son envoi**, puis enregistrez.
 4. Ouvrez **Paramètres**, puis **Données de référence**, puis **Rôles des contacts** pour ajouter, renommer, ordonner ou retirer les rôles.
@@ -3681,7 +3682,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les montants restants. Utilisez **Charger plus** si proposé. Si le solde ou la liste est indisponible, réessayez au lieu de le considérer comme nul. La fonction Achats doit être activée et vous devez pouvoir voir les finances ou gérer les achats.
 
-Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
+Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant. Avant qu'un fournisseur lié soit archivé, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 
 Un fournisseur ou un enseignant qui a sa propre entreprise sur DesKilo peut aussi être lié à cette entreprise, avec son accord. Sa fiche l’affiche alors sous **Entreprise liée** : voir [Travailler avec une entreprise liée](help:user.money.customers.link).
 
@@ -3693,9 +3694,9 @@ Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez auss
 
 Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vous gardez les personnes et entreprises que vous facturez, avec ou sans compte. Ce ne sont pas des membres : elles n'ont pas de compte, ne voient rien de votre activité et ne comptent pas parmi vos membres.
 
-Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
+Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise. Si le client est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 
-Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
+Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
 
@@ -5721,14 +5722,14 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 **Étapes**
 
 1. Ouvrez **Données de base** et touchez **Intervenants**.
-2. Touchez **Ajouter un intervenant**, remplissez **Nom affiché** et **Quelques lignes de présentation**, et choisissez les **Prestations assurées**.
+2. Touchez **Ajouter un intervenant**, remplissez **Nom affiché** et **Quelques lignes de présentation**, et choisissez les **Prestations assurées**. Si la personne est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 3. Ajoutez ses horaires et ses exceptions (ci-dessous), puis enregistrez.
 
 **Bon à savoir**
 
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
-- Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+- Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 - **Compte** relie la personne à son adhésion : ouvrez sa fiche, touchez **Modifier**, puis choisissez un membre actif qui n’est pas encore intervenant. Elle retrouve alors les cours qu’elle donne parmi les siens et en est avertie ; **Retirer le lien** y met fin, et les relevés confirmés pour elle restent les siens. C’est écrit aussitôt, sans **Enregistrer**, et demande le droit de gérer les services et le droit de gérer les membres.
 - Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](help:user.money.customers.link)).
 
@@ -6123,7 +6124,7 @@ Quand la fonction « Salariés » est activée, la fiche d’un membre a la sect
 
 - **Ajouter des conditions** à partir d’un jour. Les conditions encore ouvertes se terminent la veille ; le formulaire le dit avant l’enregistrement.
 - **Corriger ces conditions** quand quelque chose a été mal indiqué.
-- **Mettre fin à l’emploi** à son dernier jour. Les conditions qui commenceraient plus tard sont annulées ; le formulaire les nomme.
+- **Mettre fin à l’emploi** à son dernier jour. Les conditions qui commenceraient plus tard sont annulées ; le formulaire les nomme. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 - **Indiquer le compte bancaire**, ou dire qu’il n’y en a plus. Un compte qui ne passe pas le contrôle est conservé et marqué.
 
 L’historique garde chaque version. Un montant que personne n’a donné s’affiche « Montant non indiqué » et ne compte jamais pour zéro. Si quelqu’un d’autre a modifié l’emploi pendant votre saisie, le formulaire le dit, relit les données et garde votre saisie.
@@ -6159,7 +6160,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Qui gère la facturation ou les services lit sous chaque nom ce qui a payé, **Carte · 9 restantes** ou **Abonnement**, ou bien **Sans carte · 20,00 € TTC à régler**, et au-dessus des personnes combien de places restent à régler et pour quel montant. Les autres ne voient aucun montant ni rien sur le paiement. Une place à régler se règle de trois façons, dans le menu de la ligne sur un téléphone : **Utiliser une carte** quand la personne en a une, **Vendre une carte**, dont la facture doit être payée avant que la carte compte, ou **Facturer cette séance**, qui émet une seule facture de la séance à son prix TTC et demande le droit d'émettre des factures. Une place n'est jamais facturée deux fois. Annuler la facture rend la place à régler ; un avoir ne le fait pas. Une place annulée à temps ne doit rien, et une facture déjà émise pour elle fait l'objet d'un avoir ; une place annulée tard sans carte ne doit rien non plus. Qui n'est pas venu doit la séance, sauf si vos règles disent qu'une absence ne coûte rien. Les places réservées avant que la séance ait un prix restent gratuites.
 - Une place d'un cycle nomme le cycle et son montant unique, **Cycle : Breathwork · 90,00 £ à régler pour le cycle entier**. **Facturer ce cycle** émet une seule facture du cycle entier ; réglé depuis un soir, il est payé sur tous. Une carte ne paie pas un cycle. Un cycle que quelqu'un a annulé et doit encore figure sous les personnes de sa première séance, sous **Cycles annulés, encore à régler**, et s'y facture.
 - Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée. Un cycle compte une fois, avec son montant entier.
-- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
+- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau. Si quelqu'un de ce nom est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
 
 ### Réserver une salle
@@ -6262,7 +6263,7 @@ L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un ren
 - La recherche montre seulement des noms, avec la dernière fois que vous avez eu le client en séance. Elle ne montre ni solde ni dossier client.
 - Une réservation que vous faites pour un client, à laquelle il n'est pas venu et qu'il n'a pas confirmée, ne vous ouvre aucun dossier client.
 - Les créneaux libres, l'acompte et les **Créneaux libres suivants** suivent les mêmes règles qu'un rendez-vous qu'une personne réserve pour elle-même.
-- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.
+- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Si quelqu'un de ce nom est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 - Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation. Vous pouvez aussi faire glisser le rendez-vous sur la ligne de l'autre praticien.
 - Réattribuer demande **Gérer les réservations des autres** ou **Gérer les services et forfaits**. Le serveur refuse un praticien qui ne donne pas le service, qui ne travaille pas ou n'est pas libre à cette heure (il indique son prochain créneau libre), et une salle qui n'est pas libre ; rien ne change quand il refuse.
 
@@ -6740,6 +6741,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 - Les champs marqués **Repris des informations de l’espace** suivent les informations propres à l'espace. **Utiliser les informations de l’espace** les rétablit après modification.
 - **Rétablir toutes les données publiques depuis les informations de l’espace** remplace chaque champ qui a un équivalent dans l'espace.
 - Les administrateurs peuvent choisir eux-mêmes s'ils sont affichés comme administrateurs publics.
+- La page d'une entreprise de test porte la marque **Test** pour chaque visiteur. Tant que le côté réel est publié aussi, Découvrir ne montre que celui-ci ; la page du côté de test s'ouvre toujours par son adresse.
 
 **Voir aussi:** [Découvrir et le réseau public](help:user.collaborate.discover)
 
@@ -7174,7 +7176,7 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois. Si la personne est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
@@ -7187,6 +7189,28 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 
 **Voir aussi:** [La page du membre](help:user.members.page)
+
+### Qui est déjà ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous ajoutez une personne ou une entreprise que votre activité connaît peut-être déjà. Le formulaire le dit avant l'enregistrement, pour que personne ne figure deux fois dans vos listes.
+
+**Étapes**
+
+1. Remplissez le formulaire d'un nouveau client facturé, d'un profil géré, d'un client, d'un intervenant ou d'un fournisseur. Chaque fois que vous quittez un champ, DesKilo compare votre saisie avec les fiches de votre activité.
+2. Lisez la ligne sous le champ. Elle dit qui est déjà ici, et à quel titre : « Sophie Martin est déjà ici : client depuis mars 2026, 3 factures ». **Probablement la même personne ou entreprise** figure au-dessus quand le numéro de TVA, le numéro d'immatriculation ou l'adresse e-mail correspond ; **Peut-être la même personne ou entreprise** quand le téléphone correspond, ou le nom et le code postal.
+3. Si c'est la même, choisissez **Prendre cette fiche**. Vous continuez avec la fiche existante au lieu d'en créer une deuxième. Si la personne est ici à un autre titre, vous lui ajoutez le rôle qui manque.
+4. Sinon, choisissez **C’est quelqu’un d’autre**. La ligne disparaît et, dès que vous enregistrez, DesKilo retient que ce ne sont pas les mêmes.
+
+**Bon à savoir**
+
+- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches.
+- Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
+- La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
+- Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Ajouter un profil géré](help:user.members.managed) · [Intervenants](help:user.sessions.practitioners)
 
 ### La page du membre
 
@@ -7208,9 +7232,32 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Chaque ligne de réglage affiche sa valeur actuelle : il est rare qu'il faille l'ouvrir pour connaître la réponse.
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
-- La page indique aussi l'enseignant et le fournisseur que la personne est aussi, si vous pouvez lire les enseignants ou les fournisseurs ; quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
+- **Rôles ici** montre ce que la personne est pour votre entreprise et permet d'ajouter un rôle ; voir [Rôles ici](help:user.members.roles-here). Quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
 
 **Voir aussi:** [Les actions sur le membre](help:user.members.actions) · [Rôles et copropriétaires](help:user.roles.matrix)
+
+### Rôles ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une personne peut être plusieurs choses pour votre entreprise : membre, client, enseignante, salariée, fournisseur. Vous voulez tout voir ensemble, ajouter un rôle sans ressaisir le nom, et mettre fin à l'un sans toucher aux autres.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](help:user.members.page) ou la fiche d'un [client facturé](help:user.money.customers.billing) et cherchez **Rôles ici**. Chaque rôle a une ligne, avec ses dates quand elles sont connues ; touchez une ligne qui porte une flèche pour ouvrir la fiche.
+2. Pour donner un rôle de plus à la personne, choisissez-le sous **Ajouter un rôle**. Le formulaire habituel s'ouvre, déjà rempli et lié à la personne.
+3. Pour mettre fin à un rôle, allez là où il a toujours pris fin. Avant cela, la tâche nomme les rôles qui restent et, pour l'enseignement, le nombre de cours encore prévus.
+4. Cochez un rôle de cette liste pour y mettre fin aujourd'hui aussi. Les cases sont vides au départ : ce que vous ne cochez pas reste tel quel.
+
+**Bon à savoir**
+
+- Vous ne voyez que les rôles que vous avez le droit de lire. **Ajouter un rôle** ne propose que ce qui manque, ce qui est activé et ce que vous pouvez donner.
+- Un rôle ne donne ni accès à l'espace ni droit dans l'application.
+- Qui enseigne ou est salarié est d'abord membre : ces deux rôles sont proposés sur la page d'un membre actif.
+- Si un rôle coché ne peut pas prendre fin, il est nommé et vous pouvez réessayer. Ce qui a déjà pris fin le reste.
+- Quand un membre part, sa fiche d'intervenant reste, sans lien avec la personne.
+
+**Voir aussi:** [Mettre fin à une adhésion](help:user.members.leaving) · [Emploi et salariés](help:user.members.employment)
 
 ### Les actions sur le membre
 
@@ -7275,6 +7322,7 @@ Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si v
 
 **Bon à savoir**
 
+- Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 - La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
 - Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
 - Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.
@@ -8998,6 +9046,34 @@ Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-ê
 - Un jalon daté figure aussi dans le calendrier, pour qui facture, et comme repère sur le **Planning**. Les jalons que vous y planifiez comme tâches sont distincts : ils décident de la fin du projet.
 
 **Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Planifier un projet](help:user.invoicing.project-schedule)
+
+### Le travail d'un projet sous forme de rapport
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, par qui et pour quelle partie, ou le facturer. La liste du travail y répond : restreignez-la, lisez ce qu'elle représente, puis imprimez-la, exportez-la ou facturez-la.
+
+**Étapes**
+
+1. Ouvrez un projet et touchez **Travail**.
+2. Restreignez la liste : touchez **Cette semaine**, ou **Toutes les dates** pour choisir les jours. **Personne**, **Jalon**, **Type** et **État** la restreignent davantage. Sur un téléphone, ils se trouvent derrière **Filtrer**, qui indique combien sont actifs.
+3. Lisez les totaux au-dessus des lignes : **Heures**, **Heures facturables** et **Ventes HT**.
+4. Touchez **Imprimer (PDF)** pour une feuille avec ces lignes et leurs totaux, ou **Exporter (CSV)** pour un fichier qu'un tableur ouvre.
+5. Pour facturer, cochez le travail et touchez **Facturer la sélection**. Le choix de ce qui va sur la facture s'ouvre avec ces lignes cochées.
+6. **Effacer les filtres** ramène toute la liste.
+
+**Bon à savoir**
+
+- **Les totaux sont ceux des lignes affichées**, pas de tout le projet. Sans filtre, ce sont les chiffres de l'aperçu.
+- **Par jour de travail.** Le travail compte au jour où il a été fait, pas au jour où il a été saisi ou facturé. Ce qui est prévu pour un jour ultérieur n'est pas compté ; une ligne en dessous dit combien c'est.
+- **Seul le travail terminé peut être coché**, c'est-à-dire celui dans l'état **À facturer**. Une ligne qui ne peut pas être cochée dit pourquoi.
+- **Jalon** est là tant que l'entreprise utilise les jalons. Un filtre sur un jalon ou une personne qui n'existe plus le dit et laisse la liste vide.
+- **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page, dans le fichier et sur papier. Regardez les colonnes avant de remettre une feuille à un client : elle montre vos coûts si vous avez le droit de les lire.
+- L'adresse de la page garde les filtres : un lien que vous partagez ouvre la même liste pour qui a le droit de la voir.
+- **Pour votre propre temps**, la page **Temps** a le même choix de jours. Elle dit combien d'heures des jours affichés comptent ; le temps qui attend encore une réponse ne compte pas.
+- **Sur tous les projets**, l'[Analyse d'activité](app:/bi) montre **Heures sur les projets** et **Marge des projets** pour la période choisie ; une ligne mène à son projet. La marge demande les droits de voir les finances et de saisir les factures fournisseur. Une facture y compte en entier, y compris ses lignes saisies à la main : la marge peut donc différer de celle de la page du projet.
+
+**Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Jalons et prix fixes](help:user.invoicing.project-milestones) · [Saisir votre temps](help:user.invoicing.project-time)
 
 ### Suivre une facture
 

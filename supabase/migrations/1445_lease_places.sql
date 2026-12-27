@@ -295,13 +295,13 @@ begin
     '  l := public.lease_first_amount_save(l, p_payload);
   perform public.lease_places_save(l, p_payload, v_start, v_me);
   v_result := public.premises_lease_json(l);');
-  if v_def is null then raise exception '1444: save_premises_lease_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1445: save_premises_lease_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.premises_lease_json(public.premises_leases)'::regprocedure),
     '    ''covered_levels'', l.covered_levels,', '    ''covered_levels'', l.covered_levels, ''places'', public.lease_places_json(l.id),
     ''first_amount_cents'', l.first_amount_cents, ''first_every_months'', l.first_every_months,');
-  if v_def is null then raise exception '1444: premises_lease_json anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1445: premises_lease_json anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
@@ -418,4 +418,4 @@ end;
 $function$;
 revoke execute on function public.add_lease_term_v1(uuid, uuid, integer, text, text, integer, integer, date, uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1444);
+select public.set_deskilo_schema_version(1445);

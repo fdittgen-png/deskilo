@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.session_place_invoice(p_workspace_id uuid, p_r
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select public.session_service_invoice(p_workspace_id, p_request_id, b.member_id, s.service_id, sv.name, s.offered_price_minor,
+  select public.session_service_invoice(p_workspace_id, p_request_id, public.member_record_kept(b.member_id), s.service_id, sv.name, s.offered_price_minor,
                                         s.currency, s.starts_at)
     from public.session_bookings b join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
     join public.services sv on sv.workspace_id = s.workspace_id and sv.id = s.service_id

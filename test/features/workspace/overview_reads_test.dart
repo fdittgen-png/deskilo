@@ -21,6 +21,7 @@ import 'package:deskilo/features/workspace/domain/kpi_bank.dart';
 import 'package:deskilo/features/workspace/domain/kpi_customers.dart';
 import 'package:deskilo/features/workspace/domain/kpi_items.dart';
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
+import 'package:deskilo/features/workspace/domain/kpi_projects.dart';
 import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_session_sales.dart';
@@ -38,6 +39,7 @@ import '../../helpers/mock_providers.dart';
 import '../../helpers/overview_more.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/unavailable_kpi_repository.dart';
+import 'project_kpi_answers.dart';
 
 /// The server function behind each figure of the overview, by module.
 const _functions = {
@@ -89,6 +91,8 @@ const _functions = {
   'sales.room_margin': 'kpi_sales_quality',
   'items.unit_prices': 'kpi_item_margins',
   'items.product_margin': 'kpi_item_margins',
+  'projects.hours': 'kpi_project_hours',
+  'projects.margin': 'kpi_project_margin',
   'items.vendor_margin': 'kpi_item_margins',
   'cash.bank_inflows': 'kpi_bank_movements',
   'cash.bank_outflows': 'kpi_bank_movements',
@@ -229,6 +233,8 @@ Map<String, Object?> _answer(String function) => {
       'vendors': {'suppliers': 1, 'premium_minor': '0'},
     },
     'kpi_bank_movements' => {'accounts': const <Object?>[]},
+    'kpi_project_hours' => projectHoursAnswer(),
+    'kpi_project_margin' => projectMarginAnswer(),
     _ => {'value': 3, 'count': 3},
   },
 };
@@ -397,6 +403,21 @@ class _Items implements ItemKpiRepository {
       itemMarginsFromJson(server.single('kpi_item_margins'));
 }
 
+/// The figures over the projects, one period at a time.
+class _Projects implements ProjectKpiRepository {
+  _Projects(this.server);
+
+  final _Server server;
+
+  @override
+  Future<ProjectHoursKpi> hours(String workspaceId, {required String fromMonth, required String toMonth}) async =>
+      projectHoursFromJson(server.single('kpi_project_hours'));
+
+  @override
+  Future<ProjectMarginKpi> margin(String workspaceId, {required String fromMonth, required String toMonth}) async =>
+      projectMarginFromJson(server.single('kpi_project_margin'));
+}
+
 /// The overview's own counts, one period at a time.
 class _Current implements OverviewKpiRepository {
   _Current(this.server);
@@ -436,6 +457,7 @@ Future<_Server> _visit(WidgetTester tester, {required int months, bool refuseSer
         vendorKpis: _Vendors(server),
         salesKpis: _Sales(server),
         itemKpis: _Items(server),
+        projectKpis: _Projects(server),
       ),
       enabledFeaturesSyncProvider.overrideWithValue({for (final m in biModules) ...{m.feature, ...m.alsoRequires}}),
       myPermissionsProvider.overrideWithValue({for (final m in biModules) ...m.permissions}),
@@ -537,8 +559,9 @@ void main() {
         isEmpty,
         reason: 'this month, and its series: the length of the series costs no read',
       );
-      // two more than before the amounts of the classes: their period and their series
-      expect(server.requests, lessThan(42));
+      // two more than before the amounts of the classes: their period and their series; and four more for the hours
+      // and the margin over the projects, which have rights of their own and so are two functions
+      expect(server.requests, lessThan(46));
     });
   }
 

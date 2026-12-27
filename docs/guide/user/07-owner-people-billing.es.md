@@ -69,7 +69,7 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 **Pasos**
 
 1. En [Miembros y planes](app:/members), pulse **Añadir un perfil gestionado**.
-2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes.
+2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes. Si la persona quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](help:user.members.already-here).
 3. Para corregir los datos más tarde, abra la ficha del miembro y elija **Editar identidad**.
 4. Cuando la persona esté lista, elija **Entregar a la persona**. Se crea un código personal vinculado a este perfil.
 5. ¿Ha cambiado de opinión antes de que se use el código? Elija **Revocar la entrega**.
@@ -82,6 +82,29 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
 **Véase también:** [La ficha del miembro](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Quién ya está aquí
+
+**Público:** Administrador/a · Propietario
+
+Usted añade una persona o una empresa que su negocio quizá ya conoce. El formulario lo dice antes de guardar, para que nadie figure dos veces en sus listas.
+
+**Pasos**
+
+1. Rellene el formulario de un nuevo cliente facturado, un perfil gestionado, un cliente, un profesional o un proveedor. Cada vez que sale de un campo, DesKilo compara lo que ha escrito con los registros de su negocio.
+2. Lea la línea debajo del campo. Dice quién ya está aquí y como qué: «Sophie Martin ya está aquí: cliente desde marzo de 2026, 3 facturas». Encima aparece **Probablemente la misma persona o empresa** cuando coincide el NIF-IVA, el número de registro o el correo electrónico; **Podría ser la misma persona o empresa** cuando coincide el teléfono, o el nombre y el código postal.
+3. Si es la misma, elija **Usar este registro**. Continúa con el registro que ya existe en lugar de crear otro. Si la persona está aquí con otra función, usted le añade la que falta.
+4. Si no lo es, elija **Es otra persona**. La línea desaparece y, en cuanto guarda, DesKilo recuerda que no son la misma.
+
+**Conviene saber**
+
+- No se une nada: ninguno de los dos botones junta dos registros.
+- Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
+- La línea nunca le detiene: puede guardar sin responder.
+- Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
+
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Añada un perfil gestionado](help:user.members.managed) · [Profesionales](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### La ficha del miembro
@@ -104,9 +127,33 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 - Cada fila de ajuste muestra su valor actual, así que rara vez necesita abrirla para saber la respuesta.
 - Su propia ficha es más corta: nadie puede concederse derechos a sí mismo.
 - Si la ficha no está activada en su espacio, las mismas acciones aparecen en una lista al pulsar la fila.
-- La página indica también el profesor y el proveedor que la persona es además, si puede leer los profesores o los proveedores; cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
+- **Roles aquí** muestra lo que la persona es para su negocio y permite añadir un rol; consulte [Roles aquí](help:user.members.roles-here). Cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
 
 **Véase también:** [Las acciones del miembro](help:user.members.actions) · [Roles y copropietarios](help:user.roles.matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Roles aquí
+
+**Público:** Administrador/a · Propietario
+
+Una persona puede ser varias cosas para su negocio: miembro, cliente, docente, con empleo, proveedor. Usted quiere verlas juntas, añadir una sin volver a escribir el nombre y terminar una sin tocar las demás.
+
+**Pasos**
+
+1. Abra la [ficha del miembro](help:user.members.page) o la de un [cliente facturado](help:user.money.customers.billing) y busque **Roles aquí**. Cada rol tiene una línea, con sus fechas cuando se conocen; pulse una línea con flecha para abrir su ficha.
+2. Para dar a la persona un rol más, elíjalo en **Añadir un rol**. Se abre el formulario que ya conoce, relleno y vinculado a la persona.
+3. Para terminar un rol, vaya a donde siempre se terminaba. Antes, la tarea nombra los roles que siguen y, si da clases, cuántas quedan previstas.
+4. Marque un rol de esa lista para terminarlo hoy también. Las casillas empiezan vacías: lo que no marque sigue como está.
+
+**Conviene saber**
+
+- Solo ve los roles que tiene permiso para leer. **Añadir un rol** ofrece solo lo que falta, está activado y usted puede dar.
+- Un rol no da acceso al espacio ni ningún permiso en la aplicación.
+- Quien da clases o tiene empleo es primero miembro: ambos se ofrecen en la ficha de un miembro activo.
+- Si un rol marcado no se puede terminar, se nombra y puede intentarlo de nuevo. Lo que ya terminó sigue terminado.
+- Cuando un miembro se va, su ficha de docente sigue, ya sin vínculo con la persona.
+
+**Véase también:** [Termine una membresía](help:user.members.leaving) · [Empleo y personal empleado](help:user.members.employment)
 
 <!-- anchor: user.members.actions -->
 ### Las acciones del miembro
@@ -174,6 +221,7 @@ Alguien deja su espacio. Usted termina su membresía y decide si le sigue factur
 
 **Conviene saber**
 
+- Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 - La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
 - Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.
 - Puede decidirlo más tarde: en la ficha de la persona que se fue, elija **Conservar como cliente**, o **Recuperar como cliente** cuando su ficha se archivó. La membresía sigue terminada. No se ofrece si los datos de la persona se borraron.

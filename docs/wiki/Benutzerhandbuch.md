@@ -1845,6 +1845,7 @@ Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastge
 - Wenn Sie jemandem schreiben oder um Aufnahme bitten, verbindet Sie die App zuerst mit dem Server dieses Betriebs und fragt Sie, bevor etwas gesendet wird.
 - Ihre Nachrichten mit Personen auf anderen Servern erscheinen in [Nachrichten](#nachrichten); verwalten Sie diese Server in [Privatsphäre und Konto](https://fdittgen-png.github.io/deskilo/#/me/account) unter **Verbundene Server**.
 - Inhaber veröffentlichen ihre Seite in ihren Einstellungen.
+- Ein Testbetrieb trägt das Zeichen **Test**: Dort wird nichts wirklich gebucht oder berechnet. Ein Betrieb, der zusammen mit seiner Testseite veröffentlicht ist, erscheint einmal, als der echte.
 
 **Siehe auch:** [Einen Workspace finden](#einen-workspace-finden) · [Eine Unterhaltung oder eine Gruppe beginnen](#eine-unterhaltung-oder-eine-gruppe-beginnen)
 
@@ -3823,7 +3824,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 **Schritte**
 
-1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**.
+1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**. Für einen Lieferanten, den Sie noch nicht haben, tippen Sie auf **Lieferant hinzufügen**. Ist der Lieferant vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 2. Tippen Sie auf **Neuer Kontakt**, geben Sie **Name**, **Rolle**, **E-Mail** und **Telefon** an und schalten Sie **Bevorzugter Einkaufskontakt** für die Person ein, an die eine neue Bestellung geht. Ein anderer bisher bevorzugter Kontakt ist es dann nicht mehr.
 3. Geben Sie unter **Mit diesem Lieferanten vereinbarte Bedingungen** die **Währung seiner Bestellungen**, die **Tage bis zur Fälligkeit einer Rechnung nach ihrem Datum** und die **Tage, nach denen eine Bestellung nach dem Versand ihre Ware erwartet** an und speichern Sie.
 4. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kontaktrollen**, um Rollen hinzuzufügen, umzubenennen, zu ordnen oder stillzulegen.
@@ -3846,7 +3847,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und Restbeträge zu sehen. Nutzen Sie **Mehr laden**, wenn angeboten. Ist der Saldo oder die Liste nicht verfügbar, versuchen Sie es erneut, statt null anzunehmen. Einkäufe muss aktiviert sein; Sie brauchen die Berechtigung, Finanzen einzusehen oder Einkäufe zu verwalten.
 
-Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist.
+Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist. Bevor ein verknüpfter Lieferant archiviert wird, nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier).
 
 Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten).
 
@@ -3859,9 +3860,9 @@ Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können S
 
 Öffnen Sie **Verkauf & Zahlungseingang** und dann **Rechnungskunden**. Hier verwalten Sie die Personen und Unternehmen, denen Sie Rechnungen stellen, mit oder ohne Konto. Sie sind keine Mitglieder: Sie haben kein Konto, sehen nichts von Ihrem Betrieb und zählen nicht zu Ihren Mitgliedern.
 
-Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde.
+Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde. Ist der Kunde vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 
-Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder.
+Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier).
 
 **Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
 
@@ -5999,14 +6000,14 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 **Schritte**
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Fachkräfte**.
-2. Tippen Sie auf **Fachkraft hinzufügen**, füllen Sie **Angezeigter Name** und **Ein paar Zeilen zur Person** aus und wählen Sie die **Angebotene Leistungen**.
+2. Tippen Sie auf **Fachkraft hinzufügen**, füllen Sie **Angezeigter Name** und **Ein paar Zeilen zur Person** aus und wählen Sie die **Angebotene Leistungen**. Ist die Person vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 3. Fügen Sie die Zeiten und Ausnahmen hinzu (unten) und speichern Sie.
 
 **Gut zu wissen**
 
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
-- Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
+- Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier).
 - **Konto** verknüpft die Person mit ihrer Mitgliedschaft: Öffnen Sie sie, tippen Sie auf **Ändern** und wählen Sie ein aktives Mitglied, das noch keine Fachkraft ist. Die Person findet dann die Stunden, die sie gibt, unter ihren eigenen und wird benachrichtigt; **Verknüpfung aufheben** beendet das, und für sie bestätigte Abrechnungen bleiben ihre. Es wird sofort geschrieben, nicht mit **Speichern**, und verlangt das Recht, die Leistungen zu verwalten, und das Recht, die Mitglieder zu verwalten.
 - Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten)).
 
@@ -6420,7 +6421,7 @@ Ist die Funktion „Beschäftigte“ eingeschaltet, steht im Datensatz eines Mit
 
 - **Anstellungsbedingungen hinzufügen** ab einem Tag. Noch offene Bedingungen enden am Tag davor; das Formular sagt es, bevor du speicherst.
 - **Diese Bedingungen berichtigen**, wenn etwas falsch angegeben wurde.
-- **Beschäftigung beenden** mit ihrem letzten Tag. Bedingungen, die später beginnen würden, werden zurückgenommen; das Formular nennt sie.
+- **Beschäftigung beenden** mit ihrem letzten Tag. Bedingungen, die später beginnen würden, werden zurückgenommen; das Formular nennt sie. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier).
 - **Bankkonto angeben** oder sagen, dass es keines mehr gibt. Ein Konto, das die Prüfung nicht besteht, bleibt und ist gekennzeichnet.
 
 Der Verlauf behält jede Fassung. Ein Betrag, den niemand angegeben hat, heißt „Betrag nicht angegeben“ und zählt nie als null. Hat jemand anderes die Beschäftigung geändert, während du geschrieben hast, sagt es das Formular, liest neu und behält deine Eingaben.
@@ -6457,7 +6458,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Wer die Abrechnung oder die Leistungen verwaltet, liest unter jedem Namen, was bezahlt hat, **Karte · noch 9** oder **Mitgliedschaft**, oder **Keine Karte · 20,00 € inkl. MwSt. offen**, und über den Personen, wie viele Plätze offen sind und mit welchem Betrag. Alle anderen sehen keinen Betrag und nichts zur Bezahlung. Ein offener Platz wird auf eine von drei Arten bezahlt, am Telefon im Menü der Zeile: **Karte verwenden**, wenn die Person eine hält, **Karte verkaufen**, deren Rechnung bezahlt sein muss, bevor die Karte zählt, oder **Diese Stunde berechnen**: Das stellt eine einzige Rechnung über den Kurs zu seinem Preis inkl. MwSt. aus und braucht das Recht, Rechnungen auszustellen. Ein Platz wird nie doppelt berechnet. Wird die Rechnung storniert, ist der Platz wieder offen; durch eine Gutschrift nicht. Ein rechtzeitig abgesagter Platz schuldet nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben; ein spät abgesagter ohne Karte schuldet ebenfalls nichts. Wer nicht gekommen ist, schuldet den Kurs, außer Ihre Regeln sagen, dass ein Fernbleiben nichts kostet. Plätze, die gebucht wurden, bevor der Kurs einen Preis hatte, bleiben kostenlos.
 - Ein Platz einer Kursreihe nennt die Kursreihe und ihren einen Betrag, **Kursreihe: Breathwork · 90,00 £ offen für die ganze Kursreihe**. **Diese Kursreihe berechnen** stellt eine einzige Rechnung über die ganze Kursreihe aus; von einem Abend aus beglichen, ist sie an allen bezahlt. Eine Karte bezahlt keine Kursreihe. Eine Kursreihe, die jemand storniert hat und noch schuldet, steht unter den Personen ihres ersten Termins, unter **Stornierte Kursreihen, noch offen**, und wird dort berechnet.
 - Wer die Abrechnung verwaltet und die Teilnehmerlisten sieht, findet die offenen Plätze auch unter **Was auf Sie wartet**: wie viele es sind und was sie zusammen schulden, inklusive MwSt., auch die vergangener Tage. Die Zeile öffnet den Kurs, der am längsten wartet, und verschwindet, sobald jeder Platz bezahlt ist. Eine Kursreihe zählt einmal, mit ihrem ganzen Betrag.
-- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
+- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen. Ist jemand mit diesem Namen vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -6564,7 +6565,7 @@ Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem 
 - Die Suche zeigt nur Namen und wann Sie den Kunden zuletzt in einer Sitzung hatten. Sie zeigt weder Saldo noch Kundenakte.
 - Eine Buchung, die Sie für einen Kunden anlegen und die der Kunde weder wahrgenommen noch bestätigt hat, öffnet Ihnen keine Kundenakte.
 - Die freien Zeiten, die Anzahlung und die **Nächste freie Zeiten** folgen denselben Regeln wie ein Termin, den eine Person für sich selbst bucht.
-- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.
+- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Ist jemand mit diesem Namen vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 - Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung. Sie können den Termin auch in die Zeile der anderen Fachkraft ziehen.
 - Neu zuweisen erfordert **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**. Der Server lehnt einen Behandler ab, der den Service nicht anbietet, der zu dieser Zeit nicht arbeitet oder nicht frei ist (er nennt seine nächste freie Zeit), und einen Raum, der dann nicht frei ist; bei einer Ablehnung ändert sich nichts.
 
@@ -7062,6 +7063,7 @@ Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie b
 - Felder mit **Aus den Arbeitsbereichsangaben** folgen den eigenen Angaben des Workspace. **Arbeitsbereichsangaben verwenden** stellt sie wieder her, nachdem Sie sie geändert haben.
 - **Alle öffentlichen Daten auf die Arbeitsbereichsangaben zurücksetzen** ersetzt jedes Feld, das eine Entsprechung im Workspace hat.
 - Administratoren können selbst wählen, ob sie als öffentliche Administratoren angezeigt werden.
+- Die Seite eines Testbetriebs ist für alle Besucher mit **Test** gekennzeichnet. Solange auch die echte Seite veröffentlicht ist, führt Entdecken nur die echte auf; die Seite der Testseite öffnet sich weiter über ihre Adresse.
 
 **Siehe auch:** [Entdecken und das öffentliche Netzwerk](#entdecken)
 
@@ -7519,7 +7521,7 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 **Schritte**
 
 1. Tippen Sie in [Mitglieder & Tarife](https://fdittgen-png.github.io/deskilo/#/members) auf **Verwaltetes Profil anlegen**.
-2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
+2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen. Ist die Person vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 3. Um die Angaben später zu korrigieren, öffnen Sie die Mitgliederseite und wählen **Identität bearbeiten**.
 4. Wenn die Person bereit ist, wählen Sie **An die Person übergeben**. Das erzeugt einen persönlichen Code, der an dieses Profil gebunden ist.
 5. Sie haben es sich anders überlegt, bevor der Code verwendet wurde? Wählen Sie **Übergabe zurückziehen**.
@@ -7532,6 +7534,29 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 - Die Funktion muss unter [Funktionen](#ein-funktionsschalter) eingeschaltet sein.
 
 **Siehe auch:** [Die Mitgliederseite](#die-mitgliederseite)
+
+<!-- anchor: user.members.already-here -->
+### Wer schon hier ist
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das Formular sagt es, bevor Sie speichern, damit niemand doppelt in Ihren Listen steht.
+
+**Schritte**
+
+1. Füllen Sie das Formular für einen neuen Rechnungskunden, ein verwaltetes Profil, einen Kunden am Empfang, eine Fachkraft oder einen Lieferanten aus. Jedes Mal, wenn Sie ein Feld verlassen, vergleicht DesKilo Ihre Angaben mit den Einträgen Ihres Betriebs.
+2. Lesen Sie die Zeile unter dem Feld. Sie sagt, wer schon hier ist und als was: „Sophie Martin ist schon hier: in der Kundschaft seit März 2026, 3 Rechnungen“. **Wahrscheinlich dieselbe Person oder Firma** steht darüber, wenn USt-IdNr., Registernummer oder E-Mail-Adresse übereinstimmen; **Könnte dieselbe Person oder Firma sein**, wenn die Telefonnummer übereinstimmt oder Name und Postleitzahl.
+3. Ist es dieselbe, wählen Sie **Diesen Eintrag nehmen**. Sie machen mit dem vorhandenen Eintrag weiter, statt einen zweiten anzulegen. Ist die Person in einer anderen Rolle hier, geben Sie ihr die fehlende Rolle dazu.
+4. Ist sie es nicht, wählen Sie **Es ist jemand anderes**. Die Zeile verschwindet, und sobald Sie speichern, merkt sich DesKilo, dass die beiden nicht dieselben sind.
+
+**Gut zu wissen**
+
+- Es wird nichts zusammengeführt: Keine der beiden Schaltflächen legt zwei Einträge zusammen.
+- Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
+- Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
+- Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
+
+**Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Ein verwaltetes Profil anlegen](#ein-verwaltetes-profil-anlegen) · [Fachkräfte](#fachkräfte)
 
 <!-- anchor: user.members.page -->
 ### Die Mitgliederseite
@@ -7554,9 +7579,33 @@ Sie möchten alles über eine Person auf einer Seite haben: wer sie ist, was sie
 - Jede Einstellungszeile zeigt ihren aktuellen Wert, sodass Sie sie selten öffnen müssen, um die Antwort zu kennen.
 - Ihre eigene Seite ist kürzer: Niemand kann sich selbst Rechte geben.
 - Ist die Seite für Ihren Space nicht eingeschaltet, erscheinen dieselben Aktionen in einer Liste, wenn Sie auf die Zeile tippen.
-- Die Seite nennt auch die Lehrkraft und den Lieferanten, die die Person außerdem ist, wenn Sie die Lehrkräfte oder Lieferanten lesen dürfen; geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
+- **Rollen hier** zeigt, was die Person für Ihren Betrieb ist, und lässt Sie eine Rolle hinzufügen; siehe [Rollen hier](#rollen-hier). Geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
 
 **Siehe auch:** [Die Aktionen des Mitglieds](#die-aktionen-des-mitglieds) · [Rollen und Mit-Inhaber](#die-rollenmatrix)
+
+<!-- anchor: user.members.roles-here -->
+### Rollen hier
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Person kann für Ihren Betrieb mehreres zugleich sein: Mitglied, Kundschaft, Lehrkraft, angestellt, Lieferant. Sie möchten alles zusammen sehen, eine Rolle hinzufügen, ohne den Namen erneut einzugeben, und eine beenden, ohne die anderen zu berühren.
+
+**Schritte**
+
+1. Öffnen Sie die [Mitgliederseite](#die-mitgliederseite) oder den Datensatz eines [Rechnungskunden](#rechnungskunden) und suchen Sie **Rollen hier**. Jede Rolle hat eine Zeile, mit ihren Daten, soweit bekannt; tippen Sie auf eine Zeile mit Pfeil, um den Datensatz zu öffnen.
+2. Um der Person eine weitere Rolle zu geben, wählen Sie sie unter **Rolle hinzufügen**. Das bekannte Formular öffnet sich, schon ausgefüllt und mit der Person verknüpft.
+3. Um eine Rolle zu beenden, gehen Sie dorthin, wo sie immer endete. Vorher nennt die Aufgabe die Rollen, die bleiben, und bei einer Lehrkraft, wie viele Kurse noch geplant sind.
+4. Kreuzen Sie in dieser Liste eine Rolle an, um sie ebenfalls heute zu beenden. Die Kästchen sind anfangs leer: Was Sie nicht ankreuzen, bleibt, wie es ist.
+
+**Gut zu wissen**
+
+- Sie sehen nur die Rollen, die Sie lesen dürfen. **Rolle hinzufügen** bietet nur an, was fehlt, eingeschaltet ist und von Ihnen vergeben werden darf.
+- Eine Rolle gibt keinen Zugang zum Space und kein Recht in der App.
+- Wer unterrichtet oder angestellt ist, ist zuerst Mitglied: Beides wird auf der Seite eines aktiven Mitglieds angeboten.
+- Lässt sich eine angekreuzte Rolle nicht beenden, wird sie genannt, und Sie können es erneut versuchen. Was schon beendet ist, bleibt beendet.
+- Verlässt ein Mitglied den Space, bleibt der Datensatz der Lehrkraft bestehen, ist aber nicht mehr verknüpft.
+
+**Siehe auch:** [Eine Mitgliedschaft beenden](#eine-mitgliedschaft-beenden) · [Beschäftigung und Beschäftigte](#beschäftigung-und-beschäftigte)
 
 <!-- anchor: user.members.actions -->
 ### Die Aktionen des Mitglieds
@@ -7624,6 +7673,7 @@ Jemand verlässt Ihren Space. Sie beenden die Mitgliedschaft und entscheiden, ob
 
 **Gut zu wissen**
 
+- Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier).
 - Die Frage erscheint, wenn **Rechnungskunden** eingeschaltet ist und Sie sowohl die Mitglieder als auch die Rechnungskunden verwalten dürfen. Wer schon Kunde ist, bleibt es, und die Aufgabe sagt es. Ein Kunde hat keinen Zugang zum Space und kann nichts buchen.
 - Verlangt Ihr Space dafür eine Bestätigung, bleibt die Person bis zur Entscheidung Mitglied. Ihre Wahl wartet mit der Anfrage; wird die Anfrage abgelehnt, entfällt sie.
 - Sie können auch später entscheiden: Wählen Sie auf der Seite der ausgetretenen Person **Als Kunde behalten** oder, wenn ihr Datensatz archiviert wurde, **Als Kunde zurückholen**. Die Mitgliedschaft bleibt beendet. Wurden die Daten der Person gelöscht, wird das nicht angeboten.
@@ -9453,6 +9503,35 @@ Sie haben mit einem Kunden vereinbart, was ein Projekt bis wann liefert, viellei
 - Ein Meilenstein mit Tag steht auch im Kalender, für alle, die Rechnungen stellen, und als Marke im **Zeitplan**. Die Meilensteine, die Sie dort als Aufgaben planen, sind davon getrennt: Sie entscheiden, wann das Projekt endet.
 
 **Siehe auch:** [Ein Kundenprojekt führen](#ein-kundenprojekt-führen) · [Ein Projekt planen](#ein-projekt-planen)
+
+<!-- anchor: user.invoicing.project-report -->
+### Die Arbeit eines Projekts als Bericht
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, was in einer Woche oder einem Monat an einem Projekt getan wurde, von wem und für welchen Teil, oder es abrechnen. Die Liste der Arbeit beantwortet das: Grenzen Sie sie ein, lesen Sie, was sie ergibt, und drucken, exportieren oder berechnen Sie sie.
+
+**Schritte**
+
+1. Öffnen Sie ein Projekt und tippen Sie auf **Arbeit**.
+2. Grenzen Sie die Liste ein: Tippen Sie auf **Diese Woche** oder auf **Alle Tage**, um die Tage zu wählen. **Person**, **Meilenstein**, **Art** und **Stand** grenzen weiter ein. Auf dem Telefon stehen sie hinter **Filter**; die Schaltfläche zeigt, wie viele gesetzt sind.
+3. Lesen Sie die Summen über den Zeilen: **Stunden**, **Abrechenbare Stunden** und **Umsatz netto**.
+4. Tippen Sie auf **Drucken (PDF)** für ein Blatt mit diesen Zeilen und ihren Summen oder auf **Exportieren (CSV)** für eine Datei, die eine Tabellenkalkulation öffnet.
+5. Zum Abrechnen haken Sie die Arbeit an und tippen auf **Auswahl abrechnen**. Die Auswahl für die Rechnung öffnet sich mit diesen Zeilen angehakt.
+6. **Filter löschen** bringt die ganze Liste zurück.
+
+**Gut zu wissen**
+
+- **Die Summen gelten für die gezeigten Zeilen**, nicht für das ganze Projekt. Ohne Filter sind es die Zahlen der Übersicht.
+- **Nach Arbeitstag.** Arbeit zählt an dem Tag, an dem sie getan wurde, nicht an dem, an dem sie erfasst oder berechnet wurde. Was für einen späteren Tag geplant ist, zählt nicht mit; eine Zeile darunter sagt, wie viel es ist.
+- **Nur fertige Arbeit lässt sich anhaken**, also Arbeit im Stand **Zu berechnen**. Eine Zeile, die sich nicht anhaken lässt, sagt warum.
+- **Meilenstein** gibt es, solange der Betrieb Meilensteine nutzt. Ein Filter für einen Meilenstein oder eine Person, die es nicht mehr gibt, sagt das und lässt die Liste leer.
+- **Wer was sieht.** **Drucken (PDF)** und **Exportieren (CSV)** brauchen das Recht **Buchhaltung und Daten exportieren**. **Kosten vor MwSt.** und die Arbeit von Lieferanten gibt es mit dem Recht **Lieferantenrechnungen erfassen**, auf der Seite, in der Datei und auf Papier. Sehen Sie sich die Spalten an, bevor Sie einem Kunden ein Blatt geben: Es zeigt Ihre Kosten, wenn Sie sie lesen dürfen.
+- Die Adresse der Seite behält die Filter: Ein Link, den Sie teilen, öffnet dieselbe Liste für alle, die sie sehen dürfen.
+- **Für Ihre eigene Zeit** hat die Seite **Zeit** dieselbe Auswahl der Tage. Sie sagt, wie viele Stunden der gezeigten Tage zählen; Zeit, die noch auf eine Antwort wartet, zählt nicht.
+- **Über alle Projekte** zeigt die [Geschäftsanalyse](https://fdittgen-png.github.io/deskilo/#/bi) **Stunden auf Projekten** und **Marge der Projekte** für den gewählten Zeitraum; eine Zeile führt zu ihrem Projekt. Die Marge braucht die Rechte, Finanzen zu sehen und Lieferantenrechnungen zu erfassen. Eine Rechnung zählt dort ganz, auch ihre von Hand eingegebenen Zeilen; darum kann die Marge von der auf der Seite des Projekts abweichen.
+
+**Siehe auch:** [Ein Kundenprojekt führen](#ein-kundenprojekt-führen) · [Meilensteine und Festpreise](#meilensteine-und-festpreise) · [Eigene Zeit erfassen](#ihre-zeit-auf-einem-projekt-erfassen)
 
 <!-- anchor: user.invoicing.open -->
 ### Eine Rechnung verfolgen

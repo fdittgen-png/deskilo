@@ -392,6 +392,7 @@ void main() {
         // without justifying.
         'helpTopicAccounting': l10n.helpTopicAccounting,
         'helpTopicReadiness': l10n.helpTopicReadiness,
+        'helpTopicAlreadyHere': l10n.helpTopicAlreadyHere,
       };
       // The map above is written by hand, so it can fall behind the ARB
       // exactly as the old `dotTopics` array did — 16 keys shipped and

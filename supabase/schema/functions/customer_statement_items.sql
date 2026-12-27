@@ -7,5 +7,5 @@ CREATE OR REPLACE FUNCTION public.customer_statement_items(p_workspace_id uuid, 
  SET search_path TO 'public'
 AS $function$
   select x.currency, x.kind, x.item_id, x.amount_cents, x.sort_at, x.sort_key, x.line
-    from public.customer_statement_items_of(p_workspace_id, array[p_member_id], p_cutoff) x;
+    from public.customer_statement_items_of(p_workspace_id, public.member_records(p_member_id), p_cutoff) x;
 $function$

@@ -1845,6 +1845,7 @@ Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus an
 - Escribir a alguien o pedir unirse le conecta primero con el servidor de ese negocio, y se lo consulta antes de enviar nada.
 - Sus mensajes con personas de otros servidores aparecen en [Mensajes](#mensajes); gestione esos servidores en **Servidores conectados**, dentro de [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account).
 - Los propietarios publican su página desde sus ajustes.
+- Un negocio de prueba lleva la marca **Prueba**: allí nada se reserva ni se factura de verdad. Un negocio publicado junto con su lado de prueba aparece una sola vez, como el real.
 
 **Véase también:** [Buscar un espacio](#buscar-un-espacio) · [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
 
@@ -3823,7 +3824,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 **Pasos**
 
-1. Abra **Compras**, luego **Proveedores**, y pulse **Contactos** en un proveedor.
+1. Abra **Compras**, luego **Proveedores**, y pulse **Contactos** en un proveedor. Para un proveedor que aún no tiene, pulse **Añadir proveedor**. Si el proveedor quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 2. Pulse **Nuevo contacto**, indique **Nombre**, **Rol**, **Correo electrónico** y **Teléfono**, y active **Contacto de compras preferido** para la persona a quien se dirige un pedido nuevo. Otro contacto que fuera preferido deja de serlo.
 3. En **Condiciones acordadas con este proveedor** introduzca **Moneda de sus pedidos**, **Días de vencimiento de una factura desde su fecha** y **Días que un pedido espera su mercancía desde su envío**, y guarde.
 4. Abra **Ajustes**, luego **Datos maestros**, luego **Roles de contacto** para añadir, renombrar, ordenar o retirar los roles.
@@ -3846,7 +3847,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los importes restantes. Use **Cargar más** cuando aparezca. Si el saldo o la lista no están disponibles, vuelva a intentarlo en lugar de suponer que son cero. Compras debe estar activado y necesita permiso para ver las finanzas o gestionar compras.
 
-Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
+Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora. Antes de archivar a un proveedor vinculado, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí).
 
 Un proveedor o un profesor con su propia empresa en DesKilo también puede vincularse a esa empresa, con su consentimiento. Su ficha la muestra entonces en **Empresa vinculada**: vea [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada).
 
@@ -3859,9 +3860,9 @@ Una vez confirmado el vínculo de un profesor con su empresa, también puede per
 
 Abra **Ventas y cobros** y luego **Clientes facturados**. Aquí guarda las personas y empresas a las que factura, con o sin cuenta. No son miembros: no tienen cuenta, no ven nada de su negocio y no cuentan entre sus miembros.
 
-Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. Un cliente nuevo empieza con el país de su propia empresa, y solo el nombre es obligatorio: lo demás que necesita una factura se pide al hacerla. Con **Comprobación del número de IVA (VIES)** activada, **Buscar por número de IVA** consulta el registro de la UE y rellena el nombre y la dirección que este tiene; usted los revisa y puede cambiarlos antes de guardar. Un número escrito a mano solo se comprueba en su forma. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para abrir su ficha y después **Editar** para cambiarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió.
+Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. Un cliente nuevo empieza con el país de su propia empresa, y solo el nombre es obligatorio: lo demás que necesita una factura se pide al hacerla. Con **Comprobación del número de IVA (VIES)** activada, **Buscar por número de IVA** consulta el registro de la UE y rellena el nombre y la dirección que este tiene; usted los revisa y puede cambiarlos antes de guardar. Un número escrito a mano solo se comprueba en su forma. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para abrir su ficha y después **Editar** para cambiarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió. Si el cliente quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 
-Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
+Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí).
 
 **Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
 
@@ -5999,14 +6000,14 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 **Pasos**
 
 1. Abra **Datos maestros** y toque **Profesionales**.
-2. Toque **Añadir un profesional**, rellene **Nombre mostrado** y **Unas líneas de presentación**, y elija los **Servicios que imparte**.
+2. Toque **Añadir un profesional**, rellene **Nombre mostrado** y **Unas líneas de presentación**, y elija los **Servicios que imparte**. Si la persona quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 3. Añada su horario y sus excepciones (abajo) y guarde.
 
 **Conviene saber**
 
 - Solo se pueden elegir servicios ofrecidos como sesión: si no hay ninguno, la ficha lo dice.
 - La página pública muestra a un profesional solo cuando él mismo lo ha aceptado; cambiar el nombre o las líneas lo vuelve a pedir.
-- Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados.
+- Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí).
 - **Cuenta** vincula a la persona con su membresía: ábrala, toque **Cambiar** y elija un miembro activo que todavía no sea profesional. Encuentra entonces las clases que da entre las suyas y recibe un aviso; **Retirar el vínculo** lo termina, y las liquidaciones confirmadas para ella siguen siendo suyas. Se escribe al momento, no con **Guardar**, y pide el derecho de gestionar los servicios y el derecho de gestionar los miembros.
 - Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Empresa vinculada** (para el código, vea [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada)).
 
@@ -6420,7 +6421,7 @@ Con la función «Personal empleado» activada, la ficha de un miembro tiene la 
 
 - **Añadir condiciones** a partir de un día. Las que siguen abiertas terminan el día anterior; el formulario lo dice antes de guardar.
 - **Corregir estas condiciones** cuando algo se indicó mal.
-- **Terminar el empleo** en su último día. Las condiciones que empezarían después se retiran; el formulario las nombra.
+- **Terminar el empleo** en su último día. Las condiciones que empezarían después se retiran; el formulario las nombra. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí).
 - **Indicar la cuenta bancaria**, o decir que ya no hay. Una cuenta que no supera la comprobación se conserva y queda marcada.
 
 El historial conserva cada versión. Un importe que nadie indicó se lee «Importe no indicado» y nunca cuenta como cero. Si otra persona cambió el empleo mientras escribías, el formulario lo dice, lo vuelve a leer y conserva tus datos.
@@ -6457,7 +6458,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - Quien gestiona la facturación o los servicios lee bajo cada nombre lo que ha pagado, **Bono · quedan 9** o **Suscripción**, o bien **Sin bono · 20,00 € IVA incluido pendiente**, y encima de las personas cuántas plazas están pendientes y por qué importe. Los demás no ven ningún importe ni nada sobre el pago. Una plaza pendiente se paga de tres maneras, en el menú de la fila en un teléfono: **Usar un bono** cuando la persona tiene uno, **Vender un bono**, cuya factura debe estar pagada antes de que el bono cuente, o **Cobrar esta clase**, que emite una sola factura de la clase a su precio con el IVA incluido y requiere el derecho de emitir facturas. Una plaza nunca se cobra dos veces. Anular la factura vuelve a dejar la plaza pendiente; un abono no. Una plaza cancelada a tiempo no debe nada, y una factura ya emitida por ella se abona; una cancelada tarde sin bono tampoco debe nada. Quien no vino debe la clase, salvo que sus reglas digan que una ausencia no cuesta nada. Las plazas reservadas antes de que la clase tuviera precio siguen siendo gratuitas.
 - Una plaza de un curso nombra el curso y su único importe, **Curso: Breathwork · 90,00 £ pendiente por el curso completo**. **Cobrar este curso** emite una sola factura del curso completo; liquidado desde una tarde, queda pagado en todas. Un bono no paga un curso. Un curso que alguien canceló y aún debe aparece debajo de las personas de su primera sesión, en **Cursos cancelados, aún pendientes**, y se cobra allí.
 - Quien gestiona la facturación y ve las listas de asistencia encuentra también las plazas pendientes en **Lo que le espera**: cuántas son y cuánto deben en total, con el IVA incluido, también las de días pasados. La línea abre la clase que lleva más tiempo esperando y desaparece cuando todas las plazas están pagadas. Un curso cuenta una vez, con su importe completo.
-- Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
+- Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo. Si alguien con ese nombre quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -6564,7 +6565,7 @@ El equipo reserva para cualquier cliente una clase próxima, o una cita con cual
 - La búsqueda muestra solo nombres, con la última vez que tuvo al cliente en una sesión. No muestra ningún saldo ni expediente.
 - Una reserva que usted hace para un cliente, a la que el cliente no asistió ni confirmó, no le abre ningún expediente del cliente.
 - Las horas libres, el depósito y las **Siguientes horas libres** siguen las mismas reglas que una cita que una persona reserva para sí misma.
-- Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación.
+- Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Si alguien con ese nombre quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 - En el mostrador, en una ventana grande, toque una cita próxima y luego **Reasignar** para darla a otro profesional a la misma hora: elija el **Profesional** entre quienes ofrecen el servicio, mantenga la sala o elija otra libre del mismo tipo en **Sala**, y toque **Reasignar**. El cliente conserva la misma reserva. También puede arrastrar la cita a la fila del otro profesional.
 - Reasignar requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**. El servidor rechaza un profesional que no ofrece el servicio, que no trabaja o no está libre a esa hora (indica su siguiente hora libre), y una sala que no está libre; nada cambia cuando lo rechaza.
 
@@ -7062,6 +7063,7 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 - Los campos marcados **De la información del espacio** siguen los datos propios del espacio. **Usar la información del espacio** los restablece después de cambiarlos.
 - **Restablecer todos los datos públicos con la información del espacio** sustituye cada campo que tiene un equivalente en el espacio.
 - Los administradores pueden elegir por sí mismos si se muestran como administradores públicos.
+- La página de un negocio de prueba lleva la marca **Prueba** para todos los visitantes. Mientras el lado real también está publicado, Descubrir muestra solo el real; la página del lado de prueba sigue abriéndose por su dirección.
 
 **Véase también:** [Descubrir y la red pública](#descubrir)
 
@@ -7519,7 +7521,7 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 **Pasos**
 
 1. En [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members), pulse **Añadir un perfil gestionado**.
-2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes.
+2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes. Si la persona quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 3. Para corregir los datos más tarde, abra la ficha del miembro y elija **Editar identidad**.
 4. Cuando la persona esté lista, elija **Entregar a la persona**. Se crea un código personal vinculado a este perfil.
 5. ¿Ha cambiado de opinión antes de que se use el código? Elija **Revocar la entrega**.
@@ -7532,6 +7534,29 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 - La función debe estar activada en [Funciones](#un-interruptor-de-función).
 
 **Véase también:** [La ficha del miembro](#la-ficha-del-miembro)
+
+<!-- anchor: user.members.already-here -->
+### Quién ya está aquí
+
+**Público:** Administrador/a · Propietario
+
+Usted añade una persona o una empresa que su negocio quizá ya conoce. El formulario lo dice antes de guardar, para que nadie figure dos veces en sus listas.
+
+**Pasos**
+
+1. Rellene el formulario de un nuevo cliente facturado, un perfil gestionado, un cliente, un profesional o un proveedor. Cada vez que sale de un campo, DesKilo compara lo que ha escrito con los registros de su negocio.
+2. Lea la línea debajo del campo. Dice quién ya está aquí y como qué: «Sophie Martin ya está aquí: cliente desde marzo de 2026, 3 facturas». Encima aparece **Probablemente la misma persona o empresa** cuando coincide el NIF-IVA, el número de registro o el correo electrónico; **Podría ser la misma persona o empresa** cuando coincide el teléfono, o el nombre y el código postal.
+3. Si es la misma, elija **Usar este registro**. Continúa con el registro que ya existe en lugar de crear otro. Si la persona está aquí con otra función, usted le añade la que falta.
+4. Si no lo es, elija **Es otra persona**. La línea desaparece y, en cuanto guarda, DesKilo recuerda que no son la misma.
+
+**Conviene saber**
+
+- No se une nada: ninguno de los dos botones junta dos registros.
+- Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
+- La línea nunca le detiene: puede guardar sin responder.
+- Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
+
+**Véase también:** [Clientes facturados](#clientes-facturados) · [Añada un perfil gestionado](#añada-un-perfil-gestionado) · [Profesionales](#profesionales)
 
 <!-- anchor: user.members.page -->
 ### La ficha del miembro
@@ -7554,9 +7579,33 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 - Cada fila de ajuste muestra su valor actual, así que rara vez necesita abrirla para saber la respuesta.
 - Su propia ficha es más corta: nadie puede concederse derechos a sí mismo.
 - Si la ficha no está activada en su espacio, las mismas acciones aparecen en una lista al pulsar la fila.
-- La página indica también el profesor y el proveedor que la persona es además, si puede leer los profesores o los proveedores; cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
+- **Roles aquí** muestra lo que la persona es para su negocio y permite añadir un rol; consulte [Roles aquí](#roles-aquí). Cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
 
 **Véase también:** [Las acciones del miembro](#las-acciones-del-miembro) · [Roles y copropietarios](#la-matriz-de-roles)
+
+<!-- anchor: user.members.roles-here -->
+### Roles aquí
+
+**Público:** Administrador/a · Propietario
+
+Una persona puede ser varias cosas para su negocio: miembro, cliente, docente, con empleo, proveedor. Usted quiere verlas juntas, añadir una sin volver a escribir el nombre y terminar una sin tocar las demás.
+
+**Pasos**
+
+1. Abra la [ficha del miembro](#la-ficha-del-miembro) o la de un [cliente facturado](#clientes-facturados) y busque **Roles aquí**. Cada rol tiene una línea, con sus fechas cuando se conocen; pulse una línea con flecha para abrir su ficha.
+2. Para dar a la persona un rol más, elíjalo en **Añadir un rol**. Se abre el formulario que ya conoce, relleno y vinculado a la persona.
+3. Para terminar un rol, vaya a donde siempre se terminaba. Antes, la tarea nombra los roles que siguen y, si da clases, cuántas quedan previstas.
+4. Marque un rol de esa lista para terminarlo hoy también. Las casillas empiezan vacías: lo que no marque sigue como está.
+
+**Conviene saber**
+
+- Solo ve los roles que tiene permiso para leer. **Añadir un rol** ofrece solo lo que falta, está activado y usted puede dar.
+- Un rol no da acceso al espacio ni ningún permiso en la aplicación.
+- Quien da clases o tiene empleo es primero miembro: ambos se ofrecen en la ficha de un miembro activo.
+- Si un rol marcado no se puede terminar, se nombra y puede intentarlo de nuevo. Lo que ya terminó sigue terminado.
+- Cuando un miembro se va, su ficha de docente sigue, ya sin vínculo con la persona.
+
+**Véase también:** [Termine una membresía](#termine-una-membresía) · [Empleo y personal empleado](#empleo-y-personal-empleado)
 
 <!-- anchor: user.members.actions -->
 ### Las acciones del miembro
@@ -7624,6 +7673,7 @@ Alguien deja su espacio. Usted termina su membresía y decide si le sigue factur
 
 **Conviene saber**
 
+- Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí).
 - La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
 - Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.
 - Puede decidirlo más tarde: en la ficha de la persona que se fue, elija **Conservar como cliente**, o **Recuperar como cliente** cuando su ficha se archivó. La membresía sigue terminada. No se ofrece si los datos de la persona se borraron.
@@ -9453,6 +9503,35 @@ Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cad
 - Un hito con día figura también en el calendario, para quien factura, y como marca en la **Planificación**. Los hitos que allí planifica como tareas son otra cosa: deciden cuándo termina el proyecto.
 
 **Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Planificar un proyecto](#planificar-un-proyecto)
+
+<!-- anchor: user.invoicing.project-report -->
+### El trabajo de un proyecto como informe
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo hizo y para qué parte, o facturarlo. La lista del trabajo lo responde: acótela, lea lo que suma y después imprímala, expórtela o factúrela.
+
+**Pasos**
+
+1. Abra un proyecto y toque **Trabajo**.
+2. Acote la lista: toque **Esta semana**, o **Todas las fechas** para elegir los días. **Persona**, **Hito**, **Tipo** y **Estado** la acotan más. En un teléfono están detrás de **Filtrar**, que indica cuántos hay puestos.
+3. Lea los totales encima de las filas: **Horas**, **Horas facturables** y **Ventas netas**.
+4. Toque **Imprimir (PDF)** para una hoja con estas filas y sus totales, o **Exportar (CSV)** para un archivo que abre una hoja de cálculo.
+5. Para facturar, marque el trabajo y toque **Facturar la selección**. La elección de lo que va en la factura se abre con estas filas marcadas.
+6. **Borrar filtros** devuelve toda la lista.
+
+**Conviene saber**
+
+- **Los totales son de las filas mostradas**, no de todo el proyecto. Sin filtro son las cifras del resumen.
+- **Por día de trabajo.** El trabajo cuenta en el día en que se hizo, no en el día en que se registró o se facturó. Lo previsto para un día posterior no se cuenta; una línea debajo dice cuánto es.
+- **Solo se puede marcar el trabajo terminado**, es decir, el que está en el estado **Por facturar**. Una fila que no se puede marcar dice por qué.
+- **Hito** está mientras el negocio use hitos. Un filtro de un hito o de una persona que ya no existe lo dice y deja la lista vacía.
+- **Quién ve qué.** **Imprimir (PDF)** y **Exportar (CSV)** necesitan el permiso **Exportar contabilidad y datos**. **Coste sin IVA** y el trabajo de los proveedores están con el permiso **Registrar facturas de proveedor**, en la página, en el archivo y en papel. Mire las columnas antes de entregar una hoja a un cliente: muestra sus costes si usted puede leerlos.
+- La dirección de la página guarda los filtros: un enlace que comparta abre la misma lista para quien pueda verla.
+- **Para su propio tiempo**, la página **Tiempo** tiene la misma elección de días. Dice cuántas horas de los días mostrados cuentan; el tiempo que aún espera respuesta no cuenta.
+- **En todos los proyectos**, el [Análisis de negocio](https://fdittgen-png.github.io/deskilo/#/bi) muestra **Horas en proyectos** y **Margen de los proyectos** del periodo elegido; una línea lleva a su proyecto. El margen necesita los permisos de ver las finanzas y de registrar facturas de proveedor. Allí una factura cuenta entera, también sus líneas escritas a mano, por lo que el margen puede diferir del de la página del proyecto.
+
+**Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Hitos y precios fijos](#hitos-y-precios-fijos) · [Registrar su tiempo](#registrar-su-tiempo-en-un-proyecto)
 
 <!-- anchor: user.invoicing.open -->
 ### Seguir una factura

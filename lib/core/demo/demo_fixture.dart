@@ -158,6 +158,7 @@ class DemoFixture implements DemoSpaceParts {
           ...?rules.workHours[id]?.toRules(),
         };
       },
+      () => [for (final listing in listings) ?listing.row],
     );
   }
 

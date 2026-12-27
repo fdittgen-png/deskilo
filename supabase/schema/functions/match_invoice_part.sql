@@ -51,7 +51,7 @@ begin
   select * into v_payment from public.ledger_entries
     where id = p_payment_ledger_id
       and workspace_id = v_invoice.workspace_id
-      and member_id = v_invoice.member_id
+      and public.member_same_person(member_id, v_invoice.member_id)
       and kind = 'credit' and category in ('payment', 'adjustment')
     for update;
   if v_payment.id is null then raise exception 'unknown payment' using errcode = 'DKB02'; end if;
@@ -60,7 +60,7 @@ begin
   -- derivation) was spent there — it cannot settle a second document.
   if exists (
     select 1 from public.invoices i
-    where v_payment.allocation_mode = 'legacy' and i.member_id = v_invoice.member_id
+    where v_payment.allocation_mode = 'legacy' and i.member_id = v_payment.member_id
       and i.period = v_payment.period
       and i.voided_at is null
       and i.issued_at > v_payment.created_at) then

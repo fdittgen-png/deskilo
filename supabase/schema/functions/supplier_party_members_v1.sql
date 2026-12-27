@@ -15,11 +15,13 @@ begin
   end if;
   v_customers := public.billing_customers_readable(p_workspace_id);
   return coalesce((
-    select jsonb_agg(jsonb_build_object('supplier', s.id, 'person', s.person_id, 'member', m.id)
+    select jsonb_agg(jsonb_build_object('supplier', s.id, 'person', s.person_id, 'member', public.member_record_kept(m.id))
                      order by s.id, m.status <> 'active', m.joined_at, m.id)
       from public.suppliers s
       -- the statuses supplier_party_link_v1 accepts
       left join public.members m on m.workspace_id = s.workspace_id
+        and (m.joined_into is null or not exists (select 1 from public.members k where k.id = public.member_record_kept(m.id)
+                                                       and public.directory_person_canonical(k.person_id) = public.directory_person_canonical(s.person_id)))
         and (m.status in ('active', 'paused', 'pending', 'customer') or public.former_member_is_customer(m))
         and public.directory_person_canonical(m.person_id) = public.directory_person_canonical(s.person_id)
      where s.workspace_id = p_workspace_id and s.person_id is not null

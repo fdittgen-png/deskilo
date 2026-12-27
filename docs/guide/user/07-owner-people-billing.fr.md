@@ -69,7 +69,7 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois. Si la personne est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
@@ -82,6 +82,29 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 
 **Voir aussi:** [La page du membre](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Qui est déjà ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous ajoutez une personne ou une entreprise que votre activité connaît peut-être déjà. Le formulaire le dit avant l'enregistrement, pour que personne ne figure deux fois dans vos listes.
+
+**Étapes**
+
+1. Remplissez le formulaire d'un nouveau client facturé, d'un profil géré, d'un client, d'un intervenant ou d'un fournisseur. Chaque fois que vous quittez un champ, DesKilo compare votre saisie avec les fiches de votre activité.
+2. Lisez la ligne sous le champ. Elle dit qui est déjà ici, et à quel titre : « Sophie Martin est déjà ici : client depuis mars 2026, 3 factures ». **Probablement la même personne ou entreprise** figure au-dessus quand le numéro de TVA, le numéro d'immatriculation ou l'adresse e-mail correspond ; **Peut-être la même personne ou entreprise** quand le téléphone correspond, ou le nom et le code postal.
+3. Si c'est la même, choisissez **Prendre cette fiche**. Vous continuez avec la fiche existante au lieu d'en créer une deuxième. Si la personne est ici à un autre titre, vous lui ajoutez le rôle qui manque.
+4. Sinon, choisissez **C’est quelqu’un d’autre**. La ligne disparaît et, dès que vous enregistrez, DesKilo retient que ce ne sont pas les mêmes.
+
+**Bon à savoir**
+
+- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches.
+- Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
+- La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
+- Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Ajouter un profil géré](help:user.members.managed) · [Intervenants](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### La page du membre
@@ -104,9 +127,33 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Chaque ligne de réglage affiche sa valeur actuelle : il est rare qu'il faille l'ouvrir pour connaître la réponse.
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
-- La page indique aussi l'enseignant et le fournisseur que la personne est aussi, si vous pouvez lire les enseignants ou les fournisseurs ; quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
+- **Rôles ici** montre ce que la personne est pour votre entreprise et permet d'ajouter un rôle ; voir [Rôles ici](help:user.members.roles-here). Quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
 
 **Voir aussi:** [Les actions sur le membre](help:user.members.actions) · [Rôles et copropriétaires](help:user.roles.matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Rôles ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une personne peut être plusieurs choses pour votre entreprise : membre, client, enseignante, salariée, fournisseur. Vous voulez tout voir ensemble, ajouter un rôle sans ressaisir le nom, et mettre fin à l'un sans toucher aux autres.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](help:user.members.page) ou la fiche d'un [client facturé](help:user.money.customers.billing) et cherchez **Rôles ici**. Chaque rôle a une ligne, avec ses dates quand elles sont connues ; touchez une ligne qui porte une flèche pour ouvrir la fiche.
+2. Pour donner un rôle de plus à la personne, choisissez-le sous **Ajouter un rôle**. Le formulaire habituel s'ouvre, déjà rempli et lié à la personne.
+3. Pour mettre fin à un rôle, allez là où il a toujours pris fin. Avant cela, la tâche nomme les rôles qui restent et, pour l'enseignement, le nombre de cours encore prévus.
+4. Cochez un rôle de cette liste pour y mettre fin aujourd'hui aussi. Les cases sont vides au départ : ce que vous ne cochez pas reste tel quel.
+
+**Bon à savoir**
+
+- Vous ne voyez que les rôles que vous avez le droit de lire. **Ajouter un rôle** ne propose que ce qui manque, ce qui est activé et ce que vous pouvez donner.
+- Un rôle ne donne ni accès à l'espace ni droit dans l'application.
+- Qui enseigne ou est salarié est d'abord membre : ces deux rôles sont proposés sur la page d'un membre actif.
+- Si un rôle coché ne peut pas prendre fin, il est nommé et vous pouvez réessayer. Ce qui a déjà pris fin le reste.
+- Quand un membre part, sa fiche d'intervenant reste, sans lien avec la personne.
+
+**Voir aussi:** [Mettre fin à une adhésion](help:user.members.leaving) · [Emploi et salariés](help:user.members.employment)
 
 <!-- anchor: user.members.actions -->
 ### Les actions sur le membre
@@ -174,6 +221,7 @@ Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si v
 
 **Bon à savoir**
 
+- Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 - La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
 - Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
 - Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.

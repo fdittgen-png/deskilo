@@ -116,13 +116,15 @@ class DemoProjectBooks {
   }
 
   /// What the bills of the project's purchase orders cost that no entry names, and how many of their lines do not say
-  /// their amount before VAT. A bill in another currency stands in no sum.
-  ({int net, int withVat, int elsewhere}) billFigures() {
+  /// their amount before VAT. A bill in another currency stands in no sum. Only bills of the days [on] says yes to count;
+  /// without it all do.
+  ({int net, int withVat, int elsewhere}) billFigures({bool Function(String day)? on}) {
     var net = 0, withVat = 0, elsewhere = 0;
     for (final b in records.bills) {
       final id = b.summary.id;
       final counts = b.summary.state == PurchaseState.approved || b.summary.state == PurchaseState.pending;
       if (b.summary.kind != PurchaseKind.bill || !counts || !_followsOrder(id) || _billsOfWork.contains(id)) continue;
+      if (on != null && !on(_billDay(b.summary))) continue;
       if (!_ours(b.summary.currency)) {
         elsewhere++;
         continue;
@@ -132,6 +134,43 @@ class DemoProjectBooks {
     }
     return (net: net, withVat: withVat, elsewhere: elsewhere);
   }
+
+  /// What the invoices of the orders and of the work come to before VAT on the days [on] says yes to, each whole and in its
+  /// own month, less the credit notes of those days. One that was voided or replaced was no sale; one in another currency
+  /// is counted and stands in no sum.
+  ({int net, int elsewhere}) salesOn(bool Function(String day) on) {
+    final named = {for (final e in work) ?e['invoice']};
+    if (_orders.isEmpty && named.isEmpty) return (net: 0, elsewhere: 0);
+    final commands = sales(), money = commands.money;
+    final ids = {
+      for (final i in _invoicesOfOrders(money).values) i.id,
+      for (final draft in named) ?commands.drafts[draft]?.invoiceId,
+    };
+    var net = 0, elsewhere = 0;
+    for (final i in money.invoices.where((i) => ids.contains(i.id) && !i.isVoided && i.settledByInvoiceId == null)) {
+      for (final part in [i, ..._creditsOf(money, i.id).where((c) => !c.isVoided)]) {
+        if (!on(_invoiceDay(part))) continue;
+        if (_ours(i.currency)) {
+          net += _netOf(part);
+        } else {
+          elsewhere++;
+        }
+      }
+    }
+    return (net: net, elsewhere: elsewhere);
+  }
+
+  /// The day [i] counts on: the first of the month it is for, else the day it was issued.
+  String _invoiceDay(Invoice i) => switch (i.period) {
+    final month? when month.isNotEmpty => '$month-01',
+    _ => dayOf(i.issuedAt),
+  };
+
+  /// The date of the bill [b]: its own, else the day it came.
+  String _billDay(PurchaseSummary b) => switch (b.originalDate) {
+    final date? => _dateOnly(date),
+    null => _momentDay(b.receivedOn),
+  };
 
   /// The answer to `documents`: each once, the newest first; of two of one day the one that follows the other first.
   Map<String, Object?> documents() {

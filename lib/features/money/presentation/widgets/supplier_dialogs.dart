@@ -11,9 +11,12 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/party_values.dart';
+import '../../../../core/people/already_here.dart';
+import '../../../../core/people/same_person.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -25,6 +28,7 @@ import '../../domain/business_link.dart' show NewLinkedRecord;
 import 'new_from_code.dart';
 import 'party_lookup.dart';
 import 'supplier_form_parts.dart';
+import 'supplier_here_already.dart';
 import 'supplier_save_step.dart';
 
 /// What the supplier form was closed with.
@@ -54,12 +58,21 @@ class SupplierDialogLinked extends SupplierDialogResult {
   final NewLinkedRecord record;
 }
 
+/// Somebody who is here in another role was taken: the form goes on for that person, with [start], what was typed.
+class SupplierDialogForPerson extends SupplierDialogResult {
+  const SupplierDialogForPerson(this.person, this.start);
+
+  final PersonHit person;
+  final SupplierStart start;
+}
+
 /// Asks for a supplier's master data and saves it with [onSave] (the id
 /// saved, or null when nothing was sent); null when cancelled. [business] is
 /// the person's own: a new supplier starts in its `country`, and with
 /// `lookupWorkspaceId` the form offers Find by VAT number, which fills the
 /// fields from a registry for review. [compared] is what the duplicate checks
-/// read and how a message names one of them. With a [business] that can ask by code, a new supplier can be made from the
+/// read and how a message names one of them; a new supplier is also compared with who else is here, where it says so. With a
+/// [business] that can ask by code, a new supplier can be made from the
 /// code of its business.
 Future<SupplierDialogResult?> showSupplierDialog(
   BuildContext context,
@@ -67,12 +80,13 @@ Future<SupplierDialogResult?> showSupplierDialog(
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
   required ({String country, String? lookupWorkspaceId, AskByCode? byCode}) business,
-  SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel),
+  SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel, asksIn: null),
 }) => showTask<SupplierDialogResult>(
   context,
   size: TaskSize.standard,
   builder: (_) => _SupplierDialog(
     supplier: supplier,
+    here: supplier == null ? compared.asksIn : null,
     onSave: onSave,
     homeCountry: business.country,
     lookupWorkspaceId: business.lookupWorkspaceId,
@@ -82,6 +96,35 @@ Future<SupplierDialogResult?> showSupplierDialog(
     fromCode: business.byCode,
   ),
 );
+
+/// Opens the form of a new supplier filled in with [start], for a person the business knows already. It asks who
+/// is here where [compared] says so, and does not name the person it was opened for.
+Future<SupplierDialogResult?> showSupplierDialogFor(
+  BuildContext context,
+  SupplierStart? start, {
+  required Future<String?> Function(SupplierDraft draft) onSave,
+  required TaxReferenceSet reference,
+  required ({String country, String? lookupWorkspaceId, AskByCode? byCode}) business,
+  required SuppliersCompared compared,
+}) => showTask<SupplierDialogResult>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => _SupplierDialog(
+    supplier: null,
+    start: start,
+    here: compared.asksIn,
+    onSave: onSave,
+    homeCountry: business.country,
+    lookupWorkspaceId: business.lookupWorkspaceId,
+    existing: compared.existing,
+    labelOf: compared.labelOf,
+    reference: reference,
+    fromCode: business.byCode,
+  ),
+);
+
+/// What the form of a new supplier opens with when the business knows them already: the party and how to reach them.
+typedef SupplierStart = ({PartyValues party, String contact});
 
 /// The widget keys of the part every business is entered in, as the recorder and the tests drive them here.
 const PartyKeys _partyKeys = (
@@ -115,7 +158,15 @@ class _SupplierDialog extends StatefulWidget {
     required this.labelOf,
     required this.reference,
     this.fromCode,
+    this.start,
+    this.here,
   });
+
+  /// Where the form asks who is here already; null for one that does not ask.
+  final SupplierAsksIn? here;
+
+  /// What a new supplier starts with; null for one nothing is known of.
+  final SupplierStart? start;
 
   final AskByCode? fromCode;
   final Supplier? supplier;
@@ -145,7 +196,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
 
   /// The business the form opened with.
   late final PartyValues _start = switch (_read) {
-    null => PartyValues.startingIn(widget.homeCountry),
+    null => widget.start?.party ?? PartyValues.startingIn(widget.homeCountry),
     final s => PartyValues(
       name: s.name,
       vatId: s.taxIdEntered,
@@ -161,7 +212,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   late final FormControllers _fields = FormControllers({
     ...PartyFields.texts(_start),
     _number: _read?.number ?? '',
-    _contact: _read?.contact ?? '',
+    _contact: _read?.contact ?? widget.start?.contact ?? '',
   });
   late bool _group = _read?.taxIdKind == SupplierIdKind.vatGroup;
 
@@ -179,6 +230,9 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     reference: widget.reference,
   );
 
+  /// Who is here already with what is typed; null when the form does not ask.
+  AlreadyHere? _here;
+
   /// Where the save step's words are, scrolled into view when they change.
   final _statusKey = GlobalKey();
 
@@ -189,6 +243,25 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       _fields[key].addListener(_onEdited);
     }
     _step.addListener(_redraw);
+    if (widget.here case final here?) {
+      _here = AlreadyHere.within(
+        ProviderScope.containerOf(context, listen: false),
+        workspaceId: here.workspaceId,
+        about: here.personId,
+        facts: () => supplierFacts(_party.read(), _fields.text(_contact)),
+        take: _take,
+      );
+    }
+  }
+
+  /// Goes on with [hit]: a supplier is opened, a person gets this form for themselves, unless they were chosen already.
+  VoidCallback? _take(PersonHit hit) {
+    if (hit.kind == PersonHitKind.supplier) {
+      final supplier = widget.existing.where((s) => s.id == hit.id).firstOrNull;
+      return supplier == null ? null : () => _open(supplier);
+    }
+    if (widget.here?.personId != null || !maySupplyToo(hit)) return null;
+    return () => _done(SupplierDialogForPerson(hit, (party: _party.read(), contact: _fields.text(_contact))));
   }
 
   void _redraw() => setState(() {});
@@ -197,6 +270,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   void dispose() {
     _fields.dispose();
     _code?.dispose();
+    _here?.dispose();
     _step.dispose();
     super.dispose();
   }
@@ -281,7 +355,10 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       context.l10n,
       announce: _announce,
     );
-    if (!mounted || id == null) return;
+    if (id == null) return;
+    // the save does not wait for it, and stands whatever comes of it
+    unawaited(_here?.saved(PersonHitKind.supplier, id));
+    if (!mounted) return;
     _done(SupplierDialogSaved(id));
   }
 
@@ -328,11 +405,18 @@ class _SupplierDialogState extends State<_SupplierDialog> {
             limits: _limits,
           ),
           slots: PartySlots(
-            belowVat: workspaceId == null
+            belowVat: workspaceId == null && _here == null
                 ? null
-                : PartyFindButton(
-                    buttonKey: const ValueKey('supplier-find-details'),
-                    onPressed: state.busy ? null : (context) => _find(context, workspaceId),
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (workspaceId != null)
+                        PartyFindButton(
+                          buttonKey: const ValueKey('supplier-find-details'),
+                          onPressed: state.busy ? null : (context) => _find(context, workspaceId),
+                        ),
+                      if (_here case final here?) AlreadyHereLines(here, reasons: const {'vat_id'}),
+                    ],
                   ),
             review: _lookup.review,
             contact: [
@@ -343,6 +427,8 @@ class _SupplierDialogState extends State<_SupplierDialog> {
                 enabled: !state.busy,
                 maxLength: TextLimits.supplierContact,
               ),
+              if (_here case final here?)
+                AlreadyHereLines(here, reasons: const {'email', 'phone', 'name', 'name_postal_code', 'legal_id'}),
             ],
           ),
         ),

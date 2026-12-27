@@ -1375,6 +1375,71 @@ class AppLocalizationsDe extends AppLocalizations {
       'Standorte (nie zu den Ressourcen addiert)';
 
   @override
+  String get alreadyHereClient => 'am Empfang bekannt';
+
+  @override
+  String alreadyHereContactAt(String company) {
+    return 'Kontakt bei $company';
+  }
+
+  @override
+  String alreadyHereContactOf(String name, String what) {
+    return '$name ist hier als Person, die ein Kontakt dieser Firma sein könnte: $what';
+  }
+
+  @override
+  String get alreadyHereCouldBe => 'Könnte dieselbe Person oder Firma sein';
+
+  @override
+  String get alreadyHereCustomer => 'in der Kundschaft';
+
+  @override
+  String alreadyHereCustomerSince(String month) {
+    return 'in der Kundschaft seit $month';
+  }
+
+  @override
+  String alreadyHereIs(String name, String what) {
+    return '$name ist schon hier: $what';
+  }
+
+  @override
+  String alreadyHereMemberSince(String month) {
+    return 'Mitglied seit $month';
+  }
+
+  @override
+  String get alreadyHereMore => 'Es gibt weitere ähnliche Einträge.';
+
+  @override
+  String get alreadyHereOther => 'Es ist jemand anderes';
+
+  @override
+  String get alreadyHereProbably => 'Wahrscheinlich dieselbe Person oder Firma';
+
+  @override
+  String get alreadyHereSupplier => 'Lieferant';
+
+  @override
+  String get alreadyHereTake => 'Diesen Eintrag nehmen';
+
+  @override
+  String get alreadyHereTeaches => 'unterrichtet hier';
+
+  @override
+  String get alreadyHereWasMember => 'war Mitglied';
+
+  @override
+  String alreadyHereWasMemberUntil(String month) {
+    return 'war Mitglied bis $month';
+  }
+
+  @override
+  String alreadyHereWorksFor(String name, String what) {
+    return '$name ist hier als Firma, für die die Person arbeiten könnte: $what';
+  }
+
+  @override
   String get amenityDock => 'Dockingstation';
 
   @override
@@ -5376,6 +5441,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biBasisDocumentDate => 'Datum des Belegs';
 
   @override
+  String get biBasisInvoiceAndWorkDay =>
+      'Umsatz nach dem Monat der Rechnung, Kosten nach dem Tag der Arbeit';
+
+  @override
   String get biBasisInvoiceDue => 'Fälligkeitsdatum der Rechnung';
 
   @override
@@ -5401,6 +5470,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBasisSessionTime => 'Zeit des Kurses';
+
+  @override
+  String get biBasisWorkDay => 'Tag der Arbeit';
 
   @override
   String get biBookingBasis =>
@@ -5907,6 +5979,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biEditorBasisDocumentDate => 'nach Belegdatum';
 
   @override
+  String get biEditorBasisInvoiceAndWorkDay =>
+      'nach Rechnungsmonat, Kosten nach dem Tag der Arbeit';
+
+  @override
   String get biEditorBasisInvoiceDue => 'nach Fälligkeit der Rechnung';
 
   @override
@@ -5932,6 +6008,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biEditorBasisSessionTime => 'nach Zeit des Kurses';
+
+  @override
+  String get biEditorBasisWorkDay => 'nach dem Tag der Arbeit';
 
   @override
   String get biEditorChangeFigure => 'Ändern';
@@ -6323,6 +6402,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biEditorUnitPercent => 'Prozentsatz';
+
+  @override
+  String get biEditorUnitTime => 'Stunden und Minuten';
 
   @override
   String get biEditorValueLabels => 'Werte an den Markierungen';
@@ -6882,6 +6964,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biPrintWorkspace => 'Arbeitsbereich';
+
+  @override
+  String biProjectHoursBasis(String billable, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Projekten',
+      one: '$count Projekt',
+    );
+    return '$billable abrechenbar, auf $_temp0';
+  }
+
+  @override
+  String get biProjectHoursDefinition =>
+      'Stunden zählen nach dem Tag der Arbeit, bis heute. Zeit, die noch auf ihre Freigabe wartet, bleibt außen vor. Abrechenbar ist alle Zeit, die nicht als nicht abrechenbar markiert ist, ob sie schon berechnet ist oder nicht.';
+
+  @override
+  String get biProjectHoursNone =>
+      'In diesem Zeitraum wurden keine Stunden auf Projekten erfasst.';
+
+  @override
+  String biProjectHoursPart(String time, String billable) {
+    return '$time, davon $billable abrechenbar';
+  }
+
+  @override
+  String get biProjectHoursPeople => 'Nach Person';
+
+  @override
+  String get biProjectHoursTitle => 'Stunden auf Projekten';
+
+  @override
+  String biProjectMarginBasis(String sales, String cost) {
+    return 'Umsatz $sales, Kosten $cost, ohne MwSt.';
+  }
+
+  @override
+  String get biProjectMarginDefinition =>
+      'Umsatz zählt im Monat der Rechnung, eine Gutschrift in ihrem eigenen Monat, Kosten am Tag der Arbeit und die Rechnung eines Lieferanten an ihrem Datum. Die Marge ist der Umsatz abzüglich der Kosten, alles ohne MwSt.';
+
+  @override
+  String get biProjectMarginNone =>
+      'Kein Projekt hat in diesem Zeitraum eine Rechnung oder Kosten.';
+
+  @override
+  String get biProjectMarginParts => 'Umsatz und Kosten nach Projekt';
+
+  @override
+  String get biProjectMarginTitle => 'Marge der Projekte';
+
+  @override
+  String get biProjectMarginWhole =>
+      'Eine Rechnung zählt ganz, auch ihre von Hand eingegebenen Zeilen. Darum kann diese Marge von der auf der Seite des Projekts abweichen.';
+
+  @override
+  String biProjectMarginWithVat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die Marge ist nicht bekannt: $count Kosteneinträge wurden mit MwSt. erfasst und nennen keinen Betrag ohne MwSt.',
+      one:
+          'Die Marge ist nicht bekannt: $count Kosteneintrag wurde mit MwSt. erfasst und nennt keinen Betrag ohne MwSt.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String biProjectionBasis(int count) {
@@ -26121,6 +26269,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get helpTopicAccounting => 'Buchhaltungsexporte';
 
   @override
+  String get helpTopicAlreadyHere => 'Wer schon hier ist';
+
+  @override
   String get helpTopicBilling => 'Abrechnung';
 
   @override
@@ -42614,6 +42765,57 @@ class AppLocalizationsDe extends AppLocalizations {
   String get permWriteClientRecords => 'In Kundenakten schreiben';
 
   @override
+  String get personRoleCustomer => 'Kundschaft';
+
+  @override
+  String get personRoleEmployed => 'Hier angestellt';
+
+  @override
+  String get personRoleEnded => 'Beendet';
+
+  @override
+  String personRoleFromTo(String from, String until) {
+    return '$from bis $until';
+  }
+
+  @override
+  String get personRoleMember => 'Mitgliedschaft';
+
+  @override
+  String personRoleSince(String date) {
+    return 'Seit $date';
+  }
+
+  @override
+  String personRoleSupplierNotLinked(String name) {
+    return 'Der Lieferant ist gespeichert, aber noch nicht mit $name verbunden.';
+  }
+
+  @override
+  String get personRoleTeacher => 'Unterricht';
+
+  @override
+  String personRoleTeacherNotLinked(String name) {
+    return 'Die Lehrkraft ist gespeichert, aber noch nicht mit $name verbunden. Speichern Sie erneut, um beide zu verbinden.';
+  }
+
+  @override
+  String personRoleTeacherOfAnother(String name) {
+    return 'Dieser Eintrag für den Unterricht gehört zu einem anderen Mitglied. Er wurde nicht mit $name verbunden, und nichts wurde geändert.';
+  }
+
+  @override
+  String personRoleUntil(String date) {
+    return 'Bis $date';
+  }
+
+  @override
+  String get personRolesNoAccess => 'Eine Rolle allein gibt keinen Zugriff.';
+
+  @override
+  String get personRolesTitle => 'Rollen hier';
+
+  @override
   String get personalBirthday => 'Geburtstag';
 
   @override
@@ -43546,6 +43748,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get portalSendCode => 'Anmeldecode senden';
+
+  @override
+  String get portalTestBusiness =>
+      'Ein Testbetrieb: Hier wird nichts wirklich gebucht oder berechnet.';
+
+  @override
+  String get portalTestPublish =>
+      'Das ist ein Testbetrieb. Alle können ihn sehen, sobald er im öffentlichen Verzeichnis sichtbar ist.';
 
   @override
   String get portalUseCode => 'E-Mail-Code verwenden';
@@ -44872,6 +45082,111 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get projectWaitingHelp =>
       'Diese Zeit zählt in keiner Summe, bis sie angenommen ist.';
+
+  @override
+  String get projectWorkAllDates => 'Alle Tage';
+
+  @override
+  String get projectWorkBasis => 'Grundlage';
+
+  @override
+  String get projectWorkBillableHours => 'Abrechenbare Stunden';
+
+  @override
+  String get projectWorkByDay => 'Nach Arbeitstag';
+
+  @override
+  String get projectWorkCost => 'Kosten vor MwSt.';
+
+  @override
+  String get projectWorkCostWithVat => 'Kosten mit MwSt.';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time gezählt, nach Arbeitstag';
+  }
+
+  @override
+  String get projectWorkExport => 'Exportieren (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filter ($count)',
+      one: 'Filter ($count)',
+      zero: 'Filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'Ab $day';
+  }
+
+  @override
+  String get projectWorkGone => 'Nicht mehr vorhanden';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Auswahl abrechnen ($count)',
+      one: 'Auswahl abrechnen ($count)',
+      zero: 'Auswahl abrechnen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Für später geplant und nicht mitgezählt: $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone =>
+      'Diesen Meilenstein gibt es nicht mehr.';
+
+  @override
+  String get projectWorkMinutes => 'Zeit in Minuten';
+
+  @override
+  String get projectWorkNet => 'Umsatz netto';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'Arbeit von Lieferanten steht nicht in dieser Liste. Dafür brauchen Sie das Recht für Einkäufe.';
+
+  @override
+  String get projectWorkNoneFound => 'Keine Arbeit passt zu diesen Filtern.';
+
+  @override
+  String get projectWorkNotOnInvoice =>
+      'Nur Zeiten und Verkäufe kommen auf eine Rechnung.';
+
+  @override
+  String get projectWorkPersonGone => 'Diese Person ist nicht mehr im Projekt.';
+
+  @override
+  String get projectWorkPrice => 'Preis vor MwSt.';
+
+  @override
+  String get projectWorkPrint => 'Drucken (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'Die Liste konnte nicht für den Druck vorbereitet werden. Versuchen Sie es erneut.';
+
+  @override
+  String get projectWorkThisWeek => 'Diese Woche';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Bis $day';
+  }
 
   @override
   String projectsAddKind(String kind) {
@@ -48616,6 +48931,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recordsFilter => 'Filtern';
+
+  @override
+  String get recordsJoinChanged =>
+      'Einer der beiden Datensätze wurde inzwischen geändert. Öffnen Sie die Vorschau noch einmal und prüfen Sie sie.';
+
+  @override
+  String get recordsJoinDetailsNotSeen =>
+      'Einige Angaben dieser Datensätze werden Ihnen nicht angezeigt. Jemand, der sie lesen darf, muss sie vergleichen.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Das muss jemand anderes tun: Einer dieser Datensätze ist Ihr eigener.';
+
+  @override
+  String get recordsJoinRefused =>
+      'Diese beiden Datensätze können nicht zusammengeführt werden.';
+
+  @override
+  String get recordsJoinUsed =>
+      'Diese Zusammenführung kann nicht mehr rückgängig gemacht werden: Etwas, das übertragen wurde, wurde seither benutzt oder geändert.';
 
   @override
   String get recordsLocationAoNotice =>
@@ -53028,6 +53363,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get roleEditorSaveFailed => 'Die Rolle wurde nicht gespeichert.';
 
   @override
+  String get roleEndConfirm => 'Rolle beenden';
+
+  @override
+  String roleEndTitle(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'customer': '$name gehört nicht mehr zur Kundschaft',
+      'teacher': '$name unterrichtet nicht mehr',
+      'supplier': '$name liefert nicht mehr',
+      'other': 'Eine Rolle von $name endet',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get roleGiveFailed => 'Die Rolle wurde nicht vergeben.';
 
   @override
@@ -53077,6 +53426,41 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rolesIntroReadOnly =>
       'Nur lesen: Das sind die Berechtigungen jeder Rolle. Ihre Rolle ist hervorgehoben.';
+
+  @override
+  String rolesLeftClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kurse geplant',
+      one: '$count Kurs geplant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesLeftClassesUnread =>
+      'Die geplanten Kurse konnten nicht gelesen werden.';
+
+  @override
+  String get rolesLeftHint =>
+      'Kreuzen Sie eine Rolle an, um sie ebenfalls heute zu beenden.';
+
+  @override
+  String rolesLeftLead(String name) {
+    return '$name bleibt hier als:';
+  }
+
+  @override
+  String get rolesLeftNotEnded => 'Noch nicht beendet';
+
+  @override
+  String get rolesLeftRetry =>
+      'Nicht jede Rolle wurde beendet. Was gelungen ist, bleibt. Versuchen Sie es für den Rest erneut.';
+
+  @override
+  String get rolesLeftUnread =>
+      'Nicht jede Rolle konnte gelesen werden. Es kann mehr bleiben, als hier steht.';
 
   @override
   String get rolesOfSpaceAdd => 'Rolle hinzufügen';
@@ -54325,7 +54709,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung';
+      'Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung, Stundenbericht';
 
   @override
   String get searchWordsFunctionPromotions =>
@@ -54369,6 +54753,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSpaceRental => 'raum mieten, saal';
+
+  @override
+  String get searchWordsFunctionStandaloneInvoicing =>
+      'Marge pro Projekt, Stunden pro Projekt, Projektergebnis';
 
   @override
   String get searchWordsFunctionStockManagement =>

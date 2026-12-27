@@ -381,6 +381,7 @@ push_endpoints authenticated update
 quota_extensions authenticated select
 readiness_acknowledgements authenticated select
 realtime_deletions authenticated select
+record_joinings authenticated select
 reminder_attempts authenticated select
 reminder_email_sends authenticated select
 reminder_intents authenticated select

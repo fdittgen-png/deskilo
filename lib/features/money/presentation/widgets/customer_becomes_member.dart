@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/billing_customer.dart';
@@ -59,32 +58,4 @@ class MakeMemberButton extends ConsumerWidget {
     icon: const Icon(Icons.person_add_alt_outlined),
     label: Text(context.l10n.billingCustomerMakeMember),
   );
-}
-
-/// Says on a billing record that it belongs to a member, with the way to the page of [memberId] for who may open it.
-class CustomerIsMemberNote extends ConsumerWidget {
-  const CustomerIsMemberNote({required this.memberId, super.key});
-
-  final String memberId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.sm,
-        children: [
-          Text(l10n.billingCustomerMemberIs, key: const ValueKey('billing-customer-is-member')),
-          if (MoneyViewData.mayOpenMembers(ref))
-            TextButton(
-              key: const ValueKey('billing-customer-member-page'),
-              onPressed: () => openMemberProfile(context, ref, memberId: memberId),
-              child: Text(l10n.billingCustomerMemberPage),
-            ),
-        ],
-      ),
-    );
-  }
 }

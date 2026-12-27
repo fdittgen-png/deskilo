@@ -1,0 +1,21 @@
+{
+  "@@locale": "it",
+  "alreadyHereIs": "{name} è già qui: {what}",
+  "alreadyHereWorksFor": "{name} è qui come azienda per cui la persona forse lavora: {what}",
+  "alreadyHereContactOf": "{name} è qui come persona che forse è un contatto di questa azienda: {what}",
+  "alreadyHereProbably": "Probabilmente la stessa persona o azienda",
+  "alreadyHereCouldBe": "Potrebbe essere la stessa persona o azienda",
+  "alreadyHereTake": "Usa questa scheda",
+  "alreadyHereOther": "È qualcun altro",
+  "alreadyHereMore": "Ci sono altre schede simili.",
+  "helpTopicAlreadyHere": "Chi è già qui",
+  "alreadyHereCustomer": "cliente",
+  "alreadyHereCustomerSince": "cliente da {month}",
+  "alreadyHereMemberSince": "membro da {month}",
+  "alreadyHereClient": "cliente alla reception",
+  "alreadyHereWasMember": "è stato membro",
+  "alreadyHereWasMemberUntil": "è stato membro fino a {month}",
+  "alreadyHereTeaches": "insegna qui",
+  "alreadyHereSupplier": "fornitore",
+  "alreadyHereContactAt": "contatto presso {company}"
+}

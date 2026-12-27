@@ -180,8 +180,9 @@ class SupabaseSessionResources implements SessionResourceRepository {
   /// #4798 -- the practitioner, its services and its week and exceptions in one call (1148): all of it is kept, or none
   /// of it, so a connection lost halfway never leaves the practitioner without its hours.
   @override
-  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
-    final saved = await _client.rpc<String>('session_practitioner_save_v1', params: {
+  Future<String> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
+    // nothing is read after it: a read that failed would make a save that went through look like one that did not
+    return _client.rpc<String>('session_practitioner_save_v1', params: {
       'p_workspace_id': workspaceId,
       'p_id': id,
       'p_expected_revision': expectedRevision,
@@ -203,7 +204,6 @@ class SupabaseSessionResources implements SessionResourceRepository {
       // #4352 -- the engagements ended and added, in the same transaction (1184); none sent changes none
       if (!draft.engagements.isEmpty) 'p_engagements': draft.engagements.toJson(),
     });
-    return (await practitioners(workspaceId)).firstWhere((p) => p.id == saved);
   }
 
   /// Written on the practitioner's own row: the table's rule lets nobody but the linked person agree.

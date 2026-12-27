@@ -489,6 +489,7 @@ Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus an
 - Escribir a alguien o pedir unirse le conecta primero con el servidor de ese negocio, y se lo consulta antes de enviar nada.
 - Sus mensajes con personas de otros servidores aparecen en [Mensajes](help:user.collaborate.messages); gestione esos servidores en **Servidores conectados**, dentro de [Privacidad y cuenta](app:/me/account).
 - Los propietarios publican su página desde sus ajustes.
+- Un negocio de prueba lleva la marca **Prueba**: allí nada se reserva ni se factura de verdad. Un negocio publicado junto con su lado de prueba aparece una sola vez, como el real.
 
 **Véase también:** [Buscar un espacio](help:user.start.find) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 

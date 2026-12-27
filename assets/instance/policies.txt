@@ -478,6 +478,8 @@ public.member_absences.mcp_delegated_deny
 public.member_absences.member_absences_select
 public.member_badges.mcp_delegated_deny
 public.member_badges.member_badges_select
+public.member_column_decisions.mcp_delegated_deny
+public.member_column_decisions.personal_native_session
 public.member_credit_uses.mcp_delegated_deny
 public.member_credit_uses.member_credit_uses_select
 public.member_credits.mcp_delegated_deny
@@ -683,6 +685,8 @@ public.readiness_acknowledgements.mcp_delegated_deny
 public.readiness_acknowledgements.readiness_acknowledgements_own
 public.realtime_deletions.mcp_delegated_deny
 public.realtime_deletions.realtime_deletions_select
+public.record_joinings.mcp_delegated_deny
+public.record_joinings.record_joinings_select
 public.reminder_attempts.mcp_delegated_deny
 public.reminder_attempts.reminder_attempts_select
 public.reminder_email_sends.mcp_delegated_deny

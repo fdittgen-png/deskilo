@@ -24,6 +24,7 @@ import 'app/private_values_wiring.dart';
 import 'app/realtime_invalidations.dart';
 import 'app/recorder_target_wiring.dart';
 import 'app/refusals_wiring.dart';
+import 'app/same_person_wiring.dart';
 import 'app/server_choice_app.dart';
 import 'app/session_wiring.dart';
 import 'app/setup_step_values_wiring.dart';
@@ -160,6 +161,7 @@ Future<void> main() async {
         financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
         financeWorkspaceEntryFromApp, // #3556 1b
         financeBilledEntryFromApp, // #4165
+        samePersonFromApp,
         businessWorkspacesFromApp, // #4167
         tillPortFromApp, // #4366
         tillDrawerPortFromApp, tseConnectionPortFromApp, dsfinvkPortFromApp, tillJournalPortFromApp, tillCommissioningPortFromApp, // #4367, #4369, #4371, #4932

@@ -35,4 +35,9 @@ for f in autopilot.sh walk_batch.sh wait_event.sh; do
     -e 's#\{REPO_DIR:-#{FACTORY_ROOT:-#' -e 's/ via Fable//; s/Fable, //; s/\(Fable\)/(owner)/' -e 's/ — Lead, 21 Dec \(coordinator, token plan rule 4: events, not ticks\)\./: events, not ticks./'; } > "tool/factory/lead/$f"
   chmod +x "tool/factory/lead/$f"
 done
+# the merge queue, the merge of one item, the check of the merged commit and the four small scripts they call
+for f in merge_queue.sh merge_item_regen.sh tree_check.sh num10.sh gen_run.sh audit_refresh.sh baseline_merge.py; do
+  { head -1 "$lead/$f" | grep '^#!' || true; echo "$licence"; sed -E -e '1{/^#!/d;}' -e 's#cd (~|"\$HOME)/orgcowrk"? #cd "${FACTORY_ROOT:-$HOME/orgcowrk}" #g' "$lead/$f"; } > "tool/factory/lead/$f"
+  chmod +x "tool/factory/lead/$f"
+done
 git status --short "$to" tool/factory/lead tool/factory/hooks

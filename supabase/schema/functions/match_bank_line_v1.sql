@@ -57,14 +57,14 @@ begin
     insert into public.ledger_entries
       (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
     values
-      (v_line.workspace_id, v_invoice.member_id, 'credit', 'payment', v_line.amount_cents::int,
+      (v_line.workspace_id, public.member_record_kept(v_invoice.member_id), 'credit', 'payment', v_line.amount_cents::int,
        left(coalesce(nullif(v_line.reference, ''), nullif(v_line.end_to_end_id, ''),
                      nullif(v_line.remittance, ''), v_line.transaction_id), 200),
        to_char(v_line.value_date, 'YYYY-MM'), v_line.value_date)
     returning id into v_ledger;
   else
     select member_id into v_ledger_member from public.ledger_entries where id = v_ledger;
-    if v_ledger_member is distinct from v_invoice.member_id then
+    if not coalesce(public.member_same_person(v_ledger_member, v_invoice.member_id), false) then
       raise exception 'this movement is recorded as another member''s payment' using errcode = 'DKB02';
     end if;
   end if;

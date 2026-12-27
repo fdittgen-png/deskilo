@@ -2312,6 +2312,108 @@ abstract class AppLocalizations {
   /// **'Sites (never added to the resources)'**
   String get allocationSitesHeading;
 
+  /// part of a list of what somebody is here, after a colon: somebody who was booked in at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'client at the desk'**
+  String get alreadyHereClient;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'contact at {company}'**
+  String alreadyHereContactAt(String company);
+
+  /// the form makes a company and the record found is a person
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a person who may be a contact of this company: {what}'**
+  String alreadyHereContactOf(String name, String what);
+
+  /// above a record found by the same telephone number, or the same name and postal code
+  ///
+  /// In en, this message translates to:
+  /// **'Could be the same'**
+  String get alreadyHereCouldBe;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'customer'**
+  String get alreadyHereCustomer;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'customer since {month}'**
+  String alreadyHereCustomerSince(String month);
+
+  /// a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here already: {what}'**
+  String alreadyHereIs(String name, String what);
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'member since {month}'**
+  String alreadyHereMemberSince(String month);
+
+  /// under the ten records shown
+  ///
+  /// In en, this message translates to:
+  /// **'There are more like these.'**
+  String get alreadyHereMore;
+
+  /// button: the record found is not the one of the form
+  ///
+  /// In en, this message translates to:
+  /// **'It is somebody else'**
+  String get alreadyHereOther;
+
+  /// above a record found by the same VAT number, registration number or e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'Probably the same'**
+  String get alreadyHereProbably;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'supplier'**
+  String get alreadyHereSupplier;
+
+  /// button: goes on with the record that is here instead of making a second one
+  ///
+  /// In en, this message translates to:
+  /// **'Take this one'**
+  String get alreadyHereTake;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'teaches here'**
+  String get alreadyHereTeaches;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'was a member'**
+  String get alreadyHereWasMember;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'was a member until {month}'**
+  String alreadyHereWasMemberUntil(String month);
+
+  /// the form makes a person and the record found is a company
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a company the person may work for: {what}'**
+  String alreadyHereWorksFor(String name, String what);
+
   /// Seat amenity chip
   ///
   /// In en, this message translates to:
@@ -7773,6 +7875,12 @@ abstract class AppLocalizations {
   /// **'date of the document'**
   String get biBasisDocumentDate;
 
+  /// Export: the two dates a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'sales by the month of the invoice, cost by the day of the work'**
+  String get biBasisInvoiceAndWorkDay;
+
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
@@ -7826,6 +7934,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'time of the class'**
   String get biBasisSessionTime;
+
+  /// Export: the date a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'day of the work'**
+  String get biBasisWorkDay;
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -8520,6 +8634,12 @@ abstract class AppLocalizations {
   /// **'by document date'**
   String get biEditorBasisDocumentDate;
 
+  /// Report editor: the two dates a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'by invoice month, cost by the day of the work'**
+  String get biEditorBasisInvoiceAndWorkDay;
+
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
@@ -8573,6 +8693,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by time of the class'**
   String get biEditorBasisSessionTime;
+
+  /// Report editor: the date a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'by the day of the work'**
+  String get biEditorBasisWorkDay;
 
   /// #2580 BI report editor
   ///
@@ -9233,6 +9359,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Percentage'**
   String get biEditorUnitPercent;
+
+  /// Report editor: the unit of a figure that is a length of time
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and minutes'**
+  String get biEditorUnitTime;
 
   /// #2580 BI report editor
   ///
@@ -10103,6 +10235,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace'**
   String get biPrintWorkspace;
+
+  /// Under the hours: the part of them that is billed for, a length of time as "12 h 30 min", and on how many projects
+  ///
+  /// In en, this message translates to:
+  /// **'{billable} billable, on {count, plural, one{{count} project} other{{count} projects}}'**
+  String biProjectHoursBasis(String billable, int count);
+
+  /// How the hours are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Hours count by the day of the work, up to today. Time that still waits for its approval is left out. Billable is all time that is not marked as not billable, whether it is invoiced yet or not.'**
+  String get biProjectHoursDefinition;
+
+  /// Under the hours: the period has none
+  ///
+  /// In en, this message translates to:
+  /// **'No hours were recorded on projects in this period.'**
+  String get biProjectHoursNone;
+
+  /// A line of the list by person or project: the time, and the part that is billed for; both a length of time as "12 h 30 min"
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, of which {billable} billable'**
+  String biProjectHoursPart(String time, String billable);
+
+  /// Heading of the list of the hours by person
+  ///
+  /// In en, this message translates to:
+  /// **'By person'**
+  String get biProjectHoursPeople;
+
+  /// Title of the analysis: the hours worked on projects
+  ///
+  /// In en, this message translates to:
+  /// **'Hours on projects'**
+  String get biProjectHoursTitle;
+
+  /// Under the margin, and on the line of a project: the sales and the cost, formatted amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Sales {sales}, cost {cost}, before VAT'**
+  String biProjectMarginBasis(String sales, String cost);
+
+  /// How the margin is counted: which date places an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Sales count in the month of the invoice, a credit note in its own month, a cost on the day of the work and a supplier’s bill on its date. The margin is the sales less the cost, all before VAT.'**
+  String get biProjectMarginDefinition;
+
+  /// Under the margin: the period has neither sales nor costs of a project
+  ///
+  /// In en, this message translates to:
+  /// **'No project has an invoice or a cost in this period.'**
+  String get biProjectMarginNone;
+
+  /// Heading of the list of the sales and the cost of each project
+  ///
+  /// In en, this message translates to:
+  /// **'Sales and cost by project'**
+  String get biProjectMarginParts;
+
+  /// Title of the analysis: what the invoices of the projects leave over their costs
+  ///
+  /// In en, this message translates to:
+  /// **'Margin of the projects'**
+  String get biProjectMarginTitle;
+
+  /// How the margin is counted: why it can differ from the page of the project
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice counts whole, also its lines typed by hand. That is why this margin can differ from the one on the page of the project.'**
+  String get biProjectMarginWhole;
+
+  /// Why no margin is shown: costs were typed only with VAT
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The margin is not known: {count} cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}'**
+  String biProjectMarginWithVat(int count);
 
   /// Business analytics dashboard: biProjectionBasis
   ///
@@ -39703,6 +39913,12 @@ abstract class AppLocalizations {
   /// **'Accounting exports'**
   String get helpTopicAccounting;
 
+  /// what the help symbol beside a record found by the form is about; the heading of that section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Who is here already'**
+  String get helpTopicAlreadyHere;
+
   /// Shown as the topic of a help symbol in billing editor sections (money).
   ///
   /// In en, this message translates to:
@@ -64913,6 +65129,84 @@ abstract class AppLocalizations {
   /// **'Write in client records'**
   String get permWriteClientRecords;
 
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get personRoleCustomer;
+
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Employed here'**
+  String get personRoleEmployed;
+
+  /// a role that is over, without a known day
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get personRoleEnded;
+
+  /// the first and the last day of a role
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {until}'**
+  String personRoleFromTo(String from, String until);
+
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get personRoleMember;
+
+  /// since when a person has a role
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String personRoleSince(String date);
+
+  /// after a new supplier was saved for a person: the link to the person did not go through
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier is saved, but not yet linked to {name}.'**
+  String personRoleSupplierNotLinked(String name);
+
+  /// a role of a person in the business: gives classes
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get personRoleTeacher;
+
+  /// the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher is saved, but not yet linked to {name}. Save again to link them.'**
+  String personRoleTeacherNotLinked(String name);
+
+  /// the form of a new teacher: the saved record was linked to another member meanwhile, so it is not linked to the person
+  ///
+  /// In en, this message translates to:
+  /// **'This teacher record belongs to another member. It was not linked to {name}, and nothing was changed.'**
+  String personRoleTeacherOfAnother(String name);
+
+  /// the last day of a role that ended or will end
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String personRoleUntil(String date);
+
+  /// under the heading of the roles of a person: a role is no right
+  ///
+  /// In en, this message translates to:
+  /// **'A role gives no access to anything by itself.'**
+  String get personRolesNoAccess;
+
+  /// the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Roles here'**
+  String get personRolesTitle;
+
   /// Shown as the text in birthday field (profile), and 2 other places.
   ///
   /// In en, this message translates to:
@@ -66406,6 +66700,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send sign-in code'**
   String get portalSendCode;
+
+  /// Under the name of a published test business, on its public page (directory).
+  ///
+  /// In en, this message translates to:
+  /// **'A test business: nothing here is booked or invoiced for real.'**
+  String get portalTestBusiness;
+
+  /// Before the switch that makes a test business visible in the public directory (public page editor, setup).
+  ///
+  /// In en, this message translates to:
+  /// **'This is a test business. Everybody can see it once it is visible in the public directory.'**
+  String get portalTestPublish;
 
   /// Shown as the title in connection dialog (directory).
   ///
@@ -68368,6 +68674,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This time counts in no total until it is accepted.'**
   String get projectWaitingHelp;
+
+  /// The period of a list of work that is not narrowed; a press chooses the days.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get projectWorkAllDates;
+
+  /// Names, in an exported file, what the days of the list are.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis'**
+  String get projectWorkBasis;
+
+  /// A total over the work shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Billable hours'**
+  String get projectWorkBillableHours;
+
+  /// What the totals of a list of work count by.
+  ///
+  /// In en, this message translates to:
+  /// **'By work day'**
+  String get projectWorkByDay;
+
+  /// A total and a column over the work shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost before VAT'**
+  String get projectWorkCost;
+
+  /// A column of the exported work, for costs recorded with VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost with VAT'**
+  String get projectWorkCostWithVat;
+
+  /// Over a member's own time: the hours of the entries shown that count for their projects. time is formatted with its unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} counted, by work day'**
+  String projectWorkCounted(String time);
+
+  /// Saves the work shown as a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Export (CSV)'**
+  String get projectWorkExport;
+
+  /// The button that opens the filters of a project’s work on a phone; count is how many are set.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}'**
+  String projectWorkFilters(int count);
+
+  /// The period of a list of work that has no last day.
+  ///
+  /// In en, this message translates to:
+  /// **'From {day}'**
+  String projectWorkFrom(String day);
+
+  /// Stands in a filter for a milestone or a person that is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer there'**
+  String get projectWorkGone;
+
+  /// Opens the choice of work for an invoice with the ticked rows; count is how many are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Invoice selected} one{Invoice selected ({count})} other{Invoice selected ({count})}}'**
+  String projectWorkInvoiceSelected(int count);
+
+  /// Under the totals of the work shown: what has a day after today. time and amount are formatted with their units.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for later and not counted: {time}, {amount}'**
+  String projectWorkLater(String time, String amount);
+
+  /// Said above the work of a project when the filter names a milestone that is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This milestone is no longer there.'**
+  String get projectWorkMilestoneGone;
+
+  /// A column of the exported work.
+  ///
+  /// In en, this message translates to:
+  /// **'Time in minutes'**
+  String get projectWorkMinutes;
+
+  /// A total over the work shown, before VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Net sales'**
+  String get projectWorkNet;
+
+  /// Said under the totals of a project’s work to a person who may not see purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Work done by suppliers is not in this list. You need the right to purchases to see it.'**
+  String get projectWorkNoSuppliers;
+
+  /// Shown when work was recorded and the filters keep none of it.
+  ///
+  /// In en, this message translates to:
+  /// **'No work matches these filters.'**
+  String get projectWorkNoneFound;
+
+  /// Why a row of a project’s work cannot be ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only time and sales go on an invoice.'**
+  String get projectWorkNotOnInvoice;
+
+  /// Said above the work of a project when the filter names a person who left.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer on the project.'**
+  String get projectWorkPersonGone;
+
+  /// A column of the exported work: for one hour or one piece.
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get projectWorkPrice;
+
+  /// Makes a PDF of the work shown, to print.
+  ///
+  /// In en, this message translates to:
+  /// **'Print (PDF)'**
+  String get projectWorkPrint;
+
+  /// The PDF of the work shown could not be made.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be made ready to print. Try again.'**
+  String get projectWorkPrintFailed;
+
+  /// Narrows a list of work to the days of the present week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get projectWorkThisWeek;
+
+  /// The period of a list of work that has no first day.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {day}'**
+  String projectWorkUntil(String day);
 
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
@@ -74049,6 +74505,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter'**
   String get recordsFilter;
+
+  /// the preview of joining two records is out of date
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two records changed in the meantime. Open the preview again and check it.'**
+  String get recordsJoinChanged;
+
+  /// the person joining two records does not read every detail that decides
+  ///
+  /// In en, this message translates to:
+  /// **'Some details of these records are not shown to you. They have to be compared by somebody who may read them.'**
+  String get recordsJoinDetailsNotSeen;
+
+  /// one of the two records belongs to the person who joins or separates them
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else has to do this: one of these records is your own.'**
+  String get recordsJoinOwnRecord;
+
+  /// two records of a person or company cannot be joined
+  ///
+  /// In en, this message translates to:
+  /// **'These two records cannot be joined.'**
+  String get recordsJoinRefused;
+
+  /// a joining of two records cannot be undone after use
+  ///
+  /// In en, this message translates to:
+  /// **'This joining cannot be taken back any more: something that moved was used or changed since.'**
+  String get recordsJoinUsed;
 
   /// #2375 the accounting settings: a German space whose installation declares no country
   ///
@@ -80606,6 +81092,18 @@ abstract class AppLocalizations {
   /// **'The role was not saved.'**
   String get roleEditorSaveFailed;
 
+  /// the button that ends the role
+  ///
+  /// In en, this message translates to:
+  /// **'End role'**
+  String get roleEndConfirm;
+
+  /// the title of the task that ends one role of a person; role is customer, teacher, supplier or another word
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, customer{{name} stops being a customer} teacher{{name} stops being a teacher} supplier{{name} stops being a supplier} other{A role of {name} ends}}'**
+  String roleEndTitle(String name, String role);
+
   /// #2085 giving roles: roleGiveFailed
   ///
   /// In en, this message translates to:
@@ -80695,6 +81193,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read-only: these are the permissions each role holds. Your role is highlighted.'**
   String get rolesIntroReadOnly;
+
+  /// under a teacher in the list of roles that stay: how many planned classes they still give, never zero
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class ahead} other{{count} classes ahead}}'**
+  String rolesLeftClasses(int count);
+
+  /// the planned classes of a teacher could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The classes ahead could not be read.'**
+  String get rolesLeftClassesUnread;
+
+  /// under the lead: each role in the list has a box
+  ///
+  /// In en, this message translates to:
+  /// **'Tick a role to end it today too.'**
+  String get rolesLeftHint;
+
+  /// before a role ends: over the list of the other roles the person keeps
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays here as:'**
+  String rolesLeftLead(String name);
+
+  /// under a role that should have ended and did not
+  ///
+  /// In en, this message translates to:
+  /// **'Not ended yet'**
+  String get rolesLeftNotEnded;
+
+  /// several roles were ended and some failed; the button tries those again
+  ///
+  /// In en, this message translates to:
+  /// **'Not every role was ended. What went through stays. Try again for the rest.'**
+  String get rolesLeftRetry;
+
+  /// before a role ends: a list of roles could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not every role could be read. More may stay than is named here.'**
+  String get rolesLeftUnread;
 
   /// #1528 the roles of a space: rolesOfSpaceAdd
   ///
@@ -82439,7 +82979,7 @@ abstract class AppLocalizations {
   /// everyday words that lead the search to the function projectTime
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours, work time, record hours'**
+  /// **'timesheet, hours, work time, record hours, hours report'**
   String get searchWordsFunctionProjectTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation
@@ -82507,6 +83047,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'rent a room'**
   String get searchWordsFunctionSpaceRental;
+
+  /// Words a person may type to find the function of the customers' projects and invoices; never shown
+  ///
+  /// In en, this message translates to:
+  /// **'margin per project, hours per project, project profit'**
+  String get searchWordsFunctionStandaloneInvoicing;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///

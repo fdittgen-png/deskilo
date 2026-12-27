@@ -1845,6 +1845,7 @@ You want to find businesses that publish themselves, and write to their hosts.
 - Writing to someone or asking to join connects you to that business's server first, and asks you before anything is sent.
 - Your messages with people on other servers appear in [Messages](#messages); manage those servers under **Connected servers** in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account).
 - Owners publish their page from their settings.
+- A test business carries the mark **Test**: nothing there is booked or invoiced for real. A business that is published together with its test side appears once, as the real one.
 
 **See also:** [Find a workspace](#find-a-workspace) · [Start a conversation or a group](#start-a-conversation-or-a-group)
 
@@ -3823,7 +3824,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 **Steps**
 
-1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier.
+1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier. For a supplier you do not have yet, tap **Add supplier**. If the supplier may be here already, the form says so: [Who is here already](#who-is-here-already).
 2. Tap **New contact**, give its **Name**, **Role**, **E-mail** and **Phone**, and switch on **Preferred purchasing contact** for the person a new order is addressed to. Another contact that was preferred stops being so.
 3. Under **Terms agreed with this supplier** enter the **Currency of its orders**, the **Days a bill is due after its date** and the **Days an order expects its goods after it is sent**, and save.
 4. Open **Settings**, then **Master data**, then **Contact roles** to add, rename, order or retire the roles.
@@ -3846,7 +3847,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
-A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now. Before a linked supplier is archived, the task names the other roles the person keeps; see [Roles here](#roles-here).
 
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](#work-with-a-linked-business).
 
@@ -3859,9 +3860,9 @@ Once a teacher's link to their business is confirmed, you may also let that busi
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with. If the customer may be here already, the form says so: [Who is here already](#who-is-here-already).
 
-A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
+A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
@@ -5999,14 +6000,14 @@ You keep who gives your sessions, the services each one gives, and when they wor
 **Steps**
 
 1. Open **Master data** and tap **Practitioners**.
-2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**.
+2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**. If the person may be here already, the form says so: [Who is here already](#who-is-here-already).
 3. Add their hours and exceptions (below), and save.
 
 **Good to know**
 
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
-- A practitioner is never deleted: retire them, and bring them back from the retired list.
+- A practitioner is never deleted: retire them, and bring them back from the retired list. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 - **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](#work-with-a-linked-business) for the code).
 
@@ -6420,7 +6421,7 @@ While the feature "Employees" is on, a member's record has the section **Employm
 
 - **Add terms** from a day. Terms that are still open end the day before; the form says so before you save.
 - **Correct these terms** when something was stated wrongly.
-- **End the employment** on its last day. Terms that would begin later are taken back; the form names them.
+- **End the employment** on its last day. Terms that would begin later are taken back; the form names them. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 - **State the bank account**, or say that there is none any more. An account that does not pass the check is kept and marked.
 
 The history keeps every version. An amount nobody gave reads "Amount not given" and is never counted as zero. If somebody else changed the employment while you were typing, the form says so, reads it again and keeps your entries.
@@ -6457,7 +6458,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
 - A place of a course names the course and its one amount, **Course: Breathwork · £90.00 open for the whole course**. **Charge this course** issues one invoice of the whole course; settled from one evening, it is paid on all of them. A pass does not pay a course. A course somebody cancelled and still owes stands below the people of its first session, under **Cancelled courses, still open**, and is charged there.
 - Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled. A course counts once, with its whole amount.
-- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one. If somebody of that name may be here already, the form says so: [Who is here already](#who-is-here-already).
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -6564,7 +6565,7 @@ Staff book any client into a coming class, or an appointment with any practition
 - The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
-- A new client is kept with a name only: no sign-in, no subscription, no membership.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. If somebody of that name may be here already, the form says so: [Who is here already](#who-is-here-already).
 - At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. You can also drag the appointment to the row of the other practitioner. The client keeps the same booking.
 - Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 
@@ -7062,6 +7063,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 - Fields marked **From workspace information** follow the workspace's own details. **Use workspace information** puts them back after you changed them.
 - **Reset all public data to workspace information** replaces every field that has a workspace counterpart.
 - Administrators can choose for themselves whether they are shown as public administrators.
+- The page of a test business is marked **Test** for every visitor. While the real side is published too, Discover lists only the real one; the page of the test side still opens by its address.
 
 **See also:** [Discover and the public network](#discover)
 
@@ -7519,7 +7521,7 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 **Steps**
 
 1. In [Members & plans](https://fdittgen-png.github.io/deskilo/#/members), tap **Add a managed profile**.
-2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
+2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month. If the person may be here already, the form says so: [Who is here already](#who-is-here-already).
 3. To correct the details later, open the member page and choose **Edit identity**.
 4. When the person is ready, choose **Hand over to the person**. It creates a personal code bound to this profile.
 5. Changed your mind before the code was used? Choose **Revoke handover**.
@@ -7532,6 +7534,29 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 - The feature must be switched on in [Features](#a-feature-switch).
 
 **See also:** [The member page](#the-member-page)
+
+<!-- anchor: user.members.already-here -->
+### Who is here already
+
+**Audience:** Administrator · Owner
+
+You add a person or a company your business may know already. The form says so before you save, so that nobody stands in your lists twice.
+
+**Steps**
+
+1. Fill in the form of a new billing customer, managed profile, client, practitioner or supplier. Each time you leave a field, DesKilo compares what you entered with the records of your business.
+2. Read the line below the field. It says who is here already, and as what: “Sophie Martin is here already: customer since March 2026, 3 invoices”. **Probably the same** stands above it when the VAT number, the registration number or the e-mail address agrees; **Could be the same** when the phone number agrees, or the name and the postal code.
+3. If it is the same, choose **Take this one**. You go on with the record that is here instead of making a second one. If the person is here in another role, you add the role that is missing to them.
+4. If it is not, choose **It is somebody else**. The line disappears, and once you save, DesKilo remembers that the two are not the same.
+
+**Good to know**
+
+- Nothing is joined: neither button puts two records together.
+- When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
+- The line never stops you: you can save without an answer.
+- A company the person may work for, or a person who may be a contact of the company, is only named.
+
+**See also:** [Billing customers](#billing-customers) · [Add a managed profile](#add-a-managed-profile) · [Practitioners](#practitioners)
 
 <!-- anchor: user.members.page -->
 ### The member page
@@ -7554,9 +7579,33 @@ You want everything about one person on a single page: who they are, what they b
 - Every setting row shows its current value, so you rarely need to open it to know the answer.
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
-- The page also names the teacher and the supplier the person also is, when you may read the teachers or the suppliers; when a member leaves, those who manage members are told which roles stay without them.
+- **Roles here** shows what the person is to your business and lets you add a role; see [Roles here](#roles-here). When a member leaves, those who manage members are told which roles stay without them.
 
 **See also:** [The member's actions](#the-members-actions) · [Roles and co-owners](#the-role-matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Roles here
+
+**Audience:** Administrator · Owner
+
+One person can be several things to your business: a member, a customer, a teacher, an employee, a supplier. You want to see them together, add one without typing the name again, and end one without touching the others.
+
+**Steps**
+
+1. Open the [member page](#the-member-page), or the record of a [billing customer](#billing-customers), and find **Roles here**. Each role has a line, with its dates where they are known; tap a line with an arrow to open the record.
+2. To give the person one more role, choose it under **Add a role**. The form you know opens, already filled in and linked to the person.
+3. To end a role, go where it always ended. Before it ends, the task lists the roles that stay, and for a teacher how many classes are still ahead.
+4. Tick a role in that list to end it today as well. The boxes start empty: what you do not tick stays as it is.
+
+**Good to know**
+
+- You see only the roles you have the right to read. **Add a role** offers only what is missing, switched on and yours to give.
+- A role gives no access to the space and no right in the app.
+- A teacher and an employee are members first: these two are offered on the page of an active member.
+- If a role you ticked cannot be ended, it is named and you can try again. What already ended stays ended.
+- When a member leaves, their teacher record stays, no longer linked to them.
+
+**See also:** [End a membership](#end-a-membership) · [Employment and employees](#employment-and-employees)
 
 <!-- anchor: user.members.actions -->
 ### The member's actions
@@ -7624,6 +7673,7 @@ Somebody leaves your space. You end their membership and decide whether you go o
 
 **Good to know**
 
+- Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 - The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
 - Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
 - You can decide later: on the page of the person who left, choose **Keep as a customer**, or **Bring back as a customer** when their record was archived. The membership stays ended. This is not offered once the person's data were erased.
@@ -9453,6 +9503,35 @@ You agreed with a customer what a project delivers and by when, perhaps each par
 - A milestone with a day also stands in the calendar for whoever invoices, and as a mark on the **Schedule**. The milestones you plan as tasks there are separate: they decide when the project ends.
 
 **See also:** [Run a customer project](#run-a-customer-project) · [Plan a project](#plan-a-project)
+
+<!-- anchor: user.invoicing.project-report -->
+### The work of a project as a report
+
+**Audience:** Owner · Billing administrator
+
+You want to know what was done on a project in a week or a month, by whom and for which part, or bill it. The list of the work answers it: narrow it, read what it comes to, then print it, export it or invoice it.
+
+**Steps**
+
+1. Open a project and tap **Work**.
+2. Narrow the list: tap **This week**, or **All dates** to choose the days. **Person**, **Milestone**, **Kind** and **State** narrow it further. On a phone these are behind **Filter**, which shows how many are set.
+3. Read the totals above the rows: **Hours**, **Billable hours** and **Net sales**.
+4. Tap **Print (PDF)** for a sheet with these rows and their totals, or **Export (CSV)** for a file a spreadsheet opens.
+5. To bill, tick the work and tap **Invoice selected**. The choice of what goes on the invoice opens with these rows ticked.
+6. **Clear filters** brings the whole list back.
+
+**Good to know**
+
+- **The totals are of the rows shown**, not of the whole project. Without a filter they are the figures of the overview.
+- **By work day.** Work counts on the day it was done, not on the day it was recorded or invoiced. What is planned for a later day is not counted; a line below says how much it is.
+- **Only finished work can be ticked**, that is work in the state **To invoice**. A row that cannot be ticked says why.
+- **Milestone** is there while the business uses milestones. A filter for a milestone or a person that is gone says so and leaves the list empty.
+- **Who sees what.** **Print (PDF)** and **Export (CSV)** need the right **Export accounting and data**. **Cost before VAT** and the work of suppliers are there with the right **Capture supplier bills**, on the page, in the file and on paper. Look at the columns before you give a sheet to a customer: it shows your costs if you may read them.
+- The address of the page keeps the filters: a link you share opens the same list for whoever may see it.
+- **For your own time**, the page **Time** has the same choice of days. It says how many hours of the days shown count; time that still waits for an answer does not.
+- **Across all projects**, [Business analytics](https://fdittgen-png.github.io/deskilo/#/bi) shows **Hours on projects** and **Margin of the projects** for the period you choose, and a line leads to its project. The margin needs the rights to see finances and to capture supplier bills. An invoice counts there whole, also its lines typed by hand, so the margin can differ from the one on the page of the project.
+
+**See also:** [Run a customer project](#run-a-customer-project) · [Milestones and fixed prices](#milestones-and-fixed-prices) · [Record your time](#record-your-time-on-a-project)
 
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice

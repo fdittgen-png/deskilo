@@ -223,14 +223,14 @@ begin
   -- (a settlement owes for its sources). The largest customers by sales are
   -- not the largest debtors, so each share has its own top.
   with net as (
-    select i.member_id, sum(public.kpi_invoice_net(i.vat_totals)) as net,
+    select public.member_record_kept(i.member_id) as member_id, sum(public.kpi_invoice_net(i.vat_totals)) as net,
            count(*) filter (where public.kpi_invoice_net(i.vat_totals) is null) as unknown
       from public.invoices i
      where i.workspace_id = p_workspace_id and i.voided_at is null
        and i.kind <> 'settlement' and i.period between p_from and p_to
      group by 1
   ), owed as (
-    select i.member_id, sum((s.state ->> 'collectible_cents')::bigint) as open
+    select public.member_record_kept(i.member_id) as member_id, sum((s.state ->> 'collectible_cents')::bigint) as open
       from public.invoices i
       cross join lateral public.invoice_dunning_state_core(i.id, now()) s(state)
      where i.workspace_id = p_workspace_id and i.voided_at is null
@@ -238,10 +238,10 @@ begin
        and (i.issued_at at time zone v_tz)::date <= v_cut
      group by 1
   ), names as (
-    select distinct on (i.member_id) i.member_id, i.member_name as name
+    select distinct on (public.member_record_kept(i.member_id)) public.member_record_kept(i.member_id) as member_id, i.member_name as name
       from public.invoices i
      where i.workspace_id = p_workspace_id
-     order by i.member_id, i.issued_at desc
+     order by 1, i.issued_at desc
   ), sales as (
     -- Every customer with a proven net in the months, ranked by its signed
     -- net: a credit against an earlier sale is deducted, never dropped,

@@ -37,6 +37,7 @@ import 'public_services_section.dart';
 import 'public_workspace_contacts.dart';
 import 'saved_place_button.dart';
 import 'space_offers.dart';
+import 'test_place.dart';
 import 'workspace_feedback.dart';
 
 /// The page of a listed place: what it is, what can be done there, what it offers and how it is reached. It stands on a page
@@ -331,6 +332,7 @@ class PublicWorkspaceView extends ConsumerWidget {
       padding: MePage.listPadding(context),
       children: [
         for (final part in [
+          TestPlaceSentence(workspace),
           PlacePicture(workspace),
           _where(context, workspace),
           Padding(

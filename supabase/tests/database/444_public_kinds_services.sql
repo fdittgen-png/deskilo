@@ -75,7 +75,7 @@ select is((select count(*) from public.public_workspace_cards where document::te
   or document::text like '%INACTIVE-3553%' or search_text like '%INACTIVE-3553%'),
  0::bigint,'an unpublished or inactive service is neither shown nor found');
 select is((select array(select jsonb_object_keys(document) order by 1) from public.public_workspace_cards where workspace_id='00000000-0000-4000-8000-0000003553b4'),
- array['address','host_type','name'],'a private business without a published page keeps its minimal card');
+ array['address','host_type','name','test'],'a private business without a published page keeps its minimal card, which says that it is a test');
 select is((select count(*) from public.public_workspace_cards where search_text like '%HIDDEN-PRIVATE-3553%'),
  0::bigint,'and none of its service names reaches the search');
 select is((select count(*) from public.public_workspace_cards where document->'kinds' ? 'practice' and name like '%3553%'),

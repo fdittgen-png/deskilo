@@ -181,4 +181,7 @@ abstract final class MoneyHelpAnchor {
 
   /// The statutory sentence a seller who charges no VAT prints.
   static const moneyVatExemptionReason = 'user.money.vat.exemption-reason';
+
+  /// The work list of a project: its filters, what the totals cover, the file, the sheet and the way to an invoice.
+  static const invoicingProjectReport = 'user.invoicing.project-report';
 }
