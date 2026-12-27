@@ -56,7 +56,11 @@ void main() {
 
   testWidgets('a dinar shows its three decimals on the entry', (tester) async {
     await _page(tester, 'TND', entries: [entry('s-1', 'Sale', sell: 80.555)]);
-    expect(find.textContaining('80.555'), findsOneWidget);
+    // the totals above the list show the amount too
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('project-entry-s-1')), matching: find.textContaining('80.555')),
+      findsOneWidget,
+    );
   });
 
   test('an hour costs what its invoice says: the hours rounded to six decimals first, then the amount', () {
