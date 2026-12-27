@@ -742,6 +742,7 @@ defined,public.project_task_links,workspace_id project from_task,public.project_
 defined,public.project_task_links,workspace_id project to_task,public.project_tasks,workspace_id project id,project_task_links_workspace_id_project_to_task_fkey,CASCADE,NO ACTION,true
 defined,public.project_tasks,workspace_id project,public.freelance_projects,workspace_id id,project_tasks_workspace_id_project_fkey,CASCADE,NO ACTION,true
 defined,public.provenance_envelopes,workspace_id,public.workspaces,id,provenance_envelopes_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.provider_fee_kinds,workspace_id,public.workspaces,id,provider_fee_kinds_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.provider_payouts,workspace_id,public.workspaces,id,provider_payouts_workspace_id_fkey,RESTRICT,NO ACTION,true
 defined,public.provider_settlement_costs,workspace_id,public.workspaces,id,provider_settlement_costs_workspace_id_fkey,RESTRICT,NO ACTION,true
 defined,public.provider_settlement_polls,workspace_id,public.workspaces,id,provider_settlement_polls_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -763,6 +764,7 @@ defined,public.purchase_documents,purchase_order_id,public.purchase_orders,id,pu
 defined,public.purchase_documents,source_bank_line_id,public.bank_statement_lines,id,purchase_documents_source_bank_line_id_fkey,NO ACTION,NO ACTION,true
 defined,public.purchase_documents,workspace_id,public.workspaces,id,purchase_documents_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.purchase_documents,workspace_id decided_by_member_id,public.members,workspace_id id,purchase_documents_decider_fkey,NO ACTION,NO ACTION,true
+defined,public.purchase_documents,workspace_id gives_way_to,public.purchase_documents,workspace_id id,purchase_documents_gives_way_fkey,NO ACTION,NO ACTION,true
 defined,public.purchase_documents,workspace_id original_document_id,public.purchase_documents,workspace_id id,purchase_documents_workspace_id_original_document_id_fkey,NO ACTION,NO ACTION,true
 defined,public.purchase_documents,workspace_id payer_member_id,public.members,workspace_id id,purchase_documents_workspace_id_payer_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.purchase_documents,workspace_id submitted_by_member_id,public.members,workspace_id id,purchase_documents_submitter_fkey,NO ACTION,NO ACTION,true
@@ -1362,6 +1364,7 @@ defined,public.workspace_template_applications,workspace_id,public.workspaces,id
 defined,public.workspace_template_grants,template_id,public.workspace_templates,id,workspace_template_grants_template_id_fkey,CASCADE,NO ACTION,true
 defined,public.workspace_templates,owner_workspace_id,public.workspaces,id,workspace_templates_owner_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.workspace_units,workspace_id,public.workspaces,id,workspace_units_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.workspace_vat_statuses,workspace_id,public.workspaces,id,workspace_vat_statuses_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.workspaces,created_by,auth.users,id,workspaces_created_by_fkey,NO ACTION,NO ACTION,true
 defined,public.workspaces,organisation_id,public.organisations,id,workspaces_organisation_id_fkey,SET NULL,NO ACTION,true
 defined,public.workspaces,subscription_vat_rate_id,public.vat_rates,id,workspaces_subscription_vat_rate_id_fkey,SET NULL,NO ACTION,true

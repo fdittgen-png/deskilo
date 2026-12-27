@@ -34,7 +34,7 @@ begin
   select pair_id into v_pair from public.workspaces where id = p_from;
   select coalesce(display_name, '') into v_name from public.profiles where id = auth.uid();
   insert into public.deployments (workspace_id, pair_id, from_workspace_id, to_workspace_id, direction, entities, snapshot, before, summary, actor_user_id, actor_name)
-  values (p_to, v_pair, p_from, p_to, v_direction, p_entities, v_snapshot, v_before, v_preview->'entities', auth.uid(), v_name)
+  values (p_to, v_pair, p_from, p_to, v_direction, p_entities, v_snapshot #- '{tables,workspace_setup_journeys}', v_before #- '{tables,workspace_setup_journeys}', v_preview->'entities', auth.uid(), v_name)
   returning id into v_id;
   return jsonb_build_object('id', v_id, 'direction', v_direction, 'entities', v_preview->'entities', 'copy_jobs', v_jobs);
 end;

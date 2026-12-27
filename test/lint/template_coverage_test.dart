@@ -86,6 +86,7 @@ Set<String> _exportColumns(String table) {
       "'$table',\\s*coalesce\\(\\(select jsonb_agg\\(jsonb_build_object\\("
       "((?:(?!jsonb_agg\\().)*?)from public\\.$table\\b",
       dotAll: true);
+  keys.addAll(_listedColumns(table));
   final helper = RegExp("'$table',\\s*public\\.([a-z_]+_export)\\(");
   for (final sql in _sql()) {
     for (final m in inline.allMatches(sql)) {
@@ -98,6 +99,33 @@ Set<String> _exportColumns(String table) {
       for (final s in _sql()) {
         final body = def.firstMatch(s);
         if (body != null) keys.addAll(_keysUntilFrom(body.group(2)!, all: true));
+      }
+    }
+  }
+  return keys;
+}
+
+/// The columns of a table whose rows travel by key: `configuration_row_spec`
+/// lists them, and `configuration_row_out` adds the key of the row, the
+/// currency of a price and what stands in place of a reference.
+Set<String> _listedColumns(String table) {
+  final listed = RegExp('\\{"table":"$table",([^{}]*?)"columns":\\s*\\[([^\\]]*)\\]', dotAll: true);
+  final added = RegExp(
+      "if p_table = '$table' then(.*?)(?:elsif|end if)", dotAll: true);
+  final out = RegExp(
+      r'function public\.configuration_row_out\(.*?as\s+\$function\$(.*?)\$function\$', dotAll: true);
+  final keys = <String>{};
+  for (final sql in _sql()) {
+    for (final m in listed.allMatches(sql)) {
+      keys.add('row_key');
+      if (m.group(1)!.contains('"price"')) keys.add('currency');
+      keys.addAll([for (final c in RegExp('"([a-z_]+)"').allMatches(m.group(2)!)) c.group(1)!]);
+    }
+    for (final body in out.allMatches(sql)) {
+      for (final m in added.allMatches(body.group(1)!)) {
+        keys.addAll([
+          for (final k in RegExp(r"'([a-z_]+)',\s*(?:coalesce|case|\(select|p_data)").allMatches(m.group(1)!)) k.group(1)!,
+        ]);
       }
     }
   }
