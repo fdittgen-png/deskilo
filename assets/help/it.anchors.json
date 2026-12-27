@@ -451,7 +451,7 @@
   "user.advanced.environments": "Uno spazio ha due lati",
   "user.advanced.enter-environment": "Entrare nel lato reale o in quello di prova",
   "user.advanced.test-space": "A che cosa serve uno spazio di prova",
-  "user.advanced.deploy-permissions": "Chi può distribuire ed entrare in produzione",
+  "user.advanced.deploy-permissions": "Chi può distribuire ed entrare nel lato reale",
   "user.advanced.deploy": "Distribuire tra i due lati",
   "user.advanced.status-archive": "Situazione dello spazio e archivio dell'esercizio",
   "user.advanced.own-server": "Gestire il proprio server",

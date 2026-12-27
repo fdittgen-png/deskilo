@@ -1,4 +1,4 @@
 {
-  "profilesDefault": "Predefinito all'avvio",
-  "profilesMakeDefault": "Usa come predefinito all'avvio"
+  "profilesDefault": "Si apre per prima",
+  "profilesMakeDefault": "Apri per prima"
 }

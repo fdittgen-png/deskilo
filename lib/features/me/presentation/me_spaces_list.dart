@@ -198,7 +198,8 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
   }
 
   /// How the way out of one side is named: an owner hands over first, a
-  /// lone space is left as a whole, a pair names the side.
+  /// lone space is left as a whole, and of a pair the test side says that it
+  /// is one.
   String _leaveLabel(
     AppLocalizations l10n,
     Workspace side,
@@ -207,9 +208,9 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
   ) {
     if (member?.isOwner ?? false) return l10n.meLeaveOwner;
     if (sides == 1) return l10n.meLeaveAction;
-    return l10n.meLeaveSide(
-      side.env.isProduction ? l10n.profilesPairProd : l10n.profilesPairDev,
-    );
+    return side.isDevelopment
+        ? l10n.meLeaveTestPlace(sides, side.name)
+        : l10n.meLeavePlace(sides, side.name);
   }
 
   Widget _row(
@@ -261,14 +262,14 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
             ? null
             : () => notifier.move(groupKeys, key, 1, page: page),
       ),
-      // #4071 — every row says which kind it is, so a row's height does not
-      // depend on whether the business has a test side.
-      // #4832 -- a Demo business says Demo, never "real".
+      // Only a business with a test side says so; for a real one alone the
+      // line stays empty, so that every row keeps the same height. A Demo
+      // business says Demo.
       environmentHint: demo
           ? l10n.demoSessionBadge
           : group.any((s) => s.isDevelopment)
           ? l10n.meTestBusinessHint
-          : l10n.uxRealSpaceHint,
+          : '',
       avatar: WorkspaceAvatar(workspace: group.first),
       // #2313 — production's identity when the pair has one.
       brand: spaceBrand(group.first),

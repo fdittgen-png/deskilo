@@ -80,8 +80,8 @@ void main() {
     final devId = workspace.workspaces.first.id;
     expect(find.byKey(const ValueKey('deploy-entity-vat')), findsOneWidget);
     expect(find.byKey(const ValueKey('deploy-journal-empty')), findsOneWidget);
-    expect(find.text('Pull from PROD…'), findsOneWidget);
-    expect(find.text('Deploy to PROD…'), findsNothing);
+    expect(find.text('Pull from Real…'), findsOneWidget);
+    expect(find.text('Deploy to Real…'), findsNothing);
 
     // Ticking services ticks VAT along.
     await tester.tap(find.byKey(const ValueKey('deploy-entity-services')));
@@ -164,7 +164,7 @@ void main() {
       (tester) async {
     await _pump(tester, viewerOwner: false);
     expect(find.byKey(const ValueKey('deploy-not-allowed')), findsNothing);
-    expect(find.text('Pull from PROD…'), findsOneWidget);
+    expect(find.text('Pull from Real…'), findsOneWidget);
   });
 
   testWidgets('on the prod, the dev-to-prod role pulls the dev into this '
@@ -174,7 +174,7 @@ void main() {
     expect(find.byKey(const ValueKey('deploy-section-configuration')), findsOneWidget);
     expect(find.byKey(const ValueKey('deploy-section-master_data')), findsOneWidget);
     expect(find.byKey(const ValueKey('deploy-section-reports')), findsOneWidget);
-    expect(find.text('Pull from DEV…'), findsOneWidget);
+    expect(find.text('Pull from Test…'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('deploy-entity-document_design')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('deploy-preview')));

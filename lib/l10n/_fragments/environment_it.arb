@@ -1,6 +1,6 @@
 {
   "@@locale": "it",
-  "developmentBanner": "Spazio di sviluppo — qui nulla è reale",
+  "developmentBanner": "Spazio di prova — qui nulla è reale",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -12,23 +12,27 @@
   "@environmentLabel": {
     "description": "#917 workspace environment: environmentLabel"
   },
-  "environmentHint": "Un'attività di sviluppo lo dichiara su ogni schermata e filigrana ogni documento. La dichiari di produzione solo quando le fatture che ne escono sono davvero dovute.",
+  "environmentHint": "Un'attività di prova lo dichiara su ogni schermata e filigrana ogni documento. La dichiari reale solo quando le fatture che ne escono sono davvero dovute.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
-  "environmentDev": "Sviluppo — per provare",
+  "environmentDev": "Prova — per esercitarsi",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentProd": "Produzione — le fatture sono dovute",
+  "environmentProd": "Reale — le fatture sono dovute",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
+  },
+  "environmentRealAlone": "Le fatture che ne escono sono dovute",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Tipo di spazio salvato.",
   "@environmentSaved": {
     "description": "#917 workspace environment: environmentSaved"
   },
-  "environmentProdConfirmTitle": "Dichiarare questo spazio di produzione?",
+  "environmentProdConfirmTitle": "Dichiarare reale questo spazio?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
   },
@@ -36,7 +40,7 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmAction": "Dichiarare di produzione",
+  "environmentProdConfirmAction": "Dichiarare reale",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },

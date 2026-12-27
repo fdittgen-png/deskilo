@@ -314,8 +314,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('second'), findsOneWidget);
       expect(_key('my-space-$_home:$_one'), findsNothing);
-      expect(find.text('2 places'), findsOneWidget,
-          reason: 'the count is of the loaded spaces, not the matches');
+      expect(find.text('1 of 2'), findsOneWidget,
+          reason: 'the count says what is shown of all there are');
       await tester.enterText(_key('my-spaces-search'), 'zeta');
       await tester.pumpAndSettle();
       expect(_key('my-spaces-no-match'), findsOneWidget);

@@ -13,7 +13,7 @@
   "classFilterNone": "Aucun cours ne correspond à ces filtres.",
   "classBookedTitle": "Votre place est réservée",
   "classBookedZone": "Heures dans le fuseau horaire de l’établissement ({zone})",
-  "classAddToCalendar": "Ajouter à mon agenda",
+  "classAddToCalendar": "Ajouter à l'agenda de cet appareil",
   "classBuyAction": "Acheter pour ce cours",
   "classBuyTitle": "Acheter une place dans ce cours",
   "classBuySeller": "Vendeur : {seller}",

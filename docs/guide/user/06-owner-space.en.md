@@ -1689,7 +1689,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 - The app keeps its own contrast. If a colour would be unreadable somewhere, it is refused and the screen names the pair.
 - Under **Room colours** you can add up to eight colours of your own for the rooms on the plan.
-- The DesKilo mark, the colours of the seat states and the production banner are never restyled.
+- The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are never restyled.
 
 **See also:** [Pattern](help:user.workspace.settings.pattern) · [Symbol and emblem](help:user.workspace.settings.branding)
 

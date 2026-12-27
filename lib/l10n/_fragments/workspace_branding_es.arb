@@ -55,7 +55,7 @@
   "@coloursResetDone": {
     "description": "#1289 colours screen: the reset confirmation"
   },
-  "coloursNeverTheirs": "La marca DesKilo, los colores de los estados de plaza y el banner de producción son del producto, en todos los espacios.",
+  "coloursNeverTheirs": "La marca DesKilo, los colores de los estados de plaza y la franja que dice si un espacio es real o de prueba son del producto, en todos los espacios.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },

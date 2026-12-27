@@ -1,10 +1,10 @@
 {
   "@@locale": "it",
-  "deploymentConfirmTitleDev": "Distribuire in questo DEV?",
+  "deploymentConfirmTitleDev": "Distribuire in questa attività di prova?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "Distribuire in questo PROD?",
+  "deploymentConfirmTitleProd": "Distribuire in questa attività reale?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },

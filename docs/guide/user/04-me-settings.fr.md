@@ -522,7 +522,7 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
 - **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux. Même avec **Personne**, les administrateurs de vos entreprises voient ce dont votre adhésion a besoin ; **Voir quelles entreprises me connaissent**, sous la réponse, mène à la liste.
 
 **Voir aussi:** [Profil public](help:user.privacy.public-profile) · [Qui peut voir mes données](help:user.privacy.visibility)
 

@@ -361,8 +361,8 @@ You want one place that shows what comes next, what waits for you and what you o
 **Steps**
 
 1. Open [Me](app:/me). It starts on **Today**. **Next up** shows the booking or class that comes first, in the colour of its business, and below it the classes for which you are on a waiting list.
-2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it.
-3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
+2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it. Tap the eye to show the sums; they hide again once you leave the app.
+3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens. The search narrows your places by name and says how many of them it shows; when it finds none, **Look in Discover** asks for the same words there.
 4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
 ![](assets/help/images/user-me-home--card.en.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 
 **Meetings.** To meet people outside any business, tap **New meeting** at the top: say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
-**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
+**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to this device's calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In [My data](app:/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
 
@@ -494,12 +494,12 @@ One account can belong to many spaces. Each space gives you a profile there: you
 1. Open [Profiles](app:/profiles), or choose **Manage businesses on this server** behind the three dots of [My places](app:/me/spaces).
 2. Read each row: the space's name, your role there and the environment it is in.
 3. Tap a row to switch to that profile. The check mark shows the **Active profile**. The app opens with it next time, on every device.
-4. To make a profile the default without switching to it, tap the star (**Use as default at startup**); tap it again to clear it.
+4. To have the app open a profile first without switching to it now, tap the house (**Open first**); it fills and says **Opens first**. Tap it again to clear it.
 5. To add one more, join or create it from [My places](app:/me/spaces).
 
 **Good to know**
 
-- A space with a test twin shows one row that opens into two choices, **Development — for trying things out** and **Production — the invoices are owed**. Tap the one you want; the check mark follows.
+- A space with a test twin shows one row that opens into two choices, **Test — for trying things out** and **Real — the invoices are owed**. Tap the one you want; the check mark follows.
 - Everything you see in the app belongs to the active space.
 - Your account, photo and language are not part of a profile: they are in Me and the same everywhere.
 
@@ -1678,7 +1678,7 @@ You want to write to someone new, or to several people at once.
 - You find people who chose to be reachable: each person decides under **Who can write to me?**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
-- A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
+- A space is listed once. When you share only its test side, its name carries the mark **Test**, and so does every conversation inside it.
 - Whoever manages the members also reads how many people of the space have no account: they get no messages. **Invite them** lists them, **Write an e-mail** opens your own mail program with their addresses as blind copies.
 
 **See also:** [Message requests](help:user.collaborate.message-requests)
@@ -2336,7 +2336,7 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
 - **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places. Even with **Nobody**, the administrators of your businesses see what your membership needs; **See which businesses know me**, under the answer, leads to the list.
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 
@@ -6602,7 +6602,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 
 - The app keeps its own contrast. If a colour would be unreadable somewhere, it is refused and the screen names the pair.
 - Under **Room colours** you can add up to eight colours of your own for the rooms on the plan.
-- The DesKilo mark, the colours of the seat states and the production banner are never restyled.
+- The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are never restyled.
 
 **See also:** [Pattern](help:user.workspace.settings.pattern) · [Symbol and emblem](help:user.workspace.settings.branding)
 
@@ -7647,7 +7647,7 @@ You want members to pay an outstanding bill online, into your own provider accou
 
 The keys come from the provider's own dashboard: **Client ID**, **Secret**, **Environment**, **Webhook ID** and **Return URL** for PayPal; **Secret key**, **Webhook signing secret** and **Return URL** for Stripe; **API key** and **Return URL** for Mollie and Wero. Keep test and live keys apart: all keys you enter must belong to the same mode.
 
-A production workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
+A real workspace takes payments with live keys only: with test keys, a member's online payment is refused. For Stripe, the webhook endpoint also listens to **charge.dispute.created** and **charge.refunded**: a payment the provider reverses (a refund or a dispute) is then marked reversed, and you correct the member's balance. Until someone who sees the finances marks it **Looked at** under **Reversed by the provider** on the payments screen, the overview says how many reversals wait.
 
 An installation that only rehearses payments can set `DESKILO_ALLOW_TEST_PAYMENTS=true` in the environment of its functions, so that orders open under test keys and test-mode events are processed; it must never be set on an installation that takes real payments.
 
@@ -9465,14 +9465,14 @@ You want a place to try things out without touching the real bookings and invoic
 
 **Steps**
 
-1. When you create a space, keep **Create the development and production pair** ticked. Both sides belong to you from the first second.
+1. When you create a space, keep **Create the test and real pair** ticked. Both sides belong to you from the first second.
 2. Already have a space on its own? Open [Settings](app:/settings), go to **Governance** and tap **Create its twin**. The configuration is copied once.
 3. From then on the two sides are independent. Only a deployment moves anything from one to the other.
 
 **Good to know**
 
-- The development side is called **Development — for trying things out**. The production side is **Production — the invoices are owed**.
-- Every document printed on the development side carries a watermark, so it cannot be mistaken for a real one.
+- The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
+- Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
 - **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
@@ -9488,7 +9488,7 @@ You want to open a space on the side you need. Your account sees both sides of a
 
 1. Open [My places](app:/me/spaces) and find the business.
 2. Tap **Open** for the real side, or **Open test business** for the side to practise on.
-3. Or open [Profiles](app:/profiles): the pair is one card. Tap it, then **Choose an environment** between **DEV** and **PROD**.
+3. Or open [Profiles](app:/profiles): the pair is one card. Tap it, then **Choose an environment** between **Test** and **Real**.
 
 **Good to know**
 
@@ -9513,16 +9513,16 @@ You are about to change prices, rules or the plan and want to see the effect fir
 **Good to know**
 
 - The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only owners see it.
-- Declaring a space production asks **Declare this workspace production?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
-- Declare production only when the invoices leaving the space are really owed.
+- Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
+- Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
 - An invoice, a reminder or a purchase order you e-mail from the test side goes to you, never to the customer or the supplier. Its subject starts with [Test], and the page says so before you send it. A notification from the test side says at its start that it is a test.
 - Under the **Workspace type** switch, the test side of a pair says what it holds. **Show invented names here** replaces the names, addresses and photos on the screen with invented ones, on this side only; nothing stored changes.
-- When you invite someone, you can choose whether they also reach the production space: **Test workspace** or **Production workspace**. They join the test space either way.
+- When you invite someone, you can choose whether they also reach the real space: **Also give access to the real space**. They join the test space either way.
 
 **See also:** [A space has two sides](help:user.advanced.environments)
 
-### Who may deploy and enter production
+### Who may deploy and enter the real side
 
 **Audience:** Owner · Co-owner
 
@@ -9531,14 +9531,14 @@ You decide who may touch the real side. Three permissions in the role matrix con
 **Steps**
 
 1. Open [Roles](app:/roles).
-2. Find **Enter the production workspace**, **Deploy to development** and **Deploy to production**.
+2. Find **Enter the real workspace**, **Deploy to the test side** and **Deploy to the real side**.
 3. Switch each on for the roles that need it.
 
 **Good to know**
 
-- Owners and co-owners hold all three. Administrators hold **Deploy to development** and **Enter the production workspace**. Members hold none until you give it.
-- Whoever may deploy to production may always deploy to development.
-- A role enters the production side only while it holds **Enter the production workspace**: an invitation or a join into production is refused otherwise, and the app says why.
+- Owners and co-owners hold all three. Administrators hold **Deploy to the test side** and **Enter the real workspace**. Members hold none until you give it.
+- Whoever may deploy to the real side may always deploy to the test side.
+- A role enters the real side only while it holds **Enter the real workspace**: an invitation or a join into the real side is refused otherwise, and the app says why.
 
 **See also:** [The role matrix](help:user.roles.matrix) · [Deploy between the sides](help:user.advanced.deploy)
 
@@ -9552,9 +9552,9 @@ You settled the configuration on one side and want the other to have it.
 
 1. Stand on the side you want to write, and open [Settings](app:/settings) → **Governance** → [Deployment](app:/deployment).
 2. Tick what should travel. Entities are grouped as **Configuration**, **Master data** and **Reports**; what an entity **needs** is ticked with it.
-3. Tap **Pull from PROD…** (from the development side) or **Pull from DEV…** (from the production side).
-4. Read the preview: **What changes on the production side**, or on the development side. When both sides agree, it says **No change**.
-5. Confirm. The question names the side that is written: **Deploy into this DEV?** or **Deploy into this PROD?**
+3. Tap **Pull from Real…** (from the test side) or **Pull from Test…** (from the real side).
+4. Read the preview: **What changes on the real side**, or on the test side. When both sides agree, it says **No change**.
+5. Confirm. The question names the side that is written: **Deploy into this test business?** or **Deploy into this real business?**
 
 **Good to know**
 
@@ -9582,7 +9582,7 @@ You want one look at what the space invoiced and collected, and a complete file 
 
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
-- A development space produces files marked DEV: they are not the real books.
+- A test space produces files marked DEV: they are not the real books.
 
 **See also:** [Workspace report](help:user.workspace.export.workspace-report)
 
@@ -10127,7 +10127,7 @@ The words you meet most, and what they mean here.
 | **Kiosk** | A shared tablet at the door where people check in with a badge. |
 | **Feature** | A function the owner switches on or off for the whole space. |
 | **Role** | What a person may do in a space. Permissions are set per role. |
-| **Environment** | The development side (test) or the production side (real) of a space. |
+| **Environment** | The test side or the real side of a space. |
 | **Twin** | The other side of a pair. |
 | **Deployment** | Moving configuration from one side of a pair to the other. |
 | **Assistant** | An AI tool connected to your account, acting only as you allow. |
@@ -11355,9 +11355,9 @@ You want each role to hold what it needs and nothing else. That is the principle
 | The till | **Lay out the tills**, **Change a price at the till**, **Approve a discount above the limit at the till** |
 | Classes | **See the rosters of classes**, **Check people in to classes** |
 | Documents and figures | **Manage the document library**, **Read the workspace figures** |
-| Two sides of a space | **Deploy to development**, **Enter the production workspace** |
+| Two sides of a space | **Deploy to the test side**, **Enter the real workspace** |
 
-An administrator does not hold **Manage roles & permissions**, **Configure validation policies**, **Edit workspace settings**, **Manage tariffs and billing rules**, **Design the documents**, **Manage integrations**, **Manage the configuration** or **Deploy to production**. A co-owner holds all of them until you untick some. The owner always holds all of them.
+An administrator does not hold **Manage roles & permissions**, **Configure validation policies**, **Edit workspace settings**, **Manage tariffs and billing rules**, **Design the documents**, **Manage integrations**, **Manage the configuration** or **Deploy to the real side**. A co-owner holds all of them until you untick some. The owner always holds all of them.
 
 > **Careful** In a new space the **User** card is empty. The six everyday permissions (**Use the messenger**, **Book and use reservations**, **See the calendar**, **See the member directory**, **See their own account and invoices**, **See the shared documents**) are held only through the matrix or a role. Until you tick them, a member who joins cannot open the plan. The demo shows them already ticked, which hides this. **Setting up this space** shows **What members may do** as **Needed for a first booking** until the **User** card holds **Book and use reservations**; it does not check the five others. Tick them for the **User** card, and for the **Administrator** card if administrators also book, then test with a second account.
 
@@ -12000,7 +12000,7 @@ You want to know, before the first invoice, what you will not be able to change 
 
 - A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
-- The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
+- The two states of a space, test and real, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
 - An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.
 
 **See also:** [The invoice register](help:user.invoicing.register) · [Currency and time zone](help:user.workspace.settings.currency-timezone)
@@ -12013,7 +12013,7 @@ You rehearse the whole money routine once, with nothing real at stake.
 
 **Steps**
 
-1. Create or open a test workspace (**One test workspace**, or the DEV side of a linked pair); see [Test space](help:user.advanced.test-space) and [Environments](help:user.advanced.environments).
+1. Create or open a test workspace (**One test workspace**, or the test side of a linked pair); see [Test space](help:user.advanced.test-space) and [Environments](help:user.advanced.environments).
 2. Enter the legal identity, the rates, the tariff and the payment instructions as you intend to run them.
 3. Invite two or three people to book a few days; add a service for one of them.
 4. Run the [month-close wizard](help:user.invoicing.wizard) from start to end and read the invoice PDF.
@@ -12023,7 +12023,7 @@ You rehearse the whole money routine once, with nothing real at stake.
 **Good to know**
 
 - A test space watermarks every document and says it is a test; nothing is owed.
-- Declaring a space production removes the watermark; invoices already issued keep theirs.
+- Declaring a space real removes the watermark; invoices already issued keep theirs.
 - The pair can pull the configuration from one side to the other, but credentials do not travel.
 
 **Result**
@@ -12847,7 +12847,7 @@ You move from rehearsal to the real space, and you do not do it alone: five peop
 1. Decide whether you keep your test space as your rehearsal side or create the real space. If the space has two sides, deploy from the test side to the real one. See [Deploy between the two sides](help:user.advanced.deploy).
 2. If you create the real space instead, repeat what worked: the same country, currency and time zone, the same plan, rules, tariffs and roles. A template, a configuration transfer or a deployment between the two sides carries most of it. See [Export, import and configuration](help:user.workspace.export.space-xml).
 3. Enter your legal identity again in the real space. A template never carries it; a deployment between the two sides does, but never credentials. Check it either way.
-4. Declare the space production only when the invoices that leave it are really owed. See [Enter the real side or the test side](help:user.advanced.enter-environment).
+4. Declare the space real only when the invoices that leave it are really owed. See [Enter the real side or the test side](help:user.advanced.enter-environment).
 5. Invite five people, not fifty. See [The invitation message](help:user.workspace.settings.invitation-message).
 6. Watch their first bookings. Open [Reserve](app:/reserve) and read what the **Get started** card still asks for.
 7. After one week, review: which question did they ask, which rule surprised them, which setting do you now want to change.
@@ -12936,7 +12936,7 @@ The whole setup on one page. *Reversible* tells you whether you can change your 
 | 10. Invitation message | Workspace settings | 10 minutes | Yes |
 | 11. Notifications test | Messages, requests | 20 minutes | Yes |
 | 12. Trial invoice on the test side | Invoicing | 1 hour | The test side only |
-| 13. Real space or deploy | [Me](app:/me) | 1 hour | Careful: production means invoices are owed |
+| 13. Real space or deploy | [Me](app:/me) | 1 hour | Careful: real means invoices are owed |
 | 14. Invite the first five | Workspace settings | 10 minutes | Yes |
 
 **See also:** [The sequence to follow](help:setup.reports.sequence)

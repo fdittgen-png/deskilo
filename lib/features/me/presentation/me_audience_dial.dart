@@ -14,6 +14,9 @@ import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/visibility.dart';
 import 'visibility_labels.dart';
 
+/// The button under a note: what it is called, its key, and where it leads.
+typedef MeNoteWay = ({String label, Key key, VoidCallback go});
+
 class MeAudienceDial extends StatelessWidget {
   const MeAudienceDial({
     super.key,
@@ -22,6 +25,7 @@ class MeAudienceDial extends StatelessWidget {
     required this.onPick,
     this.question,
     this.note,
+    this.way,
     this.onEditAbout,
   });
 
@@ -38,6 +42,9 @@ class MeAudienceDial extends StatelessWidget {
 
   /// Whom the choice does not concern, under the dial.
   final String? note;
+
+  /// Where the [note] is explained: the button under it.
+  final MeNoteWay? way;
 
   /// About me only: write the profession and bio.
   final VoidCallback? onEditAbout;
@@ -122,6 +129,8 @@ class MeAudienceDial extends StatelessWidget {
                   ),
                 if (note case final words?)
                   Text(words, key: ValueKey('me-audience-note-${field.wire}'), style: quiet),
+                if (way case (:final label, :final key, :final go))
+                  TextButton(key: key, onPressed: go, child: Text(label)),
               ],
             ),
           ),

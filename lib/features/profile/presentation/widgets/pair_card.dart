@@ -12,7 +12,7 @@ import '../../../workspace/domain/workspace.dart';
 import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 
 /// #987 — a workspace and its twin as ONE card: the name once, two
-/// chips (DEV · PROD) to switch sides, the active side marked. The
+/// choices (test and real) to switch sides, the active side marked. The
 /// couple is the unit the owner thinks in; two unrelated entries were
 /// two chances to bill real people from the wrong one.
 class WorkspacePairCard extends StatelessWidget {
@@ -100,8 +100,8 @@ class WorkspacePairCard extends StatelessWidget {
         title: Text(dev.name, style: theme.textTheme.primaryValue?.strong),
         subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (roleLabel != null) Text(roleLabel!, style: theme.textTheme.metadata),
-          Text(active ? (prodActive ? prodLabel : devLabel)
-              : labels.uxProfileChooseEnvironment),
+          // The real side has no mark here, where its twin does not stand beside it.
+          if (!prodActive) Text(devActive ? devLabel : labels.uxProfileChooseEnvironment),
         ]),
         children: [
           environment(dev, devLabel, 'profile-pair-dev-${dev.pairId}', selected: devActive),

@@ -32,6 +32,8 @@ import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../directory/domain/discovery_paging.dart' show DiscoveryFilter;
+import '../../directory/providers/discovery_search_providers.dart';
 import '../../visits/domain/guest_participation.dart';
 import '../../visits/presentation/my_visits_section.dart';
 import '../../visits/providers/visits_providers.dart';
@@ -53,6 +55,7 @@ import 'create_host_sheet.dart';
 import 'linked_spaces_section.dart';
 import 'me_place.dart';
 import 'me_places_group.dart';
+import 'me_shell.dart' show MeTab;
 import 'me_space_group_actions.dart';
 import 'me_spaces_chrome.dart';
 import 'me_ways_to_a_place.dart';
@@ -69,9 +72,19 @@ class PersonalSpacesView extends ConsumerStatefulWidget {
 }
 
 class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
+  final _typed = TextEditingController();
   String _query = '';
   PersonalSpaceFilter _filter = PersonalSpaceFilter.all;
   bool _beside = true;
+
+  /// Whether the page shows only some of the places: for the words typed, or for a view.
+  bool get _narrowed => _query.trim().isNotEmpty || _filter != PersonalSpaceFilter.all;
+
+  @override
+  void dispose() {
+    _typed.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,16 +105,25 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     final linked = ref.watch(linkedServerSpacesProvider).value ?? const <LinkedServerSpaces>[]; // empty-ok: a server that did not answer says so among them
     // a place on a linked server is one of the person's like any other
     final some = loaded != null && !noSpaceAtAll(loaded, local, linked);
-    // one entry is one place: a business and its test side count once
-    final count = loaded == null
-        ? 0
-        : [...personalSpaceRows(loaded, local), for (final server in linked) ...pairSides(server.spaces)].length;
+    final count = loaded == null ? 0 : _countOf(personalSpaceRows(loaded, local), linked);
+    final shown = loaded == null || !_narrowed
+        ? count
+        : _countOf(
+            personalSpaceRows(loaded, local, query: _query, filter: _filter),
+            linkedPlaces(linked, query: _query, filter: _filter),
+          );
     return MePage(
       title: l10n.meMySpaces,
-      about: loaded == null ? null : Text(l10n.mySpacesCount(count), key: const ValueKey('my-spaces-count')),
+      about: loaded == null
+          ? null
+          : Text(
+              some && _narrowed ? l10n.mySpacesCountOf(shown, count) : l10n.mySpacesCount(count),
+              key: const ValueKey('my-spaces-count'),
+            ),
       moreKey: const ValueKey('my-spaces-more'),
       search: some
           ? MeSearch(
+              typed: _typed,
               fieldKey: const ValueKey('my-spaces-search'),
               openKey: const ValueKey('my-spaces-search-open'),
               clearKey: const ValueKey('my-spaces-search-clear'),
@@ -170,6 +192,26 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
         }),
       ],
     ];
+  }
+
+  /// How many places [rows] and those on linked servers are: a business and its test side are one.
+  int _countOf(List<PersonalSpaceRow> rows, List<LinkedServerSpaces> linked) =>
+      rows.length + [for (final server in linked) ...pairSides(server.spaces)].length;
+
+  /// Every place again: the words and the view that narrowed the page are put away.
+  void _showAll() {
+    _typed.clear();
+    setState(() {
+      _query = '';
+      _filter = PersonalSpaceFilter.all;
+    });
+  }
+
+  /// To Discover, which asks for the words that found nothing here; without words it opens as it was left.
+  void _lookInDiscover() {
+    final words = _query.trim();
+    if (words.isNotEmpty) ref.read(discoverySearchProvider.notifier).filtered(DiscoveryFilter(words));
+    context.go(MeTab.discover.path);
   }
 
   void _join() => unawaited(context.push(Routes.onboardingJoin));
@@ -263,6 +305,23 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
           key: const ValueKey('my-spaces-no-match'),
           icon: Icons.search_off_rounded,
           text: l10n.mySpacesNoMatch,
+          button: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: MeSpace.s2,
+            runSpacing: MeSpace.s1,
+            children: [
+              FilledButton(
+                key: const ValueKey('my-spaces-no-match-clear'),
+                onPressed: _showAll,
+                child: Text(l10n.discoveryClearSearch),
+              ),
+              TextButton(
+                key: const ValueKey('my-spaces-no-match-discover'),
+                onPressed: _lookInDiscover,
+                child: Text(l10n.mySpacesLookInDiscover),
+              ),
+            ],
+          ),
         ),
       ..._groups(rows, personalSpaceRows(loaded, local, prefs: prefs), prefs),
       if (elsewhere.isNotEmpty) LinkedSpacesSection(servers: elsewhere, beside: _beside),

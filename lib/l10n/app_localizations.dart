@@ -16850,7 +16850,7 @@ abstract class AppLocalizations {
   /// #3634 the action saving a booked class as a calendar file for the person's own calendar.
   ///
   /// In en, this message translates to:
-  /// **'Add to my calendar'**
+  /// **'Add to this device\'s calendar'**
   String get classAddToCalendar;
 
   /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
@@ -17797,7 +17797,7 @@ abstract class AppLocalizations {
   /// #1289 colours screen: what a workspace may never restyle
   ///
   /// In en, this message translates to:
-  /// **'The DesKilo mark, the colours of the seat states and the production banner are the product’s, in every space.'**
+  /// **'The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are the product’s, in every space.'**
   String get coloursNeverTheirs;
 
   /// #2313 colours screen: the brand pattern / logo
@@ -23249,25 +23249,25 @@ abstract class AppLocalizations {
   /// #1006 deployment confirmation: deploymentConfirmTitleDev
   ///
   /// In en, this message translates to:
-  /// **'Deploy into this DEV?'**
+  /// **'Deploy into this test business?'**
   String get deploymentConfirmTitleDev;
 
   /// #1006 deployment confirmation: deploymentConfirmTitleProd
   ///
   /// In en, this message translates to:
-  /// **'Deploy into this PROD?'**
+  /// **'Deploy into this real business?'**
   String get deploymentConfirmTitleProd;
 
   /// #988/#990 deployments: deploymentDirectionToDev
   ///
   /// In en, this message translates to:
-  /// **'To development'**
+  /// **'To the test side'**
   String get deploymentDirectionToDev;
 
   /// #988/#990 deployments: deploymentDirectionToProd
   ///
   /// In en, this message translates to:
-  /// **'To production'**
+  /// **'To the real side'**
   String get deploymentDirectionToProd;
 
   /// #988/#990 deployments: deploymentDone
@@ -23285,49 +23285,49 @@ abstract class AppLocalizations {
   /// #998 deployment pull: deploymentFlowFromDev
   ///
   /// In en, this message translates to:
-  /// **'From DEV'**
+  /// **'From Test'**
   String get deploymentFlowFromDev;
 
   /// #998 deployment pull: deploymentFlowFromProd
   ///
   /// In en, this message translates to:
-  /// **'From PROD'**
+  /// **'From Real'**
   String get deploymentFlowFromProd;
 
   /// #998 deployment pull: deploymentFlowToDev
   ///
   /// In en, this message translates to:
-  /// **'To DEV'**
+  /// **'To Test'**
   String get deploymentFlowToDev;
 
   /// #998 deployment pull: deploymentFlowToProd
   ///
   /// In en, this message translates to:
-  /// **'To PROD'**
+  /// **'To Real'**
   String get deploymentFlowToProd;
 
   /// #998 deployment pull: deploymentIntroFromDev
   ///
   /// In en, this message translates to:
-  /// **'You stand on the production side. What you tick below is pulled from the development twin into this workspace, after a preview.'**
+  /// **'You stand on the real side. What you tick below is pulled from the test twin into this workspace, after a preview.'**
   String get deploymentIntroFromDev;
 
   /// #998 deployment pull: deploymentIntroFromProd
   ///
   /// In en, this message translates to:
-  /// **'You stand on the development side. What you tick below is pulled from the production twin into this workspace, after a preview.'**
+  /// **'You stand on the test side. What you tick below is pulled from the real twin into this workspace, after a preview.'**
   String get deploymentIntroFromProd;
 
   /// #988/#990 deployments: deploymentIntroToDev
   ///
   /// In en, this message translates to:
-  /// **'You stand on the production side. What you tick below is deployed to the development twin, after a preview of what changes.'**
+  /// **'You stand on the real side. What you tick below is deployed to the test twin, after a preview of what changes.'**
   String get deploymentIntroToDev;
 
   /// #988/#990 deployments: deploymentIntroToProd
   ///
   /// In en, this message translates to:
-  /// **'You stand on the development side. What you tick below is deployed to the production twin, after a preview of what changes.'**
+  /// **'You stand on the test side. What you tick below is deployed to the real twin, after a preview of what changes.'**
   String get deploymentIntroToProd;
 
   /// #988/#990 deployments: deploymentJournal
@@ -23363,13 +23363,13 @@ abstract class AppLocalizations {
   /// #988/#990 deployments: deploymentNeedsDevPermission
   ///
   /// In en, this message translates to:
-  /// **'Deploying to development needs the \"Deploy to development\" permission.'**
+  /// **'Deploying to the test side needs the \"Deploy to the test side\" permission.'**
   String get deploymentNeedsDevPermission;
 
   /// #988/#990 deployments: deploymentNeedsProdPermission
   ///
   /// In en, this message translates to:
-  /// **'Deploying to production needs the \"Deploy to production\" permission.'**
+  /// **'Deploying to the real side needs the \"Deploy to the real side\" permission.'**
   String get deploymentNeedsProdPermission;
 
   /// #988/#990 deployments: deploymentNoChange
@@ -23393,25 +23393,25 @@ abstract class AppLocalizations {
   /// #988/#990 deployments: deploymentPreviewToDev
   ///
   /// In en, this message translates to:
-  /// **'What changes on the development side'**
+  /// **'What changes on the test side'**
   String get deploymentPreviewToDev;
 
   /// #988/#990 deployments: deploymentPreviewToProd
   ///
   /// In en, this message translates to:
-  /// **'What changes on the production side'**
+  /// **'What changes on the real side'**
   String get deploymentPreviewToProd;
 
   /// #998 deployment pull: deploymentPullFromDev
   ///
   /// In en, this message translates to:
-  /// **'Pull from DEV…'**
+  /// **'Pull from Test…'**
   String get deploymentPullFromDev;
 
   /// #998 deployment pull: deploymentPullFromProd
   ///
   /// In en, this message translates to:
-  /// **'Pull from PROD…'**
+  /// **'Pull from Real…'**
   String get deploymentPullFromProd;
 
   /// Deployment entity subtitle: the entities this one needs.
@@ -23447,13 +23447,13 @@ abstract class AppLocalizations {
   /// #988/#990 deployments: deploymentToDev
   ///
   /// In en, this message translates to:
-  /// **'Deploy to DEV…'**
+  /// **'Deploy to Test…'**
   String get deploymentToDev;
 
   /// #988/#990 deployments: deploymentToProd
   ///
   /// In en, this message translates to:
-  /// **'Deploy to PROD…'**
+  /// **'Deploy to Real…'**
   String get deploymentToProd;
 
   /// as depositHoldUnpaid, while a recorded payment waits for a second person; number is the reference of the deposit invoice
@@ -23867,7 +23867,7 @@ abstract class AppLocalizations {
   /// #917 workspace environment: developmentBanner
   ///
   /// In en, this message translates to:
-  /// **'Development workspace — nothing here is real'**
+  /// **'Test workspace — nothing here is real'**
   String get developmentBanner;
 
   /// #917 workspace environment: developmentWatermark
@@ -28794,13 +28794,13 @@ abstract class AppLocalizations {
   /// #917 workspace environment: environmentDev
   ///
   /// In en, this message translates to:
-  /// **'Development — for trying things out'**
+  /// **'Test — for trying things out'**
   String get environmentDev;
 
   /// #917 workspace environment: environmentHint
   ///
   /// In en, this message translates to:
-  /// **'A development business says so on every screen and watermarks every document. Declare it production only when the invoices leaving it are genuinely owed.'**
+  /// **'A test business says so on every screen and watermarks every document. Declare it real only when the invoices leaving it are genuinely owed.'**
   String get environmentHint;
 
   /// #917 workspace environment: environmentLabel
@@ -28818,19 +28818,19 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: environmentPairsCreateTwinDesc
   ///
   /// In en, this message translates to:
-  /// **'A development and a production workspace with the same name; the configuration is copied once.'**
+  /// **'A test and a real workspace with the same name; the configuration is copied once.'**
   String get environmentPairsCreateTwinDesc;
 
   /// #987/#989 environment pairs: environmentPairsPairedDev
   ///
   /// In en, this message translates to:
-  /// **'Paired with its development twin'**
+  /// **'Paired with its test twin'**
   String get environmentPairsPairedDev;
 
   /// #987/#989 environment pairs: environmentPairsPairedProd
   ///
   /// In en, this message translates to:
-  /// **'Paired with its production twin'**
+  /// **'Paired with its real twin'**
   String get environmentPairsPairedProd;
 
   /// #987/#989 environment pairs: environmentPairsTwinCreated
@@ -28842,13 +28842,13 @@ abstract class AppLocalizations {
   /// #917 workspace environment: environmentProd
   ///
   /// In en, this message translates to:
-  /// **'Production — the invoices are owed'**
+  /// **'Real — the invoices are owed'**
   String get environmentProd;
 
   /// #917 workspace environment: environmentProdConfirmAction
   ///
   /// In en, this message translates to:
-  /// **'Declare production'**
+  /// **'Declare it real'**
   String get environmentProdConfirmAction;
 
   /// #917 workspace environment: environmentProdConfirmBody
@@ -28860,8 +28860,14 @@ abstract class AppLocalizations {
   /// #917 workspace environment: environmentProdConfirmTitle
   ///
   /// In en, this message translates to:
-  /// **'Declare this workspace production?'**
+  /// **'Declare this workspace real?'**
   String get environmentProdConfirmTitle;
+
+  /// Under the kind of the workspace in its settings when it is a real one: what that means, without a mark
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices leaving it are owed'**
+  String get environmentRealAlone;
 
   /// #917 workspace environment: environmentSaved
   ///
@@ -33216,7 +33222,7 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: featureEnvironmentPairsDesc
   ///
   /// In en, this message translates to:
-  /// **'A workspace and its twin — the development and the production side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.'**
+  /// **'A workspace and its twin — the test side and the real side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.'**
   String get featureEnvironmentPairsDesc;
 
   /// Feature switch: the Events bottom tab
@@ -33750,7 +33756,7 @@ abstract class AppLocalizations {
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
-  /// **'When you invite somebody, choose whether they also reach the production space. They join the test space either way, and the role still has to allow production access.'**
+  /// **'When you invite somebody, choose whether they also reach the real space. They join the test space either way, and the role still has to allow access to the real one.'**
   String get featureMemberEnvironmentsDesc;
 
   /// Shown as a text in feature names (workspace).
@@ -34158,7 +34164,7 @@ abstract class AppLocalizations {
   /// #2552 Features screen: what the personal shell changes and what off means.
   ///
   /// In en, this message translates to:
-  /// **'Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.'**
+  /// **'Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.'**
   String get featurePersonalShellDesc;
 
   /// #2552 Features screen: the five-destination Me shell, a platform flag.
@@ -36477,6 +36483,12 @@ abstract class AppLocalizations {
   /// **'In payment since {date}'**
   String financesInPaymentSince(String date);
 
+  /// Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note
+  ///
+  /// In en, this message translates to:
+  /// **'Issued on {date}'**
+  String financesIssuedOn(String date);
+
   /// Shown as a text in my finances link card (money). Placeholders: {space} (String).
   ///
   /// In en, this message translates to:
@@ -36542,6 +36554,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 overdue} other{{count} overdue}}'**
   String financesOverdueCount(int count);
+
+  /// Me › Finances: what a screen reader says of the late documents while their amounts are hidden
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 overdue, amount hidden} other{{count} overdue, amounts hidden}}'**
+  String financesOverdueHidden(int count);
 
   /// Me › Finances
   ///
@@ -37139,14 +37157,8 @@ abstract class AppLocalizations {
   /// #1654 getting started card: gettingStartedEnvDev
   ///
   /// In en, this message translates to:
-  /// **'Development workspace'**
+  /// **'Test workspace'**
   String get gettingStartedEnvDev;
-
-  /// #1654 getting started card: gettingStartedEnvProd
-  ///
-  /// In en, this message translates to:
-  /// **'Production workspace'**
-  String get gettingStartedEnvProd;
 
   /// #1654 getting started card: gettingStartedMembershipUnknown
   ///
@@ -42213,12 +42225,6 @@ abstract class AppLocalizations {
   /// Shown as a text in invitation join panel (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Production workspace'**
-  String get invitationEnvironmentProduction;
-
-  /// Shown as a text in invitation join panel (workspace).
-  ///
-  /// In en, this message translates to:
   /// **'Test workspace'**
   String get invitationEnvironmentTest;
 
@@ -42387,13 +42393,13 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in invite sheet (workspace).
   ///
   /// In en, this message translates to:
-  /// **'They join the test space either way. The role still has to allow production access.'**
+  /// **'They join the test space either way. The role still has to allow access to the real one.'**
   String get inviteAlsoProdSubtitle;
 
   /// Shown as a title in invite sheet (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Also give access to production'**
+  /// **'Also give access to the real space'**
   String get inviteAlsoProdTitle;
 
   /// Shown as the error under a field in workspace code screen (workspace), and 1 other place.
@@ -54483,12 +54489,6 @@ abstract class AppLocalizations {
   /// **'{sides, plural, one{Leave this place} other{Leave {name}}}'**
   String meLeavePlace(int sides, String name);
 
-  /// Shown as a text in me spaces list (me). Placeholders: {side} (String).
-  ///
-  /// In en, this message translates to:
-  /// **'Leave {side}'**
-  String meLeaveSide(String side);
-
   /// In the question before leaving a business: what becomes of the record of a person who teaches there
   ///
   /// In en, this message translates to:
@@ -55128,7 +55128,7 @@ abstract class AppLocalizations {
   /// Me, a business card: label of a real (not test) business (#3555: Me says business; the development banner keeps uxRealWorkspace)
   ///
   /// In en, this message translates to:
-  /// **'Business'**
+  /// **'Real business'**
   String get meRealBusiness;
 
   /// #2563 Me home: badge on the default workspace
@@ -58275,6 +58275,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No place} one{1 place} other{{count} places}}'**
   String mySpacesCount(int count);
 
+  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total}'**
+  String mySpacesCountOf(int shown, int total);
+
   /// #2554 My spaces: link to Discover
   ///
   /// In en, this message translates to:
@@ -58328,6 +58334,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show as a list'**
   String get mySpacesLayoutList;
+
+  /// My places, where the search finds nothing: the button that asks the same words in Discover
+  ///
+  /// In en, this message translates to:
+  /// **'Look in Discover'**
+  String get mySpacesLookInDiscover;
 
   /// #2554 My spaces: link to the management of this server's spaces
   ///
@@ -59880,7 +59892,7 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: onboardingWithTwin
   ///
   /// In en, this message translates to:
-  /// **'Create the development and production pair'**
+  /// **'Create the test and real pair'**
   String get onboardingWithTwin;
 
   /// #987/#989 environment pairs: onboardingWithTwinHint
@@ -63753,7 +63765,7 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: permAccessProd
   ///
   /// In en, this message translates to:
-  /// **'Enter the production workspace'**
+  /// **'Enter the real workspace'**
   String get permAccessProd;
 
   /// #4182 the roles page: the right to administer the client records
@@ -63765,7 +63777,7 @@ abstract class AppLocalizations {
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
-  /// **'Enter the production side of a development and production pair.'**
+  /// **'Enter the real side of a pair of test and real.'**
   String get permAllowsAccessProd;
 
   /// #4182 the roles page: what administering client records allows
@@ -63825,13 +63837,13 @@ abstract class AppLocalizations {
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
-  /// **'Refresh the development space from production.'**
+  /// **'Refresh the test space from the real one.'**
   String get permAllowsDeployToDev;
 
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
-  /// **'Push configuration and master data from development to production.'**
+  /// **'Push configuration and master data from the test side to the real side.'**
   String get permAllowsDeployToProd;
 
   /// #3628 roles at the desk: one line of what the permission allows
@@ -64143,13 +64155,13 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: permDeployToDev
   ///
   /// In en, this message translates to:
-  /// **'Deploy to development'**
+  /// **'Deploy to the test side'**
   String get permDeployToDev;
 
   /// #987/#989 environment pairs: permDeployToProd
   ///
   /// In en, this message translates to:
-  /// **'Deploy to production'**
+  /// **'Deploy to the real side'**
   String get permDeployToProd;
 
   /// #982 permission catalog: permDesignDocuments
@@ -67239,7 +67251,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Default at startup'**
+  /// **'Opens first'**
   String get profilesDefault;
 
   /// #937 platform owner: profilesEmailCopied
@@ -67251,7 +67263,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Use as default at startup'**
+  /// **'Open first'**
   String get profilesMakeDefault;
 
   /// #937 platform owner: profilesNotMember
@@ -67275,13 +67287,13 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: profilesPairDev
   ///
   /// In en, this message translates to:
-  /// **'DEV'**
+  /// **'Test'**
   String get profilesPairDev;
 
   /// #987/#989 environment pairs: profilesPairProd
   ///
   /// In en, this message translates to:
-  /// **'PROD'**
+  /// **'Real'**
   String get profilesPairProd;
 
   /// The name of the profiles page's section listing the workspaces the person belongs to (#4795).
@@ -81363,6 +81375,12 @@ abstract class AppLocalizations {
   /// **'shipping, postage, freight, packing, handling, surcharge'**
   String get searchWordsFunctionDeliveryCharges;
 
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production, go live, publish changes'**
+  String get searchWordsFunctionDeployments;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -81387,6 +81405,12 @@ abstract class AppLocalizations {
   /// **'staff, salary, wages, payroll, work contract'**
   String get searchWordsFunctionEmployees;
 
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production, twin, sandbox'**
+  String get searchWordsFunctionEnvironmentPairs;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Goods deliveries"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -81410,6 +81434,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'delete my data'**
   String get searchWordsFunctionMemberDataExport;
+
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production'**
+  String get searchWordsFunctionMemberEnvironments;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Sites"; words a person would type, not a translation
   ///
@@ -92681,7 +92711,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to try changes in a development copy, deploy them and move configuration between businesses.'**
+  /// **'You will be able to try changes in a test copy, deploy them and move configuration between businesses.'**
   String get setupLevelOutcomeOperationsAdvanced;
 
   /// #3283 the setup review: what the level operations_basic lets the business do, one truthful sentence.
@@ -93227,7 +93257,7 @@ abstract class AppLocalizations {
   /// #2871 setup run steps: setupOnlineTestLimits
   ///
   /// In en, this message translates to:
-  /// **'What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the production space proves that; the operator who holds the keys makes it.'**
+  /// **'What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the real space proves that; the operator who holds the keys makes it.'**
   String get setupOnlineTestLimits;
 
   /// #2871 setup run steps: setupOnlineTestLiveKeys
@@ -114781,6 +114811,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp and e-mail'**
   String get visibilityContact;
+
+  /// Who can see my contact details, under the answer Nobody: a business still reads what it needs of its members
+  ///
+  /// In en, this message translates to:
+  /// **'Administrators of your businesses still see what your membership needs.'**
+  String get visibilityContactMembership;
+
+  /// The button under it, to the list of the businesses that know the person
+  ///
+  /// In en, this message translates to:
+  /// **'See which businesses know me'**
+  String get visibilityContactWho;
 
   /// #2211 who sees me on a connected server: visibilityElsewhereIntro
   ///
