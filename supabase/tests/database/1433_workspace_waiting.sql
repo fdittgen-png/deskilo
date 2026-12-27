@@ -2,7 +2,7 @@
 -- What waits in one business, in one read: each figure is what the single read of that source gives the same person, a
 -- source that is off or closed to them is absent, a refused one is named and the others stand. Rolled back.
 begin;
-select plan(28);
+select plan(39);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001433' || lpad(n::text, 4, '0'))::uuid;
@@ -81,13 +81,15 @@ begin
   perform pg_temp.put('provider_settlement_reviews', w || jsonb_build_object('provider', 'stripe', 'settlement_id', 's' || n,
     'reason', 'costs_changed') || case when n = 2 then '{"handled_at": "2026-12-05T10:00:00Z", "handled_note": "done"}' else '{}'::jsonb end)
     from generate_series(1, 2) n;
-  -- 201 linked and waiting, 202 linked in a draft, 203 a file, 204 linked in an approved purchase, 205 a file looked at
+  -- 201 linked and waiting, 202 linked in a draft, 203 a file, 204 linked in an approved purchase, 205 a file looked at,
+  -- 206 came both ways, first as a file: it is one of the linked and not one of the files
   perform pg_temp.put('einvoice_inbox', w || jsonb_build_object('id', pg_temp.u(n), 'invoice_number', 'F-' || n,
     'supplier_name', 'Papeterie', 'gross_cents', n, 'currency', 'EUR', 'document_type', '380', 'due_date', '2026-12-31',
     'status', case when n = 205 then 'rejected' else 'received' end, 'decided_at', case when n = 205 then now() end)
-    || case when n in (203, 205) then jsonb_build_object('origin', 'file', 'source_xml', 'x', 'syntax', 'ubl', 'document_hash', md5(n::text) || md5(n::text))
+    || case when n in (203, 205, 206) then jsonb_build_object('origin', 'file', 'source_xml', 'x', 'syntax', 'ubl', 'document_hash', md5(n::text) || md5(n::text))
+              || case when n = 206 then jsonb_build_object('source_invoice_id', gen_random_uuid(), 'link_id', gen_random_uuid(), 'lines', '[]'::jsonb) else '{}'::jsonb end
        else jsonb_build_object('origin', 'linked', 'source_invoice_id', gen_random_uuid(), 'link_id', gen_random_uuid(), 'lines', '[]'::jsonb) end)
-    from generate_series(201, 205) n;
+    from generate_series(201, 206) n;
   perform pg_temp.put('purchase_documents', w || jsonb_build_object('id', pg_temp.u(n), 'kind', 'bill', 'payer_kind', 'unpaid',
     'currency', 'EUR', 'state', case n when 302 then 'draft' else 'approved' end,
     'approved_event_id', case n when 304 then gen_random_uuid() end)) from unnest(array[302, 304]) n;
@@ -117,6 +119,31 @@ begin
     from generate_series(1, 4) n;
   perform pg_temp.put('session_bookings', w || jsonb_build_object('member_id', pg_temp.u(12), 'session_id', gen_random_uuid(),
     'state', 'offered', 'offered_until', now() + make_interval(hours => n))) from unnest(array[-1, 2, 5]) n;
+  -- the owner and the paused owner are offered one each
+  perform pg_temp.put('session_bookings', w || jsonb_build_object('member_id', pg_temp.u(n), 'session_id', gen_random_uuid(),
+    'state', 'offered', 'offered_until', now() + interval '3 hours')) from unnest(array[11, 13]) n;
+  -- two bills wait for a decision; the draft and the approved ones above do not
+  perform pg_temp.put('purchase_documents', w || jsonb_build_object('id', pg_temp.u(n), 'kind', 'bill', 'payer_kind', 'unpaid',
+    'currency', 'EUR', 'state', 'pending')) from unnest(array[306, 307]) n;
+  -- a statement with a movement to look at, one that resembles another, and a copy that asks nothing
+  perform pg_temp.put('bank_statements', w || jsonb_build_object('id', pg_temp.u(500), 'format', 'csv', 'account', 'A1',
+    'currency', 'EUR', 'source_sha256', h, 'period_from', '2026-12-01', 'period_to', '2026-12-31'));
+  perform pg_temp.put('bank_statement_lines', w || jsonb_build_object('id', pg_temp.u(500 + n), 'statement_id', pg_temp.u(500),
+    'account', 'A1', 'position', n, 'booking_date', '2026-12-05', 'value_date', '2026-12-05', 'amount_cents', 100 * n,
+    'currency', 'EUR', 'line_hash', md5(n::text) || md5(n::text), 'movement_hash', md5(n::text) || md5(n::text),
+    'state', (array['open', 'review', 'duplicate'])[n], 'resembles_line_id', case when n > 1 then pg_temp.u(501) end))
+    from generate_series(1, 3) n;
+  -- two items at their reorder point, of which one is no longer watched; the shelf is empty since 6 December
+  perform pg_temp.put('stock_locations', w || jsonb_build_object('id', pg_temp.u(600), 'kind', 'warehouse', 'code', 'W1'));
+  perform pg_temp.put('services', w || jsonb_build_object('id', pg_temp.u(600 + n), 'name', 'Item ' || n)) from generate_series(1, 2) n;
+  perform pg_temp.put('stock_reorder_points', w || jsonb_build_object('id', pg_temp.u(610 + n), 'item_id', pg_temp.u(600 + n),
+    'site_id', pg_temp.u(600), 'reorder_point', 5, 'active', n = 1)) from generate_series(1, 2) n;
+  perform pg_temp.put('events', w || jsonb_build_object('type', 'stock_low', 'action', 'created', 'created_at', '2026-12-06T08:00:00Z',
+    'payload', jsonb_build_object('point', pg_temp.u(611))));
+  -- two counts wait for a decision, one was refused
+  perform pg_temp.put('stock_counts', w || jsonb_build_object('state', case n when 3 then 'rejected' else 'recorded' end,
+    'reason', '') || case n when 3 then jsonb_build_object('decided_at', now(), 'decided_by_member_id', pg_temp.u(11)) else '{}'::jsonb end)
+    from generate_series(1, 3) n;
 end $$;
 
 -- what the app asks for each source today, and what it counts of the answer
@@ -126,6 +153,9 @@ insert into single values
   ('reversals', $q$select count(*) from public.payment_intents where workspace_id = %1$L and status = 'reversed' and reversal_reviewed_at is null$q$),
   ('purchaseApprovals', $q$select public.purchase_approval_page_v1(%1$L) ->> 'count'$q$),
   ('settlementReviews', $q$select count(*) from public.provider_settlement_reviews where workspace_id = %1$L and handled_at is null$q$),
+  -- the entries of the inbox, the purchase each is the evidence of, and the state of that purchase: three reads of the app
+  ('linkedInvoices', $q$select count(*) from public.einvoice_inbox i left join public.purchase_sources s on s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id left join public.purchase_documents d on d.id = s.purchase_id where i.workspace_id = %1$L and i.status = 'received' and (i.origin = 'linked' or i.source_invoice_id is not null) and (s.purchase_id is null or d.state not in ('draft', 'pending'))$q$),
+  ('eInvoiceInbox', $q$select (select count(*) from public.einvoice_inbox i where i.workspace_id = %1$L and i.status = 'received' and i.origin <> 'linked' and i.source_invoice_id is null) + (select count(*) from public.einvoice_deliveries d where d.workspace_id = %1$L and d.state <> 'filed' and d.state in ('waiting', 'set_aside'))$q$),
   ('bankLines', $q$select coalesce(sum((s ->> 'open')::int), 0) from jsonb_array_elements(public.bank_statements_v1(%1$L)) s$q$),
   ('vatReturns', $q$select count(*) from public.vat_declarations where workspace_id = %1$L and status not in ('filed', 'submitted')$q$),
   ('accountingConnections', $q$select count(*) from jsonb_array_elements(public.accounting_connections_v1(%1$L)) c where c ->> 'revoked_at' is null and c ->> 'status' <> 'connected'$q$),
@@ -145,6 +175,13 @@ create function pg_temp.differs(n int, p_delegated boolean default false) return
    where (f.w -> 'figures' ? s.source and f.w -> 'figures' -> s.source ->> 'count' is distinct from s.one)
       or (f.w -> 'failed' ? s.source and s.one not like 'ERR%');
 $f$;
+-- the sources absent for person [n] whose single read would count something for them
+create function pg_temp.kept_back(n int, p_delegated boolean default false) returns text language sql as $f$
+  with f as materialized (select pg_temp.waiting(n, null, p_delegated) as w),
+  s as materialized (select source, pg_temp.run_as(n, format(asks, pg_temp.u(101)), p_delegated) as one from single)
+  select coalesce(string_agg(s.source || ' ' || s.one, ', ' order by s.source collate "C"), '') from f, s
+   where not f.w -> 'figures' ? s.source and not f.w -> 'failed' ? s.source and s.one not like 'ERR%' and s.one <> '0';
+$f$;
 create temp table said as select n, pg_temp.waiting(n) as w from generate_series(1, 4) n;
 create function pg_temp.f(n int, source text) returns jsonb language sql as $f$ select w -> 'figures' -> source from said where said.n = f.n $f$;
 create function pg_temp.sources(w jsonb) returns text language sql as $f$
@@ -155,11 +192,14 @@ select is(pg_temp.sources((select w from said where n = 1)),
   'accountingConnections,bankLines,eInvoiceInbox,linkRequests,linkedInvoices,members,placeOffers,purchaseApprovals,reversals,rightsRequests,settlementReviews,stockCountTasks,stockCounts,stockLow,stockTransfers,vatReturns',
   'and has a figure of each');
 select is(pg_temp.differs(1), '', 'each figure of the owner is what the single read gives');
+select is((select string_agg(source, ',' order by source collate "C") from single
+             where coalesce(pg_temp.f(1, source) ->> 'count', '0') = '0'), null, 'and something waits at each, so no comparison is one of nothing');
+select is((select count(*)::int from single), 16, 'the comparison is over every source');
 select is(pg_temp.f(1, 'members') - 'waits', '{"count": 2, "since": "2026-12-02T08:00:00+00:00"}', 'two people ask to join, the first since 2 December');
 select is((select count(*)::int from jsonb_object_keys(pg_temp.f(1, 'members') -> 'waits')), 2, 'each of them named by id');
 select is(pg_temp.f(1, 'reversals') ->> 'count', '2', 'a reversal looked at is not counted');
 select is(pg_temp.f(1, 'settlementReviews') ->> 'count', '1', 'a report handled is not counted');
-select is(pg_temp.f(1, 'linkedInvoices'), '{"count": 2}', 'two linked invoices wait, the one in a draft does not, and none is described');
+select is(pg_temp.f(1, 'linkedInvoices'), '{"count": 3}', 'three linked invoices wait, the one in a draft does not, and none is described');
 select is(pg_temp.f(1, 'eInvoiceInbox') ->> 'count', '3', 'one file and two deliveries');
 select is(pg_temp.f(1, 'vatReturns'), '{"count": 2, "since": "2026-12-01T08:00:00+00:00"}', 'two returns are not filed');
 select is(pg_temp.f(1, 'accountingConnections') ->> 'count', '1', 'one connection needs a person');
@@ -170,20 +210,31 @@ select is(pg_temp.f(1, 'stockCountTasks') -> 'days', jsonb_build_array(
   jsonb_build_object('due', '2026-12-01', 'count', 1, 'task', pg_temp.u(401)), jsonb_build_object('due', '2026-12-08', 'count', 2)),
   'the open count tasks by day, a single one by its id');
 
+select is(pg_temp.f(1, 'purchaseApprovals'), '{"count": 2}', 'two bills wait for a decision, a draft and an approved one do not');
+select is(pg_temp.f(1, 'bankLines'), '{"count": 2}', 'an open movement and one to look at, not the copy');
+select is(pg_temp.f(1, 'stockLow'), '{"count": 1, "since": "2026-12-06T08:00:00+00:00"}', 'one watched item is low, since the day it was said');
+select is(pg_temp.f(1, 'stockCounts'), '{"count": 2}', 'two counts wait for a decision, the refused one does not');
+
 select is(pg_temp.differs(2), '', 'each figure of a member is what the single read gives');
 select is(pg_temp.f(2, 'placeOffers') ->> 'count', '2', 'the member is offered two places, and one that ran out is not counted');
-select ok(not (select w -> 'figures' ?| array['members', 'reversals', 'vatReturns', 'rightsRequests', 'stockTransfers'] from said where n = 2),
-  'a member without the rights has no figure of the business');
+select is(pg_temp.sources((select w from said where n = 2)), 'placeOffers',
+  'a member without the rights has the figure of the places offered to them, and none of the business');
+select is((select w -> 'failed' from said where n = 2), '[]'::jsonb, 'and nothing they may not see is named to them');
 select is((select w from said where n = 3), '{"figures": {}, "failed": []}', 'a paused owner reads nothing');
+select is((select count(*)::int from public.session_bookings where member_id = pg_temp.u(13) and state = 'offered'), 1,
+  'although a place is offered to them');
 select is((select w from said where n = 4), '{"figures": {}, "failed": []}', 'the owner of another business reads nothing');
 select is(pg_temp.differs(1, true), '', 'an assistant reads no figure that its single read does not give');
-
+select is(pg_temp.waiting(1, null, true) -> 'figures', '{"members": {"count": 0, "waits": {}}}',
+  'an assistant of the owner has one figure, and it counts nobody: the functions of the business are closed to it');
+select is(pg_temp.waiting(1, null, true) -> 'failed', '["linkRequests"]', 'the links asked are refused to it by name');
+select is(pg_temp.kept_back(1, true), '', 'and where a figure is absent its single read gives it nothing either');
 select is(pg_temp.sources(pg_temp.waiting(1, array['members', 'vatReturns', 'nothing'])), 'members,vatReturns',
   'only the sources named are read, and an unknown name is ignored');
 select is(pg_temp.waiting(1, '{}'), '{"figures": {}, "failed": []}', 'no name reads nothing');
 
 do $$ begin
-  update public.einvoice_inbox set status = 'rejected', decided_at = now() where id = pg_temp.u(204);
+  update public.einvoice_inbox set status = 'rejected', decided_at = now() where id in (pg_temp.u(204), pg_temp.u(206));
 end $$;
 select is(pg_temp.waiting(1, array['linkedInvoices']) -> 'figures' -> 'linkedInvoices', jsonb_build_object('count', 1, 'document',
   jsonb_build_object('id', pg_temp.u(201), 'number', 'F-201', 'supplier_name', 'Papeterie', 'gross_cents', 201, 'currency', 'EUR',
