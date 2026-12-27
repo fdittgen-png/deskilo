@@ -420,7 +420,7 @@ One calendar holds the dates of every business you are connected to: your bookin
 1. In Me, open [Calendar](app:/me/calendar).
 2. Choose **Day**, **3 days**, **Week** or **Month**, as a **Calendar** or as a **List**, and move with the arrows or **Today**.
 3. Each date names its business, in that business's colour. A meeting you have not answered reads **Not confirmed yet**, one that was called off **Cancelled**.
-4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**.
+4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**. Your requests and the decisions on them show only under **Alerts & messages**.
 5. Tap a date to read its business, its time and, for a document received, its number and amount, and open it from there: in its business, or in **My finances** when another business sent it to you.
 
 A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
@@ -440,6 +440,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
+- A calendar file and your calendar address hold no requests and no decisions.
 - Only you read your calendar. An assistant acting for you does not.
 - An assistant acting for you cannot set, change or answer a meeting.
 - If the dates cannot be read, the calendar says so and offers **Try again**.
