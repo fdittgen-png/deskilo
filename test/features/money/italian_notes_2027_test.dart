@@ -99,6 +99,18 @@ void main() {
     expect(reminded(_document(january)), _flatRateNow);
   });
 
+  test('a letter of its own names the law of the day it is dated', () {
+    Object? noted(DateTime? on) => letterMentionData(
+      const ReportStrings(),
+      _business(),
+      reference: ActiveTaxReference.current,
+      on: on,
+    )['exemption_reason'];
+    expect(noted(december), _flatRateBefore);
+    expect(noted(january), _flatRateNow);
+    expect(noted(null), _flatRateBefore, reason: 'without a day the last confirmed words answer');
+  });
+
   test('the notes of every other country, and the other Italian ones, are the same on both days', () {
     final mentions = ActiveTaxReference.current.rows.where((r) => r.domain == TaxDomain.mention).toList();
     expect(mentions, isNotEmpty);

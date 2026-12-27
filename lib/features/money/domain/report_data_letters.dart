@@ -15,6 +15,7 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../events/domain/workspace_event.dart';
+import '../../workspace/domain/workspace.dart';
 import 'fee_band.dart';
 import 'invoice_balance.dart';
 import 'invoice_client_block.dart';
@@ -27,6 +28,30 @@ import 'report_data_balance.dart';
 import 'report_data_bill.dart';
 import 'report_facts.dart';
 import 'seller_address.dart';
+
+/// The two statutory notes of a letter of [workspace] itself, in the words of the day [on]; null has the last confirmed.
+Map<String, Object?> _notesOn(ReportStrings strings, Workspace? workspace, TaxReferenceSet reference, DateTime? on) =>
+    statutoryMentionData((
+      workspace: workspace,
+      seller: null,
+      buyer: null,
+      reverseCharged: false,
+      counterpartyCategory: '',
+      rateExemptionReasons: const [],
+      frozen: null,
+    ), reference: reference, asOf: on == null ? null : isoDay(on), strings: strings);
+
+/// [legalMentionData] of a letter that is no invoice, dated [on]: its statutory notes name the law in force that day.
+Map<String, Object?> letterMentionData(
+  ReportStrings strings,
+  Workspace? workspace, {
+  required TaxReferenceSet reference,
+  required DateTime? on,
+  PaymentTerms? memberTerms,
+}) => {
+  ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
+  ..._notesOn(strings, workspace, reference, on),
+};
 
 /// The statement data model (#476): the member's monthly summary as
 /// report lines — subscription, overage, supplements, services,
@@ -83,7 +108,7 @@ Map<String, Object?> statementReportData(
     'vat': const <Map<String, Object?>>[],
     if (bill != null) ...billReportData(bill, facts, currency: currency, dates: dates),
     // #4522 -- the member's conditions: their own texts, the profile in force.
-    ...legalMentionData(strings, workspace, reference: reference, asOf: printedAt == null ? null : isoDay(printedAt), memberTerms: facts.memberTerms),
+    ...letterMentionData(strings, workspace, reference: reference, on: printedAt, memberTerms: facts.memberTerms),
   };
 }
 
@@ -220,7 +245,7 @@ Map<String, Object?> agreementReportData(
     'lines': lines,
     'vat': const <Map<String, Object?>>[],
     ...ownPriceGroups(strings, facts).data,
-    ...legalMentionData(strings, workspace, reference: reference, asOf: isoDay(facts.now), memberTerms: memberTerms),
+    ...letterMentionData(strings, workspace, reference: reference, on: facts.now, memberTerms: memberTerms),
   };
 }
 
@@ -311,7 +336,7 @@ Map<String, Object?> paymentsReportData(
         },
     ],
     'vat': const <Map<String, Object?>>[],
-    ...legalMentionData(strings, workspace, reference: reference, asOf: isoDay(facts.now), memberTerms: memberTerms),
+    ...letterMentionData(strings, workspace, reference: reference, on: facts.now, memberTerms: memberTerms),
   };
 }
 
@@ -377,7 +402,7 @@ Map<String, Object?> workspaceReportData(
     ],
     'vat': const <Map<String, Object?>>[],
     // #4522 -- the business's terms in force: the default profile's clauses
-    ...legalMentionData(strings, workspace, reference: reference, asOf: isoDay(facts.now), memberTerms: facts.terms),
+    ...letterMentionData(strings, workspace, reference: reference, on: facts.now, memberTerms: facts.terms),
   };
 }
 
@@ -419,8 +444,6 @@ Map<String, Object?> reminderReportData(
       strings,
       workspace,
       reference: reference,
-      // a reminder repeats the notes of its invoice, whatever day it is written on
-      asOf: notesDayOf(invoice),
       seller: invoice.sellerParty,
       buyer: invoice.buyerParty,
       // #5291 -- abroad as seen from the country the invoice was issued from.
@@ -434,6 +457,16 @@ Map<String, Object?> reminderReportData(
       frozen: invoice.legalClauses,
       legacy: isLegacyInvoice(invoice),
     ),
+    // whatever day it is written on, it repeats the notes of its invoice
+    ...statutoryMentionData((
+      workspace: workspace,
+      seller: invoice.sellerParty,
+      buyer: invoice.buyerParty,
+      reverseCharged: invoice.isReverseCharged,
+      counterpartyCategory: invoice.counterpartyCategory,
+      rateExemptionReasons: const [],
+      frozen: invoice.legalClauses,
+    ), reference: reference, asOf: notesDayOf(invoice), strings: strings),
   };
 }
 

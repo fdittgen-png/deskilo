@@ -42,14 +42,11 @@ export 'seller_address.dart' show siteAddressOf, siteNameOf;
 /// printed under; anything else qualifies the live settings, with the
 /// [memberCapacity] over the workspace default. [seller] (the invoice's
 /// frozen party) wins over the live [workspace] for the identity
-/// numbers — the snapshot is what the signature covers. [asOf] is the day of
-/// the document, which decides the law its statutory notes name; without it
-/// the last confirmed words answer.
+/// numbers — the snapshot is what the signature covers.
 Map<String, Object?> legalMentionData(
   ReportStrings strings,
   Workspace? workspace, {
   required TaxReferenceSet reference,
-  String? asOf,
   InvoiceParty? seller,
   InvoiceParty? buyer,
   String clientAddress = '',
@@ -121,7 +118,7 @@ Map<String, Object?> legalMentionData(
     'seller_legal_id': identity.legalId,
     // #878/#895/#896 — the statutory mentions: why no tax is charged and
     // when it falls due (#2478: the texts are reference data).
-    ...statutoryMentionData(reference: reference, asOf: asOf, strings: strings, (
+    ...statutoryMentionData(reference: reference, strings: strings, (
       workspace: workspace,
       seller: seller,
       buyer: buyer,
@@ -428,7 +425,6 @@ typedef StatutoryMentionInput = ({
 /// invoice would freeze one on [asOf]. A document without [lines] has one
 /// sentence for everything. [strings] are the words of the document's language,
 /// and [sold] is what a customer outside the Union buys.
-@visibleForTesting
 Map<String, Object?> statutoryMentionData(
   StatutoryMentionInput c, {
   Iterable<InvoiceLine> lines = const [],
