@@ -146,4 +146,4 @@ AS $function$
 $function$;
 revoke execute on function public.purchase_order_json(uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1450);
+select public.set_deskilo_schema_version(1451);
