@@ -77092,6 +77092,12 @@ abstract class AppLocalizations {
   /// **'Open the stock'**
   String get refusalOpenStock;
 
+  /// Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice of this order is still unpaid. Record the payment on that invoice.'**
+  String get refusalOrderDepositUnpaid;
+
   /// #4968 purchase controls
   ///
   /// In en, this message translates to:

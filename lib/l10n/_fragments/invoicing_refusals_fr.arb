@@ -32,5 +32,9 @@
   "refusalQuoteDepositCountry": "La facture d'acompte sur un devis n'est pas disponible dans le pays de votre entreprise. Facturez le devis en entier.",
   "@refusalQuoteDepositCountry": {
     "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
+  "refusalOrderDepositUnpaid": "Une facture d'acompte de cette commande n'est pas encore payée. Enregistrez le paiement sur cette facture.",
+  "@refusalOrderDepositUnpaid": {
+    "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   }
 }

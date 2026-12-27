@@ -50904,6 +50904,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalOpenStock => 'Lager öffnen';
 
   @override
+  String get refusalOrderDepositUnpaid =>
+      'Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.';
+
+  @override
   String get refusalPayableHeld =>
       'Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.';
 

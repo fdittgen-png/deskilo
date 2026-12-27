@@ -32,5 +32,9 @@
   "refusalQuoteDepositCountry": "A deposit invoice on a quote is not available in the country of your business. Invoice the quote as a whole.",
   "@refusalQuoteDepositCountry": {
     "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
+  "refusalOrderDepositUnpaid": "A deposit invoice of this order is still unpaid. Record the payment on that invoice.",
+  "@refusalOrderDepositUnpaid": {
+    "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   }
 }

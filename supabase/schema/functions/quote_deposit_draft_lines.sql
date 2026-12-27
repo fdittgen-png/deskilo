@@ -48,7 +48,7 @@ begin
   v_digits := public.currency_minor_digits(v_currency);
   v_label := public.deposit_document_label(public.quote_deposit_subject(p_quote.reference, p_percent, v_lang), v_lang,
                public.quote_deposit_is_arrhes(p_quote.workspace_id, p_quote.subject_member_id));
-  v_split := public.quote_deposit_split(v_frozen -> 'lines', v_typed, v_amount);
+  v_split := public.quote_deposit_split_left(v_frozen -> 'lines', v_typed, v_amount, public.order_deposits_taken(v_order, p_quote.id));
   return jsonb_build_object('amount_minor', v_amount, 'split', v_split, 'lines', (
     select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
              'line_id', md5('quote_deposit:' || p_draft_id::text || ':' || s.o)::uuid,

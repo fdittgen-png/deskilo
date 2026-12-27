@@ -50825,6 +50825,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get refusalOpenStock => 'Aprire il magazzino';
 
   @override
+  String get refusalOrderDepositUnpaid =>
+      'Una fattura di acconto di questo ordine non è ancora pagata. Registri il pagamento su quella fattura.';
+
+  @override
   String get refusalPayableHeld =>
       'Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.';
 

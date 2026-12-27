@@ -50415,6 +50415,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalOpenStock => 'Open the stock';
 
   @override
+  String get refusalOrderDepositUnpaid =>
+      'A deposit invoice of this order is still unpaid. Record the payment on that invoice.';
+
+  @override
   String get refusalPayableHeld =>
       'This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.';
 

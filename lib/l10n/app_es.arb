@@ -25537,6 +25537,10 @@
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
+  "refusalOrderDepositUnpaid": "Una factura de anticipo de este pedido sigue pendiente de pago. Registre el pago en esa factura.",
+  "@refusalOrderDepositUnpaid": {
+    "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
+  },
   "refusalPayableHeld": "Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.",
   "refusalPayableRelease": "La factura retenida no se ha liberado: indique por qué puede pagarse.",
   "refusalPaymentTermProfile": "Este perfil de pago no se puede usar: elija uno activo de la empresa.",

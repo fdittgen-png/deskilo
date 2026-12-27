@@ -50734,6 +50734,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refusalOpenStock => 'Abrir las existencias';
 
   @override
+  String get refusalOrderDepositUnpaid =>
+      'Una factura de anticipo de este pedido sigue pendiente de pago. Registre el pago en esa factura.';
+
+  @override
   String get refusalPayableHeld =>
       'Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.';
 

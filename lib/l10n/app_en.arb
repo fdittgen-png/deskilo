@@ -67030,6 +67030,10 @@
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
+  "refusalOrderDepositUnpaid": "A deposit invoice of this order is still unpaid. Record the payment on that invoice.",
+  "@refusalOrderDepositUnpaid": {
+    "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
+  },
   "refusalPayableHeld": "This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.",
   "@refusalPayableHeld": {
     "description": "#4968 purchase controls"

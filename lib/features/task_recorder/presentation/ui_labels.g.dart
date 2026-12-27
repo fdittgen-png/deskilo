@@ -3178,6 +3178,7 @@ Map<String, _Getter> _part4() => {
   'refusalAbsenceNoHours': (l) => l.refusalAbsenceNoHours,
   'refusalAbsenceOver': (l) => l.refusalAbsenceOver,
   'refusalCounterTenderState': (l) => l.refusalCounterTenderState,
+  'refusalOrderDepositUnpaid': (l) => l.refusalOrderDepositUnpaid,
   'refusalRosterPlaceSettled': (l) => l.refusalRosterPlaceSettled,
   'refusalSessionDepositUnsupported': (l) => l.refusalSessionDepositUnsupported,
   'refusalSessionRoomCustomerUnknown': (l) => l.refusalSessionRoomCustomerUnknown,

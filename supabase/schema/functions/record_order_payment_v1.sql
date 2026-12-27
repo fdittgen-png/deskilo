@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.record_order_payment_v1(p_workspace_id uuid, p_order_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid)
+CREATE OR REPLACE FUNCTION public.record_order_payment_v1(p_workspace_id uuid, p_order_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid, p_deposit_vat_minor bigint DEFAULT NULL::bigint)
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -13,6 +13,8 @@ declare
   v_rev public.customer_order_revisions;
   v_left bigint;
   v_event uuid;
+  v_shown jsonb;
+  v_ledger uuid;
 begin
   -- the right to issue, before anything is told of the order
   v_actor := (public.customer_order_actor(p_workspace_id)).id;
@@ -50,10 +52,19 @@ begin
     raise exception 'the order is in another currency than the business takes payments in'
       using errcode = 'DKQ06', detail = 'currency';
   end if;
+  -- the money of an asked deposit is recorded on its own invoice: never a second document for the same money
+  perform public.order_deposit_unpaid_refused(v_o);
   v_left := greatest(coalesce((v_rev.frozen #>> '{totals,total_cents}')::bigint, 0)
-                     - (select coalesce(sum(a.counted_minor), 0) from public.customer_order_advances(v_o) a), 0);
+                     - public.customer_order_prepaid_minor(v_o), 0);
   if p_amount_cents > v_left then
     raise exception 'the payments of an order do not pass its total' using errcode = 'DKC18', detail = v_left::text;
+  end if;
+
+  if p_deposit_vat_minor is not null then
+    v_shown := public.order_deposit_worked(v_o, p_amount_cents, v_actor);
+    if v_shown ->> 'state' <> 'made' or (v_shown ->> 'vat_minor')::bigint <> p_deposit_vat_minor then
+      perform public.refuse('DKQ02', jsonb_build_object('vat_minor', v_shown -> 'vat_minor'), 'the VAT of the deposit invoice changed since it was shown');
+    end if;
   end if;
 
   v_event := public.record_standalone_payment_v1(p_workspace_id, v_o.subject_member_id, p_amount_cents, p_note, p_method,
@@ -65,6 +76,10 @@ begin
   if not found then
     raise exception 'this request id was used for another payment' using errcode = 'DKC15';
   end if;
+  -- confirmed at once: its deposit invoice is made now; one that waits gets it with its confirmation
+  select le.id into v_ledger from public.ledger_entries le
+   where le.event_id = v_event and le.kind = 'credit' and le.category = 'payment';
+  if v_ledger is not null then perform public.order_deposit_make(v_ledger); end if;
   return v_event;
 end;
 $function$

@@ -62,6 +62,8 @@ insert into listed (sig, reason) values
    'returns only the caller''s own events, none of a restricted type'),
   ('invoice_lines_for(uuid,text)',
    'refuses as member_statement does; of the event only whether the service it names is an article from the stock'),
+  ('order_deposit_make(uuid)',
+   'callable by the service role only'),
   ('invoice_payment_received(uuid)',
    'callable by the service role only'),
   ('credit_note_refund_needs_approval(uuid,integer)',

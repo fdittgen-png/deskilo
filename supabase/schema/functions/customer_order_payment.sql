@@ -37,5 +37,5 @@ AS $function$
                'advances', coalesce(jsonb_agg(jsonb_build_object('payment_id', a.payment_id, 'left_minor', a.left_minor)
                                               order by a.recorded_at, a.payment_id)
                                     filter (where a.left_minor > 0), '[]'::jsonb))
-        from public.customer_order_advances(o) a);
+        from public.customer_order_advances(o) a) || public.order_deposits_json(o);
 $function$
