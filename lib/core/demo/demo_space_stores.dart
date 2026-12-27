@@ -37,6 +37,7 @@ import 'data/workspace_asset_repository.dart';
 import 'demo_analysis_overrides.dart';
 import 'demo_fixture.dart';
 import 'demo_guest_pass_overrides.dart';
+import 'demo_place_use.dart';
 import 'demo_plan_places.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_space_ids.dart';
@@ -96,10 +97,11 @@ class DemoSpaceStores {
     figures.contracts.lease.periods = DemoLeasePeriods(figures.commitments, clock: bank.money.clock);
   }
 
-  /// The leases know the plan of their space, so a place, what it is part of and what is part of it are held together.
+  /// The leases know the plan of their space, so a place, what it is part of and what is part of it are held together, and what
+  /// stands on it.
   void _placeLeases() => figures.contracts.lease
     ..plan = (() => demoPlanPlaces(fixture.space(key), key))
-    ..bookings = ((places, from, to) => demoBookingsOn(fixture.space(key), key, places, from, to));
+    ..use = DemoPlaceUse(fixture.space(key), key);
 
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
   void _nameBankCustomers() => bank.memberName = (id) =>

@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../features/money/domain/lease_use.dart';
 import '../../../features/money/domain/premises_lease.dart';
 import '../../codes/dk_code.dart';
 import '../../places/plan_places.dart';
 import '../../time/calendar_days.dart';
-import '../demo_plan_places.dart';
+import '../demo_place_use.dart';
 import 'lease_commitment_repository.dart';
 import 'money/demo_contract_periods.dart' show demoNextDue;
 import 'purchases/demo_purchase_rules.dart' show demoRefused;
@@ -26,8 +28,8 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
   /// The plan the places of a lease are on; null (a lease alone, in a test) takes every place as it is sent.
   PlanPlaces Function()? plan;
 
-  /// What is booked on, in or around some places between two moments; null (a lease alone, in a test) has none.
-  DemoBookingsOn? bookings;
+  /// What stands on the places of the business; null (a lease alone, in a test) has nothing standing.
+  DemoPlaceUse? use;
 
   /// [term] of the lease [leaseId] with its periods settled, or as it is where none are written.
   LeaseTerm _settled(String leaseId, LeaseTerm term) => periods?.settle(leaseId, term) ?? term;
@@ -94,61 +96,211 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     after: read?.after,
   );
 
-  /// The bookings on, in or around [places] between two moments, earliest first. Classes are kept by no store the leases know.
-  List<LeaseStanding> _standing(List<PlaceRef> places, DateTime from, DateTime? to) => [
-    for (final b in bookings?.call(places, from, to) ?? const <DemoBookedOn>[])
-      LeaseStanding(place: b.place, startsAt: b.startsAt, endsAt: b.endsAt),
-  ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+  /// How many of each kind a list shows; its total counts all.
+  static const _shown = 50;
 
-  /// The day after [day], from which on a place is no longer covered.
-  static DateTime _dayAfter(DateTime day) => DateTime.utc(day.year, day.month, day.day + 1);
-
-  /// What stands on the places of [l] after their last day, where they have one.
-  LeaseAfter _afterOf(PremisesLease l) {
-    final seen = <LeaseStanding>{};
-    for (final p in l.places) {
-      final ends = [?p.to, ?l.effectiveEnd]..sort();
-      if (ends.isEmpty) continue;
-      final stays = l.places.any((other) => other.ref == p.ref && other.to == null && l.effectiveEnd == null);
-      if (!stays) seen.addAll(_standing([p.ref], _dayAfter(ends.first), null));
-    }
-    return LeaseAfter(bookings: seen.toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt)));
+  /// The place [ref] with all it is part of [on] the plan.
+  static Set<PlaceRef> _around(PlaceRef ref, PlanPlaces? on) {
+    final at = on?[ref];
+    return {ref, if (on != null && at != null) for (final up in on.above(at)) up.ref};
   }
 
-  /// [l] as the answer to a change that may end a place's time.
-  PremisesLease _answered(PremisesLease l, String requestId) =>
-      _answers[requestId] = _copy(l, read: (places: l.places, after: _afterOf(l)));
+  /// The inner one of [a] and [b] with all it is part of, when one lies in the other or is the other [on] the plan;
+  /// else null.
+  static Set<PlaceRef>? _meeting(PlaceRef a, PlaceRef b, PlanPlaces? on) {
+    final aroundA = _around(a, on);
+    if (aroundA.contains(b)) return aroundA;
+    final aroundB = _around(b, on);
+    return aroundB.contains(a) ? aroundB : null;
+  }
+
+  /// [at] as a calendar day, whichever clock it was made on.
+  static DateTime _day(DateTime at) => DateTime.utc(at.year, at.month, at.day);
+
+  /// The later of two moments, and the earlier one.
+  static DateTime _later(DateTime a, DateTime b) => a.isAfter(b) ? a : b;
+  static DateTime _earlier(DateTime a, DateTime b) => a.isBefore(b) ? a : b;
+
+  /// The first and the last day of [p] in a lease that begins on [starts] and ends on [end]; the last is null while it is open.
+  static ({DateTime from, DateTime? last}) _days(LeasePlace p, DateTime starts, DateTime? end) {
+    final ends = [?p.to, ?end];
+    return (from: _day(p.from ?? starts), last: ends.isEmpty ? null : ends.map(_day).reduce(_earlier));
+  }
+
+  /// Whether [day] is one of [days].
+  static bool _holds(({DateTime from, DateTime? last}) days, DateTime day) =>
+      !day.isBefore(days.from) && !(days.last?.isBefore(day) ?? false);
+
+  /// The days on which a lease of the business covers one of [inner]; a draft covers nothing.
+  List<({DateTime from, DateTime? last})> _coveredDays(Set<PlaceRef> inner) => [
+    for (final l in leases)
+      if (l.status != LeaseStatus.draft)
+        for (final p in l.places)
+          if (inner.contains(p.ref)) _days(p, l.startsOn, l.effectiveEnd),
+  ];
+
+  /// The last day of each place of [l] that has one. A place whose time had not come when the lease ends is missing from the day
+  /// it was to come.
+  Map<PlaceRef, DateTime> _lastDays(PremisesLease l) {
+    final ended = <PlaceRef, DateTime>{};
+    for (final p in l.places) {
+      final (:from, :last) = _days(p, l.startsOn, l.effectiveEnd);
+      if (last == null) continue;
+      final gone = _later(last, addCalendarDays(from, -1));
+      ended.update(p.ref, (had) => _earlier(had, gone), ifAbsent: () => gone);
+    }
+    return ended;
+  }
+
+  /// What the change from [before] to [after], a running lease, took away from today on: each place with its last day.
+  Map<PlaceRef, DateTime> _givenBack(PremisesLease before, List<LeasePlace> after) {
+    final today = use == null ? _day(before.startsOn) : use!.dayOf(use!.now);
+    final gone = <PlaceRef, DateTime>{};
+    for (final ref in {for (final p in before.places) p.ref}) {
+      final had = [for (final p in before.places) if (p.ref == ref) _days(p, before.startsOn, null)];
+      final has = [for (final p in after) if (p.ref == ref) _days(p, before.startsOn, null)];
+      // the first day that is missing is today, the first of an old period or the one after a new one
+      final first = [
+        today,
+        for (final days in had) days.from,
+        for (final days in has)
+          if (days.last case final last?) addCalendarDays(last, 1),
+      ].where((d) => !d.isBefore(today) && had.any((h) => _holds(h, d)) && !has.any((h) => _holds(h, d)));
+      if (first.isNotEmpty) gone[ref] = addCalendarDays(first.reduce(_earlier), -1);
+    }
+    return gone;
+  }
+
+  /// What stands on the places [ended] after the last day of each. Not listed: what is over by now, and what stands on a place
+  /// that a lease of the business still covers on all of its days after the last one.
+  Future<LeaseAfter> _afterOf(Map<PlaceRef, DateTime> ended) async {
+    final use = this.use, on = plan?.call();
+    if (use == null || ended.isEmpty) return const LeaseAfter();
+    final first = use.startOf(addCalendarDays(ended.values.reduce(_earlier), 1));
+    final classes = <LeaseStanding>[], bookings = <LeaseStanding>[];
+    for (final s in await use.between(_later(use.now, first), null)) {
+      // an end at midnight is the day before
+      final until = use.dayOf(s.endsAt.subtract(const Duration(microseconds: 1)));
+      final lost = ended.entries.any((e) {
+        final inner = _meeting(s.at.ref, e.key, on), next = addCalendarDays(e.value, 1);
+        if (inner == null || until.isBefore(next)) return false;
+        final covered = _coveredDays(inner);
+        for (var day = _later(use.dayOf(s.startsAt), next); !day.isAfter(until); day = addCalendarDays(day, 1)) {
+          if (!covered.any((c) => _holds(c, day))) return true;
+        }
+        return false;
+      });
+      if (lost) (s.isClass ? classes : bookings).add(_told(s));
+    }
+    final weekly = await _weeklyAfter(use, ended);
+    return LeaseAfter(
+      classes: classes.take(_shown).toList(),
+      bookings: bookings.take(_shown).toList(),
+      weekly: weekly.take(_shown).toList(),
+      classesTotal: classes.length,
+      bookingsTotal: bookings.length,
+      weeklyTotal: weekly.length,
+    );
+  }
+
+  /// The weekly classes that go on after the places [ended], each once with the first day it has no place.
+  Future<List<LeaseWeekly>> _weeklyAfter(DemoPlaceUse use, Map<PlaceRef, DateTime> ended) async {
+    final today = use.dayOf(use.now), on = plan?.call();
+    final lost = <({DemoWeeklyClass entry, DateTime day})>[];
+    for (final w in await use.weekly()) {
+      DateTime? day;
+      for (final MapEntry(key: ref, value: last) in ended.entries) {
+        final inner = _meeting(w.at.ref, ref, on);
+        if (inner == null) continue;
+        final covered = _coveredDays(inner), from = _later(addCalendarDays(last, 1), today);
+        // one without an end is followed for a year past the last change of what the leases cover: after it nothing changes
+        final change = [from, for (final c in covered) c.last ?? c.from].reduce(_later);
+        final missing = w
+            .dates(from, w.until ?? addCalendarDays(change, 378))
+            .where((d) => !covered.any((c) => _holds(c, _day(d))))
+            .firstOrNull;
+        if (missing != null) day = day == null ? missing : _earlier(day, missing);
+      }
+      if (day != null) lost.add((entry: w, day: day));
+    }
+    lost.sort((a, b) {
+      final byDay = a.entry.weekday.compareTo(b.entry.weekday);
+      return byDay != 0 ? byDay : a.entry.startMinute.compareTo(b.entry.startMinute);
+    });
+    return [
+      for (final (:entry, :day) in lost)
+        LeaseWeekly(
+          title: entry.title,
+          room: entry.room,
+          place: entry.at.name,
+          from: day,
+          start: DateTime(day.year, day.month, day.day, 0, entry.startMinute),
+        ),
+    ];
+  }
+
+  /// [s] as a reader of the lease is told of it.
+  static LeaseStanding _told(DemoStanding s) =>
+      LeaseStanding(title: s.title, room: s.room, place: s.at.name, startsAt: s.startsAt, endsAt: s.endsAt);
+
+  /// [l] as the answer to a change that ended the time of the places [ended].
+  Future<PremisesLease> _answered(PremisesLease l, Map<PlaceRef, DateTime> ended, String requestId) async =>
+      _answers[requestId] = _copy(l, read: (places: l.places, after: await _afterOf(ended)));
 
   @override
   Future<LeaseUse> placesUse(String workspaceId, String leaseId, {required DateTime on}) async {
-    final l = leases[_find(leaseId)], known = plan?.call();
+    final l = leases[_find(leaseId)], use = this.use;
     final monday = DateTime.utc(on.year, on.month, on.day - on.weekday + 1), sunday = addCalendarDays(monday, 6);
-    bool covered(LeasePlace p) =>
-        !(p.from ?? l.startsOn).isAfter(sunday) &&
-        ![?p.to, ?l.effectiveEnd].any((last) => _dayAfter(last).isBefore(_dayAfter(monday)));
-    // a seat is what is booked in the Demo
-    bool seats(LeasePlace p) =>
-        known?.all.any(
-          (s) => s.kind == PlaceKind.seat && (s.ref == p.ref || known.above(s).any((up) => up.ref == p.ref)),
-        ) ??
-        false;
+    final standing = use == null
+        ? const <DemoStanding>[]
+        : await use.between(use.startOf(monday), use.startOf(addCalendarDays(sunday, 1)));
+    final rooms = await use?.rooms() ?? const <({String name, PlanPlace at})>[];
+    final bookable = use?.bookable() ?? const <PlaceRef>[];
     return LeaseUse(
       from: monday,
       to: sunday,
       places: [
         for (final p in l.places)
-          if (covered(p))
-            LeasePlaceUse(
-              kind: p.kind,
-              id: p.id,
-              path: _named(p, p.from ?? l.startsOn).path,
-              from: p.from,
-              to: p.to,
-              bookable: seats(p),
-              bookings: _standing([p.ref], monday, _dayAfter(sunday)),
-            ),
+          if (_days(p, l.startsOn, l.effectiveEnd) case final days
+              when !days.from.isAfter(sunday) && !(days.last?.isBefore(monday) ?? false))
+            _useOf(p, days, l, standing: standing, rooms: rooms, bookable: bookable),
       ],
-      after: l.status == LeaseStatus.draft ? const LeaseAfter() : _afterOf(l),
+      after: l.status == LeaseStatus.draft ? const LeaseAfter() : await _afterOf(_lastDays(l)),
+    );
+  }
+
+  /// One place [p] of [l] in a week with [standing], [rooms] for classes and [bookable] places on the plan; only what lies in
+  /// its [days] counts.
+  LeasePlaceUse _useOf(
+    LeasePlace p,
+    ({DateTime from, DateTime? last}) days,
+    PremisesLease l, {
+    required List<DemoStanding> standing,
+    required List<({String name, PlanPlace at})> rooms,
+    required List<PlaceRef> bookable,
+  }) {
+    final on = plan?.call();
+    bool inPlace(PlaceRef ref) => _around(ref, on).contains(p.ref);
+    final since = use?.startOf(days.from);
+    final until = days.last == null ? null : use?.startOf(addCalendarDays(days.last!, 1));
+    final here = [
+      for (final s in standing)
+        if (s.endsAt.isAfter(since!) && (until == null || s.startsAt.isBefore(until)) && _meeting(s.at.ref, p.ref, on) != null) s,
+    ];
+    final classes = [for (final s in here) if (s.isClass) _told(s)];
+    final bookings = [for (final s in here) if (!s.isClass) _told(s)];
+    return LeasePlaceUse(
+      kind: p.kind,
+      id: p.id,
+      path: _named(p, p.from ?? l.startsOn).path,
+      from: p.from,
+      to: p.to,
+      bookable: bookable.any(inPlace),
+      rooms: [for (final r in rooms) if (inPlace(r.at.ref)) r.name],
+      classes: classes.take(_shown).toList(),
+      bookings: bookings.take(_shown).toList(),
+      classesTotal: classes.length,
+      bookingsTotal: bookings.length,
     );
   }
 
@@ -240,9 +392,8 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       ),
       draft.requestId,
     );
-    bool stays(LeasePlace p) => places.any((q) => q.ref == p.ref && q.to == null);
-    final gaveBack = l.status != LeaseStatus.draft && l.places.any((p) => p.to == null && !stays(p));
-    return gaveBack ? _answered(saved, draft.requestId) : saved;
+    final gone = l.status == LeaseStatus.draft ? const <PlaceRef, DateTime>{} : _givenBack(l, places);
+    return gone.isEmpty ? saved : _answered(saved, gone, draft.requestId);
   }
 
   /// The places of [draft] as the lease [had] will hold them, each with its first day and its name on the plan. One from before
@@ -296,6 +447,24 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     _checkOwn(places);
     for (final l in leases) {
       if (l.id != id && l.status != LeaseStatus.draft && l.status != LeaseStatus.ended) _checkAgainst(l, places);
+    }
+  }
+
+  /// Refuses when two running leases cover a place now that a floor or a site changed: with the lease and the place for whoever
+  /// [reads] the leases, without them for anybody else.
+  void checkFloors({required bool reads}) {
+    final running = leases.where((l) => l.status == LeaseStatus.active || l.status == LeaseStatus.noticeGiven).toList()
+      ..sort((a, b) => a.startsOn.compareTo(b.startsOn));
+    for (final l in running) {
+      try {
+        _checkCovered(l.places, id: l.id);
+      } on PostgrestException {
+        if (reads) rethrow;
+        throw demoRefused(DkCode.dkg11, 'this floor cannot belong to that site while a lease runs', {
+          'field': 'site_id',
+          'reason': 'covered',
+        });
+      }
     }
   }
 
@@ -433,7 +602,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       ),
       command.requestId,
     );
-    return _answered(ended, command.requestId);
+    return _answered(ended, _lastDays(ended), command.requestId);
   }
 
   @override

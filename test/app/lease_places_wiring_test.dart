@@ -80,7 +80,11 @@ void main() {
     expect(find.textContaining('SCI Les Remparts'), findsNothing);
     await press(tester, line);
     await press(tester, find.byKey(const ValueKey('lease-use-demo-lease-premises')));
-    await press(tester, find.byKey(const ValueKey('lease-use-calendar-${DemoSpace.studio}')));
+    // the studio has a week of classes above the way to its calendar
+    final calendar = find.byKey(const ValueKey('lease-use-calendar-${DemoSpace.studio}'));
+    await tester.ensureVisible(calendar);
+    await tester.pumpAndSettle();
+    await press(tester, calendar);
     expect(locationOf(tester), allOf(contains('board=places'), contains('view=week'), contains('place=office')));
     expect(find.byKey(const ValueKey('board-filter-place')), findsOneWidget);
     expect(find.byKey(const ValueKey('lease-use-week')), findsNothing, reason: 'the sheets over the page are closed');
