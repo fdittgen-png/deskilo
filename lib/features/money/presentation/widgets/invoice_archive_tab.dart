@@ -8,6 +8,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/parties/joined_records.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -155,7 +156,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     // invoices' snapshots (departed members keep working), periods the
     // distinct issued months.
     // Two joined records are one customer to filter by, under the name of the one that stays.
-    final joined = ref.watch(joinedRecordsProvider).value ?? JoinedRecords.none; // empty-ok: each record is one to filter by until it answers
+    final joined = ref.watch(joinedRecordsProvider).settled ?? JoinedRecords.none; // empty-ok: each record is one to filter by until it answers
     final memberOptions = _customersOf(invoices, joined);
     final periodOptions = {
       for (final invoice in invoices) ?invoice.period,

@@ -5,6 +5,7 @@
 // so the forms say "Probably the same", and nothing speaks against joining the two.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../data/demo_customers_domain.dart';
 import '../data/demo_money.dart';
@@ -20,6 +21,7 @@ const demoTwiceCustomerId = 'demo-customer-delorme';
 const demoTwiceAtDeskId = 'demo-customer-delorme-desk';
 
 /// The invoice of the pass she bought at the desk.
+@visibleForTesting
 const demoTwiceInvoiceId = 'demo-invoice-delorme-pass';
 
 /// How many days ago she bought the pass: long enough for the classes she used of it.
