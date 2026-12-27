@@ -26,19 +26,42 @@ HeldClass _class(int day, int minutes) => (
 );
 
 /// The studio (ws-1) and Inès's business (ws-ines), her link confirmed; [shared] whether the studio shares her hours.
-Future<FakePartyLinkRepository> _links({required bool shared}) async {
+/// from [from] on, whether an engagement of hers runs through a supplier, and whether that supplier is linked with her
+/// business ([supplierLinked]).
+Future<FakePartyLinkRepository> _links({
+  required bool shared,
+  DateTime? from,
+  bool engaged = true,
+  bool supplierLinked = true,
+  DateTime? now,
+}) async {
   final codes = FakeBillingPartyLinkRepository(businesses: const {'ws-ines': 'Inès Yoga'}, clock: () => _now);
   final links = FakePartyLinkRepository(
     businesses: const {'ws-1': 'Studio Soleil', 'ws-ines': 'Inès Yoga'},
     useCode: codes.useCode,
-    clock: () => _now,
+    clock: () => now ?? _now,
   )
     ..subjectNames['p-ines'] = 'Inès Morel'
-    ..classesOf = ((id) => [_class(3, 60), _class(10, 45)]);
+    ..subjectNames['s-ines'] = 'Inès Yoga'
+    // two engagements at the studio: the hours of the 5th are held for somebody else
+    ..classesOf = ((id) => [
+      (supplierId: 's-ines', held: _class(3, 60)),
+      (supplierId: 's-other', held: _class(5, 90)),
+      (supplierId: 's-ines', held: _class(10, 45)),
+    ])
+    ..engagementsOf = ((_, _) => [
+      if (engaged) (supplierId: 's-ines', from: DateTime(2026, 9), until: null),
+      if (engaged) (supplierId: 's-other', from: DateTime(2026, 9), until: null),
+    ]);
   final made = await codes.makeCode('ws-ines', 'req-code');
   final link = await links.request('ws-1', PartyLinkKind.teacher, 'p-ines', made.text!, 'req-1');
   await links.decide(link.id, accept: true);
-  if (shared) await links.shareHours(link.id, share: true);
+  if (supplierLinked) {
+    final code = await codes.makeCode('ws-ines', 'req-supplier-code');
+    final supplier = await links.request('ws-1', PartyLinkKind.supplier, 's-ines', code.text!, 'req-2');
+    await links.decide(supplier.id, accept: true);
+  }
+  if (shared) await links.shareHours(link.id, share: true, from: from);
   return links;
 }
 
@@ -61,6 +84,14 @@ Future<void> _pump(WidgetTester tester, FakePartyLinkRepository links, Widget ch
 }
 
 Finder _key(String k) => find.byKey(ValueKey(k));
+
+const _card = PartyLinkCard(workspaceId: 'ws-1', kind: PartyLinkKind.teacher, subjectId: 'p-ines', subjectName: 'Inès Morel');
+
+/// Opens the link task from the card.
+Future<void> _open(WidgetTester tester) async {
+  await tester.tap(_key('party-link-open'));
+  await tester.pumpAndSettle();
+}
 
 /// The switch inside the kit's committing row.
 final _shareSwitch = find.descendant(of: _key('party-link-share-hours'), matching: find.byType(SwitchListTile));
@@ -91,7 +122,8 @@ void main() {
 
   testWidgets('the teacher''s business reads the classes held beside its customer, with the hours in all',
       (tester) async {
-    await _pump(tester, await _links(shared: true), const HeldClassesCard(workspaceId: 'ws-ines', hostWorkspaceId: 'ws-1'));
+    final links = await _links(shared: true, from: DateTime(2026, 9));
+    await _pump(tester, links, const HeldClassesCard(workspaceId: 'ws-ines', hostWorkspaceId: 'ws-1'));
 
     expect(find.text('Inès Morel'), findsOneWidget);
     expect(find.textContaining('Yoga'), findsNWidgets(2));
@@ -101,6 +133,86 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(_key('held-classes-none'), findsOneWidget, reason: 'October has no class');
+  });
+
+  testWidgets('switched on, the hours are shared from today; the day is set earlier and saved at once', (tester) async {
+    final links = await _links(shared: false);
+    await _pump(tester, links, _card);
+    await _open(tester);
+    await tester.tap(_key('party-link-share-hours'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text(l10n.partyLinkHoursSince('Nov 20, 2026')), findsOneWidget);
+
+    await tester.tap(_key('party-link-hours-day'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('10'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.partyLinkHoursSince('Nov 10, 2026')), findsOneWidget);
+    final read = await links.hoursOf('ws-ines', 'ws-1', DateTime(2026, 11), DateTime(2026, 11, 30));
+    expect([for (final c in read.single.classes) c.day.day], [10], reason: 'the 3rd is before that day, the 5th is not hers');
+  });
+
+  testWidgets('a day the server refuses is said under the switch, and the day stays', (tester) async {
+    // at the studio it is still the day before
+    final links = await _links(shared: true, now: DateTime(2026, 11, 19, 12));
+    await _pump(tester, links, _card);
+    await _open(tester);
+    await tester.tap(_key('party-link-hours-day'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('20'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<Text>(_key('party-link-hours-problem')).data, l10n.partyLinkHoursDayAhead);
+    expect(find.text(l10n.partyLinkHoursSince('Nov 19, 2026')), findsOneWidget);
+  });
+
+  testWidgets('a link that ended meanwhile takes no other day', (tester) async {
+    final links = await _links(shared: true);
+    await _pump(tester, links, _card);
+    await _open(tester);
+    // the link is ended from the other side while the page is open
+    await links.revoke((await links.linksOf('ws-1', PartyLinkKind.teacher)).single.id);
+    await tester.tap(_key('party-link-hours-day'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('10'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(links.calls.last, 'shareHours');
+    expect((await links.linksOf('ws-1', PartyLinkKind.teacher)).single.hoursShared, isFalse);
+    expect(_key('party-link-hours-day'), findsNothing, reason: 'the link that ended is not offered any more');
+  });
+
+  testWidgets('without an engagement the link says so and leads back to the engagements', (tester) async {
+    await _pump(tester, await _links(shared: true, engaged: false), _card);
+    expect(find.text(l10n.partyLinkHoursNoEngagement('Inès Yoga')), findsOneWidget, reason: 'the record says it');
+    await _open(tester);
+    await tester.tap(_key('party-link-hours-way'));
+    await tester.pumpAndSettle();
+    expect(_key('party-link-task'), findsNothing, reason: 'the record with the engagements is under the task');
+  });
+
+  testWidgets('with an engagement whose supplier is not linked, the link says which step is left', (tester) async {
+    await _pump(tester, await _links(shared: true, supplierLinked: false), _card);
+    expect(find.text(l10n.partyLinkHoursNoSupplierLink('Inès Yoga')), findsOneWidget);
+    expect(find.text(l10n.partyLinkHoursNoEngagement('Inès Yoga')), findsNothing);
+  });
+
+  testWidgets('the business is told that the customer has no engagement through it', (tester) async {
+    await _pump(tester, await _links(shared: true, engaged: false), const HeldClassesCard(workspaceId: 'ws-ines', hostWorkspaceId: 'ws-1'));
+    expect(_key('held-classes-none'), findsOneWidget);
+    expect(find.text(l10n.heldClassesNoEngagement('Inès Morel')), findsOneWidget);
+    expect(_key('held-classes-total'), findsNothing);
+  });
+
+  testWidgets('a month that began before the hours were shared says from which day they are', (tester) async {
+    await _pump(tester, await _links(shared: true, from: DateTime(2026, 11, 9)), const HeldClassesCard(workspaceId: 'ws-ines', hostWorkspaceId: 'ws-1'));
+    expect(find.text(l10n.partyLinkHoursSince('Nov 9, 2026')), findsOneWidget);
+    expect(find.text(l10n.heldClassesTotal(0, 45)), findsOneWidget);
   });
 
   testWidgets('a host that shares nothing shows nothing on the customer''s record', (tester) async {

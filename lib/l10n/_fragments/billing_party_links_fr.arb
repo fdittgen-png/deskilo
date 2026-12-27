@@ -55,5 +55,13 @@
   "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
   "heldClassesTitle": "Cours donnés pour ce client",
   "heldClassesNone": "Aucun cours donné ce mois-ci.",
-  "heldClassesTotal": "{hours, plural, one{{hours} heure} other{{hours} heures}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} en tout"
+  "heldClassesTotal": "{hours, plural, one{{hours} heure} other{{hours} heures}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} en tout",
+  "partyLinkHoursSince": "Partagées à partir du {date}",
+  "partyLinkHoursDay": "Changer le premier jour",
+  "partyLinkHoursDayAhead": "Ce jour n’est pas encore arrivé. Rien n’a été enregistré.",
+  "partyLinkHoursNoEngagement": "{business} ne lit encore aucune heure : aucun engagement de cet enseignant ne passe par cette entreprise. Ajoutez un engagement avec cette entreprise comme fournisseur.",
+  "partyLinkHoursNoSupplierLink": "{business} ne lit encore aucune heure : le fournisseur de l’engagement de cet enseignant n’est pas lié à cette entreprise. Liez ce fournisseur à l’entreprise.",
+  "partyLinkHoursToEngagements": "Aller aux engagements",
+  "partyLinkHoursToSuppliers": "Ouvrir les fournisseurs",
+  "heldClassesNoEngagement": "Aucune heure de {teacher} : chez ce client, aucun engagement ne passe par votre entreprise. Demandez au client de l’ajouter."
 }

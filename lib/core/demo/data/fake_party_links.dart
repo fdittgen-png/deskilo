@@ -11,6 +11,12 @@ import 'package:deskilo/features/money/domain/party_link.dart';
 import '../demo_table.dart';
 import 'fake_business_links.dart';
 
+/// An engagement of a teacher at a host: the supplier it runs through and its days, the last one excluded.
+typedef FakeTeacherEngagement = ({String supplierId, DateTime from, DateTime? until});
+
+/// A class held, and the supplier of the engagement it was given under; null for a class without such an engagement.
+typedef FakeHeldClass = ({String? supplierId, HeldClass held});
+
 /// The links of teachers and suppliers, in memory; only a supplier's has an opposite.
 class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   FakePartyLinkRepository({
@@ -34,9 +40,12 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   /// The teachers' and suppliers' names, by id: a subject that is not here is unknown.
   final Map<String, String> subjectNames = {};
 
-  /// #4690 step 4 -- the classes a teacher held, by the teacher's id: what a host that shares them lets the teacher's
-  /// business read.
-  List<HeldClass> Function(String practitionerId) classesOf = (_) => const [];
+  /// #4690 step 4 -- the classes a teacher held, by the teacher's id: of these a host that shares them lets the
+  /// teacher's business read those held for it.
+  List<FakeHeldClass> Function(String practitionerId) classesOf = (_) => const [];
+
+  /// The engagements of a teacher that run through a supplier of the host.
+  List<FakeTeacherEngagement> Function(String host, String practitionerId) engagementsOf = (_, _) => const [];
 
   /// A name the [subjectNames] do not hold (the Demo reads its teachers and suppliers as they are).
   String? Function(String subjectId) nameOf = (_) => null;
@@ -90,14 +99,15 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   void seed(String host, PartyLink link) => _links.add((host: host, link: link));
 
   /// A link [host] asked of [targetWorkspaceId] for its teacher or supplier ([kind] as the server writes it), confirmed
-  /// on [on]'s days: the Demo's seed, without the money domain's words.
+  /// on [on]'s days: the Demo's seed, without the money domain's words. With [hoursSharedFrom] a teacher's hours are
+  /// shared from that day on.
   void seedConfirmed({
     required String host,
     required String kind,
     required String subjectId,
     required String targetWorkspaceId,
     required ({DateTime asked, DateTime decided}) on,
-    bool hoursShared = false,
+    DateTime? hoursSharedFrom,
   }) => seed(
     host,
     PartyLink(
@@ -109,7 +119,8 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
       requestedAt: on.asked,
       decidedAt: on.decided,
       business: businesses[targetWorkspaceId] ?? '',
-      hoursShared: hoursShared,
+      hoursShared: hoursSharedFrom != null,
+      hoursSharedFrom: hoursSharedFrom,
     ),
   );
 
@@ -135,8 +146,37 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
     if (!await mayManage(workspaceId, kind)) _refuse(BillingPartyLinkRefusalKind.notAllowed);
     return [
       for (final l in _links.reversed)
-        if (l.host == workspaceId && l.link.kind == kind) l.link.withAutoAccept(autoAcceptOf(l.link.id)),
+        if (l.host == workspaceId && l.link.kind == kind)
+          l.link
+              .withHoursShared(
+                shared: l.link.hoursShared,
+                from: l.link.hoursSharedFrom,
+                missing: _missing(workspaceId, l.link),
+              )
+              .withAutoAccept(autoAcceptOf(l.link.id)),
     ];
+  }
+
+  /// The engagements of the teacher of [link] at [host] whose supplier is the business of the link, by the supplier's
+  /// own confirmed link.
+  List<FakeTeacherEngagement> _engagedThrough(String host, PartyLink link) => [
+    for (final e in engagementsOf(host, link.subjectId))
+      if (_links.any(
+        (l) =>
+            l.host == host &&
+            l.link.kind == PartyLinkKind.supplier &&
+            l.link.subjectId == e.supplierId &&
+            l.link.targetWorkspaceId == link.targetWorkspaceId &&
+            l.link.state == BillingPartyLinkState.confirmed,
+      ))
+        e,
+  ];
+
+  /// What is missing at [host] before an hour of [link] belongs to its business, as the server says it.
+  HoursMissing? _missing(String host, PartyLink link) {
+    if (!link.hoursShared || link.state != BillingPartyLinkState.confirmed) return null;
+    if (_engagedThrough(host, link).isNotEmpty) return null;
+    return engagementsOf(host, link.subjectId).isEmpty ? HoursMissing.engagement : HoursMissing.supplierLink;
   }
 
   @override
@@ -332,7 +372,7 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   }
 
   @override
-  Future<void> shareHours(String linkId, {required bool share}) async {
+  Future<void> shareHours(String linkId, {required bool share, DateTime? from}) async {
     calls.add('shareHours');
     final i = _indexOf(linkId);
     final l = _links[i];
@@ -341,7 +381,11 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
         !await mayManage(l.host, l.link.kind)) {
       _refuse(BillingPartyLinkRefusalKind.unknown);
     }
-    _links[i] = (host: l.host, link: l.link.withHoursShared(shared: share));
+    final now = _clock();
+    final today = DateTime(now.year, now.month, now.day);
+    final since = from ?? l.link.hoursSharedFrom ?? today;
+    if (share && since.isAfter(today)) _refuse(BillingPartyLinkRefusalKind.conflict);
+    _links[i] = (host: l.host, link: l.link.withHoursShared(shared: share, from: since));
   }
 
   @override
@@ -362,11 +406,25 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
         TeacherHours(
           linkId: link.id,
           teacher: _nameOf(link.subjectId) ?? '',
+          sharedFrom: link.hoursSharedFrom,
+          engagementMissing: _missing(hostWorkspaceId, link) != null,
           classes: [
-            for (final c in classesOf(link.subjectId))
-              if (!c.day.isBefore(from) && !c.day.isAfter(to) && !c.endsAt.isAfter(_clock())) c,
+            for (final (:supplierId, held: c) in classesOf(link.subjectId))
+              if (!c.day.isBefore(from) &&
+                  !c.day.isAfter(to) &&
+                  !c.endsAt.isAfter(_clock()) &&
+                  _heldFor(hostWorkspaceId, link, supplierId, c.day))
+                c,
           ],
         ),
     ];
   }
+
+  /// Whether a class of [day] under the engagement through [supplierId] is one the business of [link] reads: inside the
+  /// days of that engagement and not before the day the hours are shared from.
+  bool _heldFor(String host, PartyLink link, String? supplierId, DateTime day) =>
+      !(link.hoursSharedFrom?.isAfter(day) ?? false) &&
+      _engagedThrough(host, link).any(
+        (e) => e.supplierId == supplierId && !day.isBefore(e.from) && (e.until?.isAfter(day) ?? true),
+      );
 }

@@ -39,7 +39,7 @@ import 'data/demo_orders_domain.dart'
         orderDiscountMost,
         partialDeliveryOfBusiness;
 import 'data/demo_record_joinings.dart';
-import 'data/demo_sessions.dart' show demoReadDesk;
+import 'data/demo_sessions.dart' show demoEngagementsNow, demoReadDesk;
 import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
@@ -83,7 +83,7 @@ import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
 import 'seed/demo_feature_choice_seed.dart';
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;
 import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
-import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
+import 'seed/demo_party_link_seed.dart' show demoPartyLinkEngagements, demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
@@ -186,7 +186,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
       demoBusinessLinks(fixture);
-      return demoPartyLinks(fixture, buying.home.suppliers);
+      return demoPartyLinkEngagements(fixture, demoPartyLinks(fixture, buying.home.suppliers), demoEngagementsNow(ref));
     }),
     // the deposits of those quotes, through the same space's money
     quoteDepositPortProvider.overrideWith(

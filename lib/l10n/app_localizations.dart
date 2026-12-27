@@ -39595,6 +39595,12 @@ abstract class AppLocalizations {
   /// **'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.'**
   String get handoverTaxPlaceWarning;
 
+  /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.'**
+  String heldClassesNoEngagement(String teacher);
+
   /// Shown when no class was held in the month chosen.
   ///
   /// In en, this message translates to:
@@ -62994,6 +63000,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
+
+  /// The button that picks another first day for the shared hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the first day'**
+  String get partyLinkHoursDay;
+
+  /// Under the switch that shares a teacher's hours: the first day picked is later than today at the business.
+  ///
+  /// In en, this message translates to:
+  /// **'That day has not come yet. Nothing was saved.'**
+  String get partyLinkHoursDayAhead;
+
+  /// On a teacher's link whose hours are shared: no engagement of the teacher names a supplier, so the business reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.'**
+  String partyLinkHoursNoEngagement(String business);
+
+  /// On a teacher's link whose hours are shared: the supplier in the engagement is not linked with the business, so it reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.'**
+  String partyLinkHoursNoSupplierLink(String business);
+
+  /// Under the switch that shares a teacher's hours, and beside a teacher's classes: the first day whose hours are shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared from {date} on'**
+  String partyLinkHoursSince(String date);
+
+  /// The button that leads from the link to the engagements of the teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the engagements'**
+  String get partyLinkHoursToEngagements;
+
+  /// The button that leads from the link to the suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get partyLinkHoursToSuppliers;
 
   /// Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code.
   ///

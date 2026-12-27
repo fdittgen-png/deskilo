@@ -320,5 +320,57 @@
         "type": "int"
       }
     }
+  },
+  "partyLinkHoursSince": "Shared from {date} on",
+  "@partyLinkHoursSince": {
+    "description": "Under the switch that shares a teacher's hours, and beside a teacher's classes: the first day whose hours are shared.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "partyLinkHoursDay": "Change the first day",
+  "@partyLinkHoursDay": {
+    "description": "The button that picks another first day for the shared hours."
+  },
+  "partyLinkHoursDayAhead": "That day has not come yet. Nothing was saved.",
+  "@partyLinkHoursDayAhead": {
+    "description": "Under the switch that shares a teacher's hours: the first day picked is later than today at the business."
+  },
+  "partyLinkHoursNoEngagement": "{business} reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.",
+  "@partyLinkHoursNoEngagement": {
+    "description": "On a teacher's link whose hours are shared: no engagement of the teacher names a supplier, so the business reads none.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "partyLinkHoursNoSupplierLink": "{business} reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.",
+  "@partyLinkHoursNoSupplierLink": {
+    "description": "On a teacher's link whose hours are shared: the supplier in the engagement is not linked with the business, so it reads none.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "partyLinkHoursToEngagements": "Go to the engagements",
+  "@partyLinkHoursToEngagements": {
+    "description": "The button that leads from the link to the engagements of the teacher."
+  },
+  "partyLinkHoursToSuppliers": "Open the suppliers",
+  "@partyLinkHoursToSuppliers": {
+    "description": "The button that leads from the link to the suppliers."
+  },
+  "heldClassesNoEngagement": "No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.",
+  "@heldClassesNoEngagement": {
+    "description": "Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      }
+    }
   }
 }
