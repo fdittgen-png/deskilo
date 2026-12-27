@@ -91,4 +91,4 @@ Declared states: `not_said`, `own`, `from_around`.
 - `test/features/sessions/session_room_place_field_test.dart`: a meeting room is offered to a class, a chair is not.
 - `test/core/demo/demo_place_links_test.dart`: the same rules in the Demo.
 - `test/features/plan/place_page_test.dart` and `test/app/place_page_ways_test.dart`: the page, what lies inside and above, a
-  line that fails, the forms, and the ways to it.
+  line that fails, the forms, and the ways to it; `test/app/place_till_and_costs_test.dart`: its tills and its costs.
