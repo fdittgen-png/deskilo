@@ -348,9 +348,18 @@
   "@invoiceNewMemberMonth": {
     "description": "Second choice of New invoice: the bill of one month of a member"
   },
-  "invoiceMonthLeftMember": "Diese Person ist kein Mitglied mehr. Ein Monat wird hier nur Mitgliedern berechnet. Ist sie weiterhin Ihr Kunde, schreiben Sie ihr eine Rechnung für Waren oder Leistungen.",
+  "invoiceMonthLeftMember": "Diese Person ist kein Mitglied mehr. Ein Monat wird hier nur bis zum letzten ihrer Mitgliedschaft berechnet: Für alles danach schreiben Sie ihr eine Rechnung für Waren oder Leistungen.",
   "@invoiceMonthLeftMember": {
-    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+    "description": "The bill of a month that began after a person left as a member, when their last day is not known; names the other kind of invoice"
+  },
+  "invoiceMonthLeftMemberUntil": "Diese Person war Mitglied bis {month}. Spätere Monate werden hier nicht berechnet: Für alles danach schreiben Sie ihr eine Rechnung für Waren oder Leistungen.",
+  "@invoiceMonthLeftMemberUntil": {
+    "description": "The bill of a month that began after a person left as a member; names the other kind of invoice. month: the month and year they left, as March 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
   },
   "lineSellsQuestion": "Ware oder Dienstleistung?",
   "@lineSellsQuestion": {

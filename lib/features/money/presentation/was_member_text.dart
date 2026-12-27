@@ -13,8 +13,12 @@ String? wasMemberText(BuildContext context, ({DateTime? until})? wasMember) {
   final l10n = context.l10n;
   final until = wasMember.until;
   if (until == null) return l10n.billingCustomerWasMember;
-  return l10n.billingCustomerWasMemberUntil(personalFormatOf(context).dates(DateShape.monthYear).format(until));
+  return l10n.billingCustomerWasMemberUntil(lastMonthText(context, until));
 }
+
+/// The month of the last day somebody was a member, "March 2026".
+String lastMonthText(BuildContext context, DateTime until) =>
+    personalFormatOf(context).dates(DateShape.monthYear).format(until);
 
 /// [name] of a customer in a choice of one line, with until when they were a member.
 String nameWithWasMember(BuildContext context, String name, ({DateTime? until})? wasMember) =>

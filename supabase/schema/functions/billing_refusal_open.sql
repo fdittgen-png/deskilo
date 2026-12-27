@@ -9,10 +9,10 @@ AS $function$
   select case
     when p_refusal.member_id is null then true
     when p_refusal.kind = 'subscription' then
-      p_refusal.period >= t.this_month and public.member_billable_in(p_refusal.member_id, p_refusal.period, 'subscription')
+      p_refusal.period >= t.this_month and public.billing_month_owed(p_refusal.member_id, p_refusal.period, 'subscription')
       and not public.billing_month_done(p_refusal.member_id, p_refusal.period, 'subscription')
     when p_refusal.kind = 'usage' then
-      p_refusal.period >= t.last_month and public.member_billable_in(p_refusal.member_id, p_refusal.period, 'usage')
+      p_refusal.period >= t.last_month and public.billing_month_owed(p_refusal.member_id, p_refusal.period, 'usage')
       and not public.billing_month_done(p_refusal.member_id, p_refusal.period, 'usage')
     when p_refusal.kind = 'studio_subscription' then
       p_refusal.period >= t.this_month

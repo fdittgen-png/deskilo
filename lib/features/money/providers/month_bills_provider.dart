@@ -27,10 +27,29 @@ final billedChangeProvider = Provider<Object>((ref) => Object(), name: 'billedCh
 /// A bill asked for: the part of the month it is of, the [billedChangeProvider] of that moment, and its answer.
 typedef _KeptBill = ({InvoiceKind kind, Object sign, Future<MonthBill> bill});
 
+/// What a request answered: the bills of whoever it asked for, and who left, null when no answer came.
+typedef _MonthAnswer = ({Map<String, MonthBill> bills, List<LeftMonth>? left});
+
+/// Stands among the unread bills while nobody could say who left and still owes the month.
+const leftUnread = 'left';
+
+/// Who left, as a request for the month named them, with the [billedChangeProvider] of that moment; null people when no
+/// answer came.
+typedef _KeptLeft = ({Object sign, Future<List<LeftMonth>?> people});
+
 /// What [MonthBills] keeps. It starts empty again when the business changes or changes may have been missed; a request
 /// still under way then answers into the one before, which nobody reads any more.
 class MonthBillsKept {
   final Map<String, _KeptBill> _bills = {};
+
+  /// The people of the last [MonthBills.read], members all of them: one who is missing from the next may have left.
+  Set<String> _members = {};
+
+  /// Who left, null until a request named them or once that answer is old.
+  _KeptLeft? _left;
+
+  /// The part of the month that was to be invoiced for each of them when they were last read.
+  final Map<String, InvoiceKind?> _leftParts = {};
   DateTime? _askedAt;
 
   /// When the server was last asked for a bill of the month, null while it never was.
@@ -38,7 +57,7 @@ class MonthBillsKept {
 
   /// Whether a kept bill was asked for under another [billedChangeProvider] than [sign]: something it is made of may
   /// have changed since.
-  bool changedSince(Object sign) => _bills.values.any((b) => b.sign != sign);
+  bool changedSince(Object sign) => _bills.values.any((b) => b.sign != sign) || (_left != null && _left!.sign != sign);
 }
 
 /// The bills of [period] in the business [workspaceId], each kept until another part of the month is left to invoice,
@@ -60,6 +79,8 @@ class MonthBills extends _$MonthBills {
   Future<Map<String, MonthBill>> read(Map<String, InvoiceKind?> left) async {
     final kept = state;
     final missing = <String, InvoiceKind>{};
+    if (!left.keys.toSet().containsAll(kept._members)) kept._left = null;
+    kept._members = left.keys.toSet();
     for (final MapEntry(key: id, value: kind) in left.entries) {
       if (kind == null) {
         kept._bills.remove(id);
@@ -72,15 +93,18 @@ class MonthBills extends _$MonthBills {
       final sign = ref.read(billedChangeProvider);
       final queries = ref.read(invoiceQueriesProvider);
       var before = Future<void>.value();
+      final answers = <Future<_MonthAnswer>>[];
       final ids = missing.keys.toList();
       for (var at = 0; at < ids.length; at += monthPreviewBatch) {
         final batch = {for (final id in ids.skip(at).take(monthPreviewBatch)) id: missing[id]!};
         final answer = before.then((_) => _ask(queries, batch));
         before = answer;
+        answers.add(answer);
         for (final MapEntry(key: id, value: kind) in batch.entries) {
-          kept._bills[id] = (kind: kind, sign: sign, bill: answer.then((bills) => bills[id]!));
+          kept._bills[id] = (kind: kind, sign: sign, bill: answer.then((month) => month.bills[id]!));
         }
       }
+      _keepLeft(sign, answers);
     }
     // Taken before the first wait: a person forgotten meanwhile is still answered here.
     final bills = {
@@ -90,21 +114,63 @@ class MonthBills extends _$MonthBills {
     return {for (final MapEntry(key: id, value: bill) in bills.entries) id: await bill};
   }
 
+  /// Keeps who left as the first of [answers] that came names them: each request names all of them.
+  void _keepLeft(Object sign, List<Future<_MonthAnswer>> answers) {
+    state._leftParts.clear();
+    state._left = (sign: sign, people: Future.wait(answers).then((all) => all.map((a) => a.left).nonNulls.firstOrNull));
+  }
+
+  /// Who left and still owes the month, each with the bill of what [remainingOf] their invoices leaves; null when nobody
+  /// could say. Called after [read], whose request names them too: one of its own is made only when no answer is kept,
+  /// so also for a business without a member, or when an invoice of theirs changed what is left.
+  Future<List<({LeftMonth person, MonthBill bill})>?> readLeft(InvoiceKind? Function(String memberId) remainingOf) async {
+    final kept = state;
+    if (kept._left == null) _askLeft();
+    var people = await kept._left!.people;
+    InvoiceKind? partOf(LeftMonth p) => remainingOfLeft(remainingOf(p.memberId), p.kind);
+    // as for a member: another part of the month than before is a bill that is not known yet
+    bool other(LeftMonth p) =>
+        partOf(p) != null && kept._leftParts.containsKey(p.memberId) && kept._leftParts[p.memberId] != partOf(p);
+    if (people != null && people.any(other)) {
+      _askLeft();
+      people = await kept._left!.people;
+    }
+    if (people == null) return null;
+    return [
+      for (final person in people)
+        if (kept._leftParts[person.memberId] = partOf(person) case final kind?)
+          (person: person, bill: (checked: person.bill != null, line: _lineOf(person.bill, kind))),
+    ];
+  }
+
+  /// One request that asks for nobody by name, so only who left is answered.
+  void _askLeft() {
+    state._askedAt = ref.read(clockProvider).now();
+    _keepLeft(ref.read(billedChangeProvider), [_ask(ref.read(invoiceQueriesProvider), const {})]);
+  }
+
   /// One request for the people of [batch]. Never throws: a failure is an answer too, so it is not repeated behind the
   /// person's back.
-  Future<Map<String, MonthBill>> _ask(InvoiceQueries queries, Map<String, InvoiceKind> batch) async {
+  Future<_MonthAnswer> _ask(InvoiceQueries queries, Map<String, InvoiceKind> batch) async {
     try {
       final month = await queries.previewMonth(workspaceId: workspaceId, period: period, memberIds: [...batch.keys]);
-      if (month.failed.isNotEmpty) {
-        TraceLogger.instance.warn('invoicing', 'overview: ${month.failed.length} of ${batch.length} bills failed');
+      final leftFailed = month.left.where((l) => l.bill == null).length;
+      if (month.failed.isNotEmpty || leftFailed > 0) {
+        TraceLogger.instance.warn(
+          'invoicing',
+          'overview: ${month.failed.length} of ${batch.length} bills failed, and $leftFailed of who left',
+        );
       }
-      return {
-        for (final MapEntry(key: id, value: kind) in batch.entries)
-          id: (checked: !month.failed.contains(id), line: _lineOf(month.bills[id], kind)),
-      };
+      return (
+        bills: {
+          for (final MapEntry(key: id, value: kind) in batch.entries)
+            id: (checked: !month.failed.contains(id), line: _lineOf(month.bills[id], kind)),
+        },
+        left: month.left,
+      );
     } on Object catch (e, st) {
       TraceLogger.instance.warn('invoicing', 'overview: the bills of the month failed', error: e, stackTrace: st);
-      return {for (final id in batch.keys) id: (checked: false, line: null)};
+      return (bills: {for (final id in batch.keys) id: (checked: false, line: null)}, left: null);
     }
   }
 
@@ -119,12 +185,16 @@ class MonthBills extends _$MonthBills {
     );
   }
 
-  /// Drops the bills of [memberIds]: the next [read] asks for them.
-  void forget(Iterable<String> memberIds) => memberIds.forEach(state._bills.remove);
+  /// Drops the bills of [memberIds], members or who left: the next [read] asks for them.
+  void forget(Iterable<String> memberIds) {
+    memberIds.forEach(state._bills.remove);
+    if (!state._members.containsAll(memberIds)) state._left = null;
+  }
 
   /// Drops every bill asked for before the last change.
   void forgetChanged() {
     final sign = ref.read(billedChangeProvider);
     state._bills.removeWhere((_, b) => b.sign != sign);
+    if (state._left?.sign != sign) state._left = null;
   }
 }

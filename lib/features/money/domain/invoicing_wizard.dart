@@ -6,6 +6,7 @@ import '../../../core/text/collation.dart';
 import '../../events/domain/workspace_event.dart';
 import 'billing_rules.dart';
 import 'invoice_balance.dart';
+import 'invoice_queries.dart' show LeftMonth;
 
 /// #827 — the invoicing wizard's pure side: which RUN the calendar
 /// calls for, which PERIOD and invoice KIND it works on, and the plan of
@@ -97,6 +98,13 @@ InvoiceKind? remainingKindOf(Iterable<Invoice> invoices, String memberId, String
   return null;
 }
 
+/// The part of a month that is still to invoice for somebody who left: [remaining] of their invoices, narrowed to what
+/// may be invoiced for them, the whole month or its use alone ([allowed], the server's word).
+InvoiceKind? remainingOfLeft(InvoiceKind? remaining, InvoiceKind allowed) {
+  if (allowed == InvoiceKind.full) return remaining;
+  return remaining == InvoiceKind.full || remaining == allowed ? allowed : null;
+}
+
 /// One customer's line of a month to invoice: what is still to invoice of it, and its amount.
 typedef MonthLine = ({int totalCents, InvoiceKind kind});
 
@@ -147,6 +155,7 @@ class WizardIssueItem {
     required this.lines,
     required this.totalCents,
     this.issued,
+    this.wasMember,
   });
 
   final String memberId;
@@ -158,21 +167,30 @@ class WizardIssueItem {
   /// second issue would be refused by the server, so the row is done.
   final Invoice? issued;
 
+  /// Until when somebody who left was a member, null for a member.
+  final ({DateTime? until})? wasMember;
+
   bool get done => issued != null;
 }
 
 /// The issue plan: every member the previews say has something for the
 /// period, split into done and to do. [previews] maps member id to the
-/// server's preview (ALL kinds); the lines are narrowed to [kind].
+/// server's preview (ALL kinds); the lines are narrowed to [kind]. [left] are the people who left and may still be
+/// invoiced for the period, each with a bill of their own.
 List<WizardIssueItem> issuePlan({
   required Iterable<({String id, String name})> members,
   required Map<String, ({List<InvoiceLine> lines, int totalCents})> previews,
   required List<Invoice> invoices,
   required String period,
   required InvoiceKind kind,
+  Iterable<LeftMonth> left = const [],
 }) {
   final items = <WizardIssueItem>[];
-  for (final member in members) {
+  final people = [
+    for (final m in members) (id: m.id, name: m.name, bill: previews[m.id], wasMember: null),
+    for (final l in left) (id: l.memberId, name: l.name, bill: l.bill, wasMember: (until: l.until)),
+  ];
+  for (final member in people) {
     final issued = invoices
         .where((i) =>
             i.memberId == member.id &&
@@ -184,7 +202,7 @@ List<WizardIssueItem> issuePlan({
                 i.kind == InvoiceKind.full ||
                 i.kind == InvoiceKind.unknown))
         .firstOrNull;
-    final preview = previews[member.id];
+    final preview = member.bill;
     final lines = [
       for (final l in preview?.lines ?? const <InvoiceLine>[])
         if (lineBelongsTo(l, kind)) l,
@@ -196,6 +214,7 @@ List<WizardIssueItem> issuePlan({
       lines: lines,
       totalCents: lines.fold(0, (s, l) => s + l.amountCents),
       issued: issued,
+      wasMember: member.wasMember,
     ));
   }
   return items..sort((a, b) => compareNames(a.memberName, b.memberName));

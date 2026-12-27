@@ -14,7 +14,15 @@ typedef InvoicePreview = ({List<InvoiceLine> lines, int totalCents});
 
 /// The bills of a month for the people asked together: [bills] by member id, of whoever has something in the month, and
 /// [failed], the people whose bill could not be computed or read. Whoever is in neither has nothing in the month.
-typedef MonthPreviews = ({Map<String, InvoicePreview> bills, Set<String> failed});
+///
+/// [left] names who left and may still be invoiced for the month, whoever was asked for: a list of the members of today
+/// does not hold them. A server from before names nobody.
+typedef MonthPreviews = ({Map<String, InvoicePreview> bills, Set<String> failed, List<LeftMonth> left});
+
+/// The month of somebody who left and may still be invoiced for it: the [name] an invoice of theirs carries, their last
+/// day ([until], null when it is not known), the part that may be invoiced ([kind], the use alone where the fee may
+/// not), and the [bill], null when it could not be computed or read.
+typedef LeftMonth = ({String memberId, String name, DateTime? until, InvoiceKind kind, InvoicePreview? bill});
 
 /// How many people one [InvoiceQueries.previewMonth] asks for: enough for a small business in one request, few enough
 /// that the request of a large one ends within the server's time limit.

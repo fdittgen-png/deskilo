@@ -15,7 +15,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/trace/trace_logger.dart';
-import '../domain/invoice_queries.dart' show InvoicePreview, MonthPreviews;
+import '../domain/invoice_queries.dart' show InvoicePreview, LeftMonth, MonthPreviews;
 
 const _context = 'preview_invoice';
 
@@ -75,18 +75,39 @@ MonthPreviews decodeMonthPreviews(Object? raw) {
   for (final item in members) {
     final member = JsonReader.of(item, context: '$context.members');
     final id = member.string('member_id');
-    if (member.raw('failed') == true) {
-      failed.add(id);
-      continue;
-    }
-    try {
-      bills[id] = decodeInvoicePreview(item);
-    } on JsonShapeException catch (e, st) {
-      TraceLogger.instance.warn('invoicing', 'a bill of the month cannot be read', error: e, stackTrace: st);
+    if (_billOf(member, item) case final bill?) {
+      bills[id] = bill;
+    } else {
       failed.add(id);
     }
   }
-  return (bills: bills, failed: failed);
+  // a server from before answers no "left": nobody is named, and the members are read as ever
+  final answer = JsonReader.of(raw, context: context);
+  final gone = answer.raw('left') == null ? const <Object?>[] : answer.requiredList('left');
+  return (bills: bills, failed: failed, left: [for (final item in gone) _decodeLeft(item, '$context.left')]);
+}
+
+/// The bill of [person] in [item], null when the server could not compute it or this app cannot read it.
+InvoicePreview? _billOf(JsonReader person, Object? item) {
+  if (person.isTrue('failed')) return null;
+  try {
+    return decodeInvoicePreview(item);
+  } on JsonShapeException catch (e, st) {
+    TraceLogger.instance.warn('invoicing', 'a bill of the month cannot be read', error: e, stackTrace: st);
+    return null;
+  }
+}
+
+/// Somebody who left, as the month names them.
+LeftMonth _decodeLeft(Object? item, String context) {
+  final person = JsonReader.of(item, context: context);
+  return (
+    memberId: person.string('member_id'),
+    name: person.stringOr('name'),
+    until: person.dateTimeOrNull('until'),
+    kind: InvoiceKind.fromWire(person.string('kind')),
+    bill: _billOf(person, item),
+  );
 }
 
 InvoiceLine _decodeLine(JsonReader line) => InvoiceLine(

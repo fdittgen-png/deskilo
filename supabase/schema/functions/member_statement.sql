@@ -138,7 +138,9 @@ begin
     if (public.member_frozen_terms(v_member.id, v_month_first)).id is not null then
       v_base := (public.member_frozen_terms(v_member.id, v_month_first)).fee_cents;
     end if;
-  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status) then
+  elsif public.member_paused_on(v_member.id, v_month_first, v_member.status)
+        -- nobody owes a fee for a month that began after they left
+        or (v_member.status not in ('active', 'paused') and public.member_gone_in_month(v_member.id, v_month_first)) then
     v_base := 0;
   end if;
 

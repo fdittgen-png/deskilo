@@ -60,7 +60,7 @@ class _Business {
 
 /// The customer [id], here since [joined], active or in a pause.
 DemoBilledCustomer _member(String id, {bool paused = false, DateTime? joined}) =>
-    (id: id, joinedAt: joined ?? DateTime(2026), active: !paused, paused: paused);
+    (id: id, joinedAt: joined ?? DateTime(2026), billable: (_, kind) => kind == InvoiceKind.usage || !paused);
 
 void main() {
   test('every month of three years comes up once, on its day or on the first day after five left out', () {

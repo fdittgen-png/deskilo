@@ -7738,6 +7738,10 @@
   "@demoNameSize": {
     "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameStudioCupboard": "Armario del estudio",
+  "@demoNameStudioCupboard": {
+    "description": "The Demo: the name of a storage place, the cupboard in the yoga studio"
+  },
   "demoNameSyrup": "Jarabe",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
@@ -15217,9 +15221,18 @@
   "invoiceMonthIssued": "Emitida",
   "invoiceMonthIssuing": "Emitiendo…",
   "invoiceMonthLeaveBlocked": "La emisión está en curso. Espere a que termine.",
-  "invoiceMonthLeftMember": "Esta persona ya no es miembro. Aquí solo se factura el mes de los miembros. Si sigue siendo cliente suyo, hágale una factura de bienes o servicios.",
+  "invoiceMonthLeftMember": "Esta persona ya no es miembro. Aquí un mes solo se factura hasta el último en que lo fue: para lo posterior, hágale una factura de bienes o servicios.",
   "@invoiceMonthLeftMember": {
-    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+    "description": "The bill of a month that began after a person left as a member, when their last day is not known; names the other kind of invoice"
+  },
+  "invoiceMonthLeftMemberUntil": "Esta persona era miembro hasta {month}. Los meses posteriores no se facturan aquí: para lo posterior, hágale una factura de bienes o servicios.",
+  "@invoiceMonthLeftMemberUntil": {
+    "description": "The bill of a month that began after a person left as a member; names the other kind of invoice. month: the month and year they left, as March 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
   },
   "invoiceMonthNeedsFix": "Hay que completarlo",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 por completar} other{{count} por completar}}",
@@ -23725,6 +23738,7 @@
   },
   "purchaseOrderLine": "Línea {n}",
   "purchaseOrderLineReceived": "{description}: {received} de {ordered} recibidos",
+  "purchaseOrderLineSayWhich": "Indique en el texto qué talla desea: el proveedor tiene un código para cada una",
   "purchaseOrderMailInvalid": "Una dirección de remitente, un nombre sin < > ni comillas y, la primera vez, la clave de API",
   "purchaseOrderMailKey": "Clave de API de Resend",
   "purchaseOrderMailKeyKept": "Hay una clave guardada. Déjelo vacío para conservarla; nunca se vuelve a mostrar.",
@@ -28664,7 +28678,7 @@
   "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
   "searchWordsFunctionStandaloneInvoicing": "margen por proyecto, horas por proyecto, rentabilidad de proyectos",
-  "searchWordsFunctionStockManagement": "inventario, almacén, productos",
+  "searchWordsFunctionStockManagement": "inventario, almacén, productos, armario, trastero",
   "searchWordsFunctionStockRecipes": "receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionSubscriptionInvoices": "recurrente, cada mes, mensual",
@@ -29969,7 +29983,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.",
+  "sessionRoomPlaceNotice": "Una sala de clases es una oficina, una mesa, una planta entera o una sala de reuniones, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },
@@ -34041,6 +34055,36 @@
   "stockPlaceRoleNone": "Sin indicar",
   "stockPlaceRolePicking": "Picking (zona de venta)",
   "stockPlaceRoleReserve": "Reserva (excedente)",
+  "stockPlaceStands": "Dónde está",
+  "@stockPlaceStands": {
+    "description": "The storage place editor and the list of storage places: the room, floor or site a storage place stands in"
+  },
+  "stockPlaceStandsHidden": "En un lugar al que usted no tiene acceso",
+  "@stockPlaceStandsHidden": {
+    "description": "The storage place editor and the list of storage places: the storage place stands in a room or on a floor this member may not see"
+  },
+  "stockPlaceStandsNone": "Sin indicar",
+  "@stockPlaceStandsNone": {
+    "description": "The storage place editor: no room, floor or site is chosen"
+  },
+  "stockPlaceStandsSuggest": "Está aquí: {place}",
+  "@stockPlaceStandsSuggest": {
+    "description": "The storage place editor: a button that links the storage place to the place of the floor plan with the same name. place is a path such as Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stockPlaceStandsTaken": "Como la ubicación que lo contiene: {place}",
+  "@stockPlaceStandsTaken": {
+    "description": "The storage place editor, under the field: the storage place says nothing itself and is where the storage place around it stands. place is a path such as Main site › Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "stockPlaceVirtual": "Llevada por el sistema",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"
@@ -34470,6 +34514,18 @@
     "description": "#4170 transfers and take-out: a label or message"
   },
   "stockReasonSiteUnknown": "Elija una sede de esta empresa.",
+  "stockReasonStandsAgain": "Vuelva a elegir dónde está.",
+  "@stockReasonStandsAgain": {
+    "description": "Why a storage place was not saved: where it stands was sent incompletely"
+  },
+  "stockReasonStandsSiteInside": "Solo una ubicación que no está dentro de otra puede estar en una sede entera. Elija una planta, una sala o una mesa.",
+  "@stockReasonStandsSiteInside": {
+    "description": "Why a storage place was not saved: only one that is inside no other may stand at a whole site"
+  },
+  "stockReasonStandsUnknown": "El lugar donde está no figura en el plano. Elija otro.",
+  "@stockReasonStandsUnknown": {
+    "description": "Why a storage place was not saved: the room or floor it stands in is not on the plan"
+  },
   "stockReasonStockOnHand": "Hay existencias: sáquelas primero.",
   "@stockReasonStockOnHand": {
     "description": "#4169 the stock editors: a text under a field the server refused"

@@ -4117,6 +4117,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 
 - **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre. Desde entonces la tarjeta dice si los dos documentos coinciden: vea [Cuando cambia un pedido compartido](help:user.money.orders.changes).
 - **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
+- **Un artículo, varias tallas.** Cuando el proveedor tiene un código para cada talla y ninguno para el artículo, su pedido no indica ningún código. La línea le pide entonces que diga la talla en el texto; si usted es el proveedor, una línea cuyo artículo tiene varias tallas espera en su borrador hasta que haya elegido una.
 - **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
 
@@ -4185,6 +4186,7 @@ Un proveedor vinculado indica qué día envía su pedido y qué ha enviado ya. U
 - **Nada ocurre por sí solo.** Lo que indica el proveedor no cambia ni su pedido ni sus existencias.
 - **Cuando todo ha llegado.** Las entregas siguen en el pedido, ahora en **Lo que se envió**.
 - **Mercancía devuelta.** La entrega con la que llegó dice cuánto se devolvió.
+- **Mercancías rechazadas.** Lo que usted rechazó y el proveedor recogió cuenta una sola vez: cuando envía más, usted lo lee todo como en camino.
 - **Cuando el proveedor es usted.** Abra el pedido en [Pedidos de clientes](app:/money/orders), elija **Fijar las fechas de envío** e introduzca cada entrega con **Entregar**. **Transportista y número de seguimiento**, en la entrega, recoge el número cuando lo tenga. El cliente vinculado lee las tres cosas, y los formularios lo dicen con su nombre.
 - **En la demo,** con la mirada de **Propietario**, el pedido de compra cuyo número termina en 0009 tiene en camino tres de cinco rodillos de espuma («Foam roller»).
 
@@ -4378,6 +4380,8 @@ Quiere decir dónde se guarda cada cosa, para que la recepción, el recuento y l
 Abra **Existencias → Configuración → Ubicaciones**. Una ubicación tiene un nivel: **Sede** (una sucursal o un depósito central), **Zona** (sala de ventas, trastienda, patio), **Pasillo**, **Módulo** y **Estante** o **Cajón**. Una ubicación va solo bajo el nivel inmediatamente superior: una zona bajo una sede, un pasillo bajo una zona, un módulo bajo un pasillo, un estante bajo un módulo. Un mostrador, una cocina, un vehículo, una máquina o una casilla se coloca donde sea. Un almacén creado antes de los niveles cuenta como sede.
 
 Cada ubicación tiene una **dirección**, escrita con los códigos de sus superiores: `MAIN-SALES-A03-B02-S4` es la tienda principal, la sala de ventas, el pasillo 3, el módulo 2, el estante 4. El código de una ubicación solo debe diferir de sus vecinos bajo la misma superior, así que cada módulo puede tener su estante `S4`. Si cambia el nombre de una ubicación, las direcciones de debajo lo siguen. Escriba parte de una dirección, un nombre o un código de barras en la búsqueda para encontrar una ubicación. Una ubicación se lee por su dirección dondequiera que aparezca: en las existencias, los movimientos, el recorrido de un traslado y las ubicaciones que ofrece un movimiento. **Imprimir etiquetas** crea un PDF de las ubicaciones mostradas, una etiqueta cada una: la dirección en grande, el nombre debajo y un código de barras (el de la ubicación, si no su dirección) que un escaneo vuelve a encontrar.
+
+**Dónde está** indica en qué parte del edificio está una ubicación: una planta, una sala o una mesa de su plano, por ejemplo el armario del estudio. Una ubicación que no está dentro de otra también puede estar en una sede entera. Una ubicación dentro de otra está donde esté esa, hasta que elija un lugar para ella. Si un lugar del plano tiene el mismo nombre, el formulario lo propone y basta un toque. La lista muestra dónde está cada ubicación. Esto no mueve mercancía ni da ningún derecho a nadie. A una empresa sin plano no se le pregunta.
 
 **Conviene saber**
 - Una sede indica si **recibe de proveedores**; desactivado, la mercancía llega solo por traslado desde otra sede.
@@ -5743,6 +5747,7 @@ Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en 
 - La tarjeta aparece cuando la función **Clases y citas** está activa y puede gestionar los servicios.
 - Dos salas en uso nunca comparten nombre. Una sala nunca se borra: retírela y recupérela desde la lista de retiradas.
 - El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera. Elija uno de la lista o cree otro con **Nuevo tipo**; dos formas de escribir la misma palabra son un solo tipo.
+- **Esta sala es un espacio** indica qué planta, sala, mesa o **Sala de reuniones** de su plano es; una clase en ella y una reserva de ese lugar no se solapan nunca.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners)
 
@@ -7402,6 +7407,7 @@ Alguien deja su espacio. Usted termina su membresía y decide si le sigue factur
 
 **Conviene saber**
 
+- **El último mes todavía se factura.** A quien se va se le factura el mes de su último día: la tarifa que tenía el primer día de ese mes, por el mes entero, y el uso tal como se reservó. Quien se va el día uno de un mes debe ese mes; quien estaba en pausa el día uno debe solo el uso. Los meses posteriores no se facturan. Terminado el mes, la persona aparece en [Facturar el mes](help:user.invoicing.month) hasta que se factura; si faltan datos, la lista lo dice.
 - Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 - La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
 - Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.
@@ -8959,6 +8965,7 @@ El mes que acaba de terminar tiene clientes por facturar, y los factura de una v
 - Un mes cuyos abonos superan sus cargos emite una nota de crédito: la empresa la debe, y espera en **Pagar reembolsos**.
 - Un dato que falta a su empresa se dice una sola vez, arriba, con un solo **Completar**; no se emite nada mientras falte.
 - Lo que no se hizo queda en **Pendiente**, y **Reintentar para estas** lo intenta de nuevo sin emitir nada dos veces.
+- Quien se fue también aparece en la lista, con «Era miembro hasta» y el mes, hasta que se factura su último mes. Qué se factura por él: [Termine una membresía](help:user.members.leaving).
 - **Ver la proforma** muestra la factura de un cliente antes de que exista.
 
 **Véase también:** [La pantalla de Facturación](help:user.invoicing.hub) · [Pagar una nota de crédito](help:user.invoicing.refunds)
@@ -8982,6 +8989,7 @@ Factura un mes a un miembro.
 
 - Las facturas se derivan de datos registrados y no se pueden componer a mano. La línea final es el **Saldo**.
 - Un mes solo se puede facturar una vez por miembro, y un mes aún en curso le avisa de que las partidas pueden cambiar.
+- Puede elegir a quien se fue para los meses en que era miembro. Los meses posteriores no se facturan aquí: hágale una [factura de bienes o servicios](help:user.money.invoices.standalone).
 - Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá).
 - En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
 - Una factura emitida está firmada y es inmutable.

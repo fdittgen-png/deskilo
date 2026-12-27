@@ -3186,6 +3186,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ul>
 <li><strong>Quando è accettato.</strong> L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con <strong>Creare l'ordine</strong>, come sempre. Da quel momento la scheda dice se i due documenti concordano: veda <a href="#user.money.orders.changes">Quando cambia un ordine condiviso</a>.</li>
 <li><strong>Quando torna indietro.</strong> Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con <strong>Invia di nuovo</strong>.</li>
+<li><strong>Un articolo, più taglie.</strong> Quando il fornitore ha un codice per ogni taglia e nessuno per l’articolo, il Suo ordine non indica alcun codice. La riga Le chiede allora di indicare la taglia nel testo; se Lei è il fornitore, una riga il cui articolo ha più taglie attende nella Sua bozza finché non ne ha scelta una.</li>
 <li><strong>Importi netti.</strong> Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.</li>
 <li><strong>Quando il collegamento termina,</strong> i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.</li>
 </ul>
@@ -3235,6 +3236,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li><strong>Nulla avviene da solo.</strong> Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.</li>
 <li><strong>Quando tutto è arrivato.</strong> Le consegne restano sull’ordine, ora in <strong>Quanto è stato spedito</strong>.</li>
 <li><strong>Merce rispedita.</strong> La consegna con cui è arrivata dice quanto ne è stato rispedito.</li>
+<li><strong>Merci rifiutate.</strong> Ciò che Lei ha rifiutato e il fornitore ha ripreso conta una sola volta: quando ne invia altre, Lei le legge tutte come in arrivo.</li>
 <li><strong>Quando il fornitore è Lei.</strong> Apra l’ordine in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/orders">Ordini clienti</a>, scelga <strong>Fissa le date di spedizione</strong> e inserisca ogni consegna con <strong>Consegnare</strong>. <strong>Corriere e codice di tracciamento</strong>, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.</li>
 <li><strong>Nella demo,</strong> con lo sguardo di <strong>Proprietario</strong>, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).</li>
 </ul>
@@ -3354,6 +3356,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-stock-opening.it.b4cc9279a.jpg" alt="Magazzino"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Magazzino">⤢</button></figure></div></article><article class="section no-media" id="user.money.stock.places" data-roles="admin owner"><header><h3>Ubicazioni e indirizzi <a class="permalink" href="#user.money.stock.places" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Lei vuole indicare dove si tiene ogni cosa, perché ricevimento, conteggio e prelievo sappiano dove andare.</p>
 <p>Apra <strong>Magazzino → Configurazione → Ubicazioni</strong>. Un’ubicazione ha un livello: <strong>Sede</strong> (una filiale o un deposito centrale), <strong>Zona</strong> (area di vendita, retro, cortile), <strong>Corsia</strong>, <strong>Campata</strong> e <strong>Scaffale</strong> o <strong>Cassetto</strong>. Un’ubicazione sta solo sotto il livello immediatamente superiore: una zona sotto una sede, una corsia sotto una zona, una campata sotto una corsia, uno scaffale sotto una campata. Un banco, una cucina, un veicolo, una macchina o uno slot si colloca ovunque. Un magazzino creato prima dei livelli conta come sede.</p>
 <p>Ogni ubicazione ha un <strong>indirizzo</strong>, scritto con i codici dei suoi livelli superiori: <code>MAIN-SALES-A03-B02-S4</code> è il negozio principale, l’area di vendita, la corsia 3, la campata 2, lo scaffale 4. Il codice di un’ubicazione deve solo differire da quelli accanto sotto lo stesso livello superiore, quindi ogni campata può avere il proprio scaffale <code>S4</code>. Se rinomina un’ubicazione, gli indirizzi sotto di esso lo seguono. Digiti una parte di un indirizzo, un nome o un codice a barre nella ricerca per trovare un’ubicazione. Un’ubicazione si legge con il suo indirizzo ovunque compaia: nel magazzino, nei movimenti, nel percorso di un trasferimento e nelle ubicazioni che un movimento propone. <strong>Stampa le etichette</strong> crea un PDF delle ubicazioni mostrate, un’etichetta ciascuna: l’indirizzo in grande, il nome sotto e un codice a barre (quello dell’ubicazione, altrimenti il suo indirizzo) che una scansione ritrova.</p>
+<p><strong>Dove si trova</strong> indica in quale parte dell’edificio è un’ubicazione: un piano, una sala o un tavolo della sua pianta, per esempio l’armadio dello studio. Un’ubicazione che non è dentro un’altra può trovarsi anche in una sede intera. Un’ubicazione dentro un’altra si trova dove si trova quella, finché non ne sceglie una per lei. Se un luogo della pianta ha lo stesso nome, il modulo lo propone e basta un tocco. L’elenco mostra dove si trova ogni ubicazione. Questo non sposta merce e non dà diritti a nessuno. A un’azienda senza pianta non viene chiesto.</p>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Una sede indica se <strong>riceve dai fornitori</strong>; disattivato, la merce vi arriva solo per trasferimento da un’altra sede.</li>
@@ -4298,6 +4301,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>La scheda compare quando la funzione <strong>Lezioni e appuntamenti</strong> è attiva e può gestire i servizi.</li>
 <li>Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.</li>
 <li>Il <strong>Tipo di sala</strong> si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con <strong>Nuovo tipo</strong>; due grafie della stessa parola sono un solo tipo.</li>
+<li><strong>Questa sala è uno spazio</strong> indica quale piano, sala, tavolo o <strong>Sala riunioni</strong> della sua pianta è; una lezione al suo interno e una prenotazione di quel luogo non si sovrappongono mai.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.sessions.practitioners">Professionisti</a></p>
 </div></article><article class="section no-media" id="user.sessions.practitioners" data-roles="admin owner"><header><h3>Professionisti <a class="permalink" href="#user.sessions.practitioners" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.</p>
@@ -5523,6 +5527,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
+<li><strong>L'ultimo mese si fattura ancora.</strong> A chi se ne va si fattura il mese del suo ultimo giorno: il piano che aveva il primo giorno di quel mese, per il mese intero, e l'uso come prenotato. Chi se ne va il primo di un mese deve quel mese; chi era in pausa il primo deve solo l'uso. I mesi successivi non si fatturano. Finito il mese, la persona compare in <a href="#user.invoicing.month">Fatturare il mese</a> finché non è fatturato; se mancano dati, l'elenco lo dice.</li>
 <li>Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda <a href="#user.members.roles-here">Ruoli qui</a>.</li>
 <li>La domanda compare quando <strong>Clienti fatturati</strong> è attivo e Lei può gestire sia i membri sia i clienti fatturati. Chi è già cliente lo resta, e l'attività lo dice. Un cliente non ha accesso allo spazio e non può prenotare nulla.</li>
 <li>Se il Suo spazio vuole la conferma di un validatore, la persona resta membro fino alla decisione. La Sua scelta attende con la richiesta; se la richiesta viene rifiutata, decade.</li>
@@ -6632,6 +6637,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Un mese i cui accrediti superano gli addebiti emette una nota di credito: l'attività la deve, e attende in <strong>Pagare i rimborsi</strong>.</li>
 <li>Un dato che manca alla sua attività è detto una sola volta, in alto, con un solo <strong>Completa</strong>; non si emette niente finché manca.</li>
 <li>Ciò che non è stato fatto resta in <strong>Da fare</strong>, e <strong>Riprova per queste</strong> riprova senza emettere niente due volte.</li>
+<li>Anche chi se n'è andato compare nell'elenco, con «Era membro fino a» e il mese, finché il suo ultimo mese non è fatturato. Che cosa si fattura per quel mese: <a href="#user.members.leaving">Terminare un'iscrizione</a>.</li>
 <li><strong>Vedi la proforma</strong> mostra la fattura di un cliente prima che esista.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.invoicing.hub">La schermata Fatturazione</a> · <a href="#user.invoicing.refunds">Pagare una nota di credito</a></p>
@@ -6648,6 +6654,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ul>
 <li>Le fatture derivano dai dati rilevati e non si possono comporre a mano. L'ultima riga è il <strong>Saldo</strong>.</li>
 <li>Un mese si può fatturare una sola volta per membro e un mese ancora in corso Le segnala che le posizioni potrebbero cambiare.</li>
+<li>Può scegliere chi se n'è andato per i mesi in cui era membro. I mesi successivi non si fatturano qui: gli scriva una <a href="#user.money.invoices.standalone">fattura per beni o servizi</a>.</li>
 <li>Se manca un dato obbligatorio, <strong>Completi questi dati prima dell'emissione</strong> lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere uno Stato membro dell'Unione europea, il Regno Unito, la Svizzera o il Canada).</li>
 <li>In questa versione l'emissione nell'app è disponibile per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).</li>
 <li>Una fattura emessa è firmata e immutabile.</li>

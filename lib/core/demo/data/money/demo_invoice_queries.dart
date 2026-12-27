@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../seed/demo_frozen_capacity.dart';
+import '../demo_member_months.dart' show DemoLeftMonth;
 import '../demo_money.dart';
 import 'demo_book_matches.dart' show demoInvoiceInstalments;
 import 'demo_buyers.dart';
@@ -141,7 +142,9 @@ class DemoInvoiceQueries implements InvoiceQueries {
     );
   }
 
-  /// The bills one by one, as [previewInvoice] derives them: whoever has no line is left out, as the server does.
+  /// The bills one by one, as [previewInvoice] derives them: whoever has no line is left out, as the server does. Whoever left
+  /// and may still be invoiced for the month is named beside the members, whether asked for or not; a test fake without members
+  /// of its own names nobody.
   @override
   Future<MonthPreviews> previewMonth({
     required String workspaceId,
@@ -149,11 +152,19 @@ class DemoInvoiceQueries implements InvoiceQueries {
     required List<String> memberIds,
   }) async {
     final bills = <String, InvoicePreview>{};
+    final months = _m.accountQueries.statementSource?.months;
     for (final id in memberIds) {
+      if (!(months?.billableIn(id, period, InvoiceKind.usage) ?? true)) continue;
       final bill = await previewInvoice(workspaceId: workspaceId, memberId: id, period: period);
       if (bill.lines.isNotEmpty) bills[id] = bill;
     }
-    return (bills: bills, failed: const <String>{});
+    final left = <LeftMonth>[];
+    for (final p in months?.leftIn(period) ?? const <DemoLeftMonth>[]) {
+      final bill = await previewInvoice(workspaceId: workspaceId, memberId: p.memberId, period: period);
+      if (bill.lines.isEmpty) continue;
+      left.add((memberId: p.memberId, name: p.name, until: p.until, kind: p.kind, bill: bill));
+    }
+    return (bills: bills, failed: const <String>{}, left: left);
   }
 
   @override

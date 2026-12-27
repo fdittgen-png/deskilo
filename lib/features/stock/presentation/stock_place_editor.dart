@@ -2,7 +2,7 @@
 //
 // #4169 (B1) -- the places of the business: a list of what is kept (the
 // system's own places shown, not editable) and one editor for a place: its
-// kind, code, name, barcode, the place it is inside and whether it is in use.
+// kind, code, name, barcode, the place it is inside, where it stands and whether it is in use.
 // A save names the revision it read; a refusal says why under the place.
 import 'dart:async';
 
@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/places/plan_places.dart' show PlaceKind, PlaceRef;
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
@@ -20,6 +21,7 @@ import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_vocabularies.dart';
 import 'stock_config_text.dart';
+import 'stock_place_stands_field.dart';
 
 /// The kind of a place in the reader's language; a kind of a newer server is said in words too, never by its code.
 String stockPlaceKindLabel(AppLocalizations l10n, String kind) => switch (StockPlaceKind.of(kind)) {
@@ -73,6 +75,8 @@ class _PlaceDraft {
       active = place?.active ?? true,
       receives = place?.receivesFromSuppliers ?? true,
       role = place?.pickRole,
+      stands = place?.ownStanding?.place,
+      standsHidden = place?.ownStanding != null && place?.ownStanding?.place == null,
       all = [
         for (final p in all)
           if (!p.virtual && p.id != place?.id) p,
@@ -80,6 +84,9 @@ class _PlaceDraft {
 
   final StockPlaceConfig? place;
   final FormControllers fields;
+
+  /// The name as it is typed, which the place of the plan with the same name is looked up by.
+  TextEditingController get nameField => fields['name'];
   final List<StockPlaceConfig> all;
 
   /// One per editor: a retry of the same save answers once.
@@ -89,6 +96,23 @@ class _PlaceDraft {
   bool active;
   bool receives;
   String? role;
+
+  /// Where the place says that it stands.
+  PlaceRef? stands;
+
+  /// Whether it keeps a link to a place that is not open to this member: the save leaves such a link as it is.
+  bool standsHidden;
+
+  /// Whether the place is inside no other.
+  bool get isRoot => isSite || parent == null;
+
+  /// Where the place it is inside stands.
+  StockPlaceStanding? get around => isRoot ? null : all.where((p) => p.id == parent).firstOrNull?.standing;
+
+  /// Takes a whole site off a place that was put into another one: only a place on its own stands at a site.
+  void _settleStands() {
+    if (!isRoot && stands?.kind == PlaceKind.site.name) stands = null;
+  }
 
   /// What the kind says: a site is a root, a place of a level sits under the level above it.
   List<StockPlaceConfig> get parents => stockParentChoices(kind, all);
@@ -120,6 +144,7 @@ class _PlaceDraft {
             active: active,
             receivesFromSuppliers: !isSite || receives,
             pickRole: isSite ? null : role,
+            stands: standsHidden ? null : (place: stands),
           ),
           requestId: requestId,
           placeId: place?.id,
@@ -145,6 +170,7 @@ class _PlaceDraft {
           kind = v ?? kind;
           // the parent must be of the level above the new kind
           if (parent != null && !parents.any((p) => p.id == parent)) parent = null;
+          _settleStands();
           refresh();
         },
       ),
@@ -158,7 +184,7 @@ class _PlaceDraft {
       const FormGap(),
       AppTextField(
         key: const ValueKey('stock-place-name'),
-        controller: fields['name'],
+        controller: nameField,
         fieldKey: 'name',
         label: l10n.stockPlaceName,
       ),
@@ -178,6 +204,20 @@ class _PlaceDraft {
         items: [(null, l10n.stockPlaceNoParent), for (final p in parents) (p.id, stockPlaceCodeTitle(p))],
         onChanged: (v) {
           parent = v;
+          _settleStands();
+          refresh();
+        },
+      ),
+      StockPlaceStandsField(
+        key: const ValueKey('stock-place-stands-field'),
+        name: nameField,
+        chosen: stands,
+        hidden: standsHidden,
+        root: isRoot,
+        around: around,
+        onChanged: (v) {
+          stands = v;
+          standsHidden = false;
           refresh();
         },
       ),

@@ -139,5 +139,9 @@
   "demoNameBlue": "Blau",
   "@demoNameBlue": {
     "description": "#4819 a value of the Demo's colour dimension in the Demo's data, in the language the Demo was entered in"
+  },
+  "demoNameStudioCupboard": "Studioschrank",
+  "@demoNameStudioCupboard": {
+    "description": "The Demo: the name of a storage place, the cupboard in the yoga studio"
   }
 }

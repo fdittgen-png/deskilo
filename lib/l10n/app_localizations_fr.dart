@@ -15530,6 +15530,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameSize => 'Taille';
 
   @override
+  String get demoNameStudioCupboard => 'Placard du studio';
+
+  @override
   String get demoNameSyrup => 'Sirop';
 
   @override
@@ -29367,7 +29370,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceMonthLeftMember =>
-      'Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.';
+      'Cette personne n’est plus membre. Ici, un mois n’est facturé que jusqu’au dernier où elle était membre : pour la suite, faites-lui une facture de biens ou de services.';
+
+  @override
+  String invoiceMonthLeftMemberUntil(String month) {
+    return 'Cette personne était membre jusqu’en $month. Les mois suivants ne sont pas facturés ici : pour la suite, faites-lui une facture de biens ou de services.';
+  }
 
   @override
   String get invoiceMonthNeedsFix => 'À compléter';
@@ -46942,6 +46950,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get purchaseOrderLineSayWhich =>
+      'Précisez dans le texte la taille souhaitée : le fournisseur a un code pour chacune';
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API';
 
@@ -55569,7 +55581,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventaire, entrepôt, produits';
+      'inventaire, entrepôt, produits, placard, réserve';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58564,7 +58576,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d\'un espace au-dessus ou à l\'intérieur, ne se chevauchent jamais.';
+      'Une salle de cours est un bureau, une table, un étage entier ou une salle de réunion, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d\'un espace au-dessus ou à l\'intérieur, ne se chevauchent jamais.';
 
   @override
   String get sessionRoomPlanClass => 'Planifier un cours ici';
@@ -67017,6 +67029,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockPlaceRoleReserve => 'Réserve (surstock)';
 
   @override
+  String get stockPlaceStands => 'Où il se trouve';
+
+  @override
+  String get stockPlaceStandsHidden =>
+      'Dans un lieu qui ne vous est pas ouvert';
+
+  @override
+  String get stockPlaceStandsNone => 'Non précisé';
+
+  @override
+  String stockPlaceStandsSuggest(String place) {
+    return 'Il se trouve ici : $place';
+  }
+
+  @override
+  String stockPlaceStandsTaken(String place) {
+    return 'Comme l’emplacement qui le contient : $place';
+  }
+
+  @override
   String get stockPlaceVirtual => 'Tenu par le système';
 
   @override
@@ -67563,6 +67595,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockReasonSiteUnknown =>
       'Choisissez un site de cette entreprise.';
+
+  @override
+  String get stockReasonStandsAgain => 'Choisissez à nouveau où il se trouve.';
+
+  @override
+  String get stockReasonStandsSiteInside =>
+      'Seul un emplacement qui n’est dans aucun autre se rattache à un site entier. Choisissez un étage, une salle ou une table.';
+
+  @override
+  String get stockReasonStandsUnknown =>
+      'Le lieu où il se trouve n’est pas sur le plan. Choisissez-en un autre.';
 
   @override
   String get stockReasonStockOnHand => 'Il y a du stock : sortez-le d’abord.';

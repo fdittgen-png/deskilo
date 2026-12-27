@@ -706,6 +706,7 @@ Vous tenez les salles où se donnent vos séances : leur type et le nombre de pe
 - La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
 - Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
 - Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type. Choisissez-en un dans la liste ou créez-en un autre avec **Nouveau type** ; deux graphies du même mot sont un seul type.
+- **Cette salle est un espace** indique quel étage, quelle salle, quelle table ou quelle **Salle de réunion** de votre plan elle est ; un cours dans cette salle et une réservation de ce lieu ne se chevauchent alors jamais.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners)
 

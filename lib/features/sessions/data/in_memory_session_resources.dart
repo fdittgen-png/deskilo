@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
+import '../../../core/places/plan_places.dart';
 import '../../../core/text/collation.dart';
 import '../domain/session_resources.dart';
 import 'in_memory_practitioner_engagements.dart';
@@ -22,6 +23,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     this.engagements,
     this.activeMembers,
     this.serviceKinds,
+    this.plan,
   }) : _rooms = {for (final e in rooms.entries) e.key: [...e.value]},
        _practitioners = {for (final e in practitioners.entries) e.key: [...e.value]};
 
@@ -29,6 +31,9 @@ class InMemorySessionResources implements SessionResourceRepository {
 
   /// #4719 -- the bookings that meet a room's classes (the server reads them over its bookings and classes); none when null.
   final List<RoomPlaceClash> Function(String workspaceId, SessionRoom room)? clashes;
+
+  /// The plan of the business a room's place is judged by, as the server does; not judged when null.
+  final Future<PlanPlaces> Function()? plan;
 
   /// #4352 -- where the practitioners' engagements are kept; the save applies the sheet's changes there, whole or not at all.
   final InMemoryPractitionerEngagements? engagements;
@@ -49,6 +54,10 @@ class InMemorySessionResources implements SessionResourceRepository {
       PostgrestException(message: 'session model: $detail', code: DkCode.dko01, details: detail);
 
   PostgrestException _changed(String detail) => PostgrestException(message: 'changed since it was read', code: DkCode.dko05, details: detail);
+
+  // a room is a meeting room, a table, a room or a floor of its own business
+  PostgrestException _placeRefused(String detail) =>
+      PostgrestException(message: 'the place of a room', code: DkCode.dko01, details: detail);
 
   // a constraint of the table: a name required, within its bounds
   PostgrestException _check(String what) => PostgrestException(message: 'check: $what', code: PgCode.checkViolation, details: what);
@@ -96,6 +105,11 @@ class InMemorySessionResources implements SessionResourceRepository {
     if (capacity < 1 || capacity > SessionResourceLimits.maxCapacity) throw _check('capacity');
     if (all.any((r) => !r.retired && r.id != id && r.name.trim().toLowerCase() == trimmed.toLowerCase())) {
       throw const PostgrestException(message: 'session_rooms_active_name', code: PgCode.uniqueViolation, details: 'name_taken');
+    }
+    if (place != null && place != held?.place && plan != null) {
+      final at = (await plan!())[place];
+      if (at == null) throw _placeRefused('place_unknown');
+      if (!mayHoldClasses(at)) throw _placeRefused('place_seat');
     }
     final listed = await listedKind(workspaceId, kind);
     final room = SessionRoom(
