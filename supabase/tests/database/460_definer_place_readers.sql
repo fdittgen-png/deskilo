@@ -92,6 +92,8 @@ insert into listed (sig, tables, reason) values
    'under viewFinances or issueInvoices: whether a person has a booking near the month, only to decide whether their bill is computed; no place, no booking'),
   ('preview_my_erasure(uuid)', 'reservations',
    'counts of the caller''s own records'),
+  ('lease_place_spot(uuid,text,uuid)', 'desks,levels,offices,seats',
+   'the names of the places a lease covers, for who reads or writes the lease under the finance or the lease right; no client calls it, only the lease''s own functions'),
   ('purchase_place_name(purchase_lines)', 'desks,levels,offices,seats',
    'callable by the service role only'),
   ('purchase_resource_site(uuid,text,uuid)', 'desks,levels,offices,seats',
@@ -227,7 +229,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 84, 'the list holds 84 reasoned exceptions');
+select ok((select count(*) from listed) = 85, 'the list holds 85 reasoned exceptions');
 
 select * from finish();
 rollback;
