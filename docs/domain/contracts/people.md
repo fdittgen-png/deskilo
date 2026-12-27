@@ -65,7 +65,7 @@ Declared states: `open`, `told_apart`.
 
 ## Evidence
 
-- `supabase/tests/database/1434_same_person.sql`: every reason with its strength, every kind with a reader who may and one who
+- `supabase/tests/database/1435_same_person.sql`: every reason with its strength, every kind with a reader who may and one who
   may not, the name shown, erased, archived, another business, and the pair.
 - `supabase/tests/database/1433_former_member_customer.sql`: who left stays a customer, and gets nothing of a member.
 - `test/lint/person_details_test.dart`: the list of tables, red for a new one.

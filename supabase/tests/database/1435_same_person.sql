@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Who is here already with the facts of a form (1434): each reason with its strength, each kind of record with a reader who
+-- Who is here already with the facts of a form (1435): each reason with its strength, each kind of record with a reader who
 -- may and one who may not read it, and two records told apart.
 begin;
 select plan(77);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
-  select ('00000000-0000-4000-8000-00001434' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001435' || lpad(n::text, 4, '0'))::uuid;
 $$;
 -- 6 who sees the directory and checks people in; 1 the owner, 2 who manages the customers only, 3 who manages the members only, 4 a member, 5 the owner of another business
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)

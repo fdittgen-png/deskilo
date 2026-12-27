@@ -552,4 +552,4 @@ comment on function public.people_tell_apart_v1(uuid, text, uuid, jsonb, uuid) i
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1434);
+select public.set_deskilo_schema_version(1435);
