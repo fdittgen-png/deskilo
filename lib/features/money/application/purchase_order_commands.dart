@@ -10,6 +10,7 @@ import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_receipt.dart';
+import '../providers/counterpart_providers.dart';
 import '../providers/purchase_order_providers.dart';
 
 /// What keeps a saved draft from being marked as sent and is settled on the page of the order: an e-mail of it whose
@@ -114,7 +115,7 @@ class PurchaseOrderCommands {
     return saved;
   }
 
-  /// Records a delivery; the orders and the deliveries are read again.
+  /// Records a delivery; the orders, the deliveries and what is still on its way of a shared order are read again.
   Future<PurchaseOrder> recordReceipt(
     String workspaceId,
     String requestId,
@@ -123,7 +124,8 @@ class PurchaseOrderCommands {
     final order = await _repo.recordReceipt(workspaceId, requestId, draft);
     _ref
       ..invalidate(purchaseOrdersProvider(workspaceId))
-      ..invalidate(purchaseOrderReceiptsProvider(workspaceId));
+      ..invalidate(purchaseOrderReceiptsProvider(workspaceId))
+      ..invalidate(counterpartsProvider(workspaceId));
     return order;
   }
 
