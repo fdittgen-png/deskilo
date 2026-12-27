@@ -15808,7 +15808,7 @@
       }
     }
   },
-  "coloursNeverTheirs": "The DesKilo mark, the colours of the seat states and the production banner are the product’s, in every space.",
+  "coloursNeverTheirs": "The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are the product’s, in every space.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },
@@ -20729,19 +20729,19 @@
   "@deploymentConfirmBody": {
     "description": "#1006 deployment confirmation: deploymentConfirmBody"
   },
-  "deploymentConfirmTitleDev": "Deploy into this DEV?",
+  "deploymentConfirmTitleDev": "Deploy into this test business?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "Deploy into this PROD?",
+  "deploymentConfirmTitleProd": "Deploy into this real business?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },
-  "deploymentDirectionToDev": "To development",
+  "deploymentDirectionToDev": "To the test side",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
-  "deploymentDirectionToProd": "To production",
+  "deploymentDirectionToProd": "To the real side",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
@@ -20761,35 +20761,35 @@
       }
     }
   },
-  "deploymentFlowFromDev": "From DEV",
+  "deploymentFlowFromDev": "From Test",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentFlowFromProd": "From PROD",
+  "deploymentFlowFromProd": "From Real",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowToDev": "To DEV",
+  "deploymentFlowToDev": "To Test",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowToProd": "To PROD",
+  "deploymentFlowToProd": "To Real",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentIntroFromDev": "You stand on the production side. What you tick below is pulled from the development twin into this workspace, after a preview.",
+  "deploymentIntroFromDev": "You stand on the real side. What you tick below is pulled from the test twin into this workspace, after a preview.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentIntroFromProd": "You stand on the development side. What you tick below is pulled from the production twin into this workspace, after a preview.",
+  "deploymentIntroFromProd": "You stand on the test side. What you tick below is pulled from the real twin into this workspace, after a preview.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroToDev": "You stand on the production side. What you tick below is deployed to the development twin, after a preview of what changes.",
+  "deploymentIntroToDev": "You stand on the real side. What you tick below is deployed to the test twin, after a preview of what changes.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
-  "deploymentIntroToProd": "You stand on the development side. What you tick below is deployed to the production twin, after a preview of what changes.",
+  "deploymentIntroToProd": "You stand on the test side. What you tick below is deployed to the real twin, after a preview of what changes.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
@@ -20813,11 +20813,11 @@
   "@deploymentKindReports": {
     "description": "#998 deployment pull: deploymentKindReports"
   },
-  "deploymentNeedsDevPermission": "Deploying to development needs the \"Deploy to development\" permission.",
+  "deploymentNeedsDevPermission": "Deploying to the test side needs the \"Deploy to the test side\" permission.",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
-  "deploymentNeedsProdPermission": "Deploying to production needs the \"Deploy to production\" permission.",
+  "deploymentNeedsProdPermission": "Deploying to the real side needs the \"Deploy to the real side\" permission.",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
@@ -20833,19 +20833,19 @@
   "@deploymentNothingToDo": {
     "description": "#988/#990 deployments: deploymentNothingToDo"
   },
-  "deploymentPreviewToDev": "What changes on the development side",
+  "deploymentPreviewToDev": "What changes on the test side",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },
-  "deploymentPreviewToProd": "What changes on the production side",
+  "deploymentPreviewToProd": "What changes on the real side",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPullFromDev": "Pull from DEV…",
+  "deploymentPullFromDev": "Pull from Test…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },
-  "deploymentPullFromProd": "Pull from PROD…",
+  "deploymentPullFromProd": "Pull from Real…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
@@ -20874,11 +20874,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentToDev": "Deploy to DEV…",
+  "deploymentToDev": "Deploy to Test…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
-  "deploymentToProd": "Deploy to PROD…",
+  "deploymentToProd": "Deploy to Real…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
@@ -21221,7 +21221,7 @@
   "@developerTitle": {
     "description": "App-bar title and settings entry of the trace viewer"
   },
-  "developmentBanner": "Development workspace — nothing here is real",
+  "developmentBanner": "Test workspace — nothing here is real",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -25408,11 +25408,11 @@
   "@entitlementTitle": {
     "description": "Header of the prominent usage card at the top of the bill: days included, used and left for the current month"
   },
-  "environmentDev": "Development — for trying things out",
+  "environmentDev": "Test — for trying things out",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentHint": "A development business says so on every screen and watermarks every document. Declare it production only when the invoices leaving it are genuinely owed.",
+  "environmentHint": "A test business says so on every screen and watermarks every document. Declare it real only when the invoices leaving it are genuinely owed.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
@@ -25424,15 +25424,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "A development and a production workspace with the same name; the configuration is copied once.",
+  "environmentPairsCreateTwinDesc": "A test and a real workspace with the same name; the configuration is copied once.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Paired with its development twin",
+  "environmentPairsPairedDev": "Paired with its test twin",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Paired with its production twin",
+  "environmentPairsPairedProd": "Paired with its real twin",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -25440,11 +25440,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "environmentProd": "Production — the invoices are owed",
+  "environmentProd": "Real — the invoices are owed",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
   },
-  "environmentProdConfirmAction": "Declare production",
+  "environmentProdConfirmAction": "Declare it real",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },
@@ -25452,9 +25452,13 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmTitle": "Declare this workspace production?",
+  "environmentProdConfirmTitle": "Declare this workspace real?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
+  },
+  "environmentRealAlone": "The invoices leaving it are owed",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Workspace type saved.",
   "@environmentSaved": {
@@ -29197,7 +29201,7 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "A workspace and its twin — the development and the production side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.",
+  "featureEnvironmentPairsDesc": "A workspace and its twin — the test side and the real side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
@@ -29561,7 +29565,7 @@
   "@featureMemberDataExportTitle": {
     "description": "#718/#719"
   },
-  "featureMemberEnvironmentsDesc": "When you invite somebody, choose whether they also reach the production space. They join the test space either way, and the role still has to allow production access.",
+  "featureMemberEnvironmentsDesc": "When you invite somebody, choose whether they also reach the real space. They join the test space either way, and the role still has to allow access to the real one.",
   "@featureMemberEnvironmentsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   },
@@ -32373,13 +32377,9 @@
   "@gettingStartedClosedToday": {
     "description": "#1654 getting started card: gettingStartedClosedToday"
   },
-  "gettingStartedEnvDev": "Development workspace",
+  "gettingStartedEnvDev": "Test workspace",
   "@gettingStartedEnvDev": {
     "description": "#1654 getting started card: gettingStartedEnvDev"
-  },
-  "gettingStartedEnvProd": "Production workspace",
-  "@gettingStartedEnvProd": {
-    "description": "#1654 getting started card: gettingStartedEnvProd"
   },
   "gettingStartedMembershipUnknown": "Your membership could not be loaded right now. The help explains how this workspace works.",
   "@gettingStartedMembershipUnknown": {
@@ -36881,10 +36881,6 @@
       }
     }
   },
-  "invitationEnvironmentProduction": "Production workspace",
-  "@invitationEnvironmentProduction": {
-    "description": "Shown as a text in invitation join panel (workspace)."
-  },
   "invitationEnvironmentTest": "Test workspace",
   "@invitationEnvironmentTest": {
     "description": "Shown as a text in invitation join panel (workspace)."
@@ -37032,11 +37028,11 @@
   "@inviteAdminNewCode": {
     "description": "Shown as the label in workspace code screen (workspace), and 1 other place."
   },
-  "inviteAlsoProdSubtitle": "They join the test space either way. The role still has to allow production access.",
+  "inviteAlsoProdSubtitle": "They join the test space either way. The role still has to allow access to the real one.",
   "@inviteAlsoProdSubtitle": {
     "description": "Shown as the line under a title in invite sheet (workspace)."
   },
-  "inviteAlsoProdTitle": "Also give access to production",
+  "inviteAlsoProdTitle": "Also give access to the real space",
   "@inviteAlsoProdTitle": {
     "description": "Shown as a title in invite sheet (workspace)."
   },
@@ -47433,15 +47429,6 @@
       }
     }
   },
-  "meLeaveSide": "Leave {side}",
-  "@meLeaveSide": {
-    "description": "Shown as a text in me spaces list (me). Placeholders: {side} (String).",
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
   "meLeaveTeacher": "If you teach there, your teacher's record stays with the business and is no longer linked to you.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
@@ -48033,7 +48020,7 @@
   "@mePrivacySelfServiceOff": {
     "description": "Me, the data export card: the business answers data requests itself (#3555: refusal_text keeps privacySelfServiceOff)"
   },
-  "meRealBusiness": "Business",
+  "meRealBusiness": "Real business",
   "@meRealBusiness": {
     "description": "Me, a business card: label of a real (not test) business (#3555: Me says business; the development banner keeps uxRealWorkspace)"
   },
@@ -51995,7 +51982,7 @@
   "@onboardingWhoBuys": {
     "description": "Heading over the boxes for members, invoices and the counter"
   },
-  "onboardingWithTwin": "Create the development and production pair",
+  "onboardingWithTwin": "Create the test and real pair",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -55656,7 +55643,7 @@
   "@periodReservationsUnnamed": {
     "description": "#2578 the bookings behind the capacity figure"
   },
-  "permAccessProd": "Enter the production workspace",
+  "permAccessProd": "Enter the real workspace",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
@@ -55664,7 +55651,7 @@
   "@permAdministerClientRecords": {
     "description": "#4182 the roles page: the right to administer the client records"
   },
-  "permAllowsAccessProd": "Enter the production side of a development and production pair.",
+  "permAllowsAccessProd": "Enter the real side of a pair of test and real.",
   "@permAllowsAccessProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
@@ -55704,11 +55691,11 @@
   "@permAllowsCountStock": {
     "description": "#4295 permission description"
   },
-  "permAllowsDeployToDev": "Refresh the development space from production.",
+  "permAllowsDeployToDev": "Refresh the test space from the real one.",
   "@permAllowsDeployToDev": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
-  "permAllowsDeployToProd": "Push configuration and master data from development to production.",
+  "permAllowsDeployToProd": "Push configuration and master data from the test side to the real side.",
   "@permAllowsDeployToProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
@@ -55916,11 +55903,11 @@
   "@permCountStock": {
     "description": "#4295 permission name"
   },
-  "permDeployToDev": "Deploy to development",
+  "permDeployToDev": "Deploy to the test side",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permDeployToProd": "Deploy to production",
+  "permDeployToProd": "Deploy to the real side",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
@@ -58482,11 +58469,11 @@
       }
     }
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Test",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Real",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
@@ -70471,6 +70458,10 @@
   "@searchWordsFunctionDeliveryCharges": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Delivery charges\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionDeployments": "DEV, PROD, development, production, go live, publish changes",
+  "@searchWordsFunctionDeployments": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
+  },
   "searchWordsFunctionDocuments": "files, contracts, folder",
   "@searchWordsFunctionDocuments": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Document library\"; words a person would type, not a translation"
@@ -70487,6 +70478,10 @@
   "@searchWordsFunctionEmployees": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Employees\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionEnvironmentPairs": "DEV, PROD, development, production, twin, sandbox",
+  "@searchWordsFunctionEnvironmentPairs": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
+  },
   "searchWordsFunctionGoodsDelivery": "serial number, batch, hand over goods, dispatch",
   "@searchWordsFunctionGoodsDelivery": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Goods deliveries\"; words a person would type, not a translation"
@@ -70502,6 +70497,10 @@
   "searchWordsFunctionMemberDataExport": "delete my data",
   "@searchWordsFunctionMemberDataExport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Export & erasure\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionMemberEnvironments": "DEV, PROD, development, production",
+  "@searchWordsFunctionMemberEnvironments": {
+    "description": "never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation"
   },
   "searchWordsFunctionMultiSite": "branch, second shop",
   "@searchWordsFunctionMultiSite": {
@@ -79641,7 +79640,7 @@
   "@setupLevelOutcomeMoneyStatements": {
     "description": "#3283 the setup review: what the level money_statements lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between businesses.",
+  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a test copy, deploy them and move configuration between businesses.",
   "@setupLevelOutcomeOperationsAdvanced": {
     "description": "#3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence."
   },
@@ -80119,7 +80118,7 @@
   "@setupOnlineTestBody": {
     "description": "#2871 setup run steps: setupOnlineTestBody"
   },
-  "setupOnlineTestLimits": "What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the production space proves that; the operator who holds the keys makes it.",
+  "setupOnlineTestLimits": "What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the real space proves that; the operator who holds the keys makes it.",
   "@setupOnlineTestLimits": {
     "description": "#2871 setup run steps: setupOnlineTestLimits"
   },

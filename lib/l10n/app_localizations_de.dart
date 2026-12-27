@@ -12080,7 +12080,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get coloursNeverTheirs =>
-      'Die DesKilo-Marke, die Farben der Platzzustände und das Produktions-Banner gehören dem Produkt, in jedem Bereich.';
+      'Die DesKilo-Marke, die Farben der Platzzustände und das Band, das sagt, ob ein Bereich echt oder ein Test ist, gehören dem Produkt, in jedem Bereich.';
 
   @override
   String get coloursPatternDots => 'Punkte';
@@ -15521,16 +15521,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was dieser Raum für die angekreuzten Entitäten hält, wird durch das des Zwillings ersetzt. Das Journal behält den Weg zurück.';
 
   @override
-  String get deploymentConfirmTitleDev => 'In diese DEV ausrollen?';
+  String get deploymentConfirmTitleDev => 'In diesen Testbetrieb ausrollen?';
 
   @override
-  String get deploymentConfirmTitleProd => 'In diese PROD ausrollen?';
+  String get deploymentConfirmTitleProd =>
+      'In diesen echten Betrieb ausrollen?';
 
   @override
-  String get deploymentDirectionToDev => 'In die Entwicklung';
+  String get deploymentDirectionToDev => 'Auf die Testseite';
 
   @override
-  String get deploymentDirectionToProd => 'In die Produktion';
+  String get deploymentDirectionToProd => 'Auf die echte Seite';
 
   @override
   String get deploymentDone => 'Ausgerollt. Das Journal hat es.';
@@ -15541,32 +15542,32 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get deploymentFlowFromDev => 'Aus der DEV';
+  String get deploymentFlowFromDev => 'Vom Testbetrieb';
 
   @override
-  String get deploymentFlowFromProd => 'Aus der PROD';
+  String get deploymentFlowFromProd => 'Vom echten Betrieb';
 
   @override
-  String get deploymentFlowToDev => 'In die DEV';
+  String get deploymentFlowToDev => 'Zum Testbetrieb';
 
   @override
-  String get deploymentFlowToProd => 'In die PROD';
+  String get deploymentFlowToProd => 'Zum echten Betrieb';
 
   @override
   String get deploymentIntroFromDev =>
-      'Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Entwicklungszwilling in diesen Raum geholt.';
+      'Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Testzwilling in diesen Raum geholt.';
 
   @override
   String get deploymentIntroFromProd =>
-      'Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Produktionszwilling in diesen Raum geholt.';
+      'Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem echten Zwilling in diesen Raum geholt.';
 
   @override
   String get deploymentIntroToDev =>
-      'Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Entwicklungszwilling ausgerollt.';
+      'Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Testzwilling ausgerollt.';
 
   @override
   String get deploymentIntroToProd =>
-      'Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Produktionszwilling ausgerollt.';
+      'Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den echten Zwilling ausgerollt.';
 
   @override
   String get deploymentJournal => 'Journal';
@@ -15585,11 +15586,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deploymentNeedsDevPermission =>
-      'Für die Ausrollung in die Entwicklung braucht es die Berechtigung „In die Entwicklung ausrollen“.';
+      'Für die Ausrollung auf die Testseite braucht es die Berechtigung „Auf die Testseite ausrollen“.';
 
   @override
   String get deploymentNeedsProdPermission =>
-      'Für die Ausrollung in die Produktion braucht es die Berechtigung „In die Produktion ausrollen“.';
+      'Für die Ausrollung auf die echte Seite braucht es die Berechtigung „Auf die echte Seite ausrollen“.';
 
   @override
   String get deploymentNoChange => 'Keine Änderung';
@@ -15603,18 +15604,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beide Seiten stimmen bei diesen Entitäten schon überein.';
 
   @override
-  String get deploymentPreviewToDev =>
-      'Was sich auf der Entwicklungsseite ändert';
+  String get deploymentPreviewToDev => 'Was sich auf der Testseite ändert';
 
   @override
-  String get deploymentPreviewToProd =>
-      'Was sich auf der Produktionsseite ändert';
+  String get deploymentPreviewToProd => 'Was sich auf der echten Seite ändert';
 
   @override
-  String get deploymentPullFromDev => 'Aus der DEV holen…';
+  String get deploymentPullFromDev => 'Vom Testbetrieb holen…';
 
   @override
-  String get deploymentPullFromProd => 'Aus der PROD holen…';
+  String get deploymentPullFromProd => 'Vom echten Betrieb holen…';
 
   @override
   String deploymentRequiresList(String entities) {
@@ -15634,10 +15633,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deploymentTitle => 'Ausrollung';
 
   @override
-  String get deploymentToDev => 'In die DEV ausrollen…';
+  String get deploymentToDev => 'In den Testbetrieb ausrollen…';
 
   @override
-  String get deploymentToProd => 'In die PROD ausrollen…';
+  String get deploymentToProd => 'In den echten Betrieb ausrollen…';
 
   @override
   String depositHoldAwaiting(String number) {
@@ -15891,7 +15890,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get developerTitle => 'Entwickler';
 
   @override
-  String get developmentBanner => 'Entwicklungs-Space — nichts hier ist echt';
+  String get developmentBanner => 'Test-Space — nichts hier ist echt';
 
   @override
   String get developmentWatermark => 'ENTWICKLUNG';
@@ -19112,11 +19111,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get entitlementTitle => 'Diesen Monat';
 
   @override
-  String get environmentDev => 'Entwicklung — zum Ausprobieren';
+  String get environmentDev => 'Test — zum Ausprobieren';
 
   @override
   String get environmentHint =>
-      'Ein Entwicklungsbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann zur Produktion, wenn die Rechnungen daraus wirklich geschuldet sind.';
+      'Ein Testbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann für echt, wenn die Rechnungen daraus wirklich geschuldet sind.';
 
   @override
   String get environmentLabel => 'Art des Space';
@@ -19126,32 +19125,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get environmentPairsCreateTwinDesc =>
-      'Ein Entwicklungs- und ein Produktionsraum gleichen Namens; die Konfiguration wird einmal kopiert.';
+      'Ein Testraum und ein echter Raum gleichen Namens; die Konfiguration wird einmal kopiert.';
 
   @override
-  String get environmentPairsPairedDev =>
-      'Gepaart mit seinem Entwicklungszwilling';
+  String get environmentPairsPairedDev => 'Gepaart mit seinem Testzwilling';
 
   @override
-  String get environmentPairsPairedProd =>
-      'Gepaart mit seinem Produktionszwilling';
+  String get environmentPairsPairedProd => 'Gepaart mit seinem echten Zwilling';
 
   @override
   String get environmentPairsTwinCreated => 'Der Zwilling ist angelegt.';
 
   @override
-  String get environmentProd => 'Produktion — die Rechnungen sind geschuldet';
+  String get environmentProd => 'Echt — die Rechnungen sind geschuldet';
 
   @override
-  String get environmentProdConfirmAction => 'Zur Produktion erklären';
+  String get environmentProdConfirmAction => 'Für echt erklären';
 
   @override
   String get environmentProdConfirmBody =>
       'Das Band verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen ändern sich nicht: Sie behalten das Wasserzeichen, das sie bei der Ausstellung trugen.';
 
   @override
-  String get environmentProdConfirmTitle =>
-      'Diesen Space zur Produktion erklären?';
+  String get environmentProdConfirmTitle => 'Diesen Space für echt erklären?';
+
+  @override
+  String get environmentRealAlone => 'Die Rechnungen daraus sind geschuldet';
 
   @override
   String get environmentSaved => 'Art des Space gespeichert.';
@@ -21861,7 +21860,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureEnvironmentPairsDesc =>
-      'Ein Raum und sein Zwilling — die Entwicklungs- und die Produktionsseite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.';
+      'Ein Raum und sein Zwilling — die Testseite und die echte Seite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.';
 
   @override
   String get featureEventsTab => 'Ereignis-Tab';
@@ -22174,7 +22173,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureMemberEnvironmentsDesc =>
-      'Wenn Sie jemanden einladen, wählen Sie, ob er auch den Produktionsraum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Produktionszugang trotzdem erlauben.';
+      'Wenn Sie jemanden einladen, wählen Sie, ob er auch den echten Raum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Zugang zum echten Raum trotzdem erlauben.';
 
   @override
   String get featureMemberEnvironmentsTitle =>
@@ -24413,10 +24412,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Workspace ist am gewählten Tag geschlossen. Wählen Sie einen anderen Tag, um zu sehen, was frei ist.';
 
   @override
-  String get gettingStartedEnvDev => 'Entwicklungs-Workspace';
-
-  @override
-  String get gettingStartedEnvProd => 'Produktions-Workspace';
+  String get gettingStartedEnvDev => 'Test-Workspace';
 
   @override
   String get gettingStartedMembershipUnknown =>
@@ -27985,9 +27981,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get invitationEnvironmentProduction => 'Produktivbereich';
-
-  @override
   String get invitationEnvironmentTest => 'Testbereich';
 
   @override
@@ -28096,10 +28089,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get inviteAlsoProdSubtitle =>
-      'Die Person tritt dem Testraum in jedem Fall bei. Die Rolle muss den Produktionszugang trotzdem erlauben.';
+      'Die Person tritt dem Testraum in jedem Fall bei. Die Rolle muss den Zugang zum echten Raum trotzdem erlauben.';
 
   @override
-  String get inviteAlsoProdTitle => 'Auch Zugang zur Produktion geben';
+  String get inviteAlsoProdTitle => 'Auch Zugang zum echten Raum geben';
 
   @override
   String get inviteCreateFailed =>
@@ -35877,11 +35870,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String meLeaveSide(String side) {
-    return '$side verlassen';
-  }
-
-  @override
   String get meLeaveTeacher =>
       'Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.';
 
@@ -36341,7 +36329,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Betrieb bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.';
 
   @override
-  String get meRealBusiness => 'Betrieb';
+  String get meRealBusiness => 'Echter Betrieb';
 
   @override
   String get meRefDefault => 'Standard';
@@ -39352,8 +39340,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingWhoBuys => 'Wer bei Ihnen kauft';
 
   @override
-  String get onboardingWithTwin =>
-      'Das Paar Entwicklung und Produktion anlegen';
+  String get onboardingWithTwin => 'Das Paar Test und Echt anlegen';
 
   @override
   String get onboardingWithTwinHint =>
@@ -42045,14 +42032,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get periodReservationsUnnamed => '(Platz ohne Namen)';
 
   @override
-  String get permAccessProd => 'Den Produktionsraum betreten';
+  String get permAccessProd => 'Den echten Raum betreten';
 
   @override
   String get permAdministerClientRecords => 'Kundenakten verwalten';
 
   @override
   String get permAllowsAccessProd =>
-      'Die Produktionsseite eines Entwicklungs- und Produktionspaars betreten.';
+      'Die echte Seite eines Paars aus Test und Echt betreten.';
 
   @override
   String get permAllowsAdministerClientRecords =>
@@ -42092,11 +42079,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permAllowsDeployToDev =>
-      'Den Entwicklungs-Space aus der Produktion auffrischen.';
+      'Den Test-Space aus dem echten auffrischen.';
 
   @override
   String get permAllowsDeployToProd =>
-      'Konfiguration und Stammdaten von der Entwicklung in die Produktion übertragen.';
+      'Konfiguration und Stammdaten von der Testseite auf die echte Seite übertragen.';
 
   @override
   String get permAllowsDesignDocuments =>
@@ -42294,10 +42281,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get permCountStock => 'Bestand blind zählen';
 
   @override
-  String get permDeployToDev => 'In die Entwicklung ausrollen';
+  String get permDeployToDev => 'Auf die Testseite ausrollen';
 
   @override
-  String get permDeployToProd => 'In die Produktion ausrollen';
+  String get permDeployToProd => 'Auf die echte Seite ausrollen';
 
   @override
   String get permDesignDocuments => 'Dokumente gestalten';
@@ -44326,10 +44313,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get profilesPairDev => 'DEV';
+  String get profilesPairDev => 'Test';
 
   @override
-  String get profilesPairProd => 'PROD';
+  String get profilesPairProd => 'Echt';
 
   @override
   String get profilesSectionMine => 'Ihre Orte';
@@ -53775,6 +53762,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag';
 
   @override
+  String get searchWordsFunctionDeployments =>
+      'DEV, PROD, Entwicklung, Produktion, live schalten, Änderungen übertragen';
+
+  @override
   String get searchWordsFunctionDocuments => 'dateien, verträge, ordner';
 
   @override
@@ -53788,6 +53779,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'mitarbeiter, personal, gehalt, arbeitsvertrag';
+
+  @override
+  String get searchWordsFunctionEnvironmentPairs =>
+      'DEV, PROD, Entwicklung, Produktion, Zwilling, Spielwiese';
 
   @override
   String get searchWordsFunctionGoodsDelivery =>
@@ -53804,6 +53799,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionMemberDataExport =>
       'daten löschen, konto löschen';
+
+  @override
+  String get searchWordsFunctionMemberEnvironments =>
+      'DEV, PROD, Entwicklung, Produktion';
 
   @override
   String get searchWordsFunctionMultiSite =>
@@ -61146,7 +61145,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeOperationsAdvanced =>
-      'Sie können Änderungen in einer Entwicklungskopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.';
+      'Sie können Änderungen in einer Testkopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.';
 
   @override
   String get setupLevelOutcomeOperationsBasic =>
@@ -61525,7 +61524,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupOnlineTestLimits =>
-      'Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im Produktionsbereich; der Betreiber, der die Schlüssel hält, führt sie aus.';
+      'Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im echten Bereich; der Betreiber, der die Schlüssel hält, führt sie aus.';
 
   @override
   String get setupOnlineTestLiveKeys =>

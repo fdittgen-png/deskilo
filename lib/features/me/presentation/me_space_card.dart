@@ -59,21 +59,21 @@ class MeSpaceCard extends ConsumerWidget {
   bool get _hasAccess =>
       member?.status == MemberStatus.active || _pending;
 
+  /// What the button says when a pointer rests on it: the business, that it is a test or a demo where it is one, and the
+  /// person's place in it. A real business has no word of its own.
   String _tooltip(
     AppLocalizations l10n, {
-    required String environment,
+    required String? environment,
     required bool demo,
     required String? status,
     required int waiting,
   }) => [
     space.name,
-    environment,
+    ?environment,
     if (demo)
       l10n.meDemoSessionBadgeHint
     else if (space.isDevelopment)
-      l10n.meTestBusinessHint
-    else
-      l10n.uxRealSpaceHint,
+      l10n.meTestBusinessHint,
     ?status,
     if (lastUsed) l10n.meSpaceLastUsed,
     if (waiting > 0) l10n.meSpaceNotifications(waiting),
@@ -123,7 +123,7 @@ class MeSpaceCard extends ConsumerWidget {
     final demo = DemoEnvironment.maybeOf(context) != null;
     final isProd = space.env.isProduction;
     final environment = demo ? l10n.demoSessionBadge : isProd
-        ? l10n.meRealBusiness
+        ? null
         : l10n.meTestBusiness;
     final status = _pending
         ? (l10n.meSpacePending)

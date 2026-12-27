@@ -464,7 +464,7 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 **Good to know**
 
-- A space with a test twin shows one row that opens into two choices, **Development — for trying things out** and **Production — the invoices are owed**. Tap the one you want; the check mark follows.
+- A space with a test twin shows one row that opens into two choices, **Test — for trying things out** and **Real — the invoices are owed**. Tap the one you want; the check mark follows.
 - Everything you see in the app belongs to the active space.
 - Your account, photo and language are not part of a profile: they are in Me and the same everywhere.
 

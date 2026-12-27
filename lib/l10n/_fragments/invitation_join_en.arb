@@ -62,10 +62,6 @@
   "@invitationEnvironmentTest": {
     "description": "Shown as a text in invitation join panel (workspace)."
   },
-  "invitationEnvironmentProduction": "Production workspace",
-  "@invitationEnvironmentProduction": {
-    "description": "Shown as a text in invitation join panel (workspace)."
-  },
   "invitationJoinButton": "Join workspace",
   "@invitationJoinButton": {
     "description": "Shown as a text in invitation join panel (workspace)."

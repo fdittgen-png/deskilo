@@ -159,7 +159,7 @@ Passa dalla prova allo spazio reale e non lo fa da solo: cinque persone Lei invi
 1. Decida se mantenere il Suo spazio di prova come lato di prova oppure creare lo spazio reale. Se lo spazio ha due lati, distribuisca dal lato di prova a quello reale. Vedi [Distribuire tra i due lati](help:user.advanced.deploy).
 2. Se crea invece lo spazio reale, ripeta ciò che ha funzionato: stesso paese, stessa valuta e stesso fuso orario, stessa planimetria, stesse regole, tariffe e ruoli. Un modello, un trasferimento di configurazione o una distribuzione tra i due lati porta con sé la maggior parte di tutto ciò. Vedi [Esportazione, importazione e configurazione](help:user.workspace.export.space-xml).
 3. Inserisca di nuovo la Sua identità legale nello spazio reale. Un modello non la porta mai con sé; una distribuzione tra i due lati sì, ma mai le credenziali. La controlli in ogni caso.
-4. Dichiari lo spazio in produzione solo quando le fatture che ne escono sono davvero dovute. Vedi [Entrare nel lato reale o nel lato di prova](help:user.advanced.enter-environment).
+4. Dichiari reale lo spazio solo quando le fatture che ne escono sono davvero dovute. Vedi [Entrare nel lato reale o nel lato di prova](help:user.advanced.enter-environment).
 5. Inviti cinque persone, non cinquanta. Vedi [Il messaggio di invito](help:user.workspace.settings.invitation-message).
 6. Osservi le loro prime prenotazioni. Apra [Prenota](app:/reserve) e legga che cosa la scheda **Primi passi** chiede ancora.
 7. Dopo una settimana, faccia il bilancio: quale domanda hanno posto, quale regola li ha sorpresi, quale impostazione vuole ora cambiare.
@@ -251,7 +251,7 @@ L'intera configurazione su una pagina. *Reversibile* Le dice se può cambiare id
 | 10. Messaggio di invito | Impostazioni dello spazio | 10 minuti | Sì |
 | 11. Prova delle notifiche | Messaggi, richieste | 20 minuti | Sì |
 | 12. Fattura di prova sul lato di prova | Fatturazione | 1 ora | Solo il lato di prova |
-| 13. Spazio reale o distribuzione | [Io](app:/me) | 1 ora | Attenzione: la produzione significa che le fatture sono dovute |
+| 13. Spazio reale o distribuzione | [Io](app:/me) | 1 ora | Attenzione: reale significa che le fatture sono dovute |
 | 14. Invitare i primi cinque | Impostazioni dello spazio | 10 minuti | Sì |
 
 **Vedi anche:** [La sequenza da seguire](help:setup.reports.sequence)

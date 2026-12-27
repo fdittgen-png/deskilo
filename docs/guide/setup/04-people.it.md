@@ -84,9 +84,9 @@ Vuole che ogni ruolo detenga ciò che gli serve e nient’altro. È il principio
 | La cassa | **Organizzare le casse**, **Modificare un prezzo alla cassa**, **Approvare uno sconto oltre il limite alla cassa** |
 | Lezioni | **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** |
 | Documenti e dati | **Gestire la libreria dei documenti**, **Consultare i dati dello spazio** |
-| I due lati di uno spazio | **Distribuire in sviluppo**, **Entrare nello spazio di produzione** |
+| I due lati di uno spazio | **Distribuire nel lato di prova**, **Entrare nello spazio reale** |
 
-Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le regole di convalida**, **Modificare le impostazioni dello spazio**, **Gestire tariffe e regole di fatturazione**, **Progettare i documenti**, **Gestire le integrazioni**, **Gestire la configurazione** né **Distribuire in produzione**. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.
+Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le regole di convalida**, **Modificare le impostazioni dello spazio**, **Gestire tariffe e regole di fatturazione**, **Progettare i documenti**, **Gestire le integrazioni**, **Gestire la configurazione** né **Distribuire nel lato reale**. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.
 
 > **Attenzione** In un nuovo spazio la scheda **Utente** è vuota. I sei permessi quotidiani (**Usare la messaggistica**, **Prenotare e usare le prenotazioni**, **Vedere il calendario**, **Vedere l'elenco dei membri**, **Vedere il proprio conto e le proprie fatture**, **Vedere i documenti condivisi**) si detengono solo tramite la matrice o un ruolo. Finché non li spunta, un membro che entra non può aprire la planimetria. La demo li mostra già spuntati, e questo lo nasconde. **Configurazione di questo spazio** mostra **Cosa possono fare i membri** come **Necessario per una prima prenotazione** finché la scheda **Utente** non possiede **Prenotare e usare le prenotazioni**; gli altri cinque non li controlla. Li spunti per la scheda **Utente** e, se anche gli amministratori prenotano, per la scheda **Amministratore**, poi provi con un secondo account.
 

@@ -1,34 +1,34 @@
 {
   "@@locale": "fr",
-  "deploymentFlowToProd": "Vers la PROD",
+  "deploymentFlowToProd": "Vers le réel",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentFlowToDev": "Vers la DEV",
+  "deploymentFlowToDev": "Vers le test",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowFromProd": "Depuis la PROD",
+  "deploymentFlowFromProd": "Depuis le réel",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowFromDev": "Depuis la DEV",
+  "deploymentFlowFromDev": "Depuis le test",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentIntroFromProd": "Vous êtes du côté développement. Ce que vous cochez ci-dessous est tiré du jumeau de production vers cet espace, après un aperçu.",
+  "deploymentIntroFromProd": "Vous êtes du côté test. Ce que vous cochez ci-dessous est tiré du jumeau réel vers cet espace, après un aperçu.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroFromDev": "Vous êtes du côté production. Ce que vous cochez ci-dessous est tiré du jumeau de développement vers cet espace, après un aperçu.",
+  "deploymentIntroFromDev": "Vous êtes du côté réel. Ce que vous cochez ci-dessous est tiré du jumeau de test vers cet espace, après un aperçu.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentPullFromProd": "Tirer depuis la PROD…",
+  "deploymentPullFromProd": "Tirer depuis le réel…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
-  "deploymentPullFromDev": "Tirer depuis la DEV…",
+  "deploymentPullFromDev": "Tirer depuis le test…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },

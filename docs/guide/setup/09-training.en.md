@@ -159,7 +159,7 @@ You move from rehearsal to the real space, and you do not do it alone: five peop
 1. Decide whether you keep your test space as your rehearsal side or create the real space. If the space has two sides, deploy from the test side to the real one. See [Deploy between the two sides](help:user.advanced.deploy).
 2. If you create the real space instead, repeat what worked: the same country, currency and time zone, the same plan, rules, tariffs and roles. A template, a configuration transfer or a deployment between the two sides carries most of it. See [Export, import and configuration](help:user.workspace.export.space-xml).
 3. Enter your legal identity again in the real space. A template never carries it; a deployment between the two sides does, but never credentials. Check it either way.
-4. Declare the space production only when the invoices that leave it are really owed. See [Enter the real side or the test side](help:user.advanced.enter-environment).
+4. Declare the space real only when the invoices that leave it are really owed. See [Enter the real side or the test side](help:user.advanced.enter-environment).
 5. Invite five people, not fifty. See [The invitation message](help:user.workspace.settings.invitation-message).
 6. Watch their first bookings. Open [Reserve](app:/reserve) and read what the **Get started** card still asks for.
 7. After one week, review: which question did they ask, which rule surprised them, which setting do you now want to change.
@@ -251,7 +251,7 @@ The whole setup on one page. *Reversible* tells you whether you can change your 
 | 10. Invitation message | Workspace settings | 10 minutes | Yes |
 | 11. Notifications test | Messages, requests | 20 minutes | Yes |
 | 12. Trial invoice on the test side | Invoicing | 1 hour | The test side only |
-| 13. Real space or deploy | [Me](app:/me) | 1 hour | Careful: production means invoices are owed |
+| 13. Real space or deploy | [Me](app:/me) | 1 hour | Careful: real means invoices are owed |
 | 14. Invite the first five | Workspace settings | 10 minutes | Yes |
 
 **See also:** [The sequence to follow](help:setup.reports.sequence)

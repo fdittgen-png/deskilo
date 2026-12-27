@@ -159,7 +159,7 @@ Pasa del ensayo al espacio real, y no lo hace solo: invita a cinco personas a qu
 1. Decida si conserva su espacio de prueba como lado de ensayo o crea el espacio real. Si el espacio tiene dos lados, despliegue del lado de prueba al real. Véase [Desplegar entre los dos lados](help:user.advanced.deploy).
 2. Si en cambio crea el espacio real, repita lo que funcionó: el mismo país, moneda y zona horaria, el mismo plano, las mismas reglas, tarifas y roles. Una plantilla, una transferencia de configuración o un despliegue entre los dos lados incluye la mayor parte. Véase [Exportar, importar y configuración](help:user.workspace.export.space-xml).
 3. Introduzca de nuevo su identidad legal en el espacio real. Una plantilla nunca la incluye; un despliegue entre los dos lados sí, pero nunca las credenciales. Compruébela en cualquier caso.
-4. Declare el espacio como producción solo cuando las facturas que salgan de él se deban de verdad. Véase [Entrar en el lado real o en el de prueba](help:user.advanced.enter-environment).
+4. Declare real el espacio solo cuando las facturas que salgan de él se deban de verdad. Véase [Entrar en el lado real o en el de prueba](help:user.advanced.enter-environment).
 5. Invite a cinco personas, no a cincuenta. Véase [El mensaje de invitación](help:user.workspace.settings.invitation-message).
 6. Observe sus primeras reservas. Abra [Reservar](app:/reserve) y lea qué sigue pidiendo la tarjeta **Primeros pasos**.
 7. Pasada una semana, haga un balance: qué pregunta hicieron, qué regla les sorprendió, qué ajuste quiere cambiar ahora.
@@ -251,7 +251,7 @@ Toda la configuración en una página. *Reversible* indica si puede cambiar de o
 | 10. Mensaje de invitación | Ajustes del espacio | 10 minutos | Sí |
 | 11. Prueba de notificaciones | Mensajes, solicitudes | 20 minutos | Sí |
 | 12. Factura de prueba en el lado de prueba | Facturación | 1 hora | Solo el lado de prueba |
-| 13. Espacio real o despliegue | [Yo](app:/me) | 1 hora | Atención: producción significa que las facturas se deben |
+| 13. Espacio real o despliegue | [Yo](app:/me) | 1 hora | Atención: real significa que las facturas se deben |
 | 14. Invitar a los cinco primeros | Ajustes del espacio | 10 minutos | Sí |
 
 **Véase también:** [La secuencia que debe seguir](help:setup.reports.sequence)

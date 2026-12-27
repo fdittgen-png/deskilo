@@ -76,11 +76,11 @@
   "@workspaceInviteCodeInvalid": {
     "description": "Shown as a text in onboarding join form (workspace)."
   },
-  "inviteAlsoProdTitle": "Also give access to production",
+  "inviteAlsoProdTitle": "Also give access to the real space",
   "@inviteAlsoProdTitle": {
     "description": "Shown as a title in invite sheet (workspace)."
   },
-  "inviteAlsoProdSubtitle": "They join the test space either way. The role still has to allow production access.",
+  "inviteAlsoProdSubtitle": "They join the test space either way. The role still has to allow access to the real one.",
   "@inviteAlsoProdSubtitle": {
     "description": "Shown as the line under a title in invite sheet (workspace)."
   },
@@ -88,7 +88,7 @@
   "@featureMemberEnvironmentsTitle": {
     "description": "Shown as a text in feature names (workspace)."
   },
-  "featureMemberEnvironmentsDesc": "When you invite somebody, choose whether they also reach the production space. They join the test space either way, and the role still has to allow production access.",
+  "featureMemberEnvironmentsDesc": "When you invite somebody, choose whether they also reach the real space. They join the test space either way, and the role still has to allow access to the real one.",
   "@featureMemberEnvironmentsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
   }
