@@ -175,6 +175,10 @@ class ProjectWalk {
   /// The id of the time on the member's own page that is called [label]; there is exactly one.
   Future<String> memberTimeNamed(String label) => _idOf('member-time-state-', 'member-time-', label);
 
+  /// Presses [act] on the milestone called [title] of the open project.
+  Future<void> pressMilestone(String act, String title) async =>
+      pressKey('milestone-$act-${await _idOf('milestone-$act-', 'milestone-', title)}');
+
   /// Opens what waits for a decision with the bell of the bar; the id of the request that names [label].
   Future<String> openDecision(String label) async {
     await pressKey('shell-events-bell');
