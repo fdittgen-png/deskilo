@@ -22,7 +22,8 @@ class PlaceAtAddress {
 /// How many pages of sources are read looking for the address's source: a bound, not a setting.
 const int _maxSourcePages = 20;
 
-/// Reads the place [id] published on [source], its key found among [discovery]'s sources.
+/// Reads the place [id] published on [source], its key found among [discovery]'s sources. Throws [OtherSourcesUnread] for
+/// a place of another installation while only the own one can be asked: such a place is not gone.
 Future<PlaceAtAddress> readPlaceAtAddress(
   PublicDiscoveryRepository discovery,
   String source,
@@ -37,6 +38,7 @@ Future<PlaceAtAddress> readPlaceAtAddress(
       );
       return PlaceAtAddress._(place, sourceKnown: true);
     }
+    if (sources.ownOnly) throw const OtherSourcesUnread();
     if (!sources.more) break;
   }
   return const PlaceAtAddress._(null, sourceKnown: false);

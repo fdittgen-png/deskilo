@@ -3,5 +3,7 @@
   "discoveryStartBody": "Escriba una ciudad, un servicio o un nombre.",
   "discoveryNoMatchTitle": "No se encontró nada para «{query}»",
   "discoveryClearSearch": "Borrar la búsqueda",
-  "discoveryDirectoriesDidNotAnswer": "{count, plural, one{Un directorio no respondió.} other{{count} directorios no respondieron.}} Estos resultados pueden estar incompletos."
+  "discoveryDirectoriesDidNotAnswer": "{count, plural, one{Un directorio no respondió.} other{{count} directorios no respondieron.}} Estos resultados pueden estar incompletos.",
+  "discoveryOwnOnly": "Faltan por el momento los lugares de otras instalaciones.",
+  "publicReadRefused": "Esta instalación no responde a esta pregunta en este momento."
 }

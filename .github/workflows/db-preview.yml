@@ -99,6 +99,14 @@ jobs:
           fi
           echo "policies: $(wc -l < replay-policies.txt | tr -d ' ') match"
 
+      - name: Read and write rights equal the migrations
+        id: grants
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        env:
+          DB_URL: ${{ steps.migrations.outputs.db-url }}
+        run: bash scripts/grants_check.sh "$DB_URL"
+
       - name: Effective contract
         id: contract
         if: steps.migrations.outcome == 'success'
@@ -146,6 +154,9 @@ jobs:
           if [ -s replay-policies.txt ]; then
             { grep -E '^[[:space:]]*#' assets/instance/policies.txt; cat replay-policies.txt; } > preview/policies.txt
           fi
+          if [ -s replay-grants.txt ]; then
+            { grep -E '^[[:space:]]*#' assets/instance/grants.txt; cat replay-grants.txt; } > preview/grants.txt
+          fi
           ls -l preview
 
       - name: What the database looked like when it failed
@@ -163,6 +174,7 @@ jobs:
         env:
           REPLAY: ${{ steps.migrations.outcome }}
           POLICIES: ${{ steps.policies.outcome }}
+          GRANTS: ${{ steps.grants.outcome }}
           CONTRACT: ${{ steps.contract.outcome }}
           PGTAP: ${{ steps.pgtap.outcome }}
           FILES: ${{ inputs.files }}

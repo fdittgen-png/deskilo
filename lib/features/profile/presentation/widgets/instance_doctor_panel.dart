@@ -153,6 +153,7 @@ String _probe(AppLocalizations l10n, DoctorProbe probe) => switch (probe) {
   DoctorProbe.schema => l10n.instanceDoctorProbeSchema,
   DoctorProbe.security => l10n.instanceDoctorProbeSecurity,
   DoctorProbe.policies => l10n.instanceDoctorProbePolicies,
+  DoctorProbe.grants => l10n.instanceDoctorProbeGrants,
   DoctorProbe.storage => l10n.instanceDoctorProbeStorage,
   DoctorProbe.hardening => l10n.instanceDoctorProbeHardening,
   DoctorProbe.roles => l10n.instanceDoctorProbeRoles,
@@ -160,6 +161,34 @@ String _probe(AppLocalizations l10n, DoctorProbe probe) => switch (probe) {
   DoctorProbe.appUrl => l10n.instanceDoctorProbeAppUrl,
   DoctorProbe.factDelivery => l10n.instanceDoctorProbeFactDelivery,
 };
+
+/// The title of a finding about the read and write rights.
+String _grantsTitle(AppLocalizations l10n, GrantCheck check) => switch (check) {
+  GrantCheck.skipped => l10n.instanceDoctorGrantsSkippedTitle,
+  GrantCheck.unanswered => l10n.instanceDoctorGrantsUnansweredTitle,
+  GrantCheck.match => l10n.instanceDoctorGrantsMatchTitle,
+  GrantCheck.missing => l10n.instanceDoctorGrantsMissingTitle,
+  GrantCheck.additional => l10n.instanceDoctorGrantsAdditionalTitle,
+};
+
+/// What such a finding says: [facts] is a [GrantCheck] and what it found.
+String _grantsDetail(AppLocalizations l10n, List<Object> facts) =>
+    switch (facts[0] as GrantCheck) {
+      GrantCheck.skipped => l10n.instanceDoctorGrantsSkippedDetail,
+      GrantCheck.unanswered => l10n.instanceDoctorGrantsUnansweredDetail,
+      GrantCheck.match => l10n.instanceDoctorGrantsMatchDetail(facts[1] as int),
+      GrantCheck.missing =>
+        l10n.instanceDoctorGrantsMissingDetail('${facts[1]}'),
+      GrantCheck.additional =>
+        l10n.instanceDoctorGrantsAdditionalDetail('${facts[1]}'),
+    };
+
+/// What a finding about the app address of the functions says: it is missing,
+/// or it names another app. [names] are the functions.
+String _appUrlDetail(AppLocalizations l10n, DoctorWords words, String names) =>
+    words == DoctorWords.appUrlMissing
+    ? l10n.instanceDoctorAppUrlMissingDetail(names)
+    : l10n.instanceDoctorAppUrlForeignDetail(names);
 
 /// A finding's title in the member's language: the catalogue's wording where
 /// the finding is typed, else the title as the doctor wrote it.
@@ -176,6 +205,7 @@ String _title(AppLocalizations l10n, DoctorFinding f) {
     DoctorWords.policyDriftSkipped =>
       l10n.instanceDoctorPolicyDriftSkippedTitle,
     DoctorWords.policiesMatch => l10n.instanceDoctorPoliciesMatchTitle,
+    DoctorWords.grants => _grantsTitle(l10n, f.facts[0] as GrantCheck),
     DoctorWords.storageScoped => l10n.instanceDoctorStorageScopedTitle,
     DoctorWords.guardRealtime => l10n.instanceDoctorGuardRealtimeTitle,
     DoctorWords.guardDefiner => l10n.instanceDoctorGuardDefinerTitle,
@@ -236,6 +266,7 @@ String _detail(AppLocalizations l10n, DoctorFinding f) {
       l10n.instanceDoctorPolicyDriftSkippedDetail,
     DoctorWords.policiesMatch =>
       l10n.instanceDoctorPoliciesMatchDetail(facts[0] as int),
+    DoctorWords.grants => _grantsDetail(l10n, facts),
     DoctorWords.storageScoped =>
       l10n.instanceDoctorStorageScopedDetail(facts[0] as int),
     DoctorWords.guardRealtime =>
@@ -257,10 +288,8 @@ String _detail(AppLocalizations l10n, DoctorFinding f) {
     DoctorWords.pushOwn => l10n.instanceDoctorPushOwnDetail('${facts[0]}'),
     DoctorWords.pushForeign =>
       l10n.instanceDoctorPushForeignDetail('${facts[0]}'),
-    DoctorWords.appUrlMissing =>
-      l10n.instanceDoctorAppUrlMissingDetail('${facts[0]}'),
-    DoctorWords.appUrlForeign =>
-      l10n.instanceDoctorAppUrlForeignDetail('${facts[0]}'),
+    DoctorWords.appUrlMissing || DoctorWords.appUrlForeign =>
+      _appUrlDetail(l10n, f.words!, '${facts[0]}'),
     DoctorWords.authBaseline =>
       l10n.instanceDoctorAuthBaselineDetail(facts[0] as int),
     DoctorWords.authCodesLong ||

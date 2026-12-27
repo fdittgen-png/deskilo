@@ -16465,6 +16465,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoveryNoSaved => 'No places saved on this device yet.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Places of other installations are missing at the moment.';
+
+  @override
   String get discoveryRemoveBookmark => 'Remove bookmark';
 
   @override
@@ -26473,6 +26477,55 @@ class AppLocalizationsEn extends AppLocalizations {
       'Membership facts wait longer than a refresh period';
 
   @override
+  String instanceDoctorGrantsAdditionalDetail(String names) {
+    return '$names\n        No other installation has it. Write the migration that gives it, or take it back.';
+  }
+
+  @override
+  String get instanceDoctorGrantsAdditionalTitle =>
+      'A read or write right no migration gives';
+
+  @override
+  String instanceDoctorGrantsMatchDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rights, exactly those the migrations give',
+      one: '1 right, exactly the one the migrations give',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorGrantsMatchTitle =>
+      'Read and write rights match the migrations';
+
+  @override
+  String instanceDoctorGrantsMissingDetail(String names) {
+    return '$names\n        The migrations give it and this server lacks it: a page that needs it is refused. A new migration gives it again.';
+  }
+
+  @override
+  String get instanceDoctorGrantsMissingTitle =>
+      'A read or write right is missing';
+
+  @override
+  String get instanceDoctorGrantsSkippedDetail =>
+      'the expected list is empty — assets/instance/grants.txt was not read, so the rights cannot be compared';
+
+  @override
+  String get instanceDoctorGrantsSkippedTitle =>
+      'Read and write rights not checked';
+
+  @override
+  String get instanceDoctorGrantsUnansweredDetail =>
+      'the server named no right at all, so nothing is known about them';
+
+  @override
+  String get instanceDoctorGrantsUnansweredTitle =>
+      'The read and write rights were not answered';
+
+  @override
   String instanceDoctorGuardAnonViewDetail(String names) {
     return '$names\n        Without security_invoker the view reads with the owner rights and bypasses the policies of the tables under it.';
   }
@@ -26601,6 +26654,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String instanceDoctorProbeFailedTitle(String probe) {
     return '$probe query failed';
   }
+
+  @override
+  String get instanceDoctorProbeGrants => 'Read and write rights';
 
   @override
   String get instanceDoctorProbeHardening => 'Hardening';
@@ -44298,6 +44354,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicProfileTitle => 'Public profile';
+
+  @override
+  String get publicReadRefused =>
+      'This installation does not answer this question at the moment.';
 
   @override
   String get purchaseApprovalApplied => 'Approved';

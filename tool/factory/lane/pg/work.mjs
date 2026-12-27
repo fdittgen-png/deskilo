@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The three jobs of db.py inside the local database (PGlite, a complete Postgres 17 without Docker).
 //   build <out dir> <migrations dir> <list file> [platform]   applies the listed files in order, on an empty database with "platform"
-//   snap <data dir> <contract.sql> <functions.sql> <out>      writes contract, policies and function bodies as the CI job does
+//   snap <data dir> <contract.sql> <functions.sql> <out> [<grants.sql>]      writes contract, policies, rights and function bodies as the CI job does
 //   test <data dir> <result.json> <files...>                  runs pgTAP files; each is one transaction that rolls back
 //   hours <data dir> <result.json> <moments> <files...>       the same, once with every call the first of its connection ("fresh"), then once
 //                                                             for each moment (UTC, comma separated) it believes in
@@ -30,12 +30,13 @@ if (job === 'build') {
     'grant select, insert, update, delete on all tables in schema extensions to anon, authenticated, service_role');
 }
 if (job === 'snap') {
-  const [contractSql, functionsSql, out] = rest;
+  const [contractSql, functionsSql, out, grantsSql] = rest;
   await db.exec('drop extension if exists pgtap;' + PATH);
   const text = async (sql) => { const rows = []; for (const r of await db.exec(sql)) if (r.fields.length) for (const x of r.rows) rows.push(Object.values(x).map((v) => v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v)).join('|')); return rows.join('\n') + '\n'; };
   writeFileSync(out + '/contract', await text(readFileSync(contractSql, 'utf8')));
   writeFileSync(out + '/functions.json', await text(readFileSync(functionsSql, 'utf8')));
   writeFileSync(out + '/policies', await text("select schemaname || '.' || tablename || '.' || policyname from pg_policies where schemaname in ('public', 'storage') order by 1"));
+  if (grantsSql) writeFileSync(out + '/grants', await text(readFileSync(grantsSql, 'utf8')));
 }
 // One pgTAP file: how many checks ran, how many it announced, which were red and what stopped it.
 async function runFile(f, fresh = false) {
