@@ -58,6 +58,9 @@ class _Late {
   /// Whether a read of the roles fails.
   bool rolesFail = false;
 
+  /// What the roles open, answered after who holds them.
+  Future<void> opened = Future.value();
+
   /// Waits for [read] to be let go.
   Future<void> wait(_Read read) => _gates[read]!.future;
 
@@ -112,6 +115,7 @@ class _LateRoles extends FakeWorkspaceRoles {
   @override
   Future<List<WorkspaceRole>> fetchRoles(String workspaceId) async {
     await late.wait(_Read.roles);
+    await late.opened;
     return super.fetchRoles(workspaceId);
   }
 
@@ -262,6 +266,17 @@ void main() {
       expect(_waiting, findsNothing);
     });
   }
+
+  testWidgets('the start page waits for what the roles open, not only for who holds them', (tester) async {
+    final app = await _reload(tester, address: '/settings', person: _Person.delegate);
+    final opened = Completer<void>();
+    app.late.opened = opened.future;
+    await app.arrive(_orders.first);
+    expect(app.container.read(startPageProvider), isNull);
+    opened.complete();
+    await app.frames();
+    expect(app.container.read(startPageProvider), isNotNull);
+  });
 
   testWidgets('a page opened over another while the roles are read is answered too', (tester) async {
     final app = await _reload(tester, address: '/settings', person: _Person.member);
