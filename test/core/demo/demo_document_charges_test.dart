@@ -2,14 +2,19 @@
 //
 // The delivery charges of the Demo's quotes and orders, through its own composition: the freight that comes by itself
 // when a draft is saved, when it goes again, and the refusals the server has for a charge a person typed.
+import 'package:deskilo/core/demo/data/demo_document_charges.dart';
 import 'package:deskilo/core/demo/data/fake_sales_policies.dart';
+import 'package:deskilo/core/demo/data/money/standalone/demo_charge_facts.dart';
+import 'package:deskilo/core/demo/data/quotes/demo_quote_deposits.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/features/money/domain/charge_code.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/charge_code_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -48,7 +53,75 @@ const _packing = StandaloneLine(
   charge: DocumentCharge(code: 'PACKING', auto: false, group: 'typed'),
 );
 
+/// The demo's codes with PACKING at a rate of its own, as [goesWith] says.
+List<Override> _ownRate(ChargeGoesWith goesWith) => [
+  chargeCodeRepositoryProvider.overrideWithValue(
+    InMemoryChargeCodes([ChargeCode(id: 'charge-packing', revision: 1, code: 'PACKING', label: 'Packing', vatRateId: 'own', goesWith: goesWith)]),
+  ),
+];
+
 void main() {
+  test('what an invoice says of its charges, as the server decides it', () {
+    StandaloneLine charge(ChargeGoesWith? goesWith) =>
+        _packing.withCharge(DocumentCharge(code: 'PORT', auto: false, group: 'g', goesWith: goesWith));
+    String? said(ChargeGoesWith? goesWith, List<StandaloneLine> beside) {
+      final line = charge(goesWith);
+      return demoChargeFact(line, [line, ...beside])?['with'] as String?;
+    }
+
+    expect(said(null, [_mugs()]), 'goods');
+    expect(said(ChargeGoesWith.goods, [_mugs()]), 'goods');
+    expect(said(ChargeGoesWith.service, [_mugs()]), 'service');
+    expect(said(null, const []), 'service', reason: 'beside services alone');
+    expect(demoChargeFact(_mugs(), [_mugs()]), isNull);
+
+    Map<String, Object?> frozen(String supply, {String category = 'S', String? place, bool port = false, Object? deposit}) => {
+      'vat_category': category,
+      'commercial': {
+        'supply': supply,
+        'place_country': ?place,
+        if (port) 'charge': {'code': 'PORT', 'with': 'goods'},
+        'deposit': ?deposit,
+      },
+    };
+    String settled(List<Map<String, Object?>> lines, [List<Map<String, Object?>> deposit = const []]) =>
+        '${((demoChargesSettled(lines, deposit).last['commercial']! as Map)['charge'] as Map)['with']}';
+    final port = frozen('general', port: true);
+    final materials = frozen('goods', category: 'AE', place: 'BE');
+    expect(settled([frozen('goods'), port]), 'goods');
+    expect(settled([materials, port]), 'service', reason: 'materials of work abroad are no goods');
+    expect(settled([materials, frozen('goods'), port]), 'goods');
+    expect(settled([frozen('goods'), port], [frozen('goods', deposit: {'for': 'goods'})]), 'service', reason: 'an older deposit');
+    expect(settled([frozen('goods'), port], [frozen('goods', deposit: {'for': 'goods', 'charges': 'goods'})]), 'goods');
+  });
+
+  test('a deposit counts a charge of the goods among them, and one of its own as a service', () {
+    final goods = _mugs().withLineId('g');
+    Map<String, Object?> frozen(String id, String supply, int gross) => {
+      'vat_percent': 20,
+      'vat_category': 'S',
+      'commercial': {'line_id': id, 'supply': supply, 'amounts': {'gross_minor': '$gross'}},
+    };
+    List<(String, int, String?)> split(ChargeGoesWith goesWith) => [
+      for (final p in demoDepositSplit(
+        [frozen('g', 'goods', 12000), frozen('c', 'general', 1200)],
+        [goods, _packing.withLineId('c').withCharge(DocumentCharge(code: 'PORT', auto: false, group: 'c', goesWith: goesWith))],
+        3960,
+      ))
+        (p.kind, p.cents, p.sells),
+    ];
+    expect(split(ChargeGoesWith.goods), [('goods', 3960, 'goods')]);
+    expect(split(ChargeGoesWith.service), [('goods', 3600, null), ('service', 360, null)]);
+  });
+
+  test('closing the rest leaves a charge its amount and gives it a rate that was delivered', () {
+    StandaloneLine at(StandaloneLine line, String rate) => line.copyWith(vatRateId: () => rate);
+    final own = at(_packing, 'gone').withCharge(const DocumentCharge(code: 'OWN', auto: false, group: 'o', goesWith: ChargeGoesWith.goods));
+    final left = demoChargesReshared([at(_mugs(), 'stays'), at(_packing, 'gone'), own]);
+    expect([for (final l in left) l.vatRateId], ['stays', 'stays', 'gone'], reason: 'a rate of its own is not shared');
+    expect([for (final l in left) l.unitPrice], ['10', '5', '5']);
+  });
+
   late ProviderContainer container;
 
   /// Opens the Demo with [changed] in place of its own answers.
@@ -211,5 +284,13 @@ void main() {
     final orders = (await container.read(customerOrderRepositoryProvider).orders(_space)).orders;
     final charged = orders.where((o) => o.draft?.lines.any((l) => l.charge?.code == 'FREIGHT') ?? false);
     expect(charged, hasLength(1));
+  });
+
+  test('the save writes the choice of the code into a typed charge, whatever was sent', () async {
+    await open(_ownRate(ChargeGoesWith.service));
+    final saved = await save([_mugs(), _packing]);
+    expect(saved.lines.last.charge?.goesWith, ChargeGoesWith.service);
+    await open(_ownRate(ChargeGoesWith.goods));
+    expect((await save([_mugs(), _packing])).lines.last.charge?.goesWith, ChargeGoesWith.goods);
   });
 }

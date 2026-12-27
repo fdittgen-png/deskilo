@@ -130,7 +130,12 @@ class DemoDepositBook {
           ...l,
           'commercial': {
             ...(l['commercial']! as Map).cast<String, Object?>(),
-            'deposit': {'role': 'asked', 'for': kinds[i]},
+            'deposit': {
+              'role': 'asked',
+              'for': kinds[i],
+              // the charges among the goods were counted with them, and the invoice that takes it off reads them alike
+              if (kinds.contains('goods')) 'charges': 'goods',
+            },
           },
         },
     ];
@@ -194,6 +199,7 @@ class DemoDepositBook {
         'deposit': {
           'role': 'deducted',
           'for': (commercial['deposit'] as Map?)?['for'] ?? 'service',
+          'charges': ?(commercial['deposit'] as Map?)?['charges'],
           'invoice_id': d.invoiceId,
         },
       }..remove('description'),
