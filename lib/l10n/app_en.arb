@@ -56132,6 +56132,91 @@
   "@permWriteClientRecords": {
     "description": "#4182 the roles page: the right to write notes in a client record"
   },
+  "personRoleCustomer": "Customer",
+  "@personRoleCustomer": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEmployed": "Employed here",
+  "@personRoleEmployed": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEnded": "Ended",
+  "@personRoleEnded": {
+    "description": "a role that is over, without a known day"
+  },
+  "personRoleFromTo": "{from} to {until}",
+  "@personRoleFromTo": {
+    "description": "the first and the last day of a role",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleMember": "Member",
+  "@personRoleMember": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleSince": "Since {date}",
+  "@personRoleSince": {
+    "description": "since when a person has a role",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleSupplierNotLinked": "The supplier is saved, but not yet linked to {name}.",
+  "@personRoleSupplierNotLinked": {
+    "description": "after a new supplier was saved for a person: the link to the person did not go through",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleTeacher": "Teacher",
+  "@personRoleTeacher": {
+    "description": "a role of a person in the business: gives classes"
+  },
+  "personRoleTeacherNotLinked": "The teacher is saved, but not yet linked to {name}. Save again to link them.",
+  "@personRoleTeacherNotLinked": {
+    "description": "the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleTeacherOfAnother": "This teacher record belongs to another member. It was not linked to {name}, and nothing was changed.",
+  "@personRoleTeacherOfAnother": {
+    "description": "the form of a new teacher: the saved record was linked to another member meanwhile, so it is not linked to the person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleUntil": "Until {date}",
+  "@personRoleUntil": {
+    "description": "the last day of a role that ended or will end",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRolesNoAccess": "A role gives no access to anything by itself.",
+  "@personRolesNoAccess": {
+    "description": "under the heading of the roles of a person: a role is no right"
+  },
+  "personRolesTitle": "Roles here",
+  "@personRolesTitle": {
+    "description": "the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier"
+  },
   "personalBirthday": "Birthday",
   "@personalBirthday": {
     "description": "Shown as the text in birthday field (profile), and 2 other places."
@@ -69117,6 +69202,22 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "End role",
+  "@roleEndConfirm": {
+    "description": "the button that ends the role"
+  },
+  "roleEndTitle": "{role, select, customer{{name} stops being a customer} teacher{{name} stops being a teacher} supplier{{name} stops being a supplier} other{A role of {name} ends}}",
+  "@roleEndTitle": {
+    "description": "the title of the task that ends one role of a person; role is customer, teacher, supplier or another word",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "roleGiveFailed": "The role was not given.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -69176,6 +69277,44 @@
   "rolesIntroReadOnly": "Read-only: these are the permissions each role holds. Your role is highlighted.",
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
+  },
+  "rolesLeftClasses": "{count, plural, one{{count} class ahead} other{{count} classes ahead}}",
+  "@rolesLeftClasses": {
+    "description": "under a teacher in the list of roles that stay: how many planned classes they still give, never zero",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesLeftClassesUnread": "The classes ahead could not be read.",
+  "@rolesLeftClassesUnread": {
+    "description": "the planned classes of a teacher could not be read"
+  },
+  "rolesLeftHint": "Tick a role to end it today too.",
+  "@rolesLeftHint": {
+    "description": "under the lead: each role in the list has a box"
+  },
+  "rolesLeftLead": "{name} stays here as:",
+  "@rolesLeftLead": {
+    "description": "before a role ends: over the list of the other roles the person keeps",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesLeftNotEnded": "Not ended yet",
+  "@rolesLeftNotEnded": {
+    "description": "under a role that should have ended and did not"
+  },
+  "rolesLeftRetry": "Not every role was ended. What went through stays. Try again for the rest.",
+  "@rolesLeftRetry": {
+    "description": "several roles were ended and some failed; the button tries those again"
+  },
+  "rolesLeftUnread": "Not every role could be read. More may stay than is named here.",
+  "@rolesLeftUnread": {
+    "description": "before a role ends: a list of roles could not be read"
   },
   "rolesOfSpaceAdd": "Add a role",
   "@rolesOfSpaceAdd": {

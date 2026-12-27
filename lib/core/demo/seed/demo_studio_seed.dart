@@ -35,6 +35,7 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   'sessionRoomHire': true, // Emil pays for the rooms he uses for his own clients
   'purchases': true, // what the studio owes, his fees among it
   'sessionFreelanceFees': true, // Emil, Dalia and Priya work under contracts of their own
+  'employees': true, // Dalia is employed, since before anybody stated the terms
   'memberAbsences': true, // Dalia has a morning off
   'decisionSurface': true, // What needs you: her requests, and the sessions nobody gives while she is away
 });

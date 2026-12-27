@@ -42315,6 +42315,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String get permWriteClientRecords => 'Escribir en expedientes de clientes';
 
   @override
+  String get personRoleCustomer => 'Cliente';
+
+  @override
+  String get personRoleEmployed => 'Con empleo aquí';
+
+  @override
+  String get personRoleEnded => 'Terminado';
+
+  @override
+  String personRoleFromTo(String from, String until) {
+    return 'Del $from al $until';
+  }
+
+  @override
+  String get personRoleMember => 'Miembro';
+
+  @override
+  String personRoleSince(String date) {
+    return 'Desde el $date';
+  }
+
+  @override
+  String personRoleSupplierNotLinked(String name) {
+    return 'El proveedor está guardado, pero aún no está vinculado a $name.';
+  }
+
+  @override
+  String get personRoleTeacher => 'Docente';
+
+  @override
+  String personRoleTeacherNotLinked(String name) {
+    return 'La ficha de docente está guardada, pero aún no está vinculada a $name. Guarde de nuevo para vincularla.';
+  }
+
+  @override
+  String personRoleTeacherOfAnother(String name) {
+    return 'Esta ficha de docente pertenece a otro miembro. No se ha vinculado a $name y no se ha cambiado nada.';
+  }
+
+  @override
+  String personRoleUntil(String date) {
+    return 'Hasta el $date';
+  }
+
+  @override
+  String get personRolesNoAccess => 'Un rol por sí solo no da acceso a nada.';
+
+  @override
+  String get personRolesTitle => 'Roles aquí';
+
+  @override
   String get personalBirthday => 'Fecha de nacimiento';
 
   @override
@@ -52614,6 +52665,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get roleEditorSaveFailed => 'El rol no se ha guardado.';
 
   @override
+  String get roleEndConfirm => 'Terminar el rol';
+
+  @override
+  String roleEndTitle(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'customer': '$name deja de ser cliente',
+      'teacher': '$name deja de dar clases',
+      'supplier': '$name deja de ser proveedor',
+      'other': 'Termina un rol de $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get roleGiveFailed => 'El rol no se asignó.';
 
   @override
@@ -52663,6 +52728,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rolesIntroReadOnly =>
       'Solo lectura: estos son los permisos de cada rol. Su rol está resaltado.';
+
+  @override
+  String rolesLeftClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases previstas',
+      one: '$count clase prevista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesLeftClassesUnread =>
+      'No se pudieron leer las clases previstas.';
+
+  @override
+  String get rolesLeftHint => 'Marque un rol para terminarlo hoy también.';
+
+  @override
+  String rolesLeftLead(String name) {
+    return '$name sigue aquí como:';
+  }
+
+  @override
+  String get rolesLeftNotEnded => 'Aún no terminado';
+
+  @override
+  String get rolesLeftRetry =>
+      'No se terminaron todos los roles. Lo que se hizo se mantiene. Inténtelo de nuevo con el resto.';
+
+  @override
+  String get rolesLeftUnread =>
+      'No se pudieron leer todos los roles. Puede quedar más de lo que se indica aquí.';
 
   @override
   String get rolesOfSpaceAdd => 'Añadir un rol';

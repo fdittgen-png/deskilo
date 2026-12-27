@@ -239,6 +239,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.membersVatTreatment,
   HelpAnchor.membersNegotiation,
   HelpAnchor.membersCoOwnership,
+  HelpAnchor.membersRolesHere,
   HelpAnchor.membersActions,
   HelpAnchor.membersLeaving,
   HelpAnchor.rolesMatrix,

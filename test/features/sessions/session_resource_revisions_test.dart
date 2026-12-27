@@ -50,9 +50,9 @@ void main() {
     test('a practitioner the same way', () async {
       final repo = fresh();
       final ines = await repo.savePractitioner('ws-1', const PractitionerDraft(displayName: 'Inès'));
-      await repo.savePractitioner('ws-1', const PractitionerDraft(displayName: 'Inès Morel'), id: ines.id, expectedRevision: 1);
+      await repo.savePractitioner('ws-1', const PractitionerDraft(displayName: 'Inès Morel'), id: ines, expectedRevision: 1);
       await expectLater(
-        repo.savePractitioner('ws-1', const PractitionerDraft(displayName: 'Inès M.'), id: ines.id, expectedRevision: 1),
+        repo.savePractitioner('ws-1', const PractitionerDraft(displayName: 'Inès M.'), id: ines, expectedRevision: 1),
         throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dko05)),
       );
       expect((await repo.practitioners('ws-1')).single.displayName, 'Inès Morel');

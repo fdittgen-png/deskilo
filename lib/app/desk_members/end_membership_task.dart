@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Ends the membership of one person, for whoever manages the members: what ends, what stays, and whether the person stays
-// a customer. One action for the reader, two commands for the server: the leaving, then the choice. When only the first
+// a customer, and which other roles end with it. One action for the reader, two commands for the server: the leaving, then the choice. When only the first
 // went through the task says so and stays open for the second.
 import 'dart:async';
 
@@ -14,6 +14,7 @@ import '../../core/failure/problem_report.dart';
 import '../../core/help/help_anchors.dart';
 import '../../core/help/help_dot.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/parties/roles_left_seam.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
 import '../../core/ui/app_snack.dart';
@@ -29,6 +30,7 @@ import '../../features/money/providers/former_member_providers.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/providers/member_admin_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../person_roles/roles_left.dart';
 
 /// Asks before the membership of [memberId] in [workspaceId], shown as [name], ends, and ends it.
 Future<void> showEndMembership(
@@ -37,15 +39,30 @@ Future<void> showEndMembership(
   required String memberId,
   required String name,
 }) async {
+  final left = rolesLeftOf(
+    context,
+    holder: (workspaceId: workspaceId, personId: memberId, name: name),
+    ending: PersonRole.member,
+  );
+  var sent = false;
   final stays = await showTask<bool>(
     context,
     size: TaskSize.short,
     sessionKey: ('end-membership', workspaceId, memberId),
-    builder: (_) => _EndMembershipTask(workspaceId: workspaceId, memberId: memberId, name: name),
+    builder: (_) => _EndMembershipTask(
+      workspaceId: workspaceId,
+      memberId: memberId,
+      name: name,
+      left: left,
+      onSent: () => sent = true,
+    ),
   );
-  if (stays == null || !context.mounted) return;
-  final l10n = context.l10n;
-  AppSnack.success(context, stays ? l10n.endMembershipDoneCustomer(name) : l10n.endMembershipDone(name));
+  if (stays != null && context.mounted) {
+    final l10n = context.l10n;
+    AppSnack.success(context, stays ? l10n.endMembershipDoneCustomer(name) : l10n.endMembershipDone(name));
+  }
+  // also when the task was left with a question open: what was ticked was asked for by itself
+  if (sent) await left.endTicked();
 }
 
 /// How far the task got.
@@ -62,11 +79,23 @@ enum _Step {
 
 /// The task, with what it read and what it sent.
 class _EndMembershipTask extends ConsumerStatefulWidget {
-  const _EndMembershipTask({required this.workspaceId, required this.memberId, required this.name});
+  const _EndMembershipTask({
+    required this.workspaceId,
+    required this.memberId,
+    required this.name,
+    required this.left,
+    required this.onSent,
+  });
 
   final String workspaceId;
   final String memberId;
   final String name;
+
+  /// The other roles of the person.
+  final RolesLeft left;
+
+  /// Told once the leaving went through or waits for a validator.
+  final VoidCallback onSent;
 
   @override
   ConsumerState<_EndMembershipTask> createState() => _EndMembershipTaskState();
@@ -154,6 +183,7 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
       };
     });
     if (step == _Step.asking) return;
+    widget.onSent();
     _refresh();
     if (_keep) return _sendChoice();
     if (left) _close(stays: _facts?.record == FormerMemberRecord.live);
@@ -202,6 +232,8 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
               Text(l10n.endMembershipEnds(widget.name)),
               const FormGap.small(),
               Text(l10n.endMembershipStays),
+              const FormGap(),
+              widget.left.section(),
               if (_mayKeep) ...[const FormGap(), ..._customer()],
             ],
             _Step.left => [

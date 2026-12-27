@@ -42045,6 +42045,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permWriteClientRecords => 'Write in client records';
 
   @override
+  String get personRoleCustomer => 'Customer';
+
+  @override
+  String get personRoleEmployed => 'Employed here';
+
+  @override
+  String get personRoleEnded => 'Ended';
+
+  @override
+  String personRoleFromTo(String from, String until) {
+    return '$from to $until';
+  }
+
+  @override
+  String get personRoleMember => 'Member';
+
+  @override
+  String personRoleSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String personRoleSupplierNotLinked(String name) {
+    return 'The supplier is saved, but not yet linked to $name.';
+  }
+
+  @override
+  String get personRoleTeacher => 'Teacher';
+
+  @override
+  String personRoleTeacherNotLinked(String name) {
+    return 'The teacher is saved, but not yet linked to $name. Save again to link them.';
+  }
+
+  @override
+  String personRoleTeacherOfAnother(String name) {
+    return 'This teacher record belongs to another member. It was not linked to $name, and nothing was changed.';
+  }
+
+  @override
+  String personRoleUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get personRolesNoAccess =>
+      'A role gives no access to anything by itself.';
+
+  @override
+  String get personRolesTitle => 'Roles here';
+
+  @override
   String get personalBirthday => 'Birthday';
 
   @override
@@ -52276,6 +52328,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleEditorSaveFailed => 'The role was not saved.';
 
   @override
+  String get roleEndConfirm => 'End role';
+
+  @override
+  String roleEndTitle(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'customer': '$name stops being a customer',
+      'teacher': '$name stops being a teacher',
+      'supplier': '$name stops being a supplier',
+      'other': 'A role of $name ends',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get roleGiveFailed => 'The role was not given.';
 
   @override
@@ -52324,6 +52390,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rolesIntroReadOnly =>
       'Read-only: these are the permissions each role holds. Your role is highlighted.';
+
+  @override
+  String rolesLeftClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes ahead',
+      one: '$count class ahead',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesLeftClassesUnread => 'The classes ahead could not be read.';
+
+  @override
+  String get rolesLeftHint => 'Tick a role to end it today too.';
+
+  @override
+  String rolesLeftLead(String name) {
+    return '$name stays here as:';
+  }
+
+  @override
+  String get rolesLeftNotEnded => 'Not ended yet';
+
+  @override
+  String get rolesLeftRetry =>
+      'Not every role was ended. What went through stays. Try again for the rest.';
+
+  @override
+  String get rolesLeftUnread =>
+      'Not every role could be read. More may stay than is named here.';
 
   @override
   String get rolesOfSpaceAdd => 'Add a role';

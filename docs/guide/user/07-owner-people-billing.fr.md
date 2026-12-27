@@ -104,9 +104,33 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Chaque ligne de réglage affiche sa valeur actuelle : il est rare qu'il faille l'ouvrir pour connaître la réponse.
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
-- La page indique aussi l'enseignant et le fournisseur que la personne est aussi, si vous pouvez lire les enseignants ou les fournisseurs ; quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
+- **Rôles ici** montre ce que la personne est pour votre entreprise et permet d'ajouter un rôle ; voir [Rôles ici](help:user.members.roles-here). Quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
 
 **Voir aussi:** [Les actions sur le membre](help:user.members.actions) · [Rôles et copropriétaires](help:user.roles.matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Rôles ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une personne peut être plusieurs choses pour votre entreprise : membre, client, enseignante, salariée, fournisseur. Vous voulez tout voir ensemble, ajouter un rôle sans ressaisir le nom, et mettre fin à l'un sans toucher aux autres.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](help:user.members.page) ou la fiche d'un [client facturé](help:user.money.customers.billing) et cherchez **Rôles ici**. Chaque rôle a une ligne, avec ses dates quand elles sont connues ; touchez une ligne qui porte une flèche pour ouvrir la fiche.
+2. Pour donner un rôle de plus à la personne, choisissez-le sous **Ajouter un rôle**. Le formulaire habituel s'ouvre, déjà rempli et lié à la personne.
+3. Pour mettre fin à un rôle, allez là où il a toujours pris fin. Avant cela, la tâche nomme les rôles qui restent et, pour l'enseignement, le nombre de cours encore prévus.
+4. Cochez un rôle de cette liste pour y mettre fin aujourd'hui aussi. Les cases sont vides au départ : ce que vous ne cochez pas reste tel quel.
+
+**Bon à savoir**
+
+- Vous ne voyez que les rôles que vous avez le droit de lire. **Ajouter un rôle** ne propose que ce qui manque, ce qui est activé et ce que vous pouvez donner.
+- Un rôle ne donne ni accès à l'espace ni droit dans l'application.
+- Qui enseigne ou est salarié est d'abord membre : ces deux rôles sont proposés sur la page d'un membre actif.
+- Si un rôle coché ne peut pas prendre fin, il est nommé et vous pouvez réessayer. Ce qui a déjà pris fin le reste.
+- Quand un membre part, sa fiche d'intervenant reste, sans lien avec la personne.
+
+**Voir aussi:** [Mettre fin à une adhésion](help:user.members.leaving) · [Emploi et salariés](help:user.members.employment)
 
 <!-- anchor: user.members.actions -->
 ### Les actions sur le membre
@@ -174,6 +198,7 @@ Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si v
 
 **Bon à savoir**
 
+- Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 - La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
 - Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
 - Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.

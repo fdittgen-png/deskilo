@@ -11,6 +11,18 @@ import '../../../core/trace/guarded.dart';
 import '../domain/session_resources.dart';
 import 'session_refused.dart';
 
+/// How the link of a new practitioner to their member ended.
+enum NewPractitionerLink {
+  /// The two are linked.
+  linked,
+
+  /// The practitioner belongs to another member meanwhile, and stays theirs.
+  ofAnother,
+
+  /// It did not go through; it can be tried again.
+  open,
+}
+
 /// Why a change of a room or a practitioner was not made.
 enum SessionResourceProblem {
   /// Another room, or practitioner, in use already has the name.
@@ -50,9 +62,18 @@ class SessionResourceCommands {
       _do('retire session room failed',
           () => _repository.setRoomRetired(workspaceId, id, retiredAt: retired ? _clock.now() : null));
 
-  /// A new practitioner (no [id]) or what [draft] says of [id].
-  Future<SessionRefused<SessionResourceProblem>?> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) =>
-      _do('save session practitioner failed', () => _repository.savePractitioner(workspaceId, draft, id: id, expectedRevision: expectedRevision));
+  /// A new practitioner (no [id]) or what [draft] says of [id]; answers the id of the one saved, or what was refused.
+  Future<({String? id, SessionRefused<SessionResourceProblem>? refused})> savePractitioner(
+    String workspaceId,
+    PractitionerDraft draft, {
+    String? id,
+    int? expectedRevision,
+  }) async {
+    String? saved;
+    final refused = await _do('save session practitioner failed',
+        () async => saved = await _repository.savePractitioner(workspaceId, draft, id: id, expectedRevision: expectedRevision));
+    return (id: saved, refused: refused);
+  }
 
   /// Retires the practitioner [id], or brings them back.
   Future<SessionRefused<SessionResourceProblem>?> setPractitionerRetired(String workspaceId, String id, {required bool retired}) =>
@@ -62,6 +83,26 @@ class SessionResourceCommands {
   /// The practitioner [id], who is the person asking, agrees that clients read their name.
   Future<SessionRefused<SessionResourceProblem>?> agreeToBeNamed(String workspaceId, String id) =>
       _do('agree to be named failed', () => _repository.agreeToBeNamed(workspaceId, id));
+
+  /// Links the new practitioner [id], the id their save answered, to the member [memberId], as [among] reads them now. A
+  /// practitioner another member has meanwhile stays theirs. It can be sent again: a link that is there already is done.
+  Future<NewPractitionerLink> linkNewPractitioner(
+    String workspaceId,
+    String id, {
+    required Future<List<SessionPractitioner>> among,
+    required String memberId,
+  }) async {
+    SessionPractitioner? made;
+    final unread = await _do('read a new practitioner failed', () async => made = (await among).where((p) => p.id == id).firstOrNull);
+    final found = made;
+    if (unread != null || found == null) return NewPractitionerLink.open;
+    if (found.memberId case final holder?) {
+      return holder == memberId ? NewPractitionerLink.linked : NewPractitionerLink.ofAnother;
+    }
+    // over the revision just read only: whoever links the practitioner in between is not written over
+    final link = await setPractitionerAccount(workspaceId, id, memberId: memberId, expectedRevision: found.revision);
+    return link.refused == null ? NewPractitionerLink.linked : NewPractitionerLink.open;
+  }
 
   /// Links the practitioner [id] to the member [memberId], or takes the link back when it is null; answers the account they
   /// have now with their new revision, or what was refused.

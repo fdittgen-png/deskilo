@@ -1,13 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A new supplier made from the field that picks one.
+import 'dart:async';
+
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/routes.dart';
+import '../../../../core/parties/party_values.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../domain/billing_customer.dart';
 import '../../domain/business_link.dart' show NewLinkedRecordKind;
+import '../../domain/supplier_party_link.dart';
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
@@ -35,7 +42,11 @@ class NewSupplierFlow {
 
   /// Opens the form and gives the id of the supplier that was made, or of the one already there that the form met; null
   /// when the form was left.
-  Future<String?> add(BuildContext context) async {
+  Future<String?> add(BuildContext context) async => (await _ask(context, null))?.id;
+
+  /// Opens the form filled in with [start] and gives the id of the supplier, and whether it was made now or was here
+  /// already; null when the form was left.
+  Future<({String id, bool made})?> _ask(BuildContext context, SupplierStart? start) async {
     final reference = workspaceTaxReference(_ref);
     if (reference == null) {
       AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
@@ -46,9 +57,9 @@ class NewSupplierFlow {
     if (!context.mounted) return null;
     final lookupOn = MoneyViewData.gates(_ref).supplierLookupOn;
     final byCode = NewByCode(_ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.supplier);
-    final result = await showSupplierDialog(
+    final result = await showSupplierDialogFor(
       context,
-      null,
+      start,
       reference: reference,
       business: (country: MoneyViewData.homeCountry(_ref), lookupWorkspaceId: lookupOn ? workspaceId : null, byCode: byCode.ask),
       compared: compared,
@@ -59,19 +70,75 @@ class NewSupplierFlow {
       case null:
         return null;
       case SupplierDialogOpenExisting(:final supplier):
-        return supplier.id;
+        return (id: supplier.id, made: false);
       case SupplierDialogLinked(:final record):
         byCode.tell(context, record);
-        return _read(record.recordId);
+        // a business that is linked or asked already answers with the supplier that was here
+        return (id: await _read(record.recordId), made: !record.replayed);
       case SupplierDialogSaved(:final id):
-        return _read(id);
+        return (id: await _read(id), made: true);
     }
+  }
+
+  /// Opens the form for the person [personId], called [name], filled in with their billing [details] where the reader has
+  /// them, and links the supplier it made to the person. A link that failed is said and can be tried again; the supplier
+  /// stays. One that was here already is opened instead.
+  Future<void> addForPerson(
+    BuildContext context, {
+    required String personId,
+    required String name,
+    BillingPartyDraft? details,
+  }) async {
+    final d = details;
+    final asked = await _ask(
+      context,
+      (
+        party: d == null
+            ? PartyValues(name: name, address: PartyValues.startingIn(MoneyViewData.homeCountry(_ref)).address)
+            : PartyValues(
+                name: name,
+                vatId: d.vatId,
+                address: (
+                  street: d.street,
+                  postalCode: d.postalCode,
+                  city: d.city,
+                  country: d.countryCode,
+                  subdivision: d.subdivision,
+                ),
+              ),
+        contact: d == null ? '' : [d.email, d.phone].where((v) => v.trim().isNotEmpty).firstOrNull ?? '',
+      ),
+    );
+    if (asked == null || !context.mounted) return;
+    if (asked.made) return _link(context, asked.id, personId: personId, name: name);
+    // one that was here may be somebody else: its record says who it is, and lets the reader link it there
+    openRecordOver(context, '${Routes.moneySuppliers}/${Uri.encodeComponent(asked.id)}');
+  }
+
+  /// Links the supplier [id] to the person; when it does not go through, says so with the way to try again.
+  Future<void> _link(BuildContext context, String id, {required String personId, required String name}) async {
+    final (:linked, :problem) = await _ref.read(supplierCommandProvider).linkNew(id, personId);
+    if (!context.mounted) return;
+    _ref.invalidate(supplierPartyMembersProvider(workspaceId));
+    if (linked) return;
+    if (problem == SupplierPartyLinkProblem.changed) return AppSnack.error(context, context.l10n.supplierPartyChanged);
+    AppSnack.error(
+      context,
+      context.l10n.personRoleSupplierNotLinked(name),
+      action: SnackBarAction(
+        key: const ValueKey('person-role-supplier-link-again'),
+        label: context.l10n.billingCustomersRetry,
+        onPressed: () {
+          if (context.mounted) unawaited(_link(context, id, personId: personId, name: name));
+        },
+      ),
+    );
   }
 
   /// Reads the suppliers again, now with the one made, and gives its [id].
   Future<String> _read(String id) async {
-    _ref.invalidate(suppliersProvider(workspaceId));
-    await _ref.read(suppliersProvider(workspaceId).future);
+    final read = _ref.refresh(suppliersProvider(workspaceId).future);
+    await read;
     return id;
   }
 }

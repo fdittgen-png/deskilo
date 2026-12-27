@@ -204,13 +204,13 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('billing-customer-archive')));
     await _frames(tester);
     expect(find.text(_en.billingCustomerArchiveAsk('Atelier Lumi')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('billing-customer-archive-keep')));
+    await tester.tap(find.byKey(const ValueKey('end-role-cancel')));
     await _frames(tester);
     expect(repo.of(workspace.id).single.archived, isFalse, reason: 'kept: nothing changes');
 
     await tester.tap(find.byKey(const ValueKey('billing-customer-archive')));
     await _frames(tester);
-    await tester.tap(find.byKey(const ValueKey('billing-customer-archive-confirm')));
+    await tester.tap(find.byKey(const ValueKey('end-role-confirm')));
     await _frames(tester);
     expect(repo.of(workspace.id).single.archived, isTrue);
     expect(repo.of(workspace.id), hasLength(1), reason: 'nothing is deleted');

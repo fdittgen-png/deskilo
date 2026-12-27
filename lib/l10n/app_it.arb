@@ -22019,6 +22019,19 @@
     "description": "Permission label (#513)"
   },
   "permWriteClientRecords": "Scrivere nelle schede clienti",
+  "personRoleCustomer": "Cliente",
+  "personRoleEmployed": "Impiego qui",
+  "personRoleEnded": "Terminato",
+  "personRoleFromTo": "Dal {from} al {until}",
+  "personRoleMember": "Membro",
+  "personRoleSince": "Dal {date}",
+  "personRoleSupplierNotLinked": "Il fornitore è salvato, ma non ancora collegato a {name}.",
+  "personRoleTeacher": "Insegnamento",
+  "personRoleTeacherNotLinked": "La scheda di insegnamento è salvata, ma non ancora collegata a {name}. Salvi di nuovo per collegarla.",
+  "personRoleTeacherOfAnother": "Questa scheda di insegnamento appartiene a un altro membro. Non è stata collegata a {name} e nulla è stato modificato.",
+  "personRoleUntil": "Fino al {date}",
+  "personRolesNoAccess": "Un ruolo da solo non dà alcun accesso.",
+  "personRolesTitle": "Ruoli qui",
   "personalBirthday": "Data di nascita",
   "personalBirthdayClear": "Rimuovi la data di nascita",
   "personalBirthdayHelp": "Possono leggerla solo lei, le persone autorizzate a vedere i dati personali dei membri e l'amministratore dei dati personali dell'attività. Chi si limita a emettere fatture no.",
@@ -27563,6 +27576,8 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "Termina il ruolo",
+  "roleEndTitle": "{role, select, customer{{name} non è più cliente} teacher{{name} smette di insegnare} supplier{{name} smette di essere fornitore} other{Termina un ruolo di {name}}}",
   "roleGiveFailed": "Il ruolo non è stato assegnato.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -27620,6 +27635,13 @@
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
   },
+  "rolesLeftClasses": "{count, plural, one{{count} lezione prevista} other{{count} lezioni previste}}",
+  "rolesLeftClassesUnread": "Non è stato possibile leggere le lezioni previste.",
+  "rolesLeftHint": "Spunti un ruolo per terminarlo oggi insieme.",
+  "rolesLeftLead": "{name} resta qui come:",
+  "rolesLeftNotEnded": "Non ancora terminato",
+  "rolesLeftRetry": "Non tutti i ruoli sono terminati. Ciò che è riuscito resta. Riprovi per gli altri.",
+  "rolesLeftUnread": "Non è stato possibile leggere tutti i ruoli. Può restarne più di quanto indicato qui.",
   "rolesOfSpaceAdd": "Aggiungi un ruolo",
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"

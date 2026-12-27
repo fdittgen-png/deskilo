@@ -64674,6 +64674,84 @@ abstract class AppLocalizations {
   /// **'Write in client records'**
   String get permWriteClientRecords;
 
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get personRoleCustomer;
+
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Employed here'**
+  String get personRoleEmployed;
+
+  /// a role that is over, without a known day
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get personRoleEnded;
+
+  /// the first and the last day of a role
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {until}'**
+  String personRoleFromTo(String from, String until);
+
+  /// a role of a person in the business
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get personRoleMember;
+
+  /// since when a person has a role
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String personRoleSince(String date);
+
+  /// after a new supplier was saved for a person: the link to the person did not go through
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier is saved, but not yet linked to {name}.'**
+  String personRoleSupplierNotLinked(String name);
+
+  /// a role of a person in the business: gives classes
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get personRoleTeacher;
+
+  /// the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher is saved, but not yet linked to {name}. Save again to link them.'**
+  String personRoleTeacherNotLinked(String name);
+
+  /// the form of a new teacher: the saved record was linked to another member meanwhile, so it is not linked to the person
+  ///
+  /// In en, this message translates to:
+  /// **'This teacher record belongs to another member. It was not linked to {name}, and nothing was changed.'**
+  String personRoleTeacherOfAnother(String name);
+
+  /// the last day of a role that ended or will end
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String personRoleUntil(String date);
+
+  /// under the heading of the roles of a person: a role is no right
+  ///
+  /// In en, this message translates to:
+  /// **'A role gives no access to anything by itself.'**
+  String get personRolesNoAccess;
+
+  /// the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Roles here'**
+  String get personRolesTitle;
+
   /// Shown as the text in birthday field (profile), and 2 other places.
   ///
   /// In en, this message translates to:
@@ -80253,6 +80331,18 @@ abstract class AppLocalizations {
   /// **'The role was not saved.'**
   String get roleEditorSaveFailed;
 
+  /// the button that ends the role
+  ///
+  /// In en, this message translates to:
+  /// **'End role'**
+  String get roleEndConfirm;
+
+  /// the title of the task that ends one role of a person; role is customer, teacher, supplier or another word
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, customer{{name} stops being a customer} teacher{{name} stops being a teacher} supplier{{name} stops being a supplier} other{A role of {name} ends}}'**
+  String roleEndTitle(String name, String role);
+
   /// #2085 giving roles: roleGiveFailed
   ///
   /// In en, this message translates to:
@@ -80342,6 +80432,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read-only: these are the permissions each role holds. Your role is highlighted.'**
   String get rolesIntroReadOnly;
+
+  /// under a teacher in the list of roles that stay: how many planned classes they still give, never zero
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class ahead} other{{count} classes ahead}}'**
+  String rolesLeftClasses(int count);
+
+  /// the planned classes of a teacher could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The classes ahead could not be read.'**
+  String get rolesLeftClassesUnread;
+
+  /// under the lead: each role in the list has a box
+  ///
+  /// In en, this message translates to:
+  /// **'Tick a role to end it today too.'**
+  String get rolesLeftHint;
+
+  /// before a role ends: over the list of the other roles the person keeps
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays here as:'**
+  String rolesLeftLead(String name);
+
+  /// under a role that should have ended and did not
+  ///
+  /// In en, this message translates to:
+  /// **'Not ended yet'**
+  String get rolesLeftNotEnded;
+
+  /// several roles were ended and some failed; the button tries those again
+  ///
+  /// In en, this message translates to:
+  /// **'Not every role was ended. What went through stays. Try again for the rest.'**
+  String get rolesLeftRetry;
+
+  /// before a role ends: a list of roles could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not every role could be read. More may stay than is named here.'**
+  String get rolesLeftUnread;
 
   /// #1528 the roles of a space: rolesOfSpaceAdd
   ///
