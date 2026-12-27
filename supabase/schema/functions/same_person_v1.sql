@@ -42,7 +42,7 @@ begin
   v_wide := v_given || array_remove(array[
     'p|' || regexp_replace(coalesce(v_facts ->> 'phone', ''), '[^0-9]', '', 'g'), 'p|' || substr(v_phone, 2)], null)
     || array(select 'p|' || z || substr(v_phone, 2 + length(c.code))
-               from (select distinct value as code from jsonb_each_text(public.country_calling_codes())) c, unnest(array['', '0', '06', '8']) z
+               from (select distinct split_part(value, ':', 1) as code from jsonb_each_text(public.country_calling_codes())) c, unnest(array['', '0', '06', '8']) z
               where starts_with(v_phone, '+' || c.code))
     || array(select 'v|' || substr(k, 5) from unnest(v_given) k where k like 'v|%');
 

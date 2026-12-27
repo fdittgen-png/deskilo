@@ -11,7 +11,9 @@ declare
   v_raw text := btrim(replace(coalesce(p_phone, ''), '(0)', ''));
   v_digits text := regexp_replace(v_raw, '[^0-9]', '', 'g');
   v_country text := upper(btrim(coalesce(p_country, '')));
-  v_code text := public.country_calling_codes() ->> v_country;
+  v_dial text := public.country_calling_codes() ->> v_country;
+  v_code text := split_part(v_dial, ':', 1);
+  v_trunk text := coalesce(nullif(split_part(v_dial, ':', 2), ''), '0');
   v_whole text;
 begin
   if length(v_digits) < 6 then return null; end if;
@@ -27,12 +29,9 @@ begin
     -- the international form with its plus left out
     v_whole := v_digits;
   else
+    -- without what the national form begins with; an 8 is that only before a whole number of ten digits
     v_whole := v_code || case
-      -- Italy keeps the zero of the national form
-      when v_country in ('IT', 'SM', 'VA') then v_digits
-      when v_country = 'HU' and v_digits like '06%' then substr(v_digits, 3)
-      when v_country in ('RU', 'KZ', 'BY') and v_digits like '8%' and length(v_digits) = 11 then substr(v_digits, 2)
-      when v_digits like '0%' then substr(v_digits, 2)
+      when starts_with(v_digits, v_trunk) and (v_trunk like '0%' or length(v_digits) = 11) then substr(v_digits, 1 + length(v_trunk))
       else v_digits end;
   end if;
   -- no number of the world is longer than fifteen digits

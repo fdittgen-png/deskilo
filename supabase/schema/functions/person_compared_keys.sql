@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.person_compared_keys(p_first_name text, p_last_name text, p_company text, p_vat_id text, p_legal_id text, p_email text, p_phone text, p_postal_code text, p_country text)
  RETURNS text[]
  LANGUAGE sql
- IMMUTABLE SECURITY DEFINER COST 500
+ IMMUTABLE COST 500
  SET search_path TO 'public'
 AS $function$
   select array_remove(array[

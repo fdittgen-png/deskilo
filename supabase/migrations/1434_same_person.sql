@@ -19,22 +19,23 @@
 
 -- ── 1. what is compared ──────────────────────────────────────────────────────────────────────────────────────────────
 
--- The calling code of each country, by its two letters. A country that is missing has its numbers compared by their digits.
+-- The calling code of each country, by its two letters, and after a colon what its national form begins with where that is not
+-- a zero that is left out abroad: "-" for a zero that stays. A country that is missing has its numbers compared by their digits.
 create or replace function public.country_calling_codes()
 returns jsonb language sql immutable set search_path = public as $fn$
   select '{
     "AD":"376","AE":"971","AL":"355","AM":"374","AR":"54","AT":"43","AU":"61","AZ":"994","BA":"387","BD":"880","BE":"32","BF":"226",
-    "BG":"359","BH":"973","BJ":"229","BR":"55","BY":"375","CA":"1","CD":"243","CG":"242","CH":"41","CI":"225","CL":"56","CM":"237",
+    "BG":"359","BH":"973","BJ":"229","BR":"55","BY":"375:8","CA":"1","CD":"243","CG":"242","CH":"41","CI":"225","CL":"56","CM":"237",
     "CN":"86","CO":"57","CR":"506","CU":"53","CY":"357","CZ":"420","DE":"49","DK":"45","DZ":"213","EC":"593","EE":"372","EG":"20",
     "ES":"34","ET":"251","FI":"358","FO":"298","FR":"33","GA":"241","GB":"44","GE":"995","GF":"594","GG":"44","GH":"233","GI":"350",
-    "GP":"590","GR":"30","HK":"852","HR":"385","HT":"509","HU":"36","ID":"62","IE":"353","IL":"972","IM":"44","IN":"91","IQ":"964",
-    "IR":"98","IS":"354","IT":"39","JE":"44","JO":"962","JP":"81","KE":"254","KH":"855","KR":"82","KW":"965","KZ":"7","LB":"961",
+    "GP":"590","GR":"30","HK":"852","HR":"385","HT":"509","HU":"36:06","ID":"62","IE":"353","IL":"972","IM":"44","IN":"91","IQ":"964",
+    "IR":"98","IS":"354","IT":"39:-","JE":"44","JO":"962","JP":"81","KE":"254","KH":"855","KR":"82","KW":"965","KZ":"7:8","LB":"961",
     "LI":"423","LK":"94","LT":"370","LU":"352","LV":"371","LY":"218","MA":"212","MC":"377","MD":"373","ME":"382","MG":"261","MK":"389",
     "ML":"223","MQ":"596","MR":"222","MT":"356","MU":"230","MX":"52","MY":"60","NC":"687","NE":"227","NG":"234","NL":"31","NO":"47",
     "NP":"977","NZ":"64","OM":"968","PA":"507","PE":"51","PF":"689","PH":"63","PK":"92","PL":"48","PM":"508","PR":"1","PS":"970",
-    "PT":"351","PY":"595","QA":"974","RE":"262","RO":"40","RS":"381","RU":"7","RW":"250","SA":"966","SE":"46","SG":"65","SI":"386",
-    "SK":"421","SM":"378","SN":"221","SY":"963","TG":"228","TH":"66","TN":"216","TR":"90","TW":"886","TZ":"255","UA":"380","UG":"256",
-    "US":"1","UY":"598","UZ":"998","VA":"39","VE":"58","VN":"84","WF":"681","XK":"383","YT":"262","ZA":"27"
+    "PT":"351","PY":"595","QA":"974","RE":"262","RO":"40","RS":"381","RU":"7:8","RW":"250","SA":"966","SE":"46","SG":"65","SI":"386",
+    "SK":"421","SM":"378:-","SN":"221","SY":"963","TG":"228","TH":"66","TN":"216","TR":"90","TW":"886","TZ":"255","UA":"380","UG":"256",
+    "US":"1","UY":"598","UZ":"998","VA":"39:-","VE":"58","VN":"84","WF":"681","XK":"383","YT":"262","ZA":"27"
   }'::jsonb
 $fn$;
 revoke execute on function public.country_calling_codes() from public, anon, authenticated;
@@ -49,7 +50,9 @@ declare
   v_raw text := btrim(replace(coalesce(p_phone, ''), '(0)', ''));
   v_digits text := regexp_replace(v_raw, '[^0-9]', '', 'g');
   v_country text := upper(btrim(coalesce(p_country, '')));
-  v_code text := public.country_calling_codes() ->> v_country;
+  v_dial text := public.country_calling_codes() ->> v_country;
+  v_code text := split_part(v_dial, ':', 1);
+  v_trunk text := coalesce(nullif(split_part(v_dial, ':', 2), ''), '0');
   v_whole text;
 begin
   if length(v_digits) < 6 then return null; end if;
@@ -65,12 +68,9 @@ begin
     -- the international form with its plus left out
     v_whole := v_digits;
   else
+    -- without what the national form begins with; an 8 is that only before a whole number of ten digits
     v_whole := v_code || case
-      -- Italy keeps the zero of the national form
-      when v_country in ('IT', 'SM', 'VA') then v_digits
-      when v_country = 'HU' and v_digits like '06%' then substr(v_digits, 3)
-      when v_country in ('RU', 'KZ', 'BY') and v_digits like '8%' and length(v_digits) = 11 then substr(v_digits, 2)
-      when v_digits like '0%' then substr(v_digits, 2)
+      when starts_with(v_digits, v_trunk) and (v_trunk like '0%' or length(v_digits) = 11) then substr(v_digits, 1 + length(v_trunk))
       else v_digits end;
   end if;
   -- no number of the world is longer than fifteen digits
@@ -96,11 +96,11 @@ comment on function public.name_compared(text) is 'A name as it is compared: no 
 
 -- What a record is compared by, one word per fact: v| VAT number, r| registration number, e| e-mail address, p| telephone
 -- number, zn| and zc| the name of a person and of a company with the postal code, n| and c| the name alone.
--- The tables below are indexed by it, so whoever writes one of them runs it: it asks no table, never fails, and is the one
--- of these functions a signed-in caller may run. A new rule here needs the indexes built again.
+-- The tables below are indexed by it, so whoever writes one of them runs it and what it is made of: they ask no table and
+-- never fail. A new rule here needs the indexes built again.
 create or replace function public.person_compared_keys(p_first_name text, p_last_name text, p_company text, p_vat_id text,
   p_legal_id text, p_email text, p_phone text, p_postal_code text, p_country text)
-returns text[] language sql immutable security definer set search_path = public cost 500 as $fn$
+returns text[] language sql immutable set search_path = public cost 500 as $fn$
   select array_remove(array[
            'v|' || case when f.vat ~ '^[A-Z]{2}' then regexp_replace(f.vat, '^GR', 'EL')
                         else regexp_replace(f.country, '^GR$', 'EL') || f.vat end,
@@ -116,6 +116,8 @@ returns text[] language sql immutable security definer set search_path = public 
                  public.name_compared(p_company) as company) f
 $fn$;
 revoke execute on function public.person_compared_keys(text, text, text, text, text, text, text, text, text) from public, anon;
+grant execute on function public.country_calling_codes(), public.phone_compared(text, text), public.name_compared(text),
+  public.template_search_fold(text) to authenticated, service_role;
 grant execute on function public.person_compared_keys(text, text, text, text, text, text, text, text, text) to authenticated, service_role;
 comment on function public.person_compared_keys(text, text, text, text, text, text, text, text, text) is
   'The cleaned facts a person or a company is compared by. The indexes of the compared tables are built on it.';
@@ -341,7 +343,7 @@ begin
   v_wide := v_given || array_remove(array[
     'p|' || regexp_replace(coalesce(v_facts ->> 'phone', ''), '[^0-9]', '', 'g'), 'p|' || substr(v_phone, 2)], null)
     || array(select 'p|' || z || substr(v_phone, 2 + length(c.code))
-               from (select distinct value as code from jsonb_each_text(public.country_calling_codes())) c, unnest(array['', '0', '06', '8']) z
+               from (select distinct split_part(value, ':', 1) as code from jsonb_each_text(public.country_calling_codes())) c, unnest(array['', '0', '06', '8']) z
               where starts_with(v_phone, '+' || c.code))
     || array(select 'v|' || substr(k, 5) from unnest(v_given) k where k like 'v|%');
 

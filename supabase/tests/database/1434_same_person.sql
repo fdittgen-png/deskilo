@@ -2,7 +2,7 @@
 -- Who is here already with the facts of a form (1434): each reason with its strength, each kind of record with a reader who
 -- may and one who may not read it, and two records told apart.
 begin;
-select plan(76);
+select plan(77);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001434' || lpad(n::text, 4, '0'))::uuid;
@@ -167,6 +167,8 @@ set local role authenticated;
 select lives_ok($$ update public.profiles set phone = '06 11 22 33 44', country_code = 'FR' where id = auth.uid() $$, 'whoever saves their own profile still does');
 reset role;
 select is(pg_temp.raw(1, '{"phone": "+33611223344"}') #>> '{hits,0,id}', pg_temp.u(204)::text, 'and is found by what they saved');
+select is(array[public.phone_compared('06 1234 5678', 'IT'), public.phone_compared('06 20 123 4567', 'HU'), public.phone_compared('8 912 345 67 89', 'RU'), public.phone_compared('(212) 555-0100', 'US'), public.phone_compared('1 212 555 0100', 'CA'), public.phone_compared('33612345678', 'FR')],
+  array['+390612345678', '+36201234567', '+79123456789', '+12125550100', '+12125550100', '+33612345678'], 'each country leaves out what its national form begins with');
 -- 6 sees the directory and checks people in, no more; member 4 is shown under another name than the one of their papers
 update public.profiles set display_name = 'Nicky Shown', first_name = 'Legal', last_name = 'Paper', company = 'Nicky Holding' where id = pg_temp.u(4);
 select is(pg_temp.raw(6, '{"first_name":"Legal","last_name":"Paper"}'), pg_temp.raw(6, '{"first_name":"No","last_name":"Body"}'), 'by the directory alone, another name than the one shown is answered like the name of nobody');

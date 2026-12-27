@@ -1,4 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A table that holds a person's name with an e-mail address or a telephone
+// number stands in a list with the reason why it uses no record that exists.
+// A new one without a reason is red.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'export_schema.dart';
