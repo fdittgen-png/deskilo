@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Money that comes in for a confirmed order before its invoice gets its deposit invoice and its VAT (order_deposits, 1463).
+-- Money that comes in for a confirmed order before its invoice gets its deposit invoice and its VAT (order_deposits, 1462).
 -- A confirmed payment recorded on an order makes one deposit invoice of exactly its amount, paid with that payment; the
 -- final invoice takes every deposit off. A deposit can also be asked on an order that has no quote. Where a deposit invoice
 -- is not known, nothing changes. What the issuer misses is kept on the payment, and a command makes the deposit later, once.
