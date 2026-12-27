@@ -102,7 +102,7 @@
   "consentControllerTitle": "Qui est responsable",
   "consentControllerBody": "Chaque espace est géré par son propriétaire — votre communauté — qui décide des membres, des prix et des prestataires de paiement. Chaque serveur est géré par son opérateur : le serveur de référence partagé par Florian Dittgen (Allemagne), le serveur propre d'une communauté par la personne qui le fait tourner. L'app est un logiciel libre (AGPL-3.0-or-later), publié par Florian Dittgen. Les paiements en ligne passent par le prestataire activé par le propriétaire (PayPal, Stripe, Mollie, Wero) selon ses conditions.",
   "consentRetentionTitle": "Combien de temps",
-  "consentRetentionBody": "Tant que vous êtes membre. Quand vous quittez un espace et effacez, vos messages dans cet espace disparaissent, et votre profil part avec votre dernier espace. Les pièces comptables restent la durée légale de conservation : le registre par identifiant, les factures telles qu'elles ont été émises.",
+  "consentRetentionBody": "Tant que vous êtes membre. Quand vous quittez un espace et effacez, vos messages dans cet espace disparaissent, et votre profil part dès que plus rien d’autre de vous n’en a besoin. Les pièces comptables restent la durée légale de conservation : le registre par identifiant, les factures telles qu'elles ont été émises.",
   "consentRightsTitle": "Vos droits",
   "consentRightsBody": "Accès, rectification, export (art. 20), effacement (art. 17) et opposition — chacun est un bouton dans Réglages → Confidentialité et données. Pour le reste : fdittgen@gmail.com. Vous pouvez retirer ce consentement à tout moment en quittant l'espace et en effaçant vos données.",
   "consentReviewTitle": "Relisez-le quand vous voulez",

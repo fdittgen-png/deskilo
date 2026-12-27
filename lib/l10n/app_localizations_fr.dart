@@ -12669,7 +12669,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get consentRetentionBody =>
-      'Tant que vous êtes membre. Quand vous quittez un espace et effacez, vos messages dans cet espace disparaissent, et votre profil part avec votre dernier espace. Les pièces comptables restent la durée légale de conservation : le registre par identifiant, les factures telles qu\'elles ont été émises.';
+      'Tant que vous êtes membre. Quand vous quittez un espace et effacez, vos messages dans cet espace disparaissent, et votre profil part dès que plus rien d’autre de vous n’en a besoin. Les pièces comptables restent la durée légale de conservation : le registre par identifiant, les factures telles qu\'elles ont été émises.';
 
   @override
   String get consentRetentionTitle => 'Combien de temps';

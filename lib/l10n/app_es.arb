@@ -6263,7 +6263,7 @@
   "consentPushTitle": "Notificaciones push",
   "consentReadInHelp": "Leer en la ayuda",
   "consentReadOnWiki": "Leer en la guía en línea",
-  "consentRetentionBody": "Mientras sea miembro. Cuando sale de un espacio y borra, sus mensajes en ese espacio desaparecen, y su perfil se va con su último espacio. Los registros contables se conservan el plazo legal: el libro por identificador, las facturas tal como se emitieron.",
+  "consentRetentionBody": "Mientras sea miembro. Cuando sale de un espacio y borra, sus mensajes en ese espacio desaparecen, y su perfil se va cuando nada más de lo suyo lo necesita. Los registros contables se conservan el plazo legal: el libro por identificador, las facturas tal como se emitieron.",
   "consentRetentionTitle": "Cuánto tiempo",
   "consentReviewBody": "Este texto sigue disponible en Ajustes → Privacidad y datos, en la ayuda de la app (Privacidad) y en la guía de usuario en línea. Un cambio del texto vuelve a pedir su aceptación.",
   "consentReviewHint": "El texto que aceptó, con la fecha — vuelva a leerlo cuando quiera.",

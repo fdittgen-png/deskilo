@@ -102,7 +102,7 @@
   "consentControllerTitle": "Chi è responsabile",
   "consentControllerBody": "Ogni spazio è gestito dal suo proprietario — la sua comunità — che decide membri, prezzi e fornitori di pagamento. Ogni server è gestito dal suo operatore: il server di riferimento condiviso da Florian Dittgen (Germania), il server proprio di una comunità da chi lo gestisce. L'app è software libero (AGPL-3.0-or-later), pubblicato da Florian Dittgen. I pagamenti online passano dal fornitore attivato dal proprietario (PayPal, Stripe, Mollie, Wero) alle sue condizioni.",
   "consentRetentionTitle": "Per quanto tempo",
-  "consentRetentionBody": "Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va con il suo ultimo spazio. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.",
+  "consentRetentionBody": "Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va quando nient’altro di suo ne ha bisogno. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.",
   "consentRightsTitle": "I suoi diritti",
   "consentRightsBody": "Accesso, rettifica, esportazione (art. 20), cancellazione (art. 17) e opposizione — ciascuno è un pulsante in Impostazioni → Privacy e dati. Per il resto: fdittgen@gmail.com. Può revocare questo consenso in qualsiasi momento lasciando lo spazio e cancellando i suoi dati.",
   "consentReviewTitle": "Lo rilegga quando vuole",

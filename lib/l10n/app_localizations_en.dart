@@ -12533,7 +12533,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentRetentionBody =>
-      'As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes with your last space. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.';
+      'As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes when nothing else of yours needs it. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.';
 
   @override
   String get consentRetentionTitle => 'How long';

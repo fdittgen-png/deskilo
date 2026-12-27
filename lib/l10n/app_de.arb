@@ -6263,7 +6263,7 @@
   "consentPushTitle": "Push-Benachrichtigungen",
   "consentReadInHelp": "In der Hilfe lesen",
   "consentReadOnWiki": "Im Online-Handbuch lesen",
-  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht mit Ihrem letzten Space. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
+  "consentRetentionBody": "Solange Sie Mitglied sind. Wenn Sie einen Space verlassen und löschen, verschwinden Ihre Nachrichten in diesem Space, und Ihr Profil geht, sobald nichts anderes von Ihnen es noch braucht. Buchhaltungsbelege bleiben für die gesetzliche Aufbewahrungsfrist: das Kontobuch nach Kennung, Rechnungen so, wie sie ausgestellt wurden.",
   "consentRetentionTitle": "Wie lange",
   "consentReviewBody": "Dieser Text bleibt in Einstellungen → Datenschutz & Daten, in der App-Hilfe (Datenschutz) und im Online-Benutzerhandbuch verfügbar. Eine Änderung des Textes fragt erneut nach Ihrer Zustimmung.",
   "consentReviewHint": "Der Text, den Sie akzeptiert haben, mit Datum — jederzeit nachlesbar.",

@@ -12631,7 +12631,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get consentRetentionBody =>
-      'Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va con il suo ultimo spazio. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.';
+      'Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va quando nient’altro di suo ne ha bisogno. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.';
 
   @override
   String get consentRetentionTitle => 'Per quanto tempo';

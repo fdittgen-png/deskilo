@@ -12610,7 +12610,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get consentRetentionBody =>
-      'Mientras sea miembro. Cuando sale de un espacio y borra, sus mensajes en ese espacio desaparecen, y su perfil se va con su último espacio. Los registros contables se conservan el plazo legal: el libro por identificador, las facturas tal como se emitieron.';
+      'Mientras sea miembro. Cuando sale de un espacio y borra, sus mensajes en ese espacio desaparecen, y su perfil se va cuando nada más de lo suyo lo necesita. Los registros contables se conservan el plazo legal: el libro por identificador, las facturas tal como se emitieron.';
 
   @override
   String get consentRetentionTitle => 'Cuánto tiempo';

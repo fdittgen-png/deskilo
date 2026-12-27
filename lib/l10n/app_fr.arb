@@ -6263,7 +6263,7 @@
   "consentPushTitle": "Notifications push",
   "consentReadInHelp": "Lire dans l'aide",
   "consentReadOnWiki": "Lire dans le guide en ligne",
-  "consentRetentionBody": "Tant que vous êtes membre. Quand vous quittez un espace et effacez, vos messages dans cet espace disparaissent, et votre profil part avec votre dernier espace. Les pièces comptables restent la durée légale de conservation : le registre par identifiant, les factures telles qu'elles ont été émises.",
+  "consentRetentionBody": "Tant que vous êtes membre. Quand vous quittez un espace et effacez, vos messages dans cet espace disparaissent, et votre profil part dès que plus rien d’autre de vous n’en a besoin. Les pièces comptables restent la durée légale de conservation : le registre par identifiant, les factures telles qu'elles ont été émises.",
   "consentRetentionTitle": "Combien de temps",
   "consentReviewBody": "Ce texte reste disponible dans Réglages → Confidentialité et données, dans l'aide de l'app (Confidentialité) et dans le guide utilisateur en ligne. Un changement du texte redemande votre acceptation.",
   "consentReviewHint": "Le texte que vous avez accepté, avec la date — relisez-le quand vous voulez.",
