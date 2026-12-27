@@ -15,11 +15,14 @@ import '../../../workspace/domain/member_note_refs.dart';
 import '../../../workspace/providers/recorded_note_words.dart';
 import '../../domain/message_marks.dart';
 import '../../domain/messenger.dart';
+import '../../domain/whatsapp_handover.dart';
 import '../../providers/messenger_providers.dart';
+import '../../providers/whatsapp_handover_providers.dart';
 import 'edit_message_dialog.dart';
 import 'forward_target_sheet.dart';
 import 'message_history_sheet.dart';
 import 'refusal_text.dart';
+import 'whatsapp_handover_strip.dart';
 
 /// The message an action sheet is about — whichever thread it sits in.
 class MessageRef {
@@ -69,7 +72,7 @@ Duration _editWindow(WidgetRef ref, MessageKind kind) {
   return kind == MessageKind.memberNote ? w.editWindow : w.accountEditWindow;
 }
 
-enum _Action { forward, lock, history, delete, star, edit, copy, info }
+enum _Action { whatsapp, forward, lock, history, delete, star, edit, copy, info }
 
 /// #1824 — what can be done with one message, in every thread: forward
 /// it (absent when the author locked it), lock or unlock it (its author
@@ -109,6 +112,18 @@ Future<void> showMessageActions(
     whenChanged: onChanged,
     onInfo: onInfo,
   ).run(picked);
+}
+
+/// The conversation of [message], as the way to WhatsApp names it.
+WhatsappPlace _whatsappPlace(MessageRef message) =>
+    (kind: message.contextKind, id: message.contextId, source: message.source);
+
+/// Whether [message] may be taken along to WhatsApp: its conversation offers the way, which its header has asked already,
+/// and nobody locked the message.
+bool _whatsappOffered(WidgetRef ref, MessageRef message) {
+  final way = whatsappHandoverProvider(_whatsappPlace(message));
+  return !message.isNotice && !message.noForward && message.body.isNotEmpty && ref.exists(way) &&
+      (ref.read(way).value?.state.offered ?? false);
 }
 
 Widget _actionsBody(
@@ -189,6 +204,13 @@ Widget _actionsBody(
             leading: const Icon(Icons.edit_outlined),
             title: Text(l10n.taskWizardEdit),
             onTap: () => Navigator.of(sheet).pop(_Action.edit),
+          ),
+        if (_whatsappOffered(ref, message))
+          ListTile(
+            key: const ValueKey('message-action-whatsapp'),
+            leading: const Icon(Icons.chat_outlined),
+            title: Text(l10n.directoryWhatsapp),
+            onTap: () => Navigator.of(sheet).pop(_Action.whatsapp),
           ),
         if (forwarding && !message.noForward)
           ListTile(
@@ -280,6 +302,9 @@ class _MessageActionRun {
     final failed =
         l10n.portalActionFailed;
     switch (action) {
+      case _Action.whatsapp:
+        await goOnInWhatsapp(context, ref, _whatsappPlace(message),
+            bodies: [(text: message.body, mine: message.mine, locked: message.noForward)]);
       case _Action.forward:
         final target = await pickForwardTarget(
           context,

@@ -78,6 +78,19 @@ class DemoMessengerForwards {
     return _b.events[messageId] ?? const [];
   }
 
+  /// The line "went on in WhatsApp", once for each conversation of a demo.
+  void noteWhatsapp(MessageContextKind kind, String contextId) {
+    final key = _b.threads.keys.where((k) => k.endsWith('|$contextId')).firstOrNull;
+    if (key == null || _b.threads[key]!.any((m) => m.notice?.kind == NoticeKind.whatsapp)) return;
+    _b.post(key, _b.message('', kind: kind.messageKind, notice: MessageNotice(kind: NoticeKind.whatsapp, actorName: _b.me)));
+  }
+
+  /// The question for a number, as an ordinary message.
+  void askWhatsapp(MessageContextKind kind, String contextId, String body) {
+    final key = _b.threads.keys.where((k) => k.endsWith('|$contextId')).firstOrNull;
+    if (key != null) _b.post(key, _b.message(body, kind: kind.messageKind));
+  }
+
   void recordCapture(MessageContextKind kind, String contextId) {
     _b.captures.add(contextId);
     final key = _b.threads.keys

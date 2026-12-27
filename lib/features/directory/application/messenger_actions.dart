@@ -261,6 +261,14 @@ class MessengerActions {
   Future<void> recordScreenCapture(MessageContextKind kind, String contextId) =>
       repository.recordScreenCapture(kind, contextId);
 
+  /// Leaves the line "went on in WhatsApp" in the conversation.
+  Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId) =>
+      repository.noteWhatsappHandover(kind, contextId);
+
+  /// Asks the other one of the conversation for a WhatsApp number.
+  Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId}) =>
+      repository.askForWhatsapp(kind, contextId, _body(body), requestId: requestId);
+
   /// Only my own account message, and only an ordinary one.
   Future<void> deleteAccountMessage(ContextMessage message) {
     if (!message.mine ||

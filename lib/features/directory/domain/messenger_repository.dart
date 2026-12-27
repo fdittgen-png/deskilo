@@ -4,6 +4,7 @@ import 'group_details.dart';
 import 'inbox_sources.dart';
 import 'message_marks.dart';
 import 'messenger.dart';
+import 'whatsapp_handover.dart';
 
 /// #1824 — the context-bound messenger on ONE server.
 ///
@@ -140,6 +141,16 @@ abstract interface class MessengerRepository {
   /// [kind] names the CONTEXT (`conversation | account_conversation |
   /// inquiry`), the words a forward target uses.
   Future<void> recordScreenCapture(MessageContextKind kind, String contextId);
+
+  /// Whether the two of a conversation can go on in WhatsApp, and with which number; null when the installation that holds
+  /// the conversation does not know the question yet.
+  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId);
+
+  /// Leaves the line "went on in WhatsApp" in the conversation.
+  Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId);
+
+  /// Asks the other one for a number with the message [body]; [requestId] makes a repeated call the same message.
+  Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId});
 
   // ── account messages ──────────────────────────────────────────────
   Future<List<ContextMessage>> accountMessages(

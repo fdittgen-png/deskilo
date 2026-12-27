@@ -78391,6 +78391,103 @@ class AppLocalizationsIt extends AppLocalizations {
   String get whatsappFieldLabel => 'Numero WhatsApp';
 
   @override
+  String get whatsappHandoverAbout => 'Sulla nostra conversazione in DesKilo';
+
+  @override
+  String whatsappHandoverAboutBusiness(String business) {
+    return 'Sulla nostra conversazione presso $business';
+  }
+
+  @override
+  String get whatsappHandoverAgreed => 'Annota ciò che è stato concordato';
+
+  @override
+  String get whatsappHandoverAgreedPrefix => 'Da WhatsApp: ';
+
+  @override
+  String get whatsappHandoverAskBody =>
+      'DesKilo non può mostrarti un numero per questa conversazione. Puoi chiederlo con un messaggio, una volta alla settimana.';
+
+  @override
+  String whatsappHandoverAskMessage(String link) {
+    return 'Continuiamo su WhatsApp? Qui puoi inserire il tuo numero e scegliere chi lo vede: $link';
+  }
+
+  @override
+  String get whatsappHandoverAskSend => 'Invia';
+
+  @override
+  String get whatsappHandoverAskTitle => 'Nessun numero WhatsApp disponibile';
+
+  @override
+  String get whatsappHandoverAskedAlready =>
+      'È già stato chiesto negli ultimi sette giorni.';
+
+  @override
+  String get whatsappHandoverCopyNumber => 'Copia numero';
+
+  @override
+  String get whatsappHandoverCopyText => 'Copia testo';
+
+  @override
+  String whatsappHandoverCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ultimi $count messaggi',
+      one: 'Ultimo messaggio',
+      zero: 'Nessun messaggio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverGoOn => 'Continua su WhatsApp';
+
+  @override
+  String whatsappHandoverLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messaggi non possono essere inoltrati e restano qui.',
+      one: '1 messaggio non può essere inoltrato e resta qui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverNotOpened =>
+      'Non è stato possibile aprire WhatsApp qui. Copia il testo e il numero.';
+
+  @override
+  String whatsappHandoverNotice(String name) {
+    return '$name ha continuato su WhatsApp';
+  }
+
+  @override
+  String get whatsappHandoverOpen => 'Apri WhatsApp';
+
+  @override
+  String get whatsappHandoverPrivacy =>
+      'Lo invii tu in WhatsApp. DesKilo non sa che cosa vi si scrive.';
+
+  @override
+  String whatsappHandoverQuoteMine(String text) {
+    return 'Io: $text';
+  }
+
+  @override
+  String whatsappHandoverQuoteTheirs(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get whatsappHandoverText => 'Testo';
+
+  @override
+  String get whatsappHandoverTitle => 'Questo va su WhatsApp';
+
+  @override
   String get whatsappHelper =>
       'Facoltativo. Visibile ai membri dei suoi posti per contattarla su WhatsApp. Lasci vuoto per smettere di condividerlo.';
 

@@ -24,6 +24,7 @@ String refusalText(AppLocalizations l10n, MessengerRefusal refusal) =>
         l10n.messengerRefusedUnavailable,
       MessengerRefusal.requestPending =>
         l10n.messengerRefusedRequestPending,
+      MessengerRefusal.whatsappAsked => l10n.whatsappHandoverAskedAlready,
       MessengerRefusal.limit =>
         l10n.messengerRefusedLimit,
     };

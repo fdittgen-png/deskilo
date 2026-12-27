@@ -9,6 +9,7 @@
 // (demo_messenger_inbox.dart), the inquiries (demo_messenger_inquiries.dart), the forwards
 // (demo_messenger_forwards.dart) and the direct conversations (demo_messenger_direct.dart). The directory's domain
 // comes in through one door (demo_messenger_domain.dart).
+import '../../../features/directory/domain/whatsapp_handover.dart';
 import 'demo_account_blocks.dart';
 import 'demo_inbox_pages.dart';
 import 'messenger/demo_messenger_book.dart';
@@ -190,6 +191,20 @@ class FakeMessengerRepository extends DemoMessengerBook
   @override
   Future<void> recordScreenCapture(MessageContextKind kind, String contextId) async =>
       _forwards.recordCapture(kind, contextId);
+
+  /// What the Demo answers for every conversation; a number nobody has. A test sets another answer.
+  WhatsappHandover whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: '+33639980001');
+
+  @override
+  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId) async => whatsappAnswer;
+
+  @override
+  Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId) async =>
+      _forwards.noteWhatsapp(kind, contextId);
+
+  @override
+  Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId}) async =>
+      _forwards.askWhatsapp(kind, contextId, body);
 
   // ── the direct conversations (messenger/demo_messenger_direct.dart) ──
 

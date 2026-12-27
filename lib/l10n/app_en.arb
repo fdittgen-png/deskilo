@@ -101575,6 +101575,132 @@
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
   },
+  "whatsappHandoverAbout": "About our conversation in DesKilo",
+  "@whatsappHandoverAbout": {
+    "description": "Going on in WhatsApp from a conversation: About"
+  },
+  "whatsappHandoverAboutBusiness": "About our conversation at {business}",
+  "@whatsappHandoverAboutBusiness": {
+    "description": "Going on in WhatsApp from a conversation: AboutBusiness",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAgreed": "Write down what was agreed",
+  "@whatsappHandoverAgreed": {
+    "description": "Going on in WhatsApp from a conversation: Agreed"
+  },
+  "whatsappHandoverAgreedPrefix": "From WhatsApp: ",
+  "@whatsappHandoverAgreedPrefix": {
+    "description": "Going on in WhatsApp from a conversation: AgreedPrefix"
+  },
+  "whatsappHandoverAskBody": "DesKilo can show you no number for this conversation. You can ask with a message, once a week.",
+  "@whatsappHandoverAskBody": {
+    "description": "Going on in WhatsApp from a conversation: AskBody"
+  },
+  "whatsappHandoverAskMessage": "Shall we go on in WhatsApp? You can enter your number here and choose who sees it: {link}",
+  "@whatsappHandoverAskMessage": {
+    "description": "Going on in WhatsApp from a conversation: AskMessage",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAskSend": "Send",
+  "@whatsappHandoverAskSend": {
+    "description": "Going on in WhatsApp from a conversation: AskSend"
+  },
+  "whatsappHandoverAskTitle": "No WhatsApp number to use",
+  "@whatsappHandoverAskTitle": {
+    "description": "Going on in WhatsApp from a conversation: AskTitle"
+  },
+  "whatsappHandoverAskedAlready": "The question was already asked in the last seven days.",
+  "@whatsappHandoverAskedAlready": {
+    "description": "Going on in WhatsApp from a conversation: AskedAlready"
+  },
+  "whatsappHandoverCopyNumber": "Copy number",
+  "@whatsappHandoverCopyNumber": {
+    "description": "Going on in WhatsApp from a conversation: CopyNumber"
+  },
+  "whatsappHandoverCopyText": "Copy text",
+  "@whatsappHandoverCopyText": {
+    "description": "Going on in WhatsApp from a conversation: CopyText"
+  },
+  "whatsappHandoverCount": "{count, plural, =0{No message} =1{Last message} other{Last {count} messages}}",
+  "@whatsappHandoverCount": {
+    "description": "Going on in WhatsApp from a conversation: Count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappHandoverGoOn": "Go on in WhatsApp",
+  "@whatsappHandoverGoOn": {
+    "description": "Going on in WhatsApp from a conversation: GoOn"
+  },
+  "whatsappHandoverLeftOut": "{count, plural, =1{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}",
+  "@whatsappHandoverLeftOut": {
+    "description": "Going on in WhatsApp from a conversation: LeftOut",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappHandoverNotOpened": "WhatsApp could not be opened here. Copy the text and the number instead.",
+  "@whatsappHandoverNotOpened": {
+    "description": "Going on in WhatsApp from a conversation: NotOpened"
+  },
+  "whatsappHandoverNotice": "{name} went on in WhatsApp",
+  "@whatsappHandoverNotice": {
+    "description": "Going on in WhatsApp from a conversation: Notice",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverOpen": "Open WhatsApp",
+  "@whatsappHandoverOpen": {
+    "description": "Going on in WhatsApp from a conversation: Open"
+  },
+  "whatsappHandoverPrivacy": "You send it yourself in WhatsApp. DesKilo does not learn what is written there.",
+  "@whatsappHandoverPrivacy": {
+    "description": "Going on in WhatsApp from a conversation: Privacy"
+  },
+  "whatsappHandoverQuoteMine": "Me: {text}",
+  "@whatsappHandoverQuoteMine": {
+    "description": "Going on in WhatsApp from a conversation: QuoteMine",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverQuoteTheirs": "{name}: {text}",
+  "@whatsappHandoverQuoteTheirs": {
+    "description": "Going on in WhatsApp from a conversation: QuoteTheirs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverText": "Text",
+  "@whatsappHandoverText": {
+    "description": "Going on in WhatsApp from a conversation: Text"
+  },
+  "whatsappHandoverTitle": "This goes along to WhatsApp",
+  "@whatsappHandoverTitle": {
+    "description": "Going on in WhatsApp from a conversation: Title"
+  },
   "whatsappHelper": "Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.",
   "@whatsappHelper": {
     "description": "Helper text under the WhatsApp input explaining opt-in visibility and how to clear"

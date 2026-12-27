@@ -70,10 +70,15 @@ enum MessengerRefusal {
   closed,
   unavailable,
   limit,
-  requestPending;
+  requestPending,
+
+  /// The two asked each other for a number in the last seven days.
+  whatsappAsked;
 
   static MessengerRefusal? of(String? serverMessage) =>
       switch (serverMessage?.trim()) {
+        'whatsapp already asked' => whatsappAsked,
+        'whatsapp question not needed' || 'whatsapp unavailable' => unavailable,
         'the author locked this message' ||
         'a notice cannot be forwarded' => locked,
         'forwarding is off in this space' => forwardingOff,

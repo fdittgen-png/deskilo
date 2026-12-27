@@ -169,7 +169,7 @@ class ForwardOrigin {
 }
 
 /// What a system line in a conversation says happened.
-enum NoticeKind { forwarded, captured }
+enum NoticeKind { forwarded, captured, whatsapp }
 
 /// A system line: somebody forwarded a message of this conversation, or
 /// took a screenshot of it. Never offered actions — it is not a message
@@ -186,6 +186,7 @@ class MessageNotice {
     final kind = switch (value['kind']) {
       'forwarded' => NoticeKind.forwarded,
       'captured' => NoticeKind.captured,
+      'whatsapp' => NoticeKind.whatsapp,
       _ => null,
     };
     if (kind == null) return null;

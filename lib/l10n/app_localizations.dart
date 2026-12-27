@@ -118513,6 +118513,138 @@ abstract class AppLocalizations {
   /// **'WhatsApp number'**
   String get whatsappFieldLabel;
 
+  /// Going on in WhatsApp from a conversation: About
+  ///
+  /// In en, this message translates to:
+  /// **'About our conversation in DesKilo'**
+  String get whatsappHandoverAbout;
+
+  /// Going on in WhatsApp from a conversation: AboutBusiness
+  ///
+  /// In en, this message translates to:
+  /// **'About our conversation at {business}'**
+  String whatsappHandoverAboutBusiness(String business);
+
+  /// Going on in WhatsApp from a conversation: Agreed
+  ///
+  /// In en, this message translates to:
+  /// **'Write down what was agreed'**
+  String get whatsappHandoverAgreed;
+
+  /// Going on in WhatsApp from a conversation: AgreedPrefix
+  ///
+  /// In en, this message translates to:
+  /// **'From WhatsApp: '**
+  String get whatsappHandoverAgreedPrefix;
+
+  /// Going on in WhatsApp from a conversation: AskBody
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo can show you no number for this conversation. You can ask with a message, once a week.'**
+  String get whatsappHandoverAskBody;
+
+  /// Going on in WhatsApp from a conversation: AskMessage
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we go on in WhatsApp? You can enter your number here and choose who sees it: {link}'**
+  String whatsappHandoverAskMessage(String link);
+
+  /// Going on in WhatsApp from a conversation: AskSend
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get whatsappHandoverAskSend;
+
+  /// Going on in WhatsApp from a conversation: AskTitle
+  ///
+  /// In en, this message translates to:
+  /// **'No WhatsApp number to use'**
+  String get whatsappHandoverAskTitle;
+
+  /// Going on in WhatsApp from a conversation: AskedAlready
+  ///
+  /// In en, this message translates to:
+  /// **'The question was already asked in the last seven days.'**
+  String get whatsappHandoverAskedAlready;
+
+  /// Going on in WhatsApp from a conversation: CopyNumber
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get whatsappHandoverCopyNumber;
+
+  /// Going on in WhatsApp from a conversation: CopyText
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get whatsappHandoverCopyText;
+
+  /// Going on in WhatsApp from a conversation: Count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No message} =1{Last message} other{Last {count} messages}}'**
+  String whatsappHandoverCount(int count);
+
+  /// Going on in WhatsApp from a conversation: GoOn
+  ///
+  /// In en, this message translates to:
+  /// **'Go on in WhatsApp'**
+  String get whatsappHandoverGoOn;
+
+  /// Going on in WhatsApp from a conversation: LeftOut
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}'**
+  String whatsappHandoverLeftOut(int count);
+
+  /// Going on in WhatsApp from a conversation: NotOpened
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not be opened here. Copy the text and the number instead.'**
+  String get whatsappHandoverNotOpened;
+
+  /// Going on in WhatsApp from a conversation: Notice
+  ///
+  /// In en, this message translates to:
+  /// **'{name} went on in WhatsApp'**
+  String whatsappHandoverNotice(String name);
+
+  /// Going on in WhatsApp from a conversation: Open
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp'**
+  String get whatsappHandoverOpen;
+
+  /// Going on in WhatsApp from a conversation: Privacy
+  ///
+  /// In en, this message translates to:
+  /// **'You send it yourself in WhatsApp. DesKilo does not learn what is written there.'**
+  String get whatsappHandoverPrivacy;
+
+  /// Going on in WhatsApp from a conversation: QuoteMine
+  ///
+  /// In en, this message translates to:
+  /// **'Me: {text}'**
+  String whatsappHandoverQuoteMine(String text);
+
+  /// Going on in WhatsApp from a conversation: QuoteTheirs
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {text}'**
+  String whatsappHandoverQuoteTheirs(String name, String text);
+
+  /// Going on in WhatsApp from a conversation: Text
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get whatsappHandoverText;
+
+  /// Going on in WhatsApp from a conversation: Title
+  ///
+  /// In en, this message translates to:
+  /// **'This goes along to WhatsApp'**
+  String get whatsappHandoverTitle;
+
   /// Helper text under the WhatsApp input explaining opt-in visibility and how to clear
   ///
   /// In en, this message translates to:
