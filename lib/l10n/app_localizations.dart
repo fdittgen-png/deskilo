@@ -53103,6 +53103,12 @@ abstract class AppLocalizations {
   /// **'Your account'**
   String get meAvatarMenu;
 
+  /// help line of the chip that narrows the calendar of Me to alerts and messages
+  ///
+  /// In en, this message translates to:
+  /// **'Also shows your requests and the decisions on them'**
+  String get meCalendarActivityHelp;
+
   /// #4735 the business filter, nothing chosen
   ///
   /// In en, this message translates to:
@@ -53348,6 +53354,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open as received'**
   String get meCalendarOpenReceived;
+
+  /// a request that was accepted
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · accepted'**
+  String meCalendarRequestAccepted(String what);
+
+  /// a request nobody decided in time
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · expired'**
+  String meCalendarRequestExpired(String what);
+
+  /// a request that was refused
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · refused'**
+  String meCalendarRequestRefused(String what);
+
+  /// a request that waits for a decision; {what} is the kind of request, such as Expense
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · waiting'**
+  String meCalendarRequestWaiting(String what);
+
+  /// a request the person took back
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · withdrawn'**
+  String meCalendarRequestWithdrawn(String what);
 
   /// #5224 a date of a business on another clock: its time there, e.g. "1:00 PM – 9:00 PM in New York"
   ///

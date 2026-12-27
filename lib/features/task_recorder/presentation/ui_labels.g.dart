@@ -4923,6 +4923,7 @@ Map<String, _Getter> _part7() => {
   'mcpPolicyConflict': (l) => l.mcpPolicyConflict,
   'mcpReviewDone': (l) => l.mcpReviewDone,
   'mcpStatusBackend': (l) => l.mcpStatusBackend,
+  'meCalendarActivityHelp': (l) => l.meCalendarActivityHelp,
   'meCalendarFeedActive': (l) => l.meCalendarFeedActive,
   'meCalendarFeedAskRenewTitle': (l) => l.meCalendarFeedAskRenewTitle,
   'meFindPlaceTitle': (l) => l.meFindPlaceTitle,

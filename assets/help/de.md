@@ -420,7 +420,7 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 1. Öffnen Sie in Ich den [Kalender](app:/me/calendar).
 2. Wählen Sie **Tag**, **3 Tage**, **Woche** oder **Monat**, als **Kalender** oder als **Liste**, und blättern Sie mit den Pfeilen oder **Heute**.
 3. Jeder Termin nennt sein Unternehmen, in dessen Farbe. Eine Besprechung, auf die Sie noch nicht geantwortet haben, trägt **Noch nicht bestätigt**, eine abgesagte **Abgesagt**.
-4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
+4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein. Ihre Anträge und die Entscheidungen darüber zeigt nur **Hinweise & Nachrichten**.
 5. Tippen Sie auf einen Termin, um sein Unternehmen, seine Uhrzeit und bei einem erhaltenen Dokument Nummer und Betrag zu lesen, und öffnen Sie ihn von dort: in seinem Unternehmen, oder in **Meine Finanzen**, wenn ein anderes Unternehmen ihn Ihnen gesendet hat.
 
 Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Kurs, den Sie organisieren**. In einem Unternehmen, dessen Projekte Sie lesen dürfen, stehen auch deren Termine: Arbeit mit Uhrzeit zu dieser Uhrzeit, andere Arbeit sowie der erste und der letzte Tag eines Projekts als **Ganztägig**, **Erster Tag** oder **Letzter Tag** oben am Tag. Jeder nennt den Titel und das Unternehmen, nie einen Betrag oder einen Kunden. **Projekte** grenzt den Kalender darauf ein, und ein geöffneter Termin führt zum Projekt in seinem Unternehmen. Ihre Kalenderadresse gibt solche Tage als Datum ohne Uhrzeit weiter und lässt sie weg, solange sie nur zeigt, wann Sie beschäftigt sind.
@@ -440,6 +440,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 **Gut zu wissen**
 
 - Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.
+- Eine Kalenderdatei und Ihre Kalenderadresse enthalten keine Anträge und keine Entscheidungen.
 - Nur Sie lesen Ihren Kalender. Ein Assistent, der für Sie handelt, liest ihn nicht.
 - Ein Assistent, der für Sie handelt, kann keine Besprechung anlegen, ändern oder beantworten.
 - Können die Termine nicht gelesen werden, sagt der Kalender es und bietet **Erneut versuchen** an.

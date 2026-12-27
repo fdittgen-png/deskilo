@@ -18665,6 +18665,7 @@
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
   },
   "meAvatarMenu": "Ihr Konto",
+  "meCalendarActivityHelp": "Zeigt auch Ihre Anträge und die Entscheidungen darüber",
   "meCalendarAllBusinesses": "Alle Betriebe",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -18747,6 +18748,11 @@
   },
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
+  "meCalendarRequestAccepted": "{what} · angenommen",
+  "meCalendarRequestExpired": "{what} · abgelaufen",
+  "meCalendarRequestRefused": "{what} · abgelehnt",
+  "meCalendarRequestWaiting": "{what} · wartet",
+  "meCalendarRequestWithdrawn": "{what} · zurückgezogen",
   "meCalendarSiteTime": "{times} Ortszeit {place}",
   "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
   "meCalendarTitle": "Kalender",

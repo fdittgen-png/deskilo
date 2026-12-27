@@ -5,6 +5,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/calendar/class_role.dart';
+import '../../events/domain/workspace_event.dart' show EventType;
 import '../domain/me_calendar.dart';
 
 class SupabaseMeCalendarRepository implements MeCalendarRepository {
@@ -46,6 +47,10 @@ class SupabaseMeCalendarRepository implements MeCalendarRepository {
               role: ClassRole.of(i.stringOrNull('role')),
               // a date without an hour: the business's day as written, never moved to another clock
               day: i.isTrue('all_day') ? DateTime.parse(i.string('day')) : null,
+              about: switch (i.objectOrNull('about')?.stringOrNull('type')) {
+                null => null,
+                final type => EventType.fromDb(type),
+              },
               key: i.string('key'),
             ),
       ],

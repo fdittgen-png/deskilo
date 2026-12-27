@@ -83,5 +83,54 @@
   "meCalendarAllDay": "All day",
   "@meCalendarAllDay": {
     "description": "in place of the hour of an item that takes the day"
+  },
+  "meCalendarActivityHelp": "Also shows your requests and the decisions on them",
+  "@meCalendarActivityHelp": {
+    "description": "help line of the chip that narrows the calendar of Me to alerts and messages"
+  },
+  "meCalendarRequestWaiting": "{what} · waiting",
+  "@meCalendarRequestWaiting": {
+    "description": "a request that waits for a decision; {what} is the kind of request, such as Expense",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestAccepted": "{what} · accepted",
+  "@meCalendarRequestAccepted": {
+    "description": "a request that was accepted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestRefused": "{what} · refused",
+  "@meCalendarRequestRefused": {
+    "description": "a request that was refused",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestExpired": "{what} · expired",
+  "@meCalendarRequestExpired": {
+    "description": "a request nobody decided in time",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestWithdrawn": "{what} · withdrawn",
+  "@meCalendarRequestWithdrawn": {
+    "description": "a request the person took back",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   }
 }

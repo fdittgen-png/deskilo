@@ -18302,6 +18302,7 @@ const Set<String> uiLabelKeys = {
   'meAddressSaveFailed',
   'meAudienceAlways',
   'meAvatarMenu',
+  'meCalendarActivityHelp',
   'meCalendarAllBusinesses',
   'meCalendarAllDay',
   'meCalendarBusinessFilter',

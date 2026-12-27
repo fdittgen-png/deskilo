@@ -328,7 +328,7 @@ Single-key shortcuts are off while a text field has focus, and each person can t
 Each picture shows the desk (1440) on the left and the phone (390) on the right, with the Demo's people and businesses.
 
 1. **Today** ([picture](me/today.png)). The page's name is the greeting. Left, what comes next and my places; right, in white, what needs me and my money. *Join* and *Create* stand behind ⋮.
-2. **Calendar** ([picture](me/calendar.png)). The reference. Every date in its business's colour, meetings in the accent; a date opens in the panel, a meeting is written there.
+2. **Calendar** ([picture](me/calendar.png)). The reference. Every date in its business's colour, meetings in the accent; a date opens in the panel, a meeting is written there. It shows where a person has to be, what falls due and what they work on; requests and the decisions on them, said in words, join it only when it is narrowed to *Alerts & messages*.
 3. **Places** ([picture](me/places.png)). An entry per place: my role there, how much waits, and its one act; heart, review, group, order and leaving behind ⋯. The houses of an organisation stand together under its name, and the places of a linked server under that server's.
 4. **Messages** ([picture](me/messages.png)). Requests first, then Pinned, Today, Yesterday, Earlier; people have faces, businesses their colour. The conversation stands in the white part beside the list.
 5. **Discover** ([picture](me/discover.png)). The search leads. List and map show the same places in the same colours; a place opens in the panel, *Open* keeps the answers behind it.

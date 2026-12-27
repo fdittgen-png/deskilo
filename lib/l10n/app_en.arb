@@ -45975,6 +45975,10 @@
   "@meAvatarMenu": {
     "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
   },
+  "meCalendarActivityHelp": "Also shows your requests and the decisions on them",
+  "@meCalendarActivityHelp": {
+    "description": "help line of the chip that narrows the calendar of Me to alerts and messages"
+  },
   "meCalendarAllBusinesses": "All businesses",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -46156,6 +46160,51 @@
   "meCalendarOpenReceived": "Open as received",
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
+  },
+  "meCalendarRequestAccepted": "{what} · accepted",
+  "@meCalendarRequestAccepted": {
+    "description": "a request that was accepted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestExpired": "{what} · expired",
+  "@meCalendarRequestExpired": {
+    "description": "a request nobody decided in time",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestRefused": "{what} · refused",
+  "@meCalendarRequestRefused": {
+    "description": "a request that was refused",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestWaiting": "{what} · waiting",
+  "@meCalendarRequestWaiting": {
+    "description": "a request that waits for a decision; {what} is the kind of request, such as Expense",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestWithdrawn": "{what} · withdrawn",
+  "@meCalendarRequestWithdrawn": {
+    "description": "a request the person took back",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "meCalendarSiteTime": "{times} in {place}",
   "@meCalendarSiteTime": {
