@@ -220,6 +220,7 @@ class SupabasePublicDiscoveryRepository implements PublicDiscoveryRepository {
       final rpc = list.rpc;
       var request = rpc == null
           ? client.from(list.relation!).select(list.selectClause)
+          // consumer-contract: public_workspace_listing
           : client.rpc<PostgrestList>(rpc, params: const {}, get: true);
       if (kind != null) {
         request = request.filter('document->kinds', 'cs', jsonEncode([kind]));
