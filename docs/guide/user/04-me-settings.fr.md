@@ -617,7 +617,9 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 **Bon à savoir**
 
-- Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
+- Cela annule vos réservations en cours et supprime les messages que vous avez envoyés dans cette entreprise. Les messages de personne à personne, hors de toute entreprise, restent jusqu'à ce que vous les supprimiez. Les réservations passées restent comme registre d'occupation de l'entreprise.
+- Votre profil est effacé quand rien d'autre n'en a besoin. Il reste tant que vous êtes membre d'une autre entreprise, même en pause, tant qu'une demande d'adhésion attend sa réponse ou tant que vous avez accès à des factures. Avant d'effacer, la question indique pourquoi il reste.
+- Pour disparaître partout, effacez vos données dans chaque entreprise, même là où votre adhésion est en pause. La dernière efface le profil.
 - Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
 - Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.

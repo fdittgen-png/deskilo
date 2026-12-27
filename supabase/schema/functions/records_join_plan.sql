@@ -9,8 +9,6 @@ AS $function$
 declare
   s public.members;
   g public.members;
-  v_s jsonb := public.record_join_details(p_stays, false);
-  v_g jsonb := public.record_join_details(p_goes, false);
   v_ss jsonb := public.record_join_details(p_stays, true);
   v_gs jsonb := public.record_join_details(p_goes, true);
   v_rule public.member_column_decisions;
@@ -21,6 +19,10 @@ declare
   v_hit boolean;
   v_member uuid;
   v_key text;
+  v_lacks text[];
+  v_takes boolean;
+  -- held by the row of a record too, and answered by record_join_details where the caller reads them
+  v_hidden constant text[] := array['managed_identity', 'managed_name', 'default_payment_method'];
 begin
   select * into s from public.members where id = p_stays and workspace_id = p_workspace;
   select * into g from public.members where id = p_goes and workspace_id = p_workspace;
@@ -77,8 +79,13 @@ begin
     v_no := v_no || 'place_booked'::text;
   end if;
   select coalesce(array_agg(distinct x order by x), '{}') into v_no from unnest(v_no) x;
+  -- The numbers the record that stays has none of. Only where both sides are read: else the list would say what is hidden.
+  select coalesce(array_agg(k order by k), '{}') into v_lacks from unnest(array['vat_id', 'legal_id']) k where v_ss ->> k = '' and v_gs ->> k <> '';
+  -- a login without billing details has the profile of its account, which nobody else fills
+  v_takes := s.user_id is null or exists (select 1 from public.billing_parties b where b.member_id = s.id);
   return jsonb_build_object(
     'stays', s.id, 'goes', g.id, 'refused', to_jsonb(v_no), 'moves', v_moves, 'moved', v_moved,
+    'takes', to_jsonb(case when v_takes then v_lacks else '{}' end), 'apart', to_jsonb(case when v_takes then '{}' else v_lacks end),
     'stay', jsonb_build_object(
       -- numbers and amounts of invoices are for who sees the finances of this record; null says they are not shown
       'invoices', case when public.may_view_member_finances(g.id)
@@ -88,6 +95,9 @@ begin
     'open', case when public.may_view_member_finances(g.id) then (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
                from (select i.currency, sum(i.amount_cents) as cents
                        from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o) end,
-    'revision', md5(public.record_join_row(to_jsonb(s))::text || public.record_join_row(to_jsonb(g))::text || v_s::text || v_g::text || v_moved::text));
+    -- made of what the caller is shown: a value that is hidden would show through a digest that changes with it
+    'revision', case when not 'details_not_seen' = any (v_no) then md5(
+      (public.record_join_row(to_jsonb(s)) - v_hidden)::text || (public.record_join_row(to_jsonb(g)) - v_hidden)::text
+      || v_ss::text || v_gs::text || v_moved::text) end);
 end;
 $function$

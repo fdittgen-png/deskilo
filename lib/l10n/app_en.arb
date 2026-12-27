@@ -16622,7 +16622,7 @@
   "@consentReadOnWiki": {
     "description": "Shown as the label in consent screen (profile)."
   },
-  "consentRetentionBody": "As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes with your last space. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.",
+  "consentRetentionBody": "As long as you are a member. When you leave a space and erase, your messages in that space go, and your profile goes when nothing else of yours needs it. Accounting records stay for the legal retention period: the ledger by identifier, invoices as they were issued.",
   "@consentRetentionBody": {
     "description": "Shown as the text in privacy policy (core)."
   },
@@ -25954,6 +25954,40 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureProfileCleared": "The profile is cleared when you erase your data in your last business and nothing else needs it.",
+  "@erasureProfileCleared": {
+    "description": "Before erasing: said under the reasons why the profile stays."
+  },
+  "erasureProfileInvoices": "You were given access to invoices.",
+  "@erasureProfileInvoices": {
+    "description": "Before erasing: why the profile stays; the business is not named, since the person may not be in it."
+  },
+  "erasureProfileMember": "You are a member of {business}.",
+  "@erasureProfileMember": {
+    "description": "Before erasing: why the profile stays; business is the name of another business of the person.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "erasureProfileOther": "Something else of yours needs it.",
+  "@erasureProfileOther": {
+    "description": "Before erasing: why the profile stays, for a reason this app does not know."
+  },
+  "erasureProfilePaused": "Your membership of {business} is paused.",
+  "@erasureProfilePaused": {
+    "description": "Before erasing: why the profile stays; business is the name of another business of the person.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "erasureProfileRequest": "A request of yours to join a business waits for its answer.",
+  "@erasureProfileRequest": {
+    "description": "Before erasing: why the profile stays; the business is not named, since the person is not in it."
+  },
   "erasureStoreAbsences": "Your absences and requests for time away",
   "@erasureStoreAbsences": {
     "description": "an erasure preview: the absences of the person, which go"
@@ -25994,7 +26028,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreMessages": "Messages you sent",
+  "erasureStoreMessages": "Messages you sent in this business",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -26010,7 +26044,7 @@
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Your profile (when this is your last business)",
+  "erasureStoreProfile": "Your profile: name, contact details, address, birthday, numbers and photo",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -58974,7 +59008,7 @@
       }
     }
   },
-  "privacyEraseHint": "Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).",
+  "privacyEraseHint": "Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -65295,6 +65329,15 @@
       }
     }
   },
+  "recordJoinApart": "Stays with the record that goes: {fields}. The one that stays has a sign-in, and only that person fills in their profile.",
+  "@recordJoinApart": {
+    "description": "What happens on a joining: numbers that are not taken over because the record that stays has an account; fields are their names, separated by commas.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
   "recordJoinChanged": "One of the records was changed meanwhile. This is how they are now: check them and join again.",
   "@recordJoinChanged": {
     "description": "a record changed while the page was open; the page was read again"
@@ -65582,7 +65625,7 @@
   "@recordJoinReasonDecisionOpen": {
     "description": "why two records cannot be joined and what can be done: the reason the server names decision_open"
   },
-  "recordJoinReasonDetailsNotSeen": "You do not see all the details that must be compared. Ask somebody who sees both records in full.",
+  "recordJoinReasonDetailsNotSeen": "You do not see all the details that must be compared. Ask an owner, or somebody who sees both records in full.",
   "@recordJoinReasonDetailsNotSeen": {
     "description": "why two records cannot be joined and what can be done: the reason the server names details_not_seen"
   },
@@ -65678,6 +65721,15 @@
   "recordJoinSearch": "Search by name or number",
   "@recordJoinSearch": {
     "description": "label of the search field over all records that can be chosen"
+  },
+  "recordJoinTakes": "Taken over from the record that goes, because the one that stays has none: {fields}.",
+  "@recordJoinTakes": {
+    "description": "What happens on a joining: the numbers the record that stays takes over; fields are their names, separated by commas.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
   },
   "recordJoinTitle": "Join two records",
   "@recordJoinTitle": {

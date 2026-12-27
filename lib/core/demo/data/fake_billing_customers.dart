@@ -184,6 +184,43 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     return id;
   }
 
+  /// Writes the numbers a joining brings to, or takes from, the billing details of [subjectId], as the server does; null keeps
+  /// the one that stands there. False where the record has no billing details.
+  bool enterNumbers(String workspaceId, String subjectId, {String? vatId, String? legalId}) {
+    final rows = of(workspaceId);
+    if (!rows.any((p) => p.subjectId == subjectId)) return false;
+    final at = _at(rows, subjectId, null);
+    final current = rows[at];
+    final d = current.draft;
+    rows[at] = BillingParty(
+      subjectId: current.subjectId,
+      revision: current.revision + 1,
+      draft: BillingPartyDraft(
+        courtesy: d.courtesy,
+        firstName: d.firstName,
+        lastName: d.lastName,
+        company: d.company,
+        street: d.street,
+        postalCode: d.postalCode,
+        city: d.city,
+        subdivision: d.subdivision,
+        countryCode: d.countryCode,
+        vatId: vatId ?? d.vatId,
+        legalId: legalId ?? d.legalId,
+        email: d.email,
+        phone: d.phone,
+      ),
+      status: current.status,
+      capacity: current.capacity,
+      archived: current.archived,
+      paymentMethod: current.paymentMethod,
+      oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
+    );
+    return true;
+  }
+
   /// Edits the party of the one-time customer [subjectId] in place, as a draft order's save does.
   @override
   Future<void> editOneTime(String workspaceId, String subjectId, BillingPartyDraft draft) async {

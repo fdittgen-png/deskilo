@@ -49,14 +49,18 @@ String recordJoinMovesText(AppLocalizations l10n, Map<String, int> moves) {
   return parts.isEmpty ? l10n.recordJoinMovesNothing : l10n.recordJoinMoves(namesJoined(l10n, parts), all);
 }
 
-/// What stays with the record that goes, a sentence each: its invoices, the classes that are over and what is still open.
+/// What stays with the record that goes, a sentence each: its invoices, the classes that are over and what is still open; before
+/// them the numbers that are taken over from it, and those that are not.
 List<String> recordJoinStayTexts(AppLocalizations l10n, AppFormat format, RecordJoinWay way) {
   final invoices = way.effect.invoices;
   final open = {
     for (final MapEntry(:key, :value) in (way.open ?? const <String, int>{}).entries)
       if (value != 0) key: value,
   };
+  String fields(List<String> names) => [for (final name in names) recordFieldLabel(l10n, name)].join(', ');
   return [
+    if (way.effect.takes.isNotEmpty) l10n.recordJoinTakes(fields(way.effect.takes)),
+    if (way.effect.apart.isNotEmpty) l10n.recordJoinApart(fields(way.effect.apart)),
     if (invoices == null) l10n.recordJoinInvoicesNotShown else if (invoices > 0) l10n.recordJoinInvoicesStay(invoices),
     if (way.effect.pastClasses > 0) l10n.recordJoinPastClasses(way.effect.pastClasses),
     if (open.isNotEmpty)

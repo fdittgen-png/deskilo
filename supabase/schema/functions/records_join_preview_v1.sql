@@ -15,6 +15,13 @@ begin
   perform public.records_join_guard(p_workspace);
   v_one := public.records_join_plan(p_workspace, p_one, p_other) - 'moved';
   v_other := public.records_join_plan(p_workspace, p_other, p_one) - 'moved';
+  -- opening a kept profile is recorded, here as where it is opened by itself
+  insert into public.data_access_log (workspace_id, actor_member_id, subject_member_id, category)
+  select p_workspace, me.id, m.id, 'profile'
+    from public.members m
+    join public.managed_identities i on i.member_id = m.id
+    join public.members me on me.workspace_id = p_workspace and me.user_id = auth.uid()
+   where m.workspace_id = p_workspace and m.id in (p_one, p_other) and m.user_id is null and public.can_manage_managed_profile(m.id);
   return jsonb_build_object(
     'one', p_one, 'other', p_other,
     'numbers', (select jsonb_object_agg(m.id, m.member_number) from public.members m where m.id in (p_one, p_other)),
