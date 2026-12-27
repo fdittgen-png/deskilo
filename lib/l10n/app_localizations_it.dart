@@ -47446,15 +47446,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recordsJoinChanged =>
-      'Una delle due schede è cambiata nel frattempo. Riapri l’anteprima e controllala.';
+      'Una delle due schede è cambiata nel frattempo. Riapra l’anteprima e la controlli.';
 
   @override
   String get recordsJoinDetailsNotSeen =>
-      'Alcuni dati di queste schede non ti vengono mostrati. Deve confrontarli qualcuno che può leggerli.';
+      'Alcuni dati di queste schede non Le vengono mostrati. Deve confrontarli qualcuno che può leggerli.';
 
   @override
   String get recordsJoinOwnRecord =>
-      'Deve farlo qualcun altro: una di queste schede è la tua.';
+      'Deve farlo qualcun altro: una di queste schede è la Sua.';
 
   @override
   String get recordsJoinRefused =>
