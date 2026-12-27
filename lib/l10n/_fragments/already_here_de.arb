@@ -8,6 +8,7 @@
   "alreadyHereTake": "Diesen Eintrag nehmen",
   "alreadyHereOther": "Es ist jemand anderes",
   "alreadyHereMore": "Es gibt weitere ähnliche Einträge.",
+  "helpTopicAlreadyHere": "Wer schon hier ist",
   "alreadyHereCustomer": "in der Kundschaft",
   "alreadyHereCustomerSince": "in der Kundschaft seit {month}",
   "alreadyHereMemberSince": "Mitglied seit {month}",

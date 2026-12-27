@@ -332,6 +332,7 @@
   "user.members.list": "Membres et forfaits",
   "user.members.invite": "Inviter un membre",
   "user.members.managed": "Ajouter un profil géré",
+  "user.members.already-here": "Qui est déjà ici",
   "user.members.page": "La page du membre",
   "user.members.actions": "Les actions sur le membre",
   "user.members.pending": "Membres en attente et en pause",

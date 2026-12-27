@@ -13606,6 +13606,7 @@
   "helpSearchPosition": "{current} von {total}",
   "helpTitle": "Hilfe",
   "helpTopicAccounting": "Buchhaltungsexporte",
+  "helpTopicAlreadyHere": "Wer schon hier ist",
   "helpTopicBilling": "Abrechnung",
   "helpTopicBookingLimits": "Buchungsgrenzen",
   "helpTopicDeployment": "Deployen",

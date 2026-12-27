@@ -165,6 +165,9 @@ abstract final class HelpAnchor {
   /// Everything an administrator can do for one member.
   static const membersActions = 'user.members.actions';
 
+  /// What a form says when the person or company is here already, and what its two buttons do.
+  static const membersAlreadyHere = 'user.members.already-here';
+
   /// What ends with a membership, what stays, and whether the person stays a customer.
   static const membersLeaving = 'user.members.leaving';
 

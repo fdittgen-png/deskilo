@@ -57,7 +57,7 @@ void main() {
         ...standardTestOverrides(workspace: space),
         if (space != null) mayKeepFormerMembersProvider.overrideWithValue(true),
         testReadyWorkspaceContext(),
-        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.billingCustomers}),
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.billingCustomers, WorkspaceFeature.formHelpHints}),
         mayManageBillingCustomersProvider.overrideWithValue(true),
         billingCustomerRepositoryProvider.overrideWithValue(customers),
         samePersonPortProvider.overrideWithValue(port),
@@ -170,6 +170,19 @@ void main() {
     await pressKey(tester, 'billing-customer-save');
     expect(made?.subjectId, isNot(id));
     expect(port.told, isEmpty);
+  });
+
+  testWidgets('two records found by two fields carry one help symbol, at the first', (tester) async {
+    final id = await open(tester);
+    port.hits = [
+      PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email'),
+      const PersonHit(kind: PersonHitKind.customer, id: 'c-9', name: 'Sophie Martin', reason: 'name', strength: PersonHitStrength.nameOnly),
+    ];
+    await leaveField(tester, 'billing-customer-email', 'sophie@example.org');
+    expect(_key('already-here-c-9'), findsOneWidget);
+    final symbol = _key('help-dot-Who is here already');
+    expect(symbol, findsOneWidget);
+    expect(find.descendant(of: _key('already-here-$id'), matching: symbol), findsOneWidget);
   });
 
   testWidgets('a person who may work for the company is said, and cannot be taken', (tester) async {

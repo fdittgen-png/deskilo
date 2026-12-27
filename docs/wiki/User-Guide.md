@@ -3797,7 +3797,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 **Steps**
 
-1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier.
+1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier. For a supplier you do not have yet, tap **Add supplier**. If the supplier may be here already, the form says so: [Who is here already](#who-is-here-already).
 2. Tap **New contact**, give its **Name**, **Role**, **E-mail** and **Phone**, and switch on **Preferred purchasing contact** for the person a new order is addressed to. Another contact that was preferred stops being so.
 3. Under **Terms agreed with this supplier** enter the **Currency of its orders**, the **Days a bill is due after its date** and the **Days an order expects its goods after it is sent**, and save.
 4. Open **Settings**, then **Master data**, then **Contact roles** to add, rename, order or retire the roles.
@@ -3833,7 +3833,7 @@ Once a teacher's link to their business is confirmed, you may also let that busi
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with. If the customer may be here already, the form says so: [Who is here already](#who-is-here-already).
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
@@ -5950,7 +5950,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 **Steps**
 
 1. Open **Master data** and tap **Practitioners**.
-2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**.
+2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**. If the person may be here already, the form says so: [Who is here already](#who-is-here-already).
 3. Add their hours and exceptions (below), and save.
 
 **Good to know**
@@ -6408,7 +6408,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
 - A place of a course names the course and its one amount, **Course: Breathwork · £90.00 open for the whole course**. **Charge this course** issues one invoice of the whole course; settled from one evening, it is paid on all of them. A pass does not pay a course. A course somebody cancelled and still owes stands below the people of its first session, under **Cancelled courses, still open**, and is charged there.
 - Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled. A course counts once, with its whole amount.
-- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one. If somebody of that name may be here already, the form says so: [Who is here already](#who-is-here-already).
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -6515,7 +6515,7 @@ Staff book any client into a coming class, or an appointment with any practition
 - The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
-- A new client is kept with a name only: no sign-in, no subscription, no membership.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. If somebody of that name may be here already, the form says so: [Who is here already](#who-is-here-already).
 - At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. You can also drag the appointment to the row of the other practitioner. The client keeps the same booking.
 - Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 
@@ -7470,7 +7470,7 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 **Steps**
 
 1. In [Members & plans](https://fdittgen-png.github.io/deskilo/#/members), tap **Add a managed profile**.
-2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
+2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month. If the person may be here already, the form says so: [Who is here already](#who-is-here-already).
 3. To correct the details later, open the member page and choose **Edit identity**.
 4. When the person is ready, choose **Hand over to the person**. It creates a personal code bound to this profile.
 5. Changed your mind before the code was used? Choose **Revoke handover**.
@@ -7483,6 +7483,29 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 - The feature must be switched on in [Features](#a-feature-switch).
 
 **See also:** [The member page](#the-member-page)
+
+<!-- anchor: user.members.already-here -->
+### Who is here already
+
+**Audience:** Administrator · Owner
+
+You add a person or a company your business may know already. The form says so before you save, so that nobody stands in your lists twice.
+
+**Steps**
+
+1. Fill in the form of a new billing customer, managed profile, client, practitioner or supplier. Each time you leave a field, DesKilo compares what you entered with the records of your business.
+2. Read the line below the field. It says who is here already, and as what: “Sophie Martin is here already: customer since March 2026, 3 invoices”. **Probably the same** stands above it when the VAT number, the registration number or the e-mail address agrees; **Could be the same** when the phone number agrees, or the name and the postal code.
+3. If it is the same, choose **Take this one**. You go on with the record that is here instead of making a second one. If the person is here in another role, you add the role that is missing to them.
+4. If it is not, choose **It is somebody else**. The line disappears, and once you save, DesKilo remembers that the two are not the same.
+
+**Good to know**
+
+- Nothing is joined: neither button puts two records together.
+- When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
+- The line never stops you: you can save without an answer.
+- A company the person may work for, or a person who may be a contact of the company, is only named.
+
+**See also:** [Billing customers](#billing-customers) · [Add a managed profile](#add-a-managed-profile) · [Practitioners](#practitioners)
 
 <!-- anchor: user.members.page -->
 ### The member page

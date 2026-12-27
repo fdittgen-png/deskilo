@@ -13606,6 +13606,7 @@
   "helpSearchPosition": "{current} de {total}",
   "helpTitle": "Ayuda",
   "helpTopicAccounting": "Exportaciones contables",
+  "helpTopicAlreadyHere": "Quién ya está aquí",
   "helpTopicBilling": "Facturación",
   "helpTopicBookingLimits": "Límites de reserva",
   "helpTopicDeployment": "Desplegar",

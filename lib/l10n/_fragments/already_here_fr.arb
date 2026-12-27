@@ -8,6 +8,7 @@
   "alreadyHereTake": "Prendre cette fiche",
   "alreadyHereOther": "C’est quelqu’un d’autre",
   "alreadyHereMore": "Il y a d’autres fiches semblables.",
+  "helpTopicAlreadyHere": "Qui est déjà ici",
   "alreadyHereCustomer": "client",
   "alreadyHereCustomerSince": "client depuis {month}",
   "alreadyHereMemberSince": "membre depuis {month}",

@@ -719,7 +719,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 **Steps**
 
 1. Open **Master data** and tap **Practitioners**.
-2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**.
+2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**. If the person may be here already, the form says so: [Who is here already](help:user.members.already-here).
 3. Add their hours and exceptions (below), and save.
 
 **Good to know**
@@ -1177,7 +1177,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
 - A place of a course names the course and its one amount, **Course: Breathwork · £90.00 open for the whole course**. **Charge this course** issues one invoice of the whole course; settled from one evening, it is paid on all of them. A pass does not pay a course. A course somebody cancelled and still owes stands below the people of its first session, under **Cancelled courses, still open**, and is charged there.
 - Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled. A course counts once, with its whole amount.
-- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one. If somebody of that name may be here already, the form says so: [Who is here already](help:user.members.already-here).
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -1284,7 +1284,7 @@ Staff book any client into a coming class, or an appointment with any practition
 - The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
 - A booking you make for a client, which the client neither attended nor confirmed, opens no client record to you.
 - The free times, the deposit and the **Next free times** follow the same rules as an appointment a person books for themselves.
-- A new client is kept with a name only: no sign-in, no subscription, no membership.
+- A new client is kept with a name only: no sign-in, no subscription, no membership. If somebody of that name may be here already, the form says so: [Who is here already](help:user.members.already-here).
 - At the desk, on a large window, tap an appointment still to come and **Reassign** to hand it to another practitioner at the same time: pick the **Practitioner** among those who give the service, keep the room or pick another free one of the same kind under **Room**, and tap **Reassign**. You can also drag the appointment to the row of the other practitioner. The client keeps the same booking.
 - Reassigning needs **Manage reservations of others** or **Manage services & packages**. The server refuses a practitioner who does not give the service, one who is not working or not free then (it names their next free time), and a room that is not free then; nothing changes when it refuses.
 

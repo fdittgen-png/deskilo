@@ -34660,6 +34660,10 @@
   "@helpTopicAccounting": {
     "description": "Shown as the topic of a help symbol in accounting capability card (money), and 1 other place."
   },
+  "helpTopicAlreadyHere": "Who is here already",
+  "@helpTopicAlreadyHere": {
+    "description": "what the help symbol beside a record found by the form is about; the heading of that section of the guide"
+  },
   "helpTopicBilling": "Billing",
   "@helpTopicBilling": {
     "description": "Shown as the topic of a help symbol in billing editor sections (money)."

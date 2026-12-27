@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../help/help_anchors.dart';
+import '../help/help_dot.dart';
 import '../i18n/app_format.dart';
 import '../i18n/format_controller.dart';
 import '../ids/request_id.dart';
@@ -179,7 +181,8 @@ class AlreadyHereLines extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final hit in hits) _HitLine(here: here, hit: hit),
+            // one symbol for the whole form: two fields can each have found somebody
+            for (final hit in hits) _HitLine(here: here, hit: hit, help: hit == here.hits.first),
             if (here.more && hits.last == here.hits.last)
               Text(context.l10n.alreadyHereMore, style: Theme.of(context).textTheme.bodySmall),
           ],
@@ -189,13 +192,16 @@ class AlreadyHereLines extends StatelessWidget {
   );
 }
 
-/// One hit: how sure it is, who it is, and the two answers. A name alone is a quiet line that asks nothing and can only be
+/// One hit: how sure it is, who it is, the two answers, and beside the first the way to the guide. A name alone is a quiet line that asks nothing and can only be
 /// taken; a person beside a company is only said.
 class _HitLine extends StatelessWidget {
-  const _HitLine({required this.here, required this.hit});
+  const _HitLine({required this.here, required this.hit, required this.help});
 
   final AlreadyHere here;
   final PersonHit hit;
+
+  /// Whether the help symbol stands beside it.
+  final bool help;
 
   @override
   Widget build(BuildContext context) {
@@ -216,14 +222,26 @@ class _HitLine extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (same && !quiet)
-            Text(
-              hit.strength == PersonHitStrength.probably ? l10n.alreadyHereProbably : l10n.alreadyHereCouldBe,
-              style: theme.textTheme.titleSmall,
-            ),
-          Text(
-            _text(l10n, appFormatOf(context), hit),
-            style: quiet ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium,
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (same && !quiet)
+                      Text(
+                        hit.strength == PersonHitStrength.probably ? l10n.alreadyHereProbably : l10n.alreadyHereCouldBe,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    Text(
+                      _text(l10n, appFormatOf(context), hit),
+                      style: quiet ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+              if (help) HelpDot(l10n.helpTopicAlreadyHere, anchor: HelpAnchor.membersAlreadyHere),
+            ],
           ),
           // the name alone is no question: many people share one, so nothing is there to be answered with no
           if (take != null || (same && !quiet)) ...[

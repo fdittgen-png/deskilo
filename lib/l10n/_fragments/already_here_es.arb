@@ -8,6 +8,7 @@
   "alreadyHereTake": "Usar este registro",
   "alreadyHereOther": "Es otra persona",
   "alreadyHereMore": "Hay más registros parecidos.",
+  "helpTopicAlreadyHere": "Quién ya está aquí",
   "alreadyHereCustomer": "cliente",
   "alreadyHereCustomerSince": "cliente desde {month}",
   "alreadyHereMemberSince": "miembro desde {month}",

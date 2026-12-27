@@ -69,7 +69,7 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 **Pasos**
 
 1. En [Miembros y planes](app:/members), pulse **Añadir un perfil gestionado**.
-2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes.
+2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes. Si la persona quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](help:user.members.already-here).
 3. Para corregir los datos más tarde, abra la ficha del miembro y elija **Editar identidad**.
 4. Cuando la persona esté lista, elija **Entregar a la persona**. Se crea un código personal vinculado a este perfil.
 5. ¿Ha cambiado de opinión antes de que se use el código? Elija **Revocar la entrega**.
@@ -82,6 +82,29 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 - La función debe estar activada en [Funciones](help:user.features.switch).
 
 **Véase también:** [La ficha del miembro](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Quién ya está aquí
+
+**Público:** Administrador/a · Propietario
+
+Usted añade una persona o una empresa que su negocio quizá ya conoce. El formulario lo dice antes de guardar, para que nadie figure dos veces en sus listas.
+
+**Pasos**
+
+1. Rellene el formulario de un nuevo cliente facturado, un perfil gestionado, un cliente, un profesional o un proveedor. Cada vez que sale de un campo, DesKilo compara lo que ha escrito con los registros de su negocio.
+2. Lea la línea debajo del campo. Dice quién ya está aquí y como qué: «Sophie Martin ya está aquí: cliente desde marzo de 2026, 3 facturas». Encima aparece **Probablemente la misma persona o empresa** cuando coincide el NIF-IVA, el número de registro o el correo electrónico; **Podría ser la misma persona o empresa** cuando coincide el teléfono, o el nombre y el código postal.
+3. Si es la misma, elija **Usar este registro**. Continúa con el registro que ya existe en lugar de crear otro. Si la persona está aquí con otra función, usted le añade la que falta.
+4. Si no lo es, elija **Es otra persona**. La línea desaparece y, en cuanto guarda, DesKilo recuerda que no son la misma.
+
+**Conviene saber**
+
+- No se une nada: ninguno de los dos botones junta dos registros.
+- Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
+- La línea nunca le detiene: puede guardar sin responder.
+- Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
+
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Añada un perfil gestionado](help:user.members.managed) · [Profesionales](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### La ficha del miembro

@@ -56,6 +56,10 @@
   "@alreadyHereMore": {
     "description": "under the ten records shown"
   },
+  "helpTopicAlreadyHere": "Who is here already",
+  "@helpTopicAlreadyHere": {
+    "description": "what the help symbol beside a record found by the form is about; the heading of that section of the guide"
+  },
   "alreadyHereCustomer": "customer",
   "@alreadyHereCustomer": {
     "description": "part of a list of what somebody is here, after a colon"

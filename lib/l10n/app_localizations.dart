@@ -39793,6 +39793,12 @@ abstract class AppLocalizations {
   /// **'Accounting exports'**
   String get helpTopicAccounting;
 
+  /// what the help symbol beside a record found by the form is about; the heading of that section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Who is here already'**
+  String get helpTopicAlreadyHere;
+
   /// Shown as the topic of a help symbol in billing editor sections (money).
   ///
   /// In en, this message translates to:

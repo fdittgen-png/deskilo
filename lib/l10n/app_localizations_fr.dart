@@ -26198,6 +26198,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTopicAccounting => 'Exports comptables';
 
   @override
+  String get helpTopicAlreadyHere => 'Qui est déjà ici';
+
+  @override
   String get helpTopicBilling => 'Facturation';
 
   @override
