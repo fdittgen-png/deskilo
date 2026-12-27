@@ -160,6 +160,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
       ].where((m) => m.workspaceId == workspaceId).firstOrNull ??
       myMember.copyWith(workspaceId: workspaceId);
 
+  /// Whether [memberId] was a member here and left.
+  bool hasLeft(String memberId) =>
+      [myMember, ...otherMembers].any((m) => m.id == memberId && m.status == MemberStatus.exited);
+
   /// Whether [memberId] is a person the business has on record, active or paused; a kiosk is none.
   bool isOnRecord(String memberId) => [myMember, ...otherMembers].any(
     (m) =>
@@ -203,8 +207,25 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
   @override
   Future<List<Member>> fetchMembers(String workspaceId) async => [
     myMember,
-    ...otherMembers,
+    for (final m in otherMembers)
+      if (joinedInto[m.id] case final into?) m.copyWith(joinedInto: into) else m,
+    // a customer has no row of their own here until their record is joined: the pages learn from it where it went
+    for (final MapEntry(key: id, value: into) in joinedInto.entries)
+      if (!otherMembers.any((m) => m.id == id))
+        Member(
+          id: id,
+          workspaceId: workspaceId,
+          userId: '',
+          isAdmin: false,
+          isOwner: false,
+          status: MemberStatus.exited,
+          joinedInto: into,
+        ),
   ];
+
+  /// The records joined into another, each with the one it went into.
+  final Map<String, String> joinedInto = {};
+
   @override
   Future<List<Member>> fetchMyMembers() async => [
     myMember,

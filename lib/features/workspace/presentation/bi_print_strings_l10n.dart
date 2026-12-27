@@ -12,6 +12,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/project_time_labels.dart';
 import '../../../core/text/collation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bi_query.dart';
@@ -154,6 +155,7 @@ String biSnapshotValueText(BiSnapshotFigure f, String locale) {
       f.currency,
       locale: locale,
     ).formatMinor(v.toInt()),
+    KpiUnit.minutes => projectTimeCell(v, locale),
     _ => NumberFormat.decimalPattern(locale).format(v),
   };
 }
@@ -172,6 +174,8 @@ String _basis(AppLocalizations l10n, KpiDateBasis b) => switch (b) {
   KpiDateBasis.periodEnd => l10n.biBasisPeriodEnd,
   KpiDateBasis.currentState => l10n.biBasisCurrentState,
   KpiDateBasis.bankBookingDate => l10n.biBasisBankBookingDate,
+  KpiDateBasis.workDay => l10n.biBasisWorkDay,
+  KpiDateBasis.invoiceMonthAndWorkDay => l10n.biBasisInvoiceAndWorkDay,
 };
 
 String _coverage(AppLocalizations l10n, KpiCoverage c) => switch (c) {

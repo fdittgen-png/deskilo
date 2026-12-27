@@ -99,7 +99,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 
 **Bon à savoir**
 
-- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches.
+- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches. Pour réunir deux fiches qui existent déjà, voyez [Deux fiches d'une même personne](help:user.members.two-records).
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
@@ -129,6 +129,7 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
 - **Rôles ici** montre ce que la personne est pour votre entreprise et permet d'ajouter un rôle ; voir [Rôles ici](help:user.members.roles-here). Quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
+- **En double ?** réunit deux fiches de la même personne ou société ; voir [Deux fiches d'une même personne](help:user.members.two-records).
 
 **Voir aussi:** [Les actions sur le membre](help:user.members.actions) · [Rôles et copropriétaires](help:user.roles.matrix)
 
@@ -155,6 +156,50 @@ Une personne peut être plusieurs choses pour votre entreprise : membre, client,
 - Quand un membre part, sa fiche d'intervenant reste, sans lien avec la personne.
 
 **Voir aussi:** [Mettre fin à une adhésion](help:user.members.leaving) · [Emploi et salariés](help:user.members.employment)
+
+<!-- anchor: user.members.two-records -->
+### Deux fiches d'une même personne
+
+**Public:** Administrateur·rice · Propriétaire
+
+La même personne ou société figure deux fois dans vos listes, par exemple comme membre et comme client facturé. Vous voulez une seule fiche qui montre tout, sans modifier aucun document.
+
+**Étapes**
+
+1. Ouvrez l'une des deux : sa [page de membre](help:user.members.page), ou sa fiche parmi les [clients facturés](help:user.money.customers.billing). Sous **En double ?**, choisissez **Réunir avec une autre fiche**.
+2. Choisissez la seconde fiche. Vous pouvez chercher parmi les membres, les anciens membres et les clients facturés ; ceux qui partagent un mot du nom viennent en premier.
+3. Lisez **Ce qui diffère entre les deux**. Le nom, la société, l'adresse, le pays, le numéro de TVA, le numéro d'immatriculation, l'adresse e-mail, le téléphone et le moyen de paiement sont comparés. Ce que vous n'avez pas le droit de lire est nommé, mais pas montré.
+4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé.
+5. Lisez **Ce qui se passe**, puis choisissez **Réunir**. La fiche qui reste s'ouvre, avec une ligne pour celle qui y a été intégrée.
+
+**Ce qui est transféré.** Ce qui est à venir passe à la fiche qui reste : cours à venir, cycles qui ont encore des cours, cartes avec des séances restantes, abonnements en cours, places réservées, brouillons de factures, de devis et de commandes, ainsi que les contacts, les autres adresses et les codes d'article.
+
+**Ce qui reste avec l'ancienne fiche.** Les factures émises, les paiements, les cartes épuisées et les cours passés restent là où ils ont été inscrits. Vous les voyez avec ceux de la fiche qui reste, et son montant dû compte les deux. Une facture émise n'est jamais réécrite : elle garde son numéro, son nom et son adresse. Un paiement peut régler une facture de l'une ou de l'autre fiche, mais [Regrouper des factures en une seule](help:user.invoicing.settlement) ne prend que les factures d'une fiche à la fois.
+
+**Quand c'est refusé.** La page donne chaque raison. Si c'est possible dans l'autre sens, elle le dit.
+
+- Vous avez choisi deux fois la même fiche, ou une fiche qui ne représente ni personne ni société : choisissez-en une autre. Si l'une est déjà réunie, choisissez la fiche qui l'a intégrée, ou séparez-la d'abord.
+- Les deux ont leur propre connexion, l'une des deux enseigne ici ou l'une est salariée ici : les fiches restent séparées.
+- La fiche intégrée possède la connexion ou est celle d'un membre : faites rester cette fiche. Vous pouvez aussi mettre d'abord fin à une adhésion.
+- La fiche intégrée a un rôle avec des droits : retirez d'abord le rôle.
+- L'une est votre propre fiche, a des dossiers que vous ne pouvez pas lire ou des données que vous ne voyez pas : demandez à une personne qui y a droit.
+- Les numéros de TVA ou d'immatriculation diffèrent : corrigez celui qui est faux sur sa fiche.
+- L'une est une personne, l'autre une société : si c'est la même, indiquez la société sur les deux fiches ou sur aucune.
+- Les deux sont liées à une entreprise dans DesKilo : mettez d'abord fin à l'une des deux liaisons.
+- Les deux sont inscrites au même cours, ou une place réservée ne va pas avec les réservations de la fiche qui reste : annulez l'une des deux ; une place peut aussi être déplacée.
+- Quelque chose est encore en cours sur la fiche intégrée : une commande, un devis envoyé ou accepté, des frais sur aucune facture, une demande qui attend une décision, un paiement en cours ou une salle louée pour un jour à venir. Terminez-le d'abord.
+- Un élément doit légalement rester inchangé : cette obligation doit d'abord prendre fin.
+- L'application ne sait pas nommer la raison : mettez-la à jour et regardez à nouveau.
+
+**Séparer à nouveau.** Sur la fiche qui reste, choisissez **Séparer à nouveau** dans la ligne de la réunion. L'autre redevient une fiche à part, et ce qui avait été transféré lui revient. Ce que vous avez ajouté depuis à la fiche qui reste y demeure. Si un élément transféré a été utilisé ou modifié, par exemple une carte, les deux restent réunies et la page le nomme.
+
+**Bon à savoir**
+
+- **Clients facturés** doit être activé, et il vous faut les droits **Gérer les membres** et **Gérer les clients facturés**. Qui gère seulement les membres voit les réunions, sans pouvoir les modifier.
+- Aucune connexion, aucun rôle et aucun accès ne passe à l'autre fiche. Si quelqu'un avait [accès aux factures](help:user.money.customers.access) de la fiche intégrée, cet accès prend fin, et la séparation ne le rétablit pas.
+- La fiche intégrée n'est plus proposée dans les listes et les recherches. Un ancien lien vers elle dit qu'elle a été réunie, et **Aller à cette fiche** ouvre celle qui reste.
+
+**Voir aussi:** [Rôles ici](help:user.members.roles-here) · [Clients facturés](help:user.money.customers.billing) · [Mettre fin à une adhésion](help:user.members.leaving)
 
 <!-- anchor: user.members.actions -->
 ### Les actions sur le membre

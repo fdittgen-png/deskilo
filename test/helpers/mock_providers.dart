@@ -9,6 +9,7 @@ import 'package:deskilo/app/member_roles_wiring.dart';
 import 'package:deskilo/app/opening_route.dart';
 import 'package:deskilo/app/overview_today_wiring.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
+import 'package:deskilo/app/record_joining/record_joining_providers.dart';
 import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/app/route_classes.dart' show kDefaultHome;
 import 'package:deskilo/app/setup_step_values_wiring.dart';
@@ -36,6 +37,7 @@ import 'package:deskilo/core/demo/data/auth_repository.dart';
 import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/connected_installations.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
+import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
@@ -82,6 +84,7 @@ import 'package:deskilo/core/navigation/routes.dart' show kHomeAddress;
 import 'package:deskilo/core/nfc/nfc_uid_reader.dart';
 import 'package:deskilo/core/notifications/notification_providers.dart';
 import 'package:deskilo/core/notifications/notification_service.dart';
+import 'package:deskilo/core/parties/record_joining.dart';
 import 'package:deskilo/core/privacy/switcher_cover.dart';
 import 'package:deskilo/core/realtime/realtime_providers.dart';
 import 'package:deskilo/core/realtime/realtime_sync.dart';
@@ -193,6 +196,7 @@ import 'package:deskilo/features/workspace/domain/kiosk_device.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/kpi_customers.dart';
 import 'package:deskilo/features/workspace/domain/kpi_items.dart';
+import 'package:deskilo/features/workspace/domain/kpi_projects.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_vendors.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_bundle.dart';
@@ -210,6 +214,7 @@ import 'package:deskilo/features/workspace/providers/kiosk_device_providers.dart
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/features/workspace/providers/organisation_providers.dart';
+import 'package:deskilo/features/workspace/providers/project_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/sales_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/template_search_providers.dart';
 import 'package:deskilo/features/workspace/providers/vendor_kpi_providers.dart';
@@ -298,6 +303,7 @@ List<Override> formatPinOverrides({String locale = 'en_GB'}) {
 }
 
 List<Override> standardTestOverrides({
+  RecordJoinings? recordJoinings,
   /// The process-wide client of the test, which the selected workspace's
   /// context registers as its own; a client that refuses every call unless
   /// a test brings one (one that counts its uses, say).
@@ -411,6 +417,7 @@ List<Override> standardTestOverrides({
   VendorKpiRepository? vendorKpis,
   SalesKpiRepository? salesKpis,
   ItemKpiRepository? itemKpis,
+  ProjectKpiRepository? projectKpis,
   AccessoryRepository? accessories,
   PlaceFeedbackRepository? placeFeedback,
   ReservationRepository? reservations,
@@ -710,6 +717,9 @@ List<Override> standardTestOverrides({
     // #3294 step 4 — nor the item figures.
     itemKpiRepositoryProvider.overrideWithValue(
         itemKpis ?? const UnavailableItemKpiRepository()),
+    // Nor the figures over the projects.
+    projectKpiRepositoryProvider.overrideWithValue(
+        projectKpis ?? const UnavailableProjectKpiRepository()),
     // #988 — the deployment engine, in memory.
     deploymentRepositoryProvider
         .overrideWithValue(deployment ?? FakeDeploymentRepository()),
@@ -865,6 +875,8 @@ List<Override> standardTestOverrides({
               FileShareOutcome.sent,
     ),
     ...memberRolesFromFeatures, // #4690
+    // nothing is joined unless a test says so
+    recordJoiningsProvider.overrideWithValue(recordJoinings ?? DemoRecordJoinings(recordOf: (_, _) => null)),
     countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // the coverage beside a country choice, a new business's rates
     ...takeOnFromApp,
     ...overviewTodayFromFeatures, // #4935

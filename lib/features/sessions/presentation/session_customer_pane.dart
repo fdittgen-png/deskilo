@@ -19,7 +19,7 @@ import '../../../core/ui/kit/record_pane_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/business_date_provider.dart';
-import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, myPermissionsProvider;
+import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, joinedRecordsProvider, myPermissionsProvider;
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
 import '../providers/session_desk_customer_providers.dart';
@@ -27,11 +27,19 @@ import '../providers/session_holding_providers.dart';
 import 'session_desk_task_sheets.dart';
 import 'session_roster_words.dart' show rosterStateWords;
 
-/// The bookings of one customer, the latest first, for the pane's bookings tab.
-final _deskCustomerBookingsProvider = FutureProvider.autoDispose
+/// The bookings of one customer and of the records joined into theirs, the latest first, for the pane's bookings tab.
+@visibleForTesting
+final deskCustomerBookingsProvider = FutureProvider.autoDispose
     .family<List<DeskCustomerBooking>, ({String workspaceId, String memberId})>(
-      (ref, key) => ref.watch(deskCustomersPortProvider).bookingsOf(key.workspaceId, key.memberId),
-      name: '_deskCustomerBookingsProvider',
+      (ref, key) async {
+        final port = ref.watch(deskCustomersPortProvider);
+        final joined = await ref.watch(joinedRecordsProvider.future);
+        final lists = await Future.wait([
+          for (final id in joined.recordsOf(key.memberId)) port.bookingsOf(key.workspaceId, id),
+        ]);
+        return [for (final list in lists) ...list]..sort((a, b) => b.startsAt.compareTo(a.startsAt));
+      },
+      name: 'deskCustomerBookingsProvider',
     );
 
 /// The tasks the reader may run on a customer now: their rights, with the session passes on.
@@ -161,9 +169,9 @@ class _Bookings extends ConsumerWidget {
     final l = context.l10n;
     final format = businessClockFormatOf(context);
     return AsyncReadBody<List<DeskCustomerBooking>>(
-      value: ref.watch(_deskCustomerBookingsProvider(read)),
+      value: ref.watch(deskCustomerBookingsProvider(read)),
       isEmpty: (all) => all.isEmpty,
-      onRetry: () => ref.invalidate(_deskCustomerBookingsProvider(read)),
+      onRetry: () => ref.invalidate(deskCustomerBookingsProvider(read)),
       data: (all) => all.isEmpty
           ? Center(child: Text(l.deskCustomerBookingsNone, key: const ValueKey('desk-customer-bookings-none')))
           : ListView(

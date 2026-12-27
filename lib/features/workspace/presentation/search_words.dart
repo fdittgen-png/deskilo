@@ -117,6 +117,7 @@ String? _featureWordsFromS(AppLocalizations l10n, WorkspaceFeature f) => switch 
   WorkspaceFeature.scheduledExpenses => l10n.searchWordsFunctionScheduledExpenses,
   WorkspaceFeature.sessionAppointments => l10n.searchWordsFunctionSessionAppointments,
   WorkspaceFeature.sessionPasses => l10n.searchWordsFunctionSessionPasses,
+  WorkspaceFeature.standaloneInvoicing => l10n.searchWordsFunctionStandaloneInvoicing,
   WorkspaceFeature.sessionRoomHire => l10n.searchWordsFunctionSessionRoomHire,
   WorkspaceFeature.sessions => l10n.searchWordsFunctionSessions,
   WorkspaceFeature.spaceRental => l10n.searchWordsFunctionSpaceRental,

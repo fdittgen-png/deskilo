@@ -5441,6 +5441,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biBasisDocumentDate => 'Datum des Belegs';
 
   @override
+  String get biBasisInvoiceAndWorkDay =>
+      'Umsatz nach dem Monat der Rechnung, Kosten nach dem Tag der Arbeit';
+
+  @override
   String get biBasisInvoiceDue => 'Fälligkeitsdatum der Rechnung';
 
   @override
@@ -5466,6 +5470,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBasisSessionTime => 'Zeit des Kurses';
+
+  @override
+  String get biBasisWorkDay => 'Tag der Arbeit';
 
   @override
   String get biBookingBasis =>
@@ -5972,6 +5979,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biEditorBasisDocumentDate => 'nach Belegdatum';
 
   @override
+  String get biEditorBasisInvoiceAndWorkDay =>
+      'nach Rechnungsmonat, Kosten nach dem Tag der Arbeit';
+
+  @override
   String get biEditorBasisInvoiceDue => 'nach Fälligkeit der Rechnung';
 
   @override
@@ -5997,6 +6008,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biEditorBasisSessionTime => 'nach Zeit des Kurses';
+
+  @override
+  String get biEditorBasisWorkDay => 'nach dem Tag der Arbeit';
 
   @override
   String get biEditorChangeFigure => 'Ändern';
@@ -6388,6 +6402,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biEditorUnitPercent => 'Prozentsatz';
+
+  @override
+  String get biEditorUnitTime => 'Stunden und Minuten';
 
   @override
   String get biEditorValueLabels => 'Werte an den Markierungen';
@@ -6947,6 +6964,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biPrintWorkspace => 'Arbeitsbereich';
+
+  @override
+  String biProjectHoursBasis(String billable, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Projekten',
+      one: '$count Projekt',
+    );
+    return '$billable abrechenbar, auf $_temp0';
+  }
+
+  @override
+  String get biProjectHoursDefinition =>
+      'Stunden zählen nach dem Tag der Arbeit, bis heute. Zeit, die noch auf ihre Freigabe wartet, bleibt außen vor. Abrechenbar ist alle Zeit, die nicht als nicht abrechenbar markiert ist, ob sie schon berechnet ist oder nicht.';
+
+  @override
+  String get biProjectHoursNone =>
+      'In diesem Zeitraum wurden keine Stunden auf Projekten erfasst.';
+
+  @override
+  String biProjectHoursPart(String time, String billable) {
+    return '$time, davon $billable abrechenbar';
+  }
+
+  @override
+  String get biProjectHoursPeople => 'Nach Person';
+
+  @override
+  String get biProjectHoursTitle => 'Stunden auf Projekten';
+
+  @override
+  String biProjectMarginBasis(String sales, String cost) {
+    return 'Umsatz $sales, Kosten $cost, ohne MwSt.';
+  }
+
+  @override
+  String get biProjectMarginDefinition =>
+      'Umsatz zählt im Monat der Rechnung, eine Gutschrift in ihrem eigenen Monat, Kosten am Tag der Arbeit und die Rechnung eines Lieferanten an ihrem Datum. Die Marge ist der Umsatz abzüglich der Kosten, alles ohne MwSt.';
+
+  @override
+  String get biProjectMarginNone =>
+      'Kein Projekt hat in diesem Zeitraum eine Rechnung oder Kosten.';
+
+  @override
+  String get biProjectMarginParts => 'Umsatz und Kosten nach Projekt';
+
+  @override
+  String get biProjectMarginTitle => 'Marge der Projekte';
+
+  @override
+  String get biProjectMarginWhole =>
+      'Eine Rechnung zählt ganz, auch ihre von Hand eingegebenen Zeilen. Darum kann diese Marge von der auf der Seite des Projekts abweichen.';
+
+  @override
+  String biProjectMarginWithVat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die Marge ist nicht bekannt: $count Kosteneinträge wurden mit MwSt. erfasst und nennen keinen Betrag ohne MwSt.',
+      one:
+          'Die Marge ist nicht bekannt: $count Kosteneintrag wurde mit MwSt. erfasst und nennt keinen Betrag ohne MwSt.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String biProjectionBasis(int count) {
@@ -26226,6 +26309,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpTopicTrace => 'Das Protokoll';
+
+  @override
+  String get helpTopicTwoRecords => 'Zwei Einträge einer Person';
 
   @override
   String get helpTopicVat => 'MwSt';
@@ -48539,6 +48625,422 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recordHoldsTitle => 'Aufbewahrungssperren';
 
   @override
+  String recordJoinAccessEnds(String name) {
+    return 'Hat jemand Zugang zu den Rechnungen von $name bekommen, endet dieser Zugang.';
+  }
+
+  @override
+  String get recordJoinChanged =>
+      'Einer der Einträge wurde inzwischen geändert. So sind sie jetzt: Prüfen Sie sie und führen Sie sie noch einmal zusammen.';
+
+  @override
+  String get recordJoinChooseOther => 'Anderen Eintrag wählen';
+
+  @override
+  String recordJoinChooseTitle(String name) {
+    return 'Welcher Eintrag ist auch $name?';
+  }
+
+  @override
+  String get recordJoinDiffers => 'Worin sich die beiden unterscheiden';
+
+  @override
+  String get recordJoinDo => 'Zusammenführen';
+
+  @override
+  String recordJoinDone(String goes, String stays, String moved) {
+    return '$goes ist in $stays aufgegangen. $moved';
+  }
+
+  @override
+  String get recordJoinEmpty => 'nicht angegeben';
+
+  @override
+  String get recordJoinFormerMember => 'Früheres Mitglied';
+
+  @override
+  String get recordJoinHeading => 'Doppelt vorhanden?';
+
+  @override
+  String get recordJoinHint =>
+      'Hat dieselbe Person oder Firma zwei Einträge, führen Sie sie zu einem zusammen.';
+
+  @override
+  String get recordJoinIntro =>
+      'Ein Eintrag bleibt, der andere geht in ihm auf. Der Eintrag, der bleibt, behält seine eigenen Angaben. Sie können die beiden wieder trennen, solange nichts benutzt wurde, was gewechselt hat.';
+
+  @override
+  String get recordJoinInvoicesNotShown =>
+      'Rechnungen bleiben, wie sie gestellt wurden. Wie viele es sind, ist für Sie nicht sichtbar.';
+
+  @override
+  String recordJoinInvoicesStay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n Rechnungen bleiben, wie sie gestellt wurden, und stehen beim Eintrag, der bleibt.',
+      one: '1 Rechnung bleibt, wie sie gestellt wurde, und steht beim Eintrag, der bleibt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindAddresses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weitere Adressen',
+      one: '1 weitere Adresse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindBookings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kommende Stunden',
+      one: '1 kommende Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindContacts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kontaktpersonen',
+      one: '1 Kontaktperson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kurse',
+      one: '1 Kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Rechnungsentwürfe',
+      one: '1 Rechnungsentwurf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindItemCodes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Artikelnummern',
+      one: '1 Artikelnummer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOrderDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Auftragsentwürfe',
+      one: '1 Auftragsentwurf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOther(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weitere Angaben',
+      one: '1 weitere Angabe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten',
+      one: '1 Karte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gebuchte Plätze',
+      one: '1 gebuchter Platz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindQuoteDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Angebotsentwürfe',
+      one: '1 Angebotsentwurf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindSubscriptions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abos',
+      one: '1 Abo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weitere Einträge passen. Geben Sie mehr vom Namen ein.',
+      one: '1 weiterer Eintrag passt. Geben Sie mehr vom Namen ein.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinMoves(String what, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$what wechseln.',
+      one: '$what wechselt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinMovesNothing => 'Es muss nichts wechseln.';
+
+  @override
+  String get recordJoinNoAnswer =>
+      'Es kam keine Antwort. Versuchen Sie es noch einmal: Es geschieht nur einmal.';
+
+  @override
+  String get recordJoinNoMatch => 'Kein anderer Eintrag passt dazu.';
+
+  @override
+  String get recordJoinNotDone => 'Es wurde nichts geändert.';
+
+  @override
+  String recordJoinNotShown(String fields) {
+    return 'Für Sie nicht sichtbar: $fields. Dort können sich die beiden unterscheiden.';
+  }
+
+  @override
+  String recordJoinNumber(String number) {
+    return 'Nr. $number';
+  }
+
+  @override
+  String get recordJoinOpen => 'Mit einem anderen Eintrag zusammenführen';
+
+  @override
+  String recordJoinOpenAmount(String amounts) {
+    return 'Dort noch offen: $amounts.';
+  }
+
+  @override
+  String recordJoinOtherWay(String name) {
+    return 'Es geht, wenn $name bleibt.';
+  }
+
+  @override
+  String recordJoinPastClasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n vergangene Stunden bleiben beim Eintrag, der aufgeht.',
+      one: '1 vergangene Stunde bleibt beim Eintrag, der aufgeht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinReasonBothBooked =>
+      'Beide sind in derselben Stunde gebucht. Stornieren Sie eine der beiden Buchungen.';
+
+  @override
+  String get recordJoinReasonBothLinked =>
+      'Beide sind mit einem Betrieb in DesKilo verbunden. Beenden Sie zuerst eine der beiden Verbindungen.';
+
+  @override
+  String get recordJoinReasonBothLogin =>
+      'Beide haben eine eigene Anmeldung. Zwei Anmeldungen lassen sich nicht zu einer machen, die beiden bleiben getrennt.';
+
+  @override
+  String get recordJoinReasonClientRecord =>
+      'Einer der beiden hat Klientenakten, die Sie nicht lesen dürfen. Bitten Sie jemanden, der es darf.';
+
+  @override
+  String get recordJoinReasonDecisionOpen =>
+      'Eine Anfrage des Eintrags, der aufgeht, wartet auf eine Entscheidung. Entscheiden Sie zuerst.';
+
+  @override
+  String get recordJoinReasonDetailsNotSeen =>
+      'Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.';
+
+  @override
+  String get recordJoinReasonHireOpen =>
+      'Der Eintrag, der aufgeht, hat einen Raum für einen kommenden Tag gemietet. Warten Sie, bis er vorbei ist, oder stornieren Sie die Miete.';
+
+  @override
+  String get recordJoinReasonJoined =>
+      'Einer der beiden ist schon mit einem anderen Eintrag zusammengeführt. Wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.';
+
+  @override
+  String get recordJoinReasonLegalHold =>
+      'Etwas in einem der Einträge muss von Gesetzes wegen unverändert bleiben. Diese Sperre muss zuerst enden.';
+
+  @override
+  String get recordJoinReasonLegalId =>
+      'Die Registernummern sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.';
+
+  @override
+  String get recordJoinReasonLoginGoes =>
+      'Der Eintrag, der aufgeht, hat die Anmeldung. Lassen Sie diesen Eintrag bleiben.';
+
+  @override
+  String get recordJoinReasonMemberGoes =>
+      'Der Eintrag, der aufgeht, ist Mitglied. Lassen Sie ihn bleiben oder beenden Sie zuerst die Mitgliedschaft.';
+
+  @override
+  String get recordJoinReasonNobody =>
+      'Einer der beiden steht für keine Person oder Firma. Wählen Sie einen anderen Eintrag.';
+
+  @override
+  String get recordJoinReasonOrderOpen =>
+      'Der Eintrag, der aufgeht, hat einen offenen Auftrag. Schließen Sie ihn zuerst ab oder stornieren Sie ihn.';
+
+  @override
+  String get recordJoinReasonOther =>
+      'Etwas spricht dagegen, wofür diese App keine Worte hat. Aktualisieren Sie die App und sehen Sie noch einmal nach.';
+
+  @override
+  String get recordJoinReasonOwnRecord =>
+      'Einer der beiden ist Ihr eigener Eintrag. Bitten Sie jemand anderen, der Mitglieder und Kundschaft verwaltet.';
+
+  @override
+  String get recordJoinReasonPaymentOpen =>
+      'Eine Zahlung des Eintrags, der aufgeht, läuft noch. Warten Sie, bis sie abgeschlossen ist.';
+
+  @override
+  String get recordJoinReasonPersonAndCompany =>
+      'Das eine ist eine Person, das andere eine Firma. Sind sie dasselbe, tragen Sie die Firma in beiden Einträgen ein oder in keinem.';
+
+  @override
+  String get recordJoinReasonPlaceBooked =>
+      'Ein gebuchter Platz passt nicht zu den Buchungen des Eintrags, der bleibt. Verlegen oder stornieren Sie eine davon.';
+
+  @override
+  String get recordJoinReasonQuoteOpen =>
+      'Der Eintrag, der aufgeht, hat ein gesendetes oder angenommenes Angebot. Erledigen Sie es zuerst.';
+
+  @override
+  String get recordJoinReasonSameRecord =>
+      'Das ist zweimal derselbe Eintrag. Wählen Sie einen anderen.';
+
+  @override
+  String get recordJoinReasonTeaches =>
+      'Einer der beiden unterrichtet hier, mit Vereinbarungen und Honoraren auf diesen Namen. Die beiden bleiben getrennt.';
+
+  @override
+  String get recordJoinReasonUnbilled =>
+      'Der Eintrag, der aufgeht, hat Kosten, die noch auf keiner Rechnung stehen. Stellen Sie sie zuerst in Rechnung.';
+
+  @override
+  String get recordJoinReasonVatId =>
+      'Die USt-IdNr. sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.';
+
+  @override
+  String get recordJoinReasonWorksHere =>
+      'Einer der beiden ist hier angestellt, oder der Eintrag, der aufgeht, hat eine Rolle mit Rechten. Nehmen Sie zuerst die Rolle weg; eine Anstellung kann nicht wechseln.';
+
+  @override
+  String recordJoinRefused(String name) {
+    return '$name kann so nicht bleiben:';
+  }
+
+  @override
+  String get recordJoinSame => 'Beide Einträge enthalten dieselben Angaben.';
+
+  @override
+  String get recordJoinSearch => 'Name oder Nummer suchen';
+
+  @override
+  String get recordJoinTitle => 'Zwei Einträge zusammenführen';
+
+  @override
+  String recordJoinUsed(String table) {
+    String _temp0 = intl.Intl.selectLogic(table, {
+      'session_entitlements': 'eine Karte',
+      'session_bookings': 'eine Kursbuchung',
+      'session_enrolments': 'ein Kurs',
+      'session_subscriptions': 'ein Abo',
+      'reservations': 'ein gebuchter Platz',
+      'standalone_invoice_drafts': 'ein Rechnungsentwurf',
+      'customer_quotes': 'ein Angebot',
+      'customer_orders': 'ein Auftrag',
+      'customer_contacts': 'eine Kontaktperson',
+      'customer_addresses': 'eine Adresse',
+      'customer_item_codes': 'eine Artikelnummer',
+      'other': 'etwas anderes',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinWhatHappens => 'Was geschieht';
+
+  @override
+  String get recordJoinWhoStays => 'Welcher Eintrag bleibt?';
+
+  @override
+  String recordJoinedLine(String name) {
+    return '$name ist in diesem Eintrag aufgegangen';
+  }
+
+  @override
+  String recordJoinedOn(String day) {
+    return 'Zusammengeführt am $day';
+  }
+
+  @override
+  String recordJoinedOnBy(String day, String who) {
+    return 'Zusammengeführt am $day von $who';
+  }
+
+  @override
   String get recordPolicyChanged =>
       'Jemand hat diese Akte inzwischen geändert, daher wurde keine Richtlinie zugewiesen. Die Seite zeigt sie jetzt, wie sie ist.';
 
@@ -48590,6 +49092,46 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get recordPolicySays =>
       'Das Zuweisen sondert nichts aus. Von da an bestimmt die Richtlinie, wann die Akte fällig wird.';
+
+  @override
+  String get recordSeparate => 'Wieder trennen';
+
+  @override
+  String get recordSeparateAlready => 'Die beiden wurden schon getrennt.';
+
+  @override
+  String recordSeparateAsk(String name) {
+    return '$name wird wieder ein eigener Eintrag, und was gewechselt hat, geht dorthin zurück.';
+  }
+
+  @override
+  String get recordSeparateBusy =>
+      'Gerade ändert jemand einen der Einträge. Versuchen Sie es gleich noch einmal.';
+
+  @override
+  String recordSeparateUsed(String list) {
+    return 'Die beiden bleiben zusammen, weil seither Folgendes benutzt oder geändert wurde: $list.';
+  }
+
+  @override
+  String recordSeparated(String name) {
+    return '$name ist wieder ein eigener Eintrag.';
+  }
+
+  @override
+  String recordWentInto(String name) {
+    return 'Dieser Eintrag ist in $name aufgegangen';
+  }
+
+  @override
+  String get recordWentIntoHint => 'Dort finden Sie alles zu beiden.';
+
+  @override
+  String get recordWentIntoOpen => 'Zu diesem Eintrag';
+
+  @override
+  String get recordWentIntoOther =>
+      'Dieser Eintrag ist in einem anderen aufgegangen';
 
   @override
   String get recordedPaymentsColMatched => 'Zugeordnet am';
@@ -54483,6 +55025,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSpaceRental => 'raum mieten, saal';
+
+  @override
+  String get searchWordsFunctionStandaloneInvoicing =>
+      'Marge pro Projekt, Stunden pro Projekt, Projektergebnis';
 
   @override
   String get searchWordsFunctionStockManagement =>

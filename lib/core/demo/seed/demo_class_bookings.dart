@@ -9,6 +9,7 @@ import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_space_ids.dart';
 import 'demo_course_features.dart';
 import 'demo_session_seed.dart';
+import 'demo_two_records_seed.dart' show demoTwiceAtDeskId, demoTwiceCustomerId;
 
 /// The classes the reference business offers beside its Yoga, by the ids of its catalogue.
 const demoYogaFlowId = 'demo-service-yoga-flow',
@@ -90,6 +91,13 @@ List<DemoHeldClass> demoHeldClasses(String workspaceId, DateTime today) => works
           state: SessionBookingState.cancelled, position: null, late: true,
         ),
       ];
+
+/// Who has booked a class of the business [workspaceId] under their own name when the Demo starts, by member id: the person
+/// who stands twice there has one with the record of the desk, and the other record has none. The place is one of those
+/// [demoClassPlaces] counts.
+Map<String, DemoClassDate?> demoBookedByName(String workspaceId, DateTime today) => workspaceId != demoFirstSpaceId
+    ? const {}
+    : {demoTwiceCustomerId: null, demoTwiceAtDeskId: demoComingClasses(today, demoYogaFlowId)[4]};
 
 /// The places taken and the people waiting when the Demo starts, by session, in the business [workspaceId] at [now].
 Map<String, ({int taken, int waiting})> demoClassPlaces(String workspaceId, DateTime today, DateTime now) {

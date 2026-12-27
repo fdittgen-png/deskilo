@@ -3838,7 +3838,7 @@ Abra **Ventas y cobros** y luego **Clientes facturados**. Aquí guarda las perso
 
 Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. Un cliente nuevo empieza con el país de su propia empresa, y solo el nombre es obligatorio: lo demás que necesita una factura se pide al hacerla. Con **Comprobación del número de IVA (VIES)** activada, **Buscar por número de IVA** consulta el registro de la UE y rellena el nombre y la dirección que este tiene; usted los revisa y puede cambiarlos antes de guardar. Un número escrito a mano solo se comprueba en su forma. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para abrir su ficha y después **Editar** para cambiarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió. Si el cliente quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 
-Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí).
+Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí). Si un cliente está dos veces, puede unir las dos fichas; consulte [Dos fichas de una misma persona](#dos-fichas-de-una-misma-persona).
 
 **Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
 
@@ -7529,7 +7529,7 @@ Usted añade una persona o una empresa que su negocio quizá ya conoce. El formu
 
 **Conviene saber**
 
-- No se une nada: ninguno de los dos botones junta dos registros.
+- No se une nada: ninguno de los dos botones junta dos registros. Para unir dos fichas que ya existen, vea [Dos fichas de una misma persona](#dos-fichas-de-una-misma-persona).
 - Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
 - La línea nunca le detiene: puede guardar sin responder.
 - Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
@@ -7559,6 +7559,7 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 - Su propia ficha es más corta: nadie puede concederse derechos a sí mismo.
 - Si la ficha no está activada en su espacio, las mismas acciones aparecen en una lista al pulsar la fila.
 - **Roles aquí** muestra lo que la persona es para su negocio y permite añadir un rol; consulte [Roles aquí](#roles-aquí). Cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
+- **¿Está dos veces?** une dos fichas de la misma persona o empresa; consulte [Dos fichas de una misma persona](#dos-fichas-de-una-misma-persona).
 
 **Véase también:** [Las acciones del miembro](#las-acciones-del-miembro) · [Roles y copropietarios](#la-matriz-de-roles)
 
@@ -7585,6 +7586,50 @@ Una persona puede ser varias cosas para su negocio: miembro, cliente, docente, c
 - Cuando un miembro se va, su ficha de docente sigue, ya sin vínculo con la persona.
 
 **Véase también:** [Termine una membresía](#termine-una-membresía) · [Empleo y personal empleado](#empleo-y-personal-empleado)
+
+<!-- anchor: user.members.two-records -->
+### Dos fichas de una misma persona
+
+**Público:** Administrador/a · Propietario
+
+La misma persona o empresa está dos veces en sus listas, por ejemplo como miembro y como cliente facturado. Usted quiere una sola ficha que lo muestre todo, sin cambiar ningún documento.
+
+**Pasos**
+
+1. Abra una de las dos: su [ficha del miembro](#la-ficha-del-miembro) o su ficha entre los [clientes facturados](#clientes-facturados). En **¿Está dos veces?**, elija **Unir con otra ficha**.
+2. Elija la segunda ficha. Puede buscar entre los miembros, los antiguos miembros y los clientes facturados; quienes comparten una palabra del nombre aparecen primero.
+3. Lea **En qué se diferencian**. Se comparan el nombre, la empresa, la dirección, el país, el número de IVA, el número de registro, el correo electrónico, el teléfono y la forma de pago. Lo que usted no tiene derecho a leer se nombra, pero no se muestra.
+4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada.
+5. Lea **Qué ocurre** y elija **Unir**. Se abre la ficha que se queda, con una línea para la que se ha unido a ella.
+
+**Lo que se traspasa.** Lo que está por venir pasa a la ficha que se queda: próximas clases, cursos con clases pendientes, bonos con sesiones restantes, suscripciones en curso, plazas reservadas, borradores de facturas, presupuestos y pedidos, y también las personas de contacto, direcciones adicionales y los códigos de artículo.
+
+**Lo que se queda en la ficha anterior.** Las facturas emitidas, los pagos, los bonos agotados y las clases pasadas siguen donde se anotaron. Usted los ve junto con los de la ficha que se queda, y su importe pendiente cuenta ambos. Una factura emitida nunca se reescribe: conserva su número, su nombre y su dirección. Un pago puede liquidar una factura de cualquiera de las dos fichas, pero [Agrupar facturas en una](#agrupar-facturas-en-una) toma solo las facturas de una ficha cada vez.
+
+**Cuando se rechaza.** La página da cada motivo. Si es posible al revés, lo dice.
+
+- Ha elegido dos veces la misma ficha, o una que no representa a ninguna persona ni empresa: elija otra. Si una ya está unida, elija la ficha a la que pasó o sepárela primero.
+- Las dos tienen su propio acceso, una de las dos da clases aquí o una está empleada aquí: siguen separadas.
+- La ficha que pasa a la otra tiene el acceso o es de un miembro: deje que se quede esa ficha. También puede terminar primero una membresía.
+- La ficha que pasa a la otra tiene un rol con derechos: quite primero el rol.
+- Una es su propia ficha, tiene expedientes que usted no puede leer o datos que usted no ve: pídaselo a alguien que pueda.
+- Los números de IVA o de registro son diferentes: corrija el incorrecto en su ficha.
+- Una es una persona y la otra una empresa: si son lo mismo, indique la empresa en las dos fichas o en ninguna.
+- Las dos están vinculadas a un negocio en DesKilo: termine primero uno de los dos vínculos.
+- Las dos tienen reserva en la misma clase, o una plaza reservada no encaja con las reservas de la ficha que se queda: cancele una de las dos; una plaza también se puede mover.
+- La ficha que pasa a la otra tiene algo abierto: un pedido, un presupuesto enviado o aceptado, cargos en ninguna factura, una solicitud que espera una decisión, un pago en curso o una sala alquilada para un día próximo. Termínelo primero.
+- Algo debe conservarse sin cambios por ley: esa retención tiene que terminar primero.
+- La aplicación no sabe nombrar el motivo: actualícela y vuelva a mirar.
+
+**Volver a separar.** En la ficha que se queda, elija **Volver a separar** en la línea de la unión. La otra vuelve a ser una ficha propia y recupera lo que se había traspasado. Lo que usted haya añadido desde entonces a la ficha que se queda permanece allí. Si algo de lo traspasado se ha usado o cambiado, por ejemplo un bono, las dos siguen unidas y la página lo nombra.
+
+**Conviene saber**
+
+- **Clientes facturados** debe estar activado, y usted necesita los derechos **Gestionar miembros** y **Gestionar clientes facturados**. Quien solo gestiona miembros ve las uniones, pero no puede cambiarlas.
+- Ningún acceso y ningún rol pasa a la otra ficha. Si alguien tenía [acceso a las facturas](#acceso-por-cuenta-de-un-cliente-facturado) de la ficha que pasa a la otra, ese acceso termina, y separar las fichas no lo devuelve.
+- La ficha unida ya no se ofrece en listas ni búsquedas. Un enlace antiguo a ella dice que se unió, e **Ir a esa ficha** abre la que se queda.
+
+**Véase también:** [Roles aquí](#roles-aquí) · [Clientes facturados](#clientes-facturados) · [Termine una membresía](#termine-una-membresía)
 
 <!-- anchor: user.members.actions -->
 ### Las acciones del miembro
@@ -9508,6 +9553,7 @@ Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo
 - **Quién ve qué.** **Imprimir (PDF)** y **Exportar (CSV)** necesitan el permiso **Exportar contabilidad y datos**. **Coste sin IVA** y el trabajo de los proveedores están con el permiso **Registrar facturas de proveedor**, en la página, en el archivo y en papel. Mire las columnas antes de entregar una hoja a un cliente: muestra sus costes si usted puede leerlos.
 - La dirección de la página guarda los filtros: un enlace que comparta abre la misma lista para quien pueda verla.
 - **Para su propio tiempo**, la página **Tiempo** tiene la misma elección de días. Dice cuántas horas de los días mostrados cuentan; el tiempo que aún espera respuesta no cuenta.
+- **En todos los proyectos**, el [Análisis de negocio](https://fdittgen-png.github.io/deskilo/#/bi) muestra **Horas en proyectos** y **Margen de los proyectos** del periodo elegido; una línea lleva a su proyecto. El margen necesita los permisos de ver las finanzas y de registrar facturas de proveedor. Allí una factura cuenta entera, también sus líneas escritas a mano, por lo que el margen puede diferir del de la página del proyecto.
 
 **Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Hitos y precios fijos](#hitos-y-precios-fijos) · [Registrar su tiempo](#registrar-su-tiempo-en-un-proyecto)
 

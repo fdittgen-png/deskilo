@@ -3838,7 +3838,7 @@ Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vou
 
 Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise. Si le client est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 
-Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
+Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici). Si un client est en double, vous pouvez réunir les deux fiches ; voir [Deux fiches d'une même personne](#deux-fiches-dune-même-personne).
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
 
@@ -7529,7 +7529,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 
 **Bon à savoir**
 
-- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches.
+- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches. Pour réunir deux fiches qui existent déjà, voyez [Deux fiches d'une même personne](#deux-fiches-dune-même-personne).
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
@@ -7559,6 +7559,7 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
 - **Rôles ici** montre ce que la personne est pour votre entreprise et permet d'ajouter un rôle ; voir [Rôles ici](#rôles-ici). Quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
+- **En double ?** réunit deux fiches de la même personne ou société ; voir [Deux fiches d'une même personne](#deux-fiches-dune-même-personne).
 
 **Voir aussi:** [Les actions sur le membre](#les-actions-sur-le-membre) · [Rôles et copropriétaires](#la-matrice-des-rôles)
 
@@ -7585,6 +7586,50 @@ Une personne peut être plusieurs choses pour votre entreprise : membre, client,
 - Quand un membre part, sa fiche d'intervenant reste, sans lien avec la personne.
 
 **Voir aussi:** [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion) · [Emploi et salariés](#emploi-et-salariés)
+
+<!-- anchor: user.members.two-records -->
+### Deux fiches d'une même personne
+
+**Public:** Administrateur·rice · Propriétaire
+
+La même personne ou société figure deux fois dans vos listes, par exemple comme membre et comme client facturé. Vous voulez une seule fiche qui montre tout, sans modifier aucun document.
+
+**Étapes**
+
+1. Ouvrez l'une des deux : sa [page de membre](#la-page-du-membre), ou sa fiche parmi les [clients facturés](#clients-facturés). Sous **En double ?**, choisissez **Réunir avec une autre fiche**.
+2. Choisissez la seconde fiche. Vous pouvez chercher parmi les membres, les anciens membres et les clients facturés ; ceux qui partagent un mot du nom viennent en premier.
+3. Lisez **Ce qui diffère entre les deux**. Le nom, la société, l'adresse, le pays, le numéro de TVA, le numéro d'immatriculation, l'adresse e-mail, le téléphone et le moyen de paiement sont comparés. Ce que vous n'avez pas le droit de lire est nommé, mais pas montré.
+4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé.
+5. Lisez **Ce qui se passe**, puis choisissez **Réunir**. La fiche qui reste s'ouvre, avec une ligne pour celle qui y a été intégrée.
+
+**Ce qui est transféré.** Ce qui est à venir passe à la fiche qui reste : cours à venir, cycles qui ont encore des cours, cartes avec des séances restantes, abonnements en cours, places réservées, brouillons de factures, de devis et de commandes, ainsi que les contacts, les autres adresses et les codes d'article.
+
+**Ce qui reste avec l'ancienne fiche.** Les factures émises, les paiements, les cartes épuisées et les cours passés restent là où ils ont été inscrits. Vous les voyez avec ceux de la fiche qui reste, et son montant dû compte les deux. Une facture émise n'est jamais réécrite : elle garde son numéro, son nom et son adresse. Un paiement peut régler une facture de l'une ou de l'autre fiche, mais [Regrouper des factures en une seule](#regrouper-des-factures-en-une-seule) ne prend que les factures d'une fiche à la fois.
+
+**Quand c'est refusé.** La page donne chaque raison. Si c'est possible dans l'autre sens, elle le dit.
+
+- Vous avez choisi deux fois la même fiche, ou une fiche qui ne représente ni personne ni société : choisissez-en une autre. Si l'une est déjà réunie, choisissez la fiche qui l'a intégrée, ou séparez-la d'abord.
+- Les deux ont leur propre connexion, l'une des deux enseigne ici ou l'une est salariée ici : les fiches restent séparées.
+- La fiche intégrée possède la connexion ou est celle d'un membre : faites rester cette fiche. Vous pouvez aussi mettre d'abord fin à une adhésion.
+- La fiche intégrée a un rôle avec des droits : retirez d'abord le rôle.
+- L'une est votre propre fiche, a des dossiers que vous ne pouvez pas lire ou des données que vous ne voyez pas : demandez à une personne qui y a droit.
+- Les numéros de TVA ou d'immatriculation diffèrent : corrigez celui qui est faux sur sa fiche.
+- L'une est une personne, l'autre une société : si c'est la même, indiquez la société sur les deux fiches ou sur aucune.
+- Les deux sont liées à une entreprise dans DesKilo : mettez d'abord fin à l'une des deux liaisons.
+- Les deux sont inscrites au même cours, ou une place réservée ne va pas avec les réservations de la fiche qui reste : annulez l'une des deux ; une place peut aussi être déplacée.
+- Quelque chose est encore en cours sur la fiche intégrée : une commande, un devis envoyé ou accepté, des frais sur aucune facture, une demande qui attend une décision, un paiement en cours ou une salle louée pour un jour à venir. Terminez-le d'abord.
+- Un élément doit légalement rester inchangé : cette obligation doit d'abord prendre fin.
+- L'application ne sait pas nommer la raison : mettez-la à jour et regardez à nouveau.
+
+**Séparer à nouveau.** Sur la fiche qui reste, choisissez **Séparer à nouveau** dans la ligne de la réunion. L'autre redevient une fiche à part, et ce qui avait été transféré lui revient. Ce que vous avez ajouté depuis à la fiche qui reste y demeure. Si un élément transféré a été utilisé ou modifié, par exemple une carte, les deux restent réunies et la page le nomme.
+
+**Bon à savoir**
+
+- **Clients facturés** doit être activé, et il vous faut les droits **Gérer les membres** et **Gérer les clients facturés**. Qui gère seulement les membres voit les réunions, sans pouvoir les modifier.
+- Aucune connexion, aucun rôle et aucun accès ne passe à l'autre fiche. Si quelqu'un avait [accès aux factures](#accès-par-compte-dun-client-facturé) de la fiche intégrée, cet accès prend fin, et la séparation ne le rétablit pas.
+- La fiche intégrée n'est plus proposée dans les listes et les recherches. Un ancien lien vers elle dit qu'elle a été réunie, et **Aller à cette fiche** ouvre celle qui reste.
+
+**Voir aussi:** [Rôles ici](#rôles-ici) · [Clients facturés](#clients-facturés) · [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion)
 
 <!-- anchor: user.members.actions -->
 ### Les actions sur le membre
@@ -9508,6 +9553,7 @@ Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, 
 - **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page, dans le fichier et sur papier. Regardez les colonnes avant de remettre une feuille à un client : elle montre vos coûts si vous avez le droit de les lire.
 - L'adresse de la page garde les filtres : un lien que vous partagez ouvre la même liste pour qui a le droit de la voir.
 - **Pour votre propre temps**, la page **Temps** a le même choix de jours. Elle dit combien d'heures des jours affichés comptent ; le temps qui attend encore une réponse ne compte pas.
+- **Sur tous les projets**, l'[Analyse d'activité](https://fdittgen-png.github.io/deskilo/#/bi) montre **Heures sur les projets** et **Marge des projets** pour la période choisie ; une ligne mène à son projet. La marge demande les droits de voir les finances et de saisir les factures fournisseur. Une facture y compte en entier, y compris ses lignes saisies à la main : la marge peut donc différer de celle de la page du projet.
 
 **Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Jalons et prix fixes](#jalons-et-prix-fixes) · [Saisir votre temps](#saisir-votre-temps-sur-un-projet)
 

@@ -49,6 +49,7 @@ import '../features/plan/providers/floor_plan_providers.dart' show floorPlanProv
 import '../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import '../features/stock/presentation/stock_nfc_button.dart';
 import '../features/workspace/domain/member.dart';
+import '../features/workspace/domain/own_records.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/settings_editor.dart';
@@ -195,8 +196,10 @@ final Override counterDocumentChannelFromApp = counterDocumentChannelProvider.ov
 /// already have, and is offered for a new sale only while they are a customer.
 final Override tillCustomersFromApp = tillCustomersProvider.overrideWith((ref, workspaceId) {
   final names = ref.watch(memberNamesProvider);
+  final members = ref.watch(workspaceMembersProvider).settled ?? const <Member>[]; // empty-ok: until then all are offered
+  final joined = members.joinedRecords;
   final left = {
-    for (final m in ref.watch(workspaceMembersProvider).settled ?? const <Member>[]) // empty-ok: until then all are offered
+    for (final m in members)
       if (m.status == MemberStatus.exited) m.id,
   };
   final read = left.isNotEmpty && ref.watch(billingCustomersReadableProvider);
@@ -212,7 +215,7 @@ final Override tillCustomersFromApp = tillCustomersProvider.overrideWith((ref, w
           TillCustomer(
             id: id,
             name: name,
-            offered: !left.contains(id) || former.containsKey(id),
+            offered: !joined.isJoined(id) && (!left.contains(id) || former.containsKey(id)),
             wasMember: former[id]?.wasMember,
           ),
       ]..sort((a, b) => compareNames(a.name, b.name)),

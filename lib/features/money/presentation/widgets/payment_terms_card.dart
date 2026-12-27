@@ -61,17 +61,21 @@ class PaymentTermsCard extends ConsumerWidget {
             Row(children: [
               const Icon(Icons.request_quote_outlined),
               const SizedBox(width: AppSpacing.sm),
+              // on a phone the chip goes under the title where the two do not fit side by side
               Expanded(
-                child: Text(l10n.paymentTermsTitle,
-                    style: theme.textTheme.titleMedium),
-              ),
-              ReadOnlyChip(
-                key: ValueKey(
-                    'payment-terms-${overridden ? 'member' : 'workspace'}'),
-                label: overridden
-                    ? (l10n.paymentTermsOverridden)
-                    : (l10n.paymentTermsInherited),
-                compact: true,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppSpacing.sm,
+                  children: [
+                    Text(l10n.paymentTermsTitle, style: theme.textTheme.titleMedium),
+                    ReadOnlyChip(
+                      key: ValueKey('payment-terms-${overridden ? 'member' : 'workspace'}'),
+                      label: overridden ? l10n.paymentTermsOverridden : l10n.paymentTermsInherited,
+                      compact: true,
+                    ),
+                  ],
+                ),
               ),
             ]),
             if (rows.isEmpty)

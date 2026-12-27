@@ -31,9 +31,10 @@ Future<List<LedgerEntry>> myLedger(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap: a bare `ref.watch`
   // after an await throws if the provider was disposed while in flight.
   final repository = ref.watch(memberAccountQueriesProvider);
+  final joinedRead = ref.watch(joinedRecordsProvider.future)..ignore();
   final member = await ref.watch(myMemberProvider.future);
   if (member == null) return const [];
-  return repository.fetchLedger(member.id);
+  return repository.fetchLedger(member.id, joined: (await joinedRead).recordsOf(member.id));
 }
 
 /// #1637 — the signed-in member's own online-payment attempts, newest
@@ -46,13 +47,15 @@ Future<List<LedgerEntry>> myLedger(Ref ref) async {
 Future<List<PaymentIntent>> myPaymentIntents(Ref ref) async {
   final repository = ref.watch(paymentGatewayRepositoryProvider);
   final memberAnswer = ref.watch(myMemberProvider.future)..ignore();
+  final joinedRead = ref.watch(joinedRecordsProvider.future)..ignore();
   final workspaceId = await currentWorkspaceId(ref);
   final member = await memberAnswer;
   if (workspaceId == null || member == null) return const [];
+  final records = (await joinedRead).recordsOf(member.id);
   final intents = await repository.fetchPaymentIntents(workspaceId);
   return [
     for (final i in intents)
-      if (i.memberId == member.id) i,
+      if (records.contains(i.memberId)) i,
   ];
 }
 
@@ -89,21 +92,28 @@ Future<Statement?> memberStatement(Ref ref, String memberId, String period) =>
 Future<List<LedgerEntry>> memberLedger(Ref ref, String memberId) => traced(
   'money',
   'member ledger',
-  () => ref.read(memberAccountQueriesProvider).fetchLedger(memberId),
+  () async {
+    final accounts = ref.read(memberAccountQueriesProvider);
+    final joined = await ref.watch(joinedRecordsProvider.future);
+    return accounts.fetchLedger(memberId, joined: joined.recordsOf(memberId));
+  },
   source: memberLedgerProvider.name,
 );
 
-/// One member's invoices, newest first.
+/// One member's invoices, newest first, with those of the records joined
+/// into theirs.
 ///
 /// Filtered from the workspace list rather than fetched per member: an
 /// admin already holds all of them, and a plain member's copy already
 /// contains only their own — RLS saw to that before it arrived.
 @riverpod
 Future<List<Invoice>> memberInvoices(Ref ref, String memberId) async {
+  final joinedRead = ref.watch(joinedRecordsProvider.future)..ignore();
   final all = await ref.watch(shownInvoicesReadProvider);
+  final records = (await joinedRead).recordsOf(memberId);
   return [
     for (final invoice in all)
-      if (invoice.memberId == memberId) invoice,
+      if (records.contains(invoice.memberId)) invoice,
   ]..sort((a, b) => b.issuedAt.compareTo(a.issuedAt));
 }
 

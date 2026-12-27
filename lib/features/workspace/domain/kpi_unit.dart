@@ -5,6 +5,7 @@ enum KpiUnit {
   count('count'),
   currencyMinor('currency_minor'),
   days('days'),
+  minutes('minutes'),
   percent('percent');
 
   const KpiUnit(this.wire);

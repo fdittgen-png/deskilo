@@ -242,6 +242,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.membersNegotiation,
   HelpAnchor.membersCoOwnership,
   HelpAnchor.membersRolesHere,
+  HelpAnchor.membersTwoRecords,
   HelpAnchor.membersActions,
   HelpAnchor.membersAlreadyHere,
   HelpAnchor.membersLeaving,

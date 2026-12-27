@@ -245,7 +245,8 @@ SampleInvoiceFacts sampleInvoiceFactsOf(WidgetRef ref, {SellerDraft? seller}) {
 String? memberCapacityFor(WidgetRef ref, String memberId) => ref
     .read(workspaceMembersProvider)
     .value
-    ?.where((m) => m.id == memberId)
+    ?.withJoined
+    .where((m) => m.id == memberId)
     .firstOrNull
     ?.customerCapacity;
 
@@ -254,7 +255,7 @@ String? memberCapacityFor(WidgetRef ref, String memberId) => ref
 /// awaited first (`readDocumentPolicies`): a document not yet issued prints its clauses as an issued one will.
 /// #4715 -- a document that names its own profile ([profileId], a quote's) prints that one in place of the member's.
 PaymentTerms? memberTermsFor(WidgetRef ref, String memberId, {String? profileId}) {
-  final member = ref.read(workspaceMembersProvider).value?.where((m) => m.id == memberId).firstOrNull;
+  final member = ref.read(workspaceMembersProvider).value?.withJoined.where((m) => m.id == memberId).firstOrNull;
   final texts = member?.paymentTerms;
   final profiles = ref.read(documentPaymentTermProfilesProvider).value;
   final named = profiles?.where((p) => p.id == profileId).firstOrNull;
@@ -274,7 +275,7 @@ InvoicePrintPeople invoicePrintPeopleOf(WidgetRef ref, Invoice invoice) {
   return InvoicePrintPeople(
     issuedBy: ref.read(memberProfilesReadAsSentProvider).value?[issuer?.userId]?.identity.personName ?? '',
     // the members of the business leave out its customers, who are billed only
-    customerIsMember: members.any((m) => m.id == invoice.memberId),
+    customerIsMember: members.withJoined.any((m) => m.id == invoice.memberId),
   );
 }
 

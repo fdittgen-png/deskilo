@@ -12,6 +12,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/parties/joined_records.dart';
 import '../domain/invoice_queries.dart';
 import 'credit_move_commands.dart';
 import 'payment_candidates.dart';
@@ -52,20 +53,21 @@ Future<PaymentUse> readPaymentUse({
   return paymentUseOf(junction: junction, moved: moved, waiting: waiting);
 }
 
-/// The payments of each customer that no invoice has taken
+/// The payments of each customer, under the record that stays of [joined] ones, that no invoice has taken
 /// (`unmatchedPaymentsOf`; each a [PaymentLeft]), from one read of the whole [ledger].
 Map<String, List<PaymentLeft>> unassignedPaymentsByCustomer({
   required List<LedgerEntry> ledger,
   required PaymentUse use,
   required List<Invoice> invoices,
+  JoinedRecords joined = JoinedRecords.none,
 }) {
   final byMember = <String, List<LedgerEntry>>{};
   for (final e in ledger) {
-    (byMember[e.memberId] ??= []).add(e);
+    (byMember[joined.keptOf(e.memberId)] ??= []).add(e);
   }
   final invoicesOf = <String, List<Invoice>>{};
   for (final i in invoices) {
-    (invoicesOf[i.memberId] ??= []).add(i);
+    (invoicesOf[joined.keptOf(i.memberId)] ??= []).add(i);
   }
   return {
     for (final MapEntry(key: member, value: entries) in byMember.entries)
@@ -74,6 +76,7 @@ Map<String, List<PaymentLeft>> unassignedPaymentsByCustomer({
             ledger: entries,
             use: use,
             invoices: invoicesOf[member] ?? const [],
+            joined: joined,
           )
           case final free when free.isNotEmpty)
         member: free,

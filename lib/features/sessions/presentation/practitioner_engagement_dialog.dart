@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/customer_name_text.dart';
+import '../../../core/parties/joined_records.dart';
 import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
@@ -19,7 +20,7 @@ import '../../../core/ui/open_modal.dart';
 import '../../money/providers/supplier_providers.dart' show suppliersProvider;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart'
-    show enabledFeaturesSyncProvider, memberNamesProvider;
+    show enabledFeaturesSyncProvider, joinedRecordsProvider, memberNamesProvider;
 import '../domain/practitioner_engagements.dart';
 import 'practitioner_engagement_words.dart';
 
@@ -213,7 +214,8 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
   Widget _memberField(BuildContext context) {
     final names =
         ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: no name read offers no member to link, and the add is refused as unlinked
-    final members = names.entries.toList()
+    final joined = ref.watch(joinedRecordsProvider).settled ?? JoinedRecords.none; // empty-ok: the server engages nobody under one
+    final members = names.entries.where((m) => !joined.isJoined(m.key)).toList()
       ..sort((a, b) => compareNames(a.value, b.value));
     return AppDropdownField<String>(
       key: const ValueKey('practitioner-engagement-member'),

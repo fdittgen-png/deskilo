@@ -36,7 +36,7 @@ String? _pick(
   String invoiceCurrency = 'CHF',
 }) => confirmedPaymentFor(
   ledger,
-  customerId: 'exemple',
+  records: {'exemple'},
   amountCents: 42000,
   invoiceCurrency: invoiceCurrency,
   accountCurrency: 'CHF',

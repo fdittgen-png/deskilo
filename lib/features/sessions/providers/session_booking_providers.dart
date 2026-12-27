@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
+import '../../workspace/providers/workspace_core_providers.dart' show joinedRecordsProvider;
 import '../application/appointment_reassign_commands.dart';
 import '../application/session_booking_commands.dart';
 import '../data/supabase_appointment_reassign.dart';
@@ -99,10 +100,18 @@ final upcomingSessionsProvider = FutureProvider.autoDispose.family<List<Bookable
   return port.upcoming(workspaceId, from: now, to: now.add(Duration(days: 7 * weeks)));
 }, name: 'upcomingSessionsProvider');
 
-/// The bookings of a member of a business.
+/// The bookings of a member of a business, with those that stayed on the records joined into theirs.
 final memberSessionBookingsProvider =
     FutureProvider.autoDispose.family<List<MySessionBooking>, ({String workspaceId, String memberId})>(
-      (ref, key) => ref.watch(sessionBookingPortProvider).bookingsOf(key.workspaceId, key.memberId),
+      (ref, key) async {
+        final port = ref.watch(sessionBookingPortProvider);
+        final joined = await ref.watch(joinedRecordsProvider.future);
+        final lists = await Future.wait([
+          for (final id in joined.recordsOf(key.memberId)) port.bookingsOf(key.workspaceId, id),
+        ]);
+        if (lists.length == 1) return lists.single;
+        return [for (final list in lists) ...list]..sort(_lastBookedFirst);
+      },
       name: 'memberSessionBookingsProvider',
     );
 
@@ -124,3 +133,11 @@ final appointmentSessionsProvider = FutureProvider.autoDispose
       for (final s in await ref.watch(sessionBookingPortProvider).upcoming(key.workspaceId, from: key.from, to: key.to))
         if (s.appointment) s,
     ], name: 'appointmentSessionsProvider');
+
+/// The order the server gives the bookings of one record: what was booked last comes first, a booking without a time last.
+int _lastBookedFirst(MySessionBooking a, MySessionBooking b) => switch ((a.bookedAt, b.bookedAt)) {
+  (final x?, final y?) => y.compareTo(x),
+  (null, null) => 0,
+  (null, _) => 1,
+  _ => -1,
+};

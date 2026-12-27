@@ -7875,6 +7875,12 @@ abstract class AppLocalizations {
   /// **'date of the document'**
   String get biBasisDocumentDate;
 
+  /// Export: the two dates a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'sales by the month of the invoice, cost by the day of the work'**
+  String get biBasisInvoiceAndWorkDay;
+
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
@@ -7928,6 +7934,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'time of the class'**
   String get biBasisSessionTime;
+
+  /// Export: the date a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'day of the work'**
+  String get biBasisWorkDay;
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -8622,6 +8634,12 @@ abstract class AppLocalizations {
   /// **'by document date'**
   String get biEditorBasisDocumentDate;
 
+  /// Report editor: the two dates a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'by invoice month, cost by the day of the work'**
+  String get biEditorBasisInvoiceAndWorkDay;
+
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
@@ -8675,6 +8693,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by time of the class'**
   String get biEditorBasisSessionTime;
+
+  /// Report editor: the date a figure counts by
+  ///
+  /// In en, this message translates to:
+  /// **'by the day of the work'**
+  String get biEditorBasisWorkDay;
 
   /// #2580 BI report editor
   ///
@@ -9335,6 +9359,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Percentage'**
   String get biEditorUnitPercent;
+
+  /// Report editor: the unit of a figure that is a length of time
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and minutes'**
+  String get biEditorUnitTime;
 
   /// #2580 BI report editor
   ///
@@ -10205,6 +10235,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace'**
   String get biPrintWorkspace;
+
+  /// Under the hours: the part of them that is billed for, a length of time as "12 h 30 min", and on how many projects
+  ///
+  /// In en, this message translates to:
+  /// **'{billable} billable, on {count, plural, one{{count} project} other{{count} projects}}'**
+  String biProjectHoursBasis(String billable, int count);
+
+  /// How the hours are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Hours count by the day of the work, up to today. Time that still waits for its approval is left out. Billable is all time that is not marked as not billable, whether it is invoiced yet or not.'**
+  String get biProjectHoursDefinition;
+
+  /// Under the hours: the period has none
+  ///
+  /// In en, this message translates to:
+  /// **'No hours were recorded on projects in this period.'**
+  String get biProjectHoursNone;
+
+  /// A line of the list by person or project: the time, and the part that is billed for; both a length of time as "12 h 30 min"
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, of which {billable} billable'**
+  String biProjectHoursPart(String time, String billable);
+
+  /// Heading of the list of the hours by person
+  ///
+  /// In en, this message translates to:
+  /// **'By person'**
+  String get biProjectHoursPeople;
+
+  /// Title of the analysis: the hours worked on projects
+  ///
+  /// In en, this message translates to:
+  /// **'Hours on projects'**
+  String get biProjectHoursTitle;
+
+  /// Under the margin, and on the line of a project: the sales and the cost, formatted amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Sales {sales}, cost {cost}, before VAT'**
+  String biProjectMarginBasis(String sales, String cost);
+
+  /// How the margin is counted: which date places an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Sales count in the month of the invoice, a credit note in its own month, a cost on the day of the work and a supplier’s bill on its date. The margin is the sales less the cost, all before VAT.'**
+  String get biProjectMarginDefinition;
+
+  /// Under the margin: the period has neither sales nor costs of a project
+  ///
+  /// In en, this message translates to:
+  /// **'No project has an invoice or a cost in this period.'**
+  String get biProjectMarginNone;
+
+  /// Heading of the list of the sales and the cost of each project
+  ///
+  /// In en, this message translates to:
+  /// **'Sales and cost by project'**
+  String get biProjectMarginParts;
+
+  /// Title of the analysis: what the invoices of the projects leave over their costs
+  ///
+  /// In en, this message translates to:
+  /// **'Margin of the projects'**
+  String get biProjectMarginTitle;
+
+  /// How the margin is counted: why it can differ from the page of the project
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice counts whole, also its lines typed by hand. That is why this margin can differ from the one on the page of the project.'**
+  String get biProjectMarginWhole;
+
+  /// Why no margin is shown: costs were typed only with VAT
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The margin is not known: {count} cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}'**
+  String biProjectMarginWithVat(int count);
 
   /// Business analytics dashboard: biProjectionBasis
   ///
@@ -39888,6 +39996,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The trace'**
   String get helpTopicTrace;
+
+  /// the name of the help symbol beside joining two records; it opens the section of the guide with this title
+  ///
+  /// In en, this message translates to:
+  /// **'Two records of one person'**
+  String get helpTopicTwoRecords;
 
   /// Shown as a dialog in member vat treatment (workspace), and 10 other places.
   ///
@@ -73919,6 +74033,444 @@ abstract class AppLocalizations {
   /// **'Holds in place'**
   String get recordHoldsTitle;
 
+  /// somebody who was given access to the invoices of the record that goes loses it; name is that record
+  ///
+  /// In en, this message translates to:
+  /// **'If somebody was given access to the invoices of {name}, that access ends.'**
+  String recordJoinAccessEnds(String name);
+
+  /// a record changed while the page was open; the page was read again
+  ///
+  /// In en, this message translates to:
+  /// **'One of the records was changed meanwhile. This is how they are now: check them and join again.'**
+  String get recordJoinChanged;
+
+  /// a button: go back and choose a different second record
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another record'**
+  String get recordJoinChooseOther;
+
+  /// title of the task that chooses the second record of the person or company name
+  ///
+  /// In en, this message translates to:
+  /// **'Which record is also {name}?'**
+  String recordJoinChooseTitle(String name);
+
+  /// heading over the fields in which the two records differ
+  ///
+  /// In en, this message translates to:
+  /// **'Where the two differ'**
+  String get recordJoinDiffers;
+
+  /// the button that joins the two records
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get recordJoinDo;
+
+  /// said once after two records were joined; goes went into stays; moved is a sentence about what moved
+  ///
+  /// In en, this message translates to:
+  /// **'{goes} was joined into {stays}. {moved}'**
+  String recordJoinDone(String goes, String stays, String moved);
+
+  /// a field that is empty in one of the two records
+  ///
+  /// In en, this message translates to:
+  /// **'not given'**
+  String get recordJoinEmpty;
+
+  /// what a record is: somebody who was a member and left
+  ///
+  /// In en, this message translates to:
+  /// **'Former member'**
+  String get recordJoinFormerMember;
+
+  /// the heading of the part of a person's page about a second record of the same person or company
+  ///
+  /// In en, this message translates to:
+  /// **'Here twice?'**
+  String get recordJoinHeading;
+
+  /// under that heading: what joining two records is for
+  ///
+  /// In en, this message translates to:
+  /// **'If the same person or company has two records, join them into one.'**
+  String get recordJoinHint;
+
+  /// what joining does, above the comparison
+  ///
+  /// In en, this message translates to:
+  /// **'One record stays, the other goes into it. The record that stays keeps its own details. You can separate the two again as long as nothing that moved was used.'**
+  String get recordJoinIntro;
+
+  /// the reader may not see how many invoices there are
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices stay as issued. How many there are is not shown to you.'**
+  String get recordJoinInvoicesNotShown;
+
+  /// how many issued invoices stay unchanged and are shown with the record that stays
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 invoice stays as issued and is shown with the record that stays.} other{{n} invoices stay as issued and are shown with the record that stays.}}'**
+  String recordJoinInvoicesStay(int n);
+
+  /// how many of the kind addresses move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 further address} other{{n} further addresses}}'**
+  String recordJoinKindAddresses(int n);
+
+  /// how many of the kind bookings move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 coming class} other{{n} coming classes}}'**
+  String recordJoinKindBookings(int n);
+
+  /// how many of the kind contacts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 contact person} other{{n} contact persons}}'**
+  String recordJoinKindContacts(int n);
+
+  /// how many of the kind courses move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 course} other{{n} courses}}'**
+  String recordJoinKindCourses(int n);
+
+  /// how many of the kind drafts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 invoice draft} other{{n} invoice drafts}}'**
+  String recordJoinKindDrafts(int n);
+
+  /// how many of the kind item_codes move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 item code} other{{n} item codes}}'**
+  String recordJoinKindItemCodes(int n);
+
+  /// how many of the kind order_drafts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 order draft} other{{n} order drafts}}'**
+  String recordJoinKindOrderDrafts(int n);
+
+  /// how many things of a kind this app does not know move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 other entry} other{{n} other entries}}'**
+  String recordJoinKindOther(int n);
+
+  /// how many of the kind passes move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 pass} other{{n} passes}}'**
+  String recordJoinKindPasses(int n);
+
+  /// how many of the kind places move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 booked place} other{{n} booked places}}'**
+  String recordJoinKindPlaces(int n);
+
+  /// how many of the kind quote_drafts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 quote draft} other{{n} quote drafts}}'**
+  String recordJoinKindQuoteDrafts(int n);
+
+  /// how many of the kind subscriptions move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 subscription} other{{n} subscriptions}}'**
+  String recordJoinKindSubscriptions(int n);
+
+  /// more records match than are listed; n is how many
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 more record matches. Type more of the name.} other{{n} more records match. Type more of the name.}}'**
+  String recordJoinMore(int n);
+
+  /// what moves to the record that stays; what is a list such as "2 passes and 1 coming class", n how many things it is in all
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{what} moves.} other{{what} move.}}'**
+  String recordJoinMoves(String what, int n);
+
+  /// nothing moves to the record that stays
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has to move.'**
+  String get recordJoinMovesNothing;
+
+  /// the server gave no answer to the joining or separating
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Try again: it is done only once.'**
+  String get recordJoinNoAnswer;
+
+  /// no record was found by the search
+  ///
+  /// In en, this message translates to:
+  /// **'No other record matches.'**
+  String get recordJoinNoMatch;
+
+  /// the server refused the joining or the separating without a reason the app knows
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed.'**
+  String get recordJoinNotDone;
+
+  /// fields the reader may not see in one of the two records; fields is a list of field names
+  ///
+  /// In en, this message translates to:
+  /// **'Not shown to you: {fields}. The two may differ there.'**
+  String recordJoinNotShown(String fields);
+
+  /// the number of a record; number is a reference such as 12 or M-0012, no amount
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number}'**
+  String recordJoinNumber(String number);
+
+  /// a button on the page of a member or customer: choose a second record of the same person or company
+  ///
+  /// In en, this message translates to:
+  /// **'Join with another record'**
+  String get recordJoinOpen;
+
+  /// the open amount of the record that goes
+  ///
+  /// In en, this message translates to:
+  /// **'Still open there: {amounts}.'**
+  String recordJoinOpenAmount(String amounts);
+
+  /// the two can be joined if the other record name stays
+  ///
+  /// In en, this message translates to:
+  /// **'It is possible if {name} stays.'**
+  String recordJoinOtherWay(String name);
+
+  /// how many attended classes stay with the record that goes
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 past class stays with the record that goes.} other{{n} past classes stay with the record that goes.}}'**
+  String recordJoinPastClasses(int n);
+
+  /// why two records cannot be joined and what can be done: the reason the server names both_booked
+  ///
+  /// In en, this message translates to:
+  /// **'Both are booked in the same class. Cancel one of the two bookings.'**
+  String get recordJoinReasonBothBooked;
+
+  /// why two records cannot be joined and what can be done: the reason the server names both_linked
+  ///
+  /// In en, this message translates to:
+  /// **'Both are linked to a business in DesKilo. End one of the two links first.'**
+  String get recordJoinReasonBothLinked;
+
+  /// why two records cannot be joined and what can be done: the reason the server names both_login
+  ///
+  /// In en, this message translates to:
+  /// **'Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.'**
+  String get recordJoinReasonBothLogin;
+
+  /// why two records cannot be joined and what can be done: the reason the server names client_record
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two has client records you may not read. Ask somebody who may.'**
+  String get recordJoinReasonClientRecord;
+
+  /// why two records cannot be joined and what can be done: the reason the server names decision_open
+  ///
+  /// In en, this message translates to:
+  /// **'A request of the record that goes waits for a decision. Decide it first.'**
+  String get recordJoinReasonDecisionOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names details_not_seen
+  ///
+  /// In en, this message translates to:
+  /// **'You do not see all the details that must be compared. Ask somebody who sees both records in full.'**
+  String get recordJoinReasonDetailsNotSeen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names hire_open
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.'**
+  String get recordJoinReasonHireOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names joined
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two is already joined with another record. Choose the record it went into, or separate it first.'**
+  String get recordJoinReasonJoined;
+
+  /// why two records cannot be joined and what can be done: the reason the server names legal_hold
+  ///
+  /// In en, this message translates to:
+  /// **'Something in one of the records must be kept unchanged by law. That hold has to end first.'**
+  String get recordJoinReasonLegalHold;
+
+  /// why two records cannot be joined and what can be done: the reason the server names legal_id
+  ///
+  /// In en, this message translates to:
+  /// **'The company registration numbers differ. If one is wrong, correct it on its record.'**
+  String get recordJoinReasonLegalId;
+
+  /// why two records cannot be joined and what can be done: the reason the server names login_goes
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has the sign-in. Let that record stay.'**
+  String get recordJoinReasonLoginGoes;
+
+  /// why two records cannot be joined and what can be done: the reason the server names member_goes
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes is a member. Let it stay, or end its membership first.'**
+  String get recordJoinReasonMemberGoes;
+
+  /// why two records cannot be joined and what can be done: the reason the server names nobody
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two stands for no person or company. Choose another record.'**
+  String get recordJoinReasonNobody;
+
+  /// why two records cannot be joined and what can be done: the reason the server names order_open
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has an open order. Finish or cancel it first.'**
+  String get recordJoinReasonOrderOpen;
+
+  /// why two records cannot be joined: a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Something speaks against it that this app has no words for. Update the app and look again.'**
+  String get recordJoinReasonOther;
+
+  /// why two records cannot be joined and what can be done: the reason the server names own_record
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two is your own record. Ask somebody else who manages members and customers.'**
+  String get recordJoinReasonOwnRecord;
+
+  /// why two records cannot be joined and what can be done: the reason the server names payment_open
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of the record that goes is under way. Wait until it is finished.'**
+  String get recordJoinReasonPaymentOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names person_and_company
+  ///
+  /// In en, this message translates to:
+  /// **'One is a person, the other a company. If they are the same, enter the company on both records or on neither.'**
+  String get recordJoinReasonPersonAndCompany;
+
+  /// why two records cannot be joined and what can be done: the reason the server names place_booked
+  ///
+  /// In en, this message translates to:
+  /// **'A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.'**
+  String get recordJoinReasonPlaceBooked;
+
+  /// why two records cannot be joined and what can be done: the reason the server names quote_open
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has a quote that was sent or accepted. Settle it first.'**
+  String get recordJoinReasonQuoteOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names same_record
+  ///
+  /// In en, this message translates to:
+  /// **'This is the same record twice. Choose another one.'**
+  String get recordJoinReasonSameRecord;
+
+  /// why two records cannot be joined and what can be done: the reason the server names teaches
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two teaches here, with engagements and fees in that name. The two stay apart.'**
+  String get recordJoinReasonTeaches;
+
+  /// why two records cannot be joined and what can be done: the reason the server names unbilled
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has charges that are on no invoice yet. Invoice them first.'**
+  String get recordJoinReasonUnbilled;
+
+  /// why two records cannot be joined and what can be done: the reason the server names vat_id
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT numbers differ. If one is wrong, correct it on its record.'**
+  String get recordJoinReasonVatId;
+
+  /// why two records cannot be joined and what can be done: the reason the server names works_here
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.'**
+  String get recordJoinReasonWorksHere;
+
+  /// heading over the reasons why the two cannot be joined while name stays
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot stay as it is now:'**
+  String recordJoinRefused(String name);
+
+  /// the two records hold the same details
+  ///
+  /// In en, this message translates to:
+  /// **'Both records hold the same details.'**
+  String get recordJoinSame;
+
+  /// label of the search field over all records that can be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or number'**
+  String get recordJoinSearch;
+
+  /// title of the page that shows two records side by side before they are joined
+  ///
+  /// In en, this message translates to:
+  /// **'Join two records'**
+  String get recordJoinTitle;
+
+  /// a thing that was used or changed since it moved, as part of a list; table is the server's name of it
+  ///
+  /// In en, this message translates to:
+  /// **'{table, select, session_entitlements{a pass} session_bookings{a class booking} session_enrolments{a course} session_subscriptions{a subscription} reservations{a booked place} standalone_invoice_drafts{an invoice draft} customer_quotes{a quote} customer_orders{an order} customer_contacts{a contact person} customer_addresses{an address} customer_item_codes{an item code} other{something else}}'**
+  String recordJoinUsed(String table);
+
+  /// heading over what moves to the record that stays and what does not
+  ///
+  /// In en, this message translates to:
+  /// **'What happens'**
+  String get recordJoinWhatHappens;
+
+  /// the question which of the two records stays
+  ///
+  /// In en, this message translates to:
+  /// **'Which record stays?'**
+  String get recordJoinWhoStays;
+
+  /// a line on the record that stays: name went into it
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was joined into this record'**
+  String recordJoinedLine(String name);
+
+  /// under that line: the day of the joining
+  ///
+  /// In en, this message translates to:
+  /// **'Joined on {day}'**
+  String recordJoinedOn(String day);
+
+  /// under that line: the day of the joining and who did it
+  ///
+  /// In en, this message translates to:
+  /// **'Joined on {day} by {who}'**
+  String recordJoinedOnBy(String day, String who);
+
   /// Somebody changed this record in the meantime, so no policy was named. The page now shows it as it is.
   ///
   /// In en, this message translates to:
@@ -73996,6 +74548,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Naming a policy disposes of nothing. From then on the policy says when the record is due.'**
   String get recordPolicySays;
+
+  /// a button: take a joining of two records back
+  ///
+  /// In en, this message translates to:
+  /// **'Separate again'**
+  String get recordSeparate;
+
+  /// the joining was taken back before, perhaps by somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'The two were separated already.'**
+  String get recordSeparateAlready;
+
+  /// asked before a joining is taken back; name is the record that went into the other
+  ///
+  /// In en, this message translates to:
+  /// **'{name} becomes a record of its own again, and what moved goes back to it.'**
+  String recordSeparateAsk(String name);
+
+  /// somebody else is changing one of the two records right now
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody is changing one of the records right now. Try again in a moment.'**
+  String get recordSeparateBusy;
+
+  /// the joining cannot be taken back; list names what was used or changed since, such as "a pass and an address"
+  ///
+  /// In en, this message translates to:
+  /// **'The two stay joined, because this was used or changed since: {list}.'**
+  String recordSeparateUsed(String list);
+
+  /// said once after a joining was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a record of its own again.'**
+  String recordSeparated(String name);
+
+  /// the page of an old address: this record was joined into the one called name
+  ///
+  /// In en, this message translates to:
+  /// **'This record was joined with {name}'**
+  String recordWentInto(String name);
+
+  /// under it: the record that stays shows everything of both
+  ///
+  /// In en, this message translates to:
+  /// **'Everything about the two is kept together there.'**
+  String get recordWentIntoHint;
+
+  /// the button that leads to the record this one was joined into
+  ///
+  /// In en, this message translates to:
+  /// **'Go to that record'**
+  String get recordWentIntoOpen;
+
+  /// the same where the name of the other record is not known
+  ///
+  /// In en, this message translates to:
+  /// **'This record was joined with another one'**
+  String get recordWentIntoOther;
 
   /// #3627 payments table column: the day the payment was matched to its invoice
   ///
@@ -82646,6 +83258,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'rent a room'**
   String get searchWordsFunctionSpaceRental;
+
+  /// Words a person may type to find the function of the customers' projects and invoices; never shown
+  ///
+  /// In en, this message translates to:
+  /// **'margin per project, hours per project, project profit'**
+  String get searchWordsFunctionStandaloneInvoicing;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
