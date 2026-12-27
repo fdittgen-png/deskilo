@@ -441,7 +441,7 @@
 <li>In Io, apra il <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/me/calendar">Calendario</a>.</li>
 <li>Scelga <strong>Giorno</strong>, <strong>3 giorni</strong>, <strong>Settimana</strong> o <strong>Mese</strong>, come <strong>Calendario</strong> o come <strong>Elenco</strong>, e si sposti con le frecce o <strong>Oggi</strong>.</li>
 <li>Ogni data nomina la sua attività, nel colore di questa. Una riunione a cui non ha ancora risposto porta <strong>Non ancora confermato</strong>, una annullata <strong>Annullato</strong>.</li>
-<li>Restringa le date a una sola attività (o <strong>Tutte le attività</strong>) e con <strong>Prenotazioni e presenza</strong>, <strong>Avvisi e messaggi</strong> o <strong>Finanze</strong>.</li>
+<li>Restringa le date a una sola attività (o <strong>Tutte le attività</strong>) e con <strong>Prenotazioni e presenza</strong>, <strong>Avvisi e messaggi</strong> o <strong>Finanze</strong>. Le Sue richieste e le decisioni prese compaiono solo in <strong>Avvisi e messaggi</strong>.</li>
 <li>Tocchi una data per leggerne l'attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì: nella sua attività, oppure in <strong>Le mie finanze</strong> quando gliel'ha inviata un'altra attività.</li>
 </ol>
 <p>Una lezione che lei conduce compare una volta, come <strong>Lezione che tiene</strong> o <strong>Lezione che organizza</strong>. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come <strong>Tutto il giorno</strong>, <strong>Primo giorno</strong> o <strong>Ultimo giorno</strong>. Ognuna indica il titolo e l'attività, mai un importo o un cliente. <strong>Progetti</strong> restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.</p>
@@ -454,6 +454,7 @@
 <p><strong>Buono a sapersi</strong></p>
 <ul>
 <li>Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.</li>
+<li>Un file di calendario e l'indirizzo del Suo calendario non contengono richieste né decisioni.</li>
 <li>Solo lei legge il suo calendario. Un assistente che agisce per lei non lo legge.</li>
 <li>Un assistente che agisce per Lei non può creare, modificare né rispondere a una riunione.</li>
 <li>Se le date non possono essere lette, il calendario lo dice e propone <strong>Riprova</strong>.</li>
@@ -1943,7 +1944,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/privacy">Privacy e dati</a>.</li>
-<li>Tocchi <strong>Lasciare questo spazio e cancellare i miei dati</strong>.</li>
+<li>Tocchi <strong>Lasciare … e cancellare i miei dati</strong>. La riga nomina l'attività di cui si tratta. Se appartiene a più attività, apra <strong>Privacy e dati</strong> da Io e scelga prima lì l'attività; quella aperta resta aperta.</li>
 <li>Legga ciò che farà, digiti la parola di conferma e tocchi <strong>Cancella</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
@@ -5516,6 +5517,9 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ul>
 <li>Ciascuna metà richiede che la sua funzione sia attivata in <a href="#un-interruttore-di-funzionalit%C3%A0">Funzionalità</a>: «Fatture di abbonamento» e «Fatture di fine mese».</li>
 <li>La fattura di abbonamento può quindi riferirsi a un mese non ancora iniziato.</li>
+<li>Le fatture partono di notte, da sole. Una notte in cui l’esecuzione non ha avuto luogo viene recuperata finché dura il mese. Per i mesi precedenti non viene emesso nulla: li fatturi Lei in <a href="#user.invoicing.hub">La schermata Fatturazione</a>.</li>
+<li>Sotto i giorni legge quando è avvenuta l’ultima esecuzione, quante fatture ha emesso e quante no. Tocchi quel numero, o <strong>Mostra i motivi</strong>, per vedere per chi e perché. L’esecuzione successiva riprova.</li>
+<li>Lo stesso elenco nomina le spese previste non registrate e le esecuzioni non riuscite. Vede le spese previste solo se può vedere le spese.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.reminders.rules">Regole di sollecito</a> · <a href="#user.money.billing.fee-bands">Fasce tariffarie</a></p>
 </div></article><article class="section" id="user.money.services.overview" data-roles="owner billing"><header><h3>Un servizio <a class="permalink" href="#user.money.services.overview" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-billing">Amministratore fatturazione</span></div></header><div class="body"><p>Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elenca una volta e lo aggiunge al mese di un membro con un tocco.</p>
@@ -6383,6 +6387,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto <strong>Da fare</strong>: il nome, il numero di affitti, l’importo e <strong>Fattura</strong>. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.</li>
+<li>Una fattura che non è stata emessa da sola ha una voce sotto <strong>Da fare</strong>; le spese previste e le esecuzioni non riuscite ne hanno una seconda. <strong>Mostra i motivi</strong> apre l’elenco: il cliente, il mese, il motivo e un pulsante. <strong>Apri cliente</strong> porta all’indirizzo mancante; tornato nell’elenco, tocchi <strong>Emetti</strong>. La riga scompare appena la fattura esiste. Veda <a href="#user.money.billing.schedule">Calendario di fatturazione</a>.</li>
 <li>Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in <strong>Pagare i rimborsi</strong>.</li>
 <li>Ogni stato è una parola oltre che un colore: <strong>Scade oggi</strong>, <strong>Pagamento ricevuto · da abbinare</strong>, <strong>In attesa della conferma del cliente</strong>, <strong>Sospesa</strong>. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.</li>
 <li>Le sue fatture sono nelle sue finanze, in <strong>Le mie fatture</strong>.</li>

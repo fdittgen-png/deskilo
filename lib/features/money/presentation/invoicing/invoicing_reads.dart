@@ -20,6 +20,7 @@ import '../../domain/invoice_commands.dart';
 import '../../domain/invoice_queries.dart' show ReceiptDay;
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, enabledFeaturesSyncProvider;
+import '../../providers/billing_run_overview_providers.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/customer_statement_providers.dart';
 import '../../providers/money_providers.dart';
@@ -151,6 +152,7 @@ void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
       InvoicingSource.declarations => ref.invalidate(eventsProvider),
       InvoicingSource.rules => ref.invalidate(dunningRulesProvider),
       InvoicingSource.rentals => ref.invalidate(rentalsToInvoiceProvider),
+      InvoicingSource.notIssued => readRunsAgain(ref),
       InvoicingSource.payments || InvoicingSource.toInvoice => null,
     };
 

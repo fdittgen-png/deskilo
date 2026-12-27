@@ -66,5 +66,11 @@
   "meCalendarOpenBusiness": "Ouvrir {business}",
   "meCalendarOpenReceived": "Ouvrir tel que reçu",
   "meCalendarKindOrganising": "Cours que vous organisez",
-  "meCalendarAllDay": "Toute la journée"
+  "meCalendarAllDay": "Toute la journée",
+  "meCalendarActivityHelp": "Affiche aussi vos demandes et les décisions prises",
+  "meCalendarRequestWaiting": "{what} · en attente",
+  "meCalendarRequestAccepted": "{what} · accepté",
+  "meCalendarRequestRefused": "{what} · refusé",
+  "meCalendarRequestExpired": "{what} · expiré",
+  "meCalendarRequestWithdrawn": "{what} · retiré"
 }

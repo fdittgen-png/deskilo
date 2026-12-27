@@ -165,4 +165,4 @@ grant execute on function public.workspace_waiting_v1(uuid, text[]) to authentic
 comment on function public.workspace_waiting_v1(uuid, text[]) is
   'What waits in one business, one figure per source of What needs you, read with the rights of the caller.';
 
-select public.set_deskilo_schema_version(1433);
+select public.set_deskilo_schema_version(1438);

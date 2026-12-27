@@ -59,7 +59,7 @@ begin
     raise exception 'the movement is in another currency than the business' using errcode = 'DKB02';
   end if;
   select * into v_member from public.members where id = p_member_id and workspace_id = v_ws;
-  if v_member.id is null or v_member.status = 'exited' then
+  if v_member.id is null or (v_member.status = 'exited' and not public.former_member_is_customer(v_member)) then
     raise exception 'unknown or departed member' using errcode = 'DKB02';
   end if;
   -- The credit match_bank_line_v1 makes, without the match.

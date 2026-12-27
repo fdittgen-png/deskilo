@@ -151,6 +151,18 @@ String statusWordsOf(
     button: l.invoicingTodoReviewMonth(month),
     alert: false,
   ),
+  TodoKind.notIssued => (
+    icon: Icons.event_busy_outlined,
+    title: l.invoicingTodoNotIssued(todo.tally.count),
+    button: l.notIssuedShow,
+    alert: true,
+  ),
+  TodoKind.notThrough => (
+    icon: Icons.sync_problem_outlined,
+    title: l.invoicingTodoNotThrough(todo.tally.count),
+    button: l.notIssuedShow,
+    alert: true,
+  ),
   TodoKind.shareReminders => (
     icon: Icons.notifications_outlined,
     title: l.invoicingTodoReminders,

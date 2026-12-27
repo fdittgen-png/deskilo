@@ -382,7 +382,7 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 1. Dans Moi, ouvrez l'[Agenda](app:/me/calendar).
 2. Choisissez **Jour**, **3 jours**, **Semaine** ou **Mois**, en **Calendrier** ou en **Liste**, et avancez avec les flèches ou **Aujourd'hui**.
 3. Chaque date nomme son entreprise, dans la couleur de celle-ci. Une réunion à laquelle vous n'avez pas répondu porte **Pas encore confirmé**, une réunion annulée **Annulé**.
-4. Limitez les dates à une seule entreprise (ou **Toutes les entreprises**), et affinez avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
+4. Limitez les dates à une seule entreprise (ou **Toutes les entreprises**), et affinez avec **Réservations et présence**, **Alertes et messages** ou **Finances**. Vos demandes et les décisions prises ne s'affichent que sous **Alertes et messages**.
 5. Touchez une date pour lire son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là : dans son entreprise, ou dans **Mes finances** quand une autre entreprise vous l'a envoyée.
 
 Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou **Cours que vous organisez**. Dans une entreprise dont vous pouvez lire les projets, leurs dates y figurent aussi : un travail avec une heure à cette heure, un autre travail ainsi que le premier et le dernier jour d'un projet en tête de la journée, comme **Toute la journée**, **Premier jour** ou **Dernier jour**. Chacune donne le titre et l'entreprise, jamais un montant ni un client. **Projets** affine l'agenda sur ces dates, et en ouvrir une mène au projet dans son entreprise. Votre adresse d'agenda transmet ces jours comme des dates sans heure, et les laisse de côté tant qu'elle montre seulement quand vous êtes occupé.
@@ -402,6 +402,7 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 **Bon à savoir**
 
 - Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.
+- Un fichier d'agenda et l'adresse de votre agenda ne contiennent ni demandes ni décisions.
 - Vous seul lisez votre agenda. Un assistant qui agit pour vous ne le lit pas.
 - Un assistant qui agit pour vous ne peut ni créer, ni modifier, ni répondre à une réunion.
 - Si les dates ne peuvent pas être lues, l'agenda le dit et propose **Réessayer**.

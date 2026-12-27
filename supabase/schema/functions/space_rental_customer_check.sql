@@ -12,7 +12,7 @@ begin
       detail = 'space_rental_customer_unknown';
   end if;
   if not public.feature_effective(p_workspace_id, 'billingCustomers')
-     and exists (select 1 from public.members m where m.id = p_customer_id and m.status = 'customer') then
+     and exists (select 1 from public.members m where m.id = p_customer_id and m.status in ('customer', 'exited')) then
     raise exception 'customers for invoices are not switched on' using errcode = 'DKK40';
   end if;
 end $function$

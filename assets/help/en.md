@@ -420,7 +420,7 @@ One calendar holds the dates of every business you are connected to: your bookin
 1. In Me, open [Calendar](app:/me/calendar).
 2. Choose **Day**, **3 days**, **Week** or **Month**, as a **Calendar** or as a **List**, and move with the arrows or **Today**.
 3. Each date names its business, in that business's colour. A meeting you have not answered reads **Not confirmed yet**, one that was called off **Cancelled**.
-4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**.
+4. Narrow the dates to one business (or **All businesses**), and with **Bookings & presence**, **Alerts & messages** or **Money**. Your requests and the decisions on them show only under **Alerts & messages**.
 5. Tap a date to read its business, its time and, for a document received, its number and amount, and open it from there: in its business, or in **My finances** when another business sent it to you.
 
 A class you lead shows once, as **Class you teach** or **Class you organise**. In a business whose projects you may read, the dates of its projects show too: work with an hour at that hour, other work and the first and last day of a project as **All day**, **First day** or **Last day** at the head of the day. Each gives the title and the business, never an amount or a customer. **Projects** narrows the calendar to them, and opening one leads to the project in its business. Your calendar address passes on such days as dates without an hour, and leaves them out while it shows only when you are busy.
@@ -440,6 +440,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
+- A calendar file and your calendar address hold no requests and no decisions.
 - Only you read your calendar. An assistant acting for you does not.
 - An assistant acting for you cannot set, change or answer a meeting.
 - If the dates cannot be read, the calendar says so and offers **Try again**.
@@ -2421,7 +2422,7 @@ You want to leave a workspace and have your data erased.
 **Steps**
 
 1. Open [Privacy & data](app:/privacy).
-2. Tap **Leave this workspace and erase my data**.
+2. Tap **Leave … and erase my data**. The row names the business it is about. If you belong to several, open **Privacy & data** from Me and choose the business there first; the one you have open stays open.
 3. Read what it will do, type the confirmation word and tap **Erase**.
 
 **Good to know**
@@ -7424,6 +7425,9 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 - Each half needs its feature switched on in [Features](help:user.features.switch): "Subscription invoices" and "End-of-month invoices".
 - The subscription invoice can therefore name a month that has not started yet.
+- The invoices come at night, by themselves. A night on which the run did not take place is made up while the month lasts. Nothing is issued for the months before it: invoice those yourself in [The Invoicing screen](help:user.invoicing.hub).
+- Below the days you read when the last run was, how many invoices it issued and how many it could not. Tap that number, or **Show the reasons**, to see for whom and why. The next run tries again.
+- The same list names planned expenses that were not entered and runs that failed. You see planned expenses only when you may see the expenses.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules) · [Fee bands](help:user.money.billing.fee-bands)
 
@@ -8635,6 +8639,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 **Good to know**
 
 - A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
+- An invoice that was not issued by itself has an entry under **To do**; planned expenses and runs that did not go through have a second one. **Show the reasons** opens the list: the customer, the month, the reason and one button. **Open customer** leads to the missing address; back in the list, tap **Issue**. The line goes once the invoice is there. See [Invoice schedule](help:user.money.billing.schedule).
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.

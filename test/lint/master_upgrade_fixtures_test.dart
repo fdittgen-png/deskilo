@@ -95,6 +95,10 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  '1433_former_member_customer.sql': _NoOwnerRows(
+    'a check of the members table lets one state more keep its customer group, so every row that exists passes it; no row is '
+    'written, the writes of master tables in the file are those of commands it states again',
+  ),
   // a server that lost the read right of the personal home gets it back, and nothing else is opened
   '1431_public_read_rights.sql': _Fixture(
     'supabase/tests/database/1431_public_read_rights.sql',

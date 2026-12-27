@@ -5,7 +5,7 @@ begin;
 select plan(39);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00001433' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001438' || lpad(n::text, 4, '0'))::uuid;
 $$;
 -- [p_sql] as person [n], or the code it is refused with
 create function pg_temp.run_as(n int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$

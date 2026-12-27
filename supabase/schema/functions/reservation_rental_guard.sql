@@ -63,7 +63,7 @@ begin
   if not public.room_audience_has(v_rental.id, new.member_id)
      and not (new.rented and (v_rental.open_to_customers or v_booked)
               and exists (select 1 from public.members m where m.id = new.member_id
-                            and (m.status = 'customer' or (v_booked and public.customer_record_kept(m))))) then
+                            and (m.status = 'customer' or public.former_member_is_customer(m) or (v_booked and public.customer_record_kept(m))))) then
     raise exception 'that room is not open to you'
       using errcode = 'DKK48', detail = jsonb_build_object('reason', 'not_open_to_customer')::text;
   end if;
