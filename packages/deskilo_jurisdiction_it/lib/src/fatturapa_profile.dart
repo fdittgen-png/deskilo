@@ -23,7 +23,7 @@ import 'package:xml/xml.dart';
 import 'sdi_natura.dart';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
-const itFatturaPaImplementationVersion = '3';
+const itFatturaPaImplementationVersion = '4';
 
 /// The FatturaPA schema version the profile follows.
 const itFatturaPaFormatVersion = '1.2.3';

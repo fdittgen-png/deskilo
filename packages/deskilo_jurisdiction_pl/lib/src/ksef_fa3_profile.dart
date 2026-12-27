@@ -27,7 +27,7 @@ import 'ksef_buyer_id.dart';
 const _namespace = 'http://crd.gov.pl/wzor/2025/06/25/13775/';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
-const plKsefFa3ImplementationVersion = '3';
+const plKsefFa3ImplementationVersion = '4';
 
 /// The FA(3) schema version the profile follows.
 const plKsefFa3FormatVersion = 'FA (3) 1-0E';
@@ -257,10 +257,9 @@ class _KsefWriter {
 
   void annotations() {
     final exempt = bands.containsKey('7');
-    // The note goes with every supply whose VAT the customer owes, so with work on a building in the Union too.
-    final reverse =
-        bands.containsKey('10') ||
-        c.vatBreakdown.any((t) => t.category == 'AE' && t.nature == SupplyNature.workAbroad);
+    // The information sheet asks for 1 where the customer owes the VAT and the invoice bears the note. The printed invoice bears
+    // it for every total of this category, at home and abroad, so the same condition decides here.
+    final reverse = c.vatBreakdown.any((t) => t.category == 'AE');
     builder.element(
       'Adnotacje',
       nest: () {
@@ -424,14 +423,15 @@ String _band(DocumentVatTotal total, DocumentParty buyer) {
 ///
 /// Source: Ministry of Finance, information sheet on the FA(3) structure, August 2026, the fields P_12 and P_13_6_1 to
 /// P_13_10. A service outside the country by its place (art. 28e for a building) is "np I" in P_13_8, whoever the customer
-/// is; "np II" in P_13_9 is only for the services of art. 100(1)(4), and "oo" in P_13_10 for a reverse charge at home.
+/// is; "np II" in P_13_9 is only for the services of art. 100(1)(4), and "oo" in P_13_10 for a reverse charge at home. "0 EX" in
+/// P_13_6_3 is for the export of goods alone, so a service for a customer outside the Union is "np I" too.
 ({String code, String band}) _untaxed(String category, SupplyNature nature, DocumentParty buyer) =>
     nature == SupplyNature.workAbroad
     ? _outsideTheCountry
     : switch (category) {
         'Z' => (code: '0 KR', band: '6_1'),
         'K' => (code: '0 WDT', band: '6_2'),
-        'G' => (code: '0 EX', band: '6_3'),
+        'G' when nature == SupplyNature.goods => (code: '0 EX', band: '6_3'),
         'E' => (code: 'zw', band: '7'),
         'AE' => buyer.country.toUpperCase() == 'PL' ? (code: 'oo', band: '10') : (code: 'np II', band: '9'),
         _ => _outsideTheCountry,

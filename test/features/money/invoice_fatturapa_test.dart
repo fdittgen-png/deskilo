@@ -186,7 +186,7 @@ void main() {
     test('exempt → N4', () => expect(natura('E'), 'N4'));
     test('zero-rated → N3.5', () => expect(natura('Z'), 'N3.5'));
     test('intra-EU supply → N3.2', () => expect(natura('K'), 'N3.2'));
-    test('export → N3.1', () => expect(natura('G'), 'N3.1'));
+    test('a service outside the Union → N2.1', () => expect(natura('G'), 'N2.1'));
     test(
       'a reverse charge abroad → N2.1',
       () => expect(natura('AE', buyerCountry: 'DE'), 'N2.1'),
