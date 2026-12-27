@@ -84,7 +84,7 @@ void main() {
     }
   });
 
-  testWidgets('no hit, a failed question and a late answer say nothing', (tester) async {
+  testWidgets('no hit and a failed question say nothing, the next field asks again, and a late answer is dropped', (tester) async {
     await open(tester);
     await name(tester, 'First name', 'Anna');
     expect(port.asked, hasLength(1));
@@ -93,7 +93,10 @@ void main() {
       ..hits = const [_camille];
     await name(tester, 'Last name', 'Berg');
     expect(tester.takeException(), isNull);
+    expect(_key('already-here-camille'), findsNothing);
     port.fails = false;
+    await name(tester, 'Last name', 'Berge');
+    expect(_key('already-here-camille'), findsOneWidget);
     final late = port.holdNext = Completer<SamePersonAnswer>();
     await name(tester, 'Last name', 'Berger');
     port.hits = const [];
