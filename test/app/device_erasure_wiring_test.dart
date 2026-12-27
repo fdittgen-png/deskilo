@@ -8,8 +8,12 @@ import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/cache/cache_store.dart';
 import 'package:deskilo/core/cache/target_cache_store.dart';
+import 'package:deskilo/core/demo/data/default_level_store.dart';
+import 'package:deskilo/core/storage/space_prefs_store.dart';
+import 'package:deskilo/features/plan/providers/default_level_controller.dart';
 import 'package:deskilo/features/profile/providers/erasure_beside_seam.dart';
 import 'package:deskilo/features/projects/providers/time_draft_providers.dart';
+import 'package:deskilo/features/reservations/providers/default_period_controller.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -73,5 +77,54 @@ void main() {
     expect(await app.read(timeDraftStoreProvider('ws-3')).read(), 'timer');
     expect(await _filedUnder(cache, 'ws-2').get('resv:ws-2:a:b'), isNull);
     expect(await _filedUnder(cache, 'ws-3').get('resv:ws-3:a:b'), isNotNull);
+  });
+
+  test('what the person chose for the business goes; a pair keeps its entry on Me while one side remains', () async {
+    final levels = InMemoryDefaultLevelStore(), periods = InMemoryDefaultPeriodStore();
+    final places = InMemorySpacePrefsStore()
+      ..prefs = const SpacePrefs(
+        order: ['space:ws-2', 'pair:p'],
+        favorites: {'space:ws-2'},
+        ratings: {'space:ws-2': 4, 'pair:p': 5},
+        groups: [SpaceGroup('g', 'Paris')],
+        groupOf: {'space:ws-2': 'g'},
+        lastUsed: {'space:ws-2': 1, 'pair:p': 2},
+      );
+    final open = FakeWorkspaceRepository.withWorkspace().workspaces.single;
+    final app = ProviderContainer(
+      overrides: [
+        ...standardTestOverrides(),
+        deviceErasureFromApp,
+        defaultLevelStoreProvider.overrideWithValue(levels),
+        defaultPeriodStoreProvider.overrideWithValue(periods),
+        spacePrefsStoreProvider.overrideWithValue(places),
+        myWorkspacesProvider.overrideWith(
+          (ref) async => [
+            open.copyWith(id: 'ws-2', pairId: ''),
+            for (final id in ['ws-3', 'ws-4']) open.copyWith(id: id, pairId: 'p'),
+          ],
+        ),
+      ],
+    );
+    addTearDown(app.dispose);
+    await app.read(myWorkspacesProvider.future);
+    for (final id in ['ws-2', 'ws-3', 'ws-4']) {
+      await levels.write(id, 'level-$id');
+      await periods.write(id, 'full_day');
+    }
+
+    await app.read(erasureOnDeviceProvider('ws-2'))!();
+    expect(levels.values.keys, ['ws-3', 'ws-4']);
+    expect(periods.values.keys, ['ws-3', 'ws-4']);
+    expect(places.prefs.toJson(), const SpacePrefs(
+      order: ['pair:p'],
+      ratings: {'pair:p': 5},
+      groups: [SpaceGroup('g', 'Paris')],
+      lastUsed: {'pair:p': 2},
+    ).toJson());
+
+    await app.read(erasureOnDeviceProvider('ws-3'))!();
+    expect(levels.values.keys, ['ws-4']);
+    expect(places.prefs.order, ['pair:p'], reason: 'its other side is still theirs');
   });
 }

@@ -12,8 +12,12 @@ class InMemoryDefaultLevelStore implements DefaultLevelStore {
   Future<String?> read(String workspaceId) async => values[workspaceId];
 
   @override
-  Future<void> write(String workspaceId, String levelId) async {
-    values[workspaceId] = levelId;
+  Future<void> write(String workspaceId, String? levelId) async {
+    if (levelId == null) {
+      values.remove(workspaceId);
+    } else {
+      values[workspaceId] = levelId;
+    }
     writes++;
   }
 }
