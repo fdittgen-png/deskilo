@@ -40,10 +40,13 @@ extension InvoiceLineSupplies on InvoiceLine {
 
   /// What the line supplies: goods, services or not known; null for a line that does not count, because it is money or
   /// has no kind of its own.
-  InvoiceSupplies? get supplies {
+  InvoiceSupplies? get supplies => _suppliesBeside(goods: true);
+
+  /// The same for a line of an invoice whose charges can go with [goods], or cannot (`chargesFollowGoods`).
+  InvoiceSupplies? _suppliesBeside({required bool goods}) {
     if (_moneyKinds.contains(kind)) return null;
     // a charge that is part of the price of goods is what they are, whatever it was typed as
-    if (chargeOfGoods) return InvoiceSupplies.goods;
+    if (goods && chargeOfGoods) return InvoiceSupplies.goods;
     // what the line says of itself comes first
     if (_said case final word? when word != '') return _word(word);
     final part = deposit;
@@ -80,7 +83,8 @@ InvoiceSupplies _commercialSupplies(Object? supply, Object? rental) => switch (s
 extension InvoiceSuppliesOf on Invoice {
   /// Goods, services or both, by the lines that count; not known as soon as one of them does not say it, and without any.
   InvoiceSupplies get supplies {
-    final said = {for (final line in lines) ?line.supplies};
+    final goods = lines.chargesFollowGoods;
+    final said = {for (final line in lines) ?line._suppliesBeside(goods: goods)};
     if (said.isEmpty || said.contains(InvoiceSupplies.unknown)) return InvoiceSupplies.unknown;
     return said.length == 1 ? said.single : InvoiceSupplies.both;
   }

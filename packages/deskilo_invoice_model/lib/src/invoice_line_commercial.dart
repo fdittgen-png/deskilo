@@ -68,6 +68,21 @@ extension InvoiceLineCommercial on InvoiceLine {
   bool get sellsGoods => exactFacts?.supply == CommercialSupply.goods || deposit?.asksFor == 'goods';
 }
 
+/// What the lines of one invoice say together about their delivery charges.
+extension InvoiceChargesOfGoods on Iterable<InvoiceLine> {
+  /// Whether a charge among them can be part of the price of goods. It cannot where all the goods are materials of work on a
+  /// building abroad: those are part of that work. A credit note of the charge alone has no goods lines and keeps what its line
+  /// says. The server decides the same when it issues (`invoice_charges_settled`).
+  bool get chargesFollowGoods {
+    final goods = where((l) => switch (l.commercial) {
+      final CommercialLineV1 v1 => v1.supply == CommercialSupply.goods,
+      final CommercialLineUnsupported u => u.raw['supply'] == 'goods',
+      null => false,
+    });
+    return goods.isEmpty || goods.any((l) => !l.isWorkAbroad);
+  }
+}
+
 extension InvoiceLinePrinted on InvoiceLine {
   /// The quantity a document prints: the exact decimal with its unit, the
   /// legacy integer, or nothing for a line this reader cannot read.

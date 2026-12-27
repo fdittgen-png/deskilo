@@ -48,6 +48,24 @@ void main() {
     expect(_due(invoice), isEmpty);
   });
 
+  test('beside nothing but materials of work on a building abroad it goes with no goods', () {
+    final materials = dueLine('goods', 10000, 0, '2026-12-29', abroad: 'BE');
+    final invoice = dueInvoice('ABROAD', DateTime(2026, 12, 29), [materials, _charge('goods')]);
+    expect(_due(invoice), isEmpty);
+    expect(invoice.deliveryVatOf(20, 'S'), 0);
+    expect(invoice.supplies, isNot(InvoiceSupplies.goods));
+    // other goods beside them: it goes with those
+    final both = dueInvoice('BOTH', DateTime(2026, 12, 29), [materials, _goods('2026-12-20'), _charge('goods')]);
+    expect(_due(both), [(DateTime(2026, 12, 20), 2200)]);
+    expect(both.deliveryVatOf(20, 'S'), 2200);
+  });
+
+  test('a credit note of the charge alone keeps what its line says', () {
+    final credit = dueInvoice('ALONE-CN', DateTime(2027, 2, 2), [_charge('goods', gross: -1200)], credits: 'PORT');
+    expect(_due(credit), [(DateTime(2026, 12, 29), -200)], reason: 'the day it is issued');
+    expect(credit.supplies, InvoiceSupplies.goods);
+  });
+
   test('the line keeps what it says of the charge when it is written again', () {
     final line = _charge('goods');
     expect(line.exactFacts!.toJson()['charge'], {'code': 'PORT', 'with': 'goods'});

@@ -72,7 +72,7 @@ extension InvoiceGoodsTaxPoint on Invoice {
   List<GoodsDue> goodsDue(DateTime issued) {
     if (!datesGoodsApart) return const [];
     // materials of work abroad are part of that work, so they are dated with it
-    final goods = lines.where((l) => l.dueAtDelivery && !l.isWorkAbroad).toList();
+    final goods = _dueWithGoods.where((l) => !l.isWorkAbroad).toList();
     DateTime? last;
     for (final line in goods) {
       final day = line._deliveryDay;
@@ -96,10 +96,16 @@ extension InvoiceGoodsTaxPoint on Invoice {
     });
   }
 
+  /// The lines that fall due with the delivery of goods; a charge only where the invoice has goods it can go with.
+  Iterable<InvoiceLine> get _dueWithGoods {
+    final charges = lines.chargesFollowGoods;
+    return lines.where((l) => l.dueAtDelivery && (charges || !l.chargeOfGoods));
+  }
+
   /// The tax of the goods at [percent] and [category] that falls due with their delivery: the part of a VAT total that
   /// does not wait for the money. Asked only where the invoice dates its goods apart.
-  int deliveryVatOf(double percent, String category) => lines
-      .where((l) => l.dueAtDelivery && l.vatPercent == percent && _sold(l.vatCategory) == _sold(category))
+  int deliveryVatOf(double percent, String category) => _dueWithGoods
+      .where((l) => l.vatPercent == percent && _sold(l.vatCategory) == _sold(category))
       .fold(0, (s, l) => s + l.amountCents - l.authoritativeNetCents);
 }
 

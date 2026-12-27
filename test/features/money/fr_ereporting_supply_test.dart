@@ -20,10 +20,12 @@ InvoiceLine _line(
   int? gross,
   Object? taxPoint,
   String? chargeWith,
+  String? abroad,
 }) => InvoiceLine(
   label: supply,
   amountCents: gross ?? net + tax,
   vatPercent: vat,
+  vatCategory: abroad == null ? '' : 'AE',
   commercial: commercialLineFromSnapshot({
     'version': 1,
     'line_id': 'l-$supply-$net',
@@ -44,6 +46,7 @@ InvoiceLine _line(
       'gross_minor': '${gross ?? net + tax}',
     },
     'charge': ?(chargeWith == null ? null : {'code': 'PORT', 'with': chargeWith}),
+    'place_country': ?abroad,
   }),
 );
 
@@ -197,6 +200,17 @@ void main() {
     expect(august.isComplete, isTrue, reason: 'goods and their charge are no mixed document');
     expect(august.b2cTransactions.map((t) => (t.category, t.on.day, t.netCents)).toSet(), {('TLB1', 20, 10000), ('TLB1', 28, 6000)});
     expect(_run([doc]).b2cTransactions, isEmpty, reason: 'September owes nothing');
+  });
+
+  test('beside nothing but materials of work on a building abroad a charge is reported as a service', () {
+    final r = _run([
+      _invoice('22', [
+        _line('goods', 10000, 0, vat: 0, abroad: 'BE'),
+        _line('general', 1000, 200, chargeWith: 'goods'),
+      ]),
+    ]);
+    expect(r.b2cTransactions.map((t) => t.category), isNot(contains('TLB1')));
+    expect(r.b2cTransactions.where((t) => t.category == 'TPS1').map((t) => t.netCents), [1000]);
   });
 
   test('a charge that is a service of its own stays a service beside the goods', () {

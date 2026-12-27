@@ -68,6 +68,7 @@ FrSupply _supplyOf(
   var services = false;
   final sums = <(String, double, DateTime?), ({int net, int vat})>{};
   final goodsDay = _lastGoodsDay(invoice);
+  final charges = invoice.lines.chargesFollowGoods;
   for (final line in invoice.lines) {
     final facts = line.exactFacts;
     if (line.unsupportedFacts != null) {
@@ -75,7 +76,7 @@ FrSupply _supplyOf(
       continue;
     }
     if (facts == null) continue; // a legacy line: the service-only reading
-    final isGoods = _isGoods(line, facts);
+    final isGoods = _isGoods(line, facts, charges: charges);
     goods = goods || isGoods;
     services = services || !isGoods;
     if (!isGoods) {
@@ -131,9 +132,10 @@ FrSupply _supplyOf(
 }
 
 /// Whether [line] is reported as goods. The materials of work on a building abroad are part of that work: no goods that are
-/// sent anywhere. A delivery charge that is part of the price of the goods is reported with them.
-bool _isGoods(InvoiceLine line, CommercialLineV1 facts) =>
-    line.chargeOfGoods || (facts.supply == CommercialSupply.goods && !line.isWorkAbroad);
+/// sent anywhere. A delivery charge that is part of the price of the goods is reported with them, where the invoice has goods
+/// its [charges] can go with.
+bool _isGoods(InvoiceLine line, CommercialLineV1 facts, {required bool charges}) =>
+    (charges && line.chargeOfGoods) || (facts.supply == CommercialSupply.goods && !line.isWorkAbroad);
 
 /// The day [line] is reported on as its facts say it; a charge of goods takes [goodsDay], the last day of the goods.
 DateTime? _reportDay(InvoiceLine line, CommercialLineV1 facts, DateTime? goodsDay) =>
