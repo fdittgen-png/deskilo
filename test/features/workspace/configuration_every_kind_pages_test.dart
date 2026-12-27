@@ -226,8 +226,8 @@ void main() {
       _item('passes', 'Ten classes', reason: 'changed_here', fields: ['name', 'price_minor']),
       _item('services', 'Pilates', op: 'add', before: null),
     ]));
-    expect(find.text('Services: « Yoga » stays as it is. This business has its own of this name.'), findsOneWidget);
-    expect(find.text('Passes: « Ten classes » was changed here. These stay as they are: Name, Price.'), findsOneWidget);
+    expect(find.text('Services: “Yoga” stays as it is. This business has its own of this name.'), findsOneWidget);
+    expect(find.text('Passes: “Ten classes” was changed here. These stay as they are: Name, Price.'), findsOneWidget);
     final first = tester.getTopLeft(find.byKey(const ValueKey('template-group-pricing_credits'))).dy;
     final second = tester.getTopLeft(find.byKey(const ValueKey('template-group-space'))).dy;
     expect(first, lessThan(second));
