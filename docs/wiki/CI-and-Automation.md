@@ -278,6 +278,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 27 December 2026 | The tests of core, app, profile and accessibility had 1,032 and 966 MB of free memory at the lowest, in a job of 12 minutes | Twelve bundles instead of nine for this group too; three processes as before |
 | 27 December 2026 | The tests of the workspace had 1,199 and 1,338 MB of free memory at the lowest, in two batches one after the other | Twelve bundles instead of nine for this group too; three processes as before |
 | 27 December 2026 | The tests of the other features had 1,008 and 718 MB of free memory at the lowest, in two batches one after the other; one test process grew to 5.3 GB | Twelve bundles instead of nine for this group too; three processes as before |
+| 27 December 2026 | The tests of money n to z, me and auth had 1,088 and 937 MB of free memory at the lowest, with twelve bundles; one test process grew to 4.7 GB | Fifteen bundles for this group; three processes as before |
 
 ### The merged commit
 
