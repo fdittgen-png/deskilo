@@ -1768,6 +1768,7 @@ Vuole trovare le attività che si pubblicano e scrivere ai loro gestori.
 - Scrivere a qualcuno o chiedere di aderire la collega prima al server di quell'attività e le chiede conferma prima di inviare qualsiasi cosa.
 - I suoi messaggi con persone su altri server compaiono in [Messaggi](help:user.collaborate.messages); gestisca quei server sotto **Server collegati** in [Privacy e account](app:/me/account).
 - I proprietari pubblicano la propria pagina dalle proprie impostazioni.
+- Un'attività di prova porta il segno **Prova**: lì nulla è prenotato o fatturato davvero. Un'attività pubblicata insieme al suo lato di prova appare una sola volta, come quella reale.
 
 **Vedi anche:** [Trovare uno spazio](help:user.start.find) · [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
 
@@ -6693,6 +6694,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 - I campi contrassegnati **Dalle informazioni dello spazio** seguono i dati propri dello spazio. **Usa le informazioni dello spazio** li ripristina dopo che li ha modificati.
 - **Ripristina tutti i dati pubblici dalle informazioni dello spazio** sostituisce ogni campo che ha un corrispondente nello spazio.
 - Gli amministratori possono scegliere da sé se essere mostrati come amministratori pubblici.
+- La pagina di un'attività di prova porta il segno **Prova** per ogni visitatore. Finché è pubblicato anche il lato reale, Scoprire mostra solo quello; la pagina del lato di prova si apre comunque dal suo indirizzo.
 
 **Vedi anche:** [Scoprire e la rete pubblica](help:user.collaborate.discover)
 

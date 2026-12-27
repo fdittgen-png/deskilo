@@ -1768,6 +1768,7 @@ Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 - Écrire à quelqu'un ou demander à rejoindre vous connecte d'abord au serveur de cette entreprise, et vous demande votre accord avant que quoi que ce soit soit envoyé.
 - Vos messages avec des personnes d'autres serveurs apparaissent dans [Messages](help:user.collaborate.messages) ; gérez ces serveurs sous **Serveurs connectés** dans [Confidentialité et compte](app:/me/account).
 - Les propriétaires publient leur page depuis leurs réglages.
+- Une entreprise de test porte la marque **Test** : rien n'y est réservé ni facturé pour de vrai. Une entreprise publiée avec son côté de test apparaît une seule fois, comme la vraie.
 
 **Voir aussi:** [Trouver un espace](help:user.start.find) · [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
@@ -6693,6 +6694,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 - Les champs marqués **Repris des informations de l’espace** suivent les informations propres à l'espace. **Utiliser les informations de l’espace** les rétablit après modification.
 - **Rétablir toutes les données publiques depuis les informations de l’espace** remplace chaque champ qui a un équivalent dans l'espace.
 - Les administrateurs peuvent choisir eux-mêmes s'ils sont affichés comme administrateurs publics.
+- La page d'une entreprise de test porte la marque **Test** pour chaque visiteur. Tant que le côté réel est publié aussi, Découvrir ne montre que celui-ci ; la page du côté de test s'ouvre toujours par son adresse.
 
 **Voir aussi:** [Découvrir et le réseau public](help:user.collaborate.discover)
 

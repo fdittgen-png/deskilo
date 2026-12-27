@@ -236,7 +236,7 @@
   ],
   "hashes": {
     "sources": {
-      "contracts/public_network/operations.json": "7f08fb50ba63f8c12a8a7cde7e9da079ca8f43321efd05f33db06c79e3a95187",
+      "contracts/public_network/operations.json": "14242b8f3e0006dcf9502655c38bf4a670c7304092111319df10f60a791c1833",
       "contracts/public_network/support.json": "8457a89593641d6ef7fe028be57520f5884deb49ca28d69ba265f54b1cf85585"
     },
     "artifacts": {
@@ -248,7 +248,7 @@
       "test/core/public_network/public_network_codec_test.dart": "a446a0310f2b8f91be2fb2e729ffeabe6e4bfdd176f0a66d9f26dbc509697c02",
       "test/core/public_network/public_network_negotiation_test.dart": "a6459cc264e6fb44080fcdf360933155ff1eb9448820f091e3ebdc4353f2a2f8",
       "test/features/directory/participant_negotiation_test.dart": "d398b2c1e406a3acf86211a03380243883fc1705b65d79cb647a5b1b1c1e974e",
-      "test/fixtures/public_network/descriptor_current.json": "aa656c081442ba430638af636bd93212b51d2e1d0a53ee6d216e740afcc1a07d",
+      "test/fixtures/public_network/descriptor_current.json": "171611ea40174600063d2abf6c2eebd31d2330a27ea08465870740ed61821fba",
       "test/fixtures/public_network/legacy_server_no_descriptor.json": "577eea25d7b5cd945504ed49c6eef95096155d8d46185587fab3efdbd86b9859",
       "test/fixtures/public_network/released_client_requests.json": "35192f11ad727121ab15c4f108efb99315afdcbd973506f01dab57d6c9cd42e0",
       "test/fixtures/public_network/synthetic_newer_server.json": "92c5f27107d9d09b21b8bf0e667508e822c31754f38c6a845f9ba053319cfdbf",
