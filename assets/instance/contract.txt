@@ -6182,7 +6182,7 @@ routine public.expire_einvoice_dispatches_v1(p_workspace_id uuid) -> integer | f
 routine public.export_entities(p_workspace_id uuid, p_entities text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:918db3b450bc
 routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:fba8d3f34792
 routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dfd32b03d701
-routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e86795628f76
+routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5ca38a3fa50e
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
 routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:001092b537b8
 routine public.extend_rights_request(p_request_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:04408416313f
@@ -8834,9 +8834,9 @@ routine public.whatsapp_handover_pair(p_kind text, p_conversation uuid, OUT work
 routine public.whatsapp_handover_v1(p_kind text, p_conversation uuid, p_messages uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fe5f4227bdda
 routine public.whatsapp_pair_lock(p_a uuid, p_b uuid) -> void | function | definer | volatile | exec:service_role | body:4adf0ffac66a
 routine public.whatsapp_share_end_v1(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:d27089ac4d7d
-routine public.whatsapp_share_v1(p_kind text, p_conversation uuid, p_on boolean) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:318a812655d2
-routine public.whatsapp_shares_end_on_block() -> trigger | function | definer | volatile | exec:service_role | body:f34dddba7cc6
-routine public.whatsapp_shown_to(p_owner uuid, p_viewer uuid) -> boolean | function | definer | stable | exec:service_role | body:6cbf88e93503
+routine public.whatsapp_share_v1(p_kind text, p_conversation uuid, p_on boolean) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:dfffd52c299f
+routine public.whatsapp_shares_end_on_block() -> trigger | function | definer | volatile | exec:service_role | body:f5be8f8d2df4
+routine public.whatsapp_shown_to(p_owner uuid, p_viewer uuid) -> boolean | function | definer | stable | exec:service_role | body:bbd1d2fd2544
 routine public.who_can_access_me(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4ccee3dd3413
 routine public.window_outside_working_hours(p_local_start timestamp without time zone, p_local_end timestamp without time zone, p_ws_start integer, p_ws_end integer) -> boolean | function | invoker | immutable | exec:service_role | body:1f792252b736
 routine public.withdraw_event_v1(p_workspace_id uuid, p_request_id uuid, p_event_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52a6da5e9b84

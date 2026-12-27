@@ -9,6 +9,7 @@ AS $function$
 declare
   v_me uuid := auth.uid();
   v_pair record;
+  v_ended timestamptz;
 begin
   select * into v_pair from public.whatsapp_handover_pair(p_kind, p_conversation);
   if p_on is null then
@@ -24,10 +25,12 @@ begin
   perform public.whatsapp_pair_lock(v_me, v_pair.other_user);
   if not v_pair.is_two or v_pair.other_user is null or v_pair.request_state <> 'accepted'
      or (v_pair.workspace_id is not null and not public.feature_effective(v_pair.workspace_id, 'whatsappIntegration'))
-     or public.account_blocked_between(v_me, v_pair.other_user) then
+     or exists (select 1 from public.account_blocks b where b.blocker = v_me and b.blocked = v_pair.other_user) then
     raise exception 'whatsapp unavailable' using errcode = 'DKN03', detail = 'whatsapp_unavailable';
   end if;
-  insert into public.account_whatsapp_shares (owner_id, shared_with) values (v_me, v_pair.other_user) on conflict do nothing;
+  if public.account_blocked_between(v_me, v_pair.other_user) then v_ended := now(); end if;
+  insert into public.account_whatsapp_shares (owner_id, shared_with, ended_at) values (v_me, v_pair.other_user, v_ended)
+  on conflict (owner_id, shared_with) do update set ended_at = excluded.ended_at;
   return true;
 end;
 $function$

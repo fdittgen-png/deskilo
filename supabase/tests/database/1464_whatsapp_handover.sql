@@ -2,7 +2,7 @@
 -- Two people go on in WhatsApp from their conversation: who gets the number of the other one, the line that stays in the
 -- conversation, and the question for a number. The same for a conversation of a business and one between two people.
 begin;
-select plan(92);
+select plan(105);
 
 -- The people: a and b belong to the same business, c is a stranger to both, m is a member without an account.
 create function pg_temp.id(p text) returns uuid language sql immutable as $$
@@ -232,15 +232,44 @@ select pg_temp.actor('c1');
 select is(pg_temp.answer('account_conversation','e4')::jsonb->>'asked','true','c is asked');
 select is(public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),true),true,'c shares');
 select is(pg_temp.answer('account_conversation','e4')::jsonb->>'asked','false','and the question is answered');
--- A block ends the share for good, whoever blocks.
+-- A block ends the share, and who is shut out learns nothing of it: the three answers stay as they are, byte for byte.
+create function pg_temp.told(p_conv text) returns text language sql as $$
+ select pg_temp.answer('account_conversation', p_conv) || public.my_whatsapp_shares_v1()::text
+   || (public.export_my_personal_data_v1() -> 'account_whatsapp_shares')::text || (public.export_my_personal_data_v1() -> 'account_blocks')::text; $$;
+grant execute on function pg_temp.told(text) to authenticated;
+select set_config('t.told', pg_temp.told('e4'), true);
 select pg_temp.actor('a1');
+select is(public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),true),true,'a shares with c as well');
+select is(public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),false),false,'and takes it back, so that c sees no number of a');
+select is(public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),true),true,'and shares again');
 select public.block_account(pg_temp.id('c1'));
+select is(public.my_whatsapp_shares_v1(),'[]'::jsonb,'the own share of the one who shuts the other out is gone');
 select is(pg_temp.answer('account_conversation','e4')::jsonb->>'number','','no number between two of whom one shut the other out');
-select throws_ok($$select public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),true)$$,'DKN03','whatsapp unavailable','and nothing is shared there');
+select throws_ok($$select public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),true)$$,'DKN03','whatsapp unavailable','and a shares nothing with somebody they shut out');
+select pg_temp.actor('c1');
+select is(pg_temp.told('e4'),current_setting('t.told'),'c reads the same in the conversation, in the list and in the export as before');
+select is(public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),false),false,'c takes it back as always');
+select is(public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),true),true,'and shares as always');
+select is(pg_temp.told('e4'),current_setting('t.told'),'and still reads the same');
+reset role;
+update public.message_events set created_at = now() - interval '8 days' where event = 'whatsapp_asked';
+set local role authenticated;
+do $$ begin perform public.send_account_message_v2(pg_temp.id('a1'),'An ordinary message',pg_temp.id('c1'),gen_random_uuid());
+exception when others then perform set_config('t.message', sqlstate || sqlerrm, true); end $$;
+do $$ begin perform public.whatsapp_ask_v1('account_conversation',pg_temp.id('e4'),'Your number?',gen_random_uuid());
+exception when others then perform set_config('t.question', sqlstate || sqlerrm, true); end $$;
+select is(current_setting('t.question'),current_setting('t.message'),'a question to somebody who shut the caller out is answered like an ordinary message');
+select is(current_setting('t.message'),'DKN03recipient unavailable','which is what a message says there today');
+select pg_temp.actor('a1');
+select is(pg_temp.answer('account_conversation','e4')::jsonb->>'number','','nothing is given out by that');
 select public.unblock_account(pg_temp.id('c1'));
 select is(pg_temp.answer('account_conversation','e4')::jsonb->>'state','theirs_missing','letting the other one in again does not bring the share back');
 select pg_temp.actor('c1');
-select is(public.my_whatsapp_shares_v1(),'[]'::jsonb,'c shares with nobody any more');
+select is(pg_temp.told('e4'),current_setting('t.told'),'which c does not read either');
+select is(public.whatsapp_share_v1('account_conversation',pg_temp.id('e4'),true),true,'c shares anew');
+select pg_temp.actor('a1');
+select is(pg_temp.answer('account_conversation','e4')::jsonb->>'number','+33633333333','and now a has the number again');
+select pg_temp.actor('c1');
 -- Who may not share.
 select throws_ok($$select public.whatsapp_share_v1('conversation',pg_temp.id('e1'),true)$$,'DKN01','conversation unavailable','a stranger shares nothing in a conversation of others');
 select pg_temp.actor('a1');

@@ -113,6 +113,8 @@ const Map<String, String> _notExported = {
       'on client records; the classes the person gives are read as their own, and the notice of the link is in their account',
   // #4735 M3 -- the person's meetings belong to their account, not to a business.
   'me_meeting_guests': 'in export_my_personal_data_v1 (meeting_invitations)',
+  'account_whatsapp_shares': 'in export_my_personal_data_v1, with whom and since when; a row whole would show that the other '
+      'person blocked the owner, which is that person\'s affair',
   // #4735 M2 -- the person's calendar address: the hash of a secret nobody can read back, and what it shows.
   'me_function_preferences': 'which Me functions the person hides: a display choice of their own, shown and changed '
       'in their own profile settings, holding nothing about them',

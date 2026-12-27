@@ -10,7 +10,7 @@
 --     to the caller, or where the other one shared it with the caller alone. No number, a hidden one and a blocked person are
 --     one answer.
 --   * whatsapp_share_v1 shares the own number, and only it, with the other one of a conversation, and takes it back. A block
---     ends it. my_whatsapp_shares_v1 lists with whom, whatsapp_share_end_v1 takes it back from one of them.
+--     ends it, and who is blocked is not told. my_whatsapp_shares_v1 lists with whom, whatsapp_share_end_v1 takes it back from one of them.
 --   * whatsapp_handover_note_v1 leaves one line in the conversation: who went on, and when. It rings nobody.
 --   * whatsapp_ask_v1 asks the other one for a number with one ordinary message, once a week for the two.
 -- Nothing is sent to WhatsApp by the server, and no table keeps a number or a text of it.
@@ -72,11 +72,14 @@ $fn$;
 revoke execute on function public.whatsapp_handover_pair(text, uuid) from public, anon, authenticated;
 
 -- With whom a person shares their WhatsApp number beyond "Who sees what": one row for each person it is shared with. The number
--- itself stands in the profile and is read from there. Read and written by the functions below only.
+-- itself stands in the profile and is read from there. ended_at says that the number is no longer given out although its owner
+-- did not take it back: the owner goes on seeing the share, and no answer names the mark. Read and written by the functions
+-- below only.
 create table public.account_whatsapp_shares (
   owner_id uuid not null references auth.users(id) on delete cascade,
   shared_with uuid not null references auth.users(id) on delete cascade,
   since timestamptz not null default now(),
+  ended_at timestamptz,
   primary key (owner_id, shared_with),
   check (owner_id <> shared_with)
 );
@@ -92,14 +95,15 @@ returns void language sql volatile security definer set search_path = public as 
 $fn$;
 revoke execute on function public.whatsapp_pair_lock(uuid, uuid) from public, anon, authenticated;
 
--- A block, by whichever of the two, ends what they shared for good: taking the block back does not bring it back.
+-- A block ends what the two shared, and taking the block back does not bring it back. The share of the one who blocks goes. The
+-- one towards them is only marked, because its owner would learn of the block from a share that is gone.
 create or replace function public.whatsapp_shares_end_on_block()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 begin
   perform public.whatsapp_pair_lock(new.blocker, new.blocked);
-  delete from public.account_whatsapp_shares s
-   where (s.owner_id = new.blocker and s.shared_with = new.blocked)
-      or (s.owner_id = new.blocked and s.shared_with = new.blocker);
+  delete from public.account_whatsapp_shares s where s.owner_id = new.blocker and s.shared_with = new.blocked;
+  update public.account_whatsapp_shares s set ended_at = now()
+   where s.owner_id = new.blocked and s.shared_with = new.blocker and s.ended_at is null;
   return new;
 end;
 $fn$;
@@ -165,18 +169,22 @@ revoke execute on function public.account_field_visible_to(uuid, text, uuid) fro
 create or replace function public.whatsapp_shown_to(p_owner uuid, p_viewer uuid)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select public.community_field_shown(p_owner, 'contact_channels', p_viewer)
-      or (exists (select 1 from public.account_whatsapp_shares s where s.owner_id = p_owner and s.shared_with = p_viewer)
+      or (exists (select 1 from public.account_whatsapp_shares s where s.owner_id = p_owner and s.shared_with = p_viewer
+                                                                      and s.ended_at is null)
           and not public.account_blocked_between(p_owner, p_viewer));
 $fn$;
 revoke execute on function public.whatsapp_shown_to(uuid, uuid) from public, anon, authenticated;
 
 -- Shares the own WhatsApp number with the other one of an accepted conversation of two, or takes it back at once; answers
--- whether it is shared now. Who has no account, has not accepted yet or blocked is refused with one and the same sentence.
+-- whether it is shared now, as its owner sees it. Somebody who blocked the caller changes nothing in the answer; the number is
+-- then not given out until the owner shares anew after the block. Whom the caller blocked, who has no account or has not
+-- accepted yet is refused with one and the same sentence.
 create or replace function public.whatsapp_share_v1(p_kind text, p_conversation uuid, p_on boolean)
 returns boolean language plpgsql security definer set search_path = public as $fn$
 declare
   v_me uuid := auth.uid();
   v_pair record;
+  v_ended timestamptz;
 begin
   select * into v_pair from public.whatsapp_handover_pair(p_kind, p_conversation);
   if p_on is null then
@@ -192,10 +200,12 @@ begin
   perform public.whatsapp_pair_lock(v_me, v_pair.other_user);
   if not v_pair.is_two or v_pair.other_user is null or v_pair.request_state <> 'accepted'
      or (v_pair.workspace_id is not null and not public.feature_effective(v_pair.workspace_id, 'whatsappIntegration'))
-     or public.account_blocked_between(v_me, v_pair.other_user) then
+     or exists (select 1 from public.account_blocks b where b.blocker = v_me and b.blocked = v_pair.other_user) then
     raise exception 'whatsapp unavailable' using errcode = 'DKN03', detail = 'whatsapp_unavailable';
   end if;
-  insert into public.account_whatsapp_shares (owner_id, shared_with) values (v_me, v_pair.other_user) on conflict do nothing;
+  if public.account_blocked_between(v_me, v_pair.other_user) then v_ended := now(); end if;
+  insert into public.account_whatsapp_shares (owner_id, shared_with, ended_at) values (v_me, v_pair.other_user, v_ended)
+  on conflict (owner_id, shared_with) do update set ended_at = excluded.ended_at;
   return true;
 end;
 $fn$;
@@ -227,16 +237,14 @@ $fn$;
 revoke execute on function public.whatsapp_share_end_v1(uuid) from public, anon;
 grant execute on function public.whatsapp_share_end_v1(uuid) to authenticated;
 
--- A person's own export names with whom they share the number.
--- BEGIN PERSONAL EXPORT ROWS (one row per table the personal export reads whole; a new table is appended)
-insert into public.personal_export_tables (export_key, table_name, person_column, scope) values
-('account_whatsapp_shares', 'account_whatsapp_shares', 'owner_id', 'account');
--- END PERSONAL EXPORT ROWS
+-- A person's own export names with whom they share the number and since when. It names these two columns and not the row: a mark
+-- or a time of change in it would tell of a block, which is the affair of the one who blocked.
 do $patch$
 declare
   v_def text := pg_temp.place_replace(pg_get_functiondef('public.export_my_personal_data_v1()'::regprocedure),
     $p$\|\| jsonb_build_object\('meetings',$p$,
-    $n$|| jsonb_build_object('account_whatsapp_shares', (select coalesce(jsonb_agg(to_jsonb(s)), '[]'::jsonb)
+    $n$|| jsonb_build_object('account_whatsapp_shares', (select coalesce(jsonb_agg(jsonb_build_object(
+                                                          'shared_with', s.shared_with, 'since', s.since) order by s.since, s.shared_with), '[]'::jsonb)
                                                         from public.account_whatsapp_shares s where s.owner_id = v_me))
     || jsonb_build_object('meetings',$n$);
 begin
