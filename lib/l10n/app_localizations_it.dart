@@ -5367,6 +5367,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biBasisDocumentDate => 'data del documento';
 
   @override
+  String get biBasisInvoiceAndWorkDay =>
+      'vendite secondo il mese della fattura, costi secondo il giorno del lavoro';
+
+  @override
   String get biBasisInvoiceDue => 'data di scadenza della fattura';
 
   @override
@@ -5393,6 +5397,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biBasisSessionTime => 'orario della lezione';
+
+  @override
+  String get biBasisWorkDay => 'giorno del lavoro';
 
   @override
   String get biBookingBasis =>
@@ -5899,6 +5906,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biEditorBasisDocumentDate => 'secondo la data del documento';
 
   @override
+  String get biEditorBasisInvoiceAndWorkDay =>
+      'secondo il mese della fattura, costi secondo il giorno del lavoro';
+
+  @override
   String get biEditorBasisInvoiceDue => 'secondo la scadenza della fattura';
 
   @override
@@ -5925,6 +5936,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biEditorBasisSessionTime => 'per orario della lezione';
+
+  @override
+  String get biEditorBasisWorkDay => 'secondo il giorno del lavoro';
 
   @override
   String get biEditorChangeFigure => 'Cambi';
@@ -6315,6 +6329,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biEditorUnitPercent => 'Percentuale';
+
+  @override
+  String get biEditorUnitTime => 'Ore e minuti';
 
   @override
   String get biEditorValueLabels => 'Valori scritti sui segni';
@@ -6872,6 +6889,71 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biPrintWorkspace => 'Spazio';
+
+  @override
+  String biProjectHoursBasis(String billable, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count progetti',
+      one: '1 progetto',
+    );
+    return '$billable fatturabili, su $_temp0';
+  }
+
+  @override
+  String get biProjectHoursDefinition =>
+      'Le ore contano secondo il giorno del lavoro, fino a oggi. Il tempo che attende ancora l’approvazione resta escluso. È fatturabile tutto il tempo che non è segnato come non fatturabile, già fatturato o no.';
+
+  @override
+  String get biProjectHoursNone =>
+      'In questo periodo non sono state registrate ore sui progetti.';
+
+  @override
+  String biProjectHoursPart(String time, String billable) {
+    return '$time, di cui $billable fatturabili';
+  }
+
+  @override
+  String get biProjectHoursPeople => 'Per persona';
+
+  @override
+  String get biProjectHoursTitle => 'Ore sui progetti';
+
+  @override
+  String biProjectMarginBasis(String sales, String cost) {
+    return 'Vendite $sales, costi $cost, IVA esclusa';
+  }
+
+  @override
+  String get biProjectMarginDefinition =>
+      'Le vendite contano nel mese della fattura, una nota di credito nel suo mese, un costo nel giorno del lavoro e la fattura di un fornitore alla sua data. Il margine è dato dalle vendite meno i costi, tutto IVA esclusa.';
+
+  @override
+  String get biProjectMarginNone =>
+      'Nessun progetto ha fatture o costi in questo periodo.';
+
+  @override
+  String get biProjectMarginParts => 'Vendite e costi per progetto';
+
+  @override
+  String get biProjectMarginTitle => 'Margine dei progetti';
+
+  @override
+  String get biProjectMarginWhole =>
+      'Una fattura conta per intero, anche le righe scritte a mano. Per questo il margine può differire da quello sulla pagina del progetto.';
+
+  @override
+  String biProjectMarginWithVat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Il margine non è noto: $count costi sono stati inseriti con IVA e non indicano l’importo senza IVA',
+      one: 'Il margine non è noto: 1 costo è stato inserito con IVA e non indica l’importo senza IVA',
+    );
+    return '$_temp0';
+  }
 
   @override
   String biProjectionBasis(int count) {
@@ -54150,6 +54232,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsFunctionSpaceRental =>
       'affittare una sala, affittare, noleggiare';
+
+  @override
+  String get searchWordsFunctionStandaloneInvoicing =>
+      'margine per progetto, ore per progetto, redditività dei progetti';
 
   @override
   String get searchWordsFunctionStockManagement =>

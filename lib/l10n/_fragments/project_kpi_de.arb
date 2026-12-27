@@ -1,0 +1,21 @@
+{
+  "biProjectHoursTitle": "Stunden auf Projekten",
+  "biProjectHoursBasis": "{billable} abrechenbar, auf {count, plural, one{1 Projekt} other{{count} Projekten}}",
+  "biProjectHoursDefinition": "Stunden zählen nach dem Tag der Arbeit, bis heute. Zeit, die noch auf ihre Freigabe wartet, bleibt außen vor. Abrechenbar ist alle Zeit, die nicht als nicht abrechenbar markiert ist, ob sie schon berechnet ist oder nicht.",
+  "biProjectHoursNone": "In diesem Zeitraum wurden keine Stunden auf Projekten erfasst.",
+  "biProjectHoursPeople": "Nach Person",
+  "biProjectHoursPart": "{time}, davon {billable} abrechenbar",
+  "biProjectMarginTitle": "Marge der Projekte",
+  "biProjectMarginBasis": "Umsatz {sales}, Kosten {cost}, ohne MwSt.",
+  "biProjectMarginWithVat": "{count, plural, one{Die Marge ist nicht bekannt: 1 Kosteneintrag wurde mit MwSt. erfasst und nennt keinen Betrag ohne MwSt.} other{Die Marge ist nicht bekannt: {count} Kosteneinträge wurden mit MwSt. erfasst und nennen keinen Betrag ohne MwSt.}}",
+  "biProjectMarginNone": "Kein Projekt hat in diesem Zeitraum eine Rechnung oder Kosten.",
+  "biProjectMarginWhole": "Eine Rechnung zählt ganz, auch ihre von Hand eingegebenen Zeilen. Darum kann diese Marge von der auf der Seite des Projekts abweichen.",
+  "biProjectMarginDefinition": "Umsatz zählt im Monat der Rechnung, eine Gutschrift in ihrem eigenen Monat, Kosten am Tag der Arbeit und die Rechnung eines Lieferanten an ihrem Datum. Die Marge ist der Umsatz abzüglich der Kosten, alles ohne MwSt.",
+  "biProjectMarginParts": "Umsatz und Kosten nach Projekt",
+  "biBasisWorkDay": "Tag der Arbeit",
+  "biBasisInvoiceAndWorkDay": "Umsatz nach dem Monat der Rechnung, Kosten nach dem Tag der Arbeit",
+  "biEditorBasisWorkDay": "nach dem Tag der Arbeit",
+  "biEditorBasisInvoiceAndWorkDay": "nach Rechnungsmonat, Kosten nach dem Tag der Arbeit",
+  "biEditorUnitTime": "Stunden und Minuten",
+  "searchWordsFunctionStandaloneInvoicing": "Marge pro Projekt, Stunden pro Projekt, Projektergebnis"
+}

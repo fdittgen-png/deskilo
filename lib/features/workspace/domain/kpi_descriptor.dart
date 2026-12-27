@@ -68,7 +68,14 @@ enum KpiDateBasis {
   currentState,
 
   /// The day the bank booked a statement line.
-  bankBookingDate;
+  bankBookingDate,
+
+  /// The day the work was done, as its entry says it.
+  workDay,
+
+  /// Two dates in one figure: sales by the month of the invoice, costs by
+  /// the day of the work.
+  invoiceMonthAndWorkDay;
 
   String get wire => switch (this) {
     reservationTime => 'reservation_time',
@@ -84,6 +91,8 @@ enum KpiDateBasis {
     periodEnd => 'period_end',
     currentState => 'current_state',
     bankBookingDate => 'bank_booking_date',
+    workDay => 'work_day',
+    invoiceMonthAndWorkDay => 'invoice_month_and_work_day',
   };
 }
 
