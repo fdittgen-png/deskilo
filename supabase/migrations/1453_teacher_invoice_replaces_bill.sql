@@ -10,7 +10,8 @@
 --     bill gives way to. It is of the kind of a credit note, so everything that adds up purchases already counts it with the sign
 --     turned; what lists credit notes leaves it out, and the books name it by a kind of its own.
 --   * session_fee_statement_link_invoice_v1 withdraws an approved bill without a payment and without a credit; one that is paid
---     or credited in part stays, as before.
+--     or credited in part stays, as before. The withdrawal undoes a decision, so whoever links then also needs the right to
+--     approve expenses, and somebody else decides it where they captured the invoice themselves.
 --   * suppliers.fee_on_confirm: whether a confirmed statement of this supplier writes a bill or waits for the invoice. Empty,
 --     the setting sessions.fee_on_confirm of the business holds.
 
@@ -102,14 +103,33 @@ declare
 begin
   for k in select * from (values
     ('public.session_fee_statement_link_invoice_v1(uuid, uuid, uuid, uuid, bigint)', $a$  v_paid bigint := 0;$a$, $b$  v_paid bigint := 0;
-  v_gives_way boolean;$b$),
+  v_gives_way boolean;
+  v_rule text;
+  v_withdrawal uuid;$b$),
     ('public.session_fee_statement_link_invoice_v1(uuid, uuid, uuid, uuid, bigint)', $a$  if o.id is not null and (v_credited < o.amount_cents or v_paid <> 0) then$a$,
      $b$  -- a bill the app wrote that nobody paid or credited is withdrawn below, whatever the invoice states
   v_gives_way := coalesce(o.state in ('open', 'held') and v_credited = 0 and v_paid = 0, false);
+  -- withdrawing it undoes a decision: it asks what applying a credit note asks, and before anything is written
+  if v_gives_way then
+    if not public.has_permission(p_workspace_id, 'approveExpenses') then
+      perform public.refuse('DKO18', '{"reason": "withdrawal_right"}'::jsonb,
+        'the approved bill is withdrawn by somebody who may approve expenses');
+    end if;
+    if i.submitter_member_id = v_me then
+      v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, public.purchase_amount_functional(d.id, o.amount_cents, v_me));
+      if v_rule is null then
+        perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+          'another person must withdraw the bill for an invoice you captured');
+      end if;
+    end if;
+  end if;
   if o.id is not null and not v_gives_way and (v_credited < o.amount_cents or v_paid <> 0) then$b$),
     ('public.session_fee_statement_link_invoice_v1(uuid, uuid, uuid, uuid, bigint)', $a$    if t.document_origin = 'generated' and d.state in ('draft', 'pending') then$a$,
      $b$    if v_gives_way then
-      perform public.purchase_bill_withdraw(d.id, i.id, v_me, p_request_id);
+      v_withdrawal := public.purchase_bill_withdraw(d.id, i.id, v_me, p_request_id);
+      if v_rule in ('sole', 'test_side') then
+        perform public.record_sole_decision(p_workspace_id, v_me, 'bill_withdrawn', o.amount_cents, o.currency, v_withdrawal);
+      end if;
     end if;
     if t.document_origin = 'generated' and d.state in ('draft', 'pending') then$b$),
     ('public.session_fee_statement_confirm_v1(uuid, uuid, integer, uuid, boolean, bigint, boolean)',

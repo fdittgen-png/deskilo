@@ -6,7 +6,7 @@
 -- What a race would be: a payment while the invoice is linked. Both lock the payable before they read what is settled.
 begin;
 set local check_function_bodies = off;
-select plan(44);
+select plan(50);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00013661' || lpad(n::text, 4, '0'))::uuid;
@@ -59,19 +59,22 @@ create function pg_temp.link(n int, p_req int, p_supplier int, p_month int, p_bi
   select pg_temp.run_as(n, format('select public.session_fee_statement_link_invoice_v1(%L, %L, %L, %L, %L)::text', pg_temp.u(101), (t).id,
     p_bill, pg_temp.u(p_req), p_accept)) from (select pg_temp.st(p_supplier, p_month) as t) x
 $f$;
--- a bill of [p_supplier] captured by the owner, [p_tax] of it input tax at 20 %; its id
+-- who captures what comes next: the admin, unless the test says otherwise
+create function pg_temp.by() returns int language sql stable as $f$ select coalesce(nullif(current_setting('deskilo_test.by', true), ''), '2')::int $f$;
+-- a bill of [p_supplier] captured by [by], [p_tax] of it input tax at 20 %; its id
 create function pg_temp.bill(p_supplier int, p_ref text, p_gross int, p_tax int default null, p_more jsonb default '{}') returns text language sql as $f$
-  select pg_temp.f(pg_temp.run_as(1, format('select public.save_purchase_draft_v1(%L, %L, 0, %L)::text', pg_temp.u(101), gen_random_uuid(),
+  select pg_temp.f(pg_temp.run_as(pg_temp.by(), format('select public.save_purchase_draft_v1(%L, %L, 0, %L)::text', pg_temp.u(101), gen_random_uuid(),
     jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.u(p_supplier), 'original_reference', p_ref, 'original_date', pg_temp.m(0),
       'payer_kind', 'unpaid', 'lines', jsonb_build_array(jsonb_build_object('description', 'Fees', 'gross_cents', p_gross)
         || case when p_tax is null then '{}'::jsonb else jsonb_build_object('net_cents', p_gross - p_tax, 'tax_cents', p_tax,
              'tax_rate_percent', 20, 'recoverable_tax_cents', p_tax) end)) || p_more)), 'purchase_id')
 $f$;
 create function pg_temp.submit(p_bill text) returns text language sql as $f$
-  select pg_temp.f(pg_temp.run_as(1, format('select public.submit_purchase_v1(%L, %L, 1, %L)::text', pg_temp.u(101), p_bill, gen_random_uuid())), 'state')
+  select pg_temp.f(pg_temp.run_as(pg_temp.by(), format('select public.submit_purchase_v1(%L, %L, 1, %L)::text', pg_temp.u(101), p_bill, gen_random_uuid())), 'state')
 $f$;
+-- decided by the one of the two who did not capture it
 create function pg_temp.decide(p_bill text, p_yes boolean) returns text language sql as $f$
-  select pg_temp.f(pg_temp.run_as(2, format('select public.decide_purchase_v1(%L, %L, 1, %L, ''said so'', %L)::text', pg_temp.u(101), p_bill, p_yes,
+  select pg_temp.f(pg_temp.run_as((select case when d.submitter_member_id = pg_temp.u(202) then 1 else 2 end from public.purchase_documents d where d.id = p_bill::uuid), format('select public.decide_purchase_v1(%L, %L, 1, %L, ''said so'', %L)::text', pg_temp.u(101), p_bill, p_yes,
     gen_random_uuid())), 'state')
 $f$;
 -- the bill statement ([p_supplier], [p_month]) is owed by, and what is owed on supplier [p_supplier] in all: how many payables, how much
@@ -181,7 +184,7 @@ select is(pg_temp.bill_state(pg_temp.k('g1')), 'approved', 'the bill itself stay
 select is(pg_temp.link(1, 1111, 351, 8, pg_temp.k('i1'), 2000), pg_temp.k('l1'), 'the same request gives the same answer');
 select is(pg_temp.f(pg_temp.link(1, 1112, 351, 8, pg_temp.k('i1')), 'answer') || ' ' || pg_temp.withdrawal(pg_temp.k('g1')), 'done 1 true 10000 E-1', 'and another request withdraws nothing twice');
 select is(pg_temp.submit(pg_temp.k('i1')), 'pending', 'the invoice takes the normal approval');
-select ok(pg_temp.run_as(2, format('select public.purchase_approval_page_v1(%L)::text', pg_temp.u(101))) like '%' || pg_temp.k('i1') || '%', 'it stands with the purchases that wait for a decision');
+select ok(pg_temp.run_as(1, format('select public.purchase_approval_page_v1(%L)::text', pg_temp.u(101))) like '%' || pg_temp.k('i1') || '%', 'it stands with the purchases that wait for a decision');
 select is(pg_temp.decide(pg_temp.k('i1'), true) || ' ' || pg_temp.owed(pg_temp.k('i1')), 'approved 1 12000', 'approved, it is owed: EUR 120, once');
 select is((select sum((public.purchase_obligation_json(o) ->> 'remaining_cents')::bigint) from public.purchase_obligations o)::bigint, 12000::bigint, 'and nothing else is');
 select is(pg_temp.vat_input(), 2000::bigint, 'EUR 20 are input tax');
@@ -213,7 +216,7 @@ select is(pg_temp.f(pg_temp.link(1, 1310, 351, 6, pg_temp.k('i3'), 2000), 'x'), 
 select is(pg_temp.withdrawal(pg_temp.k('g3')) || ' ' || pg_temp.owed(pg_temp.k('g3')) || ' ' || pg_temp.bill_state(pg_temp.k('i3')), '0 false 0 - 1 6000 draft', 'with nothing changed on either');
 insert into kept values ('g4', pg_temp.approved(1400, 351, 5)), ('i4', pg_temp.taxed(351, 'E-4'));
 insert into kept values ('cn', pg_temp.bill(351, 'E-4C', 1500, null, jsonb_build_object('kind', 'credit_note', 'original_document_id', pg_temp.k('g4'))));
-select is(pg_temp.f(pg_temp.run_as(2, format('select public.apply_supplier_credit_note_v1(%L, %L, 1, %L)::text', pg_temp.u(101), pg_temp.k('cn'), gen_random_uuid())), 'state'), 'approved', 'a part is credited');
+select is(pg_temp.f(pg_temp.run_as(1, format('select public.apply_supplier_credit_note_v1(%L, %L, 1, %L)::text', pg_temp.u(101), pg_temp.k('cn'), gen_random_uuid())), 'state'), 'approved', 'a part is credited');
 select is(pg_temp.f(pg_temp.link(1, 1410, 351, 5, pg_temp.k('i4'), 2000), 'x') || ' ' || pg_temp.withdrawal(pg_temp.k('g4')) || ' ' || pg_temp.owed(pg_temp.k('g4')),
           'DKO18 approved_without_tax 0 false 0 - 1 8500', 'the same holds for a credited bill');
 select is(pg_temp.link(3, 1411, 351, 5, pg_temp.k('i4'), 2000), 'ERR DKN01', 'a member links nothing');
@@ -241,10 +244,34 @@ do $do$ begin perform pg_temp.submit(pg_temp.k('i7')); perform pg_temp.decide(pg
 select is(pg_temp.f(pg_temp.confirm(1, 1612, 351, 3, ', false, null, true'), 'statement.document.origin') || ' ' || (pg_temp.doc(351, 3) not in (pg_temp.k('g6'), pg_temp.k('i7')))
           || ' ' || pg_temp.bill_state(pg_temp.doc(351, 3)), 'generated true pending', 'or the bill is written again');
 
+-- ── who may withdraw the approved bill ──────────────────────────────────────────────────────────────────────────────
+-- what the admins may do from here on
+create function pg_temp.admins(p_more jsonb) returns void language sql as $f$
+  update public.workspaces set role_permissions = jsonb_build_object('admin', '["managePurchases", "viewFinances"]'::jsonb || p_more, 'member', '[]'::jsonb)
+   where id = pg_temp.u(101)
+$f$;
+insert into kept values ('g8', pg_temp.approved(1800, 351, 2)), ('i8', pg_temp.taxed(351, 'E-8'));
+insert into kept values ('r8', (pg_temp.st(351, 2)).revision::text);
+do $do$ begin perform pg_temp.admins('[]'); end $do$;
+select is(pg_temp.f(pg_temp.link(2, 1810, 351, 2, pg_temp.k('i8'), 2000), 'x'), 'DKO18 withdrawal_right', 'without the right to approve expenses nobody withdraws an approved bill');
+select is(pg_temp.owed(pg_temp.k('g8')) || ' ' || pg_temp.withdrawal(pg_temp.k('g8')) || ' ' || (pg_temp.doc(351, 2) = pg_temp.k('g8')) || ' '
+          || coalesce((pg_temp.st(351, 2)).invoice_id::text, '-') || ' ' || ((pg_temp.st(351, 2)).revision::text = pg_temp.k('r8')),
+          '1 10000 0 false 0 - true - true', 'the bill is still owed and the statement is as it was');
+do $do$ begin perform pg_temp.admins('["approveExpenses"]'); end $do$;
+select is(pg_temp.f(pg_temp.link(2, 1811, 351, 2, pg_temp.k('i8'), 2000), 'x') || ' ' || pg_temp.owed(pg_temp.k('g8')), 'DKX11 1 10000',
+          'who captured the invoice leaves it to the other person who may decide');
+do $do$ begin perform pg_temp.admins('[]'); perform set_config('deskilo_test.by', '1', true); end $do$;
+insert into kept values ('i9', pg_temp.taxed(351, 'E-9'));
+select is((select count(*) from public.events e where e.type = 'sole_decision' and e.payload ->> 'what' = 'bill_withdrawn'), 0::bigint, 'nobody decided alone so far');
+select is(pg_temp.f(pg_temp.link(1, 1812, 351, 2, pg_temp.k('i9'), 2000), 'answer') || ' ' || pg_temp.withdrawal(pg_temp.k('g8')), 'done 1 true 10000 E-9', 'the only person who decides links their own');
+select is((select string_agg(concat_ws(' ', e.payload ->> 'amount_cents', e.payload ->> 'reference'), ',') from public.events e
+            where e.type = 'sole_decision' and e.payload ->> 'what' = 'bill_withdrawn'), '10000 E-9', 'and that is recorded');
+do $do$ begin perform pg_temp.admins('["approveExpenses", "recordOutgoingPayments", "manageServices"]'); perform set_config('deskilo_test.by', '', true); end $do$;
+
 -- ── the choice of a supplier ────────────────────────────────────────────────────────────────────────────────────────
 select is(public.session_fee_statement_json(pg_temp.st(351, 3)) ->> 'on_confirm', 'generate', 'without a choice the setting of the business holds');
 select is(pg_temp.f(pg_temp.rule(1, 1701, pg_temp.r(502, jsonb_build_object('valid_from', pg_temp.m(12), 'valid_until', pg_temp.m(8), 'fee_on_confirm', 'later'))), 'x'), 'DKO18 on_confirm', 'a choice is one of the two');
-select is(pg_temp.rule(2, 1702, pg_temp.r(502, '{"fee_on_confirm": "await"}')), 'ERR DKN01', 'and needs the right to the fees');
+select is(pg_temp.rule(3, 1702, pg_temp.r(502, '{"fee_on_confirm": "await"}')), 'ERR DKN01', 'and needs the right to the fees');
 do $do$ begin perform pg_temp.rule(1, 1703, pg_temp.r(502, jsonb_build_object('valid_from', pg_temp.m(12), 'valid_until', pg_temp.m(8), 'fee_on_confirm', 'await'))); end $do$;
 select is((select string_agg(coalesce(s.fee_on_confirm, '-'), ',' order by s.id) from public.suppliers s where s.workspace_id = pg_temp.u(101)), '-,await', 'it is kept on the supplier of the engagement alone');
 do $do$ begin perform pg_temp.propose(1, 1710, 352, 8); end $do$;
