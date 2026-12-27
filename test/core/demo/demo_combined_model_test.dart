@@ -55,7 +55,15 @@ void main() {
             )
             .single;
     expect(teacher.hoursShared, isTrue);
-    expect(links.classesOf(teacher.subjectId), isNotEmpty);
+    expect(teacher.hoursMissing, isNull);
+    final month = DateTime(f.seededAt.year, f.seededAt.month - 1);
+    final read = await links.hoursOf(DemoSpaceKey.freelancer.id, DemoSpaceKey.practice.id, month, f.seededAt);
+    expect({for (final c in read.single.classes) c.service}, {'Workshop'}, reason: 'the hours of one engagement');
+    expect(
+      {for (final c in links.classesOf(teacher.subjectId)) c.held.service},
+      {'Workshop', 'Evening course'},
+      reason: 'he teaches there under two',
+    );
   });
 
   test(

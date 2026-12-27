@@ -1,0 +1,6 @@
+# restates party_links_v1 (1111, patched by 1437) and party_link_hours_v1 (1111, patched by 1331) from their snapshots
+# (supabase/schema/functions, pg_get_functiondef of the replayed schema). The first keeps what a supplier's link says of taking
+# over by itself, and a teacher's link gains two keys. The second still counts every class a teacher leads as a teacher, now asked
+# of session_given_by. pgTAP 978 (a co-teacher and an organiser), 713 and linked_reads_scope run both.
+party_link_hours_v1@1458
+party_links_v1@1458

@@ -84,29 +84,6 @@ begin
       ('public.document_line_price', $a$from public.price_negotiations n
      where n.workspace_id = p_workspace_id and n.member_id = p_member_id and n.status = 'active' and n.valid_from <= p_on;$a$,
        $b$from public.member_deal_in(p_member_id, p_on) n where n.workspace_id = p_workspace_id;$b$),
-      -- The terms of a member as a card shows them: active is the deal that holds this month, next the one that begins
-      -- after it. A confirmed deal with none before it is given as active, with the day it begins, as before.
-      ('public.member_price_negotiation', $a$  v_me public.members;$a$, $b$  v_me public.members;
-  v_now public.price_negotiations;
-  v_next public.price_negotiations;$b$),
-      ('public.member_price_negotiation', $a$  return jsonb_build_object($a$,
-       $b$  v_now := public.member_deal_in(p_member_id, public.workspace_today(v_member.workspace_id));
-  -- the first deal to begin that holds in its own first month: one that a later decision replaced never begins
-  select n.* into v_next from public.price_negotiations n
-   where n.member_id = p_member_id and n.status in ('active', 'superseded')
-     and n.valid_from > date_trunc('month', public.workspace_today(v_member.workspace_id))::date
-     and (public.member_deal_in(p_member_id, (n.valid_from + make_interval(months => 1, days => -1))::date)).id = n.id
-   order by n.valid_from limit 1;
-  if v_now.id is null then
-    v_now := v_next;
-    v_next := null;
-  end if;
-  return jsonb_build_object($b$),
-      ('public.member_price_negotiation', $a$'active', (select to_jsonb(n) from$a$,
-       $b$'active', (select to_jsonb(n) || jsonb_build_object('status', 'active') from$b$),
-      ('public.member_price_negotiation', $a$where n.member_id = p_member_id and n.status = 'active'),$a$,
-       $b$where n.id = v_now.id),
-    'next', case when v_next.id is not null then to_jsonb(v_next) end,$b$),
       -- What a decision does to a deal. The deal before it is marked as followed and keeps its own months and the day it
       -- was decided. The share of the new deal begins in the first month the deal holds for.
       ('public.apply_negotiation_on_decision', $a$  v_deal public.price_negotiations;$a$, $b$  v_deal public.price_negotiations;
@@ -157,6 +134,53 @@ begin
   end loop;
 end
 $patch$;
+
+-- The terms of a member as a card shows them: active is the deal that holds this month, next the one that begins after it.
+-- A confirmed deal with none before it is given as active, with the day it begins, as before. Stated in full: installations
+-- hold this early function with other line breaks than these files, so no place in it can be named.
+-- restates 0137
+create or replace function public.member_price_negotiation(p_member_id uuid)
+returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
+declare
+  v_member public.members;
+  v_me public.members;
+  v_now public.price_negotiations;
+  v_next public.price_negotiations;
+begin
+  select * into v_member from public.members where id = p_member_id;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
+  if not public.may_view_member_negotiations(p_member_id) then
+    raise exception 'not allowed to see this member''s deal' using errcode = 'DKN01';
+  end if;
+  select * into v_me from public.members
+    where workspace_id = v_member.workspace_id and user_id = auth.uid() and status = 'active';
+  if v_me.id is not null and v_me.id <> v_member.id then
+    insert into public.data_access_log
+      (workspace_id, actor_member_id, subject_member_id, category)
+    values (v_member.workspace_id, v_me.id, v_member.id, 'negotiations');
+  end if;
+  v_now := public.member_deal_in(p_member_id, public.workspace_today(v_member.workspace_id));
+  -- the first deal to begin that holds in its own first month: one that a later decision replaced never begins
+  select n.* into v_next from public.price_negotiations n
+   where n.member_id = p_member_id and n.status in ('active', 'superseded')
+     and n.valid_from > date_trunc('month', public.workspace_today(v_member.workspace_id))::date
+     and (public.member_deal_in(p_member_id, (n.valid_from + make_interval(months => 1, days => -1))::date)).id = n.id
+   order by n.valid_from limit 1;
+  if v_now.id is null then
+    v_now := v_next;
+    v_next := null;
+  end if;
+  return jsonb_build_object(
+    'default', public.default_tariff_of(p_member_id),
+    'active', (select to_jsonb(n) || jsonb_build_object('status', 'active') from public.price_negotiations n
+                where n.id = v_now.id),
+    'next', case when v_next.id is not null then to_jsonb(v_next) end,
+    'pending', (select to_jsonb(n) from public.price_negotiations n
+                 where n.member_id = p_member_id and n.status = 'pending'));
+end;
+$fn$;
+revoke execute on function public.member_price_negotiation(uuid) from public, anon;
+grant execute on function public.member_price_negotiation(uuid) to authenticated;
 
 -- The agreed price of a service or a package for a member, in the deal that holds this month; null without one.
 -- restates 1213
