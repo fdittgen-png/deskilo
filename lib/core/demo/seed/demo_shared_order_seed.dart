@@ -169,9 +169,9 @@ void seedDemoSharedSalesOrders(FakeCustomerOrderRepository orders, DateTime now,
       lines: changed == null ? otherwise : ordered,
       orderedOn: addCalendarDays(today, -o.confirmedDaysAgo),
       extras: (requestedOn: changed == null ? later : wanted, buyerReference: '', notes: ''),
-      // its delivery is of yesterday: the order was confirmed before it
-      confirmedAt: o.shipped == null ? null : addCalendarDays(now, -o.confirmedDaysAgo),
     );
+    // its delivery is of yesterday: the history has the order confirmed before it
+    if (o.shipped != null) orders.seedConfirmedAtLast(demoFreelancerSpaceId, addCalendarDays(now, -o.confirmedDaysAgo));
     if (o.shipsOn(now) case final day?) orders.seedShipDayLast(demoFreelancerSpaceId, day);
     if (changed == null) continue;
     orders.seedAmendedLast(

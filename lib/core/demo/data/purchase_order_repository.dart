@@ -184,7 +184,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     if (!const {PurchaseOrderState.sent, PurchaseOrderState.partlyReceived}.contains(orders[i].state)) return;
     orders[i] = _with(
       orders[i],
-      ships: (on: day),
+      days: (wanted: orders[i].expectedOn, ships: day, told: true),
       lines: [for (final l in orders[i].lines) _lineWith(l, ships: (on: lines[l.lineNo]))],
     );
   }
@@ -219,7 +219,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     orders[i] = _with(
       o,
       lines: lines,
-      expectedOn: () => expectedOn,
+      days: (wanted: expectedOn, ships: o.sellerShipsOn, told: false),
       state: switch (o.state) {
         PurchaseOrderState.draft => PurchaseOrderState.draft,
         _ when lines.every((l) => l.receivedQuantity >= l.ordered) => PurchaseOrderState.received,
@@ -228,15 +228,14 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     );
   }
 
-  /// [o] with what is given here in place of its own, as its next revision; the days the seller [ships] on move none.
+  /// [o] with what is given here in place of its own, as its next revision; [days] that the seller told are none.
   PurchaseOrder _with(
     PurchaseOrder o, {
-    ({DateTime? on})? ships,
+    ({DateTime? wanted, DateTime? ships, bool told})? days,
     PurchaseOrderState? state,
     ({DateTime at, String via})? sent,
     String? reason,
     List<PurchaseOrderLine>? lines,
-    DateTime? Function()? expectedOn,
   }) => PurchaseOrder(
     id: o.id,
     reference: o.reference,
@@ -244,10 +243,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     supplierName: o.supplierName,
     state: state ?? o.state,
     currency: o.currency,
-    revision: ships == null ? o.revision + 1 : o.revision,
+    revision: days?.told ?? false ? o.revision : o.revision + 1,
     lines: lines ?? o.lines,
-    expectedOn: expectedOn == null ? o.expectedOn : expectedOn(),
-    sellerShipsOn: ships == null ? o.sellerShipsOn : ships.on,
+    expectedOn: days == null ? o.expectedOn : days.wanted,
+    sellerShipsOn: days == null ? o.sellerShipsOn : days.ships,
     note: o.note,
     recipientEmail: o.recipientEmail,
     sentAt: sent?.at ?? o.sentAt,

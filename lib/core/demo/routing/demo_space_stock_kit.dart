@@ -32,7 +32,7 @@ import '../data/demo_unit_conversions.dart';
 import '../data/demo_workspace_units.dart';
 import '../data/money/demo_consumed_goods.dart';
 import '../data/money/demo_delivery_store.dart';
-import '../data/money/demo_goods_delivery.dart' show demoGoodsDeliveryOf;
+import '../data/money/demo_goods_delivery.dart' show DemoGoodsDelivery, demoGoodsDeliveryOf;
 import '../demo_fixture.dart';
 import '../demo_space_orders.dart'
     show demoCustomerCodes, demoCustomerOrders, demoPromisedGoods, seedDemoOrderDelivery;
@@ -214,15 +214,8 @@ class DemoStock {
       itemsOfGroup: (item, group) async =>
           (await itemGroups.effective(id, item)).groupId == group,
     )).expiresOn;
-    final deliveries = demoGoodsDeliveryOf(money, () => ledger, now)
-      ..store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf)
-      ..orderBehind = (invoiceId) => demoCustomerOrders(fixture, key).orderInvoicedAs(id, invoiceId);
-    // what a credit note or a return brings back is said on the delivery it left with, to a linked customer too
-    ledger
-      ..deliveriesOf = ((invoiceId) => [
-        for (final d in deliveries.shippedOf({invoiceId, ?deliveries.orderBehind(invoiceId)})) d.delivery.id,
-      ])
-      ..onBack = () async => demoCustomerOrders(fixture, key).onShipped?.call(id);
+    final store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
+    _saysBack(fixture, key, demoGoodsDeliveryOf(money, () => ledger, now)..store = store);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
         (key == DemoSpaceKey.home
@@ -241,6 +234,17 @@ class DemoStock {
               money.onConsumedGoods = (c) => unawaited(take(c));
             });
     demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
+  }
+
+  /// Has what a credit note or a return brings back said on the one of the [deliveries] it left with, to a linked customer
+  /// of the business [key] too.
+  void _saysBack(DemoFixture fixture, DemoSpaceKey key, DemoGoodsDelivery deliveries) {
+    deliveries.orderBehind = (invoiceId) => demoCustomerOrders(fixture, key).orderInvoicedAs(id, invoiceId);
+    ledger
+      ..deliveriesOf = ((invoiceId) => [
+        for (final d in deliveries.shippedOf({invoiceId, ?deliveries.orderBehind(invoiceId)})) d.delivery.id,
+      ])
+      ..onBack = () async => demoCustomerOrders(fixture, key).onShipped?.call(id);
   }
 
   /// Who looks at this business now: whose rights and settings its rules follow.

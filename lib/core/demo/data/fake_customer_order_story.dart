@@ -18,24 +18,23 @@ class DemoOrderStory {
   final DateTime Function() _clock;
   final Map<String, List<Map<String, Object?>>> _byOrder = {};
 
-  /// Notes that [kind] (an order event kind, by its name) happened to [orderId] now or [at] a moment, with what that
-  /// kind carries and the person [by] who did it, when the Demo knows them.
-  void note(
-    String orderId,
-    Enum kind, {
-    int? revision,
-    String? reason,
-    String? invoiceNumber,
-    DemoOrderActor? by,
-    DateTime? at,
-  }) =>
-      _add(orderId, kind, at ?? _clock(), {
+  /// Notes that [kind] (an order event kind, by its name) happened to [orderId] now, with what that kind carries and
+  /// the person [by] who did it, when the Demo knows them.
+  void note(String orderId, Enum kind, {int? revision, String? reason, String? invoiceNumber, DemoOrderActor? by}) =>
+      _add(orderId, kind, _clock(), {
         'member_id': ?by?.memberId,
         'actor': ?by?.name,
         'revision': ?revision,
         'reason': ?reason,
         'invoice_number': ?invoiceNumber,
       });
+
+  /// Dates all that is noted of the seeded order [orderId] so far to [at], a moment before the Demo opened.
+  void datedBack(String orderId, DateTime at) {
+    for (final event in _byOrder[orderId] ?? const <Map<String, Object?>>[]) {
+      event['at'] = at.toUtc().toIso8601String();
+    }
+  }
 
   /// Notes that the delivery [id] of [orderId] was made or its carrier said ([kind]), [at] a moment or now.
   void noteDelivery(String orderId, Enum kind, String id, {DateTime? at}) =>
