@@ -670,8 +670,9 @@ const _overPatchCeiling = <String, int>{
   // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1361
   // adds six figures the same way, for the same app; 1367 the five on the classes held, with the second right a
   // teacher's figure asks for, which that app too has to see as a refusal of the batch; 1370 the three amounts of the
-  // classes, asked and refused the same way.
-  'bi_query_batch_v1': 6,
+  // classes, asked and refused the same way; 1442 the hours and the margin of the projects, for the same app, which has
+  // to see a missing right as the refusal of the batch.
+  'bi_query_batch_v1': 7,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
   'delete_plan_object': 3,
