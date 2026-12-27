@@ -116,6 +116,19 @@ begin
 end;
 $fn$;
 
+-- A place of place_path in one row: its names from the site down, and whether this member sees it. The plan shows a room and its
+-- floor to whoever they are open to, and a site to everybody of the business. No row for a place the business does not have.
+create function public.place_path_seen(p_workspace_id uuid, p_member_id uuid, p_kind text, p_id uuid, out names jsonb, out seen boolean)
+returns setof record language sql stable security definer set search_path = '' as $fn$
+  select x.names, public.place_visible_to(p_member_id, x.office_id, x.level_id)
+    from (select jsonb_agg(p.name order by p.depth) as names,
+                 (array_agg(p.id) filter (where p.kind = 'office'))[1] as office_id,
+                 (array_agg(p.id) filter (where p.kind = 'level'))[1] as level_id
+            from public.place_path(p_workspace_id, p_kind, p_id, null) p
+          having count(*) > 0) x
+$fn$;
+revoke execute on function public.place_path_seen(uuid, uuid, text, uuid) from public, anon, authenticated;
+
 -- ── where a storage place stands ────────────────────────────────────────────────────────────────────────
 
 alter table public.stock_locations
@@ -132,16 +145,21 @@ comment on column public.stock_locations.stands_kind is
 select public.ensure_system_columns('stock_locations');
 
 -- Keeps where a storage place stands as p_place says it: absent leaves it, null takes it away. A site is only for a storage place
--- that is in no other, and one with a site that is put into another has to give it up in the same save.
+-- that is in no other, and one with a site that is put into another has to give it up in the same save. A new link names a place
+-- the caller sees; any other is unknown. A link that stays as it is is not judged.
 create function public.stock_location_stand_save(p_workspace_id uuid, p_location_id uuid, p_place jsonb)
 returns void language plpgsql security definer set search_path = '' as $fn$
 declare
   v_kind text;
   v_id uuid;
+  v_old_kind text;
+  v_old_id uuid;
   v_parent uuid;
 begin
-  select l.stands_kind, l.stands_id, l.parent_id into v_kind, v_id, v_parent
+  select l.stands_kind, l.stands_id, l.parent_id into v_old_kind, v_old_id, v_parent
     from public.stock_locations l where l.id = p_location_id and l.workspace_id = p_workspace_id;
+  v_kind := v_old_kind;
+  v_id := v_old_id;
   if p_place ? 'stands_kind' or p_place ? 'stands_id' then
     v_kind := nullif(p_place ->> 'stands_kind', '');
     v_id := public.stock_config_uuid(p_place, 'stands_id', 'stands_id');
@@ -150,7 +168,10 @@ begin
     if v_kind not in ('site', 'level', 'office', 'desk', 'seat') then
       perform public.stock_config_refuse('stands_kind', 'stands_kind_unknown');
     end if;
-    if v_id is not null and not exists (select 1 from public.place_path(p_workspace_id, v_kind, v_id, null) p where p.id = v_id) then
+    if v_id is not null and (v_kind, v_id) is distinct from (v_old_kind, v_old_id) and not exists (
+         select 1 from public.place_path_seen(p_workspace_id, (select m.id from public.members m
+                  where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active'), v_kind, v_id) p
+          where p.seen) then
       perform public.stock_config_refuse('stands_id', 'stands_unknown');
     end if;
   end if;
@@ -158,7 +179,7 @@ begin
     perform public.stock_config_refuse('stands_id', 'stands_site_inside');
   end if;
   update public.stock_locations l set stands_kind = v_kind, stands_id = v_id
-   where l.id = p_location_id and (l.stands_kind, l.stands_id) is distinct from (v_kind, v_id);
+   where l.id = p_location_id and (v_kind, v_id) is distinct from (v_old_kind, v_old_id);
 end;
 $fn$;
 revoke execute on function public.stock_location_stand_save(uuid, uuid, jsonb) from public, anon, authenticated;
@@ -191,23 +212,29 @@ $fn$;
 revoke execute on function public.stock_place_stands(uuid) from public, anon, authenticated;
 
 -- Every storage place that stands somewhere, for whoever reads the storage places: the place of the plan or the site, its names
--- from the site down, and the storage place that says so, itself or one around it.
+-- from the site down, and the storage place that says so, itself or one around it. A storage place names where it stands to
+-- whoever sees that place; to others it says hidden, without the kind, the id and the names.
 create function public.stock_places_standing_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
+declare
+  v_me uuid;
 begin
   perform public.stock_page_reader(p_workspace_id, 1);
+  select m.id into v_me from public.members m
+   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   return coalesce((
     with stands as materialized (
       select l.id as place_id, s.kind, s.id, s.given_by
         from public.stock_locations l cross join lateral public.stock_place_stands(l.id) s
        where l.workspace_id = p_workspace_id
     ), names as materialized (
-      -- each place of the plan is looked up once, however much is kept there
-      select d.kind, d.id, x.names from (select distinct s.kind, s.id from stands s) d
-        cross join lateral (select jsonb_agg(p.name order by p.depth) as names
-                              from public.place_path(p_workspace_id, d.kind, d.id, null) p) x
+      -- each place of the plan is looked up and judged once, however much is kept there
+      select d.kind, d.id, x.names, x.seen from (select distinct s.kind, s.id from stands s) d
+        cross join lateral public.place_path_seen(p_workspace_id, v_me, d.kind, d.id) x
     )
-    select jsonb_agg(jsonb_build_object('place_id', s.place_id, 'kind', s.kind, 'id', s.id, 'names', n.names, 'given_by', s.given_by)
+    select jsonb_agg(jsonb_build_object('place_id', s.place_id, 'given_by', s.given_by)
+                     || case when n.seen then jsonb_build_object('kind', s.kind, 'id', s.id, 'names', n.names)
+                             else jsonb_build_object('hidden', true) end
                      order by s.place_id)
       from stands s join names n on n.kind = s.kind and n.id = s.id), '[]'::jsonb);
 end;

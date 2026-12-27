@@ -5,7 +5,7 @@
 -- says where it stands: every refusal of the link, what a shelf takes from the place around it, what goes with a deleted room,
 -- and that no stock, transfer or selling place changes by it.
 begin;
-select plan(62);
+select plan(81);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0056' || lpad(n::text, 8, '0'))::uuid;
@@ -33,21 +33,25 @@ end $$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(i), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'u' || i || '@one-place.test', '', now(), now(), now()
-  from generate_series(1, 3) i;
+  from generate_series(1, 6) i;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags)
 select pg_temp.u(9 + n), 'One place ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev',
        '{"services": true, "sessions": true, "stockManagement": true, "meetingRooms": true, "parking": true, "customRoles": true}'::jsonb
   from generate_series(1, 2) n;
--- 1 owns both businesses, 2 reads the stock of the first, 3 is a member without a right
+-- 1 owns both businesses, 2 reads the stock of the first, 3 is a member without a right; 4 and 5 keep the stock, 4 is one the
+-- hired room is open to; 6 reads the stock and manages the sites
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status)
-select pg_temp.u(20 + i), pg_temp.u(10), pg_temp.u(i), i = 1, i = 1, 'active' from generate_series(1, 3) i;
+select pg_temp.u(20 + i), pg_temp.u(10), pg_temp.u(i), i = 1, i = 1, 'active' from generate_series(1, 6) i;
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status)
 values (pg_temp.u(29), pg_temp.u(11), pg_temp.u(1), true, true, 'active');
 do $seed$
-declare r uuid;
+declare r uuid; x record;
 begin
-  insert into public.workspace_roles (workspace_id, key, permissions) values (pg_temp.u(10), 'stockreader', array['viewStock']) returning id into r;
-  insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(10), r, pg_temp.u(22));
+  for x in select * from (values (2, array['viewStock']), (4, array['viewStock', 'manageStock']), (5, array['viewStock', 'manageStock']),
+                                 (6, array['viewStock', 'manageSites'])) v(who, rights) loop
+    insert into public.workspace_roles (workspace_id, key, permissions) values (pg_temp.u(10), 'stock' || x.who, x.rights) returning id into r;
+    insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(10), r, pg_temp.u(20 + x.who));
+  end loop;
   if (public.default_site(pg_temp.u(10))).id is null then
     insert into public.sites (workspace_id, name, is_default) values (pg_temp.u(10), 'Main', true);
   end if;
@@ -76,6 +80,15 @@ insert into public.seats (id, workspace_id, desk_id, name, x, y, resource_kind, 
   (pg_temp.u(71), pg_temp.u(10), pg_temp.u(61), 'Chair', 1, 1, 'seat', null), (pg_temp.u(72), pg_temp.u(10), pg_temp.u(61), 'Meeting', 3, 1, 'room', null),
   (pg_temp.u(73), pg_temp.u(10), pg_temp.u(62), 'Next door', 21, 1, 'seat', null), (pg_temp.u(74), pg_temp.u(10), pg_temp.u(63), 'Slot', 41, 1, 'parking', 'standard'),
   (pg_temp.u(75), pg_temp.u(10), pg_temp.u(64), 'High', 1, 1, 'seat', null), (pg_temp.u(79), pg_temp.u(11), pg_temp.u(69), 'Far meeting', 1, 1, 'room', null);
+
+-- Annexe is a floor of somebody else at Quai; its room Hired is open to member 4 alone
+insert into public.levels (id, workspace_id, name, site_id, kind) values (pg_temp.u(44), pg_temp.u(10), 'Annexe', pg_temp.u(31), 'external');
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values (pg_temp.u(55), pg_temp.u(10), pg_temp.u(44), 'Hired', 0, 0, 10, 10);
+insert into public.desks (id, workspace_id, office_id, name, x, y, w, h) values (pg_temp.u(65), pg_temp.u(10), pg_temp.u(55), 'Hired table', 1, 1, 4, 2);
+insert into public.suppliers (id, workspace_id, supplier_number, name, status) values (pg_temp.u(95), pg_temp.u(10), '1', 'Lessor', 'active');
+insert into public.room_rentals (id, workspace_id, office_id, supplier_id, available_from, currency, status)
+values (pg_temp.u(96), pg_temp.u(10), pg_temp.u(55), pg_temp.u(95), current_date - 30, 'EUR', 'active');
+insert into public.room_rental_audience (workspace_id, rental_id, member_id) values (pg_temp.u(10), pg_temp.u(96), pg_temp.u(24));
 
 -- ── a class room that is a meeting room ─────────────────────────────────────────────────────────────────
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery)
@@ -318,6 +331,36 @@ select is(pg_temp.reads(2, 103), 'office ["Quai", "Ground", "Studio"] 102', 'and
 select is((select (b.balances, b.movements, b.tills) is not distinct from
                   ((select jsonb_agg(x order by x::text) from public.stock_balances x), (select jsonb_agg(x order by x::text) from public.stock_movements x),
                    (select jsonb_agg(x order by x::text) from public.counter_tills x)) from before_links b), true, 'no stock, no transfer and no selling place changed');
+
+-- a storage place names where it stands to whoever sees that place
+insert into public.stock_locations (id, workspace_id, parent_id, kind, code, name) values
+  (pg_temp.u(104), pg_temp.u(10), pg_temp.u(101), 'zone', 'H', 'Niche'), (pg_temp.u(105), pg_temp.u(10), pg_temp.u(104), 'aisle', 'I', 'Inner'),
+  (pg_temp.u(106), pg_temp.u(10), pg_temp.u(101), 'zone', 'F', 'Rack'), (pg_temp.u(107), pg_temp.u(10), pg_temp.u(101), 'zone', 'T', 'Drawer');
+select is(array[pg_temp.link(1, 104, pg_temp.stands('office', 55)), pg_temp.link(1, 106, pg_temp.stands('level', 44)),
+                pg_temp.link(1, 107, pg_temp.stands('desk', 65))], array['ok', 'ok', 'ok'], 'the owner links to the hired room, its floor and its table');
+create function pg_temp.standing(p_who int) returns text language sql as $$
+  select pg_temp.run_as(p_who, format('select public.stock_places_standing_v1(%L)::text', pg_temp.u(10)));
+$$;
+create function pg_temp.row_of(p_who int, n int) returns jsonb language sql as $$
+  select x from jsonb_array_elements(pg_temp.standing(p_who)::jsonb) x where x ->> 'place_id' = pg_temp.u(n)::text;
+$$;
+select is(pg_temp.row_of(2, n), jsonb_build_object('place_id', pg_temp.u(n), 'given_by', pg_temp.u(g), 'hidden', true),
+          'a member the hired room is not open to reads only that ' || n || ' stands somewhere')
+  from (values (104, 104), (105, 104), (106, 106), (107, 107)) v(n, g);
+select is(pg_temp.standing(2) ~ ('Hired|Annexe|' || pg_temp.u(55) || '|' || pg_temp.u(44) || '|' || pg_temp.u(65)), false,
+          'neither the name nor the id of the hidden places stands anywhere in the answer');
+select is(pg_temp.reads(2, 102), 'office ["Quai", "Ground", "Studio"] 102', 'and what is open to all is named beside it');
+select is(array[pg_temp.reads(who, 105), pg_temp.reads(who, 106)], array['office ["Quai", "Annexe", "Hired"] 104', 'level ["Quai", "Annexe"] 106'], who_is)
+  from (values (4, 'a member the hired room is open to reads its name'), (6, 'and so does one who manages the sites')) v(who, who_is);
+select is(pg_temp.link(5, 103, pg_temp.stands(k, n)), 'ERR DKG11 stands_id stands_unknown', 'who does not see the ' || k || ' links nothing to it')
+  from (values ('office', 55), ('desk', 65), ('level', 44)) v(k, n);
+select is(pg_temp.link(4, 103, pg_temp.stands('office', 55)), 'ok', 'who sees it does');
+select is(pg_temp.link(5, 104, '{"name": "Deep niche"}'), 'ok', 'another field of a place with a hidden link is saved');
+select is(pg_temp.kept(104), 'office 55', 'and the link stays');
+select is(pg_temp.link(5, 104, pg_temp.stands('office', 55)), 'ok', 'a link that stays as it is is not refused');
+select is(pg_temp.link(5, 104, pg_temp.stands('office', 51)), 'ok', 'another place may be chosen');
+select is(pg_temp.link(5, 104, pg_temp.stands('office', 55)), 'ERR DKG11 stands_id stands_unknown', 'and then the hidden one is as one that does not exist');
+select is(pg_temp.link(1, 103, '{"stands_kind": null, "stands_id": null}'), 'ok', 'the shelf says nothing again');
 
 delete from public.offices where id = pg_temp.u(52);
 select is(pg_temp.kept(102), 'office 51', 'another room that goes takes nothing with it');
