@@ -4181,6 +4181,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLinesDone(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString',
+      one: '$countString',
+    );
+    return 'Traités ($_temp0)';
+  }
+
+  @override
   String get bankMarkAmount => 'montant égal';
 
   @override
@@ -5117,6 +5132,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankUnmatchTitle => 'Annuler ce rapprochement avec la facture ?';
+
+  @override
+  String get bankWorkCompleted => 'Relevés terminés';
+
+  @override
+  String bankWorkNext(String statement, int open) {
+    final intl.NumberFormat openNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String openString = openNumberFormat.format(open);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$openString à traiter',
+      one: '$openString à traiter',
+    );
+    return 'Suivant : $statement, $_temp0';
+  }
+
+  @override
+  String get bankWorkNone => 'Il ne reste rien à rapprocher.';
+
+  @override
+  String get bankWorkStatementDone =>
+      'Il ne reste rien à rapprocher dans ce relevé.';
 
   @override
   String get baseRoleNote =>
@@ -8072,6 +8113,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ceci ne ressemble pas à une adresse e-mail.';
 
   @override
+  String get billingCustomerErased =>
+      'Les données de cette personne ont été effacées à son départ. Elle ne peut pas être gardée comme client.';
+
+  @override
   String get billingCustomerGone =>
       'Ce client n\'est plus l\'un des vôtres. Rien n\'a été enregistré.';
 
@@ -8247,6 +8292,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get billingCustomerStale =>
       'Ce client a changé depuis son ouverture. Fermez-le et rouvrez-le ; rien n\'a été enregistré.';
+
+  @override
+  String get billingCustomerStillMember =>
+      'Cette personne est encore membre. Vous pourrez la garder comme client une fois qu\'elle sera partie.';
 
   @override
   String get billingCustomerStreet => 'Rue et numéro';
@@ -59909,9 +59958,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupEmployeesRoles => 'Ouvrir les rôles';
-
-  @override
-  String get setupFirstGoalBooking => 'Prenez la première réservation';
 
   @override
   String setupFirstGoalCount(int done, int total) {

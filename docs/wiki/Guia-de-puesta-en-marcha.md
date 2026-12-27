@@ -61,7 +61,7 @@ En este capítulo:
 
 **Público:** Propietario · Copropietario
 
-Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta decide también su [primer objetivo](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
+Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta sugiere también su [primer objetivo](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación); puede elegir otro.
 
 <!-- image: setup-kind-choose -->
 

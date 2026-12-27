@@ -37,6 +37,8 @@
   "billingCustomerNotAllowed": "No puede gestionar clientes facturados aquí. No se guardó nada.",
   "billingCustomerMemberArchived": "Este cliente está archivado. Recupérelo primero y luego hágalo miembro.",
   "billingCustomerMemberMetOnce": "Este cliente se añadió para un solo pedido. Consérvelo primero como cliente y luego hágalo miembro.",
+  "billingCustomerStillMember": "Esta persona todavía es miembro. Podrá conservarla como cliente cuando se haya dado de baja.",
+  "billingCustomerErased": "Los datos de esta persona se borraron cuando se dio de baja. No se puede conservar como cliente.",
   "billingCustomerMemberAccessOpen": "Alguien tiene acceso a las facturas de este cliente. Indique primero si ese acceso sigue o termina.",
   "billingCustomerGone": "Este cliente ya no es suyo. No se guardó nada.",
   "billingCustomerSaveFailed": "El cliente no se ha guardado.",

@@ -6135,6 +6135,12 @@ abstract class AppLocalizations {
   /// **'To clarify: {note}'**
   String bankLineToClarify(String note);
 
+  /// Heading above the movements of a bank statement that wait for nobody any more, below those still to do. The placeholder count is how many they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count, plural, one{{count}} other{{count}}})'**
+  String bankLinesDone(int count);
+
   /// Why an invoice fits, inside a list of reasons.
   ///
   /// In en, this message translates to:
@@ -7442,6 +7448,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo this match?'**
   String get bankUnmatchTitle;
+
+  /// Bank statements page opened to match what is left: heading of the statements in which nothing is to do, below those with work.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed statements'**
+  String get bankWorkCompleted;
+
+  /// Button above the movements of a statement in which nothing is left: opens the next statement with work. The placeholder statement is its account and its days, open how many of its movements are to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {statement}, {open, plural, one{{open} to do} other{{open} to do}}'**
+  String bankWorkNext(String statement, int open);
+
+  /// Bank statements page opened to match what is left: no movement of any statement waits for a person any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to match.'**
+  String get bankWorkNone;
+
+  /// Bank statements page, above the movements of a statement: none of them waits any more, but another statement may still have some.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to match in this statement.'**
+  String get bankWorkStatementDone;
 
   /// the mandatory base role
   ///
@@ -11845,6 +11875,12 @@ abstract class AppLocalizations {
   /// **'This does not look like an e-mail address.'**
   String get billingCustomerEmailInvalid;
 
+  /// Why somebody who left was not kept as a customer: their data were erased with the membership.
+  ///
+  /// In en, this message translates to:
+  /// **'This person had their data erased when they left. They cannot be kept as a customer.'**
+  String get billingCustomerErased;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -12132,6 +12168,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This customer changed since you opened it. Close it and open it again; nothing was saved.'**
   String get billingCustomerStale;
+
+  /// Why somebody was not kept as a customer: they have not left as a member yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is still a member. They can be kept as a customer once they have left.'**
+  String get billingCustomerStillMember;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -90829,12 +90871,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the roles'**
   String get setupEmployeesRoles;
-
-  /// Heading of the setup guide while nobody has booked a place, a class or an appointment yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Take the first booking'**
-  String get setupFirstGoalBooking;
 
   /// The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]
   ///

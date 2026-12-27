@@ -55,7 +55,6 @@ const _attentionTables = {
   'invoicing': {'ledger_entries'},
   // a rental made, cancelled, or taken by an invoice
   'rentals': {'reservations', 'invoices'},
-  'reversals': {'payment_intents'},
   // an absence is approved as an event; a session given to somebody else is read again with What needs you itself
   'openSessions': {'events'},
   // a place paid and a line matched are both booked as an entry

@@ -1647,6 +1647,7 @@
   "bankLineSetAside": "Beiseitegelegt: {kind}",
   "bankLineSuggested": "Vorschlag: {number} ({why})",
   "bankLineToClarify": "Zu klären: {note}",
+  "bankLinesDone": "Erledigt ({count, plural, one{{count}} other{{count}}})",
   "bankMarkAmount": "Betrag gleich",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2199,6 +2200,10 @@
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
   },
+  "bankWorkCompleted": "Erledigte Auszüge",
+  "bankWorkNext": "Weiter: {statement}, {open, plural, one{{open} offen} other{{open} offen}}",
+  "bankWorkNone": "Es ist nichts mehr zuzuordnen.",
+  "bankWorkStatementDone": "In diesem Auszug ist nichts mehr zuzuordnen.",
   "baseRoleNote": "Jede Person hat genau eine Basisrolle: Benutzer, Administrator, Mit-Eigentümer oder Eigentümer. Weitere Rollen kommen hinzu; keine nimmt etwas weg.",
   "@baseRoleNote": {
     "description": "the mandatory base role"
@@ -4263,6 +4268,7 @@
   "billingCustomerEditTitle": "Rechnungskunden bearbeiten",
   "billingCustomerEmail": "E-Mail für Rechnungen",
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
+  "billingCustomerErased": "Die Daten dieser Person wurden beim Austritt gelöscht. Sie kann nicht als Kunde behalten werden.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
   "billingCustomerGroup": "Kundengruppe",
   "billingCustomerGroupArchived": "{name} (archiviert)",
@@ -4311,6 +4317,7 @@
   "billingCustomerPhone": "Telefon",
   "billingCustomerSaveFailed": "Der Kunde wurde nicht gespeichert.",
   "billingCustomerStale": "Dieser Kunde wurde seit dem Öffnen geändert. Schließen Sie ihn und öffnen Sie ihn erneut; nichts wurde gespeichert.",
+  "billingCustomerStillMember": "Diese Person ist noch Mitglied. Sie kann als Kunde behalten werden, sobald sie ausgetreten ist.",
   "billingCustomerStreet": "Straße und Hausnummer",
   "billingCustomerUnarchive": "Zurückholen",
   "billingCustomerUnstated": "Nicht angegeben",
@@ -31092,7 +31099,6 @@
   "setupEmployeesNoRight": "Sie haben noch keines der beiden Rechte. Die Seite der Beschäftigten öffnet sich, sobald Ihre Rolle eines davon hat.",
   "setupEmployeesOpen": "Beschäftigte öffnen",
   "setupEmployeesRoles": "Rollen öffnen",
-  "setupFirstGoalBooking": "Nehmen Sie die erste Buchung an",
   "setupFirstGoalCount": "{done} von {total} erledigt",
   "setupFirstGoalFee": "Berechnen Sie den ersten Mitgliedsbeitrag",
   "setupFirstGoalInvoice": "Verschicken Sie Ihre erste Rechnung",
