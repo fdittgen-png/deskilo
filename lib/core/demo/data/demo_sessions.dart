@@ -1374,8 +1374,26 @@ class DemoSessionBooking implements SessionBookingPort {
       off ? _callOff(session.id) : calledOff.remove(session.id);
       _walked.add(session.id);
     }
+    _bookByName(week);
     gone.forEach(_callOff);
     _tellBooked(week);
+  }
+
+  /// Writes the bookings people have under their own name when the Demo starts, once, as soon as their classes are there;
+  /// these people start with no other classes.
+  void _bookByName(DemoClassWeek week) {
+    for (final MapEntry(key: id, value: c) in demoBookedByName(week.workspaceId, demoDateOf(_now())).entries) {
+      if (!_seeded.add(id) || c == null || _sessions.byId(c.sessionId) == null) continue;
+      _bookings.add((
+        memberId: id,
+        booking: MySessionBooking(
+          id: 'booking-$id',
+          sessionId: c.sessionId,
+          state: SessionBookingState.booked,
+          cancelDeadline: c.startsAt.subtract(const Duration(hours: demoSessionCancelHours)),
+        ),
+      ));
+    }
   }
 
   /// The business no longer holds [sessionId]: who had a place or waited has it no more.

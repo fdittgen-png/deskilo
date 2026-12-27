@@ -64,6 +64,7 @@ import 'demo_space_stores.dart';
 import 'demo_trade_city_space.dart';
 import 'demo_twin_space.dart';
 import 'seed/demo_attempt_notice_seed.dart';
+import 'seed/demo_billing_customer_seed.dart' show demoBillingCustomerIds;
 import 'seed/demo_booking_seed.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_city_people_seed.dart';
@@ -90,6 +91,7 @@ import 'seed/demo_space_seed.dart';
 import 'seed/demo_stock_low_seed.dart';
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_twin_seed.dart';
+import 'seed/demo_two_records_seed.dart' show seedDemoTwoRecordsInvoice;
 import 'seed/demo_use_case_seeds.dart';
 import 'seed/demo_vat_numbers_seed.dart';
 import 'seed/demo_year_seed.dart';
@@ -240,6 +242,7 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoHistoryMoney(money, today);
     seedDemoMoneyStory(money, today, reservations.reservations);
     seedDemoFrenchReporting(money, DateTime(today.year, today.month - 1, 28));
+    seedDemoTwoRecordsInvoice(money, today);
     seedDemoNewcomers(workspaces, money, reservations, floorPlan, today); // #3674
     seedDemoYearOfResources(reservations, workspaces, today);
     finishDemoMoney(money, today);
@@ -278,7 +281,7 @@ class DemoFixture implements DemoSpaceParts {
       ..kioskName = demoCast[1].name;
     numberDemoMembers(workspaces, money); // #4859 the cast as seeded, each with its member number
     final problems = validateDemoFixture(workspaces: workspaces, plan: floorPlan,
-        reservations: reservations, money: money);
+        reservations: reservations, money: money, customerIds: demoBillingCustomerIds);
     if (problems.isNotEmpty) {
       // Fails closed, and says what is wrong: a session that points at a
       // member or a seat that does not exist looks fine until a screen
