@@ -10,7 +10,6 @@ declare
   v_state text;
   v_detail text;
 begin
-  -- nothing to say: invoiced already, not there in the month, or paused when it began
   if public.billing_month_done(p_member_id, p_period, p_kind)
      or not public.billing_month_owed(p_member_id, p_period, p_kind) then
     return false;

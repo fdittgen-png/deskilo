@@ -17,6 +17,6 @@ AS $function$
                           where d.day >= t.first order by d.day, d.at, d.seq limit 1),
                         m.status) in ('active', 'paused'))
       from public.members m,
-           lateral (select date_trunc('month', p_day)::date as first, (date_trunc('month', p_day) + interval '1 month')::date as next) t
+           lateral (select date_trunc('month', p_day)::date as first, (date_trunc('month', p_day) + make_interval(months => 1))::date as next) t
      where m.id = p_member_id), false)
 $function$

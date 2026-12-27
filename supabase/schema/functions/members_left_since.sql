@@ -13,5 +13,5 @@ AS $function$
   -- a day wider than the calendar of any business: whether they were there in a month is asked for each
   select d.member_id from public.client_record_disposals d
    where d.workspace_id = p_workspace_id and d.record_id is null and d.cause = 'membership_erasure'
-     and d.disposed_at >= p_day - interval '1 day'
+     and d.disposed_at >= p_day - make_interval(days => 1)
 $function$

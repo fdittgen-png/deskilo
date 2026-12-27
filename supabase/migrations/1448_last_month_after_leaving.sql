@@ -10,6 +10,7 @@
 --     For somebody active or paused nothing changes. Fee and terms are those of the first day of the month, for the whole month.
 --   * A month that began after the last day has no fee any more in the statement of somebody who left.
 --   * The run takes in who left since the first day of the last month, for the months it still owes.
+--   * An invoice after an erased membership uses the details the business kept, never the person's profile.
 --   * What the run cannot issue is kept with its reason, also when the member's own state is the reason, and it stays in the list
 --     when the person leaves, until the month is issued or over.
 
@@ -58,7 +59,7 @@ returns boolean language sql stable security definer set search_path = public as
                           where d.day >= t.first order by d.day, d.at, d.seq limit 1),
                         m.status) in ('active', 'paused'))
       from public.members m,
-           lateral (select date_trunc('month', p_day)::date as first, (date_trunc('month', p_day) + interval '1 month')::date as next) t
+           lateral (select date_trunc('month', p_day)::date as first, (date_trunc('month', p_day) + make_interval(months => 1))::date as next) t
      where m.id = p_member_id), false)
 $function$;
 revoke execute on function public.member_there_in_month(uuid, date) from public, anon, authenticated;
@@ -88,7 +89,7 @@ returns setof uuid language sql stable security definer set search_path = public
   -- a day wider than the calendar of any business: whether they were there in a month is asked for each
   select d.member_id from public.client_record_disposals d
    where d.workspace_id = p_workspace_id and d.record_id is null and d.cause = 'membership_erasure'
-     and d.disposed_at >= p_day - interval '1 day'
+     and d.disposed_at >= p_day - make_interval(days => 1)
 $function$;
 revoke execute on function public.members_left_since(uuid, date) from public, anon, authenticated;
 comment on function public.members_left_since(uuid, date) is 'Who left a business since a day, by a recorded leaving or an erasure';
@@ -96,6 +97,7 @@ comment on function public.members_left_since(uuid, date) is 'Who left a busines
 -- ── 2. the terms of the last month stay what they were ───────────────────────────────────────────────────────────────
 -- Whether a member is paused on a day. For somebody who left, the day of leaving is a day they were there: the leaving itself, and
 -- a wish to come back asked on that day, do not hide the pause they left from.
+-- restates 0766
 create or replace function public.member_paused_on(p_member_id uuid, p_day date, p_current text)
 returns boolean language sql stable security definer set search_path = public as $function$
   select coalesce(
@@ -113,6 +115,7 @@ returns boolean language sql stable security definer set search_path = public as
       order by c.due_on, c.released_at, c.seq limit 1),
     p_current) = 'paused'
 $function$;
+revoke execute on function public.member_paused_on(uuid, date, text) from public, anon, authenticated;
 
 create or replace function pg_temp.patch(p_function regprocedure, p_old text, p_new text)
 returns void language plpgsql as $fn$
@@ -141,6 +144,7 @@ select pg_temp.patch('public.members_term_history()',
 -- ── 3. who is invoiced ───────────────────────────────────────────────────────────────────────────────────────────────
 -- Whether the invoice of a month may be written for somebody: active or paused as ever; for somebody who left, or left and asks to
 -- come back, a month they were there in, with the fee unless they were paused on its first day.
+-- restates 0766
 create or replace function public.member_billable_in(p_member_id uuid, p_period text, p_kind text)
 returns boolean language plpgsql stable security definer set search_path = public as $function$
 declare
@@ -160,6 +164,7 @@ begin
   return not public.member_paused_on(p_member_id, to_date(p_period || '-01', 'YYYY-MM-DD'), v_m.status);
 end;
 $function$;
+revoke execute on function public.member_billable_in(uuid, text, text) from public, anon, authenticated;
 
 -- The fee of a month that began after the last day.
 select pg_temp.patch('public.member_statement(uuid,text)',
@@ -189,33 +194,10 @@ revoke execute on function public.billing_month_owed(uuid, text, text) from publ
 comment on function public.billing_month_owed(uuid, text, text) is
   'Whether the run owes somebody the invoice of a month: they were there in it and, for the fee, not paused on its first day';
 
--- Issues one month of one person for the run; what cannot be issued although there is something to invoice is kept with its reason.
-create or replace function public.billing_invoice_try(p_workspace_id uuid, p_member_id uuid, p_period text, p_kind text, p_allow_zero boolean)
-returns boolean language plpgsql security definer set search_path = public as $function$
-declare
-  v_state text;
-  v_detail text;
-begin
-  -- nothing to say: invoiced already, not there in the month, or paused when it began
-  if public.billing_month_done(p_member_id, p_period, p_kind)
-     or not public.billing_month_owed(p_member_id, p_period, p_kind) then
-    return false;
-  end if;
-  if not p_allow_zero and jsonb_array_length(public.invoice_lines_for(p_member_id, p_period, p_kind)) = 0 then
-    delete from public.billing_refusals r
-     where r.workspace_id = p_workspace_id and r.kind = p_kind and r.subject_id = p_member_id and r.period = p_period;
-    return false;
-  end if;
-  perform public.create_invoice(p_workspace_id, p_member_id, p_period, null, false, p_kind, p_allow_zero);
-  return true;
-exception when others then
-  if public.billing_run_collided(sqlstate) then raise; end if;
-  get stacked diagnostics v_state = returned_sqlstate, v_detail = pg_exception_detail;
-  perform public.billing_refusal_keep(p_workspace_id, p_member_id, p_kind, p_member_id, p_period, v_state, v_detail);
-  return false;
-end;
-$function$;
-
+-- The run stays silent about a month that is invoiced already, that has no lines, or that is not owed, and about nothing else.
+select pg_temp.patch('public.billing_invoice_try(uuid,uuid,text,text,boolean)',
+  'or not public.member_billable_in(p_member_id, p_period, p_kind) then',
+  'or not public.billing_month_owed(p_member_id, p_period, p_kind) then');
 select pg_temp.patch('public.billing_refusal_open(public.billing_refusals)',
   'public.member_billable_in(p_refusal.member_id, p_refusal.period, ''subscription'')',
   'public.billing_month_owed(p_refusal.member_id, p_refusal.period, ''subscription'')');
@@ -228,7 +210,7 @@ select pg_temp.patch('public.billing_business_run(uuid)',
   '       where m.workspace_id = p_workspace_id and m.status in (''active'', ''paused'') and not m.is_kiosk
       union all
       -- who left since the last month began; the months they were not there in are left out one by one below
-      select m.id, m.status from public.members_left_since(p_workspace_id, (v_first - interval ''1 month'')::date) l
+      select m.id, m.status from public.members_left_since(p_workspace_id, (v_first - make_interval(months => 1))::date) l
         join public.members m on m.id = l
        where m.workspace_id = p_workspace_id and m.status not in (''active'', ''paused'') and not m.is_kiosk');
 select pg_temp.patch('public.billing_business_run(uuid)', '       order by m.id' || chr(10), '       order by id' || chr(10));
@@ -244,8 +226,45 @@ begin
   return new;
 end;
 $function$;
+revoke execute on function public.billing_refusals_leave_with_member() from public, anon, authenticated;
 comment on function public.billing_refusals_leave_with_member() is
   'Drops what was not issued for the months after a person''s last day; what they still owe stays in the list';
+
+-- ── 5. who the invoice is for ────────────────────────────────────────────────────────────────────────────────────────
+-- Whether a business may no longer read the profile of somebody it has a record of: they erased their membership here and did not
+-- come back. Their profile may still be filled, because they are a member of another business; it is not this one's to read.
+create function public.member_profile_closed(p_member_id uuid)
+returns boolean language sql stable security definer set search_path = public as $function$
+  select exists (select 1 from public.members m
+                  where m.id = p_member_id and m.status not in ('active', 'paused') and public.member_erased(m.id))
+$function$;
+revoke execute on function public.member_profile_closed(uuid) from public, anon, authenticated;
+comment on function public.member_profile_closed(uuid) is
+  'Whether somebody erased their membership here and did not come back: the business reads only the billing record it kept';
+
+-- The buyer of an invoice: the billing record the business kept, else the profile, else the profile the business wrote itself. After
+-- an erased membership only the first of the three is read; without it the invoice is refused for the details that are missing.
+do $buyer$
+declare
+  v_function regprocedure;
+begin
+  foreach v_function in array array[
+    'public.create_invoice(uuid,uuid,text,uuid,boolean,text,boolean,text,text,text)',
+    'public.standalone_invoice_buyer(uuid,uuid)']::regprocedure[] loop
+    perform pg_temp.patch(v_function, 'from public.profiles p where p.id = v_subject.user_id)',
+      'from public.profiles p where p.id = v_subject.user_id and not public.member_profile_closed(v_subject.id))');
+    perform pg_temp.patch(v_function, 'where mi.member_id = v_subject.id)',
+      'where mi.member_id = v_subject.id and not public.member_profile_closed(v_subject.id))');
+  end loop;
+end $buyer$;
+-- the name in the list of what was not issued follows the same rule, else it is the member number
+select pg_temp.patch('public.billing_customer_name(uuid)', 'where p.id = m.user_id)',
+  'where p.id = m.user_id and not public.member_profile_closed(m.id))');
+select pg_temp.patch('public.billing_customer_name(uuid)', 'where mi.member_id = m.id)',
+  'where mi.member_id = m.id and not public.member_profile_closed(m.id))');
+-- the region of the buyer
+select pg_temp.patch('public.member_einvoice_address(uuid)', 'coalesce(nullif(case',
+  'coalesce(nullif(case when public.member_profile_closed(m.id) then null');
 
 notify pgrst, 'reload schema';
 

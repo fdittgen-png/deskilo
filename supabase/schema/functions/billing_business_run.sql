@@ -66,7 +66,7 @@ begin
        where m.workspace_id = p_workspace_id and m.status in ('active', 'paused') and not m.is_kiosk
       union all
       -- who left since the last month began; the months they were not there in are left out one by one below
-      select m.id, m.status from public.members_left_since(p_workspace_id, (v_first - interval '1 month')::date) l
+      select m.id, m.status from public.members_left_since(p_workspace_id, (v_first - make_interval(months => 1))::date) l
         join public.members m on m.id = l
        where m.workspace_id = p_workspace_id and m.status not in ('active', 'paused') and not m.is_kiosk
        order by id

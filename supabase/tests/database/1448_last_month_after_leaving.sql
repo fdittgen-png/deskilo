@@ -6,7 +6,7 @@
 --  * what the run cannot issue is kept with its reason and shown, also for a case nobody thought of;
 --  * an invoice makes no customer, opens no access and reads nothing that was erased. Rolled back.
 begin;
-select plan(46);
+select plan(53);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005658' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -95,11 +95,16 @@ create function pg_temp.looked(p_ws int, p_months int) returns void language sql
   on conflict (workspace_id) do update set looked_through = excluded.looked_through, started_on = excluded.started_on
 $f$;
 do $$ begin
-  perform pg_temp.join_(101, 200 + n, n) from generate_series(1, 28) n;
+  perform pg_temp.join_(101, 200 + n, n) from generate_series(1, 31) n;
   perform pg_temp.join_(102, 300 + n, n) from generate_series(1, 12) n;
-  perform pg_temp.used(200 + n, -1), pg_temp.used(200 + n, 0) from generate_series(2, 28) n;
+  perform pg_temp.used(200 + n, -1), pg_temp.used(200 + n, 0) from generate_series(2, 31) n;
   perform pg_temp.used(300 + n, -1) from generate_series(2, 12) n where n <> 5;
 end $$;
+-- 229 and 230 are members of the other business too: their profile stays filled when they erase the membership here
+do $$ begin perform pg_temp.join_(102, 300 + n, n) from generate_series(29, 30) n; end $$;
+update public.profiles set display_name = 'Elsewhere', first_name = 'Elsewhere', last_name = 'Elsewhere', street = 'Elsewhere Street', city = 'Elsewhere',
+       email = 'elsewhere@example.test', phone = '+33 1 99 99 99 99', legal_id = 'REG-ELSEWHERE'
+ where id in (pg_temp.u(29), pg_temp.u(30), pg_temp.u(31));
 create temp table made as select count(*) as parties from public.billing_parties;
 
 -- ── by hand ──
@@ -245,6 +250,34 @@ select set_config('deskilo.records_joining', '', true);
 select is(pg_temp.there(228) || ' ' || pg_temp.there(215), 'xxxxx. ......',
   'the day of an erasure is the last day; it says nothing about a joined record that was out before');
 select is((select display_name || first_name || street from public.profiles where id = pg_temp.u(28)), '', 'and the profile stays empty');
+insert into public.billing_parties (member_id, workspace_id, first_name, last_name, street, postal_code, city, country_code, legal_id)
+values (pg_temp.u(230), pg_temp.u(101), 'Kept', 'Record', '9 Party Street', '2000', 'Harbour', 'FR', 'REG-KEPT');
+update made set parties = parties + 1;
+create temp table gone_here as select n, pg_temp.run_as(n, format('select public.erase_my_membership(%L)', pg_temp.u(101))) as a from generate_series(29, 31) n;
+-- what of the profile stands in a text
+create function pg_temp.leaks(p_text text) returns text language sql as $f$
+  select coalesce(string_agg(w, ' '), 'nothing') from unnest(array['Elsewhere', 'elsewhere', '99 99', 'REG-ELSEWHERE']) w where p_text like '%' || w || '%'
+$f$;
+create function pg_temp.overview(p_ws int) returns text language sql as $f$
+  select pg_temp.run_as(1, format('select public.billing_run_overview_v1(%L)', pg_temp.u(p_ws)))
+$f$;
+select is((select first_name from public.profiles where id = pg_temp.u(29)) || ' ' || pg_temp.issue(229, -1, 'subscription') || ' ' || pg_temp.issue(229, -1, 'usage'),
+  'Elsewhere ERR DKI01 buyer_name,buyer_address,buyer_tax_id ERR DKI01 buyer_name,buyer_address,buyer_tax_id',
+  'after an erased membership the profile a second membership keeps filled is not used: the missing details are named');
+select is(pg_temp.leaks(pg_temp.lines(229, -1)) || ' of ' || jsonb_array_length(pg_temp.lines(229, -1)::jsonb), 'nothing of 2', 'the preview states the amounts and nothing of the profile');
+do $$ begin perform pg_temp.looked(101, 3); perform pg_temp.night(101); end $$;
+select is((select string_agg(x ->> 'kind' || ' ' || (x ->> 'code'), ', ') from jsonb_array_elements(pg_temp.overview(101)::jsonb -> 'not_issued') x
+            where x ->> 'member_id' = pg_temp.u(229)::text and x ->> 'period' = pg_temp.month(-1)), 'usage customer_details_missing', 'the run keeps the refusal and shows it');
+select is(pg_temp.leaks(pg_temp.overview(101)), 'nothing', 'without a name, address, e-mail or phone of the profile');
+select is(pg_temp.issue(230, -1, 'subscription'), '4000', 'an invoice after an erased membership uses the details the business kept');
+select is((select pg_temp.leaks(to_jsonb(i)::text) || ', ' || i.member_name from public.invoices i where i.member_id = pg_temp.u(230) and i.kind = 'subscription' and i.period = pg_temp.month(-1)),
+  'nothing, Kept RECORD', 'and nothing of the profile');
+do $$ begin perform pg_temp.applied(231, public.workspace_today(pg_temp.u(101)), 'exited', 'pending'), pg_temp.applied(231, public.workspace_today(pg_temp.u(101)), 'pending', 'active'); end $$;
+update public.profiles set first_name = 'Elsewhere', last_name = 'Elsewhere', street = '4 Street', city = 'Capital', postal_code = '1000', country_code = 'FR',
+       legal_id = 'REG-CUSTOMER' where id = pg_temp.u(31);
+create temp table returned as select pg_temp.issue(231, -1, 'subscription') as a;
+select is((select a from returned) || ' ' || (select i.member_name from public.invoices i where i.member_id = pg_temp.u(231) and i.kind = 'subscription'),
+  '4000 Elsewhere ELSEWHERE', 'who came back after an erasure is invoiced by their profile as any member');
 select is((select count(*) from public.billing_parties), (select parties from made), 'no invoice made anybody a customer');
 
 -- ── the run ──
