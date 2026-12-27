@@ -11,7 +11,7 @@
   "providerFeeVatFree": "Senza IVA",
   "providerFeeVatFreeEffect": "L'intera commissione è un costo, senza IVA.",
   "providerFeeUnknownKind": "Una scelta che questa versione dell'app non conosce",
-  "providerFeeNotChosen": "Non ancora scelto. La commissione è registrata come servizio dall'estero.",
+  "providerFeeNotChosen": "Non ancora scelto. Fino ad allora la commissione vale come servizio dall'estero.",
   "providerFeeChoice": "{kind}, dal {day}",
   "providerFeeTaskTitle": "Commissione di {provider}",
   "providerFeeQuestion": "Come è tassata la commissione?",
@@ -22,6 +22,6 @@
   "providerFeeSaved": "{provider}: {kind}, dal {day}",
   "periodCheckToClear": "Da chiarire",
   "periodCheckFeeOtherCurrency": "{provider} ha trattenuto {amount} di commissioni. Non sono nei libri, perché i libri sono tenuti in un'altra valuta.",
-  "periodCheckFeeKindMissing": "{provider}: non è ancora scelto come sono tassate le commissioni. {amount} sono registrati come servizio dall'estero.",
+  "periodCheckFeeKindMissing": "{provider}: non è ancora scelto come sono tassate le commissioni. Fino ad allora {amount} valgono come servizio dall'estero.",
   "periodCheckFeeVatToCheck": "Commissioni per servizi dall'estero nei giorni senza IVA: {amount}. Da verificare con il suo commercialista."
 }

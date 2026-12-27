@@ -1814,7 +1814,7 @@ Ein Zahlungsanbieter behält von jeder Zahlung eine Gebühr ein. Sie geben einma
 - **Mit Umsatzsteuer auf der Rechnung des Anbieters**: Die Umsatzsteuer ist in der Gebühr enthalten. Aufwand ist die Gebühr ohne die Umsatzsteuer.
 - **Ohne Umsatzsteuer**: Die ganze Gebühr ist Aufwand.
 - Ein Geschäft, das keine Umsatzsteuer berechnet, bucht jede Gebühr ohne Umsatzsteuer als Aufwand, gleich was gewählt ist. Beginnt oder endet die Umsatzsteuerpflicht, folgt jede Gebühr dem Stand ihres eigenen Tages.
-- Bis Sie wählen, wird die Gebühr als Leistung aus dem Ausland gebucht, und die Prüfung eines Zeitraums nennt den Anbieter.
+- Bis Sie wählen, gilt die Gebühr als Leistung aus dem Ausland, und die Prüfung eines Zeitraums nennt den Anbieter.
 - Eine spätere Wahl lässt die früheren Tage, wie sie sind. Ein Tag in oder vor einem abgeschlossenen Zeitraum wird abgelehnt. Monate, die abgeschlossen oder exportiert waren, bevor es diese Wahl gab, behalten ihre Zahlen.
 - Gebühren in einer anderen Währung als der Ihrer Bücher werden nicht gebucht. Die Prüfung eines Zeitraums nennt den Anbieter und den Betrag.
 

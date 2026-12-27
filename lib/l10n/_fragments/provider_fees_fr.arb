@@ -11,7 +11,7 @@
   "providerFeeVatFree": "Sans TVA",
   "providerFeeVatFreeEffect": "La totalité des frais est une charge, sans TVA.",
   "providerFeeUnknownKind": "Un choix que cette version de l'app ne connaît pas",
-  "providerFeeNotChosen": "Pas encore choisi. Les frais sont comptabilisés comme un service de l'étranger.",
+  "providerFeeNotChosen": "Pas encore choisi. D'ici là, les frais comptent comme un service de l'étranger.",
   "providerFeeChoice": "{kind}, à partir du {day}",
   "providerFeeTaskTitle": "Frais de {provider}",
   "providerFeeQuestion": "Comment ces frais sont-ils taxés ?",
@@ -22,6 +22,6 @@
   "providerFeeSaved": "{provider} : {kind}, à partir du {day}",
   "periodCheckToClear": "À clarifier",
   "periodCheckFeeOtherCurrency": "{provider} a retenu {amount} de frais. Ils ne sont pas dans les livres, car les livres sont tenus dans une autre monnaie.",
-  "periodCheckFeeKindMissing": "{provider} : la taxation de ses frais n'est pas encore choisie. {amount} sont comptabilisés comme un service de l'étranger.",
+  "periodCheckFeeKindMissing": "{provider} : la taxation de ses frais n'est pas encore choisie. D'ici là, {amount} comptent comme un service de l'étranger.",
   "periodCheckFeeVatToCheck": "Frais pour services de l'étranger les jours sans TVA : {amount}. À vérifier avec votre comptable."
 }

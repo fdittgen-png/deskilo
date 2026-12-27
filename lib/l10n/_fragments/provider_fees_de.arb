@@ -11,7 +11,7 @@
   "providerFeeVatFree": "Ohne Umsatzsteuer",
   "providerFeeVatFreeEffect": "Die ganze Gebühr ist Aufwand, ohne Umsatzsteuer.",
   "providerFeeUnknownKind": "Eine Wahl, die diese Version der App nicht kennt",
-  "providerFeeNotChosen": "Noch nicht gewählt. Die Gebühr wird als Leistung aus dem Ausland gebucht.",
+  "providerFeeNotChosen": "Noch nicht gewählt. Bis dahin gilt die Gebühr als Leistung aus dem Ausland.",
   "providerFeeChoice": "{kind}, ab {day}",
   "providerFeeTaskTitle": "Gebühr von {provider}",
   "providerFeeQuestion": "Wie wird die Gebühr besteuert?",
@@ -22,6 +22,6 @@
   "providerFeeSaved": "{provider}: {kind}, ab {day}",
   "periodCheckToClear": "Zu klären",
   "periodCheckFeeOtherCurrency": "{provider} hat {amount} an Gebühren einbehalten. Sie stehen nicht in den Büchern, weil die Bücher in einer anderen Währung geführt werden.",
-  "periodCheckFeeKindMissing": "{provider}: Wie die Gebühren besteuert werden, ist noch nicht gewählt. {amount} sind als Leistung aus dem Ausland gebucht.",
+  "periodCheckFeeKindMissing": "{provider}: Wie die Gebühren besteuert werden, ist noch nicht gewählt. Bis dahin gelten {amount} als Leistung aus dem Ausland.",
   "periodCheckFeeVatToCheck": "Gebühren für Leistungen aus dem Ausland an Tagen ohne Umsatzsteuer: {amount}. Mit Ihrer Steuerberatung zu prüfen."
 }

@@ -44,7 +44,7 @@
   "@providerFeeUnknownKind": {
     "description": "a choice made in a newer version of the app"
   },
-  "providerFeeNotChosen": "Not chosen yet. The fee is posted as a service from abroad.",
+  "providerFeeNotChosen": "Not chosen yet. Until then the fee counts as a service from abroad.",
   "@providerFeeNotChosen": {
     "description": "under a provider without a choice"
   },
@@ -130,7 +130,7 @@
       }
     }
   },
-  "periodCheckFeeKindMissing": "{provider}: how its fees are taxed is not chosen yet. {amount} is posted as a service from abroad.",
+  "periodCheckFeeKindMissing": "{provider}: how its fees are taxed is not chosen yet. Until then {amount} counts as a service from abroad.",
   "@periodCheckFeeKindMissing": {
     "description": "a line of the check: a provider without a choice; the amount arrives formatted with its currency",
     "placeholders": {
