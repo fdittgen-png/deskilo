@@ -3,10 +3,9 @@
 // Which months a person of a Demo business was a member in, and which of them may be invoiced: the rules of the server
 // (member_there_in_month, member_gone_in_month, member_paused_on, member_billable_in, members_left_since), read from the
 // days the Demo keeps of its members.
-import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/domain/member_term_change.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceKind;
 
+import 'demo_member_terms_domain.dart';
 import 'fake_member_terms.dart';
 
 /// Somebody who left and may still be invoiced for a month: their name, their last day and the part of the month.
@@ -43,7 +42,8 @@ class DemoMemberMonths {
     final joined = member?.joinedAt;
     if (member == null || (joined != null && !joined.isBefore(_next(first)))) return false;
     final days = _members.statusDaysOf(memberId);
-    if (days.any((d) => !d.day.isBefore(first) && d.day.isBefore(_next(first)) && (_in(d.from) || _in(d.to)))) return true;
+    final inMonth = days.where((d) => !d.day.isBefore(first) && d.day.isBefore(_next(first)));
+    if (inMonth.any((d) => _in(d.from) || _in(d.to))) return true;
     final before = days.where((d) => d.day.isBefore(first)).lastOrNull?.to;
     final after = days.where((d) => !d.day.isBefore(first)).firstOrNull?.from;
     return _in(before ?? after ?? member.status);
@@ -63,9 +63,10 @@ class DemoMemberMonths {
       for (final d in days)
         if (_in(status) || d.day != day || _in(d.to)) (day: d.day, to: d.to.name),
       // a pause planned for a day holds from that day on, unless the person left before it
-      for (final c in _members.memberTermChanges)
-        if (c.memberId == memberId && c.kind == MemberTermKind.status && c.state == MemberTermState.scheduled && _in(status))
-          (day: c.dueOn, to: c.toStatus ?? ''),
+      if (_in(status))
+        for (final c in _members.memberTermChanges)
+          if (c.memberId == memberId && c.kind == MemberTermKind.status && c.state == MemberTermState.scheduled)
+            (day: c.dueOn, to: c.toStatus ?? ''),
     ].where((c) => !c.day.isAfter(day)).toList();
     if (changes.isNotEmpty) {
       return changes.reduce((last, c) => c.day.isBefore(last.day) ? last : c).to == MemberStatus.paused.name;

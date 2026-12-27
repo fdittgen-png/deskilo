@@ -9,10 +9,8 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart' show Refusal;
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/validation/pending_validation.dart' show PendingValidationException;
-import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/domain/member_term_answer.dart';
-import 'package:deskilo/features/workspace/domain/member_term_change.dart';
 
+import 'demo_member_terms_domain.dart';
 import 'fake_workspace_members.dart';
 import 'fake_workspace_state.dart';
 

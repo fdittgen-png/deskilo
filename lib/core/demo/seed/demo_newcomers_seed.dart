@@ -97,13 +97,13 @@ void _people(FakeWorkspaceRepository workspaces, DateTime now) {
   workspaces.termClock = FixedClock(now);
   final joined = DateTime(now.year, now.month - 1, 2);
   const nord = PersonalInfo(company: 'Studio Nord');
-  const iris = PersonalInfo(
+  final iris = PersonalInfo(
     firstName: 'Iris',
     lastName: 'Moreau',
     street: '6 impasse des Cerisiers',
     postalCode: '34120',
     city: 'Pézenas',
-    countryCode: 'FR',
+    countryCode: workspaces.workspaces.first.countryCode,
   );
   workspaces.otherMembers.addAll([
     Member(
