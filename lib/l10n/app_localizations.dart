@@ -12205,6 +12205,18 @@ abstract class AppLocalizations {
   /// **'This does not look like a VAT number. It is only checked for its shape, not verified.'**
   String get billingCustomerVatInvalid;
 
+  /// Beside a customer who left as a member on a day that is not known, in lists, on the record and where a customer is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member'**
+  String get billingCustomerWasMember;
+
+  /// Beside a customer who left as a member, in lists, on the record and where a customer is chosen. month: the month and year they left, as March 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member until {month}'**
+  String billingCustomerWasMemberUntil(String month);
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -16850,7 +16862,7 @@ abstract class AppLocalizations {
   /// #3634 the action saving a booked class as a calendar file for the person's own calendar.
   ///
   /// In en, this message translates to:
-  /// **'Add to my calendar'**
+  /// **'Add to this device\'s calendar'**
   String get classAddToCalendar;
 
   /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
@@ -17797,7 +17809,7 @@ abstract class AppLocalizations {
   /// #1289 colours screen: what a workspace may never restyle
   ///
   /// In en, this message translates to:
-  /// **'The DesKilo mark, the colours of the seat states and the production banner are the product’s, in every space.'**
+  /// **'The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are the product’s, in every space.'**
   String get coloursNeverTheirs;
 
   /// #2313 colours screen: the brand pattern / logo
@@ -23249,25 +23261,25 @@ abstract class AppLocalizations {
   /// #1006 deployment confirmation: deploymentConfirmTitleDev
   ///
   /// In en, this message translates to:
-  /// **'Deploy into this DEV?'**
+  /// **'Deploy into this test business?'**
   String get deploymentConfirmTitleDev;
 
   /// #1006 deployment confirmation: deploymentConfirmTitleProd
   ///
   /// In en, this message translates to:
-  /// **'Deploy into this PROD?'**
+  /// **'Deploy into this real business?'**
   String get deploymentConfirmTitleProd;
 
   /// #988/#990 deployments: deploymentDirectionToDev
   ///
   /// In en, this message translates to:
-  /// **'To development'**
+  /// **'To the test side'**
   String get deploymentDirectionToDev;
 
   /// #988/#990 deployments: deploymentDirectionToProd
   ///
   /// In en, this message translates to:
-  /// **'To production'**
+  /// **'To the real side'**
   String get deploymentDirectionToProd;
 
   /// #988/#990 deployments: deploymentDone
@@ -23285,49 +23297,49 @@ abstract class AppLocalizations {
   /// #998 deployment pull: deploymentFlowFromDev
   ///
   /// In en, this message translates to:
-  /// **'From DEV'**
+  /// **'From Test'**
   String get deploymentFlowFromDev;
 
   /// #998 deployment pull: deploymentFlowFromProd
   ///
   /// In en, this message translates to:
-  /// **'From PROD'**
+  /// **'From Real'**
   String get deploymentFlowFromProd;
 
   /// #998 deployment pull: deploymentFlowToDev
   ///
   /// In en, this message translates to:
-  /// **'To DEV'**
+  /// **'To Test'**
   String get deploymentFlowToDev;
 
   /// #998 deployment pull: deploymentFlowToProd
   ///
   /// In en, this message translates to:
-  /// **'To PROD'**
+  /// **'To Real'**
   String get deploymentFlowToProd;
 
   /// #998 deployment pull: deploymentIntroFromDev
   ///
   /// In en, this message translates to:
-  /// **'You stand on the production side. What you tick below is pulled from the development twin into this workspace, after a preview.'**
+  /// **'You stand on the real side. What you tick below is pulled from the test twin into this workspace, after a preview.'**
   String get deploymentIntroFromDev;
 
   /// #998 deployment pull: deploymentIntroFromProd
   ///
   /// In en, this message translates to:
-  /// **'You stand on the development side. What you tick below is pulled from the production twin into this workspace, after a preview.'**
+  /// **'You stand on the test side. What you tick below is pulled from the real twin into this workspace, after a preview.'**
   String get deploymentIntroFromProd;
 
   /// #988/#990 deployments: deploymentIntroToDev
   ///
   /// In en, this message translates to:
-  /// **'You stand on the production side. What you tick below is deployed to the development twin, after a preview of what changes.'**
+  /// **'You stand on the real side. What you tick below is deployed to the test twin, after a preview of what changes.'**
   String get deploymentIntroToDev;
 
   /// #988/#990 deployments: deploymentIntroToProd
   ///
   /// In en, this message translates to:
-  /// **'You stand on the development side. What you tick below is deployed to the production twin, after a preview of what changes.'**
+  /// **'You stand on the test side. What you tick below is deployed to the real twin, after a preview of what changes.'**
   String get deploymentIntroToProd;
 
   /// #988/#990 deployments: deploymentJournal
@@ -23363,13 +23375,13 @@ abstract class AppLocalizations {
   /// #988/#990 deployments: deploymentNeedsDevPermission
   ///
   /// In en, this message translates to:
-  /// **'Deploying to development needs the \"Deploy to development\" permission.'**
+  /// **'Deploying to the test side needs the \"Deploy to the test side\" permission.'**
   String get deploymentNeedsDevPermission;
 
   /// #988/#990 deployments: deploymentNeedsProdPermission
   ///
   /// In en, this message translates to:
-  /// **'Deploying to production needs the \"Deploy to production\" permission.'**
+  /// **'Deploying to the real side needs the \"Deploy to the real side\" permission.'**
   String get deploymentNeedsProdPermission;
 
   /// #988/#990 deployments: deploymentNoChange
@@ -23393,25 +23405,25 @@ abstract class AppLocalizations {
   /// #988/#990 deployments: deploymentPreviewToDev
   ///
   /// In en, this message translates to:
-  /// **'What changes on the development side'**
+  /// **'What changes on the test side'**
   String get deploymentPreviewToDev;
 
   /// #988/#990 deployments: deploymentPreviewToProd
   ///
   /// In en, this message translates to:
-  /// **'What changes on the production side'**
+  /// **'What changes on the real side'**
   String get deploymentPreviewToProd;
 
   /// #998 deployment pull: deploymentPullFromDev
   ///
   /// In en, this message translates to:
-  /// **'Pull from DEV…'**
+  /// **'Pull from Test…'**
   String get deploymentPullFromDev;
 
   /// #998 deployment pull: deploymentPullFromProd
   ///
   /// In en, this message translates to:
-  /// **'Pull from PROD…'**
+  /// **'Pull from Real…'**
   String get deploymentPullFromProd;
 
   /// Deployment entity subtitle: the entities this one needs.
@@ -23447,13 +23459,13 @@ abstract class AppLocalizations {
   /// #988/#990 deployments: deploymentToDev
   ///
   /// In en, this message translates to:
-  /// **'Deploy to DEV…'**
+  /// **'Deploy to Test…'**
   String get deploymentToDev;
 
   /// #988/#990 deployments: deploymentToProd
   ///
   /// In en, this message translates to:
-  /// **'Deploy to PROD…'**
+  /// **'Deploy to Real…'**
   String get deploymentToProd;
 
   /// as depositHoldUnpaid, while a recorded payment waits for a second person; number is the reference of the deposit invoice
@@ -23867,7 +23879,7 @@ abstract class AppLocalizations {
   /// #917 workspace environment: developmentBanner
   ///
   /// In en, this message translates to:
-  /// **'Development workspace — nothing here is real'**
+  /// **'Test workspace — nothing here is real'**
   String get developmentBanner;
 
   /// #917 workspace environment: developmentWatermark
@@ -28479,6 +28491,144 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get employmentToday;
 
+  /// the row on a member's page and the button of its task: ends the membership of that person
+  ///
+  /// In en, this message translates to:
+  /// **'End membership'**
+  String get endMembership;
+
+  /// instead of the question, for somebody who has a billing record already
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a customer as well, and stays one.'**
+  String endMembershipCustomerAlready(String name);
+
+  /// the question in the task that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'Still a customer?'**
+  String get endMembershipCustomerAsk;
+
+  /// an answer: the person who leaves is no customer
+  ///
+  /// In en, this message translates to:
+  /// **'No, not a customer any more'**
+  String get endMembershipCustomerNo;
+
+  /// under the answer no
+  ///
+  /// In en, this message translates to:
+  /// **'You can still decide this later, on this page.'**
+  String get endMembershipCustomerNoNote;
+
+  /// instead of the question, when the facts could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether {name} can stay a customer could not be read. You can end the membership all the same and decide this later.'**
+  String endMembershipCustomerUnread(String name);
+
+  /// an answer: the person who leaves stays a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, keep as a customer'**
+  String get endMembershipCustomerYes;
+
+  /// under the answer yes, and in the task that keeps somebody who left as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Can still be invoiced, on the same record. This gives no access and no bookings.'**
+  String get endMembershipCustomerYesNote;
+
+  /// said after a membership was ended
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer a member.'**
+  String endMembershipDone(String name);
+
+  /// said after a membership was ended and the person kept as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer a member, and stays a customer.'**
+  String endMembershipDoneCustomer(String name);
+
+  /// what ends with the membership
+  ///
+  /// In en, this message translates to:
+  /// **'The membership ends today. From then on {name} can no longer open this space, use a badge here or make a booking. A change of plan or a pause that was planned is dropped.'**
+  String endMembershipEnds(String name);
+
+  /// the membership ended, the choice to stay a customer did not go through; the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has left, and is not a customer yet.'**
+  String endMembershipNotYetCustomer(String name);
+
+  /// the server refused the end of a membership; a sentence with the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'The membership was not ended.'**
+  String get endMembershipRefused;
+
+  /// under the row that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'They leave the space. What is already invoiced stays.'**
+  String get endMembershipRow;
+
+  /// what stays after the membership ended
+  ///
+  /// In en, this message translates to:
+  /// **'Issued invoices and open amounts stay as they are. Bookings already made stay too, until somebody cancels them.'**
+  String get endMembershipStays;
+
+  /// the title of the task that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'End the membership of {name}?'**
+  String endMembershipTitle(String name);
+
+  /// the end of a membership got no answer
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came, so it is not known whether the membership ended. Check the connection and try again.'**
+  String get endMembershipUnknown;
+
+  /// the end of a membership waits for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'A validator decides this first. Until then {name} stays a member.'**
+  String endMembershipWaits(String name);
+
+  /// under the line that a validator decides, when the person stays a customer
+  ///
+  /// In en, this message translates to:
+  /// **'The choice to stay a customer waits with it. If the request is refused, it is dropped.'**
+  String get endMembershipWaitsChoice;
+
+  /// a validator decides the leaving, and the choice to stay a customer did not go through; the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'The choice to stay a customer was not saved yet.'**
+  String get endMembershipWaitsNoChoice;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an invoice is still open and an order is still running.'**
+  String get endMembershipWhyBoth;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an invoice is still open.'**
+  String get endMembershipWhyInvoice;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an order is still running.'**
+  String get endMembershipWhyOrder;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -28794,13 +28944,13 @@ abstract class AppLocalizations {
   /// #917 workspace environment: environmentDev
   ///
   /// In en, this message translates to:
-  /// **'Development — for trying things out'**
+  /// **'Test — for trying things out'**
   String get environmentDev;
 
   /// #917 workspace environment: environmentHint
   ///
   /// In en, this message translates to:
-  /// **'A development business says so on every screen and watermarks every document. Declare it production only when the invoices leaving it are genuinely owed.'**
+  /// **'A test business says so on every screen and watermarks every document. Declare it real only when the invoices leaving it are genuinely owed.'**
   String get environmentHint;
 
   /// #917 workspace environment: environmentLabel
@@ -28818,19 +28968,19 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: environmentPairsCreateTwinDesc
   ///
   /// In en, this message translates to:
-  /// **'A development and a production workspace with the same name; the configuration is copied once.'**
+  /// **'A test and a real workspace with the same name; the configuration is copied once.'**
   String get environmentPairsCreateTwinDesc;
 
   /// #987/#989 environment pairs: environmentPairsPairedDev
   ///
   /// In en, this message translates to:
-  /// **'Paired with its development twin'**
+  /// **'Paired with its test twin'**
   String get environmentPairsPairedDev;
 
   /// #987/#989 environment pairs: environmentPairsPairedProd
   ///
   /// In en, this message translates to:
-  /// **'Paired with its production twin'**
+  /// **'Paired with its real twin'**
   String get environmentPairsPairedProd;
 
   /// #987/#989 environment pairs: environmentPairsTwinCreated
@@ -28842,13 +28992,13 @@ abstract class AppLocalizations {
   /// #917 workspace environment: environmentProd
   ///
   /// In en, this message translates to:
-  /// **'Production — the invoices are owed'**
+  /// **'Real — the invoices are owed'**
   String get environmentProd;
 
   /// #917 workspace environment: environmentProdConfirmAction
   ///
   /// In en, this message translates to:
-  /// **'Declare production'**
+  /// **'Declare it real'**
   String get environmentProdConfirmAction;
 
   /// #917 workspace environment: environmentProdConfirmBody
@@ -28860,8 +29010,14 @@ abstract class AppLocalizations {
   /// #917 workspace environment: environmentProdConfirmTitle
   ///
   /// In en, this message translates to:
-  /// **'Declare this workspace production?'**
+  /// **'Declare this workspace real?'**
   String get environmentProdConfirmTitle;
+
+  /// Under the kind of the workspace in its settings when it is a real one: what that means, without a mark
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices leaving it are owed'**
+  String get environmentRealAlone;
 
   /// #917 workspace environment: environmentSaved
   ///
@@ -33216,7 +33372,7 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: featureEnvironmentPairsDesc
   ///
   /// In en, this message translates to:
-  /// **'A workspace and its twin — the development and the production side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.'**
+  /// **'A workspace and its twin — the test side and the real side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.'**
   String get featureEnvironmentPairsDesc;
 
   /// Feature switch: the Events bottom tab
@@ -33750,7 +33906,7 @@ abstract class AppLocalizations {
   /// Shown as a text in feature copy (workspace).
   ///
   /// In en, this message translates to:
-  /// **'When you invite somebody, choose whether they also reach the production space. They join the test space either way, and the role still has to allow production access.'**
+  /// **'When you invite somebody, choose whether they also reach the real space. They join the test space either way, and the role still has to allow access to the real one.'**
   String get featureMemberEnvironmentsDesc;
 
   /// Shown as a text in feature names (workspace).
@@ -34158,7 +34314,7 @@ abstract class AppLocalizations {
   /// #2552 Features screen: what the personal shell changes and what off means.
   ///
   /// In en, this message translates to:
-  /// **'Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.'**
+  /// **'Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.'**
   String get featurePersonalShellDesc;
 
   /// #2552 Features screen: the five-destination Me shell, a platform flag.
@@ -34262,6 +34418,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
+
+  /// what the feature switch projectMilestones does
+  ///
+  /// In en, this message translates to:
+  /// **'Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.'**
+  String get featureProjectMilestonesDesc;
+
+  /// the name of the feature switch projectMilestones
+  ///
+  /// In en, this message translates to:
+  /// **'Project milestones'**
+  String get featureProjectMilestonesTitle;
 
   /// calendar: description of the feature that plans a project's tasks and shows its critical path
   ///
@@ -36477,6 +36645,12 @@ abstract class AppLocalizations {
   /// **'In payment since {date}'**
   String financesInPaymentSince(String date);
 
+  /// Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note
+  ///
+  /// In en, this message translates to:
+  /// **'Issued on {date}'**
+  String financesIssuedOn(String date);
+
   /// Shown as a text in my finances link card (money). Placeholders: {space} (String).
   ///
   /// In en, this message translates to:
@@ -36542,6 +36716,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 overdue} other{{count} overdue}}'**
   String financesOverdueCount(int count);
+
+  /// Me › Finances: what a screen reader says of the late documents while their amounts are hidden
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 overdue, amount hidden} other{{count} overdue, amounts hidden}}'**
+  String financesOverdueHidden(int count);
 
   /// Me › Finances
   ///
@@ -36903,6 +37083,42 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 field needs your attention} other{{count} fields need your attention}}'**
   String formErrorSummaryTitle(int count);
 
+  /// on the page of somebody who left and whose billing record is archived: the row and the button
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back as a customer'**
+  String get formerMemberBringBack;
+
+  /// on the page of somebody who left and is a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Still a customer'**
+  String get formerMemberIsCustomer;
+
+  /// on the page of somebody who left: the row and the button that make them a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as a customer'**
+  String get formerMemberKeep;
+
+  /// the title of the task that makes somebody who left a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {name} as a customer?'**
+  String formerMemberKeepTitle(String name);
+
+  /// said after somebody who left was made a customer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a customer now.'**
+  String formerMemberKept(String name);
+
+  /// in the task that makes somebody who left a customer
+  ///
+  /// In en, this message translates to:
+  /// **'The membership stays ended.'**
+  String get formerMemberStaysEnded;
+
   /// #4163 France e-reporting refused: the documents it cannot sort from their frozen facts, each with its reasons.
   ///
   /// In en, this message translates to:
@@ -37139,14 +37355,8 @@ abstract class AppLocalizations {
   /// #1654 getting started card: gettingStartedEnvDev
   ///
   /// In en, this message translates to:
-  /// **'Development workspace'**
+  /// **'Test workspace'**
   String get gettingStartedEnvDev;
-
-  /// #1654 getting started card: gettingStartedEnvProd
-  ///
-  /// In en, this message translates to:
-  /// **'Production workspace'**
-  String get gettingStartedEnvProd;
 
   /// #1654 getting started card: gettingStartedMembershipUnknown
   ///
@@ -42213,12 +42423,6 @@ abstract class AppLocalizations {
   /// Shown as a text in invitation join panel (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Production workspace'**
-  String get invitationEnvironmentProduction;
-
-  /// Shown as a text in invitation join panel (workspace).
-  ///
-  /// In en, this message translates to:
   /// **'Test workspace'**
   String get invitationEnvironmentTest;
 
@@ -42387,13 +42591,13 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in invite sheet (workspace).
   ///
   /// In en, this message translates to:
-  /// **'They join the test space either way. The role still has to allow production access.'**
+  /// **'They join the test space either way. The role still has to allow access to the real one.'**
   String get inviteAlsoProdSubtitle;
 
   /// Shown as a title in invite sheet (workspace).
   ///
   /// In en, this message translates to:
-  /// **'Also give access to production'**
+  /// **'Also give access to the real space'**
   String get inviteAlsoProdTitle;
 
   /// Shown as the error under a field in workspace code screen (workspace), and 1 other place.
@@ -54483,12 +54687,6 @@ abstract class AppLocalizations {
   /// **'{sides, plural, one{Leave this place} other{Leave {name}}}'**
   String meLeavePlace(int sides, String name);
 
-  /// Shown as a text in me spaces list (me). Placeholders: {side} (String).
-  ///
-  /// In en, this message translates to:
-  /// **'Leave {side}'**
-  String meLeaveSide(String side);
-
   /// In the question before leaving a business: what becomes of the record of a person who teaches there
   ///
   /// In en, this message translates to:
@@ -55128,7 +55326,7 @@ abstract class AppLocalizations {
   /// Me, a business card: label of a real (not test) business (#3555: Me says business; the development banner keeps uxRealWorkspace)
   ///
   /// In en, this message translates to:
-  /// **'Business'**
+  /// **'Real business'**
   String get meRealBusiness;
 
   /// #2563 Me home: badge on the default workspace
@@ -58275,6 +58473,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No place} one{1 place} other{{count} places}}'**
   String mySpacesCount(int count);
 
+  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total}'**
+  String mySpacesCountOf(int shown, int total);
+
   /// #2554 My spaces: link to Discover
   ///
   /// In en, this message translates to:
@@ -58328,6 +58532,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show as a list'**
   String get mySpacesLayoutList;
+
+  /// My places, where the search finds nothing: the button that asks the same words in Discover
+  ///
+  /// In en, this message translates to:
+  /// **'Look in Discover'**
+  String get mySpacesLookInDiscover;
 
   /// #2554 My spaces: link to the management of this server's spaces
   ///
@@ -59880,7 +60090,7 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: onboardingWithTwin
   ///
   /// In en, this message translates to:
-  /// **'Create the development and production pair'**
+  /// **'Create the test and real pair'**
   String get onboardingWithTwin;
 
   /// #987/#989 environment pairs: onboardingWithTwinHint
@@ -63759,7 +63969,7 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: permAccessProd
   ///
   /// In en, this message translates to:
-  /// **'Enter the production workspace'**
+  /// **'Enter the real workspace'**
   String get permAccessProd;
 
   /// #4182 the roles page: the right to administer the client records
@@ -63771,7 +63981,7 @@ abstract class AppLocalizations {
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
-  /// **'Enter the production side of a development and production pair.'**
+  /// **'Enter the real side of a pair of test and real.'**
   String get permAllowsAccessProd;
 
   /// #4182 the roles page: what administering client records allows
@@ -63831,13 +64041,13 @@ abstract class AppLocalizations {
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
-  /// **'Refresh the development space from production.'**
+  /// **'Refresh the test space from the real one.'**
   String get permAllowsDeployToDev;
 
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
-  /// **'Push configuration and master data from development to production.'**
+  /// **'Push configuration and master data from the test side to the real side.'**
   String get permAllowsDeployToProd;
 
   /// #3628 roles at the desk: one line of what the permission allows
@@ -64149,13 +64359,13 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: permDeployToDev
   ///
   /// In en, this message translates to:
-  /// **'Deploy to development'**
+  /// **'Deploy to the test side'**
   String get permDeployToDev;
 
   /// #987/#989 environment pairs: permDeployToProd
   ///
   /// In en, this message translates to:
-  /// **'Deploy to production'**
+  /// **'Deploy to the real side'**
   String get permDeployToProd;
 
   /// #982 permission catalog: permDesignDocuments
@@ -67245,7 +67455,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Default at startup'**
+  /// **'Opens first'**
   String get profilesDefault;
 
   /// #937 platform owner: profilesEmailCopied
@@ -67257,7 +67467,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Use as default at startup'**
+  /// **'Open first'**
   String get profilesMakeDefault;
 
   /// #937 platform owner: profilesNotMember
@@ -67281,13 +67491,13 @@ abstract class AppLocalizations {
   /// #987/#989 environment pairs: profilesPairDev
   ///
   /// In en, this message translates to:
-  /// **'DEV'**
+  /// **'Test'**
   String get profilesPairDev;
 
   /// #987/#989 environment pairs: profilesPairProd
   ///
   /// In en, this message translates to:
-  /// **'PROD'**
+  /// **'Real'**
   String get profilesPairProd;
 
   /// The name of the profiles page's section listing the workspaces the person belongs to (#4795).
@@ -67319,6 +67529,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profiles'**
   String get profilesTitle;
+
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Record acceptance'**
+  String get projectMilestoneAccept;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get projectMilestoneAccepted;
+
+  /// field: the name of who accepted it, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by'**
+  String get projectMilestoneAcceptedBy;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted on'**
+  String get projectMilestoneAcceptedOn;
+
+  /// switch: the milestone needs the customer's acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'The customer accepts it'**
+  String get projectMilestoneAccepts;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Its price is ready to invoice once you record the acceptance'**
+  String get projectMilestoneAcceptsHelp;
+
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as achieved'**
+  String get projectMilestoneAchieve;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get projectMilestoneAchieved;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved on'**
+  String get projectMilestoneAchievedOn;
+
+  /// button and form title for a new milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get projectMilestoneAdd;
+
+  /// button on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first milestone'**
+  String get projectMilestoneAddFirst;
+
+  /// the typed price is not one the server takes [not a count: digits]
+  ///
+  /// In en, this message translates to:
+  /// **'An amount above 0 with at most {digits} decimals'**
+  String projectMilestoneAmountProblem(int digits);
+
+  /// menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get projectMilestoneArchive;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get projectMilestoneArchived;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting acceptance'**
+  String get projectMilestoneAwaiting;
+
+  /// a save was refused because the milestone is at another state
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this milestone meanwhile. What you typed is still here.'**
+  String get projectMilestoneChanged;
+
+  /// menu entry and form title: which milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Choose milestone'**
+  String get projectMilestoneChoose;
+
+  /// column heading: the title of the milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get projectMilestoneColumn;
+
+  /// column heading: how far its invoice line is, and what to do next
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get projectMilestoneColumnInvoice;
+
+  /// column heading: the fixed price
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get projectMilestoneColumnPrice;
+
+  /// column heading: how far the milestone is
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get projectMilestoneColumnState;
+
+  /// refusal of a day of acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'That is before it was achieved.'**
+  String get projectMilestoneDayBefore;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day lies outside the dates of the project.'**
+  String get projectMilestoneDayOutside;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day is still to come.'**
+  String get projectMilestoneDayToCome;
+
+  /// overview: the percentage delivered
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} delivered'**
+  String projectMilestoneDelivered(String percent);
+
+  /// menu entry and form title for a milestone that stands
+  ///
+  /// In en, this message translates to:
+  /// **'Change milestone'**
+  String get projectMilestoneEdit;
+
+  /// switch on time under a milestone with a price
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice it beside the price'**
+  String get projectMilestoneExtra;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise the price of the milestone includes it'**
+  String get projectMilestoneExtraHelp;
+
+  /// field and column: the day a milestone is due
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get projectMilestoneFieldDue;
+
+  /// field: the price of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price before VAT'**
+  String get projectMilestoneFieldPrice;
+
+  /// field: the title of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'What is delivered'**
+  String get projectMilestoneFieldTitle;
+
+  /// refusal: somebody removed the milestone or the entry
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer there.'**
+  String get projectMilestoneGone;
+
+  /// after a price was set: how many time entries it includes now
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}'**
+  String projectMilestoneHeld(int count);
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'On a draft'**
+  String get projectMilestoneInReview;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get projectMilestoneInvoiced;
+
+  /// refusal to remove or move the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'This line belongs to its milestone. Open the milestone again to take it out.'**
+  String get projectMilestoneIsLine;
+
+  /// overview: the next milestone, with its day after it when it has one
+  ///
+  /// In en, this message translates to:
+  /// **'Next milestone: {title}'**
+  String projectMilestoneNext(String title);
+
+  /// heading of the work that belongs to no milestone, and the choice of none
+  ///
+  /// In en, this message translates to:
+  /// **'Without a milestone'**
+  String get projectMilestoneNone;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Not billable'**
+  String get projectMilestoneNotBillable;
+
+  /// refusal of an acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to accept any more: it was opened again, or needs no acceptance.'**
+  String get projectMilestoneNotToAccept;
+
+  /// the milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone: {title}'**
+  String projectMilestoneOf(String title);
+
+  /// why a milestone cannot be opened again, or work not moved
+  ///
+  /// In en, this message translates to:
+  /// **'It is on a draft or an invoice.'**
+  String get projectMilestoneOnDocument;
+
+  /// button: opens the draft or the invoice the milestone stands on
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get projectMilestoneOpenDocument;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get projectMilestonePlanned;
+
+  /// helper under the price
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to invoice the work by the hour'**
+  String get projectMilestonePriceHelp;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'It is invoiced: the price and the acceptance stand.'**
+  String get projectMilestonePriceInvoiced;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Its line is on a draft: the price and the acceptance stand until it is taken off.'**
+  String get projectMilestonePriceOnDraft;
+
+  /// button: replaces what was typed by what the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Show the new state'**
+  String get projectMilestoneReadAgain;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to invoice'**
+  String get projectMilestoneReady;
+
+  /// field: the customer's reference for the acceptance, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get projectMilestoneReference;
+
+  /// menu entry: takes the milestone out for good
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get projectMilestoneRemove;
+
+  /// question before a milestone is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}”?'**
+  String projectMilestoneRemoveTitle(String title);
+
+  /// menu entry: back to planned
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get projectMilestoneReopen;
+
+  /// menu entry on an archived milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get projectMilestoneRestore;
+
+  /// button: opens the choice of the work for an invoice with the lines of this milestone ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get projectMilestoneReview;
+
+  /// helper under the weight: the share it is today
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the project'**
+  String projectMilestoneShare(String percent);
+
+  /// refusal: an archived milestone takes no work and no change
+  ///
+  /// In en, this message translates to:
+  /// **'This milestone is archived or gone. Restore it, or choose another one.'**
+  String get projectMilestoneTakesNoWork;
+
+  /// refusal to remove a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'It was achieved before, or work names it. Archive it instead.'**
+  String get projectMilestoneUsed;
+
+  /// helper under the weight while none is typed
+  ///
+  /// In en, this message translates to:
+  /// **'How much of the project it is, against the other milestones'**
+  String get projectMilestoneWeightHelp;
+
+  /// the typed weight is not one the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'Whole number from 1 to 1000'**
+  String get projectMilestoneWeightProblem;
+
+  /// filter that shows the archived milestones too [not a count: total]
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({total})'**
+  String projectMilestonesArchived(int total);
+
+  /// title of the empty milestones of a project
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet'**
+  String get projectMilestonesEmpty;
+
+  /// what a milestone is for, on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'A milestone is something the project delivers by a day. Its weight says how much of the whole it is, so the project shows how far it is. One with a price becomes one line to invoice.'**
+  String get projectMilestonesEmptyHelp;
+
+  /// the part of a project's page with its milestones
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get projectMilestonesTab;
+
+  /// why a project cannot be closed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 milestone with a price waits for the customer\'s acceptance.} other{{count} milestones with a price wait for the customer\'s acceptance.}}'**
+  String projectMilestonesWait(int count);
 
   /// Why a project is not closed: time of members waits for a decision
   ///
@@ -81429,6 +82029,12 @@ abstract class AppLocalizations {
   /// **'shipping, postage, freight, packing, handling, surcharge'**
   String get searchWordsFunctionDeliveryCharges;
 
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production, go live, publish changes'**
+  String get searchWordsFunctionDeployments;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Document library"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -81453,6 +82059,12 @@ abstract class AppLocalizations {
   /// **'staff, salary, wages, payroll, work contract'**
   String get searchWordsFunctionEmployees;
 
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production, twin, sandbox'**
+  String get searchWordsFunctionEnvironmentPairs;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Goods deliveries"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -81476,6 +82088,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'delete my data'**
   String get searchWordsFunctionMemberDataExport;
+
+  /// never shown: everyday words and the names this had before, separated by commas, that lead the search to the function; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'DEV, PROD, development, production'**
+  String get searchWordsFunctionMemberEnvironments;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Sites"; words a person would type, not a translation
   ///
@@ -81506,6 +82124,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
+
+  /// other words people type to find the function projectMilestones, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'milestones, percent complete, fixed price, acceptance, deliverables'**
+  String get searchWordsFunctionProjectMilestones;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
   ///
@@ -92747,7 +93371,7 @@ abstract class AppLocalizations {
   /// #3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence.
   ///
   /// In en, this message translates to:
-  /// **'You will be able to try changes in a development copy, deploy them and move configuration between businesses.'**
+  /// **'You will be able to try changes in a test copy, deploy them and move configuration between businesses.'**
   String get setupLevelOutcomeOperationsAdvanced;
 
   /// #3283 the setup review: what the level operations_basic lets the business do, one truthful sentence.
@@ -93293,7 +93917,7 @@ abstract class AppLocalizations {
   /// #2871 setup run steps: setupOnlineTestLimits
   ///
   /// In en, this message translates to:
-  /// **'What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the production space proves that; the operator who holds the keys makes it.'**
+  /// **'What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the real space proves that; the operator who holds the keys makes it.'**
   String get setupOnlineTestLimits;
 
   /// #2871 setup run steps: setupOnlineTestLiveKeys
@@ -114847,6 +115471,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp and e-mail'**
   String get visibilityContact;
+
+  /// Who can see my contact details, under the answer Nobody: a business still reads what it needs of its members
+  ///
+  /// In en, this message translates to:
+  /// **'Administrators of your businesses still see what your membership needs.'**
+  String get visibilityContactMembership;
+
+  /// The button under it, to the list of the businesses that know the person
+  ///
+  /// In en, this message translates to:
+  /// **'See which businesses know me'**
+  String get visibilityContactWho;
 
   /// #2211 who sees me on a connected server: visibilityElsewhereIntro
   ///

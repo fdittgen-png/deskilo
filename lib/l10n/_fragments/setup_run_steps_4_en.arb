@@ -31,7 +31,7 @@
   "@setupOnlineTestRehearsal": {
     "description": "#2871 setup run steps: setupOnlineTestRehearsal"
   },
-  "setupOnlineTestLimits": "What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the production space proves that; the operator who holds the keys makes it.",
+  "setupOnlineTestLimits": "What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the real space proves that; the operator who holds the keys makes it.",
   "@setupOnlineTestLimits": {
     "description": "#2871 setup run steps: setupOnlineTestLimits"
   },

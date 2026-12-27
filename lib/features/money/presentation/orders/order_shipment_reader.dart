@@ -13,7 +13,7 @@ import '../screens/money_view_data.dart';
 import '../widgets/billing_party_link_texts.dart' show filmedName;
 
 /// The server that first tells the buyer what the seller ships.
-const int _tellsSince = 1439;
+const int _tellsSince = 1440;
 
 /// One sentence that names the linked customer who reads what is entered for the document [documentId] of [kind].
 class OrderShipmentReader extends ConsumerWidget {

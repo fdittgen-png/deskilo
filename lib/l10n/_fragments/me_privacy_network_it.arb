@@ -2,6 +2,8 @@
   "@@locale": "it",
   "visibilityHomeHeader": "Casa personale: {name}",
   "visibilityAskContact": "Chi può vedere i miei recapiti?",
+  "visibilityContactMembership": "Gli amministratori delle sue attività vedono comunque ciò che serve alla sua iscrizione.",
+  "visibilityContactWho": "Vedere quali attività mi conoscono",
   "visibilityAskWrite": "Chi può scrivermi?",
   "visibilityAskPublic": "Il mio profilo pubblico è pubblicato?",
   "visibilityMoreSharing": "Altre impostazioni di condivisione",

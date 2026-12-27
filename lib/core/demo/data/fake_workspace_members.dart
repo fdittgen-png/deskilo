@@ -176,9 +176,9 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
   Future<Map<String, String>> fetchMemberNames(String workspaceId) async => {
     ...memberNames,
     // #887 — a managed member is named from its identity, as the
-    // server does.
+    // server does; one whose identity the Demo left empty keeps the name it was seeded with.
     for (final m in otherMembers)
-      if (m.isManaged) m.id: m.managedIdentity.fullName,
+      if (m.isManaged) m.id: m.managedIdentity.fullName.isEmpty ? nameOf(m.id) : m.managedIdentity.fullName,
   };
   /// The people with a login who hold rights in [workspace], each with the wire names of the rights they hold now;
   /// [granted] is what the business's own roles add for a member. Somebody not active holds none.

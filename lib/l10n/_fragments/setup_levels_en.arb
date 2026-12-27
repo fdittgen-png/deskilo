@@ -480,7 +480,7 @@
   "@setupLevelOutcomeOperationsInsight": {
     "description": "#3283 the setup review: what the level operations_insight lets the business do, one truthful sentence."
   },
-  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a development copy, deploy them and move configuration between businesses.",
+  "setupLevelOutcomeOperationsAdvanced": "You will be able to try changes in a test copy, deploy them and move configuration between businesses.",
   "@setupLevelOutcomeOperationsAdvanced": {
     "description": "#3283 the setup review: what the level operations_advanced lets the business do, one truthful sentence."
   },

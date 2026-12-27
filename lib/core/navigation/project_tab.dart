@@ -4,6 +4,9 @@
 enum ProjectTab {
   overview,
   work,
+
+  /// Only while the business has the function "Milestones".
+  milestones,
   team;
 
   /// The key of the part in the address.

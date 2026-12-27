@@ -2,6 +2,8 @@
   "@@locale": "fr",
   "visibilityHomeHeader": "Domicile personnel : {name}",
   "visibilityAskContact": "Qui peut voir mes coordonnées ?",
+  "visibilityContactMembership": "Les administrateurs de vos entreprises voient toujours ce dont votre adhésion a besoin.",
+  "visibilityContactWho": "Voir quelles entreprises me connaissent",
   "visibilityAskWrite": "Qui peut m’écrire ?",
   "visibilityAskPublic": "Mon profil public est-il publié ?",
   "visibilityMoreSharing": "Plus de réglages de partage",

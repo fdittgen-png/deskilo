@@ -123,7 +123,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/me/messages/inquiries', ProtectedSurface.messenger, title: 'messengerInquiriesTitle'),
   RouteCoverage.excluded('/me/messages/starred', ProtectedSurface.messenger, title: 'messengerStarred'),
   RouteCoverage.excluded('/me/messages/new-group', ProtectedSurface.messenger, title: 'meGroupAdd'),
-  RouteCoverage.excluded('/me/messages/new', ProtectedSurface.messenger, title: 'portalMessenger'),
+  RouteCoverage.excluded('/me/messages/new', ProtectedSurface.messenger, title: 'newConversationTitle'),
   RouteCoverage.excluded('/me/messages/:ref', ProtectedSurface.messenger, record: RecordKind.conversation, list: '/me?tab=messages'),
   RouteCoverage('/templates/compare', CoverageStatus.planned, owner: '#1881 B', title: 'compareTitle'),
   RouteCoverage('/templates/detail', CoverageStatus.planned, owner: '#1881 B'),

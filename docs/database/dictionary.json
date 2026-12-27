@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 479,
-            "columns": 7757,
+            "tables": 481,
+            "columns": 7787,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1339
+            "foreignKeys": 1342
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "8cfd8d3f6918719b61865756ab3fd19c9bba7b249947bd213e7a4ce746130db3",
+        "checksum": "d30f4482bed4575df838d737b25740cd9a527857d18fccc37d9455d2f6f475cb",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1428,
+        "schemaMarker": 1432,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -13309,6 +13309,459 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "billing_refusals",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 3
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "subject_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "period",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "detail",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "first_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "last_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                }
+            ],
+            "comment": "What a run could not make by itself, one row per customer, month and kind, with the code of the reason and the first and last time it was tried. The row goes when it is made, when its time is over, and with the person it is about.",
+            "indexes": [
+                {
+                    "name": "billing_refusals_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX billing_refusals_member ON public.billing_refusals USING btree (member_id)"
+                },
+                {
+                    "name": "billing_refusals_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX billing_refusals_once ON public.billing_refusals USING btree (workspace_id, kind, subject_id, period)"
+                },
+                {
+                    "name": "billing_refusals_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX billing_refusals_pkey ON public.billing_refusals USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "billing_refusals_detail_check",
+                    "type": "check",
+                    "columns": [
+                        "detail"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(detail) <= 500))"
+                },
+                {
+                    "name": "billing_refusals_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['invoice_run'::text, 'subscription'::text, 'usage'::text, 'studio_subscription'::text, 'room_hire'::text, 'expense_schedule'::text])))"
+                },
+                {
+                    "name": "billing_refusals_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "billing_refusals_once",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "kind",
+                        "subject_id",
+                        "period"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, kind, subject_id, period)"
+                },
+                {
+                    "name": "billing_refusals_period_check",
+                    "type": "check",
+                    "columns": [
+                        "period"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((period ~ '^[0-9]{4}-[0-9]{2}$'::text))"
+                },
+                {
+                    "name": "billing_refusals_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "billing_refusals_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "billing_runs",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "looked_through",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "started_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "advance_days",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "ran_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "issued",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "not_issued",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                }
+            ],
+            "comment": "One row per business: the day through which the run that issues invoices by itself has looked, when it ran last, and how many invoices it issued and could not issue that day.",
+            "indexes": [
+                {
+                    "name": "billing_runs_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX billing_runs_pkey ON public.billing_runs USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "billing_runs_advance_days_check",
+                    "type": "check",
+                    "columns": [
+                        "advance_days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((advance_days >= 0) AND (advance_days <= 28)))"
+                },
+                {
+                    "name": "billing_runs_issued_check",
+                    "type": "check",
+                    "columns": [
+                        "issued"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((issued >= 0))"
+                },
+                {
+                    "name": "billing_runs_not_issued_check",
+                    "type": "check",
+                    "columns": [
+                        "not_issued"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((not_issued >= 0))"
+                },
+                {
+                    "name": "billing_runs_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (workspace_id)"
+                },
+                {
+                    "name": "billing_runs_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "system_columns_order",
@@ -128739,6 +129192,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "source",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "indexes": [
@@ -128853,6 +129312,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((schema_version >= 0))"
+                },
+                {
+                    "name": "trace_reports_source_check",
+                    "type": "check",
+                    "columns": [
+                        "source"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((source ~ '^[A-Za-z0-9_.]{1,80}$'::text))"
                 }
             ]
         },

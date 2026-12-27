@@ -1,34 +1,34 @@
 {
   "@@locale": "en",
-  "deploymentFlowToProd": "To PROD",
+  "deploymentFlowToProd": "To Real",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentFlowToDev": "To DEV",
+  "deploymentFlowToDev": "To Test",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowFromProd": "From PROD",
+  "deploymentFlowFromProd": "From Real",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowFromDev": "From DEV",
+  "deploymentFlowFromDev": "From Test",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentIntroFromProd": "You stand on the development side. What you tick below is pulled from the production twin into this workspace, after a preview.",
+  "deploymentIntroFromProd": "You stand on the test side. What you tick below is pulled from the real twin into this workspace, after a preview.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroFromDev": "You stand on the production side. What you tick below is pulled from the development twin into this workspace, after a preview.",
+  "deploymentIntroFromDev": "You stand on the real side. What you tick below is pulled from the test twin into this workspace, after a preview.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentPullFromProd": "Pull from PROD…",
+  "deploymentPullFromProd": "Pull from Real…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
-  "deploymentPullFromDev": "Pull from DEV…",
+  "deploymentPullFromDev": "Pull from Test…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },

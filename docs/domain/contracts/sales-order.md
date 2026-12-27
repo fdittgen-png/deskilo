@@ -366,7 +366,7 @@ The buyer reads when the seller ships and what is on its way. Nothing of it wait
 | An order that is joined, amended, sent or switched on again takes what stands then, once | the triggers on `interworkspace_orders`, `purchase_orders` and `workspaces` |
 | The seller reads nothing of what the buyer was told or received | `interworkspace_side` |
 
-pgTAP 1004, 1418, 1419 and 1439 run these rules; `scripts/linked_order_race.sh` runs what two processes do at the same moment.
+pgTAP 1004, 1418, 1419 and 1440 run these rules; `scripts/linked_order_race.sh` runs what two processes do at the same moment.
 
 ## What is still needed
 

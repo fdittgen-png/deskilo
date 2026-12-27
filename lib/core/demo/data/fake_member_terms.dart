@@ -6,12 +6,17 @@
 // scheduled; a pause from a day until a day or until resumed), on the
 // server's rules.
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/validation/pending_validation.dart' show PendingValidationException;
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/member_term_answer.dart';
 import 'package:deskilo/features/workspace/domain/member_term_change.dart';
 
 import 'fake_workspace_members.dart';
 import 'fake_workspace_state.dart';
+
+/// How somebody stands in a Demo business: the status as it is sent, whether they are in or out, whether a membership of
+/// theirs ended and on which day, and whether their leaving still waits for a decision.
+typedef DemoStanding = ({String status, bool here, bool left, bool wasMember, DateTime? leftOn, bool waits});
 
 mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   /// #3858 — the Demo's dated plan changes and pauses.
@@ -34,6 +39,49 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
 
   /// #3858 — the day the demo's dated changes are measured from.
   Clock termClock = const SystemClock();
+
+  /// The day each membership ended, as far as it is known; null: ended on a day nobody wrote down.
+  final Map<String, DateTime?> membersLeftOn = {};
+
+  /// How [memberId] stands today; null for whoever is not among the members, and for a terminal.
+  DemoStanding? standingOf(String memberId) {
+    final member = [myMember, ...otherMembers].where((m) => m.id == memberId && !m.isKiosk).firstOrNull;
+    if (member == null) return null;
+    return (
+      status: member.status.name,
+      here: member.status == MemberStatus.active || member.status == MemberStatus.paused,
+      left: member.status == MemberStatus.exited,
+      wasMember: membersLeftOn.containsKey(memberId),
+      leftOn: membersLeftOn[memberId],
+      waits: leavingWaits.contains(memberId),
+    );
+  }
+
+  /// Whoever's leaving a validator still has to decide.
+  final Set<String> leavingWaits = {};
+
+  /// Whether a validator decides who leaves; the answer is then the one of the server for a request that waits.
+  bool leavingNeedsValidator = false;
+
+  /// What the next change of a status answers instead of making it, once.
+  Object? failNextStatus;
+
+  /// Changes a status as the server does: the day a membership ends is kept, and a leaving that needs a decision waits.
+  @override
+  Future<void> updateMemberStatus(String memberId, MemberStatus status) async {
+    final failure = failNextStatus;
+    failNextStatus = null;
+    if (failure != null) Error.throwWithStackTrace(failure, StackTrace.current);
+    final before = [myMember, ...otherMembers].where((m) => m.id == memberId).firstOrNull?.status;
+    final leaves =
+        status == MemberStatus.exited && (before == MemberStatus.active || before == MemberStatus.paused);
+    if (leaves && leavingNeedsValidator) {
+      leavingWaits.add(memberId);
+      throw PendingValidationException('leaving-$memberId');
+    }
+    await super.updateMemberStatus(memberId, status);
+    if (leaves) membersLeftOn[memberId] = _termToday;
+  }
 
   DateTime get _termToday {
     final now = termClock.now();

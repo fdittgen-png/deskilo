@@ -107,7 +107,7 @@ class DocumentBuyer extends ConsumerWidget {
 
   /// Whether "Change" leads anywhere for this person: a billing record needs the right to manage it.
   static bool _opens(WidgetRef ref, BillingParty? party) =>
-      party == null || !party.isCustomerOnly || ref.watch(mayManageBillingCustomersProvider);
+      party == null || !party.isCustomer || ref.watch(mayManageBillingCustomersProvider);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -40,6 +40,7 @@ class _Host extends StatefulWidget {
     this.form = BoardForm.resources,
     this.promised = const {},
     this.keeps = true,
+    this.marks = const [],
   });
 
   final PlanDraft draft;
@@ -47,6 +48,7 @@ class _Host extends StatefulWidget {
   final BoardForm form;
   final Map<String, Day> promised;
   final bool keeps;
+  final List<PlanMark> marks;
 
   @override
   State<_Host> createState() => _HostState();
@@ -76,6 +78,7 @@ class _HostState extends State<_Host> {
         item(id, placement, title: _titles[id], acts: id == 'opening' ? const {ItemAct.move, ItemAct.reassign} : every),
     deadline: widget.deadline,
     promised: widget.promised,
+    marks: widget.marks,
     editing: editing,
     onOpen: (item) => opened.add(item.id),
   );
@@ -94,6 +97,13 @@ void main() {
     await tester.pump();
     return gesture;
   }
+
+  testWidgets('a mark stands on its day by its name and moves neither the plan nor its end', (tester) async {
+    await pumpBoard(tester, _Host(draft: _shop(), deadline: tuesday + 12, marks: [PlanMark(tuesday + 1, 'Fair')]));
+    expect(find.text('Ends Thu, Feb 12, 3 days before the deadline'), findsOneWidget);
+    final mark = tester.getCenter(find.byTooltip('Fair')).dx, survey = bar(tester, 'Survey');
+    expect(mark, moreOrLessEquals(survey.right - day(tester) / 2, epsilon: 2), reason: 'the third day of the survey');
+  });
 
   testWidgets('what follows from a change is seen before it is let go', (tester) async {
     await pumpBoard(tester, _Host(draft: _shop(), deadline: tuesday + 12));

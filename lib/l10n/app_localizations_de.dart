@@ -8308,6 +8308,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das sieht nicht wie eine USt-IdNr. aus. Geprüft wird nur die Form, nicht das Bestehen.';
 
   @override
+  String get billingCustomerWasMember => 'War Mitglied';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'War Mitglied bis $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Kunden hinzufügen';
 
   @override
@@ -11438,7 +11446,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
-  String get classAddToCalendar => 'Zu meinem Kalender hinzufügen';
+  String get classAddToCalendar => 'In den Kalender dieses Geräts eintragen';
 
   @override
   String get classAudienceLabel => 'Sichtbar für';
@@ -12072,7 +12080,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get coloursNeverTheirs =>
-      'Die DesKilo-Marke, die Farben der Platzzustände und das Produktions-Banner gehören dem Produkt, in jedem Bereich.';
+      'Die DesKilo-Marke, die Farben der Platzzustände und das Band, das sagt, ob ein Bereich echt oder ein Test ist, gehören dem Produkt, in jedem Bereich.';
 
   @override
   String get coloursPatternDots => 'Punkte';
@@ -15513,16 +15521,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was dieser Raum für die angekreuzten Entitäten hält, wird durch das des Zwillings ersetzt. Das Journal behält den Weg zurück.';
 
   @override
-  String get deploymentConfirmTitleDev => 'In diese DEV ausrollen?';
+  String get deploymentConfirmTitleDev => 'In diesen Testbetrieb ausrollen?';
 
   @override
-  String get deploymentConfirmTitleProd => 'In diese PROD ausrollen?';
+  String get deploymentConfirmTitleProd =>
+      'In diesen echten Betrieb ausrollen?';
 
   @override
-  String get deploymentDirectionToDev => 'In die Entwicklung';
+  String get deploymentDirectionToDev => 'Auf die Testseite';
 
   @override
-  String get deploymentDirectionToProd => 'In die Produktion';
+  String get deploymentDirectionToProd => 'Auf die echte Seite';
 
   @override
   String get deploymentDone => 'Ausgerollt. Das Journal hat es.';
@@ -15533,32 +15542,32 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get deploymentFlowFromDev => 'Aus der DEV';
+  String get deploymentFlowFromDev => 'Vom Testbetrieb';
 
   @override
-  String get deploymentFlowFromProd => 'Aus der PROD';
+  String get deploymentFlowFromProd => 'Vom echten Betrieb';
 
   @override
-  String get deploymentFlowToDev => 'In die DEV';
+  String get deploymentFlowToDev => 'Zum Testbetrieb';
 
   @override
-  String get deploymentFlowToProd => 'In die PROD';
+  String get deploymentFlowToProd => 'Zum echten Betrieb';
 
   @override
   String get deploymentIntroFromDev =>
-      'Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Entwicklungszwilling in diesen Raum geholt.';
+      'Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Testzwilling in diesen Raum geholt.';
 
   @override
   String get deploymentIntroFromProd =>
-      'Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Produktionszwilling in diesen Raum geholt.';
+      'Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem echten Zwilling in diesen Raum geholt.';
 
   @override
   String get deploymentIntroToDev =>
-      'Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Entwicklungszwilling ausgerollt.';
+      'Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Testzwilling ausgerollt.';
 
   @override
   String get deploymentIntroToProd =>
-      'Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Produktionszwilling ausgerollt.';
+      'Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den echten Zwilling ausgerollt.';
 
   @override
   String get deploymentJournal => 'Journal';
@@ -15577,11 +15586,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deploymentNeedsDevPermission =>
-      'Für die Ausrollung in die Entwicklung braucht es die Berechtigung „In die Entwicklung ausrollen“.';
+      'Für die Ausrollung auf die Testseite braucht es die Berechtigung „Auf die Testseite ausrollen“.';
 
   @override
   String get deploymentNeedsProdPermission =>
-      'Für die Ausrollung in die Produktion braucht es die Berechtigung „In die Produktion ausrollen“.';
+      'Für die Ausrollung auf die echte Seite braucht es die Berechtigung „Auf die echte Seite ausrollen“.';
 
   @override
   String get deploymentNoChange => 'Keine Änderung';
@@ -15595,18 +15604,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beide Seiten stimmen bei diesen Entitäten schon überein.';
 
   @override
-  String get deploymentPreviewToDev =>
-      'Was sich auf der Entwicklungsseite ändert';
+  String get deploymentPreviewToDev => 'Was sich auf der Testseite ändert';
 
   @override
-  String get deploymentPreviewToProd =>
-      'Was sich auf der Produktionsseite ändert';
+  String get deploymentPreviewToProd => 'Was sich auf der echten Seite ändert';
 
   @override
-  String get deploymentPullFromDev => 'Aus der DEV holen…';
+  String get deploymentPullFromDev => 'Vom Testbetrieb holen…';
 
   @override
-  String get deploymentPullFromProd => 'Aus der PROD holen…';
+  String get deploymentPullFromProd => 'Vom echten Betrieb holen…';
 
   @override
   String deploymentRequiresList(String entities) {
@@ -15626,10 +15633,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deploymentTitle => 'Ausrollung';
 
   @override
-  String get deploymentToDev => 'In die DEV ausrollen…';
+  String get deploymentToDev => 'In den Testbetrieb ausrollen…';
 
   @override
-  String get deploymentToProd => 'In die PROD ausrollen…';
+  String get deploymentToProd => 'In den echten Betrieb ausrollen…';
 
   @override
   String depositHoldAwaiting(String number) {
@@ -15883,7 +15890,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get developerTitle => 'Entwickler';
 
   @override
-  String get developmentBanner => 'Entwicklungs-Space — nichts hier ist echt';
+  String get developmentBanner => 'Test-Space — nichts hier ist echt';
 
   @override
   String get developmentWatermark => 'ENTWICKLUNG';
@@ -18821,6 +18828,101 @@ class AppLocalizationsDe extends AppLocalizations {
   String get employmentToday => 'Heute';
 
   @override
+  String get endMembership => 'Mitgliedschaft beenden';
+
+  @override
+  String endMembershipCustomerAlready(String name) {
+    return '$name ist auch Kunde und bleibt es.';
+  }
+
+  @override
+  String get endMembershipCustomerAsk => 'Weiterhin Kunde?';
+
+  @override
+  String get endMembershipCustomerNo => 'Nein, nicht mehr Kunde';
+
+  @override
+  String get endMembershipCustomerNoNote =>
+      'Sie können das auch später auf dieser Seite entscheiden.';
+
+  @override
+  String endMembershipCustomerUnread(String name) {
+    return 'Ob $name Kunde bleiben kann, konnte nicht gelesen werden. Sie können die Mitgliedschaft trotzdem beenden und dies später entscheiden.';
+  }
+
+  @override
+  String get endMembershipCustomerYes => 'Ja, als Kunde behalten';
+
+  @override
+  String get endMembershipCustomerYesNote =>
+      'Kann weiterhin Rechnungen erhalten, auf demselben Datensatz. Das gibt keinen Zugang und keine Buchungen.';
+
+  @override
+  String endMembershipDone(String name) {
+    return '$name ist kein Mitglied mehr.';
+  }
+
+  @override
+  String endMembershipDoneCustomer(String name) {
+    return '$name ist kein Mitglied mehr und bleibt Kunde.';
+  }
+
+  @override
+  String endMembershipEnds(String name) {
+    return 'Die Mitgliedschaft endet heute. $name kann diesen Space dann nicht mehr öffnen, hier kein Badge mehr benutzen und nichts mehr buchen. Ein geplanter Tarifwechsel oder eine geplante Pause entfällt.';
+  }
+
+  @override
+  String endMembershipNotYetCustomer(String name) {
+    return '$name ist ausgetreten und noch kein Kunde.';
+  }
+
+  @override
+  String get endMembershipRefused => 'Die Mitgliedschaft wurde nicht beendet.';
+
+  @override
+  String get endMembershipRow =>
+      'Die Person verlässt den Space. Was schon in Rechnung gestellt ist, bleibt.';
+
+  @override
+  String get endMembershipStays =>
+      'Ausgestellte Rechnungen und offene Beträge bleiben, wie sie sind. Auch bereits gemachte Buchungen bleiben, bis jemand sie storniert.';
+
+  @override
+  String endMembershipTitle(String name) {
+    return 'Mitgliedschaft von $name beenden?';
+  }
+
+  @override
+  String get endMembershipUnknown =>
+      'Es kam keine Antwort. Ob die Mitgliedschaft beendet wurde, ist nicht bekannt. Prüfen Sie die Verbindung und versuchen Sie es erneut.';
+
+  @override
+  String endMembershipWaits(String name) {
+    return 'Zuerst entscheidet eine Person mit Prüfrecht. Bis dahin bleibt $name Mitglied.';
+  }
+
+  @override
+  String get endMembershipWaitsChoice =>
+      'Die Entscheidung, Kunde zu bleiben, wartet mit. Wird die Anfrage abgelehnt, entfällt sie.';
+
+  @override
+  String get endMembershipWaitsNoChoice =>
+      'Die Entscheidung, Kunde zu bleiben, ist noch nicht gespeichert.';
+
+  @override
+  String get endMembershipWhyBoth =>
+      'Ja ist vorgeschlagen, weil noch eine Rechnung offen ist und ein Auftrag läuft.';
+
+  @override
+  String get endMembershipWhyInvoice =>
+      'Ja ist vorgeschlagen, weil noch eine Rechnung offen ist.';
+
+  @override
+  String get endMembershipWhyOrder =>
+      'Ja ist vorgeschlagen, weil noch ein Auftrag läuft.';
+
+  @override
   String get engagementBilledOn => 'Abgerechnet auf';
 
   @override
@@ -19009,11 +19111,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get entitlementTitle => 'Diesen Monat';
 
   @override
-  String get environmentDev => 'Entwicklung — zum Ausprobieren';
+  String get environmentDev => 'Test — zum Ausprobieren';
 
   @override
   String get environmentHint =>
-      'Ein Entwicklungsbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann zur Produktion, wenn die Rechnungen daraus wirklich geschuldet sind.';
+      'Ein Testbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann für echt, wenn die Rechnungen daraus wirklich geschuldet sind.';
 
   @override
   String get environmentLabel => 'Art des Space';
@@ -19023,32 +19125,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get environmentPairsCreateTwinDesc =>
-      'Ein Entwicklungs- und ein Produktionsraum gleichen Namens; die Konfiguration wird einmal kopiert.';
+      'Ein Testraum und ein echter Raum gleichen Namens; die Konfiguration wird einmal kopiert.';
 
   @override
-  String get environmentPairsPairedDev =>
-      'Gepaart mit seinem Entwicklungszwilling';
+  String get environmentPairsPairedDev => 'Gepaart mit seinem Testzwilling';
 
   @override
-  String get environmentPairsPairedProd =>
-      'Gepaart mit seinem Produktionszwilling';
+  String get environmentPairsPairedProd => 'Gepaart mit seinem echten Zwilling';
 
   @override
   String get environmentPairsTwinCreated => 'Der Zwilling ist angelegt.';
 
   @override
-  String get environmentProd => 'Produktion — die Rechnungen sind geschuldet';
+  String get environmentProd => 'Echt — die Rechnungen sind geschuldet';
 
   @override
-  String get environmentProdConfirmAction => 'Zur Produktion erklären';
+  String get environmentProdConfirmAction => 'Für echt erklären';
 
   @override
   String get environmentProdConfirmBody =>
       'Das Band verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen ändern sich nicht: Sie behalten das Wasserzeichen, das sie bei der Ausstellung trugen.';
 
   @override
-  String get environmentProdConfirmTitle =>
-      'Diesen Space zur Produktion erklären?';
+  String get environmentProdConfirmTitle => 'Diesen Space für echt erklären?';
+
+  @override
+  String get environmentRealAlone => 'Die Rechnungen daraus sind geschuldet';
 
   @override
   String get environmentSaved => 'Art des Space gespeichert.';
@@ -21758,7 +21860,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureEnvironmentPairsDesc =>
-      'Ein Raum und sein Zwilling — die Entwicklungs- und die Produktionsseite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.';
+      'Ein Raum und sein Zwilling — die Testseite und die echte Seite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.';
 
   @override
   String get featureEventsTab => 'Ereignis-Tab';
@@ -22071,7 +22173,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureMemberEnvironmentsDesc =>
-      'Wenn Sie jemanden einladen, wählen Sie, ob er auch den Produktionsraum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Produktionszugang trotzdem erlauben.';
+      'Wenn Sie jemanden einladen, wählen Sie, ob er auch den echten Raum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Zugang zum echten Raum trotzdem erlauben.';
 
   @override
   String get featureMemberEnvironmentsTitle =>
@@ -22329,7 +22431,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Ich als fünf Ziele: Überblick, Meine Spaces, Entdecken, Nachrichten und Meine Daten, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Ausgeschaltet behält Ich seine vier Tabs.';
+      'Ich als fünf Ziele: Heute, Kalender, Orte, Nachrichten und Entdecken, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Meine Daten und das Konto liegen hinter Ihrem Bild. Ausgeschaltet behält Ich seine vier Tabs.';
 
   @override
   String get featurePersonalShellTitle => 'Persönliche Oberfläche (fünf Ziele)';
@@ -22389,6 +22491,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
+
+  @override
+  String get featureProjectMilestonesDesc =>
+      'Legen Sie fest, was ein Projekt liefert und bis wann. Jeder Meilenstein hat seinen Anteil am Ganzen, und einer mit Preis wird zu einer Rechnungszeile, sobald er erreicht oder abgenommen ist.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Projekt-Meilensteine';
 
   @override
   String get featureProjectScheduleDesc =>
@@ -23791,6 +23900,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String financesIssuedOn(String date) {
+    return 'Ausgestellt am $date';
+  }
+
+  @override
   String financesLinkAction(String space) {
     return 'Für $space öffnen';
   }
@@ -23832,6 +23946,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count überfällig',
       one: '1 überfällig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String financesOverdueHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count überfällig, Beträge verborgen',
+      one: '1 überfällig, Betrag verborgen',
     );
     return '$_temp0';
   }
@@ -24102,6 +24227,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get formerMemberBringBack => 'Als Kunde zurückholen';
+
+  @override
+  String get formerMemberIsCustomer => 'Weiterhin Kunde';
+
+  @override
+  String get formerMemberKeep => 'Als Kunde behalten';
+
+  @override
+  String formerMemberKeepTitle(String name) {
+    return '$name als Kunde behalten?';
+  }
+
+  @override
+  String formerMemberKept(String name) {
+    return '$name ist jetzt Kunde.';
+  }
+
+  @override
+  String get formerMemberStaysEnded => 'Die Mitgliedschaft bleibt beendet.';
+
+  @override
   String frEReportingBlocked(String documents) {
     return 'Das Frankreich-E-Reporting wurde nicht geschrieben: Diese Belege lassen sich nach dem, was sie bei der Ausstellung festgehalten haben, nicht einordnen: $documents. Erfassen Sie die Eigenschaft des Kunden und korrigieren Sie sie dann mit einer Gutschrift und einer neuen Rechnung; die Originale werden nie geändert.';
   }
@@ -24272,10 +24419,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Workspace ist am gewählten Tag geschlossen. Wählen Sie einen anderen Tag, um zu sehen, was frei ist.';
 
   @override
-  String get gettingStartedEnvDev => 'Entwicklungs-Workspace';
-
-  @override
-  String get gettingStartedEnvProd => 'Produktions-Workspace';
+  String get gettingStartedEnvDev => 'Test-Workspace';
 
   @override
   String get gettingStartedMembershipUnknown =>
@@ -27844,9 +27988,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get invitationEnvironmentProduction => 'Produktivbereich';
-
-  @override
   String get invitationEnvironmentTest => 'Testbereich';
 
   @override
@@ -27955,10 +28096,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get inviteAlsoProdSubtitle =>
-      'Die Person tritt dem Testraum in jedem Fall bei. Die Rolle muss den Produktionszugang trotzdem erlauben.';
+      'Die Person tritt dem Testraum in jedem Fall bei. Die Rolle muss den Zugang zum echten Raum trotzdem erlauben.';
 
   @override
-  String get inviteAlsoProdTitle => 'Auch Zugang zur Produktion geben';
+  String get inviteAlsoProdTitle => 'Auch Zugang zum echten Raum geben';
 
   @override
   String get inviteCreateFailed =>
@@ -35736,11 +35877,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String meLeaveSide(String side) {
-    return '$side verlassen';
-  }
-
-  @override
   String get meLeaveTeacher =>
       'Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.';
 
@@ -36200,7 +36336,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Betrieb bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.';
 
   @override
-  String get meRealBusiness => 'Betrieb';
+  String get meRealBusiness => 'Echter Betrieb';
 
   @override
   String get meRefDefault => 'Standard';
@@ -38254,6 +38390,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown von $total';
+  }
+
+  @override
   String get mySpacesDiscover => 'Orte entdecken';
 
   @override
@@ -38279,6 +38420,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mySpacesLayoutList => 'Als Liste anzeigen';
+
+  @override
+  String get mySpacesLookInDiscover => 'In Entdecken suchen';
 
   @override
   String get mySpacesManage => 'Betriebe auf diesem Server verwalten';
@@ -39203,8 +39347,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingWhoBuys => 'Wer bei Ihnen kauft';
 
   @override
-  String get onboardingWithTwin =>
-      'Das Paar Entwicklung und Produktion anlegen';
+  String get onboardingWithTwin => 'Das Paar Test und Echt anlegen';
 
   @override
   String get onboardingWithTwinHint =>
@@ -41901,14 +42044,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get periodReservationsUnnamed => '(Platz ohne Namen)';
 
   @override
-  String get permAccessProd => 'Den Produktionsraum betreten';
+  String get permAccessProd => 'Den echten Raum betreten';
 
   @override
   String get permAdministerClientRecords => 'Kundenakten verwalten';
 
   @override
   String get permAllowsAccessProd =>
-      'Die Produktionsseite eines Entwicklungs- und Produktionspaars betreten.';
+      'Die echte Seite eines Paars aus Test und Echt betreten.';
 
   @override
   String get permAllowsAdministerClientRecords =>
@@ -41948,11 +42091,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permAllowsDeployToDev =>
-      'Den Entwicklungs-Space aus der Produktion auffrischen.';
+      'Den Test-Space aus dem echten auffrischen.';
 
   @override
   String get permAllowsDeployToProd =>
-      'Konfiguration und Stammdaten von der Entwicklung in die Produktion übertragen.';
+      'Konfiguration und Stammdaten von der Testseite auf die echte Seite übertragen.';
 
   @override
   String get permAllowsDesignDocuments =>
@@ -42150,10 +42293,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get permCountStock => 'Bestand blind zählen';
 
   @override
-  String get permDeployToDev => 'In die Entwicklung ausrollen';
+  String get permDeployToDev => 'Auf die Testseite ausrollen';
 
   @override
-  String get permDeployToProd => 'In die Produktion ausrollen';
+  String get permDeployToProd => 'Auf die echte Seite ausrollen';
 
   @override
   String get permDesignDocuments => 'Dokumente gestalten';
@@ -44154,13 +44297,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesCopyEmail => 'E-Mail kopieren';
 
   @override
-  String get profilesDefault => 'Standard beim Start';
+  String get profilesDefault => 'Öffnet zuerst';
 
   @override
   String get profilesEmailCopied => 'E-Mail kopiert.';
 
   @override
-  String get profilesMakeDefault => 'Beim Start als Standard verwenden';
+  String get profilesMakeDefault => 'Zuerst öffnen';
 
   @override
   String profilesNotMember(int count) {
@@ -44182,10 +44325,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get profilesPairDev => 'DEV';
+  String get profilesPairDev => 'Test';
 
   @override
-  String get profilesPairProd => 'PROD';
+  String get profilesPairProd => 'Echt';
 
   @override
   String get profilesSectionMine => 'Ihre Orte';
@@ -44203,6 +44346,246 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profile';
+
+  @override
+  String get projectMilestoneAccept => 'Abnahme eintragen';
+
+  @override
+  String get projectMilestoneAccepted => 'Abgenommen';
+
+  @override
+  String get projectMilestoneAcceptedBy => 'Abgenommen von';
+
+  @override
+  String get projectMilestoneAcceptedOn => 'Abgenommen am';
+
+  @override
+  String get projectMilestoneAccepts => 'Der Kunde nimmt ihn ab';
+
+  @override
+  String get projectMilestoneAcceptsHelp =>
+      'Der Preis ist abrechenbar, sobald Sie die Abnahme eintragen';
+
+  @override
+  String get projectMilestoneAchieve => 'Als erreicht eintragen';
+
+  @override
+  String get projectMilestoneAchieved => 'Erreicht';
+
+  @override
+  String get projectMilestoneAchievedOn => 'Erreicht am';
+
+  @override
+  String get projectMilestoneAdd => 'Meilenstein anlegen';
+
+  @override
+  String get projectMilestoneAddFirst => 'Ersten Meilenstein anlegen';
+
+  @override
+  String projectMilestoneAmountProblem(int digits) {
+    return 'Ein Betrag über 0 mit höchstens $digits Nachkommastellen';
+  }
+
+  @override
+  String get projectMilestoneArchive => 'Archivieren';
+
+  @override
+  String get projectMilestoneArchived => 'Archiviert';
+
+  @override
+  String get projectMilestoneAwaiting => 'Wartet auf Abnahme';
+
+  @override
+  String get projectMilestoneChanged =>
+      'Jemand anderes hat diesen Meilenstein inzwischen geändert. Ihre Eingaben stehen noch hier.';
+
+  @override
+  String get projectMilestoneChoose => 'Meilenstein wählen';
+
+  @override
+  String get projectMilestoneColumn => 'Meilenstein';
+
+  @override
+  String get projectMilestoneColumnInvoice => 'Rechnung';
+
+  @override
+  String get projectMilestoneColumnPrice => 'Preis ohne USt';
+
+  @override
+  String get projectMilestoneColumnState => 'Stand';
+
+  @override
+  String get projectMilestoneDayBefore => 'Das ist, bevor er erreicht wurde.';
+
+  @override
+  String get projectMilestoneDayOutside =>
+      'Der Tag liegt außerhalb der Projektdaten.';
+
+  @override
+  String get projectMilestoneDayToCome => 'Der Tag liegt noch vor uns.';
+
+  @override
+  String projectMilestoneDelivered(String percent) {
+    return '$percent geliefert';
+  }
+
+  @override
+  String get projectMilestoneEdit => 'Meilenstein ändern';
+
+  @override
+  String get projectMilestoneExtra => 'Neben dem Preis abrechnen';
+
+  @override
+  String get projectMilestoneExtraHelp =>
+      'Sonst ist es im Preis des Meilensteins enthalten';
+
+  @override
+  String get projectMilestoneFieldDue => 'Fällig am';
+
+  @override
+  String get projectMilestoneFieldPrice => 'Festpreis ohne USt';
+
+  @override
+  String get projectMilestoneFieldTitle => 'Was geliefert wird';
+
+  @override
+  String get projectMilestoneGone => 'Er ist nicht mehr da.';
+
+  @override
+  String projectMilestoneHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count offene Zeiteinträge gehören jetzt zum Preis und sind nicht mehr abrechenbar.',
+      one: '1 offener Zeiteintrag gehört jetzt zum Preis und ist nicht mehr abrechenbar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectMilestoneInReview => 'Auf einem Entwurf';
+
+  @override
+  String get projectMilestoneInvoiced => 'Abgerechnet';
+
+  @override
+  String get projectMilestoneIsLine =>
+      'Diese Zeile gehört zu ihrem Meilenstein. Öffnen Sie ihn wieder, um sie zu entfernen.';
+
+  @override
+  String projectMilestoneNext(String title) {
+    return 'Nächster Meilenstein: $title';
+  }
+
+  @override
+  String get projectMilestoneNone => 'Ohne Meilenstein';
+
+  @override
+  String get projectMilestoneNotBillable => 'Nicht abrechenbar';
+
+  @override
+  String get projectMilestoneNotToAccept =>
+      'Es gibt nichts mehr abzunehmen: Er wurde wieder geöffnet oder braucht keine Abnahme.';
+
+  @override
+  String projectMilestoneOf(String title) {
+    return 'Meilenstein: $title';
+  }
+
+  @override
+  String get projectMilestoneOnDocument =>
+      'Er steht auf einem Entwurf oder einer Rechnung.';
+
+  @override
+  String get projectMilestoneOpenDocument => 'Öffnen';
+
+  @override
+  String get projectMilestonePlanned => 'Geplant';
+
+  @override
+  String get projectMilestonePriceHelp =>
+      'Leer lassen, um die Arbeit nach Stunden abzurechnen';
+
+  @override
+  String get projectMilestonePriceInvoiced =>
+      'Er ist abgerechnet: Preis und Abnahme bleiben.';
+
+  @override
+  String get projectMilestonePriceOnDraft =>
+      'Die Zeile steht auf einem Entwurf: Preis und Abnahme bleiben, bis sie dort entfernt ist.';
+
+  @override
+  String get projectMilestoneReadAgain => 'Neuen Stand zeigen';
+
+  @override
+  String get projectMilestoneReady => 'Abrechenbar';
+
+  @override
+  String get projectMilestoneReference => 'Referenz';
+
+  @override
+  String get projectMilestoneRemove => 'Entfernen';
+
+  @override
+  String projectMilestoneRemoveTitle(String title) {
+    return '„$title“ entfernen?';
+  }
+
+  @override
+  String get projectMilestoneReopen => 'Wieder öffnen';
+
+  @override
+  String get projectMilestoneRestore => 'Wiederherstellen';
+
+  @override
+  String get projectMilestoneReview => 'Prüfen';
+
+  @override
+  String projectMilestoneShare(String percent) {
+    return '$percent des Projekts';
+  }
+
+  @override
+  String get projectMilestoneTakesNoWork =>
+      'Dieser Meilenstein ist archiviert oder nicht mehr da. Stellen Sie ihn wieder her oder wählen Sie einen anderen.';
+
+  @override
+  String get projectMilestoneUsed =>
+      'Er wurde schon einmal erreicht, oder Arbeit gehört zu ihm. Archivieren Sie ihn stattdessen.';
+
+  @override
+  String get projectMilestoneWeightHelp =>
+      'Wie viel des Projekts er ist, gemessen an den anderen Meilensteinen';
+
+  @override
+  String get projectMilestoneWeightProblem => 'Ganze Zahl von 1 bis 1000';
+
+  @override
+  String projectMilestonesArchived(int total) {
+    return 'Archiviert ($total)';
+  }
+
+  @override
+  String get projectMilestonesEmpty => 'Noch keine Meilensteine';
+
+  @override
+  String get projectMilestonesEmptyHelp =>
+      'Ein Meilenstein ist etwas, das das Projekt bis zu einem Tag liefert. Sein Gewicht sagt, wie viel des Ganzen er ist; so zeigt das Projekt, wie weit es ist. Einer mit Preis wird eine Zeile zum Abrechnen.';
+
+  @override
+  String get projectMilestonesTab => 'Meilensteine';
+
+  @override
+  String projectMilestonesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Meilensteine mit Preis warten auf die Abnahme des Kunden.',
+      one: '1 Meilenstein mit Preis wartet auf die Abnahme des Kunden.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String projectOpenTime(int count) {
@@ -53681,6 +54064,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag';
 
   @override
+  String get searchWordsFunctionDeployments =>
+      'DEV, PROD, Entwicklung, Produktion, live schalten, Änderungen übertragen';
+
+  @override
   String get searchWordsFunctionDocuments => 'dateien, verträge, ordner';
 
   @override
@@ -53694,6 +54081,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'mitarbeiter, personal, gehalt, arbeitsvertrag';
+
+  @override
+  String get searchWordsFunctionEnvironmentPairs =>
+      'DEV, PROD, Entwicklung, Produktion, Zwilling, Spielwiese';
 
   @override
   String get searchWordsFunctionGoodsDelivery =>
@@ -53712,6 +54103,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'daten löschen, konto löschen';
 
   @override
+  String get searchWordsFunctionMemberEnvironments =>
+      'DEV, PROD, Entwicklung, Produktion';
+
+  @override
   String get searchWordsFunctionMultiSite =>
       'filiale, zweigstelle, zweites geschäft';
 
@@ -53727,6 +54122,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionPaymentReminders =>
       'überfällig, unbezahlt, mahnung';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung';
 
   @override
   String get searchWordsFunctionProjectSchedule =>
@@ -61052,7 +61451,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeOperationsAdvanced =>
-      'Sie können Änderungen in einer Entwicklungskopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.';
+      'Sie können Änderungen in einer Testkopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.';
 
   @override
   String get setupLevelOutcomeOperationsBasic =>
@@ -61431,7 +61830,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupOnlineTestLimits =>
-      'Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im Produktionsbereich; der Betreiber, der die Schlüssel hält, führt sie aus.';
+      'Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im echten Bereich; der Betreiber, der die Schlüssel hält, führt sie aus.';
 
   @override
   String get setupOnlineTestLiveKeys =>
@@ -75885,6 +76284,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp und E-Mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Die Administratoren Ihrer Betriebe sehen weiterhin, was Ihre Mitgliedschaft braucht.';
+
+  @override
+  String get visibilityContactWho => 'Zeigen, welche Betriebe mich kennen';
 
   @override
   String get visibilityElsewhereIntro =>

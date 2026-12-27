@@ -12,6 +12,7 @@ import 'lint_sources.dart';
 
 /// Seams the Demo does not wire, and why: the provider's default is the Demo's behaviour.
 const _demoKeepsTheDefault = {
+  'waitingFiguresFromServer': 'the Demo has no server: each source of What needs you reads its own list',
   'classFilterNamesFromApp':
       'the Demo wires classFilterNamesFromDemo in its place: its figures know a room by its name, not by an id',
   'tillOfflineStoreFromApp': "the offline store writes the device's secure storage; a Demo session leaves no secret behind",

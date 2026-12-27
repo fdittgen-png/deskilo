@@ -71,6 +71,7 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.counterReceipts => l10n.searchWordsFunctionCounterReceipts,
   WorkspaceFeature.counterTillSessions => l10n.searchWordsFunctionCounterTillSessions,
   WorkspaceFeature.customRoles => l10n.searchWordsFunctionCustomRoles,
+  WorkspaceFeature.deployments => l10n.searchWordsFunctionDeployments,
   WorkspaceFeature.customerItemCodes => l10n.searchWordsFunctionCustomerItemCodes,
   WorkspaceFeature.customerQuotes => l10n.searchWordsFunctionCustomerQuotes,
   WorkspaceFeature.dataTakeOn => l10n.searchWordsFunctionDataTakeOn,
@@ -84,27 +85,34 @@ String? featureWords(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
 /// The everyday words of the functions whose names begin with the letters e to o.
 String? _featureWordsFromE(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.einvoiceCustomerDelivery => l10n.searchWordsFunctionEinvoiceCustomerDelivery,
+  WorkspaceFeature.environmentPairs => l10n.searchWordsFunctionEnvironmentPairs,
   WorkspaceFeature.employees => l10n.searchWordsFunctionEmployees,
   WorkspaceFeature.goodsDelivery => l10n.searchWordsFunctionGoodsDelivery,
   WorkspaceFeature.invoiceCreditNotes => l10n.searchWordsFunctionInvoiceCreditNotes,
   WorkspaceFeature.memberDataExport => l10n.searchWordsFunctionMemberDataExport,
+  WorkspaceFeature.memberEnvironments => l10n.searchWordsFunctionMemberEnvironments,
   WorkspaceFeature.multiSite => l10n.searchWordsFunctionMultiSite,
   WorkspaceFeature.nfcBadges => l10n.searchWordsFunctionNfcBadges,
   WorkspaceFeature.onlinePayments => l10n.searchWordsFunctionOnlinePayments,
   _ => _featureWordsFromP(l10n, f),
 };
 
-/// The everyday words of the functions whose names begin with the letters from p on.
+/// The everyday words of the functions whose names begin with the letters p to r.
 String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.parking => l10n.searchWordsFunctionParking,
   WorkspaceFeature.paymentReminders => l10n.searchWordsFunctionPaymentReminders,
+  WorkspaceFeature.projectMilestones => l10n.searchWordsFunctionProjectMilestones,
   WorkspaceFeature.projectSchedule => l10n.searchWordsFunctionProjectSchedule,
-  WorkspaceFeature.stockRecipes => l10n.searchWordsFunctionStockRecipes,
   WorkspaceFeature.projectTime => l10n.searchWordsFunctionProjectTime,
   WorkspaceFeature.promotions => l10n.searchWordsFunctionPromotions,
   WorkspaceFeature.publicHolidays => l10n.searchWordsFunctionPublicHolidays,
   WorkspaceFeature.purchaseOrders => l10n.searchWordsFunctionPurchaseOrders,
   WorkspaceFeature.roleManagement => l10n.searchWordsFunctionRoleManagement,
+  _ => _featureWordsFromS(l10n, f),
+};
+
+/// The everyday words of the functions whose names begin with the letters from s on.
+String? _featureWordsFromS(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.salesOrders => l10n.searchWordsFunctionSalesOrders,
   WorkspaceFeature.scheduledExpenses => l10n.searchWordsFunctionScheduledExpenses,
   WorkspaceFeature.sessionAppointments => l10n.searchWordsFunctionSessionAppointments,
@@ -113,6 +121,7 @@ String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch 
   WorkspaceFeature.sessions => l10n.searchWordsFunctionSessions,
   WorkspaceFeature.spaceRental => l10n.searchWordsFunctionSpaceRental,
   WorkspaceFeature.stockManagement => l10n.searchWordsFunctionStockManagement,
+  WorkspaceFeature.stockRecipes => l10n.searchWordsFunctionStockRecipes,
   WorkspaceFeature.stockReorder => l10n.searchWordsFunctionStockReorder,
   WorkspaceFeature.subscriptionInvoices => l10n.searchWordsFunctionSubscriptionInvoices,
   WorkspaceFeature.supplyExpenses => l10n.searchWordsFunctionSupplyExpenses,

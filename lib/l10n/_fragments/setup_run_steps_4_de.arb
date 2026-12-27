@@ -7,7 +7,7 @@
   "setupOnlineTestLiveKeys": "Live-Schlüssel: Die Zahlung eines Mitglieds belastet eine echte Karte.",
   "setupOnlineTestUnverified": "Diese Schlüssel zeigen nicht, ob es Test- oder Live-Schlüssel sind. Prüfen Sie sie im Dashboard des Anbieters.",
   "setupOnlineTestRehearsal": "Dies ist ein Probebereich: Seine Zahlung eröffnet nie eine Transaktion, gleich welche Schlüssel.",
-  "setupOnlineTestLimits": "Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im Produktionsbereich; der Betreiber, der die Schlüssel hält, führt sie aus.",
+  "setupOnlineTestLimits": "Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im echten Bereich; der Betreiber, der die Schlüssel hält, führt sie aus.",
   "setupOnlineKeyTest": "Testschlüssel",
   "setupOnlineKeyLive": "Live-Schlüssel",
   "setupOnlineKeyUnknown": "Ein Schlüssel unbekannter Art",

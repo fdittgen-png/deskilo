@@ -381,7 +381,7 @@ You want to know, before the first invoice, what you will not be able to change 
 
 - A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
-- The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
+- The two states of a space, test and real, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
 - An invoice's payment reference is made of the letters and digits of its number, at most 21, and is fixed when the invoice is issued: it is printed on the invoice, shown to the member in My finances, and read by the bank matching. When the prefix and the suffix leave no room for it, the invoice series says so under its preview.
 
 **See also:** [The invoice register](help:user.invoicing.register) · [Currency and time zone](help:user.workspace.settings.currency-timezone)
@@ -395,7 +395,7 @@ You rehearse the whole money routine once, with nothing real at stake.
 
 **Steps**
 
-1. Create or open a test workspace (**One test workspace**, or the DEV side of a linked pair); see [Test space](help:user.advanced.test-space) and [Environments](help:user.advanced.environments).
+1. Create or open a test workspace (**One test workspace**, or the test side of a linked pair); see [Test space](help:user.advanced.test-space) and [Environments](help:user.advanced.environments).
 2. Enter the legal identity, the rates, the tariff and the payment instructions as you intend to run them.
 3. Invite two or three people to book a few days; add a service for one of them.
 4. Run the [month-close wizard](help:user.invoicing.wizard) from start to end and read the invoice PDF.
@@ -405,7 +405,7 @@ You rehearse the whole money routine once, with nothing real at stake.
 **Good to know**
 
 - A test space watermarks every document and says it is a test; nothing is owed.
-- Declaring a space production removes the watermark; invoices already issued keep theirs.
+- Declaring a space real removes the watermark; invoices already issued keep theirs.
 - The pair can pull the configuration from one side to the other, but credentials do not travel.
 
 **Result**

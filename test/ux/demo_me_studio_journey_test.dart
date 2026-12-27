@@ -178,6 +178,7 @@ void main() {
       // the desk sells the trial, which waits for its payment, simulated as every payment of the Demo
       await showDemoCustomer(tester, _leonardName);
       await tester.ensureVisible(find.text(_leonardName).first);
+      await tester.pump();
       await tester.tap(find.text(_leonardName).first);
       await _rest(tester);
       await press('desk-customer-sell');
@@ -209,6 +210,7 @@ void main() {
         }
         await showDemoCustomer(tester, _leonardName);
         await tester.ensureVisible(find.text(_leonardName).first);
+        await tester.pump();
         await tester.tap(find.text(_leonardName).first);
         await _rest(tester);
         await press('desk-customer-tab-holds');

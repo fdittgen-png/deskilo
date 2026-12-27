@@ -1,14 +1,14 @@
 {
   "@@locale": "it",
-  "permDeployToProd": "Distribuire in produzione",
+  "permDeployToProd": "Distribuire nel lato reale",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
-  "permDeployToDev": "Distribuire in sviluppo",
+  "permDeployToDev": "Distribuire nel lato di prova",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permAccessProd": "Entrare nello spazio di produzione",
+  "permAccessProd": "Entrare nello spazio reale",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
@@ -16,11 +16,11 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "Uno spazio e il suo gemello — il lato sviluppo e il lato produzione — come una coppia: una scheda in Profili con un interruttore, e il gemello creato su richiesta con la configurazione copiata. Disattivato: due voci senza legame.",
+  "featureEnvironmentPairsDesc": "Uno spazio e il suo gemello — il lato di prova e il lato reale — come una coppia: una scheda in Profili con un interruttore, e il gemello creato su richiesta con la configurazione copiata. Disattivato: due voci senza legame.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
-  "onboardingWithTwin": "Crea la coppia sviluppo e produzione",
+  "onboardingWithTwin": "Crea la coppia prova e reale",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -32,15 +32,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "Uno spazio di sviluppo e uno di produzione con lo stesso nome; la configurazione è copiata una volta.",
+  "environmentPairsCreateTwinDesc": "Uno spazio di prova e uno reale con lo stesso nome; la configurazione è copiata una volta.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Accoppiato al suo gemello di sviluppo",
+  "environmentPairsPairedDev": "Accoppiato al suo gemello di prova",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Accoppiato al suo gemello di produzione",
+  "environmentPairsPairedProd": "Accoppiato al suo gemello reale",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -48,11 +48,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Prova",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Reale",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },

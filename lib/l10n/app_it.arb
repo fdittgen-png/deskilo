@@ -4323,6 +4323,8 @@
   "billingCustomerUnstated": "Non indicato",
   "billingCustomerVatId": "Partita IVA",
   "billingCustomerVatInvalid": "Non sembra una partita IVA. Si controlla solo la forma, non l'esistenza.",
+  "billingCustomerWasMember": "Era membro",
+  "billingCustomerWasMemberUntil": "Era membro fino a {month}",
   "billingCustomersAdd": "Aggiungere un cliente",
   "billingCustomersEmpty": "Nessun cliente fatturato per ora. Si aggiunga il primo per fatturargli senza chiedergli di creare un account.",
   "billingCustomersEmptyReader": "Nessun cliente fatturato per ora.",
@@ -5821,7 +5823,7 @@
   "claimRefusedRequestChanged": "Questo pagamento è già stato inviato con altri dati. Controlli i pagamenti dichiarati e riprovi.",
   "claimRefusedStandaloneInMonthly": "Una fattura senza mese si paga da sola, separatamente dalle fatture mensili. Non è stato addebitato nulla.",
   "claimRefusedWithdrawn": "Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.",
-  "classAddToCalendar": "Aggiungi al mio calendario",
+  "classAddToCalendar": "Aggiungi al calendario di questo dispositivo",
   "classAudienceLabel": "Visibile a",
   "classAudienceMembers": "Solo iscritti",
   "classAudienceOff": "Nascosta",
@@ -6026,7 +6028,7 @@
       }
     }
   },
-  "coloursNeverTheirs": "Il marchio DesKilo, i colori degli stati dei posti e il banner di produzione sono del prodotto, in ogni spazio.",
+  "coloursNeverTheirs": "Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova sono del prodotto, in ogni spazio.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },
@@ -7908,19 +7910,19 @@
   "@deploymentConfirmBody": {
     "description": "#1006 deployment confirmation: deploymentConfirmBody"
   },
-  "deploymentConfirmTitleDev": "Distribuire in questo DEV?",
+  "deploymentConfirmTitleDev": "Distribuire in questa attività di prova?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "Distribuire in questo PROD?",
+  "deploymentConfirmTitleProd": "Distribuire in questa attività reale?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },
-  "deploymentDirectionToDev": "In sviluppo",
+  "deploymentDirectionToDev": "Al lato di prova",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
-  "deploymentDirectionToProd": "In produzione",
+  "deploymentDirectionToProd": "Al lato reale",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
@@ -7940,35 +7942,35 @@
       }
     }
   },
-  "deploymentFlowFromDev": "Da DEV",
+  "deploymentFlowFromDev": "Da Prova",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentFlowFromProd": "Da PROD",
+  "deploymentFlowFromProd": "Da Reale",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowToDev": "In DEV",
+  "deploymentFlowToDev": "In Prova",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowToProd": "In PROD",
+  "deploymentFlowToProd": "In Reale",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentIntroFromDev": "È sul lato produzione. Ciò che spunta qui sotto viene tirato dal gemello di sviluppo in questo spazio, dopo un'anteprima.",
+  "deploymentIntroFromDev": "È sul lato reale. Ciò che spunta qui sotto viene tirato dal gemello di prova in questo spazio, dopo un'anteprima.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentIntroFromProd": "È sul lato sviluppo. Ciò che spunta qui sotto viene tirato dal gemello di produzione in questo spazio, dopo un'anteprima.",
+  "deploymentIntroFromProd": "È sul lato di prova. Ciò che spunta qui sotto viene tirato dal gemello reale in questo spazio, dopo un'anteprima.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroToDev": "È sul lato produzione. Ciò che spunta qui sotto viene distribuito al gemello di sviluppo, dopo un'anteprima di ciò che cambia.",
+  "deploymentIntroToDev": "È sul lato reale. Ciò che spunta qui sotto viene distribuito al gemello di prova, dopo un'anteprima di ciò che cambia.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
-  "deploymentIntroToProd": "È sul lato sviluppo. Ciò che spunta qui sotto viene distribuito al gemello di produzione, dopo un'anteprima di ciò che cambia.",
+  "deploymentIntroToProd": "È sul lato di prova. Ciò che spunta qui sotto viene distribuito al gemello reale, dopo un'anteprima di ciò che cambia.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
@@ -7992,11 +7994,11 @@
   "@deploymentKindReports": {
     "description": "#998 deployment pull: deploymentKindReports"
   },
-  "deploymentNeedsDevPermission": "Distribuire in sviluppo richiede il permesso «Distribuire in sviluppo».",
+  "deploymentNeedsDevPermission": "Distribuire nel lato di prova richiede il permesso «Distribuire nel lato di prova».",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
-  "deploymentNeedsProdPermission": "Distribuire in produzione richiede il permesso «Distribuire in produzione».",
+  "deploymentNeedsProdPermission": "Distribuire nel lato reale richiede il permesso «Distribuire nel lato reale».",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
@@ -8012,19 +8014,19 @@
   "@deploymentNothingToDo": {
     "description": "#988/#990 deployments: deploymentNothingToDo"
   },
-  "deploymentPreviewToDev": "Cosa cambia sul lato sviluppo",
+  "deploymentPreviewToDev": "Cosa cambia sul lato di prova",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },
-  "deploymentPreviewToProd": "Cosa cambia sul lato produzione",
+  "deploymentPreviewToProd": "Cosa cambia sul lato reale",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPullFromDev": "Tira da DEV…",
+  "deploymentPullFromDev": "Tira da Prova…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },
-  "deploymentPullFromProd": "Tira da PROD…",
+  "deploymentPullFromProd": "Tira da Reale…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
@@ -8045,11 +8047,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentToDev": "Distribuisci in DEV…",
+  "deploymentToDev": "Distribuisci in Prova…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
-  "deploymentToProd": "Distribuisci in PROD…",
+  "deploymentToProd": "Distribuisci in Reale…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
@@ -8130,7 +8132,7 @@
   "developerMode": "Modalità sviluppatore",
   "developerModeWorkspaceHint": "Vale per tutti i membri di questo spazio.",
   "developerTitle": "Sviluppatore",
-  "developmentBanner": "Spazio di sviluppo — qui nulla è reale",
+  "developmentBanner": "Spazio di prova — qui nulla è reale",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -9578,6 +9580,29 @@
   "employmentTakenBack": "Ritirato: {terms}",
   "employmentTitle": "Impiego",
   "employmentToday": "Oggi",
+  "endMembership": "Termina l’iscrizione",
+  "endMembershipCustomerAlready": "{name} è anche cliente e lo resta.",
+  "endMembershipCustomerAsk": "Ancora cliente?",
+  "endMembershipCustomerNo": "No, non più cliente",
+  "endMembershipCustomerNoNote": "Può deciderlo anche più tardi, su questa pagina.",
+  "endMembershipCustomerUnread": "Non è stato possibile leggere se {name} può restare cliente. Può terminare comunque l’iscrizione e deciderlo più tardi.",
+  "endMembershipCustomerYes": "Sì, mantieni come cliente",
+  "endMembershipCustomerYesNote": "Può ancora ricevere fatture, sulla stessa scheda. Non dà accesso né prenotazioni.",
+  "endMembershipDone": "{name} non è più membro.",
+  "endMembershipDoneCustomer": "{name} non è più membro e resta cliente.",
+  "endMembershipEnds": "L’iscrizione termina oggi. Da quel momento {name} non può più aprire questo spazio, usare qui un badge né prenotare. Un cambio di piano o una pausa previsti vengono annullati.",
+  "endMembershipNotYetCustomer": "{name} è uscito e non è ancora cliente.",
+  "endMembershipRefused": "L’iscrizione non è stata terminata.",
+  "endMembershipRow": "La persona lascia lo spazio. Quanto già fatturato resta.",
+  "endMembershipStays": "Le fatture emesse e gli importi aperti restano come sono. Anche le prenotazioni già fatte restano, finché qualcuno non le annulla.",
+  "endMembershipTitle": "Terminare l’iscrizione di {name}?",
+  "endMembershipUnknown": "Non è arrivata risposta, quindi non si sa se l’iscrizione è terminata. Controlli la connessione e riprovi.",
+  "endMembershipWaits": "Prima decide un validatore. Fino ad allora {name} resta membro.",
+  "endMembershipWaitsChoice": "La scelta di restare cliente attende insieme. Se la richiesta viene rifiutata, decade.",
+  "endMembershipWaitsNoChoice": "La scelta di restare cliente non è ancora salvata.",
+  "endMembershipWhyBoth": "È proposto sì perché una fattura è ancora aperta e un ordine è in corso.",
+  "endMembershipWhyInvoice": "È proposto sì perché una fattura è ancora aperta.",
+  "endMembershipWhyOrder": "È proposto sì perché un ordine è ancora in corso.",
   "engagementBilledOn": "Fatturato su",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -9773,11 +9798,11 @@
   "entitlementPackageFull": "Ha usato tutti i suoi giorni questo mese. Acquisti un pacchetto per continuare a prenotare.",
   "entitlementPaygRate": "I giorni oltre il suo piano costano {rate} ciascuno.",
   "entitlementTitle": "Questo mese",
-  "environmentDev": "Sviluppo — per provare",
+  "environmentDev": "Prova — per esercitarsi",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentHint": "Un'attività di sviluppo lo dichiara su ogni schermata e filigrana ogni documento. La dichiari di produzione solo quando le fatture che ne escono sono davvero dovute.",
+  "environmentHint": "Un'attività di prova lo dichiara su ogni schermata e filigrana ogni documento. La dichiari reale solo quando le fatture che ne escono sono davvero dovute.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
@@ -9789,15 +9814,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "Uno spazio di sviluppo e uno di produzione con lo stesso nome; la configurazione è copiata una volta.",
+  "environmentPairsCreateTwinDesc": "Uno spazio di prova e uno reale con lo stesso nome; la configurazione è copiata una volta.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Accoppiato al suo gemello di sviluppo",
+  "environmentPairsPairedDev": "Accoppiato al suo gemello di prova",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Accoppiato al suo gemello di produzione",
+  "environmentPairsPairedProd": "Accoppiato al suo gemello reale",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -9805,11 +9830,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "environmentProd": "Produzione — le fatture sono dovute",
+  "environmentProd": "Reale — le fatture sono dovute",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
   },
-  "environmentProdConfirmAction": "Dichiarare di produzione",
+  "environmentProdConfirmAction": "Dichiarare reale",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },
@@ -9817,9 +9842,13 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmTitle": "Dichiarare questo spazio di produzione?",
+  "environmentProdConfirmTitle": "Dichiarare reale questo spazio?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
+  },
+  "environmentRealAlone": "Le fatture che ne escono sono dovute",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Tipo di spazio salvato.",
   "@environmentSaved": {
@@ -11222,7 +11251,7 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "Uno spazio e il suo gemello — il lato sviluppo e il lato produzione — come una coppia: una scheda in Profili con un interruttore, e il gemello creato su richiesta con la configurazione copiata. Disattivato: due voci senza legame.",
+  "featureEnvironmentPairsDesc": "Uno spazio e il suo gemello — il lato di prova e il lato reale — come una coppia: una scheda in Profili con un interruttore, e il gemello creato su richiesta con la configurazione copiata. Disattivato: due voci senza legame.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
@@ -11416,7 +11445,7 @@
   "@featureMemberDataExportTitle": {
     "description": "#718/#719"
   },
-  "featureMemberEnvironmentsDesc": "Quando invita qualcuno, scelga se raggiunge anche lo spazio di produzione. Entra comunque nello spazio di prova, e il ruolo deve comunque permettere l'accesso alla produzione.",
+  "featureMemberEnvironmentsDesc": "Quando invita qualcuno, scelga se raggiunge anche lo spazio reale. Entra comunque nello spazio di prova, e il ruolo deve comunque permettere l'accesso allo spazio reale.",
   "featureMemberEnvironmentsTitle": "Scegliere gli ambienti su cui una persona è attivata",
   "featureMemberGettingStartedDesc": "Dopo essersi unito a uno spazio o averlo creato, un membro vede una scheda compatta nell’hub Prenota: in quale spazio si trova e un passo successivo suggerito — scegliere un orario da prenotare, vedere la propria iscrizione o aprire l’aiuto — solo dove le funzioni e i suoi permessi lo consentono. Non ora la nasconde; le Impostazioni possono mostrarla di nuovo. Non prenota, non paga e non approva mai nulla. Per chi configura lo spazio, le impostazioni mostrano anche, sezione per sezione, cosa manca a una prima prenotazione. Disattivata, nasconde la scheda e quell’elenco e non cambia altro.",
   "@featureMemberGettingStartedDesc": {
@@ -11567,7 +11596,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Io in cinque destinazioni: Panoramica, I miei spazi, Scopri, Messaggi e I miei dati, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. Disattivata, Io mantiene le sue quattro schede.",
+  "featurePersonalShellDesc": "Io in cinque destinazioni: Oggi, Calendario, Posti, Messaggi e Scopri, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. I miei dati e l’account sono dietro la sua foto. Disattivata, Io mantiene le sue quattro schede.",
   "featurePersonalShellTitle": "Interfaccia personale (cinque destinazioni)",
   "featurePlaceBookingDesc": "L'attività ha posti che si prenotano: sedute, scrivanie, sale e una planimetria. Disattivato: la planimetria, le prenotazioni e tutte le funzioni dei posti sono nascoste, per uno studio, un ambulatorio o un salone che vende servizi, non posti. Le prenotazioni passate restano.",
   "featurePlaceBookingTitle": "Posti prenotabili",
@@ -11609,6 +11638,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectMilestonesDesc": "Indichi che cosa consegna un progetto ed entro quando. Ogni traguardo ha la sua parte del totale, e uno con un prezzo diventa una riga da fatturare quando è raggiunto o accettato.",
+  "featureProjectMilestonesTitle": "Traguardi del progetto",
   "featureProjectScheduleDesc": "Pianifichi le attività di un progetto e che cosa dipende da che cosa. Il diagramma mostra le tappe, la fine e il percorso che la determina.",
   "featureProjectScheduleTitle": "Pianificazione dei progetti",
   "featureProjectTimeDesc": "I membri del team di un progetto registrano le proprie ore. Le ore contano per il progetto quando una persona autorizzata le accetta. Un membro non vede mai un prezzo o un cliente.",
@@ -12443,6 +12474,7 @@
   "financesIHavePaid": "Ho pagato",
   "financesInPayment": "In pagamento",
   "financesInPaymentSince": "In pagamento dal {date}",
+  "financesIssuedOn": "Emesso il {date}",
   "financesLinkAction": "Apri per {space}",
   "@financesLinkAction": {
     "placeholders": {
@@ -12487,6 +12519,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 scaduta, importo nascosto} other{{count} scadute, importi nascosti}}",
   "financesOverdueSince": "Scaduta dal {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",
@@ -12646,6 +12679,12 @@
   },
   "formErrorSummaryGoTo": "Vai al primo problema",
   "formErrorSummaryTitle": "{count, plural, one{1 campo richiede la Sua attenzione} other{{count} campi richiedono la Sua attenzione}}",
+  "formerMemberBringBack": "Riporta tra i clienti",
+  "formerMemberIsCustomer": "Ancora cliente",
+  "formerMemberKeep": "Mantieni come cliente",
+  "formerMemberKeepTitle": "Mantenere {name} come cliente?",
+  "formerMemberKept": "{name} è ora cliente.",
+  "formerMemberStaysEnded": "L’iscrizione resta terminata.",
   "frEReportingBlocked": "L’e-reporting Francia non è stato scritto: questi documenti non si possono classificare da ciò che hanno fissato all’emissione: {documents}. Registri la qualità del cliente, poi li corregga con una nota di credito e una nuova fattura; gli originali non vengono mai modificati.",
   "frEReportingDocumentAmountRuleUnsupported": "{number}: un servizio la cui imposta fissata differisce dall’aliquota, con un pagamento nel periodo",
   "frEReportingDocumentBuyerCountryConflict": "{number}: sono stati fissati due paesi diversi",
@@ -12684,8 +12723,7 @@
   "gettingStartedAvailabilityUnknown": "Impossibile caricare la disponibilità. L’aiuto spiega come funziona la prenotazione qui.",
   "gettingStartedBooked": "La sua prenotazione è {state}. La sua iscrizione mostra cos’altro è incluso.",
   "gettingStartedClosedToday": "Lo spazio è chiuso nel giorno selezionato. Scelga un altro giorno per vedere cosa è libero.",
-  "gettingStartedEnvDev": "Spazio di sviluppo",
-  "gettingStartedEnvProd": "Spazio di produzione",
+  "gettingStartedEnvDev": "Spazio di prova",
   "gettingStartedMembershipUnknown": "Impossibile caricare la sua iscrizione al momento. L’aiuto spiega come funziona questo spazio.",
   "gettingStartedNoSpaces": "Qui non si può ancora prenotare nulla. La sua iscrizione mostra cosa comprende il suo accesso.",
   "gettingStartedNotNow": "Non ora",
@@ -14265,7 +14303,6 @@
   "invitationCheckFailed": "Impossibile controllare l’invito — stato non aggiornato. Non è cambiato nulla; riprovi.",
   "invitationContinue": "Continua verso questo spazio",
   "invitationDefaultTemplate": "Salve{firstName}! È invitato a unirsi al nostro spazio di coworking «{workspaceName}» su DesKilo.\n\n1. Scarichi l'app:\n{downloadUrl}\n\n2. La apra, crei il suo account (e-mail + password) e acceda.\n\n3. Scelga «Unirsi a uno spazio» e inserisca il suo codice d'invito personale:\n{workspaceId}\n(link d'invito: {inviteLink})\n\nSuggerimento: copi semplicemente questo intero messaggio e lo incolli nell'app — il codice viene rilevato automaticamente. Il suo codice è personale, monouso e valido per 14 giorni.\n\nA presto da {workspaceName}!",
-  "invitationEnvironmentProduction": "Spazio di produzione",
   "invitationEnvironmentTest": "Spazio di prova",
   "invitationExpired": "Questo invito è scaduto. Ne chieda uno nuovo a chi gliel’ha inviato.",
   "invitationInvalid": "Nessuno spazio su {host} conosce questo invito. Lo controlli o chieda all’organizzatore il link del suo server.",
@@ -14294,8 +14331,8 @@
   "invitationWrongAccount": "Questo invito è già stato usato da un altro account. Se era per Lei, acceda con quell’account.",
   "inviteAdminExplainer": "Questo codice è monouso: ammette UNA persona come admin, poi scade. Lo consegni solo alla persona a cui è destinato.",
   "inviteAdminNewCode": "Nuovo codice amministratore",
-  "inviteAlsoProdSubtitle": "La persona entra comunque nello spazio di prova. Il ruolo deve comunque permettere l'accesso alla produzione.",
-  "inviteAlsoProdTitle": "Dare anche accesso alla produzione",
+  "inviteAlsoProdSubtitle": "La persona entra comunque nello spazio di prova. Il ruolo deve comunque permettere l'accesso allo spazio reale.",
+  "inviteAlsoProdTitle": "Dare anche accesso allo spazio reale",
   "inviteCreateFailed": "Impossibile creare l'invito. Controlli la connessione e riprovi.",
   "inviteFirstNameLabel": "Nome (facoltativo)",
   "inviteLanguageLabel": "Lingua del messaggio",
@@ -19122,14 +19159,6 @@
       }
     }
   },
-  "meLeaveSide": "Esci da {side}",
-  "@meLeaveSide": {
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
   "meLeaveTeacher": "Se insegna lì, la sua scheda di insegnante resta presso l’attività e non è più collegata a lei.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
@@ -20195,6 +20224,7 @@
   },
   "mySpacesAll": "Tutti i miei posti",
   "mySpacesCount": "{count, plural, =0{Nessun posto} one{1 posto} other{{count} posti}}",
+  "mySpacesCountOf": "{shown} di {total}",
   "mySpacesDiscover": "Scopri i posti",
   "mySpacesFilterActive": "Attivi",
   "mySpacesFilterAll": "Tutti",
@@ -20204,6 +20234,7 @@
   "mySpacesHostHere": "Su questo server",
   "mySpacesLayoutGrid": "Mostra come griglia",
   "mySpacesLayoutList": "Mostra come elenco",
+  "mySpacesLookInDiscover": "Cerca in Scopri",
   "mySpacesManage": "Gestisci le attività di questo server",
   "mySpacesNoMatch": "Nessun posto corrisponde alla Sua ricerca.",
   "mySpacesOpen": "Apri",
@@ -20666,7 +20697,7 @@
   "onboardingUsualFor": "{kind, select, coworking{consueto per uno spazio di coworking} studio{consueto per uno studio} practice{consueto per uno studio professionale} salon{consueto per un salone} freelancer{consueto per un libero professionista} shop{consueto per un negozio} service{consueto per un’impresa di servizi} association{consueto per un’associazione} other{consueto per la Sua attività}}",
   "onboardingUsualVatRate": "La Sua aliquota IVA abituale: {rate}",
   "onboardingWhoBuys": "Chi acquista da Lei",
-  "onboardingWithTwin": "Crea la coppia sviluppo e produzione",
+  "onboardingWithTwin": "Crea la coppia prova e reale",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -21774,12 +21805,12 @@
   "periodReservationsTitle": "Prenotazioni di {period}",
   "periodReservationsUnknownLevel": "Questo non è un livello di questo spazio.",
   "periodReservationsUnnamed": "(posto senza nome)",
-  "permAccessProd": "Entrare nello spazio di produzione",
+  "permAccessProd": "Entrare nello spazio reale",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAdministerClientRecords": "Amministrare le schede clienti",
-  "permAllowsAccessProd": "Entrare nella produzione di una coppia sviluppo e produzione.",
+  "permAllowsAccessProd": "Entrare nel lato reale di una coppia prova e reale.",
   "permAllowsAdministerClientRecords": "Leggere ogni scheda, assegnare professionisti ai clienti e fissare la politica delle schede e i suoi blocchi.",
   "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
@@ -21789,8 +21820,8 @@
   "permAllowsCheckInSessions": "Registrare una persona a una sessione e segnare chi non è venuto, fino alla chiusura delle presenze.",
   "permAllowsConfigureTill": "Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.",
   "permAllowsCountStock": "Contare le righe di un compito di inventario ciclico senza vedere ciò che il registro contiene: i compiti e il conteggio di ogni riga, nient’altro.",
-  "permAllowsDeployToDev": "Aggiornare lo spazio di sviluppo dalla produzione.",
-  "permAllowsDeployToProd": "Portare configurazione e dati anagrafici dallo sviluppo alla produzione.",
+  "permAllowsDeployToDev": "Aggiornare lo spazio di prova da quello reale.",
+  "permAllowsDeployToProd": "Portare configurazione e dati anagrafici dal lato di prova al lato reale.",
   "permAllowsDesignDocuments": "Progettare modelli, testi e impaginazione dei documenti.",
   "permAllowsExportData": "Esportare la contabilità, l'archivio, Excel e la configurazione.",
   "permAllowsIssueInvoices": "Emettere fatture, abbinare i pagamenti e inviare solleciti.",
@@ -21845,11 +21876,11 @@
   "permCheckInSessions": "Registrare le presenze alle lezioni",
   "permConfigureTill": "Organizzare le casse",
   "permCountStock": "Contare il magazzino alla cieca",
-  "permDeployToDev": "Distribuire in sviluppo",
+  "permDeployToDev": "Distribuire nel lato di prova",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permDeployToProd": "Distribuire in produzione",
+  "permDeployToProd": "Distribuire nel lato reale",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
@@ -22877,12 +22908,12 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Predefinito all'avvio",
+  "profilesDefault": "Si apre per prima",
   "profilesEmailCopied": "E-mail copiata.",
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Usa come predefinito all'avvio",
+  "profilesMakeDefault": "Apri per prima",
   "profilesNotMember": "Non membro · {count, plural, one{1 membro} other{{count} membri}}",
   "@profilesNotMember": {
     "description": "#937 platform owner: profilesNotMember",
@@ -22905,11 +22936,11 @@
       }
     }
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Prova",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Reale",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
@@ -22929,6 +22960,71 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profili",
+  "projectMilestoneAccept": "Registra accettazione",
+  "projectMilestoneAccepted": "Accettato",
+  "projectMilestoneAcceptedBy": "Accettato da",
+  "projectMilestoneAcceptedOn": "Accettato il",
+  "projectMilestoneAccepts": "Il cliente lo accetta",
+  "projectMilestoneAcceptsHelp": "Il prezzo è pronto da fatturare quando registri l'accettazione",
+  "projectMilestoneAchieve": "Segna come raggiunto",
+  "projectMilestoneAchieved": "Raggiunto",
+  "projectMilestoneAchievedOn": "Raggiunto il",
+  "projectMilestoneAdd": "Aggiungi traguardo",
+  "projectMilestoneAddFirst": "Aggiungi il primo traguardo",
+  "projectMilestoneAmountProblem": "Un importo maggiore di 0 con al massimo {digits} decimali",
+  "projectMilestoneArchive": "Archivia",
+  "projectMilestoneArchived": "Archiviato",
+  "projectMilestoneAwaiting": "In attesa di accettazione",
+  "projectMilestoneChanged": "Qualcun altro ha modificato questo traguardo nel frattempo. Quello che ha scritto è ancora qui.",
+  "projectMilestoneChoose": "Scegli traguardo",
+  "projectMilestoneColumn": "Traguardo",
+  "projectMilestoneColumnInvoice": "Fattura",
+  "projectMilestoneColumnPrice": "Prezzo IVA esclusa",
+  "projectMilestoneColumnState": "Stato",
+  "projectMilestoneDayBefore": "È prima che fosse raggiunto.",
+  "projectMilestoneDayOutside": "Il giorno è fuori dalle date del progetto.",
+  "projectMilestoneDayToCome": "Il giorno deve ancora arrivare.",
+  "projectMilestoneDelivered": "{percent} consegnato",
+  "projectMilestoneEdit": "Modifica traguardo",
+  "projectMilestoneExtra": "Fatturalo oltre al prezzo",
+  "projectMilestoneExtraHelp": "Altrimenti è compreso nel prezzo del traguardo",
+  "projectMilestoneFieldDue": "Scadenza",
+  "projectMilestoneFieldPrice": "Prezzo fisso IVA esclusa",
+  "projectMilestoneFieldTitle": "Cosa si consegna",
+  "projectMilestoneGone": "Non c'è più.",
+  "projectMilestoneHeld": "{count, plural, one{1 tempo aperto fa ora parte del prezzo e non è più fatturabile.} other{{count} tempi aperti fanno ora parte del prezzo e non sono più fatturabili.}}",
+  "projectMilestoneInReview": "Su una bozza",
+  "projectMilestoneInvoiced": "Fatturato",
+  "projectMilestoneIsLine": "Questa riga appartiene al suo traguardo. Riapri il traguardo per toglierla.",
+  "projectMilestoneNext": "Prossimo traguardo: {title}",
+  "projectMilestoneNone": "Senza traguardo",
+  "projectMilestoneNotBillable": "Non fatturabile",
+  "projectMilestoneNotToAccept": "Non c'è più nulla da accettare: è stato riaperto o non richiede accettazione.",
+  "projectMilestoneOf": "Traguardo: {title}",
+  "projectMilestoneOnDocument": "È su una bozza o una fattura.",
+  "projectMilestoneOpenDocument": "Apri",
+  "projectMilestonePlanned": "Pianificato",
+  "projectMilestonePriceHelp": "Lascia vuoto per fatturare il lavoro a ore",
+  "projectMilestonePriceInvoiced": "È fatturato: prezzo e accettazione restano.",
+  "projectMilestonePriceOnDraft": "La sua riga è su una bozza: prezzo e accettazione restano finché non viene tolta.",
+  "projectMilestoneReadAgain": "Mostra il nuovo stato",
+  "projectMilestoneReady": "Pronto da fatturare",
+  "projectMilestoneReference": "Riferimento",
+  "projectMilestoneRemove": "Rimuovi",
+  "projectMilestoneRemoveTitle": "Rimuovere “{title}”?",
+  "projectMilestoneReopen": "Riapri",
+  "projectMilestoneRestore": "Ripristina",
+  "projectMilestoneReview": "Controlla",
+  "projectMilestoneShare": "{percent} del progetto",
+  "projectMilestoneTakesNoWork": "Questo traguardo è archiviato o non c'è più. Ripristinalo o scegline un altro.",
+  "projectMilestoneUsed": "È già stato raggiunto, o c'è lavoro collegato. Archivialo invece.",
+  "projectMilestoneWeightHelp": "Quanta parte del progetto rappresenta, rispetto agli altri traguardi",
+  "projectMilestoneWeightProblem": "Numero intero da 1 a 1000",
+  "projectMilestonesArchived": "Archiviati ({total})",
+  "projectMilestonesEmpty": "Ancora nessun traguardo",
+  "projectMilestonesEmptyHelp": "Un traguardo è qualcosa che il progetto consegna entro un giorno. Il suo peso dice quanta parte del totale rappresenta, così il progetto mostra a che punto è. Uno con un prezzo diventa una riga da fatturare.",
+  "projectMilestonesTab": "Traguardi",
+  "projectMilestonesWait": "{count, plural, one{1 traguardo con un prezzo attende l'accettazione del cliente.} other{{count} traguardi con un prezzo attendono l'accettazione del cliente.}}",
   "projectOpenTime": "{count, plural, one{1 tempo di un membro attende ancora una decisione.} other{{count} tempi di membri attendono ancora una decisione.}} Decida prima, poi chiuda il progetto.",
   "projectScheduleChangeTask": "Modifica attività",
   "projectScheduleDaysProblem": "Inserisca un numero intero da 0 a 2000.",
@@ -28198,19 +28294,23 @@
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
   "searchWordsFunctionDeliveryCharges": "spese di spedizione, trasporto, imballaggio, corriere",
+  "searchWordsFunctionDeployments": "DEV, PROD, sviluppo, produzione, messa in funzione, pubblicare",
   "searchWordsFunctionDocuments": "file, contratti, cartella",
   "searchWordsFunctionDunning": "scaduto, non pagato, insoluto",
   "searchWordsFunctionEinvoiceCustomerDelivery": "ricevere fatture, fattura fornitore, fattura ricevuta, fattura elettronica, piattaforma",
   "searchWordsFunctionEmployees": "personale, stipendio, salario, contratto di lavoro",
+  "searchWordsFunctionEnvironmentPairs": "DEV, PROD, sviluppo, produzione, gemello, simulazione",
   "searchWordsFunctionGoodsDelivery": "numero di serie, partita, spedire, dare la merce",
   "searchWordsFunctionInterWorkspaceOrders": "azienda collegata, ordine partner, fornitore, cliente, preventivo accettato, ordine condiviso",
   "searchWordsFunctionInvoiceCreditNotes": "rimborso, rimborsare, annullare una fattura, storno",
   "searchWordsFunctionMemberDataExport": "eliminare i miei dati, eliminare account",
+  "searchWordsFunctionMemberEnvironments": "DEV, PROD, sviluppo, produzione",
   "searchWordsFunctionMultiSite": "filiale, succursale, secondo negozio",
   "searchWordsFunctionNfcBadges": "chiave, accesso",
   "searchWordsFunctionOnlinePayments": "carta di credito, stripe, mollie",
   "searchWordsFunctionParking": "auto, macchina, garage",
   "searchWordsFunctionPaymentReminders": "scaduto, non pagato, insoluto",
+  "searchWordsFunctionProjectMilestones": "traguardi, milestone, avanzamento, prezzo fisso, accettazione, consegne",
   "searchWordsFunctionProjectSchedule": "gantt, cronoprogramma, scadenza, calendario",
   "searchWordsFunctionProjectTime": "foglio ore, ore, tempo di lavoro, registrare ore",
   "searchWordsFunctionPromotions": "saldi, offerta speciale, sconto",
@@ -31583,7 +31683,7 @@
   "setupLevelOutcomeMoneyInvoices": "Potrà emettere fatture numerate ai Suoi clienti, inviarle via e-mail e seguirle fino al pagamento.",
   "setupLevelOutcomeMoneyNone": "Potrà gestire l'attività senza denaro nell'app.",
   "setupLevelOutcomeMoneyStatements": "Potrà dare un prezzo agli abbonamenti e ai servizi e fornire a ogni membro un estratto mensile di quanto deve.",
-  "setupLevelOutcomeOperationsAdvanced": "Potrà provare modifiche in una copia di sviluppo, distribuirle e trasferire la configurazione tra attività.",
+  "setupLevelOutcomeOperationsAdvanced": "Potrà provare modifiche in una copia di prova, distribuirle e trasferire la configurazione tra attività.",
   "setupLevelOutcomeOperationsBasic": "Potrà seguire la guida di avvio, esportare documenti e dati e provare nella demo.",
   "setupLevelOutcomeOperationsInsight": "Potrà vedere una panoramica dell'attività e progettare i Suoi report.",
   "setupLevelOutcomePaymentsOff": "Potrà incassare fuori dall'app, con bonifico o in contanti, e registrare ciò che arriva.",
@@ -31674,7 +31774,7 @@
   "setupOnlinePreviewOff": "Nessun fornitore è ancora collegato: i membri pagano solo secondo le istruzioni.",
   "setupOnlinePreviewOn": "Un fornitore è collegato: i membri possono pagare l'estratto online.",
   "setupOnlineTestBody": "Questa prova verifica che cosa farebbe il pagamento di un membro con le chiavi di questo spazio. Non viene pagato nulla e non viene scritta alcuna fattura né riga di estratto.",
-  "setupOnlineTestLimits": "Ciò che questa prova non vede: se il fornitore accetta le chiavi e segnala a DesKilo che un pagamento è arrivato. Lo dimostra solo un primo pagamento fatto con chiavi di prova nello spazio di produzione; lo esegue l’operatore che detiene le chiavi.",
+  "setupOnlineTestLimits": "Ciò che questa prova non vede: se il fornitore accetta le chiavi e segnala a DesKilo che un pagamento è arrivato. Lo dimostra solo un primo pagamento fatto con chiavi di prova nello spazio reale; lo esegue l’operatore che detiene le chiavi.",
   "setupOnlineTestLiveKeys": "Chiavi reali: il pagamento di un membro addebita una carta vera.",
   "setupOnlineTestNoProvider": "Nessun fornitore è ancora collegato: non c’è nulla da provare.",
   "setupOnlineTestRehearsal": "Questo è uno spazio di prova generale: il suo pagamento non apre mai una transazione, qualunque siano le chiavi.",
@@ -39314,6 +39414,8 @@
   "visibilityConflictUnread": "Al momento non è possibile leggere l’impostazione salvata. La Sua modifica non è stata salvata.",
   "visibilityConflictYours": "La Sua modifica: {audience}",
   "visibilityContact": "WhatsApp ed e-mail",
+  "visibilityContactMembership": "Gli amministratori delle sue attività vedono comunque ciò che serve alla sua iscrizione.",
+  "visibilityContactWho": "Vedere quali attività mi conoscono",
   "visibilityElsewhereIntro": "Su un server collegato ha l'account di quel server. Chi lì non condivide alcun posto con Lei vede ciò che consente a chiunque abbia effettuato l'accesso; contatti e presenza non escono mai dai suoi posti.",
   "visibilityElsewhereTitle": "Sui miei altri server",
   "visibilityHomeDetails": "Dettagli della casa personale",

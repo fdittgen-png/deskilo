@@ -382,8 +382,8 @@ Vous voulez un endroit unique qui montre ce qui vient ensuite, ce qui vous atten
 **Étapes**
 
 1. Ouvrez [Moi](https://fdittgen-png.github.io/deskilo/#/me). Vous arrivez sur **Aujourd'hui**. **À venir** montre la réservation ou le cours qui vient en premier, avec la couleur de l'entreprise, et en dessous les cours pour lesquels vous êtes sur liste d'attente.
-2. Lisez **Vous attend** : les factures à payer, les demandes en attente et les messages non lus, chacun avec le bouton pour s'en occuper. **Argent** additionne ce que vous avez à payer, une somme par devise ; la liste se trouve dans **Mes finances**.
-3. Ouvrez [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces) pour entrer dans une entreprise. Touchez **Ouvrir**, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner. L'écran se remplit de la couleur, du motif et du logo de l'entreprise, puis l'entreprise s'ouvre.
+2. Lisez **Vous attend** : les factures à payer, les demandes en attente et les messages non lus, chacun avec le bouton pour s'en occuper. **Argent** additionne ce que vous avez à payer, une somme par devise ; la liste se trouve dans **Mes finances**. Touchez l'œil pour montrer les sommes ; elles sont de nouveau masquées dès que vous quittez l'application.
+3. Ouvrez [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces) pour entrer dans une entreprise. Touchez **Ouvrir**, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner. L'écran se remplit de la couleur, du motif et du logo de l'entreprise, puis l'entreprise s'ouvre. La recherche restreint vos lieux par leur nom et dit combien elle en montre ; si elle n'en trouve aucun, **Chercher dans Découvrir** y demande les mêmes mots.
 4. Pour ajouter un lieu, choisissez **Rejoindre avec un code** en haut, ou **Créer une entreprise** dans le menu à trois points.
 
 <p><img src="images/user-me-home--card.fr.bee5c9eb1.jpg" width="280"></p>
@@ -454,7 +454,7 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 
 **Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** en haut : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
 
-**Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
+**Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à l'agenda de cet appareil** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
 **Vos cours dans votre liste.** Dans [Mes données](https://fdittgen-png.github.io/deskilo/#/me/data?view=reservations) › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**. **À venir**, **Passées** et **Annulées**, la période et l’établissement affinent les deux listes. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. Touchez un cours pour le lire et pour utiliser **Annuler la réservation** ou **Renoncer** ; **Prendre la place** figure sur le cours lui-même. Les trois agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
 
@@ -520,12 +520,12 @@ Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un pr
 1. Ouvrez [Profils](https://fdittgen-png.github.io/deskilo/#/profiles), ou choisissez **Gérer les entreprises de ce serveur** dans le menu à trois points de [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 2. Lisez chaque ligne : le nom de l'espace, votre rôle et l'environnement concerné.
 3. Touchez une ligne pour basculer sur ce profil. La coche indique le **Profil actif**. L'application s'ouvrira avec lui la prochaine fois, sur tous vos appareils.
-4. Pour faire d'un profil le profil par défaut sans y passer, touchez l'étoile (**Utiliser par défaut au démarrage**) ; touchez-la encore pour l'annuler.
+4. Pour que l'application ouvre d'abord un profil sans y passer maintenant, touchez la maison (**Ouvrir en premier**) ; elle se remplit et dit **S'ouvre en premier**. Touchez-la encore pour l'annuler.
 5. Pour rejoindre ou créer un espace de plus, passez par [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Bon à savoir**
 
-- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Développement — pour essayer** et **Production — les factures sont dues**. Touchez celui que vous voulez ; la coche suit.
+- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Test — pour essayer** et **Réel — les factures sont dues**. Touchez celui que vous voulez ; la coche suit.
 - Tout ce que vous voyez dans l'application appartient à l'espace actif.
 - Votre compte, votre photo et votre langue ne font pas partie d'un profil : ils se trouvent dans Moi et sont les mêmes partout.
 
@@ -1751,7 +1751,7 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 - Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut m’écrire ?**.
 - Dans un groupe, touchez son nom pour voir les membres ; un administrateur peut ajouter ou retirer des personnes, le renommer ou n'autoriser que les administrateurs à écrire (**Seuls les admins peuvent écrire**). Chacun peut **Quitter le groupe**.
 - Un long message est limité à 4 000 caractères.
-- Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **DEV**, comme chaque conversation qui s'y tient.
+- Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **Test**, comme chaque conversation qui s'y tient.
 - La personne qui gère les membres lit aussi combien de personnes de l'espace n'ont pas de compte : elles ne reçoivent aucun message. **Les inviter** en donne la liste, **Écrire un e-mail** ouvre votre propre messagerie avec leurs adresses en copie cachée.
 
 **Voir aussi:** [Demandes de message](#demandes-de-message)
@@ -2438,7 +2438,7 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
 - **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux. Même avec **Personne**, les administrateurs de vos entreprises voient ce dont votre adhésion a besoin ; **Voir quelles entreprises me connaissent**, sous la réponse, mène à la liste.
 
 **Voir aussi:** [Profil public](#publier-un-profil-public) · [Qui peut voir mes données](#confidentialité--qui-peut-voir-mes-données)
 
@@ -3838,6 +3838,8 @@ Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse 
 Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
+
+Qui est parti comme membre et reste client figure dans la même liste, avec la ligne « Était membre jusqu'en » et le mois. La personne est proposée partout où vous choisissez un client et facturée sur la fiche qu'elle avait ; elle ne peut rien réserver. Comment on y arrive : [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion).
 
 **Groupes de clients.** Classez vos clients dans vos propres groupes : ouvrez **Paramètres**, puis **Données de référence**, puis **Groupes de clients**, touchez **Nouveau groupe** et donnez un **Code** (20 caractères au plus, jamais deux fois le même) et un **Nom**. Dès qu’un groupe existe, la fiche d’un client propose **Groupe de clients**, et la liste a une pastille par groupe qui ne garde que ses clients. Un groupe devenu inutile s’archive : il reste sur les clients qui l’ont et n’est donné à aucun autre, jusqu’à ce que **Reprendre** le propose de nouveau. Créer et modifier des groupes demande le droit de gérer les clients facturés.
 
@@ -6918,7 +6920,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 - L'application garde son propre contraste. Si une couleur était illisible quelque part, elle est refusée et l'écran nomme la paire concernée.
 - Sous **Couleurs des salles**, vous pouvez ajouter jusqu'à huit couleurs à vous pour les pièces du plan.
-- Le logo DesKilo, les couleurs des états des places et la bannière de production ne sont jamais modifiés.
+- Le logo DesKilo, les couleurs des états des places et le bandeau qui dit si un espace est réel ou de test ne sont jamais modifiés.
 
 **Voir aussi:** [Motif](#motif) · [Symbole et emblème](#symbole-et-emblème)
 
@@ -7519,7 +7521,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 **Étapes**
 
 1. Ouvrez la [page d'un membre](#la-page-du-membre) et allez à **Gérer**.
-2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](#copropriété), ou choisissez **Transformer en borne**.
+2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](#copropriété), choisissez **Transformer en borne** ou **Mettre fin à l’adhésion** (voir [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion)).
 3. Dans **Règles de réservation**, réglez la [Limite de réservations](#limite-de-réservations), les [Réservations simultanées](#réservations-simultanées) et le [Traitement TVA](#traitement-tva) ; l'interrupteur **Réservations d'un espace entier** apparaît quand la fonctionnalité est activée.
 4. Dans **Facturation**, réglez l'[Abonnement](#labonnement-dun-membre), [Quand les jours sont épuisés](#quand-les-jours-sont-épuisés) et la [Négociation tarifaire](#négociation-tarifaire).
 5. Dans **Badges et accès**, ouvrez **Badges** pour délivrer ou révoquer les badges de la personne.
@@ -7556,6 +7558,29 @@ Un nouvel arrivant attend votre décision, ou un membre fait une pause, et vous 
 - Une suspension et un changement de part comptent par mois entiers, à partir du premier mois dont le premier jour tombe à leur date ou après ; rien n'est calculé au prorata. Un mois déjà facturé garde ce que dit sa facture ; un changement compte à partir du premier mois pas encore facturé. Un mois suspendu dès son premier jour ne doit aucun abonnement et n'inclut aucune demi-journée ; une suspension qui commence le 15 laisse ce mois facturé en entier et libère le suivant. L'onglet **Formule** d'un membre liste les changements programmés, avec les mois facturés et libérés, et le premier relevé où figure un changement de part. Pour changer une formule, choisissez **Dès que possible** ou **À partir du premier d'un mois** ; une suspension prend le jour où elle commence et, s'il est connu, le jour **De nouveau actif le**. Avant d'appliquer, la tâche dit ce que le changement signifie en argent et combien de réservations tombent dans les mois libérés ; une date impossible est refusée avec la plus proche possible.
 
 **Voir aussi:** [Inviter un membre](#inviter-un-membre)
+
+<!-- anchor: user.members.leaving -->
+### Mettre fin à une adhésion
+
+**Public:** Administrateur·rice · Propriétaire
+
+Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si vous continuez à lui adresser des factures.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](#la-page-du-membre), allez à **Gérer** et choisissez **Mettre fin à l’adhésion**. Il vous faut le droit de gérer les membres.
+2. Lisez ce qui prend fin et ce qui reste. L'adhésion prend fin aujourd'hui : la personne ne peut plus ouvrir l'espace, y utiliser un badge ni réserver, et un changement de formule ou une pause prévus sont annulés. Les factures émises et les montants dus restent tels quels ; les réservations déjà faites restent jusqu'à ce que quelqu'un les annule.
+3. Sous **Toujours client ?**, choisissez **Oui, garder comme client** pour continuer à facturer la personne sur la même fiche, ou **Non, plus client**. Oui est proposé quand une facture est encore ouverte ou une commande encore en cours, et la raison figure sous la question.
+4. Choisissez **Mettre fin à l’adhésion**.
+
+**Bon à savoir**
+
+- La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
+- Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
+- Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.
+- Personne ne met fin ici à sa propre adhésion, et un propriétaire transmet d'abord l'espace.
+
+**Voir aussi:** [Clients facturés](#clients-facturés) · [Membres en attente et en pause](#membres-en-attente-et-en-pause)
 
 <!-- anchor: user.members.subscription -->
 ### L'abonnement d'un membre
@@ -8025,7 +8050,7 @@ Vous voulez que les membres règlent une facture en cours en ligne, sur votre pr
 
 Les clés viennent du tableau de bord du prestataire : **Client ID**, **Secret**, **Environnement**, **ID du webhook** et **URL de retour** pour PayPal ; **Clé secrète**, **Secret de signature du webhook** et **URL de retour** pour Stripe ; **Clé API** et **URL de retour** pour Mollie et Wero. Gardez les clés de test et de production séparées : toutes les clés que vous saisissez doivent appartenir au même mode.
 
-Un espace de production n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
+Un espace réel n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
 
 Une installation qui ne fait que répéter les paiements peut définir `DESKILO_ALLOW_TEST_PAYMENTS=true` dans l'environnement de ses fonctions : les commandes s'ouvrent alors avec des clés de test et les événements en mode test sont traités ; ce réglage ne doit jamais être défini sur une installation qui encaisse de vrais paiements.
 
@@ -9252,7 +9277,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Bon à savoir**
 
-- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste.
+- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste. Tant que **Jalons de projet** est activé, il y en a un quatrième : [Jalons](#jalons-et-prix-fixes).
 
 <p><img src="images/user-invoicing-project-overview.fr.b6547715b.jpg" width="280"></p>
 
@@ -9351,6 +9376,34 @@ Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide
 - Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.
 
 **Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
+
+<!-- anchor: user.invoicing.project-milestones -->
+### Jalons et prix fixes
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-être chaque partie à un prix fixe. Les jalons disent combien est livré et mettent le prix sur une facture une fois la partie terminée.
+
+**Étapes**
+
+1. Activez **Jalons de projet** sous [Fonctions](https://fdittgen-png.github.io/deskilo/#/features). La page d'un projet a alors l'onglet **Jalons**.
+2. Ouvrez un projet, touchez **Jalons**, puis **Ajouter le premier jalon**.
+3. Dites sous **Ce qui est livré** de quoi il s'agit. Le jour sous **Échéance** est compris dans les dates du projet ; vous pouvez l'omettre.
+4. Donnez-lui un **Poids**, un nombre entier. La ligne en dessous dit combien de pour cent du projet cela fait aujourd'hui.
+5. Si vous avez convenu d'un prix, saisissez le **Prix fixe HT**. Activez **Le client l'accepte** si rien n'est facturé avant l'accord du client.
+6. Quand c'est fait, touchez **Marquer comme atteint**, puis **Enregistrer l'acceptation** si le client l'accepte. Touchez ensuite **Vérifier** pour mettre le prix sur une facture.
+
+**Bon à savoir**
+
+- **Ce qui est livré.** L'aperçu montre le poids des jalons atteints par rapport au poids de tous, et lequel vient ensuite. Un jalon trois fois plus lourd compte trois fois plus.
+- **Ce que le prix comprend.** Le temps saisi pour un jalon qui a un prix fait partie de ce prix et n'est pas facturé. Activez **Le facturer en plus du prix** pour une heure qui s'y ajoute. Si vous fixez un prix plus tard, l'application dit combien d'heures ouvertes en font désormais partie.
+- **Pour quel jalon est un travail.** Le formulaire d'un temps, d'un événement ou d'une vente le demande. Pour un travail déjà saisi, touchez **Choisir le jalon** sur sa carte. Le choix de ce qui va sur une facture présente le travail par jalon.
+- **Une fois sur un brouillon ou une facture**, le prix et l'acceptation restent tels quels. Retirez la ligne du brouillon pour les changer.
+- **Rouvrir** annule le fait qu'il est atteint. **Archiver** met un jalon de côté, **Restaurer** le ramène. **Retirer** n'existe que s'il n'a jamais été atteint et qu'aucun travail ne le nomme.
+- **Clôturer le projet.** Tant qu'un jalon avec un prix attend le client, le projet reste ouvert et le dit.
+- Un jalon daté figure aussi dans le calendrier, pour qui facture, et comme repère sur le **Planning**. Les jalons que vous y planifiez comme tâches sont distincts : ils décident de la fin du projet.
+
+**Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Planifier un projet](#planifier-un-projet)
 
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture
@@ -9956,7 +10009,7 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 Ce qui entoure le travail de tous les jours : le côté test d'un espace et le côté réel, les assistants, l'enregistreur de tâches et ses visites guidées, la démo, les applis sur chaque appareil, et que faire quand quelque chose ne fonctionne pas.
 
 Dans ce chapitre :
-- [Un espace a deux côtés](#un-espace-a-deux-côtés) · [Entrer d'un côté](#entrer-côté-réel-ou-côté-test) · [Un espace de test](#à-quoi-sert-un-espace-de-test) · [Qui peut déployer](#qui-peut-déployer-et-entrer-en-production) · [Déployer entre les côtés](#déployer-entre-les-deux-côtés) · [Situation de l'espace et archive de l'exercice](#situation-de-lespace-et-archive-de-lexercice)
+- [Un espace a deux côtés](#un-espace-a-deux-côtés) · [Entrer d'un côté](#entrer-côté-réel-ou-côté-test) · [Un espace de test](#à-quoi-sert-un-espace-de-test) · [Qui peut déployer](#qui-peut-déployer-et-entrer-du-côté-réel) · [Déployer entre les côtés](#déployer-entre-les-deux-côtés) · [Situation de l'espace et archive de l'exercice](#situation-de-lespace-et-archive-de-lexercice)
 - [Votre propre serveur](#faire-tourner-votre-propre-serveur) · [Quand une installation exige une application plus récente](#quand-une-installation-exige-une-application-plus-récente) · [Publier une nouvelle version](#publier-une-nouvelle-version--le-serveur-dabord)
 - [Les assistants](#les-assistants--ce-que-cest) · [Connecter un assistant](#connecter-un-assistant) · [Les autorisations](#autorisations-et-confirmations-pour-les-assistants) · [Ce que les assistants peuvent faire](#ce-que-les-assistants-peuvent-faire-dans-un-espace) · [Rapports d'erreur](#rapports-derreur)
 - [L'enregistreur de tâches](#lenregistreur-de-tâches-et-les-visites-guidées) · [Enregistrer une tâche](#enregistrer-une-tâche) · [Relire un enregistrement](#relire-modifier-et-exporter-un-enregistrement) · [Créer un guide](#créer-un-guide-à-partir-dun-enregistrement) · [Suivre un guide](#suivre-un-guide) · [Le menu rond](#le-menu-rond) · [Modifier un guide](#modifier-ou-réparer-un-guide) · [Confidentialité des enregistrements](#ce-quun-enregistrement-conserve)
@@ -9975,14 +10028,14 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 **Étapes**
 
-1. Quand vous créez un espace, laissez coché **Créer la paire développement et production**. Les deux côtés vous appartiennent dès la première seconde.
+1. Quand vous créez un espace, laissez coché **Créer la paire test et réel**. Les deux côtés vous appartiennent dès la première seconde.
 2. Vous avez déjà un espace seul ? Ouvrez [Réglages](https://fdittgen-png.github.io/deskilo/#/settings), allez à **Gouvernance** et touchez **Créer son jumeau**. La configuration est copiée une fois.
 3. À partir de là, les deux côtés sont indépendants. Seul un déploiement fait passer quelque chose de l'un à l'autre.
 
 **Bon à savoir**
 
-- Le côté développement s'appelle **Développement — pour essayer**. Le côté production s'appelle **Production — les factures sont dues**.
-- Tout document imprimé du côté développement porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
+- Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
+- Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
 - **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
@@ -9999,7 +10052,7 @@ Vous voulez ouvrir un espace du côté dont vous avez besoin. Votre compte voit 
 
 1. Ouvrez [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces) et repérez l'entreprise.
 2. Touchez **Ouvrir** pour le côté réel, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner.
-3. Ou ouvrez [Profils](https://fdittgen-png.github.io/deskilo/#/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **DEV** et **PROD**.
+3. Ou ouvrez [Profils](https://fdittgen-png.github.io/deskilo/#/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **Test** et **Réel**.
 
 **Bon à savoir**
 
@@ -10007,7 +10060,7 @@ Vous voulez ouvrir un espace du côté dont vous avez besoin. Votre compte voit 
 - Une personne membre du côté réel est toujours membre du côté test aussi.
 - Les réservations et les factures du côté test sont des essais. **Moi** signale chaque entreprise qui contient des données de test et ne compte jamais ses factures dans ce que vous devez.
 
-**Voir aussi:** [Qui peut déployer](#qui-peut-déployer-et-entrer-en-production)
+**Voir aussi:** [Qui peut déployer](#qui-peut-déployer-et-entrer-du-côté-réel)
 
 <!-- anchor: user.advanced.test-space -->
 ### À quoi sert un espace de test
@@ -10025,17 +10078,17 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 **Bon à savoir**
 
 - L'interrupteur **Type d’espace** dans [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
-- Déclarer un espace en production demande **Déclarer cet espace en production ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
-- Ne déclarez la production que lorsque les factures qui quittent l'espace sont vraiment dues.
+- Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
+- Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
 - Une facture, une relance ou une commande que vous envoyez par e-mail depuis le côté test vous parvient à vous, jamais au client ni au fournisseur. Son objet commence par [Test], et la page le dit avant l'envoi. Une notification du côté test dit dès le début qu'il s'agit d'un test.
 - Sous l'interrupteur **Type d’espace**, le côté test d'une paire dit ce qu'il contient. **Afficher ici des noms inventés** remplace à l'écran les noms, les adresses et les photos par des inventés, de ce côté seulement ; rien de ce qui est enregistré ne change.
-- Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace de production : **Espace de test** ou **Espace de production**. Dans les deux cas, il rejoint l'espace de test.
+- Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace réel : **Donner aussi accès à l'espace réel**. Dans les deux cas, il rejoint l'espace de test.
 
 **Voir aussi:** [Un espace a deux côtés](#un-espace-a-deux-côtés)
 
 <!-- anchor: user.advanced.deploy-permissions -->
-### Qui peut déployer et entrer en production
+### Qui peut déployer et entrer du côté réel
 
 **Public:** Propriétaire · Copropriétaire
 
@@ -10044,14 +10097,14 @@ Vous décidez qui peut toucher au côté réel. Trois permissions de la matrice 
 **Étapes**
 
 1. Ouvrez [Rôles](https://fdittgen-png.github.io/deskilo/#/roles).
-2. Repérez **Entrer dans l'espace de production**, **Déployer en développement** et **Déployer en production**.
+2. Repérez **Entrer dans l'espace réel**, **Déployer vers le côté test** et **Déployer vers le côté réel**.
 3. Activez chacune pour les rôles qui en ont besoin.
 
 **Bon à savoir**
 
-- Les propriétaires et les copropriétaires détiennent les trois. Les administrateurs détiennent **Déployer en développement** et **Entrer dans l'espace de production**. Les membres n'en ont aucune tant que vous ne la leur donnez pas.
-- Qui peut déployer en production peut toujours déployer en développement.
-- Un rôle n'entre côté production que tant qu'il détient **Entrer dans l'espace de production** : une invitation ou une adhésion en production est refusée sinon, et l'app dit pourquoi.
+- Les propriétaires et les copropriétaires détiennent les trois. Les administrateurs détiennent **Déployer vers le côté test** et **Entrer dans l'espace réel**. Les membres n'en ont aucune tant que vous ne la leur donnez pas.
+- Qui peut déployer vers le côté réel peut toujours déployer vers le côté test.
+- Un rôle n'entre du côté réel que tant qu'il détient **Entrer dans l'espace réel** : une invitation ou une adhésion du côté réel est refusée sinon, et l'app dit pourquoi.
 
 **Voir aussi:** [La matrice des rôles](#la-matrice-des-rôles) · [Déployer entre les côtés](#déployer-entre-les-deux-côtés)
 
@@ -10066,9 +10119,9 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 
 1. Placez-vous du côté que vous voulez écrire, et ouvrez [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) → **Gouvernance** → [Déploiement](https://fdittgen-png.github.io/deskilo/#/deployment).
 2. Cochez ce qui doit voyager. Les entités sont regroupées en **Configuration**, **Données de base** et **Rapports** ; ce dont une entité a **besoin** est coché avec elle.
-3. Touchez **Tirer depuis la PROD…** (depuis le côté développement) ou **Tirer depuis la DEV…** (depuis le côté production).
-4. Lisez l'aperçu : **Ce qui change côté production**, ou côté développement. Quand les deux côtés concordent, il indique **Aucun changement**.
-5. Confirmez. La question nomme le côté qui est écrit : **Déployer dans cette DEV ?** ou **Déployer dans cette PROD ?**
+3. Touchez **Tirer depuis le réel…** (depuis le côté test) ou **Tirer depuis le test…** (depuis le côté réel).
+4. Lisez l'aperçu : **Ce qui change côté réel**, ou côté test. Quand les deux côtés concordent, il indique **Aucun changement**.
+5. Confirmez. La question nomme le côté qui est écrit : **Déployer dans cette entreprise de test ?** ou **Déployer dans cette entreprise réelle ?**
 
 **Bon à savoir**
 
@@ -10078,7 +10131,7 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 - Les membres, les réservations, les factures, les paiements, les événements et les identifiants ne voyagent jamais.
 - L'entrée n'apparaît que lorsque la fonctionnalité **Déploiements** est activée, que l'espace a un jumeau et que vous détenez une permission de déploiement.
 
-**Voir aussi:** [Qui peut déployer](#qui-peut-déployer-et-entrer-en-production)
+**Voir aussi:** [Qui peut déployer](#qui-peut-déployer-et-entrer-du-côté-réel)
 
 <!-- anchor: user.advanced.status-archive -->
 ### Situation de l'espace et archive de l'exercice
@@ -10097,7 +10150,7 @@ Vous voulez un coup d'œil sur ce que l'espace a facturé et encaissé, et un fi
 
 - **Net** n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.
 - La situation apparaît lorsque la fonctionnalité **Situation de l'espace** est activée.
-- Un espace de développement produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
+- Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
 
 **Voir aussi:** [Rapport de l'espace](#rapport-de-lespace)
 
@@ -10666,7 +10719,7 @@ Les mots que vous rencontrez le plus, et ce qu'ils signifient ici.
 | **Borne** | Une tablette partagée à la porte où les personnes s'enregistrent avec un badge. |
 | Fonctionnalité | Une fonction que le propriétaire active ou désactive pour tout l'espace. |
 | **Rôle** | Ce qu'une personne peut faire dans un espace. Les permissions se règlent par rôle. |
-| **Environnement** | Le côté développement (test) ou le côté production (réel) d'un espace. |
+| **Environnement** | Le côté test ou le côté réel d'un espace. |
 | Jumeau | L'autre côté d'une paire. |
 | **Déploiement** | Faire passer la configuration d'un côté d'une paire à l'autre. |
 | **Assistant** | Un outil d'IA connecté à votre compte, qui n'agit que comme vous l'autorisez. |

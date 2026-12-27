@@ -96,22 +96,18 @@ void main() {
     expect(hub.workspace.flagWrites, isEmpty);
   });
 
-  // #3282 — a live space names its environment; the Demo names none (it is
-  // neither production nor development).
-  testWidgets('the Demo card names no environment', (tester) async {
-    await pumpCard(tester);
-    expect(
-      find.byKey(const ValueKey('getting-started-environment')),
-      findsOneWidget,
-    );
-    await tester.pumpWidget(const SizedBox());
-    await pumpCard(tester, demo: true);
-    expect(find.byKey(_card), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('getting-started-environment')),
-      findsNothing,
-    );
-    expect(find.text('Production workspace'), findsNothing);
+  testWidgets('a test space says so; a real one and the Demo have no mark', (tester) async {
+    const mark = ValueKey('getting-started-environment');
+    final test = FakeWorkspaceRepository.withWorkspace()..myMember = kOrdinaryMember;
+    test.workspaces[0] = test.workspaces[0].copyWith(environment: 'dev');
+    await pumpCard(tester, workspace: test);
+    expect(_text(tester, mark), 'Test workspace');
+    for (final demo in [false, true]) {
+      await tester.pumpWidget(const SizedBox());
+      await pumpCard(tester, demo: demo);
+      expect(find.byKey(_card), findsOneWidget);
+      expect(find.byKey(mark), findsNothing);
+    }
   });
 
   testWidgets("Choose a time opens the hub's own date picker and books "

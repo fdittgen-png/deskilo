@@ -26,7 +26,7 @@ Counterpart _row([Map<String, Object?> more = const {}]) => Counterpart.fromJson
 });
 
 /// Pumps the sentence for the order of [row], on a server at [schema].
-Future<void> _pump(WidgetTester tester, Counterpart? row, {int? schema = 1439, bool on = true, bool readable = true}) async {
+Future<void> _pump(WidgetTester tester, Counterpart? row, {int? schema = 1440, bool on = true, bool readable = true}) async {
   await pumpApp(
     tester,
     const Scaffold(body: OrderShipmentReader(workspaceId: 'ws', kind: CounterpartKind.salesOrder, documentId: 'so')),
@@ -71,7 +71,7 @@ void main() {
   }
 
   testWidgets('nothing is said on an older server, one that has not answered, without the function, or unread', (tester) async {
-    await _pump(tester, _row(), schema: 1438);
+    await _pump(tester, _row(), schema: 1439);
     expect(sentence, findsNothing);
     await _pump(tester, _row(), schema: null);
     expect(sentence, findsNothing);

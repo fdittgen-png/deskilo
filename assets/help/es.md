@@ -361,8 +361,8 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 **Pasos**
 
 1. Abra [Yo](app:/me). Empieza en **Hoy**. **A continuación** muestra la reserva o la clase que viene primero, con el color del negocio, y debajo las clases en las que está en lista de espera.
-2. Lea **Le espera**: las facturas por pagar, las solicitudes pendientes y los mensajes sin leer, cada uno con el botón que lo resuelve. **Dinero** suma lo que tiene que pagar, con un total por moneda; **Mis finanzas** lo detalla.
-3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
+2. Lea **Le espera**: las facturas por pagar, las solicitudes pendientes y los mensajes sin leer, cada uno con el botón que lo resuelve. **Dinero** suma lo que tiene que pagar, con un total por moneda; **Mis finanzas** lo detalla. Toque el ojo para mostrar las sumas; se ocultan de nuevo en cuanto sale de la aplicación.
+3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre. La búsqueda reduce sus lugares por el nombre y dice cuántos muestra; si no encuentra ninguno, **Buscar en Descubrir** pregunta allí por las mismas palabras.
 4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
 ![](assets/help/images/user-me-home--card.es.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 
 **Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** arriba: indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
 
-**Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
+**Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir al calendario de este dispositivo** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
 **Sus clases en su lista.** En [Mis datos](app:/me/data?view=reservations) › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**. **Próximas**, **Pasadas** y **Canceladas**, el periodo y el negocio acotan unas y otras. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. Toque una clase para leerla y para usar **Cancelar la reserva** o **Renunciar**; **Aceptar la plaza** está en la propia clase. Cada uno de estos botones actúa en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
 
@@ -494,12 +494,12 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 1. Abra [Perfiles](app:/profiles), o elija **Gestionar los negocios de este servidor** en el menú de los tres puntos de [Mis lugares](app:/me/spaces).
 2. Lea cada fila: el nombre del espacio, su rol allí y el entorno en el que está.
 3. Toque una fila para cambiar a ese perfil. La marca de verificación indica el **Perfil activo**. La próxima vez la app se abrirá con él, en todos sus dispositivos.
-4. Para fijar un perfil como predeterminado sin cambiar a él, toque la estrella (**Usar como predeterminado al iniciar**); un segundo toque lo quita.
+4. Para que la aplicación abra primero un perfil sin cambiar ahora a él, toque la casa (**Abrir primero**); se rellena y dice **Se abre primero**. Un segundo toque lo quita.
 5. Para añadir otro, únase a un negocio o cree uno desde [Mis lugares](app:/me/spaces).
 
 **Conviene saber**
 
-- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Desarrollo — para probar** y **Producción — las facturas se deben**. Toque la que quiera; la marca de verificación la sigue.
+- Un espacio con gemelo de prueba muestra una sola fila que se despliega en dos opciones, **Prueba — para ensayar** y **Real — las facturas se deben**. Toque la que quiera; la marca de verificación la sigue.
 - Todo lo que ve en la app pertenece al espacio activo.
 - Su cuenta, su foto y su idioma no forman parte de un perfil: están en Yo y son los mismos en todas partes.
 
@@ -1678,7 +1678,7 @@ Usted quiere escribir a alguien nuevo, o a varias personas a la vez.
 - Encuentra a las personas que han elegido ser localizables: cada persona decide en **¿Quién puede escribirme?**.
 - En un grupo, toque su nombre para ver los miembros; un administrador puede añadir o quitar personas, cambiarle el nombre o permitir que solo escriban los administradores (**Solo los admins pueden escribir**). Cualquiera puede **Salir del grupo**.
 - Un mensaje largo está limitado a 4000 caracteres.
-- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **DEV**, igual que cada conversación dentro de él.
+- Un espacio aparece una sola vez. Si usted solo comparte su lado de prueba, su nombre lleva la marca **Prueba**, igual que cada conversación dentro de él.
 - Quien gestiona los miembros lee también cuántas personas del espacio no tienen cuenta: no reciben mensajes. **Invitarlas** las muestra en una lista, **Escribir un correo** abre su propio programa de correo con las direcciones en copia oculta.
 
 **Véase también:** [Solicitudes de mensaje](help:user.collaborate.message-requests)
@@ -2336,7 +2336,7 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
 - **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares. Incluso con **Nadie**, los administradores de sus negocios ven lo que su membresía necesita; **Ver qué negocios me conocen**, bajo la respuesta, lleva a la lista.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 
@@ -3673,6 +3673,8 @@ Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección po
 Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
 
 **Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
+
+Quien se fue como miembro y sigue siendo cliente aparece en la misma lista, con la línea «Era miembro hasta» y el mes. Se ofrece en todas partes donde usted elige un cliente y se le factura en la ficha que tenía; no puede reservar nada. Cómo se llega ahí: [Termine una membresía](help:user.members.leaving).
 
 **Grupos de clientes.** Clasifique a sus clientes en grupos propios: abra **Ajustes**, luego **Datos maestros**, luego **Grupos de clientes**, toque **Nuevo grupo** e indique un **Código** (20 caracteres como máximo, nunca dos iguales) y un **Nombre**. En cuanto hay un grupo, el formulario de un cliente ofrece **Grupo de clientes**, y la lista tiene un filtro por grupo que muestra solo sus clientes. Un grupo que ya no hace falta se archiva: permanece en los clientes que lo tienen y no se asigna a ningún otro, hasta que **Recuperar** lo ofrece de nuevo. Crear y cambiar grupos requiere el derecho de gestionar clientes facturados.
 
@@ -6602,7 +6604,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 - La app mantiene su propio contraste. Si un color fuera ilegible en algún sitio, se rechaza y la pantalla nombra la pareja de colores.
 - En **Colores de las salas** puede añadir hasta ocho colores propios para las salas del plano.
-- La marca DesKilo, los colores de los estados de los asientos y el banner de producción nunca se modifican.
+- La marca DesKilo, los colores de los estados de los asientos y la franja que dice si un espacio es real o de prueba nunca se modifican.
 
 **Véase también:** [Motivo](help:user.workspace.settings.pattern) · [Símbolo y emblema](help:user.workspace.settings.branding)
 
@@ -7174,7 +7176,7 @@ Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 **Pasos**
 
 1. Abra una [ficha del miembro](help:user.members.page) y vaya a **Gestionar**.
-2. En **Membresía**, elija **Pausar la membresía** o **Reactivar la membresía**, defina la [Copropiedad](help:user.members.co-ownership) o **Convertir en quiosco**.
+2. En **Membresía**, elija **Pausar la membresía** o **Reactivar la membresía**, defina la [Copropiedad](help:user.members.co-ownership), elija **Convertir en quiosco** o **Terminar la membresía** (véase [Termine una membresía](help:user.members.leaving)).
 3. En **Reglas de reserva**, defina el [Límite de reservas](help:user.members.reservation-limit), las [Reservas simultáneas](help:user.members.simultaneous) y el [Tratamiento del IVA](help:user.members.vat-treatment); el interruptor **Reservas de un espacio entero** aparece cuando la función está activada.
 4. En **Facturación**, defina la [Suscripción](help:user.members.subscription), [Cuando se acaban los días](help:user.members.overage-policy) y la [Negociación de precios](help:user.members.negotiation).
 5. En **Tarjetas y acceso**, abra **Credenciales** para emitir o revocar las credenciales de la persona.
@@ -7210,6 +7212,28 @@ Un recién llegado espera su decisión, o un miembro se toma un descanso, y quie
 - Una pausa y un cambio de cuota cuentan por meses enteros, desde el primer mes cuyo primer día cae en su fecha o después; nada se prorratea. Un mes ya facturado conserva lo que dice su factura; un cambio cuenta desde el primer mes aún no facturado. Un mes en pausa desde su primer día no debe cuota de suscripción ni incluye medias jornadas; una pausa que empieza el 15 deja ese mes cobrado completo y libera el siguiente. La pestaña **Plan** de un miembro lista los cambios programados, con los meses cobrados y libres, y el primer extracto en que aparece un cambio de cuota. Al cambiar un plan, elija **Lo antes posible** o **Desde el primero de un mes**; una pausa toma el día en que empieza y, si se conoce, el día **De nuevo activo el**. Antes de aplicar, la tarea dice lo que el cambio supone en dinero y cuántas reservas caen en los meses liberados; una fecha imposible se rechaza con la más temprana posible.
 
 **Véase también:** [Invite a un miembro](help:user.members.invite)
+
+### Termine una membresía
+
+**Público:** Administrador/a · Propietario
+
+Alguien deja su espacio. Usted termina su membresía y decide si le sigue facturando.
+
+**Pasos**
+
+1. Abra la [ficha del miembro](help:user.members.page), vaya a **Gestionar** y elija **Terminar la membresía**. Necesita el derecho de gestionar miembros.
+2. Lea qué termina y qué se conserva. La membresía termina hoy: la persona ya no puede abrir el espacio, usar aquí un distintivo ni reservar, y un cambio de tarifa o una pausa previstos quedan anulados. Las facturas emitidas y los importes pendientes quedan como están; las reservas ya hechas se conservan hasta que alguien las cancele.
+3. En **¿Sigue siendo cliente?**, elija **Sí, conservar como cliente** para seguir facturando a la persona en la misma ficha, o **No, ya no es cliente**. Se propone sí cuando una factura sigue pendiente o un pedido sigue en curso, y el motivo figura debajo de la pregunta.
+4. Elija **Terminar la membresía**.
+
+**Conviene saber**
+
+- La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
+- Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.
+- Puede decidirlo más tarde: en la ficha de la persona que se fue, elija **Conservar como cliente**, o **Recuperar como cliente** cuando su ficha se archivó. La membresía sigue terminada. No se ofrece si los datos de la persona se borraron.
+- Nadie termina aquí su propia membresía, y un propietario traspasa antes el espacio.
+
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Miembros pendientes y en pausa](help:user.members.pending)
 
 ### La suscripción de un miembro
 
@@ -7647,7 +7671,7 @@ Quiere que los miembros paguen en línea una factura pendiente, en su propia cue
 
 Las claves proceden del propio panel del proveedor: **Client ID**, **Secreto**, **Entorno**, **ID de webhook** y **URL de retorno** para PayPal; **Clave secreta**, **Secreto de firma del webhook** y **URL de retorno** para Stripe; **Clave API** y **URL de retorno** para Mollie y Wero. Mantenga separadas las claves de prueba y las reales: todas las claves que introduzca deben pertenecer al mismo modo.
 
-Un espacio de producción cobra solo con claves reales: con claves de prueba, el pago en línea de un miembro se rechaza. Para Stripe, el punto de conexión del webhook también escucha **charge.dispute.created** y **charge.refunded**: un pago que el proveedor revierte (un reembolso o una disputa) queda marcado como revertido, y usted corrige el saldo del miembro. Mientras nadie que vea las finanzas la marque como **Revisado** en **Revertidos por el proveedor** en la pantalla de pagos, el resumen indica cuántas reversiones esperan.
+Un espacio real cobra solo con claves reales: con claves de prueba, el pago en línea de un miembro se rechaza. Para Stripe, el punto de conexión del webhook también escucha **charge.dispute.created** y **charge.refunded**: un pago que el proveedor revierte (un reembolso o una disputa) queda marcado como revertido, y usted corrige el saldo del miembro. Mientras nadie que vea las finanzas la marque como **Revisado** en **Revertidos por el proveedor** en la pantalla de pagos, el resumen indica cuántas reversiones esperan.
 
 Una instalación que solo ensaya los pagos puede definir `DESKILO_ALLOW_TEST_PAYMENTS=true` en el entorno de sus funciones: los pedidos se abren entonces con claves de prueba y se procesan los eventos en modo de prueba; nunca debe definirse en una instalación que cobra pagos reales.
 
@@ -8803,7 +8827,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista. Mientras **Hitos del proyecto** esté activado, hay una cuarta: [Hitos](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.es.b6547715b.jpg)
 
@@ -8900,6 +8924,33 @@ Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La
 - La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](app:/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
 
 **Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
+
+### Hitos y precios fijos
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cada parte a un precio fijo. Los hitos dicen cuánto está entregado y llevan el precio a una factura cuando la parte está lista.
+
+**Pasos**
+
+1. Active **Hitos del proyecto** en [Funciones](app:/features). La página de un proyecto tiene entonces la pestaña **Hitos**.
+2. Abra un proyecto, toque **Hitos** y después **Añadir el primer hito**.
+3. Diga en **Qué se entrega** de qué se trata. El día en **Fecha prevista** está dentro de las fechas del proyecto; puede omitirlo.
+4. Dele un **Peso**, un número entero. La línea de debajo dice qué porcentaje del proyecto es hoy.
+5. Si acordó un precio, introduzca el **Precio fijo sin IVA**. Active **El cliente lo acepta** si no se factura nada antes del sí del cliente.
+6. Cuando esté listo, toque **Marcar como alcanzado** y después, si el cliente lo acepta, **Registrar la aceptación**. Toque entonces **Revisar** para llevar el precio a una factura.
+
+**Conviene saber**
+
+- **Cuánto está entregado.** El resumen muestra el peso de los hitos alcanzados frente al peso de todos, y cuál viene después. Un hito con el triple de peso cuenta el triple.
+- **Qué incluye el precio.** El tiempo registrado para un hito con precio forma parte de ese precio y no se factura. Active **Facturarlo además del precio** para una hora que se añade. Si fija un precio más tarde, la aplicación dice cuántas horas abiertas forman ahora parte de él.
+- **Para qué hito es un trabajo.** Lo pregunta el formulario de un tiempo, un evento o una venta. Para un trabajo ya registrado, toque **Elegir hito** en su tarjeta. La elección de lo que va en una factura presenta el trabajo por hito.
+- **Una vez en un borrador o una factura**, el precio y la aceptación quedan como están. Quite la línea del borrador para cambiarlos.
+- **Reabrir** deshace que esté alcanzado. **Archivar** aparta un hito, **Restaurar** lo devuelve. **Quitar** solo aparece mientras nunca se alcanzó y ningún trabajo lo nombra.
+- **Cerrar el proyecto.** Mientras un hito con precio espera al cliente, el proyecto sigue abierto y lo dice.
+- Un hito con día figura también en el calendario, para quien factura, y como marca en la **Planificación**. Los hitos que allí planifica como tareas son otra cosa: deciden cuándo termina el proyecto.
+
+**Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Planificar un proyecto](help:user.invoicing.project-schedule)
 
 ### Seguir una factura
 
@@ -9465,14 +9516,14 @@ Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un 
 
 **Pasos**
 
-1. Al crear un espacio, deje marcada la opción **Crear la pareja desarrollo y producción**. Ambas caras son suyas desde el primer segundo.
+1. Al crear un espacio, deje marcada la opción **Crear la pareja prueba y real**. Ambas caras son suyas desde el primer segundo.
 2. ¿Ya tiene un espacio suelto? Abra [Ajustes](app:/settings), vaya a **Gobernanza** y pulse **Crear su gemelo**. La configuración se copia una sola vez.
 3. A partir de ahí, las dos caras son independientes. Solo un despliegue traslada algo de una a otra.
 
 **Conviene saber**
 
-- La cara de desarrollo se llama **Desarrollo — para probar**. La cara de producción es **Producción — las facturas se deben**.
-- Todo documento impreso en la cara de desarrollo lleva una marca de agua, para que no pueda confundirse con uno real.
+- La cara de prueba se llama **Prueba — para ensayar**. La cara real es **Real — las facturas se deben**.
+- Todo documento impreso en la cara de prueba lleva una marca de agua, para que no pueda confundirse con uno real.
 - **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
 - Los miembros, las reservas, las facturas y los pagos nunca se copian entre las caras.
 
@@ -9488,7 +9539,7 @@ Quiere abrir un espacio por la cara que necesita. Su cuenta ve las dos caras de 
 
 1. Abra [Mis lugares](app:/me/spaces) y busque el negocio.
 2. Pulse **Abrir** para la cara real, o **Abrir el negocio de prueba** para la cara donde practicar.
-3. O abra [Perfiles](app:/profiles): la pareja es una sola tarjeta. Púlsela y después **Elegir un entorno** entre **DEV** y **PROD**.
+3. O abra [Perfiles](app:/profiles): la pareja es una sola tarjeta. Púlsela y después **Elegir un entorno** entre **Prueba** y **Real**.
 
 **Conviene saber**
 
@@ -9513,16 +9564,16 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 **Conviene saber**
 
 - El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
-- Declarar un espacio de producción plantea **¿Declarar este espacio de producción?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
-- Declare producción solo cuando las facturas que salen del espacio se deban realmente.
+- Declarar real un espacio plantea **¿Declarar real este espacio?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
+- Declárelo real solo cuando las facturas que salen del espacio se deban realmente.
 - **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
 - Una factura, un recordatorio o un pedido que usted envía por correo desde el lado de prueba le llega a usted, nunca al cliente ni al proveedor. Su asunto empieza por [Test], y la página lo dice antes de enviar. Una notificación del lado de prueba dice al principio que es una prueba.
 - Bajo el interruptor **Tipo de espacio**, el lado de prueba de un par dice qué contiene. **Mostrar aquí nombres inventados** sustituye en la pantalla los nombres, las direcciones y las fotos por otros inventados, solo en este lado; nada de lo guardado cambia.
-- Al invitar a alguien, puede elegir si también accede al espacio de producción: **Espacio de prueba** o **Espacio de producción**. En ambos casos se une al espacio de prueba.
+- Al invitar a alguien, puede elegir si también accede al espacio real: **Dar también acceso al espacio real**. En ambos casos se une al espacio de prueba.
 
 **Véase también:** [Un espacio tiene dos caras](help:user.advanced.environments)
 
-### Quién puede desplegar y entrar en producción
+### Quién puede desplegar y entrar en la cara real
 
 **Público:** Propietario · Copropietario
 
@@ -9531,14 +9582,14 @@ Usted decide quién puede tocar la cara real. Tres permisos de la matriz de role
 **Pasos**
 
 1. Abra [Roles](app:/roles).
-2. Busque **Entrar en el espacio de producción**, **Desplegar en desarrollo** y **Desplegar en producción**.
+2. Busque **Entrar en el espacio real**, **Desplegar en el lado de prueba** y **Desplegar en el lado real**.
 3. Active cada uno para los roles que lo necesiten.
 
 **Conviene saber**
 
-- Los propietarios y copropietarios tienen los tres. Los administradores tienen **Desplegar en desarrollo** y **Entrar en el espacio de producción**. Los miembros no tienen ninguno hasta que usted se lo conceda.
-- Quien puede desplegar en producción puede desplegar siempre en desarrollo.
-- Un rol solo entra en la cara de producción mientras tenga **Entrar en el espacio de producción**: en caso contrario se rechaza una invitación o una incorporación a producción, y la aplicación dice por qué.
+- Los propietarios y copropietarios tienen los tres. Los administradores tienen **Desplegar en el lado de prueba** y **Entrar en el espacio real**. Los miembros no tienen ninguno hasta que usted se lo conceda.
+- Quien puede desplegar en la cara real puede desplegar siempre en la de prueba.
+- Un rol solo entra en la cara real mientras tenga **Entrar en el espacio real**: en caso contrario se rechaza una invitación o una incorporación a la cara real, y la aplicación dice por qué.
 
 **Véase también:** [La matriz de roles](help:user.roles.matrix) · [Despliegue entre las caras](help:user.advanced.deploy)
 
@@ -9552,9 +9603,9 @@ Ha dejado lista la configuración en una cara y quiere que la otra la tenga.
 
 1. Colóquese en la cara en la que quiere escribir y abra [Ajustes](app:/settings) → **Gobernanza** → [Despliegue](app:/deployment).
 2. Marque lo que debe viajar. Las entidades se agrupan en **Configuración**, **Datos maestros** e **Informes**; lo que una entidad **necesita** se marca con ella.
-3. Pulse **Traer desde PROD…** (desde la cara de desarrollo) o **Traer desde DEV…** (desde la cara de producción).
-4. Lea la vista previa: **Lo que cambia en el lado de producción**, o en el de desarrollo. Cuando ambas caras coinciden, dice **Sin cambios**.
-5. Confirme. La pregunta nombra la cara en la que se escribe: **¿Desplegar en este DEV?** o **¿Desplegar en este PROD?**
+3. Pulse **Traer desde Real…** (desde la cara de prueba) o **Traer desde Prueba…** (desde la cara real).
+4. Lea la vista previa: **Lo que cambia en el lado real**, o en el de prueba. Cuando ambas caras coinciden, dice **Sin cambios**.
+5. Confirme. La pregunta nombra la cara en la que se escribe: **¿Desplegar en este negocio de prueba?** o **¿Desplegar en este negocio real?**
 
 **Conviene saber**
 
@@ -9582,7 +9633,7 @@ Quiere ver de un vistazo lo que el espacio ha facturado y cobrado, y un archivo 
 
 - **Neto** no es un beneficio ni un saldo bancario. Los pagos conciliados y los recibidos se solapan, así que no los sume.
 - La situación aparece cuando la función **Situación del espacio** está activada.
-- Un espacio de desarrollo produce archivos marcados DEV: no son la contabilidad real.
+- Un espacio de prueba produce archivos marcados DEV: no son la contabilidad real.
 
 **Véase también:** [Informe del espacio](help:user.workspace.export.workspace-report)
 
@@ -10127,7 +10178,7 @@ Las palabras que más se encuentra y qué significan aquí.
 | **Quiosco** | Una tableta compartida en la puerta donde las personas registran su entrada con una credencial. |
 | **Función** | Una funcionalidad que el propietario activa o desactiva para todo el espacio. |
 | **Rol** | Lo que una persona puede hacer en un espacio. Los permisos se definen por rol. |
-| **Entorno** | La cara de desarrollo (pruebas) o la de producción (real) de un espacio. |
+| **Entorno** | La cara de prueba o la real de un espacio. |
 | **Gemelo** | La otra cara de una pareja. |
 | **Despliegue** | Trasladar la configuración de una cara de una pareja a la otra. |
 | **Asistente** | Una herramienta de IA conectada a su cuenta, que actúa solo como usted permita. |
@@ -10521,7 +10572,7 @@ Usted quiere saber en qué decisiones conviene ir despacio. La mayoría de los a
 | País, moneda, zona horaria | Los importes se guardan como números, sin conversión. En cuanto el espacio ha emitido un documento o registrado dinero, el servidor rechaza cualquier cambio de moneda o de país. La zona horaria nunca se bloquea, pero cada día se cuenta en ella. | Elíjalos bien desde el primer día; véase [Construir el lugar](help:setup.place.overview). |
 | Sustitución del plano | Se rechaza importar un plano cuando ya hay reservas. | Edite las plantas y las salas una por una en el editor. |
 | ID del espacio | Es lo que escriben los miembros y lo que señalan los códigos QR impresos. Puede cambiarlo (de 4 a 20 letras o cifras) con **Cambiar el ID del espacio**, pero el ID antiguo deja de funcionar de inmediato. | Elija un ID corto y fácil de recordar antes de imprimir nada; cámbielo pronto si debe hacerlo. |
-| Prueba o real | Un espacio real emite facturas exigibles; los documentos de desarrollo llevan marca de agua. | Empiece en un espacio de prueba y despliegue cuando esté listo. |
+| Prueba o real | Un espacio real emite facturas exigibles; los documentos de prueba llevan marca de agua. | Empiece en un espacio de prueba y despliegue cuando esté listo. |
 | Una regla que exige más validadores de los que tiene | Las solicitudes esperan para siempre. | Cuente sus validadores antes de exigir dos. |
 
 **Conviene saber**
@@ -11355,9 +11406,9 @@ Usted quiere que cada rol tenga lo que necesita y nada más. Es el principio del
 | La caja | **Organizar las cajas**, **Cambiar un precio en la caja**, **Aprobar un descuento por encima del límite en la caja** |
 | Clases | **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** |
 | Documentos y cifras | **Gestionar la biblioteca de documentos**, **Consultar las cifras del espacio** |
-| Las dos caras de un espacio | **Desplegar en desarrollo**, **Entrar en el espacio de producción** |
+| Las dos caras de un espacio | **Desplegar en el lado de prueba**, **Entrar en el espacio real** |
 
-Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de validación**, **Editar la configuración del espacio**, **Gestionar tarifas y reglas de facturación**, **Diseñar los documentos**, **Gestionar integraciones**, **Gestionar la configuración** ni **Desplegar en producción**. Un copropietario los tiene todos hasta que usted desmarque alguno. El propietario siempre los tiene todos.
+Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de validación**, **Editar la configuración del espacio**, **Gestionar tarifas y reglas de facturación**, **Diseñar los documentos**, **Gestionar integraciones**, **Gestionar la configuración** ni **Desplegar en el lado real**. Un copropietario los tiene todos hasta que usted desmarque alguno. El propietario siempre los tiene todos.
 
 > **Atención** En un espacio nuevo, la tarjeta **Usuario** está vacía. Los seis permisos cotidianos (**Usar la mensajería**, **Reservar y usar las reservas**, **Ver el calendario**, **Ver el directorio de miembros**, **Ver su propia cuenta y sus facturas**, **Ver los documentos compartidos**) solo se tienen a través de la matriz o de un rol. Mientras no los marque, un miembro que se une no puede abrir el plano. La demostración los muestra ya marcados, lo que lo oculta. **Configuración de este espacio** muestra **Lo que pueden hacer los miembros** como **Necesario para una primera reserva** hasta que la tarjeta **Usuario** tenga **Reservar y usar las reservas**; no comprueba los otros cinco. Márquelos en la tarjeta **Usuario**, y en la tarjeta **Administrador** si los administradores también reservan, y pruebe después con una segunda cuenta.
 
@@ -12000,7 +12051,7 @@ Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 
 - Un presupuesto y un pedido de cliente toman su número de su propia serie (QUO-, ORD- por defecto) en el momento en que se crean: un borrador ya lo muestra, y enviarlo o confirmarlo lo conserva. Las dos series aparecen mientras **Presupuestos de clientes** y **Pedidos de clientes** están activados.
 - Los números no se desperdician: un documento que no llega a emitirse no consume ninguno.
-- Los dos estados de un espacio, prueba y producción, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](help:setup.money.dry-run).
+- Los dos estados de un espacio, prueba y real, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](help:setup.money.dry-run).
 - La referencia de pago de una factura se forma con las letras y cifras de su número, 21 como máximo, y se fija al emitirla: se imprime en la factura, el miembro la ve en Mis finanzas y la lee la conciliación bancaria. Cuando el prefijo y el sufijo no le dejan sitio, la serie de facturas lo dice bajo su vista previa.
 
 **Véase también:** [El registro de facturas](help:user.invoicing.register) · [Moneda y zona horaria](help:user.workspace.settings.currency-timezone)
@@ -12013,7 +12064,7 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 
 **Pasos**
 
-1. Cree o abra un espacio de prueba (**Un espacio de prueba**, o el lado DEV de un par vinculado); véase [Espacio de prueba](help:user.advanced.test-space) y [Entornos](help:user.advanced.environments).
+1. Cree o abra un espacio de prueba (**Un espacio de prueba**, o el lado de prueba de un par vinculado); véase [Espacio de prueba](help:user.advanced.test-space) y [Entornos](help:user.advanced.environments).
 2. Introduzca la identidad legal, los tipos, la tarifa y las instrucciones de pago tal como piensa usarlos.
 3. Invite a dos o tres personas a reservar unos días; añada un servicio para una de ellas.
 4. Ejecute el [asistente de cierre mensual](help:user.invoicing.wizard) de principio a fin y lea el PDF de la factura.
@@ -12023,7 +12074,7 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 **Conviene saber**
 
 - Un espacio de prueba pone una marca de agua en cada documento y dice que es una prueba; no se debe nada.
-- Declarar un espacio como producción quita la marca de agua; las facturas ya emitidas conservan la suya.
+- Declarar real un espacio quita la marca de agua; las facturas ya emitidas conservan la suya.
 - El par puede traer la configuración de un lado al otro, pero las credenciales no viajan.
 
 **Resultado**
@@ -12847,7 +12898,7 @@ Pasa del ensayo al espacio real, y no lo hace solo: invita a cinco personas a qu
 1. Decida si conserva su espacio de prueba como lado de ensayo o crea el espacio real. Si el espacio tiene dos lados, despliegue del lado de prueba al real. Véase [Desplegar entre los dos lados](help:user.advanced.deploy).
 2. Si en cambio crea el espacio real, repita lo que funcionó: el mismo país, moneda y zona horaria, el mismo plano, las mismas reglas, tarifas y roles. Una plantilla, una transferencia de configuración o un despliegue entre los dos lados incluye la mayor parte. Véase [Exportar, importar y configuración](help:user.workspace.export.space-xml).
 3. Introduzca de nuevo su identidad legal en el espacio real. Una plantilla nunca la incluye; un despliegue entre los dos lados sí, pero nunca las credenciales. Compruébela en cualquier caso.
-4. Declare el espacio como producción solo cuando las facturas que salgan de él se deban de verdad. Véase [Entrar en el lado real o en el de prueba](help:user.advanced.enter-environment).
+4. Declare real el espacio solo cuando las facturas que salgan de él se deban de verdad. Véase [Entrar en el lado real o en el de prueba](help:user.advanced.enter-environment).
 5. Invite a cinco personas, no a cincuenta. Véase [El mensaje de invitación](help:user.workspace.settings.invitation-message).
 6. Observe sus primeras reservas. Abra [Reservar](app:/reserve) y lea qué sigue pidiendo la tarjeta **Primeros pasos**.
 7. Pasada una semana, haga un balance: qué pregunta hicieron, qué regla les sorprendió, qué ajuste quiere cambiar ahora.
@@ -12936,7 +12987,7 @@ Toda la configuración en una página. *Reversible* indica si puede cambiar de o
 | 10. Mensaje de invitación | Ajustes del espacio | 10 minutos | Sí |
 | 11. Prueba de notificaciones | Mensajes, solicitudes | 20 minutos | Sí |
 | 12. Factura de prueba en el lado de prueba | Facturación | 1 hora | Solo el lado de prueba |
-| 13. Espacio real o despliegue | [Yo](app:/me) | 1 hora | Atención: producción significa que las facturas se deben |
+| 13. Espacio real o despliegue | [Yo](app:/me) | 1 hora | Atención: real significa que las facturas se deben |
 | 14. Invitar a los cinco primeros | Ajustes del espacio | 10 minutos | Sí |
 
 **Véase también:** [La secuencia que debe seguir](help:setup.reports.sequence)

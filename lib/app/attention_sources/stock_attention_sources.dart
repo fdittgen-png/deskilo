@@ -14,9 +14,10 @@ import '../../features/stock/domain/stock_cycle_counts.dart';
 import '../../features/stock/domain/stock_reversals.dart';
 import '../../features/stock/providers/stock_providers.dart';
 import '../../features/workspace/domain/attention.dart';
+import '../../features/workspace/domain/waiting_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
-import '../../features/workspace/providers/attention_sources.dart';
+import '../../features/workspace/providers/figured_attention_source.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
 /// The stock's sources, in the order lib/app registers them.
@@ -26,18 +27,6 @@ final stockAttentionSources = [
   _dueCountTasksAttention,
   _openTransfersAttention,
 ];
-
-/// The open business's id when every one of [features] is on, else null:
-/// a Stock page sits behind the stock itself as well as its own function,
-/// and a source asks only for the one it is named by.
-Future<String?> _stockWorkspace(
-  Ref ref,
-  List<WorkspaceFeature> features,
-) async {
-  final on = ref.watch(enabledFeaturesSyncProvider);
-  if (!features.every(on.contains)) return null;
-  return currentWorkspaceId(ref);
-}
 
 /// One line of work that waits, counting [count] things, or none when
 /// nothing waits.
@@ -64,83 +53,77 @@ List<Attention> _work(
 /// The goods at or below their reorder point, as the reorder page lists
 /// them, for whoever may order them. Each point says since when it is low;
 /// the oldest is the line's age.
-final _lowStockAttention = AttentionSource(
+final _lowStockAttention = figuredAttentionSource(
   id: 'stockLow',
-  feature: WorkspaceFeature.stockReorder,
+  features: const [WorkspaceFeature.stockReorder, WorkspaceFeature.stockManagement],
   permissions: const {WorkspacePermission.managePurchases},
   reads: [stockLowProvider],
-  lines: (ref) async {
-    final id = await _stockWorkspace(ref, const [
-      WorkspaceFeature.stockManagement,
-    ]);
-    if (id == null) return const [];
-    final low = await ref.watch(stockLowProvider(id).future);
-    return _work(
-      low.length,
-      subject: 'stockLow',
-      action: AttentionAction.reorderStock,
-      route: '/stock/reorder',
-      since: oldestOf([for (final r in low) r.since]),
-    );
+  single: (ref, workspaceId) async {
+    final low = await ref.watch(stockLowProvider(workspaceId).future);
+    return WaitingFigure(count: low.length, since: oldestOf([for (final r in low) r.since]));
   },
+  lines: (_) => (figure) => _work(
+    figure.count,
+    subject: 'stockLow',
+    action: AttentionAction.reorderStock,
+    route: '/stock/reorder',
+    since: figure.since,
+  ),
 );
 
 /// The counts recorded and waiting for someone who may apply or reject
 /// them, as the counts page shows them with their buttons. A count names
 /// no day it was recorded, so the line prints no age.
-final _recordedCountsAttention = AttentionSource(
+final _recordedCountsAttention = figuredAttentionSource(
   id: 'stockCounts',
-  feature: WorkspaceFeature.stockCounts,
+  features: const [WorkspaceFeature.stockCounts, WorkspaceFeature.stockManagement],
   permissions: const {WorkspacePermission.approveStockAdjustments},
   reads: [stockCountsProvider],
-  lines: (ref) async {
-    final id = await _stockWorkspace(ref, const [
-      WorkspaceFeature.stockManagement,
-    ]);
-    if (id == null) return const [];
-    final counts = await ref.watch(stockCountsProvider(id).future);
-    return _work(
-      counts.where((c) => c.state == StockCountState.recorded).length,
-      subject: 'stockCounts',
-      action: AttentionAction.approveStockCounts,
-      route: '/stock/counts',
-    );
+  single: (ref, workspaceId) async {
+    final counts = await ref.watch(stockCountsProvider(workspaceId).future);
+    return WaitingFigure(count: counts.where((c) => c.state == StockCountState.recorded).length);
   },
+  lines: (_) => (figure) => _work(
+    figure.count,
+    subject: 'stockCounts',
+    action: AttentionAction.approveStockCounts,
+    route: '/stock/counts',
+  ),
 );
 
 /// The cycle counts still open whose due day has come, in the business's
 /// calendar, for whoever counts the stock. The earliest due day is the
 /// line's: a task past it ranks first. One task opens itself, several open
 /// the list of tasks, as a tap on a row of that list does.
-final _dueCountTasksAttention = AttentionSource(
+final _dueCountTasksAttention = figuredAttentionSource(
   id: 'stockCountTasks',
-  feature: WorkspaceFeature.stockCycleCounts,
+  features: const [WorkspaceFeature.stockCycleCounts, WorkspaceFeature.stockManagement, WorkspaceFeature.stockCounts],
   permissions: const {WorkspacePermission.countStock},
   reads: [stockCountTasksProvider],
-  lines: (ref) async {
-    // Today is watched before the first await, as every watch should be.
-    final today = _businessToday(ref);
-    final id = await _stockWorkspace(ref, const [
-      WorkspaceFeature.stockManagement,
-      WorkspaceFeature.stockCounts,
-    ]);
-    if (id == null) return const [];
-    final due = [
-      for (final t in await ref.watch(stockCountTasksProvider(id).future))
+  single: (ref, workspaceId) async {
+    final open = [
+      for (final t in await ref.watch(stockCountTasksProvider(workspaceId).future))
         if (t.state == CountTaskState.open)
-          if (DateTime.tryParse(t.dueOn) case final day?
-              when !day.isAfter(today))
-            (task: t, day: day),
+          if (DateTime.tryParse(t.dueOn) case final day?) (due: day, count: 1, task: t.taskId),
     ];
-    return _work(
-      due.length,
-      subject: 'stockCountTasks',
-      action: AttentionAction.makeStockCounts,
-      route: due.length == 1
-          ? Routes.stockCycleCount(due.single.task.taskId)
-          : '/stock/cycle-counts',
-      dueOn: oldestOf([for (final d in due) d.day]),
-    );
+    return WaitingFigure(count: open.length, days: open);
+  },
+  lines: (ref) {
+    final today = _businessToday(ref);
+    return (figure) {
+      final due = [
+        for (final d in figure.days)
+          if (!d.due.isAfter(today)) d,
+      ];
+      final task = due.length == 1 ? due.single.task : null;
+      return _work(
+        due.fold(0, (n, d) => n + d.count),
+        subject: 'stockCountTasks',
+        action: AttentionAction.makeStockCounts,
+        route: task == null ? '/stock/cycle-counts' : Routes.stockCycleCount(task),
+        dueOn: oldestOf([for (final d in due) d.due]),
+      );
+    };
   },
 );
 
@@ -154,24 +137,23 @@ DateTime _businessToday(Ref ref) {
 
 /// The transfers loaded and not fully received, as the transfers page lists
 /// them, for whoever may receive them; the oldest load is the line's age.
-final _openTransfersAttention = AttentionSource(
+final _openTransfersAttention = figuredAttentionSource(
   id: 'stockTransfers',
-  feature: WorkspaceFeature.stockManagement,
+  features: const [WorkspaceFeature.stockManagement],
   permissions: const {WorkspacePermission.manageStock},
   reads: [openTransfersProvider],
-  lines: (ref) async {
-    final id = await _stockWorkspace(ref, const []);
-    if (id == null) return const [];
+  single: (ref, workspaceId) async {
     final open = [
-      for (final t in await ref.watch(openTransfersProvider(id).future))
+      for (final t in await ref.watch(openTransfersProvider(workspaceId).future))
         if (t.open) t,
     ];
-    return _work(
-      open.length,
-      subject: 'stockTransfers',
-      action: AttentionAction.receiveTransfers,
-      route: '/stock/transfers',
-      since: oldestOf([for (final t in open) t.loadedAt]),
-    );
+    return WaitingFigure(count: open.length, since: oldestOf([for (final t in open) t.loadedAt]));
   },
+  lines: (_) => (figure) => _work(
+    figure.count,
+    subject: 'stockTransfers',
+    action: AttentionAction.receiveTransfers,
+    route: '/stock/transfers',
+    since: figure.since,
+  ),
 );

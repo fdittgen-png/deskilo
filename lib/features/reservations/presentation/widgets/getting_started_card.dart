@@ -287,13 +287,12 @@ class GettingStartedCard extends ConsumerWidget {
   );
 }
 
-/// Which environment the space is, under its title; #3282 — the Demo is
-/// neither, and names none.
+/// That the space is a test, under its title. A real one has no mark, and
+/// neither has the Demo.
 Widget? _environment(BuildContext context, {required bool production}) {
-  if (DemoEnvironment.maybeOf(context) != null) return null;
-  final l10n = context.l10n;
+  if (production || DemoEnvironment.maybeOf(context) != null) return null;
   return Text(
-    production ? l10n.gettingStartedEnvProd : l10n.gettingStartedEnvDev,
+    context.l10n.gettingStartedEnvDev,
     key: const ValueKey('getting-started-environment'),
     style: Theme.of(context).textTheme.labelSmall?.copyWith(
       color: Theme.of(context).colorScheme.onSecondaryContainer,
