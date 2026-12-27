@@ -522,7 +522,7 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 - Nichts ist öffentlich, es sei denn, Sie wählen es.
 - Wenn Sie ein Publikum erweitern, werden Sie zuerst um Bestätigung gebeten.
 - **Blockierte Personen** unter diesen Einträgen listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
-- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **Wer kann meine Kontaktdaten sehen?** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
+- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **Wer kann meine Kontaktdaten sehen?** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus. Auch bei **Niemand** sehen die Administratoren Ihrer Betriebe, was Ihre Mitgliedschaft braucht; **Zeigen, welche Betriebe mich kennen** unter der Antwort führt zur Liste.
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 

@@ -15,8 +15,17 @@ List<String> counterpartChangeWords(
   CounterpartVersion now,
 ) {
   final change = now.change;
-  if (change == null) return const [];
-  final (was, terms) = (before.terms, now.terms);
+  return change == null ? const [] : counterpartTermsWords(l10n, format, before.terms, now.terms, change);
+}
+
+/// What [terms] say otherwise than [was], the lines and amounts named by [change]; one sentence for each thing.
+List<String> counterpartTermsWords(
+  AppLocalizations l10n,
+  AppFormat format,
+  CounterpartTerms was,
+  CounterpartTerms terms,
+  CounterpartChange change,
+) {
   final money = format.moneyIn(terms.currency);
   final old = {for (final l in was.lines) l.id: l}, current = {for (final l in terms.lines) l.id: l};
   String day(DateTime? d) => d == null ? l10n.counterpartNoDay : format.dates(DateShape.date).format(d);
@@ -29,7 +38,8 @@ List<String> counterpartChangeWords(
       if (old[id] case final l?) l10n.counterpartLineRemoved(l.description),
     if (was.wantedOn != terms.wantedOn) l10n.counterpartWantedChanged(day(terms.wantedOn), day(was.wantedOn)),
     if (was.validUntil != terms.validUntil) l10n.counterpartValidChanged(day(terms.validUntil), day(was.validUntil)),
-    if (change.netCentsBefore != terms.netCents)
+    // a total without the price of every line is no total
+    if (change.netCentsBefore != terms.netCents && was.priced && terms.priced)
       l10n.counterpartTotalChanged(money.formatMinor(terms.netCents), money.formatMinor(change.netCentsBefore)),
   ];
   return words.isEmpty ? [l10n.counterpartSameTerms] : words;
@@ -48,7 +58,7 @@ List<String> _lineWords(
     if (before.description != now.description) l10n.counterpartWordsChanged(now.description, before.description),
     if (before.quantity != now.quantity || before.unit != now.unit)
       l10n.counterpartQuantityChanged(now.description, quantity(now), quantity(before)),
-    if (before.unitPriceCents != now.unitPriceCents)
+    if (before.unitPriceCents != now.unitPriceCents && before.priced && now.priced)
       l10n.counterpartPriceChanged(
         now.description,
         money.formatMinor(now.unitPriceCents),

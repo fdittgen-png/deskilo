@@ -9,6 +9,18 @@
       }
     }
   },
+  "mySpacesCountOf": "{shown} of {total}",
+  "@mySpacesCountOf": {
+    "description": "My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "mySpacesHostHere": "On this server",
   "@mySpacesHostHere": {
     "description": "#2554 My spaces: the space lives on the personal home's own server"
@@ -40,6 +52,10 @@
   "mySpacesNoMatch": "No place matches your search.",
   "@mySpacesNoMatch": {
     "description": "#2554 My spaces: the search matches nothing"
+  },
+  "mySpacesLookInDiscover": "Look in Discover",
+  "@mySpacesLookInDiscover": {
+    "description": "My places, where the search finds nothing: the button that asks the same words in Discover"
   },
   "mySpacesDiscover": "Discover places",
   "@mySpacesDiscover": {

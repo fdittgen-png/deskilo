@@ -11452,7 +11452,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.';
 
   @override
-  String get classAddToCalendar => 'Ajouter à mon agenda';
+  String get classAddToCalendar => 'Ajouter à l\'agenda de cet appareil';
 
   @override
   String get classAudienceLabel => 'Visible pour';
@@ -12963,12 +12963,52 @@ class AppLocalizationsFr extends AppLocalizations {
   String get counterpartAddItem => 'Ajouter à mes articles';
 
   @override
+  String get counterpartAgreedDraft =>
+      'Vous avez accepté cette modification. Elle figure dans le brouillon de votre commande client et comptera une fois confirmée.';
+
+  @override
+  String counterpartAgreedThere(String business) {
+    return '$business a accepté votre modification et doit encore confirmer sa commande.';
+  }
+
+  @override
   String get counterpartAskChange => 'Demander une modification';
+
+  @override
+  String counterpartAskReason(String business, String reason) {
+    return '$business écrit : $reason';
+  }
+
+  @override
+  String counterpartAskReasonOurs(String reason) {
+    return 'Votre motif : $reason';
+  }
+
+  @override
+  String counterpartAskThemToCancel(String business) {
+    return 'Demander à $business d’annuler aussi';
+  }
+
+  @override
+  String counterpartAskedCancel(String business) {
+    return 'Vous avez annulé votre commande et demandé à $business de faire de même.';
+  }
+
+  @override
+  String counterpartAsksCancel(String business) {
+    return '$business a annulé sa commande et vous demande d’annuler la vôtre.';
+  }
 
   @override
   String counterpartBeingChanged(String business) {
     return '$business est en train de modifier ceci. Une nouvelle version arrivera.';
   }
+
+  @override
+  String get counterpartCancelMine => 'Annuler aussi ma commande';
+
+  @override
+  String get counterpartCancelledDocument => 'Annulé';
 
   @override
   String counterpartChangeOrder(String business) {
@@ -12981,8 +13021,62 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterpartDiffersBilled =>
+      'Les deux documents diffèrent : la commande fournisseur est déjà facturée, elle n’a donc pas repris la modification.';
+
+  @override
+  String get counterpartDiffersCancelled =>
+      'L’un des deux documents est annulé, l’autre non.';
+
+  @override
+  String get counterpartDiffersClosed =>
+      'Les deux documents diffèrent : la commande fournisseur est clôturée et n’accepte plus de modification.';
+
+  @override
+  String counterpartDiffersCurrency(String business) {
+    return 'Les deux documents sont dans des devises différentes. Réglez cela avec $business.';
+  }
+
+  @override
+  String get counterpartDiffersDelivered =>
+      'Les deux documents diffèrent : des marchandises de la commande client ont été livrées, elle est donc maintenue.';
+
+  @override
+  String get counterpartDiffersInvoiced =>
+      'Les deux documents diffèrent : la commande client est facturée, elle est donc maintenue.';
+
+  @override
+  String get counterpartDiffersPrice =>
+      'Les deux documents diffèrent : une ligne de la commande client n’a pas de prix en centimes entiers.';
+
+  @override
+  String get counterpartDiffersReceived =>
+      'Les deux documents diffèrent : des marchandises de la commande fournisseur sont arrivées, elle n’a donc pas repris la modification.';
+
+  @override
+  String get counterpartDiffersSending =>
+      'Les deux documents diffèrent : un e-mail de la commande fournisseur était en cours d’envoi, elle n’a donc pas repris la modification.';
+
+  @override
+  String get counterpartDiffersTerms => 'Les deux documents diffèrent.';
+
+  @override
+  String get counterpartEmailUnderWay =>
+      'Un e-mail de cette commande est encore en cours d’envoi. Attendez qu’il soit arrivé ou ait échoué, puis appuyez à nouveau.';
+
+  @override
   String counterpartEnded(String business) {
     return 'Le lien avec $business a pris fin. Ce document reste tel quel.';
+  }
+
+  @override
+  String counterpartHeldBill(String line, String bill) {
+    return 'Il s’agit de la ligne $line, sur la facture $bill.';
+  }
+
+  @override
+  String counterpartHeldLine(String line) {
+    return 'Il s’agit de la ligne $line.';
   }
 
   @override
@@ -13025,6 +13119,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartMadeFrom(String reference, String business) {
     return 'Créé à partir de $reference de $business.';
   }
+
+  @override
+  String get counterpartMine => 'Mon document';
 
   @override
   String counterpartNet(String amount) {
@@ -13072,6 +13169,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterpartPriceOpen => 'Prix pas encore indiqué';
+
+  @override
   String get counterpartProposalsTitle => 'Envoyé par des entreprises liées';
 
   @override
@@ -13091,7 +13191,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get counterpartReasonMissing => 'Écrivez ce qui doit changer.';
 
   @override
+  String counterpartReasonShown(String business) {
+    return '$business lit la raison que vous saisissez ici.';
+  }
+
+  @override
+  String get counterpartReasonWhy => 'Votre motif';
+
+  @override
+  String counterpartReasonWhyHint(String business) {
+    return '$business lit votre motif. Votre commande reste telle quelle.';
+  }
+
+  @override
+  String get counterpartReasonWhyMissing => 'Indiquez un motif.';
+
+  @override
   String get counterpartRefused => 'Cela n’a pas été fait. Rien n’a changé.';
+
+  @override
+  String counterpartRefusedOurs(String business, String reason) {
+    return '$business a refusé votre dernière modification : $reason';
+  }
 
   @override
   String counterpartReturned(String business) {
@@ -13129,6 +13250,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez l’entreprise à qui l’envoyer. Elle lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois.';
 
   @override
+  String get counterpartSendMine => 'Envoyer la mienne';
+
+  @override
   String get counterpartSendNew => 'Envoyer la nouvelle version';
 
   @override
@@ -13140,6 +13264,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartSentBackByUs(String reason) {
     return 'Renvoyé : $reason';
   }
+
+  @override
+  String get counterpartSyncAgreed =>
+      'Les deux documents disent la même chose.';
+
+  @override
+  String counterpartSyncAsksUs(String business) {
+    return '$business demande une modification et attend votre réponse.';
+  }
+
+  @override
+  String counterpartSyncWaits(String business) {
+    return 'Votre modification attend la réponse de $business.';
+  }
+
+  @override
+  String get counterpartTakeBuys =>
+      'Votre commande fournisseur est modifiée aussitôt.';
+
+  @override
+  String get counterpartTakeSells =>
+      'Un brouillon modifié de votre commande client est créé. Il ne compte qu’une fois confirmé par quelqu’un.';
+
+  @override
+  String get counterpartTakeTheirs => 'Reprendre leur version';
+
+  @override
+  String get counterpartTakenByItself => 'Repris automatiquement.';
 
   @override
   String counterpartTitle(String business) {
@@ -13185,6 +13337,50 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Souhaité le $now, avant $before';
   }
+
+  @override
+  String get counterpartWish => 'Demander une modification';
+
+  @override
+  String counterpartWishArrivedMore(String arrived) {
+    return 'Pas moins que ce qui est arrivé : $arrived.';
+  }
+
+  @override
+  String get counterpartWishDay => 'Souhaité pour le';
+
+  @override
+  String counterpartWishHint(String business) {
+    return 'Votre commande reste telle quelle jusqu’à ce que $business confirme la modification. Les prix viennent de $business.';
+  }
+
+  @override
+  String get counterpartWishKeep => 'Garder la ligne';
+
+  @override
+  String get counterpartWishNoLines =>
+      'Il reste au moins une ligne. Pour renoncer à toute la commande, annulez-la.';
+
+  @override
+  String get counterpartWishNothing =>
+      'Modifiez d’abord une quantité, une ligne ou le jour.';
+
+  @override
+  String counterpartWishOrdered(String quantity) {
+    return 'Commandé : $quantity';
+  }
+
+  @override
+  String counterpartWishOrderedArrived(String quantity, String arrived) {
+    return 'Commandé : $quantity · Arrivé : $arrived';
+  }
+
+  @override
+  String get counterpartWishReplaces =>
+      'Votre modification précédente attend encore une réponse. Ce que vous envoyez maintenant la remplace.';
+
+  @override
+  String get counterpartWishTakenOut => 'Vous demandez de retirer cette ligne.';
 
   @override
   String counterpartWordsChanged(String now, String before) {
@@ -22251,7 +22447,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Moi en cinq destinations : Vue d’ensemble, Mes espaces, Découvrir, Messages et Mes données, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Désactivée, Moi garde ses quatre onglets.';
+      'Moi en cinq destinations : Aujourd\'hui, Agenda, Lieux, Messages et Découvrir, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Mes données et le compte sont derrière votre photo. Désactivée, Moi garde ses quatre onglets.';
 
   @override
   String get featurePersonalShellTitle =>
@@ -23721,6 +23917,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String financesIssuedOn(String date) {
+    return 'Émis le $date';
+  }
+
+  @override
   String financesLinkAction(String space) {
     return 'Ouvrir pour $space';
   }
@@ -23760,6 +23961,17 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count en retard',
       one: '$count en retard',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String financesOverdueHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count en retard, montants masqués',
+      one: '$count en retard, montant masqué',
     );
     return '$_temp0';
   }
@@ -33115,6 +33327,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lineUnitAddConversionTitle => 'Quelle unité ?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Reprendre automatiquement ce que $business envoie sur les commandes';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'Désactivé au départ. Une fois activé, une commande de $business ou une modification est acceptée sans que personne n’appuie sur un bouton. Un devis attend toujours une personne. Rien n’est confirmé automatiquement. Ce qui ne peut pas être repris vous attend.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Les commandes liées sont désactivées ici, donc rien n’est repris pour le moment. Vous pouvez tout de même désactiver ce réglage.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'Activé depuis le $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'Activé depuis le $date par $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Connectez-vous à ce compte avec une identité associée. Les fournisseurs disponibles dépendent de votre serveur.';
 
@@ -33472,8 +33708,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les lignes de ce document ne peuvent pas être transmises telles quelles.';
 
   @override
+  String get linkedOrderRefusedDraftOpen =>
+      'Une modification de cette commande est déjà ouverte en brouillon. Confirmez-la ou abandonnez-la d’abord.';
+
+  @override
   String get linkedOrderRefusedFeature =>
       'Les commandes avec des entreprises liées ne sont pas activées dans les deux entreprises avec les commandes nécessaires.';
+
+  @override
+  String linkedOrderRefusedLineBilled(String line, String bill) {
+    return 'La ligne $line figure sur la facture $bill. Ajoutez une nouvelle ligne pour la différence, ou annulez d’abord cette facture.';
+  }
 
   @override
   String linkedOrderRefusedLinePrice(String line) {
@@ -33481,8 +33726,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String linkedOrderRefusedLineReceived(String line) {
+    return 'La ligne $line a déjà été reçue. Sa quantité ne peut pas passer sous ce qui est arrivé, et elle ne peut pas être supprimée.';
+  }
+
+  @override
   String get linkedOrderRefusedNoLink =>
       'Les deux entreprises ne sont plus liées dans les deux sens. Liez-les à nouveau, puis renvoyez la proposition.';
+
+  @override
+  String get linkedOrderRefusedNoOrder =>
+      'Il n’y a pas encore de commande client pour cette proposition. Créez-la d’abord, puis répondez à la modification.';
+
+  @override
+  String get linkedOrderRefusedNotOpen =>
+      'Cette commande n’accepte plus de modification : elle est complète, clôturée, facturée ou annulée.';
 
   @override
   String get linkedOrderRefusedService =>
@@ -38171,6 +38429,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown sur $total';
+  }
+
+  @override
   String get mySpacesDiscover => 'Découvrir des lieux';
 
   @override
@@ -38196,6 +38459,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mySpacesLayoutList => 'Afficher en liste';
+
+  @override
+  String get mySpacesLookInDiscover => 'Chercher dans Découvrir';
 
   @override
   String get mySpacesManage => 'Gérer les entreprises de ce serveur';
@@ -44082,13 +44348,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profilesCopyEmail => 'Copier l\'e-mail';
 
   @override
-  String get profilesDefault => 'Profil par défaut au démarrage';
+  String get profilesDefault => 'S\'ouvre en premier';
 
   @override
   String get profilesEmailCopied => 'E-mail copié.';
 
   @override
-  String get profilesMakeDefault => 'Utiliser par défaut au démarrage';
+  String get profilesMakeDefault => 'Ouvrir en premier';
 
   @override
   String profilesNotMember(int count) {
@@ -75889,6 +76155,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp et e-mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Les administrateurs de vos entreprises voient toujours ce dont votre adhésion a besoin.';
+
+  @override
+  String get visibilityContactWho => 'Voir quelles entreprises me connaissent';
 
   @override
   String get visibilityElsewhereIntro =>

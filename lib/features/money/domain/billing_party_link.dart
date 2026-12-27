@@ -7,8 +7,10 @@
 import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/app_failure.dart';
 import 'business_link.dart';
+import 'link_auto_accept.dart';
 
 export 'business_link.dart';
+export 'link_auto_accept.dart';
 export 'linked_invoice_delivery.dart';
 
 /// One of the seller's links, as the seller reads it.
@@ -22,8 +24,11 @@ class BillingPartyLink {
     this.decidedAt,
     this.revokedAt,
     this.business = '',
+    this.autoAccept,
   });
 
+  /// Whether the open business takes over by itself what the linked customer sends about orders; null when it is off.
+  final LinkAutoAccept? autoAccept;
 
   final String id;
 

@@ -56,7 +56,7 @@ class ProfilesScreen extends ConsumerWidget {
             .where((m) => m.workspaceId == workspace.id)
             .firstOrNull;
         final isActive = workspace.id == activeId;
-        final star = _star(context, ref, workspace, isDefault: workspace.id == defaultId);
+        final start = _opensFirst(context, ref, workspace, isDefault: workspace.id == defaultId);
         final active = isActive
             ? Icon(
                 Icons.check_circle,
@@ -85,7 +85,7 @@ class ProfilesScreen extends ConsumerWidget {
               ].join(' · ')),
               if (sites) _HomeSiteLine(member: member),
             ],
-            button: Row(mainAxisSize: MainAxisSize.min, children: [?active, star]),
+            button: Row(mainAxisSize: MainAxisSize.min, children: [?active, start]),
             onTap: select,
           );
         }
@@ -130,20 +130,20 @@ class ProfilesScreen extends ConsumerWidget {
             ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [star, ?active],
+              children: [start, ?active],
             ),
             onTap: select,
           ),
         );
   }
 
-  /// Default-at-startup star (#322): radio semantics — checking one replaces the previous; tapping the checked star
-  /// clears it (last-active behavior returns).
-  Widget _star(BuildContext context, WidgetRef ref, Workspace workspace, {required bool isDefault}) => IconButton(
+  /// Whether the app opens [workspace] first, with the sign of a start page and no star, which would call it a favourite.
+  /// One at a time: choosing another replaces it, and a tap on the chosen one lets the app open the last one used again.
+  Widget _opensFirst(BuildContext context, WidgetRef ref, Workspace workspace, {required bool isDefault}) => IconButton(
     key: ValueKey('profile-default-${workspace.id}'),
     tooltip: isDefault ? context.l10n.profilesDefault : context.l10n.profilesMakeDefault,
     icon: Icon(
-      isDefault ? Icons.star : Icons.star_border,
+      isDefault ? Icons.home_rounded : Icons.home_outlined,
       color: isDefault ? Theme.of(context).colorScheme.primary : null,
     ),
     onPressed: () => ref.read(defaultWorkspaceIdProvider.notifier).toggle(workspace.id),

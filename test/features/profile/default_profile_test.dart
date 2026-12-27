@@ -45,7 +45,7 @@ FakeWorkspaceRepository _twoWorkspaces() {
 
 void main() {
   testWidgets(
-      'checking the star sets the default; the star fills, radio '
+      'choosing a place to open first sets the default; its sign fills, radio '
       'semantics move it, re-tap clears it', (tester) async {
     final store = InMemoryDefaultWorkspaceStore();
     await tester.pumpWidget(
@@ -71,7 +71,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.value, 'ws-1');
 
-    // Re-tapping the checked star clears it (back to last-active).
+    // Tapping the chosen one again clears it (back to last-active).
     await tester.tap(find.byKey(const ValueKey('profile-default-ws-1')));
     await tester.pumpAndSettle();
     expect(store.value, isNull);

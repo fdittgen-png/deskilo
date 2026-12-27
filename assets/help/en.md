@@ -361,8 +361,8 @@ You want one place that shows what comes next, what waits for you and what you o
 **Steps**
 
 1. Open [Me](app:/me). It starts on **Today**. **Next up** shows the booking or class that comes first, in the colour of its business, and below it the classes for which you are on a waiting list.
-2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it.
-3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
+2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it. Tap the eye to show the sums; they hide again once you leave the app.
+3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens. The search narrows your places by name and says how many of them it shows; when it finds none, **Look in Discover** asks for the same words there.
 4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
 ![](assets/help/images/user-me-home--card.en.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 
 **Meetings.** To meet people outside any business, tap **New meeting** at the top: say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
-**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
+**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to this device's calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In [My data](app:/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
 
@@ -494,7 +494,7 @@ One account can belong to many spaces. Each space gives you a profile there: you
 1. Open [Profiles](app:/profiles), or choose **Manage businesses on this server** behind the three dots of [My places](app:/me/spaces).
 2. Read each row: the space's name, your role there and the environment it is in.
 3. Tap a row to switch to that profile. The check mark shows the **Active profile**. The app opens with it next time, on every device.
-4. To make a profile the default without switching to it, tap the star (**Use as default at startup**); tap it again to clear it.
+4. To have the app open a profile first without switching to it now, tap the house (**Open first**); it fills and says **Opens first**. Tap it again to clear it.
 5. To add one more, join or create it from [My places](app:/me/spaces).
 
 **Good to know**
@@ -2336,7 +2336,7 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
 - **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places. Even with **Nobody**, the administrators of your businesses see what your membership needs; **See which businesses know me**, under the answer, leads to the list.
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 
@@ -3715,6 +3715,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - **Their details.** Where the record says something else than the business states about itself, it shows **Their own details are different**, with both side by side. **Use theirs** saves them in your record; nothing changes by itself. An invoice already issued keeps what it said. Bank details never come through a link: take them from the invoice. A new record you make when you confirm a link has their details at once if their administrator asked for the link; otherwise it has their name alone until their administrator agrees.
 - **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
 - **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
+- **Orders of a linked business.** At the link of a customer or a supplier, a switch takes over by itself what that business sends about orders. It is off at first: see [Take over by itself what a linked business sends](help:user.money.orders.automatic).
 - **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
 - Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
@@ -4057,7 +4058,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 
 **Good to know**
 
-- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever.
+- **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever. From then on the card says whether the two documents agree: see [When a shared order changes](help:user.money.orders.changes).
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
@@ -4068,7 +4069,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 
 **Audience:** Administrator · Owner
 
-A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it.
+A linked supplier sent you a quote or an order, or a linked customer ordered from you. You read it, answer it, and your own order is made from it. What one of them asks to change in an order you both have waits in the same place: see [When a shared order changes](help:user.money.orders.changes).
 
 <!-- image: user-money-orders-received -->
 
@@ -4087,6 +4088,91 @@ A linked supplier sent you a quote or an order, or a linked customer ordered fro
 - **In the demo,** looking through **The owner**, a quote of Kessler Conseil that was sent twice waits in the purchase orders of Atelier du Marché.
 
 **See also:** [Orders with linked businesses](help:user.money.orders.linked) · [Record a delivery](help:user.money.purchases.delivery) · [An invoice of a linked business](help:user.money.purchases.linked)
+
+### When a shared order changes
+
+**Audience:** Administrator · Owner
+
+A linked business and you each have your own document of the same order. When one side changes or cancels its own, the other is asked, and answers.
+
+**Steps**
+
+1. Open [Purchase orders](app:/money/purchase-orders) or [Sales orders](app:/money/orders). What waits for your answer stands above the list, under **Sent by linked businesses**. If you belong to several businesses, **Needs you** in Me counts it among what is to decide in this one.
+2. Tap it. Your order opens, and the card with the name of the business says what is to change and why. On a purchase order the card stands above the lines.
+3. Choose **Accept**. A purchase order is changed at once. For a sales order a changed draft is made; it counts once somebody chooses **Confirm the order**.
+4. Or choose **Send back** and write why under **Your reason**. The other business reads it, and your order stays as it is.
+
+**Good to know**
+
+- **What the card says.** Both documents say the same, one side waits for the answer of the other, or the two differ and why.
+- **When you change yours.** Confirm the changed sales order as ever: the buyer is asked. For a purchase order that was sent, see [Ask a supplier to change an order](help:user.money.orders.wish).
+- **Cancelling and closing the rest.** Choose **Cancel the order** or **Close the rest** as ever. The other business is asked to follow and reads the reason you wrote. Asked to cancel, you choose **Cancel my order too**. That works only while nothing arrived, was delivered or is on a bill or an invoice; otherwise the order stays.
+- **In the demo,** looking through **The owner**, Kessler Conseil asks for a change of a purchase order of Atelier du Marché, the one whose number ends in 0007: 16 meditation cushions instead of 20, and a week later.
+
+**See also:** [When the two documents differ](help:user.money.orders.differ) · [Take over by itself what a linked business sends](help:user.money.orders.automatic) · [Sent by linked businesses](help:user.money.orders.received)
+
+### Ask a supplier to change an order
+
+**Audience:** Administrator · Owner
+
+You sent an order to a linked supplier and need more, less or another day. Your order stays as it is until the supplier confirms the change.
+
+**Steps**
+
+1. Open the order in [Purchase orders](app:/money/purchase-orders) and choose **Ask for a change** on the card with the name of the supplier.
+2. Change a **Quantity** or the day under **Wanted by**, take a line out with **Remove the line**, or bring one in with **Add a line**. You state no price: the prices come from the supplier.
+3. Choose **Send to …**. The card then says that your change waits for the answer.
+
+**Good to know**
+
+- **When it is accepted.** The supplier has a changed draft of its sales order. Once the supplier confirms it as you asked, your order is changed. If it confirms something else, that waits for your answer.
+- **When it is refused.** The card shows the supplier's reason, and your order stays as it is.
+- **What is no longer possible.** A quantity below what has arrived or is on a bill. A line of which something has arrived stays in the order.
+- **Another change.** While one waits, the form starts from it, and what you send then takes its place.
+
+**See also:** [When a shared order changes](help:user.money.orders.changes) · [Record a delivery](help:user.money.purchases.delivery)
+
+### When the two documents differ
+
+**Audience:** Administrator · Owner
+
+A change was refused, or one of the two orders could not take it. The card then shows both documents and says what stands in the way, for example goods that have arrived or a bill.
+
+**Steps**
+
+1. Open the order and compare **My document** with the one of the other business.
+2. If theirs is right, choose **Take theirs**. A purchase order is changed at once; for a sales order a changed draft is made, which somebody confirms.
+3. If yours is right, choose **Send mine**. The other business is asked and answers.
+4. If one of the two is cancelled, choose **Cancel my order too**, or **Ask … to cancel too** when yours is the cancelled one.
+
+**Good to know**
+
+- **If you do nothing,** both documents stay as they are, and the card goes on saying that they differ.
+- **A button is missing.** It is there only while the step is possible. Settle the rest with the other business.
+- **In the demo,** looking through **The owner**, this is the purchase order of Atelier du Marché whose number ends in 0008: 30 exercise bands, ordered at 6.50 and confirmed by Kessler Conseil at 7.20. Each side reads the reason the other gave.
+
+**See also:** [When a shared order changes](help:user.money.orders.changes) · [Orders with linked businesses](help:user.money.orders.linked)
+
+### Take over by itself what a linked business sends
+
+**Audience:** Administrator · Owner
+
+You accept every order and every change of one linked business anyway. A switch at the link does it without anyone pressing a button.
+
+**Steps**
+
+1. Open the customer or the supplier and choose **Manage** under **Linked business**.
+2. Switch on **Take over by itself what … sends about orders**. Below it stands since when it is on and who switched it on.
+3. Switch it off in the same place whenever you like.
+
+**Good to know**
+
+- **Who may switch it.** It is off at first. For a customer you need the right **Issue invoices & match payments**, for a supplier the right **Capture supplier bills**.
+- **What is taken over.** An order that comes in becomes your draft. A supplier's change goes into your purchase order; a customer's change makes a changed draft of your sales order. A cancellation is followed. The card then says **Taken over by itself.**
+- **What waits for you.** A quote always does, and nothing is confirmed by itself. What cannot be taken over also waits, for example a change of goods that are on a bill, and everything once the person who switched it on has left or lost the right.
+- **When it ends.** It ends with the link.
+
+**See also:** [Work with a linked business](help:user.money.customers.link) · [When a shared order changes](help:user.money.orders.changes)
 
 ### Picking a line from your services
 
@@ -10966,7 +11052,7 @@ Then receive a delivery, move goods to a shelf, and take one out: the Stock page
 - A business that has switched the goods ledger on but has no place or item yet is shown **Add your first place** and **Add your first item** on the Stock page.
 - Switching a function off deletes nothing: what was recorded stays and can be read again.
 - Try it first in the Demo, where the shop keeps stock already. See [Switching off deletes nothing](help:setup.features.off).
-- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](help:user.money.orders.linked).
+- **Orders with linked businesses.** When a customer or a supplier of yours is a linked business, its quotes and orders can come and go without being typed twice. Both businesses switch on **Orders with linked businesses**. The seller also needs **Sales orders**, and **Customer quotes** for quotes; the buyer **Purchases** and **Order from suppliers**. Whoever may write the order may answer. See [Orders with linked businesses](help:user.money.orders.linked). What one side changes or cancels later goes to the other, which answers it: see [When a shared order changes](help:user.money.orders.changes).
 
 **See also:** [The order to switch things on](help:setup.features.order) · [Features that need other features](help:setup.features.dependencies)
 

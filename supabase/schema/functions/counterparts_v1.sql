@@ -13,12 +13,12 @@ begin
   if public.mcp_is_delegated() then raise exception 'linked orders are read in the app, not by an assistant' using errcode = 'DKN01'; end if;
   v_may := public.interworkspace_rights(p_workspace_id);
   return coalesce((
-    select jsonb_agg(jsonb_build_object(
+    select jsonb_agg(public.interworkspace_side(x.o, x.side) || jsonb_build_object(
         'id', (x.o).id, 'side', x.side, 'partner_id', case when not x.received then x.partner end, 'partner_name', w.name, 'origin', (x.o).origin, 'received', x.received,
         'state', case when (x.o).state <> 'refused' and not s.stands then 'ended' else (x.o).state end,
         'can_answer', x.received and (x.o).state = 'proposed' and s.stands and public.interworkspace_current(x.o),
         'can_add_items', x.side = 'buyer' and x.received and v_may.adds and (x.o).state in ('proposed', 'linked') and s.stands,
-        'sync_state', (x.o).sync_state, 'version', (x.o).version, 'revision', (x.o).document_revision, 'payload', (x.o).payload,
+        'version', (x.o).version, 'revision', (x.o).document_revision, 'payload', (x.o).payload,
         'reason', (x.o).reason, 'proposed_at', (x.o).proposed_at, 'answered_at', (x.o).answered_at,
         'documents', case x.side when 'seller' then jsonb_strip_nulls(jsonb_build_object('quote', (x.o).quote_id, 'sales_order', (x.o).sales_order_id))
                                  else jsonb_strip_nulls(jsonb_build_object('purchase_order', (x.o).purchase_order_id)) end,

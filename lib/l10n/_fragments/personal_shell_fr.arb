@@ -1,6 +1,6 @@
 {
   "featurePersonalShellTitle": "Interface personnelle (cinq destinations)",
-  "featurePersonalShellDesc": "Moi en cinq destinations : Vue d’ensemble, Mes espaces, Découvrir, Messages et Mes données, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Désactivée, Moi garde ses quatre onglets.",
+  "featurePersonalShellDesc": "Moi en cinq destinations : Aujourd'hui, Agenda, Lieux, Messages et Découvrir, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Mes données et le compte sont derrière votre photo. Désactivée, Moi garde ses quatre onglets.",
   "meTabSpacesShort": "Lieux",
   "meTabData": "Mes données",
   "meTabDataShort": "Données",
