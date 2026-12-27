@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.order_deposit_draft_lines(p_order customer_ord
  SET search_path TO 'public'
 AS $function$
 declare
-  v_rev public.customer_order_revisions := public.customer_order_in_force(p_order.id);
+  v_rev public.customer_order_revisions := public.order_revision_confirmed(p_order.id);
   v_total bigint := (v_rev.frozen #>> '{totals,total_cents}')::bigint;
   v_taken jsonb := public.order_deposits_taken(p_order.id, p_order.origin_quote_id);
   v_left bigint;

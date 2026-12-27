@@ -9,7 +9,7 @@ AS $function$
 declare
   v_draft public.standalone_invoice_drafts;
   v_id uuid := gen_random_uuid();
-  v_rev public.customer_order_revisions := public.customer_order_in_force(p_order.id);
+  v_rev public.customer_order_revisions := public.order_revision_confirmed(p_order.id);
   v_today date := public.workspace_today(p_order.workspace_id);
   v_invoice uuid;
 begin

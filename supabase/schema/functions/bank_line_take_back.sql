@@ -16,7 +16,10 @@ declare
   v_by uuid;
   v_at timestamptz;
 begin
+  perform public.order_payment_hold(p_ledger_id);
   select * into v_credit from public.ledger_entries where id = p_ledger_id and workspace_id = p_ws for update;
+  -- the deposit invoice made from this payment goes with it; an invoice somebody assigned it to still refuses
+  perform public.order_deposit_payment_back(v_credit.id);
   if exists (select 1 from public.invoice_match_payments p
               where p.payment_ledger_id = v_credit.id or p.credit_ledger_id = v_credit.id)
      or exists (select 1 from public.invoice_matches m

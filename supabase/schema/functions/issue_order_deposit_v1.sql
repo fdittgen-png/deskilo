@@ -40,6 +40,7 @@ begin
   if v_draft.lines is distinct from v_new -> 'lines' then
     perform public.refuse('DKQ02', null, 'the deposit no longer matches the order');
   end if;
+  perform public.order_deposit_asked_refused(v_o, (v_new ->> 'amount_minor')::bigint);
   perform set_config('deskilo.quote_conversion', v_draft.id::text, true);
   v_prep := public.preview_standalone_invoice_v1(p_workspace_id, v_draft.id, v_draft.revision);
   v_digest := encode(sha256(convert_to(coalesce((v_prep -> 'preview')::text, ''), 'UTF8')), 'hex');

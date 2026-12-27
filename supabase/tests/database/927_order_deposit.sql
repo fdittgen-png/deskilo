@@ -5,7 +5,7 @@
 -- is not known, nothing changes. What the issuer misses is kept on the payment, and a command makes the deposit later, once.
 -- A payment taken back credits its deposit in full. Rolled back.
 begin;
-select plan(35);
+select plan(60);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00568110' || lpad(n::text, 4, '0'))::uuid;
@@ -43,7 +43,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, role_permissions)
 select pg_temp.u(w.id), w.name, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w.owner), 'prod',
-       '{"invoicing": true, "bankImport": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true}'::jsonb,
+       '{"invoicing": true, "bankImport": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true, "invoiceCreditNotes": true}'::jsonb,
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '4 avenue de Castelnau, 34120 Pézenas', '{"admin": ["viewFinances"], "member": ["makeReservations"]}'::jsonb
   from (values (101, 'Order deposit', 1), (102, 'Another business', 4)) w(id, name, owner);
@@ -102,11 +102,11 @@ create function pg_temp.advance(p_o text) returns text language sql as $$ select
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- a confirmed order over the lines [p_lines]; answers its id
-create function pg_temp.new_order(p_lines jsonb) returns text language plpgsql as $f$
+create function pg_temp.new_order(p_lines jsonb, p_type text default 'sales') returns text language plpgsql as $f$
 declare v_o text;
 begin
-  v_o := pg_temp.must(1, format('select public.save_customer_order_draft_v1(%L, null, null, %L, null, null, ''PO-12'', '''', %L::jsonb)::text',
-    pg_temp.u(101), current_setting('dep.customer'), p_lines))::jsonb ->> 'order_id';
+  v_o := pg_temp.must(1, format('select public.save_customer_order_draft_v1(%L, null, null, %L, null, null, ''PO-12'', '''', %L::jsonb, %L::jsonb)::text',
+    pg_temp.u(101), current_setting('dep.customer'), p_lines, jsonb_build_object('order_type', p_type)))::jsonb ->> 'order_id';
   perform pg_temp.must(1, format('select public.confirm_customer_order_v1(%L, %L, 1, 1)::text', pg_temp.u(101), v_o));
   return v_o;
 end $f$;
@@ -141,6 +141,38 @@ create function pg_temp.deposits(p_o text) returns int language sql as $$
   select count(*)::int from public.customer_quote_deposits where order_id = p_o::uuid
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
+-- the open draft of order [p_o] confirmed as user 1, or the refusal
+create function pg_temp.confirm_draft(p_o text) returns text language sql as $$
+  select pg_temp.run_as(1, format('select public.confirm_customer_order_v1(%L, %L, %s, %s)::jsonb ->> ''revision''', pg_temp.u(101), p_o, r.revision, r.draft_version))
+    from public.customer_order_revisions r where r.order_id = p_o::uuid and r.status = 'draft'
+$$;
+-- order [p_o] amended to the lines [p_lines] and left open
+create function pg_temp.amended(p_o text, p_lines jsonb) returns void language plpgsql as $f$
+begin
+  perform pg_temp.must(1, format('select public.amend_customer_order_v1(%L, %L)::text', pg_temp.u(101), p_o));
+  perform pg_temp.must(1, format('select public.save_customer_order_draft_v1(%L, %L, %s, %L, null, null, ''PO-12'', '''', %L::jsonb)::text', pg_temp.u(101), p_o,
+    (select r.draft_version from public.customer_order_revisions r where r.order_id = p_o::uuid and r.status = 'draft'), current_setting('dep.customer'), p_lines));
+end $f$;
+-- [p_cents] of the deposit made from credit [p_ledger] given back with a credit note over a share of each line
+create function pg_temp.credit_part(p_ledger uuid, p_quantity text) returns text language sql as $$
+  select pg_temp.must(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), i.id, gen_random_uuid(),
+    (select jsonb_agg(jsonb_build_object('line_id', l #>> '{commercial,line_id}', 'quantity', p_quantity)) from jsonb_array_elements(i.lines) l)))
+    from public.customer_quote_deposits d join public.invoices i on i.id = d.invoice_id where d.payment_ledger_id = p_ledger
+$$;
+-- what the page reads before a payment of [p_cents] on order [p_o], or the refusal
+create function pg_temp.told(p_o text, p_cents int) returns text language sql as $$
+  select pg_temp.run_as(1, format('select public.order_payment_deposit_v1(%L, %L, %s) ->> ''state''', pg_temp.u(101), p_o, p_cents))
+$$;
+-- all documents of order [p_o]: their total and their VAT
+create function pg_temp.documents(p_o text) returns text language sql as $$
+  select sum(i.total_cents) || '|' || sum(i.total_cents - (select sum(public.invoice_line_net_cents(l)) from jsonb_array_elements(i.lines) l)) from public.invoices i
+   where i.id in (select invoice_id from public.customer_quote_deposits where order_id = p_o::uuid union all select invoice_id from public.customer_order_invoicings where order_id = p_o::uuid)
+$$;
+create function pg_temp.advances_of(p_o text) returns bigint language sql as $$
+  select public.customer_order_prepaid_minor(o) from public.customer_orders o where o.id = p_o::uuid
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
 do $setup$
 begin
   perform set_config('dep.customer', pg_temp.customer('Atelier Lumi'), false);
@@ -244,6 +276,179 @@ select is(jsonb_array_length(pg_temp.payment(current_setting('dep.c')) -> 'depos
 select is(pg_temp.deposits(current_setting('dep.g')), 0, 'a refused payment makes no deposit');
 select is(pg_temp.run_as(1, format('select public.record_order_payment_v1(%L, %L, 2000, ''bank_transfer'', null, '''', %L, 111)::text', pg_temp.u(101), current_setting('dep.g'), pg_temp.u(562))),
   'ERR DKQ02 {"vat_minor": 333}', 'a payment is refused when its VAT is not what was shown');
+
+-- ── the page refuses what the command refuses, and only its own dry run is one ──
+do $$ begin perform set_config('dep.h', pg_temp.new_order(jsonb_build_array(pg_temp.line('100'))), false); end $$;
+select is(pg_temp.told(current_setting('dep.d'), 1000), pg_temp.pay(current_setting('dep.d'), 1000, 701), 'the page names the unpaid deposit as the command does');
+select is(pg_temp.told(current_setting('dep.h'), 10001), 'ERR DKC18 10000', 'and what is left when the amount is above it');
+select is(pg_temp.told(current_setting('dep.a'), 100) || pg_temp.told(current_setting('dep.c'), 100), 'ERR DKQ03ERR DKQ03', 'and an order that is invoiced or cancelled');
+do $$ begin
+  alter table public.workspaces disable trigger user;
+  update public.workspaces set currency_code = 'GBP' where id = pg_temp.u(101);
+  perform set_config('dep.gbp', pg_temp.told(current_setting('dep.h'), 100) || '/' || pg_temp.pay(current_setting('dep.h'), 100, 702), false);
+  update public.workspaces set currency_code = 'EUR' where id = pg_temp.u(101);
+  alter table public.workspaces enable trigger user;
+end $$;
+select is(current_setting('dep.gbp'), 'ERR DKQ06 currency/ERR DKQ06 currency', 'and an order in another currency');
+create function pg_temp.stopped() returns trigger language plpgsql as $f$ begin raise exception 'the issuer refuses' using errcode = 'DKI02'; end $f$;
+create trigger stopped before insert on public.invoices for each row execute function pg_temp.stopped();
+select is(pg_temp.told(current_setting('dep.h'), 100), 'ERR DKI02', 'a refusal of the issuer is never read as made');
+drop trigger stopped on public.invoices;
+
+-- ── a payment while an amendment is open; an amendment below the deposits ──
+do $$ begin
+  perform pg_temp.amended(current_setting('dep.h'), jsonb_build_array(pg_temp.line('40')));
+  perform set_config('dep.l7', pg_temp.paid(current_setting('dep.h'), 5000, 711)::text, false);
+end $$;
+select is(pg_temp.deposit_of(current_setting('dep.l7')::uuid), '5000|833|0|false', 'money that comes in while an amendment is open has its deposit invoice');
+select is(pg_temp.confirm_draft(current_setting('dep.h')), 'ERR DKQ16 advance,1000', 'the amendment is not confirmed below the deposits that stand');
+do $$ begin perform pg_temp.credit_part(current_setting('dep.l7')::uuid, '0.2'); end $$;
+select is(pg_temp.confirm_draft(current_setting('dep.h')), '2', 'and is once the difference was credited');
+select is(pg_temp.advances_of(current_setting('dep.h')), 4000::bigint, 'the credited part counts no more');
+
+-- ── a payment taken back at the bank while its deposit is credited in part; at the counter ──
+do $$ declare v_statement uuid; v_line uuid; begin
+  insert into public.bank_statements (workspace_id, format, account, currency, source_sha256, period_from, period_to)
+  values (pg_temp.u(101), 'camt053', 'FR7630006000011234567890189', 'EUR', repeat('a', 64), '2026-10-01', '2026-10-31') returning id into v_statement;
+  insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency, transaction_id, reference,
+                                           line_hash, payment_ledger_id)
+  values (v_statement, pg_temp.u(101), 'FR7630006000011234567890189', 1, '2026-10-20', '2026-10-21', 5000, 'EUR', 'DEP1', 'RF1', repeat('7', 64), current_setting('dep.l7')::uuid) returning id into v_line;
+  perform set_config('dep.back', pg_temp.run_as(1, format('select public.unmatch_bank_line_in_v1(%L, ''returned'', %L)::text', v_line, pg_temp.u(721))), false);
+end $$;
+select is((select count(*) from public.bank_line_payment_reversals where payment_ledger_id = current_setting('dep.l7')::uuid)::text || left(current_setting('dep.back'), 1), '1{',
+  'the bank takes the payment back though its deposit was credited in part');
+select is(pg_temp.deposit_of(current_setting('dep.l7')::uuid), '5000|833|4000|true', 'the rest of the deposit is unpaid again');
+select is(pg_temp.advances_of(current_setting('dep.h')), 4000::bigint, 'and still counts, once');
+select is(pg_temp.pay(current_setting('dep.h'), 100, 722) || '/' || pg_temp.told(current_setting('dep.h'), 100), (select replace('ERR DKQ23 X/ERR DKQ23 X', 'X', jsonb_build_object('number', i.number, 'due_minor', 4000)::text)
+  from public.customer_quote_deposits d join public.invoices i on i.id = d.invoice_id where d.payment_ledger_id = current_setting('dep.l7')::uuid), 'a payment names the deposit left without its money');
+create function pg_temp.back_at_counter(p_ledger uuid) returns void language plpgsql as $f$
+declare v_back uuid; c record;
+begin
+  for c in select conname from pg_constraint where conrelid = 'public.counter_payment_reversals'::regclass and contype = 'f' and confrelid = 'public.counter_receipts'::regclass loop
+    execute format('alter table public.counter_payment_reversals drop constraint %I', c.conname);
+  end loop;
+  insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period)
+  select workspace_id, member_id, 'charge', 'refund', amount_cents, 'Given back at the till', period from public.ledger_entries where id = p_ledger returning id into v_back;
+  insert into public.counter_payment_reversals (workspace_id, payment_receipt_id, reversal_receipt_id, invoice_id, payment_ledger_id, ledger_reversal_id, reversal_event_id,
+                                                amount_minor, request_id, actor_member_id)
+  select d.workspace_id, gen_random_uuid(), gen_random_uuid(), d.invoice_id, p_ledger, v_back, (select le.event_id from public.ledger_entries le where le.id = p_ledger), d.amount_minor, gen_random_uuid(), pg_temp.u(201)
+    from public.customer_quote_deposits d where d.payment_ledger_id = p_ledger;
+end $f$;
+do $$ begin
+  perform set_config('dep.i', pg_temp.new_order(jsonb_build_array(pg_temp.line('100'))), false);
+  perform set_config('dep.l8', pg_temp.paid(current_setting('dep.i'), 5000, 731)::text, false);
+  perform pg_temp.back_at_counter(current_setting('dep.l8')::uuid);
+  perform set_config('dep.l9', pg_temp.paid(current_setting('dep.i'), 5000, 732)::text, false);
+  perform pg_temp.credit_part(current_setting('dep.l9')::uuid, '0.5');
+  perform pg_temp.back_at_counter(current_setting('dep.l9')::uuid);
+end $$;
+select is(pg_temp.deposit_of(current_setting('dep.l8')::uuid) || ' ' || pg_temp.deposit_of(current_setting('dep.l9')::uuid), '5000|833|0|true 5000|833|2500|true',
+  'at the counter a standing deposit is credited in full, one credited in part is unpaid again');
+
+-- ── who assigned the payment, and a retail order ──
+insert into public.validation_policies (workspace_id, event_type, required_count, validator_scope) values (pg_temp.u(101), 'invoice_payment', 1, 'admins');
+do $$ begin
+  perform set_config('dep.j', pg_temp.new_order(jsonb_build_array(pg_temp.line('100'))), false);
+  perform set_config('dep.l10', pg_temp.paid(current_setting('dep.j'), 5000, 741)::text, false);
+end $$;
+delete from public.validation_policies where workspace_id = pg_temp.u(101);
+select is((select e.status || '|' || (e.actor_member_id = pg_temp.u(201)) || '|' || (d.member_id = pg_temp.u(202)) || '|' || d.decision
+             from public.invoice_match_payments p join public.events e on e.id = p.event_id left join public.event_decisions d on d.event_id = e.id
+            where p.payment_ledger_id = current_setting('dep.l10')::uuid), 'confirmed|true|true|accept', 'a rule for invoice payments asks nobody twice; the history says who confirmed the money');
+do $$ begin
+  perform set_config('dep.k', pg_temp.new_order(jsonb_build_array(pg_temp.line('100')), 'retail'), false);
+  perform set_config('dep.l11', pg_temp.paid(current_setting('dep.k'), 10000, 742)::text, false);
+  perform set_config('dep.k.told', pg_temp.deposits(current_setting('dep.k')) || pg_temp.told(current_setting('dep.i'), 100), false);
+  perform set_config('dep.f3', pg_temp.final_invoice(current_setting('dep.k'), 743), false);
+  perform pg_temp.must(1, format('select public.match_invoice(%L, %L, ''exact'')::text', current_setting('dep.f3'), current_setting('dep.l11')));
+end $$;
+select is(pg_temp.deposits(current_setting('dep.k')) || '|' || (select i.total_cents || '|' || public.invoice_settled_cents(i.id) from public.invoices i where i.id::text = current_setting('dep.f3')),
+  '0|10000|10000', 'on a retail order the final invoice is paid with the money, without a deposit invoice in between');
+
+-- ── goods, a charge that goes with goods, no VAT, withdrawn, twice, a quote's deposit of before ──
+do $$ declare v text; begin
+  update public.workspaces set feature_flags = feature_flags || '{"services": true, "stockManagement": true, "deliveryCharges": true, "customerQuotes": true}' where id = pg_temp.u(101);
+  insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable, vat_rate_id)
+  values (pg_temp.u(401), pg_temp.u(101), 'Lamp', 6000, true, 'piece', 'none', true, pg_temp.u(301));
+  perform pg_temp.must(1, format('select public.save_charge_code_v1(%L, %L, %L::jsonb)::text', pg_temp.u(101), gen_random_uuid(),
+    '{"code": "PORT", "label": "Freight", "vat_mode": "follow", "auto": "per_order", "amount_minor": 1000, "free_from_minor": null, "active": true}'));
+  perform set_config('dep.lamp', (pg_temp.line('60', 301, 'goods') || jsonb_build_object('item_id', pg_temp.u(401), 'price_source', 'manual'))::text, false);
+  perform set_config('dep.m', pg_temp.new_order(jsonb_build_array(current_setting('dep.lamp')::jsonb, pg_temp.line('40'),
+    '{"description": "Freight", "unit_price": "12", "basis": "gross", "supply": "general", "charge": {"code": "PORT", "auto": false}}'::jsonb)), false);
+  perform set_config('dep.l12', pg_temp.paid(current_setting('dep.m'), 5600, 751)::text, false);
+end $$;
+select is((select string_agg((l #>> '{commercial,deposit,for}') || ':' || (l ->> 'amount_cents'), ',' order by l #>> '{commercial,deposit,for}')
+             from public.customer_quote_deposits d join public.invoices i on i.id = d.invoice_id cross join jsonb_array_elements(i.lines) l
+            where d.payment_ledger_id = current_setting('dep.l12')::uuid), 'goods:3600,service:2000', 'a deposit is split over goods, their freight with them, and services');
+do $$ declare v_event text; begin
+  insert into public.vat_rates (id, workspace_id, label, percent, category, active, valid_from) values (pg_temp.u(303), pg_temp.u(101), 'Franchise', 0, 'E', true, '2000-01-01');
+  update public.workspaces set vat_regime = 'exempt', vat_id = '' where id = pg_temp.u(101);
+  perform set_config('dep.n', pg_temp.new_order(jsonb_build_array(pg_temp.line('100', 303))), false);
+  perform set_config('dep.l13', pg_temp.paid(current_setting('dep.n'), 4000, 752)::text, false);
+  perform set_config('dep.n.final', pg_temp.final_invoice(current_setting('dep.n'), 753), false);
+  update public.workspaces set vat_regime = 'vat_registered', vat_id = 'FR40303265045' where id = pg_temp.u(101);
+  perform set_config('dep.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('100'))), false);
+  v_event := pg_temp.must(1, pg_temp.pay_sql(current_setting('dep.o'), 3000, 754));
+  perform pg_temp.must(1, format('select public.withdraw_payment_declaration(%L)::text', v_event));
+end $$;
+select is(pg_temp.deposit_of(current_setting('dep.l13')::uuid) || ' ' || pg_temp.documents(current_setting('dep.n')), '4000|0|0|false 10000|0', 'a business without VAT has the deposit invoice without VAT');
+select is(pg_temp.deposits(current_setting('dep.o')) || '|' || pg_temp.advances_of(current_setting('dep.o')), '0|0', 'a payment withdrawn before its confirmation makes nothing and counts nothing');
+do $$ begin perform set_config('dep.l14', pg_temp.paid(current_setting('dep.o'), 3000, 755)::text, false); end $$;
+select is((pg_temp.pay(current_setting('dep.o'), 3000, 755) = (select event_id::text from public.ledger_entries where id = current_setting('dep.l14')::uuid)) || '|' || pg_temp.deposits(current_setting('dep.o')), 'true|1',
+  'the same request twice answers the first payment and makes one deposit');
+do $$ declare v_q text; v jsonb; begin
+  v_q := pg_temp.must(1, format('select public.save_customer_quote_draft_v1(%L, null, null, %L, null, null, ''B'', ''PO'', '''', %L::jsonb)::text', pg_temp.u(101), current_setting('dep.customer'),
+    jsonb_build_array(pg_temp.line('100'))))::jsonb ->> 'quote_id';
+  perform pg_temp.must(1, format('select public.send_customer_quote_v1(%L, %L, 1, 1)::text', pg_temp.u(101), v_q));
+  perform pg_temp.must(1, format('select public.record_customer_quote_decision_v1(%L, %L, 1, ''accepted'', %L, ''email'', ''mail'')::text', pg_temp.u(101), v_q, pg_temp.today()));
+  v := pg_temp.must(1, format('select public.prepare_quote_deposit_v1(%L, %L, 30, null, %L)::text', pg_temp.u(101), v_q, pg_temp.today()))::jsonb;
+  v := pg_temp.must(1, format('select public.issue_quote_deposit_v1(%L, %L, %s, %L)::text', pg_temp.u(101), v_q, v ->> 'draft_revision', pg_temp.u(761)))::jsonb;
+  perform pg_temp.must(1, format('select public.take_invoice_payment_v1(%L, %L, 3000, ''bank_transfer'', null, '''', %L)::text', pg_temp.u(101), v ->> 'invoice_id', pg_temp.u(762)));
+  update public.events set status = status;
+  perform set_config('dep.q', pg_temp.must(1, format('select public.create_order_from_quote_v1(%L, %L)::text', pg_temp.u(101), v_q))::jsonb ->> 'order_id', false);
+  perform pg_temp.confirm_draft(current_setting('dep.q'));
+  perform set_config('dep.q.told', pg_temp.told(current_setting('dep.q'), 7001), false);
+  perform set_config('dep.l15', pg_temp.paid(current_setting('dep.q'), 4000, 763)::text, false);
+  perform set_config('dep.f4', pg_temp.final_invoice(current_setting('dep.q'), 764), false);
+end $$;
+select is(current_setting('dep.q.told') || '|' || (select total_cents from public.invoices where id::text = current_setting('dep.f4')), 'ERR DKC18 7000|3000', 'a deposit of the quote counts for its order, and both are taken off');
+
+-- ── what may still be asked, a payment whose assignment was undone, and the rest closed after a payment ──
+do $$ declare v_q text; v_o text; begin
+  v_o := pg_temp.new_order(jsonb_build_array(pg_temp.line('100')));
+  perform pg_temp.paid(v_o, 4000, 771);
+  perform set_config('dep.ask', pg_temp.run_as(1, format('select public.prepare_order_deposit_v1(%L, %L, null, 6001, %L)::text', pg_temp.u(101), v_o, pg_temp.today())) || '|'
+    || (pg_temp.must(1, format('select public.prepare_order_deposit_v1(%L, %L, null, 6000, %L)::text', pg_temp.u(101), v_o, pg_temp.today()))::jsonb ->> 'amount_minor'), false);
+  v_q := pg_temp.must(1, format('select public.save_customer_quote_draft_v1(%L, null, null, %L, null, null, ''B'', ''PO'', '''', %L::jsonb)::text', pg_temp.u(101), current_setting('dep.customer'),
+    jsonb_build_array(pg_temp.line('100'))))::jsonb ->> 'quote_id';
+  perform pg_temp.must(1, format('select public.send_customer_quote_v1(%L, %L, 1, 1)::text', pg_temp.u(101), v_q));
+  perform pg_temp.must(1, format('select public.record_customer_quote_decision_v1(%L, %L, 1, ''accepted'', %L, ''email'', ''mail'')::text', pg_temp.u(101), v_q, pg_temp.today()));
+  v_o := pg_temp.must(1, format('select public.create_order_from_quote_v1(%L, %L)::text', pg_temp.u(101), v_q))::jsonb ->> 'order_id';
+  perform pg_temp.confirm_draft(v_o);
+  perform pg_temp.paid(v_o, 4000, 772);
+  perform set_config('dep.ask.quote', pg_temp.run_as(1, format('select public.prepare_quote_deposit_v1(%L, %L, null, 6001, %L)::text', pg_temp.u(101), v_q, pg_temp.today())) || '|'
+    || (pg_temp.must(1, format('select public.prepare_quote_deposit_v1(%L, %L, null, 6000, %L)::text', pg_temp.u(101), v_q, pg_temp.today()))::jsonb ->> 'amount_minor'), false);
+end $$;
+select is(current_setting('dep.ask'), 'ERR DKQ06 {"below": 6001, "field": "amount"}|6000', 'an order asks for no more than what is left of it');
+select is(current_setting('dep.ask.quote'), 'ERR DKQ06 {"below": 6001, "field": "amount"}|6000', 'nor does its quote');
+do $$ begin
+  delete from public.invoice_match_payments where payment_ledger_id = current_setting('dep.l14')::uuid;
+  delete from public.invoice_matches where payment_ledger_id = current_setting('dep.l14')::uuid;
+end $$;
+select is(pg_temp.advances_of(current_setting('dep.o')), 3000::bigint, 'a payment and the deposit it was taken off are one sum of money');
+do $$ declare v_o text; v_line jsonb := current_setting('dep.lamp')::jsonb || '{"quantity": "4"}'; begin
+  update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
+  perform pg_temp.must(1, format('select public.stock_move_v1(%L, %L, %L::jsonb, %L)::text', pg_temp.u(101), gen_random_uuid(), (
+    select jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(401), 'quantity', '10', 'to', (select id from public.stock_locations where workspace_id = pg_temp.u(101) and code = 'MAIN'),
+      'from', (select id from public.stock_locations where workspace_id = pg_temp.u(101) and kind = 'supplier' order by created_datetime limit 1)))), 'receipt'));
+  v_o := pg_temp.new_order(jsonb_build_array(v_line));
+  -- one lamp of 60.00 and its freight of 12.00 were delivered
+  perform pg_temp.paid(v_o, 8200, 781);
+  perform pg_temp.must(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L::jsonb, %L)::text', pg_temp.u(101), v_o, jsonb_build_array(jsonb_build_object(
+    'line_id', (select r.lines #>> '{0,line_id}' from public.customer_order_revisions r where r.order_id = v_o::uuid), 'quantity', '1')), gen_random_uuid()));
+  perform set_config('dep.rest', pg_temp.run_as(1, format('select public.close_customer_order_rest_v1(%L, %L, 1, ''no more'', %L)::text', pg_temp.u(101), v_o, pg_temp.u(782))), false);
+end $$;
+select is(current_setting('dep.rest'), 'ERR DKQ16 advance,1000', 'the rest is not closed below what a payment and its deposit hold');
 
 -- ── a country without a known deposit invoice ──
 delete from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country = 'FR';

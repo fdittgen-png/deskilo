@@ -131,16 +131,30 @@ $fn$;
 comment on function public.order_deposits_taken(uuid, uuid) is 'What the standing deposits of an order took of each VAT rate and kind, less what their credit notes gave back.';
 revoke execute on function public.order_deposits_taken(uuid, uuid) from public, anon, authenticated;
 
--- What was paid or asked in advance on an order: its payments that count, and its asked deposits that stand.
+-- What the deposits of an order that stand come to, less what their credit notes gave back.
+create or replace function public.order_deposits_standing_minor(p_order public.customer_orders) returns bigint
+language sql stable security definer set search_path to 'public' as $fn$
+  select coalesce(sum((t ->> 'gross_minor')::bigint), 0)::bigint
+    from jsonb_array_elements(public.order_deposits_taken(p_order.id, p_order.origin_quote_id)) t
+$fn$;
+comment on function public.order_deposits_standing_minor(public.customer_orders) is 'What the deposits of an order that stand come to, less what their credit notes gave back.';
+revoke execute on function public.order_deposits_standing_minor(public.customer_orders) from public, anon, authenticated;
+
+-- What was paid or asked in advance on an order: every deposit that stands, paid or not, and of its payments that count
+-- what no deposit of the order took. So neither a deposit whose payment was taken back is lost, nor money counted twice:
+-- a payment whose assignment was undone is the same money as what is open on the deposit made from it.
 create or replace function public.customer_order_prepaid_minor(p_order public.customer_orders) returns bigint
 language sql stable security definer set search_path to 'public' as $fn$
-  select coalesce((select sum(a.counted_minor) from public.customer_order_advances(p_order) a), 0)::bigint
-       + coalesce((select sum(i.total_cents + coalesce((select sum(c.total_cents) from public.invoices c
-                                 where c.workspace_id = i.workspace_id and c.credit_of_invoice_id = i.id and c.voided_at is null), 0))
-                     from public.order_deposits_standing(p_order.id, p_order.origin_quote_id) d
-                     join public.invoices i on i.id = d.invoice_id where d.payment_ledger_id is null), 0)::bigint
+  select public.order_deposits_standing_minor(p_order) + coalesce(sum(greatest(a.counted_minor - (
+           select coalesce(sum(p.amount_cents), 0) from public.invoice_match_payments p
+            where p.payment_ledger_id = a.payment_id
+              and p.invoice_id in (select d.invoice_id from public.customer_quote_deposits d
+                                    where d.order_id = p_order.id or d.quote_id = p_order.origin_quote_id))
+         - coalesce((select public.invoice_still_due_cents(d.invoice_id) from public.order_deposits_standing(p_order.id, p_order.origin_quote_id) d
+                      where d.payment_ledger_id = a.payment_id), 0), 0)), 0)::bigint
+    from public.customer_order_advances(p_order) a
 $fn$;
-comment on function public.customer_order_prepaid_minor(public.customer_orders) is 'What was paid or asked in advance on an order: its payments that count, and its asked deposits that stand.';
+comment on function public.customer_order_prepaid_minor(public.customer_orders) is 'What was paid or asked in advance on an order: every deposit that stands, and of its payments what no deposit of the order took.';
 revoke execute on function public.customer_order_prepaid_minor(public.customer_orders) from public, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.standalone_invoice_deposit_lines(p_draft standalone_invoice_drafts, p_lines jsonb, p_currency text)
@@ -214,9 +228,20 @@ end
 $function$;
 revoke execute on function public.standalone_invoice_deposit_lines(public.standalone_invoice_drafts, jsonb, text) from public, anon, authenticated;
 
-select pg_temp.patch('public.quote_deposit_draft_lines(public.customer_quotes,uuid,numeric,bigint)', array[array[
-  $a$public.quote_deposit_split(v_frozen -> 'lines', v_typed, v_amount)$a$,
-  $b$public.quote_deposit_split_left(v_frozen -> 'lines', v_typed, v_amount, public.order_deposits_taken(v_order, p_quote.id))$b$]]);
+-- a deposit of a quote is below its total, and never more than what the deposits that stand left of it
+select pg_temp.patch('public.quote_deposit_draft_lines(public.customer_quotes,uuid,numeric,bigint)', array[
+  array[$a$  v_split jsonb;
+begin$a$, $b$  v_split jsonb;
+  v_taken jsonb;
+  v_below bigint;
+begin$b$],
+  array[$a$  if v_amount <= 0 or v_amount >= v_total then$a$,
+        $b$  v_taken := public.order_deposits_taken(v_order, p_quote.id);
+  v_below := least(v_total, v_total + 1 - (select coalesce(sum((t ->> 'gross_minor')::bigint), 0) from jsonb_array_elements(v_taken) t));
+  if v_amount <= 0 or v_amount >= v_below then$b$],
+  array[$a$'below', v_total)$a$, $b$'below', v_below)$b$],
+  array[$a$public.quote_deposit_split(v_frozen -> 'lines', v_typed, v_amount)$a$,
+        $b$public.quote_deposit_split_left(v_frozen -> 'lines', v_typed, v_amount, v_taken)$b$]]);
 select pg_temp.patch('public.quote_draft_guard()', array[
   array[$a$old.deposit_quote_id is not null)$a$, $b$old.deposit_quote_id is not null or old.deposit_order_id is not null)$b$],
   array[$a$new.deposit_quote_id is distinct from old.deposit_quote_id)$a$,
@@ -229,7 +254,15 @@ select pg_temp.patch('public.standalone_invoice_issue_core(uuid,public.members,p
         $b$if (v_total < 0 or (v_total = 0 and jsonb_array_length(v_out -> 'lines') = 0)) and cardinality(v_missing) = 0 then$b$]]);
 
 -- ── the deposit of an order ─────────────────────────────────────────────────────────────────────────────────────────
--- Refuses while a deposit asked on the order is unpaid, and names its invoice and what is open on it.
+-- The revision of an order in force, also while an amendment is open: money came in for what was confirmed.
+create or replace function public.order_revision_confirmed(p_order_id uuid) returns public.customer_order_revisions
+language sql stable security definer set search_path to 'public' as $fn$
+  select r.* from public.customer_order_revisions r where r.order_id = p_order_id and r.status = 'confirmed' and r.superseded_at is null
+$fn$;
+comment on function public.order_revision_confirmed(uuid) is 'The revision of an order in force, also while an amendment is open: money came in for what was confirmed.';
+revoke execute on function public.order_revision_confirmed(uuid) from public, anon, authenticated;
+
+-- Refuses while a deposit of the order is unpaid, asked or left without its payment, and names its invoice and what is open on it.
 create or replace function public.order_deposit_unpaid_refused(p_order public.customer_orders) returns void
 language plpgsql stable security definer set search_path to 'public' as $fn$
 declare
@@ -237,22 +270,22 @@ declare
 begin
   select i.number, public.invoice_still_due_cents(i.id) as due into v
     from public.order_deposits_standing(p_order.id, p_order.origin_quote_id) d join public.invoices i on i.id = d.invoice_id
-   where d.payment_ledger_id is null and public.invoice_settled_cents(i.id) < i.total_cents
+   where public.invoice_settled_cents(i.id) < i.total_cents
      and public.invoice_still_due_cents(i.id) > 0
    order by d.asked_at limit 1;
   if v.number is not null then
-    perform public.refuse('DKQ23', jsonb_build_object('number', v.number, 'due_minor', v.due), 'a deposit asked on this order is unpaid');
+    perform public.refuse('DKQ23', jsonb_build_object('number', v.number, 'due_minor', v.due), 'a deposit of this order is unpaid');
   end if;
 end
 $fn$;
-comment on function public.order_deposit_unpaid_refused(public.customer_orders) is 'Refuses while a deposit asked on the order is unpaid, and names its invoice and what is open on it.';
+comment on function public.order_deposit_unpaid_refused(public.customer_orders) is 'Refuses while a deposit of the order is unpaid, asked or left without its payment, and names its invoice and what is open on it.';
 revoke execute on function public.order_deposit_unpaid_refused(public.customer_orders) from public, anon, authenticated;
 
 -- The lines of a deposit on a confirmed order, split over what each VAT rate of the order in force still has.
 create or replace function public.order_deposit_draft_lines(p_order public.customer_orders, p_draft_id uuid, p_percent numeric, p_amount bigint) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $fn$
 declare
-  v_rev public.customer_order_revisions := public.customer_order_in_force(p_order.id);
+  v_rev public.customer_order_revisions := public.order_revision_confirmed(p_order.id);
   v_total bigint := (v_rev.frozen #>> '{totals,total_cents}')::bigint;
   v_taken jsonb := public.order_deposits_taken(p_order.id, p_order.origin_quote_id);
   v_left bigint;
@@ -309,7 +342,7 @@ language plpgsql security definer set search_path to 'public' as $fn$
 declare
   v_draft public.standalone_invoice_drafts;
   v_id uuid := gen_random_uuid();
-  v_rev public.customer_order_revisions := public.customer_order_in_force(p_order.id);
+  v_rev public.customer_order_revisions := public.order_revision_confirmed(p_order.id);
   v_today date := public.workspace_today(p_order.workspace_id);
   v_invoice uuid;
 begin
@@ -341,6 +374,15 @@ $fn$;
 comment on function public.order_deposit_applies(public.customer_orders) is 'Whether a payment on this order gets a deposit invoice: a confirmed sale without a final invoice, where the country knows one.';
 revoke execute on function public.order_deposit_applies(public.customer_orders) from public, anon, authenticated;
 
+-- Whether a payment recorded on this order makes a deposit invoice by itself. On a retail order the money comes with the
+-- goods: its payment waits for the final invoice, and who takes money ahead there asks for a deposit.
+create or replace function public.order_payment_makes_deposit(p_order public.customer_orders) returns boolean
+language sql stable security definer set search_path to 'public' as $fn$
+  select p_order.order_type <> 'retail' and public.order_deposit_applies(p_order)
+$fn$;
+comment on function public.order_payment_makes_deposit(public.customer_orders) is 'Whether a payment recorded on this order makes a deposit invoice by itself: not on a retail order, where the money comes with the goods.';
+revoke execute on function public.order_payment_makes_deposit(public.customer_orders) from public, anon, authenticated;
+
 -- What a payment of this amount makes: the deposit invoice with its VAT, what the issuer misses for it, or nothing. It runs the real issuer and rolls it back.
 create or replace function public.order_deposit_worked(p_order public.customer_orders, p_amount bigint, p_actor_id uuid) returns jsonb
 language plpgsql security definer set search_path to 'public' as $fn$
@@ -352,16 +394,19 @@ declare
   v_message text;
   v_detail text;
 begin
-  if not public.order_deposit_applies(p_order) then
+  if not public.order_payment_makes_deposit(p_order) then
     return jsonb_build_object('state', 'none', 'amount_minor', p_amount, 'vat_minor', 0, 'missing', '[]'::jsonb);
   end if;
   select * into v_actor from public.members m where m.id = p_actor_id;
   begin
     v_invoice := public.order_deposit_issue(p_order, v_actor, p_amount, null);
     select i.total_cents - (select sum(public.invoice_line_net_cents(l)) from jsonb_array_elements(i.lines) l), i.currency into v_vat, v_currency from public.invoices i where i.id = v_invoice;
-    raise exception using message = 'dry run', errcode = 'DKI02';
+    raise exception using message = 'order deposit dry run', errcode = 'DKI02';
   exception
-    when sqlstate 'DKI02' then null;
+    when sqlstate 'DKI02' then
+      -- the issuer refuses with this code too: only the one raised here is the end of the dry run
+      get stacked diagnostics v_message = message_text;
+      if v_message <> 'order deposit dry run' then raise; end if;
     when sqlstate 'DKI01' then
       get stacked diagnostics v_message = message_text, v_detail = pg_exception_detail;
       if v_message <> 'invoice_essentials_missing' then raise; end if;
@@ -395,7 +440,7 @@ begin
   select d.invoice_id into v_invoice from public.customer_quote_deposits d where d.payment_ledger_id = p_ledger_id;
   if v_invoice is not null then return jsonb_build_object('state', 'made', 'invoice_id', v_invoice); end if;
   select * into v_ledger from public.ledger_entries le where le.id = p_ledger_id for update;
-  if not public.order_deposit_applies(v_o)
+  if not public.order_payment_makes_deposit(v_o)
      or not exists (select 1 from public.customer_order_advances(v_o) a where a.payment_id = p_ledger_id and a.left_minor = v_ledger.amount_cents) then
     return jsonb_build_object('state', 'none');
   end if;
@@ -411,13 +456,17 @@ begin
   end;
   update public.customer_order_payments set deposit_missing = null where event_id = v_link.event_id and deposit_missing is not null;
   perform public.match_invoice_part(v_actor, v_invoice, p_ledger_id, 'exact', '', v_ledger.amount_cents, null);
-  -- the money was confirmed already: assigning it to its own deposit invoice asks nobody a second time
+  -- the money was confirmed already: assigning it to its own deposit invoice asks nobody a second time. As at the till, the
+  -- decision is kept in the history: it is the one of who confirmed the payment, or of who recorded one that nobody had to confirm
   select p.event_id into v_event from public.invoice_match_payments p where p.invoice_id = v_invoice and p.payment_ledger_id = p_ledger_id;
-  update public.invoice_matches set status = 'confirmed' where event_id = v_event and status = 'pending';
-  update public.events set status = 'confirmed', decided_at = now() where id = v_event and status = 'pending';
-  -- the VAT falls due on the day the money came in, which the return reads from the assignment
+  perform public.counter_invoice_part_confirm(v_event, coalesce((
+    select d.member_id from public.event_decisions d
+     where d.event_id = v_link.event_id and d.decision = 'accept' and d.member_id is not null order by d.decided_at desc, d.id limit 1), v_actor.id));
+  -- the VAT falls due on the day the money came in, which the return reads from the assignment; where the books of that day
+  -- are closed it stays in the open period, as any payment that is assigned late
   select (v_ledger.occurred_on + time '12:00') at time zone w.timezone into v_at from public.workspaces w
-   where w.id = v_o.workspace_id and v_ledger.occurred_on < public.workspace_today(w.id);
+   where w.id = v_o.workspace_id and v_ledger.occurred_on < public.workspace_today(w.id)
+     and not public.book_period_closed(w.id, v_ledger.occurred_on);
   if v_at is not null then
     update public.invoice_match_payments set matched_at = v_at where invoice_id = v_invoice and payment_ledger_id = p_ledger_id;
     update public.invoice_matches set matched_at = v_at where invoice_id = v_invoice;
@@ -451,7 +500,7 @@ $fn$;
 comment on function public.order_payment_hold(uuid) is 'Holds the order a payment was recorded on, before anything else of that payment is held.';
 revoke execute on function public.order_payment_hold(uuid) from public, anon, authenticated;
 
--- The payment of a deposit was taken back: the deposit made from it is credited in full, or is unpaid again when a final invoice took it off.
+-- The payment of a deposit was taken back: the deposit made from it is credited in full. Where a final invoice took it off or a part of it was credited, what is left of it is unpaid again.
 create or replace function public.order_deposit_payment_back(p_ledger_id uuid) returns void
 language plpgsql security definer set search_path to 'public' as $fn$
 declare
@@ -465,13 +514,15 @@ begin
   delete from public.invoice_matches m where m.invoice_id = v_d.invoice_id and m.payment_ledger_id = p_ledger_id
      and not exists (select 1 from public.invoice_match_payments p where p.invoice_id = m.invoice_id);
   if public.deposit_deducted_by(v_d.invoice_id) is not null
+     -- a payment taken back is a fact: a deposit credited in part cannot be credited whole, and that never refuses it
+     or exists (select 1 from public.invoices c where c.workspace_id = v_d.workspace_id and c.credit_of_invoice_id = v_d.invoice_id and c.voided_at is null)
      or not exists (select 1 from public.order_deposits_standing(v_d.order_id, null) s where s.id = v_d.id) then return; end if;
   select * into v_actor from public.members m where m.workspace_id = v_d.workspace_id and m.user_id = auth.uid() and m.status = 'active';
   if v_actor.id is null then select * into v_actor from public.members m where m.id = v_d.asked_by_member_id; end if;
   perform public.invoice_credit_note_whole_core(v_d.workspace_id, v_d.invoice_id, v_actor, md5('order_deposit_back:' || p_ledger_id::text)::uuid);
 end
 $fn$;
-comment on function public.order_deposit_payment_back(uuid) is 'The payment of a deposit was taken back: the deposit made from it is credited in full, or is unpaid again when a final invoice took it off.';
+comment on function public.order_deposit_payment_back(uuid) is 'The payment of a deposit was taken back: the deposit made from it is credited in full, or what is left of it is unpaid again.';
 revoke execute on function public.order_deposit_payment_back(uuid) from public, anon, authenticated;
 
 -- Credits the deposit of an order when the payment that made it is taken back at the bank or at the counter.
@@ -503,6 +554,37 @@ $fn$;
 comment on function public.order_deposits_json(public.customer_orders) is 'Every deposit of an order that stands, also after the order was cancelled, and the payments whose deposit invoice is missing with the reason.';
 revoke execute on function public.order_deposits_json(public.customer_orders) from public, anon, authenticated;
 
+-- Refuses a payment an order does not take, for the page and for the command alike: a return, an order without a claim to
+-- money in advance, another currency, a deposit that waits for its money, and more than what is left of the total.
+create or replace function public.order_payment_refused(p_order public.customer_orders, p_amount bigint) returns void
+language plpgsql stable security definer set search_path to 'public' as $fn$
+declare
+  v_rev public.customer_order_revisions := public.order_revision_confirmed(p_order.id);
+  v_left bigint;
+begin
+  if p_order.order_type = 'return' then
+    raise exception 'a return order is not paid' using errcode = 'DKQ11';
+  end if;
+  if p_order.status <> 'confirmed' or exists (select 1 from public.customer_order_invoicings i where i.order_id = p_order.id) then
+    raise exception 'only a confirmed order without an invoice takes a payment in advance' using errcode = 'DKQ03';
+  end if;
+  -- a payment is in the business's currency, and an amount is never converted
+  if upper(public.customer_order_revision_currency(v_rev))
+     is distinct from (select upper(w.currency_code) from public.workspaces w where w.id = p_order.workspace_id) then
+    raise exception 'the order is in another currency than the business takes payments in'
+      using errcode = 'DKQ06', detail = 'currency';
+  end if;
+  -- the money of a deposit is recorded on its own invoice: never a second document for the same money
+  perform public.order_deposit_unpaid_refused(p_order);
+  v_left := greatest(coalesce((v_rev.frozen #>> '{totals,total_cents}')::bigint, 0) - public.customer_order_prepaid_minor(p_order), 0);
+  if p_amount > v_left then
+    raise exception 'the payments of an order do not pass its total' using errcode = 'DKC18', detail = v_left::text;
+  end if;
+end
+$fn$;
+comment on function public.order_payment_refused(public.customer_orders, bigint) is 'Refuses a payment an order does not take, for the page and for the command alike.';
+revoke execute on function public.order_payment_refused(public.customer_orders, bigint) from public, anon, authenticated;
+
 -- What the page says before a payment of an order is recorded: the deposit invoice it makes and its VAT, what is missing for it, or that none is made.
 create or replace function public.order_payment_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_amount_minor bigint) returns jsonb
 language plpgsql security definer set search_path to 'public' as $fn$
@@ -515,6 +597,7 @@ begin
   if p_amount_minor is null or p_amount_minor <= 0 then
     perform public.refuse('DKQ06', jsonb_build_object('field', 'amount'), 'a payment is above zero');
   end if;
+  perform public.order_payment_refused(v_o, p_amount_minor);
   return public.order_deposit_worked(v_o, p_amount_minor, v_actor.id);
 end
 $fn$;
@@ -564,6 +647,20 @@ $fn$;
 comment on function public.order_deposit_order(uuid, uuid) is 'The order a deposit is asked on, held; refused where none can be asked.';
 revoke execute on function public.order_deposit_order(uuid, uuid) from public, anon, authenticated;
 
+-- Refuses to ask more on an order than what neither a deposit nor a payment holds of its total yet.
+create or replace function public.order_deposit_asked_refused(p_order public.customer_orders, p_amount bigint) returns void
+language plpgsql stable security definer set search_path to 'public' as $fn$
+declare
+  v_left bigint := ((public.order_revision_confirmed(p_order.id)).frozen #>> '{totals,total_cents}')::bigint - public.customer_order_prepaid_minor(p_order);
+begin
+  if p_amount > v_left then
+    perform public.refuse('DKQ06', jsonb_build_object('field', 'amount', 'below', greatest(v_left, 0) + 1), 'a deposit is not above what is left of the order');
+  end if;
+end
+$fn$;
+comment on function public.order_deposit_asked_refused(public.customer_orders, bigint) is 'Refuses to ask more on an order than what neither a deposit nor a payment holds of its total yet.';
+revoke execute on function public.order_deposit_asked_refused(public.customer_orders, bigint) from public, anon, authenticated;
+
 -- Prepares a deposit asked on a confirmed order, with or without a quote behind it, and previews its invoice.
 create or replace function public.prepare_order_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_percent numeric, p_amount_minor bigint, p_due_on date) returns jsonb
 language plpgsql security definer set search_path to 'public' as $fn$
@@ -581,6 +678,7 @@ begin
   v_rev := public.customer_order_in_force(v_o.id);
   select * into v_draft from public.standalone_invoice_drafts d where d.deposit_order_id = v_o.id and d.status = 'draft' for update;
   v_id := coalesce(v_draft.id, gen_random_uuid());
+  perform public.order_deposit_asked_refused(v_o, coalesce(p_amount_minor, round((v_rev.frozen #>> '{totals,total_cents}')::bigint * p_percent / 100)::bigint));
   v_new := public.order_deposit_draft_lines(v_o, v_id, p_percent, p_amount_minor);
   perform set_config('deskilo.quote_conversion', v_id::text, true);
   if v_draft.id is null then
@@ -641,6 +739,7 @@ begin
   if v_draft.lines is distinct from v_new -> 'lines' then
     perform public.refuse('DKQ02', null, 'the deposit no longer matches the order');
   end if;
+  perform public.order_deposit_asked_refused(v_o, (v_new ->> 'amount_minor')::bigint);
   perform set_config('deskilo.quote_conversion', v_draft.id::text, true);
   v_prep := public.preview_standalone_invoice_v1(p_workspace_id, v_draft.id, v_draft.revision);
   v_digest := encode(sha256(convert_to(coalesce((v_prep -> 'preview')::text, ''), 'UTF8')), 'hex');
@@ -681,8 +780,6 @@ declare
   v_actor uuid;
   v_o public.customer_orders;
   v_first public.customer_order_payments;
-  v_rev public.customer_order_revisions;
-  v_left bigint;
   v_event uuid;
   v_shown jsonb;
   v_ledger uuid;
@@ -708,28 +805,8 @@ begin
                                                p_paid_on, null, p_request_id);
   end if;
 
-  if v_o.order_type = 'return' then
-    raise exception 'a return order is not paid' using errcode = 'DKQ11';
-  end if;
-  if v_o.status <> 'confirmed' or exists (select 1 from public.customer_order_invoicings i where i.order_id = v_o.id) then
-    raise exception 'only a confirmed order without an invoice takes a payment in advance' using errcode = 'DKQ03';
-  end if;
-  -- the revision in force, also while an amendment is open: the money came in for what was confirmed
-  select * into v_rev from public.customer_order_revisions r
-   where r.order_id = v_o.id and r.status = 'confirmed' and r.superseded_at is null;
-  -- a payment is in the business's currency, and an amount is never converted
-  if upper(public.customer_order_revision_currency(v_rev))
-     is distinct from (select upper(w.currency_code) from public.workspaces w where w.id = p_workspace_id) then
-    raise exception 'the order is in another currency than the business takes payments in'
-      using errcode = 'DKQ06', detail = 'currency';
-  end if;
-  -- the money of an asked deposit is recorded on its own invoice: never a second document for the same money
-  perform public.order_deposit_unpaid_refused(v_o);
-  v_left := greatest(coalesce((v_rev.frozen #>> '{totals,total_cents}')::bigint, 0)
-                     - public.customer_order_prepaid_minor(v_o), 0);
-  if p_amount_cents > v_left then
-    raise exception 'the payments of an order do not pass its total' using errcode = 'DKC18', detail = v_left::text;
-  end if;
+  -- the same check the page asks before it is recorded
+  perform public.order_payment_refused(v_o, p_amount_cents);
 
   if p_deposit_vat_minor is not null then
     v_shown := public.order_deposit_worked(v_o, p_amount_cents, v_actor);
@@ -760,6 +837,15 @@ grant execute on function public.record_order_payment_v1(uuid, uuid, integer, te
 
 select pg_temp.patch('public.customer_order_payment(public.customer_orders)', array[array[
   $a$from public.customer_order_advances(o) a);$a$, $b$from public.customer_order_advances(o) a) || public.order_deposits_json(o);$b$]]);
+-- an amendment is not confirmed below the deposits that stand, with the words of a closed rest; money paid in advance
+-- without a deposit invoice does not stop it
+select pg_temp.patch('public.confirm_customer_order_v1(uuid,uuid,integer,integer)', array[array[
+  $a$  if v_o.order_type <> 'return' and public.document_delivery_address_missing($a$,
+  $b$  if v_o.status = 'confirmed' and public.order_deposits_standing_minor(v_o) > (v_dry #>> '{result,total_cents}')::bigint then
+    raise exception 'more was invoiced in advance than the changed order costs: credit the difference first' using errcode = 'DKQ16',
+      detail = 'advance,' || (public.order_deposits_standing_minor(v_o) - (v_dry #>> '{result,total_cents}')::bigint)::text;
+  end if;
+  if v_o.order_type <> 'return' and public.document_delivery_address_missing($b$]]);
 select pg_temp.patch('public.close_customer_order_rest_v1(uuid,uuid,integer,text,uuid,bigint)', array[array[
   $a$(select coalesce(sum(a.counted_minor), 0) from public.customer_order_advances(v_o) a)$a$, $b$public.customer_order_prepaid_minor(v_o)$b$]]);
 select pg_temp.patch('public.move_payment_credit_v1(uuid,uuid,text,uuid)', array[
@@ -770,6 +856,12 @@ select pg_temp.patch('public.move_payment_credit_v1(uuid,uuid,text,uuid)', array
         $b$  -- the deposit invoice made from this payment goes with it; an invoice somebody assigned it to still refuses
   perform public.order_deposit_payment_back(p_credit_id);
   if exists (select 1 from public.invoice_match_payments p$b$]]);
+select pg_temp.patch('public.bank_line_take_back(uuid,uuid,uuid,uuid,text,uuid)', array[array[
+  $a$  select * into v_credit from public.ledger_entries where id = p_ledger_id and workspace_id = p_ws for update;$a$,
+  $b$  perform public.order_payment_hold(p_ledger_id);
+  select * into v_credit from public.ledger_entries where id = p_ledger_id and workspace_id = p_ws for update;
+  -- the deposit invoice made from this payment goes with it; an invoice somebody assigned it to still refuses
+  perform public.order_deposit_payment_back(v_credit.id);$b$]]);
 select pg_temp.patch('public.unmatch_bank_line_in_v1(uuid,text,uuid)', array[array[
   $a$  select * into v_line from public.bank_statement_lines where id = p_line_id for update;$a$,
   $b$  perform public.order_payment_hold((select l.payment_ledger_id from public.bank_statement_lines l where l.id = p_line_id));

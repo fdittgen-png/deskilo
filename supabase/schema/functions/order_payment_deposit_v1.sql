@@ -15,6 +15,7 @@ begin
   if p_amount_minor is null or p_amount_minor <= 0 then
     perform public.refuse('DKQ06', jsonb_build_object('field', 'amount'), 'a payment is above zero');
   end if;
+  perform public.order_payment_refused(v_o, p_amount_minor);
   return public.order_deposit_worked(v_o, p_amount_minor, v_actor.id);
 end
 $function$

@@ -20,6 +20,7 @@ begin
   v_rev := public.customer_order_in_force(v_o.id);
   select * into v_draft from public.standalone_invoice_drafts d where d.deposit_order_id = v_o.id and d.status = 'draft' for update;
   v_id := coalesce(v_draft.id, gen_random_uuid());
+  perform public.order_deposit_asked_refused(v_o, coalesce(p_amount_minor, round((v_rev.frozen #>> '{totals,total_cents}')::bigint * p_percent / 100)::bigint));
   v_new := public.order_deposit_draft_lines(v_o, v_id, p_percent, p_amount_minor);
   perform set_config('deskilo.quote_conversion', v_id::text, true);
   if v_draft.id is null then

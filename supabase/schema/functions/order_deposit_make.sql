@@ -25,7 +25,7 @@ begin
   select d.invoice_id into v_invoice from public.customer_quote_deposits d where d.payment_ledger_id = p_ledger_id;
   if v_invoice is not null then return jsonb_build_object('state', 'made', 'invoice_id', v_invoice); end if;
   select * into v_ledger from public.ledger_entries le where le.id = p_ledger_id for update;
-  if not public.order_deposit_applies(v_o)
+  if not public.order_payment_makes_deposit(v_o)
      or not exists (select 1 from public.customer_order_advances(v_o) a where a.payment_id = p_ledger_id and a.left_minor = v_ledger.amount_cents) then
     return jsonb_build_object('state', 'none');
   end if;
@@ -41,13 +41,17 @@ begin
   end;
   update public.customer_order_payments set deposit_missing = null where event_id = v_link.event_id and deposit_missing is not null;
   perform public.match_invoice_part(v_actor, v_invoice, p_ledger_id, 'exact', '', v_ledger.amount_cents, null);
-  -- the money was confirmed already: assigning it to its own deposit invoice asks nobody a second time
+  -- the money was confirmed already: assigning it to its own deposit invoice asks nobody a second time. As at the till, the
+  -- decision is kept in the history: it is the one of who confirmed the payment, or of who recorded one that nobody had to confirm
   select p.event_id into v_event from public.invoice_match_payments p where p.invoice_id = v_invoice and p.payment_ledger_id = p_ledger_id;
-  update public.invoice_matches set status = 'confirmed' where event_id = v_event and status = 'pending';
-  update public.events set status = 'confirmed', decided_at = now() where id = v_event and status = 'pending';
-  -- the VAT falls due on the day the money came in, which the return reads from the assignment
+  perform public.counter_invoice_part_confirm(v_event, coalesce((
+    select d.member_id from public.event_decisions d
+     where d.event_id = v_link.event_id and d.decision = 'accept' and d.member_id is not null order by d.decided_at desc, d.id limit 1), v_actor.id));
+  -- the VAT falls due on the day the money came in, which the return reads from the assignment; where the books of that day
+  -- are closed it stays in the open period, as any payment that is assigned late
   select (v_ledger.occurred_on + time '12:00') at time zone w.timezone into v_at from public.workspaces w
-   where w.id = v_o.workspace_id and v_ledger.occurred_on < public.workspace_today(w.id);
+   where w.id = v_o.workspace_id and v_ledger.occurred_on < public.workspace_today(w.id)
+     and not public.book_period_closed(w.id, v_ledger.occurred_on);
   if v_at is not null then
     update public.invoice_match_payments set matched_at = v_at where invoice_id = v_invoice and payment_ledger_id = p_ledger_id;
     update public.invoice_matches set matched_at = v_at where invoice_id = v_invoice;

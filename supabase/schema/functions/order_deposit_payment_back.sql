@@ -17,6 +17,8 @@ begin
   delete from public.invoice_matches m where m.invoice_id = v_d.invoice_id and m.payment_ledger_id = p_ledger_id
      and not exists (select 1 from public.invoice_match_payments p where p.invoice_id = m.invoice_id);
   if public.deposit_deducted_by(v_d.invoice_id) is not null
+     -- a payment taken back is a fact: a deposit credited in part cannot be credited whole, and that never refuses it
+     or exists (select 1 from public.invoices c where c.workspace_id = v_d.workspace_id and c.credit_of_invoice_id = v_d.invoice_id and c.voided_at is null)
      or not exists (select 1 from public.order_deposits_standing(v_d.order_id, null) s where s.id = v_d.id) then return; end if;
   select * into v_actor from public.members m where m.workspace_id = v_d.workspace_id and m.user_id = auth.uid() and m.status = 'active';
   if v_actor.id is null then select * into v_actor from public.members m where m.id = v_d.asked_by_member_id; end if;
