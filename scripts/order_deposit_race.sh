@@ -22,7 +22,7 @@ select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticate
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, role_permissions)
 values ('$ws', 'Deposit race $RUN', 'FR', 'EUR', 'Europe/Paris', '$owner', 'prod',
-        '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true}', 'vat_registered', 'FR40303265045',
+        '{"invoicing": true, "bankImport": true, "invoiceCreditNotes": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true}', 'vat_registered', 'FR40303265045',
         '30326504500014', '4 avenue de Castelnau', 'Pezenas', '34120', '4 avenue de Castelnau, 34120 Pezenas', '{"admin": ["viewFinances"]}');
 update public.workspaces set vat_regime_confirmed_at = now() where id = '$ws' and vat_regime_confirmed_at is null;
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status, joined_at)
