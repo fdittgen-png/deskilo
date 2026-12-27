@@ -303,6 +303,10 @@ VerifactuRecord verifactuRecordFor({
   );
 }
 
+/// Whether [total] is not subject to Spanish VAT: outside the scope, or work on a building abroad, which is located where
+/// the building stands whoever the customer is (the source stands at `esOperationOf`).
+bool _notSubject(RegisterVatLine total) => total.category == 'O' || total.nature == SupplyNature.workAbroad;
+
 /// Whether every record's huella still matches its fields and names its
 /// predecessor's huella — the check an inspector runs on the stored chain.
 bool verifactuChainHolds(List<VerifactuRecord> records) {
@@ -429,8 +433,8 @@ String verifactuRecordXml(
                       'BaseImponibleOimporteNoSujeto',
                       _verifactuAmount(t.netCents),
                     );
-                  case 'O':
-                    // Outside the scope: the amount is "no sujeto".
+                  case _ when _notSubject(t):
+                    // Outside the scope: the amount is "no sujeto", with no rate and no tax.
                     el('CalificacionOperacion', 'N2');
                     el(
                       'BaseImponibleOimporteNoSujeto',

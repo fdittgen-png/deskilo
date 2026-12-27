@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:xml/xml.dart';
 
+import '../../helpers/building_abroad_documents.dart';
 import '../../helpers/deposit_einvoice_samples.dart';
 import '../../helpers/einvoice_samples.dart';
 /// A VAT-registered French space invoicing a French company: 20 % on a
@@ -348,6 +349,36 @@ final _measuredSamples = {
   'fatturapa-gross.xml',
   'ksef-fa3-credit-note.xml',
 };
+
+/// The national samples with work on buildings abroad, by file: the seller's country and that of the customer, one at home, one in the
+/// Union and one outside it. Each holds a line that follows the customer beside a building in the Union and one outside.
+final _abroadSamples = {
+  for (final buyer in ['home', 'eu', 'world'])
+    for (final format in ['fatturapa', 'ksef-fa3']) '$format-abroad-$buyer.xml': (format: format, buyer: buyer),
+};
+
+/// The sample of [_abroadSamples] in [format] for the customer [buyer].
+String _abroadSample({required String format, required String buyer}) {
+  final seller = format == 'fatturapa' ? 'IT' : 'PL';
+  final country = switch (buyer) { 'home' => seller, 'eu' => 'DE', _ => 'US' };
+  final invoice = abroadInvoice(seller, country, [
+    abroadLine(4000, category: buyer == 'world' ? 'G' : 'AE'),
+    abroadLine(10000, place: 'FR'),
+    abroadLine(6000, category: 'G', place: 'CH'),
+  ]);
+  return buildChannelEInvoiceXml(
+    format == 'fatturapa' ? EInvoiceFormat.fatturaPa : EInvoiceFormat.ksefFa3,
+    EInvoiceInput(
+      paymentReferenceRules: installedPaymentReferenceRules,
+      nationalRules: installedNationalInvoiceRules,
+      invoice: invoice,
+      seller: invoice.sellerParty!.copyWith(subdivision: seller == 'IT' ? 'MI' : ''),
+      buyer: invoice.buyerParty!,
+      lineText: _line,
+      reference: ActiveTaxReference.current,
+    ),
+  );
+}
 
 /// The Factur-X credit note, validated beside the invoice.
 const _facturXCreditNote = 'factur-x-credit-note.pdf';
@@ -835,6 +866,8 @@ Future<Map<String, Uint8List>> _samples() async {
       'fatturapa-$name.xml': utf8.encode(fatturaPa(_paidBy[name]!)),
     for (final name in _paidNationally['ksef-fa3']!)
       'ksef-fa3-$name.xml': utf8.encode(ksef(word: _paidBy[name]!, bare: name == 'cash')),
+    for (final MapEntry(:key, :value) in _abroadSamples.entries)
+      key: utf8.encode(_abroadSample(format: value.format, buyer: value.buyer)),
     'fatturapa-measured.xml': utf8.encode(fatturaPaMeasured),
     'ksef-fa3-measured.xml': utf8.encode(ksefMeasured),
     'fatturapa-credit-note.xml': utf8.encode(fatturaPaCredit),
@@ -878,6 +911,7 @@ void main() {
           ...eInvoiceSampleFiles.values,
           ..._measuredSamples,
           ..._paidSamples,
+          ..._abroadSamples.keys,
           _facturXCreditNote,
           ...refusedEInvoiceSamples.keys,
         },

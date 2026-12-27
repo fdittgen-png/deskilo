@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
+import '../../domain/supply_nature.dart';
 import '../../domain/vat_filing_files.dart' show VatFilingParty;
 
 /// The register's view of [invoice].
@@ -28,13 +29,14 @@ RegisterDocument registerDocumentOf(Invoice invoice) {
     correctionReason: invoice.correctionReason,
     voided: invoice.isVoided,
     vatTotals: [
-      for (final t in invoice.vatTotals)
+      for (final (:total, :nature) in vatTotalsByNature(invoice.vatTotals, invoice.lines))
         RegisterVatLine(
-          percent: t.percent,
-          category: t.category,
-          grossCents: t.grossCents,
-          netCents: t.netCents,
-          vatCents: t.vatCents,
+          percent: total.percent,
+          category: total.category,
+          grossCents: total.grossCents,
+          netCents: total.netCents,
+          vatCents: total.vatCents,
+          nature: nature,
         ),
     ],
     buyerParty: buyer == null
