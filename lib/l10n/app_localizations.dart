@@ -48604,6 +48604,12 @@ abstract class AppLocalizations {
   /// **'New amount'**
   String get leaseAddTerm;
 
+  /// Said after "The lease is saved as a draft" when its first amount could not be added
+  ///
+  /// In en, this message translates to:
+  /// **'The first amount was not added. Try again in a moment.'**
+  String get leaseAmountNotAdded;
+
   /// #2575 commitment matching
   ///
   /// In en, this message translates to:
@@ -49042,7 +49048,7 @@ abstract class AppLocalizations {
   /// **'Written earlier: {text}'**
   String leaseOldLevels(String text);
 
-  /// Recording and showing a premises lease: "{from} to {to}: {amount}"
+  /// One of the first periods of a lease; the days and the amount arrive formatted
   ///
   /// In en, this message translates to:
   /// **'{from} to {to}: {amount}'**
@@ -49094,6 +49100,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A place that is no longer on the plan'**
   String get leasePlaceGone;
+
+  /// The button with the last day a place is covered by a running lease
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of {place}'**
+  String leasePlaceLastDay(String place);
 
   /// Recording and showing a premises lease: "{place}, {days}"
   ///
@@ -49208,12 +49220,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The lease is running.'**
   String get leaseRuns;
-
-  /// Recording and showing a premises lease: "Save draft"
-  ///
-  /// In en, this message translates to:
-  /// **'Save draft'**
-  String get leaseSaveDraft;
 
   /// #2569 premises lease
   ///

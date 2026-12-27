@@ -49,9 +49,9 @@ class LeaseSending {
       _open = null;
       _saved = draft.toPayload().toString();
       return lease = saved;
-    } on Object catch (e) {
+    } on Object catch (e, st) {
       if (serverErrorCode(e) != null) _open = null;
-      rethrow;
+      Error.throwWithStackTrace(e, st);
     }
   }
 

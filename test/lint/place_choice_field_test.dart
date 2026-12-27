@@ -19,6 +19,7 @@ import 'lint_sources.dart';
 /// The forms that choose a place with the shared part.
 const _withThePart = {
   'lib/features/money/presentation/screens/till_board_purpose.dart',
+  'lib/features/money/presentation/widgets/premises_lease_places.dart',
   'lib/features/money/presentation/widgets/purchase_place_field.dart',
   'lib/features/reservations/presentation/widgets/rent_out_place_field.dart',
   'lib/features/sessions/presentation/widgets/session_room_place_field.dart',
@@ -46,6 +47,7 @@ const _noPlaceChosen = {
   'lib/app/desk_members/first_plan_field.dart': 'its levels are the levels of membership',
   'lib/features/editor/presentation/widgets/seat_properties_sheet.dart': 'what a seat has and which way it faces',
   'lib/features/money/presentation/screens/guest_passes_screen.dart': 'a pass for a day or for hours',
+  'lib/features/money/presentation/widgets/premises_lease_fields.dart': 'the lessor; the places have the shared part',
   'lib/features/money/presentation/widgets/purchase_receipt_sheet.dart':
       'the category and the VAT rate; its place is PurchasePlaceField',
   'lib/features/workspace/presentation/screens/sites_screen.dart': 'the site of each floor, among the sites alone',

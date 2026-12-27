@@ -3,6 +3,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'lease_places.dart';
 
+export 'lease_places.dart' show LeasePlace;
+
 /// #2569 — the premises lease the space holds as tenant (`premises_leases`,
 /// 0474). The server owns every rule; these are the shapes it answers with
 /// and the commands it takes.
@@ -164,7 +166,7 @@ class PremisesLease {
       supplierName: r.stringOr('supplier_name'),
       premises: r.stringOr('premises'),
       coveredLevels: r.stringOr('covered_levels'),
-      places: [for (final p in r.json['places'] as List? ?? const []) LeasePlace.fromJson(p)],
+      places: [for (final p in r.listOrAbsent('places')) LeasePlace.fromJson(p)],
       firstAmountCents: r.intOrNull('first_amount_cents'),
       firstEveryMonths: r.intOrNull('first_every_months'),
       areaM2: r.doubleOrNull('area_m2'),

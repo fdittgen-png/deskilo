@@ -53,6 +53,7 @@ insert into public.export_tables (table_name, required_permission) values
 
 -- what a draft was given as its first amount, until its first term says it
 alter table public.premises_leases
+  -- audience: all row readers
   add column first_amount_cents int check (first_amount_cents > 0),
   add column first_every_months int check (first_every_months in (1, 3, 6, 12));
 

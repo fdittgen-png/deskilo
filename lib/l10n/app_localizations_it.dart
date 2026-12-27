@@ -32061,6 +32061,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get leaseAddTerm => 'Nuovo importo';
 
   @override
+  String get leaseAmountNotAdded =>
+      'Il primo importo non è stato aggiunto. Riprovi tra un momento.';
+
+  @override
   String get leaseCommitmentExpected => 'Atteso';
 
   @override
@@ -32368,6 +32372,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get leasePlaceGone => 'Un luogo che non è più sulla pianta';
 
   @override
+  String leasePlaceLastDay(String place) {
+    return 'Ultimo giorno di $place';
+  }
+
+  @override
   String leasePlaceLine(String place, String days) {
     return '$place, $days';
   }
@@ -32442,9 +32451,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get leaseRuns => 'Il contratto è in corso.';
-
-  @override
-  String get leaseSaveDraft => 'Salva bozza';
 
   @override
   String get leaseSaved => 'Salvato';

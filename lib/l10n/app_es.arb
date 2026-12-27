@@ -17038,6 +17038,7 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAmountNotAdded": "El primer importe no se ha añadido. Inténtelo de nuevo en un momento.",
   "leaseCommitmentExpected": "Esperado",
   "@leaseCommitmentExpected": {
     "description": "#2575 commitment matching"
@@ -17391,6 +17392,7 @@
   "leasePlaceFrom": "desde el {from}",
   "leasePlaceFromTo": "del {from} al {to}",
   "leasePlaceGone": "Un lugar que ya no está en el plano",
+  "leasePlaceLastDay": "Último día de {place}",
   "leasePlaceLine": "{place}, {days}",
   "leasePlacePartOf": "{name} forma parte de {other}. Elija uno de los dos.",
   "leasePlaceTwice": "{name} aparece dos veces para los mismos días.",
@@ -17432,7 +17434,6 @@
     "description": "#2569 premises lease"
   },
   "leaseRuns": "El contrato está en vigor.",
-  "leaseSaveDraft": "Guardar borrador",
   "leaseSaved": "Guardado",
   "@leaseSaved": {
     "description": "#2569 premises lease"

@@ -2,6 +2,8 @@
 //
 // A lease recorded in one flow: three steps to a running lease or a draft, a draft opened again, a second call that fails,
 // a place that is refused, and what never closes the form.
+import 'dart:async';
+
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/data/purchases/demo_purchase_rules.dart' show demoRefused;
@@ -9,8 +11,11 @@ import 'package:deskilo/core/places/plan_places.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/application/lease_commands.dart';
 import 'package:deskilo/features/money/application/lease_sending.dart';
-import 'package:deskilo/features/money/domain/lease_places.dart';
+import 'package:deskilo/features/money/domain/lease_entries.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
+import 'package:deskilo/features/money/presentation/widgets/lease_date_button.dart';
+import 'package:deskilo/features/money/presentation/widgets/premises_lease_flow.dart';
+import 'package:deskilo/features/money/presentation/widgets/premises_lease_places.dart';
 import 'package:deskilo/features/money/presentation/widgets/premises_lease_sheet.dart';
 import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
@@ -178,6 +183,16 @@ void main() {
     expect((repo.saves.length, repo.terms.toSet().length), (1, 1), reason: 'the same entries go under the same id');
   });
 
+  testWidgets('the flow opens at the step it is asked for, with its day, and at the places', (tester) async {
+    await _list(tester, _Leases(), plan: oneSite);
+    final context = tester.element(find.byType(PremisesLeaseView));
+    unawaited(showLeaseFlow(context, 'ws', currencyCode: 'EUR', at: LeaseStep.start));
+    await tester.pumpAndSettle();
+    expect(find.byType(LeaseDateButton), findsOneWidget);
+    await _tap(tester, _k('wizard-back'));
+    expect(find.byType(LeasePlacesFields), findsOneWidget);
+  });
+
   testWidgets('a fixed term that ends before the start is said at the days and closes nothing', (tester) async {
     final repo = _Leases([
       PremisesLease(
@@ -241,8 +256,7 @@ void main() {
     await _tap(tester, _k('lease-edit-l1'));
     await _tap(tester, _place(firstFloor));
     await _tap(tester, _place(groundFloor));
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+    expect(_k('lease-place-last-l-ground'), findsOneWidget, reason: 'its last day can be changed');
     await _tap(tester, _k('lease-save'));
     expect(
       {for (final p in repo.leases.single.places) p.id: (p.from, p.to)},

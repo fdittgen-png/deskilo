@@ -42411,6 +42411,10 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAmountNotAdded": "The first amount was not added. Try again in a moment.",
+  "@leaseAmountNotAdded": {
+    "description": "Said after \"The lease is saved as a draft\" when its first amount could not be added"
+  },
   "leaseCommitmentExpected": "Expected",
   "@leaseCommitmentExpected": {
     "description": "#2575 commitment matching"
@@ -42784,7 +42788,7 @@
   },
   "leasePeriodLine": "{from} to {to}: {amount}",
   "@leasePeriodLine": {
-    "description": "Recording and showing a premises lease: \"{from} to {to}: {amount}\"",
+    "description": "One of the first periods of a lease; the days and the amount arrive formatted",
     "placeholders": {
       "from": {
         "type": "String"
@@ -42878,6 +42882,15 @@
   "leasePlaceGone": "A place that is no longer on the plan",
   "@leasePlaceGone": {
     "description": "Recording and showing a premises lease: \"A place that is no longer on the plan\""
+  },
+  "leasePlaceLastDay": "Last day of {place}",
+  "@leasePlaceLastDay": {
+    "description": "The button with the last day a place is covered by a running lease",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   },
   "leasePlaceLine": "{place}, {days}",
   "@leasePlaceLine": {
@@ -42990,10 +43003,6 @@
   "leaseRuns": "The lease is running.",
   "@leaseRuns": {
     "description": "Recording and showing a premises lease: \"The lease is running.\""
-  },
-  "leaseSaveDraft": "Save draft",
-  "@leaseSaveDraft": {
-    "description": "Recording and showing a premises lease: \"Save draft\""
   },
   "leaseSaved": "Saved",
   "@leaseSaved": {

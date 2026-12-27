@@ -3,6 +3,7 @@
 // Records a lease in three steps: the premises and the lessor, the places, the start with the first amount. It ends in a
 // running lease or in a draft, and opens a draft again with all that was typed.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -114,9 +115,9 @@ class _LeaseFlowState extends ConsumerState<_LeaseFlow> {
       action: () => writeNeeding(ref, NeededFunction.expenses, () async {
         try {
           done = activate ? await _sending.activate(draft) : await _sending.save(draft);
-        } on Object catch (e) {
+        } on Object catch (e, st) {
           failure = e;
-          rethrow;
+          Error.throwWithStackTrace(e, st);
         }
       }),
     );
@@ -142,16 +143,16 @@ class _LeaseFlowState extends ConsumerState<_LeaseFlow> {
       _errors = {leasePlacesField: leasePlaceRefusalText(context, place)};
       _step = LeaseStep.places;
     }
-    final why = place == null ? guardedFailureText(l10n, error, otherwise: l10n.workspaceGenericError) : null;
+    final why = place == null ? guardedFailureText(l10n, error, otherwise: saved ? l10n.leaseAmountNotAdded : l10n.leaseRefused) : null;
     _notice = [if (saved) l10n.leaseSavedNotRunning, ?why].join(' ');
     if (_notice!.isEmpty) _notice = null;
   }
 
   /// The fields of the step that is open.
   Widget _fieldsOfStep() => switch (_step) {
-    LeaseStep.premises => LeasePremisesFields(fields: _fields, workspaceId: widget.workspaceId, onChanged: _typed),
-    LeaseStep.places => LeasePlacesFields(fields: _fields, onChanged: _typed),
-    LeaseStep.start => LeaseStartFields(fields: _fields, currencyCode: widget.currencyCode, onChanged: _typed),
+    LeaseStep.premises => LeasePremisesFields(fields: _fields, workspaceId: widget.workspaceId, onChoice: _typed),
+    LeaseStep.places => LeasePlacesFields(fields: _fields, onChoice: _typed),
+    LeaseStep.start => LeaseStartFields(fields: _fields, currencyCode: widget.currencyCode, onChoice: _typed),
   };
 
   /// The ends of the flow: a draft as soon as the server would take one, a running lease at the last step.
@@ -176,7 +177,7 @@ class _LeaseFlowState extends ConsumerState<_LeaseFlow> {
             OutlinedButton(
               key: const ValueKey('lease-save-draft'),
               onPressed: ready && !_busy ? () => _send(activate: false) : null,
-              child: Text(l10n.leaseSaveDraft),
+              child: Text(l10n.purchasesSave),
             ),
         ],
       ),
@@ -185,30 +186,42 @@ class _LeaseFlowState extends ConsumerState<_LeaseFlow> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return FormErrorsScope(
       errors: _errors,
-      onEdit: (field) => setState(() => _errors = {..._errors}..remove(field)),
-      child: WizardScaffold(
-        title: l10n.leaseFormTitle,
-        leading: CloseButton(key: const ValueKey('lease-cancel'), onPressed: () => Navigator.of(context).maybePop()),
-        scrollForm: true,
-        steps: [
-          (name: LeaseStep.premises.name, label: l10n.leaseStepPremises),
-          (name: LeaseStep.places.name, label: l10n.leaseStepPlaces),
-          (name: LeaseStep.start.name, label: l10n.leaseStepStart),
-        ],
-        index: _step.index,
-        onStepTap: _go,
-        onBack: () => _go(_step.index - 1),
-        onNext: () => _go(_step.index + 1),
-        status: _notice == null
-            ? null
-            : KeyedSubtree(key: const ValueKey('lease-notice-text'), child: FieldProblem(text: _notice)),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [_fieldsOfStep(), const FormGap.large(), _ends()],
-        ),
+      onEdit: (field) {
+        _errors = {..._errors}..remove(field);
+        _typed();
+      },
+      // a page inside the task keeps Escape to itself while a field has the focus: hand it to the task, which asks
+      child: CallbackShortcuts(
+        bindings: {const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).maybePop()},
+        child: _steps(context),
+      ),
+    );
+  }
+
+  /// The steps in their frame, with the way back and on.
+  Widget _steps(BuildContext context) {
+    final l10n = context.l10n;
+    return WizardScaffold(
+      title: l10n.leaseFormTitle,
+      leading: CloseButton(key: const ValueKey('lease-cancel'), onPressed: () => Navigator.of(context).maybePop()),
+      scrollForm: true,
+      steps: [
+        (name: LeaseStep.premises.name, label: l10n.leaseStepPremises),
+        (name: LeaseStep.places.name, label: l10n.leaseStepPlaces),
+        (name: LeaseStep.start.name, label: l10n.leaseStepStart),
+      ],
+      index: _step.index,
+      onStepTap: _go,
+      onBack: () => _go(_step.index - 1),
+      onNext: () => _go(_step.index + 1),
+      status: _notice == null
+          ? null
+          : KeyedSubtree(key: const ValueKey('lease-notice-text'), child: FieldProblem(text: _notice)),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [_fieldsOfStep(), const FormGap.large(), _ends()],
       ),
     );
   }

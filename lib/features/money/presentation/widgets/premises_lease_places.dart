@@ -10,7 +10,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/places/plan_places.dart';
 import '../../../../core/places/plan_places_provider.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/place_choice/place_choice_field.dart';
 import '../../../../core/ui/place_choice/place_tree.dart';
@@ -18,6 +17,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/lease_places.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/business_day_provider.dart';
+import 'lease_date_button.dart';
 import 'premises_lease_fields.dart';
 
 /// The key a problem with the places is reported under.
@@ -41,7 +41,7 @@ String leasePlaceRefusalText(BuildContext context, LeasePlaceRefusal refusal) {
 }
 
 /// The days of [place] in words, or null where they are those of the lease that starts on [startsOn].
-String? leasePlaceDays(BuildContext context, LeasePlace place, DateTime? startsOn) {
+String? _placeDays(BuildContext context, LeasePlace place, DateTime? startsOn) {
   final l10n = context.l10n;
   final days = appFormatOf(context).dates(DateShape.date);
   final from = place.from == null || place.from == startsOn ? null : days.format(place.from!);
@@ -57,16 +57,16 @@ String? leasePlaceDays(BuildContext context, LeasePlace place, DateTime? startsO
 /// The choice of the places a lease covers. While the lease does not run they are covered from its start. On a running one a
 /// new place is covered from today, and one that leaves is kept until the last day the person gives.
 class LeasePlacesFields extends ConsumerWidget {
-  const LeasePlacesFields({required this.fields, required this.onChanged, super.key});
+  const LeasePlacesFields({required this.fields, required this.onChoice, super.key});
 
   final LeaseFormFields fields;
-  final VoidCallback onChanged;
+  final VoidCallback onChoice;
 
   /// Whether days are asked for: only while the lease runs.
   bool get _running => fields.lease != null && fields.lease!.status != LeaseStatus.draft;
 
   /// Takes over what is ticked now.
-  Future<void> _ticked(BuildContext context, DateTime today, PlanPlaces plan, List<PlaceRef> chosen) async {
+  void _ticked(BuildContext context, DateTime today, PlanPlaces plan, List<PlaceRef> chosen) {
     final kept = <LeasePlace>[];
     for (final p in fields.places) {
       final covered = _running && (fields.lease!.places.any((had) => had.ref == p.ref && had.from == p.from));
@@ -75,8 +75,8 @@ class LeasePlacesFields extends ConsumerWidget {
         final stays = p.to != null && chosen.contains(p.ref) && !p.to!.isBefore(today);
         kept.add(stays ? p.until(null) : p);
       } else if (covered) {
-        final last = await _askLastDay(context, p, today);
-        kept.add(last == null ? p : p.until(last));
+        // it leaves today unless the person gives another last day under the choice
+        kept.add(p.until(p.from != null && p.from!.isAfter(today) ? p.from : today));
       }
     }
     final start = fields.lease?.startsOn;
@@ -94,19 +94,8 @@ class LeasePlacesFields extends ConsumerWidget {
       );
     }
     fields.places = kept;
-    if (context.mounted) TaskSession.maybeOf(context)?.markChanged();
-    onChanged();
-  }
-
-  /// Asks for the last day [place] is covered; null when the person leaves it as it is.
-  Future<DateTime?> _askLastDay(BuildContext context, LeasePlace place, DateTime today) {
-    final first = place.from ?? today;
-    return showAppDatePicker(
-      context: context,
-      initialDate: first.isAfter(today) ? first : today,
-      firstDate: first,
-      lastDate: DateTime(today.year + 40),
-    );
+    TaskSession.maybeOf(context)?.markChanged();
+    onChoice();
   }
 
   @override
@@ -128,17 +117,31 @@ class LeasePlacesFields extends ConsumerWidget {
           chosen: [for (final p in fields.places) if (p.to == null) p.ref],
           insideChosen: false,
           problemKey: leasePlacesField,
-          onChanged: (chosen) async {
+          onChanged: (chosen) {
             final plan = ProviderScope.containerOf(context, listen: false).read(planPlacesProvider).value;
-            if (plan != null) await _ticked(context, today, plan, chosen);
+            if (plan != null) _ticked(context, today, plan, chosen);
           },
         ),
         const FormGap.small(),
         if (fields.places.isEmpty) Text(l10n.leaseNoPlaces, key: const ValueKey('lease-no-places'), style: small),
         if (_running)
           for (final p in fields.places)
-            if (leasePlaceDays(context, p, fields.lease!.startsOn) case final days?)
+            if (_placeDays(context, p, fields.lease!.startsOn) case final days?)
               Text(l10n.leasePlaceLine(_nameOf(l10n, p), days), key: ValueKey('lease-place-days-${p.id}'), style: small),
+        if (_running)
+          for (final (n, p) in fields.places.indexed)
+            if (p.to case final to? when !to.isBefore(today))
+              LeaseDateButton(
+                fieldKey: 'lease-place-last-${p.id}',
+                label: l10n.leasePlaceLastDay(_nameOf(l10n, p)),
+                value: to,
+                first: p.from ?? today,
+                last: DateTime(today.year + 40),
+                onPicked: (d) {
+                  fields.places = [...fields.places]..[n] = p.until(d);
+                  onChoice();
+                },
+              ),
         if (old.isNotEmpty) Text(l10n.leaseOldLevels(old), key: const ValueKey('lease-levels'), style: small),
       ],
     );
@@ -164,7 +167,7 @@ class LeasePlaceLines extends StatelessWidget {
         if (lease.places.isEmpty) Text(l10n.leaseNoPlaces, key: ValueKey('lease-no-places-${lease.id}')),
         for (final p in lease.places)
           Text(
-            switch (leasePlaceDays(context, p, lease.startsOn)) {
+            switch (_placeDays(context, p, lease.startsOn)) {
               final days? => l10n.leasePlaceLine(_nameOf(l10n, p), days),
               null => _nameOf(l10n, p),
             },

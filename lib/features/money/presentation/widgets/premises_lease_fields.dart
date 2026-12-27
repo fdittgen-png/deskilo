@@ -13,7 +13,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -109,13 +108,13 @@ void _daysChanged(BuildContext context) {
 
 /// The lessor, the premises and the terms of the contract. A running lease keeps its lessor.
 class LeasePremisesFields extends ConsumerWidget {
-  const LeasePremisesFields({required this.fields, required this.workspaceId, required this.onChanged, super.key});
+  const LeasePremisesFields({required this.fields, required this.workspaceId, required this.onChoice, super.key});
 
   final LeaseFormFields fields;
   final String workspaceId;
 
   /// Called after a choice, for the form to draw itself again.
-  final VoidCallback onChanged;
+  final VoidCallback onChoice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -124,7 +123,7 @@ class LeasePremisesFields extends ConsumerWidget {
     // an unread list of suppliers is not "no supplier yet"
     final standIn = ReadsAnswer.of([suppliers]).standIn(onRetry: () => ref.invalidate(suppliersProvider(workspaceId)));
     if (standIn != null) return standIn;
-    final now = ref.read(clockProvider).now();
+    final today = ref.read(businessDayProvider);
     final running = fields.lease != null && fields.lease!.status != LeaseStatus.draft;
     final folded = FormErrorsScope.maybeOf(context)?.errors[LeaseProblem.area.field] != null;
     return Column(
@@ -144,7 +143,7 @@ class LeasePremisesFields extends ConsumerWidget {
               : (v) {
                   TaskSession.maybeOf(context)?.markChanged();
                   fields.supplierId = v;
-                  onChanged();
+                  onChoice();
                 },
         ),
         if (suppliers.requireValue.isEmpty)
@@ -166,14 +165,14 @@ class LeasePremisesFields extends ConsumerWidget {
           fieldKey: 'lease-until',
           label: l10n.leaseFieldFixedUntil,
           value: fields.fixedUntil,
-          first: fields.startsOn ?? DateTime(now.year - 30),
-          last: DateTime(now.year + 40),
+          first: fields.startsOn ?? DateTime(today.year - 30),
+          last: DateTime(today.year + 40),
           // without a start the range begins decades back; with one the lease's own start is the nearest day
-          opensAt: fields.startsOn ?? ref.read(businessDayProvider),
+          opensAt: fields.startsOn ?? today,
           onPicked: (d) {
             fields.fixedUntil = d;
             _daysChanged(context);
-            onChanged();
+            onChoice();
           },
         ),
         FieldProblem(fieldKey: LeaseProblem.endsBeforeStart.field),
@@ -184,6 +183,7 @@ class LeasePremisesFields extends ConsumerWidget {
           controller: fields.months,
           label: l10n.leaseFieldNoticeMonths,
           keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         const FormGap(),
         AppTextField(
@@ -192,6 +192,7 @@ class LeasePremisesFields extends ConsumerWidget {
           controller: fields.deposit,
           label: l10n.leaseFieldDeposit,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
         ),
         ExpansionTile(
           // a problem inside opens it
@@ -257,17 +258,17 @@ class _LeaseReferences extends ConsumerWidget {
 
 /// The day a lease starts, its first amount and how often that is paid, with the first periods it comes to.
 class LeaseStartFields extends ConsumerWidget {
-  const LeaseStartFields({required this.fields, required this.currencyCode, required this.onChanged, super.key});
+  const LeaseStartFields({required this.fields, required this.currencyCode, required this.onChoice, super.key});
 
   final LeaseFormFields fields;
   final String currencyCode;
-  final VoidCallback onChanged;
+  final VoidCallback onChoice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final now = ref.read(clockProvider).now();
+    final today = ref.read(businessDayProvider);
     final entries = fields.read(format);
     final days = format.dates(DateShape.date);
     return Column(
@@ -277,13 +278,13 @@ class LeaseStartFields extends ConsumerWidget {
           fieldKey: 'lease-starts',
           label: l10n.leaseFieldStarts,
           value: fields.startsOn,
-          first: DateTime(now.year - 30),
-          last: DateTime(now.year + 30),
-          opensAt: ref.read(businessDayProvider),
+          first: DateTime(today.year - 30),
+          last: DateTime(today.year + 30),
+          opensAt: today,
           onPicked: (d) {
             fields.startsOn = d;
             _daysChanged(context);
-            onChanged();
+            onChoice();
           },
         ),
         FieldProblem(fieldKey: LeaseProblem.noStart.field),
@@ -295,6 +296,7 @@ class LeaseStartFields extends ConsumerWidget {
           controller: fields.amount,
           label: l10n.leaseFirstAmount,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
         ),
         const FormGap(),
         AppDropdownField<int>(
@@ -305,7 +307,7 @@ class LeaseStartFields extends ConsumerWidget {
           onChanged: (v) {
             TaskSession.maybeOf(context)?.markChanged();
             fields.everyMonths = v ?? fields.everyMonths;
-            onChanged();
+            onChoice();
           },
         ),
         if ((entries.startsOn, entries.amountCents) case (final start?, final cents?) when cents > 0) ...[

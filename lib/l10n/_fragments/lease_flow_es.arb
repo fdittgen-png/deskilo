@@ -7,7 +7,6 @@
   "leaseFirstPeriods": "Los primeros periodos",
   "leasePeriodLine": "Del {from} al {to}: {amount}",
   "leaseActivate": "Activar el contrato",
-  "leaseSaveDraft": "Guardar borrador",
   "leaseContinue": "Continuar el borrador",
   "leaseDraftSaved": "El borrador está guardado.",
   "leaseRuns": "El contrato está en vigor.",
@@ -34,5 +33,7 @@
   "leasePlaceCoveredUntil": "{name} está incluido en el contrato «{lease}» del {from} al {to}.",
   "leasePlaceBeforeStart": "{name} no puede estar incluido antes de que empiece el contrato, el {date}.",
   "leasePlaceBeforeFrom": "El último día de {name} es anterior al primero, el {date}.",
-  "leasePlaceUnknown": "Un lugar elegido ya no está en el plano. Elija de nuevo los lugares."
+  "leasePlaceUnknown": "Un lugar elegido ya no está en el plano. Elija de nuevo los lugares.",
+  "leaseAmountNotAdded": "El primer importe no se ha añadido. Inténtelo de nuevo en un momento.",
+  "leasePlaceLastDay": "Último día de {place}"
 }

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../features/money/domain/lease_places.dart';
 import '../../../features/money/domain/premises_lease.dart';
 import '../../codes/dk_code.dart';
 import '../../places/plan_places.dart';
@@ -134,7 +133,10 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     final l = _current(id, draft.revision);
     if (l.terminated) throw StateError('a terminated lease is not edited');
     if (draft.first != null && l.status != LeaseStatus.draft) {
-      throw demoRefused(DkCode.dkg11, 'a lease that runs has its amounts as terms', {'field': 'first_amount_cents', 'reason': 'not_draft'});
+      throw demoRefused(DkCode.dkg11, 'a lease that runs has its amounts as terms', {
+        'field': 'first_amount_cents',
+        'reason': 'not_draft',
+      });
     }
     final places = _placesOf(draft, l);
     _checkCovered(places, id: l.id);
@@ -243,7 +245,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
   void _checkOwn(List<LeasePlace> places) {
     for (final (n, a) in places.indexed) {
       final b = places.indexed
-          .where((other) => other.$1 != n && _within(a, other.$2) && _bothCovered(a, other.$2.from, other.$2.to) != null)
+          .where((o) => o.$1 != n && _within(a, o.$2) && _bothCovered(a, o.$2.from, o.$2.to) != null)
           .firstOrNull
           ?.$2;
       if (b == null) continue;

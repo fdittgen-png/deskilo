@@ -19,7 +19,7 @@ class LeasePlace {
       kind: r.string('kind'),
       id: r.string('id'),
       name: r.stringOr('name'),
-      path: [for (final part in r.json['path'] as List? ?? const []) '$part'],
+      path: [for (final part in r.listOrAbsent('path')) '$part'],
       from: DateTime.tryParse(r.stringOr('from')),
       to: DateTime.tryParse(r.stringOr('to')),
     );

@@ -7,7 +7,6 @@
   "leaseFirstPeriods": "Die ersten Zeiträume",
   "leasePeriodLine": "{from} bis {to}: {amount}",
   "leaseActivate": "Mietvertrag aktivieren",
-  "leaseSaveDraft": "Entwurf speichern",
   "leaseContinue": "Entwurf fortsetzen",
   "leaseDraftSaved": "Der Entwurf ist gespeichert.",
   "leaseRuns": "Der Mietvertrag läuft.",
@@ -34,5 +33,7 @@
   "leasePlaceCoveredUntil": "{name} gehört von {from} bis {to} zum Mietvertrag „{lease}“.",
   "leasePlaceBeforeStart": "{name} kann nicht vor dem Beginn des Mietvertrags am {date} dazugehören.",
   "leasePlaceBeforeFrom": "Der letzte Tag von {name} liegt vor dem ersten Tag, dem {date}.",
-  "leasePlaceUnknown": "Ein gewählter Ort ist nicht mehr im Plan. Wählen Sie die Orte neu."
+  "leasePlaceUnknown": "Ein gewählter Ort ist nicht mehr im Plan. Wählen Sie die Orte neu.",
+  "leaseAmountNotAdded": "Der erste Betrag wurde nicht hinzugefügt. Versuchen Sie es gleich noch einmal.",
+  "leasePlaceLastDay": "Letzter Tag von {place}"
 }

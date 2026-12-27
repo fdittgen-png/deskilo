@@ -66,9 +66,9 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
       action: () => writeNeeding(ref, NeededFunction.expenses, () async {
         try {
           await _sending.save(entries.draft(_sending.lease));
-        } on Object catch (e) {
+        } on Object catch (e, st) {
           refused = leasePlaceRefused(e);
-          rethrow;
+          Error.throwWithStackTrace(e, st);
         }
       }),
     );
@@ -89,9 +89,9 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            LeasePremisesFields(fields: _fields, workspaceId: widget.workspaceId, onChanged: () => setState(() {})),
+            LeasePremisesFields(fields: _fields, workspaceId: widget.workspaceId, onChoice: () => setState(() {})),
             const FormGap.large(),
-            LeasePlacesFields(fields: _fields, onChanged: () => setState(() {})),
+            LeasePlacesFields(fields: _fields, onChoice: () => setState(() {})),
           ],
         ),
         actions: [

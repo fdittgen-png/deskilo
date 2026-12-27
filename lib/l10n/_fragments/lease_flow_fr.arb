@@ -7,7 +7,6 @@
   "leaseFirstPeriods": "Les premières périodes",
   "leasePeriodLine": "Du {from} au {to} : {amount}",
   "leaseActivate": "Activer le bail",
-  "leaseSaveDraft": "Enregistrer le brouillon",
   "leaseContinue": "Continuer le brouillon",
   "leaseDraftSaved": "Le brouillon est enregistré.",
   "leaseRuns": "Le bail est en cours.",
@@ -34,5 +33,7 @@
   "leasePlaceCoveredUntil": "{name} est couvert par le bail « {lease} » du {from} au {to}.",
   "leasePlaceBeforeStart": "{name} ne peut pas être couvert avant le début du bail, le {date}.",
   "leasePlaceBeforeFrom": "Le dernier jour de {name} précède son premier jour, le {date}.",
-  "leasePlaceUnknown": "Un lieu choisi n’est plus sur le plan. Choisissez à nouveau les lieux."
+  "leasePlaceUnknown": "Un lieu choisi n’est plus sur le plan. Choisissez à nouveau les lieux.",
+  "leaseAmountNotAdded": "Le premier montant n’a pas été ajouté. Réessayez dans un instant.",
+  "leasePlaceLastDay": "Dernier jour de {place}"
 }
