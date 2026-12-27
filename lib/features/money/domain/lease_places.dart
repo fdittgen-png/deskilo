@@ -50,6 +50,9 @@ class LeasePlace {
   /// This place covered until [day].
   LeasePlace until(DateTime? day) => LeasePlace(kind: kind, id: id, name: name, path: path, from: from, to: day);
 
+  /// This place covered from the start of its lease, whatever day that will be.
+  LeasePlace fromTheStart() => LeasePlace(kind: kind, id: id, name: name, path: path, to: to);
+
   /// What a save sends of it.
   Map<String, Object?> toPayload() => {
     'kind': kind,

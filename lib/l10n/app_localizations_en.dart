@@ -31790,6 +31790,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lateDepositsTitle => 'Deposits paid after their hold ended';
 
   @override
+  String get leaseActivate => 'Activate lease';
+
+  @override
   String get leaseAdd => 'Add a lease';
 
   @override
@@ -31820,6 +31823,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The rent the lease expects each month and the bills that replaced it. A bill allocated to a month replaces its expectation; it never adds a second cost.';
 
   @override
+  String get leaseContinue => 'Continue the draft';
+
+  @override
   String leaseDeposit(String amount) {
     return 'Deposit $amount';
   }
@@ -31828,6 +31834,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String leaseDepositBack(String amount) {
     return 'Deposit due back: $amount';
   }
+
+  @override
+  String get leaseDraftSaved => 'The draft is saved.';
 
   @override
   String get leaseEmpty => 'No lease recorded.';
@@ -31875,6 +31884,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaseFieldStarts => 'Starts on';
+
+  @override
+  String get leaseFirstAmount => 'First amount';
+
+  @override
+  String get leaseFirstPeriods => 'The first periods';
 
   @override
   String leaseFixedUntil(String date) {
@@ -31990,7 +32005,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaseMatchWasReversed => 'Reversed';
 
   @override
+  String get leaseMoreFields => 'Area and indexation';
+
+  @override
   String get leaseNeedSupplier => 'Record the lessor as a supplier first.';
+
+  @override
+  String get leaseNoPlaces => 'No places named yet.';
 
   @override
   String leaseNoticeDeadline(String date) {
@@ -32037,6 +32058,109 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String leaseOldLevels(String text) {
+    return 'Written earlier: $text';
+  }
+
+  @override
+  String leasePeriodLine(String from, String to, String amount) {
+    return '$from to $to: $amount';
+  }
+
+  @override
+  String leasePlaceBeforeFrom(String name, String date) {
+    return 'The last day of $name is before its first day, $date.';
+  }
+
+  @override
+  String leasePlaceBeforeStart(String name, String date) {
+    return '$name cannot be covered before the lease starts on $date.';
+  }
+
+  @override
+  String leasePlaceCovered(String name, String lease, String from) {
+    return '$name is covered by the lease “$lease” from $from on.';
+  }
+
+  @override
+  String leasePlaceCoveredUntil(
+    String name,
+    String lease,
+    String from,
+    String to,
+  ) {
+    return '$name is covered by the lease “$lease” from $from to $to.';
+  }
+
+  @override
+  String leasePlaceFrom(String from) {
+    return 'from $from';
+  }
+
+  @override
+  String leasePlaceFromTo(String from, String to) {
+    return 'from $from to $to';
+  }
+
+  @override
+  String get leasePlaceGone => 'A place that is no longer on the plan';
+
+  @override
+  String leasePlaceLine(String place, String days) {
+    return '$place, $days';
+  }
+
+  @override
+  String leasePlacePartOf(String name, String other) {
+    return '$name is part of $other. Choose one of the two.';
+  }
+
+  @override
+  String leasePlaceTwice(String name) {
+    return '$name is named twice for the same days.';
+  }
+
+  @override
+  String get leasePlaceUnknown =>
+      'A chosen place is no longer on the plan. Choose the places again.';
+
+  @override
+  String leasePlaceUntil(String to) {
+    return 'until $to';
+  }
+
+  @override
+  String get leasePlacesLabel => 'Places it covers';
+
+  @override
+  String get leaseProblemAmount => 'Enter an amount above zero.';
+
+  @override
+  String get leaseProblemArea =>
+      'Enter the area as a number, or leave it empty.';
+
+  @override
+  String get leaseProblemDeposit =>
+      'Enter the deposit as an amount, or leave it empty.';
+
+  @override
+  String get leaseProblemEndsBeforeStart =>
+      'The fixed term ends before the lease starts. Change one of the two days.';
+
+  @override
+  String get leaseProblemLessor => 'Choose the lessor.';
+
+  @override
+  String get leaseProblemMonths =>
+      'Enter the months as a whole number, 0 for none.';
+
+  @override
+  String get leaseProblemPremises => 'Name the premises.';
+
+  @override
+  String get leaseProblemStart => 'Choose the day the lease starts.';
+
+  @override
   String get leaseRefDocument => 'A contract document is attached';
 
   @override
@@ -32054,7 +32178,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'It was not saved. Check the lessor, the dates and that the lease is not already terminated.';
 
   @override
+  String get leaseRuns => 'The lease is running.';
+
+  @override
+  String get leaseSaveDraft => 'Save draft';
+
+  @override
   String get leaseSaved => 'Saved';
+
+  @override
+  String get leaseSavedNotRunning =>
+      'The lease is saved as a draft. It is not running yet.';
 
   @override
   String get leaseSettle => 'Settle charges';
@@ -32121,6 +32255,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaseStatusNotice => 'Notice given';
+
+  @override
+  String get leaseStepPlaces => 'What it covers';
+
+  @override
+  String get leaseStepPremises => 'The premises';
+
+  @override
+  String get leaseStepStart => 'Start and rent';
 
   @override
   String get leaseTermAmount => 'Amount';

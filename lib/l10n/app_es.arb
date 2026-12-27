@@ -17029,6 +17029,7 @@
   "lateDepositSettled": "Anotado",
   "lateDepositsIntro": "Estas citas no se mantuvieron: el dinero sigue siendo un crédito del cliente hasta que indique si se reembolsó o se mantiene como crédito.",
   "lateDepositsTitle": "Anticipos pagados tras terminar su reserva",
+  "leaseActivate": "Activar el contrato",
   "leaseAdd": "Añadir un contrato",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -17073,6 +17074,7 @@
   "@leaseCommitmentsIntro": {
     "description": "#2575 commitment matching"
   },
+  "leaseContinue": "Continuar el borrador",
   "leaseDeposit": "Fianza {amount}",
   "@leaseDeposit": {
     "description": "#2569 premises lease",
@@ -17091,6 +17093,7 @@
       }
     }
   },
+  "leaseDraftSaved": "El borrador está guardado.",
   "leaseEmpty": "Ningún contrato registrado.",
   "@leaseEmpty": {
     "description": "#2569 premises lease"
@@ -17159,6 +17162,8 @@
   "@leaseFieldStarts": {
     "description": "#2569 premises lease"
   },
+  "leaseFirstAmount": "Primer importe",
+  "leaseFirstPeriods": "Los primeros periodos",
   "leaseFixedUntil": "Fijo hasta el {date}",
   "@leaseFixedUntil": {
     "description": "#2569 premises lease",
@@ -17321,10 +17326,12 @@
   "@leaseMatchWasReversed": {
     "description": "#2575 commitment matching"
   },
+  "leaseMoreFields": "Superficie e indexación",
   "leaseNeedSupplier": "Registre primero al arrendador como proveedor.",
   "@leaseNeedSupplier": {
     "description": "#2569 premises lease"
   },
+  "leaseNoPlaces": "Todavía no se ha indicado ningún lugar.",
   "leaseNoticeDeadline": "Preaviso antes del {date}",
   "@leaseNoticeDeadline": {
     "description": "#2569 premises lease",
@@ -17375,6 +17382,29 @@
       }
     }
   },
+  "leaseOldLevels": "Anotado antes: {text}",
+  "leasePeriodLine": "Del {from} al {to}: {amount}",
+  "leasePlaceBeforeFrom": "El último día de {name} es anterior al primero, el {date}.",
+  "leasePlaceBeforeStart": "{name} no puede estar incluido antes de que empiece el contrato, el {date}.",
+  "leasePlaceCovered": "{name} está incluido en el contrato «{lease}» desde el {from}.",
+  "leasePlaceCoveredUntil": "{name} está incluido en el contrato «{lease}» del {from} al {to}.",
+  "leasePlaceFrom": "desde el {from}",
+  "leasePlaceFromTo": "del {from} al {to}",
+  "leasePlaceGone": "Un lugar que ya no está en el plano",
+  "leasePlaceLine": "{place}, {days}",
+  "leasePlacePartOf": "{name} forma parte de {other}. Elija uno de los dos.",
+  "leasePlaceTwice": "{name} aparece dos veces para los mismos días.",
+  "leasePlaceUnknown": "Un lugar elegido ya no está en el plano. Elija de nuevo los lugares.",
+  "leasePlaceUntil": "hasta el {to}",
+  "leasePlacesLabel": "Lugares incluidos",
+  "leaseProblemAmount": "Indique un importe mayor que cero.",
+  "leaseProblemArea": "Indique la superficie con un número o deje el campo vacío.",
+  "leaseProblemDeposit": "Indique la fianza como importe o deje el campo vacío.",
+  "leaseProblemEndsBeforeStart": "El plazo fijo termina antes de que empiece el contrato. Cambie una de las dos fechas.",
+  "leaseProblemLessor": "Elija el arrendador.",
+  "leaseProblemMonths": "Indique los meses con un número entero, 0 si no hay.",
+  "leaseProblemPremises": "Indique los locales.",
+  "leaseProblemStart": "Elija el día en que empieza el contrato.",
   "leaseRefDocument": "Hay un documento de contrato adjunto",
   "@leaseRefDocument": {
     "description": "#4498 what a lease holds and a save keeps"
@@ -17401,10 +17431,13 @@
   "@leaseRefused": {
     "description": "#2569 premises lease"
   },
+  "leaseRuns": "El contrato está en vigor.",
+  "leaseSaveDraft": "Guardar borrador",
   "leaseSaved": "Guardado",
   "@leaseSaved": {
     "description": "#2569 premises lease"
   },
+  "leaseSavedNotRunning": "El contrato está guardado como borrador. Todavía no está en vigor.",
   "leaseSettle": "Liquidar gastos",
   "@leaseSettle": {
     "description": "#2569 premises lease"
@@ -17511,6 +17544,9 @@
   "@leaseStatusNotice": {
     "description": "#2569 premises lease"
   },
+  "leaseStepPlaces": "Qué incluye",
+  "leaseStepPremises": "Los locales",
+  "leaseStepStart": "Inicio y alquiler",
   "leaseTermAmount": "Importe",
   "@leaseTermAmount": {
     "description": "#2569 premises lease"

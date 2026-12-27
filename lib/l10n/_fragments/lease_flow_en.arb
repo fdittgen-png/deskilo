@@ -1,0 +1,242 @@
+{
+  "leaseStepPremises": "The premises",
+  "@leaseStepPremises": {
+    "description": "Recording and showing a premises lease: \"The premises\""
+  },
+  "leaseStepPlaces": "What it covers",
+  "@leaseStepPlaces": {
+    "description": "Recording and showing a premises lease: \"What it covers\""
+  },
+  "leaseStepStart": "Start and rent",
+  "@leaseStepStart": {
+    "description": "Recording and showing a premises lease: \"Start and rent\""
+  },
+  "leaseMoreFields": "Area and indexation",
+  "@leaseMoreFields": {
+    "description": "Recording and showing a premises lease: \"Area and indexation\""
+  },
+  "leaseFirstAmount": "First amount",
+  "@leaseFirstAmount": {
+    "description": "Recording and showing a premises lease: \"First amount\""
+  },
+  "leaseFirstPeriods": "The first periods",
+  "@leaseFirstPeriods": {
+    "description": "Recording and showing a premises lease: \"The first periods\""
+  },
+  "leasePeriodLine": "{from} to {to}: {amount}",
+  "@leasePeriodLine": {
+    "description": "Recording and showing a premises lease: \"{from} to {to}: {amount}\"",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseActivate": "Activate lease",
+  "@leaseActivate": {
+    "description": "Recording and showing a premises lease: \"Activate lease\""
+  },
+  "leaseSaveDraft": "Save draft",
+  "@leaseSaveDraft": {
+    "description": "Recording and showing a premises lease: \"Save draft\""
+  },
+  "leaseContinue": "Continue the draft",
+  "@leaseContinue": {
+    "description": "Recording and showing a premises lease: \"Continue the draft\""
+  },
+  "leaseDraftSaved": "The draft is saved.",
+  "@leaseDraftSaved": {
+    "description": "Recording and showing a premises lease: \"The draft is saved.\""
+  },
+  "leaseRuns": "The lease is running.",
+  "@leaseRuns": {
+    "description": "Recording and showing a premises lease: \"The lease is running.\""
+  },
+  "leaseSavedNotRunning": "The lease is saved as a draft. It is not running yet.",
+  "@leaseSavedNotRunning": {
+    "description": "Recording and showing a premises lease: \"The lease is saved as a draft. It is not running yet.\""
+  },
+  "leaseProblemLessor": "Choose the lessor.",
+  "@leaseProblemLessor": {
+    "description": "Recording and showing a premises lease: \"Choose the lessor.\""
+  },
+  "leaseProblemPremises": "Name the premises.",
+  "@leaseProblemPremises": {
+    "description": "Recording and showing a premises lease: \"Name the premises.\""
+  },
+  "leaseProblemMonths": "Enter the months as a whole number, 0 for none.",
+  "@leaseProblemMonths": {
+    "description": "Recording and showing a premises lease: \"Enter the months as a whole number, 0 for none.\""
+  },
+  "leaseProblemDeposit": "Enter the deposit as an amount, or leave it empty.",
+  "@leaseProblemDeposit": {
+    "description": "Recording and showing a premises lease: \"Enter the deposit as an amount, or leave it empty.\""
+  },
+  "leaseProblemArea": "Enter the area as a number, or leave it empty.",
+  "@leaseProblemArea": {
+    "description": "Recording and showing a premises lease: \"Enter the area as a number, or leave it empty.\""
+  },
+  "leaseProblemStart": "Choose the day the lease starts.",
+  "@leaseProblemStart": {
+    "description": "Recording and showing a premises lease: \"Choose the day the lease starts.\""
+  },
+  "leaseProblemEndsBeforeStart": "The fixed term ends before the lease starts. Change one of the two days.",
+  "@leaseProblemEndsBeforeStart": {
+    "description": "Recording and showing a premises lease: \"The fixed term ends before the lease starts. Change one of the two days.\""
+  },
+  "leaseProblemAmount": "Enter an amount above zero.",
+  "@leaseProblemAmount": {
+    "description": "Recording and showing a premises lease: \"Enter an amount above zero.\""
+  },
+  "leasePlacesLabel": "Places it covers",
+  "@leasePlacesLabel": {
+    "description": "Recording and showing a premises lease: \"Places it covers\""
+  },
+  "leaseNoPlaces": "No places named yet.",
+  "@leaseNoPlaces": {
+    "description": "Recording and showing a premises lease: \"No places named yet.\""
+  },
+  "leasePlaceGone": "A place that is no longer on the plan",
+  "@leasePlaceGone": {
+    "description": "Recording and showing a premises lease: \"A place that is no longer on the plan\""
+  },
+  "leasePlaceFrom": "from {from}",
+  "@leasePlaceFrom": {
+    "description": "Recording and showing a premises lease: \"from {from}\"",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceUntil": "until {to}",
+  "@leasePlaceUntil": {
+    "description": "Recording and showing a premises lease: \"until {to}\"",
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceFromTo": "from {from} to {to}",
+  "@leasePlaceFromTo": {
+    "description": "Recording and showing a premises lease: \"from {from} to {to}\"",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceLine": "{place}, {days}",
+  "@leasePlaceLine": {
+    "description": "Recording and showing a premises lease: \"{place}, {days}\"",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseOldLevels": "Written earlier: {text}",
+  "@leaseOldLevels": {
+    "description": "Recording and showing a premises lease: \"Written earlier: {text}\"",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlacePartOf": "{name} is part of {other}. Choose one of the two.",
+  "@leasePlacePartOf": {
+    "description": "Recording and showing a premises lease: \"{name} is part of {other}. Choose one of the two.\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceTwice": "{name} is named twice for the same days.",
+  "@leasePlaceTwice": {
+    "description": "Recording and showing a premises lease: \"{name} is named twice for the same days.\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceCovered": "{name} is covered by the lease “{lease}” from {from} on.",
+  "@leasePlaceCovered": {
+    "description": "Recording and showing a premises lease: \"{name} is covered by the lease “{lease}” from {from} on.\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lease": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceCoveredUntil": "{name} is covered by the lease “{lease}” from {from} to {to}.",
+  "@leasePlaceCoveredUntil": {
+    "description": "Recording and showing a premises lease: \"{name} is covered by the lease “{lease}” from {from} to {to}.\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "lease": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceBeforeStart": "{name} cannot be covered before the lease starts on {date}.",
+  "@leasePlaceBeforeStart": {
+    "description": "Recording and showing a premises lease: \"{name} cannot be covered before the lease starts on {date}.\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceBeforeFrom": "The last day of {name} is before its first day, {date}.",
+  "@leasePlaceBeforeFrom": {
+    "description": "Recording and showing a premises lease: \"The last day of {name} is before its first day, {date}.\"",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "leasePlaceUnknown": "A chosen place is no longer on the plan. Choose the places again.",
+  "@leasePlaceUnknown": {
+    "description": "Recording and showing a premises lease: \"A chosen place is no longer on the plan. Choose the places again.\""
+  }
+}

@@ -48586,6 +48586,12 @@ abstract class AppLocalizations {
   /// **'Deposits paid after their hold ended'**
   String get lateDepositsTitle;
 
+  /// Recording and showing a premises lease: "Activate lease"
+  ///
+  /// In en, this message translates to:
+  /// **'Activate lease'**
+  String get leaseActivate;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
@@ -48640,6 +48646,12 @@ abstract class AppLocalizations {
   /// **'The rent the lease expects each month and the bills that replaced it. A bill allocated to a month replaces its expectation; it never adds a second cost.'**
   String get leaseCommitmentsIntro;
 
+  /// Recording and showing a premises lease: "Continue the draft"
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the draft'**
+  String get leaseContinue;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
@@ -48651,6 +48663,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deposit due back: {amount}'**
   String leaseDepositBack(String amount);
+
+  /// Recording and showing a premises lease: "The draft is saved."
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is saved.'**
+  String get leaseDraftSaved;
 
   /// #2569 premises lease
   ///
@@ -48741,6 +48759,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starts on'**
   String get leaseFieldStarts;
+
+  /// Recording and showing a premises lease: "First amount"
+  ///
+  /// In en, this message translates to:
+  /// **'First amount'**
+  String get leaseFirstAmount;
+
+  /// Recording and showing a premises lease: "The first periods"
+  ///
+  /// In en, this message translates to:
+  /// **'The first periods'**
+  String get leaseFirstPeriods;
 
   /// #2569 premises lease
   ///
@@ -48928,11 +48958,23 @@ abstract class AppLocalizations {
   /// **'Reversed'**
   String get leaseMatchWasReversed;
 
+  /// Recording and showing a premises lease: "Area and indexation"
+  ///
+  /// In en, this message translates to:
+  /// **'Area and indexation'**
+  String get leaseMoreFields;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
   /// **'Record the lessor as a supplier first.'**
   String get leaseNeedSupplier;
+
+  /// Recording and showing a premises lease: "No places named yet."
+  ///
+  /// In en, this message translates to:
+  /// **'No places named yet.'**
+  String get leaseNoPlaces;
 
   /// #2569 premises lease
   ///
@@ -48994,6 +49036,149 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 occurrence was already presented for a date after the end.} other{{count} occurrences were already presented for a date after the end.}}'**
   String leaseOccurrencesAfter(int count);
 
+  /// Recording and showing a premises lease: "Written earlier: {text}"
+  ///
+  /// In en, this message translates to:
+  /// **'Written earlier: {text}'**
+  String leaseOldLevels(String text);
+
+  /// Recording and showing a premises lease: "{from} to {to}: {amount}"
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}: {amount}'**
+  String leasePeriodLine(String from, String to, String amount);
+
+  /// Recording and showing a premises lease: "The last day of {name} is before its first day, {date}."
+  ///
+  /// In en, this message translates to:
+  /// **'The last day of {name} is before its first day, {date}.'**
+  String leasePlaceBeforeFrom(String name, String date);
+
+  /// Recording and showing a premises lease: "{name} cannot be covered before the lease starts on {date}."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot be covered before the lease starts on {date}.'**
+  String leasePlaceBeforeStart(String name, String date);
+
+  /// Recording and showing a premises lease: "{name} is covered by the lease “{lease}” from {from} on."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is covered by the lease “{lease}” from {from} on.'**
+  String leasePlaceCovered(String name, String lease, String from);
+
+  /// Recording and showing a premises lease: "{name} is covered by the lease “{lease}” from {from} to {to}."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is covered by the lease “{lease}” from {from} to {to}.'**
+  String leasePlaceCoveredUntil(
+    String name,
+    String lease,
+    String from,
+    String to,
+  );
+
+  /// Recording and showing a premises lease: "from {from}"
+  ///
+  /// In en, this message translates to:
+  /// **'from {from}'**
+  String leasePlaceFrom(String from);
+
+  /// Recording and showing a premises lease: "from {from} to {to}"
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String leasePlaceFromTo(String from, String to);
+
+  /// Recording and showing a premises lease: "A place that is no longer on the plan"
+  ///
+  /// In en, this message translates to:
+  /// **'A place that is no longer on the plan'**
+  String get leasePlaceGone;
+
+  /// Recording and showing a premises lease: "{place}, {days}"
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, {days}'**
+  String leasePlaceLine(String place, String days);
+
+  /// Recording and showing a premises lease: "{name} is part of {other}. Choose one of the two."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is part of {other}. Choose one of the two.'**
+  String leasePlacePartOf(String name, String other);
+
+  /// Recording and showing a premises lease: "{name} is named twice for the same days."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is named twice for the same days.'**
+  String leasePlaceTwice(String name);
+
+  /// Recording and showing a premises lease: "A chosen place is no longer on the plan. Choose the places again."
+  ///
+  /// In en, this message translates to:
+  /// **'A chosen place is no longer on the plan. Choose the places again.'**
+  String get leasePlaceUnknown;
+
+  /// Recording and showing a premises lease: "until {to}"
+  ///
+  /// In en, this message translates to:
+  /// **'until {to}'**
+  String leasePlaceUntil(String to);
+
+  /// Recording and showing a premises lease: "Places it covers"
+  ///
+  /// In en, this message translates to:
+  /// **'Places it covers'**
+  String get leasePlacesLabel;
+
+  /// Recording and showing a premises lease: "Enter an amount above zero."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero.'**
+  String get leaseProblemAmount;
+
+  /// Recording and showing a premises lease: "Enter the area as a number, or leave it empty."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the area as a number, or leave it empty.'**
+  String get leaseProblemArea;
+
+  /// Recording and showing a premises lease: "Enter the deposit as an amount, or leave it empty."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the deposit as an amount, or leave it empty.'**
+  String get leaseProblemDeposit;
+
+  /// Recording and showing a premises lease: "The fixed term ends before the lease starts. Change one of the two days."
+  ///
+  /// In en, this message translates to:
+  /// **'The fixed term ends before the lease starts. Change one of the two days.'**
+  String get leaseProblemEndsBeforeStart;
+
+  /// Recording and showing a premises lease: "Choose the lessor."
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the lessor.'**
+  String get leaseProblemLessor;
+
+  /// Recording and showing a premises lease: "Enter the months as a whole number, 0 for none."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the months as a whole number, 0 for none.'**
+  String get leaseProblemMonths;
+
+  /// Recording and showing a premises lease: "Name the premises."
+  ///
+  /// In en, this message translates to:
+  /// **'Name the premises.'**
+  String get leaseProblemPremises;
+
+  /// Recording and showing a premises lease: "Choose the day the lease starts."
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day the lease starts.'**
+  String get leaseProblemStart;
+
   /// #4498 what a lease holds and a save keeps
   ///
   /// In en, this message translates to:
@@ -49018,11 +49203,29 @@ abstract class AppLocalizations {
   /// **'It was not saved. Check the lessor, the dates and that the lease is not already terminated.'**
   String get leaseRefused;
 
+  /// Recording and showing a premises lease: "The lease is running."
+  ///
+  /// In en, this message translates to:
+  /// **'The lease is running.'**
+  String get leaseRuns;
+
+  /// Recording and showing a premises lease: "Save draft"
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get leaseSaveDraft;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
   /// **'Saved'**
   String get leaseSaved;
+
+  /// Recording and showing a premises lease: "The lease is saved as a draft. It is not running yet."
+  ///
+  /// In en, this message translates to:
+  /// **'The lease is saved as a draft. It is not running yet.'**
+  String get leaseSavedNotRunning;
 
   /// #2569 premises lease
   ///
@@ -49125,6 +49328,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notice given'**
   String get leaseStatusNotice;
+
+  /// Recording and showing a premises lease: "What it covers"
+  ///
+  /// In en, this message translates to:
+  /// **'What it covers'**
+  String get leaseStepPlaces;
+
+  /// Recording and showing a premises lease: "The premises"
+  ///
+  /// In en, this message translates to:
+  /// **'The premises'**
+  String get leaseStepPremises;
+
+  /// Recording and showing a premises lease: "Start and rent"
+  ///
+  /// In en, this message translates to:
+  /// **'Start and rent'**
+  String get leaseStepStart;
 
   /// #2569 premises lease
   ///

@@ -31999,6 +31999,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lateDepositsTitle => 'Anticipos pagados tras terminar su reserva';
 
   @override
+  String get leaseActivate => 'Activar el contrato';
+
+  @override
   String get leaseAdd => 'Añadir un contrato';
 
   @override
@@ -32029,6 +32032,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'El alquiler que el contrato espera cada mes y las facturas que lo han sustituido. Una factura asignada a un mes sustituye su expectativa; nunca añade un segundo coste.';
 
   @override
+  String get leaseContinue => 'Continuar el borrador';
+
+  @override
   String leaseDeposit(String amount) {
     return 'Fianza $amount';
   }
@@ -32037,6 +32043,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String leaseDepositBack(String amount) {
     return 'Fianza a devolver: $amount';
   }
+
+  @override
+  String get leaseDraftSaved => 'El borrador está guardado.';
 
   @override
   String get leaseEmpty => 'Ningún contrato registrado.';
@@ -32084,6 +32093,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get leaseFieldStarts => 'Inicio';
+
+  @override
+  String get leaseFirstAmount => 'Primer importe';
+
+  @override
+  String get leaseFirstPeriods => 'Los primeros periodos';
 
   @override
   String leaseFixedUntil(String date) {
@@ -32199,8 +32214,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get leaseMatchWasReversed => 'Revertido';
 
   @override
+  String get leaseMoreFields => 'Superficie e indexación';
+
+  @override
   String get leaseNeedSupplier =>
       'Registre primero al arrendador como proveedor.';
+
+  @override
+  String get leaseNoPlaces => 'Todavía no se ha indicado ningún lugar.';
 
   @override
   String leaseNoticeDeadline(String date) {
@@ -32247,6 +32268,109 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String leaseOldLevels(String text) {
+    return 'Anotado antes: $text';
+  }
+
+  @override
+  String leasePeriodLine(String from, String to, String amount) {
+    return 'Del $from al $to: $amount';
+  }
+
+  @override
+  String leasePlaceBeforeFrom(String name, String date) {
+    return 'El último día de $name es anterior al primero, el $date.';
+  }
+
+  @override
+  String leasePlaceBeforeStart(String name, String date) {
+    return '$name no puede estar incluido antes de que empiece el contrato, el $date.';
+  }
+
+  @override
+  String leasePlaceCovered(String name, String lease, String from) {
+    return '$name está incluido en el contrato «$lease» desde el $from.';
+  }
+
+  @override
+  String leasePlaceCoveredUntil(
+    String name,
+    String lease,
+    String from,
+    String to,
+  ) {
+    return '$name está incluido en el contrato «$lease» del $from al $to.';
+  }
+
+  @override
+  String leasePlaceFrom(String from) {
+    return 'desde el $from';
+  }
+
+  @override
+  String leasePlaceFromTo(String from, String to) {
+    return 'del $from al $to';
+  }
+
+  @override
+  String get leasePlaceGone => 'Un lugar que ya no está en el plano';
+
+  @override
+  String leasePlaceLine(String place, String days) {
+    return '$place, $days';
+  }
+
+  @override
+  String leasePlacePartOf(String name, String other) {
+    return '$name forma parte de $other. Elija uno de los dos.';
+  }
+
+  @override
+  String leasePlaceTwice(String name) {
+    return '$name aparece dos veces para los mismos días.';
+  }
+
+  @override
+  String get leasePlaceUnknown =>
+      'Un lugar elegido ya no está en el plano. Elija de nuevo los lugares.';
+
+  @override
+  String leasePlaceUntil(String to) {
+    return 'hasta el $to';
+  }
+
+  @override
+  String get leasePlacesLabel => 'Lugares incluidos';
+
+  @override
+  String get leaseProblemAmount => 'Indique un importe mayor que cero.';
+
+  @override
+  String get leaseProblemArea =>
+      'Indique la superficie con un número o deje el campo vacío.';
+
+  @override
+  String get leaseProblemDeposit =>
+      'Indique la fianza como importe o deje el campo vacío.';
+
+  @override
+  String get leaseProblemEndsBeforeStart =>
+      'El plazo fijo termina antes de que empiece el contrato. Cambie una de las dos fechas.';
+
+  @override
+  String get leaseProblemLessor => 'Elija el arrendador.';
+
+  @override
+  String get leaseProblemMonths =>
+      'Indique los meses con un número entero, 0 si no hay.';
+
+  @override
+  String get leaseProblemPremises => 'Indique los locales.';
+
+  @override
+  String get leaseProblemStart => 'Elija el día en que empieza el contrato.';
+
+  @override
   String get leaseRefDocument => 'Hay un documento de contrato adjunto';
 
   @override
@@ -32264,7 +32388,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se guardó. Compruebe el arrendador, las fechas y que el contrato no esté ya terminado.';
 
   @override
+  String get leaseRuns => 'El contrato está en vigor.';
+
+  @override
+  String get leaseSaveDraft => 'Guardar borrador';
+
+  @override
   String get leaseSaved => 'Guardado';
+
+  @override
+  String get leaseSavedNotRunning =>
+      'El contrato está guardado como borrador. Todavía no está en vigor.';
 
   @override
   String get leaseSettle => 'Liquidar gastos';
@@ -32331,6 +32465,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get leaseStatusNotice => 'Preaviso dado';
+
+  @override
+  String get leaseStepPlaces => 'Qué incluye';
+
+  @override
+  String get leaseStepPremises => 'Los locales';
+
+  @override
+  String get leaseStepStart => 'Inicio y alquiler';
 
   @override
   String get leaseTermAmount => 'Importe';

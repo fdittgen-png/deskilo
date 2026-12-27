@@ -17029,6 +17029,7 @@
   "lateDepositSettled": "Vermerkt",
   "lateDepositsIntro": "Diese Termine wurden nicht gehalten: Das Geld bleibt ein Guthaben der Kundin oder des Kunden, bis Sie angeben, ob es erstattet wurde oder als Guthaben bleibt.",
   "lateDepositsTitle": "Anzahlungen, die nach dem Ende ihrer Reservierung bezahlt wurden",
+  "leaseActivate": "Mietvertrag aktivieren",
   "leaseAdd": "Mietvertrag hinzufügen",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -17073,6 +17074,7 @@
   "@leaseCommitmentsIntro": {
     "description": "#2575 commitment matching"
   },
+  "leaseContinue": "Entwurf fortsetzen",
   "leaseDeposit": "Kaution {amount}",
   "@leaseDeposit": {
     "description": "#2569 premises lease",
@@ -17091,6 +17093,7 @@
       }
     }
   },
+  "leaseDraftSaved": "Der Entwurf ist gespeichert.",
   "leaseEmpty": "Kein Mietvertrag erfasst.",
   "@leaseEmpty": {
     "description": "#2569 premises lease"
@@ -17159,6 +17162,8 @@
   "@leaseFieldStarts": {
     "description": "#2569 premises lease"
   },
+  "leaseFirstAmount": "Erster Betrag",
+  "leaseFirstPeriods": "Die ersten Zeiträume",
   "leaseFixedUntil": "Fest bis {date}",
   "@leaseFixedUntil": {
     "description": "#2569 premises lease",
@@ -17321,10 +17326,12 @@
   "@leaseMatchWasReversed": {
     "description": "#2575 commitment matching"
   },
+  "leaseMoreFields": "Fläche und Indexierung",
   "leaseNeedSupplier": "Erfassen Sie den Vermieter zuerst als Lieferanten.",
   "@leaseNeedSupplier": {
     "description": "#2569 premises lease"
   },
+  "leaseNoPlaces": "Noch keine Orte genannt.",
   "leaseNoticeDeadline": "Kündigung bis {date}",
   "@leaseNoticeDeadline": {
     "description": "#2569 premises lease",
@@ -17375,6 +17382,29 @@
       }
     }
   },
+  "leaseOldLevels": "Früher notiert: {text}",
+  "leasePeriodLine": "{from} bis {to}: {amount}",
+  "leasePlaceBeforeFrom": "Der letzte Tag von {name} liegt vor dem ersten Tag, dem {date}.",
+  "leasePlaceBeforeStart": "{name} kann nicht vor dem Beginn des Mietvertrags am {date} dazugehören.",
+  "leasePlaceCovered": "{name} gehört ab {from} zum Mietvertrag „{lease}“.",
+  "leasePlaceCoveredUntil": "{name} gehört von {from} bis {to} zum Mietvertrag „{lease}“.",
+  "leasePlaceFrom": "ab {from}",
+  "leasePlaceFromTo": "von {from} bis {to}",
+  "leasePlaceGone": "Ein Ort, der nicht mehr im Plan ist",
+  "leasePlaceLine": "{place}, {days}",
+  "leasePlacePartOf": "{name} gehört zu {other}. Wählen Sie eines von beiden.",
+  "leasePlaceTwice": "{name} ist für dieselben Tage zweimal genannt.",
+  "leasePlaceUnknown": "Ein gewählter Ort ist nicht mehr im Plan. Wählen Sie die Orte neu.",
+  "leasePlaceUntil": "bis {to}",
+  "leasePlacesLabel": "Orte, die dazugehören",
+  "leaseProblemAmount": "Geben Sie einen Betrag über null ein.",
+  "leaseProblemArea": "Geben Sie die Fläche als Zahl an oder lassen Sie das Feld leer.",
+  "leaseProblemDeposit": "Geben Sie die Kaution als Betrag an oder lassen Sie das Feld leer.",
+  "leaseProblemEndsBeforeStart": "Die feste Laufzeit endet vor dem Beginn des Mietvertrags. Ändern Sie einen der beiden Tage.",
+  "leaseProblemLessor": "Wählen Sie den Vermieter.",
+  "leaseProblemMonths": "Geben Sie die Monate als ganze Zahl an, 0 für keine.",
+  "leaseProblemPremises": "Nennen Sie die Räume.",
+  "leaseProblemStart": "Wählen Sie den Tag, an dem der Mietvertrag beginnt.",
   "leaseRefDocument": "Ein Vertragsdokument ist angehängt",
   "@leaseRefDocument": {
     "description": "#4498 what a lease holds and a save keeps"
@@ -17401,10 +17431,13 @@
   "@leaseRefused": {
     "description": "#2569 premises lease"
   },
+  "leaseRuns": "Der Mietvertrag läuft.",
+  "leaseSaveDraft": "Entwurf speichern",
   "leaseSaved": "Gespeichert",
   "@leaseSaved": {
     "description": "#2569 premises lease"
   },
+  "leaseSavedNotRunning": "Der Mietvertrag ist als Entwurf gespeichert. Er läuft noch nicht.",
   "leaseSettle": "Nebenkosten abrechnen",
   "@leaseSettle": {
     "description": "#2569 premises lease"
@@ -17511,6 +17544,9 @@
   "@leaseStatusNotice": {
     "description": "#2569 premises lease"
   },
+  "leaseStepPlaces": "Was dazugehört",
+  "leaseStepPremises": "Die Räume",
+  "leaseStepStart": "Beginn und Miete",
   "leaseTermAmount": "Betrag",
   "@leaseTermAmount": {
     "description": "#2569 premises lease"
