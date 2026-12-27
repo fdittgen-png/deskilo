@@ -47046,6 +47046,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordsFilter => 'Filter';
 
   @override
+  String get recordsJoinChanged =>
+      'One of the two records changed in the meantime. Open the preview again and check it.';
+
+  @override
+  String get recordsJoinRefused => 'These two records cannot be joined.';
+
+  @override
+  String get recordsJoinUsed =>
+      'This joining cannot be taken back any more: something that moved was used or changed since.';
+
+  @override
   String get recordsLocationAoNotice =>
       'A German business keeps its electronic books in Germany or another EU member state (§ 146 Abs. 2a AO). Nothing declares this installation there.';
 

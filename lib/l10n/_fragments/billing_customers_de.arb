@@ -68,5 +68,8 @@
   "billingCustomerMemberAlready": "Dieser Kunde ist schon Mitglied oder gehört nicht mehr zu Ihren Kunden. Der Eintrag wurde neu gelesen.",
   "billingCustomerMemberIs": "Dieser Kunde ist Mitglied. Seine Rechnungen behalten die Adresse dieses Eintrags.",
   "billingCustomerMemberPage": "Mitgliedsseite öffnen",
-  "billingCustomerMemberPageFailed": "Der Kunde ist jetzt Mitglied, aber seine Seite ließ sich nicht öffnen. Öffnen Sie sie von diesem Eintrag aus."
+  "billingCustomerMemberPageFailed": "Der Kunde ist jetzt Mitglied, aber seine Seite ließ sich nicht öffnen. Öffnen Sie sie von diesem Eintrag aus.",
+  "recordsJoinRefused": "Diese beiden Datensätze können nicht zusammengeführt werden.",
+  "recordsJoinChanged": "Einer der beiden Datensätze wurde inzwischen geändert. Öffnen Sie die Vorschau noch einmal und prüfen Sie sie.",
+  "recordsJoinUsed": "Diese Zusammenführung kann nicht mehr rückgängig gemacht werden: Etwas, das übertragen wurde, wurde seither benutzt oder geändert."
 }

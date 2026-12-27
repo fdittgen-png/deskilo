@@ -6035,7 +6035,7 @@ routine public.ensure_system_columns(p_table text) -> void | function | invoker 
 routine public.ensure_table_guards(p_table regclass, p_read_permissions text[], p_write_permissions text[]) -> void | function | invoker | volatile | exec:service_role | body:f369b3b644e0
 routine public.ensure_usage_records(p_workspace_id uuid, p_period text) -> integer | function | definer | volatile | exec:service_role | body:b8c745441adc
 routine public.entity_row_key(p_table text, p_row jsonb) -> text | function | invoker | immutable | exec:authenticated,service_role | body:ea5668823281
-routine public.erase_my_membership(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:48668a642111
+routine public.erase_my_membership(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:a814fd56d4f2
 routine public.eu_country_code(p_code text) -> text | function | definer | stable | exec:authenticated,service_role | body:f368137a02e3
 routine public.event_decisions_fill_workspace() -> trigger | function | invoker | volatile | exec:service_role | body:e3172b5579a2
 routine public.event_ledger_entry(p_event events) -> void | function | definer | volatile | exec:service_role | body:3afb56ead1bd
@@ -6063,7 +6063,7 @@ routine public.expense_vat_payload(p_workspace_id uuid, p_vat jsonb) -> jsonb | 
 routine public.expire_einvoice_dispatches_v1(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:910c58d00fe0
 routine public.export_entities(p_workspace_id uuid, p_entities text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:918db3b450bc
 routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:fba8d3f34792
-routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1285558ed75d
+routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dfd32b03d701
 routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:551e350dc3dd
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
 routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:001092b537b8
@@ -6738,7 +6738,9 @@ routine public.member_profile_projection(p_subject uuid, p_purposes text[], p_vi
 routine public.member_profile_purposes(p_workspace uuid, p_subject uuid) -> text[] | function | definer | stable | exec:service_role | body:60fbc840b60d
 routine public.member_profiles(p_workspace_id uuid, p_user_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d0cab9b779f4
 routine public.member_quota_shortfall(p_member_id uuid, p_at timestamp with time zone) -> integer | function | definer | stable | exec:service_role | body:334c9d333f06
+routine public.member_record_kept(p_member uuid) -> uuid | function | definer | stable | exec:service_role | body:35627dacd7b3
 routine public.member_records(p_member uuid) -> uuid[] | function | definer | stable | exec:service_role | body:d75c231d12dc
+routine public.member_records_erase(p_workspace uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:0b03ac9ce21f
 routine public.member_reimbursements_page_v1(p_workspace_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d93e1d4e432f
 routine public.member_reimbursements_summary_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97c943a9df62
 routine public.member_return_as_new(p_member uuid) -> void | function | definer | volatile | exec:service_role | body:dd5ccbdb32f5
@@ -7052,7 +7054,7 @@ routine public.preview_invoice(p_workspace_id uuid, p_member_id uuid, p_period t
 routine public.preview_invoice_credit_note_v1(p_workspace_id uuid, p_invoice_id uuid, p_lines jsonb, p_goods jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8571d6a0e3ed
 routine public.preview_invoices_v1(p_workspace_id uuid, p_period text, p_member_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6ad4c35b0d7a
 routine public.preview_my_account(p_as text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6f6e88906558
-routine public.preview_my_erasure(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8a6f306f8a0d
+routine public.preview_my_erasure(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e2d06f64cbab
 routine public.preview_my_member_profile(p_as text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:edd8741c2cc3
 routine public.preview_series(p_workspace_id uuid, p_seat_id uuid, p_first_start timestamp with time zone, p_first_end timestamp with time zone, p_pattern text, p_until timestamp with time zone, p_desk_id uuid, p_office_id uuid, p_level_id uuid) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:7fd3ab9e7e9a
 routine public.preview_standalone_invoice_v1(p_workspace_id uuid, p_draft_id uuid, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9a45d31da05d
@@ -7234,7 +7236,7 @@ routine public.record_einvoice_outcome_v1(p_id uuid, p_generation integer, p_own
 routine public.record_file_deliveries_v1(p_workspace_id uuid, p_target_id text, p_issuer_site_id uuid, p_book_export_id uuid, p_documents jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d5763f79374d
 routine public.record_hmrc_acceptance(p_declaration_id uuid, p_holder text, p_form_bundle text, p_processing_date text, p_charge_ref text) -> void | function | definer | volatile | exec:service_role | body:37f114405089
 routine public.record_invoice_reminder(p_invoice_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:383528d3ee51
-routine public.record_join_details(p_member uuid) -> jsonb | function | definer | stable | exec:service_role | body:d469bba116d3
+routine public.record_join_details(p_member uuid, p_shown boolean) -> jsonb | function | definer | stable | exec:service_role | body:dd51e8b7d1f3
 routine public.record_join_row(p_row jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:4898bfb1ce46
 routine public.record_member_reimbursement_v1(p_workspace_id uuid, p_obligation_id uuid, p_amount_cents bigint, p_revision integer, p_request_id uuid, p_paid_on date, p_method text, p_reference text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:241d962aebf1
 routine public.record_national_channel_acceptance_v1(p_workspace_id uuid, p_country text, p_channel text, p_environment text, p_receipt jsonb, p_accepted_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:service_role | body:6148c5f781af
@@ -7248,7 +7250,7 @@ routine public.record_provider_settlement_v1(p_workspace_id uuid, p_provider tex
 routine public.record_purchase_exchange_rate_v1(p_workspace_id uuid, p_purchase_id uuid, p_rate numeric, p_rate_date date, p_source text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3500be17aec1
 routine public.record_purchase_order_receipt_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_received_on date, p_lines jsonb, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:053610843d51
 routine public.record_receipt_and_put_away_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_received_on date, p_lines jsonb, p_note text, p_request_id uuid, p_allocations jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:dcdf50ad7864
-routine public.record_rights_request(p_workspace_id uuid, p_member_id uuid, p_kind text, p_details text, p_received_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:55e23d40bfd3
+routine public.record_rights_request(p_workspace_id uuid, p_member_id uuid, p_kind text, p_details text, p_received_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ff3959d0beca
 routine public.record_screen_capture(p_kind text, p_context_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:af9f0254e495
 routine public.record_service_charge(p_workspace_id uuid, p_subject_member_id uuid, p_service_id uuid, p_quantity integer, p_period text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:53384118ca5a
 routine public.record_service_charge_v1(p_workspace_id uuid, p_request_id uuid, p_subject_member_id uuid, p_service_id uuid, p_quantity integer, p_period text, p_expected_unit_cents integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f5e90784cedf
@@ -7262,8 +7264,8 @@ routine public.record_workspace_application_decision() -> trigger | function | d
 routine public.record_workspace_export(p_workspace_id uuid, p_sha256 text, p_row_count integer) -> workspace_recovery_evidence | function | definer | volatile | exec:authenticated,service_role | body:32f4d263514d
 routine public.recorded_event_settles(p_event events) -> boolean | function | definer | stable | exec:service_role | body:fd73d95ef437
 routine public.records_join_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:6c7e08d0b634
-routine public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid) -> jsonb | function | definer | stable | exec:service_role | body:a03aea2a00cc
-routine public.records_join_preview_v1(p_workspace uuid, p_one uuid, p_other uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5fd99184f02f
+routine public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid) -> jsonb | function | definer | stable | exec:service_role | body:d7d701d00bf3
+routine public.records_join_preview_v1(p_workspace uuid, p_one uuid, p_other uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cd9131ecad69
 routine public.records_join_v1(p_workspace uuid, p_stays uuid, p_goes uuid, p_revision text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:113e461c6370
 routine public.records_separate_v1(p_workspace uuid, p_joining uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b22fe5b6ac41
 routine public.refresh_public_person_card(p_user uuid) -> void | function | definer | volatile | exec:service_role | body:3b616907ba06
@@ -7395,7 +7397,7 @@ routine public.retention_assess_records(p_workspace_id uuid, p_classes text[], p
 routine public.retention_hold_writer(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:a8a4863dd41b
 routine public.retention_holds(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6e366e7db3a
 routine public.retention_holds_json(p_hold retention_holds) -> jsonb | function | invoker | stable | exec:service_role | body:41abf05df9aa
-routine public.retention_member_records(p_workspace_id uuid, p_member_id uuid, p_store text) -> jsonb | function | definer | stable | exec:service_role | body:d4d8735ab24a
+routine public.retention_member_records(p_workspace_id uuid, p_member_id uuid, p_store text) -> jsonb | function | definer | stable | exec:service_role | body:732a3e7b08f2
 routine public.retention_policies_version() -> trigger | function | invoker | volatile | exec:service_role | body:3b9470e4670f
 routine public.retention_policy_active(p_workspace_id uuid, p_policy_id uuid) -> void | function | invoker | stable | exec:service_role | body:478f821b92a9
 routine public.retention_policy_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e3577ba8e104

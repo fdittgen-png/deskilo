@@ -9,8 +9,8 @@ AS $function$
 declare
   s public.members;
   g public.members;
-  v_s jsonb := public.record_join_details(p_stays);
-  v_g jsonb := public.record_join_details(p_goes);
+  v_s jsonb := public.record_join_details(p_stays, false);
+  v_g jsonb := public.record_join_details(p_goes, false);
   v_rule public.member_column_decisions;
   v_no text[] := '{}';
   v_rows jsonb;
@@ -67,12 +67,14 @@ begin
   return jsonb_build_object(
     'stays', s.id, 'goes', g.id, 'refused', to_jsonb(v_no), 'moves', v_moves, 'moved', v_moved,
     'stay', jsonb_build_object(
-      'invoices', (select count(*) from public.invoices i where i.member_id = any (public.member_records(g.id))),
+      -- numbers and amounts of invoices are for who sees the finances of this record; null says they are not shown
+      'invoices', case when public.may_view_member_finances(g.id)
+                       then (select count(*) from public.invoices i where i.member_id = any (public.member_records(g.id))) end,
       'past_classes', (select count(*) from public.session_bookings b join public.sessions x on x.id = b.session_id
                         where b.member_id = any (public.member_records(g.id)) and x.starts_at <= now())),
-    'open', (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
+    'open', case when public.may_view_member_finances(g.id) then (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
                from (select i.currency, sum(i.amount_cents) as cents
-                       from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o),
+                       from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o) end,
     'revision', md5(public.record_join_row(to_jsonb(s))::text || public.record_join_row(to_jsonb(g))::text || v_s::text || v_g::text || v_moved::text));
 end;
 $function$

@@ -72461,6 +72461,24 @@ abstract class AppLocalizations {
   /// **'Filter'**
   String get recordsFilter;
 
+  /// the preview of joining two records is out of date
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two records changed in the meantime. Open the preview again and check it.'**
+  String get recordsJoinChanged;
+
+  /// two records of a person or company cannot be joined
+  ///
+  /// In en, this message translates to:
+  /// **'These two records cannot be joined.'**
+  String get recordsJoinRefused;
+
+  /// a joining of two records cannot be undone after use
+  ///
+  /// In en, this message translates to:
+  /// **'This joining cannot be taken back any more: something that moved was used or changed since.'**
+  String get recordsJoinUsed;
+
   /// #2375 the accounting settings: a German space whose installation declares no country
   ///
   /// In en, this message translates to:

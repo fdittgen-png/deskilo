@@ -250,17 +250,25 @@ select pg_temp.patch('public.billing_customers_v1(uuid,boolean)', 'where b.works
 -- ── 3. the preview ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 -- The details of a record as they are compared: what it is invoiced as, else what was entered for it, else the person's own.
-create or replace function public.record_join_details(p_member uuid)
+-- For a reader ([p_shown]) a value is null where the caller does not read its source: each source by the rule it is read by elsewhere.
+create or replace function public.record_join_details(p_member uuid, p_shown boolean)
 returns jsonb language sql stable security definer set search_path = public as $fn$
-  select coalesce(jsonb_object_agg(k, btrim(coalesce(b.j ->> k, nullif(m.managed_identity, '{}'::jsonb) ->> k, p.j ->> k, ''))), '{}'::jsonb)
-         || jsonb_build_object('payment_method', coalesce(m.default_payment_method, ''))
+  select coalesce(jsonb_object_agg(k, case
+           when b.j ->> k is not null then case when not p_shown or public.billing_customers_readable(m.workspace_id) then btrim(b.j ->> k) end
+           when nullif(m.managed_identity, '{}'::jsonb) ->> k is not null
+             then case when not p_shown or public.can_manage_managed_profile(m.id) then btrim(m.managed_identity ->> k) end
+           when p.j ->> k is not null
+             then case when not p_shown or 'operational' = any (public.member_profile_purposes(m.workspace_id, m.user_id)) then btrim(p.j ->> k) end
+           else '' end), '{}'::jsonb)
+         || jsonb_build_object('payment_method', case when not p_shown or public.billing_customers_readable(m.workspace_id)
+                                                      then coalesce(m.default_payment_method, '') end)
     from public.members m
     left join lateral (select to_jsonb(x) as j from public.billing_parties x where x.member_id = m.id) b on true
     left join lateral (select to_jsonb(x) as j from public.profiles x where x.id = m.user_id) p on true
     cross join unnest(array['first_name', 'last_name', 'company', 'street', 'postal_code', 'city', 'country_code', 'vat_id', 'legal_id', 'email', 'phone']) k
    where m.id = p_member group by m.id
 $fn$;
-revoke execute on function public.record_join_details(uuid) from public, anon, authenticated;
+revoke execute on function public.record_join_details(uuid, boolean) from public, anon, authenticated;
 
 -- Lets through whoever manages the members and the customers, where that is on.
 create or replace function public.records_join_guard(p_workspace uuid)
@@ -282,8 +290,8 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   s public.members;
   g public.members;
-  v_s jsonb := public.record_join_details(p_stays);
-  v_g jsonb := public.record_join_details(p_goes);
+  v_s jsonb := public.record_join_details(p_stays, false);
+  v_g jsonb := public.record_join_details(p_goes, false);
   v_rule public.member_column_decisions;
   v_no text[] := '{}';
   v_rows jsonb;
@@ -340,12 +348,14 @@ begin
   return jsonb_build_object(
     'stays', s.id, 'goes', g.id, 'refused', to_jsonb(v_no), 'moves', v_moves, 'moved', v_moved,
     'stay', jsonb_build_object(
-      'invoices', (select count(*) from public.invoices i where i.member_id = any (public.member_records(g.id))),
+      -- numbers and amounts of invoices are for who sees the finances of this record; null says they are not shown
+      'invoices', case when public.may_view_member_finances(g.id)
+                       then (select count(*) from public.invoices i where i.member_id = any (public.member_records(g.id))) end,
       'past_classes', (select count(*) from public.session_bookings b join public.sessions x on x.id = b.session_id
                         where b.member_id = any (public.member_records(g.id)) and x.starts_at <= now())),
-    'open', (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
+    'open', case when public.may_view_member_finances(g.id) then (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
                from (select i.currency, sum(i.amount_cents) as cents
-                       from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o),
+                       from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o) end,
     'revision', md5(public.record_join_row(to_jsonb(s))::text || public.record_join_row(to_jsonb(g))::text || v_s::text || v_g::text || v_moved::text));
 end;
 $fn$;
@@ -365,6 +375,8 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_one jsonb;
   v_other jsonb;
+  v_shown_one jsonb := public.record_join_details(p_one, true);
+  v_shown_other jsonb := public.record_join_details(p_other, true);
 begin
   perform public.records_join_guard(p_workspace);
   v_one := public.records_join_plan(p_workspace, p_one, p_other) - 'moved';
@@ -373,8 +385,12 @@ begin
     'one', p_one, 'other', p_other,
     'numbers', (select jsonb_object_agg(m.id, m.member_number) from public.members m where m.id in (p_one, p_other)),
     'differs', (select coalesce(jsonb_object_agg(a.key, jsonb_build_object('one', a.value, 'other', b.value)), '{}'::jsonb)
-                  from jsonb_each_text(public.record_join_details(p_one)) a
-                  join jsonb_each_text(public.record_join_details(p_other)) b on b.key = a.key and b.value <> a.value),
+                  from jsonb_each_text(v_shown_one) a join jsonb_each_text(v_shown_other) b on b.key = a.key and b.value <> a.value),
+    -- the fields the caller does not read in one of the two. Whether those differ is not said: next to a value that is
+    -- read, "they are the same" would be the value
+    'not_shown', (select coalesce(jsonb_agg(a.key order by a.key), '[]'::jsonb)
+                    from jsonb_each_text(v_shown_one) a join jsonb_each_text(v_shown_other) b on b.key = a.key
+                   where a.value is null or b.value is null),
     'one_stays', v_one, 'other_stays', v_other);
 end;
 $fn$;
@@ -440,6 +456,73 @@ grant execute on function public.records_join_v1(uuid, uuid, uuid, text, uuid) t
 
 -- The statement and the open amounts of a record hold those of every record joined into it, each document once.
 select pg_temp.patch('public.customer_statement_items(uuid,uuid,timestamptz)', 'array[p_member_id]', 'public.member_records(p_member_id)');
+
+-- The record that stands for [p_member]: the one it was joined into, to the end of the chain, or itself.
+create or replace function public.member_record_kept(p_member uuid)
+returns uuid language sql stable security definer set search_path = public as $fn$
+  with recursive r as (
+    select m.id, m.joined_into from public.members m where m.id = p_member
+    union select m.id, m.joined_into from r join public.members m on m.id = r.joined_into)
+  select id from r where joined_into is null
+$fn$;
+revoke execute on function public.member_record_kept(uuid) from public, anon, authenticated;
+
+-- The part of an erasure that is done record by record: the details, the billing record, the accesses and the addresses of every
+-- record of the person. Issued documents hold their own copy and stay as the law keeps them.
+create or replace function public.member_records_erase(p_workspace uuid, p_member uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
+declare
+  v_id uuid;
+begin
+  foreach v_id in array public.member_records(p_member) loop
+    delete from public.member_notes where from_member_id = v_id;
+    perform public.customer_addresses_erase(p_workspace, v_id);
+    perform public.take_on_values_erase(p_workspace, v_id);
+    perform public.member_absences_erase(p_workspace, v_id);
+    perform public.client_records_erase(p_workspace, v_id);
+    perform public.employee_bank_erase(p_workspace, v_id);
+    if v_id <> p_member then
+      update public.billing_parties set first_name = '', last_name = '-', company = '', street = '', postal_code = '', city = '', email = '',
+             phone = '', vat_id = '', legal_id = '', archived_at = coalesce(archived_at, now()), revision = revision + 1
+       where member_id = v_id;
+      -- a billing customer holds no managed profile, and is not to be written there
+      update public.members set managed_identity = '{}'::jsonb, managed_name = null
+       where id = v_id and status <> 'customer' and (managed_identity <> '{}'::jsonb or managed_name is not null);
+      perform public.billing_access_end_all(v_id, 'the membership was erased');
+    end if;
+  end loop;
+end;
+$fn$;
+revoke execute on function public.member_records_erase(uuid, uuid) from public, anon, authenticated;
+
+-- Has [p_function] read every record of the person where it read one: [p_old] stands there [p_times] times.
+create or replace function pg_temp.patch_all(p_function regprocedure, p_old text, p_new text, p_times int)
+returns void language plpgsql as $fn$
+declare
+  v_def text := pg_get_functiondef(p_function);
+begin
+  if (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old) <> p_times then
+    raise exception 'anchor found % times in %', (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old), p_function using errcode = 'XX000';
+  end if;
+  execute replace(v_def, p_old, p_new);
+end;
+$fn$;
+select pg_temp.patch('public.erase_my_membership(uuid)', $a$  delete from public.member_notes where from_member_id = v_me.id;
+  perform public.customer_addresses_erase(p_workspace_id, v_me.id);
+  perform public.take_on_values_erase(p_workspace_id, v_me.id);
+  perform public.member_absences_erase(p_workspace_id, v_me.id);
+  perform public.client_records_erase(p_workspace_id, v_me.id);
+  perform public.employee_bank_erase(p_workspace_id, v_me.id);
+$a$, $a$  perform public.member_records_erase(p_workspace_id, v_me.id);
+$a$);
+select pg_temp.patch_all('public.erase_my_membership(uuid)', 'v.member_id = v_me.id', 'v.member_id = any (public.member_records(v_me.id))', 3);
+select pg_temp.patch_all('public.export_my_data(uuid)', 'member_id = v_me.id', 'member_id = any (public.member_records(v_me.id))', 10);
+select pg_temp.patch('public.export_my_data(uuid)', $a$'member' then format('t.%I = $1'$a$, $a$'member' then format('t.%I = any ($1)'$a$);
+select pg_temp.patch('public.export_my_data(uuid)', $a$t.workspace_id = $3 and t.%I = $1$a$, $a$t.workspace_id = $3 and t.%I = any ($1)$a$);
+select pg_temp.patch('public.export_my_data(uuid)', 'using v_me.id, auth.uid()', 'using public.member_records(v_me.id), auth.uid()');
+select pg_temp.patch_all('public.preview_my_erasure(uuid)', 'member_id = v_me.id', 'member_id = any (public.member_records(v_me.id))', 8);
+select pg_temp.patch_all('public.retention_member_records(uuid,uuid,text)', 'member_id = p_member_id', 'member_id = any (public.member_records(p_member_id))', 2);
+select pg_temp.patch('public.record_rights_request(uuid,uuid,text,text,timestamptz)', 'where id = p_member_id', 'where id = public.member_record_kept(p_member_id)');
 
 -- ── 6. taking it back ────────────────────────────────────────────────────────────────────────────────────────────────
 

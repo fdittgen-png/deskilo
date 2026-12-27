@@ -46,6 +46,15 @@ enum KnownRefusal {
   /// the server deleted nothing.
   retentionKept,
 
+  /// Two records of a person or company cannot be joined.
+  recordsJoinRefused,
+
+  /// One of the two records changed since their preview was read.
+  recordsJoinChanged,
+
+  /// A joining is not taken back once something that moved was used.
+  recordsJoinUsed,
+
   /// #3278 (0666) — the workspace handles data requests itself: the member's
   /// own export and erasure are off and a rights request is filed instead.
   privacySelfServiceOff,
@@ -255,6 +264,9 @@ KnownRefusal? knownRefusalOf(Object error) {
   if (serverErrorCode(error) == DkCode.dk423) return KnownRefusal.moneyLocaleLocked;
   if (serverErrorCode(error) == DkCode.dkv01) return KnownRefusal.vatRateVersioned;
   if (serverErrorCode(error) == DkCode.dke01) return KnownRefusal.retentionKept;
+  if (serverErrorCode(error) == DkCode.dku22) return KnownRefusal.recordsJoinRefused;
+  if (serverErrorCode(error) == DkCode.dku23) return KnownRefusal.recordsJoinChanged;
+  if (serverErrorCode(error) == DkCode.dku24) return KnownRefusal.recordsJoinUsed;
   final coded = _codedRefusals[serverErrorCode(error)];
   if (coded != null) return coded;
   final message = serverErrorMessage(error)?.toLowerCase();
@@ -287,6 +299,9 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
         l10n.refusalMoneyLocaleLocked,
       KnownRefusal.vatRateVersioned =>
         l10n.refusalVatRateVersioned,
+      KnownRefusal.recordsJoinRefused => l10n.recordsJoinRefused,
+      KnownRefusal.recordsJoinChanged => l10n.recordsJoinChanged,
+      KnownRefusal.recordsJoinUsed => l10n.recordsJoinUsed,
       KnownRefusal.retentionKept =>
         l10n.retentionResetRefused(l10n.retentionKeptReview),
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,

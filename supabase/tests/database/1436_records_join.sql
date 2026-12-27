@@ -2,7 +2,7 @@
 -- Two records of one person or company are joined (1436): the invoices of before stay as they are, the statement adds up over
 -- both, what lies ahead moves, every reason against it is said at once, and the joining is taken back until something is used.
 begin;
-select plan(47);
+select plan(68);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001436' || lpad(n::text, 4, '0'))::uuid;
@@ -157,6 +157,44 @@ select is(pg_temp.apart(302, 608) -> 'detail', '{"used": ["customer_contacts"]}'
 update public.customer_contacts set name = 'Lea' where id = pg_temp.u(403);
 select is(pg_temp.apart(302, 609) ->> 'goes', pg_temp.u(302)::text, 'without a change it is taken back');
 select is((select preferred::text || member_id from public.customer_contacts where id = pg_temp.u(403)), 'true' || pg_temp.u(302), 'the contact returns as it was');
+
+-- who does not see everything: 4 manages the members and the customers, without personal data and without finances
+do $$ declare r uuid; begin
+  insert into public.workspace_roles (workspace_id, key, permissions) values (pg_temp.u(101), 'both', array['manageBillingCustomers', 'manageMembers']) returning id into r;
+  insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), r, pg_temp.u(204));
+  update public.profiles set first_name = 'Ines', last_name = 'Secret', phone = '+33612345678', email = 'ines@example.test' where id = pg_temp.u(3);
+end $$;
+create temp table less as select pg_temp.preview(203, 302, 4) as j;
+select is((select j ->> 'code' from less), null, 'whoever manages the members and the customers may ask');
+select ok((select j::text !~* 'secret|33612345678|ines@' from less), 'a detail of an account they do not read is in no part of the answer');
+select ok((select j -> 'not_shown' ?& array['last_name', 'phone', 'email'] from less), 'its field is named as not shown');
+select ok((select not (j -> 'differs' ?| array['last_name', 'phone', 'email']) from less), 'and is not said to differ');
+select ok(pg_temp.preview(203, 302, 1) -> 'differs' -> 'last_name' ->> 'one' = 'Secret', 'who reads personal data sees it');
+select is((select jsonb_build_array(j -> 'one_stays' -> 'open', j -> 'one_stays' -> 'stay' -> 'invoices') from less), '[null, null]'::jsonb, 'open amounts and numbers of invoices are not shown without the finances');
+select is(pg_temp.preview(203, 302, 1) -> 'one_stays' -> 'stay' ->> 'invoices', '1', 'and are shown with them');
+select is((select j -> 'one_stays' ->> 'revision' from less), pg_temp.preview(203, 302, 1) -> 'one_stays' ->> 'revision', 'the revision is the same for both');
+-- a person with a login, a customer joined into them, and one that was joined into that customer before
+insert into public.customer_addresses (workspace_id, member_id, label, recipient, street, postal_code, city, country_code)
+select pg_temp.u(101), pg_temp.u(n), 'Home', 'Sophie', 'Street ' || n, '75001', 'Paris', 'FR' from (values (302), (308)) x(n);
+insert into public.billing_access_grants (workspace_id, financial_subject_id, inviter_user_id, code, request_id, expires_at)
+values (pg_temp.u(101), pg_temp.u(302), pg_temp.u(1), 'join-code-1436', pg_temp.u(701), now() + interval '5 days');
+select is(pg_temp.joins(302, 308, 611) ->> 'goes', pg_temp.u(308)::text, 'the first joining');
+create temp table j2 as select pg_temp.q(4, format('select public.records_join_v1(%L, %L, %L, %L, %L)', pg_temp.u(101), pg_temp.u(203), pg_temp.u(302),
+  pg_temp.preview(203, 302, 4) -> 'one_stays' ->> 'revision', pg_temp.u(612))) as j;
+select is((select j ->> 'goes' from j2), pg_temp.u(302)::text, 'then the customer into the member');
+select is((select j -> 'stay' -> 'invoices' from j2), 'null'::jsonb, 'the answer of the joining has no number of invoices without the finances either');
+select is((select count(*)::int from public.billing_access_grants where financial_subject_id = pg_temp.u(302) and revoked_at is null), 0, 'an access to the invoices of the record that goes ended');
+select is(public.member_record_kept(pg_temp.u(308)), pg_temp.u(203), 'the chain leads to the member');
+create temp table mine as select pg_temp.q(3, format('select public.export_my_data(%L)', pg_temp.u(101))) as j;
+select is((select jsonb_array_length(jsonb_path_query_array(j, '$.invoices[*].number')) from mine), 1, 'the export of the person holds the invoice of the joined record');
+select is(pg_temp.q(1, format('select to_jsonb(public.record_rights_request(%L, %L, ''access'', ''x'', now()))', pg_temp.u(101), pg_temp.u(308))) ->> 'code', null, 'a request about a joined record is taken');
+select is((select r.member_id from public.rights_requests r where r.workspace_id = pg_temp.u(101)), pg_temp.u(203), 'and is about the person');
+select is(pg_temp.q(3, format('select to_jsonb(1) from (select public.erase_my_membership(%L)) x', pg_temp.u(101))), '1'::jsonb, 'the person is erased');
+select is((select count(*)::int from public.customer_addresses where member_id in (pg_temp.u(203), pg_temp.u(302), pg_temp.u(308))), 0, 'the addresses of all three are gone');
+select is((select string_agg(first_name || last_name || (archived_at is not null), ',') from public.billing_parties where member_id in (pg_temp.u(302), pg_temp.u(308))),
+  '-true,-true', 'their details are gone and their billing records closed');
+select is((select count(*)::int from before b join public.invoices i on i.id = b.id and to_jsonb(i) = b.j), 3, 'the issued documents stay as they were');
+select is((select string_agg(status, ',') from public.members where id in (pg_temp.u(302), pg_temp.u(308))), 'customer,customer', 'and nothing else of the records changes its meaning');
 
 select * from finish();
 rollback;

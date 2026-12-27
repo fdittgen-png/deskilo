@@ -47445,6 +47445,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recordsFilter => 'Filtra';
 
   @override
+  String get recordsJoinChanged =>
+      'Una delle due schede è cambiata nel frattempo. Riapri l’anteprima e controllala.';
+
+  @override
+  String get recordsJoinRefused =>
+      'Queste due schede non possono essere unite.';
+
+  @override
+  String get recordsJoinUsed =>
+      'Questa unione non può più essere annullata: qualcosa che è stato spostato è stato usato o modificato da allora.';
+
+  @override
   String get recordsLocationAoNotice =>
       'Un\'impresa tedesca tiene i libri elettronici in Germania o in un altro Stato membro dell\'UE (§ 146 co. 2a AO). Nulla dichiara questa installazione lì.';
 
