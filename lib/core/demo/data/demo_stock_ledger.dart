@@ -320,7 +320,12 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
 
   /// Takes [goods] out of the place [from] for the customer, one movement each, linked to [causes], and keeps for the sold
   /// [lines] what each took. A place that holds less of one of them refuses them all and moves nothing.
-  void leave(String from, List<DemoLeaving> goods, Map<String, String> causes, List<DemoCounterGoodsLine> lines) {
+  List<DemoSoldGoods> leave(
+    String from,
+    List<DemoLeaving> goods,
+    Map<String, String> causes,
+    List<DemoCounterGoodsLine> lines,
+  ) {
     final wanted = <(String, String?), ExactQuantity>{};
     for (final g in goods) {
       final total = (wanted[(g.itemId, g.lotId)] ?? ExactQuantity.zero) + g.quantity;
@@ -330,6 +335,7 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
       if (g.revision != null) throw _short(g.itemId, null, from, held ?? ExactQuantity.zero, total);
       throw StockNotEnough('line ${g.n}');
     }
+    final all = <DemoSoldGoods>[];
     for (final l in lines) {
       final kept = DemoSoldGoods(documentId: causes.values.first, line: l.n, itemId: l.itemId, quantity: l.quantity);
       for (final g in goods.where((g) => g.n == l.n)) {
@@ -339,8 +345,19 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
             lotId: g.lotId, lotCode: g.lotCode, revision: g.revision));
       }
       sold.keep(kept);
+      all.add(kept);
     }
+    return all;
   }
+
+  /// How much of the movement [id] came back by a return or a correction, less what was undone of those; unset, nothing.
+  ExactQuantity Function(String id) reversedOf = (_) => ExactQuantity.zero;
+
+  /// The deliveries of the order that became an invoice: what it credits left on them. Unset, none.
+  Iterable<String> Function(String invoiceId) deliveriesOf = (_) => const [];
+
+  /// Told when goods that had left came back. Unset, nobody is told.
+  Future<void> Function()? onBack;
 
   /// What the sold [line] takes at [from] beside the goods already [taken]: a plain item itself, a composed one its
   /// components of today. Lots leave first expiring first, one past its day never, and loose goods after them. A component
@@ -543,7 +560,10 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   }) async {
     final causes = {'invoice': creditId};
     for (final l in lines) {
-      final known = soldOn == null ? const <DemoSoldGoods>[] : sold.of(soldOn, itemId: l.itemId);
+      final known = [
+        if (soldOn != null)
+          for (final document in [soldOn, ...deliveriesOf(soldOn)]) ...sold.of(document, itemId: l.itemId),
+      ];
       if (known.isNotEmpty) {
         _giveBack(known, l.quantity, causes, to: to);
       } else if (!isComposed(l.itemId)) {
@@ -551,6 +571,7 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
             to: to ?? DemoStockPlace.main, reason: 'return_in', causes: causes));
       }
     }
+    await onBack?.call();
   }
 
   /// The first of [lines] the main store cannot serve (an unknown item included), with the refusal that names a component;

@@ -11,7 +11,7 @@ import 'fake_counterpart_changes.dart';
 import 'fake_counterpart_rows.dart';
 
 export 'demo_orders_domain.dart';
-export 'fake_counterpart_changes.dart' show SharedOrderDocuments;
+export 'fake_counterpart_changes.dart' show SharedOrderDocuments, SharedOrderShipments;
 export 'fake_counterpart_rows.dart' show SharedOrderRow;
 
 /// The businesses the customer or supplier of a document is linked with, the terms its sent revision shares, and which of
@@ -28,7 +28,8 @@ class FakeCounterpartRepository implements CounterpartRepository {
   /// cannot be shared. [make] makes the document of the business that accepts; [makeItem] makes an item of
   /// a line. [mayRead] says whether the open person reads a side of a business, [mayAdd] whether they add items there.
   /// [stands] says whether two businesses are still linked. [documents] reads and writes the documents of both sides;
-  /// without it an order says nothing of how they stand and takes no change.
+  /// without it an order says nothing of how they stand and takes no change. [shipments] tells the buyer what the seller
+  /// ships; without it no order says anything of that.
   FakeCounterpartRepository({
     required this.names,
     required this.clock,
@@ -44,6 +45,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
     this.memberId,
     this.mayTakeOver,
     this.documents,
+    this.shipments,
     this.onLinked,
   });
 
@@ -73,6 +75,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
   /// member still holds the right. Who sends plays no part in it.
   final FutureOr<bool> Function(String workspaceId, CounterpartSide side, String? memberId)? mayTakeOver;
   final SharedOrderDocuments? documents;
+  final SharedOrderShipments? shipments;
 
   /// Told when an order is joined, so that its two documents say from then on when they change.
   final void Function(SharedOrderRow row)? onLinked;
@@ -141,6 +144,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       ..state = CounterpartState.linked
       ..matches = matches;
     onLinked?.call(row);
+    shipments?.tell(row);
     return row;
   }
 
@@ -181,6 +185,20 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// Ends the link of [id]: what was proposed cannot be answered any more, documents stay.
   void end(String id) => _rows.firstWhere((r) => r.id == id).state = CounterpartState.ended;
+
+  /// Something of the shared orders of [workspaceId] moved that the buyer is told of without being asked: the business
+  /// delivered, said a day or a carrier, took goods back, sent its order, or switched the shared orders on.
+  Future<void> shipped(String workspaceId) async {
+    await _endUnlinked();
+    for (final row in _rows.toList()) {
+      if (row.sideOf(workspaceId) != null) await _tell(row);
+    }
+  }
+
+  /// Tells the buyer of [row] what the seller ships, while the order is joined and both have the shared orders on.
+  Future<void> _tell(SharedOrderRow row) async {
+    if (await _changes?.tells(row) ?? false) shipments?.tell(row);
+  }
 
   @override
   Future<List<Counterpart>?> of(String workspaceId) async {
@@ -236,6 +254,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       },
       versions: [...r.versions],
       sync: sync,
+      shipment: side == CounterpartSide.buyer && r.documents.length > 1 ? shipments?.read(r) : null,
       items: {
         if (received)
           for (final l in now.terms.lines)
@@ -273,7 +292,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
           kind != CounterpartKind.quote &&
           joined.isBetween(between) &&
           (await _changes?.sentAgain(joined, joined.sideOf(workspaceId)!, revision) ?? false);
-      if (sent) return;
+      if (sent) return _tell(joined);
       throw _refused(DkCode.dkq20, 'answered');
     }
     final row = rows.where((r) => r.isBetween(between)).firstOrNull;
@@ -379,6 +398,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
   Future<void> acceptChange(String workspaceId, CounterpartAsk ask, {required String requestId}) async {
     final (row, change, changes) = await _asked(workspaceId, ask);
     await changes.accept(row, change, requestId);
+    await _tell(row);
   }
 
   @override
@@ -415,12 +435,14 @@ class FakeCounterpartRepository implements CounterpartRepository {
   }) async {
     final (row, side, changes) = await _own(workspaceId, (r) => r.id == id);
     await changes.takeTheirs(row, side, digest, requestId);
+    await _tell(row);
   }
 
   @override
   Future<void> sendMine(String workspaceId, String id, {required String requestId}) async {
     final (row, side, changes) = await _own(workspaceId, (r) => r.id == id);
     await changes.sendMine(row, side, requestId);
+    await _tell(row);
   }
 
   /// The document [documentId] of [kind] was confirmed, closed or cancelled at [workspaceId], with a [reason]: the other
@@ -434,6 +456,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       if (sells) await documents?.stated(row, CounterpartSide.seller);
       if (row.documents[kind] != documentId) continue;
       await (sells ? _changes?.saleChanged(row, reason) : _changes?.purchaseChanged(row, reason));
+      await _tell(row);
     }
   }
 
@@ -486,6 +509,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
       };
     onLinked?.call(row);
     await _changes?.settle(row);
+    await _tell(row);
   }
 
   @override

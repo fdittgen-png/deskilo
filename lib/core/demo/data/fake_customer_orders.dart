@@ -267,6 +267,35 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story.note(orderId, OrderEventKind.delivered);
   }
 
+  /// Told when the business [workspaceId] said a ship day, delivered, or took goods back: a linked customer reads it. Unset,
+  /// nobody is told.
+  Future<void> Function(String workspaceId)? onShipped;
+
+  /// What the order [orderId] ships, as a linked customer is told it: its lines in force, the day the order ships and the day
+  /// of each line by its id, none once it was cancelled, and the invoice it became. Null for a draft and for no order.
+  ({List<StandaloneLine> lines, DateTime? day, Map<String, DateTime> days, String? invoiceId})? shippingOf(
+    String workspaceId,
+    String orderId,
+  ) {
+    final o = _of(workspaceId).byId(orderId);
+    final inForce = o?.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
+    if (o == null || inForce == null) return null;
+    final days = o.status == OrderStatus.cancelled ? const <String, DateTime>{} : o.shipDates;
+    return (
+      lines: inForce.lines,
+      day: days[demoOrderShipKey],
+      days: {
+        for (final MapEntry(:key, :value) in days.entries)
+          if (key != demoOrderShipKey) key: value,
+      },
+      invoiceId: o.invoice?.id,
+    );
+  }
+
+  /// The order of [workspaceId] that became the invoice [invoiceId]; null when none did.
+  String? orderInvoicedAs(String workspaceId, String invoiceId) =>
+      _of(workspaceId).where((o) => o.invoice?.id == invoiceId).firstOrNull?.id;
+
   /// Notes in the history of the order [orderId] that the delivery [id] was made [at].
   void noteDelivered(String orderId, String id, DateTime at) =>
       _story.noteDelivery(orderId, OrderEventKind.delivered, id, at: at);
@@ -839,7 +868,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     required OrderShipDatesInput input,
   }) async {
     _check('setShipDates', write: true);
-    return demoSetShipDates(_find(workspaceId, orderId), expectedVersion: expectedVersion, input: input);
+    final version = demoSetShipDates(_find(workspaceId, orderId), expectedVersion: expectedVersion, input: input);
+    await onShipped?.call(workspaceId);
+    return version;
   }
 
   /// As the server: a confirmed order without an invoice, the same request once, and never more than the order's total.

@@ -229,6 +229,7 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
     workspaces[i] = workspaces[i].copyWith(
       featureFlags: _withMarks(workspaces[i].featureFlags, flags),
     );
+    await onFlags?.call(workspaceId);
   }
 
   /// [stored] with [written] over it, and the marks as the server keeps them: a mark stays while its function is on and a

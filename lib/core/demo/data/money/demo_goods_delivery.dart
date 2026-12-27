@@ -69,6 +69,42 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   /// Told when the carrier of the delivery [deliveryId] of [orderId] was said.
   void Function(String orderId, String deliveryId) onTracked = (_, _) {};
 
+  /// Told when something left or somebody said who carries it: a linked customer reads it. Unset, nobody is told.
+  Future<void> Function()? onShipped;
+
+  /// The deliveries of the documents [sourceIds], the first one first, and how much of each line of one came back since.
+  List<({GoodsDelivery delivery, Map<String, ExactQuantity> back})> shippedOf(Set<String> sourceIds) {
+    final made = [
+      for (final m in _made)
+        if (sourceIds.contains(m.sourceId)) m.delivery,
+    ]..sort((a, b) => a.deliveredAt.compareTo(b.deliveredAt));
+    return [for (final d in made) (delivery: d, back: store?.backOf(d.id, d.lines) ?? const {})];
+  }
+
+  /// Lays down the delivery [id] of [orderId] as it was made [at], before the Demo opened, by a business that keeps no
+  /// stock: nothing moves.
+  void seedOrderDelivery(
+    String workspaceId,
+    String orderId,
+    Map<String, ExactQuantity> lines, {
+    required String id,
+    required DateTime at,
+    required DeliveryCarriage carriage,
+  }) {
+    _made.add((
+      sourceId: orderId,
+      delivery: GoodsDelivery(
+        id: id,
+        deliveredAt: at,
+        deliveredOn: DateTime(at.year, at.month, at.day),
+        lines: lines,
+        handover: _went(workspaceId, orderId, lines.keys),
+        carriage: carriage,
+      ),
+    ));
+    onDelivered(orderId, id, at);
+  }
+
   /// How the goods of [lines] change hands from the document [id] and the one address they go to, as a delivery keeps it.
   DocumentHandover _went(String workspaceId, String id, Iterable<String> lines) {
     final said = destinations(workspaceId, id);
@@ -210,7 +246,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     ));
     _unitCodes.keep(orderId, id, named.day ?? DateTime(at.year, at.month, at.day), codes);
     onDelivered(orderId, id, at);
-    return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
+    _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
+    await onShipped?.call();
+    return _requests[requestId]!;
   }
 
   @override
@@ -272,7 +310,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       ),
     ));
     _unitCodes.keep(sourceId, id, extras.day ?? _today, codes);
-    return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
+    _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
+    await onShipped?.call();
+    return _requests[requestId]!;
   }
 
   /// The day of the Demo's own clock.
@@ -403,6 +443,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       ),
     );
     if (destinations(workspaceId, sourceId) != null) onTracked(sourceId, delivery.id);
+    await onShipped?.call();
   }
 
   /// The line's number on [invoice], counted from 1.
@@ -421,6 +462,9 @@ final _deliveries = Expando<DemoGoodsDelivery>('demo goods deliveries');
 /// The deliveries of one Demo business's money: one book for the session, whichever screen reads it.
 DemoGoodsDelivery demoGoodsDeliveryOf(DemoMoney money, DemoInvoiceGoods? Function() goods, DateTime Function() now) =>
     _deliveries[money] ??= DemoGoodsDelivery(money, goods, now);
+
+/// The deliveries of [money]'s business; null while nothing asked for them, so that it is their store who makes the book.
+DemoGoodsDelivery? demoGoodsDeliveryMade(DemoMoney money) => _deliveries[money];
 
 /// The business's invoice commands selling from [goods]; [onDelivery] says whether goods leave on deliveries of their
 /// own, and the credit of such an invoice is bounded by what its deliveries took out.

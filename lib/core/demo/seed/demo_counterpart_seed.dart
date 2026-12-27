@@ -16,6 +16,7 @@ import '../demo_space_ids.dart';
 import '../demo_space_orders.dart';
 import '../demo_spaces.dart';
 import 'demo_counterpart_documents.dart';
+import 'demo_counterpart_shipment.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_offer_domain.dart' show ServiceItem;
 import 'demo_party_link_seed.dart';
@@ -51,7 +52,7 @@ class _DemoCounterparts {
   FakePartyLinkRepository get _parties =>
       demoPartyLinks(_fixture, _fixture.stores.at(DemoSpaceKey.home).buying.suppliers);
 
-  /// The set with the quote that waits and the two orders both businesses have.
+  /// The set with the quote that waits and the three orders both businesses have.
   FakeCounterpartRepository _seed() {
     _shared = FakeCounterpartRepository(
       names: (id) => demoBusinessNames(_fixture)[id] ?? '',
@@ -67,6 +68,7 @@ class _DemoCounterparts {
       memberId: _memberId,
       mayTakeOver: _mayTakeOver,
       documents: DemoSharedDocuments(_fixture),
+      shipments: DemoSharedShipments(_fixture),
       onLinked: _follow,
       stands: (pair) async => await _customerOf(pair) != null && _supplierOf(pair) != null,
     );
@@ -90,6 +92,8 @@ class _DemoCounterparts {
     }
     _seedCushions();
     _seedBands();
+    // the rollers both state alike: three of the five are on their way
+    _joined(demoRollerOrder);
     _sentAt = null;
     return _shared;
   }
@@ -210,12 +214,22 @@ class _DemoCounterparts {
         demoMemberHolds(_fixture, workspaceId, memberId, right);
   }
 
-  /// The two documents of [row] say from now on when they change.
+  /// The two documents of [row] say from now on when they change, the seller what it ships, and either business when it
+  /// switches its functions.
   void _follow(SharedOrderRow row) {
-    demoCustomerOrders(_fixture, _key(row.seller)).onChanged = (workspaceId, id, reason) =>
-        _shared.changed(workspaceId, CounterpartKind.salesOrder, id, reason);
-    _fixture.stores.at(_key(row.buyer)).orders.onEnded = (workspaceId, id, reason) =>
-        _shared.changed(workspaceId, CounterpartKind.purchaseOrder, id, reason);
+    demoCustomerOrders(_fixture, _key(row.seller))
+      ..onChanged = (workspaceId, id, reason) {
+        return _shared.changed(workspaceId, CounterpartKind.salesOrder, id, reason);
+      }
+      ..onShipped = _shared.shipped;
+    _fixture.stores.at(_key(row.buyer)).orders
+      ..onEnded = (workspaceId, id, reason) {
+        return _shared.changed(workspaceId, CounterpartKind.purchaseOrder, id, reason);
+      }
+      ..onSent = _shared.shipped;
+    for (final id in [row.seller, row.buyer]) {
+      _fixture.space(_key(id)).workspaces.onFlags = _shared.shipped;
+    }
   }
 
   /// The supplier by which the buyer of [pair] holds the seller; null without a confirmed link.

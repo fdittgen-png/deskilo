@@ -84,7 +84,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
             unit: l.unit,
             left: left,
             draft: o.state == PurchaseOrderState.draft,
-            expectedOn: o.expectedOn,
+            expectedOn: o.expectedDayOf(l),
           );
         }
       }
@@ -167,6 +167,49 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   /// Told when an order was cancelled or its rest closed, with the reason: the business it is shared with is asked to follow.
   Future<void> Function(String workspaceId, String orderId, String reason)? onEnded;
 
+  /// Told when a draft was sent to its supplier: a linked one may have said already when it ships.
+  Future<void> Function(String workspaceId)? onSent;
+
+  /// Tells [onSent] that the order [orderId] of [workspaceId] was sent, and answers it as it stands after that.
+  Future<PurchaseOrder> _sent(String workspaceId, String orderId) async {
+    await onSent?.call(workspaceId);
+    return orders[_index(orderId)];
+  }
+
+  /// Writes the days the linked seller says into the order [orderId]: [day] for the order and those of its [lines] by their
+  /// number, none where it said none. The day wanted and the revision stay. An order that takes no goods any more takes no
+  /// day either.
+  void sellerShips(String orderId, DateTime? day, Map<int, DateTime> lines) {
+    final i = _index(orderId);
+    if (!const {PurchaseOrderState.sent, PurchaseOrderState.partlyReceived}.contains(orders[i].state)) return;
+    orders[i] = _with(
+      orders[i],
+      ships: (on: day),
+      lines: [for (final l in orders[i].lines) _lineWith(l, ships: (on: lines[l.lineNo]))],
+    );
+  }
+
+  /// [l] with the day its seller [ships] it, where one is given, and with what [arrived] and was [rejected] now added.
+  PurchaseOrderLine _lineWith(
+    PurchaseOrderLine l, {
+    ({DateTime? on})? ships,
+    ExactQuantity? arrived,
+    ExactQuantity? rejected,
+  }) => PurchaseOrderLine(
+    lineNo: l.lineNo,
+    serviceId: l.serviceId,
+    description: l.description,
+    quantity: l.quantity,
+    unit: l.unit,
+    unitPriceCents: l.unitPriceCents,
+    vatRatePercent: l.vatRatePercent,
+    vatRateId: l.vatRateId,
+    sellerShipsOn: ships == null ? l.sellerShipsOn : ships.on,
+    // #4963: exactly what was checked, added as the server's numeric adds it
+    receivedQuantity: l.receivedQuantity + (arrived ?? ExactQuantity.zero),
+    rejectedQuantity: l.rejectedQuantity + (rejected ?? ExactQuantity.zero),
+  );
+
   /// Writes the [lines] and the day both linked businesses agreed on into the order [orderId]; its state follows from what
   /// arrived of them.
   void agreed(String orderId, List<PurchaseOrderLine> lines, {required DateTime? expectedOn}) {
@@ -185,8 +228,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     );
   }
 
+  /// [o] with what is given here in place of its own, as its next revision; the days the seller [ships] on move none.
   PurchaseOrder _with(
     PurchaseOrder o, {
+    ({DateTime? on})? ships,
     PurchaseOrderState? state,
     ({DateTime at, String via})? sent,
     String? reason,
@@ -199,9 +244,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     supplierName: o.supplierName,
     state: state ?? o.state,
     currency: o.currency,
-    revision: o.revision + 1,
+    revision: ships == null ? o.revision + 1 : o.revision,
     lines: lines ?? o.lines,
     expectedOn: expectedOn == null ? o.expectedOn : expectedOn(),
+    sellerShipsOn: ships == null ? o.sellerShipsOn : ships.on,
     note: o.note,
     recipientEmail: o.recipientEmail,
     sentAt: sent?.at ?? o.sentAt,
@@ -279,6 +325,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         recipientEmail: draft.recipientEmail.trim(),
         createdAt: was.createdAt,
         projectId: projectId,
+        sellerShipsOn: was.sellerShipsOn,
       );
       orders[_index(was.id)] = saved;
     } else {
@@ -361,8 +408,11 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   }
 
   @override
-  Future<PurchaseOrder> markSent(String workspaceId, String orderId, int revision, String requestId) =>
-      _markSent(orderId, revision, requestId, 'print');
+  Future<PurchaseOrder> markSent(String workspaceId, String orderId, int revision, String requestId) async {
+    if (_requests[requestId] case final done?) return done;
+    await _markSent(orderId, revision, requestId, 'print');
+    return _requests[requestId] = await _sent(workspaceId, orderId);
+  }
 
   /// Marks the draft [orderId] as sent through the link: the order an accepted quote of a linked business becomes.
   Future<PurchaseOrder> markSentByLink(String orderId, int revision, String requestId) =>
@@ -516,6 +566,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       state: PurchaseOrderState.sent,
       sent: (at: now(), via: 'email'),
     );
+    await onSent?.call(workspaceId);
     return send;
   }
 
@@ -548,6 +599,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         state: PurchaseOrderState.sent,
         sent: (at: now(), via: 'email'),
       );
+      await onSent?.call(workspaceId);
     }
     return resolved;
   }
@@ -586,19 +638,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     if (problems.isNotEmpty) throw _refused('invalid delivery', DkCode.dkx12);
     final lines = [
       for (final l in o.lines)
-        PurchaseOrderLine(
-          lineNo: l.lineNo,
-          serviceId: l.serviceId,
-          description: l.description,
-          quantity: l.quantity,
-          unit: l.unit,
-          unitPriceCents: l.unitPriceCents,
-          vatRatePercent: l.vatRatePercent,
-          vatRateId: l.vatRateId,
-          // #4963: exactly what was checked above, added as the server's numeric adds it
-          receivedQuantity: l.receivedQuantity + (draft.quantities[l.lineNo] ?? ExactQuantity.zero),
-          rejectedQuantity: l.rejectedQuantity + (draft.rejected[l.lineNo]?.quantity ?? ExactQuantity.zero),
-        ),
+        _lineWith(l, arrived: draft.quantities[l.lineNo], rejected: draft.rejected[l.lineNo]?.quantity),
     ];
     receipts.add(
       PurchaseOrderReceipt(

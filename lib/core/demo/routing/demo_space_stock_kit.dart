@@ -34,7 +34,8 @@ import '../data/money/demo_consumed_goods.dart';
 import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show demoGoodsDeliveryOf;
 import '../demo_fixture.dart';
-import '../demo_space_orders.dart' show demoCustomerCodes, demoPromisedGoods, seedDemoOrderDelivery;
+import '../demo_space_orders.dart'
+    show demoCustomerCodes, demoCustomerOrders, demoPromisedGoods, seedDemoOrderDelivery;
 import '../demo_space_pick.dart';
 import '../seed/demo_customer_quote_seed.dart'
     show seedDemoCreditedGoods, seedDemoDeliveredGoods;
@@ -213,7 +214,15 @@ class DemoStock {
       itemsOfGroup: (item, group) async =>
           (await itemGroups.effective(id, item)).groupId == group,
     )).expiresOn;
-    demoGoodsDeliveryOf(money, () => ledger, now).store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
+    final deliveries = demoGoodsDeliveryOf(money, () => ledger, now)
+      ..store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
+    // what a credit note or a return brings back is said on the delivery it left with, to a linked customer too
+    ledger
+      ..deliveriesOf = ((invoiceId) => switch (demoCustomerOrders(fixture, key).orderInvoicedAs(id, invoiceId)) {
+        final order? => [for (final d in deliveries.shippedOf({order})) d.delivery.id],
+        null => const [],
+      })
+      ..onBack = () async => demoCustomerOrders(fixture, key).onShipped?.call(id);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
         (key == DemoSpaceKey.home

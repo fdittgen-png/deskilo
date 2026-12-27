@@ -42,6 +42,17 @@ abstract interface class SharedOrderDocuments {
   Future<CounterpartSyncReason?> cancel(SharedOrderRow row, CounterpartSide side, String reason, String requestId);
 }
 
+/// What the seller of a shared order ships, told to its buyer: neither asks for an answer, and the seller's command goes
+/// through whatever the buyer's order takes.
+abstract interface class SharedOrderShipments {
+  /// Tells the buyer of [row] what stands now: the seller's days and all its deliveries. Told twice it says the same; an
+  /// order that takes nothing is left as it is.
+  void tell(SharedOrderRow row);
+
+  /// What the buyer of [row] reads of the shipment; null while the seller said nothing.
+  CounterpartShipment? read(SharedOrderRow row);
+}
+
 /// A refusal as the server words it.
 PostgrestException counterpartRefusal(String code, String? detail) =>
     PostgrestException(message: 'a shared order was refused', code: code, details: detail);

@@ -32,6 +32,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
 import 'seed/demo_freelancer_seed.dart' show seedFreelancerOrder;
+import 'seed/demo_shared_order_seed.dart' show seedDemoSharedDelivery;
 
 final _made = Expando<Map<DemoSpaceKey, FakeCustomerOrderRepository>>('demo sales orders');
 
@@ -89,7 +90,13 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       );
       quotes.handover = handover;
       orders.handoverOfQuote = quotes.handoverOf;
-      if (key == DemoSpaceKey.freelancer) seedFreelancerOrder(orders, now);
+      if (key == DemoSpaceKey.freelancer) {
+        seedFreelancerOrder(orders, now);
+        // it keeps no stock, so its deliveries take from none
+        final port = demoGoodsDeliveryOf(money, () => null, money.clock);
+        _deliverOrders(fixture, key, orders, port);
+        seedDemoSharedDelivery(orders, port, now);
+      }
       if (key != DemoSpaceKey.home) return orders..handover = handover;
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
@@ -137,6 +144,28 @@ DateTime _mondayOf(DateTime now) {
   return addCalendarDays(today, 1 - today.weekday);
 }
 
+/// Lets [port], the deliveries of [key]'s space, deliver from its [orders]; the orders say what left, and a linked customer
+/// hears of it.
+void _deliverOrders(
+  DemoFixture fixture,
+  DemoSpaceKey key,
+  FakeCustomerOrderRepository orders,
+  DemoGoodsDelivery port,
+) {
+  port
+    ..orderLines = orders.linesInForce
+    ..orderSince = orders.confirmedSince
+    ..orderCustomer = orders.customerOf
+    ..customerCode = ((customerId, line) => demoCustomerCodes(fixture, key)
+        .forLine(customerId, itemId: line.itemId, variantId: line.variantId, unit: line.unit))
+    ..orderDelivery = orders.deliveryOf
+    ..destinations = orders.destinationsOf
+    ..onDelivered = orders.noteDelivered
+    ..onTracked = orders.noteTracked
+    ..onShipped = () async => orders.onShipped?.call(key.id);
+  orders.deliveredOf = port.takenOf;
+}
+
 /// #4623 SO5 -- the deliveries of [key]'s space deliver from its orders; in the reference space a part of the
 /// telephone order's mugs leaves the store on the Thursday of its week (today, when Thursday is still to come); the rest
 /// is left to deliver.
@@ -147,17 +176,8 @@ Future<void> seedDemoOrderDelivery(
   DemoInvoiceGoods goods,
 ) async {
   final orders = demoCustomerOrders(fixture, key);
-  final port = demoGoodsDeliveryOf(money, () => goods, money.clock)
-    ..orderLines = orders.linesInForce
-    ..orderSince = orders.confirmedSince
-    ..orderCustomer = orders.customerOf
-    ..customerCode = ((customerId, line) => demoCustomerCodes(fixture, key)
-        .forLine(customerId, itemId: line.itemId, variantId: line.variantId, unit: line.unit))
-    ..orderDelivery = orders.deliveryOf
-    ..destinations = orders.destinationsOf
-    ..onDelivered = orders.noteDelivered
-    ..onTracked = orders.noteTracked;
-  orders.deliveredOf = port.takenOf;
+  final port = demoGoodsDeliveryOf(money, () => goods, money.clock);
+  _deliverOrders(fixture, key, orders, port);
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
   final thursday = addCalendarDays(_mondayOf(now), 3);
