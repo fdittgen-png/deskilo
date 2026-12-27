@@ -5,7 +5,11 @@ import 'dart:io';
 
 import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
+import 'package:deskilo/features/money/data/supabase_record_joinings.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' show Response;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// A customer without anything that speaks against a joining.
 DemoJoinRecord record({String number = '1', Map<String, String> fields = const {}, bool isMember = false}) => (
@@ -48,6 +52,19 @@ void main() {
     expect((read.preselected, read.differs['city']), ('a', (one: 'Lyon', other: '')));
     expect(read.notShown, ['email']);
     expect((read.oneStays.effect.moves['passes'], read.oneStays.effect.invoices, read.oneStays.open), (2, null, null));
+  });
+
+  test('a refusal of the server keeps every reason, also one this app does not know', () async {
+    final client = SupabaseClient('http://localhost', 'k', httpClient: MockClient((request) async => Response(
+      '{"code": "DKU22", "message": "no", "details": "{\\"reasons\\": [\\"vat_id\\", \\"new_reason\\"]}", "hint": null}',
+      400,
+      headers: const {'content-type': 'application/json'},
+      request: request,
+    )));
+    await expectLater(
+      SupabaseRecordJoinings(client).join('w', stays: 'a', goes: 'b', revision: 'r', requestId: 'q'),
+      throwsA(isA<RecordJoinRefused>().having((e) => e.reasons, 'reasons', ['vat_id', 'new_reason'])),
+    );
   });
 
   test('with both ways free the older number stays', () async {

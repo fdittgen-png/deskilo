@@ -4,8 +4,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/parties/record_joining.dart';
+import '../../features/money/data/supabase_record_joinings.dart';
 import '../../features/money/providers/credit_providers.dart' show moneyClientProvider;
-import 'supabase_record_joinings.dart';
 
 /// Where records are joined and separated.
 final recordJoiningsProvider = Provider<RecordJoinings>(

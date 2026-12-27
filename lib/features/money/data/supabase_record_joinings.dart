@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Joining two records over the commands of the server.
-import 'dart:convert';
-
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../core/codes/dk_code.dart';
-import '../../core/data/paged_fetch.dart';
-import '../../core/parties/record_joining.dart';
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_names.dart';
+import '../../../core/parties/record_joining.dart';
 
 /// The joinings of a business as its server keeps them. A write is never sent again by itself: the page offers it.
 class SupabaseRecordJoinings implements RecordJoinings {
@@ -85,9 +84,9 @@ class SupabaseRecordJoinings implements RecordJoinings {
   @override
   Future<Map<String, String>> joinedInto(String workspaceId) async {
     final rows = await fetchAllPages(
-      table: 'members',
+      table: ServerTable.members,
       build: () => _client
-          .from('members')
+          .from(ServerTable.members)
           .select('id, joined_into')
           .eq('workspace_id', workspaceId)
           .not('joined_into', 'is', null)
@@ -101,7 +100,6 @@ class SupabaseRecordJoinings implements RecordJoinings {
     try {
       return await body();
     } on PostgrestException catch (e, st) {
-      // trace-exempt: a refusal is rethrown typed with its stack; a failure that is not one passes through untouched.
       final Exception? refusal = switch (e.code) {
         DkCode.dku22 => RecordJoinRefused(_named(e.details, 'reasons')),
         DkCode.dku23 => const RecordJoinStale(),
@@ -115,11 +113,7 @@ class SupabaseRecordJoinings implements RecordJoinings {
 
   /// The list [key] in the detail of a refusal; empty where the server gave none, and the page then speaks in general words.
   static List<String> _named(Object? details, String key) {
-    try {
-      final json = details is String ? jsonDecode(details) : details;
-      return json is Map && json[key] is List ? [for (final x in json[key] as List) '$x'] : const [];
-    } on FormatException {
-      return const [];
-    }
+    final list = RegExp('"$key"\\s*:\\s*\\[([^\\]]*)\\]').firstMatch('$details')?[1] ?? '';
+    return [for (final name in RegExp('"([a-z_]+)"').allMatches(list)) name[1]!];
   }
 }

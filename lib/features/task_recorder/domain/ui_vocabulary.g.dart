@@ -9051,6 +9051,7 @@ const List<String> uiKeyPatterns = [
   'item-{}',
   'item-{}-{}',
   'join-{}',
+  'joining-{}',
   'journal-close-{}',
   'journal-save-{}',
   'journal-{}',

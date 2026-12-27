@@ -37,7 +37,6 @@ import 'data/demo_orders_domain.dart'
         deliveryChargesOfBusiness,
         orderDiscountMost,
         partialDeliveryOfBusiness;
-import 'data/demo_record_joinings.dart';
 import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
@@ -145,10 +144,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       (ref) => demoPickSpace(ref, buying).inbox,
     ),
     ...demoPurchasingOverrides(buying.home, spaces: buying, fixture: fixture),
-    // each space joins its own records
-    recordJoiningsProvider.overrideWith(
-      (ref) => demoPickSpace<DemoRecordJoinings>(ref, demoMapSpaces(stores, (s) => s.recordJoinings)),
-    ),
+    recordJoiningsProvider.overrideWith((ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))),
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
