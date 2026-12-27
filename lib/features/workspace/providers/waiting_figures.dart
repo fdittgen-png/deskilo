@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The figures of What needs you while a list or the menu's count holds them. Each source holds its own figure, and the
+// figures asked for together go out as one read: the opening of a page is one request, and so is a change that touches
+// several sources. A change reads only the sources it touched; the others keep what they have.
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/backend/own_writes.dart';
+import '../domain/waiting_figures.dart';
+import 'attention_changes.dart';
+
+/// How long a figure that is read again waits for others: one save arrives as several changes, and they are one request.
+@visibleForTesting
+const waitingFiguresTogether = Duration(milliseconds: 250);
+
+/// Who gives the figures of the open business. lib/app gives the server's; until then each source reads its own list.
+final waitingFiguresProvider = Provider<WaitingFigures>((ref) => const NoWaitingFigures());
+
+/// The writes of this app that touch each source, by the source's id: the functions and tables they name. Given by lib/app,
+/// which knows the features; none until then.
+final attentionWritesProvider = Provider<Map<String, Set<String>>>((ref) => const {});
+
+/// Says that the server could not read the figure of [source]; the other figures stand.
+class WaitingFigureUnread implements Exception {
+  const WaitingFigureUnread(this.source);
+
+  /// The id of the source.
+  final String source;
+
+  @override
+  String toString() => 'the figure of $source was not read';
+}
+
+/// The figure of one source in one business, or null when the server gives none, so that the source reads its own list.
+///
+/// It is read again when a table that touches the source changes and when this app wrote something that does. One attempt, so
+/// that a failure is said at once with Try again.
+final waitingFigureProvider = FutureProvider.autoDispose
+    .family<WaitingFigure?, ({String workspaceId, String source})>((ref, key) async {
+      final reader = ref.watch(_readerProvider(key.workspaceId));
+      // Heard from before the read goes out: a change that comes while it is under way is not in its answer.
+      _hearChanges(ref, key.source);
+      final answer = await reader.ask(key.source);
+      if (answer == null) return null;
+      if (answer.failed.contains(key.source)) throw WaitingFigureUnread(key.source);
+      return answer.figures[key.source] ?? WaitingFigure.none;
+    }, retry: (_, _) => null);
+
+/// Has the figure of [source] read again after each change that touches it.
+void _hearChanges(Ref ref, String source) {
+  for (final table in attentionTables) {
+    if (!sourcesTouchedBy(ref, table).contains(source)) continue;
+    ref.listen(attentionChangeProvider(table), (_, _) => ref.invalidateSelf());
+  }
+  final writes = ref.watch(attentionWritesProvider)[source];
+  if (writes == null) return;
+  final heard = ref.watch(ownWritesProvider).listen((name) {
+    if (writes.contains(name)) ref.invalidateSelf();
+  });
+  ref.onDispose(heard.cancel);
+}
+
+/// The reader the sources of one business ask, as long as one of them holds a figure.
+final _readerProvider = Provider.autoDispose.family<_Reader, String>((ref, workspaceId) {
+  final reader = _Reader(ref.watch(waitingFiguresProvider), workspaceId);
+  ref.onDispose(reader.close);
+  return reader;
+});
+
+/// Gathers the sources that ask together into one read.
+class _Reader {
+  _Reader(this._figures, this._workspaceId);
+
+  final WaitingFigures _figures;
+  final String _workspaceId;
+
+  /// The sources that have asked before: they ask again because something changed.
+  final _asked = <String>{};
+
+  /// The read to come: who is in it, and the answer they wait for.
+  ({Set<String> sources, Completer<WaitingAnswer?> answer})? _next;
+  Timer? _timer;
+
+  /// The answer of the next read, which [source] is part of. The first figures of a page go out at once; one that is read
+  /// again waits [waitingFiguresTogether] for the others of the same change.
+  Future<WaitingAnswer?> ask(String source) {
+    final again = !_asked.add(source);
+    if (_next == null) {
+      _next = (sources: {}, answer: Completer());
+      _timer = Timer(again ? waitingFiguresTogether : Duration.zero, _send);
+    }
+    _next!.sources.add(source);
+    return _next!.answer.future;
+  }
+
+  /// Sends the read that was gathered.
+  void _send() {
+    final (:sources, :answer) = _next!;
+    _next = null;
+    answer.complete(_figures.read(_workspaceId, sources));
+  }
+
+  /// Sends nothing any more: nobody holds a figure of this business.
+  void close() => _timer?.cancel();
+}

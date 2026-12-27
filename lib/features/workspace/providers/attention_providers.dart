@@ -27,6 +27,7 @@ import '../domain/attention.dart';
 import '../domain/workspace_feature.dart';
 import 'attention_changes.dart';
 import 'attention_sources.dart';
+import 'waiting_figures.dart';
 import 'workspace_providers.dart';
 
 part 'attention_providers.g.dart';
@@ -346,8 +347,13 @@ class AttentionMenuCount extends _$AttentionMenuCount {
 }
 
 /// Reads again the part a [line] of [AttentionAction.retryRead] names: the
-/// providers its source reads, then the list. What the retry row's tap does.
+/// figure of its source and the providers it reads, then the list. What the retry
+/// row's tap does; the other sources keep what they answered.
 void retryAttention(WidgetRef ref, Attention line) {
+  final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
+  if (workspaceId != null) {
+    ref.invalidate(waitingFigureProvider((workspaceId: workspaceId, source: line.subject)));
+  }
   for (final source in ref.read(attentionSourcesProvider)) {
     if (source.id != line.subject) continue;
     for (final read in source.reads) {

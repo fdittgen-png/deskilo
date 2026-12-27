@@ -11,9 +11,11 @@ import '../../core/time/clock.dart';
 import '../../features/money/providers/payment_reversals_provider.dart';
 import '../../features/sessions/providers/open_places_providers.dart';
 import '../../features/workspace/domain/attention.dart';
+import '../../features/workspace/domain/waiting_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/attention_sources.dart';
+import '../../features/workspace/providers/figured_attention_source.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'invoicing_todo_attention_source.dart';
 import 'rentals_to_invoice_attention_source.dart';
@@ -29,27 +31,26 @@ final moneyAttentionSources = [
 /// #3925 — ONE line for the payments a provider reversed that wait to be
 /// looked at, for whoever reads the payments screen it opens: the books may
 /// still need correcting. None when nothing waits.
-final _reversalsAttention = AttentionSource(
+final _reversalsAttention = figuredAttentionSource(
   id: 'reversals',
   feature: WorkspaceFeature.moneyTab,
   permissions: const {WorkspacePermission.viewFinances},
   reads: [paymentReversalsProvider],
-  lines: (ref) async {
-    final workspaceId = await currentWorkspaceId(ref);
-    if (workspaceId == null || !ref.mounted) return const [];
+  single: (ref, workspaceId) async {
     final reversed = await ref.watch(paymentReversalsProvider(workspaceId).future);
-    if (reversed.isEmpty) return const [];
-    return [
+    return WaitingFigure(count: reversed.length, since: oldestOf([for (final p in reversed) p.reversedAt]));
+  },
+  lines: (_) => (figure) => [
+    if (figure.count > 0)
       Attention(
         kind: AttentionKind.money,
         subject: 'reversals',
         action: AttentionAction.reviewReversals,
-        waitingSince: oldestOf([for (final p in reversed) p.reversedAt]),
-        count: reversed.length,
+        waitingSince: figure.since,
+        count: figure.count,
         route: '/money/payments',
       ),
-    ];
-  },
+  ],
 );
 
 /// The class places nobody paid for, for whoever bills: how many and what they

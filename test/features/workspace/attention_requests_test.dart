@@ -10,6 +10,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/app/attention_wiring.dart';
+import 'package:deskilo/core/backend/own_writes.dart';
 import 'package:deskilo/core/demo/data/auth_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
@@ -32,12 +33,20 @@ import '../../helpers/test_workspace_context.dart';
 /// own documents are at home, and on which one those of the open business are.
 const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installation_id ': 2};
 
-/// How many requests one opening of every source takes.
-const _requests = 45;
+/// How many requests one opening of every source takes: the figures of sixteen sources are one of them.
+const _requests = 30;
+
+/// The same on a server without the figures: every source reads its own list, after the one question that finds it out.
+const _requestsWithoutFigures = 46;
 
 /// A server that has nothing waiting and notes every request. It holds its
 /// answers until [answerNext] hands them out, so no two arrive together.
 class _Server {
+  _Server({required this.figures});
+
+  /// Whether this server has the read of the figures.
+  final bool figures;
+
   /// The requests so far: what was asked, with its filters and its body.
   final asked = <String>[];
 
@@ -54,32 +63,45 @@ class _Server {
     'https://attention.example',
     'sb_publishable_attention',
     authOptions: const AuthClientOptions(autoRefreshToken: false),
-    httpClient: MockClient((request) async {
+    httpClient: OwnWritesClient(MockClient((request) async {
       asked.add('${request.method} ${request.url.path}?${request.url.query} ${request.body}');
       final turn = Completer<void>();
       _held.add(turn);
       await turn.future;
-      final identity = request.url.path.endsWith('/installation_identity');
+      final waiting = request.url.path.endsWith('/workspace_waiting_v1');
       return http.Response(
-        jsonEncode(identity ? {'installation_id': 'inst-1'} : const <Object?>[]),
-        200,
+        jsonEncode(switch (request.url.path.split('/').last) {
+          'installation_identity' => {'installation_id': 'inst-1'},
+          'workspace_waiting_v1' when figures => {'figures': <String, Object?>{}, 'failed': <String>[]},
+          'workspace_waiting_v1' => {'code': 'PGRST202', 'message': 'no such function'},
+          _ => const <Object?>[],
+        }),
+        waiting && !figures ? 404 : 200,
         headers: {'content-type': 'application/json', ...contentRange(0)},
         request: request,
       );
-    }),
+    })),
   );
 }
 
 void main() {
-  test('opening What needs you sends no request a second time, whatever the '
-      'source', () async {
-    final server = _Server();
+  // the server of an installation takes its migrations when its operator does
+  _opensOnce(figures: true);
+  _opensOnce(figures: false);
+}
+
+/// Opens every source on a server with the [figures] or without them, and counts what is asked.
+void _opensOnce({required bool figures}) {
+  test('opening What needs you sends no request a second time, whatever the source, on a server '
+      '${figures ? 'with' : 'without'} the figures', () async {
+    final server = _Server(figures: figures);
     final container = ProviderContainer(
       // A read this server cannot answer is not tried again: that would be a
       // second request for another reason.
       retry: (_, _) => null,
       overrides: [
         ...attentionFromFeatures,
+        waitingFiguresFromServer,
         authRepositoryProvider.overrideWithValue(FakeAuthRepository.signedIn()),
         clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 12, 10, 9))),
         testContextClients(client: server.client),
@@ -129,14 +151,17 @@ void main() {
       isEmpty,
       reason: 'nothing is asked before the business is known',
     );
-    expect(server.asked, hasLength(_requests), reason: 'the requests of one opening');
+    expect(server.asked, hasLength(figures ? _requests : _requestsWithoutFigures), reason: 'the requests of one opening');
+    expect(times.keys.where((r) => r.contains('workspace_waiting_v1')), hasLength(1), reason: 'the sources ask together');
     final payments = times.keys.where((r) => r.contains('payment_intents')).toList();
-    expect(payments, hasLength(1), reason: 'the reversed payments are read, and by one request');
-    expect(
-      payments.single,
-      allOf(contains('status=eq.reversed'), contains('reversal_reviewed_at=is.null')),
-      reason: 'the server selects them, not the app among all payments',
-    );
+    expect(payments, hasLength(figures ? 0 : 1), reason: 'the reversed payments are read by one request, or counted by the server');
+    if (!figures) {
+      expect(
+        payments.single,
+        allOf(contains('status=eq.reversed'), contains('reversal_reviewed_at=is.null')),
+        reason: 'the server selects them, not the app among all payments',
+      );
+    }
     expect({
       for (final MapEntry(:key, :value) in times.entries)
         if (value > (_askedByTwoParts[key] ?? 1)) key: value,

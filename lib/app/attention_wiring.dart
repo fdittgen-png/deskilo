@@ -8,9 +8,12 @@
 // none of them (as overview_today_wiring.dart does for the Today cards).
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../features/workspace/data/supabase_waiting_figures.dart';
 import '../features/workspace/providers/attention_changes.dart';
 import '../features/workspace/providers/attention_sources.dart';
+import '../features/workspace/providers/waiting_figures.dart';
 import '../features/workspace/providers/workspace_attention_sources.dart';
+import '../features/workspace/providers/workspace_providers.dart' show selectedWorkspaceClientProvider;
 import 'attention_sources/absence_attention_source.dart';
 import 'attention_sources/event_attention_source.dart';
 import 'attention_sources/installation_attention_sources.dart';
@@ -19,6 +22,7 @@ import 'attention_sources/money_review_attention_sources.dart';
 import 'attention_sources/people_attention_sources.dart';
 import 'attention_sources/stock_attention_sources.dart';
 import 'attention_sources/yours_attention_sources.dart';
+import 'attention_writes.dart';
 
 /// Puts the sources of What needs you in a scope's overrides (main.dart, the
 /// demo container, the test helpers). A decision on one event comes first,
@@ -36,7 +40,14 @@ final List<Override> attentionFromFeatures = [
     ...yoursAttentionSources,
   ]),
   attentionTablesProvider.overrideWithValue(_attentionTables),
+  attentionWritesProvider.overrideWithValue(attentionWrites),
 ];
+
+/// Has the figures of What needs you come from the server of the open business, in one read (main.dart). Not in the Demo, which
+/// has no server: there each source reads its own list.
+final Override waitingFiguresFromServer = waitingFiguresProvider.overrideWith(
+  (ref) => SupabaseWaitingFigures(ref.watch(selectedWorkspaceClientProvider)),
+);
 
 /// The tables that touch a source beyond those its own reads are declared
 /// for, by the source's id: what the menu's count reads again after a change
