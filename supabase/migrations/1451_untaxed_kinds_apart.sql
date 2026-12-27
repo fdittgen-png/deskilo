@@ -549,4 +549,4 @@ $function$;
 -- who may call them stays as it was
 revoke execute on function public.vat_return_parts(uuid, date, date) from public, anon, authenticated;
 revoke execute on function public.vat_return_lines(uuid, date, date) from public, anon, authenticated;
-select public.set_deskilo_schema_version(1450);
+select public.set_deskilo_schema_version(1451);

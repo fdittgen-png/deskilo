@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The boxes of the Modelo 303 for sales without VAT count the documents as the libro and the SII do. The documents and the parts
-// the server makes of them are those of supabase/tests/database/1450_untaxed_kinds_apart.sql, read from that file.
+// the server makes of them are those of supabase/tests/database/1451_untaxed_kinds_apart.sql, read from that file.
 import 'dart:io';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -15,7 +15,7 @@ import 'package:xml/xml.dart';
 import '../../helpers/building_abroad_documents.dart';
 import 'es_register_support.dart';
 
-final _server = File('supabase/tests/database/1450_untaxed_kinds_apart.sql').readAsStringSync();
+final _server = File('supabase/tests/database/1451_untaxed_kinds_apart.sql').readAsStringSync();
 
 /// A line as the server's test writes it: category, what is sold, cents before VAT, rate, country of the building.
 InvoiceLine _line(String words) {
