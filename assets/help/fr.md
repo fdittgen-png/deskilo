@@ -6376,7 +6376,10 @@ Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou 
 
 - Si un paiement est remboursé ou une facture corrigée après la confirmation, le relevé confirmé reste tel quel. Le prochain relevé ouvert indique la séance sous **Séances dont la valeur a changé**, avec la valeur et les honoraires d’alors et de maintenant. **Reprendre la différence** ouvre la correction déjà remplie ; rien n’est corrigé avant que vous l’enregistriez.
 - L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
-- Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
+- **Un fournisseur, un autre choix** : là où vous fixez les honoraires, **À la confirmation d’un relevé de ce fournisseur** le règle pour ce fournisseur seul : **Créer la pièce à approuver** ou **Attendre la facture du professeur**. Cela vaut pour toutes les personnes qui enseignent par lui. Pour un fournisseur qui a un numéro de TVA, l'attente est proposée, car sa facture indique la TVA et une pièce créée ici non.
+- La facture du fournisseur prend la place de la pièce créée ici, même si celle-ci est déjà approuvée, tant que rien n'a été payé ni crédité dessus. La pièce approuvée est alors retirée : **Achats** la montre remplacée par la facture, un **Retrait d'une facture** daté d'aujourd'hui l'annule dans les livres, et aucun mois antérieur ne change. La facture doit encore être approuvée avant d'être due. Dans les deux cas, les honoraires sont dus une seule fois.
+- Retirer une pièce approuvée demande l'autorisation **Approuver les dépenses**. Si vous avez saisi la facture vous-même, une autre personne qui a cette autorisation la lie, sauf si votre entreprise vous laisse décider seul.
+- Une pièce sur laquelle quelque chose a été payé ou crédité reste. Une facture du montant encore dû qui ne mentionne aucune taxe y est jointe ; toute autre est refusée. Si un paiement a été enregistré par erreur, annulez-le sur la pièce et liez la facture à nouveau. Sinon, un avoir du fournisseur reprend ce qui est en trop, et une facture de plus ajoute ce qui manque.
 - **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
 - Si la facture a été refusée, rien n'est dû par elle : touchez **Créer la facture à nouveau**, ou liez une autre facture.
 - Un mois confirmé reste tel quel. Sur le relevé suivant, touchez **Corriger une séance antérieure**, choisissez la séance et indiquez les honoraires justes : seul le montant manquant, ou versé en trop, s'y ajoute.
@@ -9556,6 +9559,7 @@ Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du r
 - Cinq parties sont vérifiées : **Soldes des clients**, **Écritures comptables**, **Paiements des prestataires**, **Contrôles permanents** et **Envoyé au comptable**. La période n'est juste que si les cinq le sont.
 - **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
 - **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
+- **À clarifier** montre ce que quelqu'un doit choisir ou demander, comme un prestataire de paiement dont les frais n'ont pas encore de choix. Cela ne compte pas comme un écart.
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
 - La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
 - Un paiement que vous approuvez après la clôture de son mois est enregistré le jour de l'approbation. Son libellé dans les livres nomme le jour où l'argent est arrivé.
@@ -9614,7 +9618,7 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 
 **Étapes**
 
-1. Ouvrez [Comptabilité](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre trois étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
+1. Ouvrez [Comptabilité](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre quatre étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
 2. Répondez à **Qui tient votre comptabilité ?** : **Moi, ici** ou **Mon comptable**. L’émetteur, la devise et le début de l’année sont remplis ; **Modifier** les montre. **Moi, ici** ajoute aussi les comptes proposés.
 3. Sous **Comptes**, ajoutez un compte ou touchez-en un pour le modifier. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour où il commence, puis enregistrez.
 4. Sous **Journaux et export**, touchez un fichier. Un fichier impossible à créer dit pourquoi, avec un bouton vers l’étape qui règle le problème.
@@ -9626,6 +9630,30 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 - Aucun journal n’est écrit tant que les comptes ne contiennent aucun document de l’année : la page dit combien manquent.
 - Dès qu’un type d’écriture utilise un compte, son numéro, son type et ses écritures ne changent plus. Un compte sans type d’écriture peut être supprimé.
 - Un changement vaut à partir de son jour et ne réécrit rien d’antérieur.
+
+### Frais des prestataires de paiement
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Un prestataire de paiement retient des frais sur chaque paiement. Vous indiquez une fois par prestataire comment ces frais sont taxés, et les livres suivent.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité](app:/money/accounting/chart) et choisissez **Frais des prestataires de paiement**. Un prestataire sans choix affiche **À faire**.
+2. Touchez le prestataire et choisissez l'un des trois types. Le contrat ou la facture du prestataire dit lequel.
+3. Vérifiez le jour sous **Valable à partir du** et enregistrez. L'app propose le premier jour dont les livres sont ouverts.
+
+**Bon à savoir**
+
+- **Service de l'étranger, TVA due par nous** : la TVA s'ajoute aux frais ; elle est due et déduite.
+- **Avec TVA sur la facture du prestataire** : la TVA est comprise dans les frais. La charge est le montant des frais sans la TVA.
+- **Sans TVA** : la totalité des frais est une charge.
+- Une entreprise qui ne facture pas de TVA comptabilise chaque frais en charge sans TVA, quel que soit le choix. Quand l'entreprise commence ou cesse de facturer la TVA, chaque frais suit la situation de son propre jour.
+- Tant que vous n'avez pas choisi, les frais comptent comme un service de l'étranger, et la vérification d'une période nomme le prestataire.
+- Un choix ultérieur laisse les jours précédents tels quels. Un jour dans ou avant une période clôturée est refusé. Les mois clôturés ou exportés avant l'existence de ce choix gardent leurs chiffres.
+- Les frais dans une autre monnaie que celle de vos livres ne sont pas comptabilisés. La vérification d'une période nomme le prestataire et le montant.
+
+**Voir aussi:** [La période est-elle juste ?](help:user.money.accounting.period-check) · [La comptabilité](help:user.invoicing.chart-of-accounts)
 
 ### Où les registres sont conservés
 

@@ -22,7 +22,7 @@ import '../domain/fr_ereporting_capacity.dart';
 import 'books/book_chart_words.dart';
 
 /// The steps of the books page, in their order.
-enum BookStep { keeper, accounts, export }
+enum BookStep { keeper, accounts, fees, export }
 
 /// The address of the books page opened at [step].
 String booksStepPath(BookStep step) => '${Routes.bookChart}?step=${step.name}';

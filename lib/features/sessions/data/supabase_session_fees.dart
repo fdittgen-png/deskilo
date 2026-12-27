@@ -6,6 +6,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../../core/data/retry.dart';
+import '../../../core/data/server_names.dart' show ServerTable;
+import '../domain/session_fee_on_confirm.dart';
 import '../domain/session_fee_port.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
@@ -41,6 +43,19 @@ class SupabaseSessionFees implements SessionFeePort {
   @override
   Future<void> removeRule(String workspaceId, String ruleId, {required String requestId}) =>
       _rule(workspaceId, requestId, {'id': ruleId, 'remove': true});
+
+  @override
+  Future<SupplierFeeTerms> supplierTerms(String workspaceId, String supplierId) async => SupplierFeeTerms.fromRow(
+    await retryTransient(
+      'suppliers.fee_on_confirm',
+      () => _client
+          .from(ServerTable.suppliers)
+          .select('fee_on_confirm, tax_identifier, tax_id_entered')
+          .eq('workspace_id', workspaceId)
+          .eq('id', supplierId)
+          .single(),
+    ),
+  );
 
   @override
   Future<FeeStatementsRead> statements(String workspaceId, {DateTime? day, String? supplierId}) async =>

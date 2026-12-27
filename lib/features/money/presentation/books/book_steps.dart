@@ -22,6 +22,7 @@ class BookStepsLayout extends StatelessWidget {
     required this.child,
   });
 
+  /// Where each step stands; one that could not be read has no state.
   final Map<BookStep, BookStepState> states;
   final BookStep selected;
   final ValueChanged<BookStep> onSelected;
@@ -36,7 +37,7 @@ class BookStepsLayout extends StatelessWidget {
 
   Widget _tile(BuildContext context, BookStep step) {
     final l10n = context.l10n;
-    final state = states[step]!;
+    final state = states[step];
     return ListTile(
       key: ValueKey('books-step-${step.name}'),
       selected: step == selected,
@@ -45,9 +46,10 @@ class BookStepsLayout extends StatelessWidget {
       title: Text(switch (step) {
         BookStep.keeper => l10n.booksStepKeeper,
         BookStep.accounts => l10n.bookChartTabAccounts,
+        BookStep.fees => l10n.booksStepFees,
         BookStep.export => l10n.booksStepExport,
       }),
-      trailing: StatusChip(
+      trailing: state == null ? null : StatusChip(
         key: ValueKey('books-step-${step.name}-${state.name}'),
         label: switch (state) {
           BookStepState.open => l10n.booksStepOpen,

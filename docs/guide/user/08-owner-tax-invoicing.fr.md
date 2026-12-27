@@ -1720,6 +1720,7 @@ Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du r
 - Cinq parties sont vérifiées : **Soldes des clients**, **Écritures comptables**, **Paiements des prestataires**, **Contrôles permanents** et **Envoyé au comptable**. La période n'est juste que si les cinq le sont.
 - **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
 - **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
+- **À clarifier** montre ce que quelqu'un doit choisir ou demander, comme un prestataire de paiement dont les frais n'ont pas encore de choix. Cela ne compte pas comme un écart.
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
 - La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
 - Un paiement que vous approuvez après la clôture de son mois est enregistré le jour de l'approbation. Son libellé dans les livres nomme le jour où l'argent est arrivé.
@@ -1781,7 +1782,7 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 
 **Étapes**
 
-1. Ouvrez [Comptabilité](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre trois étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
+1. Ouvrez [Comptabilité](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre quatre étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
 2. Répondez à **Qui tient votre comptabilité ?** : **Moi, ici** ou **Mon comptable**. L’émetteur, la devise et le début de l’année sont remplis ; **Modifier** les montre. **Moi, ici** ajoute aussi les comptes proposés.
 3. Sous **Comptes**, ajoutez un compte ou touchez-en un pour le modifier. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour où il commence, puis enregistrez.
 4. Sous **Journaux et export**, touchez un fichier. Un fichier impossible à créer dit pourquoi, avec un bouton vers l’étape qui règle le problème.
@@ -1793,6 +1794,31 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 - Aucun journal n’est écrit tant que les comptes ne contiennent aucun document de l’année : la page dit combien manquent.
 - Dès qu’un type d’écriture utilise un compte, son numéro, son type et ses écritures ne changent plus. Un compte sans type d’écriture peut être supprimé.
 - Un changement vaut à partir de son jour et ne réécrit rien d’antérieur.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Frais des prestataires de paiement
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Un prestataire de paiement retient des frais sur chaque paiement. Vous indiquez une fois par prestataire comment ces frais sont taxés, et les livres suivent.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité](app:/money/accounting/chart) et choisissez **Frais des prestataires de paiement**. Un prestataire sans choix affiche **À faire**.
+2. Touchez le prestataire et choisissez l'un des trois types. Le contrat ou la facture du prestataire dit lequel.
+3. Vérifiez le jour sous **Valable à partir du** et enregistrez. L'app propose le premier jour dont les livres sont ouverts.
+
+**Bon à savoir**
+
+- **Service de l'étranger, TVA due par nous** : la TVA s'ajoute aux frais ; elle est due et déduite.
+- **Avec TVA sur la facture du prestataire** : la TVA est comprise dans les frais. La charge est le montant des frais sans la TVA.
+- **Sans TVA** : la totalité des frais est une charge.
+- Une entreprise qui ne facture pas de TVA comptabilise chaque frais en charge sans TVA, quel que soit le choix. Quand l'entreprise commence ou cesse de facturer la TVA, chaque frais suit la situation de son propre jour.
+- Tant que vous n'avez pas choisi, les frais comptent comme un service de l'étranger, et la vérification d'une période nomme le prestataire.
+- Un choix ultérieur laisse les jours précédents tels quels. Un jour dans ou avant une période clôturée est refusé. Les mois clôturés ou exportés avant l'existence de ce choix gardent leurs chiffres.
+- Les frais dans une autre monnaie que celle de vos livres ne sont pas comptabilisés. La vérification d'une période nomme le prestataire et le montant.
+
+**Voir aussi:** [La période est-elle juste ?](help:user.money.accounting.period-check) · [La comptabilité](help:user.invoicing.chart-of-accounts)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Où les registres sont conservés

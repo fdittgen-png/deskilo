@@ -59,6 +59,7 @@
   "acctKindWriteOff": "Cancelación por incobrable",
   "acctKindExpense": "Gasto",
   "acctKindSupplierBill": "Factura de proveedor",
+  "acctKindSupplierBillWithdrawn": "Documento retirado, sustituido por la factura",
   "acctKindSupplierCreditNote": "Abono de proveedor",
   "acctKindSupplierPayment": "Pago a un proveedor",
   "acctKindVatRelease": "IVA devengada",

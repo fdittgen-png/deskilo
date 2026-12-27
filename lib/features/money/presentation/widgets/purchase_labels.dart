@@ -15,8 +15,21 @@ String purchaseKindLabel(AppLocalizations l10n, PurchaseKind kind) =>
       PurchaseKind.memberReceipt => l10n.purchasesKindReceipt,
     };
 
-/// What a document is and its number ("Supplier bill INV-2026-0002"); only what it is while it has no number.
-String purchaseNumberTitle(AppLocalizations l10n, PurchaseSummary doc) => purchaseNumberText(l10n, doc.kind, doc.reference);
+/// What [doc] is: its kind, or the withdrawal of a bill, which has the kind of a credit note and is none.
+String purchaseDocumentLabel(AppLocalizations l10n, PurchaseSummary doc) =>
+    doc.withdraws ? l10n.purchasesKindWithdrawal : purchaseKindLabel(l10n, doc.kind);
+
+/// What a document is and its number ("Supplier bill INV-2026-0002"); only what it is while it has no number. A withdrawal
+/// has none of its own: the number it carries is the invoice's.
+String purchaseNumberTitle(AppLocalizations l10n, PurchaseSummary doc) =>
+    doc.withdraws ? l10n.purchasesKindWithdrawal : purchaseNumberText(l10n, doc.kind, doc.reference);
+
+/// Where [doc] stands in a list that does not read what it made the space owe.
+String purchaseListState(AppLocalizations l10n, PurchaseSummary doc) => switch (doc.withdrawal) {
+  null => purchaseStateLabel(l10n, doc.state, wire: doc.stateWire),
+  final w when w.invoiceReference.isEmpty => l10n.billStateWithdrawn,
+  final w => l10n.billStateWithdrawnFor(w.invoiceReference),
+};
 
 /// What a document of [kind] is and its number [reference], for a page that holds no more of it.
 String purchaseNumberText(AppLocalizations l10n, PurchaseKind kind, String reference) => reference.isEmpty

@@ -37,6 +37,8 @@ class DemoPurchaseTaxRepository implements PurchaseTaxRepository {
     if (i < 0) throw _wrong('purchase', 'unknown');
     final d = _purchases.held[i];
     if (d.summary.kind == PurchaseKind.memberReceipt) throw _wrong('purchase', 'not_a_bill');
+    // a withdrawal mirrors its bill: the tax of one of them alone would stay in the return
+    if (d.summary.withdrawal != null) throw const PurchaseTaxRefused(PurchaseTaxRefusal.notApproved);
     if (d.summary.state != PurchaseState.approved) throw const PurchaseTaxRefused(PurchaseTaxRefusal.notApproved);
     _checkDate(d, originalDate);
     final stated = _stated(d, lines);

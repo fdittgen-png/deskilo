@@ -452,6 +452,7 @@
   "user.invoicing.transfers": "Transferencias: el vínculo digital con su sistema contable",
   "user.invoicing.accounting-maps": "Asignar sus registros al sistema contable",
   "user.invoicing.chart-of-accounts": "La contabilidad",
+  "user.money.accounting.provider-fees": "Comisiones de los proveedores de pago",
   "user.invoicing.records-location": "Dónde se conservan los registros",
   "user.invoicing.accounting-state": "Detener el trabajo contable nuevo",
   "user.invoicing.bi": "Análisis de negocio",

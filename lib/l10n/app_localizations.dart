@@ -1592,6 +1592,12 @@ abstract class AppLocalizations {
   /// **'Supplier bill'**
   String get acctKindSupplierBill;
 
+  /// Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Bill withdrawn, replaced by invoice'**
+  String get acctKindSupplierBillWithdrawn;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -11641,6 +11647,18 @@ abstract class AppLocalizations {
   /// **'the supplier owes {amount}'**
   String billStateSupplierOwes(String amount);
 
+  /// State of a bill that gave way to an invoice without a number
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by an invoice'**
+  String get billStateWithdrawn;
+
+  /// State of a bill that gave way to an invoice; reference is the number of the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by invoice {reference}'**
+  String billStateWithdrawnFor(String reference);
+
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -15012,6 +15030,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Journals and export'**
   String get booksStepExport;
+
+  /// Page of the books: the step about the fees payment providers keep
+  ///
+  /// In en, this message translates to:
+  /// **'Fees of payment providers'**
+  String get booksStepFees;
 
   /// Page of the books
   ///
@@ -64547,6 +64571,24 @@ abstract class AppLocalizations {
   /// **'The check could not be read. Run it again, or choose a shorter period.'**
   String get periodCheckFailed;
 
+  /// a line of the check: a provider without a choice; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: how its fees are taxed is not chosen yet. Until then {amount} counts as a service from abroad.'**
+  String periodCheckFeeKindMissing(String provider, String amount);
+
+  /// a line of the check: fees in another currency are not posted; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.'**
+  String periodCheckFeeOtherCurrency(String provider, String amount);
+
+  /// a line of the check: the app does not say whether VAT is owed; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.'**
+  String periodCheckFeeVatToCheck(String amount);
+
   /// one line under the heading: what the check compares, and that it changes nothing
   ///
   /// In en, this message translates to:
@@ -64822,6 +64864,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Does the period add up?'**
   String get periodCheckTitle;
+
+  /// heading of the lines a person has to clear up and that are no difference
+  ///
+  /// In en, this message translates to:
+  /// **'To be clarified'**
+  String get periodCheckToClear;
 
   /// after running the check again: the books say the same as before
   ///
@@ -70665,6 +70713,120 @@ abstract class AppLocalizations {
   /// **'Workspace setting'**
   String get provenanceWorkspaceSetting;
 
+  /// one choice and the day it holds from
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, from {day}'**
+  String providerFeeChoice(String kind, String day);
+
+  /// refusal of a day inside or before a closed period
+  ///
+  /// In en, this message translates to:
+  /// **'The books of this day are closed. Choose a later day.'**
+  String get providerFeeDayClosed;
+
+  /// refusal of a day inside or before a closed period, with the last closed day
+  ///
+  /// In en, this message translates to:
+  /// **'The books are closed up to {day}. Choose a later day.'**
+  String providerFeeDayClosedTo(String day);
+
+  /// under the day the choice holds from
+  ///
+  /// In en, this message translates to:
+  /// **'The first day whose books are open is {day}. Earlier days stay as they are.'**
+  String providerFeeFirstOpenDay(String day);
+
+  /// shown when nothing was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the fee is taxed.'**
+  String get providerFeeKindMissing;
+
+  /// under a provider without a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet. Until then the fee counts as a service from abroad.'**
+  String get providerFeeNotChosen;
+
+  /// question above the three kinds
+  ///
+  /// In en, this message translates to:
+  /// **'How is the fee taxed?'**
+  String get providerFeeQuestion;
+
+  /// how a provider's fee is taxed: reverse charge
+  ///
+  /// In en, this message translates to:
+  /// **'Service from abroad, VAT owed by us'**
+  String get providerFeeReverseCharge;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is added to the fee, owed and deducted.'**
+  String get providerFeeReverseChargeEffect;
+
+  /// said after a choice was saved
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {kind}, from {day}'**
+  String providerFeeSaved(String provider, String kind, String day);
+
+  /// title of the task that chooses how a provider's fee is taxed
+  ///
+  /// In en, this message translates to:
+  /// **'Fee of {provider}'**
+  String providerFeeTaskTitle(String provider);
+
+  /// a choice made in a newer version of the app
+  ///
+  /// In en, this message translates to:
+  /// **'A choice this version of the app does not know'**
+  String get providerFeeUnknownKind;
+
+  /// how a provider's fee is taxed: no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Free of VAT'**
+  String get providerFeeVatFree;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The whole fee is an expense, without VAT.'**
+  String get providerFeeVatFreeEffect;
+
+  /// how a provider's fee is taxed: the provider charges VAT
+  ///
+  /// In en, this message translates to:
+  /// **'With VAT on the provider\'s invoice'**
+  String get providerFeeVatOnInvoice;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is contained in the fee and deducted.'**
+  String get providerFeeVatOnInvoiceEffect;
+
+  /// one line above the providers: what is asked, and where the answer stands
+  ///
+  /// In en, this message translates to:
+  /// **'A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider\'s invoice tells you.'**
+  String get providerFeesIntro;
+
+  /// note above the providers of a business that charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.'**
+  String get providerFeesNoVat;
+
+  /// shown when the business has no payment provider
+  ///
+  /// In en, this message translates to:
+  /// **'No payment provider yet. Once you take payments with one, it is listed here.'**
+  String get providerFeesNone;
+
   /// #1274 the action that opens the holiday preview
   ///
   /// In en, this message translates to:
@@ -72226,6 +72388,42 @@ abstract class AppLocalizations {
   /// **'Unverified (filed before purchases)'**
   String get purchaseUnverified;
 
+  /// On the page of a withdrawn bill: what happened, where the day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String get purchaseWithdrawnAbout;
+
+  /// On the page of a withdrawn bill: what happened and on which day; the day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'On {day} the supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String purchaseWithdrawnAboutOn(String day);
+
+  /// Opens the bill that was withdrawn, from the document that withdraws it
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawn bill'**
+  String get purchaseWithdrawnToBill;
+
+  /// Opens the invoice that took the place of a withdrawn bill, where it has no number
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice that replaced it'**
+  String get purchaseWithdrawnToInvoice;
+
+  /// Opens the invoice that took the place of a withdrawn bill; reference is its number
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {reference}'**
+  String purchaseWithdrawnToInvoiceNumber(String reference);
+
+  /// Opens the document that withdraws the bill, from the page of the bill
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawal in the books'**
+  String get purchaseWithdrawnToWithdrawal;
+
   /// #2573 purchases
   ///
   /// In en, this message translates to:
@@ -72507,6 +72705,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member receipt'**
   String get purchasesKindReceipt;
+
+  /// What the document is that the app wrote to withdraw a bill of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal of a bill'**
+  String get purchasesKindWithdrawal;
 
   /// #2573 purchases
   ///
@@ -77209,7 +77413,7 @@ abstract class AppLocalizations {
   /// refusal DKO18 approved_without_tax, approved_other_amount, two_payables
   ///
   /// In en, this message translates to:
-  /// **'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice'**
+  /// **'A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice'**
   String get refusalSessionFeeBillApproved;
 
   /// refusal DKO18 statement_confirmed
@@ -77307,6 +77511,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is no longer here. Open the fees again and choose once more'**
   String get refusalSessionFeeUnknown;
+
+  /// refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill
+  ///
+  /// In en, this message translates to:
+  /// **'The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed'**
+  String get refusalSessionFeeWithdrawalRight;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -86434,6 +86644,24 @@ abstract class AppLocalizations {
   /// **'Every service'**
   String get sessionFeeEveryService;
 
+  /// On a fee statement whose bill is approved, before the invoice of the teacher is linked
+  ///
+  /// In en, this message translates to:
+  /// **'If you link the supplier\'s invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.'**
+  String get sessionFeeExchangeAhead;
+
+  /// Beside the exchange of an approved bill: the reader has no right to approve expenses
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.'**
+  String get sessionFeeExchangeRight;
+
+  /// On a fee statement whose bill is the supplier's invoice, while it waits for approval
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice still has to be approved before it is owed.'**
+  String get sessionFeeExchangeWaits;
+
   /// since when a fee applies; day arrives formatted
   ///
   /// In en, this message translates to:
@@ -86565,6 +86793,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No statement was made for {month} yet. It lists every session the teachers gave, with its fee.'**
   String sessionFeeNoneYet(String month);
+
+  /// whom the choice about the bills of a supplier is for
+  ///
+  /// In en, this message translates to:
+  /// **'This holds for everybody who teaches through this supplier'**
+  String get sessionFeeOnConfirmScope;
+
+  /// above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'When a statement of this supplier is confirmed'**
+  String get sessionFeeOnConfirmTitle;
+
+  /// why waiting for the invoice is chosen before anybody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not'**
+  String get sessionFeeOnConfirmVat;
 
   /// button: opens the attendance of the session
   ///
@@ -97744,7 +97990,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.

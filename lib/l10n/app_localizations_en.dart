@@ -917,6 +917,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindSupplierBill => 'Supplier bill';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Bill withdrawn, replaced by invoice';
+
+  @override
   String get acctKindSupplierCreditNote => 'Supplier credit note';
 
   @override
@@ -7892,6 +7896,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawn => 'Withdrawn: replaced by an invoice';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Withdrawn: replaced by invoice $reference';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Subscription $pct';
   }
@@ -10133,6 +10145,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get booksStepExport => 'Journals and export';
+
+  @override
+  String get booksStepFees => 'Fees of payment providers';
 
   @override
   String get booksStepKeeper => 'Who keeps the books';
@@ -42044,6 +42059,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'The check could not be read. Run it again, or choose a shorter period.';
 
   @override
+  String periodCheckFeeKindMissing(String provider, String amount) {
+    return '$provider: how its fees are taxed is not chosen yet. Until then $amount counts as a service from abroad.';
+  }
+
+  @override
+  String periodCheckFeeOtherCurrency(String provider, String amount) {
+    return '$provider kept $amount in fees. They are not in the books, because the books are kept in another currency.';
+  }
+
+  @override
+  String periodCheckFeeVatToCheck(String amount) {
+    return 'Fees for services from abroad on days without VAT: $amount. To be checked with your accountant.';
+  }
+
+  @override
   String get periodCheckIntro =>
       'Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.';
 
@@ -42232,6 +42262,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get periodCheckTitle => 'Does the period add up?';
+
+  @override
+  String get periodCheckToClear => 'To be clarified';
 
   @override
   String periodCheckUnchanged(String when) {
@@ -46095,6 +46128,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get provenanceWorkspaceSetting => 'Workspace setting';
 
   @override
+  String providerFeeChoice(String kind, String day) {
+    return '$kind, from $day';
+  }
+
+  @override
+  String get providerFeeDayClosed =>
+      'The books of this day are closed. Choose a later day.';
+
+  @override
+  String providerFeeDayClosedTo(String day) {
+    return 'The books are closed up to $day. Choose a later day.';
+  }
+
+  @override
+  String providerFeeFirstOpenDay(String day) {
+    return 'The first day whose books are open is $day. Earlier days stay as they are.';
+  }
+
+  @override
+  String get providerFeeKindMissing => 'Choose how the fee is taxed.';
+
+  @override
+  String get providerFeeNotChosen =>
+      'Not chosen yet. Until then the fee counts as a service from abroad.';
+
+  @override
+  String get providerFeeQuestion => 'How is the fee taxed?';
+
+  @override
+  String get providerFeeReverseCharge => 'Service from abroad, VAT owed by us';
+
+  @override
+  String get providerFeeReverseChargeEffect =>
+      'The VAT is added to the fee, owed and deducted.';
+
+  @override
+  String providerFeeSaved(String provider, String kind, String day) {
+    return '$provider: $kind, from $day';
+  }
+
+  @override
+  String providerFeeTaskTitle(String provider) {
+    return 'Fee of $provider';
+  }
+
+  @override
+  String get providerFeeUnknownKind =>
+      'A choice this version of the app does not know';
+
+  @override
+  String get providerFeeVatFree => 'Free of VAT';
+
+  @override
+  String get providerFeeVatFreeEffect =>
+      'The whole fee is an expense, without VAT.';
+
+  @override
+  String get providerFeeVatOnInvoice => 'With VAT on the provider\'s invoice';
+
+  @override
+  String get providerFeeVatOnInvoiceEffect =>
+      'The VAT is contained in the fee and deducted.';
+
+  @override
+  String get providerFeesIntro =>
+      'A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider\'s invoice tells you.';
+
+  @override
+  String get providerFeesNoVat =>
+      'This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.';
+
+  @override
+  String get providerFeesNone =>
+      'No payment provider yet. Once you take payments with one, it is listed here.';
+
+  @override
   String get publicHolidaysAction => 'Add public holidays';
 
   @override
@@ -47114,6 +47223,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseUnverified => 'Unverified (filed before purchases)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'The supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'On $day the supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'The withdrawn bill';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'The invoice that replaced it';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Invoice $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal => 'The withdrawal in the books';
+
+  @override
   String get purchasesAddBill => 'Add supplier bill';
 
   @override
@@ -47283,6 +47415,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Member receipt';
+
+  @override
+  String get purchasesKindWithdrawal => 'Withdrawal of a bill';
 
   @override
   String get purchasesLegacyTag =>
@@ -50503,7 +50638,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice';
+      'A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50566,6 +50701,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'This is no longer here. Open the fees again and choose once more';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -56621,6 +56760,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionFeeEveryService => 'Every service';
 
   @override
+  String get sessionFeeExchangeAhead =>
+      'If you link the supplier\'s invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'This invoice still has to be approved before it is owed.';
+
+  @override
   String sessionFeeFrom(String day) {
     return 'from $day';
   }
@@ -56713,6 +56864,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionFeeNoneYet(String month) {
     return 'No statement was made for $month yet. It lists every session the teachers gave, with its fee.';
   }
+
+  @override
+  String get sessionFeeOnConfirmScope =>
+      'This holds for everybody who teaches through this supplier';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'When a statement of this supplier is confirmed';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not';
 
   @override
   String get sessionFeeOpenRoster => 'Open the attendance';
@@ -63840,6 +64003,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'billRejected': 'Bill rejected',
       'holdReleased': 'Held bill released',
       'creditApplied': 'Credit note applied',
+      'billWithdrawn': 'Bill withdrawn for the invoice',
       'claimOffset': 'Own reimbursement offset',
       'claimPaid': 'Own reimbursement paid',
       'paymentReversed': 'Payment of own reimbursement reversed',

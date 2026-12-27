@@ -72,8 +72,18 @@ abstract interface class FeeBills {
     required DateTime from,
   });
 
-  /// Withdraws a bill, so that nothing is owed by it.
+  /// Withdraws a bill nobody approved, so that nothing is owed by it.
   Future<void> withdraw(String purchaseId);
+
+  /// What was credited and what was paid of the approved bill, or null when it is not owed to anybody.
+  Future<({int creditedMinor, int paidMinor})?> settled(String purchaseId);
+
+  /// Refuses, before anything is written, when the approved bill may not give way to [invoiceId] by the person acting: for an
+  /// invoice of their own somebody else decides.
+  Future<void> requireGivingWay(String purchaseId, {required String invoiceId});
+
+  /// Turns the approved bill round in favour of [invoiceId], so that nothing is owed by it.
+  Future<void> giveWay(String purchaseId, {required String invoiceId});
 }
 
 /// Bills kept in a map.
@@ -127,6 +137,22 @@ class InMemoryFeeBills implements FeeBills {
 
   @override
   Future<void> withdraw(String purchaseId) async => change(purchaseId, state: 'cancelled');
+
+  /// What was credited and paid of a bill, as a test says it; a bill that is not named has nothing of either.
+  final Map<String, ({int creditedMinor, int paidMinor})> settlements = {};
+
+  /// The invoice each bill gave way to.
+  final Map<String, String> gaveWay = {};
+
+  @override
+  Future<({int creditedMinor, int paidMinor})?> settled(String purchaseId) async =>
+      settlements[purchaseId] ?? (creditedMinor: 0, paidMinor: 0);
+
+  @override
+  Future<void> requireGivingWay(String purchaseId, {required String invoiceId}) async {}
+
+  @override
+  Future<void> giveWay(String purchaseId, {required String invoiceId}) async => gaveWay[purchaseId] = invoiceId;
 }
 
 /// The business the fees kept in memory are about.
@@ -141,11 +167,14 @@ class FeeBooks {
     required this.serviceNames,
     required this.bills,
     this.generates = _always,
+    this.hasVatNumber = _never,
+    this.approvesExpenses = _always,
     this.myPractitionerIds = _nobody,
     this.worthOf = _worthNothing,
   });
 
   static bool _always() => true;
+  static bool _never(String supplierId) => false;
   static Set<String> _nobody() => const {};
   static FeeWorth _worthNothing(String sessionId) => (minor: 0, missing: const []);
 
@@ -164,6 +193,12 @@ class FeeBooks {
 
   /// Whether a confirmed statement makes a bill (the setting), or the invoice is awaited.
   final bool Function() generates;
+
+  /// Whether the supplier with this id has a VAT number.
+  final bool Function(String supplierId) hasVatNumber;
+
+  /// Whether the signed-in person may approve expenses, which withdrawing an approved bill asks for.
+  final bool Function() approvesExpenses;
 
   /// The practitioners the signed-in person is.
   final Set<String> Function() myPractitionerIds;

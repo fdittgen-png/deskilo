@@ -7,9 +7,7 @@
 import 'dart:io';
 
 import 'package:deskilo/app/router.dart';
-import 'package:deskilo/core/demo/data/demo_session_fees.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
-import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
@@ -18,74 +16,19 @@ import 'package:deskilo/core/demo/seed/demo_studio_fees.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_given_by.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
-import 'package:deskilo/features/money/providers/purchase_providers.dart';
-import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/sessions/presentation/my_session_fees_screen.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../features/money/purchase_bill_form_kit.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/demo_studio.dart';
-
-const _desk = {WorkspacePermission.managePurchases, WorkspacePermission.viewFinances};
-
-/// The fees of the studio of [fixture] as the member [memberId] reads them, holding [held].
-Future<SessionFeePort> _feesAs(DemoFixture fixture, String memberId, Set<WorkspacePermission> held) async {
-  final studio = fixture.space(DemoSpaceKey.studio);
-  final buying = fixture.stores.at(DemoSpaceKey.studio).buying;
-  final member = [studio.workspaces.myMember, ...studio.workspaces.otherMembers].firstWhere((m) => m.id == memberId);
-  final container = ProviderContainer(
-    overrides: [
-      demoSessionFeesOverride((_) => studio.money),
-      currentWorkspaceProvider.overrideWith((_) async => studio.workspaces.workspaces.firstWhere((w) => w.id == demoStudioSpaceId)),
-      myMemberProvider.overrideWith((_) async => member),
-      myPermissionsProvider.overrideWithValue(held),
-      feeMakesBillProvider.overrideWith((_, _) async => true),
-      purchaseRepositoryProvider.overrideWithValue(buying.purchases),
-      supplierRepositoryProvider.overrideWithValue(buying.suppliers),
-      practitionerEngagementReaderProvider.overrideWithValue(
-        InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
-      ),
-    ],
-  );
-  addTearDown(container.dispose);
-  await container.read(currentWorkspaceProvider.future);
-  await container.read(myMemberProvider.future);
-  return container.read(sessionFeePortProvider);
-}
-
-/// What the studio of [fixture] still owes, bill by bill.
-Future<Map<String, int>> _owed(DemoFixture fixture) async => {
-  for (final p in await fixture.stores.at(DemoSpaceKey.studio).buying.purchases.fetchPayables(demoStudioSpaceId))
-    p.purchase.id: p.obligation.remainingCents,
-};
-
-/// An invoice of [supplierId] over [cents], captured and not sent for approval yet; answers its id.
-Future<String> _invoice(DemoFixture fixture, String supplierId, String number, int cents) async {
-  final purchases = fixture.stores.at(DemoSpaceKey.studio).buying.purchases;
-  final id = await purchases.saveDraft(
-    demoStudioSpaceId,
-    'invoice-$number',
-    oneLineBill(
-      grossCents: cents,
-      supplierId: supplierId,
-      reference: number,
-      description: 'Lessons',
-      originalDate: demoSeedNow,
-      recognitionKind: 'operating',
-      currency: 'GBP',
-    ),
-  );
-  return id;
-}
+import 'demo_studio_fees_kit.dart';
 
 /// What Emil is owed for last month. Five massages at 25.00: 125.00. The Pilates Mat of Tuesday 7 April had seven people, each
 /// with a class of a pass of ten at 120.00: 7 x 12.00 = 84.00, of which 60 % is 50.40. Together 175.40.
@@ -94,17 +37,13 @@ const _emilsMat = 5040, _emilsMonth = 5 * 2500 + _emilsMat;
 /// How the class he stood in at stands on a statement.
 const _matLine = '60% of £84.00, VAT included';
 
-DemoFixture _studio() => DemoFixture.build()
-  ..revealStudio()
-  ..becomePersona(DemoPersona.owner);
-
 void main() {
   final month = demoStudioFeeMonth(demoSeedNow);
 
   test('twice from a reset: 175.40 for Emil, 80.00 for Dalia that become 85.00, and never one of them twice', () async {
     for (var run = 1; run <= 2; run++) {
-      final fixture = _studio();
-      final fees = await _feesAs(fixture, fixture.activeMemberId, _desk);
+      final fixture = feeStudio();
+      final fees = await studioFeesAs(fixture, fixture.activeMemberId, feeDesk);
       final purchases = fixture.stores.at(DemoSpaceKey.studio).buying.purchases;
 
       // what the Demo starts with: five massages, one called off too late, the class he stood in at, one bill
@@ -118,12 +57,12 @@ void main() {
       expect((emil.totalMinor, emil.currency), (17540, 'GBP'));
       expect(FeeStanding.of(emil), FeeStanding.approved);
       expect(emil.toSettle, isEmpty);
-      expect(await _owed(fixture), {demoStudioFeeBillId: _emilsMonth});
+      expect(await studioOwes(fixture), {demoStudioFeeBillId: _emilsMonth});
 
       // asked again, it answers the same statement and makes no other bill
       final again = await fees.propose(demoStudioSpaceId, supplierId: demoStudioEmilSupplier.id, day: month, requestId: 'e');
       await fees.confirm(demoStudioSpaceId, statementId: emil.id, revision: again.statement.revision, requestId: 'e-2');
-      expect(await _owed(fixture), {demoStudioFeeBillId: _emilsMonth});
+      expect(await studioOwes(fixture), {demoStudioFeeBillId: _emilsMonth});
 
       // Dalia's lessons have no fee yet, and are listed rather than left out
       Future<FeeAnswer> propose(String request) =>
@@ -150,10 +89,10 @@ void main() {
       expect((await confirm()).statement.document!.purchaseId, confirmed.document!.purchaseId, reason: 'a lost answer');
       expect((confirmed.generated, confirmed.document!.grossMinor), (true, 8000));
       expect(FeeStanding.of(confirmed), FeeStanding.toApprove);
-      expect(await _owed(fixture), {demoStudioFeeBillId: _emilsMonth}, reason: 'nothing is owed before the approval');
+      expect(await studioOwes(fixture), {demoStudioFeeBillId: _emilsMonth}, reason: 'nothing is owed before the approval');
 
       // her invoice says 85.00: a person decides about the 5.00, and the invoice takes the place of the studio's own bill
-      final hers = await _invoice(fixture, demoStudioDaliaSupplier.id, 'DO-7', 8500);
+      final hers = await studioInvoice(fixture, demoStudioDaliaSupplier.id, 'DO-7', 8500);
       final asked = await fees.linkInvoice(demoStudioSpaceId, statementId: confirmed.id, purchaseId: hers, requestId: 'l-1');
       expect((asked.difference!.statementMinor, asked.difference!.differenceMinor), (8000, 500));
       expect((await propose('d-3')).statement.invoice, isNull, reason: 'the question links nothing');
@@ -174,20 +113,23 @@ void main() {
       fixture.becomePersona(DemoPersona.member);
       final sent = await purchases.fetchDetail(demoStudioSpaceId, hers);
       await purchases.decideBill(demoStudioSpaceId, hers, sent.revision, approve: true, reason: '', requestId: 'approve');
-      expect(await _owed(fixture), {demoStudioFeeBillId: _emilsMonth, hers: 8500});
+      expect(await studioOwes(fixture), {demoStudioFeeBillId: _emilsMonth, hers: 8500});
 
-      // Emil's own invoice comes after his bill was approved: it is filed beside it, and what is owed stays one bill
-      final his = await _invoice(fixture, demoStudioEmilSupplier.id, 'EB-12', _emilsMonth);
-      final filed = await fees.linkInvoice(demoStudioSpaceId, statementId: emil.id, purchaseId: his, requestId: 'l-2');
-      expect((filed.statement.document!.purchaseId, filed.statement.invoice!.reference), (demoStudioFeeBillId, 'EB-12'));
-      expect(filed.statement.openDifferenceMinor, isNull);
-      expect(await _owed(fixture), {demoStudioFeeBillId: _emilsMonth, hers: 8500});
+      // Emil's own invoice comes after his bill was approved: it takes the place of the bill, which nobody paid yet, and it is
+      // owed once it is approved
+      final his = await studioInvoice(fixture, demoStudioEmilSupplier.id, 'EB-12', _emilsMonth);
+      fixture.becomePersona(DemoPersona.owner);
+      final approver = await studioFeesAs(fixture, fixture.activeMemberId, {...feeDesk, WorkspacePermission.approveExpenses});
+      final taken = await approver.linkInvoice(demoStudioSpaceId, statementId: emil.id, purchaseId: his, requestId: 'l-2');
+      expect((taken.statement.document!.purchaseId, taken.statement.invoice!.reference), (his, 'EB-12'));
+      expect((taken.statement.generated, taken.statement.openDifferenceMinor), (false, null));
+      expect(await studioOwes(fixture), {demoStudioFeeBillId: 0, hers: 8500});
     }
   });
 
   test('a visitor gives Dalia\'s lessons a share of 60 %: two lessons at 40.00 earn her 24.00 each', () async {
-    final fixture = _studio();
-    final fees = await _feesAs(fixture, fixture.activeMemberId, _desk);
+    final fixture = feeStudio();
+    final fees = await studioFeesAs(fixture, fixture.activeMemberId, feeDesk);
     await fees.saveRule(
       demoStudioSpaceId,
       SessionFeeRuleDraft(
@@ -209,8 +151,8 @@ void main() {
   });
 
   test('Emil reads his own statement alone: no other teacher, no figure and no bill of the studio', () async {
-    final fixture = _studio();
-    final ada = await _feesAs(fixture, fixture.activeMemberId, _desk);
+    final fixture = feeStudio();
+    final ada = await studioFeesAs(fixture, fixture.activeMemberId, feeDesk);
     // a confirmed statement of Dalia's stands beside his
     await ada.saveRule(
       demoStudioSpaceId,
@@ -225,7 +167,7 @@ void main() {
     final hers = (await ada.propose(demoStudioSpaceId, supplierId: demoStudioDaliaSupplier.id, day: month, requestId: 'p')).statement;
     await ada.confirm(demoStudioSpaceId, statementId: hers.id, revision: hers.revision, requestId: 'c');
 
-    final emil = await _feesAs(fixture, demoStudioEmilMemberId, const {WorkspacePermission.reserveRooms});
+    final emil = await studioFeesAs(fixture, demoStudioEmilMemberId, const {WorkspacePermission.reserveRooms});
     final own = (await emil.mine(demoStudioSpaceId)).single;
     expect((own.periodStart, own.totalMinor, own.lines.length), (month, _emilsMonth, 7));
     expect({for (final l in own.lines) l.practitionerName}, {'Emil Brandt'});
@@ -237,15 +179,15 @@ void main() {
       await expectLater(read(), throwsA(isA<PostgrestException>()));
     }
 
-    final dalia = await _feesAs(fixture, demoStudioDaliaMemberId, const {});
+    final dalia = await studioFeesAs(fixture, demoStudioDaliaMemberId, const {});
     expect((await dalia.mine(demoStudioSpaceId)).single.totalMinor, 8000);
     // who teaches nothing here has nothing to read
     expect(await ada.mine(demoStudioSpaceId), isEmpty);
   });
 
   testWidgets('Emil reads his month on his page, and nothing of what the studio does with it', (tester) async {
-    final fixture = _studio();
-    final emil = await _feesAs(fixture, demoStudioEmilMemberId, const {WorkspacePermission.reserveRooms});
+    final fixture = feeStudio();
+    final emil = await studioFeesAs(fixture, demoStudioEmilMemberId, const {WorkspacePermission.reserveRooms});
     await pumpApp(
       tester,
       const MySessionFeesScreen(),
@@ -263,7 +205,7 @@ void main() {
   });
 
   test('Ada reads nothing of Emil\'s own business, and his business nothing of her fees', () async {
-    final fixture = _studio()..revealPilates();
+    final fixture = feeStudio()..revealPilates();
     final studio = await fixture.stores.at(DemoSpaceKey.studio).buying.purchases.fetchPurchases(demoStudioSpaceId);
     final own = await fixture.stores.at(DemoSpaceKey.pilates).buying.purchases.fetchPurchases(demoPilatesSpaceId);
     expect([for (final p in studio) p.id], [demoStudioFeeBillId]);

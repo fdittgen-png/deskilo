@@ -57,6 +57,15 @@ enum PeriodCheckReason {
   /// A closed period keeps another amount received than the payments of its days come to.
   closedReceipt('closed_receipt'),
 
+  /// Fees a provider kept in another currency than the books: they are not posted.
+  feeOtherCurrency('fee_other_currency'),
+
+  /// Nobody chose yet how the fees of a provider are taxed.
+  feeKindMissing('fee_kind_missing'),
+
+  /// Fees for services from abroad on days the business charged no VAT: a question for its accountant.
+  feeVatToCheck('fee_vat_to_check'),
+
   /// A reason this build does not know: what it stands for is not checked.
   unknown('');
 
