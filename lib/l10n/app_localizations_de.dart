@@ -78567,6 +78567,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get whatsappHandoverFilmed =>
+      'Solange der Bildschirm aufgezeichnet wird, geht es nicht zu WhatsApp weiter.';
+
+  @override
   String get whatsappHandoverGoOn => 'In WhatsApp weiter';
 
   @override
@@ -78608,7 +78612,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get whatsappHandoverText => 'Text';
+  String get whatsappHandoverText => 'Dein Text';
 
   @override
   String get whatsappHandoverTitle => 'Das geht mit zu WhatsApp';

@@ -77740,6 +77740,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get whatsappHandoverFilmed =>
+      'While the screen is being recorded, DesKilo does not go on to WhatsApp.';
+
+  @override
   String get whatsappHandoverGoOn => 'Go on in WhatsApp';
 
   @override

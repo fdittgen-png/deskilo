@@ -82,7 +82,8 @@ class DemoMessengerForwards {
   void noteWhatsapp(MessageContextKind kind, String contextId) {
     final key = _b.threads.keys.where((k) => k.endsWith('|$contextId')).firstOrNull;
     if (key == null || _b.threads[key]!.any((m) => m.notice?.kind == NoticeKind.whatsapp)) return;
-    _b.post(key, _b.message('', kind: kind.messageKind, notice: MessageNotice(kind: NoticeKind.whatsapp, actorName: _b.me)));
+    final notice = MessageNotice(kind: NoticeKind.whatsapp, actorName: _b.me);
+    _b.post(key, _b.message('', kind: kind.messageKind, notice: notice));
   }
 
   /// The question for a number, as an ordinary message.

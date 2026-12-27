@@ -203,7 +203,12 @@ class FakeMessengerRepository extends DemoMessengerBook
       _forwards.noteWhatsapp(kind, contextId);
 
   @override
-  Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId}) async =>
+  Future<void> askForWhatsapp(
+    MessageContextKind kind,
+    String contextId,
+    String body, {
+    required String requestId,
+  }) async =>
       _forwards.askWhatsapp(kind, contextId, body);
 
   // ── the direct conversations (messenger/demo_messenger_direct.dart) ──

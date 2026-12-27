@@ -6,8 +6,8 @@
   "whatsappHandoverAboutBusiness": "À propos de notre conversation chez {business}",
   "whatsappHandoverQuoteMine": "Moi : {text}",
   "whatsappHandoverQuoteTheirs": "{name} : {text}",
-  "whatsappHandoverCount": "{count, plural, =0{Aucun message} =1{Dernier message} other{{count} derniers messages}}",
-  "whatsappHandoverLeftOut": "{count, plural, =1{1 message ne peut pas être transféré et reste ici.} other{{count} messages ne peuvent pas être transférés et restent ici.}}",
+  "whatsappHandoverCount": "{count, plural, =0{Aucun message} one{Dernier message} other{{count} derniers messages}}",
+  "whatsappHandoverLeftOut": "{count, plural, one{1 message ne peut pas être transféré et reste ici.} other{{count} messages ne peuvent pas être transférés et restent ici.}}",
   "whatsappHandoverText": "Texte",
   "whatsappHandoverPrivacy": "Vous l'envoyez vous-même dans WhatsApp. DesKilo ne sait pas ce qui y est écrit.",
   "whatsappHandoverOpen": "Ouvrir WhatsApp",
@@ -21,5 +21,6 @@
   "whatsappHandoverAskMessage": "On continue sur WhatsApp ? Vous pouvez saisir votre numéro ici et choisir qui le voit : {link}",
   "whatsappHandoverAskedAlready": "La question a déjà été posée au cours des sept derniers jours.",
   "whatsappHandoverAgreed": "Noter ce qui a été convenu",
-  "whatsappHandoverAgreedPrefix": "De WhatsApp : "
+  "whatsappHandoverAgreedPrefix": "De WhatsApp : ",
+  "whatsappHandoverFilmed": "Tant que l'écran est enregistré, DesKilo ne passe pas à WhatsApp."
 }

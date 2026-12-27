@@ -137,6 +137,27 @@ $fn$;
 revoke execute on function public.whatsapp_handover_note_v1(text, uuid) from public, anon;
 grant execute on function public.whatsapp_handover_note_v1(text, uuid) to authenticated;
 
+-- Whether one of two people asked the other one for a number in the last seven days, in whichever conversation. The record
+-- names the conversation and never the other person; who the two are is read from the conversation again. Not for callers.
+create or replace function public.whatsapp_asked_lately(p_me uuid, p_other uuid, p_other_member uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (
+    select 1 from public.message_events e
+     where e.event = 'whatsapp_asked' and e.actor_user_id in (p_me, p_other)
+       and e.created_at > now() - make_interval(days => 7)
+       and case e.detail ->> 'context_kind'
+             when 'account_conversation' then exists (
+               select 1 from public.account_conversations c
+                where c.id = (e.detail ->> 'context_id')::uuid
+                  and c.user_a = least(p_me, p_other) and c.user_b = greatest(p_me, p_other))
+             else 2 = (
+               select count(distinct p.member_id) from public.conversation_participants p
+                 join public.members m on m.id = p.member_id
+                where p.conversation_id = (e.detail ->> 'context_id')::uuid
+                  and (m.user_id in (p_me, p_other) or m.id = p_other_member)) end);
+$fn$;
+revoke execute on function public.whatsapp_asked_lately(uuid, uuid, uuid) from public, anon, authenticated;
+
 -- Asks the other one for a number with one ordinary message, whose words the app writes in the language of the person who asks.
 -- One question a week for the two, whoever asks and in whichever conversation. The same request again is the same message.
 create or replace function public.whatsapp_ask_v1(p_kind text, p_conversation uuid, p_body text, p_request_id uuid)
@@ -162,21 +183,7 @@ begin
   if public.whatsapp_handover_v1(p_kind, p_conversation) ->> 'state' <> 'theirs_missing' then
     raise exception 'whatsapp question not needed' using errcode = 'DKN03', detail = 'whatsapp_not_needed';
   end if;
-  -- The record names the conversation and never the other person; who the two are is read from the conversation again.
-  if exists (
-    select 1 from public.message_events e
-     where e.event = 'whatsapp_asked' and e.actor_user_id in (v_me, v_pair.other_user)
-       and e.created_at > now() - make_interval(days => 7)
-       and case e.detail ->> 'context_kind'
-             when 'account_conversation' then exists (
-               select 1 from public.account_conversations c
-                where c.id = (e.detail ->> 'context_id')::uuid
-                  and c.user_a = least(v_me, v_pair.other_user) and c.user_b = greatest(v_me, v_pair.other_user))
-             else 2 = (
-               select count(distinct p.member_id) from public.conversation_participants p
-                 join public.members m on m.id = p.member_id
-                where p.conversation_id = (e.detail ->> 'context_id')::uuid
-                  and (m.user_id in (v_me, v_pair.other_user) or m.id = v_pair.other_member)) end) then
+  if public.whatsapp_asked_lately(v_me, v_pair.other_user, v_pair.other_member) then
     raise exception 'whatsapp already asked' using errcode = 'DKN03', detail = 'whatsapp_already_asked';
   end if;
   if v_pair.request_state <> 'accepted' and v_pair.requested_by = v_me then

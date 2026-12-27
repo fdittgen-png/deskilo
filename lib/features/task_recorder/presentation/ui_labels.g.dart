@@ -13652,6 +13652,7 @@ Map<String, _Getter> _part19() => {
   'visibilityPreviewCannotWrite': (l) => l.visibilityPreviewCannotWrite,
   'visibilitySpaceHere': (l) => l.visibilitySpaceHere,
   'whatYouCanDoNothingMore': (l) => l.whatYouCanDoNothingMore,
+  'whatsappHandoverFilmed': (l) => l.whatsappHandoverFilmed,
   'whatsappHandoverText': (l) => l.whatsappHandoverText,
   'withdrawConfirmDecided': (l) => l.withdrawConfirmDecided,
   'withdrawReasonCredited': (l) => l.withdrawReasonCredited,

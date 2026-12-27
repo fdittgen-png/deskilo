@@ -30,7 +30,6 @@ import '../../providers/workspace_providers.dart';
 import 'composer_frame.dart';
 import 'conversation_bubble.dart';
 import 'conversation_header.dart';
-import 'conversation_thread/business_whatsapp_strip.dart';
 import 'conversation_thread/conversation_composer_section.dart';
 import 'conversation_thread/conversation_message_list.dart';
 import 'conversation_thread/conversation_pages.dart';

@@ -11,8 +11,9 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
+import '../../../workspace/domain/member_note.dart';
 import '../../../workspace/domain/member_note_refs.dart';
-import '../../../workspace/providers/recorded_note_words.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/message_marks.dart';
 import '../../domain/messenger.dart';
 import '../../domain/whatsapp_handover.dart';
@@ -281,30 +282,33 @@ class _MessageActionRun {
   final VoidCallback? whenChanged;
   final VoidCallback? onInfo;
 
+  /// Gives the message my reaction, or takes it back when it is the one picked again.
+  Future<void> _reactWith(String emoji) async {
+    final ok = await runMessenger(
+      context,
+      message: 'react to message failed',
+      errorText: context.l10n.portalActionFailed,
+      action: () => ref.read(messengerActionsProvider(source: message.source)).react(
+            message.kind,
+            message.messageId,
+            emoji == message.myReaction ? null : emoji,
+          ),
+    );
+    if (ok) whenChanged?.call();
+  }
+
+  /// Does what was picked in the sheet: a reaction or one of the actions.
   Future<void> run(Object picked) async {
     final l10n = context.l10n;
     final actions = ref.read(messengerActionsProvider(source: message.source));
-    if (picked is ({String emoji})) {
-      final ok = await runMessenger(
-        context,
-        message: 'react to message failed',
-        errorText: l10n.portalActionFailed,
-        action: () => actions.react(
-          message.kind,
-          message.messageId,
-          picked.emoji == message.myReaction ? null : picked.emoji,
-        ),
-      );
-      if (ok) whenChanged?.call();
-      return;
-    }
+    if (picked is ({String emoji})) return _reactWith(picked.emoji);
     final action = picked as _Action;
     final failed =
         l10n.portalActionFailed;
     switch (action) {
       case _Action.whatsapp:
-        await goOnInWhatsapp(context, ref, _whatsappPlace(message),
-            bodies: [(text: message.body, mine: message.mine, locked: message.noForward)]);
+        await WhatsappWay(context, ref, _whatsappPlace(message),
+            bodies: [(text: message.body, mine: message.mine, locked: message.noForward)]).start();
       case _Action.forward:
         final target = await pickForwardTarget(
           context,
@@ -389,3 +393,24 @@ class _MessageActionRun {
     }
   }
 }
+
+/// The way to WhatsApp in the header of a conversation of two in a business. [write] sends what the person wrote down.
+Widget businessWhatsappStrip(
+  String conversationId, {
+  required String who,
+  required String? me,
+  required List<MemberNote> newest,
+  required Future<bool> Function(String body) write,
+}) =>
+    Consumer(
+      builder: (context, ref, _) => WhatsappHandoverStrip(
+        place: (kind: MessageContextKind.space, id: conversationId, source: ''),
+        who: who,
+        business: ref.watch(currentWorkspaceProvider).value?.name ?? '',
+        messages: [
+          for (final n in newest)
+            if (n.notice == null) (text: n.body, mine: n.fromMemberId == me, locked: n.noForward),
+        ],
+        onWrite: write,
+      ),
+    );

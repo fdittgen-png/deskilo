@@ -81,8 +81,10 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
         for (final m in whatsappQuotes(widget.messages, _count).taken)
           if (m.mine)
             l10n.whatsappHandoverQuoteMine(m.text)
+          else if (widget.who.isEmpty)
+            m.text
           else
-            widget.who.isEmpty ? m.text : l10n.whatsappHandoverQuoteTheirs(widget.who, m.text),
+            l10n.whatsappHandoverQuoteTheirs(widget.who, m.text),
       ],
       link: widget.link,
     );
@@ -108,8 +110,15 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     final l10n = context.l10n;
     final small = Theme.of(context).textTheme.bodySmall;
     final left = whatsappQuotes(widget.messages, _count).left;
-    // While the screen is filmed the number is nobody's business.
-    final number = ref.watch(recordingPrivacyProvider) ? '' : phoneDisplay(widget.entry);
+    // While the screen is filmed the sheet has names, words and a number that are nobody's business: it shows none of them.
+    if (ref.watch(recordingPrivacyProvider)) {
+      return Padding(
+        key: const ValueKey('whatsapp-handover-sheet'),
+        padding: AppSpacing.lgAll,
+        child: Text(l10n.whatsappHandoverFilmed, key: const ValueKey('whatsapp-handover-filmed')),
+      );
+    }
+    final number = phoneDisplay(widget.entry);
     final most = widget.messages.where((m) => !m.locked).length.clamp(0, WhatsappHandoverRules.maxQuotes);
     return SingleChildScrollView(
       key: const ValueKey('whatsapp-handover-sheet'),
@@ -120,8 +129,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(l10n.whatsappHandoverTitle, style: Theme.of(context).textTheme.titleLarge),
-          if (widget.who.isNotEmpty || number.isNotEmpty)
-            Text([widget.who, number].where((s) => s.isNotEmpty).join(' · '), key: const ValueKey('whatsapp-handover-to')),
+          Text([widget.who, number].where((s) => s.isNotEmpty).join(' · '), key: const ValueKey('whatsapp-handover-to')),
           const SizedBox(height: AppSpacing.md),
           if (most > 0)
             Wrap(

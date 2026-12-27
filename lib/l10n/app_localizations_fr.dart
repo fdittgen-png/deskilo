@@ -78749,6 +78749,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get whatsappHandoverFilmed =>
+      'Tant que l\'écran est enregistré, DesKilo ne passe pas à WhatsApp.';
+
+  @override
   String get whatsappHandoverGoOn => 'Continuer sur WhatsApp';
 
   @override

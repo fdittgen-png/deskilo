@@ -42,7 +42,7 @@
       }
     }
   },
-  "whatsappHandoverCount": "{count, plural, =0{No message} =1{Last message} other{Last {count} messages}}",
+  "whatsappHandoverCount": "{count, plural, =0{No message} one{Last message} other{Last {count} messages}}",
   "@whatsappHandoverCount": {
     "description": "Going on in WhatsApp from a conversation: Count",
     "placeholders": {
@@ -51,7 +51,7 @@
       }
     }
   },
-  "whatsappHandoverLeftOut": "{count, plural, =1{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}",
+  "whatsappHandoverLeftOut": "{count, plural, one{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}",
   "@whatsappHandoverLeftOut": {
     "description": "Going on in WhatsApp from a conversation: LeftOut",
     "placeholders": {
@@ -125,5 +125,9 @@
   "whatsappHandoverAgreedPrefix": "From WhatsApp: ",
   "@whatsappHandoverAgreedPrefix": {
     "description": "Going on in WhatsApp from a conversation: AgreedPrefix"
+  },
+  "whatsappHandoverFilmed": "While the screen is being recorded, DesKilo does not go on to WhatsApp.",
+  "@whatsappHandoverFilmed": {
+    "description": "Shown in place of the sheet while the screen is recorded"
   }
 }

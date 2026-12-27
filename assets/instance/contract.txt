@@ -8820,7 +8820,8 @@ routine public.vies_check_subject(p_workspace_id uuid, p_member_id uuid) -> json
 routine public.vies_vat_parts(p_vat_id text, p_country text) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:fe4c5a47ee99
 routine public.visible_account(p_user_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5f4b79b2c75b
 routine public.void_invoice(p_invoice_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:72b8788feeff
-routine public.whatsapp_ask_v1(p_kind text, p_conversation uuid, p_body text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:beb1bc078999
+routine public.whatsapp_ask_v1(p_kind text, p_conversation uuid, p_body text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:a736cec2b7f1
+routine public.whatsapp_asked_lately(p_me uuid, p_other uuid, p_other_member uuid) -> boolean | function | definer | stable | exec:service_role | body:9b3bc17f6911
 routine public.whatsapp_handover_note_v1(p_kind text, p_conversation uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:c65a31190db7
 routine public.whatsapp_handover_pair(p_kind text, p_conversation uuid, OUT workspace_id uuid, OUT other_user uuid, OUT my_member uuid, OUT other_member uuid, OUT is_two boolean, OUT request_state text, OUT requested_by uuid) -> record | function | definer | stable | exec:service_role | body:e8cf004c0352
 routine public.whatsapp_handover_v1(p_kind text, p_conversation uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cc04e6471351

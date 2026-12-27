@@ -1,22 +1,29 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:deskilo/core/demo/data/messenger_repository.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
 import 'package:deskilo/core/phone/phone_entry.dart';
+import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/directory/domain/conversation_link.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
-import 'package:deskilo/features/directory/domain/messenger_kinds.dart';
 import 'package:deskilo/features/directory/domain/whatsapp_handover.dart';
+import 'package:deskilo/features/directory/presentation/messenger/message_actions_sheet.dart';
 import 'package:deskilo/features/directory/presentation/messenger/whatsapp_handover_sheet.dart';
 import 'package:deskilo/features/directory/presentation/messenger/whatsapp_handover_strip.dart';
+import 'package:deskilo/features/directory/providers/messenger_providers.dart';
+import 'package:deskilo/features/directory/providers/whatsapp_handover_providers.dart';
+import 'package:deskilo/features/workspace/domain/member_note_refs.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Shows the sheet for a conversation with an open and a locked message; what it opens lands in [opened].
-Future<void> _pumpSheet(WidgetTester tester, {required bool there, required List<Uri> opened}) => tester.pumpWidget(
+Future<void> _pumpSheet(WidgetTester tester, {required bool there, required List<Uri> opened, bool filmed = false}) =>
+    tester.pumpWidget(
       ProviderScope(
         overrides: [
+          recordingPrivacyProvider.overrideWithValue(filmed),
           linkLauncherProvider.overrideWithValue((uri) async {
             opened.add(uri);
             return there;
@@ -41,7 +48,93 @@ Future<void> _pumpSheet(WidgetTester tester, {required bool there, required List
       ),
     );
 
+/// Opens the menu of one message whose conversation offers the way to WhatsApp; [asked] counts the questions to the server.
+Future<void> _openMenu(WidgetTester tester, {required bool locked, required List<int> asked}) async {
+  const place = (kind: MessageContextKind.account, id: 'c1', source: '');
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      recordingPrivacyProvider.overrideWithValue(false),
+      messengerRepositoryProvider.overrideWith((ref, _) => FakeMessengerRepository()),
+      whatsappHandoverProvider(place).overrideWith((ref) async {
+        asked.add(1);
+        return const WhatsappHandover(WhatsappState.ready, number: '+33612345678');
+      }),
+    ],
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: Consumer(builder: (context, ref, _) {
+          ref.watch(whatsappHandoverProvider(place));
+          return TextButton(
+            onPressed: () => showMessageActions(
+              context,
+              ref,
+              MessageRef(
+                kind: MessageKind.accountMessage,
+                messageId: 'm1',
+                contextKind: MessageContextKind.account,
+                contextId: 'c1',
+                mine: false,
+                noForward: locked,
+                body: 'See you on Monday',
+              ),
+            ),
+            child: const Text('menu'),
+          );
+        }),
+      ),
+    ),
+  ));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('menu'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('a locked message has no way to WhatsApp in its menu, and nobody asks for a number', (tester) async {
+    final asked = <int>[];
+    await _openMenu(tester, locked: true, asked: asked);
+    expect(find.byKey(const ValueKey('message-actions-sheet')), findsOneWidget);
+    expect(find.byKey(const ValueKey('message-action-whatsapp')), findsNothing);
+    expect(asked, hasLength(1), reason: 'the header asked for the conversation; the menu asks nothing');
+  });
+
+  testWidgets('a message that may be forwarded has the way, and the sheet shows it', (tester) async {
+    await _openMenu(tester, locked: false, asked: []);
+    await tester.tap(find.byKey(const ValueKey('message-action-whatsapp')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('See you on Monday'), findsOneWidget);
+  });
+
+  testWidgets('while the screen is filmed the sheet shows no name, no text and no number', (tester) async {
+    await _pumpSheet(tester, there: true, opened: [], filmed: true);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Bea'), findsNothing);
+    expect(find.textContaining('Monday'), findsNothing);
+    expect(find.textContaining('About our conversation'), findsNothing);
+    expect(find.byKey(const ValueKey('whatsapp-handover-open')), findsNothing);
+    expect(find.byKey(const ValueKey('whatsapp-handover-filmed')), findsOneWidget);
+  });
+
+  test('a locked message gives no subject', () {
+    final order = recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000001', 'INV-7');
+    expect(whatsappSubject([(text: 'About $order', mine: false, locked: true)]), isEmpty);
+    expect(
+      whatsappSubject([
+        (text: 'About $order', mine: false, locked: true),
+        (text: recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000002', 'INV-8'), mine: true, locked: false),
+      ]),
+      'INV-8',
+    );
+  });
+
+  test('a quoted message never goes along inside the answer to it', () {
+    expect(whatsappBody('${quoteToken('00000000-0000-4000-8000-000000000003', 'Only for you')}Fine, thanks'), 'Fine, thanks');
+    expect(whatsappBody('Look: ${quoteToken('00000000-0000-4000-8000-000000000003', 'Only for you')} and that'), isNot(contains('Only for you')));
+    expect(whatsappBody(quoteToken('00000000-0000-4000-8000-000000000003', 'Only for you')), isEmpty);
+  });
+
   testWidgets('what goes along is shown before it goes, and a message that may not be forwarded stays', (tester) async {
     final opened = <Uri>[];
     await _pumpSheet(tester, there: true, opened: opened);

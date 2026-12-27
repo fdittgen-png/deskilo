@@ -118582,8 +118582,14 @@ abstract class AppLocalizations {
   /// Going on in WhatsApp from a conversation: Count
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No message} =1{Last message} other{Last {count} messages}}'**
+  /// **'{count, plural, =0{No message} one{Last message} other{Last {count} messages}}'**
   String whatsappHandoverCount(int count);
+
+  /// Shown in place of the sheet while the screen is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'While the screen is being recorded, DesKilo does not go on to WhatsApp.'**
+  String get whatsappHandoverFilmed;
 
   /// Going on in WhatsApp from a conversation: GoOn
   ///
@@ -118594,7 +118600,7 @@ abstract class AppLocalizations {
   /// Going on in WhatsApp from a conversation: LeftOut
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}'**
+  /// **'{count, plural, one{1 message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}'**
   String whatsappHandoverLeftOut(int count);
 
   /// Going on in WhatsApp from a conversation: NotOpened
