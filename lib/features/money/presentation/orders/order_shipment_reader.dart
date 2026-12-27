@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../domain/counterpart.dart';
+import '../../domain/goods_delivery.dart' show GoodsDeliverySource;
 import '../../providers/counterpart_providers.dart';
 import '../screens/money_view_data.dart';
 import '../widgets/billing_party_link_texts.dart' show filmedName;
@@ -18,6 +19,26 @@ const int _tellsSince = 1440;
 /// One sentence that names the linked customer who reads what is entered for the document [documentId] of [kind].
 class OrderShipmentReader extends ConsumerWidget {
   const OrderShipmentReader({required this.workspaceId, required this.kind, required this.documentId, super.key});
+
+  /// The sentence above what is entered for a delivery of the quote or order [sourceId]; null for a delivery of an
+  /// invoice, which no linked customer is told of.
+  static OrderShipmentReader? ofDelivery({
+    required String workspaceId,
+    required GoodsDeliverySource source,
+    required String sourceId,
+  }) => switch (source) {
+    GoodsDeliverySource.invoice => null,
+    GoodsDeliverySource.quote => OrderShipmentReader(
+      workspaceId: workspaceId,
+      kind: CounterpartKind.quote,
+      documentId: sourceId,
+    ),
+    GoodsDeliverySource.order => OrderShipmentReader(
+      workspaceId: workspaceId,
+      kind: CounterpartKind.salesOrder,
+      documentId: sourceId,
+    ),
+  };
 
   final String workspaceId;
   final CounterpartKind kind;

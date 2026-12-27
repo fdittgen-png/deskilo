@@ -3,6 +3,8 @@
 // The sentence that names the linked customer who reads the ship days and deliveries: said while the server tells them,
 // and never otherwise.
 import 'package:deskilo/features/money/domain/counterpart.dart';
+import 'package:deskilo/features/money/domain/goods_delivery.dart';
+import 'package:deskilo/features/money/presentation/delivery_tracking_sheet.dart';
 import 'package:deskilo/features/money/presentation/orders/order_shipment_reader.dart';
 import 'package:deskilo/features/money/providers/counterpart_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -25,11 +27,18 @@ Counterpart _row([Map<String, Object?> more = const {}]) => Counterpart.fromJson
   ...more,
 });
 
-/// Pumps the sentence for the order of [row], on a server at [schema].
-Future<void> _pump(WidgetTester tester, Counterpart? row, {int? schema = 1440, bool on = true, bool readable = true}) async {
+/// Pumps the sentence for the order of [row], on a server at [schema]; or [page] in its place.
+Future<void> _pump(
+  WidgetTester tester,
+  Counterpart? row, {
+  int? schema = 1440,
+  bool on = true,
+  bool readable = true,
+  Widget page = const OrderShipmentReader(workspaceId: 'ws', kind: CounterpartKind.salesOrder, documentId: 'so'),
+}) async {
   await pumpApp(
     tester,
-    const Scaffold(body: OrderShipmentReader(workspaceId: 'ws', kind: CounterpartKind.salesOrder, documentId: 'so')),
+    Scaffold(body: page),
     overrides: [
       ...standardTestOverrides(),
       enabledFeaturesProvider.overrideWith(
@@ -44,6 +53,27 @@ Future<void> _pump(WidgetTester tester, Counterpart? row, {int? schema = 1440, b
     ],
   );
   await tester.pumpAndSettle();
+}
+
+/// Opens the form for the carrier and the code of a delivery of the document 'so' of [source], shared as [row] says.
+Future<void> _openTracking(WidgetTester tester, Counterpart? row, {GoodsDeliverySource source = GoodsDeliverySource.order}) async {
+  await _pump(
+    tester,
+    row,
+    page: Builder(
+      builder: (context) => TextButton(
+        onPressed: () => showDeliveryTrackingSheet(
+          context,
+          document: (workspaceId: 'ws', source: source, sourceId: 'so'),
+          delivery: GoodsDelivery(id: 'd', deliveredAt: DateTime(2026, 12, 22), lines: const {}),
+        ),
+        child: const Text('open'),
+      ),
+    ),
+  );
+  await tester.tap(find.text('open'));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey('delivery-tracking-code')), findsOneWidget);
 }
 
 void main() {
@@ -69,6 +99,21 @@ void main() {
       expect(sentence, findsNothing);
     });
   }
+
+  testWidgets('the form for the carrier and the code says it too, and only while the customer is told', (tester) async {
+    await _openTracking(tester, _row());
+    expect(sentence, findsOneWidget);
+  });
+
+  testWidgets('the form for the carrier and the code says nothing once the link ended', (tester) async {
+    await _openTracking(tester, _row(const {'state': 'ended'}));
+    expect(sentence, findsNothing);
+  });
+
+  testWidgets('the form for the carrier and the code says nothing for a delivery of an invoice', (tester) async {
+    await _openTracking(tester, _row(), source: GoodsDeliverySource.invoice);
+    expect(sentence, findsNothing);
+  });
 
   testWidgets('nothing is said on an older server, one that has not answered, without the function, or unread', (tester) async {
     await _pump(tester, _row(), schema: 1439);
