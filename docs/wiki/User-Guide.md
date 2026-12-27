@@ -3839,6 +3839,8 @@ A customer added by mistake is never deleted: open it and choose **Archive**. Af
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
+Somebody who left as a member and is still a customer stands in the same list, with the line “Was a member until” and the month. They are offered wherever you choose a customer, and invoiced on the record they had; they can book nothing. How they get there: [End a membership](#end-a-membership).
+
 **Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
 
 **Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
@@ -7519,7 +7521,7 @@ You want to know which setting lives where, and who may change it.
 **Steps**
 
 1. Open a [member page](#the-member-page) and go to **Manage**.
-2. In **Membership**, choose **Pause membership** or **Reactivate membership**, set [Co-ownership](#co-ownership), or **Make kiosk device**.
+2. In **Membership**, choose **Pause membership** or **Reactivate membership**, set [Co-ownership](#co-ownership), choose **Make kiosk device**, or choose **End membership** (see [End a membership](#end-a-membership)).
 3. In **Booking rules**, set the [Reservation limit](#reservation-limit), the [Simultaneous reservations](#simultaneous-reservations) and the [VAT treatment](#vat-treatment); the **Whole-space bookings** switch appears when the feature is on.
 4. In **Billing**, set the [Subscription](#a-members-subscription), [When days run out](#when-days-run-out) and [Price negotiation](#price-negotiation).
 5. In **Badges & access**, open **Badges** to issue or revoke the person's badges.
@@ -7556,6 +7558,29 @@ A newcomer waits for your decision, or a member takes a break, and you want the 
 - A pause and a share change count in whole months, from the first month whose first day is on or after their date; nothing is prorated. A month already invoiced keeps what its invoice says; a change counts from the first month not yet invoiced. A month paused on its first day owes no subscription fee and includes no half-days; a pause starting on the 15th leaves that month charged in full and frees the next. A member's **Plan** tab lists the scheduled changes with the months they charge and free, and the first statement a share change shows on. When you change a plan, choose **As soon as possible** or **From the first of a month**; a pause takes the day it starts and, if known, the day the member is **Active again on**. Before you apply, the task says what the change means in money and how many bookings fall in the freed months; a date that cannot be taken is refused with the earliest one.
 
 **See also:** [Invite a member](#invite-a-member)
+
+<!-- anchor: user.members.leaving -->
+### End a membership
+
+**Audience:** Administrator · Owner
+
+Somebody leaves your space. You end their membership and decide whether you go on invoicing them.
+
+**Steps**
+
+1. Open the [member page](#the-member-page), go to **Manage** and choose **End membership**. You need the right to manage members.
+2. Read what ends and what stays. The membership ends today: the person can no longer open the space, use a badge here or make a booking, and a change of plan or a pause that was planned is dropped. Issued invoices and open amounts stay as they are; bookings already made stay until somebody cancels them.
+3. Under **Still a customer?**, choose **Yes, keep as a customer** to go on invoicing the person on the same record, or **No, not a customer any more**. Yes is proposed when an invoice is still open or an order is still running, and the reason stands below the question.
+4. Choose **End membership**.
+
+**Good to know**
+
+- The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
+- Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
+- You can decide later: on the page of the person who left, choose **Keep as a customer**, or **Bring back as a customer** when their record was archived. The membership stays ended. This is not offered once the person's data were erased.
+- Nobody ends their own membership here, and an owner hands the space over first.
+
+**See also:** [Billing customers](#billing-customers) · [Pending and paused members](#pending-and-paused-members)
 
 <!-- anchor: user.members.subscription -->
 ### A member's subscription

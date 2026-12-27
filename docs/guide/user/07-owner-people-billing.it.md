@@ -120,7 +120,7 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 **Passaggi**
 
 1. Apra una [pagina del membro](help:user.members.page) e vada a **Gestisci**.
-2. In **Iscrizione**, scelga **Sospendi l'iscrizione** o **Riattiva l'iscrizione**, imposti la [Comproprietà](help:user.members.co-ownership), oppure **Trasforma in chiosco**.
+2. In **Iscrizione**, scelga **Sospendi l'iscrizione** o **Riattiva l'iscrizione**, imposti la [Comproprietà](help:user.members.co-ownership), scelga **Trasforma in chiosco** oppure **Termina l’iscrizione** (vedi [Terminare un'iscrizione](help:user.members.leaving)).
 3. In **Regole di prenotazione**, imposti il [Limite di prenotazioni](help:user.members.reservation-limit), le [Prenotazioni simultanee](help:user.members.simultaneous) e il [Trattamento IVA](help:user.members.vat-treatment); l'interruttore **Prenotazioni di uno spazio intero** compare quando la funzione è attiva.
 4. In **Fatturazione**, imposti l'[Abbonamento](help:user.members.subscription), [Quando i giorni finiscono](help:user.members.overage-policy) e la [Negoziazione di prezzo](help:user.members.negotiation).
 5. In **Badge e accesso**, apra **Badge** per emettere o revocare i badge della persona.
@@ -157,6 +157,29 @@ Un nuovo arrivato attende la Sua decisione, oppure un membro si prende una pausa
 - Una sospensione e una modifica della quota contano a mesi interi, dal primo mese il cui primo giorno cade alla loro data o dopo; nulla è calcolato pro rata. Un mese già fatturato mantiene quanto indica la sua fattura; una modifica conta dal primo mese non ancora fatturato. Un mese sospeso dal primo giorno non deve alcuna quota di abbonamento e non include mezze giornate; una sospensione che inizia il 15 lascia quel mese addebitato per intero e libera il successivo. La scheda **Piano** di un membro elenca le modifiche programmate, con i mesi addebitati e liberi, e il primo estratto in cui compare una modifica della quota. Per cambiare un piano, scegliete **Il prima possibile** o **Dal primo di un mese**; una sospensione prende il giorno in cui inizia e, se noto, il giorno **Di nuovo attivo il**. Prima di applicare, l'attività dice cosa significa il cambiamento in denaro e quante prenotazioni cadono nei mesi liberati; una data impossibile viene rifiutata con la più vicina possibile.
 
 **Vedi anche:** [Invitare un membro](help:user.members.invite)
+
+<!-- anchor: user.members.leaving -->
+### Terminare un'iscrizione
+
+**Destinatari:** Amministratore · Proprietario
+
+Qualcuno lascia il Suo spazio. Lei termina la sua iscrizione e decide se continuare a fatturargli.
+
+**Passaggi**
+
+1. Apra la [pagina del membro](help:user.members.page), vada a **Gestisci** e scelga **Termina l’iscrizione**. Serve il diritto di gestire i membri.
+2. Legga che cosa termina e che cosa resta. L'iscrizione termina oggi: la persona non può più aprire lo spazio, usare qui un badge né prenotare, e un cambio di piano o una pausa previsti vengono annullati. Le fatture emesse e gli importi aperti restano come sono; le prenotazioni già fatte restano finché qualcuno non le annulla.
+3. Sotto **Ancora cliente?**, scelga **Sì, mantieni come cliente** per continuare a fatturare alla persona sulla stessa scheda, oppure **No, non più cliente**. Sì è proposto quando una fattura è ancora aperta o un ordine è ancora in corso, e il motivo sta sotto la domanda.
+4. Scelga **Termina l’iscrizione**.
+
+**Da sapere**
+
+- La domanda compare quando **Clienti fatturati** è attivo e Lei può gestire sia i membri sia i clienti fatturati. Chi è già cliente lo resta, e l'attività lo dice. Un cliente non ha accesso allo spazio e non può prenotare nulla.
+- Se il Suo spazio vuole la conferma di un validatore, la persona resta membro fino alla decisione. La Sua scelta attende con la richiesta; se la richiesta viene rifiutata, decade.
+- Può decidere più tardi: sulla pagina della persona uscita, scelga **Mantieni come cliente**, oppure **Riporta tra i clienti** quando la sua scheda è stata archiviata. L'iscrizione resta terminata. Non è proposto se i dati della persona sono stati cancellati.
+- Nessuno termina qui la propria iscrizione, e un proprietario cede prima lo spazio.
+
+**Vedi anche:** [Clienti fatturati](help:user.money.customers.billing) · [Membri in attesa e in pausa](help:user.members.pending)
 
 <!-- anchor: user.members.subscription -->
 ### L'abbonamento di un membro

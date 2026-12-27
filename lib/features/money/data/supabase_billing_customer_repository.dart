@@ -3,6 +3,7 @@
 // #4164 A2 -- the billing customers over the RPCs of 0821. A server refusal
 // becomes a typed [BillingCustomerRefusal]; a transport failure passes through
 // untouched (a write is never retried here: the editor offers the retry).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
@@ -109,6 +110,39 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
       },
     ),
   );
+
+  /// What is known of a member who leaves or left (1433).
+  @override
+  Future<FormerMemberFacts> formerMemberFacts(String workspaceId, String memberId) async => FormerMemberFacts.fromJson(
+    await _asRefusal(
+      () => _client.rpc<Object?>(
+        'former_member_customer_facts_v1',
+        params: {'p_workspace': workspaceId, 'p_member': memberId},
+      ),
+    ),
+  );
+
+  /// Keeps somebody who left as a customer (1433), once per [requestId].
+  @override
+  Future<bool> staysCustomer(
+    String workspaceId,
+    String memberId, {
+    required int expectedRevision,
+    required String requestId,
+  }) async {
+    final answer = await _asRefusal(
+      () => _client.rpc<Object?>(
+        'former_member_stays_customer_v1',
+        params: {
+          'p_workspace': workspaceId,
+          'p_member': memberId,
+          'p_expected_revision': expectedRevision,
+          'p_request_id': requestId,
+        },
+      ),
+    );
+    return JsonReader.of(answer, context: 'former_member_stays_customer').isTrue('waits');
+  }
 
   @override
   Future<BillingParty> save(

@@ -335,6 +335,7 @@
   "user.members.page": "La page du membre",
   "user.members.actions": "Les actions sur le membre",
   "user.members.pending": "Membres en attente et en pause",
+  "user.members.leaving": "Mettre fin à une adhésion",
   "user.members.subscription": "L'abonnement d'un membre",
   "user.members.overage-policy": "Quand les jours sont épuisés",
   "user.members.reservation-limit": "Limite de réservations",

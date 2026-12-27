@@ -49,6 +49,8 @@
   "billingCustomerArchiveAsk": "{name} archivieren? Der Kunde wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter.",
   "billingCustomerArchivedNote": "Archiviert: für nichts Neues angeboten.",
   "billingCustomerArchivedMark": "Archiviert",
+  "billingCustomerWasMember": "War Mitglied",
+  "billingCustomerWasMemberUntil": "War Mitglied bis {month}",
   "billingCustomerMemberMark": "Mitglied",
   "billingCustomersEmptyReader": "Noch keine Rechnungskunden.",
   "billingCustomerMakeMember": "Zum Mitglied machen",

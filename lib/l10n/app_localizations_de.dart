@@ -8308,6 +8308,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das sieht nicht wie eine USt-IdNr. aus. Geprüft wird nur die Form, nicht das Bestehen.';
 
   @override
+  String get billingCustomerWasMember => 'War Mitglied';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'War Mitglied bis $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Kunden hinzufügen';
 
   @override
@@ -18820,6 +18828,101 @@ class AppLocalizationsDe extends AppLocalizations {
   String get employmentToday => 'Heute';
 
   @override
+  String get endMembership => 'Mitgliedschaft beenden';
+
+  @override
+  String endMembershipCustomerAlready(String name) {
+    return '$name ist auch Kunde und bleibt es.';
+  }
+
+  @override
+  String get endMembershipCustomerAsk => 'Weiterhin Kunde?';
+
+  @override
+  String get endMembershipCustomerNo => 'Nein, nicht mehr Kunde';
+
+  @override
+  String get endMembershipCustomerNoNote =>
+      'Sie können das auch später auf dieser Seite entscheiden.';
+
+  @override
+  String endMembershipCustomerUnread(String name) {
+    return 'Ob $name Kunde bleiben kann, konnte nicht gelesen werden. Sie können die Mitgliedschaft trotzdem beenden und dies später entscheiden.';
+  }
+
+  @override
+  String get endMembershipCustomerYes => 'Ja, als Kunde behalten';
+
+  @override
+  String get endMembershipCustomerYesNote =>
+      'Kann weiterhin Rechnungen erhalten, auf demselben Datensatz. Das gibt keinen Zugang und keine Buchungen.';
+
+  @override
+  String endMembershipDone(String name) {
+    return '$name ist kein Mitglied mehr.';
+  }
+
+  @override
+  String endMembershipDoneCustomer(String name) {
+    return '$name ist kein Mitglied mehr und bleibt Kunde.';
+  }
+
+  @override
+  String endMembershipEnds(String name) {
+    return 'Die Mitgliedschaft endet heute. $name kann diesen Space dann nicht mehr öffnen, hier kein Badge mehr benutzen und nichts mehr buchen. Ein geplanter Tarifwechsel oder eine geplante Pause entfällt.';
+  }
+
+  @override
+  String endMembershipNotYetCustomer(String name) {
+    return '$name ist ausgetreten und noch kein Kunde.';
+  }
+
+  @override
+  String get endMembershipRefused => 'Die Mitgliedschaft wurde nicht beendet.';
+
+  @override
+  String get endMembershipRow =>
+      'Die Person verlässt den Space. Was schon in Rechnung gestellt ist, bleibt.';
+
+  @override
+  String get endMembershipStays =>
+      'Ausgestellte Rechnungen und offene Beträge bleiben, wie sie sind. Auch bereits gemachte Buchungen bleiben, bis jemand sie storniert.';
+
+  @override
+  String endMembershipTitle(String name) {
+    return 'Mitgliedschaft von $name beenden?';
+  }
+
+  @override
+  String get endMembershipUnknown =>
+      'Es kam keine Antwort. Ob die Mitgliedschaft beendet wurde, ist nicht bekannt. Prüfen Sie die Verbindung und versuchen Sie es erneut.';
+
+  @override
+  String endMembershipWaits(String name) {
+    return 'Zuerst entscheidet eine Person mit Prüfrecht. Bis dahin bleibt $name Mitglied.';
+  }
+
+  @override
+  String get endMembershipWaitsChoice =>
+      'Die Entscheidung, Kunde zu bleiben, wartet mit. Wird die Anfrage abgelehnt, entfällt sie.';
+
+  @override
+  String get endMembershipWaitsNoChoice =>
+      'Die Entscheidung, Kunde zu bleiben, ist noch nicht gespeichert.';
+
+  @override
+  String get endMembershipWhyBoth =>
+      'Ja ist vorgeschlagen, weil noch eine Rechnung offen ist und ein Auftrag läuft.';
+
+  @override
+  String get endMembershipWhyInvoice =>
+      'Ja ist vorgeschlagen, weil noch eine Rechnung offen ist.';
+
+  @override
+  String get endMembershipWhyOrder =>
+      'Ja ist vorgeschlagen, weil noch ein Auftrag läuft.';
+
+  @override
   String get engagementBilledOn => 'Abgerechnet auf';
 
   @override
@@ -24122,6 +24225,28 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get formerMemberBringBack => 'Als Kunde zurückholen';
+
+  @override
+  String get formerMemberIsCustomer => 'Weiterhin Kunde';
+
+  @override
+  String get formerMemberKeep => 'Als Kunde behalten';
+
+  @override
+  String formerMemberKeepTitle(String name) {
+    return '$name als Kunde behalten?';
+  }
+
+  @override
+  String formerMemberKept(String name) {
+    return '$name ist jetzt Kunde.';
+  }
+
+  @override
+  String get formerMemberStaysEnded => 'Die Mitgliedschaft bleibt beendet.';
 
   @override
   String frEReportingBlocked(String documents) {

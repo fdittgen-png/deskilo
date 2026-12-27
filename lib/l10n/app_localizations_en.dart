@@ -8223,6 +8223,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This does not look like a VAT number. It is only checked for its shape, not verified.';
 
   @override
+  String get billingCustomerWasMember => 'Was a member';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'Was a member until $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Add a customer';
 
   @override
@@ -18628,6 +18636,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String get employmentToday => 'Today';
 
   @override
+  String get endMembership => 'End membership';
+
+  @override
+  String endMembershipCustomerAlready(String name) {
+    return '$name is a customer as well, and stays one.';
+  }
+
+  @override
+  String get endMembershipCustomerAsk => 'Still a customer?';
+
+  @override
+  String get endMembershipCustomerNo => 'No, not a customer any more';
+
+  @override
+  String get endMembershipCustomerNoNote =>
+      'You can still decide this later, on this page.';
+
+  @override
+  String endMembershipCustomerUnread(String name) {
+    return 'Whether $name can stay a customer could not be read. You can end the membership all the same and decide this later.';
+  }
+
+  @override
+  String get endMembershipCustomerYes => 'Yes, keep as a customer';
+
+  @override
+  String get endMembershipCustomerYesNote =>
+      'Can still be invoiced, on the same record. This gives no access and no bookings.';
+
+  @override
+  String endMembershipDone(String name) {
+    return '$name is no longer a member.';
+  }
+
+  @override
+  String endMembershipDoneCustomer(String name) {
+    return '$name is no longer a member, and stays a customer.';
+  }
+
+  @override
+  String endMembershipEnds(String name) {
+    return 'The membership ends today. From then on $name can no longer open this space, use a badge here or make a booking. A change of plan or a pause that was planned is dropped.';
+  }
+
+  @override
+  String endMembershipNotYetCustomer(String name) {
+    return '$name has left, and is not a customer yet.';
+  }
+
+  @override
+  String get endMembershipRefused => 'The membership was not ended.';
+
+  @override
+  String get endMembershipRow =>
+      'They leave the space. What is already invoiced stays.';
+
+  @override
+  String get endMembershipStays =>
+      'Issued invoices and open amounts stay as they are. Bookings already made stay too, until somebody cancels them.';
+
+  @override
+  String endMembershipTitle(String name) {
+    return 'End the membership of $name?';
+  }
+
+  @override
+  String get endMembershipUnknown =>
+      'No answer came, so it is not known whether the membership ended. Check the connection and try again.';
+
+  @override
+  String endMembershipWaits(String name) {
+    return 'A validator decides this first. Until then $name stays a member.';
+  }
+
+  @override
+  String get endMembershipWaitsChoice =>
+      'The choice to stay a customer waits with it. If the request is refused, it is dropped.';
+
+  @override
+  String get endMembershipWaitsNoChoice =>
+      'The choice to stay a customer was not saved yet.';
+
+  @override
+  String get endMembershipWhyBoth =>
+      'Yes is proposed because an invoice is still open and an order is still running.';
+
+  @override
+  String get endMembershipWhyInvoice =>
+      'Yes is proposed because an invoice is still open.';
+
+  @override
+  String get endMembershipWhyOrder =>
+      'Yes is proposed because an order is still running.';
+
+  @override
   String get engagementBilledOn => 'Billed on';
 
   @override
@@ -23876,6 +23979,28 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get formerMemberBringBack => 'Bring back as a customer';
+
+  @override
+  String get formerMemberIsCustomer => 'Still a customer';
+
+  @override
+  String get formerMemberKeep => 'Keep as a customer';
+
+  @override
+  String formerMemberKeepTitle(String name) {
+    return 'Keep $name as a customer?';
+  }
+
+  @override
+  String formerMemberKept(String name) {
+    return '$name is a customer now.';
+  }
+
+  @override
+  String get formerMemberStaysEnded => 'The membership stays ended.';
 
   @override
   String frEReportingBlocked(String documents) {

@@ -9,11 +9,14 @@ import 'billing_customer.dart';
 /// One entry of the customer field, as it may be shown: the subject billed, the name it goes by ('' while it has none)
 /// and its town, which tells two of the same name apart. It carries no record, so a list cannot show more than this.
 class DocumentCustomer {
-  const DocumentCustomer({required this.id, required this.name, this.town = ''});
+  const DocumentCustomer({required this.id, required this.name, this.town = '', this.wasMember});
 
   final String id;
   final String name;
   final String town;
+
+  /// Until when somebody who left was a member; null for anybody else.
+  final ({DateTime? until})? wasMember;
 }
 
 /// The entries of a document's customer field.
@@ -35,8 +38,9 @@ class DocumentCustomers {
       final (:name, :town) = shownOf(p);
       return DocumentCustomer(
         id: p.subjectId,
-        name: p.isCustomerOnly ? name : _firstWord(names[p.subjectId], name),
+        name: p.isCustomer ? name : _firstWord(names[p.subjectId], name),
         town: town.trim(),
+        wasMember: p.wasMember,
       );
     }
 
@@ -47,8 +51,8 @@ class DocumentCustomers {
     ];
     final billed = parties.where((p) => !p.archived && !p.oneTime);
     return DocumentCustomers._(
-      customers: billed.where((p) => p.isCustomerOnly).map(entry).toList()..sort(_byName),
-      members: [...billed.where((p) => !p.isCustomerOnly).map(entry), ...people]..sort(_byName),
+      customers: billed.where((p) => p.isCustomer).map(entry).toList()..sort(_byName),
+      members: [...billed.where((p) => !p.isCustomer).map(entry), ...people]..sort(_byName),
       chosen: chosen == null
           ? null
           : own != null

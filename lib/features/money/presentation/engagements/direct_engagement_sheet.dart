@@ -19,6 +19,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../application/service_fulfilment_commands.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/service_fulfilment.dart';
+import '../was_member_text.dart';
 import '../widgets/line_unit_picker.dart';
 import 'engagement_text.dart';
 
@@ -80,7 +81,10 @@ Future<String?> showDirectEngagementSheet(
           label: l10n.invoicingColCustomer,
           hint: l10n.quoteChooseCustomer,
           value: customer,
-          items: [for (final c in customers) (c.subjectId, customerNameText(l10n, c.displayName))],
+          items: [
+            for (final c in customers)
+              (c.subjectId, nameWithWasMember(context, customerNameText(l10n, c.displayName), c.wasMember)),
+          ],
           onChanged: (v) {
             customer = v;
             refresh();
