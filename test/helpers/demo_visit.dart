@@ -5,6 +5,7 @@
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,8 +35,13 @@ class DemoVisit {
     return _open(more);
   }
 
-  /// Goes to the business [id] in the look that is open, as the switch at the top of the app does.
+  /// Goes to the business [id] in the look that is open, as the switch at the top of the app does. The studio stands in the
+  /// list once somebody follows the link to it, so going there follows it.
   Future<void> openSpace(String id) async {
+    if (id == demoStudioSpaceId) {
+      _journey.fixture.revealStudio();
+      _container!.invalidate(myWorkspacesProvider);
+    }
     final look = _container!..listen(enabledFeaturesSyncProvider, (_, _) {});
     await look.read(activeWorkspaceIdProvider.notifier).select(id);
     await look.read(currentWorkspaceProvider.future);

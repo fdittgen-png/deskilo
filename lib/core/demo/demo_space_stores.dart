@@ -11,8 +11,6 @@
 // #3302, #3797, #3866 — the two spaces that start empty, the development
 // twin and Leipzig, have stores of their own: a record made in one is never
 // read, or written, in another.
-import 'dart:math' show max;
-
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
@@ -605,12 +603,19 @@ _EmptySpaceStores _emptyBooks(
 }
 
 /// The number of the customer [id], who has a billing record only: the server numbers customers and members in one row, so
-/// the Demo counts them on after its last member.
+/// the Demo counts them on after its last member, written as the members' numbers are ("M-0008", then "M-0009").
 String _customerNumber(FakeWorkspaceRepository workspaces, Iterable<String> customers, String id) {
-  final last = [workspaces.myMember, ...workspaces.otherMembers]
-      .fold(0, (highest, m) => max(highest, int.tryParse(m.memberNumber) ?? 0));
+  var (last, prefix, width) = (0, '', 0);
+  for (final m in [workspaces.myMember, ...workspaces.otherMembers]) {
+    final digits = RegExp(r'\d+$').stringMatch(m.memberNumber) ?? '';
+    final count = int.tryParse(digits) ?? 0;
+    if (count <= last) continue;
+    last = count;
+    prefix = m.memberNumber.substring(0, m.memberNumber.length - digits.length);
+    width = digits.length;
+  }
   final before = customers.takeWhile((c) => c != id).length;
-  return '${last + 1 + before}';
+  return '$prefix${'${last + 1 + before}'.padLeft(width, '0')}';
 }
 
 /// The joinings of the space [key], over the same members, customers and invoices its pages show.
