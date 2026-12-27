@@ -95,7 +95,7 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
-  '1438_records_join.sql': _NoOwnerRows(
+  '1439_records_join.sql': _NoOwnerRows(
     'the members table gets one empty column, which record a record was joined into; no row is written by the file, the '
     'writes of master tables in it are those of the commands that join, separate and erase',
   ),

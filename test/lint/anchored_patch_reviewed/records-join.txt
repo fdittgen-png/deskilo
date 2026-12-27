@@ -1,7 +1,7 @@
 # restated from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every earlier patch.
 # check_payment_claim (0797, patched by 0820 and 0901): only the line that says whose invoices may be named changes.
 # enforce_one_place (1110) and enforce_reservation_limit (1408): the body moved word for word into assert_one_place and
-# assert_reservation_limit, the trigger calls them. pgTAP 1408 and 809 read their refusals, 1438 the bookings of a joining.
-check_payment_claim@1438
-enforce_one_place@1438
-enforce_reservation_limit@1438
+# assert_reservation_limit, the trigger calls them. pgTAP 1408 and 809 read their refusals, 1439 the bookings of a joining.
+check_payment_claim@1439
+enforce_one_place@1439
+enforce_reservation_limit@1439

@@ -47,7 +47,7 @@ Declared states: `open`, `told_apart`.
 | VAT number, registration number and e-mail address say "probably", telephone number and name with postal code "could be", the name alone is a quiet line | the `strength` of a hit in `same_person_v1` |
 | facts are compared cleaned, a telephone number in international form with the country of its record | `person_compared_keys`, `phone_compared`, `name_compared` |
 | an answer holds only what the caller reads anyway, and whoever reads a name alone is answered by the name that is shown | `same_person_v1` asks the rule of each kind: `billing_customers_readable`, `can_manage_managed_profile`, `member_profile_purposes`, `member_name_readable`, `session_teachers_v1`, `workspaces_permitting` |
-| every column that refers to a member stays, moves or stops a joining | `member_column_decisions`, followed by `records_join_plan`; pgTAP 1438 is red for a column without a decision |
+| every column that refers to a member stays, moves or stops a joining | `member_column_decisions`, followed by `records_join_plan`; pgTAP 1439 is red for a column without a decision |
 | what was issued, booked or paid keeps its record; whoever adds up a person's documents asks for all their records | `member_records` |
 | nobody joins or separates their own record: somebody else decides | the reason `own_record` of `records_join_plan`, and `records_separate_v1` |
 | a reason against a joining comes from details the reader reads; where one that decides is not read, the one reason is that somebody who reads it has to compare | the reason `details_not_seen` of `records_join_plan` |
@@ -74,7 +74,7 @@ Declared states: `open`, `told_apart`.
 - `supabase/tests/database/1435_same_person.sql`: every reason with its strength, every kind with a reader who may and one who
   may not, the name shown, erased, archived, another business, and the pair.
 - `supabase/tests/database/1433_former_member_customer.sql`: who left stays a customer, and gets nothing of a member.
-- `supabase/tests/database/1438_records_join.sql`: the decisions, each refusal, the joining, the chain, taking it back, and a
+- `supabase/tests/database/1439_records_join.sql`: the decisions, each refusal, the joining, the chain, taking it back, and a
   person's export and erasure over all their records.
 - `test/lint/person_details_test.dart`: the list of tables, red for a new one.
 - No test: ending one role does not end another without saying so.
