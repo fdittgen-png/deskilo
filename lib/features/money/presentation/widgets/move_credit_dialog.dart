@@ -22,7 +22,7 @@ import '../../application/credit_move_commands.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/credit_move.dart';
 import '../../providers/bank_statement_providers.dart' show WorkspaceFeature;
-import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider;
+import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider, readPayersAgain;
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
@@ -150,10 +150,7 @@ class _MoveCreditDialogState extends ConsumerState<_MoveCreditDialog> {
     final membersRead = ref.watch(workspaceMembersProvider);
     // #3680 — the choices are offered only from a list that was read.
     final standIn = ReadsAnswer.of([membersRead, partiesRead]).standIn(
-      onRetry: () {
-        ref.invalidate(workspaceMembersProvider);
-        if (mine != null) ref.invalidate(billingCustomersProvider(mine.workspaceId));
-      },
+      onRetry: () => readPayersAgain(ref, mine?.workspaceId),
     );
     if (standIn != null) return AlertDialog(content: standIn);
     final former = {

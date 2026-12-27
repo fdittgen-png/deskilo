@@ -16,7 +16,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
 import '../../domain/billing_customer.dart';
-import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider;
+import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider, readPayersAgain;
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../customer_name_text.dart';
@@ -70,9 +70,7 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
     final partiesRead = _parties();
     // The choices are offered only from lists that were read.
     final standIn = ReadsAnswer.of([membersRead, partiesRead]).standIn(
-      onRetry: () => ref
-        ..invalidate(workspaceMembersProvider)
-        ..invalidate(billingCustomersProvider(widget.workspaceId)),
+      onRetry: () => readPayersAgain(ref, widget.workspaceId),
     );
     if (standIn != null) return TaskChoice(title: l10n.bankPayerTitle, content: standIn, actions: const []);
     final wanted = foldForSearch(_query.text.trim());
