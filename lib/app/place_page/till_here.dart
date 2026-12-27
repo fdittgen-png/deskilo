@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/place_seams.dart';
+import '../../core/navigation/routes.dart';
 import '../../core/places/plan_places.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
 import '../../features/stock/domain/stock_config.dart';
@@ -18,7 +19,7 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import 'place_reach.dart';
 
 /// Whether this person may read the storage places at all.
-bool readsStores(Ref ref) {
+bool _readsStores(Ref ref) {
   final held = ref.watch(myPermissionsProvider);
   return ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement) &&
       (held.contains(WorkspacePermission.viewStock) || held.contains(WorkspacePermission.manageStock));
@@ -30,7 +31,7 @@ final _tillSaid = FutureProvider.autoDispose.family<PlaceUseSaid?, PlaceRef>((re
   final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
   if (workspaceId == null) return null;
   final read = ref.watch(tillDrawerProvider(workspaceId).future);
-  final storesRead = readsStores(ref)
+  final storesRead = _readsStores(ref)
       ? ref.watch(stockPlaceConfigsProvider(workspaceId).future)
       : Future.value(const <StockPlaceConfig>[]);
   final reachRead = placeReachOf(ref, place);
@@ -45,7 +46,7 @@ final _tillSaid = FutureProvider.autoDispose.family<PlaceUseSaid?, PlaceRef>((re
   if (here.isEmpty) return null;
   return PlaceUseSaid(
     text: (context) => here.length == 1 ? here.single.name : context.l10n.placeTills(here.length),
-    open: (context, _) => unawaited(context.push('/till/drawer')),
+    open: (context, _) => unawaited(context.push(Routes.tillDrawer)),
   );
 }, retry: (_, _) => null, name: '_tillSaid');
 

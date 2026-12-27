@@ -65975,12 +65975,6 @@ abstract class AppLocalizations {
   /// **'{use} (for {place})'**
   String placeUseAround(String use, String place);
 
-  /// One use of a place: it is booked
-  ///
-  /// In en, this message translates to:
-  /// **'Bookings'**
-  String get placeUseBooked;
-
   /// One use of a place: classes are held in it
   ///
   /// In en, this message translates to:
@@ -66010,12 +66004,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rented out'**
   String get placeUseRentedOut;
-
-  /// One use of a place: a till sells here
-  ///
-  /// In en, this message translates to:
-  /// **'Till'**
-  String get placeUseTill;
 
   /// Unit hint under the booking sheet's accessory chips when the accessorySupplements toggle shows (+price) suffixes (#169)
   ///

@@ -45,6 +45,7 @@ class _Access {
 
 /// Gives the page and the sheet of a place their uses, their forms and what comes next.
 final List<Override> placeUsesFromApp = [
+  placePagesProvider.overrideWith((ref) => ref.watch(enabledFeaturesSyncProvider).contains(_F.placeBooking)),
   placeUsesProvider.overrideWith((ref) {
     final may = _Access(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider));
     return {

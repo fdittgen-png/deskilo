@@ -42973,9 +42973,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get placeUseBooked => 'Bookings';
-
-  @override
   String get placeUseClasses => 'Classes';
 
   @override
@@ -42989,9 +42986,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeUseRentedOut => 'Rented out';
-
-  @override
-  String get placeUseTill => 'Till';
 
   @override
   String get planAccessorySupplementHint => 'Supplements are per half-day.';

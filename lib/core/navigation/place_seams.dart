@@ -13,6 +13,9 @@ import '../places/plan_places.dart';
 /// What a place may be used for, in the order it is said.
 enum PlaceUseKind { booked, classes, rentedOut, goods, till, lease, costs }
 
+/// Whether places have pages now: they stand with the booking of places. The ways to them ask here.
+final placePagesProvider = Provider<bool>((ref) => false, name: 'placePagesProvider');
+
 /// The present state of one use, in a few words, and the page behind it.
 class PlaceUseSaid {
   const PlaceUseSaid({required this.text, required this.open});

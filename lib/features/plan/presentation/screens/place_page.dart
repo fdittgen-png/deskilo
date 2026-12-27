@@ -21,6 +21,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/place_choice/place_words.dart';
 import '../../../../core/ui/place_use_line.dart';
 
@@ -56,32 +57,46 @@ class PlacePage extends ConsumerWidget {
         data: (plan) => at == null
             // the same words for a place that is gone and for one that is not open to this person
             ? EmptyState(key: const ValueKey('place-page-none'), icon: Icons.place_outlined, title: l10n.placePageNone)
-            : ListView(
-                key: ValueKey('place-page-${place.id}'),
-                padding: const EdgeInsets.all(AppSpacing.md),
-                children: [
-                  _WayDown(plan: plan, place: at),
-                  _Uses(place: at.ref),
-                  _Next(plan: plan, place: at),
-                  _More(place: at),
-                ],
-              ),
+            : _Parts(plan: plan, place: at),
       ),
     );
   }
 }
 
-/// The heading of a part of the page.
-class _Heading extends StatelessWidget {
-  const _Heading(this.text);
+/// The parts of the page, one under the other: a part this person has nothing of is not named.
+class _Parts extends ConsumerWidget {
+  const _Parts({required this.plan, required this.place});
 
-  final String text;
+  final PlanPlaces plan;
+  final PlanPlace place;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
-    child: Semantics(header: true, child: Text(text, style: Theme.of(context).textTheme.titleMedium)),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final uses = ref.watch(placeUsesProvider);
+    final sources = ref.watch(placeNextSourcesProvider);
+    final adds = [
+      for (final add in ref.watch(placeUseAddsProvider))
+        if (add.offers(place)) add,
+    ];
+    return SectionedPage(
+      key: ValueKey('place-page-${place.id}'),
+      id: 'place',
+      header: [_WayDown(plan: plan, place: place)],
+      sections: [
+        PageSection(id: 'uses', title: l10n.placePageUses, padded: true, children: [_Uses(uses: uses, place: place.ref)]),
+        if (sources.isNotEmpty)
+          PageSection(
+            id: 'next',
+            title: l10n.placePageNext,
+            padded: true,
+            children: [_Next(sources: sources, plan: plan, place: place)],
+          ),
+        if (adds.isNotEmpty)
+          PageSection(id: 'more', title: l10n.placePageMore, padded: true, children: [_More(adds: adds, place: place)]),
+      ],
+    );
+  }
 }
 
 /// What kind of place it is, and the places it is part of from the site down, each leading to its own page.
@@ -113,27 +128,25 @@ class _WayDown extends StatelessWidget {
 
 /// What the place is used for, one line for each use this person may read.
 class _Uses extends ConsumerWidget {
-  const _Uses({required this.place});
+  const _Uses({required this.uses, required this.place});
 
+  final Map<PlaceUseKind, PlaceUse> uses;
   final PlaceRef place;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final uses = ref.watch(placeUsesProvider);
     final reads = [for (final use in uses.values) keptUnlessRefused(ref.watch(use.said(place)))];
     final waits = reads.any((read) => read.isLoading && !read.hasValue);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Heading(l10n.placePageUses),
         for (final kind in PlaceUseKind.values.where(uses.containsKey))
           PlaceUseLine(key: ValueKey('place-use-${kind.name}'), kind: kind, place: place),
         if (waits)
           const LinearProgressIndicator()
         else if (reads.every((read) => read.hasValue && read.value == null))
           // never "not used": a use this person may not read is not denied
-          Text(l10n.placePageNothing, key: const ValueKey('place-page-nothing')),
+          Text(context.l10n.placePageNothing, key: const ValueKey('place-page-nothing')),
       ],
     );
   }
@@ -141,22 +154,19 @@ class _Uses extends ConsumerWidget {
 
 /// The next bookings and classes, for whoever may read them.
 class _Next extends ConsumerWidget {
-  const _Next({required this.plan, required this.place});
+  const _Next({required this.sources, required this.plan, required this.place});
 
+  final List<PlaceNextSource> sources;
   final PlanPlaces plan;
   final PlanPlace place;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sources = ref.watch(placeNextSourcesProvider);
-    if (sources.isEmpty) return const SizedBox.shrink();
-    final l10n = context.l10n;
     final reads = [for (final source in sources) (source: source, read: keptUnlessRefused(ref.watch(source.read(place.ref))))];
     final next = [for (final (source: _, :read) in reads) ...?read.value]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Heading(l10n.placePageNext),
         for (final one in next.take(_nextShown)) _line(context, one),
         for (final (:source, :read) in reads)
           if (read.hasError && !read.hasValue)
@@ -168,7 +178,7 @@ class _Next extends ConsumerWidget {
         if (reads.any((r) => r.read.isLoading && !r.read.hasValue))
           const LinearProgressIndicator()
         else if (next.isEmpty && reads.every((r) => r.read.hasValue))
-          Text(l10n.placePageNextNone, key: const ValueKey('place-page-next-none')),
+          Text(context.l10n.placePageNextNone, key: const ValueKey('place-page-next-none')),
       ],
     );
   }
@@ -190,36 +200,23 @@ class _Next extends ConsumerWidget {
 
 /// The forms that put the place to one more use.
 class _More extends ConsumerWidget {
-  const _More({required this.place});
+  const _More({required this.adds, required this.place});
 
+  final List<PlaceUseAdd> adds;
   final PlanPlace place;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final adds = [
-      for (final add in ref.watch(placeUseAddsProvider))
-        if (add.offers(place)) add,
-    ];
-    if (adds.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _Heading(l10n.placePageMore),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final add in adds)
-              OutlinedButton.icon(
-                key: ValueKey('place-add-${add.name}'),
-                icon: Icon(add.icon),
-                label: Text(add.label(l10n)),
-                onPressed: () => unawaited(add.open(context, ref, place)),
-              ),
-          ],
+  Widget build(BuildContext context, WidgetRef ref) => Wrap(
+    spacing: AppSpacing.sm,
+    runSpacing: AppSpacing.sm,
+    children: [
+      for (final add in adds)
+        OutlinedButton.icon(
+          key: ValueKey('place-add-${add.name}'),
+          icon: Icon(add.icon),
+          label: Text(add.label(context.l10n)),
+          onPressed: () => unawaited(add.open(context, ref, place)),
         ),
-      ],
-    );
-  }
+    ],
+  );
 }

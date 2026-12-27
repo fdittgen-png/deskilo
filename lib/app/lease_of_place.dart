@@ -74,7 +74,7 @@ final _leaseSaid = FutureProvider.autoDispose.family<PlaceUseSaid?, PlaceRef>((r
         above,
       );
     },
-    open: (context, ref) => unawaited(_openLease(context, ref, shown?.lease.id)),
+    open: (context, own) => unawaited(_openLease(context, own, shown?.lease.id)),
   );
 }, retry: (_, _) => null, name: '_leaseSaid');
 

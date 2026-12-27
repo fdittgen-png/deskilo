@@ -14,11 +14,11 @@ import 'async_read_body.dart';
 
 /// The word for a use, and its sign.
 ({String word, IconData icon}) _look(AppLocalizations l10n, PlaceUseKind kind) => switch (kind) {
-  PlaceUseKind.booked => (word: l10n.placeUseBooked, icon: Icons.event_seat_outlined),
+  PlaceUseKind.booked => (word: l10n.calendarKindReservation, icon: Icons.event_seat_outlined),
   PlaceUseKind.classes => (word: l10n.placeUseClasses, icon: Icons.self_improvement),
   PlaceUseKind.rentedOut => (word: l10n.placeUseRentedOut, icon: Icons.key_outlined),
   PlaceUseKind.goods => (word: l10n.placeUseGoods, icon: Icons.inventory_2_outlined),
-  PlaceUseKind.till => (word: l10n.placeUseTill, icon: Icons.point_of_sale_outlined),
+  PlaceUseKind.till => (word: l10n.tillTitle, icon: Icons.point_of_sale_outlined),
   PlaceUseKind.lease => (word: l10n.placeUseLease, icon: Icons.apartment_outlined),
   PlaceUseKind.costs => (word: l10n.placeUseCosts, icon: Icons.pie_chart_outline),
 };

@@ -57380,10 +57380,6 @@
       }
     }
   },
-  "placeUseBooked": "Bookings",
-  "@placeUseBooked": {
-    "description": "One use of a place: it is booked"
-  },
   "placeUseClasses": "Classes",
   "@placeUseClasses": {
     "description": "One use of a place: classes are held in it"
@@ -57403,10 +57399,6 @@
   "placeUseRentedOut": "Rented out",
   "@placeUseRentedOut": {
     "description": "One use of a place: it is rented out to customers"
-  },
-  "placeUseTill": "Till",
-  "@placeUseTill": {
-    "description": "One use of a place: a till sells here"
   },
   "planAccessorySupplementHint": "Supplements are per half-day.",
   "@planAccessorySupplementHint": {

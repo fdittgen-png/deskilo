@@ -26,7 +26,6 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../domain/site.dart';
 import '../../domain/workspace.dart';
-import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/site_edit_dialog.dart';
 
@@ -67,9 +66,8 @@ class SitesScreen extends ConsumerWidget {
   Widget _table(BuildContext context, WidgetRef ref, AsyncValue<List<Site>> sites) {
     final l10n = context.l10n;
     String address(Site s) => s.hasAddress ? s.postalBlock.replaceAll('\n', ' · ') : '';
-    // the page of a site stands with the plan, and only while places are booked is there one
     final actions = [
-      if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking))
+      if (ref.watch(placePagesProvider))
         RecordAction<Site>(
           id: 'place',
           label: l10n.placePageOpen,

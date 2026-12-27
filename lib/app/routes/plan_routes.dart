@@ -12,6 +12,9 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
+/// The parts of the address of a place: its kind and its id.
+const _kindParam = 'kind', _idParam = 'id';
+
 /// Routes of the plan feature.
 List<RouteBase> planRoutes(RouteEnv env) {
   return [
@@ -25,7 +28,7 @@ List<RouteBase> planRoutes(RouteEnv env) {
       path: '/place/:kind/:id',
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking])),
       builder: (context, state) =>
-          PlacePage(place: (kind: state.pathParameters['kind'] ?? '', id: state.pathParameters['id'] ?? '')),
+          PlacePage(place: (kind: state.pathParameters[_kindParam] ?? '', id: state.pathParameters[_idParam] ?? '')),
     ),
     GoRoute(
       // Owner AND admins (#167, epic decision): catalog management is a

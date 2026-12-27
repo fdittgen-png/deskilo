@@ -17,6 +17,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/capitalize.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/place_seams.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/scan/scan_scope.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -287,7 +288,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
     }
     final tags = widget.canEdit && ref.watch(stockTagsProvider);
     // where it stands has a page of its own while places are booked
-    final pages = ref.watch(stockPlacePagesProvider);
+    final pages = ref.watch(placePagesProvider);
     void openTags(StockPlaceConfig p) => unawaited(
       showStockTagsDialog(context, workspaceId: widget.workspaceId, owner: TagOwner.place(p.id), name: stockPlaceCodeTitle(p)),
     );

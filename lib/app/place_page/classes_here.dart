@@ -11,7 +11,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/place_seams.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/places/plan_places.dart';
-import '../../features/sessions/presentation/session_rooms_screen.dart' show openSessionRoomEditor;
+import '../../features/sessions/presentation/session_rooms_screen.dart' show SessionRoomEditor;
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'place_form.dart';
@@ -54,6 +54,6 @@ final PlaceUseAdd addClassesHere = PlaceUseAdd(
   offers: (place) => place.kind != PlaceKind.site,
   open: (context, ref, place) => withRead(context, ref, sessionRoomsProvider.call, (workspace, rooms) {
     final there = rooms.where((room) => !room.retired && room.place == place.ref).firstOrNull;
-    return openSessionRoomEditor(context, ref, workspace.id, there, at: place);
+    return SessionRoomEditor.open(context, ref, workspace.id, there, at: place);
   }),
 );

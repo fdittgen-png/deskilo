@@ -21,6 +21,25 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_journey.dart';
 import '../../helpers/pump_app.dart';
 
+/// Presses what [finder] finds, scrolled into view first.
+Future<void> _press(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// Goes to the address [to] as a link does.
+Future<void> _go(WidgetTester tester, String to) async {
+  ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go(to);
+  await tester.pumpAndSettle();
+}
+
+/// Presses Escape.
+Future<void> _escape(WidgetTester tester) async {
+  await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+  await tester.pumpAndSettle();
+}
+
 /// Opens the Demo's reference business as [persona] at the address [to].
 Future<ProviderContainer> _open(WidgetTester tester, String to, {DemoPersona persona = DemoPersona.owner, double width = 1440}) async {
   tester.view.physicalSize = Size(width, 1600);
@@ -35,10 +54,8 @@ Future<ProviderContainer> _open(WidgetTester tester, String to, {DemoPersona per
   await tester.pumpAndSettle();
   journey.root.read(demoSessionControllerProvider.notifier).viewAs(persona);
   await tester.pumpAndSettle();
-  final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
-  app.read(routerProvider).go(to);
-  await tester.pumpAndSettle();
-  return app;
+  await _go(tester, to);
+  return ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
 }
 
 /// The line of the use [name], once it says something.
@@ -77,14 +94,11 @@ void main() {
     final router = app.read(routerProvider);
     String at() => router.routerDelegate.currentConfiguration.last.matchedLocation;
     for (final (use, path) in [('booked', '/calendar'), ('classes', '/sessions/rooms'), ('goods', '/stock/places')]) {
-      await tester.tap(_use(use));
-      await tester.pumpAndSettle();
+      await _press(tester, _use(use));
       expect(at(), path, reason: use);
-      router.go(_studio);
-      await tester.pumpAndSettle();
+      await _go(tester, _studio);
     }
-    await tester.tap(find.byWidgetPredicate((w) => '${w.key}'.contains('place-up-')).last);
-    await tester.pumpAndSettle();
+    await _press(tester, find.byWidgetPredicate((w) => '${w.key}'.contains('place-up-')).last);
     expect(at(), startsWith('/place/level/'));
   });
 
@@ -97,8 +111,7 @@ void main() {
     final plan = await app.read(planPlacesProvider.future);
     final chair = plan.all.firstWhere((p) => p.kind == PlaceKind.seat && !p.isMeetingRoom);
     for (final to in [Routes.place('seat', chair.id), Routes.place('cellar', 'x')]) {
-      app.read(routerProvider).go(to);
-      await tester.pumpAndSettle();
+      await _go(tester, to);
       expect(tester.widgetList<Text>(find.descendant(of: none, matching: find.byType(Text))).map((t) => t.data), words);
       expect(find.text(chair.name), findsNothing);
     }
@@ -106,17 +119,8 @@ void main() {
 
   testWidgets('each form opens with the studio filled in, and Escape asks before typed work goes', (tester) async {
     await _open(tester, _studio);
-    Future<void> press(String add) async {
-      final button = find.byKey(ValueKey('place-add-$add'));
-      await tester.ensureVisible(button);
-      await tester.tap(button);
-      await tester.pumpAndSettle();
-    }
-
-    Future<void> escape() async {
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-    }
+    Future<void> press(String add) => _press(tester, find.byKey(ValueKey('place-add-$add')));
+    Future<void> escape() => _escape(tester);
 
     // the studio is a class room and has a lease already: both lead there
     await press('classes');
@@ -135,7 +139,7 @@ void main() {
     final field = find.byKey(const ValueKey('stock-place-stands-field'));
     expect(find.descendant(of: field, matching: find.textContaining('Studio')), findsWidgets);
     await tester.enterText(find.byKey(const ValueKey('stock-place-name')), 'Shelf');
-    await tester.pumpAndSettle();
+    await tester.pump();
     await escape();
     expect(find.byType(AlertDialog), findsOneWidget, reason: 'the typed work is asked about');
     expect(field, findsOneWidget, reason: 'and not dropped');
@@ -183,8 +187,7 @@ void main() {
       final again = find.byKey(const ValueKey('place-use-again-goods'));
       expect(again, findsOneWidget);
       fails = false;
-      await tester.tap(again);
-      await tester.pumpAndSettle();
+      await _press(tester, again);
       expect(again, findsNothing);
       expect(find.text('Cupboard'), findsOneWidget);
     });

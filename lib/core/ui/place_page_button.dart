@@ -4,14 +4,17 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../l10n/context_l10n.dart';
+import '../navigation/place_seams.dart';
 import '../navigation/routes.dart';
 import '../places/plan_places.dart';
 
-/// Opens the page of [place]: a button with its words, or its sign alone in a line that has no room for more.
-class PlacePageButton extends StatelessWidget {
+/// Opens the page of [place]: a button with its words, or its sign alone in a line that has no room for more. Nothing while
+/// places have no pages.
+class PlacePageButton extends ConsumerWidget {
   const PlacePageButton({required this.place, this.signOnly = false, this.name, this.onLeave, super.key});
 
   final PlaceRef place;
@@ -31,7 +34,8 @@ class PlacePageButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(placePagesProvider)) return const SizedBox.shrink();
     final l10n = context.l10n;
     const icon = Icon(Icons.place_outlined);
     if (!signOnly) return TextButton.icon(icon: icon, label: Text(l10n.placePageOpen), onPressed: () => _open(context));

@@ -43,7 +43,7 @@ class SessionRoomsScreen extends ConsumerWidget {
       create: ListNew(
         key: const ValueKey('session-room-add'),
         label: l10n.sessionRoomAdd,
-        onPressed: workspace == null ? null : () => _Editor.open(context, ref, workspace.id, null),
+        onPressed: workspace == null ? null : () => SessionRoomEditor.open(context, ref, workspace.id, null),
       ),
       table: workspace == null
           ? const SizedBox.shrink()
@@ -59,12 +59,8 @@ class SessionRoomsScreen extends ConsumerWidget {
 }
 
 
-/// Opens the sheet of [room], or of a new one that is the place [at], from another page.
-Future<void> openSessionRoomEditor(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom? room, {PlanPlace? at}) =>
-    _Editor.open(context, ref, workspaceId, room, at: at);
-
-/// What the page does: the sheet of a room, and the changes the cards make.
-abstract final class _Editor {
+/// What the page does: the sheet of a room, which the page of a place opens too, and the changes the cards make.
+abstract final class SessionRoomEditor {
   /// Says what the server refused, and reads the list again.
   static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionRefused<SessionResourceProblem>? problem) {
     ref.invalidate(sessionRoomsProvider(workspaceId));
@@ -163,7 +159,7 @@ class _Rooms extends ConsumerWidget {
     if (all.isEmpty) return Text(l10n.sessionRoomsEmpty, key: const ValueKey('session-rooms-none'));
     Future<void> retire(SessionRoom r, {required bool retired}) async {
       final problem = await ref.read(sessionResourceCommandsProvider).setRoomRetired(workspaceId, r.id, retired: retired);
-      if (context.mounted) _Editor.done(context, ref, workspaceId, problem);
+      if (context.mounted) SessionRoomEditor.done(context, ref, workspaceId, problem);
     }
 
     String line(SessionRoom r) => l10n.sessionRoomCapacityLine(r.kind.isEmpty ? '—' : r.kind, r.capacity);
@@ -179,7 +175,7 @@ class _Rooms extends ConsumerWidget {
                   key: ValueKey('session-room-open-${r.id}'),
                   title: Text(r.name),
                   subtitle: Text(line(r)),
-                  onTap: () => _Editor.open(context, ref, workspaceId, r),
+                  onTap: () => SessionRoomEditor.open(context, ref, workspaceId, r),
                   trailing: IconButton(
                     key: ValueKey('session-room-retire-${r.id}'),
                     tooltip: l10n.sessionRetire,

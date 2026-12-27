@@ -32,10 +32,6 @@
   "@placePageMore": {
     "description": "Heading over the forms that give a place one more use"
   },
-  "placeUseBooked": "Bookings",
-  "@placeUseBooked": {
-    "description": "One use of a place: it is booked"
-  },
   "placeUseClasses": "Classes",
   "@placeUseClasses": {
     "description": "One use of a place: classes are held in it"
@@ -47,10 +43,6 @@
   "placeUseGoods": "Goods kept here",
   "@placeUseGoods": {
     "description": "One use of a place: storage places stand here"
-  },
-  "placeUseTill": "Till",
-  "@placeUseTill": {
-    "description": "One use of a place: a till sells here"
   },
   "placeUseLease": "Lease",
   "@placeUseLease": {
