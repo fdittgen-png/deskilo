@@ -11,5 +11,6 @@ AS $function$
      where d.member_id = p_member and d.record_id is null and d.cause = 'membership_erasure'
        and not exists (select 1 from public.member_term_changes c
                         where c.member_id = d.member_id and c.kind = 'status' and c.state = 'applied'
-                          and c.to_status = 'exited' and c.created_datetime > d.disposed_at))
+                          and c.to_status = 'exited' and c.from_status in ('active', 'paused')
+                          and c.created_datetime > d.disposed_at))
 $function$

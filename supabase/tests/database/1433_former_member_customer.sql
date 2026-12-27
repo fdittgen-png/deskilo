@@ -4,14 +4,14 @@
 -- and a login are not. Archived, erased, refused as an applicant, of another business or asked for by somebody without both
 -- rights: each is refused beside one who is taken. A leaving a validator decides holds the choice until it is decided.
 begin;
-select plan(79);
+select plan(94);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001433' || lpad(n::text, 4, '0'))::uuid;
 $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-       'former-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 11) n;
+       'former-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 12) n;
 -- 1 the owner, 2 who manages the customers only, 3 who manages the members only, 4 the owner of the other business
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address)
@@ -43,20 +43,24 @@ end $$;
 update public.profiles p set first_name = x.first, last_name = x.last, email = x.first || '@example.test',
        street = '2 rue Y', city = 'Pézenas', postal_code = '34120', country_code = 'FR'
   from (values (5, 'Anna', 'Partie'), (6, 'Bo', 'Stays'), (7, 'Cleo', 'Erased'), (8, 'Dan', 'Refused'), (9, 'Eve', 'Elsewhere'),
-               (10, 'Finn', 'Decided'), (11, 'Gil', 'Before')) x(n, first, last)
+               (10, 'Finn', 'Decided'), (11, 'Gil', 'Before'), (12, 'Ivo', 'Returns')) x(n, first, last)
  where p.id = pg_temp.u(x.n);
 -- 211 Anna who leaves; 212 Bo who left and was never made a customer; 213 Cleo who has her data erased; 214 Dan whose
 -- request to join is refused; 215 Eve of the other business; 216 Finn whose leaving a validator decides; 217 Gil, a
--- customer before he was a member, who has his data erased; 218 a managed profile without an account
+-- customer before he was a member, who has his data erased; 218 a managed profile without an account; 219 Ivo, a customer
+-- before, who has his data erased and comes back; 220 a customer who becomes a member
 insert into public.members (id, workspace_id, user_id, status, member_number, customer_capacity, joined_at)
 select pg_temp.u(m.id), pg_temp.u(m.ws), pg_temp.u(m.usr), m.status, 'M-' || m.id, 'consumer', now() - interval '3 months'
   from (values (211, 101, 5, 'active'), (212, 101, 6, 'active'), (213, 101, 7, 'active'), (214, 101, 8, 'pending'),
-               (215, 102, 9, 'active'), (216, 101, 10, 'active'), (217, 101, 11, 'active')) m(id, ws, usr, status);
+               (215, 102, 9, 'active'), (216, 101, 10, 'active'), (217, 101, 11, 'active'), (219, 101, 12, 'active')) m(id, ws, usr, status);
 insert into public.members (id, workspace_id, user_id, status, origin, managed_by, managed_name, member_number, joined_at)
 values (pg_temp.u(218), pg_temp.u(101), null, 'active', 'delegated', pg_temp.u(1), 'Hana Kept', 'M-218', now() - interval '3 months');
 insert into public.managed_identities (member_id, workspace_id, identity)
 values (pg_temp.u(218), pg_temp.u(101), '{"first_name": "Hana", "last_name": "Kept", "email": "hana@example.test"}');
-insert into public.billing_parties (member_id, workspace_id, first_name, last_name) values (pg_temp.u(217), pg_temp.u(101), 'Gil', 'Before');
+insert into public.billing_parties (member_id, workspace_id, first_name, last_name) values (pg_temp.u(217), pg_temp.u(101), 'Gil', 'Before'), (pg_temp.u(219), pg_temp.u(101), 'Ivo', 'Returns');
+insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, customer_capacity, member_number)
+values (pg_temp.u(220), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked', 'consumer', 'C-220');
+insert into public.billing_parties (member_id, workspace_id, first_name, last_name) values (pg_temp.u(220), pg_temp.u(101), 'Jo', 'Keeps');
 insert into public.sites (workspace_id, name, is_default) values (pg_temp.u(101), 'Main', true);
 insert into public.levels (id, workspace_id, name, bookable_as_whole) values (pg_temp.u(301), pg_temp.u(101), 'Rez', true);
 insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
@@ -111,6 +115,16 @@ create function pg_temp.facts(p_by int, n int) returns text language sql as $$
   select pg_temp.q(p_by, format('select public.former_member_customer_facts_v1(%L, %L)::text', pg_temp.u(101), pg_temp.u(n)));
 $$;
 create function pg_temp.status(n int) returns text language sql as $$ select status from public.members where id = pg_temp.u(n) $$;
+-- an invitation to the invoices of member n: its code
+create function pg_temp.code(n int, p_req int) returns text language sql as $$
+  select pg_temp.q(1, format('select public.billing_access_invite_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(n), pg_temp.u(p_req)))::jsonb ->> 'code';
+$$;
+create function pg_temp.accept(p_by int, p_code text) returns text language sql as $$
+  select pg_temp.q(p_by, format('select public.billing_access_accept_v1(%L)::text', p_code));
+$$;
+create function pg_temp.live(n int) returns bigint language sql as $$
+  select count(*) from public.billing_access_grants where financial_subject_id = pg_temp.u(n) and revoked_at is null;
+$$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 do $do$ begin perform pg_temp.q(1, format('select public.set_price_rule_lines_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), 'office', pg_temp.u(311), '[{"unit":"hour","price_minor":2400}]')); end $do$;
 
@@ -220,6 +234,8 @@ select is(pg_temp.keep(1, 211, 3, 911)::jsonb ->> 'revision', '4', 'and the same
 select is((select phone from public.billing_parties where member_id = pg_temp.u(211) and archived_at is null), '0467000000', 'as it was written');
 
 -- ── back as a member, and gone again ──
+create temp table open_code as select pg_temp.code(211, 960) as c;
+select is(pg_temp.live(211), 2::bigint, 'she holds an access to the invoices, and a code nobody took');
 select is(pg_temp.q(1, format('select public.request_member_status_change(%L, %L)::text', pg_temp.u(211), 'active'))::jsonb ->> 'pending', 'false', 'she comes back');
 select is(pg_temp.status(211) || ' ' || (select count(*) from public.members where workspace_id = pg_temp.u(101) and user_id = pg_temp.u(5)), 'active 1', 'as a member on the same row');
 select is((select revision from public.billing_parties where member_id = pg_temp.u(211) and archived_at is null), 4, 'with the billing record untouched');
@@ -227,7 +243,24 @@ select is(pg_temp.leave(211)::jsonb ->> 'pending', 'false', 'she leaves a second
 select is(pg_temp.bill(211, 912), 'issued', 'and is a customer still');
 select is(pg_temp.keep(1, 211, 4, 913)::jsonb ->> 'revision', '4', 'keeping her once more changes nothing');
 
+select is(pg_temp.live(211), 0::bigint, 'the return ended the access and the open code');
+select is((select string_agg(distinct revoke_reason || ' ' || (revoked_by_user_id = pg_temp.u(1)), ',') from public.billing_access_grants where financial_subject_id = pg_temp.u(211)),
+  'became a member again true', 'and says why and by whom');
+select alike(pg_temp.accept(6, (select c from open_code)), 'ERR%', 'the code gives nothing any more');
+-- the way in for a customer asks, and keeps what it was told to keep
+create temp table codes as select pg_temp.code(220, 961) as one, pg_temp.code(220, 962) as two;
+do $do$ begin perform pg_temp.accept(6, (select one from codes)); end $do$;
+select unalike(pg_temp.q(1, format('select public.billing_customer_becomes_member_v1(%L, %L, 1, %L, true)::text', pg_temp.u(101), pg_temp.u(220), pg_temp.u(963))), 'ERR%',
+  'a customer becomes a member and the access stays');
+select is(pg_temp.status(220) || ' ' || pg_temp.live(220), 'active 2', 'the access that was taken and the open code alike');
+select unalike(pg_temp.accept(8, (select two from codes)), 'ERR%', 'and the code is taken afterwards');
+
 -- ── who is never made one ──
+insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id) values (pg_temp.u(101), pg_temp.u(219), pg_temp.u(965), pg_temp.u(1));
+do $do$ begin perform pg_temp.q(12, format('select public.erase_my_membership(%L)::text', pg_temp.u(101))); end $do$;
+select is((select first_name || ' ' || revision || ' ' || (archived_at is not null) from public.billing_parties where member_id = pg_temp.u(219)), 'Ivo 2 true',
+  'an erased membership archives its billing record and deletes nothing from it');
+select is(pg_temp.live(219), 0::bigint, 'and ends the access to its invoices');
 do $do$ begin perform pg_temp.q(7, format('select public.erase_my_membership(%L)::text', pg_temp.u(101))); end $do$;
 do $do$ begin perform pg_temp.q(11, format('select public.erase_my_membership(%L)::text', pg_temp.u(101))); end $do$;
 update public.members set status = 'exited' where id = pg_temp.u(214);
@@ -237,6 +270,25 @@ select is(pg_temp.status(217) || ' ' || coalesce(pg_temp.listed(217)::text, 'not
   'nor offered as one, although they were a customer before');
 select is(left(pg_temp.keep(1, 214, 0, 922), 9), 'ERR DKU04', 'an applicant who was refused never was a member');
 select is(left(pg_temp.keep(1, 215, 0, 923), 9), 'ERR DKU04', 'a person of another business is unknown here');
+
+-- Gil asks to come back and is refused: the erasure stands, also with a billing record that was not archived with it
+-- (one transaction has one time, so the erasure is dated back; its history is guarded, which is lifted for this row of the test alone)
+alter table public.client_record_disposals disable trigger user;
+update public.client_record_disposals set disposed_at = disposed_at - interval '1 day' where member_id in (pg_temp.u(217), pg_temp.u(219));
+alter table public.client_record_disposals enable trigger user;
+update public.billing_parties set archived_at = null where member_id = pg_temp.u(217);
+do $do$ begin perform public.member_return_as_new(pg_temp.u(217)); end $do$;
+select is(pg_temp.status(217), 'pending', 'an erased person asks to come back');
+update public.members set status = 'exited' where id = pg_temp.u(217);
+select is(coalesce(pg_temp.listed(217)::text, 'not listed') || ' ' || public.billing_customer_ok(pg_temp.u(101), pg_temp.u(217)), 'not listed false', 'refused, they are erased as before');
+select is(left(pg_temp.keep(1, 217, (select revision from public.billing_parties where member_id = pg_temp.u(217)), 966), 9), 'ERR DKU21', 'and are not made a customer');
+-- Ivo comes back, is a member, and leaves without erasing: that leaving counts, and nobody chose him as a customer yet
+do $do$ begin perform pg_temp.q(1, format('select public.request_member_status_change(%L, %L)::text', pg_temp.u(219), 'active')); end $do$;
+select is(pg_temp.status(219), 'active', 'an erased person comes back as a member');
+do $do$ begin perform pg_temp.leave(219); end $do$;
+select is(pg_temp.status(219) || ' ' || public.billing_customer_ok(pg_temp.u(101), pg_temp.u(219)) || ' ' || (pg_temp.listed(219) ->> 'archived'), 'exited false true',
+  'and leaves: the record of before the erasure makes nobody a customer');
+select is(pg_temp.keep(1, 219, 2, 967)::jsonb ->> 'revision', '3', 'until somebody chooses it');
 
 -- ── a leaving that a validator decides ──
 insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate)

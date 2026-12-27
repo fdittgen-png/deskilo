@@ -12,7 +12,8 @@
 --   * billing_customer_ok, customer_record_kept and those that ask them take such a person for a customer: invoice, order,
 --     room, contact, address, payment method, group, prices, money received, access to the invoices.
 --   * What asks for a present member (a desk, a class, a badge, a role, a plan, a door, a login) asks as before.
---   * An erased person is no customer, whatever billing record was written before the erasure.
+--   * An erased person is no customer. The erasure archives the billing record and ends the access to the invoices.
+--   * An access to the invoices given to somebody who left ends when they are a member again.
 --
 -- An app of the last release goes on working: it lists these customers as members with a billing record.
 
@@ -38,8 +39,8 @@ revoke execute on function public.member_left_on(uuid) from public, anon, authen
 comment on function public.member_left_on(uuid) is
   'The day a membership last ended, null for a record that never was a member. Read by the customers who were members.';
 
--- Whether the data of [p_member] were erased with their last leaving. Somebody who came back afterwards and then left
--- without erasing is judged by that later leaving.
+-- Whether the data of [p_member] were erased with their last leaving. Somebody who was a member again afterwards and then left
+-- without erasing is judged by that later leaving; one who asked to come back and was refused never was a member again.
 create or replace function public.member_erased(p_member uuid)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select exists (
@@ -47,7 +48,8 @@ returns boolean language sql stable security definer set search_path = public as
      where d.member_id = p_member and d.record_id is null and d.cause = 'membership_erasure'
        and not exists (select 1 from public.member_term_changes c
                         where c.member_id = d.member_id and c.kind = 'status' and c.state = 'applied'
-                          and c.to_status = 'exited' and c.created_datetime > d.disposed_at))
+                          and c.to_status = 'exited' and c.from_status in ('active', 'paused')
+                          and c.created_datetime > d.disposed_at))
 $fn$;
 revoke execute on function public.member_erased(uuid) from public, anon, authenticated;
 comment on function public.member_erased(uuid) is
@@ -437,6 +439,56 @@ comment on function public.former_member_customer_frozen() is
 drop trigger if exists members_former_customer_frozen on public.members;
 create trigger members_former_customer_frozen before update on public.members
   for each row execute function public.former_member_customer_frozen();
+
+-- Ends every access to the invoices of [p_member] and every invitation to them that nobody took, with [p_reason]. Whoever
+-- brings it about need not manage the customers: it follows from what they were allowed to do with the membership.
+create or replace function public.billing_access_end_all(p_member uuid, p_reason text)
+returns void language sql security definer set search_path = public as $fn$
+  update public.billing_access_grants
+     set revoked_at = now(), revoked_by_user_id = auth.uid(), revoke_reason = p_reason
+   where financial_subject_id = p_member and revoked_at is null
+$fn$;
+revoke execute on function public.billing_access_end_all(uuid, text) from public, anon, authenticated;
+comment on function public.billing_access_end_all(uuid, text) is
+  'Ends the accesses to the invoices of a person and the open invitations to them, when a membership begins again or is erased.';
+
+-- Whoever left and is a member again reads the invoices as a member. The accesses given meanwhile end with the return, which
+-- takes effect here whichever way it was asked for: the status goes from 'exited' or 'pending' to 'active'. A customer who
+-- becomes a member comes from 'customer' and is asked by that command instead.
+create or replace function public.member_return_ends_access()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+begin
+  perform public.billing_access_end_all(new.id, 'became a member again');
+  return new;
+end
+$fn$;
+revoke execute on function public.member_return_ends_access() from public, anon, authenticated;
+comment on function public.member_return_ends_access() is
+  'Ends the accesses to the invoices given while somebody was no member, at the moment they are one again.';
+drop trigger if exists members_return_ends_access on public.members;
+create trigger members_return_ends_access after update of status on public.members
+  for each row when (old.status in ('exited', 'pending') and new.status = 'active')
+  execute function public.member_return_ends_access();
+
+-- An erased membership archives its billing record, so that it makes nobody a customer by itself later, and ends the access to
+-- the invoices. The record keeps what it says: the invoices stand on it.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.erase_my_membership(uuid)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$  perform set_config('deskilo.term_change_applying', '', true);$o$,
+    $n$  perform set_config('deskilo.term_change_applying', '', true);
+  update public.billing_parties set archived_at = now(), revision = revision + 1
+   where member_id = v_me.id and archived_at is null;
+  perform public.billing_access_end_all(v_me.id, 'the membership was erased');$n$);
+  if v_def is null then
+    raise exception '1433: a place of erase_my_membership is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+revoke execute on function public.erase_my_membership(uuid) from public, anon;
 
 -- ── 4. staying a customer ────────────────────────────────────────────────────────────────────────────────────────────
 

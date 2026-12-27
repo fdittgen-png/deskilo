@@ -5326,6 +5326,7 @@ routine public.bi_views_gate(p_workspace_id uuid) -> void | function | definer |
 routine public.bi_views_list(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e5197bc3183b
 routine public.bi_views_team_writer(p_workspace_id uuid) -> boolean | function | invoker | stable | exec:service_role | body:5446e2613be5
 routine public.billing_access_accept_v1(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b8a62f798142
+routine public.billing_access_end_all(p_member uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:e807318b3936
 routine public.billing_access_grants_v1(p_workspace_id uuid, p_subject_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97b7f4ffb056
 routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3599c1d3e8d7
 routine public.billing_access_preview_v1(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bbee23010629
@@ -5971,7 +5972,7 @@ routine public.ensure_system_columns(p_table text) -> void | function | invoker 
 routine public.ensure_table_guards(p_table regclass, p_read_permissions text[], p_write_permissions text[]) -> void | function | invoker | volatile | exec:service_role | body:f369b3b644e0
 routine public.ensure_usage_records(p_workspace_id uuid, p_period text) -> integer | function | definer | volatile | exec:service_role | body:b8c745441adc
 routine public.entity_row_key(p_table text, p_row jsonb) -> text | function | invoker | immutable | exec:authenticated,service_role | body:ea5668823281
-routine public.erase_my_membership(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:f079b6a75cf0
+routine public.erase_my_membership(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:48668a642111
 routine public.eu_country_code(p_code text) -> text | function | definer | stable | exec:authenticated,service_role | body:f368137a02e3
 routine public.event_decisions_fill_workspace() -> trigger | function | invoker | volatile | exec:service_role | body:e3172b5579a2
 routine public.event_ledger_entry(p_event events) -> void | function | definer | volatile | exec:service_role | body:3afb56ead1bd
@@ -6649,7 +6650,7 @@ routine public.member_directory_person() -> trigger | function | definer | volat
 routine public.member_einvoice_address(p_member_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:bd7e67ae9da7
 routine public.member_emails(p_workspace_id uuid) -> TABLE(member_id uuid, email text) | function | definer | stable | exec:authenticated,service_role | body:40a6b7c165b4
 routine public.member_employment_status(p_member uuid, p_employed boolean) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:344ee43d47a2
-routine public.member_erased(p_member uuid) -> boolean | function | definer | stable | exec:service_role | body:35102eed95fc
+routine public.member_erased(p_member uuid) -> boolean | function | definer | stable | exec:service_role | body:8d12a7c8a10e
 routine public.member_field_readable(p_member_id uuid, p_definition_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:33df597324ef
 routine public.member_first_open_period(p_member_id uuid, p_day date) -> date | function | definer | stable | exec:service_role | body:9a9cb1e6deac
 routine public.member_frozen_terms(p_member_id uuid, p_first date) -> member_period_terms | function | definer | stable | exec:service_role | body:f8146efdc728
@@ -6675,6 +6676,7 @@ routine public.member_quota_shortfall(p_member_id uuid, p_at timestamp with time
 routine public.member_reimbursements_page_v1(p_workspace_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d93e1d4e432f
 routine public.member_reimbursements_summary_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97c943a9df62
 routine public.member_return_as_new(p_member uuid) -> void | function | definer | volatile | exec:service_role | body:dd5ccbdb32f5
+routine public.member_return_ends_access() -> trigger | function | definer | volatile | exec:service_role | body:31fe7930f344
 routine public.member_roles_released() -> trigger | function | definer | volatile | exec:service_role | body:5e4222ccfffd
 routine public.member_rows_rebalance_credits() -> trigger | function | definer | volatile | exec:service_role | body:ce0cc1f9212d
 routine public.member_share_as_of(p_member_id uuid, p_day date, p_current integer) -> integer | function | definer | stable | exec:service_role | body:6f723e876a8f
@@ -9034,6 +9036,7 @@ trigger members.members_mirror_to_twin CREATE TRIGGER members_mirror_to_twin AFT
 trigger members.members_prod_access_guard CREATE TRIGGER members_prod_access_guard BEFORE INSERT OR UPDATE OF status ON public.members FOR EACH ROW EXECUTE FUNCTION members_prod_access_guard()
 trigger members.members_protect_last_owner CREATE TRIGGER members_protect_last_owner BEFORE DELETE OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION protect_last_owner()
 trigger members.members_rebalance_credits CREATE TRIGGER members_rebalance_credits AFTER UPDATE OF subscription_pct, overage_policy ON public.members FOR EACH ROW EXECUTE FUNCTION member_rows_rebalance_credits()
+trigger members.members_return_ends_access CREATE TRIGGER members_return_ends_access AFTER UPDATE OF status ON public.members FOR EACH ROW WHEN (((old.status = ANY (ARRAY['exited'::text, 'pending'::text])) AND (new.status = 'active'::text))) EXECUTE FUNCTION member_return_ends_access()
 trigger members.members_return_guard CREATE TRIGGER members_return_guard BEFORE UPDATE OF status ON public.members FOR EACH ROW WHEN (((old.status = 'exited'::text) AND (new.status IS DISTINCT FROM old.status))) EXECUTE FUNCTION members_return_guard()
 trigger members.members_roles_released CREATE TRIGGER members_roles_released AFTER UPDATE OF status ON public.members FOR EACH ROW WHEN (((new.status = 'exited'::text) AND (old.status IS DISTINCT FROM 'exited'::text))) EXECUTE FUNCTION member_roles_released()
 trigger members.members_terms_by_command CREATE TRIGGER members_terms_by_command BEFORE UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION members_terms_by_command()
