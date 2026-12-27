@@ -3,6 +3,7 @@
 // The figures of the sites side by side, asked again when the business, the rights or the functions change.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/state/settled_value.dart';
 import '../data/supabase_kpi_repository.dart';
 import '../data/supabase_site_figures.dart';
 import '../domain/bi_query.dart' show BiPeriod;
@@ -12,13 +13,16 @@ import '../domain/site_figures.dart';
 import 'kpi_providers.dart';
 import 'workspace_providers.dart';
 
+export '../domain/bi_query.dart' show BiPeriod;
+export '../domain/site_figures.dart';
+
 /// Where the figures come from: the server that answers the other figures. The Demo puts its own here.
 final siteFiguresRepositoryProvider = Provider<SiteFiguresRepository>(
   (ref) => switch (ref.watch(kpiRepositoryProvider)) {
     final SupabaseKpiRepository server => SupabaseSiteFigures(server.client),
     _ => const _NoSiteFigures(),
   },
-  name: 'siteFiguresRepository',
+  name: 'siteFiguresRepositoryProvider',
 );
 
 /// Answers with "not here yet" where nothing knows the figures.
@@ -32,13 +36,13 @@ class _NoSiteFigures implements SiteFiguresRepository {
 /// The figures of the sites open to this person now.
 final siteFiguresOpenProvider = Provider<Set<SiteFigure>>(
   (ref) => openSiteFigures(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider)),
-  name: 'siteFiguresOpen',
+  name: 'siteFiguresOpenProvider',
 );
 
 /// Whether the page of the figures has something to say: a figure is open and the business has more than one site.
 final siteFiguresShownProvider = Provider<bool>(
-  (ref) => ref.watch(siteFiguresOpenProvider).isNotEmpty && (ref.watch(sitesProvider).value?.length ?? 0) > 1,
-  name: 'siteFiguresShown',
+  (ref) => ref.watch(siteFiguresOpenProvider).isNotEmpty && (ref.watch(sitesProvider).settled?.length ?? 0) > 1,
+  name: 'siteFiguresShownProvider',
 );
 
 /// Whose figures are asked for, and of which months. The business is part of the question, so that the figures of one are never
@@ -51,4 +55,4 @@ final siteFiguresProvider = FutureProvider.autoDispose.family<SiteFigures, SiteF
   final open = ref.watch(siteFiguresOpenProvider.select((figures) => figures.map((f) => f.wire).join(' ')));
   if (open.isEmpty) throw const KpiForbidden();
   return ref.watch(siteFiguresRepositoryProvider).read(asked.workspaceId, asked.period);
-}, retry: (_, _) => null, name: 'siteFigures');
+}, retry: (_, _) => null, name: 'siteFiguresProvider');

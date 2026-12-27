@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/site_figures.dart';
 import '../site_figure_words.dart';
@@ -69,7 +70,7 @@ class SiteFiguresTable extends StatelessWidget {
           TableRow(
             decoration: BoxDecoration(border: Border(bottom: line)),
             children: [
-              _cell(Text(l10n.siteFiguresSite, style: theme.textTheme.labelLarge)),
+              _cell(Text(l10n.stockPlaceKindSite, style: theme.textTheme.labelLarge)),
               for (final figure in figures)
                 _cell(
                   Text(siteFigureName(l10n, figure), style: theme.textTheme.labelLarge, textAlign: TextAlign.end),
@@ -145,7 +146,7 @@ class SiteFiguresTable extends StatelessWidget {
 
   /// The sum stands out.
   TextStyle? _style(ThemeData theme, _Row row) =>
-      row.isSum ? theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600) : theme.textTheme.bodyMedium;
+      row.isSum ? theme.textTheme.bodyMedium?.emphasised : theme.textTheme.bodyMedium;
 
   /// One cell with room around it.
   Widget _cell(Widget child, {Key? key}) => Padding(

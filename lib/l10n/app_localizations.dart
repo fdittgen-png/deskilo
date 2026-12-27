@@ -97873,12 +97873,6 @@ abstract class AppLocalizations {
   /// **'VAT exemption mention (this entity)'**
   String get siteExemptionReason;
 
-  /// Text on the page of the figures of the sites
-  ///
-  /// In en, this message translates to:
-  /// **'Bookings'**
-  String get siteFiguresBookings;
-
   /// What a figure of the sites counts, under its column
   ///
   /// In en, this message translates to:
@@ -98088,12 +98082,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'compare locations, which site earns more, revenue per site, costs per site, branches side by side'**
   String get siteFiguresSearchWords;
-
-  /// Text on the page of the figures of the sites
-  ///
-  /// In en, this message translates to:
-  /// **'Site'**
-  String get siteFiguresSite;
 
   /// Row with the figure of the whole business
   ///

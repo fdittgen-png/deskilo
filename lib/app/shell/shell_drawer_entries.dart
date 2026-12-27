@@ -443,14 +443,8 @@ class DrawerEntries {
         ),
       // for whoever may read one of the figures, also without the analytics, while there is more than one site
       if (comparesSites)
-        DrawerEntry(
-          'drawer-site-figures',
-          Icons.compare_arrows,
-          l10n.siteFiguresTitle,
-          () => go(Routes.siteFigures),
-          route: Routes.siteFigures,
-          words: l10n.siteFiguresSearchWords,
-        ),
+        DrawerEntry('drawer-site-figures', Icons.compare_arrows, l10n.siteFiguresTitle, () => go(Routes.siteFigures),
+            route: Routes.siteFigures, words: l10n.siteFiguresSearchWords),
       if (sections.contains('templates'))
         DrawerEntry(
           'drawer-reports-templates',

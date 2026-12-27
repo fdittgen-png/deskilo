@@ -1,10 +1,8 @@
 {
   "@@locale": "es",
   "siteFiguresTitle": "Sedes una junto a otra",
-  "siteFiguresSite": "Sede",
   "siteFiguresSum": "Total",
   "siteFiguresNotPlaced": "Sin sede",
-  "siteFiguresBookings": "Reservas",
   "siteFiguresRentals": "Alquileres",
   "siteFiguresClasses": "Clases",
   "siteFiguresCosts": "Costes",

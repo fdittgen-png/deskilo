@@ -64383,9 +64383,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get siteExemptionReason => 'Mención de exención (esta entidad)';
 
   @override
-  String get siteFiguresBookings => 'Reservas';
-
-  @override
   String get siteFiguresBookingsHelp =>
       'Facturado por reservas, sin impuestos, por el mes de la factura.';
 
@@ -64514,9 +64511,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get siteFiguresSearchWords =>
       'comparar sedes, qué sede ingresa más, ingresos por sede, costes por sede, sucursales';
-
-  @override
-  String get siteFiguresSite => 'Sede';
 
   @override
   String get siteFiguresSum => 'Total';

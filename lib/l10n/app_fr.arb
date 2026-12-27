@@ -32529,7 +32529,6 @@
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"
   },
-  "siteFiguresBookings": "Réservations",
   "siteFiguresBookingsHelp": "Facturé pour les réservations, hors taxe, au mois de la facture.",
   "siteFiguresClasses": "Cours",
   "siteFiguresClassesHelp": "Ce que valaient les cours donnés, taxe comprise, au jour du cours.",
@@ -32565,7 +32564,6 @@
   "siteFiguresRoomHours": "Heures des salles",
   "siteFiguresRoomHoursHelp": "Heures où des salles sans place étaient réservées pendant les heures d’ouverture.",
   "siteFiguresSearchWords": "comparer les sites, quel site rapporte le plus, chiffre d’affaires par site, coûts par site, agences",
-  "siteFiguresSite": "Site",
   "siteFiguresSum": "Total",
   "siteFiguresTakenOver": "Les sites des étages sont connus jour par jour depuis le {day}. Avant cette date, chaque étage compte au site qu’il avait ce jour-là.",
   "siteFiguresTitle": "Sites côte à côte",

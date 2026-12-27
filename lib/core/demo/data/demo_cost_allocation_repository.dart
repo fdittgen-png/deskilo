@@ -29,10 +29,10 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/money/domain/purchase.dart';
 import '../../../features/workspace/domain/cost_allocation.dart';
 import '../../../features/workspace/domain/cost_allocation_rules.dart';
-import '../../../features/workspace/domain/kpi_contract.dart';
 import '../demo_clock.dart';
 import 'demo_cost_allocation_place.dart';
 import 'demo_cost_kpi_repository.dart';
+import 'demo_kpi_domain.dart';
 import 'floor_plan_repository.dart';
 import 'purchase_repository.dart';
 

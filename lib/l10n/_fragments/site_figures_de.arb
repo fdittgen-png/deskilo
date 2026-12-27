@@ -1,10 +1,8 @@
 {
   "@@locale": "de",
   "siteFiguresTitle": "Standorte nebeneinander",
-  "siteFiguresSite": "Standort",
   "siteFiguresSum": "Summe",
   "siteFiguresNotPlaced": "Nicht zugeordnet",
-  "siteFiguresBookings": "Buchungen",
   "siteFiguresRentals": "Vermietungen",
   "siteFiguresClasses": "Kurse",
   "siteFiguresCosts": "Kosten",

@@ -2,18 +2,15 @@
 //
 // The figures of the sites side by side out of the Demo's own stores: each figure from the rows its page shows for the whole
 // business, put at the site its place stood at on its day. What names no place is not placed, as on the server.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/reservations/domain/reservation.dart';
-import '../../../features/sessions/domain/session_resources.dart' show SessionRoom;
-import '../../../features/stock/domain/stock_config.dart';
-import '../../../features/workspace/domain/bi_query.dart' show BiPeriod;
-import '../../../features/workspace/domain/kpi_contract.dart';
-import '../../../features/workspace/domain/kpi_session_sales.dart' show sessionsValueKpiId;
-import '../../../features/workspace/domain/site.dart';
-import '../../../features/workspace/domain/site_figures.dart';
+import '../../../features/workspace/providers/site_figures_providers.dart';
 import 'demo_cost_allocation_place.dart';
 import 'demo_cost_allocation_repository.dart';
+import 'demo_kpi_domain.dart';
 import 'demo_rental_charges.dart';
 import 'demo_session_sales.dart';
 import 'demo_stock_trace.dart';
@@ -21,42 +18,61 @@ import 'floor_plan_repository.dart';
 import 'kpi_repositories.dart';
 import 'sales_kpi_repository.dart';
 
+/// A place of the plan by its kind and id.
+typedef DemoPlaceAt = ({String kind, String id});
+
+/// One booking: whose, from when, and the place it is of, null when it names none.
+typedef DemoBookingAt = ({String memberId, DateTime startsAt, DemoPlaceAt? place});
+
 /// What the figures of one Demo business are taken from.
 typedef DemoSiteSources = ({
   FakeFloorPlanRepository plan,
-  List<Site> Function() sites,
+  List<({String id, String name, bool isDefault})> Function() sites,
   DemoSalesKpiRepository sales,
-  List<Reservation> Function() bookings,
+  Iterable<DemoBookingAt> Function() bookings,
   DemoRentalCharges rentals,
   DemoSessionMoney classes,
-  Future<List<SessionRoom>> Function() rooms,
+
+  /// Where each class room is, by its name.
+  Future<Map<String, DemoPlaceAt?>> Function() rooms,
   DemoCostAllocationRepository costs,
   DemoCapacityKpiRepository hours,
+
   /// Null where the business keeps no stock of its own: the figure is a zero then.
   DemoStockTrace? stock,
-  Future<List<StockPlaceConfig>> Function() stores,
+
+  /// Where each storage place stands, by its id.
+  Future<Map<String, DemoPlaceAt?>> Function() stores,
+  tz.Location zone,
+
+  /// The Demo's clock.
+  DateTime Function() now,
 });
+
+/// The figures of the sites of the Demo's open business over [sources], for whoever looks at that moment.
+Override demoSiteFiguresOverride(DemoSiteSources Function(Ref ref) sources) =>
+    siteFiguresRepositoryProvider.overrideWith(
+      (ref) => _DemoSiteFigures(sources: sources(ref), mayRead: () => ref.read(siteFiguresOpenProvider)),
+    );
 
 /// Amounts being summed: by figure, currency and site; null is what no site is named for.
 typedef _Sums = Map<SiteFigure, Map<String?, Map<String?, num>>>;
 
-/// Answers `site_figures_v1` over the Demo business [open] gives, for the figures [mayRead] names at that moment.
-class DemoSiteFigures implements SiteFiguresRepository {
-  const DemoSiteFigures({required this.sources, required this.mayRead, required this.zone, required this.now});
+/// Answers `site_figures_v1` over the [sources] of one Demo business, for the figures [mayRead] names at that moment.
+class _DemoSiteFigures implements SiteFiguresRepository {
+  const _DemoSiteFigures({required this.sources, required this.mayRead});
 
   final DemoSiteSources sources;
   final Set<SiteFigure> Function() mayRead;
-  final tz.Location zone;
 
-  /// The Demo's clock.
-  final DateTime Function() now;
+  tz.Location get _zone => sources.zone;
 
   /// The default site, where a floor that names none stands.
   String? get _home => sources.sites().where((s) => s.isDefault).firstOrNull?.id;
 
   /// The day of the business at [instant].
   DateTime _dayOf(DateTime instant) {
-    final wall = tz.TZDateTime.from(instant, zone);
+    final wall = tz.TZDateTime.from(instant, _zone);
     return DateTime(wall.year, wall.month, wall.day);
   }
 
@@ -72,25 +88,17 @@ class DemoSiteFigures implements SiteFiguresRepository {
     return known ? demoResourceSite(sources.plan, kind, id, day) ?? _home : null;
   }
 
-  /// The site [booking] was at on its first day.
-  String? _siteOfBooking(Reservation booking) {
-    final (kind, id) = switch (booking) {
-      Reservation(:final seatId?) => ('seat', seatId),
-      Reservation(:final deskId?) => ('desk', deskId),
-      Reservation(:final officeId?) => ('office', officeId),
-      Reservation(:final levelId?) => ('level', levelId),
-      _ => ('', ''),
-    };
-    return id.isEmpty ? null : _siteOf(kind, id, _dayOf(booking.startsAt));
-  }
+  /// The site [place] was at on the day of [instant]; null when there is no place.
+  String? _siteAt(DemoPlaceAt? place, DateTime instant) =>
+      place == null ? null : _siteOf(place.kind, place.id, _dayOf(instant));
 
   @override
   Future<SiteFigures> read(String workspaceId, BiPeriod period) async {
     final open = mayRead();
     if (open.isEmpty) throw const KpiForbidden();
     final months = monthsOf(period);
-    final from = tz.TZDateTime(zone, period.year, period.startMonth);
-    final to = tz.TZDateTime(zone, period.year, period.startMonth + period.grain.months);
+    final from = tz.TZDateTime(_zone, period.year, period.startMonth);
+    final to = tz.TZDateTime(_zone, period.year, period.startMonth + period.grain.months);
     final _Sums sums = {for (final figure in open) figure: {}};
     final partly = <SiteFigure>{};
     void add(SiteFigure figure, String? currency, String? site, num amount) =>
@@ -106,7 +114,7 @@ class DemoSiteFigures implements SiteFiguresRepository {
     return SiteFigures(
       fromMonth: months.from,
       toMonth: months.to,
-      notOver: to.isAfter(now()),
+      notOver: to.isAfter(sources.now()),
       sites: [for (final s in sources.sites()) (id: s.id, name: s.name, gone: false)],
       figures: {
         for (final MapEntry(key: figure, value: byCurrency) in sums.entries)
@@ -138,7 +146,8 @@ class DemoSiteFigures implements SiteFiguresRepository {
     for (final c in sources.rentals.charges) {
       final starts = books.booking(c.reservationId)?.startsAt ?? c.startsAt;
       if (!sources.rentals.counts(c) || starts.isBefore(from) || !starts.isBefore(to)) continue;
-      add(SiteFigure.rentals, books.currency, _siteOf(c.place.kind.name, c.place.id, _dayOf(starts)), c.quote.amountMinor);
+      final site = _siteOf(c.place.kind.name, c.place.id, _dayOf(starts));
+      add(SiteFigure.rentals, books.currency, site, c.quote.amountMinor);
     }
   }
 
@@ -154,11 +163,14 @@ class DemoSiteFigures implements SiteFiguresRepository {
   }
 
   /// The bookings on the invoices: a month of a person stands at a site only when all their bookings in it were there.
-  Future<void> _bookings(({String from, String to}) months, void Function(SiteFigure, String?, String?, num) add) async {
+  Future<void> _bookings(
+    ({String from, String to}) months,
+    void Function(SiteFigure, String?, String?, num) add,
+  ) async {
     final sites = <(String, String), Set<String?>>{};
     for (final b in sources.bookings()) {
       final day = _dayOf(b.startsAt);
-      (sites[(b.memberId, monthKeyOf(day))] ??= {}).add(_siteOfBooking(b));
+      (sites[(b.memberId, yearMonth(day.year, day.month))] ??= {}).add(_siteAt(b.place, b.startsAt));
     }
     for (final l in await sources.sales.bookingLines(months.from, months.to)) {
       final at = sites[(l.memberId, l.period)];
@@ -169,12 +181,11 @@ class DemoSiteFigures implements SiteFiguresRepository {
   /// What the classes held from [from] to [to] were worth, at the place of their room; whether the worth of one is open.
   Future<bool> _classes(DateTime from, DateTime to, void Function(SiteFigure, String?, String?, num) add) async {
     final held = {for (final c in await sources.classes.classes()) c.id: c};
-    final rooms = {for (final r in await sources.rooms()) r.name: r.place};
+    final rooms = await sources.rooms();
     var isOpen = false;
     for (final f in sources.classes.facts(held)) {
       if (f.metricId != sessionsValueKpiId || f.at.isBefore(from) || !f.at.isBefore(to)) continue;
-      final place = rooms[held[f.classId]?.room];
-      add(SiteFigure.classes, f.currency, place == null ? null : _siteOf(place.kind, place.id, _dayOf(f.at)), f.minor);
+      add(SiteFigure.classes, f.currency, _siteAt(rooms[held[f.classId]?.room], f.at), f.minor);
       isOpen |= f.open;
     }
     return isOpen;
@@ -187,7 +198,7 @@ class DemoSiteFigures implements SiteFiguresRepository {
     tz.TZDateTime to,
     void Function(SiteFigure, String?, String?, num) add,
   ) async {
-    tz.TZDateTime at(DateTime day, [int days = 0]) => tz.TZDateTime(zone, day.year, day.month, day.day + days);
+    tz.TZDateTime at(DateTime day, [int days = 0]) => tz.TZDateTime(_zone, day.year, day.month, day.day + days);
     final spans = (await sources.plan.fetchFloorSites(workspaceId)).spans;
     for (final MapEntry(key: floor, value: held) in spans.entries) {
       for (final s in held) {
@@ -204,14 +215,10 @@ class DemoSiteFigures implements SiteFiguresRepository {
   Future<bool> _goods(String workspaceId, void Function(SiteFigure, String?, String?, num) add) async {
     final worth = await sources.stock?.valueByPlace(workspaceId);
     if (worth == null) return false;
-    final stands = {for (final s in await sources.stores()) s.id: s.standing?.place};
+    final stands = await sources.stores();
     worth.places.forEach((store, minor) {
-      final place = stands[store];
-      add(SiteFigure.goods, worth.currency, place == null ? null : _siteOf(place.kind, place.id, _dayOf(now())), minor);
+      add(SiteFigure.goods, worth.currency, _siteAt(stands[store], sources.now()), minor);
     });
     return worth.partly;
   }
 }
-
-/// The month of [day] as the invoices name it.
-String monthKeyOf(DateTime day) => '${day.year}-${day.month.toString().padLeft(2, '0')}';

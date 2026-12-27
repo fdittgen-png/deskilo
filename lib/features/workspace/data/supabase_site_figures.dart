@@ -2,6 +2,7 @@
 //
 // The figures of the sites side by side, from the server.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/bi_query.dart' show BiPeriod;
@@ -25,6 +26,7 @@ class SupabaseSiteFigures implements SiteFiguresRepository {
 }
 
 /// Reads the answer of `site_figures_v1`. A figure this app does not know yet is left out.
+@visibleForTesting
 SiteFigures siteFiguresFromJson(Object? json) {
   final answer = JsonReader.of(json, context: 'site_figures_v1');
   final figures = JsonReader.of(answer.raw('figures'), context: 'site_figures_v1.figures');

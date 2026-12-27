@@ -12,14 +12,11 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/asset_valuation_providers.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
-import '../../features/stock/providers/stock_providers.dart' show stockConfigCommandsProvider, stockTraceReaderProvider;
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/providers/cost_allocation_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
 import '../../features/workspace/providers/overview_kpi_providers.dart';
-import '../../features/workspace/providers/sales_kpi_providers.dart' show salesKpiRepositoryProvider;
 import '../../features/workspace/providers/session_rows_providers.dart';
-import '../../features/workspace/providers/site_figures_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../time/workspace_calendar.dart' show workspaceLocationOf;
 import 'data/asset_valuation_repository.dart';
@@ -34,20 +31,19 @@ import 'data/demo_session_kpi.dart';
 import 'data/demo_session_sales.dart';
 import 'data/demo_sessions.dart' show demoCountedClassesOf, demoSightOf;
 import 'data/demo_site_figures.dart';
-import 'data/demo_stock_trace.dart';
 import 'data/kpi_repositories.dart' show DemoCapacityKpiRepository;
 import 'data/lease_commitment_repository.dart';
 import 'data/premises_lease_repository.dart';
 import 'data/purchase_repository.dart';
 import 'data/room_rental_repository.dart';
-import 'data/sales_kpi_repository.dart';
 import 'data/workspace_asset_repository.dart';
-import 'demo_city_commerce_overrides.dart' show demoOpenPayables, demoOpenQuotes, demoOpenReceivables;
+import 'demo_city_commerce_overrides.dart'
+    show demoOpenPayables, demoOpenQuotes, demoOpenReceivables, demoSalesFiguresOf;
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart' show demoRentalCharges;
 import 'demo_space_stores.dart';
-import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder;
+import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder, demoStockWorthOf;
 import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 import 'seed/demo_course_features.dart'
     show deskCustomersPortProvider, sessionAnalysisPortProvider, sessionBookingPortProvider;
@@ -145,32 +141,46 @@ List<Override> _analysisOverrides(
 
 /// The figures of the sites side by side of the Demo's open space, over the stores the figures of the business are read from,
 /// for whoever looks at that moment.
-Override _siteFiguresOverride(DemoFixture fixture, String Function(String) timezoneOf) =>
-    siteFiguresRepositoryProvider.overrideWith((ref) {
-      final key = demoOpenSpace(ref);
-      final space = fixture.space(key);
-      final stock = ref.watch(stockConfigCommandsProvider);
-      return DemoSiteFigures(
-        sources: (
-          plan: space.floorPlan,
-          sites: () => space.workspaces.sitesOf(key.id),
-          sales: ref.watch(salesKpiRepositoryProvider) as DemoSalesKpiRepository,
-          bookings: () => fixture.spaceReservations.at(key).reservations,
-          rentals: demoRentalCharges(fixture, key),
-          classes: _moneyOf(ref, fixture, timezoneOf),
-          rooms: demoClassesOf(space.money).rooms,
-          costs: ref.watch(costAllocationRepositoryProvider) as DemoCostAllocationRepository,
-          hours: ref.watch(kpiRepositoryProvider) as DemoCapacityKpiRepository,
-          stock: key == DemoSpaceKey.home || key == DemoSpaceKey.shop
-              ? ref.watch(stockTraceReaderProvider) as DemoStockTrace
-              : null,
-          stores: () => stock.places(key.id),
+Override _siteFiguresOverride(
+  DemoFixture fixture,
+  String Function(String) timezoneOf,
+) => demoSiteFiguresOverride((ref) {
+  final key = demoOpenSpace(ref);
+  final space = fixture.space(key);
+  final keepsStock = key == DemoSpaceKey.home || key == DemoSpaceKey.shop;
+  final stock = demoStockWorthOf(ref, reads: keepsStock);
+  return (
+    plan: space.floorPlan,
+    sites: () => [
+      for (final s in space.workspaces.sitesOf(key.id)) (id: s.id, name: s.name, isDefault: s.isDefault),
+    ],
+    sales: demoSalesFiguresOf(ref),
+    bookings: () => [
+      for (final b in fixture.spaceReservations.at(key).reservations)
+        (
+          memberId: b.memberId,
+          startsAt: b.startsAt,
+          place: _placeOf({'seat': b.seatId, 'desk': b.deskId, 'office': b.officeId, 'level': b.levelId}),
         ),
-        mayRead: () => ref.read(siteFiguresOpenProvider),
-        zone: workspaceLocationOf(timezoneOf(key.id)),
-        now: fixture.spaceMoney.at(key).clock,
-      );
-    });
+    ],
+    rentals: demoRentalCharges(fixture, key),
+    classes: _moneyOf(ref, fixture, timezoneOf),
+    rooms: () async => {
+      for (final r in await demoClassesOf(space.money).rooms())
+        r.name: r.place == null ? null : (kind: r.place!.kind, id: r.place!.id),
+    },
+    costs: ref.watch(costAllocationRepositoryProvider) as DemoCostAllocationRepository,
+    hours: ref.watch(kpiRepositoryProvider) as DemoCapacityKpiRepository,
+    stock: stock.worth,
+    stores: () => stock.stands(key.id),
+    zone: workspaceLocationOf(timezoneOf(key.id)),
+    now: fixture.spaceMoney.at(key).clock,
+  );
+});
+
+/// The first place of [ids], a place's id by its kind, that is named; null when none is.
+DemoPlaceAt? _placeOf(Map<String, String?> ids) =>
+    [for (final MapEntry(key: kind, value: id) in ids.entries) if (id != null) (kind: kind, id: id)].firstOrNull;
 
 /// The classes and the money of the Demo's open space, asked with the rights the person has at that moment.
 DemoSessionMoney _moneyOf(Ref ref, DemoFixture fixture, String Function(String) timezoneOf) {

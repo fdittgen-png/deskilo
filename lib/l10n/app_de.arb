@@ -32529,7 +32529,6 @@
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"
   },
-  "siteFiguresBookings": "Buchungen",
   "siteFiguresBookingsHelp": "Für Buchungen berechnet, ohne Steuer, nach dem Monat der Rechnung.",
   "siteFiguresClasses": "Kurse",
   "siteFiguresClassesHelp": "Was die gehaltenen Kurse wert waren, mit Steuer, nach dem Tag des Kurses.",
@@ -32565,7 +32564,6 @@
   "siteFiguresRoomHours": "Raumstunden",
   "siteFiguresRoomHoursHelp": "Stunden, in denen Räume ohne Sitzplatz während der Öffnungszeiten gebucht waren.",
   "siteFiguresSearchWords": "Standorte vergleichen, welcher Standort bringt mehr ein, Umsatz je Standort, Kosten je Standort, Filialen",
-  "siteFiguresSite": "Standort",
   "siteFiguresSum": "Summe",
   "siteFiguresTakenOver": "Die Standorte der Etagen sind seit dem {day} Tag für Tag bekannt. Für die Zeit davor zählt jede Etage zu dem Standort, den sie an diesem Tag hatte.",
   "siteFiguresTitle": "Standorte nebeneinander",

@@ -10,7 +10,7 @@ import '../domain/site_figures.dart';
 
 /// The name of [figure], as its column is called.
 String siteFigureName(AppLocalizations l10n, SiteFigure figure) => switch (figure) {
-  SiteFigure.bookings => l10n.siteFiguresBookings,
+  SiteFigure.bookings => l10n.calendarKindReservation,
   SiteFigure.rentals => l10n.siteFiguresRentals,
   SiteFigure.classes => l10n.siteFiguresClasses,
   SiteFigure.costs => l10n.siteFiguresCosts,

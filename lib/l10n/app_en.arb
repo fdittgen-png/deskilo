@@ -84000,10 +84000,6 @@
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"
   },
-  "siteFiguresBookings": "Bookings",
-  "@siteFiguresBookings": {
-    "description": "Text on the page of the figures of the sites"
-  },
   "siteFiguresBookingsHelp": "Invoiced for bookings, without tax, by the month of the invoice.",
   "@siteFiguresBookingsHelp": {
     "description": "What a figure of the sites counts, under its column"
@@ -84166,10 +84162,6 @@
   "siteFiguresSearchWords": "compare locations, which site earns more, revenue per site, costs per site, branches side by side",
   "@siteFiguresSearchWords": {
     "description": "Everyday words, separated by commas, by which the search finds the page of the sites side by side."
-  },
-  "siteFiguresSite": "Site",
-  "@siteFiguresSite": {
-    "description": "Text on the page of the figures of the sites"
   },
   "siteFiguresSum": "Sum",
   "@siteFiguresSum": {

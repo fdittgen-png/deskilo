@@ -155,7 +155,8 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
                 month.compareTo(fromMonth) >= 0 &&
                 month.compareTo(toMonth) <= 0)
           for (final l in i.lines)
-            if (bookingKinds.contains(l.kind)) (memberId: i.memberId, period: month, currency: i.currency, net: _net(l)),
+            if (bookingKinds.contains(l.kind))
+              (memberId: i.memberId, period: month, currency: i.currency, net: _net(l)),
     ];
   }
 

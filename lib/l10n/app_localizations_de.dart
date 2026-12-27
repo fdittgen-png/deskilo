@@ -64575,9 +64575,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get siteExemptionReason => 'Befreiungsvermerk (diese Einheit)';
 
   @override
-  String get siteFiguresBookings => 'Buchungen';
-
-  @override
   String get siteFiguresBookingsHelp =>
       'Für Buchungen berechnet, ohne Steuer, nach dem Monat der Rechnung.';
 
@@ -64707,9 +64704,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get siteFiguresSearchWords =>
       'Standorte vergleichen, welcher Standort bringt mehr ein, Umsatz je Standort, Kosten je Standort, Filialen';
-
-  @override
-  String get siteFiguresSite => 'Standort';
 
   @override
   String get siteFiguresSum => 'Summe';

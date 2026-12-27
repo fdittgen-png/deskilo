@@ -32529,7 +32529,6 @@
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"
   },
-  "siteFiguresBookings": "Reservas",
   "siteFiguresBookingsHelp": "Facturado por reservas, sin impuestos, por el mes de la factura.",
   "siteFiguresClasses": "Clases",
   "siteFiguresClassesHelp": "Lo que valían las clases dadas, con impuestos, por el día de la clase.",
@@ -32565,7 +32564,6 @@
   "siteFiguresRoomHours": "Horas de salas",
   "siteFiguresRoomHoursHelp": "Horas en que hubo salas sin plazas reservadas dentro del horario de apertura.",
   "siteFiguresSearchWords": "comparar sedes, qué sede ingresa más, ingresos por sede, costes por sede, sucursales",
-  "siteFiguresSite": "Sede",
   "siteFiguresSum": "Total",
   "siteFiguresTakenOver": "Las sedes de las plantas se conocen día a día desde el {day}. Para el tiempo anterior, cada planta cuenta en la sede que tenía ese día.",
   "siteFiguresTitle": "Sedes una junto a otra",

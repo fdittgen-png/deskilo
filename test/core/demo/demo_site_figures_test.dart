@@ -9,7 +9,6 @@ import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sessions.dart';
-import 'package:deskilo/features/workspace/domain/site_figures.dart';
 import 'package:deskilo/features/workspace/providers/cost_allocation_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/sales_kpi_providers.dart';

@@ -4,10 +4,6 @@
   "@siteFiguresTitle": {
     "description": "Title of the page that puts the figures of the sites side by side, and its menu entry"
   },
-  "siteFiguresSite": "Site",
-  "@siteFiguresSite": {
-    "description": "Text on the page of the figures of the sites"
-  },
   "siteFiguresSum": "Sum",
   "@siteFiguresSum": {
     "description": "Row with the figure of the whole business"
@@ -15,10 +11,6 @@
   "siteFiguresNotPlaced": "Not placed",
   "@siteFiguresNotPlaced": {
     "description": "Row of the amounts no site is named for"
-  },
-  "siteFiguresBookings": "Bookings",
-  "@siteFiguresBookings": {
-    "description": "Text on the page of the figures of the sites"
   },
   "siteFiguresRentals": "Rentals",
   "@siteFiguresRentals": {

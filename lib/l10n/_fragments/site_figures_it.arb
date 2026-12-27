@@ -1,10 +1,8 @@
 {
   "@@locale": "it",
   "siteFiguresTitle": "Sedi a confronto",
-  "siteFiguresSite": "Sede",
   "siteFiguresSum": "Totale",
   "siteFiguresNotPlaced": "Senza sede",
-  "siteFiguresBookings": "Prenotazioni",
   "siteFiguresRentals": "Noleggi",
   "siteFiguresClasses": "Corsi",
   "siteFiguresCosts": "Costi",

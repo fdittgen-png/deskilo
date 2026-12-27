@@ -14,9 +14,10 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/place_seams.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/empty_state.dart';
@@ -26,7 +27,6 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bi_query.dart' show BiGrain, BiPeriod;
 import '../../domain/kpi_contract.dart' show KpiForbidden;
-import '../../domain/site_figures.dart';
 import '../../providers/site_figures_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../site_figure_words.dart';
@@ -49,16 +49,16 @@ class _SiteFiguresPageState extends ConsumerState<SiteFiguresPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final today = WorkspaceTime.dateOf(ref.watch(clockProvider).now());
+    final today = ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now());
     final period = _chosen ?? BiPeriod.containing(BiGrain.month, today);
-    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    final workspaceId = ref.watch(currentWorkspaceProvider).settled?.id;
     final open = ref.watch(siteFiguresOpenProvider);
-    final sites = ref.watch(sitesProvider).value;
-    final nothing = open.isEmpty
-        ? l10n.siteFiguresNoneOpen
-        : sites != null && sites.length < 2
-        ? l10n.siteFiguresOneSite
-        : null;
+    // while the sites are read, nothing says yet that there is only one
+    final several = (ref.watch(sitesProvider).settled?.length ?? 2) > 1;
+    final nothing = switch (open.isEmpty) {
+      true => l10n.siteFiguresNoneOpen,
+      false => several ? null : l10n.siteFiguresOneSite,
+    };
     return Scaffold(
       appBar: pageBar(
         context,
@@ -71,6 +71,7 @@ class _SiteFiguresPageState extends ConsumerState<SiteFiguresPage> {
               key: const ValueKey('site-figures-page'),
               filterBar: FilterBar(
                 filters: _PeriodControl(
+                  key: const ValueKey('site-figures-period-control'),
                   period: period,
                   today: today,
                   onChanged: (next) => setState(() => _chosen = next),
@@ -85,7 +86,7 @@ class _SiteFiguresPageState extends ConsumerState<SiteFiguresPage> {
 
 /// How long the period is, and the one before and after; never past the one that runs.
 class _PeriodControl extends StatelessWidget {
-  const _PeriodControl({required this.period, required this.today, required this.onChanged});
+  const _PeriodControl({super.key, required this.period, required this.today, required this.onChanged});
 
   final BiPeriod period;
   final DateTime today;
@@ -302,7 +303,7 @@ class _Said extends StatelessWidget {
   Widget build(BuildContext context) => Text.rich(
     TextSpan(
       children: [
-        TextSpan(text: '$name  ', style: const TextStyle(fontWeight: FontWeight.w600)),
+        TextSpan(text: '$name  ', style: const TextStyle().emphasised),
         TextSpan(text: text),
       ],
     ),

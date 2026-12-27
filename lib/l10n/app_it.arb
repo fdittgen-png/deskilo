@@ -32529,7 +32529,6 @@
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"
   },
-  "siteFiguresBookings": "Prenotazioni",
   "siteFiguresBookingsHelp": "Fatturato per le prenotazioni, senza imposte, nel mese della fattura.",
   "siteFiguresClasses": "Corsi",
   "siteFiguresClassesHelp": "Quanto valevano i corsi tenuti, con imposte, nel giorno del corso.",
@@ -32565,7 +32564,6 @@
   "siteFiguresRoomHours": "Ore delle sale",
   "siteFiguresRoomHoursHelp": "Ore in cui le sale senza posti erano prenotate durante l’orario di apertura.",
   "siteFiguresSearchWords": "confrontare le sedi, quale sede incassa di più, ricavi per sede, costi per sede, filiali",
-  "siteFiguresSite": "Sede",
   "siteFiguresSum": "Totale",
   "siteFiguresTakenOver": "Le sedi dei piani sono note giorno per giorno dal {day}. Per il periodo precedente ogni piano conta nella sede che aveva quel giorno.",
   "siteFiguresTitle": "Sedi a confronto",

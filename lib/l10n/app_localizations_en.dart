@@ -63923,9 +63923,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteExemptionReason => 'VAT exemption mention (this entity)';
 
   @override
-  String get siteFiguresBookings => 'Bookings';
-
-  @override
   String get siteFiguresBookingsHelp =>
       'Invoiced for bookings, without tax, by the month of the invoice.';
 
@@ -64053,9 +64050,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get siteFiguresSearchWords =>
       'compare locations, which site earns more, revenue per site, costs per site, branches side by side';
-
-  @override
-  String get siteFiguresSite => 'Site';
 
   @override
   String get siteFiguresSum => 'Sum';

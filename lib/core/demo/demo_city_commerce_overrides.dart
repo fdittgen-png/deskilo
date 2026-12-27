@@ -297,6 +297,9 @@ List<Override> _contractOverrides(
   }),
 ];
 
+/// The sales figures of the open space, by the Demo's own type: its lines are read one by one.
+DemoSalesKpiRepository demoSalesFiguresOf(Ref ref) => ref.watch(salesKpiRepositoryProvider) as DemoSalesKpiRepository;
+
 /// #2582 — the purchase figures over each space's own documents, in its own
 /// currency; #3797 Leipzig's are its own (none yet).
 List<Override> _kpiOverrides(
