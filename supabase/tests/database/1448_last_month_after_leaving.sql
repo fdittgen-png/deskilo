@@ -6,7 +6,7 @@
 --  * what the run cannot issue is kept with its reason and shown, also for a case nobody thought of;
 --  * an invoice makes no customer, opens no access and reads nothing that was erased. Rolled back.
 begin;
-select plan(53);
+select plan(57);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005658' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -253,6 +253,10 @@ select is((select display_name || first_name || street from public.profiles wher
 insert into public.billing_parties (member_id, workspace_id, first_name, last_name, street, postal_code, city, country_code, legal_id)
 values (pg_temp.u(230), pg_temp.u(101), 'Kept', 'Record', '9 Party Street', '2000', 'Harbour', 'FR', 'REG-KEPT');
 update made set parties = parties + 1;
+update public.billing_parties set email = 'kept@example.test' where member_id = pg_temp.u(230);
+-- an invoice of the time before, for the letters about it
+create temp table before_erasing as select pg_temp.issue(n, 0, 'usage') as a from (values (229), (230)) v(n);
+update public.profiles set email = 'left@example.test' where id = pg_temp.u(3);
 create temp table gone_here as select n, pg_temp.run_as(n, format('select public.erase_my_membership(%L)', pg_temp.u(101))) as a from generate_series(29, 31) n;
 -- what of the profile stands in a text
 create function pg_temp.leaks(p_text text) returns text language sql as $f$
@@ -272,6 +276,21 @@ select is(pg_temp.leaks(pg_temp.overview(101)), 'nothing', 'without a name, addr
 select is(pg_temp.issue(230, -1, 'subscription'), '4000', 'an invoice after an erased membership uses the details the business kept');
 select is((select pg_temp.leaks(to_jsonb(i)::text) || ', ' || i.member_name from public.invoices i where i.member_id = pg_temp.u(230) and i.kind = 'subscription' and i.period = pg_temp.month(-1)),
   'nothing, Kept RECORD', 'and nothing of the profile');
+-- where the letters about the invoices of a person go, as the reminder and the e-mail of the invoice are answered too
+create function pg_temp.letters_to(p_member int) returns text language sql as $f$
+  select string_agg(distinct concat_ws(' ', coalesce(public.invoice_customer_address(i.id) ->> 'address', 'none'),
+           pg_temp.run_as(1, format('select coalesce(nullif(public.reminder_email_target_v1(%L, %L) ->> ''recipient'', ''''), ''none'')', i.workspace_id, i.id)),
+           pg_temp.run_as(1, format('select coalesce(nullif(public.invoice_email_state_v1(%L, %L) ->> ''recipient'', ''''), ''none'')', i.workspace_id, i.id))), ', ')
+    from public.invoices i where i.member_id = pg_temp.u(p_member)
+$f$;
+select is(pg_temp.letters_to(229), 'none none none', 'no letter finds the address of a profile that a second membership keeps filled');
+select is(pg_temp.letters_to(230), 'kept@example.test kept@example.test kept@example.test', 'a letter goes to the address the business kept');
+select is(pg_temp.letters_to(203), 'left@example.test left@example.test left@example.test', 'who left without erasing anything is reached as before');
+select is((select string_agg(p.proname, ' ' order by p.proname) from pg_proc p
+            where p.pronamespace = 'public'::regnamespace and p.prosrc not like '%member_profile_closed(%'
+              and p.proname in ('create_invoice', 'standalone_invoice_buyer', 'billing_customer_name', 'member_einvoice_address', 'invoice_customer_address',
+                                'invoice_document_language', 'bank_statement_candidates', 'bank_statement_lines_v1', 'allocate_bank_line_v1', 'move_payment_credit_v1')),
+  null, 'every reader of a customer''s profile for an invoice, a letter or a payment asks whether it is closed');
 do $$ begin perform pg_temp.applied(231, public.workspace_today(pg_temp.u(101)), 'exited', 'pending'), pg_temp.applied(231, public.workspace_today(pg_temp.u(101)), 'pending', 'active'); end $$;
 update public.profiles set first_name = 'Elsewhere', last_name = 'Elsewhere', street = '4 Street', city = 'Capital', postal_code = '1000', country_code = 'FR',
        legal_id = 'REG-CUSTOMER' where id = pg_temp.u(31);

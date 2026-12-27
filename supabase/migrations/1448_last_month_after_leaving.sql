@@ -10,7 +10,8 @@
 --     For somebody active or paused nothing changes. Fee and terms are those of the first day of the month, for the whole month.
 --   * A month that began after the last day has no fee any more in the statement of somebody who left.
 --   * The run takes in who left since the first day of the last month, for the months it still owes.
---   * An invoice after an erased membership uses the details the business kept, never the person's profile.
+--   * An invoice after an erased membership uses the details the business kept, never the person's profile; so do the address and the
+--     language of a letter about it, and the name beside a payment.
 --   * What the run cannot issue is kept with its reason, also when the member's own state is the reason, and it stays in the list
 --     when the person leaves, until the month is issued or over.
 
@@ -262,6 +263,56 @@ select pg_temp.patch('public.billing_customer_name(uuid)', 'where p.id = m.user_
   'where p.id = m.user_id and not public.member_profile_closed(m.id))');
 select pg_temp.patch('public.billing_customer_name(uuid)', 'where mi.member_id = m.id)',
   'where mi.member_id = m.id and not public.member_profile_closed(m.id))');
+-- where a letter about an invoice goes, and in which language: an invoice, a reminder and the state of both read this address
+-- restates 1446
+create or replace function public.invoice_customer_address(p_invoice_id uuid)
+returns jsonb language sql stable security definer set search_path = public as $function$
+  with typed as (
+    select a.email
+      from public.invoices i
+      left join lateral (
+        select e.email
+          from (values (1, public.member_record_kept(i.member_id)), (2, i.member_id)) r(n, id)
+          join public.members m on m.id = r.id
+          left join public.billing_parties b on b.member_id = m.id and b.workspace_id = i.workspace_id
+          left join public.profiles p on p.id = m.user_id and not public.member_profile_closed(m.id)
+          left join public.managed_identities mi on mi.member_id = m.id and mi.workspace_id = i.workspace_id and not public.member_profile_closed(m.id)
+          cross join lateral (select coalesce(nullif(btrim(b.email), ''),
+                    case when m.user_id is not null then nullif(btrim(p.email), '')
+                         else nullif(btrim(mi.identity ->> 'email'), '') end) as email) e
+         where e.email is not null
+         order by r.n limit 1) a on true
+     where i.id = p_invoice_id
+  ), judged as (
+    select t.email, t.email ~ '^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]+$'
+                    and t.email !~ '[\r\n]' as fits
+      from typed t
+  )
+  select jsonb_build_object('address', case when j.fits then j.email end,
+                            'problem', case when not j.fits then j.email end)
+    from judged j
+$function$;
+revoke execute on function public.invoice_customer_address(uuid) from public, anon, authenticated;
+select pg_temp.patch('public.invoice_document_language(uuid,uuid,text,text,date)', 'on p.id = m.user_id',
+  'on p.id = m.user_id and not public.member_profile_closed(m.id)');
+-- the name beside a payment
+select pg_temp.patch('public.bank_statement_candidates(uuid,boolean,boolean)', 'where pr.id = m.user_id)',
+  'where pr.id = m.user_id and not public.member_profile_closed(m.id))');
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'where pr.id = m.user_id)',
+  'where pr.id = m.user_id and not public.member_profile_closed(m.id))');
+select pg_temp.patch('public.move_payment_credit_v1(uuid,uuid,text,uuid)', 'where p.id = v_to.user_id)',
+  'where p.id = v_to.user_id and not public.member_profile_closed(v_to.id))');
+do $lines$
+declare
+  v_def text := pg_get_functiondef('public.bank_statement_lines_v1(uuid)'::regprocedure);
+  v_old constant text := 'pr.id = m.user_id';
+begin
+  -- the payer of a customer's payment and of a declared one, the payee of a bill and of a refund
+  if length(v_def) - length(replace(v_def, v_old, '')) <> 4 * length(v_old) then
+    raise exception 'the four names of bank_statement_lines_v1 are not found' using errcode = 'XX000';
+  end if;
+  execute replace(v_def, v_old, v_old || ' and not public.member_profile_closed(m.id)');
+end $lines$;
 -- the region of the buyer
 select pg_temp.patch('public.member_einvoice_address(uuid)', 'coalesce(nullif(case',
   'coalesce(nullif(case when public.member_profile_closed(m.id) then null');
