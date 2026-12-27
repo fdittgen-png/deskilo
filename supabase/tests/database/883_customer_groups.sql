@@ -192,7 +192,7 @@ select set_config('deskilo.customer_handover', 'on', true);
 select lives_ok(format('update public.members set status = ''exited'' where id = %L', current_setting('cg.a')),
   'the handover of a customer in a group is not refused for the group');
 select set_config('deskilo.customer_handover', '', true);
-select is((select customer_group_id from public.members where id = current_setting('cg.a')::uuid), null, 'and leaves its group');
+select isnt((select customer_group_id from public.members where id = current_setting('cg.a')::uuid), null, 'and keeps its group with the billing record that stays');
 select ok((public.house_member_return_columns() -> 'reset') ? 'customer_group_id', 'a returning member starts without one');
 select ok(exists (select 1 from public.export_tables where table_name = 'customer_groups'),
   'the groups are in the export of the business');

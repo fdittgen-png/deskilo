@@ -23,9 +23,11 @@ begin
     return jsonb_build_object('grant_id', v_old.id, 'code', v_old.code, 'expires_at', v_old.expires_at,
                               'replayed', true);
   end if;
-  -- Only a billing-only customer: a member already reads their documents through their membership.
+  -- A customer who is no member: a member already reads and pays their documents through their membership, which whoever
+  -- left does no more.
   if not exists (select 1 from public.members m
-                  where m.id = p_subject and m.workspace_id = p_workspace and m.status = 'customer') then
+                  where m.id = p_subject and m.workspace_id = p_workspace 
+                    and (m.status = 'customer' or public.former_member_is_customer(m))) then
     raise exception 'an access invitation is for a billing customer of this business' using errcode = 'DKH02';
   end if;
   insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id)
