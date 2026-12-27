@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.close_customer_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid)
+CREATE OR REPLACE FUNCTION public.close_customer_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid, p_total_minor bigint DEFAULT NULL::bigint)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -65,23 +65,12 @@ begin
   if v_delivered = 0 then
     raise exception 'nothing was delivered yet: cancel the order' using errcode = 'DKQ16', detail = 'nothing_delivered';
   end if;
-  select jsonb_agg(case when g.line_id is null then x.e
-                        else x.e || jsonb_build_object('quantity',
-                               trim_scale((x.e ->> 'quantity')::numeric - g.quantity_left)::text) end order by x.pos)
-    into v_lines
-    from jsonb_array_elements(v_rev.lines) with ordinality x (e, pos)
-    left join public.order_goods_left(v_o.id) g on g.line_id = x.e ->> 'line_id'
-   where g.line_id is null or (x.e ->> 'quantity')::numeric > g.quantity_left;
-
-  -- the total of what was delivered, worked out as a confirmation does; the prices are the order's own
-  v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id, v_lines, v_rev.ordered_on);
-  if jsonb_array_length(v_dry -> 'missing') > 0 then
-    raise exception 'the order is not complete' using errcode = 'DKQ06',
-      detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
-  end if;
-  if public.customer_order_revision_currency(v_rev) is distinct from (v_dry #>> '{result,currency}') then
-    raise exception 'the order is in another currency than the business prices in' using errcode = 'DKQ06',
-      detail = 'currency';
+  -- the lines and the total of what was delivered, as the page showed them before the person confirmed
+  v_dry := public.customer_order_rest_worked(v_actor, v_o, v_rev);
+  v_lines := v_dry -> 'lines';
+  -- goods can have been delivered since the page was read, without a new revision: nobody closes at a total nobody saw
+  if p_total_minor <> (v_dry #>> '{result,total_cents}')::bigint then
+    raise exception 'the order changed since it was read' using errcode = 'DKQ02', detail = 'total';
   end if;
   v_over := (select coalesce(sum(a.counted_minor), 0) from public.customer_order_advances(v_o) a)
             - (v_dry #>> '{result,total_cents}')::bigint;

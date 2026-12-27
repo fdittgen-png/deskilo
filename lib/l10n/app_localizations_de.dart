@@ -11575,6 +11575,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chargeCodeVatOwn => 'Ein eigener Satz';
 
   @override
+  String get chargeCodeWith => 'Art der Kosten';
+
+  @override
+  String get chargeCodeWithGoods => 'Gehört zur Ware';
+
+  @override
+  String get chargeCodeWithHint =>
+      'Eine eigene Leistung sind sie, wenn die Ware auf Gefahr des Kunden reist und Sie den Transport genau zu seinen Kosten weitergeben. Ihre MwSt. wartet dann auf die Zahlung, wo die MwSt. auf Leistungen das tut.';
+
+  @override
+  String get chargeCodeWithInvalid =>
+      'Wählen Sie, ob die Kosten zur Ware gehören oder eine eigene Leistung sind.';
+
+  @override
+  String get chargeCodeWithService => 'Eine eigene Leistung';
+
+  @override
   String get chargeCodesEmpty => 'Noch keine Lieferkosten.';
 
   @override
@@ -40460,6 +40477,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get orderRestStale =>
       'Der Auftrag hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen Stand zu sehen.';
+
+  @override
+  String orderRestTotalAfter(String amount) {
+    return 'Summe nach dem Abschließen: $amount';
+  }
+
+  @override
+  String get orderRestTotalChanged =>
+      'Der Auftrag hat sich inzwischen geändert, deshalb wurde nichts abgeschlossen. Prüfen Sie die neue Summe und bestätigen Sie noch einmal.';
+
+  @override
+  String orderRestTotalNow(String amount) {
+    return 'Summe des Auftrags jetzt: $amount';
+  }
 
   @override
   String get orderReturnExceeds =>

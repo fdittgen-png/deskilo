@@ -139,6 +139,9 @@ class StandaloneLine {
   /// The same line answered [sells] (null: no answer).
   StandaloneLine withSells(String? sells) => _copy((c) => c.sells = sells);
 
+  /// The line as the delivery charge [charge]; null makes it an ordinary line.
+  StandaloneLine withCharge(DocumentCharge? charge) => _copy((c) => c.charge = charge);
+
   /// Whether the line bills a rental: it is read, never edited.
   bool get isRental => reservationChargeId != null;
 
@@ -318,6 +321,7 @@ class _LineCopy {
       pieceTags = _from.pieceTags,
       serviceId = _from.serviceId,
       sells = _from.sells,
+      charge = _from.charge,
       variantId = _from.variantId,
       lineNo = _from.lineNo,
       requestedOn = _from.requestedOn,
@@ -340,6 +344,7 @@ class _LineCopy {
   List<String> pieceTags;
   String? serviceId;
   String? sells;
+  DocumentCharge? charge;
   String? variantId;
   String? lineNo;
   DateTime? requestedOn;
@@ -373,7 +378,7 @@ class _LineCopy {
     policies: policies,
     deliveryAddress: deliveryAddress,
     reservationChargeId: _from.reservationChargeId,
-    charge: _from.charge,
+    charge: charge,
     textFacts: _from.textFacts,
   );
 }

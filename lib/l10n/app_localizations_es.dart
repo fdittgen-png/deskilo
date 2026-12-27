@@ -11530,6 +11530,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chargeCodeVatOwn => 'Un tipo propio';
 
   @override
+  String get chargeCodeWith => 'Tipo de gasto';
+
+  @override
+  String get chargeCodeWithGoods => 'Forma parte de la mercancía';
+
+  @override
+  String get chargeCodeWithHint =>
+      'Es un servicio propio cuando la mercancía viaja por cuenta y riesgo del cliente y usted repercute el transporte exactamente a su coste. Su IVA espera entonces al pago allí donde lo hace el IVA de los servicios.';
+
+  @override
+  String get chargeCodeWithInvalid =>
+      'Elija si el gasto forma parte de la mercancía o es un servicio propio.';
+
+  @override
+  String get chargeCodeWithService => 'Un servicio propio';
+
+  @override
   String get chargeCodesEmpty => 'Aún no hay gastos de entrega.';
 
   @override
@@ -40319,6 +40336,20 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderRestStale =>
       'El pedido ha cambiado desde que usted lo abrió. Ábralo de nuevo para ver cómo está.';
+
+  @override
+  String orderRestTotalAfter(String amount) {
+    return 'Total después del cierre: $amount';
+  }
+
+  @override
+  String get orderRestTotalChanged =>
+      'El pedido ha cambiado entretanto, por eso no se ha cerrado nada. Compruebe el nuevo total y confirme de nuevo.';
+
+  @override
+  String orderRestTotalNow(String amount) {
+    return 'Total actual del pedido: $amount';
+  }
 
   @override
   String get orderReturnExceeds =>

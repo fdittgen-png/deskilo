@@ -11583,6 +11583,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chargeCodeVatOwn => 'Un taux propre';
 
   @override
+  String get chargeCodeWith => 'Nature des frais';
+
+  @override
+  String get chargeCodeWithGoods => 'Fait partie des marchandises';
+
+  @override
+  String get chargeCodeWithHint =>
+      'C’est un service à part quand les marchandises voyagent aux risques du client et que vous refacturez le transport exactement à son coût. Sa TVA attend alors le paiement là où celle des services l’attend.';
+
+  @override
+  String get chargeCodeWithInvalid =>
+      'Choisissez si les frais font partie des marchandises ou sont un service à part.';
+
+  @override
+  String get chargeCodeWithService => 'Un service à part';
+
+  @override
   String get chargeCodesEmpty => 'Aucun frais de livraison pour l’instant.';
 
   @override
@@ -40501,6 +40518,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get orderRestStale =>
       'La commande a changé depuis que vous l’avez ouverte. Rouvrez-la pour voir où elle en est.';
+
+  @override
+  String orderRestTotalAfter(String amount) {
+    return 'Total après la clôture : $amount';
+  }
+
+  @override
+  String get orderRestTotalChanged =>
+      'La commande a changé entre-temps, rien n’a donc été clôturé. Vérifiez le nouveau total et confirmez de nouveau.';
+
+  @override
+  String orderRestTotalNow(String amount) {
+    return 'Total actuel de la commande : $amount';
+  }
 
   @override
   String get orderReturnExceeds =>

@@ -179,12 +179,24 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   @override
+  Future<OrderRestPreview> previewRest(String workspaceId, String orderId, {required int revision}) async {
+    final answer = await _asRefusal(
+      () => _client.rpc<Object?>(
+        'customer_order_rest_preview_v1',
+        params: {'p_workspace_id': workspaceId, 'p_order_id': orderId, 'p_revision': revision},
+      ),
+    );
+    return OrderRestPreview.fromJson(JsonReader.of(answer, context: 'customer_order_rest_preview_v1'));
+  }
+
+  @override
   Future<void> closeRest(
     String workspaceId,
     String orderId, {
     required int revision,
     required String reason,
     required String requestId,
+    int? totalMinor,
   }) async {
     await _asRefusal(
       () => _client.rpc<Object?>(
@@ -195,6 +207,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           'p_revision': revision,
           'p_reason': reason,
           'p_request_id': requestId,
+          'p_total_minor': ?totalMinor,
         },
       ),
     );

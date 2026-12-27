@@ -17045,6 +17045,36 @@ abstract class AppLocalizations {
   /// **'A rate of its own'**
   String get chargeCodeVatOwn;
 
+  /// Label of the choice what a delivery charge with a rate of its own is
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of charge'**
+  String get chargeCodeWith;
+
+  /// Choice: the charge is part of the price of the goods
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs to the goods'**
+  String get chargeCodeWithGoods;
+
+  /// Help under the choice: when a delivery charge is a service of its own, and what that means for its VAT
+  ///
+  /// In en, this message translates to:
+  /// **'It is a service of its own when the goods travel at the customer’s risk and you pass the transport on at exactly its cost. Its VAT then waits for the payment where the VAT on services does.'**
+  String get chargeCodeWithHint;
+
+  /// The server refused the choice what a delivery charge is
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether the charge belongs to the goods or is a service of its own.'**
+  String get chargeCodeWithInvalid;
+
+  /// Choice: the charge is a service apart from the goods
+  ///
+  /// In en, this message translates to:
+  /// **'A service of its own'**
+  String get chargeCodeWithService;
+
   /// The list of the kinds of delivery charge is empty
   ///
   /// In en, this message translates to:
@@ -61717,6 +61747,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The order changed since you opened it. Open it again to see where it stands.'**
   String get orderRestStale;
+
+  /// Before the rest of a sales order is closed: the total it will have then; amount arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'Total after closing: {amount}'**
+  String orderRestTotalAfter(String amount);
+
+  /// The rest was not closed because the total is no longer the one that was shown
+  ///
+  /// In en, this message translates to:
+  /// **'The order changed in the meantime, so nothing was closed. Check the new total and confirm again.'**
+  String get orderRestTotalChanged;
+
+  /// Before the rest of a sales order is closed: its total as it stands; amount arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'Total of the order now: {amount}'**
+  String orderRestTotalNow(String amount);
 
   /// said when a return order takes back a line that is not on the order returned, or more than was delivered and not returned yet
   ///
