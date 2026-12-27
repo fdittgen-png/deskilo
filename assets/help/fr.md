@@ -2798,6 +2798,7 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 - « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
 - Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](help:user.members.negotiation).
 
 **Voir aussi:** [Lire votre relevé](help:user.money.statement)
@@ -5217,6 +5218,27 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Avec **Louer et facturer**, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous **À faire** dans la [Facturation](app:/invoices).
 - **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
+### Tout sur un lieu
+
+**Public:** Tout le monde
+
+Vous voulez savoir à quoi sert une salle, une pièce, un bureau, une table, une salle de réunion, un étage ou un site entier, et ce qui s’y passe ensuite.
+
+**Étapes**
+
+1. Sur le plan, touchez le lieu, puis **Tout sur ce lieu**. Le même chemin se trouve à côté d’une salle de cours, d’un emplacement de stock, d’un lieu d’un bail et d’un site.
+2. En haut figurent le site, l’étage et la salle où il se trouve ; touchez l’un d’eux pour ouvrir sa page.
+3. **À quoi il sert** a une ligne par usage, en quelques mots : **Réservations**, **Cours**, **Donné en location**, **Marchandises rangées ici**, **Caisse**, **Bail** et **Part des frais**. Touchez une ligne pour ouvrir la page correspondante.
+4. **La suite dans ce lieu** nomme les prochaines réservations et les prochains cours des deux semaines à venir.
+5. Sous **L’utiliser aussi pour autre chose**, choisissez par exemple **Y donner des cours** ou **Y ranger des marchandises**. Le formulaire s’ouvre avec ce lieu déjà rempli.
+
+**Bon à savoir**
+
+- Vous ne voyez que les lignes dont vous pouvez ouvrir la page. Une ligne absente ne veut pas dire que le lieu ne sert pas à cela.
+- Ce qui se trouve dans le lieu compte aussi. Ce qui vaut pour tout l’étage ou tout le site est dit avec son nom, par exemple un bail « (pour Rez-de-chaussée) ».
+- La page a sa propre adresse : vous pouvez la copier ou l’ajouter à vos favoris. Qui l’ouvre voit ce qu’il a le droit de voir.
+- Une place seule et une place de parking n’ont pas de page à elles ; touchez-les sur le plan.
+
 ### Configurer une place
 
 **Public:** Propriétaire · Administrateur·rice
@@ -7552,6 +7574,7 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 
 - Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](help:user.validation.overview).
+- Un seul accord vaut pour un mois entier : le dernier confirmé parmi ceux qui avaient commencé au premier jour du mois. Un accord ultérieur prend le relais à partir de son propre premier mois, avec son taux d'occupation ; les mois précédents gardent le leur. Le relevé et la facture d'un mois comptent la même chose.
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
 

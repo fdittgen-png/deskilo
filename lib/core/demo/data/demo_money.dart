@@ -291,6 +291,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// #739 — per member: the deal the fake serves; proposals recorded.
   final negotiations = <String, PriceNegotiation>{};
+  /// Per member: the confirmed deals in the order they were decided, once one was confirmed in this Demo. A deal that a
+  /// later one follows stays here, for the months before the later one begins.
+  final decidedDeals = <String, List<NegotiationDeal>>{};
   final proposedNegotiations = <({String memberId, int? feeCents, int? overageFeeCents, double? discountPercent, String note, int? subscriptionPct, Map<String, Map<String, int>> items})>[];
   int negotiationReads = 0;
   int sweeps = 0;

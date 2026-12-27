@@ -973,6 +973,7 @@ placeBooking:
   page closes: /editor -> /workspace-overview
   page closes: /editor/level/:levelId -> /workspace-overview
   page closes: /money/guest-passes -> /money
+  page closes: /place/:kind/:id -> /workspace-overview
   page closes: /plan -> /workspace-overview
   page closes: /reservations/period -> /workspace-overview
   page closes: /reserve -> /workspace-overview

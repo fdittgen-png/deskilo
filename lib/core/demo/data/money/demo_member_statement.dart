@@ -6,8 +6,8 @@
 // percentage, the half-days their reservations used against the entitlement
 // the month's open days give, the overage beyond it, and the period's ledger —
 // their credits not consumed by an invoice match, less their charges. The
-// Demo prices no supplements, so those stay 0. A month fully before the
-// membership owes nothing.
+// Demo prices the accessories of a booked seat where the space has them, and
+// no other supplement. A month fully before the membership owes nothing.
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -18,6 +18,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../time/zone_database.dart';
+import '../accessory_repository.dart';
 import '../credit_repository.dart';
 import '../demo_member_months.dart';
 import '../demo_money.dart';
@@ -27,7 +28,8 @@ import 'demo_charge_fixture.dart';
 
 /// Where a space's statement reads what is not money: its members, who is
 /// asking, the open days of a month, the half-days a member's reservations
-/// used and the half-days their credits covered; #4944 -- and whether the
+/// used and the half-days their credits covered, what the accessories of the
+/// seats they used cost and whether deals apply; #4944 -- and whether the
 /// member holds a subscription that month, as the space's charge fixture says;
 /// and which months of theirs may be invoiced, whoever left included.
 typedef DemoStatementSource = ({
@@ -37,12 +39,40 @@ typedef DemoStatementSource = ({
   int Function(String memberId, String period) usedHalfDays,
   int Function(String memberId, String period) creditHalfDays,
   bool Function(String memberId, String period) subscribes,
+  int Function(String memberId, String period) accessoryCents,
+  bool Function() dealsOn,
   DemoMemberMonths months,
 });
 
 /// The half-day boundary the server falls back to (`half_boundary_minutes`,
 /// 0109 #446): the Demo's spaces set no other.
 const _halfBoundaryMinutes = 12 * 60;
+
+/// Whether every one of [features] is on in the space [workspaceId]: on unless it was turned off.
+bool _switchedOn(FakeWorkspaceRepository workspaces, String workspaceId, List<String> features) {
+  final flags = workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull?.featureFlags ?? const {};
+  return features.every((f) => flags[f] != false);
+}
+
+/// What the active accessories of the seats in [held] cost: each seat once per half-day it was used, as member_statement
+/// counts them; nothing where the space keeps no [registry]
+/// or has the supplements switched off.
+int _accessoryCents(FakeWorkspaceRepository workspaces, FakeAccessoryRepository? registry, String workspaceId,
+    Iterable<(Reservation, tz.TZDateTime)> held) {
+  if (registry == null || !_switchedOn(workspaces, workspaceId, const ['accessorySupplements'])) return 0;
+  final costs = {
+    for (final a in registry.accessories)
+      if (a.active && a.workspaceId == workspaceId) a.id: a.supplementCents,
+  };
+  final used = {
+    for (final (r, start) in held)
+      if (r.seatId case final seat?) (seat, start.day, start.hour * 60 + start.minute < _halfBoundaryMinutes ? 0 : 1),
+  };
+  return [
+    for (final (seat, _, _) in used)
+      for (final id in registry.seatAccessories[seat] ?? const <String>{}) costs[id] ?? 0,
+  ].fold(0, (sum, cents) => sum + cents);
+}
 
 /// The source of the space [workspaceId] in [workspaces], [reservations] and
 /// [credits]; [actor] is the member the session acts as.
@@ -52,6 +82,7 @@ DemoStatementSource demoStatementSource(
   String workspaceId, {
   required String Function() actor,
   FakeCreditRepository? credits,
+  FakeAccessoryRepository? accessories,
 }) {
   loadTimeZones();
   final zone = tz.getLocation(
@@ -108,6 +139,9 @@ DemoStatementSource demoStatementSource(
         (start.year, start.month, start.day,
             start.hour * 60 + start.minute < _halfBoundaryMinutes ? 0 : 1),
     }.length,
+    dealsOn: () => _switchedOn(workspaces, workspaceId, const ['priceNegotiations', 'moneyTab']),
+    accessoryCents: (memberId, period) =>
+        _accessoryCents(workspaces, accessories, workspaceId, held(memberId, period)),
     // The month's live credit uses (0237 member_credit_uses_in_period).
     creditHalfDays: (memberId, period) {
       final ids = {for (final (r, _) in held(memberId, period)) r.id};
@@ -159,9 +193,12 @@ Statement demoMemberStatement(
   final band = m.feeBands
       .where((b) => b.fromPct < pct && pct <= b.toPct)
       .firstOrNull;
+  // The deal that holds for the month goes before the band, while deals are switched on.
+  final deal = source.dealsOn() ? demoDealIn(m, memberId, DateTime.parse('$period-01')) : null;
   // Nobody owes a fee for a month that began after they left, or in the pause they left from.
-  final fee = source.months.withoutFee(memberId, period) ? 0 : band?.feeCents ?? 0;
-  final rate = band?.overageFeeCents ?? 0;
+  final fee = pct == 0 || source.months.withoutFee(memberId, period) ? 0 : deal?.feeCents ?? band?.feeCents ?? 0;
+  final rate = pct == 0 ? 0 : deal?.overageFeeCents ?? band?.overageFeeCents ?? 0;
+  final accessories = (source.accessoryCents(memberId, period) * (100 - (deal?.discountPercent ?? 0)) / 100).round();
   final openDays = source.openDays(period);
   final included = (openDays * 2 * pct / 100).ceil();
   final used = source.usedHalfDays(memberId, period);
@@ -170,7 +207,9 @@ Statement demoMemberStatement(
   final granted = m.useCatalogue.grantedHalfDays(memberId, period);
   // Credit-covered half-days are not billed as overage (0237).
   final covered = source.creditHalfDays(memberId, period);
-  final extra = used - included - covered > 0 ? used - included - covered : 0;
+  // Half-days a package paid for are not charged again; those of an approved request are.
+  final beyond = used - included - covered - m.useCatalogue.paidHalfDays(memberId, period);
+  final extra = beyond > 0 ? beyond : 0;
   // What an invoice match used of a credit settled that invoice: it does
   // not improve the month a second time (#3671: only what is left counts). Charges always count.
   final rentals = demoRentalsOfMonth(m, memberId, period).fold(0, (int n, e) => n + e.amountCents);
@@ -195,7 +234,8 @@ Statement demoMemberStatement(
     extraHalfDays: extra,
     overageCents: extra * rate,
     creditsCents: credits,
-    balanceCents: credits - fee - extra * rate,
+    accessorySupplementCents: accessories,
+    balanceCents: credits - fee - extra * rate - accessories,
     overagePolicy: policy,
     overageRateCents: rate,
     grantedHalfDays: granted,

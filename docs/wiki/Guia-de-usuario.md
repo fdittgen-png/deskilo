@@ -2920,6 +2920,7 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 - «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
 - Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](#negociación-de-precios).
 
 **Véase también:** [Consulte su extracto](#consulte-su-extracto)
@@ -5467,6 +5468,28 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Con **Alquilar y facturar**, la factura de un alquiler repetido toma las fechas del mes de la primera. Las fechas posteriores esperan: cuando llega su día, el cliente está en **Pendiente**, en [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
+<!-- anchor: user.space.place-page -->
+### Todo sobre un lugar
+
+**Público:** Todos
+
+Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sala de reuniones, una planta o una sede entera, y qué es lo próximo que ocurre allí.
+
+**Pasos**
+
+1. En el plano, toque el lugar y después **Todo sobre este lugar**. El mismo camino está junto a una sala de clases, una ubicación de existencias, un lugar de un contrato de arrendamiento y una sede.
+2. Arriba aparecen la sede, la planta y la sala donde está; toque una para abrir su página.
+3. **Para qué se usa** tiene una línea por cada uso, en pocas palabras: **Reservas**, **Clases**, **Alquilado a clientes**, **Mercancías guardadas aquí**, **Caja**, **Contrato de arrendamiento** y **Parte de los gastos**. Toque una línea para abrir la página correspondiente.
+4. **Lo próximo aquí** nombra las próximas reservas y clases de las dos semanas siguientes.
+5. En **Usarlo también para otra cosa**, elija por ejemplo **Dar clases aquí** o **Guardar mercancías aquí**. El formulario se abre con este lugar ya puesto.
+
+**Conviene saber**
+
+- Solo ve las líneas cuya página puede abrir usted. Que falte una línea no significa que el lugar no se use para eso.
+- Lo que está dentro del lugar también cuenta. Lo que vale para toda la planta o toda la sede se dice con su nombre, por ejemplo un contrato «(para Planta baja)».
+- La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
+- Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
 
@@ -7911,6 +7934,7 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 - Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio).
+- Para un mes entero vale un solo acuerdo: el último confirmado entre los que ya habían empezado el primer día del mes. Un acuerdo posterior vale desde su propio primer mes, con su ocupación; los meses anteriores conservan el suyo. El extracto y la factura de un mes cobran lo mismo.
 - Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
 

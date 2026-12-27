@@ -49,8 +49,7 @@ begin
          or exists (select 1 from public.member_period_terms t where t.member_id = m.id and t.period = p_period)
          -- nobody owes a fee for a month before they joined
          or ((p_period < to_char(m.joined_at at time zone v_tz, 'YYYY-MM')) is not true
-             and (exists (select 1 from public.price_negotiations n
-                           where n.member_id = m.id and n.status = 'active' and n.fee_cents is not null)
+             and ((public.member_deal_in(m.id, v_first)).fee_cents is not null
                or exists (select 1
                             from public.member_pct_in(m.id, v_first, coalesce(m.subscription_pct, 100)) as share(pct)
                             join public.fee_bands b on b.workspace_id = p_workspace_id

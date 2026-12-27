@@ -151,7 +151,7 @@ List<VatReturnAmount> vatReturnAmountsOf(
   }
 
   for (final a in ledger) {
-    take((_output, a.invoiceId, a.on, a.percent, a.abroad ? vatAbroadCategory : ''), a.grossCents, a.netCents);
+    take((_output, a.invoiceId, a.on, a.percent, a.returnCategory), a.grossCents, a.netCents);
   }
   for (final i in input) {
     final direction = i.acquisition ? _output : _input;

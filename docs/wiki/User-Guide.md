@@ -2920,6 +2920,7 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 - "You are on the workspace tariff" means no deal applies; your column shows a dash.
 - When a deal applies, the card says since which month, and the tariff figure is crossed out.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
+- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](#price-negotiation).
 
 **See also:** [Read your statement](#read-your-statement)
@@ -5467,6 +5468,28 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
+<!-- anchor: user.space.place-page -->
+### Everything about one place
+
+**Audience:** Everyone
+
+You want to know what a room, a hall, a table, a meeting room, a floor or a whole site is used for, and what happens in it next.
+
+**Steps**
+
+1. On the plan, tap the place, then **Everything about this place**. The same way stands beside a class room, a storage place, a place of a lease and a site.
+2. The top shows the site, the floor and the room it lies in; tap one to open its page.
+3. **What it is used for** has one line for each use, in a few words: **Bookings**, **Classes**, **Rented out**, **Goods kept here**, **Till**, **Lease** and **Share of the costs**. Tap a line to open the page behind it.
+4. **What is next here** names the next bookings and classes of the coming two weeks.
+5. Under **Use it for something else too**, choose for example **Give classes here** or **Keep goods here**. The form opens with this place filled in.
+
+**Good to know**
+
+- You see only the lines whose page you may open yourself. A line that is missing does not mean that the place is not used for it.
+- What is inside the place counts too. What holds for the whole floor or the whole site is named with it, for example a lease “(for Ground floor)”.
+- The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
+- A single seat and a parking space have no page of their own; tap them on the plan.
+
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
 
@@ -7911,6 +7934,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](#validation-rules-domain-by-domain).
+- One deal holds for a whole month: the one confirmed last among those that had begun by the first of that month. A later deal takes over from its own first month, with its occupation; the months before keep theirs. The statement and the invoice of a month charge the same.
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 

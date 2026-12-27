@@ -242,7 +242,18 @@ class DemoCommercialTerms implements CommercialTermsRepository {
   @override
   Future<PriceNegotiation> fetchPriceNegotiation(String memberId) async {
     _m.negotiationReads++;
-    return _m.negotiations[memberId] ?? _tariff;
+    final stored = _m.negotiations[memberId] ?? _tariff;
+    final today = _m.clock();
+    // As member_price_negotiation: the deal of this month, and the one that begins after it.
+    final now = demoDealIn(_m, memberId, today);
+    final next = _nextDeal(_m, memberId, today);
+    return PriceNegotiation(
+      defaultFeeCents: stored.defaultFeeCents,
+      defaultOverageFeeCents: stored.defaultOverageFeeCents,
+      active: now ?? next,
+      next: now == null ? null : next,
+      pending: stored.pending,
+    );
   }
 
   @override
@@ -273,7 +284,7 @@ class DemoCommercialTerms implements CommercialTermsRepository {
                 overageFeeCents: overageFeeCents,
                 discountPercent: discountPercent,
                 note: note,
-                validFrom: validFrom ?? _m.clock(),
+                validFrom: validFrom ?? DateTime(_m.clock().year, _m.clock().month),
                 status: 'pending',
                 subscriptionPct: subscriptionPct,
                 items: items,
@@ -336,6 +347,7 @@ void endDemoDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
   final held = e.type == EventType.priceNegotiation ? money.negotiations[e.subjectMemberId] : null;
   final deal = held?.pending;
   if (held == null || deal == null) return;
+  final before = _decidedDeals(money, e.subjectMemberId);
   money.negotiations[e.subjectMemberId] = PriceNegotiation(
     defaultFeeCents: held.defaultFeeCents,
     defaultOverageFeeCents: held.defaultOverageFeeCents,
@@ -353,4 +365,37 @@ void endDemoDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
             items: deal.items,
           ),
   );
+  if (accepted) {
+    money.decidedDeals[e.subjectMemberId] = [...before, ?money.negotiations[e.subjectMemberId]?.active];
+  }
+}
+
+// Which deal holds for a month, as the server's member_deal_in answers it. Every reader of a deal in the Demo asks here.
+
+/// The first day of the month of [day].
+DateTime _monthOf(DateTime day) => DateTime(day.year, day.month);
+
+/// The confirmed deals of [memberId] in [m], in the order they were decided.
+List<NegotiationDeal> _decidedDeals(DemoMoney m, String memberId) =>
+    m.decidedDeals[memberId] ?? [?m.negotiations[memberId]?.active];
+
+/// The deal of [memberId] that holds for the month of [day]: the one decided last among those that had begun by the first
+/// day of that month; null when none had.
+NegotiationDeal? demoDealIn(DemoMoney m, String memberId, DateTime day) => _decidedDeals(m, memberId)
+    .where((d) => !DateTime(d.validFrom.year, d.validFrom.month, d.validFrom.day).isAfter(_monthOf(day)))
+    .lastOrNull;
+
+/// A day of the first month [deal] can hold for: its own month when it begins on the first, else the month after.
+DateTime _firstMonth(NegotiationDeal deal) =>
+    DateTime(deal.validFrom.year, deal.validFrom.month + (deal.validFrom.day == 1 ? 0 : 1));
+
+/// The next deal of [memberId] to begin after the month of [day]; one that a later decision replaced never begins.
+NegotiationDeal? _nextDeal(DemoMoney m, String memberId, DateTime day) {
+  final later = [
+    for (final d in _decidedDeals(m, memberId))
+      if (DateTime(d.validFrom.year, d.validFrom.month, d.validFrom.day).isAfter(_monthOf(day)) &&
+          identical(demoDealIn(m, memberId, _firstMonth(d)), d))
+        d,
+  ]..sort((a, b) => a.validFrom.compareTo(b.validFrom));
+  return later.firstOrNull;
 }

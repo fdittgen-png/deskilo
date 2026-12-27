@@ -30,7 +30,8 @@ import 'lease_date_button.dart';
 
 /// What a person types and chooses of a lease, filled from the one that is there.
 class LeaseFormFields {
-  LeaseFormFields(this.lease)
+  /// The entries of [lease], or of a new one over the place [covers].
+  LeaseFormFields(this.lease, {LeasePlace? covers})
     : premises = TextEditingController(text: lease?.premises),
       months = TextEditingController(text: '${lease?.noticeMonths ?? 3}'),
       deposit = TextEditingController(text: centsToMajor(lease?.depositCents ?? 0)),
@@ -42,6 +43,7 @@ class LeaseFormFields {
       fixedUntil = lease?.fixedUntil,
       everyMonths = lease?.firstEveryMonths ?? 1,
       places = [
+        if (lease == null) ?covers,
         for (final p in lease?.places ?? const <LeasePlace>[])
           if (lease!.status == LeaseStatus.draft && p.from == lease.startsOn) p.fromTheStart() else p,
       ];

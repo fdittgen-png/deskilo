@@ -42,60 +42,21 @@ import 'invoice_kind.dart';
 import 'invoice_line_commercial.dart';
 import 'vat_goods_tax_point.dart';
 import 'vat_rate.dart';
+import 'vat_tax_point_amount.dart';
 import 'vat_tax_point_policy.dart';
+import 'vat_untaxed_kinds.dart';
 
+export 'vat_tax_point_amount.dart';
 export 'vat_tax_point_policy.dart';
-
-/// Money that settled part of a document — or, on a credit note, the
-/// refund paid out. [cents] is positive either way.
-class TaxPointPayment {
-  const TaxPointPayment(this.on, this.cents);
-  final DateTime on;
-  final int cents;
-}
 
 /// What an invoice's amounts are added up by: the rate, and whether it is work on buildings abroad, which stands apart in a return.
 typedef _Group = ({double percent, bool abroad});
 
-/// One dated amount of one invoice at one rate.
-class VatTaxPointAmount {
-  const VatTaxPointAmount({
-    required this.invoiceId,
-    required this.on,
-    required this.percent,
-    required this.grossCents,
-    required this.netCents,
-    required this.vatCents,
-    this.atDelivery = false,
-    this.abroad = false,
-  });
-
-  final String invoiceId;
-
-  /// The tax point, a date on the workspace's calendar.
-  final DateTime on;
-  final double percent;
-  final int grossCents;
-  final int netCents;
-  final int vatCents;
-
-  /// Whether the amount is of goods that fell due with their delivery. Only the parts ([vatTaxPointParts]) say so; in a
-  /// sum per day and rate goods and services are one amount.
-  final bool atDelivery;
-
-  /// Whether the amount is of work on buildings abroad, which no box of a return reads.
-  final bool abroad;
-
-  /// Whether [on] lies in [start]..[end], both inclusive days.
-  bool within(DateTime start, DateTime end) =>
-      !on.isBefore(DateTime(start.year, start.month, start.day)) &&
-      !on.isAfter(DateTime(end.year, end.month, end.day));
-}
-
 /// The dated amounts [invoice] declares under [basis], given the
 /// [payments] it received (or, for a credit note, the refunds paid): one per
-/// day and rate, the goods and the rest of [_taxPointPartsOf] added up. The
-/// twin of `vat_return_amounts`.
+/// day and rate, the goods and the rest of [_taxPointPartsOf] added up. A
+/// [basis] for a return that asks for sales without VAT apart has them apart.
+/// The twin of `vat_return_amounts`.
 @visibleForTesting
 List<VatTaxPointAmount> taxPointsOf(
   Invoice invoice,
@@ -103,17 +64,19 @@ List<VatTaxPointAmount> taxPointsOf(
   required VatTaxPointBasis basis,
   required TaxReferenceSet reference,
   required DateTime Function(DateTime instant) dayOf,
-}) => _summed(_taxPointPartsOf(invoice, payments, basis: basis, reference: reference, dayOf: dayOf));
+}) => _summed(
+  _taxPointPartsOf(invoice, payments, basis: basis, reference: reference, dayOf: dayOf),
+);
 
 /// [parts] of one invoice added up per day and rate, in the order in which
 /// each first appears; what comes to nothing is left out.
 List<VatTaxPointAmount> _summed(List<VatTaxPointAmount> parts) {
-  // only goods can meet another part on one day and at one rate
-  if (!parts.any((p) => p.atDelivery)) return parts;
-  final sums = <(DateTime, double, bool), VatTaxPointAmount>{};
+  // only goods and what is stated apart can meet another part on one day and at one rate
+  if (!parts.any((p) => p.atDelivery || p.category.isNotEmpty)) return parts;
+  final sums = <(DateTime, double, String), VatTaxPointAmount>{};
   for (final p in parts) {
-    final before = sums[(p.on, p.percent, p.abroad)];
-    sums[(p.on, p.percent, p.abroad)] = VatTaxPointAmount(
+    final before = sums[(p.on, p.percent, p.returnCategory)];
+    sums[(p.on, p.percent, p.returnCategory)] = VatTaxPointAmount(
       invoiceId: p.invoiceId,
       on: p.on,
       percent: p.percent,
@@ -121,6 +84,7 @@ List<VatTaxPointAmount> _summed(List<VatTaxPointAmount> parts) {
       netCents: (before?.netCents ?? 0) + p.netCents,
       vatCents: (before?.vatCents ?? 0) + p.vatCents,
       abroad: p.abroad,
+      category: p.category,
     );
   }
   return [
@@ -189,7 +153,7 @@ List<VatTaxPointAmount> _taxPointPartsOf(
       : _portions(invoice, payments, declared, issued, total.abs(), dayOf);
   return [
     ...delivered,
-    ..._slices(invoice.id, portions, gross, net, rest: rest, magnitude: total.abs()),
+    ..._slices(invoice, portions, gross, net, rest: rest, returnCountry: basis.returnCountry),
   ];
 }
 
@@ -310,22 +274,40 @@ DateTime? _backstop(
   ),
 };
 
+/// The share of each group of [gross] once [received] of [magnitude] has come in; what rounding leaves to [target] goes to the
+/// [widest] group.
+Map<_Group, int> _spread(
+  Map<_Group, int> gross,
+  int received,
+  int magnitude, {
+  required int target,
+  required _Group widest,
+}) {
+  final shares = {for (final MapEntry(key: r, value: cents) in gross.entries) r: (cents * received / magnitude).round()};
+  final placed = shares.values.fold(0, (sum, cents) => sum + cents);
+  shares[widest] = shares[widest]! + (target - placed);
+  return shares;
+}
+
 /// Spreads each portion over the rates in proportion to their weight in
 /// the document, CUMULATIVELY: the share of a rate after k portions is
 /// computed from everything received so far, so the parts of a fully
 /// settled document add up to its per-line arithmetic exactly — the
 /// declaration matches the issued document to the cent, however many
 /// instalments paid it. The rounding remainder of each step goes to the
-/// widest rate. [rest] is what [gross] adds up to, [magnitude] the whole
-/// document the portions are parts of; they differ by its goods.
+/// widest rate. [rest] is what [gross] adds up to, which differs from the whole
+/// document by its goods. What is sold without VAT is then cut into the kinds
+/// the return of [returnCountry] asks for.
 List<VatTaxPointAmount> _slices(
-  String invoiceId,
+  Invoice invoice,
   List<({DateTime on, int cents})> portions,
   Map<_Group, int> gross,
   Map<_Group, int> net, {
   required int rest,
-  required int magnitude,
+  required String returnCountry,
 }) {
+  // the whole document the portions are parts of
+  final magnitude = invoice.lines.fold(0, (sum, l) => sum + l.amountCents).abs();
   // the higher rate first, and at one rate the work abroad last, as the server orders them
   final rates = gross.keys.toList()
     ..sort((a, b) => a.percent == b.percent ? (a.abroad ? 1 : -1) : b.percent.compareTo(a.percent));
@@ -334,41 +316,37 @@ List<VatTaxPointAmount> _slices(
   );
   final prevGross = {for (final r in rates) r: 0};
   final prevNet = {for (final r in rates) r: 0};
+  final kinds = {
+    for (final r in rates) r: VatUntaxedKinds.of(invoice, returnCountry, percent: r.percent, abroad: r.abroad),
+  };
   final out = <VatTaxPointAmount>[];
   var received = 0;
   for (final portion in portions) {
     received += portion.cents;
     final complete = magnitude == 0 || received >= magnitude;
-    final cumGross = <_Group, int>{};
-    if (complete) {
-      cumGross.addAll(gross);
-    } else {
-      var placed = 0;
-      for (final r in rates) {
-        cumGross[r] = (gross[r]! * received / magnitude).round();
-        placed += cumGross[r]!;
-      }
-      final target = (rest * received / magnitude).round();
-      cumGross[widest] = cumGross[widest]! + (target - placed);
-    }
+    final cumGross = complete ? gross : _spread(gross, received, magnitude, target: (rest * received / magnitude).round(), widest: widest);
     for (final r in rates) {
       final cumNet = complete ? net[r]! : vatSplit(cumGross[r]!, r.percent).netCents;
       final g = cumGross[r]! - prevGross[r]!;
       final n = cumNet - prevNet[r]!;
       prevGross[r] = cumGross[r]!;
       prevNet[r] = cumNet;
-      if (g == 0 && n == 0) continue;
-      out.add(
-        VatTaxPointAmount(
-          invoiceId: invoiceId,
-          on: portion.on,
-          percent: r.percent,
-          abroad: r.abroad,
-          grossCents: g,
-          netCents: n,
-          vatCents: g - n,
-        ),
-      );
+      final apart = kinds[r]?.take(cumGross[r]!, received: received, magnitude: magnitude, complete: complete);
+      for (final part in apart ?? [(category: '', gross: g, net: n)]) {
+        if (part.gross == 0 && part.net == 0) continue;
+        out.add(
+          VatTaxPointAmount(
+            invoiceId: invoice.id,
+            on: portion.on,
+            percent: r.percent,
+            abroad: r.abroad && apart == null,
+            category: part.category,
+            grossCents: part.gross,
+            netCents: part.net,
+            vatCents: part.gross - part.net,
+          ),
+        );
+      }
     }
   }
   return out;
@@ -405,7 +383,9 @@ List<TaxPointPayment> paymentsOf(
 
 /// Every invoice's tax points — what the declaration, the VAT report and
 /// the exports all read. [invoices] and [matches] are the accounting
-/// view's (`accountingView`).
+/// view's (`accountingView`). A return names its country
+/// ([VatTaxPointBasis.forReturnOf]), for what its form asks apart; the books and
+/// the lists of documents name none.
 List<VatTaxPointAmount> vatTaxPointLedger(
   Iterable<Invoice> invoices, {
   Map<String, InvoiceMatch> matches = const {},
@@ -451,23 +431,23 @@ List<VatDeclarationLine> vatDeclarationLinesOf(
   DateTime start,
   DateTime end,
 ) {
-  final gross = <_Group, int>{};
-  final net = <_Group, int>{};
-  final count = <_Group, Set<String>>{};
+  final gross = <(double, String), int>{};
+  final net = <(double, String), int>{};
+  final count = <(double, String), Set<String>>{};
   for (final a in amounts) {
     if (!a.within(start, end)) continue;
-    final group = (percent: a.percent, abroad: a.abroad);
+    final group = (a.percent, a.returnCategory);
     gross[group] = (gross[group] ?? 0) + a.grossCents;
     net[group] = (net[group] ?? 0) + a.netCents;
     count.putIfAbsent(group, () => <String>{}).add(a.invoiceId);
   }
   final groups = gross.keys.toList()
-    ..sort((a, b) => a.percent == b.percent ? (a.abroad ? 1 : -1) : b.percent.compareTo(a.percent));
+    ..sort((a, b) => a.$1 == b.$1 ? a.$2.compareTo(b.$2) : b.$1.compareTo(a.$1));
   return [
     for (final g in groups)
       VatDeclarationLine(
-        percent: g.percent,
-        category: g.abroad ? vatAbroadCategory : '',
+        percent: g.$1,
+        category: g.$2,
         grossCents: gross[g]!,
         netCents: net[g]!,
         vatCents: gross[g]! - net[g]!,
