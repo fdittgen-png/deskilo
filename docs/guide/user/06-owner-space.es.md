@@ -1782,6 +1782,7 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 - Los campos marcados **De la información del espacio** siguen los datos propios del espacio. **Usar la información del espacio** los restablece después de cambiarlos.
 - **Restablecer todos los datos públicos con la información del espacio** sustituye cada campo que tiene un equivalente en el espacio.
 - Los administradores pueden elegir por sí mismos si se muestran como administradores públicos.
+- La página de un negocio de prueba lleva la marca **Prueba** para todos los visitantes. Mientras el lado real también está publicado, Descubrir muestra solo el real; la página del lado de prueba sigue abriéndose por su dirección.
 
 **Véase también:** [Descubrir y la red pública](help:user.collaborate.discover)
 
