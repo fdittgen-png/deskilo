@@ -8072,6 +8072,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ceci ne ressemble pas à une adresse e-mail.';
 
   @override
+  String get billingCustomerErased =>
+      'Les données de cette personne ont été effacées à son départ. Elle ne peut pas être gardée comme client.';
+
+  @override
   String get billingCustomerGone =>
       'Ce client n\'est plus l\'un des vôtres. Rien n\'a été enregistré.';
 
@@ -8247,6 +8251,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get billingCustomerStale =>
       'Ce client a changé depuis son ouverture. Fermez-le et rouvrez-le ; rien n\'a été enregistré.';
+
+  @override
+  String get billingCustomerStillMember =>
+      'Cette personne est encore membre. Vous pourrez la garder comme client une fois qu\'elle sera partie.';
 
   @override
   String get billingCustomerStreet => 'Rue et numéro';

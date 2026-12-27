@@ -8064,6 +8064,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das sieht nicht wie eine E-Mail-Adresse aus.';
 
   @override
+  String get billingCustomerErased =>
+      'Die Daten dieser Person wurden beim Austritt gelöscht. Sie kann nicht als Kunde behalten werden.';
+
+  @override
   String get billingCustomerGone =>
       'Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.';
 
@@ -8241,6 +8245,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get billingCustomerStale =>
       'Dieser Kunde wurde seit dem Öffnen geändert. Schließen Sie ihn und öffnen Sie ihn erneut; nichts wurde gespeichert.';
+
+  @override
+  String get billingCustomerStillMember =>
+      'Diese Person ist noch Mitglied. Sie kann als Kunde behalten werden, sobald sie ausgetreten ist.';
 
   @override
   String get billingCustomerStreet => 'Straße und Hausnummer';

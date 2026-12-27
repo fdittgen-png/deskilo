@@ -7982,6 +7982,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This does not look like an e-mail address.';
 
   @override
+  String get billingCustomerErased =>
+      'This person had their data erased when they left. They cannot be kept as a customer.';
+
+  @override
   String get billingCustomerGone =>
       'This customer is no longer one of yours. Nothing was saved.';
 
@@ -8156,6 +8160,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get billingCustomerStale =>
       'This customer changed since you opened it. Close it and open it again; nothing was saved.';
+
+  @override
+  String get billingCustomerStillMember =>
+      'This person is still a member. They can be kept as a customer once they have left.';
 
   @override
   String get billingCustomerStreet => 'Street and number';
