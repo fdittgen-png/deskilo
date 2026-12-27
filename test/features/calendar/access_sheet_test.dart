@@ -25,6 +25,9 @@ void main() {
       ),
     );
     await openMyPrivacy(tester);
+    // the row stands with the business, below what is about the person
+    await tester.ensureVisible(_key('privacy-who-can-see'));
+    await tester.pumpAndSettle();
     await tester.tap(_key('privacy-who-can-see'));
     await tester.pumpAndSettle();
     expect(_key('access-sheet'), findsOneWidget);

@@ -15,4 +15,4 @@ final activeSettingsProvider = Provider<SettingsSet?>((ref) => null);
 /// that reads them without importing the workspace feature. Null until the
 /// composition root puts `platformSettingsFromWorkspace` in its scope's
 /// overrides, and null signed out: no literal stands in for them.
-final platformSettingsProvider = FutureProvider<SettingsSet?>((ref) async => null);
+final platformSettingsProvider = FutureProvider<SettingsSet?>((ref) async => null, name: 'platformSettingsProvider');

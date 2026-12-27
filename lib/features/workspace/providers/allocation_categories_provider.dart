@@ -28,4 +28,5 @@ class AllocationCategory {
 final allocationCategoriesProvider = FutureProvider.autoDispose
     .family<List<AllocationCategory>, String>(
       (ref, workspaceId) async => const <AllocationCategory>[],
+      name: 'allocationCategoriesProvider',
     );

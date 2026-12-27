@@ -487,7 +487,7 @@ Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben
 
 Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil: Ihre Rolle und Ihre eigenen Daten. Die Profilliste zeigt alle und entscheidet, mit welchem die App sich öffnet.
 
-![](assets/help/images/user-profile-profiles--row.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.de.b7202cc01.jpg)
 
 **Schritte**
 
@@ -499,7 +499,7 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 
 **Gut zu wissen**
 
-- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Test — zum Ausprobieren** und **Echt — die Rechnungen sind geschuldet**. Tippen Sie auf die gewünschte; das Häkchen folgt.
+- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Testbetrieb** und **Echter Betrieb**. Tippen Sie auf die gewünschte; das Häkchen folgt.
 - Alles, was Sie in der App sehen, gehört zum aktiven Space.
 - Ihr Konto, Ihr Foto und Ihre Sprache gehören nicht zu einem Profil: Sie liegen in Ich und sind überall gleich.
 
@@ -583,7 +583,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte **Erste Schritte** nennt Ihnen einen nächsten Schritt, und kurze Tipps erklären jeden Bildschirm.
 
-![](assets/help/images/user-start-get-started--card.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.de.b7202cc01.jpg)
 
 **Schritte**
 
@@ -606,9 +606,9 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel, zum Beispiel der ersten Rechnung, der ersten Buchung oder dem ersten Angebot. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
 
-![](assets/help/images/user-start-guide-goal.de.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.de.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.de.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.de.b7202cc01.jpg)
 
 **Schritte**
 
@@ -2306,7 +2306,7 @@ Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgeseh
 **Schritte**
 
 1. Öffnen Sie [Datenschutz & Daten](app:/privacy).
-2. Tippen Sie auf **Wer meine Daten sehen kann**.
+2. Tippen Sie auf **Wer meine Daten sehen kann**. Gehören Sie zu mehreren Betrieben, öffnen Sie **Datenschutz & Daten** aus Ich und wählen Sie dort zuerst den Betrieb: Die Übersicht nennt ihn und gilt für ihn, egal welcher geöffnet ist.
 3. Lesen Sie die Regel für jede Kategorie, die Personen, die sie heute nennt, und **Wer auf Ihre Daten zugegriffen hat**.
 
 **Gut zu wissen**
@@ -2428,6 +2428,8 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 **Gut zu wissen**
 
 - Es storniert Ihre offenen Buchungen und schwärzt Ihre Nachrichten in diesem Bereich. Ihr Profil wird geleert, wenn dies Ihr letzter Space ist; vergangene Buchungen bleiben als Belegungsnachweis des Bereichs.
+- Gehören Sie zu mehreren Betrieben und verlassen einen, der nicht geöffnet ist, bleiben Sie angemeldet und in dem Betrieb, den Sie geöffnet haben. Verlassen Sie den geöffneten oder Ihren einzigen, werden Sie abgemeldet.
+- Was dieses Gerät von dem verlassenen Betrieb behalten hat, geht mit, auch eine laufende Zeitmessung und noch nicht gespeicherte Zeiten. Speichern Sie sie vorher, wenn der Betrieb sie haben soll.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
 - Die Zeile ist immer da, ob der Datenexport an ist oder nicht. **Löschen** wird erst angeboten, wenn das Bestätigungswort genau eingegeben ist; ein falsches Wort sendet nichts. Bearbeitet Ihr Workspace Datenanfragen selbst, werden Sie gebeten, stattdessen eine Rechteanfrage zu stellen. Für einen Inhaber ist die Zeile ausgegraut; er muss den Workspace zuvor übergeben, unter Mitinhaberschaft.
 
@@ -10754,7 +10756,7 @@ Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie
 
 Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen. Zwei Karten zeigen es.
 
-![](assets/help/images/setup-place-get-started--card.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.de.b7202cc01.jpg)
 
 **Schritte**
 

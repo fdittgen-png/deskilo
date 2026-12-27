@@ -23,6 +23,7 @@ final sessionProductsProvider =
     FutureProvider.family<List<SessionProduct>, String>(
       (ref, workspaceId) =>
           ref.watch(sessionProductRepositoryProvider).products(workspaceId),
+      name: 'sessionProductsProvider',
     );
 
 /// What the products editor does.

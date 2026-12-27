@@ -519,7 +519,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 You want proof that the space is ready, before you invite anyone. Two cards say so.
 
-<p><img src="images/setup-place-get-started--card.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.en.b7202cc01.jpg" width="280"></p>
 
 **Steps**
 

@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/connected_installations.dart';
 import '../../../core/backend/context_client_providers.dart';
+import '../../../core/data/read_to_end.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../auth/domain/identity_binding.dart' show DatabaseCapabilities;
 import '../../auth/providers/auth_providers.dart';
@@ -226,9 +227,10 @@ Future<McpPolicy> mcpPolicy(Ref ref, McpContextRef context) async {
   ).withContext(context);
 }
 
-/// #1625 — the six separate facts for one person on one workspace.
+/// #1625 — the six separate facts for one person on one workspace. Whether it
+/// shares a read depends on the active target, so it is held until that is known.
 @riverpod
-Future<McpAccessStatus> mcpAccessStatus(Ref ref, McpContextRef context) async {
+Future<McpAccessStatus> mcpAccessStatus(Ref ref, McpContextRef context) => readToEnd(ref, () async {
   final commands = ref.watch(mcpCommandsProvider);
   Future<T?> maybe<T>(Future<T> Function(McpRepositories r) q) =>
       commands.read(context, q).then<T?>((v) => v, onError: (Object e) {
@@ -274,7 +276,7 @@ Future<McpAccessStatus> mcpAccessStatus(Ref ref, McpContextRef context) async {
     options: results.$4,
     connections: results.$5,
   );
-}
+});
 
 /// #1625 — the selected workspace on the active installation, captured as
 /// a context; null while no workspace is selected.

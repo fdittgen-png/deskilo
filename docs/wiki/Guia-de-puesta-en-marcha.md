@@ -519,7 +519,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. Lo dicen dos tarjetas.
 
-<p><img src="images/setup-place-get-started--card.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.es.b7202cc01.jpg" width="280"></p>
 
 **Pasos**
 

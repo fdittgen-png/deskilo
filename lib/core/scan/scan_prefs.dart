@@ -95,7 +95,7 @@ class _SharedScanPrefsStore implements ScanPrefsStore {
 final scanPrefsStoreProvider = Provider<ScanPrefsStore>((ref) => const _SharedScanPrefsStore());
 
 /// The device's scanner preferences, read once and changed through [ScanPrefsController].
-final scanPrefsProvider = AsyncNotifierProvider<_ScanPrefsController, ScanPrefs>(_ScanPrefsController.new, retry: (_, _) => null);
+final scanPrefsProvider = AsyncNotifierProvider<_ScanPrefsController, ScanPrefs>(_ScanPrefsController.new, retry: (_, _) => null, name: 'scanPrefsProvider');
 
 class _ScanPrefsController extends AsyncNotifier<ScanPrefs> {
   @override

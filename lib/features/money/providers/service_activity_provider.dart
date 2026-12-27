@@ -53,9 +53,11 @@ final serviceActivityBusinessProvider = Provider.autoDispose.family<ServiceActiv
 /// The rooms of a business, by its id, retired ones included; none until the app wires the sessions.
 final serviceActivityRoomsProvider = FutureProvider.autoDispose.family<List<ActivityOption>, String>(
   (ref, workspaceId) async => const [],
+  name: 'serviceActivityRoomsProvider',
 );
 
 /// The practitioners of a business, by its id, retired ones included; none until the app wires the sessions.
 final serviceActivityPeopleProvider = FutureProvider.autoDispose.family<List<ActivityOption>, String>(
   (ref, workspaceId) async => const [],
+  name: 'serviceActivityPeopleProvider',
 );

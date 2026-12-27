@@ -60,7 +60,7 @@ final traceReportDeviceStoreProvider = Provider<TraceReportDeviceStore>(
 
 /// Whether error reports may leave this device (Settings › Privacy).
 final traceReportsSwitchProvider =
-    AsyncNotifierProvider<TraceReportsSwitch, bool>(TraceReportsSwitch.new);
+    AsyncNotifierProvider<TraceReportsSwitch, bool>(TraceReportsSwitch.new, name: 'traceReportsSwitchProvider');
 
 class TraceReportsSwitch extends AsyncNotifier<bool> {
   @override

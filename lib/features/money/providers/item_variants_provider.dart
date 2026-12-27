@@ -10,4 +10,4 @@ import '../domain/line_variant.dart';
 /// One item of one business.
 typedef _ItemVariantsKey = ({String workspaceId, String itemId});
 
-final itemVariantsProvider = FutureProvider.autoDispose.family<List<LineVariant>, _ItemVariantsKey>((ref, key) async => const <LineVariant>[]);
+final itemVariantsProvider = FutureProvider.autoDispose.family<List<LineVariant>, _ItemVariantsKey>((ref, key) async => const <LineVariant>[], name: 'itemVariantsProvider');

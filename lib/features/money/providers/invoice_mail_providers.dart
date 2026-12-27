@@ -25,4 +25,5 @@ final invoiceMailViewProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(invoiceMailCommandsProvider)
           .view(key.workspaceId, key.invoiceId),
+      name: 'invoiceMailViewProvider',
     );

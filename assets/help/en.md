@@ -487,7 +487,7 @@ A freelance teacher reads here what their sessions of a month earned them, as so
 
 One account can belong to many spaces. Each space gives you a profile there: your role and your own data. The Profiles list shows them all and decides which one the app opens with.
 
-![](assets/help/images/user-profile-profiles--row.en.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -499,7 +499,7 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 **Good to know**
 
-- A space with a test twin shows one row that opens into two choices, **Test — for trying things out** and **Real — the invoices are owed**. Tap the one you want; the check mark follows.
+- A space with a test twin shows one row that opens into two choices, **Test business** and **Real business**. Tap the one you want; the check mark follows.
 - Everything you see in the app belongs to the active space.
 - Your account, photo and language are not part of a profile: they are in Me and the same everywhere.
 
@@ -583,7 +583,7 @@ You open the space and want to see first what needs you, then the figures you ma
 
 You open a space and are not sure what to do first. The **Get started** card names one next step for you, and short tips explain each screen.
 
-![](assets/help/images/user-start-get-started--card.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -606,9 +606,9 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most two steps stand before it. Everything else can wait.
 
-![](assets/help/images/user-start-guide-goal.en.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.en.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.en.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.en.b7202cc01.jpg)
 
 **Steps**
 
@@ -2306,7 +2306,7 @@ You want to know who can read what about you, and who actually looked.
 **Steps**
 
 1. Open [Privacy & data](app:/privacy).
-2. Tap **Who can see my data**.
+2. Tap **Who can see my data**. If you belong to several businesses, open **Privacy & data** from Me and choose the business there first: the panel names it and answers for it, whichever one is open.
 3. Read the rule for each category, the people it names today, and **Who accessed your data**.
 
 **Good to know**
@@ -2428,6 +2428,8 @@ You want to leave a workspace and have your data erased.
 **Good to know**
 
 - It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
+- If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
+- What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.
 - The row is always there, whether or not data export is on. **Erase** is offered only once the confirmation word is typed exactly; a wrong word sends nothing. If your workspace handles data requests itself, you are told to file a rights request instead. The row is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
 
@@ -10754,7 +10756,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 You want proof that the space is ready, before you invite anyone. Two cards say so.
 
-![](assets/help/images/setup-place-get-started--card.en.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.en.b7202cc01.jpg)
 
 **Steps**
 

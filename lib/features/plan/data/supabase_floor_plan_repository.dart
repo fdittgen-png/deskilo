@@ -40,6 +40,19 @@ class SupabaseFloorPlanRepository
 
   static const Duration _ttl = Duration(minutes: 10);
 
+  /// Drops the copies [cache] has of the floors and plans of the business [workspaceId], and of no other. A plan is kept
+  /// under its floor alone, so the copy of the floors says which they are; one whose floors are no longer kept has
+  /// minutes to live.
+  static Future<void> forgetCopies(CacheStore cache, String workspaceId) async {
+    final floors = (await cache.get('levels:$workspaceId'))?.payload;
+    if (floors is List) {
+      for (final floor in floors) {
+        if (floor case {'id': final String id}) await cache.invalidatePrefix('plan:$id');
+      }
+    }
+    await cache.invalidatePrefix('levels:$workspaceId');
+  }
+
   /// Bust every cached read this repo serves. Prefix-coarse on purpose:
   /// delete-by-id mutations don't know their level, and correctness
   /// beats keeping a sibling floor's 10-minute entry warm.

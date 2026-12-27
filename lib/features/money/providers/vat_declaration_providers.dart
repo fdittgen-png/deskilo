@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../../../core/files/file_saver.dart';
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -79,10 +80,11 @@ VatRegisterFiles vatRegisterFiles(Ref ref) => VatRegisterFiles(
 /// #3616 — the period's tax points read again from the issued invoices,
 /// on the space's basis and with the payments the return used (the same
 /// engine as the VAT report): what a return's boxes are compared with.
-/// Every invoice's points; a return keeps the ones of its period.
+/// Every invoice's points; a return keeps the ones of its period. The space's
+/// rules follow the space, so it is held until both are there.
 @visibleForTesting
 final vatTaxPointsTodayProvider =
-    FutureProvider.autoDispose<List<VatTaxPointAmount>>((ref) async {
+    FutureProvider.autoDispose<List<VatTaxPointAmount>>((ref) => readToEnd(ref, () async {
       final workspace = await ref.watch(currentWorkspaceProvider.future);
       final context = ref.watch(readyWorkspaceContextProvider);
       if (workspace == null || context == null) return const [];
@@ -105,13 +107,14 @@ final vatTaxPointsTodayProvider =
         reference: reference,
         dayOf: context.calendar.dateOf,
       );
-    });
+    }), name: 'vatTaxPointsTodayProvider');
 
 /// #3616 — the return [declarationId] with the documents behind each of its
-/// boxes; null while it is not found among the space's returns.
+/// boxes; null while it is not found among the space's returns. Its documents
+/// are asked for only once it is found, so it is held until then.
 final vatReturnBoxesProvider = FutureProvider.autoDispose
     .family<({VatDeclaration declaration, List<VatBoxDocuments> boxes})?, String>(
-      (ref, declarationId) async {
+      (ref, declarationId) => readToEnd(ref, () async {
         final declarations = await ref.watch(vatDeclarationsProvider.future);
         final declaration = declarations
             .where((d) => d.id == declarationId)
@@ -130,6 +133,6 @@ final vatReturnBoxesProvider = FutureProvider.autoDispose
             reference: reference,
           ),
         );
-      },
+      }),
       name: 'vatReturnBoxesProvider',
     );

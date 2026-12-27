@@ -14,6 +14,7 @@ final tillLayoutPortProvider = Provider<TillLayoutPort>((ref) => throw Unimpleme
 final tillPublishedLayoutProvider = FutureProvider.autoDispose.family<TillLayout?, ({String workspaceId, String tillId})>(
   (ref, k) => ref.watch(tillLayoutPortProvider).published(k.workspaceId, k.tillId),
   retry: (_, _) => null,
+  name: 'tillPublishedLayoutProvider',
 );
 
 /// Whether till layouts are on in the open business. The app wires it from the business's features

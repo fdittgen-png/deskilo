@@ -31,7 +31,7 @@ Counterpart _row([Map<String, Object?> more = const {}]) => Counterpart.fromJson
 Future<void> _pump(
   WidgetTester tester,
   Counterpart? row, {
-  int? schema = 1440,
+  int? schema = 1442,
   bool on = true,
   bool readable = true,
   Widget page = const OrderShipmentReader(workspaceId: 'ws', kind: CounterpartKind.salesOrder, documentId: 'so'),
@@ -116,7 +116,7 @@ void main() {
   });
 
   testWidgets('nothing is said on an older server, one that has not answered, without the function, or unread', (tester) async {
-    await _pump(tester, _row(), schema: 1439);
+    await _pump(tester, _row(), schema: 1441);
     expect(sentence, findsNothing);
     await _pump(tester, _row(), schema: null);
     expect(sentence, findsNothing);

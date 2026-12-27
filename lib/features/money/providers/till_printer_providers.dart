@@ -18,7 +18,7 @@ final tillBusinessProvider = Provider<({String id, String name})>((ref) => (id: 
 final tillPrinterStoreProvider = Provider<TillPrinterStore>((ref) => const PrefsTillPrinterStore());
 
 /// #4368 -- the till printer of this device; the defaults (no printer named) until one is set.
-final tillPrinterSettingsProvider = FutureProvider<TillPrinterSettings>((ref) => ref.watch(tillPrinterStoreProvider).read());
+final tillPrinterSettingsProvider = FutureProvider<TillPrinterSettings>((ref) => ref.watch(tillPrinterStoreProvider).read(), name: 'tillPrinterSettingsProvider');
 
 /// #4368 -- the way to a printer: raw TCP to its address. The Demo prints to a fake that keeps the bytes.
 final receiptSenderProvider = Provider.family<ReceiptSender, TillPrinterSettings>(

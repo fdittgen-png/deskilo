@@ -32,12 +32,14 @@ final spaceRentalsProvider = Provider<SpaceRentals>((ref) => SpaceRentals(ref.wa
 final spaceRentalLinesProvider = FutureProvider.autoDispose.family<List<PriceRuleLine>, String>(
   (ref, workspaceId) => ref.watch(spaceRentalRepositoryProvider).lines(workspaceId),
   retry: (_, _) => null,
+  name: 'spaceRentalLinesProvider',
 );
 
 /// The places that take their parent's prices while they have none.
 final spaceRentalFallbacksProvider = FutureProvider.autoDispose.family<Set<String>, String>(
   (ref, workspaceId) => ref.watch(spaceRentalRepositoryProvider).fallbacks(workspaceId),
   retry: (_, _) => null,
+  name: 'spaceRentalFallbacksProvider',
 );
 
 /// Opens the rental prices of a place, in the business's currency.
@@ -59,6 +61,7 @@ final _rentalQuoteProvider = FutureProvider.autoDispose
       .watch(spaceRentalRepositoryProvider)
       .quote(ask.workspaceId, ask.place, ask.from, ask.to, unit: ask.unit),
   retry: (_, _) => null,
+  name: '_rentalQuoteProvider',
 );
 
 /// The VAT a rental starting on a day is booked with, in percent: the business's standard rate in force that day, read from
@@ -74,7 +77,7 @@ final _rentalVatPercentProvider = FutureProvider.autoDispose.family<double, ({St
   final rates = await taxes.fetchVatRates(ask.workspaceId);
   final standard = rates.where((r) => r.isDefault && r.active).firstOrNull;
   return standard == null ? 0 : vatPercentAt(rates, standard.id, ask.day) ?? 0;
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: '_rentalVatPercentProvider');
 
 /// What a rental is charged with its VAT: one answer, so that a rate that could not be read is a price that could not be
 /// read, never an amount without its VAT.
@@ -87,12 +90,13 @@ final rentalPriceProvider = FutureProvider.autoDispose.family<RentalPrice, Renta
     quotes: [for (final (i, p) in ask.places.indexed) (place: p, quote: await quotes[i])],
     vatPercent: await vat,
   );
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'rentalPriceProvider');
 
 /// The dates of a repeated rental before it is booked: free or taken, with their amounts.
 final rentalSeriesDatesProvider = FutureProvider.autoDispose.family<RentalSeriesDates, RentalSeriesAsk>(
   (ref, ask) => (ref.watch(spaceRentalRepositoryProvider) as RentalSeriesRepository).seriesDates(ask),
   retry: (_, _) => null,
+  name: 'rentalSeriesDatesProvider',
 );
 
 /// The day the server reads the VAT rate of: the start's, on the business's calendar.

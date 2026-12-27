@@ -2,4 +2,4 @@
 # of the replayed schema), which carries both patches; against it two lines are new: the pair of an order shared with a
 # linked business is held before the business and the invoice, and the comment that says so. A third patch at an anchor
 # would be one too many since the last whole definition. The pgTAP files of voiding and of returned goods run it.
-void_invoice@1440
+void_invoice@1442

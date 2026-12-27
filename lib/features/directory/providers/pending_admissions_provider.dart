@@ -13,4 +13,5 @@ final pendingAdmissionsProvider = FutureProvider.autoDispose<Set<String>>(
   (ref) async => const <String>{},
   // A failed read is said at once, with Try again, not after ten retries.
   retry: (retryCount, error) => null,
+  name: 'pendingAdmissionsProvider',
 );

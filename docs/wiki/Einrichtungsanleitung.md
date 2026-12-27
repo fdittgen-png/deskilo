@@ -519,7 +519,7 @@ Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie
 
 Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen. Zwei Karten zeigen es.
 
-<p><img src="images/setup-place-get-started--card.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.de.b7202cc01.jpg" width="280"></p>
 
 **Schritte**
 

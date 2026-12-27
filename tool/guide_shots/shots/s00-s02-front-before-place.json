@@ -173,12 +173,10 @@
     {
      "id": "card",
      "steps": [],
-     "clip": [
-      0,
-      94,
-      390,
-      275
-     ]
+     "from": "@gettingStartedNotNow",
+     "below": "@gettingStartedNotNow",
+     "pad": 103,
+     "padBelow": 14
     }
    ],
    "keepTips": true

@@ -57,6 +57,7 @@ final appointmentServicesProvider = FutureProvider.autoDispose.family<List<Appoi
     ref.watch(appointmentPortProvider).services(workspaceId),
     (services, keys) => [for (final s in services) recordingAppointmentService(s, keys)],
   ),
+  name: 'appointmentServicesProvider',
 );
 
 /// What free times are read by: the business, the service, the practitioner or anyone (null) and the business day.
@@ -68,6 +69,7 @@ final freeTimesProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(appointmentPortProvider)
           .freeTimes(key.workspaceId, serviceId: key.serviceId, practitionerId: key.practitionerId, day: key.day),
+      name: 'freeTimesProvider',
     );
 
 /// #3635 #4356 -- where clients are found and an appointment is booked for one. The Demo overrides it.
@@ -84,6 +86,7 @@ final sessionClientSearchProvider = FutureProvider.autoDispose.family<List<Sessi
           ref.watch(sessionClientsPortProvider).find(key.workspaceId, key.query.trim()),
           (found) => [for (final c in found) recordingClient(c)],
         ),
+  name: 'sessionClientSearchProvider',
 );
 
 /// The sessions of [workspaceId] from now to the end of the weeks its timetable makes sessions ahead (#4802: a page of
@@ -94,12 +97,13 @@ final upcomingSessionsProvider = FutureProvider.autoDispose.family<List<Bookable
   final port = ref.watch(sessionBookingPortProvider);
   final weeks = await ref.watch(sessionWeeksAheadProvider(workspaceId).future);
   return port.upcoming(workspaceId, from: now, to: now.add(Duration(days: 7 * weeks)));
-});
+}, name: 'upcomingSessionsProvider');
 
 /// The bookings of a member of a business.
 final memberSessionBookingsProvider =
     FutureProvider.autoDispose.family<List<MySessionBooking>, ({String workspaceId, String memberId})>(
       (ref, key) => ref.watch(sessionBookingPortProvider).bookingsOf(key.workspaceId, key.memberId),
+      name: 'memberSessionBookingsProvider',
     );
 
 /// #4689 -- the names of [workspaceId]'s practitioners who agreed to be shown, by id: the teacher column of Classes.
@@ -110,6 +114,7 @@ final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, Se
     ref.watch(sessionBookingPortProvider).teachers(workspaceId),
     recordingTeachers,
   ),
+  name: 'sessionTeachersProvider',
 );
 
 /// The appointments of [workspaceId] starting in a period the desk shows (the instants it spans, half-open): the sessions
@@ -118,4 +123,4 @@ final appointmentSessionsProvider = FutureProvider.autoDispose
     .family<List<BookableSession>, ({String workspaceId, DateTime from, DateTime to})>((ref, key) async => [
       for (final s in await ref.watch(sessionBookingPortProvider).upcoming(key.workspaceId, from: key.from, to: key.to))
         if (s.appointment) s,
-    ]);
+    ], name: 'appointmentSessionsProvider');
