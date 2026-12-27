@@ -63,6 +63,21 @@ void main() {
     );
   });
 
+  test('the server publishes the version of the text: the last migration that ships a notice names it', () {
+    // The gate asks for the version the server publishes, so a new version of the app alone would ask nobody.
+    final ships = RegExp(
+        r"insert into public\.privacy_notices \(space_id, version, manifest, status, published_at\)\s+"
+        r"(?:select |values \()null, '(\d{4}-\d{2}-\d{2})'");
+    final files = Directory('supabase/migrations').listSync().whereType<File>().toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
+    final shipped = [
+      for (final f in files) ...ships.allMatches(f.readAsStringSync()).map((m) => m.group(1)),
+    ];
+    expect(shipped, isNotEmpty);
+    expect(shipped.last, kPrivacyPolicyVersion,
+        reason: 'Publish the notice under the new version in a migration, as 1459 does.');
+  });
+
   test('the version is a date and the guide link points at the privacy '
       'section', () {
     expect(RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(kPrivacyPolicyVersion),

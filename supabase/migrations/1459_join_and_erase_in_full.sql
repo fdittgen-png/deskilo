@@ -19,7 +19,8 @@
 --     the erasure of a person with such a record did not go through.
 --
 -- An app of the last release reads the answers in the shape it knows: the new keys takes, apart and kept_for are left out by it,
--- it lists the profile under what is kept, and it reads a revision of null as an empty one. No existing row is changed; record_joinings gets a column, empty for every row.
+-- it lists the profile under what is kept, and it reads a revision of null as an empty one. Of the existing rows only the shipped privacy notice
+-- is changed, see the last section; record_joinings gets a column, empty for every row.
 
 alter table public.record_joinings add column if not exists taken jsonb not null default '{}'::jsonb check (jsonb_typeof(taken) = 'object');
 -- audience: all row readers
@@ -631,5 +632,22 @@ begin
   );
 end $function$;
 revoke execute on function public.preview_my_erasure(uuid) from public, anon;
+
+-- ── the shipped privacy notice ───────────────────────────────────────────────────────────────────────────────────────
+
+-- The app asks for the version the server publishes. The sentence on how long a profile stays has changed, so the shipped notice
+-- is published under the version of the new text, and everybody is asked once more. A notice an operator has published is their
+-- own and stays: publish_privacy_notice takes the mark "seeded" off.
+do $notice$
+declare v_manifest jsonb;
+begin
+  update public.privacy_notices set status = 'superseded'
+   where space_id is null and status = 'published' and manifest ->> 'seeded' = 'true'
+  returning manifest into v_manifest;
+  if v_manifest is not null then
+    insert into public.privacy_notices (space_id, version, manifest, status, published_at)
+    values (null, '2026-12-27', v_manifest, 'published', now());
+  end if;
+end $notice$;
 
 select public.set_deskilo_schema_version(1459);
