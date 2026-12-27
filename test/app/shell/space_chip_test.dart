@@ -8,6 +8,7 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/app/shell/space_chip.dart';
+import 'package:deskilo/core/ui/business_icon.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/workspace_avatar.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -84,6 +85,9 @@ void main() {
     expect(_ring, findsOneWidget);
     expect(_avatar, findsOneWidget);
     expect(_name, findsOneWidget);
+    // a business is a square with round corners, a person a circle: the ring keeps the shape of what it holds
+    final edge = tester.widget<ClipRRect>(find.descendant(of: _ring, matching: find.byType(ClipRRect)).first);
+    expect(edge.borderRadius, BusinessIcon.cornersOf(tester.getSize(_ring).width));
   });
 
   testWidgets('a page name a little too long for its box shrinks; one far '

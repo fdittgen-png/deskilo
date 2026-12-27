@@ -96,7 +96,7 @@ class _ForwardTargetSheet extends ConsumerWidget {
               final business? => t.sourceHueOf(business),
               null => null,
             },
-            face: ConversationFace(kind: target.kind, title: target.title, business: target.workspaceId),
+            face: ConversationFace(kind: target.kind, title: target.title, business: target.workspaceId, here: target.source.isEmpty),
             title: target.title,
             lines: [Text(contextSubtitle(l10n, target, servers))],
             onTap: () => Navigator.of(context).pop(target),

@@ -13644,6 +13644,14 @@
   "@businessExampleVatRegistered": {
     "description": "#3283 a business example under the setup question vat_registered."
   },
+  "businessIconHint": "A picture, or one or two letters on a colour. It stands beside the name everywhere.",
+  "@businessIconHint": {
+    "description": "Line below the row that opens the choice of the icon."
+  },
+  "businessIconTitle": "Icon of the business",
+  "@businessIconTitle": {
+    "description": "Row and sheet where the icon of the business is chosen."
+  },
   "businessKindBetaOnce": "These functions are in beta: tell us when something is wrong.",
   "@businessKindBetaOnce": {
     "description": "once above the lists of the kind sheet: the functions are in beta"
@@ -24854,11 +24862,11 @@
   "@emblemChoose": {
     "description": "#1289 emblem: the pick button"
   },
-  "emblemFailed": "The emblem could not be saved. Nothing changed.",
+  "emblemFailed": "The picture could not be saved. Nothing changed.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
-  "emblemHint": "A small image shown beneath the app’s own name in the menu. It is redrawn at most 512 pixels wide and stored without the file’s metadata.",
+  "emblemHint": "A logo or a photo. It is shown in a square with round corners and goes before the letters.",
   "@emblemHint": {
     "description": "#1289 emblem: what it is and what happens to the file"
   },
@@ -24870,19 +24878,19 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemRemoved": "Emblem removed.",
+  "emblemRemoved": "Picture removed.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemSaved": "Emblem saved.",
+  "emblemSaved": "Picture saved.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemTitle": "Emblem",
+  "emblemTitle": "Picture",
   "@emblemTitle": {
     "description": "#1289 emblem: the section heading"
   },
-  "emblemTooHeavy": "That image is too heavy for a mark shown at 28 pixels.",
+  "emblemTooHeavy": "That picture is too heavy for an icon. Choose a simpler one.",
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
@@ -57255,6 +57263,26 @@
   "phoneNotValidForCountry": "This cannot be a phone number of the chosen country.",
   "@phoneNotValidForCountry": {
     "description": "(#3650)"
+  },
+  "pictureSectionHint": "Drag the picture, or move it with the arrow keys. Plus and minus change the size.",
+  "@pictureSectionHint": {
+    "description": "How the square section is moved."
+  },
+  "pictureSectionSize": "Size of the picture",
+  "@pictureSectionSize": {
+    "description": "Label of the slider that brings the picture closer."
+  },
+  "pictureSectionTitle": "Set the square",
+  "@pictureSectionTitle": {
+    "description": "Sheet where the square section of a chosen picture is set."
+  },
+  "pictureSectionUse": "Use this picture",
+  "@pictureSectionUse": {
+    "description": "Button that takes the square section."
+  },
+  "pictureSectionWhole": "Show the whole picture, with space beside it",
+  "@pictureSectionWhole": {
+    "description": "Switch: fit the whole picture into the square instead of cutting it."
   },
   "placeAddClasses": "Give classes here",
   "@placeAddClasses": {
@@ -90947,7 +90975,7 @@
   "@supportTitle": {
     "description": "Shown as the title in support bundle screen (help), and 1 other place."
   },
-  "symbolHint": "A round mark of one or two letters on a colour, unique to this workspace — or use a photo below instead.",
+  "symbolHint": "One or two letters on a colour that no other business has. They are shown while there is no picture.",
   "@symbolHint": {
     "description": "workspace symbol"
   },
@@ -90955,23 +90983,23 @@
   "@symbolLetters": {
     "description": "workspace symbol"
   },
-  "symbolLettersRule": "Use one or two letters or digits for the symbol.",
+  "symbolLettersRule": "Use one or two letters or digits for the icon.",
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "The symbol could not be saved. Nothing changed.",
+  "symbolSaveFailed": "The letters could not be saved. Nothing changed.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Symbol saved.",
+  "symbolSaved": "Letters saved.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Another workspace already uses these letters in this colour. Choose another colour or letters — or use a photo instead.",
+  "symbolTaken": "Another business already uses these letters in this colour. Choose another colour or letters — or use a picture instead.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },
-  "symbolTitle": "Symbol",
+  "symbolTitle": "Letters",
   "@symbolTitle": {
     "description": "workspace symbol"
   },

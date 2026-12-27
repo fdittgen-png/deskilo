@@ -129,11 +129,11 @@
       }
     }
   },
-  "emblemTitle": "Emblème",
+  "emblemTitle": "Image",
   "@emblemTitle": {
     "description": "#1289 emblem: the section heading"
   },
-  "emblemHint": "Une petite image affichée sous le nom de l’application dans le menu. Elle est redessinée à 512 pixels au plus et enregistrée sans les métadonnées du fichier.",
+  "emblemHint": "Un logo ou une photo. L’image est montrée dans un carré aux coins arrondis et passe avant les lettres.",
   "@emblemHint": {
     "description": "#1289 emblem: what it is and what happens to the file"
   },
@@ -145,15 +145,15 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemSaved": "Emblème enregistré.",
+  "emblemSaved": "Image enregistrée.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemRemoved": "Emblème retiré.",
+  "emblemRemoved": "Image retirée.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemFailed": "L’emblème n’a pas pu être enregistré. Rien n’a changé.",
+  "emblemFailed": "L’image n’a pas pu être enregistrée. Rien n’a changé.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
@@ -161,15 +161,15 @@
   "@emblemNotAnImage": {
     "description": "#1289 emblem: the file could not be decoded"
   },
-  "emblemTooHeavy": "Cette image est trop lourde pour une marque affichée à 28 pixels.",
+  "emblemTooHeavy": "Cette image est trop lourde pour une icône. Choisissez-en une plus simple.",
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
-  "symbolTitle": "Symbole",
+  "symbolTitle": "Lettres",
   "@symbolTitle": {
     "description": "workspace symbol"
   },
-  "symbolHint": "Une pastille ronde d’une ou deux lettres sur une couleur, unique à cet espace — ou utilisez plutôt une photo ci-dessous.",
+  "symbolHint": "Une ou deux lettres sur une couleur qu’aucune autre entreprise n’a. Elles sont montrées tant qu’il n’y a pas d’image.",
   "@symbolHint": {
     "description": "workspace symbol"
   },
@@ -177,19 +177,19 @@
   "@symbolLetters": {
     "description": "workspace symbol"
   },
-  "symbolLettersRule": "Utilisez une ou deux lettres ou chiffres pour le symbole.",
+  "symbolLettersRule": "Utilisez une ou deux lettres ou chiffres pour l’icône.",
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "Le symbole n’a pas pu être enregistré. Rien n’a changé.",
+  "symbolSaveFailed": "Les lettres n’ont pas pu être enregistrées. Rien n’a changé.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Symbole enregistré.",
+  "symbolSaved": "Lettres enregistrées.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Un autre espace utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une photo.",
+  "symbolTaken": "Une autre entreprise utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une image.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },
@@ -201,5 +201,33 @@
   "coloursPatternGrid": "Quadrillage",
   "coloursPatternWaves": "Vagues",
   "coloursPatternSaved": "Motif enregistré.",
-  "coloursLogoHint": "Votre logo s’affiche aussi pendant l’ouverture de cet espace."
+  "coloursLogoHint": "Votre logo s’affiche aussi pendant l’ouverture de cet espace.",
+  "businessIconTitle": "Icône de l’entreprise",
+  "@businessIconTitle": {
+    "description": "Row and sheet where the icon of the business is chosen."
+  },
+  "businessIconHint": "Une image, ou une ou deux lettres sur une couleur. Elle accompagne le nom partout.",
+  "@businessIconHint": {
+    "description": "Line below the row that opens the choice of the icon."
+  },
+  "pictureSectionTitle": "Choisir le carré",
+  "@pictureSectionTitle": {
+    "description": "Sheet where the square section of a chosen picture is set."
+  },
+  "pictureSectionHint": "Faites glisser l’image ou déplacez-la avec les flèches. Plus et moins changent la taille.",
+  "@pictureSectionHint": {
+    "description": "How the square section is moved."
+  },
+  "pictureSectionSize": "Taille de l’image",
+  "@pictureSectionSize": {
+    "description": "Label of the slider that brings the picture closer."
+  },
+  "pictureSectionWhole": "Montrer l’image entière, avec de l’espace autour",
+  "@pictureSectionWhole": {
+    "description": "Switch: fit the whole picture into the square instead of cutting it."
+  },
+  "pictureSectionUse": "Utiliser cette image",
+  "@pictureSectionUse": {
+    "description": "Button that takes the square section."
+  }
 }

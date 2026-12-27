@@ -63,7 +63,6 @@ de eInvoiceProviderRoEfactura
 de editorConnectorChademo
 de editorConnectorTesla
 de editorParkingStandard
-de emblemTitle
 de eventSystemDecider
 de exportColumnNameAdmin
 de exportColumnNameDetails
@@ -190,7 +189,6 @@ de supplierLookupProviderVies
 de suppliersBankIban
 de suppliersBankRevision
 de suppliersFieldName
-de symbolTitle
 de tabPlan
 de taskOutputStoryboard
 de taskRecorderValueOffline

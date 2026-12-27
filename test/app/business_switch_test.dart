@@ -151,7 +151,6 @@ const _keyed = {
   'sessionTimetableBookedAheadProvider': 'the ids of the business and of the entry',
   'sessionTimetableProvider': 'the id of the business',
   'sessionWeeksAheadProvider': 'the id of the business',
-  'workspaceEmblemOfProvider': 'the id of the business',
 };
 
 /// Those that may still show the answer of before while they read again, each

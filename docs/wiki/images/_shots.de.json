@@ -3194,13 +3194,36 @@
    "shows": "appearance and wording group"
   },
   {
+   "id": "user-workspace-settings-branding",
+   "lang": "de",
+   "file": "user-workspace-settings-branding.de.bc048e278.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "c048e278",
+   "version": "1.0.3+4",
+   "taken": "2026-12-27",
+   "shows": "the form of the icon of a business: its picture, then its letters and their colour"
+  },
+  {
+   "id": "user-workspace-settings-branding-square",
+   "lang": "de",
+   "file": "user-workspace-settings-branding-square.de.bc048e278.jpg",
+   "parts": [],
+   "persona": "owner",
+   "view": "phone",
+   "build": "c048e278",
+   "version": "1.0.3+4",
+   "taken": "2026-12-27",
+   "shows": "the sheet that sets the square of a chosen picture, with the icon in three sizes, light and dark"
+  },
+  {
    "id": "user-workspace-settings-colours",
    "lang": "de",
    "file": "user-workspace-settings-colours.de.b254ff59b.jpg",
    "parts": [
     "user-workspace-settings-colours--colours.de.b254ff59b.jpg",
-    "user-workspace-settings-colours--pattern.de.b254ff59b.jpg",
-    "user-workspace-settings-colours--branding.de.b254ff59b.jpg"
+    "user-workspace-settings-colours--pattern.de.b254ff59b.jpg"
    ],
    "persona": "owner",
    "view": "phone",

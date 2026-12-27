@@ -15313,6 +15313,18 @@ abstract class AppLocalizations {
   /// **'For example: your invoices show VAT and you file VAT returns.'**
   String get businessExampleVatRegistered;
 
+  /// Line below the row that opens the choice of the icon.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture, or one or two letters on a colour. It stands beside the name everywhere.'**
+  String get businessIconHint;
+
+  /// Row and sheet where the icon of the business is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon of the business'**
+  String get businessIconTitle;
+
   /// once above the lists of the kind sheet: the functions are in beta
   ///
   /// In en, this message translates to:
@@ -28284,13 +28296,13 @@ abstract class AppLocalizations {
   /// #1289 emblem: the write failed and nothing changed
   ///
   /// In en, this message translates to:
-  /// **'The emblem could not be saved. Nothing changed.'**
+  /// **'The picture could not be saved. Nothing changed.'**
   String get emblemFailed;
 
   /// #1289 emblem: what it is and what happens to the file
   ///
   /// In en, this message translates to:
-  /// **'A small image shown beneath the app’s own name in the menu. It is redrawn at most 512 pixels wide and stored without the file’s metadata.'**
+  /// **'A logo or a photo. It is shown in a square with round corners and goes before the letters.'**
   String get emblemHint;
 
   /// #1289 emblem: the file could not be decoded
@@ -28308,25 +28320,25 @@ abstract class AppLocalizations {
   /// #1289 emblem: removed
   ///
   /// In en, this message translates to:
-  /// **'Emblem removed.'**
+  /// **'Picture removed.'**
   String get emblemRemoved;
 
   /// #1289 emblem: stored
   ///
   /// In en, this message translates to:
-  /// **'Emblem saved.'**
+  /// **'Picture saved.'**
   String get emblemSaved;
 
   /// #1289 emblem: the section heading
   ///
   /// In en, this message translates to:
-  /// **'Emblem'**
+  /// **'Picture'**
   String get emblemTitle;
 
   /// #1289 emblem: still too heavy after re-encoding
   ///
   /// In en, this message translates to:
-  /// **'That image is too heavy for a mark shown at 28 pixels.'**
+  /// **'That picture is too heavy for an icon. Choose a simpler one.'**
   String get emblemTooHeavy;
 
   /// opens the employment of somebody who has none yet
@@ -65830,6 +65842,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This cannot be a phone number of the chosen country.'**
   String get phoneNotValidForCountry;
+
+  /// How the square section is moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the picture, or move it with the arrow keys. Plus and minus change the size.'**
+  String get pictureSectionHint;
+
+  /// Label of the slider that brings the picture closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of the picture'**
+  String get pictureSectionSize;
+
+  /// Sheet where the square section of a chosen picture is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the square'**
+  String get pictureSectionTitle;
+
+  /// Button that takes the square section.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this picture'**
+  String get pictureSectionUse;
+
+  /// Switch: fit the whole picture into the square instead of cutting it.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole picture, with space beside it'**
+  String get pictureSectionWhole;
 
   /// Button that opens the form of a class room with this place
   ///
@@ -105966,7 +106008,7 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'A round mark of one or two letters on a colour, unique to this workspace — or use a photo below instead.'**
+  /// **'One or two letters on a colour that no other business has. They are shown while there is no picture.'**
   String get symbolHint;
 
   /// workspace symbol
@@ -105978,31 +106020,31 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Use one or two letters or digits for the symbol.'**
+  /// **'Use one or two letters or digits for the icon.'**
   String get symbolLettersRule;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'The symbol could not be saved. Nothing changed.'**
+  /// **'The letters could not be saved. Nothing changed.'**
   String get symbolSaveFailed;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol saved.'**
+  /// **'Letters saved.'**
   String get symbolSaved;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Another workspace already uses these letters in this colour. Choose another colour or letters — or use a photo instead.'**
+  /// **'Another business already uses these letters in this colour. Choose another colour or letters — or use a picture instead.'**
   String get symbolTaken;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol'**
+  /// **'Letters'**
   String get symbolTitle;
 
   /// Bottom-navigation label for the reservations calendar tab

@@ -375,6 +375,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 - Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
 - Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
+- Ein Betrieb steht in einem Quadrat mit runden Ecken, eine Person in einem Kreis. Ein Betrieb auf einem anderen Server zeigt nur die ersten Buchstaben seines Namens, nie sein Bild (siehe [Symbol des Betriebs](help:user.workspace.settings.branding)).
 
 **Siehe auch:** [Ihre Orte ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 
@@ -5620,6 +5621,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 - **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder anderer Laden: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
 - **Verein** ist für einen Klub, einen Verein oder eine Genossenschaft. Orte bleiben ausgeschaltet; vorgeschlagen werden ein Beitrag je Mitglied, Rechnungen, Einkäufe, Nachrichten, Dokumente und Ereignisse. Eine Ausgabe oder eine Zahlung wartet auf eine Entscheidung; wer allein ist, entscheidet allein.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
+- Derselbe Abschnitt hat die Zeile **Symbol des Betriebs**, ein Bild oder Buchstaben neben seinem Namen: siehe [Symbol des Betriebs](help:user.workspace.settings.branding).
 
 **Siehe auch:** [Funktionen](help:user.features.processes)
 
@@ -6723,7 +6725,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 - Unter **Raumfarben** können Sie bis zu acht eigene Farben für die Räume auf dem Plan hinzufügen.
 - Das DesKilo-Zeichen, die Farben der Platzzustände und das Band, das sagt, ob ein Space echt oder ein Test ist, werden nie umgestaltet.
 
-**Siehe auch:** [Muster](help:user.workspace.settings.pattern) · [Symbol und Emblem](help:user.workspace.settings.branding)
+**Siehe auch:** [Muster](help:user.workspace.settings.pattern) · [Symbol des Betriebs](help:user.workspace.settings.branding)
 
 ### Muster
 
@@ -6745,27 +6747,32 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 
 **Siehe auch:** [Farben](help:user.workspace.settings.colours)
 
-### Symbol und Emblem
+### Symbol des Betriebs
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
+Sie möchten, dass man auf einen Blick sieht, welcher Betrieb gemeint ist. Jeder Betrieb hat ein einziges Symbol: sein Bild, oder ein bis zwei Buchstaben auf einer Farbe, oder, solange nichts gewählt ist, die ersten Buchstaben seines Namens.
 
-![](assets/help/images/user-workspace-settings-colours--branding.de.b254ff59b.jpg)
+![](assets/help/images/user-workspace-settings-branding.de.bc048e278.jpg)
 
 **Schritte**
 
-1. Öffnen Sie [Farben](app:/settings/colours) und gehen Sie zu **Symbol**.
-2. Geben Sie ein oder zwei **Buchstaben** ein, wählen Sie eine Farbe und tippen Sie auf **Speichern**.
-3. Tippen Sie unter **Emblem** auf **Bild auswählen**, um Ihr Logo hinzuzufügen. **Entfernen** nimmt es weg.
+1. Öffnen Sie [Workspace](app:/workspace-settings?section=business), Abschnitt **Betrieb**, und tippen Sie auf **Symbol des Betriebs**. Der Schritt **Name, Land und Zeitzone** des [Einrichtungsleitfadens](help:user.start.questionnaire) hat dieselbe Zeile, und [Farben](app:/settings/colours) hat dieselbe Auswahl weiter unten.
+2. Für ein Bild gehen Sie zu **Bild**, tippen auf **Bild auswählen** und nehmen ein Logo oder ein Foto.
+3. **Quadrat festlegen** öffnet sich. Ziehen Sie das Bild oder bewegen Sie es mit den Pfeiltasten und ändern Sie die **Größe des Bildes**, bis das Quadrat das Wichtige zeigt. Für ein breites Logo schalten Sie **Ganzes Bild zeigen, mit Rand daneben** ein. Darunter sehen Sie das Symbol in drei Größen, **Hell** und **Dunkel**. Tippen Sie auf **Dieses Bild verwenden**.
+4. Für Buchstaben geben Sie unter **Buchstaben** einen oder zwei ein, tippen auf eine Farbe und dann auf **Speichern**.
+5. **Entfernen** nimmt das Bild oder die Buchstaben wieder weg. **Fertig** schließt das Formular.
+
+![](assets/help/images/user-workspace-settings-branding-square.de.bc048e278.jpg)
 
 **Gut zu wissen**
 
-- Buchstaben auf einer Farbe sind in einem Workspace einmalig. Hat ein anderer Space schon dieselben, bittet die App Sie, die Farbe oder die Buchstaben zu ändern.
-- Das Emblem steht im Menü unter dem Namen der App und während jemand diesen Space öffnet. Es wird höchstens 512 Pixel breit neu gezeichnet, und die eigenen Angaben des Fotos, etwa wo es aufgenommen wurde, werden nicht behalten.
-- Das Emblem ersetzt nie das DesKilo-Logo.
+- Das Bild geht den Buchstaben vor, und die Buchstaben gehen den ersten Buchstaben des Namens vor. Sie können beides wählen: Ist das Bild entfernt, sind Ihre Buchstaben wieder da.
+- Das Symbol steht neben dem Namen in [Meine Orte](app:/me/spaces), dort, wo Sie von einem Betrieb zum anderen wechseln, in Nachrichten und bei Buchungen, Terminen und Kursen. Das Menü zeigt das Bild auch unter dem Namen des Betriebs. Es ersetzt nie das DesKilo-Logo.
+- Ein Betrieb ist immer ein Quadrat mit runden Ecken, eine Person ein Kreis. Das Symbol hilft, Betriebe auseinanderzuhalten; es beweist nichts darüber, wer ein Betrieb ist.
+- Zwei Betriebe haben nie dieselben Buchstaben auf derselben Farbe: Die App bittet dann um andere. Wer nicht zum Betrieb gehört, sieht nur die ersten Buchstaben seines Namens. Die eigenen Angaben eines Fotos, etwa wo es aufgenommen wurde, werden nicht behalten.
 
-**Siehe auch:** [Farben](help:user.workspace.settings.colours)
+**Siehe auch:** [Farben](help:user.workspace.settings.colours) · [Meine Orte](help:user.me.home)
 
 ### Tisch-Transparenz
 
@@ -10921,6 +10928,7 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 - Die App listet viele Länder, doch Rechnungen innerhalb von DesKilo auszustellen funktioniert für die Mitgliedstaaten der Europäischen Union, das Vereinigte Königreich, die Schweiz und Kanada. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 - Was jedes Land in diesem Build kann, Vorgang für Vorgang (Umsatzsteuermeldung, E-Rechnungen, die Kasse), steht in der [Länderabdeckung](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Ein Standort in einem anderen Land mit der Währung des Arbeitsbereichs bleibt ein Standort dieses Arbeitsbereichs; eine andere Währung macht ihn zu einem Haus, einem eigenen Unternehmen mit den Regeln seines Landes: nutzen Sie **Ein Haus im Ausland hinzufügen** (siehe [Organisation](help:user.workspace.settings.organisation)).
 - Die Sprache des Arbeitsbereichs ist nicht Ihre eigene App-Sprache; die steht in Ihren persönlichen Einstellungen.
+- Der Schritt **Name, Land und Zeitzone** des Einrichtungsleitfadens bietet auch das **Symbol des Betriebs** an. Sie können es später wählen: Bis dahin stehen dort die ersten Buchstaben des Namens. Siehe [Symbol des Betriebs](help:user.workspace.settings.branding).
 
 **Siehe auch:** [Land](help:user.workspace.settings.country) · [Währung und Zeitzone](help:user.workspace.settings.currency-timezone) · [Sprache des Arbeitsbereichs](help:user.workspace.settings.language)
 

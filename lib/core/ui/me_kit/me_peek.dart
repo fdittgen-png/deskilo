@@ -131,9 +131,16 @@ class MeSheet extends StatelessWidget {
 
 /// One thing a sheet says about what it is opened for, after the sign of what it is: when, where, how it stands.
 class MeFact extends StatelessWidget {
-  const MeFact(this.sign, this.text, {super.key, this.color, this.copies = false});
+  const MeFact(IconData this.sign, this.text, {super.key, this.color, this.copies = false}) : face = null;
 
-  final IconData sign;
+  /// Which business it is, told by its [face] in the place of a sign.
+  const MeFact.faced(Widget this.face, this.text, {super.key}) : sign = null, color = null, copies = false;
+
+  /// How large a [face] is: as a sign.
+  static const double faceSize = 24;
+
+  final IconData? sign;
+  final Widget? face;
   final String text;
 
   /// The colour of its sign where that says something, that of a state.
@@ -148,7 +155,7 @@ class MeFact extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(sign, color: color ?? MeTokens.of(context).secondaryText),
+        face ?? Icon(sign, color: color ?? MeTokens.of(context).secondaryText),
         const SizedBox(width: MeSpace.s3),
         Expanded(
           child: copies

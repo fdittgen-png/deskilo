@@ -5183,6 +5183,14 @@
   "businessExampleTakesOrders": "Par exemple : vingt chaises sont commandées, huit sont livrées aujourd’hui et le reste la semaine prochaine.",
   "businessExampleTracksPurchases": "Par exemple : le loyer, le ménage, la machine à café.",
   "businessExampleVatRegistered": "Par exemple : vos factures portent la TVA et vous déposez des déclarations de TVA.",
+  "businessIconHint": "Une image, ou une ou deux lettres sur une couleur. Elle accompagne le nom partout.",
+  "@businessIconHint": {
+    "description": "Line below the row that opens the choice of the icon."
+  },
+  "businessIconTitle": "Icône de l’entreprise",
+  "@businessIconTitle": {
+    "description": "Row and sheet where the icon of the business is chosen."
+  },
   "businessKindBetaOnce": "Ces fonctions sont en bêta : dites-nous quand quelque chose ne va pas.",
   "businessKindBrings": "Coché aussi, car {feature} en a besoin : {features}",
   "businessKindComesOn": "S’active",
@@ -9532,11 +9540,11 @@
   "@emblemChoose": {
     "description": "#1289 emblem: the pick button"
   },
-  "emblemFailed": "L’emblème n’a pas pu être enregistré. Rien n’a changé.",
+  "emblemFailed": "L’image n’a pas pu être enregistrée. Rien n’a changé.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
-  "emblemHint": "Une petite image affichée sous le nom de l’application dans le menu. Elle est redessinée à 512 pixels au plus et enregistrée sans les métadonnées du fichier.",
+  "emblemHint": "Un logo ou une photo. L’image est montrée dans un carré aux coins arrondis et passe avant les lettres.",
   "@emblemHint": {
     "description": "#1289 emblem: what it is and what happens to the file"
   },
@@ -9548,19 +9556,19 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemRemoved": "Emblème retiré.",
+  "emblemRemoved": "Image retirée.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemSaved": "Emblème enregistré.",
+  "emblemSaved": "Image enregistrée.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemTitle": "Emblème",
+  "emblemTitle": "Image",
   "@emblemTitle": {
     "description": "#1289 emblem: the section heading"
   },
-  "emblemTooHeavy": "Cette image est trop lourde pour une marque affichée à 28 pixels.",
+  "emblemTooHeavy": "Cette image est trop lourde pour une icône. Choisissez-en une plus simple.",
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
@@ -22313,6 +22321,26 @@
   "phoneNoCountry": "Choisissez le pays de ce numéro, ou saisissez-le avec son indicatif +.",
   "phoneNotANumber": "Saisissez uniquement des chiffres, avec un poste à la fin s'il y en a un.",
   "phoneNotValidForCountry": "Ce ne peut pas être un numéro de téléphone du pays choisi.",
+  "pictureSectionHint": "Faites glisser l’image ou déplacez-la avec les flèches. Plus et moins changent la taille.",
+  "@pictureSectionHint": {
+    "description": "How the square section is moved."
+  },
+  "pictureSectionSize": "Taille de l’image",
+  "@pictureSectionSize": {
+    "description": "Label of the slider that brings the picture closer."
+  },
+  "pictureSectionTitle": "Choisir le carré",
+  "@pictureSectionTitle": {
+    "description": "Sheet where the square section of a chosen picture is set."
+  },
+  "pictureSectionUse": "Utiliser cette image",
+  "@pictureSectionUse": {
+    "description": "Button that takes the square section."
+  },
+  "pictureSectionWhole": "Montrer l’image entière, avec de l’espace autour",
+  "@pictureSectionWhole": {
+    "description": "Switch: fit the whole picture into the square instead of cutting it."
+  },
   "placeAddClasses": "Y donner des cours",
   "placeAddCosts": "Lui attribuer une part des frais",
   "placeAddGoods": "Y ranger des marchandises",
@@ -35866,7 +35894,7 @@
     }
   },
   "supportTitle": "Détails pour l’assistance",
-  "symbolHint": "Une pastille ronde d’une ou deux lettres sur une couleur, unique à cet espace — ou utilisez plutôt une photo ci-dessous.",
+  "symbolHint": "Une ou deux lettres sur une couleur qu’aucune autre entreprise n’a. Elles sont montrées tant qu’il n’y a pas d’image.",
   "@symbolHint": {
     "description": "workspace symbol"
   },
@@ -35874,23 +35902,23 @@
   "@symbolLetters": {
     "description": "workspace symbol"
   },
-  "symbolLettersRule": "Utilisez une ou deux lettres ou chiffres pour le symbole.",
+  "symbolLettersRule": "Utilisez une ou deux lettres ou chiffres pour l’icône.",
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "Le symbole n’a pas pu être enregistré. Rien n’a changé.",
+  "symbolSaveFailed": "Les lettres n’ont pas pu être enregistrées. Rien n’a changé.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Symbole enregistré.",
+  "symbolSaved": "Lettres enregistrées.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Un autre espace utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une photo.",
+  "symbolTaken": "Une autre entreprise utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une image.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },
-  "symbolTitle": "Symbole",
+  "symbolTitle": "Lettres",
   "@symbolTitle": {
     "description": "workspace symbol"
   },

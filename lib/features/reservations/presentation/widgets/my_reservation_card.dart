@@ -19,6 +19,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/business_icon.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
 import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
@@ -380,7 +381,15 @@ class _ViewSheetState extends ConsumerState<_ViewSheet> with _Acting {
         key: ValueKey('my-reservation-times-${item.id}'),
       ),
       if (zone != null) MeFact(Icons.public, l10n.myReservationsTimesIn(zone)),
-      MeFact(Icons.storefront_outlined, item.workspaceName),
+      MeFact.faced(
+        ref.watch(businessIconOfProvider)(
+          id: item.workspaceId,
+          name: item.workspaceName,
+          installation: facts.entry.source,
+          size: MeFact.faceSize,
+        ),
+        item.workspaceName,
+      ),
       if (facts.kind.isNotEmpty) MeFact(Icons.label_outline, facts.kind),
       MeFact(
         facts.standing.sign ?? Icons.event_available_outlined,
