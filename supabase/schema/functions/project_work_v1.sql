@@ -85,9 +85,9 @@ begin
   if data ? 'vat_rate_id' then n.vat_rate_id:=(data->>'vat_rate_id')::uuid; end if;
   if data ? 'cost_budget' then n.cost_budget:=(data->>'cost_budget')::numeric; end if;
   if data ? 'place_country' then n.place_country:=nullif(public.eu_country_code(data->>'place_country'),''); end if;
-  -- what was said of the VAT there was said of that country: another one is judged anew
+  -- what was said of the VAT there was said of that country, that customer and that kind of service: another one is judged anew
   if data ? 'place_vat_reviewed' then n.place_vat_reviewed:=(data->>'place_vat_reviewed')::boolean;
-  elsif n.place_country is distinct from p.place_country then n.place_vat_reviewed:=null; end if;
+  elsif (n.place_country,n.customer,n.supply) is distinct from (p.place_country,p.customer,p.supply) then n.place_vat_reviewed:=null; end if;
   if seen<>p.revision then
    -- a category is kept under its name in the list: one that was typed stands there with its id, one that was picked with its label
    if n.category_id=p.category_id or (n.category_id is null and lower(n.category)=lower(btrim(p.category))) then

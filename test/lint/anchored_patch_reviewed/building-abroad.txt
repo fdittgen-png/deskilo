@@ -3,8 +3,13 @@
 # building; project_book_part, project_work_v1 and project_invoice_entries read, keep and pass on the two facts;
 # standalone_invoice_issue_core judges a property line abroad by building_vat_category, freezes its country and asks the check
 # of the buyer's number for the other lines alone. pgTAP 1446 runs what is new; 167, 175, 178, 1381 and 1398 what stood.
+# The others: vat_return_parts puts work on buildings abroad in rows of the category 'abroad', vat_return_summary leaves them out of
+# its totals, and project_member_time adds the place of an event to what the member reads. pgTAP 1446 runs these too.
 project_fields_check@1446
 project_book_part@1446
 project_work_v1@1446
 project_invoice_entries@1446
 standalone_invoice_issue_core@1446
+vat_return_parts@1446
+vat_return_summary@1446
+project_member_time@1446

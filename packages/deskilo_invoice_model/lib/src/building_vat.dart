@@ -33,8 +33,8 @@ typedef BuildingPlace = ({String country, bool known, bool reviewed});
 /// The VAT of work on a building that stands at [place], the twin of `public.building_vat_category`.
 ///
 /// Such work is taxed where the building stands (Directive 2006/112/EC art. 47), so abroad the seller's own VAT is never the answer by
-/// itself. The business says that the customer owes the VAT there; then a business is invoiced without VAT. A treatment set on the
-/// customer by hand and a seller without VAT are asked nothing.
+/// itself. The business says that the customer owes the VAT there; then a business is invoiced without VAT. Reverse charge, export
+/// or exempt, set on the customer by hand, and a seller without VAT are asked nothing.
 BuildingVat buildingVat({
   required VatTreatment treatment,
   required bool sellerVatRegistered,
@@ -44,7 +44,9 @@ BuildingVat buildingVat({
   required TaxReferenceSet reference,
 }) {
   const asBefore = (category: '', ask: null);
-  if (treatment != VatTreatment.auto || !sellerVatRegistered) return asBefore;
+  // domestic speaks of the sales at home: it is no word about the VAT of another country
+  final judged = treatment == VatTreatment.auto || treatment == VatTreatment.domestic;
+  if (!judged || !sellerVatRegistered) return asBefore;
   final country = euCountryCode(place.country, reference: reference);
   if (country.isEmpty || country == euCountryCode(sellerCountry, reference: reference)) return asBefore;
   if (!place.known) return (category: '', ask: BuildingVatAsk.country);

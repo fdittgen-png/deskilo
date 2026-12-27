@@ -11,7 +11,7 @@
 --     business is invoiced without VAT, AE inside the Union, else G. For anybody else the seller would have to register there, which is
 --     refused by name (line_<n>_place_vat_buyer).
 --   * The VAT return keeps such work apart from what its boxes read.
---   * A treatment set on the customer by hand decides as before, a seller without VAT is asked nothing, and a line at home, or one that
+--   * Reverse charge, export or exempt, set on the customer by hand, decides as before; domestic speaks of the sales at home alone, a seller without VAT is asked nothing, and a line at home, or one that
 --     names no country, is judged as before.
 
 -- An event of a project may say where it takes place.
@@ -177,7 +177,8 @@ create function public.building_vat_category(p_treatment text, p_seller_regime t
  returns text language sql stable set search_path to 'public'
 as $function$
   select case
-    when p_treatment in ('export', 'exempt', 'reverse_charge', 'domestic') then ''
+    -- 'domestic' speaks of the sales at home: it is no word about the VAT of another country
+    when p_treatment in ('export', 'exempt', 'reverse_charge') then ''
     when coalesce(p_seller_regime, '') <> 'vat_registered' then ''
     when public.eu_country_code(p_place_country) in ('', public.eu_country_code(p_seller_country)) then ''
     when p_place_known is not true then 'place_country'
@@ -263,7 +264,7 @@ begin
 end $function$;
 
 -- The projects a book reads say where the building stands and whether its VAT was judged.
--- restates 1420: 1 of 96 lines change
+-- restates 1420: 2 of 97 lines change
 CREATE OR REPLACE FUNCTION public.project_book_part(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -363,7 +364,7 @@ begin
 end $function$;
 
 -- A project keeps the two facts when they are sent, and leaves them alone when they are not.
--- restates 1438: 9 of 223 lines change
+-- restates 1438: 11 of 223 lines change
 CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -449,9 +450,9 @@ begin
   if data ? 'vat_rate_id' then n.vat_rate_id:=(data->>'vat_rate_id')::uuid; end if;
   if data ? 'cost_budget' then n.cost_budget:=(data->>'cost_budget')::numeric; end if;
   if data ? 'place_country' then n.place_country:=nullif(public.eu_country_code(data->>'place_country'),''); end if;
-  -- what was said of the VAT there was said of that country: another one is judged anew
+  -- what was said of the VAT there was said of that country, that customer and that kind of service: another one is judged anew
   if data ? 'place_vat_reviewed' then n.place_vat_reviewed:=(data->>'place_vat_reviewed')::boolean;
-  elsif n.place_country is distinct from p.place_country then n.place_vat_reviewed:=null; end if;
+  elsif (n.place_country,n.customer,n.supply) is distinct from (p.place_country,p.customer,p.supply) then n.place_vat_reviewed:=null; end if;
   if seen<>p.revision then
    -- a category is kept under its name in the list: one that was typed stands there with its id, one that was picked with its label
    if n.category_id=p.category_id or (n.category_id is null and lower(n.category)=lower(btrim(p.category))) then
@@ -944,7 +945,7 @@ begin
   if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
   -- the business has judged the VAT of its buildings abroad line by line, and their reason is the law's own: what the totals ask about
   -- a category stays asked only where another line has it too
-  if v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
+  if v_treatment not in ('reverse_charge', 'export', 'exempt')
      and exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('AE', 'G') and l #>> '{commercial,place_country}' is not null)
      and not exists (select 1 from jsonb_array_elements(v_lines) l where l #>> '{commercial,place_country}' is null
                       and (l ->> 'vat_category' = 'G' or (l ->> 'vat_category' = 'E' and public.vat_zero_exemption_reason(p_workspace_id, v_tp) = ''))) then
