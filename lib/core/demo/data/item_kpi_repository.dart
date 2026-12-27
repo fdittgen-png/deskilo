@@ -9,7 +9,8 @@
 // supplier margin: no sale names the purchase it consumed). A Demo purchase
 // line names its item by id or not at all, so none is unresolved. The
 // Demo's consumptions are its invoice lines named after a catalogue item:
-// it files no consumption events of its own.
+// it files no consumption events of its own. An item made of others costs what
+// its components of the day of the invoice cost, all of them or none.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
@@ -18,6 +19,7 @@ import '../../../features/money/domain/service_item.dart';
 import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../../features/workspace/domain/kpi_items.dart';
 import '../../text/collation.dart';
+import 'demo_sold_parts.dart';
 import 'purchase_repository.dart';
 
 class DemoItemKpiRepository implements ItemKpiRepository {
@@ -28,7 +30,16 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     required this.now,
     this.currency = 'EUR',
     this.ready,
+    this.madeOf,
+    this.inStockUnit,
   });
+
+  /// What the items sold are made of; null where nothing is composed.
+  final DemoMadeOf? madeOf;
+
+  /// A bought quantity in the unit the stock keeps the item in; null when the unit does not convert. Without it a bill
+  /// counts in the unit of the stock already.
+  final ExactQuantity? Function(String itemId, String unit, ExactQuantity quantity)? inStockUnit;
 
   /// What the business's stock still writes into its money; the figures wait for it.
   final Future<void>? ready;
@@ -68,7 +79,7 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     int? money(num v) => mixed ? null : v.round();
     final unitCost = _unitCosts(lines);
     final pairs = _pairs(lines);
-    final products = _products(sold, unitCost);
+    final products = _products(sold, unitCost, _partCosts(lines));
     final vendors = _vendors(pairs);
     final costed = products.where((p) => p.cogs != null);
     // None costed: the cost and margin are unknown, never 0.
@@ -116,7 +127,7 @@ class DemoItemKpiRepository implements ItemKpiRepository {
             item: names[p.item]!,
             units: p.units,
             revenueMinor: money(p.net),
-            unitCostMinor: switch (unitCost[p.item]) {
+            unitCostMinor: switch (p.unitCost) {
               final c? => money(c),
               null => null,
             },
@@ -175,27 +186,54 @@ class DemoItemKpiRepository implements ItemKpiRepository {
                   currency: d.summary.currency,
                   inRange: inRange(_month(dated)),
                   qty: l.quantity,
+                  stocked: _stocked(item, l),
                   cost: _cost(l),
                 ),
   ];
 
+  /// The quantity of the line [l] in the unit the stock keeps [item] in; null when its unit does not convert.
+  double? _stocked(String item, PurchaseLine l) {
+    final convert = inStockUnit;
+    if (l.unit.isEmpty || convert == null) return l.quantity;
+    return switch (convert(item, l.unit, _quantity(l.quantity))) {
+      final q? => q.micro.toInt() / _micro,
+      null => null,
+    };
+  }
+
+  /// The millionths a quantity counts in.
+  static final double _micro = ExactQuantity.parse('1').micro.toDouble();
+
+  static ExactQuantity _quantity(num units) => ExactQuantity.fromMicro(BigInt.from((units * _micro).round()));
+
   /// What each item sold in the months: the invoice lines named after it.
-  Map<String, ({double units, int net})> _sold(
+  Map<String, _Sold> _sold(
     bool Function(String month) inRange,
   ) {
     final byName = {for (final s in services()) s.name: s.id};
-    final sold = <String, ({double units, int net})>{};
+    final sold = <String, _Sold>{};
     for (final i in invoices()) {
       if (i.isVoided || i.period == null || !inRange(i.period!)) continue;
       for (final l in i.lines) {
         final item = byName[l.label];
         if (item == null) continue;
-        final was = sold[item] ?? (units: 0, net: 0);
+        final was =
+            sold[item] ?? (units: 0, net: 0, own: 0, parts: const {}, unread: false);
+        final made = madeOf?.partsOf(item, _quantity(l.quantity), i.issuedAt);
+        final composed = made != null && (made.unread != null || made.parts.any((p) => p.revision != null));
         sold[item] = (
           units: was.units + l.quantity,
           net:
               was.net +
               (l.netCents ?? vatSplit(l.amountCents, l.vatPercent).netCents),
+          own: was.own + (composed ? 0 : l.quantity),
+          parts: {
+            ...was.parts,
+            if (composed)
+              for (final p in made.parts)
+                p.itemId: (was.parts[p.itemId] ?? 0) + p.quantity.micro.toInt() / _micro,
+          },
+          unread: was.unread || made?.unread != null,
         );
       }
     }
@@ -214,6 +252,46 @@ class DemoItemKpiRepository implements ItemKpiRepository {
       for (final e in totals.entries)
         if (e.value.qty > 0) e.key: e.value.cost / e.value.qty,
     };
+  }
+
+  /// The same per unit of the stock, in which a component counts: unknown when
+  /// a bill it rests on names a unit that does not convert.
+  static Map<String, double> _partCosts(List<_ItemLine> lines) {
+    final totals = <String, ({double? qty, int cost})>{};
+    for (final l in lines) {
+      final t = totals[l.item] ?? (qty: 0, cost: 0);
+      totals[l.item] = (
+        qty: t.qty == null || l.stocked == null ? null : t.qty! + l.stocked!,
+        cost: t.cost + l.cost,
+      );
+    }
+    return {
+      for (final e in totals.entries)
+        if (e.value.qty case final qty? when qty > 0) e.key: e.value.cost / qty,
+    };
+  }
+
+  /// What all that was [sold] of [item] cost: its components, all of them or
+  /// none, and what was sold as itself at its own cost; null when unknown.
+  static double? _costOf(
+    String item,
+    _Sold sold,
+    Map<String, double> unitCost,
+    Map<String, double> partCost,
+  ) {
+    if (sold.unread) return null;
+    var cost = 0.0;
+    if (sold.own > 0) {
+      final own = unitCost[item];
+      if (own == null) return null;
+      cost += sold.own * own;
+    }
+    for (final e in sold.parts.entries) {
+      final each = partCost[e.key];
+      if (each == null) return null;
+      cost += e.value * each;
+    }
+    return cost;
   }
 
   /// The item lines of the months by item and supplier, the largest cost
@@ -239,23 +317,24 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     return Map.fromEntries(sorted);
   }
 
-  /// Each item sold: its units, net revenue and cost of sales (null when
-  /// never bought), the largest revenue first.
-  static List<({String item, double units, int net, int? cogs})> _products(
-    Map<String, ({double units, int net})> sold,
+  /// Each item sold: its units, net revenue, cost of one unit and cost of
+  /// sales (null when unknown), the largest revenue first.
+  static List<({String item, double units, int net, double? unitCost, int? cogs})>
+  _products(
+    Map<String, _Sold> sold,
     Map<String, double> unitCost,
+    Map<String, double> partCost,
   ) =>
       [
-        for (final e in sold.entries)
-          (
-            item: e.key,
-            units: e.value.units,
-            net: e.value.net,
-            cogs: switch (unitCost[e.key]) {
-              final c? => (e.value.units * c).round(),
-              null => null,
-            },
-          ),
+        for (final MapEntry(key: item, value: s) in sold.entries)
+          if (_costOf(item, s, unitCost, partCost) case final cost)
+            (
+              item: item,
+              units: s.units,
+              net: s.net,
+              unitCost: cost == null || s.units == 0 ? null : cost / s.units,
+              cogs: cost?.round(),
+            ),
       ]..sort((a, b) {
         final c = b.net.compareTo(a.net);
         return c != 0 ? c : a.item.compareTo(b.item);
@@ -318,8 +397,14 @@ typedef _ItemLine = ({
   String currency,
   bool inRange,
   double qty,
+  double? stocked,
   int cost,
 });
+
+/// What was sold of one item: its units and net revenue, how many left as
+/// themselves, and the components the others took. [unread] when a component's
+/// unit has no conversion any more.
+typedef _Sold = ({double units, int net, double own, Map<String, double> parts, bool unread});
 
 /// One supplier's items, units, cost and what they cost above the lowest
 /// offers.
