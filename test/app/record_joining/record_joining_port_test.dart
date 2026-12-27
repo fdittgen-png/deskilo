@@ -23,6 +23,10 @@ DemoJoinRecord record({String number = '1', Map<String, String> fields = const {
   worksHere: false,
 );
 
+/// Matches a call the server refused, where [says] holds for what it answered.
+Matcher refusedWith(bool Function(RecordJoinRefusal answer) says) =>
+    throwsA(predicate<Object>((e) => switch (recordJoinRefusalOf(e)) { final r? => says(r), null => false }));
+
 void main() {
   test('every reason and every kind of the migration is known here, and none besides', () {
     final sql = File('supabase/migrations/1441_records_join.sql').readAsStringSync();
@@ -63,7 +67,7 @@ void main() {
     )));
     await expectLater(
       SupabaseRecordJoinings(client).join('w', stays: 'a', goes: 'b', revision: 'r', requestId: 'q'),
-      throwsA(isA<RecordJoinRefused>().having((e) => e.reasons, 'reasons', ['vat_id', 'new_reason'])),
+      refusedWith((r) => r.reasons.join(' ') == 'vat_id new_reason'),
     );
   });
 
@@ -79,7 +83,7 @@ void main() {
     Future<RecordJoined> join(String revision) =>
         demo.join('w', stays: 'a', goes: 'b', revision: revision, requestId: 'q');
     city = 'Nice';
-    await expectLater(join(read.oneStays.revision), throwsA(isA<RecordJoinStale>()));
+    await expectLater(join(read.oneStays.revision), refusedWith((r) => r.stale));
     final fresh = (await demo.preview('w', one: 'a', other: 'b')).oneStays.revision;
     final done = await join(fresh);
     expect((await join(fresh)).id, done.id);
@@ -87,7 +91,7 @@ void main() {
     demo.usedSince[done.id] = ['session_entitlements'];
     await expectLater(
       demo.separate('w', joiningId: done.id, requestId: 's'),
-      throwsA(isA<RecordJoinUsed>().having((e) => e.used, 'used', ['session_entitlements'])),
+      refusedWith((r) => r.used.single == 'session_entitlements'),
     );
     demo.usedSince.clear();
     await demo.separate('w', joiningId: done.id, requestId: 's');

@@ -50,7 +50,8 @@ class DemoRecordJoinings implements RecordJoinings {
       numbers: {one: a.number, other: b.number},
       differs: {
         for (final key in {...a.fields.keys, ...b.fields.keys})
-          if ((a.fields[key] ?? '') != (b.fields[key] ?? '')) key: (one: a.fields[key] ?? '', other: b.fields[key] ?? ''),
+          if ((one: a.fields[key] ?? '', other: b.fields[key] ?? '') case final pair when pair.one != pair.other)
+            key: pair,
       },
       notShown: const [],
       oneStays: _way(workspaceId, stays: one, goes: other),
@@ -71,8 +72,8 @@ class DemoRecordJoinings implements RecordJoinings {
     // the same request asked twice is answered once
     if (_answers[requestId] case final done?) return done;
     final way = _way(workspaceId, stays: stays, goes: goes);
-    if (way.refused.isNotEmpty) throw RecordJoinRefused(way.refused);
-    if (way.revision != revision) throw const RecordJoinStale();
+    if (way.refused.isNotEmpty) throw recordJoinRefused(way.refused);
+    if (way.revision != revision) throw recordJoinStale();
     final id = 'joining-$requestId';
     (_open[workspaceId] ??= []).insert(0, (id: id, stays: stays, goes: goes, by: me, at: _now()));
     return _answers[requestId] = RecordJoined(id: id, stays: stays, goes: goes, effect: way.effect);
@@ -83,9 +84,9 @@ class DemoRecordJoinings implements RecordJoinings {
     guard?.call(workspaceId);
     if (_separations.contains(requestId)) return;
     final held = _open[workspaceId]?.where((j) => j.id == joiningId).firstOrNull;
-    if (held == null) throw const RecordJoinUsed(['separated']);
-    if (held.stays == me || held.goes == me) throw const RecordJoinRefused(['own_record']);
-    if (usedSince[joiningId] case final used? when used.isNotEmpty) throw RecordJoinUsed(used);
+    if (held == null) throw recordJoinUsed(const ['separated']);
+    if (held.stays == me || held.goes == me) throw recordJoinRefused(const ['own_record']);
+    if (usedSince[joiningId] case final used? when used.isNotEmpty) throw recordJoinUsed(used);
     _open[workspaceId]!.remove(held);
     _separations.add(requestId);
   }

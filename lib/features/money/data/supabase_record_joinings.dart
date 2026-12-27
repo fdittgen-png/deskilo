@@ -4,7 +4,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../../../core/parties/record_joining.dart';
@@ -95,25 +95,12 @@ class SupabaseRecordJoinings implements RecordJoinings {
     return {for (final row in rows) row['id'] as String: row['joined_into'] as String};
   }
 
-  /// Runs [body] and gives the three answers of the joining their type; any other failure passes through untouched.
+  /// Runs [body]; what fails is thrown as the failure the app knows, with the server's code and detail.
   static Future<T> _typed<T>(Future<T> Function() body) async {
     try {
       return await body();
-    } on PostgrestException catch (e, st) {
-      final Exception? refusal = switch (e.code) {
-        DkCode.dku22 => RecordJoinRefused(_named(e.details, 'reasons')),
-        DkCode.dku23 => const RecordJoinStale(),
-        DkCode.dku24 => RecordJoinUsed(_named(e.details, 'used')),
-        _ => null,
-      };
-      if (refusal == null) rethrow;
-      Error.throwWithStackTrace(refusal, st);
+    } catch (e, st) {
+      Error.throwWithStackTrace(appFailureFrom(e), st);
     }
-  }
-
-  /// The list [key] in the detail of a refusal; empty where the server gave none, and the page then speaks in general words.
-  static List<String> _named(Object? details, String key) {
-    final list = RegExp('"$key"\\s*:\\s*\\[([^\\]]*)\\]').firstMatch('$details')?[1] ?? '';
-    return [for (final name in RegExp('"([a-z_]+)"').allMatches(list)) name[1]!];
   }
 }

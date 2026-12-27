@@ -144,7 +144,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       (ref) => demoPickSpace(ref, buying).inbox,
     ),
     ...demoPurchasingOverrides(buying.home, spaces: buying, fixture: fixture),
-    recordJoiningsProvider.overrideWith((ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))),
+    recordJoiningsProvider
+        .overrideWith((ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))),
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))

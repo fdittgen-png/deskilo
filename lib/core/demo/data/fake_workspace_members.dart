@@ -160,6 +160,10 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
       ].where((m) => m.workspaceId == workspaceId).firstOrNull ??
       myMember.copyWith(workspaceId: workspaceId);
 
+  /// Whether [memberId] was a member here and left.
+  bool hasLeft(String memberId) =>
+      [myMember, ...otherMembers].any((m) => m.id == memberId && m.status == MemberStatus.exited);
+
   /// Whether [memberId] is a person the business has on record, active or paused; a kiosk is none.
   bool isOnRecord(String memberId) => [myMember, ...otherMembers].any(
     (m) =>

@@ -42,7 +42,6 @@ import 'demo_purchase_order_overrides.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_orders.dart' show demoCustomerOrders;
 import 'demo_space_quotes.dart';
-import 'demo_space_record_joinings.dart';
 import 'demo_spaces.dart';
 import 'demo_trade_city_commerce.dart';
 import 'demo_trade_city_space.dart';
@@ -589,5 +588,47 @@ _EmptySpaceStores _emptyBooks(
       valuations: FakeAssetValuationRepository(),
       commitments: FakeLeaseCommitmentRepository(),
     ),
+  );
+}
+
+/// The joinings of the space [key], over the same members, customers and invoices its pages show.
+/// What would move is not counted yet: no record of the Demo that can go has a pass or a coming class.
+DemoRecordJoinings demoSpaceRecordJoinings(
+  DemoFixture fixture,
+  DemoSpaceKey key,
+  FakeBillingCustomerRepository customers,
+) {
+  final space = fixture.space(key);
+  final functions = DemoMoneyFunctions(space.workspaces);
+  return DemoRecordJoinings(
+    me: space.workspaces.myMember.id,
+    // both rights are needed, so each is asked for by itself
+    guard: (id) {
+      functions
+        ..require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageBillingCustomers])
+        ..require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageMembers]);
+    },
+    recordOf: (workspaceId, id) {
+      final member = [space.workspaces.myMember, ...space.workspaces.otherMembers].where((m) => m.id == id).firstOrNull;
+      final party = customers.of(workspaceId).where((p) => p.subjectId == id).firstOrNull;
+      if (member == null && party == null) return null;
+      final d = party?.draft;
+      return (
+        number: member?.memberNumber ?? '',
+        fields: {
+          if (d != null) ...{
+            'first_name': d.firstName, 'last_name': d.lastName, 'company': d.company, 'street': d.street,
+            'postal_code': d.postalCode, 'city': d.city, 'country_code': d.countryCode, 'vat_id': d.vatId,
+            'legal_id': d.legalId, 'email': d.email, 'phone': d.phone,
+          },
+        },
+        moves: const {},
+        invoices: space.money.invoices.where((i) => i.memberId == id).length,
+        pastClasses: 0,
+        hasLogin: member?.userId.isNotEmpty ?? false,
+        isMember: member != null && !space.workspaces.hasLeft(id),
+        worksHere: false,
+      );
+    },
   );
 }

@@ -2,7 +2,12 @@
 //
 // Two records of one person or company that are joined into one: what the server says before it, the joining and taking it
 // back. The records are kept by members and customers together, so the values and the port stand here.
+import 'dart:convert';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
+import '../codes/dk_code.dart';
+import '../failure/app_failure.dart';
 
 /// The reasons against a joining this app has words for, as the server names them.
 const recordJoinReasons = {
@@ -138,23 +143,35 @@ class RecordJoined {
 /// A joining that holds: [goes] went into [stays], done by the member [by] at the moment [at].
 typedef RecordJoining = ({String id, String stays, String goes, String? by, DateTime at});
 
-/// The server refused a joining or its taking back, for [reasons].
-class RecordJoinRefused implements Exception {
-  const RecordJoinRefused(this.reasons);
+/// What the server answered instead of joining or separating: the [reasons] against it, that a record changed since it was
+/// read ([stale]: the preview is read again), or the tables of what was [used] since it moved, `separated` among them.
+typedef RecordJoinRefusal = ({List<String> reasons, bool stale, List<String> used});
 
-  final List<String> reasons;
-}
+/// The refusal of a joining as the server words it, for [reasons].
+Refusal recordJoinRefused(List<String> reasons) =>
+    Refusal(code: DkCode.dku22, details: jsonEncode({'reasons': reasons}));
 
-/// One of the records changed since it was read, or is being changed: the preview is read again.
-class RecordJoinStale implements Exception {
-  const RecordJoinStale();
-}
+/// The refusal of a joining whose records changed since they were read.
+Refusal recordJoinStale() => const Refusal(code: DkCode.dku23);
 
-/// A joining cannot be taken back: [used] names the tables with a row that moved and was used since, or says `separated`.
-class RecordJoinUsed implements Exception {
-  const RecordJoinUsed(this.used);
+/// The refusal of a separation after something that moved was [used].
+Refusal recordJoinUsed(List<String> used) => Refusal(code: DkCode.dku24, details: jsonEncode({'used': used}));
 
-  final List<String> used;
+/// Reads what [error] says about a joining; null for a failure that is no answer to it. A reason is kept as it came, also one
+/// this app does not know, and lists the server left out are empty: the page then speaks in general words.
+RecordJoinRefusal? recordJoinRefusalOf(Object error) {
+  if (error is! Refusal) return null;
+  List<String> named(String key) {
+    final list = RegExp('"$key"\\s*:\\s*\\[([^\\]]*)\\]').firstMatch(error.details ?? '')?[1] ?? '';
+    return [for (final name in RegExp('"([a-z_]+)"').allMatches(list)) name[1]!];
+  }
+
+  return switch (error.code) {
+    DkCode.dku22 => (reasons: named('reasons'), stale: false, used: const []),
+    DkCode.dku23 => (reasons: const [], stale: true, used: const []),
+    DkCode.dku24 => (reasons: const [], stale: false, used: named('used')),
+    _ => null,
+  };
 }
 
 /// Joining two records of one business and taking it back. The request id of a write is the same for every retry of it.
