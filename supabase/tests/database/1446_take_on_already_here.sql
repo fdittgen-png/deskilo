@@ -210,14 +210,19 @@ set local session_replication_role = origin;
 insert into public.members (id, workspace_id, status, origin) select pg_temp.u(10000 + n), pg_temp.u(102), 'customer', 'delegated' from generate_series(1, 3000) n;
 insert into public.billing_parties (member_id, workspace_id, first_name, last_name, email, country_code)
 select pg_temp.u(10000 + n), pg_temp.u(102), 'Load' || md5(n::text), 'Ed' || n, 'loaded' || n || '@example.test', 'FR' from generate_series(1, 3000) n;
-create function pg_temp.records_read(p_sql text, p_user int) returns bigint language plpgsql as $f$
-declare v_before bigint; begin
-  select sum(coalesce(seq_tup_read, 0) + coalesce(idx_tup_fetch, 0)) into v_before from pg_stat_xact_user_tables where relname in ('billing_parties', 'members');
-  perform set_config('marks.answer', pg_temp.run_as(p_user, p_sql), true);
-  return (select sum(coalesce(seq_tup_read, 0) + coalesce(idx_tup_fetch, 0)) from pg_stat_xact_user_tables where relname in ('billing_parties', 'members')) - v_before;
+-- Measured is what the comparison asks: the records of customers it reads, and the two indexes of the compared keys. The members
+-- are read by the checks of who asks too, in whichever way the planner likes at that moment.
+create function pg_temp.asked_of(p_index text) returns bigint language sql as $f$ select coalesce(pg_stat_get_xact_numscans(p_index::regclass), 0) $f$;
+create function pg_temp.records_read() returns text language plpgsql as $f$
+declare v_before bigint; v_customers bigint := pg_temp.asked_of('public.billing_parties_compared_idx'); v_names bigint := pg_temp.asked_of('public.members_shown_name_idx'); v_read bigint; begin
+  select coalesce(seq_tup_read, 0) + coalesce(idx_tup_fetch, 0) into v_before from pg_stat_xact_user_tables where relname = 'billing_parties';
+  perform set_config('marks.answer', public.same_person_hits(pg_temp.u(102), '{"first_name": "L", "last_name": "E", "email": "loaded77@example.test"}', null, null,
+    '{"people": true, "detail": true, "customers": true, "contacts": true, "personal": true, "members": true, "services": true, "suppliers": true, "supplier_contacts": true}') #>> '{hits,0,name}', true);
+  select coalesce(seq_tup_read, 0) + coalesce(idx_tup_fetch, 0) - v_before into v_read from pg_stat_xact_user_tables where relname = 'billing_parties';
+  return concat(case when v_read < 100 then 'a handful' else v_read::text end, ', customers by key ', pg_temp.asked_of('public.billing_parties_compared_idx') > v_customers,
+    ', names by key ', pg_temp.asked_of('public.members_shown_name_idx') > v_names);
 end $f$;
-select cmp_ok(pg_temp.records_read(format($q$select x #>> '{hits,0,name}' from public.same_person_v1(%L, '{"first_name": "L", "last_name": "E", "email": "loaded77@example.test"}') x$q$, pg_temp.u(102)), 5),
-  '<', 100::bigint, 'one question to 3,000 records nobody analyzed reads a handful of them');
+select is(pg_temp.records_read(), 'a handful, customers by key t, names by key t', 'one question to 3,000 records nobody analyzed asks the indexes and reads a handful of them');
 select is(current_setting('marks.answer'), 'Load' || md5('77') || ' Ed77', 'and finds the one it asks for');
 
 select * from finish();
