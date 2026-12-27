@@ -25,7 +25,7 @@ declare
   v_new text := regexp_replace(v_def, $p$'project_create'(::text)?$p$, $n$'project_create'\1, 'request_member_status_change'\1$n$);
 begin
   if v_new is null or v_new = v_def then
-    raise exception '1447: the list of the kept commands is not found' using errcode = 'P0001';
+    raise exception '1448: the list of the kept commands is not found' using errcode = 'P0001';
   end if;
   alter table public.command_request drop constraint command_request_command_check;
   execute 'alter table public.command_request add constraint command_request_command_check ' || v_new;
@@ -189,4 +189,4 @@ create trigger events_subject_left before update of status on public.events
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1447);
+select public.set_deskilo_schema_version(1448);
