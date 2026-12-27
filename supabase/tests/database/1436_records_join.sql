@@ -2,7 +2,7 @@
 -- Two records of one person or company are joined (1436): the invoices of before stay as they are, the statement adds up over
 -- both, what lies ahead moves, every reason against it is said at once, and the joining is taken back until something is used.
 begin;
-select plan(80);
+select plan(91);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001436' || lpad(n::text, 4, '0'))::uuid;
@@ -124,6 +124,21 @@ select is((select count(*)::int from before b join public.invoices i on i.id = b
 select is((select count(*)::int from le_before b join public.ledger_entries l on l.id = b.id and to_jsonb(l) = b.j), 1, 'and so are the entries');
 select is(pg_temp.due(301), 10000::bigint, 'the statement adds up over both: 50 and 70 less the credit of 20');
 select is((select count(*) - count(distinct item_id) from public.customer_statement_items(pg_temp.u(101), pg_temp.u(301), 'infinity')), 0::bigint, 'each amount once');
+-- the readers of money
+create function pg_temp.account(n int) returns jsonb language sql as $$
+  select pg_temp.q(1, format('select public.member_account(%L)', pg_temp.u(n)));
+$$;
+create function pg_temp.pay_id() returns uuid language sql as $$ select id from le_before $$;
+create function pg_temp.inv(p_no text) returns uuid language sql as $$ select id from public.invoices where number = p_no and workspace_id = pg_temp.u(101) $$;
+select is(pg_temp.account(301) - 'open_invoices', '{"credit_cents": 2000, "open_total_cents": 12000, "refunds_due_cents": 0, "net_position_cents": -10000}'::jsonb, 'the account holds what both have open and the credit of the other');
+select is((select string_agg(x ->> 'number', ',' order by x ->> 'number') from jsonb_array_elements(pg_temp.account(301) -> 'open_invoices') x), 'J-1,J-2', 'each invoice once, by its own number');
+create temp table period as select pg_temp.q(1, format('select public.customer_statement_period_v1(%L, %L, current_date - 30, current_date + 1)', pg_temp.u(101), pg_temp.u(301))) -> 'currencies' -> 0 as j;
+select is((select jsonb_build_array(j -> 'opening_cents', j -> 'closing_cents', (select jsonb_agg(m -> 'what' order by m ->> 'what') from jsonb_array_elements(j -> 'movements') m)) from period), '[0, 10000, ["invoice", "invoice", "payment"]]'::jsonb, 'the statement for a period adds up over both, a line for each document at the moment it was made');
+select is((select string_agg(distinct r.member_id::text, ',') from public.business_receivable_rows(pg_temp.u(101)) r where r.number in ('J-1', 'J-2')), pg_temp.u(301)::text, 'what is open here is listed under the record that stays');
+select is(jsonb_array_length(pg_temp.q(1, format('select public.payment_invoice_capacity_v1(%L, %L)', pg_temp.u(101), pg_temp.pay_id()))), 2, 'a payment of one is offered the invoices of both');
+select is(pg_temp.q(1, format('select to_jsonb(1) from (select public.match_invoice(%L, %L, ''under_accepted'', ''over both'')) x', pg_temp.inv('J-1'), pg_temp.pay_id())) ->> 'said', null, 'the payment of the record that went settles an invoice of the one that stays');
+select is(pg_temp.account(301) - 'open_invoices', '{"credit_cents": 0, "open_total_cents": 10000, "refunds_due_cents": 0, "net_position_cents": -10000}'::jsonb, 'the credit is used and the invoice is smaller by it');
+select is(pg_temp.due(301), 10000::bigint, 'and the statement says the same');
 select is((select string_agg(name, ',' order by name collate "C") from public.customer_contacts where member_id = pg_temp.u(301)), 'Lea,Paul', 'the contact moved, the one both have did not');
 select is((select count(*)::int from public.customer_contacts where member_id = pg_temp.u(301) and preferred), 1, 'the record that stays keeps its preferred contact');
 select is((select subject_member_id from public.standalone_invoice_drafts where id = pg_temp.u(404)), pg_temp.u(301), 'the draft moved');
@@ -215,6 +230,10 @@ create temp table j2 as select pg_temp.q(1, format('select public.records_join_v
 select is((select j ->> 'goes' from j2), pg_temp.u(302)::text, 'then the customer into the member');
 select is((select count(*)::int from public.billing_access_grants where financial_subject_id = pg_temp.u(302) and revoked_at is null), 0, 'an access to the invoices of the record that goes ended');
 select is(public.member_record_kept(pg_temp.u(308)), pg_temp.u(203), 'the chain leads to the member');
+select is((select string_agg(concat_ws(' ', x ->> 'number', x ->> 'access', x ->> 'financial_subject_id'), ',') from jsonb_array_elements(pg_temp.q(3, 'select public.my_finance_overview_v2()') -> 'invoices') x),
+          'J-2 member ' || pg_temp.u(203), 'the person finds the invoice of the joined record among their own');
+select ok(pg_temp.q(3, format('select to_jsonb(public.may_view_invoice(%L))', pg_temp.inv('J-2'))) = 'true', 'and may open it');
+select is(pg_temp.q(3, format('select to_jsonb(public.check_payment_claim(%L, %L, array[%L::uuid], null, ''EUR'')::text)', pg_temp.u(101), pg_temp.u(203), pg_temp.inv('J-2'))) ->> 'code', null, 'and may pay it');
 create temp table mine as select pg_temp.q(3, format('select public.export_my_data(%L)', pg_temp.u(101))) as j;
 select is((select jsonb_array_length(jsonb_path_query_array(j, '$.invoices[*].number')) from mine), 1, 'the export of the person holds the invoice of the joined record');
 select is(pg_temp.q(1, format('select to_jsonb(public.record_rights_request(%L, %L, ''access'', ''x'', now()))', pg_temp.u(101), pg_temp.u(308))) ->> 'code', null, 'a request about a joined record is taken');

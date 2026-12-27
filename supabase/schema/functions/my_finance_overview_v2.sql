@@ -23,7 +23,7 @@ begin
   mine as (
     select i.id, i.workspace_id, w.name as workspace_name, w.timezone as workspace_timezone,
            -- #4164 -- whose debt it is, and how this account reaches it.
-           i.member_id as financial_subject_id, i.credit_of_invoice_id is not null as credits_invoice,
+           mem.id as financial_subject_id, i.credit_of_invoice_id is not null as credits_invoice,
            case when mem.user_id = auth.uid() then 'member' else 'billing_grant' end as access,
            -- #4950 -- whose debt a row read through a grant is, as the seller names the debtor.
            case when mem.user_id = auth.uid() then null
@@ -83,7 +83,7 @@ begin
            (select count(*) from public.invoice_reminders r where r.invoice_id = i.id) as reminder_count,
            (select max(r.sent_at) from public.invoice_reminders r where r.invoice_id = i.id) as last_reminder_at
       from public.invoices i
-      join public.members mem on mem.id = i.member_id
+      join public.members mem on mem.id = public.member_record_kept(i.member_id)
       join public.workspaces w on w.id = i.workspace_id
       left join lateral (
         select x.* from public.invoice_matches x
@@ -92,7 +92,7 @@ begin
       cross join lateral (select public.invoice_payment_received(i.id) as received) pr
       left join lateral (
         select pi.* from public.payment_intents pi
-         where pi.workspace_id = i.workspace_id and pi.member_id = i.member_id
+         where pi.workspace_id = i.workspace_id and pi.member_id = any (public.member_records(mem.id))
            and i.id = any (pi.claimed_invoice_ids)
            and public.payment_intent_claim_open(pi)
          order by pi.created_at desc, pi.id
@@ -100,14 +100,14 @@ begin
       ) oc on true
       left join lateral (
         select pi.* from public.payment_intents pi
-         where pi.workspace_id = i.workspace_id and pi.member_id = i.member_id
+         where pi.workspace_id = i.workspace_id and pi.member_id = any (public.member_records(mem.id))
            and i.id = any (pi.claimed_invoice_ids)
          order by pi.created_at desc, pi.id
          limit 1
       ) latest_payment on true
       left join lateral (
         select e.id from public.events e
-         where e.workspace_id = i.workspace_id and e.subject_member_id = i.member_id
+         where e.workspace_id = i.workspace_id and e.subject_member_id = any (public.member_records(mem.id))
            and e.type = 'payment' and e.status = 'pending'
            and jsonb_typeof(e.payload -> 'claim') = 'array'
            and e.payload -> 'claim' @> jsonb_build_array(jsonb_build_object('invoice_id', i.id))

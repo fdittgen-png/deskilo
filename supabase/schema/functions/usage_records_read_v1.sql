@@ -26,7 +26,7 @@ begin
     from public.usage_records u
    where u.workspace_id = p_workspace_id
      and u.period = p_period
-     and (p_member_id is null or u.member_id = p_member_id)
+     and (p_member_id is null or u.member_id = any (public.member_records(p_member_id)))
      and (u.member_id = v_me.id or public.may_view_member_finances(u.member_id));
 
   select coalesce(w.timezone, 'UTC') into v_tz from public.workspaces w where w.id = p_workspace_id;
@@ -40,7 +40,7 @@ begin
      and r.ends_at < now()
      and r.status in ('reserved', 'checked_in', 'completed')
      and to_char(r.starts_at at time zone v_tz, 'YYYY-MM') = p_period
-     and (p_member_id is null or r.member_id = p_member_id)
+     and (p_member_id is null or r.member_id = any (public.member_records(p_member_id)))
      and (r.member_id = v_me.id or public.may_view_member_finances(r.member_id))
      and not exists (select 1 from public.usage_records u where u.reservation_id = r.id);
 

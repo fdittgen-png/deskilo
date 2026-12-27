@@ -475,15 +475,473 @@ grant execute on function public.records_join_v1(uuid, uuid, uuid, text, uuid) t
 -- The statement and the open amounts of a record hold those of every record joined into it, each document once.
 select pg_temp.patch('public.customer_statement_items(uuid,uuid,timestamptz)', 'array[p_member_id]', 'public.member_records(p_member_id)');
 
--- The record that stands for [p_member]: the one it was joined into, to the end of the chain, or itself.
+-- The record that stands for [p_member]: the one it was joined into, to the end of the chain, or itself. Asked for every invoice
+-- of a business, so a record of its own is answered with one look.
 create or replace function public.member_record_kept(p_member uuid)
 returns uuid language sql stable security definer set search_path = public as $fn$
-  with recursive r as (
-    select m.id, m.joined_into from public.members m where m.id = p_member
-    union select m.id, m.joined_into from r join public.members m on m.id = r.joined_into)
-  select id from r where joined_into is null
+  select case when m.joined_into is null then m.id else (
+           with recursive r as (
+             select m.id as id, m.joined_into as next
+             union select n.id, n.joined_into from r join public.members n on n.id = r.next)
+           select r.id from r where r.next is null) end
+    from public.members m where m.id = p_member
 $fn$;
 revoke execute on function public.member_record_kept(uuid) from public, anon, authenticated;
+
+-- Whether two records stand for the same person or company.
+create or replace function public.member_same_person(p_one uuid, p_other uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select p_one = p_other or public.member_record_kept(p_one) = public.member_record_kept(p_other)
+$fn$;
+revoke execute on function public.member_same_person(uuid, uuid) from public, anon, authenticated;
+
+-- Whether a payment of [p_payer] may name an invoice of [p_owner]: their own, or one of a record joined with theirs that the caller
+-- reads. An access somebody was given to one record's invoices pays for that record alone.
+create or replace function public.member_pays_for(p_payer uuid, p_owner uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select p_payer = p_owner or (public.member_same_person(p_payer, p_owner) and public.may_view_member_finances(p_owner))
+$fn$;
+revoke execute on function public.member_pays_for(uuid, uuid) from public, anon, authenticated;
+
+-- Has [p_function] read every record of the person where it read one: [p_old] stands there [p_times] times.
+create or replace function pg_temp.patch_all(p_function regprocedure, p_old text, p_new text, p_times int)
+returns void language plpgsql as $fn$
+declare
+  v_def text := pg_get_functiondef(p_function);
+begin
+  if (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old) <> p_times then
+    raise exception 'anchor found % times in %', (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old), p_function using errcode = 'XX000';
+  end if;
+  execute replace(v_def, p_old, p_new);
+end;
+$fn$;
+-- Readers of money answer for the person: each amount is read from its own document once, whichever record it was written with.
+-- What is worked out for one month of one membership stays with one row (member_statement, invoice_lines_for, create_invoice,
+-- preview_invoices_v1): the invoice of that month is written from it.
+
+-- the person behind the record that stays reads what was joined into it
+select pg_temp.patch('public.may_view_member_finances(uuid)', '(m.user_id = auth.uid()',
+  '(m.user_id = auth.uid()
+            or (m.joined_into is not null and exists (select 1 from public.members k
+                                                       where k.id = public.member_record_kept(m.id) and k.user_id = auth.uid()))');
+select pg_temp.patch('public.my_finance_subjects()', 'select m.id from public.members m where', 'select unnest(public.member_records(m.id)) from public.members m where');
+select pg_temp.patch_all('public.customer_statement_period_v1(uuid,uuid,date,date)', 'i.member_id = p_member_id', 'i.member_id = any (public.member_records(p_member_id))', 3);
+select pg_temp.patch('public.customer_statement_period_v1(uuid,uuid,date,date)', 'le.member_id = p_member_id', 'le.member_id = any (public.member_records(p_member_id))');
+select pg_temp.patch('public.customer_statement_period_v1(uuid,uuid,date,date)', 'cm.from_member_id = p_member_id', 'cm.from_member_id = any (public.member_records(p_member_id))');
+select pg_temp.patch_all('public.customer_statement_moves(uuid,uuid,jsonb,jsonb,timestamptz,text)', 'public.invoice_member_matches_at(p_workspace_id, p_member_id,', 'public.invoice_members_matches_at(p_workspace_id, public.member_records(p_member_id),', 2);
+select pg_temp.patch('public.customer_statement_moves(uuid,uuid,jsonb,jsonb,timestamptz,text)', 'public.invoice_member_match_payments_at(p_workspace_id, p_member_id,', 'public.invoice_members_match_payments_at(p_workspace_id, public.member_records(p_member_id),');
+-- the invoice of a month took the credits of its own record only
+select pg_temp.patch('public.customer_statement_moves(uuid,uuid,jsonb,jsonb,timestamptz,text)', 'x.member_id = p_member_id', 'x.member_id = le.member_id');
+select pg_temp.patch('public.member_account(uuid)', $a$'legacy' and i.member_id = p_member_id$a$, $a$'legacy' and i.member_id = le.member_id$a$);
+select pg_temp.patch('public.member_account(uuid)', 'where le.member_id = p_member_id', 'where le.member_id = any (public.member_records(p_member_id))');
+select pg_temp.patch_all('public.member_account(uuid)', 'where i.member_id = p_member_id', 'where i.member_id = any (public.member_records(p_member_id))', 2);
+select pg_temp.patch('public.usage_records_for(uuid,text,uuid)', 'u.member_id = p_member_id', 'u.member_id = any (public.member_records(p_member_id))');
+select pg_temp.patch('public.usage_records_read_v1(uuid,text,uuid)', 'u.member_id = p_member_id', 'u.member_id = any (public.member_records(p_member_id))');
+select pg_temp.patch('public.usage_records_read_v1(uuid,text,uuid)', 'r.member_id = p_member_id', 'r.member_id = any (public.member_records(p_member_id))');
+select pg_temp.patch('public.same_person_v1(uuid,jsonb,text,uuid)', 'i.member_id = p.id', 'i.member_id = any (public.member_records(p.id))');
+-- lists and rankings over all customers: the record that went has no line of its own
+select pg_temp.patch('public.business_receivable_rows(uuid)', 'i.member_id, i.member_name, i.currency', 'public.member_record_kept(i.member_id) as member_id, i.member_name, i.currency');
+select pg_temp.patch_all('public.kpi_customer_quality(uuid,text,text)', 'select i.member_id, sum(', 'select public.member_record_kept(i.member_id) as member_id, sum(', 2);
+select pg_temp.patch('public.kpi_customer_quality(uuid,text,text)', 'select distinct on (i.member_id) i.member_id, i.member_name as name', 'select distinct on (public.member_record_kept(i.member_id)) public.member_record_kept(i.member_id) as member_id, i.member_name as name');
+select pg_temp.patch('public.kpi_customer_quality(uuid,text,text)', 'order by i.member_id, i.issued_at desc', 'order by 1, i.issued_at desc');
+-- a person's own overview: an invoice of the joined record is paid by the one that stays
+select pg_temp.patch('public.my_finance_overview_v2()', 'i.member_id as financial_subject_id', 'mem.id as financial_subject_id');
+select pg_temp.patch('public.my_finance_overview_v2()', 'join public.members mem on mem.id = i.member_id
+      join public.workspaces w on w.id = i.workspace_id
+      left join lateral', 'join public.members mem on mem.id = public.member_record_kept(i.member_id)
+      join public.workspaces w on w.id = i.workspace_id
+      left join lateral');
+select pg_temp.patch_all('public.my_finance_overview_v2()', 'pi.member_id = i.member_id', 'pi.member_id = any (public.member_records(mem.id))', 2);
+select pg_temp.patch('public.my_finance_overview_v2()', 'e.subject_member_id = i.member_id', 'e.subject_member_id = any (public.member_records(mem.id))');
+select pg_temp.patch('public.invoice_payment_received(uuid)', 'pi.member_id = i.member_id', 'pi.member_id = any (public.member_records(public.member_record_kept(i.member_id)))');
+
+-- A payment or credit of one record settles an invoice of the other.
+select pg_temp.patch('public.payment_invoice_capacity_v1(uuid,uuid)', 'i.member_id = v_payment.member_id', 'i.member_id = any (public.member_records(public.member_record_kept(v_payment.member_id)))');
+select pg_temp.patch('public.match_invoice_part(members,uuid,uuid,text,text,integer,uuid)', 'and member_id = v_invoice.member_id', 'and public.member_same_person(member_id, v_invoice.member_id)');
+select pg_temp.patch('public.match_invoice_part(members,uuid,uuid,text,text,integer,uuid)', $a$'legacy' and i.member_id = v_invoice.member_id$a$, $a$'legacy' and i.member_id = v_payment.member_id$a$);
+select pg_temp.patch('public.check_standalone_payment_claim(uuid,uuid,uuid[],text)', 'i.member_id = p_subject', 'public.member_pays_for(p_subject, i.member_id)');
+select pg_temp.patch('public.open_payment_intent(uuid,uuid,text,text,integer,text,uuid,uuid[])', 'i.member_id = p_member_id', 'public.member_pays_for(p_member_id, i.member_id)');
+select pg_temp.patch('public.open_standalone_payment_intent_v1(uuid,uuid,text,integer,text,uuid,uuid[])', 'i.member_id = p_financial_subject_id', 'public.member_pays_for(p_financial_subject_id, i.member_id)');
+-- who may name the invoices was asked when the payment was opened
+select pg_temp.patch_all('public.hand_payment_intent(uuid)', 'i.member_id = v_intent.member_id', 'public.member_same_person(i.member_id, v_intent.member_id)', 2);
+-- a movement of the bank: one customer where the invoices are of one person, and what is written new names the record that stays
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'v_whole and v_invoice.member_id <> v_member', 'v_whole and not public.member_same_person(v_invoice.member_id, v_member)');
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'count(distinct i.member_id)', 'count(distinct public.member_record_kept(i.member_id))');
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'select member_id into v_member from public.invoices', 'select public.member_record_kept(member_id) into v_member from public.invoices');
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'select i.member_id, sum(', 'select public.member_record_kept(i.member_id) as member_id, sum(');
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'group by i.member_id order by min(n)', 'group by 1 order by min(n)');
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'le.member_id = v_who.member_id', 'le.member_id = any (public.member_records(v_who.member_id))');
+select pg_temp.patch('public.allocate_bank_line_v1(uuid,jsonb,text,uuid)', 'i.member_id = v_who.member_id', 'i.member_id = any (public.member_records(v_who.member_id))');
+-- Whether a payment may name these invoices of the person who pays.
+-- restates 0797, 0820 and 0901 (check_payment_claim): 1 of 60 lines change
+create or replace function public.check_payment_claim(p_workspace uuid, p_member uuid, p_ids uuid[], p_period text, p_currency text)
+ RETURNS void
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+declare
+  v_months text;
+  v_bad text;
+begin
+  if coalesce(cardinality(p_ids), 0) = 0 then
+    raise exception 'a payment of invoices names at least one invoice' using errcode = 'DKC01';
+  end if;
+  -- One answer for another member's invoice, an unknown id and another
+  -- business's invoice, before anything about them is read back.
+  if exists (select 1 from unnest(p_ids) x
+              where not exists (select 1 from public.invoices i
+                                 where i.id = x and i.workspace_id = p_workspace
+                                   and public.member_pays_for(p_member, i.member_id))) then
+    raise exception 'an invoice of this payment is not one of yours to pay' using errcode = 'DKC02';
+  end if;
+  if exists (select 1 from public.invoices i
+              where i.id = any (p_ids) and i.source = 'standalone') then
+    raise exception 'monthly and standalone invoices are paid separately: pay the standalone ones on their own'
+      using errcode = 'DKC14';
+  end if;
+  select string_agg(distinct i.period, ', ' order by i.period) into v_months
+    from public.invoices i where i.id = any (p_ids);
+  if (select count(distinct i.period) from public.invoices i where i.id = any (p_ids)) > 1 then
+    raise exception 'a payment settles invoices of one month: this selection spans %', v_months using errcode = 'DKC03';
+  end if;
+  if p_period is not null and p_period <> v_months then
+    raise exception 'these invoices are of %, not of %', v_months, p_period using errcode = 'DKC04';
+  end if;
+  -- Every invoice in the payment's currency (so all in one), as
+  -- apply_payment_to_invoices refuses another (0718).
+  select string_agg(i.number || ' (' || i.currency || ')', ', ' order by i.number) into v_bad
+    from public.invoices i
+   where i.id = any (p_ids) and upper(i.currency) <> upper(p_currency);
+  if v_bad is not null then
+    raise exception 'a payment in % settles invoices in %: not %', p_currency, p_currency, v_bad
+      using errcode = 'DKC11';
+  end if;
+  -- The rule match_invoice_part refuses by: what a claim names, its
+  -- settlement can take.
+  select string_agg(i.number, ', ' order by i.number) into v_bad
+    from public.invoices i
+   where i.id = any (p_ids) and public.invoice_match_blocker(i.id) is not null;
+  if v_bad is not null then
+    raise exception '% cannot take a payment now', v_bad using errcode = 'DKC05';
+  end if;
+  select string_agg(format('%s is already in %s', i.number, o.reason), '; ' order by i.number) into v_bad
+    from public.open_claim_invoices(p_workspace) o
+    join public.invoices i on i.id = o.invoice_id
+   where o.invoice_id = any (p_ids);
+  if v_bad is not null then
+    raise exception '%', v_bad using errcode = 'DKC06';
+  end if;
+end;
+$fn$;
+
+-- A payment somebody declares, with the invoices it is for.
+-- restates 0861, 1248 and 1310 (record_payment): 1 of 106 lines change
+create or replace function public.record_payment(p_workspace_id uuid, p_member_id uuid, p_amount_cents integer, p_note text DEFAULT ''::text, p_method text DEFAULT ''::text, p_paid_on date DEFAULT NULL::date, p_period text DEFAULT NULL::text, p_invoice_ids uuid[] DEFAULT NULL::uuid[], p_request_id uuid DEFAULT NULL::uuid)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+declare
+  v_actor public.members;
+  v_event_id uuid;
+  v_today date := public.workspace_today(p_workspace_id);
+  v_paid_on date := coalesce(p_paid_on, v_today);
+  v_period text := coalesce(p_period, to_char(v_today, 'YYYY-MM'));
+  v_claim uuid[];
+  v_due bigint;
+  v_payload jsonb;
+  v_currency text;
+  v_digest text;
+  v_first public.events;
+begin
+  select * into v_actor from public.members
+    where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';
+  if v_actor.id is null then raise exception 'not an active member' using errcode = 'P0001'; end if;
+  if p_amount_cents <= 0 then raise exception 'amount must be positive' using errcode = 'P0001'; end if;
+  -- #2137 -- or whoever holds issueInvoices, through a role.
+  if v_actor.id <> p_member_id and not (v_actor.is_admin or v_actor.is_owner
+       or public.has_permission(p_workspace_id, 'issueInvoices')) then
+    raise exception 'only admins record payments for others' using errcode = 'P0001';
+  end if;
+  -- The method is a word of the governed list (payment_method_ids, the app's PaymentMethod words); '' or none: not
+  -- said (an older app's). The length is checked first, as it always was; the list after a repeated request, which
+  -- answers the declaration it made.
+  if p_method is not null and length(p_method) > 32 then raise exception 'method too long' using errcode = 'P0001'; end if;
+  -- A request id names one confirmation: a repeat after a lost answer is the first declaration,
+  -- answered before any other rule reads the invoices it names.
+  if p_invoice_ids is not null then
+    v_claim := array(select distinct x from unnest(p_invoice_ids) x where x is not null order by 1);
+  end if;
+  if p_request_id is not null then
+    -- one JSON array: a NULL stays JSON null and a '|' is escaped, so no two different requests share a digest
+    v_digest := md5(jsonb_build_array(p_member_id, p_amount_cents, p_note, p_method, p_paid_on, p_period, v_claim)::text);
+    perform pg_advisory_xact_lock(hashtextextended(p_workspace_id::text || ':' || v_actor.id::text || ':' || p_request_id::text, 0));
+    select * into v_first from public.events e
+     where e.workspace_id = p_workspace_id and e.type = 'payment' and e.actor_member_id = v_actor.id
+       and e.payload ->> 'request_id' = p_request_id::text;
+    if v_first.id is not null then
+      if v_first.payload ->> 'request_digest' is distinct from v_digest then
+        raise exception 'this request id was used for another payment' using errcode = 'DKC15';
+      end if;
+      return v_first.id;
+    end if;
+  end if;
+  if coalesce(p_method, '') <> '' and not (p_method = any (public.payment_method_ids())) then
+    raise exception 'unknown payment method' using errcode = 'P0001';
+  end if;
+  -- #3556 — a claim is of one month: the payment's period is theirs.
+  if p_invoice_ids is not null then
+    -- One open claim per invoice: locked by id before the check (DKC06),
+    -- only this member's invoices of this business: nobody waits on, or
+    -- holds, another's rows.
+    perform 1 from public.invoices i
+     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and public.member_pays_for(p_member_id, i.member_id)
+     order by i.id for update;
+    -- #3556 — the payment's currency, as it stands at declaration: the
+    -- approval applies by this one.
+    select upper(w.currency_code) into v_currency from public.workspaces w where w.id = p_workspace_id;
+    perform public.check_payment_claim(p_workspace_id, p_member_id, v_claim, p_period, v_currency);
+    select min(i.period) into v_period from public.invoices i where i.id = any (v_claim);
+    select sum(public.invoice_still_due_cents(x)) into v_due from unnest(v_claim) x;
+    if p_amount_cents <> v_due then
+      raise exception 'a payment of these invoices is what they still owe (% in minor units), not %', v_due, p_amount_cents
+        using errcode = 'DKC07';
+    end if;
+  end if;
+  if v_period !~ '^[0-9]{4}-[0-9]{2}$' then raise exception 'invalid period' using errcode = 'P0001'; end if;
+  -- Money cannot have moved after the business's own today.
+  if v_paid_on > v_today then
+    raise exception 'payment date is in the future' using errcode = 'P0001';
+  end if;
+  v_payload := jsonb_build_object(
+      'amount_cents', p_amount_cents,
+      'note', p_note,
+      'method', p_method,
+      'paid_on', v_paid_on,
+      'period', v_period);
+  if p_request_id is not null then
+    v_payload := v_payload || jsonb_build_object('request_id', p_request_id, 'request_digest', v_digest);
+  end if;
+  if v_claim is not null then
+    -- What the owner reads when deciding: each claimed invoice by number.
+    v_payload := v_payload || jsonb_build_object('currency', v_currency, 'claim', (
+      select jsonb_agg(jsonb_build_object('invoice_id', i.id, 'number', i.number)
+                       order by i.issued_at nulls last, i.number)
+        from public.invoices i where i.id = any (v_claim)));
+  end if;
+  insert into public.events
+    (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+  values (
+    p_workspace_id, 'payment', 'submitted', v_actor.id, p_member_id,
+    v_payload,
+    'pending'
+  ) returning id into v_event_id;
+  -- confirmed at once for a person without a login, unless somebody else has to decide it
+  perform public.settle_recorded_event(v_event_id);
+  return v_event_id;
+end;
+$fn$;
+
+-- A payment declared for standalone invoices.
+-- restates 1042, 1248 and 1310 (record_standalone_payment_v1): 1 of 114 lines change
+create or replace function public.record_standalone_payment_v1(p_workspace_id uuid, p_financial_subject_id uuid, p_amount_cents integer, p_note text, p_method text, p_paid_on date, p_invoice_ids uuid[], p_request_id uuid)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+declare
+  v_actor public.members;
+  v_event_id uuid;
+  v_today date := public.workspace_today(p_workspace_id);
+  v_paid_on date := coalesce(p_paid_on, v_today);
+  v_claim uuid[];
+  v_due bigint;
+  v_payload jsonb;
+  v_currency text;
+  v_digest text;
+  v_first public.events;
+  v_grant uuid;
+  v_actor_id uuid;
+begin
+  select * into v_actor from public.members
+    where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';
+  -- #4165 -- a billing-access grant holder (0910) declares a payment of their subject's invoices without being a
+  -- member: the event's actor is then the subject itself, and the payload names the grant that declared it.
+  if p_financial_subject_id is distinct from v_actor.id then
+    select g.id into v_grant from public.billing_access_grants g
+     where g.workspace_id = p_workspace_id and g.financial_subject_id = p_financial_subject_id
+       and g.principal_user_id = auth.uid() and g.revoked_at is null and auth.uid() is not null;
+  end if;
+  if v_actor.id is null and v_grant is null then
+    perform public.refuse('DKC02', jsonb_build_object('reason', 'not_your_subject'), 'not an active member');
+  end if;
+  if p_amount_cents is null or p_amount_cents <= 0 then
+    perform public.refuse('DKC07', jsonb_build_object('reason', 'not_positive'), 'amount must be positive');
+  end if;
+  if p_financial_subject_id is distinct from v_actor.id and v_grant is null and not (v_actor.is_admin or v_actor.is_owner
+       or public.has_permission(p_workspace_id, 'issueInvoices')) then
+    perform public.refuse('DKC02', jsonb_build_object('reason', 'not_your_subject'), 'only admins record payments for others');
+  end if;
+  v_actor_id := case when v_grant is not null then p_financial_subject_id else v_actor.id end;
+  if not exists (select 1 from public.members m
+                  where m.id = p_financial_subject_id and m.workspace_id = p_workspace_id) then
+    raise exception 'an invoice of this payment is not one of yours to pay' using errcode = 'DKC02';
+  end if;
+  if p_method is not null and length(p_method) > 32 then
+    perform public.refuse('DKC17', jsonb_build_object('reason', 'method_too_long'), 'method too long');
+  end if;
+  if p_request_id is null then
+    perform public.refuse('DKC17', jsonb_build_object('reason', 'request_id_missing'), 'a standalone payment names its request id');
+  end if;
+  if coalesce(cardinality(p_invoice_ids), 0) > 0 then
+    v_claim := array(select distinct x from unnest(p_invoice_ids) x where x is not null order by 1);
+  end if;
+  -- One request id, one declaration, as record_payment: the 'standalone' tag keeps its digest apart from a monthly one.
+  v_digest := md5(jsonb_build_array('standalone', p_financial_subject_id, p_amount_cents, p_note, p_method, p_paid_on, v_claim)::text);
+  perform pg_advisory_xact_lock(hashtextextended(p_workspace_id::text || ':' || v_actor_id::text || ':' || p_request_id::text, 0));
+  select * into v_first from public.events e
+   where e.workspace_id = p_workspace_id and e.type = 'payment' and e.actor_member_id = v_actor_id
+     and e.payload ->> 'request_id' = p_request_id::text;
+  if v_first.id is not null then
+    if v_first.payload ->> 'request_digest' is distinct from v_digest then
+      raise exception 'this request id was used for another payment' using errcode = 'DKC15';
+    end if;
+    return v_first.id;
+  end if;
+  -- the method is a word of the governed list, or none, as record_payment's
+  if coalesce(p_method, '') <> '' and not (p_method = any (public.payment_method_ids())) then
+    perform public.refuse('DKC17', jsonb_build_object('reason', 'method_unknown'), 'unknown payment method');
+  end if;
+  if v_paid_on > v_today then
+    perform public.refuse('DKC17', jsonb_build_object('reason', 'paid_on_future'), 'payment date is in the future');
+  end if;
+  select upper(w.currency_code) into v_currency from public.workspaces w where w.id = p_workspace_id;
+  if v_claim is not null then
+    perform 1 from public.invoices i
+     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and public.member_pays_for(p_financial_subject_id, i.member_id)
+     order by i.id for update;
+    perform public.check_standalone_payment_claim(p_workspace_id, p_financial_subject_id, v_claim, v_currency);
+    select sum(public.invoice_still_due_cents(x)) into v_due from unnest(v_claim) x;
+    if p_amount_cents <> v_due then
+      raise exception 'a payment of these invoices is what they still owe (% in minor units), not %', v_due, p_amount_cents
+        using errcode = 'DKC07';
+    end if;
+  end if;
+  v_payload := jsonb_build_object(
+      'amount_cents', p_amount_cents,
+      'note', coalesce(p_note, ''),
+      'method', coalesce(p_method, ''),
+      'paid_on', v_paid_on,
+      'period', to_char(v_paid_on, 'YYYY-MM'),
+      'allocation_mode', 'explicit',
+      'currency', v_currency,
+      'request_id', p_request_id,
+      'request_digest', v_digest);
+  if v_claim is not null then
+    v_payload := v_payload || jsonb_build_object('claim', (
+      select jsonb_agg(jsonb_build_object('invoice_id', i.id, 'number', i.number)
+                       order by i.issued_at nulls last, i.number)
+        from public.invoices i where i.id = any (v_claim)));
+  end if;
+  if v_grant is not null then
+    v_payload := v_payload || jsonb_build_object('billing_grant_id', v_grant);
+  end if;
+  insert into public.events
+    (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+  values (p_workspace_id, 'payment', 'submitted', v_actor_id, p_financial_subject_id, v_payload, 'pending')
+  returning id into v_event_id;
+  -- as record_payment; what the holder of a billing access declares is for the business to confirm
+  if v_grant is null then
+    perform public.settle_recorded_event(v_event_id);
+  end if;
+  return v_event_id;
+end;
+$fn$;
+
+-- A movement of the bank settles one invoice.
+-- restates 0603, 1206 and 1378 (match_bank_line_v1): 2 of 78 lines change
+create or replace function public.match_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_resolution text, p_note text DEFAULT ''::text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+declare
+  v_ws uuid;
+  v_line public.bank_statement_lines;
+  v_invoice public.invoices;
+  v_me uuid;
+  v_ledger uuid;
+  v_ledger_member uuid;
+begin
+  -- Authorised first, locked after: an unknown line reads as one the
+  -- caller may not act on.
+  select workspace_id into v_ws from public.bank_statement_lines where id = p_line_id;
+  if v_ws is null then raise exception 'you may not do this for the bank statements' using errcode = '42501'; end if;
+  v_me := public.bank_import_actor(v_ws, 'issueInvoices');
+  select * into v_line from public.bank_statement_lines where id = p_line_id for update;
+  if v_line.state = 'review' then
+    raise exception 'this movement resembles another statement''s: review it first' using errcode = 'DKB02';
+  end if;
+  if v_line.state = 'duplicate' then
+    raise exception 'a duplicate movement settles nothing' using errcode = 'DKB02';
+  end if;
+  -- #5136 L6, L8: a payout's arrival or a line set aside is reopened first.
+  if v_line.state in ('payout', 'set_aside') then
+    raise exception 'this movement was decided meanwhile: reopen it first' using errcode = 'DKB01';
+  end if;
+  if public.bank_line_refunded_cents(v_line.id) > 0 then
+    raise exception 'this movement carries the refund of a supplier: undo that first' using errcode = 'DKB01';
+  end if;
+  if v_line.payment_ledger_id is null and exists (select 1 from public.bank_line_entries_of(v_line.id)) then
+    raise exception 'this movement carries a cost or an income: undo that first' using errcode = 'DKB01';
+  end if;
+  if v_line.amount_cents <= 0 then
+    raise exception 'money out settles no invoice' using errcode = 'DKB02';
+  end if;
+  if public.bank_line_status(v_line) in ('matched', 'pending') then
+    raise exception 'this movement already settles an invoice' using errcode = 'DKB01';
+  end if;
+  -- The invoice is locked too: two movements confirmed against it at once
+  -- are measured one after the other against what is still due.
+  select * into v_invoice from public.invoices
+   where id = p_invoice_id and workspace_id = v_line.workspace_id for update;
+  if v_invoice.id is null then
+    raise exception 'unknown invoice' using errcode = 'DKB02';
+  end if;
+  if v_invoice.currency <> v_line.currency then
+    raise exception 'the invoice is in another currency than the movement' using errcode = 'DKB02';
+  end if;
+  v_ledger := v_line.payment_ledger_id;
+  if v_ledger is null then
+    insert into public.ledger_entries
+      (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
+    values
+      (v_line.workspace_id, public.member_record_kept(v_invoice.member_id), 'credit', 'payment', v_line.amount_cents::int,
+       left(coalesce(nullif(v_line.reference, ''), nullif(v_line.end_to_end_id, ''),
+                     nullif(v_line.remittance, ''), v_line.transaction_id), 200),
+       to_char(v_line.value_date, 'YYYY-MM'), v_line.value_date)
+    returning id into v_ledger;
+  else
+    select member_id into v_ledger_member from public.ledger_entries where id = v_ledger;
+    if not coalesce(public.member_same_person(v_ledger_member, v_invoice.member_id), false) then
+      raise exception 'this movement is recorded as another member''s payment' using errcode = 'DKB02';
+    end if;
+  end if;
+  update public.bank_statement_lines
+     set payment_ledger_id = v_ledger, invoice_id = p_invoice_id,
+         matched_by_member_id = v_me, matched_at = now()
+   where id = p_line_id;
+  perform public.match_invoice(p_invoice_id, v_ledger, p_resolution, coalesce(p_note, ''));
+  select * into v_line from public.bank_statement_lines where id = p_line_id;
+  return jsonb_build_object('id', v_line.id, 'invoice_id', p_invoice_id,
+    'payment_ledger_id', v_ledger, 'status', public.bank_line_status(v_line));
+end;
+$fn$;
+
 
 -- The part of an erasure that is done record by record: the details, the billing record, the accesses and the addresses of every
 -- record of the person. Issued documents hold their own copy and stay as the law keeps them.
@@ -513,18 +971,6 @@ end;
 $fn$;
 revoke execute on function public.member_records_erase(uuid, uuid) from public, anon, authenticated;
 
--- Has [p_function] read every record of the person where it read one: [p_old] stands there [p_times] times.
-create or replace function pg_temp.patch_all(p_function regprocedure, p_old text, p_new text, p_times int)
-returns void language plpgsql as $fn$
-declare
-  v_def text := pg_get_functiondef(p_function);
-begin
-  if (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old) <> p_times then
-    raise exception 'anchor found % times in %', (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old), p_function using errcode = 'XX000';
-  end if;
-  execute replace(v_def, p_old, p_new);
-end;
-$fn$;
 select pg_temp.patch('public.erase_my_membership(uuid)', $a$  delete from public.member_notes where from_member_id = v_me.id;
   perform public.customer_addresses_erase(p_workspace_id, v_me.id);
   perform public.take_on_values_erase(p_workspace_id, v_me.id);

@@ -29,14 +29,14 @@ begin
   -- invoice and stays an ordinary payment on the bill.
   select coalesce(sum(le.amount_cents - public.payment_used_cents(le.id)), 0) into v_credit
   from public.ledger_entries le
-  where le.member_id = p_member_id
+  where le.member_id = any (public.member_records(p_member_id))
     and le.kind = 'credit' and le.category in ('payment', 'adjustment')
     and (le.category = 'adjustment' or le.allocation_mode = 'explicit'
          or le.period < v_month)
     and le.amount_cents > public.payment_used_cents(le.id)
     and not exists (
       select 1 from public.invoices i
-      where le.allocation_mode = 'legacy' and i.member_id = p_member_id
+      where le.allocation_mode = 'legacy' and i.member_id = le.member_id
         and i.period = le.period
         and i.voided_at is null
         and i.issued_at > le.created_at);
@@ -66,7 +66,7 @@ begin
                 else i.total_cents end as remaining
     from public.invoices i
     left join public.invoice_matches m on m.invoice_id = i.id
-    where i.member_id = p_member_id
+    where i.member_id = any (public.member_records(p_member_id))
       and i.total_cents > 0
       and i.voided_at is null
       and not exists (select 1 from public.invoices r
@@ -81,7 +81,7 @@ begin
                                                      else -i.total_cents end, 0)), 0) into v_refunds
   from public.invoices i
   left join public.invoice_matches m on m.invoice_id = i.id
-  where i.member_id = p_member_id
+  where i.member_id = any (public.member_records(p_member_id))
     and i.total_cents < 0
     and i.voided_at is null;
 

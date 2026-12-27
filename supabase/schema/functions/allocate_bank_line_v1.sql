@@ -120,7 +120,7 @@ begin
     if v_invoice.member_id is null then
       raise exception 'an invoice names no customer' using errcode = 'DKB02';
     end if;
-    if v_whole and v_invoice.member_id <> v_member then
+    if v_whole and not public.member_same_person(v_invoice.member_id, v_member) then
       raise exception 'this payment is recorded for another customer: take it back first' using errcode = 'DKB04',
         detail = jsonb_build_object('reason', 'recorded_for', 'member_id', v_member, 'customer',
           (select coalesce(nullif(m.managed_name, ''),
@@ -149,9 +149,9 @@ begin
   end loop;
 
   -- One customer on a movement without a payment: the whole movement is that customer's, as an app in use knows it.
-  if v_ledger is null and not public.bank_line_is_spread(v_line) and (select count(distinct i.member_id) from public.invoices i
+  if v_ledger is null and not public.bank_line_is_spread(v_line) and (select count(distinct public.member_record_kept(i.member_id)) from public.invoices i
                             where i.id in (select (x ->> 'invoice_id')::uuid from jsonb_array_elements(v_parts) x)) = 1 then
-    select member_id into v_member from public.invoices where id = (v_parts -> 0 ->> 'invoice_id')::uuid;
+    select public.member_record_kept(member_id) into v_member from public.invoices where id = (v_parts -> 0 ->> 'invoice_id')::uuid;
     insert into public.ledger_entries
       (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
     values
@@ -170,10 +170,10 @@ begin
   -- The customers, in the order of their first part: each pays from what their own payments of this movement still hold,
   -- and the rest from a further payment made of what the movement has left.
   for v_who in
-    select i.member_id, sum((x ->> 'amount_cents')::bigint)::bigint as cents, min(n) as pos
+    select public.member_record_kept(i.member_id) as member_id, sum((x ->> 'amount_cents')::bigint)::bigint as cents, min(n) as pos
       from jsonb_array_elements(v_parts) with ordinality as a(x, n)
       join public.invoices i on i.id = (x ->> 'invoice_id')::uuid
-     group by i.member_id order by min(n)
+     group by 1 order by min(n)
   loop
     -- What the parts are paid from: the receipt first, then the credits made from it, oldest first.
     select array_agg(s.ledger_id order by s.is_receipt desc, s.created_at, s.ledger_id),
@@ -185,7 +185,7 @@ begin
               from public.bank_line_receipts_of(v_line) r
               cross join lateral public.bank_receipt_credits(r.ledger_id) c
               join public.ledger_entries le on le.id = c.ledger_id
-             where le.member_id = v_who.member_id) s;
+             where le.member_id = any (public.member_records(v_who.member_id))) s;
     v_need := v_who.cents - v_usable;
     if v_need > 0 and v_need <= v_waiting then
       raise exception 'the credit of this movement awaits the validation of its match' using errcode = 'DKB01';
@@ -223,7 +223,7 @@ begin
       select (x ->> 'invoice_id')::uuid as invoice_id, (x ->> 'amount_cents')::bigint as amount
         from jsonb_array_elements(v_parts) with ordinality as a(x, n)
         join public.invoices i on i.id = (x ->> 'invoice_id')::uuid
-       where i.member_id = v_who.member_id order by n
+       where i.member_id = any (public.member_records(v_who.member_id)) order by n
     loop
       v_rest := v_part.amount;
       while v_rest > 0 loop
