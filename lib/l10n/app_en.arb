@@ -71912,7 +71912,7 @@
   "@searchWordsFunctionPaymentReminders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionPremisesLease": "rooms we rent, landlord, tenant",
+  "searchWordsFunctionPremisesLease": "rooms we rent, landlord, tenant, which rooms do we use, what happens when the lease ends",
   "@searchWordsFunctionPremisesLease": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Premises lease\"; words a person would type, not a translation"
   },

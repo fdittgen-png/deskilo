@@ -1320,7 +1320,7 @@ Cerca solo prenotazioni, oppure una sola sala. **Filtri** mostra ciò che Le ser
 
 1. Apra **Il mio calendario**, **Posti** o **Corsi** e tocchi **Filtri**.
 2. In **Il mio calendario** scelga uno o più tipi, come **Prenotazioni**, **Lezioni** o **Scadenze**; **Tutti** mostra ogni tipo. In **Posti** scelga il livello, il tipo di posto, il membro o lo stato; in **Corsi** la lezione, il professionista o la sala.
-3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo.
+3. Ciò che ha scelto sta sopra i giorni. Tocchi la sua croce per toglierlo. Se arriva da un singolo luogo, per esempio dal contratto di locazione, vi sta **Luogo** con il suo nome.
 
 **Da sapere**
 
@@ -3436,7 +3436,7 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 3. In **Che cosa comprende**, selezioni i piani o le sale che prende in affitto: veda [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione).
 4. In **Inizio e affitto**, indichi l'**Inizio**, il **Primo importo** e la frequenza (**Pagamento**). **I primi periodi** mostrano che cosa sarà dovuto e per quali giorni. Tocchi **Attiva il contratto** e il contratto è in corso. Oppure tocchi **Salva bozza** e lo finisca un altro giorno con **Continua la bozza**.
 5. Per le spese, o quando il canone cambia, tocchi **Nuovo importo** in **Canone e spese**. Scelga la **Voce** (**Canone**, **Anticipo spese** o **Altra voce**), l'**Importo**, la frequenza (**Pagamento**) e il giorno di inizio (**Dal**). Sostituisce l'importo in vigore della stessa voce; il precedente resta nella storia.
-6. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**.
+6. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**. Viene poi elencato ciò che è ancora previsto nei luoghi: veda [Come vengono usati i luoghi di un contratto di locazione](#come-vengono-usati-i-luoghi-di-un-contratto-di-locazione).
 7. Quando il locatore fattura le spese dell'anno, tocchi **Conguagliare le spese**. Inserisca il periodo, l'**Importo fatturato** e il giorno di pagamento (**Scadenza il**).
 
 **Da sapere**
@@ -3469,7 +3469,33 @@ Vuole sapere quale sala fa parte di quale contratto e non prendere mai in affitt
 - Indicare i luoghi non ripartisce il canone tra loro. Il canone resta un solo costo del contratto.
 - Un luogo aggiunto a un contratto in corso ne fa parte da oggi. Se subentra a uno che se ne va, comincia il giorno dopo.
 
-**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [Sale in affitto](#sale-in-affitto)
+**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [Come vengono usati i luoghi di un contratto di locazione](#come-vengono-usati-i-luoghi-di-un-contratto-di-locazione) · [Sale in affitto](#sale-in-affitto)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Come vengono usati i luoghi di un contratto di locazione
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Vuole sapere a che cosa serve una sala in affitto e che cosa vi è ancora previsto quando il contratto termina.
+
+**Passaggi**
+
+1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi **Contratto di locazione**. Su un contratto in corso che indica i suoi luoghi, tocchi **Come viene usato**. Si apre la settimana di oggi.
+2. Passi a un'altra settimana con le frecce **Settimana precedente** e **Settimana successiva**, oppure tocchi **Scegli un giorno**.
+3. Legga che cosa sta sotto ogni luogo: se si può prenotare, le sue sale dei corsi, le lezioni e le prenotazioni della settimana con giorno e ora. **Non usato questa settimana** indica che non vi è previsto nulla.
+4. Tocchi **Mostra nel calendario** per aprire un luogo nel calendario, nella stessa settimana. Vede questo luogo, ciò che ne fa parte e le prenotazioni che lo occupano insieme ad altro. Sopra i giorni sta **Luogo** con il suo nome; tocchi la sua croce per rivedere tutti i luoghi.
+5. Dopo aver dato la disdetta, o tolto un luogo da un contratto in corso, si apre **Cosa finisce con esso**. Vi trova le lezioni, le lezioni settimanali e le prenotazioni ancora previste nei luoghi dopo il loro ultimo giorno.
+
+**Da sapere**
+
+- Nulla viene annullato e nessuno viene avvisato. Decide Lei che cosa fare delle lezioni e delle prenotazioni.
+- Ciò che un altro contratto in corso, o un altro luogo di questo contratto, copre ancora non è nell'elenco. Una bozza non copre nulla.
+- Può rileggere l'elenco in **Come viene usato**, sotto i luoghi.
+- Se la disdetta attende una decisione, vede l'elenco per la fine richiesta. Il contratto prosegue finché la disdetta non è accettata.
+- Qui non si vede chi ha prenotato, solo il luogo e l'ora.
+- La pagina di un luogo indica il contratto che lo copre, e il suo ultimo giorno se c'è. Lo vede solo chi può leggere il contratto.
+
+**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione) · [Filtrare il Calendario](#filtrare-il-calendario)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Le scadenze del canone e le fatture che le coprono
@@ -7447,6 +7473,7 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 
 - **Sedi** non ha bisogno di posti: anche uno studio o un negozio con un secondo indirizzo la attiva. Solo un’attività con posti ha livelli da scegliere.
 - La sede predefinita porta l'indirizzo dello spazio di lavoro. La sede di un membro è l'indirizzo che compare sui suoi documenti.
+- Un piano resta nella sua sede se due contratti di locazione in corso coprissero poi lo stesso luogo. Dia prima al luogo un ultimo giorno in uno dei contratti: veda [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione).
 - **Elimina questa sede** riporta i suoi piani e i suoi membri alla sede predefinita.
 - Una sede che è una persona giuridica a sé può avere la propria registrazione e la propria partita IVA.
 

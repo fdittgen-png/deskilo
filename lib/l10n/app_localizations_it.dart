@@ -54749,7 +54749,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'sale che affittiamo, padrone di casa, locatore, affitto';
+      'sale che affittiamo, padrone di casa, locatore, affitto, quali sale usiamo, cosa succede quando finisce il contratto';
 
   @override
   String get searchWordsFunctionProjectMilestones =>

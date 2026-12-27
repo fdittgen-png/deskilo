@@ -2166,5 +2166,6 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 
 - **Standorte** braucht keine Plätze: Auch ein Studio oder ein Laden mit einer zweiten Adresse schaltet die Funktion ein. Nur ein Unternehmen mit Plätzen hat Ebenen zu wählen.
 - Der Standardstandort trägt die Adresse des Workspace. Der Heimatstandort eines Mitglieds ist die Adresse auf seinen Dokumenten.
+- Eine Etage bleibt an ihrem Standort, wenn sonst zwei laufende Mietverträge denselben Ort umfassen würden. Geben Sie dem Ort zuerst in einem der Verträge einen letzten Tag: siehe [Die Orte, die zu einem Mietvertrag gehören](help:user.money.purchases.lease.places).
 - **Diesen Standort löschen** schickt seine Etagen und Mitglieder zurück an den Standardstandort.
 - Ein Standort, der eine eigene juristische Person ist, kann seine eigene Registrierung und Umsatzsteuernummer tragen.

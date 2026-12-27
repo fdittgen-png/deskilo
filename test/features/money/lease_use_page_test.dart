@@ -6,6 +6,8 @@ import 'dart:async';
 
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_lease_seed.dart';
+import 'package:deskilo/core/help/help_dot.dart';
+import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
 import 'package:deskilo/features/money/domain/lease_use.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
@@ -149,6 +151,14 @@ void main() {
     expect(find.text('Unused this week'), findsOneWidget);
     expect(find.textContaining(RegExp('^until ')), findsOneWidget, reason: 'one place is covered for a part of the week');
     expect(find.text('Show in the calendar'), findsNothing, reason: 'nobody opens a calendar without its places');
+  });
+
+  testWidgets('the help symbol beside the premises opens the section on the use of a lease', (tester) async {
+    await _open(tester, _Leases(), manages: false);
+    await _tap(tester, _key('lease-use-demo-lease-premises'));
+    final symbol = find.byWidgetPredicate((w) => w is HelpDot && w.anchor == 'user.money.purchases.lease.use');
+    expect(symbol, findsOneWidget);
+    expect(find.byTooltip(tester.element(symbol).l10n.helpDotTooltipFor('How it is used')), findsOneWidget);
   });
 
   testWidgets('a step ahead reads that week and a step back the first one again; each place has a way to its calendar', (tester) async {

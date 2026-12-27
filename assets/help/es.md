@@ -1265,7 +1265,7 @@ Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita 
 
 1. Abra **Mi calendario**, **Plazas** o **Clases** y toque **Filtros**.
 2. En **Mi calendario**, elija uno o varios tipos, como **Reservas**, **Clases** o **Pagos por vencer**; **Todos** muestra todos los tipos. En **Plazas**, elija el nivel, el tipo de plaza, el miembro o el estado; en **Clases**, la clase, el profesional o la sala.
-3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo.
+3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo. Si viene de un lugar concreto, por ejemplo desde el contrato de alquiler, ahí aparece **Lugar** con su nombre.
 
 **Conviene saber**
 
@@ -3287,7 +3287,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 3. En **Qué incluye**, marque las plantas o salas que alquila: vea [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
 4. En **Inicio y alquiler**, indique el **Inicio**, el **Primer importe** y la periodicidad (**Pago**). **Los primeros periodos** muestran qué se deberá y por qué días. Toque **Activar el contrato** y el contrato queda en vigor. O toque **Guardar borrador** y termínelo otro día con **Continuar el borrador**.
 5. Para los gastos, o cuando la renta cambie, toque **Nuevo importe** en **Renta y gastos**. Elija el **Concepto** (**Renta**, **Anticipo de gastos** u **Otro concepto**), el **Importe**, la periodicidad (**Pago**) y el día de inicio (**Desde**). Sustituye al importe vigente del mismo concepto; el anterior queda en el historial.
-6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**.
+6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**. Se muestra entonces lo que sigue previsto en los lugares: véase [Cómo se usan los lugares de un contrato de alquiler](help:user.money.purchases.lease.use).
 7. Cuando el arrendador facture los gastos del año, toque **Liquidar gastos**. Introduzca el período, el **Importe facturado** y el día de pago (**Vence el**).
 
 **Conviene saber**
@@ -3319,7 +3319,32 @@ Quiere saber qué sala pertenece a qué contrato y no alquilar nunca dos veces l
 - Indicar lugares no reparte la renta entre ellos. La renta sigue siendo un solo coste del contrato.
 - Un lugar que añade a un contrato en vigor pertenece a él desde hoy. Si toma el relevo de otro que se va, empieza al día siguiente.
 
-**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Salas alquiladas](help:user.money.purchases.rented-rooms)
+**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Cómo se usan los lugares de un contrato de alquiler](help:user.money.purchases.lease.use) · [Salas alquiladas](help:user.money.purchases.rented-rooms)
+
+### Cómo se usan los lugares de un contrato de alquiler
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Quiere saber para qué se usa una sala alquilada y qué sigue previsto en ella cuando termina el contrato.
+
+**Pasos**
+
+1. Abra [Compras](app:/money/purchases) y toque **Contrato de alquiler**. En un contrato en vigor que indica sus lugares, toque **Cómo se usa**. Se abre la semana de hoy.
+2. Pase a otra semana con las flechas **Semana anterior** y **Semana siguiente**, o toque **Elegir un día**.
+3. Lea lo que figura debajo de cada lugar: si se puede reservar, sus salas de clases, y las clases y reservas de la semana con su día y hora. **Sin uso esta semana** indica que no hay nada previsto.
+4. Toque **Ver en el calendario** para abrir un lugar en el calendario, en la misma semana. Verá ese lugar, lo que forma parte de él y las reservas que lo ocupan también. Encima de los días aparece **Lugar** con su nombre; toque su cruz para volver a ver todos los lugares.
+5. Después de dar el preaviso, o de quitar un lugar de un contrato en vigor, se abre **Lo que termina con él**. Ahí figuran las clases, las clases semanales y las reservas que siguen previstas en los lugares después de su último día.
+
+**Conviene saber**
+
+- No se cancela nada ni se avisa a nadie. Usted decide qué hacer con las clases y las reservas.
+- Lo que otro contrato en vigor, u otro lugar de este contrato, sigue cubriendo no aparece en la lista. Un borrador no cubre nada.
+- Puede volver a leer la lista en **Cómo se usa**, debajo de los lugares.
+- Si el preaviso espera una decisión, verá la lista para el fin solicitado. El contrato sigue en vigor hasta que se acepte el preaviso.
+- Aquí no se ve quién ha reservado, solo el lugar y la hora.
+- La página de un lugar indica el contrato que lo cubre, y su último día si lo hay. Solo lo ven las personas que pueden leer el contrato.
+
+**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places) · [Filtrar el Calendario](help:user.reserve.calendar-filters)
 
 ### Los vencimientos de renta y las facturas que los cubren
 
@@ -7106,6 +7131,7 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 - **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
+- Una planta se queda en su sede si dos contratos de alquiler en vigor fueran a cubrir entonces el mismo lugar. Dé primero al lugar un último día en uno de los contratos: véase [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
 

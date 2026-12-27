@@ -54291,7 +54291,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'rooms we rent, landlord, tenant';
+      'rooms we rent, landlord, tenant, which rooms do we use, what happens when the lease ends';
 
   @override
   String get searchWordsFunctionProjectMilestones =>

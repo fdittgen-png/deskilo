@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -57,7 +59,12 @@ class _LeaseUseViewState extends ConsumerState<_LeaseUseView> {
     return SheetShell(
       title: l10n.leaseUseTitle,
       children: [
-        Text(widget.lease.premises, style: Theme.of(context).textTheme.bodySmall),
+        Row(
+          children: [
+            Expanded(child: Text(widget.lease.premises, style: Theme.of(context).textTheme.bodySmall)),
+            HelpDot(l10n.leaseUseTitle, anchor: MoneyHelpAnchor.moneyPurchasesLeaseUse),
+          ],
+        ),
         Row(
           children: [
             IconButton(

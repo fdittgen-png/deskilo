@@ -2166,5 +2166,6 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 - **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
+- Una planta se queda en su sede si dos contratos de alquiler en vigor fueran a cubrir entonces el mismo lugar. Dé primero al lugar un último día en uno de los contratos: véase [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.

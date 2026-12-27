@@ -144,6 +144,7 @@
   "user.money.purchases.recurring-change": "Cambiar el precio de un coste recurrente o terminarlo",
   "user.money.purchases.lease": "El contrato de alquiler del local",
   "user.money.purchases.lease.places": "Los lugares que incluye un contrato de alquiler",
+  "user.money.purchases.lease.use": "Cómo se usan los lugares de un contrato de alquiler",
   "user.money.purchases.commitments": "Los vencimientos de renta y las facturas que los cubren",
   "user.money.purchases.rented-rooms": "Salas alquiladas",
   "user.money.purchases.equipment": "El registro de equipos",

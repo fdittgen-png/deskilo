@@ -624,7 +624,7 @@ You only look for bookings, or for one room. **Filters** shows what you need and
 
 1. Open **My calendar**, **Places** or **Classes** and tap **Filters**.
 2. In **My calendar**, choose one or more kinds, such as **Bookings**, **Classes** or **Payments due**; **All** shows every kind. In **Places**, choose the level, the kind of place, the member or the state; in **Classes**, the class, the practitioner or the room.
-3. What you chose stands above the days. Tap its cross to take it off again.
+3. What you chose stands above the days. Tap its cross to take it off again. If you come from one place, for example from the lease, **Place** stands there with its name.
 
 **Good to know**
 

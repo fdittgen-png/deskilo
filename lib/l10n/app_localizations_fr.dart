@@ -54888,7 +54888,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'salles que nous louons, propriétaire, bailleur, locataire';
+      'salles que nous louons, propriétaire, bailleur, locataire, quelles salles utilisons-nous, que se passe-t-il à la fin du bail';
 
   @override
   String get searchWordsFunctionProjectMilestones =>

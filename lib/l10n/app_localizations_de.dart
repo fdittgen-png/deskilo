@@ -54829,7 +54829,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'gemietete räume, vermieter, mieter, pacht';
+      'gemietete räume, vermieter, mieter, pacht, welche räume nutzen wir, was passiert am ende des mietvertrags';
 
   @override
   String get searchWordsFunctionProjectMilestones =>
