@@ -11,6 +11,7 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/linked_details.dart';
 import '../domain/supplier_party_link.dart';
+import '../domain/supplier_saved_values.dart';
 
 /// Why the details of a linked business were not taken over in a supplier.
 enum TakeDetailsRefusalKind {
@@ -33,9 +34,11 @@ class SupplierCommands {
 
   final SupplierRepository _repository;
 
-  /// Saves [draft]; null when it has no name (nothing is sent).
+  /// Saves [draft]; null when it has no name (nothing is sent). One that changes nothing its form showed is saved already. Refused
+  /// (ValuesChangedMeanwhile) when somebody else changed one of its values since the form showed it.
   Future<String?> save(String workspaceId, SupplierDraft draft) async {
     if (draft.name.trim().isEmpty) return null;
+    if (draft.id case final id? when supplierChanges(draft).isEmpty) return id;
     return _repository.save(workspaceId, draft);
   }
 

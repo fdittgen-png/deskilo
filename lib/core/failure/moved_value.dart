@@ -13,6 +13,7 @@ class MovedValue {
     this.label,
     this.changedAt,
     this.changedBy,
+    this.also = const {},
   });
 
   /// The value [json] names, as the server words it; [seen] is what was sent as shown. Null for an entry without a name.
@@ -26,6 +27,10 @@ class MovedValue {
         label: entry.stringOrNull('label'),
         changedAt: DateTime.tryParse(entry.stringOr('changed_at')),
         changedBy: entry.stringOrNull('changed_by'),
+        also: switch (json['also']) {
+          final Map<Object?, Object?> also => also.cast<String, Object?>(),
+          _ => const {},
+        },
       );
     }
     return null;
@@ -48,4 +53,7 @@ class MovedValue {
 
   /// Who changed it; null when that is not known, or not for the reader to see.
   final String? changedBy;
+
+  /// By column, what is stored now of the values that count as one with this one: taken and kept together with it.
+  final Map<String, Object?> also;
 }

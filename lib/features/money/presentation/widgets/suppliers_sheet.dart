@@ -5,6 +5,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/saved_as_seen.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/from_file_page.dart';
@@ -110,7 +111,15 @@ class SuppliersView extends ConsumerWidget {
         byCode: byCode.ask,
       ),
       compared: compared,
-      onSave: (draft) => command.save(workspaceId, draft),
+      onSave: (draft) async {
+        try {
+          return await command.save(workspaceId, draft);
+        } on ValuesChangedMeanwhile {
+          // the list behind the form shows what is stored now
+          if (context.mounted) _refresh(ref);
+          rethrow;
+        }
+      },
     );
     if (result == null || !context.mounted) return;
     switch (result) {

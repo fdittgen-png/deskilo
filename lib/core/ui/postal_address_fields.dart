@@ -20,7 +20,7 @@ typedef PostalAddressKeys = ({String street, String postalCode, String city, Str
 
 /// What a form adds to the fields of a shared part, each by the field's key.
 class FieldExtras {
-  const FieldExtras({this.enabled = true, this.errors = const {}, this.helper, this.limits = const {}});
+  const FieldExtras({this.enabled = true, this.errors = const {}, this.helper, this.limits = const {}, this.within});
 
   final bool enabled;
 
@@ -33,6 +33,12 @@ class FieldExtras {
 
   /// How many characters the store takes.
   final Map<String, int> limits;
+
+  /// What a form puts around the field of a key, or null for the field alone.
+  final Widget Function(String key, Widget field)? within;
+
+  /// [field] of [key] in what the form puts around it.
+  Widget place(String key, Widget field) => within?.call(key, field) ?? field;
 }
 
 /// The postal fields of one address being entered, over the controllers of [fields] that [texts] names.
@@ -111,7 +117,7 @@ class PostalAddressFields {
       second: _text(keys.city, city, l10n.billingCustomerCity, extras, AutofillHints.addressCity),
     ),
     const FormGap.small(),
-    CountryField(
+    extras.place(country, CountryField(
       controller: fields[country],
       fieldKey: country,
       textKey: ValueKey(keys.country),
@@ -125,7 +131,7 @@ class PostalAddressFields {
         // leaving the field as it was is no change of the form
         if (_region.country != before) refresh();
       },
-    ),
+    )),
     const FormGap.small(),
     AddressRegionField(
       key: ValueKey('${keys.region}-${_region.country}'),
@@ -142,7 +148,7 @@ class PostalAddressFields {
   ];
 
   /// One text field of the address.
-  Widget _text(String widgetKey, String key, String label, FieldExtras extras, String autofill) => AppTextField(
+  Widget _text(String widgetKey, String key, String label, FieldExtras extras, String autofill) => extras.place(key, AppTextField(
     key: ValueKey(widgetKey),
     controller: fields[key],
     fieldKey: key,
@@ -152,5 +158,5 @@ class PostalAddressFields {
     enabled: extras.enabled,
     maxLength: extras.limits[key],
     autofillHints: [autofill],
-  );
+  ));
 }

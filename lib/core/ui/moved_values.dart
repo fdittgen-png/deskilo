@@ -74,7 +74,9 @@ class MovedValues extends ChangeNotifier {
 
   /// Closes the note of [value], which counts as seen from now on.
   void _decided(MovedValue value) {
-    told[value.column] = value.now;
+    told
+      ..[value.column] = value.now
+      ..addAll(value.also);
     _open = [for (final v in _open) if (v.column != value.column) v];
     notifyListeners();
   }
