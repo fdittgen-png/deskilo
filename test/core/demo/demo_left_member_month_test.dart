@@ -61,7 +61,7 @@ class _Ben {
 }
 
 void main() {
-  test('Iris left last month and still owes it: named beside the members with her last day, and gone once invoiced', () async {
+  test('Iris left last month and owes that month alone: named beside the members with her last day, and invoiced once', () async {
     final money = DemoFixture.build(now: _now).money;
     Future<List<(String, DateTime?, InvoiceKind, int)>> left(String period, [List<String> ask = const []]) async {
       final month = await money.invoiceQueries.previewMonth(workspaceId: 'ws-1', period: period, memberIds: ask);
@@ -84,6 +84,10 @@ void main() {
     final invoice = money.invoices.singleWhere((i) => i.id == id);
     expect((invoice.memberName, invoice.totalCents), ('Iris Moreau', fee));
     expect(invoice.memberAddress, contains('Pézenas'));
+    await expectLater(
+      money.invoiceCommands.createInvoice(workspaceId: 'ws-1', memberId: demoIrisMoreau, period: _last),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dki07)),
+    );
   });
 
   test('the run issues nothing for a month after she left', () async {
