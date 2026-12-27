@@ -198,6 +198,7 @@ Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitgl
 - **Rechnungskunden** muss eingeschaltet sein, und Sie brauchen die Rechte **Mitglieder verwalten** und **Rechnungskunden verwalten**. Wer nur Mitglieder verwaltet, sieht die Zusammenführungen, kann sie aber nicht ändern.
 - Keine Anmeldung, keine Rolle und kein Zugang geht auf den anderen Eintrag über. Hatte jemand [Zugang zu den Rechnungen](help:user.money.customers.access) des Eintrags, der aufgeht, endet dieser Zugang, und das Trennen bringt ihn nicht zurück.
 - Der aufgegangene Eintrag wird in Listen und Suchen nicht mehr angeboten. Ein alter Link zu ihm sagt, dass er aufgegangen ist, und **Zu diesem Eintrag** öffnet den, der bleibt.
+- Eine E-Mail zu einer alten Rechnung, etwa eine Mahnung, geht an die E-Mail-Adresse des Eintrags, der bleibt, wenn er eine hat.
 
 **Siehe auch:** [Rollen hier](help:user.members.roles-here) · [Rechnungskunden](help:user.money.customers.billing) · [Eine Mitgliedschaft beenden](help:user.members.leaving)
 

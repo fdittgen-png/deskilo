@@ -7280,6 +7280,7 @@ La misma persona o empresa está dos veces en sus listas, por ejemplo como miemb
 - **Clientes facturados** debe estar activado, y usted necesita los derechos **Gestionar miembros** y **Gestionar clientes facturados**. Quien solo gestiona miembros ve las uniones, pero no puede cambiarlas.
 - Ningún acceso y ningún rol pasa a la otra ficha. Si alguien tenía [acceso a las facturas](help:user.money.customers.access) de la ficha que pasa a la otra, ese acceso termina, y separar las fichas no lo devuelve.
 - La ficha unida ya no se ofrece en listas ni búsquedas. Un enlace antiguo a ella dice que se unió, e **Ir a esa ficha** abre la que se queda.
+- Un correo sobre una factura antigua, como un recordatorio, va a la dirección de correo de la ficha que se queda, si tiene una.
 
 **Véase también:** [Roles aquí](help:user.members.roles-here) · [Clientes facturados](help:user.money.customers.billing) · [Termine una membresía](help:user.members.leaving)
 

@@ -7628,6 +7628,7 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 - **Clienti fatturati** deve essere attivo, e Le servono i diritti **Gestire i membri** e **Gestire i clienti fatturati**. Chi gestisce solo i membri vede le unioni, ma non può modificarle.
 - Nessun accesso e nessun ruolo passa all'altra scheda. Se qualcuno aveva [accesso alle fatture](#accesso-con-account-per-un-cliente-fatturato) della scheda che confluisce, quell'accesso termina, e la separazione non lo ripristina.
 - La scheda unita non è più proposta negli elenchi e nelle ricerche. Un vecchio link a essa dice che è stata unita, e **Andare a quella scheda** apre quella che resta.
+- Un'e-mail su una vecchia fattura, come un sollecito, va all'indirizzo e-mail della scheda che resta, se ne ha uno.
 
 **Vedi anche:** [Ruoli qui](#ruoli-qui) · [Clienti fatturati](#clienti-fatturati) · [Terminare un'iscrizione](#terminare-uniscrizione)
 
