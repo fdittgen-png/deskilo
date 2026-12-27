@@ -926,6 +926,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindSupplierBill => 'Facture fournisseur';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Pièce retirée, remplacée par la facture';
+
+  @override
   String get acctKindSupplierCreditNote => 'Avoir fournisseur';
 
   @override
@@ -7978,6 +7982,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String billStateSupplierOwes(String amount) {
     return 'le fournisseur doit $amount';
+  }
+
+  @override
+  String get billStateWithdrawn => 'Retirée : remplacée par une facture';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Retirée : remplacée par la facture $reference';
   }
 
   @override
@@ -47659,6 +47671,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'La facture du fournisseur a pris la place de celle que l\'application avait écrite. Plus rien n\'est dû pour celle-ci.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'Le $day, la facture du fournisseur a pris la place de celle que l\'application avait écrite. Plus rien n\'est dû pour celle-ci.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'La facture retirée';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'La facture qui la remplace';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Facture $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal => 'Le retrait dans la comptabilité';
+
+  @override
   String get purchasesAddBill => 'Ajouter une facture fournisseur';
 
   @override
@@ -47828,6 +47863,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Reçu de membre';
+
+  @override
+  String get purchasesKindWithdrawal => 'Retrait d\'une facture';
 
   @override
   String get purchasesLegacyTag =>
@@ -51077,7 +51115,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
+      'La pièce de ce relevé est en partie payée ou créditée : elle reste donc en place. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -51141,6 +51179,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'La pièce de ce relevé est approuvée. Seule une personne autorisée à approuver les dépenses peut la retirer au profit de la facture. Rien n’a été modifié';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -57326,6 +57368,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionFeeEveryService => 'Tous les services';
 
   @override
+  String get sessionFeeExchangeAhead =>
+      'Si vous liez la facture du fournisseur, la facture approuvée est retirée, tant que rien n\'a été payé ni crédité dessus. La facture liée doit ensuite encore être approuvée.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'Vous ne pouvez pas retirer la facture approuvée : une personne qui peut approuver les dépenses doit lier la nouvelle.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'Cette facture doit encore être approuvée avant d\'être due.';
+
+  @override
   String sessionFeeFrom(String day) {
     return 'à partir du $day';
   }
@@ -57419,6 +57473,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionFeeNoneYet(String month) {
     return 'Aucun relevé n’est encore établi pour $month. Il liste chaque séance donnée par les intervenants, avec ses honoraires.';
   }
+
+  @override
+  String get sessionFeeOnConfirmScope =>
+      'Cela vaut pour toutes les personnes qui enseignent par ce fournisseur';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'À la confirmation d’un relevé de ce fournisseur';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'L’attente est proposée, car ce fournisseur a un numéro de TVA : sa facture indique la TVA, une pièce créée par l’application non';
 
   @override
   String get sessionFeeOpenRoster => 'Ouvrir les présences';
@@ -64669,6 +64735,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'billRejected': 'Facture refusée',
       'holdReleased': 'Facture débloquée',
       'creditApplied': 'Avoir appliqué',
+      'billWithdrawn': 'Pièce retirée au profit de la facture',
       'claimOffset': 'Propre remboursement compensé',
       'claimPaid': 'Propre remboursement payé',
       'paymentReversed': 'Paiement de son propre remboursement annulé',

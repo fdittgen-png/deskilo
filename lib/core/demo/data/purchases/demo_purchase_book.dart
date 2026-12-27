@@ -17,7 +17,8 @@ typedef DemoOwedCredit = ({String id, String noteId, int amountCents, DateTime d
 /// What the bank movement [lineId] paid back of the supplier's credit [creditId].
 typedef DemoSupplierRefund = ({String creditId, String lineId, int amountCents});
 
-/// The credit notes applied to the bill [billId] in [b].
+/// What takes the bill [billId] in [b] back: the credit notes applied to it, and the withdrawal of a bill that gave way to
+/// the supplier's invoice.
 Iterable<PurchaseDetail> demoNotesOf(DemoPurchaseBook b, String billId) => b.held.where(
   (d) =>
       d.originalDocumentId == billId &&

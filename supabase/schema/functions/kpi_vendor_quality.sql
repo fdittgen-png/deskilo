@@ -51,7 +51,7 @@ begin
   -- subtracts), with its supplier and category.
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', d.id, 'supplier_id', d.supplier_id,
-           'category', coalesce(nullif(btrim(d.category), ''), ''), 'kind', d.kind,
+           'category', coalesce(nullif(btrim(d.category), ''), ''), 'kind', case when d.gives_way_to is null then d.kind else 'withdrawal' end,
            'currency', upper(d.currency),
            'cost', (case when d.kind = 'credit_note' then -1 else 1 end) * coalesce((
              select sum(case when l.net_cents is null then l.gross_cents
@@ -83,6 +83,8 @@ begin
       join public.purchase_documents d on d.id = o.purchase_id
      where o.workspace_id = p_workspace_id and o.creditor_kind = 'supplier'
        and o.state <> 'cancelled' and d.state = 'approved'
+       -- a withdrawn bill was never to be paid
+       and public.purchase_withdrawal_json(d.id) is null
        and ((o.due_on between v_start and v_cut)
             or (o.due_on is null
                 and coalesce(d.original_date, d.received_on) between v_start and v_cut))
@@ -115,7 +117,7 @@ begin
       from by_supplier b join public.suppliers s on s.id = b.supplier_id
   )
   select jsonb_build_object(
-           'documents', (select count(*) from (select * from jsonb_to_recordset(v_docs) x(id uuid, supplier_id uuid, category text, kind text, currency text, cost bigint, original_date date, received_on date)) as docs where kind <> 'credit_note'),
+           'documents', (select count(*) from (select * from jsonb_to_recordset(v_docs) x(id uuid, supplier_id uuid, category text, kind text, currency text, cost bigint, original_date date, received_on date)) as docs where kind not in ('credit_note', 'withdrawal')),
            'credit_notes', (select count(*) from (select * from jsonb_to_recordset(v_docs) x(id uuid, supplier_id uuid, category text, kind text, currency text, cost bigint, original_date date, received_on date)) as docs where kind = 'credit_note'),
            'cost_minor', case when v_mixed then null
                               else (select coalesce(sum(cost), 0) from (select * from jsonb_to_recordset(v_docs) x(id uuid, supplier_id uuid, category text, kind text, currency text, cost bigint, original_date date, received_on date)) as docs)::text end,

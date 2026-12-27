@@ -6,6 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 import 'package:meta/meta.dart';
 
+import 'session_fee_on_confirm.dart';
+
 /// What a fee is counted by.
 enum FeeBasis {
   session('session'),
@@ -143,6 +145,7 @@ class SessionFeeRuleDraft {
     this.id,
     this.serviceId,
     this.validUntil,
+    this.onConfirm,
   });
 
   final String? id;
@@ -158,6 +161,9 @@ class SessionFeeRuleDraft {
   final DateTime? validFrom;
   final DateTime? validUntil;
 
+  /// The choice for the supplier of the engagement, saved with the rule; null leaves it as it is.
+  final FeeOnConfirm? onConfirm;
+
   /// As `session_fee_rule_save_v1` takes it.
   Map<String, Object?> toJson() => {
     if (id != null) 'id': id,
@@ -168,6 +174,7 @@ class SessionFeeRuleDraft {
     if (basis == FeeBasis.share) 'share_points': sharePoints,
     if (validFrom != null) 'valid_from': isoDay(validFrom!),
     if (validUntil != null) 'valid_until': isoDay(validUntil!),
+    if (onConfirm != null) 'fee_on_confirm': onConfirm!.wire,
   };
 }
 

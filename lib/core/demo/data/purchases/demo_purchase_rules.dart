@@ -59,6 +59,7 @@ PurchaseObligation demoRestate(
   required List<SettlementAllocation> allocations,
   ObligationState? state,
   ObligationHold? hold,
+  PurchaseWithdrawal? withdrawal,
 }) => PurchaseObligation(
   id: o.id,
   purchaseId: o.purchaseId,
@@ -77,6 +78,7 @@ PurchaseObligation demoRestate(
   allocations: allocations,
   appliedInvoice: o.appliedInvoice,
   hold: hold ?? o.hold,
+  withdrawal: withdrawal ?? o.withdrawal,
 );
 
 /// [o] at the same revision, with the credit [notes] applied to its bill.
@@ -100,6 +102,7 @@ PurchaseObligation demoWithNotes(PurchaseObligation o, List<SupplierCredit> note
   appliedInvoice: o.appliedInvoice,
   hold: o.hold,
   creditNotes: notes,
+  withdrawal: o.withdrawal,
 );
 
 /// #4968 -- [o] held for a variance, [expectedCents] being what the accepted goods came to.
@@ -114,6 +117,9 @@ PurchaseObligation demoHeld(PurchaseObligation o, int expectedCents) => demoRest
 /// [d] in [state], everything else as it was.
 PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) => _restated(d, state: state);
 
+/// The bill [d], withdrawn [by] what took its place; everything else as it was.
+PurchaseDetail demoWithdrawn(PurchaseDetail d, PurchaseWithdrawal by) => _restated(d, withdrawal: by);
+
 /// The draft [d] filed under [categoryId] (null: none), as `set_purchase_category_v1` stores it: its next revision,
 /// the category's [text] beside the id (empty for none), everything else as it was.
 PurchaseDetail demoRefiled(PurchaseDetail d, String? categoryId, {String text = ''}) =>
@@ -126,6 +132,7 @@ PurchaseDetail _restated(
   PurchaseState? state,
   ({String? id, String text})? category,
   int? revision,
+  PurchaseWithdrawal? withdrawal,
 }) {
   final x = d.summary;
   return PurchaseDetail(
@@ -142,6 +149,7 @@ PurchaseDetail _restated(
       supplierId: x.supplierId,
       categoryId: category == null ? x.categoryId : category.id,
       legacy: x.legacy,
+      withdrawal: withdrawal ?? x.withdrawal,
     ),
     revision: revision ?? d.revision,
     lines: d.lines,

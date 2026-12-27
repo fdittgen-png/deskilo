@@ -434,6 +434,7 @@
   "acctKindReceipt": "Incasso",
   "acctKindReimbursement": "Rimborso a un membro",
   "acctKindSupplierBill": "Fattura fornitore",
+  "acctKindSupplierBillWithdrawn": "Documento ritirato, sostituito dalla fattura",
   "acctKindSupplierCreditNote": "Nota di credito fornitore",
   "acctKindSupplierPayment": "Pagamento a un fornitore",
   "acctKindVatRelease": "IVA divenuta esigibile",
@@ -4226,6 +4227,8 @@
   "billStatePaidOn": "Pagata il {date}",
   "billStateSettledByCredit": "Saldata con nota di credito",
   "billStateSupplierOwes": "il fornitore deve {amount}",
+  "billStateWithdrawn": "Ritirata: sostituita da una fattura",
+  "billStateWithdrawnFor": "Ritirata: sostituita dalla fattura {reference}",
   "billSubscription": "Abbonamento {pct}",
   "billSubscriptionMonth": "Abbonamento {month} {pct}",
   "@billSubscriptionMonth": {
@@ -24064,6 +24067,12 @@
   "purchaseTaxState": "Indicare l'IVA detraibile",
   "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Non verificato (archiviato prima degli acquisti)",
+  "purchaseWithdrawnAbout": "La fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",
+  "purchaseWithdrawnAboutOn": "Il {day} la fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",
+  "purchaseWithdrawnToBill": "La fattura ritirata",
+  "purchaseWithdrawnToInvoice": "La fattura che la sostituisce",
+  "purchaseWithdrawnToInvoiceNumber": "Fattura {reference}",
+  "purchaseWithdrawnToWithdrawal": "Il ritiro nella contabilità",
   "purchasesAddBill": "Aggiungi fattura fornitore",
   "@purchasesAddBill": {
     "description": "#2573 purchases"
@@ -24222,6 +24231,7 @@
   "@purchasesKindReceipt": {
     "description": "#2573 purchases"
   },
+  "purchasesKindWithdrawal": "Ritiro di una fattura",
   "purchasesLegacyTag": "Registrato prima dei documenti di acquisto: fornitore, data e classificazione non verificati.",
   "@purchasesLegacyTag": {
     "description": "#2573 purchases"
@@ -25608,7 +25618,7 @@
   "refusalSessionEngagementOverlap": "Questa persona ha già un rapporto di questo tipo in quelle date",
   "refusalSessionEngagementRooms": "Una sala di questo rapporto non è più in uso qui. Scelga di nuovo le sale.",
   "refusalSessionEntryChanged": "Questa voce dell'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.",
-  "refusalSessionFeeBillApproved": "Il documento di questo rendiconto è già approvato. Registri prima una nota di credito del fornitore, poi colleghi la fattura",
+  "refusalSessionFeeBillApproved": "Il documento di questo rendiconto è in parte pagato o accreditato e quindi resta valido. Registri prima una nota di credito del fornitore, poi colleghi la fattura",
   "refusalSessionFeeConfirmed": "Questo rendiconto è confermato. Lo corregga nel prossimo",
   "refusalSessionFeeCorrectedElsewhere": "Un altro rendiconto aperto corregge già questa sessione",
   "refusalSessionFeeEntry": "Controlli l’importo, le date e il testo",
@@ -25625,6 +25635,7 @@
   "refusalSessionFeeSupplierArchived": "Questo fornitore è archiviato. Lo ripristini prima",
   "refusalSessionFeeToSettle": "Alcune sessioni di questo periodo non sono ancora chiuse o non hanno contratto né compenso. Le sistemi, o le lasci per un rendiconto successivo",
   "refusalSessionFeeUnknown": "Questo elemento non è più qui. Riapra i compensi e scelga di nuovo",
+  "refusalSessionFeeWithdrawalRight": "Il documento di questo rendiconto è approvato. Solo chi può approvare le spese può ritirarlo a favore della fattura. Non è stato modificato nulla",
   "refusalSessionFreezeOverlap": "Queste date si sovrappongono a una sospensione dello stesso carnet.",
   "refusalSessionFreezePast": "Una sospensione inizia oggi o più tardi.",
   "refusalSessionFreezeRefused": "Questo carnet non può essere sospeso per queste date.",
@@ -29380,6 +29391,9 @@
   "sessionFeeEnd": "Termina il compenso",
   "sessionFeeEndHint": "Un rendiconto confermato ha usato questo compenso fino al {day}. Può terminarlo e fissarne un altro da allora in poi.",
   "sessionFeeEveryService": "Tutti i servizi",
+  "sessionFeeExchangeAhead": "Se collega la fattura del fornitore, la fattura approvata viene ritirata, purché non sia stato pagato o accreditato nulla. La fattura collegata deve poi ancora essere approvata.",
+  "sessionFeeExchangeRight": "Lei non può ritirare la fattura approvata: deve collegare quella nuova chi può approvare le spese.",
+  "sessionFeeExchangeWaits": "Questa fattura deve ancora essere approvata prima di essere dovuta.",
   "sessionFeeFrom": "dal {day}",
   "sessionFeeFromTo": "dal {from} al {until}",
   "sessionFeeGapCurrency": "pagamenti in un’altra valuta",
@@ -29402,6 +29416,9 @@
   "sessionFeeMovedGone": "Rimosso: {line}",
   "sessionFeeMovedShort": "Il rendiconto è cambiato. Lo controlli e riprovi.",
   "sessionFeeNoneYet": "Non c’è ancora un rendiconto per {month}. Elenca ogni sessione tenuta dagli insegnanti, con il relativo compenso.",
+  "sessionFeeOnConfirmScope": "Vale per tutti coloro che insegnano tramite questo fornitore",
+  "sessionFeeOnConfirmTitle": "Alla conferma di un rendiconto di questo fornitore",
+  "sessionFeeOnConfirmVat": "L’attesa è proposta perché questo fornitore ha una partita IVA: la sua fattura indica l’IVA, un documento creato dall’app no",
   "sessionFeeOpenRoster": "Apri le presenze",
   "sessionFeeOpenTeachers": "Apri gli insegnanti",
   "sessionFeePerHour": "{amount} all’ora",
@@ -32599,7 +32616,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} tillRefund{Denaro restituito alla cassa} cashDifference{Cassa chiusa con una differenza} other{Deciso}}",
+  "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} billWithdrawn{Documento ritirato a favore della fattura} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} tillRefund{Denaro restituito alla cassa} cashDifference{Cassa chiusa con una differenza} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
   "spaceBlockedByYou": "Ha già questo spazio per quel periodo.",

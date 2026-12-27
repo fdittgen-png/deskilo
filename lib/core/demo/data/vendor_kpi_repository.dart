@@ -167,7 +167,7 @@ class DemoVendorKpiRepository implements VendorKpiRepository {
     List<SpendMonth> months,
   })
   _spend(_Scope c, List<_Doc> docs, int? Function(int v) money) {
-    bool credit(_Doc d) => d.summary.kind == PurchaseKind.creditNote;
+    bool credit(_Doc d) => d.summary.isCreditNote;
     int sum(Iterable<_Doc> rows) => rows.fold<int>(0, (s, d) => s + d.cost);
     final ranked = _grouped(docs, (d) => d.supplier);
     final byMonth = <String, int>{};
@@ -176,7 +176,7 @@ class DemoVendorKpiRepository implements VendorKpiRepository {
       byMonth[m] = (byMonth[m] ?? 0) + d.cost;
     }
     return (
-      documents: docs.where((d) => !credit(d)).length,
+      documents: docs.where((d) => d.summary.kind != PurchaseKind.creditNote).length,
       creditNotes: docs.where(credit).length,
       costMinor: money(sum(docs)),
       creditedMinor: money(-sum(docs.where(credit))),
@@ -410,7 +410,9 @@ class _Scope {
     for (final p in purchases.payables)
       if (p.obligation.creditorKind == CreditorKind.supplier &&
           p.obligation.state != ObligationState.cancelled &&
-          p.purchase.state == PurchaseState.approved)
+          p.purchase.state == PurchaseState.approved &&
+          // a withdrawn bill was never to be paid
+          p.obligation.withdrawal == null)
         ?_dueOne(p),
   ];
 

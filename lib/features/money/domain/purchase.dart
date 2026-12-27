@@ -7,6 +7,7 @@ import 'purchase_draft.dart';
 import 'purchase_line.dart';
 import 'purchase_obligation.dart';
 import 'purchase_tax_points.dart';
+import 'purchase_withdrawal.dart';
 import 'supplier_credit.dart';
 import 'supplier_credit_note.dart';
 
@@ -18,6 +19,7 @@ export 'purchase_draft.dart';
 export 'purchase_line.dart';
 export 'purchase_match.dart';
 export 'purchase_obligation.dart';
+export 'purchase_withdrawal.dart';
 export 'supplier_credit.dart';
 export 'supplier_credit_note.dart';
 
@@ -117,6 +119,7 @@ class PurchaseSummary {
     this.receipts = 0,
     this.taxMissing = false,
     this.purpose,
+    this.withdrawal,
   });
 
   /// A table row (lines embedded as `purchase_lines`) or a detail document
@@ -162,6 +165,7 @@ class PurchaseSummary {
       // the detail names the supplier as a record of its own
       supplierId: r.stringOrNull('supplier_id') ?? r.objectOrNull('supplier')?.stringOrNull('id'),
       categoryId: r.stringOrNull('category_id'),
+      withdrawal: PurchaseWithdrawal.ofDocument(r),
     );
   }
 
@@ -207,8 +211,17 @@ class PurchaseSummary {
   /// #3615 — the evidence filed with it (a receipt, a scan, an e-invoice).
   final int receipts;
 
+  /// What withdrew the bill, on the bill and on the document that withdraws it; null for every other document.
+  final PurchaseWithdrawal? withdrawal;
+
   /// This document with the supplier's date [day].
-  PurchaseSummary withOriginalDate(DateTime day) => PurchaseSummary(
+  PurchaseSummary withOriginalDate(DateTime day) => _with(originalDate: day);
+
+  /// This document with what withdrew it.
+  PurchaseSummary withWithdrawal(PurchaseWithdrawal by) => _with(withdrawal: by);
+
+  /// This document with the values given in place of its own.
+  PurchaseSummary _with({DateTime? originalDate, PurchaseWithdrawal? withdrawal}) => PurchaseSummary(
     id: id,
     kind: kind,
     state: state,
@@ -218,7 +231,7 @@ class PurchaseSummary {
     currency: currency,
     grossCents: grossCents,
     receivedOn: receivedOn,
-    originalDate: day,
+    originalDate: originalDate ?? this.originalDate,
     legacy: legacy,
     supplierId: supplierId,
     categoryId: categoryId,
@@ -227,6 +240,7 @@ class PurchaseSummary {
     receipts: receipts,
     taxMissing: taxMissing,
     purpose: purpose,
+    withdrawal: withdrawal ?? this.withdrawal,
   );
 
   /// The day the document is dated: the supplier's, else when it came in.
@@ -340,6 +354,7 @@ class PurchaseDetail {
       receipts: sources.length,
       taxMissing: purchaseTaxProblem(this)?.blocksLedger ?? false,
       purpose: {for (final l in lines) l.purpose}.singleOrNull,
+      withdrawal: s.withdrawal,
     );
   }
 }

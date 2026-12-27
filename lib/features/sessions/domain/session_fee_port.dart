@@ -4,6 +4,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'session_fee_on_confirm.dart';
 import 'session_fee_rules.dart';
 import 'session_fee_statements.dart';
 
@@ -132,6 +133,9 @@ abstract interface class SessionFeePort {
 
   /// Takes back [ruleId], which no confirmed statement was made with.
   Future<void> removeRule(String workspaceId, String ruleId, {required String requestId});
+
+  /// What is kept about the bills and invoices of [supplierId]'s fees.
+  Future<SupplierFeeTerms> supplierTerms(String workspaceId, String supplierId);
 
   /// The statements of the month [day] lies in, or of [supplierId], or of both; one of them is given.
   Future<FeeStatementsRead> statements(String workspaceId, {DateTime? day, String? supplierId});

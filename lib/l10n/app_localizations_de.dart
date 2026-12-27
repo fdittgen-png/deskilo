@@ -924,6 +924,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindSupplierBill => 'Lieferantenrechnung';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Beleg zurückgezogen, ersetzt durch Rechnung';
+
+  @override
   String get acctKindSupplierCreditNote => 'Lieferantengutschrift';
 
   @override
@@ -7969,6 +7973,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String billStateSupplierOwes(String amount) {
     return 'der Lieferant schuldet $amount';
+  }
+
+  @override
+  String get billStateWithdrawn => 'Zurückgezogen: durch eine Rechnung ersetzt';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Zurückgezogen: durch Rechnung $reference ersetzt';
   }
 
   @override
@@ -47607,6 +47619,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseUnverified => 'Ungeprüft (vor dem Einkauf abgelegt)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'Die Rechnung des Lieferanten ist an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'Am $day ist die Rechnung des Lieferanten an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'Die zurückgezogene Rechnung';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'Die Rechnung, die sie ersetzt';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Rechnung $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal =>
+      'Die Rücknahme in der Buchhaltung';
+
+  @override
   String get purchasesAddBill => 'Lieferantenrechnung hinzufügen';
 
   @override
@@ -47776,6 +47812,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Mitgliedsbeleg';
+
+  @override
+  String get purchasesKindWithdrawal => 'Rücknahme einer Rechnung';
 
   @override
   String get purchasesLegacyTag =>
@@ -51023,7 +51062,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung';
+      'Der Beleg dieser Abrechnung ist teilweise bezahlt oder gutgeschrieben und bleibt deshalb bestehen. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -51086,6 +51125,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Das gibt es hier nicht mehr. Öffnen Sie die Honorare erneut und wählen Sie noch einmal';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'Der Beleg dieser Abrechnung ist genehmigt. Nur wer Ausgaben genehmigen darf, kann ihn für die Rechnung zurückziehen. Es wurde nichts geändert';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -57271,6 +57314,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionFeeEveryService => 'Alle Leistungen';
 
   @override
+  String get sessionFeeExchangeAhead =>
+      'Wenn Sie die Rechnung des Lieferanten verknüpfen, wird die genehmigte Rechnung zurückgezogen, solange nichts darauf gezahlt oder gutgeschrieben ist. Die neue Rechnung muss danach noch genehmigt werden.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'Sie können die genehmigte Rechnung nicht zurückziehen: Die neue Rechnung muss jemand verknüpfen, der Ausgaben genehmigen darf.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'Diese Rechnung muss noch genehmigt werden, bevor sie zu zahlen ist.';
+
+  @override
   String sessionFeeFrom(String day) {
     return 'ab $day';
   }
@@ -57363,6 +57418,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionFeeNoneYet(String month) {
     return 'Für $month gibt es noch keine Abrechnung. Sie führt jede gegebene Stunde der Lehrkräfte mit ihrem Honorar auf.';
   }
+
+  @override
+  String get sessionFeeOnConfirmScope =>
+      'Das gilt für alle, die über diesen Lieferanten unterrichten';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'Beim Bestätigen einer Abrechnung dieses Lieferanten';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'Das Warten ist vorgeschlagen, weil dieser Lieferant eine Umsatzsteuer-Identifikationsnummer hat: Seine Rechnung weist die Umsatzsteuer aus, ein Beleg der App nicht';
 
   @override
   String get sessionFeeOpenRoster => 'Anwesenheit öffnen';
@@ -64552,6 +64619,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'billRejected': 'Rechnung abgelehnt',
       'holdReleased': 'Gesperrte Rechnung freigegeben',
       'creditApplied': 'Gutschrift angewendet',
+      'billWithdrawn': 'Beleg für die Rechnung zurückgezogen',
       'claimOffset': 'Eigene Erstattung verrechnet',
       'claimPaid': 'Eigene Erstattung bezahlt',
       'paymentReversed': 'Zahlung der eigenen Erstattung storniert',

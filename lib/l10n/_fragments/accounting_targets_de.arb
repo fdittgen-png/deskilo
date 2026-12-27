@@ -59,6 +59,7 @@
   "acctKindWriteOff": "Abschreibung",
   "acctKindExpense": "Ausgabe",
   "acctKindSupplierBill": "Lieferantenrechnung",
+  "acctKindSupplierBillWithdrawn": "Beleg zurückgezogen, ersetzt durch Rechnung",
   "acctKindSupplierCreditNote": "Lieferantengutschrift",
   "acctKindSupplierPayment": "Zahlung an einen Lieferanten",
   "acctKindVatRelease": "Fällig gewordene Umsatzsteuer",

@@ -1592,6 +1592,12 @@ abstract class AppLocalizations {
   /// **'Supplier bill'**
   String get acctKindSupplierBill;
 
+  /// Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Bill withdrawn, replaced by invoice'**
+  String get acctKindSupplierBillWithdrawn;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -11640,6 +11646,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the supplier owes {amount}'**
   String billStateSupplierOwes(String amount);
+
+  /// State of a bill that gave way to an invoice without a number
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by an invoice'**
+  String get billStateWithdrawn;
+
+  /// State of a bill that gave way to an invoice; reference is the number of the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by invoice {reference}'**
+  String billStateWithdrawnFor(String reference);
 
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
@@ -72268,6 +72286,42 @@ abstract class AppLocalizations {
   /// **'Unverified (filed before purchases)'**
   String get purchaseUnverified;
 
+  /// On the page of a withdrawn bill: what happened, where the day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String get purchaseWithdrawnAbout;
+
+  /// On the page of a withdrawn bill: what happened and on which day; the day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'On {day} the supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String purchaseWithdrawnAboutOn(String day);
+
+  /// Opens the bill that was withdrawn, from the document that withdraws it
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawn bill'**
+  String get purchaseWithdrawnToBill;
+
+  /// Opens the invoice that took the place of a withdrawn bill, where it has no number
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice that replaced it'**
+  String get purchaseWithdrawnToInvoice;
+
+  /// Opens the invoice that took the place of a withdrawn bill; reference is its number
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {reference}'**
+  String purchaseWithdrawnToInvoiceNumber(String reference);
+
+  /// Opens the document that withdraws the bill, from the page of the bill
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawal in the books'**
+  String get purchaseWithdrawnToWithdrawal;
+
   /// #2573 purchases
   ///
   /// In en, this message translates to:
@@ -72549,6 +72603,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member receipt'**
   String get purchasesKindReceipt;
+
+  /// What the document is that the app wrote to withdraw a bill of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal of a bill'**
+  String get purchasesKindWithdrawal;
 
   /// #2573 purchases
   ///
@@ -77251,7 +77311,7 @@ abstract class AppLocalizations {
   /// refusal DKO18 approved_without_tax, approved_other_amount, two_payables
   ///
   /// In en, this message translates to:
-  /// **'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice'**
+  /// **'A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice'**
   String get refusalSessionFeeBillApproved;
 
   /// refusal DKO18 statement_confirmed
@@ -77349,6 +77409,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is no longer here. Open the fees again and choose once more'**
   String get refusalSessionFeeUnknown;
+
+  /// refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill
+  ///
+  /// In en, this message translates to:
+  /// **'The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed'**
+  String get refusalSessionFeeWithdrawalRight;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -86524,6 +86590,24 @@ abstract class AppLocalizations {
   /// **'Every service'**
   String get sessionFeeEveryService;
 
+  /// On a fee statement whose bill is approved, before the invoice of the teacher is linked
+  ///
+  /// In en, this message translates to:
+  /// **'If you link the supplier\'s invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.'**
+  String get sessionFeeExchangeAhead;
+
+  /// Beside the exchange of an approved bill: the reader has no right to approve expenses
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.'**
+  String get sessionFeeExchangeRight;
+
+  /// On a fee statement whose bill is the supplier's invoice, while it waits for approval
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice still has to be approved before it is owed.'**
+  String get sessionFeeExchangeWaits;
+
   /// since when a fee applies; day arrives formatted
   ///
   /// In en, this message translates to:
@@ -86655,6 +86739,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No statement was made for {month} yet. It lists every session the teachers gave, with its fee.'**
   String sessionFeeNoneYet(String month);
+
+  /// whom the choice about the bills of a supplier is for
+  ///
+  /// In en, this message translates to:
+  /// **'This holds for everybody who teaches through this supplier'**
+  String get sessionFeeOnConfirmScope;
+
+  /// above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'When a statement of this supplier is confirmed'**
+  String get sessionFeeOnConfirmTitle;
+
+  /// why waiting for the invoice is chosen before anybody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not'**
+  String get sessionFeeOnConfirmVat;
 
   /// button: opens the attendance of the session
   ///
@@ -97834,7 +97936,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.

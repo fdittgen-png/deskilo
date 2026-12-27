@@ -1229,6 +1229,10 @@
   "@acctKindSupplierBill": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindSupplierBillWithdrawn": "Bill withdrawn, replaced by invoice",
+  "@acctKindSupplierBillWithdrawn": {
+    "description": "Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it"
+  },
   "acctKindSupplierCreditNote": "Supplier credit note",
   "@acctKindSupplierCreditNote": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
@@ -10492,6 +10496,19 @@
     "description": "What the supplier owes after a credit note took more than was left, after the state; the amount arrives formatted",
     "placeholders": {
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billStateWithdrawn": "Withdrawn: replaced by an invoice",
+  "@billStateWithdrawn": {
+    "description": "State of a bill that gave way to an invoice without a number"
+  },
+  "billStateWithdrawnFor": "Withdrawn: replaced by invoice {reference}",
+  "@billStateWithdrawnFor": {
+    "description": "State of a bill that gave way to an invoice; reference is the number of the invoice",
+    "placeholders": {
+      "reference": {
         "type": "String"
       }
     }
@@ -62872,6 +62889,40 @@
   "@purchaseUnverified": {
     "description": "#2577 the three status chips of a purchase document"
   },
+  "purchaseWithdrawnAbout": "The supplier's own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.",
+  "@purchaseWithdrawnAbout": {
+    "description": "On the page of a withdrawn bill: what happened, where the day is not known"
+  },
+  "purchaseWithdrawnAboutOn": "On {day} the supplier's own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.",
+  "@purchaseWithdrawnAboutOn": {
+    "description": "On the page of a withdrawn bill: what happened and on which day; the day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseWithdrawnToBill": "The withdrawn bill",
+  "@purchaseWithdrawnToBill": {
+    "description": "Opens the bill that was withdrawn, from the document that withdraws it"
+  },
+  "purchaseWithdrawnToInvoice": "The invoice that replaced it",
+  "@purchaseWithdrawnToInvoice": {
+    "description": "Opens the invoice that took the place of a withdrawn bill, where it has no number"
+  },
+  "purchaseWithdrawnToInvoiceNumber": "Invoice {reference}",
+  "@purchaseWithdrawnToInvoiceNumber": {
+    "description": "Opens the invoice that took the place of a withdrawn bill; reference is its number",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseWithdrawnToWithdrawal": "The withdrawal in the books",
+  "@purchaseWithdrawnToWithdrawal": {
+    "description": "Opens the document that withdraws the bill, from the page of the bill"
+  },
   "purchasesAddBill": "Add supplier bill",
   "@purchasesAddBill": {
     "description": "#2573 purchases"
@@ -63113,6 +63164,10 @@
   "purchasesKindReceipt": "Member receipt",
   "@purchasesKindReceipt": {
     "description": "#2573 purchases"
+  },
+  "purchasesKindWithdrawal": "Withdrawal of a bill",
+  "@purchasesKindWithdrawal": {
+    "description": "What the document is that the app wrote to withdraw a bill of its own"
   },
   "purchasesLegacyTag": "Filed before purchase documents: supplier, date and classification are not verified.",
   "@purchasesLegacyTag": {
@@ -67096,7 +67151,7 @@
   "@refusalSessionEntryChanged": {
     "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
   },
-  "refusalSessionFeeBillApproved": "The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice",
+  "refusalSessionFeeBillApproved": "A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice",
   "@refusalSessionFeeBillApproved": {
     "description": "refusal DKO18 approved_without_tax, approved_other_amount, two_payables"
   },
@@ -67163,6 +67218,10 @@
   "refusalSessionFeeUnknown": "This is no longer here. Open the fees again and choose once more",
   "@refusalSessionFeeUnknown": {
     "description": "refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business"
+  },
+  "refusalSessionFeeWithdrawalRight": "The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed",
+  "@refusalSessionFeeWithdrawalRight": {
+    "description": "refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill"
   },
   "refusalSessionFreezeOverlap": "These dates overlap a freeze of the same pass.",
   "@refusalSessionFreezeOverlap": {
@@ -74858,6 +74917,18 @@
   "@sessionFeeEveryService": {
     "description": "the services a fee is for: all of them"
   },
+  "sessionFeeExchangeAhead": "If you link the supplier's invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.",
+  "@sessionFeeExchangeAhead": {
+    "description": "On a fee statement whose bill is approved, before the invoice of the teacher is linked"
+  },
+  "sessionFeeExchangeRight": "You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.",
+  "@sessionFeeExchangeRight": {
+    "description": "Beside the exchange of an approved bill: the reader has no right to approve expenses"
+  },
+  "sessionFeeExchangeWaits": "This invoice still has to be approved before it is owed.",
+  "@sessionFeeExchangeWaits": {
+    "description": "On a fee statement whose bill is the supplier's invoice, while it waits for approval"
+  },
   "sessionFeeFrom": "from {day}",
   "@sessionFeeFrom": {
     "description": "since when a fee applies; day arrives formatted",
@@ -74996,6 +75067,18 @@
         "type": "String"
       }
     }
+  },
+  "sessionFeeOnConfirmScope": "This holds for everybody who teaches through this supplier",
+  "@sessionFeeOnConfirmScope": {
+    "description": "whom the choice about the bills of a supplier is for"
+  },
+  "sessionFeeOnConfirmTitle": "When a statement of this supplier is confirmed",
+  "@sessionFeeOnConfirmTitle": {
+    "description": "above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice"
+  },
+  "sessionFeeOnConfirmVat": "Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not",
+  "@sessionFeeOnConfirmVat": {
+    "description": "why waiting for the invoice is chosen before anybody chose"
   },
   "sessionFeeOpenRoster": "Open the attendance",
   "@sessionFeeOpenRoster": {
@@ -83938,7 +84021,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {
