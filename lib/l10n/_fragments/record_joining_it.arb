@@ -43,5 +43,9 @@
   "recordSeparateBusy": "Qualcuno sta modificando una delle schede. Riprovi tra un momento.",
   "recordJoinUsed": "{table, select, session_entitlements{una tessera} session_bookings{una prenotazione di lezione} session_enrolments{un corso} session_subscriptions{un abbonamento} reservations{un posto prenotato} standalone_invoice_drafts{una bozza di fattura} customer_quotes{un preventivo} customer_orders{un ordine} customer_contacts{una persona di contatto} customer_addresses{un indirizzo} customer_item_codes{un codice articolo} other{un altro elemento}}",
   "recordJoinMore": "{n, plural, one{Corrisponde 1 altra scheda. Scriva di più del nome.} other{Corrispondono altre {n} schede. Scriva di più del nome.}}",
-  "recordJoinNotDone": "Non è stato modificato nulla."
+  "recordJoinNotDone": "Non è stato modificato nulla.",
+  "recordWentInto": "Questa scheda è stata unita a {name}",
+  "recordWentIntoOther": "Questa scheda è stata unita a un’altra",
+  "recordWentIntoHint": "Lì trova tutto ciò che riguarda entrambe.",
+  "recordWentIntoOpen": "Andare a quella scheda"
 }

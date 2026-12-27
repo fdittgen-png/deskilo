@@ -64320,6 +64320,27 @@
       }
     }
   },
+  "recordWentInto": "This record was joined with {name}",
+  "@recordWentInto": {
+    "description": "the page of an old address: this record was joined into the one called name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordWentIntoHint": "Everything about the two is kept together there.",
+  "@recordWentIntoHint": {
+    "description": "under it: the record that stays shows everything of both"
+  },
+  "recordWentIntoOpen": "Go to that record",
+  "@recordWentIntoOpen": {
+    "description": "the button that leads to the record this one was joined into"
+  },
+  "recordWentIntoOther": "This record was joined with another one",
+  "@recordWentIntoOther": {
+    "description": "the same where the name of the other record is not known"
+  },
   "recordedPaymentsColMatched": "Matched on",
   "@recordedPaymentsColMatched": {
     "description": "#3627 payments table column: the day the payment was matched to its invoice"

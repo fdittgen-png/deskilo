@@ -48857,6 +48857,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String recordWentInto(String name) {
+    return 'Dieser Eintrag ist in $name aufgegangen';
+  }
+
+  @override
+  String get recordWentIntoHint => 'Dort finden Sie alles zu beiden.';
+
+  @override
+  String get recordWentIntoOpen => 'Zu diesem Eintrag';
+
+  @override
+  String get recordWentIntoOther =>
+      'Dieser Eintrag ist in einem anderen aufgegangen';
+
+  @override
   String get recordedPaymentsColMatched => 'Zugeordnet am';
 
   @override

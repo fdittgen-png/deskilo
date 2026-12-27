@@ -48784,6 +48784,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String recordWentInto(String name) {
+    return 'Questa scheda è stata unita a $name';
+  }
+
+  @override
+  String get recordWentIntoHint => 'Lì trova tutto ciò che riguarda entrambe.';
+
+  @override
+  String get recordWentIntoOpen => 'Andare a quella scheda';
+
+  @override
+  String get recordWentIntoOther => 'Questa scheda è stata unita a un’altra';
+
+  @override
   String get recordedPaymentsColMatched => 'Abbinato il';
 
   @override

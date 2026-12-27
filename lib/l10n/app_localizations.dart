@@ -74153,6 +74153,30 @@ abstract class AppLocalizations {
   /// **'{name} is a record of its own again.'**
   String recordSeparated(String name);
 
+  /// the page of an old address: this record was joined into the one called name
+  ///
+  /// In en, this message translates to:
+  /// **'This record was joined with {name}'**
+  String recordWentInto(String name);
+
+  /// under it: the record that stays shows everything of both
+  ///
+  /// In en, this message translates to:
+  /// **'Everything about the two is kept together there.'**
+  String get recordWentIntoHint;
+
+  /// the button that leads to the record this one was joined into
+  ///
+  /// In en, this message translates to:
+  /// **'Go to that record'**
+  String get recordWentIntoOpen;
+
+  /// the same where the name of the other record is not known
+  ///
+  /// In en, this message translates to:
+  /// **'This record was joined with another one'**
+  String get recordWentIntoOther;
+
   /// #3627 payments table column: the day the payment was matched to its invoice
   ///
   /// In en, this message translates to:

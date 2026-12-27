@@ -43,5 +43,9 @@
   "recordSeparateBusy": "Gerade ändert jemand einen der Einträge. Versuchen Sie es gleich noch einmal.",
   "recordJoinUsed": "{table, select, session_entitlements{eine Karte} session_bookings{eine Kursbuchung} session_enrolments{ein Kurs} session_subscriptions{ein Abo} reservations{ein gebuchter Platz} standalone_invoice_drafts{ein Rechnungsentwurf} customer_quotes{ein Angebot} customer_orders{ein Auftrag} customer_contacts{eine Kontaktperson} customer_addresses{eine Adresse} customer_item_codes{eine Artikelnummer} other{etwas anderes}}",
   "recordJoinMore": "{n, plural, one{1 weiterer Eintrag passt. Geben Sie mehr vom Namen ein.} other{{n} weitere Einträge passen. Geben Sie mehr vom Namen ein.}}",
-  "recordJoinNotDone": "Es wurde nichts geändert."
+  "recordJoinNotDone": "Es wurde nichts geändert.",
+  "recordWentInto": "Dieser Eintrag ist in {name} aufgegangen",
+  "recordWentIntoOther": "Dieser Eintrag ist in einem anderen aufgegangen",
+  "recordWentIntoHint": "Dort finden Sie alles zu beiden.",
+  "recordWentIntoOpen": "Zu diesem Eintrag"
 }

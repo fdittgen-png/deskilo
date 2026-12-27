@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/navigation/routes.dart';
@@ -25,6 +26,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/scoped_messenger.dart';
+import '../../../workspace/presentation/widgets/joined_record_view.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart';
@@ -133,7 +135,11 @@ class CustomerPaymentsToMatch extends ConsumerWidget {
       );
     }
     if (!_customerKnown(ref, customerId)) {
-      return _Unreadable(bar: pageBar(context, title: title));
+      return _Unreadable(
+        customerId: customerId,
+        address: '$invoicesPath/to-match',
+        bar: pageBar(context, title: title),
+      );
     }
     return PaymentsToMatchScreen(
       currency: business.currency,
@@ -150,23 +156,42 @@ bool _customerKnown(WidgetRef ref, String customerId) =>
         ?.any((r) => r.customerId == customerId) ??
     true;
 
-/// The page of an address whose customer does not exist or may not be read:
-/// it says so under its [bar].
-class _Unreadable extends StatelessWidget {
-  const _Unreadable({required this.bar});
+/// The page of an address whose customer was joined into another record, does not exist or may not be read: it says so
+/// under its [bar], and leads to the record the customer went into.
+class _Unreadable extends ConsumerWidget {
+  const _Unreadable({required this.customerId, required this.address, required this.bar});
 
+  final String customerId;
+
+  /// The address before the customer's id.
+  final String address;
   final PreferredSizeWidget bar;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: bar,
-    body: Center(
-      child: Text(
-        context.l10n.searchRecordUnreadable,
-        key: const ValueKey('search-record-unreadable'),
-      ),
-    ),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final into = watchJoinedInto(ref, customerId);
+    return Scaffold(
+      appBar: bar,
+      body: into != null
+          ? JoinedRecordView(
+              into: into,
+              // without an invoice the record that stays has no page here: its own page is the one that can be read
+              onOpen: () => _hasInvoices(ref, into)
+                  ? moveToRecord(context, address, into)
+                  : openMemberProfile(context, ref, memberId: into),
+            )
+          : Center(
+              child: Text(
+                context.l10n.searchRecordUnreadable,
+                key: const ValueKey('search-record-unreadable'),
+              ),
+            ),
+    );
+  }
+
+  /// Whether the reader has an invoice of [id] now.
+  bool _hasInvoices(WidgetRef ref, String id) =>
+      ref.read(invoicingReceivablesProvider)?.any((r) => r.customerId == id) ?? false;
 }
 
 /// The customer [customerId] at their address, on the current reads.
@@ -182,6 +207,8 @@ class CustomerRecord extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (!_customerKnown(ref, customerId)) {
       return _Unreadable(
+        customerId: customerId,
+        address: customersPath,
         bar: switch (onClose) {
           final close? => recordPaneBar(context, title: context.l10n.featureInvoicing, onClose: close, closeKey: const ValueKey('customer-page-close')),
           null => pageBar(context, title: context.l10n.featureInvoicing),

@@ -48913,6 +48913,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String recordWentInto(String name) {
+    return 'Cette fiche a été réunie avec $name';
+  }
+
+  @override
+  String get recordWentIntoHint =>
+      'Vous y trouverez tout ce qui concerne les deux.';
+
+  @override
+  String get recordWentIntoOpen => 'Aller à cette fiche';
+
+  @override
+  String get recordWentIntoOther => 'Cette fiche a été réunie avec une autre';
+
+  @override
   String get recordedPaymentsColMatched => 'Rapproché le';
 
   @override

@@ -48385,6 +48385,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String recordWentInto(String name) {
+    return 'This record was joined with $name';
+  }
+
+  @override
+  String get recordWentIntoHint =>
+      'Everything about the two is kept together there.';
+
+  @override
+  String get recordWentIntoOpen => 'Go to that record';
+
+  @override
+  String get recordWentIntoOther => 'This record was joined with another one';
+
+  @override
   String get recordedPaymentsColMatched => 'Matched on';
 
   @override

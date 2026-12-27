@@ -295,5 +295,26 @@
   "recordJoinNotDone": "Nothing was changed.",
   "@recordJoinNotDone": {
     "description": "the server refused the joining or the separating without a reason the app knows"
+  },
+  "recordWentInto": "This record was joined with {name}",
+  "@recordWentInto": {
+    "description": "the page of an old address: this record was joined into the one called name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordWentIntoOther": "This record was joined with another one",
+  "@recordWentIntoOther": {
+    "description": "the same where the name of the other record is not known"
+  },
+  "recordWentIntoHint": "Everything about the two is kept together there.",
+  "@recordWentIntoHint": {
+    "description": "under it: the record that stays shows everything of both"
+  },
+  "recordWentIntoOpen": "Go to that record",
+  "@recordWentIntoOpen": {
+    "description": "the button that leads to the record this one was joined into"
   }
 }

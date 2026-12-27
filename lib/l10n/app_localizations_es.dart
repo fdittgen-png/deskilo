@@ -48697,6 +48697,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String recordWentInto(String name) {
+    return 'Esta ficha se unió con $name';
+  }
+
+  @override
+  String get recordWentIntoHint => 'Allí encontrará todo lo de ambas.';
+
+  @override
+  String get recordWentIntoOpen => 'Ir a esa ficha';
+
+  @override
+  String get recordWentIntoOther => 'Esta ficha se unió con otra';
+
+  @override
   String get recordedPaymentsColMatched => 'Conciliado el';
 
   @override

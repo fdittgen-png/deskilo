@@ -43,5 +43,9 @@
   "recordSeparateBusy": "Quelqu’un modifie l’une des fiches en ce moment. Réessayez dans un instant.",
   "recordJoinUsed": "{table, select, session_entitlements{une carte} session_bookings{une réservation de cours} session_enrolments{un cycle de cours} session_subscriptions{un abonnement} reservations{une place réservée} standalone_invoice_drafts{un brouillon de facture} customer_quotes{un devis} customer_orders{une commande} customer_contacts{un contact} customer_addresses{une adresse} customer_item_codes{un code article} other{un autre élément}}",
   "recordJoinMore": "{n, plural, one{{n} autre fiche correspond. Saisissez davantage du nom.} other{{n} autres fiches correspondent. Saisissez davantage du nom.}}",
-  "recordJoinNotDone": "Rien n’a été modifié."
+  "recordJoinNotDone": "Rien n’a été modifié.",
+  "recordWentInto": "Cette fiche a été réunie avec {name}",
+  "recordWentIntoOther": "Cette fiche a été réunie avec une autre",
+  "recordWentIntoHint": "Vous y trouverez tout ce qui concerne les deux.",
+  "recordWentIntoOpen": "Aller à cette fiche"
 }
