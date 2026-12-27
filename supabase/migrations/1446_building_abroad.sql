@@ -862,4 +862,11 @@ begin
   return v_id;
 end $function$;
 
+-- who may call them stays as it was
+revoke execute on function public.project_fields_check(uuid, text, jsonb) from public, anon;
+revoke execute on function public.project_book_part(uuid, text, jsonb) from public, anon;
+revoke execute on function public.project_work_v1(uuid, text, jsonb) from public, anon;
+revoke execute on function public.project_invoice_entries(uuid, text, jsonb, public.freelance_projects, boolean) from public, anon;
+revoke execute on function public.standalone_invoice_issue_core(uuid, public.members, public.standalone_invoice_drafts) from public, anon;
+
 select public.set_deskilo_schema_version(1446);

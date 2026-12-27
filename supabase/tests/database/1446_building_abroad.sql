@@ -69,7 +69,7 @@ declare
   sale jsonb;
   detail text;
 begin
-  sale := public.save_standalone_invoice_draft_v1(pg_temp.u(w), null, null, pg_temp.u(customer), current_date, current_date + 30, '', '',
+  sale := public.save_standalone_invoice_draft_v1(pg_temp.u(w), null, null, pg_temp.u(customer), public.workspace_today(pg_temp.u(w)), public.workspace_today(pg_temp.u(w)) + 30, '', '',
     (select jsonb_agg(pg_temp.line(m) order by o) from unnest(more) with ordinality t(m, o)));
   sale := public.issue_standalone_invoice_v1(pg_temp.u(w), (sale ->> 'draft_id')::uuid, (sale ->> 'revision')::int, gen_random_uuid());
   return pg_temp.lines_of((sale ->> 'invoice_id')::uuid);
@@ -181,7 +181,7 @@ declare
   answer jsonb;
 begin
   select x.* into d from public.standalone_invoice_drafts x join made m on m.n = 1 and x.id = (m.sale ->> 'draft_id')::uuid;
-  answer := public.save_standalone_invoice_draft_v1(d.workspace_id, d.id, d.revision, d.subject_member_id, d.service_date, current_date + 30, '', '',
+  answer := public.save_standalone_invoice_draft_v1(d.workspace_id, d.id, d.revision, d.subject_member_id, d.service_date, public.workspace_today(d.workspace_id) + 30, '', '',
     (select jsonb_agg(l || '{"place_vat_reviewed": true}') from jsonb_array_elements(d.lines) l));
   update made set invoice = (public.issue_standalone_invoice_v1(d.workspace_id, d.id, (answer ->> 'revision')::int, gen_random_uuid()) ->> 'invoice_id')::uuid where n = 1;
 end $$;
