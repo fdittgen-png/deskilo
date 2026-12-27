@@ -25830,6 +25830,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.';
 
   @override
+  String heldClassesNoEngagement(String teacher) {
+    return 'No hours of $teacher: this customer has no engagement that runs through your business. Ask the customer to add it.';
+  }
+
+  @override
   String get heldClassesNone => 'No class held in this month.';
 
   @override
@@ -41040,6 +41045,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String partyLinkEndAsk(String name) {
     return 'End the link of $name to its business?';
   }
+
+  @override
+  String get partyLinkHoursDay => 'First shared day';
+
+  @override
+  String get partyLinkHoursDayAhead =>
+      'That day has not come yet. Nothing was saved.';
+
+  @override
+  String partyLinkHoursNoEngagement(String business) {
+    return '$business reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.';
+  }
+
+  @override
+  String partyLinkHoursNoSupplierLink(String business) {
+    return '$business reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.';
+  }
+
+  @override
+  String partyLinkHoursSince(String date) {
+    return 'Shared from $date on';
+  }
+
+  @override
+  String get partyLinkHoursToEngagements => 'Go to the engagements';
+
+  @override
+  String get partyLinkHoursToSuppliers => 'Open the suppliers';
 
   @override
   String get partyLinkIntroSupplier =>

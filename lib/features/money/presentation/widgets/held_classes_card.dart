@@ -44,7 +44,6 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
     final format = personalFormatOf(context);
     final key = (widget.workspaceId, widget.hostWorkspaceId, _month, DateTime(_month.year, _month.month + 1, 0));
     final hours = ref.watch(partyLinkHoursProvider(key));
-    final filming = ref.watch(recordingPrivacyProvider);
     // a host that shares nothing shows nothing
     if (hours case AsyncData(value: null)) return const SizedBox.shrink();
     final materials = MaterialLocalizations.of(context);
@@ -78,39 +77,81 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
               retryKey: const ValueKey('held-classes-retry'),
               onRetry: () => ref.invalidate(partyLinkHoursProvider(key)),
               refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
-              data: (shared) {
-                final teachers = shared ?? const <TeacherHours>[];
-                final minutes = teachers.fold(0, (sum, t) => sum + t.minutes);
-                if (minutes == 0) return Text(l10n.heldClassesNone, key: const ValueKey('held-classes-none'));
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final t in teachers)
-                      if (t.classes.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.sm),
-                        Text(
-                          filming ? recordingName(t.teacher, t.teacher) : t.teacher,
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
-                        for (final c in t.classes)
-                          Text(
-                            '${format.dates(DateShape.weekdayMonthDay).format(c.day)} · '
-                            '${format.time(c.startsAt)}–${format.time(c.endsAt)} · ${c.service}',
-                          ),
-                      ],
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      l10n.heldClassesTotal(minutes ~/ 60, minutes % 60),
-                      key: const ValueKey('held-classes-total'),
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  ],
-                );
-              },
+              data: (shared) => _MonthOfClasses(month: _month, teachers: shared ?? const []),
             ),
           ],
         ),
       ),
     );
+  }
+}
+
+/// The classes of [month] by teacher with the hours in all, and why a teacher shows none.
+class _MonthOfClasses extends ConsumerWidget {
+  const _MonthOfClasses({required this.month, required this.teachers});
+
+  /// The month shown, as its first day.
+  final DateTime month;
+  final List<TeacherHours> teachers;
+
+  /// The teacher's name, an invented one while the app is being filmed.
+  String _name(WidgetRef ref, TeacherHours t) =>
+      ref.watch(recordingPrivacyProvider) ? recordingName(t.teacher, t.teacher) : t.teacher;
+
+  /// From which day the classes of [t] are shared, when the month has days before it: those are not among the classes
+  /// shown. Null when the whole month is shared.
+  String? _since(BuildContext context, TeacherHours t) => switch (t.sharedFrom) {
+    final since? when since.isAfter(month) =>
+      context.l10n.partyLinkHoursSince(personalFormatOf(context).calendarDay(since)),
+    _ => null,
+  };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final minutes = teachers.fold(0, (sum, t) => sum + t.minutes);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (minutes == 0) Text(l10n.heldClassesNone, key: const ValueKey('held-classes-none')),
+        for (final t in teachers) ...t.classes.isEmpty ? _without(context, ref, t) : _with(context, ref, t),
+        if (minutes > 0) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l10n.heldClassesTotal(minutes ~/ 60, minutes % 60),
+            key: const ValueKey('held-classes-total'),
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+        ],
+      ],
+    );
+  }
+
+  /// A teacher with classes: the name, the first shared day where it matters, and each class.
+  List<Widget> _with(BuildContext context, WidgetRef ref, TeacherHours t) {
+    final format = personalFormatOf(context);
+    return [
+      const SizedBox(height: AppSpacing.sm),
+      Text(_name(ref, t), style: Theme.of(context).textTheme.labelLarge),
+      if (_since(context, t) case final since?) Text(since),
+      for (final c in t.classes)
+        Text(
+          '${format.dates(DateShape.weekdayMonthDay).format(c.day)} · '
+          '${format.time(c.startsAt)}–${format.time(c.endsAt)} · ${c.service}',
+        ),
+    ];
+  }
+
+  /// A teacher without a class: what is missing at the customer, or the day the classes are shared from.
+  List<Widget> _without(BuildContext context, WidgetRef ref, TeacherHours t) {
+    final why = t.engagementMissing ? context.l10n.heldClassesNoEngagement(_name(ref, t)) : _since(context, t);
+    return [
+      if (why != null)
+        Padding(
+          key: ValueKey('held-classes-why-${t.linkId}'),
+          padding: const EdgeInsets.only(top: AppSpacing.sm),
+          child: Text(t.engagementMissing ? why : '${_name(ref, t)} · $why'),
+        ),
+    ];
   }
 }

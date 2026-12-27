@@ -50,8 +50,9 @@ class PartyLinkCommands {
       runCommand(() => _repository.revoke(linkId), what: 'party link not ended');
 
   /// #4690 step 4 -- the host shares (or withdraws) a teacher's classes held with the teacher's business.
-  Future<CommandOutcome<void>> shareHours(String linkId, {required bool share}) =>
-      runCommand(() => _repository.shareHours(linkId, share: share), what: 'teacher hours not shared');
+  /// [from] is the first day whose classes are shared; without one a new share starts today.
+  Future<CommandOutcome<void>> shareHours(String linkId, {required bool share, DateTime? from}) =>
+      runCommand(() => _repository.shareHours(linkId, share: share, from: from), what: 'teacher hours not shared');
 }
 
 /// #4690 step 4 -- the classes held for [hostWorkspaceId] shared with [workspaceId]; null when the host shares none

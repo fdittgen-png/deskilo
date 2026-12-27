@@ -26095,6 +26095,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.';
 
   @override
+  String heldClassesNoEngagement(String teacher) {
+    return 'Keine Stunden von $teacher: Bei diesem Kunden läuft kein Tätigkeitsverhältnis über Ihr Unternehmen. Bitten Sie den Kunden, es hinzuzufügen.';
+  }
+
+  @override
   String get heldClassesNone => 'In diesem Monat wurde kein Kurs gehalten.';
 
   @override
@@ -41441,6 +41446,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String partyLinkEndAsk(String name) {
     return 'Verknüpfung von $name mit dem Unternehmen beenden?';
   }
+
+  @override
+  String get partyLinkHoursDay => 'Erster geteilter Tag';
+
+  @override
+  String get partyLinkHoursDayAhead =>
+      'Dieser Tag ist noch nicht gekommen. Es wurde nichts gespeichert.';
+
+  @override
+  String partyLinkHoursNoEngagement(String business) {
+    return '$business liest noch keine Stunden: Kein Tätigkeitsverhältnis dieser Lehrkraft läuft über das Unternehmen. Fügen Sie ein Tätigkeitsverhältnis mit diesem Unternehmen als Lieferant hinzu.';
+  }
+
+  @override
+  String partyLinkHoursNoSupplierLink(String business) {
+    return '$business liest noch keine Stunden: Der Lieferant im Tätigkeitsverhältnis dieser Lehrkraft ist nicht mit dem Unternehmen verknüpft. Verknüpfen Sie diesen Lieferanten mit dem Unternehmen.';
+  }
+
+  @override
+  String partyLinkHoursSince(String date) {
+    return 'Geteilt ab $date';
+  }
+
+  @override
+  String get partyLinkHoursToEngagements => 'Zu den Tätigkeitsverhältnissen';
+
+  @override
+  String get partyLinkHoursToSuppliers => 'Lieferanten öffnen';
 
   @override
   String get partyLinkIntroSupplier =>

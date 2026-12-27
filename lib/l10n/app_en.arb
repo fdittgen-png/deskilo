@@ -34572,6 +34572,15 @@
   "@handoverTaxPlaceWarning": {
     "description": "A warning on the page: the delivery address is in another country than the customer."
   },
+  "heldClassesNoEngagement": "No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.",
+  "@heldClassesNoEngagement": {
+    "description": "Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      }
+    }
+  },
   "heldClassesNone": "No class held in this month.",
   "@heldClassesNone": {
     "description": "Shown when no class was held in the month chosen."
@@ -54878,6 +54887,49 @@
       }
     },
     "description": "Question before ending a link; {name} is the teacher's or supplier's name."
+  },
+  "partyLinkHoursDay": "First shared day",
+  "@partyLinkHoursDay": {
+    "description": "The field for the first day whose hours are shared."
+  },
+  "partyLinkHoursDayAhead": "That day has not come yet. Nothing was saved.",
+  "@partyLinkHoursDayAhead": {
+    "description": "Under the switch that shares a teacher's hours: the first day entered is later than today at the business."
+  },
+  "partyLinkHoursNoEngagement": "{business} reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.",
+  "@partyLinkHoursNoEngagement": {
+    "description": "On a teacher's link whose hours are shared: no engagement of the teacher names a supplier, so the business reads none.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "partyLinkHoursNoSupplierLink": "{business} reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.",
+  "@partyLinkHoursNoSupplierLink": {
+    "description": "On a teacher's link whose hours are shared: the supplier in the engagement is not linked with the business, so it reads none.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "partyLinkHoursSince": "Shared from {date} on",
+  "@partyLinkHoursSince": {
+    "description": "Under the switch that shares a teacher's hours, and beside a teacher's classes: the first day whose hours are shared.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "partyLinkHoursToEngagements": "Go to the engagements",
+  "@partyLinkHoursToEngagements": {
+    "description": "The button that leads from the link to the engagements of the teacher."
+  },
+  "partyLinkHoursToSuppliers": "Open the suppliers",
+  "@partyLinkHoursToSuppliers": {
+    "description": "The button that leads from the link to the suppliers."
   },
   "partyLinkIntroSupplier": "A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. Each side then sees the details the other prints on its invoices, nothing else.",
   "@partyLinkIntroSupplier": {
