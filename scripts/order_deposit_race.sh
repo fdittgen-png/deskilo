@@ -58,9 +58,12 @@ accept_sql() { echo "select public.respond_to_event('$1', true)"; }
 credit_of() { q "select id from public.ledger_entries where event_id = '$1' and kind = 'credit' and category = 'payment'"; }
 # the final invoice of an order, previewed and issued under one lock of the order
 final_sql() {
+  local day
+  # the day of the business is read beforehand: a person of the app may not call that function
+  day=$(q "select public.workspace_today('$ws')")
   cat <<SQL
 do \$final\$ declare v jsonb; begin
-  v := public.prepare_order_invoice_v1('$ws', '$1', public.workspace_today('$ws'), public.workspace_today('$ws') + 30)::jsonb;
+  v := public.prepare_order_invoice_v1('$ws', '$1', '$day', '$day'::date + 30)::jsonb;
   perform public.invoice_customer_order_v1('$ws', '$1', (v ->> 'draft_revision')::int, '$(uid)', v ->> 'review_digest');
 end \$final\$
 SQL
