@@ -4070,6 +4070,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'How large a file with customers, suppliers, items or opening stock from another system may be. A larger file is not opened; it is split before it is brought.',
     ),
   ),
+  (
+    since: 'setup_goal_choice',
+    row: (
+      key: 'business.first_goal',
+      type: 'enum',
+      defaultValue: '',
+      min: null,
+      max: null,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'manageConfiguration',
+      floor: null,
+      editable: true,
+      choices: ['', 'invoice', 'class_booking', 'appointment', 'place_booking', 'membership_fee', 'quote', 'time', 'none'],
+      source: 'setup guide',
+      note: 'What the business wants to have done first, which the setup guide then leads to. Empty = the goal its kind suggests; none = the guide names no goal. A goal whose function is off waits: until the function is on, the suggestion counts.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

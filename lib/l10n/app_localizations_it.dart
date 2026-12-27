@@ -53141,6 +53141,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'arrivare prima, in anticipo, arrivo';
 
   @override
+  String get searchWordsSettingBusinessFirstGoal =>
+      'primo obiettivo, configurazione, iniziare, da dove cominciare';
+
+  @override
   String get searchWordsSettingCalendarHours =>
       'orari di apertura, orario, inizio giornata';
 
@@ -56976,6 +56980,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionWalkInSubmit => 'Aggiungere e registrare la presenza';
 
   @override
+  String get settingChoiceBusinessFirstGoalNone => 'Nessun obiettivo';
+
+  @override
+  String get settingChoiceBusinessFirstGoalSuggested =>
+      'Ciò che si adatta al tipo di attività';
+
+  @override
   String get settingChoiceCalendarAskBeforeAlways => 'Sempre';
 
   @override
@@ -57298,6 +57309,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintBookingWalkUpWindowMinutes =>
       'Durata della permanenza prenotata sul momento con un badge o un codice dello spazio su una griglia di minuti.';
+
+  @override
+  String get settingHintBusinessFirstGoal =>
+      'Dove La porta la configurazione, per esempio alla prima fattura o al primo preventivo. Un obiettivo la cui funzione è disattivata aspetta; fino ad allora vale il suggerimento.';
 
   @override
   String get settingHintBusinessKind =>
@@ -58135,6 +58150,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelBookingWalkUpWindowMinutes =>
       'Una permanenza presa sul momento dura';
+
+  @override
+  String get settingLabelBusinessFirstGoal => 'Che cosa fare per prima';
 
   @override
   String get settingLabelBusinessKind => 'Tipo di attività';
@@ -59625,6 +59643,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupFirstGoalInvoice => 'Invii la Sua prima fattura';
 
   @override
+  String get setupFirstGoalQuote => 'Invii il Suo primo preventivo';
+
+  @override
+  String get setupFirstGoalTime => 'Registri il Suo primo tempo';
+
+  @override
   String setupGoalBannerLine(String goal, String progress) {
     return '$goal: $progress';
   }
@@ -59657,10 +59681,69 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupGoalCanPlace => 'Può ricevere la Sua prima prenotazione.';
 
   @override
+  String get setupGoalCanQuote => 'Può inviare il Suo primo preventivo.';
+
+  @override
+  String get setupGoalCanTime => 'Può registrare il Suo primo tempo.';
+
+  @override
   String get setupGoalChange => 'Cambia';
 
   @override
   String get setupGoalChargeFees => 'Addebita le quote';
+
+  @override
+  String get setupGoalChoiceFailed =>
+      'La sua scelta non è stata salvata. Vale ancora quella di prima.';
+
+  @override
+  String get setupGoalChoiceOff =>
+      'Questa funzione nel frattempo è disattivata, quindi non è cambiato nulla. Scelga qualcos’altro.';
+
+  @override
+  String get setupGoalChoose => 'Scegliere';
+
+  @override
+  String get setupGoalHappenedAppointment =>
+      'Il Suo primo appuntamento è fissato.';
+
+  @override
+  String get setupGoalHappenedClass =>
+      'È arrivata la prima prenotazione di una lezione.';
+
+  @override
+  String get setupGoalHappenedFee => 'La prima quota associativa è addebitata.';
+
+  @override
+  String get setupGoalHappenedInvoice => 'La Sua prima fattura è scritta.';
+
+  @override
+  String get setupGoalHappenedPlace =>
+      'È arrivata la prima prenotazione di un posto.';
+
+  @override
+  String get setupGoalHappenedQuote => 'Il Suo primo preventivo è inviato.';
+
+  @override
+  String get setupGoalHappenedTime => 'Il Suo primo tempo è registrato.';
+
+  @override
+  String get setupGoalNameAppointment => 'Riceva il Suo primo appuntamento';
+
+  @override
+  String get setupGoalNameClass =>
+      'Riceva la prima prenotazione di una lezione';
+
+  @override
+  String get setupGoalNamePlace => 'Riceva la prima prenotazione di un posto';
+
+  @override
+  String setupGoalNext(String goal) {
+    return 'Poi: $goal';
+  }
+
+  @override
+  String get setupGoalNothingMore => 'Nient’altro';
 
   @override
   String get setupGoalOpenCalendar => 'Apri il calendario';
@@ -59669,7 +59752,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupGoalOpenPlan => 'Apri la pianta';
 
   @override
+  String get setupGoalQuestion => 'Che cosa vuole fare per prima?';
+
+  @override
   String get setupGoalReady => 'È tutto pronto';
+
+  @override
+  String get setupGoalSuggested => 'Suggerito';
+
+  @override
+  String get setupGoalTake => 'Iniziare da qui';
 
   @override
   String get setupGoalUnchecked => 'Impossibile verificare';
@@ -60060,6 +60152,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupLacksOpenDay => 'Nessun giorno di apertura è prenotabile.';
 
   @override
+  String get setupLacksOpenProject =>
+      'Nessun progetto è aperto: tutti sono chiusi o non sono ancora iniziati.';
+
+  @override
   String get setupLacksPayingMember =>
       'Nessuno ha ancora un’iscrizione con quota.';
 
@@ -60071,6 +60167,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupLacksPrice => 'Manca un prezzo.';
+
+  @override
+  String get setupLacksProject => 'Non c’è ancora nessun progetto.';
 
   @override
   String get setupLacksRoom => 'Manca una sala.';

@@ -5428,6 +5428,7 @@ public,services,table,78,session_buffer_after_minutes,integer,false,,,,false,,
 public,services,table,79,session_step_minutes,integer,false,,,,false,,
 public,services,table,80,session_deposit_percent,integer,false,,,,false,,
 public,services,table,81,session_join,text,false,,,,false,,
+public,services,table,82,value_changes,jsonb,true,'{}'::jsonb,,,false,,For each value an item is saved with: when it was changed last (at) and by which account (by). Written by the database alone.
 public,session_bookings,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,session_bookings,table,2,workspace_id,uuid,true,,,,false,public.members.workspace_id; public.members.workspace_id; public.session_enrolments.workspace_id; public.workspaces.id; public.members.workspace_id; public.sessions.workspace_id,
 public,session_bookings,table,3,session_id,uuid,true,,,,false,public.sessions.id,
@@ -6685,6 +6686,7 @@ public,stock_movements,table,31,counter_line_id,uuid,false,,,,false,public.count
 public,stock_movements,table,32,invoice_line_id,uuid,false,,,,false,,#4433 -- the line (commercial line_id) of the invoice a sale or a return of goods was made for; set with invoice_id only
 public,stock_movements,table,33,loss_cause,text,false,,,,false,,"Why the goods of a loss were lost: expired, damaged, spoiled, missing, other. Null on every other movement and on a loss recorded without one."
 public,stock_movements,table,34,loss_note,text,false,,,,false,,What the person wrote beside the cause of a loss; null without one.
+public,stock_movements,table,35,composition_id,uuid,false,,,,false,public.item_compositions.id,"The composition a sold component came from: written by the sales commands only, null for an item sold as itself."
 public,stock_reasons,table,1,key,text,true,,,,true,,
 public,stock_reasons,table,2,sort_order,integer,true,,,,false,,
 public,stock_reasons,table,3,created_datetime,timestamp with time zone,true,now(),,,false,,

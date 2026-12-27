@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 479,
-            "columns": 7755,
+            "columns": 7757,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1338
+            "foreignKeys": 1339
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "201eff3fe5c7ac3f5388a5654237252e1f796b6b7da8f50d00e90ddb9393ee42",
+        "checksum": "8cfd8d3f6918719b61865756ab3fd19c9bba7b249947bd213e7a4ce746130db3",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1420,
+        "schemaMarker": 1425,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -94045,6 +94045,14 @@
                     "type": "text",
                     "notNull": false,
                     "position": 81
+                },
+                {
+                    "name": "value_changes",
+                    "type": "jsonb",
+                    "comment": "For each value an item is saved with: when it was changed last (at) and by which account (by). Written by the database alone.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 82
                 }
             ],
             "indexes": [
@@ -119423,9 +119431,23 @@
                     "comment": "What the person wrote beside the cause of a loss; null without one.",
                     "notNull": false,
                     "position": 34
+                },
+                {
+                    "name": "composition_id",
+                    "type": "uuid",
+                    "comment": "The composition a sold component came from: written by the sales commands only, null for an item sold as itself.",
+                    "notNull": false,
+                    "position": 35
                 }
             ],
             "indexes": [
+                {
+                    "name": "stock_movements_composition_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX stock_movements_composition_idx ON public.stock_movements USING btree (composition_id) WHERE (composition_id IS NOT NULL)"
+                },
                 {
                     "name": "stock_movements_counter_receipt",
                     "valid": true,
@@ -119488,6 +119510,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((from_location_id <> to_location_id))"
+                },
+                {
+                    "name": "stock_movements_composition_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "composition_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (composition_id) REFERENCES item_compositions(id)",
+                    "references": {
+                        "table": "item_compositions",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "stock_movements_counter_line_fkey",

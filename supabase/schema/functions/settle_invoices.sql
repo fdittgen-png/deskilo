@@ -99,7 +99,7 @@ begin
   -- The VAT breakdown of the carried lines, as create_invoice (0142)
   -- builds it: one entry per rate, charges only.
   v_zero_category := public.vat_zero_category(
-    p_workspace_id, coalesce(v_workspace.vat_regime, 'not_subject'), current_date);
+    p_workspace_id, coalesce(v_workspace.vat_regime, 'not_subject'), public.workspace_today(p_workspace_id));
   with charges as (
     select coalesce((l->>'vat_percent')::numeric, 0) as percent,
            (l->>'amount_cents')::int as gross,

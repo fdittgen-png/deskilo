@@ -104,7 +104,7 @@ begin
     (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
   values (o.workspace_id, o.creditor_member_id, 'credit', 'payment', p_amount_cents::int,
           left('Offset of an expense claim against ' || i.number, 200),
-          to_char(now(), 'YYYY-MM'), null)
+          to_char(public.workspace_today(o.workspace_id), 'YYYY-MM'), null)
   returning id into v_payment_ledger;
   perform public.match_invoice(i.id, v_payment_ledger, v_resolution, v_note);
   if not exists (select 1 from public.invoice_matches im

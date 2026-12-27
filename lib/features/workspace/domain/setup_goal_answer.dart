@@ -24,14 +24,16 @@ enum SetupGoalPiece {
   nobodyOnFee('nobody_on_fee', SetupStepId.invite),
   noIdentity('no_identity', SetupStepId.legalIdentity),
   noVat('no_vat', SetupStepId.legalIdentity),
-  noCustomer('no_customer', null);
+  noCustomer('no_customer', null),
+  noProject('no_project', null),
+  noOpenProject('no_open_project', null);
 
   const SetupGoalPiece(this.code, this.step);
 
   /// The piece as the server names it.
   final String code;
 
-  /// The step that repairs it; null for a customer, whom no step enters.
+  /// The step that repairs it; null for a customer and for a project, which no step enters.
   final SetupStepId? step;
 
   /// The piece [code] names; null for one this app does not know.
