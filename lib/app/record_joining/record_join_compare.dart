@@ -13,7 +13,7 @@ import '../../core/ui/form_kit.dart';
 import 'record_join_words.dart';
 
 /// From this width on the two records stand beside each other: a label and two values of an address or a VAT number.
-const _besideFrom = 480.0;
+const _besideFrom = 560.0;
 
 /// The comparison of [preview] while the record [stays] stays; [tags] names both records by their id.
 class RecordJoinCompare extends StatelessWidget {
@@ -98,11 +98,11 @@ class RecordJoinCompare extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 2, child: label),
+          Expanded(flex: 5, child: label),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(flex: 3, child: one),
+          Expanded(flex: 6, child: one),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(flex: 3, child: other),
+          Expanded(flex: 6, child: other),
         ],
       ),
     );
