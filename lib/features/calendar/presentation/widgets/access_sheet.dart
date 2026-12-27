@@ -9,11 +9,14 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/kit/test_mark.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
-import '../../domain/calendar_repository.dart' show DataAccessCategory;
+import '../../domain/calendar_repository.dart';
 import '../../providers/calendar_providers.dart';
+
+/// The business the panel answers for, as its title names it, and whether it is a test.
+typedef AccessBusiness = ({String id, String name, bool test});
 
 /// "Who can see this — and who did" (#719).
 ///
@@ -21,39 +24,31 @@ import '../../providers/calendar_providers.dart';
 /// and who actually did. Both answers live here, on the screen where
 /// the data is: per kind, the RULE in a sentence and the concrete
 /// PEOPLE it currently names; then the access log, newest first.
-Future<void> showAccessSheet(BuildContext context, WidgetRef ref) =>
+///
+/// It answers for [business] and names it, whichever business is open; without one for the open business.
+Future<void> showAccessSheet(BuildContext context, WidgetRef ref, {AccessBusiness? business}) =>
     // #4660 -- a task: a side panel at the desk, a sheet on a phone
     showTask<void>(
       context,
       size: TaskSize.standard,
-      builder: (_) => const _AccessSheet(),
+      builder: (_) => _AccessSheet(business),
     );
 
+/// The panel: its title, then the rules and the log once the people in them can be named.
 class _AccessSheet extends ConsumerWidget {
-  const _AccessSheet();
+  const _AccessSheet(this.business);
+
+  /// Whose rules and log these are; null for the open business.
+  final AccessBusiness? business;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final names = ref.watch(memberNamesProvider).value ?? const {};
-    final access = ref.watch(whoCanAccessMeProvider);
-    final log = ref.watch(dataAccessLogProvider);
-    final format = ref.watch(appFormatProvider);
-    final features = ref.watch(enabledFeaturesSyncProvider);
-    final logOn = features.contains(WorkspaceFeature.dataAccessLog);
-    final negotiationsOn =
-        features.contains(WorkspaceFeature.priceNegotiations);
-
-    String people(List<String> ids) => ids.isEmpty
-        ? (l10n.accessNobodyElse)
-        : ids.map((id) => names[id] ?? '').where((n) => n.isNotEmpty).join(', ');
-
-    Widget rule(CalendarKind kind, String text) => ListTile(
-          leading: Icon(calendarKindIcon(kind)),
-          title: Text(calendarKindLabel(l10n, kind)),
-          subtitle: Text(text),
-        );
+    final id = business?.id;
+    final names = ref.watch(id == null ? memberNamesProvider : memberNamesOfProvider(id));
+    final features = id == null
+        ? AsyncData(ref.watch(enabledFeaturesSyncProvider))
+        : ref.watch(enabledFeaturesOfProvider(id));
 
     return SafeArea(
       child: SizedBox(
@@ -64,113 +59,177 @@ class _AccessSheet extends ConsumerWidget {
           children: [
             Padding(
               padding: AppSpacing.lgAll,
-              child: Text(
-                l10n.calendarWhoCanSee,
-                style: theme.textTheme.titleMedium,
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.xs,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    switch (business) {
+                      final of? => l10n.accessWhoCanSeeIn(of.name),
+                      null => l10n.calendarWhoCanSee,
+                    },
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  if (business?.test ?? false) const TestMark(),
+                ],
               ),
             ),
-            switch (access) {
-              AsyncData(:final value) => Column(children: [
-                  rule(
-                    CalendarKind.reservation,
-                    l10n.accessRuleReservations,
-                  ),
-                  rule(
-                    CalendarKind.event,
-                    l10n.accessRuleEvents,
-                  ),
-                  rule(
-                    CalendarKind.message,
-                    l10n.accessRuleMessages,
-                  ),
-                  rule(
-                    CalendarKind.invoice,
-                    l10n.accessRuleFinances(people(value.finances)),
-                  ),
-                  // #914 — who administers my profile, while it is
-                  // still a managed one. Once it is mine the list is
-                  // empty and the row says so, which is the answer.
-                  if (value.profile.isNotEmpty)
-                    ListTile(
-                      key: const ValueKey('access-rule-profile'),
-                      leading: const Icon(Icons.contact_mail_outlined),
-                      title: Text(l10n.accessKindProfile),
-                      subtitle: Text(
-                        l10n.accessRuleManagedProfile(
-                                people(value.profile)),
-                      ),
-                    ),
-                  if (negotiationsOn)
-                    ListTile(
-                      key: const ValueKey('access-rule-negotiations'),
-                      leading: const Icon(Icons.handshake_outlined),
-                      title: Text(l10n.accessKindNegotiations),
-                      subtitle: Text(
-                        l10n.accessRuleNegotiations(
-                                people(value.negotiations)),
-                      ),
-                    ),
-                  rule(
-                    CalendarKind.reminder,
-                    l10n.accessRuleReminders,
-                  ),
-                ]),
-              AsyncError(:final error) => ReadFailureBanner(
-                error: error,
-                onRetry: () => ref.invalidate(whoCanAccessMeProvider),
-              ),
-              _ => const LoadingView(),
-            },
-            if (logOn) ...[
-              const Divider(),
-              Padding(
-                padding: AppSpacing.lgAll,
-                child: Text(
-                  l10n.accessLogTitle,
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
-              switch (log) {
-                AsyncData(value: final entries) when entries.isEmpty => Padding(
-                    padding: AppSpacing.lgH,
-                    child: Text(
-                      l10n.accessLogEmpty,
-                      key: const ValueKey('access-log-empty'),
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                  ),
-                AsyncData(value: final entries) => Column(children: [
-                    for (final e in entries.take(100))
-                      ListTile(
-                        key: ValueKey('access-log-${e.id}'),
-                        dense: true,
-                        leading: const Icon(Icons.visibility_outlined),
-                        title: Text(
-                          l10n.accessLogRow(
-                                names[e.actorMemberId] ?? '',
-                                switch (e.kind) {
-                                  DataAccessCategory.negotiations =>
-                                    l10n.accessKindNegotiations,
-                                  // #914 — a read of a managed profile.
-                                  DataAccessCategory.profile => l10n.accessKindProfile,
-                                  DataAccessCategory.unknown => e.category,
-                                },
-                                names[e.subjectMemberId] ?? '',
-                              ),
-                        ),
-                        subtitle: Text(format.dateTime(e.at)),
-                      ),
-                  ]),
-                AsyncError(:final error) => ReadFailureBanner(
-                  error: error,
-                  onRetry: () => ref.invalidate(dataAccessLogProvider),
-                ),
-                _ => const LoadingView(),
+            // a rule without its people would read as if nobody could see anything: the names come first
+            AsyncReadBody.part(
+              value: names,
+              onRetry: () {
+                ref.invalidate(memberNamesProvider);
+                if (id != null) ref.invalidate(memberNamesOfProvider(id));
               },
-            ],
+              data: (names) => AsyncReadBody.part(
+                value: features,
+                onRetry: () => ref
+                  ..invalidate(myWorkspacesProvider)
+                  ..invalidate(enabledFeaturesOfProvider),
+                data: (on) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Rules(id: id, names: names, negotiations: on.contains(WorkspaceFeature.priceNegotiations)),
+                    if (on.contains(WorkspaceFeature.dataAccessLog)) _Log(id: id, names: names),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Who may see what: one row for each kind of data, with the people the rule names today.
+class _Rules extends ConsumerWidget {
+  const _Rules({required this.id, required this.names, required this.negotiations});
+
+  /// The business asked about; null for the open one.
+  final String? id;
+
+  /// member id → name in that business.
+  final Map<String, String> names;
+
+  /// Whether that business negotiates prices.
+  final bool negotiations;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+
+    /// The people of [ids] by name; those without one are counted, so that nobody who may look is left out.
+    String people(List<String> ids) {
+      if (ids.isEmpty) return l10n.accessNobodyElse;
+      final named = [for (final id in ids) names[id] ?? ''].where((n) => n.isNotEmpty).toList();
+      final others = ids.length - named.length;
+      return [...named, if (others > 0) l10n.decidePeopleUnnamed(others)].join(', ');
+    }
+
+    Widget rule(CalendarKind kind, String text) => ListTile(
+          leading: Icon(calendarKindIcon(kind)),
+          title: Text(calendarKindLabel(l10n, kind)),
+          subtitle: Text(text),
+        );
+
+    return AsyncReadBody.part(
+      value: ref.watch(whoCanAccessMeProvider(id)),
+      onRetry: () => ref.invalidate(whoCanAccessMeProvider(id)),
+      data: (access) => Column(children: [
+        rule(CalendarKind.reservation, l10n.accessRuleReservations),
+        rule(CalendarKind.event, l10n.accessRuleEvents),
+        rule(CalendarKind.message, l10n.accessRuleMessages),
+        rule(CalendarKind.invoice, l10n.accessRuleFinances(people(access.finances))),
+        // #914 — who administers my profile, while it is
+        // still a managed one. Once it is mine the list is
+        // empty and the row says so, which is the answer.
+        if (access.profile.isNotEmpty)
+          ListTile(
+            key: const ValueKey('access-rule-profile'),
+            leading: const Icon(Icons.contact_mail_outlined),
+            title: Text(l10n.accessKindProfile),
+            subtitle: Text(l10n.accessRuleManagedProfile(people(access.profile))),
+          ),
+        if (negotiations)
+          ListTile(
+            key: const ValueKey('access-rule-negotiations'),
+            leading: const Icon(Icons.handshake_outlined),
+            title: Text(l10n.accessKindNegotiations),
+            subtitle: Text(l10n.accessRuleNegotiations(people(access.negotiations))),
+          ),
+        rule(CalendarKind.reminder, l10n.accessRuleReminders),
+      ]),
+    );
+  }
+}
+
+/// Who did look, newest first.
+class _Log extends ConsumerWidget {
+  const _Log({required this.id, required this.names});
+
+  /// The business asked about; null for the open one.
+  final String? id;
+
+  /// member id → name in that business.
+  final Map<String, String> names;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final format = ref.watch(appFormatProvider);
+
+    /// Whoever [id] is, by name where there is one.
+    String person(String id) => switch (names[id]) {
+      final name? when name.isNotEmpty => name,
+      _ => l10n.blockedUnnamed,
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Divider(),
+        Padding(
+          padding: AppSpacing.lgAll,
+          child: Text(l10n.accessLogTitle, style: theme.textTheme.titleMedium),
+        ),
+        AsyncReadBody.part(
+          value: ref.watch(dataAccessLogProvider(id)),
+          onRetry: () => ref.invalidate(dataAccessLogProvider(id)),
+          data: (entries) => entries.isEmpty
+              ? Padding(
+                  padding: AppSpacing.lgH,
+                  child: Text(
+                    l10n.accessLogEmpty,
+                    key: const ValueKey('access-log-empty'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                )
+              : Column(children: [
+                  for (final e in entries.take(100))
+                    ListTile(
+                      key: ValueKey('access-log-${e.id}'),
+                      dense: true,
+                      leading: const Icon(Icons.visibility_outlined),
+                      title: Text(
+                        l10n.accessLogRow(
+                          person(e.actorMemberId),
+                          switch (e.kind) {
+                            DataAccessCategory.negotiations => l10n.accessKindNegotiations,
+                            // #914 — a read of a managed profile.
+                            DataAccessCategory.profile => l10n.accessKindProfile,
+                            DataAccessCategory.unknown => e.category,
+                          },
+                          person(e.subjectMemberId),
+                        ),
+                      ),
+                      subtitle: Text(format.dateTime(e.at)),
+                    ),
+                ]),
+        ),
+      ],
     );
   }
 }

@@ -342,6 +342,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todos los miembros del espacio — el plano muestra la ocupación a todos.';
 
   @override
+  String accessWhoCanSeeIn(String business) {
+    return 'Quién puede ver mis datos en $business';
+  }
+
+  @override
   String get accessoriesActive => 'Activo';
 
   @override
