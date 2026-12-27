@@ -23,6 +23,7 @@ import 'demo_member_time.dart';
 import 'demo_project_bookings.dart';
 import 'demo_project_documents.dart';
 import 'demo_project_invoice.dart';
+import 'demo_project_kpi.dart';
 import 'demo_project_milestones.dart';
 import 'demo_project_overview.dart';
 import 'demo_project_parts.dart';
@@ -168,6 +169,10 @@ demoProjects(
       final part = _read(book, sales, op, data, bookings, (buys: buys, zone: visit?.workspaces.target(w)?.timezone));
       return {...part, ...milestones.beside(op, data, (at) => _dayOf(visit, w, at))};
     }
+    if (op == demoProjectFigureOps.hours || op == demoProjectFigureOps.margin) {
+      final beside = (sales: sales, records: await records?.call(w) ?? demoNoProjectRecords);
+      return _overAll(book, visit, w, op, data, beside);
+    }
     if (op == 'overview' || op == 'documents') {
       final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
       if (op == 'documents') return kept.documents();
@@ -294,6 +299,33 @@ _Row _listed(
 
 /// What an entry says of its supplier and its cost.
 const _bought = {'supplier', 'cost', 'cost_net', 'bill'};
+
+/// The figure [op] over all projects of the [book] for the months [data] names, with the drafts, orders and bills the
+/// business keeps [beside] them.
+_Row _overAll(
+  _Book book,
+  DemoFixture? visit,
+  String w,
+  String op,
+  _Row data,
+  ({StandaloneInvoiceCommands Function() sales, DemoProjectRecords records}) beside,
+) {
+  final (:sales, :records) = beside;
+  final months = DemoProjectMonths(
+    from: data['from']! as String,
+    to: data['to']! as String,
+    today: _todayOf(visit, w),
+  );
+  if (op == demoProjectFigureOps.hours) {
+    return demoProjectHours(book.projects, book.entries, months, stateOf: (e) => demoProjectEntryState(e, sales));
+  }
+  return demoProjectMargin(
+    [for (final p in book.projects) _booksOn(book, visit, w, p['id'], sales, records)],
+    months,
+    decimals: _decimalsOf(visit, w),
+    currency: _currencyOf(visit, w) ?? 'EUR',
+  );
+}
 
 /// Where the project of [kept] stands on the day it is in the business [w] of [visit].
 _Row _overview(DemoProjectBooks kept, DemoFixture? visit, String w, {required bool buys}) => demoProjectOverview(

@@ -1309,6 +1309,7 @@ Sie möchten wissen, was in einer Woche oder einem Monat an einem Projekt getan 
 - **Wer was sieht.** **Drucken (PDF)** und **Exportieren (CSV)** brauchen das Recht **Buchhaltung und Daten exportieren**. **Kosten vor MwSt.** und die Arbeit von Lieferanten gibt es mit dem Recht **Lieferantenrechnungen erfassen**, auf der Seite, in der Datei und auf Papier. Sehen Sie sich die Spalten an, bevor Sie einem Kunden ein Blatt geben: Es zeigt Ihre Kosten, wenn Sie sie lesen dürfen.
 - Die Adresse der Seite behält die Filter: Ein Link, den Sie teilen, öffnet dieselbe Liste für alle, die sie sehen dürfen.
 - **Für Ihre eigene Zeit** hat die Seite **Zeit** dieselbe Auswahl der Tage. Sie sagt, wie viele Stunden der gezeigten Tage zählen; Zeit, die noch auf eine Antwort wartet, zählt nicht.
+- **Über alle Projekte** zeigt die [Geschäftsanalyse](app:/bi) **Stunden auf Projekten** und **Marge der Projekte** für den gewählten Zeitraum; eine Zeile führt zu ihrem Projekt. Die Marge braucht die Rechte, Finanzen zu sehen und Lieferantenrechnungen zu erfassen. Eine Rechnung zählt dort ganz, auch ihre von Hand eingegebenen Zeilen; darum kann die Marge von der auf der Seite des Projekts abweichen.
 
 **Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Meilensteine und Festpreise](help:user.invoicing.project-milestones) · [Eigene Zeit erfassen](help:user.invoicing.project-time)
 

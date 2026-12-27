@@ -9505,6 +9505,7 @@ Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, 
 - **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page, dans le fichier et sur papier. Regardez les colonnes avant de remettre une feuille à un client : elle montre vos coûts si vous avez le droit de les lire.
 - L'adresse de la page garde les filtres : un lien que vous partagez ouvre la même liste pour qui a le droit de la voir.
 - **Pour votre propre temps**, la page **Temps** a le même choix de jours. Elle dit combien d'heures des jours affichés comptent ; le temps qui attend encore une réponse ne compte pas.
+- **Sur tous les projets**, l'[Analyse d'activité](https://fdittgen-png.github.io/deskilo/#/bi) montre **Heures sur les projets** et **Marge des projets** pour la période choisie ; une ligne mène à son projet. La marge demande les droits de voir les finances et de saisir les factures fournisseur. Une facture y compte en entier, y compris ses lignes saisies à la main : la marge peut donc différer de celle de la page du projet.
 
 **Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Jalons et prix fixes](#jalons-et-prix-fixes) · [Saisir votre temps](#saisir-votre-temps-sur-un-projet)
 

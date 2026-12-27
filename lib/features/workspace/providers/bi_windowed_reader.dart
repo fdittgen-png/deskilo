@@ -13,6 +13,7 @@ import '../domain/kpi_bank.dart';
 import '../domain/kpi_customers.dart';
 import '../domain/kpi_items.dart';
 import '../domain/kpi_overview.dart';
+import '../domain/kpi_projects.dart';
 import '../domain/kpi_purchases.dart';
 import '../domain/kpi_sales.dart';
 import '../domain/kpi_session_sales.dart';
@@ -25,6 +26,7 @@ import 'bi_cost_allocation_reader.dart';
 import 'bi_customer_reader.dart';
 import 'bi_item_reader.dart';
 import 'bi_overview_reader.dart';
+import 'bi_project_reader.dart';
 import 'bi_purchase_reader.dart';
 import 'bi_sales_reader.dart';
 import 'bi_vendor_reader.dart';
@@ -33,6 +35,7 @@ import 'customer_kpi_providers.dart';
 import 'item_kpi_providers.dart';
 import 'kpi_providers.dart';
 import 'overview_kpi_providers.dart';
+import 'project_kpi_providers.dart';
 import 'sales_kpi_providers.dart';
 import 'vendor_kpi_providers.dart';
 
@@ -74,6 +77,10 @@ WindowedFigureReader windowedFigureReader(Ref ref) =>
           ref.read(itemKpiRepositoryProvider).quality(workspaceId, fromMonth: fromMonth, toMonth: toMonth),
         BiWindowedFigure.bank =>
           ref.read(bankKpiRepositoryProvider).movements(workspaceId, fromMonth: fromMonth, toMonth: toMonth),
+        BiWindowedFigure.projectHours =>
+          ref.read(projectKpiRepositoryProvider).hours(workspaceId, fromMonth: fromMonth, toMonth: toMonth),
+        BiWindowedFigure.projectMargin =>
+          ref.read(projectKpiRepositoryProvider).margin(workspaceId, fromMonth: fromMonth, toMonth: toMonth),
       };
     };
 
@@ -100,6 +107,8 @@ BiMeasure? windowedMeasure(Object? answer, String moduleId, {required String cur
     moduleId,
     currencyCompatible: {for (final a in k.accounts) a.currency}.length == 1,
   ),
+  final ProjectHoursKpi k => projectHoursMeasure(k),
+  final ProjectMarginKpi k => projectMarginMeasure(k, currencyCompatible: k.currency.isNotEmpty),
   final SessionsHeldKpi k => sessionMeasure(k, k.whole, moduleId),
   // the first currency of an answer stands for it where no one asks for another
   final SessionSalesKpi k => switch (currency.isEmpty ? k.currencies.firstOrNull : k.inCurrency(currency)) {

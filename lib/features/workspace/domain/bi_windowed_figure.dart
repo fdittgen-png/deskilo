@@ -12,6 +12,7 @@ import 'kpi_bank.dart';
 import 'kpi_customers.dart';
 import 'kpi_items.dart';
 import 'kpi_overview.dart';
+import 'kpi_projects.dart';
 import 'kpi_purchases.dart';
 import 'kpi_sales.dart';
 import 'kpi_vendors.dart';
@@ -76,7 +77,9 @@ enum BiWindowedFigure {
     'cash.bank_inflows',
     'cash.bank_outflows',
     'cash.bank_unallocated',
-  ]);
+  ]),
+  projectHours('kpi_project_hours', [projectHoursKpiId]),
+  projectMargin('kpi_project_margin', [projectMarginKpiId]);
 
   const BiWindowedFigure(this.function, this.moduleIds);
 
@@ -113,6 +116,8 @@ enum BiWindowedFigure {
     sales => salesQualityFromJson(json),
     items => itemMarginsFromJson(json),
     bank => bankMovementsFromJson(json),
+    projectHours => projectHoursFromJson(json),
+    projectMargin => projectMarginFromJson(json),
   };
 
   /// The function [moduleId] is drawn from; null for seat use, whose window

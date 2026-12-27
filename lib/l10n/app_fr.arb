@@ -2426,6 +2426,7 @@
   "@biBasisDocumentDate": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisInvoiceAndWorkDay": "ventes selon le mois de la facture, coûts selon le jour du travail",
   "biBasisInvoiceDue": "date d’échéance de la facture",
   "biBasisInvoiceMonth": "mois de la facture",
   "@biBasisInvoiceMonth": {
@@ -2456,6 +2457,7 @@
   "@biBasisSessionTime": {
     "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
   },
+  "biBasisWorkDay": "jour du travail",
   "biBookingBasis": "La capacité réservée mesure les réservations, pas la présence réelle.",
   "biCards": "Analyses affichées",
   "biCardsDragHandle": "Glisser pour réordonner",
@@ -2712,6 +2714,7 @@
   "@biEditorBasisDocumentDate": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisInvoiceAndWorkDay": "selon le mois de facture, coûts selon le jour du travail",
   "biEditorBasisInvoiceDue": "selon l’échéance de la facture",
   "biEditorBasisInvoiceMonth": "selon le mois de facture",
   "@biEditorBasisInvoiceMonth": {
@@ -2742,6 +2745,7 @@
   "@biEditorBasisSessionTime": {
     "description": "The same in the report editor, after the name of a figure"
   },
+  "biEditorBasisWorkDay": "selon le jour du travail",
   "biEditorChangeFigure": "Changer",
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
@@ -3270,6 +3274,7 @@
   "@biEditorUnitPercent": {
     "description": "#2580 BI report editor"
   },
+  "biEditorUnitTime": "Heures et minutes",
   "biEditorValueLabels": "Valeurs écrites sur les marques",
   "@biEditorValueLabels": {
     "description": "#2580 BI report editor"
@@ -3740,6 +3745,19 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biProjectHoursBasis": "{billable} facturables, sur {count, plural, one{{count} projet} other{{count} projets}}",
+  "biProjectHoursDefinition": "Les heures comptent selon le jour du travail, jusqu’à aujourd’hui. Le temps qui attend encore son approbation n’est pas compté. Est facturable tout temps qui n’est pas marqué comme non facturable, qu’il soit déjà facturé ou non.",
+  "biProjectHoursNone": "Aucune heure n’a été saisie sur des projets pendant cette période.",
+  "biProjectHoursPart": "{time}, dont {billable} facturables",
+  "biProjectHoursPeople": "Par personne",
+  "biProjectHoursTitle": "Heures sur les projets",
+  "biProjectMarginBasis": "Ventes {sales}, coûts {cost}, hors TVA",
+  "biProjectMarginDefinition": "Les ventes comptent dans le mois de la facture, un avoir dans son propre mois, un coût au jour du travail et la facture d’un fournisseur à sa date. La marge est la différence entre les ventes et les coûts, le tout hors TVA.",
+  "biProjectMarginNone": "Aucun projet n’a de facture ni de coût pendant cette période.",
+  "biProjectMarginParts": "Ventes et coûts par projet",
+  "biProjectMarginTitle": "Marge des projets",
+  "biProjectMarginWhole": "Une facture compte en entier, y compris ses lignes saisies à la main. C’est pourquoi cette marge peut différer de celle de la page du projet.",
+  "biProjectMarginWithVat": "{count, plural, one{La marge n’est pas connue : {count} coût a été saisi TVA comprise, sans montant hors TVA} other{La marge n’est pas connue : {count} coûts ont été saisis TVA comprise, sans montant hors TVA}}",
   "biProjectionBasis": "Une droite tracée sur {count, plural, =0{les {count} dernières périodes complètes} one{la dernière période complète} other{les {count} dernières périodes complètes}}, prolongée. La zone ombrée est la fourchette probable. Une estimation, pas une promesse.",
   "@biProjectionBasis": {
     "description": "Business analytics dashboard: biProjectionBasis",
@@ -28405,6 +28423,7 @@
   "searchWordsFunctionSessionRoomHire": "louer une salle, louer un studio, sous-louer",
   "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
+  "searchWordsFunctionStandaloneInvoicing": "marge par projet, heures par projet, rentabilité des projets",
   "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",
   "searchWordsFunctionStockRecipes": "recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions",
   "searchWordsFunctionStockReorder": "rupture, réassort",

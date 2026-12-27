@@ -152,6 +152,7 @@ import 'data/demo_me_calendar_feed.dart';
 import 'data/demo_me_functions.dart';
 import 'data/demo_me_meetings.dart';
 import 'data/demo_no_backend.dart';
+import 'data/demo_project_kpi.dart' show demoProjectFigureOps;
 import 'data/demo_project_schedule.dart';
 import 'data/demo_projects.dart';
 import 'data/demo_setup_repository.dart';
@@ -316,7 +317,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // The repositories. Each of these would otherwise be constructed
       // from `Supabase.instance.client`; inside this scope none of them
       // is, so an external effect is impossible rather than refused.
-      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, timeDraftsOfVisitFromApp((w, member) => demoTimeDrafts(fixture, w, member)), ...projectsDoorFromApp((sales, bills, ref) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture, viewer: DemoViewer.of(ref), records: (w) => demoProjectRecords(fixture, ref, w)), schedules: (projects) => demoProjectSchedule(projects, visit: fixture), milestones: demoProjectMilestoneDoor), // #2495 #4158
+      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, timeDraftsOfVisitFromApp((w, member) => demoTimeDrafts(fixture, w, member)), ...projectsDoorFromApp((sales, bills, ref) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture, viewer: DemoViewer.of(ref), records: (w) => demoProjectRecords(fixture, ref, w)), schedules: (projects) => demoProjectSchedule(projects, visit: fixture), milestones: demoProjectMilestoneDoor, figures: demoProjectFigureOps), // #2495 #4158
       workbookOriginRepositoryProvider.overrideWithValue(FakeWorkbookOriginRepository()),
       oauthConsentRepositoryProvider.overrideWithValue(FakeOAuthConsentRepository()),
       ...demoAssistantOverrides(fixture), // #3962 — identity, assistants, their requests

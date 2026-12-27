@@ -50,6 +50,7 @@ String _biAreaName(AppLocalizations l10n, BiArea area) => switch (area) {
   BiArea.capacity => l10n.biAreaCapacity,
   BiArea.people => l10n.biAreaPeople,
   BiArea.finance => l10n.biAreaFinance,
+  BiArea.projects => l10n.projectsMenu,
   BiArea.treasury => l10n.biAreaTreasury,
   BiArea.operations => l10n.biAreaOperations,
   BiArea.planning => l10n.biAreaPlanning,
