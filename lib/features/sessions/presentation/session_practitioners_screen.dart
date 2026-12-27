@@ -202,7 +202,7 @@ abstract final class _Editor {
     var revision = held?.revision;
     final linking = _LinkAfterSave(workspaceId, member, commands, l10n);
     // #4352 -- the engagements the sheet ends and adds, saved with the practitioner
-    final engagements = PractitionerEngagementsDraft();
+    final engagements = PractitionerEngagementsDraft(added: typed?.engagements.added ?? const []);
     // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
     final scope = ProviderScope.containerOf(context, listen: false);
     PractitionerDraft entered() {

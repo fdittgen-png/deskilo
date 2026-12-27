@@ -27,6 +27,7 @@ const _member =
 
 void main() {
   late InMemorySessionResources resources;
+  late InMemoryPractitionerEngagements engagements;
   late RecordedSamePerson port;
 
   /// The teachers' page with Mila, and the sheet of a new one open.
@@ -35,7 +36,9 @@ void main() {
     Set<WorkspacePermission> rights = const {WorkspacePermission.manageServices, WorkspacePermission.manageMembers},
   }) async {
     port = RecordedSamePerson();
+    engagements = InMemoryPractitionerEngagements();
     resources = InMemorySessionResources(
+      engagements: engagements,
       offered: (_, _) async => true,
       activeMembers: (_) async => {'m-ana'},
       practitioners: {
@@ -86,6 +89,21 @@ void main() {
     final made = (await teachers()).singleWhere((p) => p.id != 'p-mila');
     expect((made.displayName, made.publicLines, made.memberId), ('Ana R.', 'Pilates', 'm-ana'));
     expect(port.told, isEmpty);
+  });
+
+  testWidgets('an engagement added before the member is taken goes along, and is saved with them', (tester) async {
+    await open(tester);
+    await pressKey(tester, 'practitioner-engagement-add');
+    await pressKey(tester, 'practitioner-engagement-kind-owner');
+    await pressKey(tester, 'practitioner-engagement-confirm');
+    port.hits = const [_member];
+    await leaveField(tester, 'session-practitioner-name', 'Ana Ruiz');
+    await pressKey(tester, 'already-here-take-m-ana');
+    expect(_key('practitioner-engagement-added-0'), findsOneWidget);
+    await pressKey(tester, 'session-practitioner-save');
+    final made = (await teachers()).singleWhere((p) => p.id != 'p-mila');
+    expect(made.memberId, 'm-ana');
+    expect((await engagements.engagements('ws-1', made.id)).map((e) => e.kind), [EngagementKind.owner]);
   });
 
   testWidgets('a member is only named to who may not link them', (tester) async {
