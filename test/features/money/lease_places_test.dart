@@ -131,4 +131,20 @@ void main() {
     final after = await leases.saveLease('ws', _draft('Two', [_at('office', 'studio', from: DateTime(2031, 2))], on: two));
     expect((await leases.addTerm('ws', _rent(after))).status, LeaseStatus.active);
   });
+
+  test('a place added to a running lease follows the last day of the one it takes the turn of', () {
+    final today = DateTime(2031, 5, 31);
+    List<DateTime?> begins(DateTime? roomLeaves) => [
+      for (final p in leasePlacesInTurn(
+        [_at('office', 'studio', from: _starts, to: roomLeaves), _at('level', 'floor'), _at('desk', 'other')],
+        earliest: today,
+        had: (p) => p.id == 'studio',
+        related: (a, b) => {a.id, b.id}.containsAll({'studio', 'floor'}),
+      ))
+        p.from,
+    ];
+    expect(begins(today), [_starts, DateTime(2031, 6), today]);
+    expect(begins(DateTime(2031, 8, 15)), [_starts, DateTime(2031, 8, 16), today]);
+    expect(begins(DateTime(2031, 2)), [_starts, today, today], reason: 'it left long ago');
+  });
 }

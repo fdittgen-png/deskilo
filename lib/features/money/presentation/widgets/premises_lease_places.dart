@@ -65,11 +65,28 @@ class LeasePlacesFields extends ConsumerWidget {
   /// Whether days are asked for: only while the lease runs.
   bool get _running => fields.lease != null && fields.lease!.status != LeaseStatus.draft;
 
+  /// Whether the lease covered [place] before the form was opened.
+  bool _had(LeasePlace place) => fields.lease!.places.any((p) => p.ref == place.ref && p.from == place.from);
+
+  /// Puts [places] in the fields; on a running lease a new one begins after the ones on [plan] it takes the turn of.
+  void _put(List<LeasePlace> places, DateTime today, PlanPlaces plan) {
+    bool isPartOf(PlaceRef a, PlaceRef b) => plan[a] != null && plan.above(plan[a]!).any((up) => up.ref == b);
+    final start = fields.lease?.startsOn;
+    fields.places = !_running
+        ? places
+        : leasePlacesInTurn(
+            places,
+            earliest: start != null && start.isAfter(today) ? start : today,
+            had: _had,
+            related: (a, b) => a == b || isPartOf(a, b) || isPartOf(b, a),
+          );
+  }
+
   /// Takes over what is ticked now.
   void _ticked(BuildContext context, DateTime today, PlanPlaces plan, List<PlaceRef> chosen) {
     final kept = <LeasePlace>[];
     for (final p in fields.places) {
-      final covered = _running && (fields.lease!.places.any((had) => had.ref == p.ref && had.from == p.from));
+      final covered = _running && _had(p);
       if (p.to != null || chosen.contains(p.ref)) {
         // a new tick on a place that was to leave takes its last day away
         final stays = p.to != null && chosen.contains(p.ref) && !p.to!.isBefore(today);
@@ -79,7 +96,6 @@ class LeasePlacesFields extends ConsumerWidget {
         kept.add(p.until(p.from != null && p.from!.isAfter(today) ? p.from : today));
       }
     }
-    final start = fields.lease?.startsOn;
     for (final ref in chosen) {
       if (kept.any((p) => p.ref == ref && p.to == null)) continue;
       final at = plan[ref];
@@ -89,11 +105,10 @@ class LeasePlacesFields extends ConsumerWidget {
           id: ref.id,
           name: at?.name ?? '',
           path: at == null ? const [] : at.path.split(PlanPlaces.pathMark),
-          from: !_running ? null : (start != null && start.isAfter(today) ? start : today),
         ),
       );
     }
-    fields.places = kept;
+    _put(kept, today, plan);
     TaskSession.maybeOf(context)?.markChanged();
     onChoice();
   }
@@ -138,7 +153,9 @@ class LeasePlacesFields extends ConsumerWidget {
                 first: p.from ?? today,
                 last: DateTime(today.year + 40),
                 onPicked: (d) {
-                  fields.places = [...fields.places]..[n] = p.until(d);
+                  final places = [...fields.places]..[n] = p.until(d);
+                  final plan = ProviderScope.containerOf(context, listen: false).read(planPlacesProvider).value;
+                  plan == null ? fields.places = places : _put(places, today, plan);
                   onChoice();
                 },
               ),

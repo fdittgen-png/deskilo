@@ -3,7 +3,6 @@
 // What a person has typed of a lease so far, what is missing or wrong in it at each step, and the draft it makes.
 import 'package:meta/meta.dart';
 
-import 'lease_places.dart';
 import 'premises_lease.dart';
 
 /// The steps a lease is recorded in.

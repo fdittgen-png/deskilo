@@ -53,6 +53,9 @@ class LeasePlace {
   /// This place covered from the start of its lease, whatever day that will be.
   LeasePlace fromTheStart() => LeasePlace(kind: kind, id: id, name: name, path: path, to: to);
 
+  /// This place covered from [day] on.
+  LeasePlace startingOn(DateTime day) => LeasePlace(kind: kind, id: id, name: name, path: path, from: day, to: to);
+
   /// What a save sends of it.
   Map<String, Object?> toPayload() => {
     'kind': kind,
@@ -60,6 +63,31 @@ class LeasePlace {
     if (from case final day?) 'from': isoDay(day),
     if (to case final day?) 'to': isoDay(day),
   };
+}
+
+/// [places] with each one that was added to a running lease covered from [earliest], or from the day after the last place it
+/// takes the turn of has left: a floor taken in for one of its rooms, or a room kept of a floor. Both days of a period count,
+/// so the two never share one. [had] tells what the lease covered before, [related] whether one place is part of another.
+List<LeasePlace> leasePlacesInTurn(
+  List<LeasePlace> places, {
+  required DateTime earliest,
+  required bool Function(LeasePlace place) had,
+  required bool Function(PlaceRef a, PlaceRef b) related,
+}) {
+  DateTime begins(LeasePlace added) {
+    var day = earliest;
+    for (final left in places) {
+      final last = left.to;
+      if (last == null || last.isBefore(day) || !had(left) || !related(added.ref, left.ref)) continue;
+      day = DateTime(last.year, last.month, last.day + 1);
+    }
+    return day;
+  }
+
+  return [
+    for (final p in places)
+      if (had(p) || p.to != null) p else p.startingOn(begins(p)),
+  ];
 }
 
 /// One period that is paid: its first and its last day.

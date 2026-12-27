@@ -264,6 +264,23 @@ void main() {
     );
   });
 
+  testWidgets('a floor taken for one of its rooms begins the day after the room has left', (tester) async {
+    final repo = _Leases([
+      PremisesLease(
+        id: 'l1', revision: 1, supplierId: 'sup-1', supplierName: 'Landlord', premises: 'Old mill',
+        startsOn: DateTime(2026, 3), status: LeaseStatus.active,
+        places: [LeasePlace(kind: 'office', id: 'o-studio', name: 'Studio', path: const ['Studio'], from: DateTime(2026, 3))]),
+    ]);
+    await _list(tester, repo, plan: oneSite);
+    await _tap(tester, _k('lease-edit-l1'));
+    await _tap(tester, _place(groundFloor));
+    await _tap(tester, _k('lease-save'));
+    expect(
+      {for (final p in repo.leases.single.places) p.id: (p.from, p.to)},
+      {'o-studio': (DateTime(2026, 3), _today), 'l-ground': (DateTime(2026, 10, 19), null)},
+    );
+  });
+
   testWidgets('the page says a place that left the plan, and one with days of its own', (tester) async {
     final repo = _Leases([
       PremisesLease(
