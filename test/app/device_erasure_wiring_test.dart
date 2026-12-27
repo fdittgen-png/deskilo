@@ -9,6 +9,7 @@ import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/cache/cache_store.dart';
 import 'package:deskilo/core/cache/target_cache_store.dart';
 import 'package:deskilo/core/demo/data/default_level_store.dart';
+import 'package:deskilo/core/storage/device_store.dart';
 import 'package:deskilo/core/storage/space_prefs_store.dart';
 import 'package:deskilo/features/plan/providers/default_level_controller.dart';
 import 'package:deskilo/features/profile/providers/erasure_beside_seam.dart';
@@ -18,6 +19,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../helpers/mock_providers.dart';
@@ -41,6 +43,7 @@ void main() {
   test('the timer and the copies of the business go, those of another stay', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     FlutterSecureStorage.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({});
     final home = SupabaseClient('https://home.example', 'sb_publishable_test');
     final other = SupabaseClient('https://other.example', 'sb_publishable_test');
     addTearDown(home.dispose);
@@ -93,15 +96,17 @@ void main() {
     final open = FakeWorkspaceRepository.withWorkspace().workspaces.single;
     final app = ProviderContainer(
       overrides: [
-        ...standardTestOverrides(),
         deviceErasureFromApp,
+        timeDraftStoreProvider.overrideWith((ref, workspace) => MemoryDeviceStore()),
+        cacheStoreProvider.overrideWithValue(InMemoryCacheStore()),
+        currentAccountIdProvider.overrideWithValue('ana'),
         defaultLevelStoreProvider.overrideWithValue(levels),
         defaultPeriodStoreProvider.overrideWithValue(periods),
         spacePrefsStoreProvider.overrideWithValue(places),
         myWorkspacesProvider.overrideWith(
           (ref) async => [
-            open.copyWith(id: 'ws-2', pairId: ''),
-            for (final id in ['ws-3', 'ws-4']) open.copyWith(id: id, pairId: 'p'),
+            open.copyWith(id: 'ws-2', networkId: 'home:ws-2', pairId: ''),
+            for (final id in ['ws-3', 'ws-4']) open.copyWith(id: id, networkId: 'home:$id', pairId: 'p'),
           ],
         ),
       ],
