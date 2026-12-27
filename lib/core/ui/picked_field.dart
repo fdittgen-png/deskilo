@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A field of the rent-out form whose value is picked, not typed: a place out of the list, a time on the clock.
+// A field whose value is picked, not typed: a place out of the plan, a time on the clock.
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/ui/form_kit.dart';
+import '../l10n/context_l10n.dart';
+import 'form_kit.dart';
 
 /// The field [label] showing [text]; a tap on it asks for another value. The problem the form reports under [fieldKey] is
 /// said below it.

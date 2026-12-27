@@ -21,10 +21,9 @@ import '../../app/session_wiring.dart'
         serviceActivityRoomsFromApp,
         serviceDepositsFromApp,
         serviceRoomKindsFromApp,
-        sessionActivityStartFromApp,
-        sessionRoomPlacesFromApp;
+        sessionActivityStartFromApp;
 import '../../app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
-import '../../app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
+import '../../app/space_rental/rentable_places.dart' show planPlacesFromApp, rentOutPlacesFromApp;
 import '../../app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
 import '../../app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
 import '../../app/till_wiring.dart'
@@ -34,7 +33,6 @@ import '../../app/till_wiring.dart'
         counterSettingsEditorFromApp,
         drawerSettingsFromApp,
         mayLayOutTillsFromApp,
-        tillBoardPlacesFromApp,
         tillBusinessFromApp,
         tillLayoutsOnFromApp,
         tillPassKeysFromApp,
@@ -57,7 +55,7 @@ final List<Override> demoAppSeams = [
   sessionActivityStartFromApp, // the kinds of activity ticked with the kind of business
   serviceActivityRoomsFromApp, // the rooms an activity names
   serviceActivityPeopleFromApp, // the people an activity names
-  sessionRoomPlacesFromApp, // #4690 the places a class room may be
+  planPlacesFromApp, // the plan every field that chooses a place shows
   // #4690 1b in place of placeClassSpansFromApp: the classes on placed rooms from the Demo's own timetable
   placeClassSpansFromDemo,
   planClassInRoomFromApp, // a class planned inside a room's reservation
@@ -77,7 +75,6 @@ final List<Override> demoAppSeams = [
   tillSellingPlaceFromApp,
   tillPassKeysFromApp,
   tillPassesOfferedFromApp,
-  tillBoardPlacesFromApp,
   drawerSettingsFromApp,
   counterDocumentChannelFromApp,
   counterSettingsEditorFromApp,

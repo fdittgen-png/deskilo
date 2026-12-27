@@ -2046,6 +2046,13 @@ constraint label_formats.label_formats_medium_check CHECK ((medium = ANY (ARRAY[
 constraint label_formats.label_formats_min_roll_mm_check CHECK (((min_roll_mm >= 0) AND (min_roll_mm <= 120)))
 constraint label_formats.label_formats_pkey PRIMARY KEY (key)
 constraint label_formats.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint lease_places.lease_places_check CHECK (((covered_to IS NULL) OR (covered_to >= covered_from)))
+constraint lease_places.lease_places_created_by_fkey FOREIGN KEY (created_by) REFERENCES members(id)
+constraint lease_places.lease_places_kind_check CHECK ((kind = ANY (ARRAY['site'::text, 'level'::text, 'office'::text, 'desk'::text, 'seat'::text])))
+constraint lease_places.lease_places_pkey PRIMARY KEY (id)
+constraint lease_places.lease_places_workspace_id_lease_id_fkey FOREIGN KEY (workspace_id, lease_id) REFERENCES premises_leases(workspace_id, id) ON DELETE CASCADE
+constraint lease_places.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint lease_places.system_company_present CHECK ((company_id IS NOT NULL))
 constraint lease_settlements.lease_settlements_actual_cents_check CHECK ((actual_cents >= 0))
 constraint lease_settlements.lease_settlements_advances_cents_check CHECK ((advances_cents >= 0))
 constraint lease_settlements.lease_settlements_check CHECK ((period_end >= period_start))
@@ -2673,6 +2680,8 @@ constraint premises_leases.premises_leases_contract_document_id_fkey FOREIGN KEY
 constraint premises_leases.premises_leases_covered_levels_check CHECK ((char_length(covered_levels) <= 300))
 constraint premises_leases.premises_leases_created_by_fkey FOREIGN KEY (created_by) REFERENCES members(id)
 constraint premises_leases.premises_leases_deposit_cents_check CHECK ((deposit_cents >= 0))
+constraint premises_leases.premises_leases_first_amount_cents_check CHECK ((first_amount_cents > 0))
+constraint premises_leases.premises_leases_first_every_months_check CHECK ((first_every_months = ANY (ARRAY[1, 3, 6, 12])))
 constraint premises_leases.premises_leases_indexation_note_check CHECK ((char_length(indexation_note) <= 500))
 constraint premises_leases.premises_leases_notice_months_check CHECK (((notice_months >= 0) AND (notice_months <= 60)))
 constraint premises_leases.premises_leases_pkey PRIMARY KEY (id)
@@ -5284,7 +5293,7 @@ routine public.add_account_group_member(p_group uuid, p_user uuid) -> void | fun
 routine public.add_business_to_organisation(p_organisation uuid, p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:eae2b755f866
 routine public.add_conversation_participant(p_conversation_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:5608449d0581
 routine public.add_counterpart_item_v1(p_workspace_id uuid, p_id uuid, p_version integer, p_line_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:33a3179c9768
-routine public.add_lease_term_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_kind text, p_label text, p_amount_cents integer, p_every_months integer, p_effective_from date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c6570cfdc765
+routine public.add_lease_term_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_kind text, p_label text, p_amount_cents integer, p_every_months integer, p_effective_from date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bfa717dee613
 routine public.admin_create_reservation_for(p_workspace_id uuid, p_subject_member_id uuid, p_seat_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_level_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:d5df0f125ff9
 routine public.administrator_role_names() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:56a5f2d35990
 routine public.alert_settlement_review(p_review_id uuid) -> integer | function | definer | volatile | exec:service_role | body:d5dd92af50b0
@@ -6561,7 +6570,12 @@ routine public.label_format_guard() -> trigger | function | definer | volatile |
 routine public.lease_actor(p_workspace_id uuid, p_write boolean) -> uuid | function | definer | stable | exec:service_role | body:60a893c64c97
 routine public.lease_apply_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:b19ccb1abbac
 routine public.lease_change_apply() -> trigger | function | definer | volatile | exec:service_role | body:052842acae0d
+routine public.lease_first_amount_save(p_lease premises_leases, p_payload jsonb) -> premises_leases | function | definer | volatile | exec:service_role | body:41fdee32903f
 routine public.lease_notice_held(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:1b2c22dfe859
+routine public.lease_place_spot(p_workspace_id uuid, p_kind text, p_id uuid, OUT ids uuid[], OUT names text[], OUT spot text[]) -> record | function | definer | stable | exec:service_role | body:611d48cfa162
+routine public.lease_places_check(p_lease premises_leases) -> void | function | definer | stable | exec:service_role | body:ccc8604dbce6
+routine public.lease_places_json(p_lease_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:0413c344bf27
+routine public.lease_places_save(p_lease premises_leases, p_payload jsonb, p_start date, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:d0487961a70b
 routine public.lease_settlements_guard() -> trigger | function | invoker | volatile | exec:service_role | body:e867aaafd40c
 routine public.lease_terms_guard() -> trigger | function | invoker | volatile | exec:service_role | body:baa7e1bb94af
 routine public.leave_account_group(p_group uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:ec452b395726
@@ -7159,7 +7173,7 @@ routine public.posting_sale_by_tax_point(p_issuer_site_id uuid, p_day date, p_gr
 routine public.posting_sale_lines(p_issuer_site_id uuid, p_day date, p_group text, p_net bigint, p_vat bigint, p_vat_role text, p_goods jsonb) -> jsonb | function | definer | stable | exec:service_role | body:7e47bbc17a69
 routine public.practises_alone(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:58984886049a
 routine public.practitioner_busy_times(p_workspace_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:service_role | body:769fe3c565e1
-routine public.premises_lease_json(l premises_leases) -> jsonb | function | definer | stable | exec:service_role | body:6dc66a900eab
+routine public.premises_lease_json(l premises_leases) -> jsonb | function | definer | stable | exec:service_role | body:5a4a5ae8ff5a
 routine public.premises_leases_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bffbb07cafb1
 routine public.prepare_einvoice_test_v1(p_workspace_id uuid, p_provider text, p_actor uuid, p_by_name text, p_format text, p_hash text, p_file_name text, p_mime_type text, p_bytes bytea, p_declared jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:15e2568b2c89
 routine public.prepare_einvoice_v1(p_workspace_id uuid, p_invoice_id uuid, p_provider text, p_destination text, p_environment text, p_actor uuid, p_by_name text, p_format text, p_hash text, p_file_name text, p_mime_type text, p_receiver_scheme text, p_receiver_id text, p_bytes bytea, p_declared jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:e24212c31a0f
@@ -7630,7 +7644,7 @@ routine public.save_item_composition_v1(p_workspace_id uuid, p_item_id uuid, p_v
 routine public.save_item_dimension_v1(p_workspace_id uuid, p_dimension_id uuid, p_expected_revision integer, p_request_id uuid, p_dimension jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:02dc284c78b5
 routine public.save_item_variants_v1(p_workspace_id uuid, p_item_id uuid, p_expected_revision integer, p_request_id uuid, p_variants jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ced9be728b31
 routine public.save_mcp_policy(p_workspace_id uuid, p_expected_revision integer, p_mutation_id uuid, p_enabled boolean, p_operations text[], p_target_ceiling text, p_allowed_clients text[], p_optional_fields text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:119eebad959d
-routine public.save_premises_lease_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_payload jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:61eb984039bb
+routine public.save_premises_lease_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_payload jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5f1572f22e12
 routine public.save_purchase_draft_v1(p_workspace_id uuid, p_request_id uuid, p_expected_revision integer, p_payload jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e2048c04daa9
 routine public.save_purchase_order_core(p_workspace_id uuid, p_actor uuid, p_request_id uuid, p_expected_revision integer, p_payload jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:53f0e473e40c
 routine public.save_purchase_order_mail_settings_v1(p_workspace_id uuid, p_sender_email text, p_sender_name text, p_api_key text, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:db57f3672cba
@@ -9219,6 +9233,7 @@ trigger item_variants.stock_home_check CREATE TRIGGER stock_home_check BEFORE IN
 trigger item_variants.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.item_variants FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger kiosk_devices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.kiosk_devices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger label_formats.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.label_formats FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger lease_places.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.lease_places FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger lease_settlements.lease_settlements_guard CREATE TRIGGER lease_settlements_guard BEFORE DELETE OR UPDATE ON public.lease_settlements FOR EACH ROW EXECUTE FUNCTION lease_settlements_guard()
 trigger lease_settlements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.lease_settlements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger lease_terms.lease_terms_guard CREATE TRIGGER lease_terms_guard BEFORE DELETE OR UPDATE ON public.lease_terms FOR EACH ROW EXECUTE FUNCTION lease_terms_guard()

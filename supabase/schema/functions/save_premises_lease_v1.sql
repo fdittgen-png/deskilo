@@ -16,6 +16,7 @@ declare
   v_doc uuid := nullif(p_payload ->> 'contract_document_id', '')::uuid;
   v_site uuid := nullif(p_payload ->> 'site_id', '')::uuid;
   v_result jsonb;
+  v_start date; -- the start of the lease before this change
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   v_me := public.lease_actor(p_workspace_id, true);
@@ -60,6 +61,7 @@ begin
      where id = p_lease_id and workspace_id = p_workspace_id for update;
     if l.id is null then raise exception 'unknown lease'; end if;
     if l.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
+    v_start := l.starts_on;
     if l.status in ('notice_given', 'ended') then
       raise exception 'a lease that has been terminated is no longer edited';
     end if;
@@ -86,6 +88,8 @@ begin
      where id = l.id
     returning * into l;
   end if;
+  l := public.lease_first_amount_save(l, p_payload);
+  perform public.lease_places_save(l, p_payload, v_start, v_me);
   v_result := public.premises_lease_json(l);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'lease_save', v_digest, v_result);
 end;

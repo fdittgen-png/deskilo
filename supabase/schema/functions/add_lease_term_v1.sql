@@ -21,7 +21,7 @@ declare
   v_apply boolean := v_applier is not null;
   v_event uuid;
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then perform public.refuse('DKN01', null, 'not signed in'); end if;
   -- Applying a confirmed change acts as the member who asked for it.
   if v_apply then
     v_me := v_applier;
@@ -37,26 +37,28 @@ begin
 
   select * into l from public.premises_leases
    where id = p_lease_id and workspace_id = p_workspace_id for update;
-  if l.id is null then raise exception 'unknown lease'; end if;
-  if l.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
+  if l.id is null then perform public.refuse('DKG11', '{"field": "lease", "reason": "unknown"}'::jsonb, 'unknown lease'); end if;
+  if l.revision <> coalesce(p_revision, 0) then raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', l.revision)::text; end if;
   if l.status in ('notice_given', 'ended') then
-    raise exception 'a lease that has been terminated takes no new term';
+    perform public.refuse('DKG11', '{"field": "lease", "reason": "terminated"}'::jsonb, 'a lease that has been terminated takes no new term');
   end if;
-  if p_kind not in ('rent', 'service_charge_advance', 'other') then raise exception 'unknown term kind'; end if;
-  if p_kind = 'other' and v_label = '' then raise exception 'name the other charge'; end if;
+  if p_kind not in ('rent', 'service_charge_advance', 'other') then perform public.refuse('DKG11', '{"field": "kind", "reason": "unknown"}'::jsonb, 'unknown term kind'); end if;
+  if p_kind = 'other' and v_label = '' then perform public.refuse('DKG11', '{"field": "label", "reason": "missing"}'::jsonb, 'name the other charge'); end if;
   if p_kind <> 'other' then v_label := ''; end if;
-  if coalesce(p_amount_cents, 0) <= 0 then raise exception 'the amount must be positive'; end if;
-  if coalesce(p_every_months, 1) not in (1, 3, 6, 12) then raise exception 'a term is paid every 1, 3, 6 or 12 months'; end if;
+  if coalesce(p_amount_cents, 0) <= 0 then perform public.refuse('DKG11', '{"field": "amount_cents", "reason": "out_of_range"}'::jsonb, 'the amount must be positive'); end if;
+  if coalesce(p_every_months, 1) not in (1, 3, 6, 12) then perform public.refuse('DKG11', '{"field": "every_months", "reason": "out_of_range"}'::jsonb, 'a term is paid every 1, 3, 6 or 12 months'); end if;
   if p_effective_from is null or p_effective_from < l.starts_on then
-    raise exception 'a term cannot start before the lease';
+    perform public.refuse('DKG11', '{"field": "effective_from", "reason": "before_start"}'::jsonb, 'a term cannot start before the lease');
   end if;
+  -- the first term makes a draft active, and from then on it covers its places
+  if l.status = 'draft' then perform public.lease_places_check(l); end if;
 
   select * into v_prev from public.lease_terms t
    where t.lease_id = l.id and t.kind = p_kind and t.label = v_label and t.effective_to is null
    order by t.effective_from desc limit 1 for update;
   if v_prev.id is not null then
     if p_effective_from <= v_prev.effective_from then
-      raise exception 'a new term starts after the one in force';
+      perform public.refuse('DKG11', '{"field": "effective_from", "reason": "before_term"}'::jsonb, 'a new term starts after the one in force');
     end if;
     if not v_apply and p_kind = 'rent'
        and public.validation_requires(p_workspace_id, 'lease_change', abs(p_amount_cents - v_prev.amount_cents)) then
@@ -95,7 +97,9 @@ begin
     perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));
   end if;
   update public.premises_leases
-     set status = case when status = 'draft' then 'active' else status end, revision = revision + 1
+     set status = case when status = 'draft' then 'active' else status end, revision = revision + 1,
+         -- the terms say from now on what the draft kept
+         first_amount_cents = null, first_every_months = null
    where id = l.id
   returning * into l;
 

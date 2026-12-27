@@ -8,7 +8,6 @@ import '../../codes/dk_code.dart';
 import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
-import 'purchase_receipt_line.dart';
 import 'purchases/demo_credit_note_links.dart';
 import 'purchases/demo_inbox_evidence.dart';
 import 'purchases/demo_own_decisions.dart';
@@ -34,7 +33,6 @@ export 'purchases/demo_purchase_variance.dart' show DemoBillOrder;
 class FakePurchaseRepository extends DemoPurchaseBook
     with
         DemoInboxEvidence,
-        DemoPurchasePlaces,
         DemoPurchaseExchangeRates,
         DemoPurchaseMakerTracking,
         DemoOwnDecisions,

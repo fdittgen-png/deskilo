@@ -33,7 +33,7 @@ final _lease = PremisesLease(
   fixedUntil: DateTime(2029, 3),
   noticeMonths: 3,
   depositCents: 200000,
-  status: LeaseStatus.draft,
+  status: LeaseStatus.active,
 );
 
 void main() {
@@ -66,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('lease-area')), findsOneWidget);
     expect(find.text('120.5'), findsOneWidget, reason: 'the area is shown');
-    expect(find.text('Ground, first'), findsOneWidget, reason: 'and the levels');
+    expect(find.text('Written earlier: Ground, first'), findsOneWidget, reason: 'and the levels, as they were written');
     expect(find.textContaining('Main building'), findsOneWidget, reason: 'the site is named');
     expect(find.textContaining('Alex Martin'), findsOneWidget, reason: 'and who is responsible');
     expect(find.byKey(const ValueKey('lease-document')), findsOneWidget, reason: 'and that a contract document is attached');
