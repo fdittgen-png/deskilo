@@ -266,6 +266,7 @@ final _fixtures = <String, _Fixture>{
                 name: 'Member $i',
                 totalCents: 1200,
                 kind: InvoiceKind.values.first,
+                wasMember: null,
               ),
           ],
           open: const <OpenInvoiceEntry>[],

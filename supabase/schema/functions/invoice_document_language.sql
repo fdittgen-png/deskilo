@@ -20,7 +20,7 @@ begin
   if coalesce((v_facts ->> 'customer_language')::boolean, false) and p_member_id is not null then
     select coalesce(m.preferred_locale_override, p.preferred_locale)
       into v_customer
-      from public.members m left join public.profiles p on p.id = m.user_id
+      from public.members m left join public.profiles p on p.id = m.user_id and not public.member_profile_closed(m.id)
      where m.id = p_member_id and m.workspace_id = p_workspace_id;
     if public.document_language_supported(v_customer) then
       return v_customer;

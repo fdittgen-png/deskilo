@@ -19,6 +19,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../../time/zone_database.dart';
 import '../credit_repository.dart';
+import '../demo_member_months.dart';
 import '../demo_money.dart';
 import '../reservation_repository.dart';
 import '../workspace_repository.dart';
@@ -27,7 +28,8 @@ import 'demo_charge_fixture.dart';
 /// Where a space's statement reads what is not money: its members, who is
 /// asking, the open days of a month, the half-days a member's reservations
 /// used and the half-days their credits covered; #4944 -- and whether the
-/// member holds a subscription that month, as the space's charge fixture says.
+/// member holds a subscription that month, as the space's charge fixture says;
+/// and which months of theirs may be invoiced, whoever left included.
 typedef DemoStatementSource = ({
   Member? Function(String memberId) member,
   Member? Function() caller,
@@ -35,6 +37,7 @@ typedef DemoStatementSource = ({
   int Function(String memberId, String period) usedHalfDays,
   int Function(String memberId, String period) creditHalfDays,
   bool Function(String memberId, String period) subscribes,
+  DemoMemberMonths months,
 });
 
 /// The half-day boundary the server falls back to (`half_boundary_minutes`,
@@ -76,6 +79,7 @@ DemoStatementSource demoStatementSource(
   }
 
   return (
+    months: DemoMemberMonths(workspaces),
     member: memberOf,
     caller: () => memberOf(actor()),
     openDays: (period) {
@@ -155,7 +159,8 @@ Statement demoMemberStatement(
   final band = m.feeBands
       .where((b) => b.fromPct < pct && pct <= b.toPct)
       .firstOrNull;
-  final fee = band?.feeCents ?? 0;
+  // Nobody owes a fee for a month that began after they left, or in the pause they left from.
+  final fee = source.months.withoutFee(memberId, period) ? 0 : band?.feeCents ?? 0;
   final rate = band?.overageFeeCents ?? 0;
   final openDays = source.openDays(period);
   final included = (openDays * 2 * pct / 100).ceil();

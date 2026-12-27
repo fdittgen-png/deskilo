@@ -11,6 +11,12 @@ declare
   v_month date := date_trunc('month', v_today)::date;
 begin
   if new.status = 'exited' and old.status is distinct from 'exited' then
+    -- what is due by today is in force already and stays so for the months until now
+    update public.member_term_changes
+       set state = 'applied', applied_on = v_today,
+           from_pct = case when kind = 'share' then coalesce(old.subscription_pct, 100) end,
+           from_status = case when kind = 'status' then old.status end
+     where member_id = new.id and state = 'scheduled' and due_on <= v_today;
     update public.member_term_changes
        set state = 'cancelled', reason = 'the member left'
      where member_id = new.id and state in ('pending', 'scheduled');

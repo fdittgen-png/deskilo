@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The month form invoices members only. Opened for somebody who left, or refused by the server because they left
-// meanwhile, it says so and names the invoice that is the way for them; any other refusal keeps its own words.
+// The month form invoices somebody who left for the months they were there in. Opened for any other month of theirs, or
+// refused by the server because they left meanwhile, it says so and names the invoice that is the way for them; any other
+// refusal keeps its own words. Here nothing is owed for a month they were there in.
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
@@ -21,8 +22,8 @@ import '../../helpers/pump_app.dart';
 import '../../helpers/screens/invoices.dart' show seededMoney;
 
 const _left =
-    'This person is no longer a member. A month is invoiced here for members only. '
-    'If they are still your customer, write them an invoice for goods or services.';
+    'This person is no longer a member. A month is invoiced here only up to the last one they were a member in: '
+    'for anything after that, write them an invoice for goods or services.';
 const _general = 'Something went wrong. Please try again.';
 
 final _line = find.byKey(const ValueKey('invoice-month-left-member'));
@@ -119,7 +120,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('invoice-member-dropdown')));
       await tester.pumpAndSettle();
-      expect(find.text('Anna Design'), findsNothing, reason: 'members only');
+      expect(find.text('Anna Design'), findsNothing, reason: 'they owe nothing for the month shown');
       await tester.tap(find.text('Mia').last);
       await tester.pumpAndSettle();
       expect(_line, findsNothing);

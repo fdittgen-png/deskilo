@@ -9,16 +9,17 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart' show Refusal;
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/validation/pending_validation.dart' show PendingValidationException;
-import 'package:deskilo/features/workspace/domain/member.dart';
-import 'package:deskilo/features/workspace/domain/member_term_answer.dart';
-import 'package:deskilo/features/workspace/domain/member_term_change.dart';
 
+import 'demo_member_terms_domain.dart';
 import 'fake_workspace_members.dart';
 import 'fake_workspace_state.dart';
 
 /// How somebody stands in a Demo business: the status as it is sent, whether they are in or out, whether a membership of
 /// theirs ended and on which day, and whether their leaving still waits for a decision.
 typedef DemoStanding = ({String status, bool here, bool left, bool wasMember, DateTime? leftOn, bool waits});
+
+/// A change of somebody's status in a Demo business that took effect, with its day.
+typedef DemoStatusDay = ({DateTime day, MemberStatus from, MemberStatus to});
 
 mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   /// #3858 — the Demo's dated plan changes and pauses.
@@ -44,6 +45,44 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
 
   /// The day each membership ended, as far as it is known; null: ended on a day nobody wrote down.
   final Map<String, DateTime?> membersLeftOn = {};
+
+  /// The changes of each person's status that took effect during the visit, in their order.
+  final Map<String, List<DemoStatusDay>> _statusDays = {};
+
+  /// The changes of [memberId]'s status in the order of their days. The day in [membersLeftOn] stands for a leaving of
+  /// before the visit, which left no change behind.
+  List<DemoStatusDay> statusDaysOf(String memberId) {
+    final kept = _statusDays[memberId] ?? const <DemoStatusDay>[];
+    final left = membersLeftOn[memberId];
+    return [
+      if (left != null && !kept.any((d) => d.day == left && d.to == MemberStatus.exited))
+        (day: left, from: MemberStatus.active, to: MemberStatus.exited),
+      ...kept,
+    ];
+  }
+
+  /// Keeps today as the day [memberId]'s status became [to], when that is a change of [from].
+  void _keepStatusDay(String memberId, MemberStatus? from, MemberStatus to) {
+    if (from == null || from == to) return;
+    (_statusDays[memberId] ??= []).add((day: termToday, from: from, to: to));
+  }
+
+  /// The status of [memberId] now; null for whoever is not among the members.
+  MemberStatus? _statusOf(String memberId) =>
+      [myMember, ...otherMembers].where((m) => m.id == memberId).firstOrNull?.status;
+
+  /// Decides on who asks to join, and keeps the day their status changed.
+  @override
+  Future<void> decideMemberJoin(
+    String memberId, {
+    required bool approve,
+    String comment = '',
+    String? expectedAccount,
+  }) async {
+    final before = _statusOf(memberId);
+    await super.decideMemberJoin(memberId, approve: approve, comment: comment, expectedAccount: expectedAccount);
+    if (_statusOf(memberId) case final after?) _keepStatusDay(memberId, before, after);
+  }
 
   /// How [memberId] stands today; null for whoever is not among the members, and for a terminal.
   DemoStanding? standingOf(String memberId) {
@@ -93,7 +132,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
       if (requestId != null) _statusAnswers[requestId] = (memberId: memberId, status: status, eventId: eventId);
     }
 
-    final before = [myMember, ...otherMembers].where((m) => m.id == memberId).firstOrNull?.status;
+    final before = _statusOf(memberId);
     final leaves =
         status == MemberStatus.exited && (before == MemberStatus.active || before == MemberStatus.paused);
     if (leaves && leavingNeedsValidator) {
@@ -104,10 +143,12 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     }
     await super.updateMemberStatus(memberId, status, requestId: requestId);
     keep(null);
-    if (leaves) membersLeftOn[memberId] = _termToday;
+    _keepStatusDay(memberId, before, status);
+    if (leaves) membersLeftOn[memberId] = termToday;
   }
 
-  DateTime get _termToday {
+  /// Today in the calendar the Demo's dated changes are measured in.
+  DateTime get termToday {
     final now = termClock.now();
     return DateTime(now.year, now.month, now.day);
   }
@@ -132,7 +173,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     toPct: pct,
     toStatus: status,
     dueOn: on,
-    state: on.isAfter(_termToday)
+    state: on.isAfter(termToday)
         ? MemberTermState.scheduled
         : MemberTermState.applied,
     groupId: group,
@@ -169,7 +210,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
 
   /// Gives [memberId] the share [pct] from the first month not invoiced.
   Future<MemberTermAnswer> applyMemberShare(String memberId, int pct) async {
-    final today = _termToday;
+    final today = termToday;
     final on = _earliestOpen(memberId, today);
     final dated = _term(memberId, MemberTermKind.share, on, pct: pct);
     // written by the immediate command, not scheduled by a person
@@ -196,7 +237,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     DateTime on,
     String requestId,
   ) async {
-    final today = _termToday;
+    final today = termToday;
     final open = _earliestOpen(memberId, today);
     if (on.isBefore(today) && on != open) throw MemberTermDateRefused(open);
     final earliest = _earliestOpen(memberId, on);
@@ -223,7 +264,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     DateTime? until,
     String requestId,
   ) async {
-    if (from.isBefore(_termToday)) throw MemberTermDateRefused(_termToday);
+    if (from.isBefore(termToday)) throw MemberTermDateRefused(termToday);
     final group = 'pause-${memberTermChanges.length + 1}';
     final start = _term(
       memberId,

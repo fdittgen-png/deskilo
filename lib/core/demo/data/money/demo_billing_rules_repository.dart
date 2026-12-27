@@ -79,10 +79,14 @@ class DemoBillingRules implements BillingRulesRepository {
   }
 }
 
-/// One customer as the run sees them: here since when, and whether they are active or in a pause.
-typedef DemoBilledCustomer = ({String id, DateTime? joinedAt, bool active, bool paused});
+/// One customer as the run sees them: here since when, and whether the part of a month may be invoiced to them.
+typedef DemoBilledCustomer = ({
+  String id,
+  DateTime? joinedAt,
+  bool Function(String period, InvoiceKind kind) billable,
+});
 
-/// What the run reads beside the money: the customers of the business with their names, the day in its calendar, and which
+/// What the run reads beside the money: the customers of the business, whoever left included, with their names, the day in its calendar, and which
 /// of the two invoices its features let it issue.
 typedef DemoBillingRunSource = ({
   List<DemoBilledCustomer> Function() customers,
@@ -199,12 +203,13 @@ class DemoBillingRun {
     if (member == null) return false;
     final today = from.today();
     final oldest = row.kind == NotIssuedKind.usage ? DateTime(today.year, today.month - 1) : today;
-    return row.period.compareTo(yearMonth(oldest.year, oldest.month)) >= 0 && _billable(member, row.kind);
+    return row.period.compareTo(yearMonth(oldest.year, oldest.month)) >= 0 && _billable(member, row.period, row.kind);
   }
 
-  /// Whether [member] is billed for [kind]: a pause ends the subscription, never the use that was made.
-  bool _billable(DemoBilledCustomer member, NotIssuedKind kind) =>
-      member.active || (kind == NotIssuedKind.usage && member.paused);
+  /// Whether [member] is billed for [kind] in [period]: a month they were there in, and its subscription only when they were
+  /// not in a pause on its first day.
+  bool _billable(DemoBilledCustomer member, String period, NotIssuedKind kind) =>
+      member.billable(period, kind == NotIssuedKind.usage ? InvoiceKind.usage : InvoiceKind.subscription);
 
   /// Whether the month has its invoice: of any state for a subscription, one still valid for the use.
   bool _done(String? memberId, String period, NotIssuedKind kind) => _m.invoices.any(
@@ -221,7 +226,7 @@ class DemoBillingRun {
   /// Issues one invoice, or keeps why it could not be issued; answers whether it was issued.
   Future<bool> _issue(String workspaceId, DemoBilledCustomer member, String period, NotIssuedKind what) async {
     final kind = what == NotIssuedKind.usage ? InvoiceKind.usage : InvoiceKind.subscription;
-    if (_done(member.id, period, what) || !_billable(member, what)) return false;
+    if (_done(member.id, period, what) || !_billable(member, period, what)) return false;
     if (_m.invoiceCommands.monthLines(member.id, period, kind).isEmpty) return false;
     final missing = await _m.invoiceQueries.invoiceIssueReadiness(
       workspaceId: workspaceId,
