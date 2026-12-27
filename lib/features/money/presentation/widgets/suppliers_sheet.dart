@@ -29,7 +29,7 @@ import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
 import 'new_from_code.dart';
-import 'new_supplier.dart' show suppliersToCompare;
+import 'new_supplier.dart' show NewSupplierFlow, suppliersToCompare;
 import 'supplier_balance_line.dart';
 import 'supplier_bank_dialog.dart';
 import 'supplier_contacts_dialog.dart';
@@ -108,6 +108,7 @@ class SuppliersView extends ConsumerWidget {
         byCode: byCode.ask,
       ),
       compared: compared,
+      askIn: workspaceId,
       onSave: (draft) => command.save(workspaceId, draft),
     );
     if (result == null || !context.mounted) return;
@@ -116,6 +117,12 @@ class SuppliersView extends ConsumerWidget {
       // one, create none.
       case SupplierDialogOpenExisting(:final supplier):
         return edit(context, ref, supplier);
+      // somebody here in another role: the form for that person, and then their record
+      case final SupplierDialogForPerson taken:
+        final id = await NewSupplierFlow(ref, workspaceId: workspaceId).goOn(context, taken);
+        if (id == null || !context.mounted) return;
+        _refresh(ref);
+        await _openSaved(context, ref, id);
       // its record says that the link waits for the business
       case SupplierDialogLinked(:final record):
         _refresh(ref);

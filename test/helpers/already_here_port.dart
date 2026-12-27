@@ -4,6 +4,23 @@
 import 'dart:async';
 
 import 'package:deskilo/core/people/same_person.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Types [text] in the field [key] of a form and leaves it, which is when the form asks.
+Future<void> leaveField(WidgetTester tester, String key, String text) async {
+  await tester.ensureVisible(find.byKey(ValueKey(key)));
+  await tester.enterText(find.byKey(ValueKey(key)), text);
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
+}
+
+/// Scrolls to [key] and taps it.
+Future<void> pressKey(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(ValueKey(key)));
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+}
 
 /// Answers with [hits], fails while the test says so, and keeps every question and every pair.
 class RecordedSamePerson implements SamePersonPort {

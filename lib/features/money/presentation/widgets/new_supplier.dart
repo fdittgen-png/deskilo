@@ -44,9 +44,14 @@ class NewSupplierFlow {
   /// when the form was left.
   Future<String?> add(BuildContext context) async => (await _ask(context, null))?.id;
 
+  /// Opens the form with what was typed for [taken], somebody who is here in another role, and links the supplier it made to
+  /// them; gives its id, or null when the form was left.
+  Future<String?> goOn(BuildContext context, SupplierDialogForPerson taken) async =>
+      (await _askFor(context, taken.start, personId: taken.person.id, name: taken.person.name))?.id;
+
   /// Opens the form filled in with [start] and gives the id of the supplier, and whether it was made now or was here
-  /// already; null when the form was left.
-  Future<({String id, bool made})?> _ask(BuildContext context, SupplierStart? start) async {
+  /// already; null when the form was left. [personId] is the person it is opened for, if any.
+  Future<({String id, bool made})?> _ask(BuildContext context, SupplierStart? start, {String? personId}) async {
     final reference = workspaceTaxReference(_ref);
     if (reference == null) {
       AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
@@ -63,6 +68,7 @@ class NewSupplierFlow {
       reference: reference,
       business: (country: MoneyViewData.homeCountry(_ref), lookupWorkspaceId: lookupOn ? workspaceId : null, byCode: byCode.ask),
       compared: compared,
+      here: (workspaceId: workspaceId, personId: personId),
       onSave: (draft) => command.save(workspaceId, draft),
     );
     if (!context.mounted) return null;
@@ -74,9 +80,23 @@ class NewSupplierFlow {
       case SupplierDialogLinked(:final record):
         byCode.tell(context, record);
         return (id: await _read(record.recordId), made: true);
+      case SupplierDialogForPerson(:final person, :final start):
+        return _askFor(context, start, personId: person.id, name: person.name);
       case SupplierDialogSaved(:final id):
         return (id: await _read(id), made: true);
     }
+  }
+
+  /// Opens the form with [start] for the person [personId], called [name], and links the supplier it made to them.
+  Future<({String id, bool made})?> _askFor(
+    BuildContext context,
+    SupplierStart start, {
+    required String personId,
+    required String name,
+  }) async {
+    final asked = await _ask(context, start, personId: personId);
+    if (asked != null && asked.made && context.mounted) await _link(context, asked.id, personId: personId, name: name);
+    return asked;
   }
 
   /// Opens the form for the person [personId], called [name], filled in with their billing [details] where the reader has
@@ -89,8 +109,10 @@ class NewSupplierFlow {
     BillingPartyDraft? details,
   }) async {
     final d = details;
-    final asked = await _ask(
+    final asked = await _askFor(
       context,
+      personId: personId,
+      name: name,
       (
         party: d == null
             ? PartyValues(name: name, address: PartyValues.startingIn(MoneyViewData.homeCountry(_ref)).address)
@@ -108,8 +130,7 @@ class NewSupplierFlow {
         contact: d == null ? '' : [d.email, d.phone].where((v) => v.trim().isNotEmpty).firstOrNull ?? '',
       ),
     );
-    if (asked == null || !context.mounted) return;
-    if (asked.made) return _link(context, asked.id, personId: personId, name: name);
+    if (asked == null || asked.made || !context.mounted) return;
     // one that was here may be somebody else: its record says who it is, and lets the reader link it there
     openRecordOver(context, '${Routes.moneySuppliers}/${Uri.encodeComponent(asked.id)}');
   }

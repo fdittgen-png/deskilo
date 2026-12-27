@@ -64,29 +64,16 @@ void main() {
     return customers.of('ws-1').first.subjectId;
   }
 
-  /// Types [text] in the field [key] and leaves it.
-  Future<void> leave(WidgetTester tester, String key, String text) async {
-    await tester.enterText(_key(key), text);
-    FocusManager.instance.primaryFocus?.unfocus();
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> press(WidgetTester tester, String key) async {
-    await tester.ensureVisible(_key(key));
-    await tester.tap(_key(key));
-    await tester.pumpAndSettle();
-  }
-
   for (final width in const [390.0, 768.0, 1440.0]) {
     testWidgets('the same e-mail address shows who is here, and taking them makes no second record, at $width',
         (tester) async {
       final id = await open(tester, width: width);
       final before = customers.of('ws-1').length;
       port.hits = [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email', since: DateTime(2026, 3), invoices: 3)];
-      await leave(tester, 'billing-customer-email', 'sophie@example.org');
+      await leaveField(tester, 'billing-customer-email', 'sophie@example.org');
       expect(find.text('Sophie Martin is here already: customer since March 2026, 3 invoices'), findsOneWidget);
       expect(find.text('Probably the same'), findsOneWidget);
-      await press(tester, 'already-here-take-$id');
+      await pressKey(tester, 'already-here-take-$id');
       expect(_key('billing-customer-save'), findsNothing);
       expect(made?.subjectId, id);
       expect(customers.of('ws-1').length, before);
@@ -98,12 +85,12 @@ void main() {
     port
       ..hits = [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email')]
       ..tellFailures = 1;
-    await leave(tester, 'billing-customer-email', 'sophie@example.org');
-    await press(tester, 'already-here-other-$id');
+    await leaveField(tester, 'billing-customer-email', 'sophie@example.org');
+    await pressKey(tester, 'already-here-other-$id');
     expect(_key('already-here-$id'), findsNothing);
-    await leave(tester, 'billing-customer-company', 'Atelier Nord');
+    await leaveField(tester, 'billing-customer-company', 'Atelier Nord');
     expect(_key('already-here-$id'), findsNothing);
-    await press(tester, 'billing-customer-save');
+    await pressKey(tester, 'billing-customer-save');
     expect(made, isNotNull);
     expect(made!.subjectId, isNot(id));
     expect(port.told, hasLength(2));
@@ -114,25 +101,25 @@ void main() {
 
   testWidgets('no hit and a failed question say nothing, and the next field asks again', (tester) async {
     final id = await open(tester);
-    await leave(tester, 'billing-customer-email', 'nobody@example.org');
+    await leaveField(tester, 'billing-customer-email', 'nobody@example.org');
     expect(port.asked, hasLength(1));
     expect(find.text('Take this one'), findsNothing);
     port
       ..fails = true
       ..hits = [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'phone')];
-    await leave(tester, 'billing-customer-phone', '0612345678');
+    await leaveField(tester, 'billing-customer-phone', '0612345678');
     expect(tester.takeException(), isNull);
     expect(_key('already-here-$id'), findsNothing);
     port.fails = false;
-    await leave(tester, 'billing-customer-last-name', 'Martin');
+    await leaveField(tester, 'billing-customer-last-name', 'Martin');
     expect(_key('already-here-$id'), findsOneWidget);
   });
 
   testWidgets('an answer that comes after a newer question is dropped', (tester) async {
     final id = await open(tester);
     final late = port.holdNext = Completer<SamePersonAnswer>();
-    await leave(tester, 'billing-customer-email', 'sophie@example.org');
-    await leave(tester, 'billing-customer-email', 'other@example.org');
+    await leaveField(tester, 'billing-customer-email', 'sophie@example.org');
+    await leaveField(tester, 'billing-customer-email', 'other@example.org');
     late.complete((hits: [PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email')], more: false));
     await tester.pumpAndSettle();
     expect(_key('already-here-$id'), findsNothing);
@@ -143,12 +130,12 @@ void main() {
     port.hits = [
       PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'name', strength: PersonHitStrength.nameOnly),
     ];
-    await leave(tester, 'billing-customer-last-name', 'Martin');
+    await leaveField(tester, 'billing-customer-last-name', 'Martin');
     expect(_key('already-here-$id'), findsOneWidget);
     expect(_key('already-here-take-$id'), findsOneWidget);
     expect(_key('already-here-other-$id'), findsNothing);
-    await leave(tester, 'billing-customer-company', 'Atelier Nord');
-    await press(tester, 'billing-customer-save');
+    await leaveField(tester, 'billing-customer-company', 'Atelier Nord');
+    await pressKey(tester, 'billing-customer-save');
     expect(made?.subjectId, isNot(id));
     expect(port.told, isEmpty);
   });
@@ -158,7 +145,7 @@ void main() {
     port.hits = [
       PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'email', relation: PersonHitRelation.contactOf),
     ];
-    await leave(tester, 'billing-customer-email', 'sophie@example.org');
+    await leaveField(tester, 'billing-customer-email', 'sophie@example.org');
     expect(_key('already-here-$id'), findsOneWidget);
     expect(_key('already-here-take-$id'), findsNothing);
     expect(_key('already-here-other-$id'), findsNothing);

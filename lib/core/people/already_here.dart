@@ -22,7 +22,7 @@ import 'same_person_port_provider.dart';
 /// The question of one open form: what it holds is compared each time a field is left, and what the person answered is
 /// kept until the form saved its record.
 class AlreadyHere extends ChangeNotifier {
-  AlreadyHere({required this.port, required this.workspaceId, required this.facts, required this.take, this.filmed}) {
+  AlreadyHere({required this.port, required this.workspaceId, required this.facts, required this.take, this.about, this.filmed}) {
     // what the form opened with was not typed here: it is no reason to ask
     _asked = facts().key;
     FocusManager.instance.addListener(_left);
@@ -34,11 +34,13 @@ class AlreadyHere extends ChangeNotifier {
     required String workspaceId,
     required PersonFacts Function() facts,
     required VoidCallback? Function(PersonHit hit) take,
+    String? about,
   }) : this(
          port: () => scope.read(samePersonPortProvider),
          workspaceId: workspaceId,
          facts: facts,
          take: take,
+         about: about,
          filmed: () => scope.read(recordingPrivacyProvider),
        );
 
@@ -55,6 +57,9 @@ class AlreadyHere extends ChangeNotifier {
   /// The way to go on with a record that is here, or null when the reader has none: the button is then not there.
   final VoidCallback? Function(PersonHit hit) take;
 
+  /// The id of the person the form was opened for, when there is one: that they are here is known and not said.
+  final String? about;
+
   /// The facts last asked about, by their key; null when the question about them failed.
   String? _asked;
 
@@ -65,7 +70,8 @@ class AlreadyHere extends ChangeNotifier {
   final _others = <String, PersonHit>{};
 
   /// The hits still open: those answered with "It is somebody else" are gone.
-  List<PersonHit> get hits => [for (final hit in _answer.hits) if (!_others.containsKey(hit.id)) hit];
+  List<PersonHit> get hits =>
+      [for (final hit in _answer.hits) if (hit.id != about && !_others.containsKey(hit.id)) hit];
 
   /// Whether there are more records like these.
   bool get more => _answer.more;
