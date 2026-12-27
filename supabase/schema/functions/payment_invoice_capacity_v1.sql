@@ -36,7 +36,7 @@ begin
                          join public.events e on e.id = p.event_id
                         where p.invoice_id = i.id and e.status = 'pending') as waiting) d
      where i.workspace_id = p_workspace_id
-       and i.member_id = v_payment.member_id
+       and i.member_id = any (public.member_records(public.member_record_kept(v_payment.member_id)))
        and i.currency = v_currency
        and i.voided_at is null
        and i.settled_by_invoice_id is null

@@ -15,7 +15,7 @@ begin
   if exists (select 1 from unnest(p_ids) x
               where not exists (select 1 from public.invoices i
                                  where i.id = x and i.workspace_id = p_workspace
-                                   and i.member_id = p_subject)) then
+                                   and public.member_pays_for(p_subject, i.member_id))) then
     raise exception 'an invoice of this payment is not one of yours to pay' using errcode = 'DKC02';
   end if;
   select string_agg(i.number, ', ' order by i.number) into v_bad

@@ -42,6 +42,10 @@ Map<String, Object?> card(
 const idA = '00000000-0000-4000-8000-0000000018a1';
 const idB = '00000000-0000-4000-8000-0000000018b1';
 const idC = '00000000-0000-4000-8000-0000000018c1';
+/// Whether [path] is one of the two reads of a source's cards: the table, or the list a newer source offers.
+bool _listsCards(String path) =>
+    path.endsWith('/public_workspace_cards') || path.endsWith('/rpc/public_workspace_listing');
+
 const homeSource = DirectorySource(home, homeKey);
 const remoteSource = DirectorySource(remote, remoteKey);
 
@@ -81,7 +85,7 @@ void main() {
       body = d;
     } else if (path.endsWith('/public_directory_sources')) {
       body = sources;
-    } else if (path.endsWith('/public_workspace_cards')) {
+    } else if (_listsCards(path)) {
       final id = request.url.queryParameters['workspace_id'];
       body = [
         for (final c in cardsByOrigin[origin] ?? const <Map<String, Object?>>[])
@@ -129,7 +133,7 @@ void main() {
     expect(page.incompatible, isFalse);
     const search = PublicNetworkOperations.directoryWorkspacesSearch;
     final reads = seen
-        .where((r) => r.url.path.endsWith('/public_workspace_cards'))
+        .where((r) => _listsCards(r.url.path))
         .toList();
     expect(reads.map((r) => r.url.origin), [remote],
         reason: 'a source page is asked of that source alone');
@@ -194,7 +198,7 @@ void main() {
     await repository().workspaces(homeSource, '  ');
     expect(
       seen
-          .where((r) => r.url.path.endsWith('/public_workspace_cards'))
+          .where((r) => _listsCards(r.url.path))
           .every((r) => !r.url.queryParameters.containsKey('search_text')),
       isTrue,
     );
@@ -202,7 +206,7 @@ void main() {
     await repository().workspaces(homeSource, '50%_off');
     expect(
       seen
-          .firstWhere((r) => r.url.path.endsWith('/public_workspace_cards'))
+          .firstWhere((r) => _listsCards(r.url.path))
           .url
           .queryParameters['search_text'],
       r'ilike.%50\%\_off%',
@@ -344,7 +348,7 @@ void main() {
     }
 
     Iterable<http.BaseRequest> cardReads() =>
-        seen.where((r) => r.url.path.endsWith('/public_workspace_cards'));
+        seen.where((r) => _listsCards(r.url.path));
 
     test('a source that advertises it is asked for each fact by containment',
         () async {
@@ -395,7 +399,7 @@ void main() {
     }
 
     Iterable<http.BaseRequest> cardReads() =>
-        seen.where((r) => r.url.path.endsWith('/public_workspace_cards'));
+        seen.where((r) => _listsCards(r.url.path));
 
     test('a source that advertises it is asked for that kind only', () async {
       descriptors[remote] = descriptor(kindFilter: true);
@@ -434,12 +438,15 @@ void main() {
       expect(cardReads(), isEmpty);
     });
 
-    test('without a kind nothing is negotiated', () async {
-      final page = await repository().workspaces(remoteSource, '');
-      expect(page.uncovered, isFalse);
+    test('without a kind a source is asked once what it offers, and is covered whatever it says', () async {
+      final asked = repository();
+      for (var i = 0; i < 2; i++) {
+        final page = await asked.workspaces(remoteSource, '');
+        expect(page.uncovered, isFalse);
+      }
       expect(
         seen.where((r) => r.url.path.endsWith('/public_network_descriptor')),
-        isEmpty,
+        hasLength(1),
       );
     });
 

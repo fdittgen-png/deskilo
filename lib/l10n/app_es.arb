@@ -20955,6 +20955,15 @@
   "@orderShipDaysTitle": {
     "description": "#5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines"
   },
+  "orderShipmentReader": "{business} lee los días de envío y las entregas que introduzca aquí.",
+  "@orderShipmentReader": {
+    "description": "on the forms for ship days and deliveries of an order shared with a linked customer: who reads them",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "orderShipsAfterWanted": "Envío el {date}, después de la fecha deseada",
   "@orderShipsAfterWanted": {
     "description": "#5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)",
@@ -22037,6 +22046,19 @@
     "description": "Permission label (#513)"
   },
   "permWriteClientRecords": "Escribir en expedientes de clientes",
+  "personRoleCustomer": "Cliente",
+  "personRoleEmployed": "Con empleo aquí",
+  "personRoleEnded": "Terminado",
+  "personRoleFromTo": "Del {from} al {until}",
+  "personRoleMember": "Miembro",
+  "personRoleSince": "Desde el {date}",
+  "personRoleSupplierNotLinked": "El proveedor está guardado, pero aún no está vinculado a {name}.",
+  "personRoleTeacher": "Docente",
+  "personRoleTeacherNotLinked": "La ficha de docente está guardada, pero aún no está vinculada a {name}. Guarde de nuevo para vincularla.",
+  "personRoleTeacherOfAnother": "Esta ficha de docente pertenece a otro miembro. No se ha vinculado a {name} y no se ha cambiado nada.",
+  "personRoleUntil": "Hasta el {date}",
+  "personRolesNoAccess": "Un rol por sí solo no da acceso a nada.",
+  "personRolesTitle": "Roles aquí",
   "personalBirthday": "Fecha de nacimiento",
   "personalBirthdayClear": "Quitar la fecha de nacimiento",
   "personalBirthdayHelp": "Solo usted, las personas autorizadas a ver los datos personales de los miembros y el administrador de datos personales del negocio pueden leerla. Quien solo emite facturas, no.",
@@ -22457,6 +22479,8 @@
   "portalSavePreview": "Guardar y ver la vista externa",
   "portalSearch": "Buscar lugares",
   "portalSendCode": "Enviar código de acceso",
+  "portalTestBusiness": "Un negocio de prueba: aquí nada se reserva ni se factura de verdad.",
+  "portalTestPublish": "Este es un negocio de prueba. Todo el mundo puede verlo en cuanto es visible en el directorio público.",
   "portalUseCode": "Usar un código por correo",
   "portalUseWorkspaceInfo": "Usar la información del espacio",
   "portalVisibilityLink": "Quién puede encontrarme y escribirme",
@@ -23570,6 +23594,19 @@
   "purchaseOrderNew": "Nuevo pedido",
   "purchaseOrderNoDay": "sin día indicado",
   "purchaseOrderNote": "Nota para el proveedor",
+  "purchaseOrderOnItsWay": "En camino",
+  "@purchaseOrderOnItsWay": {
+    "description": "heading over the deliveries a linked supplier sent that have not all arrived"
+  },
+  "purchaseOrderOnItsWayHint": "Esto es lo que {business} dice haber enviado, no lo que ha llegado. Registre la entrega cuando la mercancía esté aquí.",
+  "@purchaseOrderOnItsWayHint": {
+    "description": "under the deliveries of a linked supplier: they are no receipt",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderPickDate": "Elegir la fecha de entrega prevista",
   "purchaseOrderPriceElsewhere": "El precio del proveedor es {price}. Este pedido está en {currency}: el precio no se convierte.",
   "@purchaseOrderPriceElsewhere": {
@@ -23599,6 +23636,15 @@
   "purchaseOrderReceiveRejectedTooMany": "Más rechazado que llegado",
   "purchaseOrderReceiveRejectionReason": "Motivo del rechazo",
   "purchaseOrderReceiveRejectionReasonNeeded": "Indique por qué se rechazan estas mercancías",
+  "purchaseOrderReceiveShipped": "Las cantidades son las que {business} envió. Compruébelas con lo que ha llegado.",
+  "@purchaseOrderReceiveShipped": {
+    "description": "on the delivery form of an order whose linked supplier said what it shipped",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderReceiveSubmit": "Registrar la entrega",
   "purchaseOrderReceiveTitle": "Entrega de {reference}",
   "purchaseOrderReceiveTooMany": "Más de lo que queda de esta línea",
@@ -23642,6 +23688,30 @@
       }
     }
   },
+  "purchaseOrderSellerShips": "{business} indica que envía el {date}",
+  "@purchaseOrderSellerShips": {
+    "description": "the day the linked supplier says it ships an order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSellerShipsLine": "{line}: envío el {date}",
+  "@purchaseOrderSellerShipsLine": {
+    "description": "the day the linked supplier says it ships one line of an order",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderSendAgain": "Pulse «Marcar como enviado» para intentarlo de nuevo.",
   "@purchaseOrderSendAgain": {
     "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
@@ -23656,6 +23726,44 @@
   "purchaseOrderSendLost": "No llegó",
   "purchaseOrderSendRefused": "El correo fue rechazado: {reason}. El pedido sigue en borrador.",
   "purchaseOrderSendUnconfirmed": "No llegó ninguna respuesta confirmada. Compruebe con el proveedor antes de volver a enviar.",
+  "purchaseOrderSent": "Lo que se envió",
+  "@purchaseOrderSent": {
+    "description": "heading over the deliveries a linked supplier sent, none of which is on its way any more"
+  },
+  "purchaseOrderSentAllBack": "Todo se devolvió",
+  "@purchaseOrderSentAllBack": {
+    "description": "a delivery all of which went back to the supplier"
+  },
+  "purchaseOrderSentBack": "Devuelto: {quantity}",
+  "@purchaseOrderSentBack": {
+    "description": "how much of a line of a delivery went back to the supplier; the quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentDelivery": "Entrega {number}, enviada el {date}",
+  "@purchaseOrderSentDelivery": {
+    "description": "one delivery a linked supplier sent: its number for this order, a reference, and its day, which arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentLeftOut": "{count, plural, one{{count} línea no está en este pedido} other{{count} líneas no están en este pedido}}",
+  "@purchaseOrderSentLeftOut": {
+    "description": "how many lines of a delivery of a linked supplier are not on the purchase order",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "purchaseOrderSentLinked": "Pedido a través del vínculo con este proveedor",
   "purchaseOrderSentTo": "Enviado a {recipient}",
   "purchaseOrderStateCancelled": "Anulado",
@@ -24768,6 +24876,11 @@
   "recordsDropped": "{count, plural, one{1 fila seleccionada ya no está y se ha dejado fuera} other{{count} filas seleccionadas ya no están y se han dejado fuera}}",
   "recordsFailed": "No se ha podido leer la lista.",
   "recordsFilter": "Filtrar",
+  "recordsJoinChanged": "Una de las dos fichas ha cambiado entretanto. Vuelva a abrir la vista previa y compruébela.",
+  "recordsJoinDetailsNotSeen": "Algunos datos de estas fichas no se le muestran. Tiene que compararlos alguien que pueda leerlos.",
+  "recordsJoinOwnRecord": "Tiene que hacerlo otra persona: una de estas fichas es la suya.",
+  "recordsJoinRefused": "Estas dos fichas no se pueden unir.",
+  "recordsJoinUsed": "Esta unión ya no se puede deshacer: algo que se trasladó se ha usado o modificado desde entonces.",
   "recordsLocationAoNotice": "Una empresa alemana lleva sus libros electrónicos en Alemania o en otro Estado miembro de la UE (§ 146 apdo. 2a AO). Nada declara esta instalación allí.",
   "recordsLocationAoOutside": "Una empresa alemana lleva sus libros electrónicos en Alemania o en otro Estado miembro de la UE; fuera de ella necesita la autorización de la oficina tributaria (§ 146 apdo. 2b AO). Esta instalación está declarada fuera de la UE.",
   "recordsLocationCraNone": "No hay ninguna autorización de la CRA registrada. Un gestor de facturación la registra en los ajustes del espacio.",
@@ -27606,6 +27719,8 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "Terminar el rol",
+  "roleEndTitle": "{role, select, customer{{name} deja de ser cliente} teacher{{name} deja de dar clases} supplier{{name} deja de ser proveedor} other{Termina un rol de {name}}}",
   "roleGiveFailed": "El rol no se asignó.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -27663,6 +27778,13 @@
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
   },
+  "rolesLeftClasses": "{count, plural, one{{count} clase prevista} other{{count} clases previstas}}",
+  "rolesLeftClassesUnread": "No se pudieron leer las clases previstas.",
+  "rolesLeftHint": "Marque un rol para terminarlo hoy también.",
+  "rolesLeftLead": "{name} sigue aquí como:",
+  "rolesLeftNotEnded": "Aún no terminado",
+  "rolesLeftRetry": "No se terminaron todos los roles. Lo que se hizo se mantiene. Inténtelo de nuevo con el resto.",
+  "rolesLeftUnread": "No se pudieron leer todos los roles. Puede quedar más de lo que se indica aquí.",
   "rolesOfSpaceAdd": "Añadir un rol",
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"

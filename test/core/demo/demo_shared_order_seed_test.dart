@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The two orders the Atelier and Kessler Conseil both have when a visitor opens the Demo: of one a change waits for the
+// Two of the orders the Atelier and Kessler Conseil both have when a visitor opens the Demo: of one a change waits for the
 // Atelier, of the other the two documents differ and each side has said why. Read from the stores, and walked from the list
 // of orders to the page of each, on a phone and on a desk.
 import 'package:deskilo/app/app.dart';

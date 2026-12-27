@@ -1142,7 +1142,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und Restbeträge zu sehen. Nutzen Sie **Mehr laden**, wenn angeboten. Ist der Saldo oder die Liste nicht verfügbar, versuchen Sie es erneut, statt null anzunehmen. Einkäufe muss aktiviert sein; Sie brauchen die Berechtigung, Finanzen einzusehen oder Einkäufe zu verwalten.
 
-Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist.
+Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist. Bevor ein verknüpfter Lieferant archiviert wird, nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 
 Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link).
 
@@ -1157,7 +1157,7 @@ Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können S
 
 Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde.
 
-Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder.
+Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 
 **Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
 
@@ -1613,6 +1613,29 @@ Ein verbundener Betrieb und Sie haben jeweils ein eigenes Dokument derselben Bes
 - **In der Demo** bittet, mit dem Blick von **Inhaber**, Kessler Conseil um die Änderung einer Bestellung des Atelier du Marché, deren Nummer auf 0007 endet: 16 Meditationskissen („Meditation cushion“) statt 20, und eine Woche später.
 
 **Siehe auch:** [Wenn die beiden Dokumente voneinander abweichen](help:user.money.orders.differ) · [Von selbst übernehmen, was ein verbundener Betrieb sendet](help:user.money.orders.automatic) · [Von verbundenen Betrieben gesendet](help:user.money.orders.received)
+
+<!-- anchor: user.money.orders.shipment -->
+### Wenn ein verbundener Lieferant versendet
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verbundener Lieferant sagt, an welchem Tag er Ihre Bestellung versendet und was er schon versendet hat. Beides lesen Sie auf Ihrer Bestellung. Als erhalten gilt nur, was Sie selbst erfassen.
+
+**Schritte**
+
+1. Öffnen Sie die Bestellung unter [Bestellungen](app:/money/purchase-orders). Über den Positionen stehen der Tag, bis zu dem Sie die Ware wünschen, und der Tag, an dem der Lieferant nach eigener Angabe versendet. Eine Position, die an einem anderen Tag versendet wird, hat einen eigenen Satz.
+2. Unter **Unterwegs** lesen Sie jede Lieferung: den Tag des Versands, wie viel von welcher Position, den Transporteur und die Sendungsnummer. Das Symbol neben der Nummer kopiert sie.
+3. Ist die Ware da, wählen Sie **Wareneingang erfassen**. Das Formular beginnt mit den Mengen, die unterwegs sind. Prüfen Sie sie anhand der angekommenen Ware und berichtigen Sie, was abweicht.
+
+**Gut zu wissen**
+
+- **Nichts geschieht von selbst.** Was der Lieferant sagt, ändert weder Ihre Bestellung noch Ihren Bestand.
+- **Wenn alles angekommen ist.** Die Lieferungen bleiben auf der Bestellung, nun unter **Was versendet wurde**.
+- **Zurückgesendete Ware.** Die Lieferung, mit der sie kam, sagt, wie viel davon zurückgesendet wurde.
+- **Wenn Sie der Lieferant sind.** Öffnen Sie den Auftrag unter [Kundenaufträge](app:/money/orders), wählen Sie **Versandtermine festlegen** und tragen Sie jede Lieferung mit **Liefern** ein. **Transporteur und Sendungsnummer** an der Lieferung nimmt die Nummer auf, sobald Sie sie haben. Der verbundene Kunde liest alles drei, und die Formulare sagen es mit seinem Namen.
+- **In der Demo** sind, mit dem Blick von **Inhaber**, auf der Bestellung, deren Nummer auf 0009 endet, drei von fünf Schaumstoffrollen („Foam roller“) unterwegs.
+
+**Siehe auch:** [Eine Lieferung erfassen](help:user.money.purchases.delivery) · [Waren getrennt von der Rechnung liefern](help:user.money.goods-delivery) · [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes)
 
 <!-- anchor: user.money.orders.wish -->
 ### Einen Lieferanten um eine Änderung bitten

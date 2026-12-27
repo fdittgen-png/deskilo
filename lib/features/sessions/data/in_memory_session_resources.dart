@@ -142,7 +142,7 @@ class InMemorySessionResources implements SessionResourceRepository {
   };
 
   @override
-  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
+  Future<String> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
     final name = draft.displayName.trim();
     if (name.isEmpty || name.length > SessionResourceLimits.nameMaxLength) throw _check('display_name');
     if (draft.publicLines.length > SessionResourceLimits.publicLinesMaxLength) throw _check('public_lines');
@@ -190,7 +190,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     } else {
       all.add(saved);
     }
-    return saved;
+    return savedId;
   }
 
   /// Keeps the agreement of [id], as the server does for the person themselves.

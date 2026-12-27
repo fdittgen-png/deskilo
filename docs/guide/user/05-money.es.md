@@ -1142,7 +1142,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los importes restantes. Use **Cargar más** cuando aparezca. Si el saldo o la lista no están disponibles, vuelva a intentarlo en lugar de suponer que son cero. Compras debe estar activado y necesita permiso para ver las finanzas o gestionar compras.
 
-Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
+Un proveedor que también es uno de sus miembros o clientes facturados (un profesor que le vende esterillas, una empresa a la que factura y que repara sus lámparas) puede vincularse a ellos como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro o cliente** y después el miembro o el cliente; quien lleva el nombre del proveedor aparece primero. La ficha indica entonces **También miembro** o **También cliente facturado**, y la ficha del miembro o del cliente **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que la persona le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora. Antes de archivar a un proveedor vinculado, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 
 Un proveedor o un profesor con su propia empresa en DesKilo también puede vincularse a esa empresa, con su consentimiento. Su ficha la muestra entonces en **Empresa vinculada**: vea [Trabajar con una empresa vinculada](help:user.money.customers.link).
 
@@ -1157,7 +1157,7 @@ Abra **Ventas y cobros** y luego **Clientes facturados**. Aquí guarda las perso
 
 Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. Un cliente nuevo empieza con el país de su propia empresa, y solo el nombre es obligatorio: lo demás que necesita una factura se pide al hacerla. Con **Comprobación del número de IVA (VIES)** activada, **Buscar por número de IVA** consulta el registro de la UE y rellena el nombre y la dirección que este tiene; usted los revisa y puede cambiarlos antes de guardar. Un número escrito a mano solo se comprueba en su forma. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para abrir su ficha y después **Editar** para cambiarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió.
 
-Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos.
+Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 
 **Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
 
@@ -1613,6 +1613,29 @@ Una empresa vinculada y usted tienen cada una su propio documento del mismo pedi
 - **En la demo,** con la mirada de **Propietario**, Kessler Conseil pide cambiar un pedido de compra del Atelier du Marché, el que termina en 0007: 16 cojines de meditación («Meditation cushion») en lugar de 20, y una semana más tarde.
 
 **Véase también:** [Cuando los dos documentos difieren](help:user.money.orders.differ) · [Incorporar automáticamente lo que envía una empresa vinculada](help:user.money.orders.automatic) · [Enviado por empresas vinculadas](help:user.money.orders.received)
+
+<!-- anchor: user.money.orders.shipment -->
+### Cuando un proveedor vinculado envía
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor vinculado indica qué día envía su pedido y qué ha enviado ya. Usted lee ambas cosas en su pedido de compra. Solo cuenta como recibido lo que usted mismo registra.
+
+**Pasos**
+
+1. Abra el pedido en [Pedidos de compra](app:/money/purchase-orders). Encima de las líneas figuran el día para el que quiere la mercancía y el día en que el proveedor indica que envía. Una línea que se envía otro día tiene su propia frase.
+2. En **En camino** lee cada entrega: el día del envío, cuánto de qué línea, el transportista y el número de seguimiento. El símbolo junto al número lo copia.
+3. Cuando la mercancía esté aquí, elija **Registrar una entrega**. El formulario empieza con las cantidades que están en camino. Compruébelas con lo que ha llegado y corrija lo que no coincida.
+
+**Conviene saber**
+
+- **Nada ocurre por sí solo.** Lo que indica el proveedor no cambia ni su pedido ni sus existencias.
+- **Cuando todo ha llegado.** Las entregas siguen en el pedido, ahora en **Lo que se envió**.
+- **Mercancía devuelta.** La entrega con la que llegó dice cuánto se devolvió.
+- **Cuando el proveedor es usted.** Abra el pedido en [Pedidos de clientes](app:/money/orders), elija **Fijar las fechas de envío** e introduzca cada entrega con **Entregar**. **Transportista y número de seguimiento**, en la entrega, recoge el número cuando lo tenga. El cliente vinculado lee las tres cosas, y los formularios lo dicen con su nombre.
+- **En la demo,** con la mirada de **Propietario**, el pedido de compra cuyo número termina en 0009 tiene en camino tres de cinco rodillos de espuma («Foam roller»).
+
+**Véase también:** [Registrar una entrega](help:user.money.purchases.delivery) · [Entregar mercancías aparte de la factura](help:user.money.goods-delivery) · [Cuando cambia un pedido compartido](help:user.money.orders.changes)
 
 <!-- anchor: user.money.orders.wish -->
 ### Pedir a un proveedor que cambie un pedido

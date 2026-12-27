@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.house_member_return_columns()
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select '{"kept": ["id", "workspace_id", "user_id", "joined_at", "member_number", "origin", "person_id",
+  select '{"kept": ["id", "joined_into", "workspace_id", "user_id", "joined_at", "member_number", "origin", "person_id",
                     "managed_identity", "managed_name", "claimed_at", "preferred_locale_override",
                     "customer_capacity", "vies_vat_id", "vies_status", "vies_consultation",
                     "vies_checked_at", "vies_detail", "einvoice_endpoint_id",

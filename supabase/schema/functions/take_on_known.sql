@@ -9,9 +9,9 @@ AS $function$
   with named as (
     select w.key from public.take_on_rows w where w.id = any (p_rows)
   ), standing as (
-    select distinct on (o.key) o.key, o.record_id,
+    select distinct on (o.key) o.key, case when p_batch.kind = 'customers' then coalesce(public.member_record_kept(o.record_id), o.record_id) else o.record_id end as record_id,
            p_batch.kind = 'customers' and not exists (select 1 from public.members m
-                                                       where m.id = o.record_id and m.status <> 'exited') gone
+                                                       where m.id = public.member_record_kept(o.record_id) and m.status <> 'exited') gone
       from public.take_on_rows o join public.take_on_batches ob on ob.id = o.batch_id
      where o.workspace_id = p_batch.workspace_id and o.verdict = 'accepted' and o.record_id is not null
        and o.batch_id <> p_batch.id and ob.kind = p_batch.kind and o.key in (select key from named)
@@ -19,7 +19,7 @@ AS $function$
   ), k as (
     select * from standing
     union all
-    select f.key, f.record_id, false
+    select f.key, case when p_batch.kind = 'customers' then coalesce(public.member_record_kept(f.record_id), f.record_id) else f.record_id end, false
       from public.take_on_former(p_batch.workspace_id, p_batch.kind, (select array_agg(key) from named)) f
      where not f.archived and f.key not in (select key from standing)
   )

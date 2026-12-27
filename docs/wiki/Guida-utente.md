@@ -1845,6 +1845,7 @@ Vuole trovare le attività che si pubblicano e scrivere ai loro gestori.
 - Scrivere a qualcuno o chiedere di aderire la collega prima al server di quell'attività e le chiede conferma prima di inviare qualsiasi cosa.
 - I suoi messaggi con persone su altri server compaiono in [Messaggi](#messaggi); gestisca quei server sotto **Server collegati** in [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account).
 - I proprietari pubblicano la propria pagina dalle proprie impostazioni.
+- Un'attività di prova porta il segno **Prova**: lì nulla è prenotato o fatturato davvero. Un'attività pubblicata insieme al suo lato di prova appare una sola volta, come quella reale.
 
 **Vedi anche:** [Trovare uno spazio](#trovare-uno-spazio) · [Avviare una conversazione o un gruppo](#avviare-una-conversazione-o-un-gruppo)
 
@@ -3822,7 +3823,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 
-Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
+Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora. Prima che un fornitore collegato sia archiviato, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](#ruoli-qui).
 
 Un fornitore o un insegnante con una propria azienda su DesKilo può essere collegato anche a quell’azienda, con il suo consenso. La scheda la mostra allora in **Azienda collegata**: veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata).
 
@@ -3837,7 +3838,7 @@ Aprire **Vendite e incassi** e poi **Clienti fatturati**. Qui si tengono le pers
 
 Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. Un nuovo cliente inizia con il paese della propria azienda, e solo il nome è obbligatorio: ciò che serve in più a una fattura viene chiesto quando la si crea. Con **Verifica della partita IVA (VIES)** attiva, **Cerca con la partita IVA** interroga il registro dell'UE e compila il nome e l'indirizzo che possiede; li si controlla e si possono cambiare prima di salvare. Un numero scritto a mano è controllato solo nella forma. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
 
-Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
+Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](#ruoli-qui).
 
 **Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
 
@@ -4293,6 +4294,29 @@ Un’azienda collegata e Lei avete ciascuno il proprio documento dello stesso or
 - **Nella demo,** con lo sguardo di **Proprietario**, Kessler Conseil chiede di modificare un ordine di acquisto dell’Atelier du Marché, quello il cui numero finisce con 0007: 16 cuscini da meditazione («Meditation cushion») invece di 20, e una settimana più tardi.
 
 **Vedi anche:** [Quando i due documenti sono diversi](#quando-i-due-documenti-sono-diversi) · [Riprendere automaticamente ciò che invia un’azienda collegata](#riprendere-automaticamente-ciò-che-invia-unazienda-collegata) · [Inviato da aziende collegate](#inviato-da-aziende-collegate)
+
+<!-- anchor: user.money.orders.shipment -->
+### Quando un fornitore collegato spedisce
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato dichiara in quale giorno spedisce il Suo ordine e che cosa ha già spedito. Lei legge entrambe le cose sul Suo ordine di acquisto. Vale come ricevuto solo ciò che registra Lei.
+
+**Passaggi**
+
+1. Apra l’ordine in [Ordini di acquisto](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders). Sopra le righe stanno il giorno entro cui desidera la merce e il giorno in cui il fornitore dichiara di spedire. Una riga spedita in un altro giorno ha una frase propria.
+2. In **In viaggio** legge ogni consegna: il giorno della spedizione, quanto di quale riga, il corriere e il codice di tracciamento. Il simbolo accanto al codice lo copia.
+3. Quando la merce è qui, scelga **Registra una consegna**. Il modulo parte dalle quantità in viaggio. Le confronti con quanto è arrivato e corregga ciò che non corrisponde.
+
+**Da sapere**
+
+- **Nulla avviene da solo.** Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.
+- **Quando tutto è arrivato.** Le consegne restano sull’ordine, ora in **Quanto è stato spedito**.
+- **Merce rispedita.** La consegna con cui è arrivata dice quanto ne è stato rispedito.
+- **Quando il fornitore è Lei.** Apra l’ordine in [Ordini clienti](https://fdittgen-png.github.io/deskilo/#/money/orders), scelga **Fissa le date di spedizione** e inserisca ogni consegna con **Consegnare**. **Corriere e codice di tracciamento**, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.
+- **Nella demo,** con lo sguardo di **Proprietario**, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).
+
+**Vedi anche:** [Registrare una consegna](#registrare-una-consegna) · [Consegnare le merci a parte dalla fattura](#consegnare-le-merci-a-parte-dalla-fattura) · [Quando cambia un ordine condiviso](#quando-cambia-un-ordine-condiviso)
 
 <!-- anchor: user.money.orders.wish -->
 ### Chiedere a un fornitore di modificare un ordine
@@ -5959,7 +5983,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
-- Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+- Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](#ruoli-qui).
 - **Account del membro** collega la persona alla sua iscrizione: la apra, tocchi **Cambia** e scelga un membro attivo che non sia ancora un professionista. La persona trova allora le lezioni che tiene tra le proprie e viene avvisata; **Togli il collegamento** lo termina, e i rendiconti confermati per lei restano suoi. È scritto subito, non con **Salva**, e richiede il diritto di gestire i servizi e il diritto di gestire i membri.
 - Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **Azienda collegata** (per il codice, veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata)).
 
@@ -6373,7 +6397,7 @@ Con la funzione «Dipendenti» attiva, la scheda di un membro ha la sezione **Im
 
 - **Aggiungi condizioni** da un giorno. Quelle ancora aperte terminano il giorno prima; il modulo lo dice prima di salvare.
 - **Correggi queste condizioni** quando qualcosa è stato indicato male.
-- **Termina l’impiego** nel suo ultimo giorno. Le condizioni che inizierebbero dopo vengono ritirate; il modulo le nomina.
+- **Termina l’impiego** nel suo ultimo giorno. Le condizioni che inizierebbero dopo vengono ritirate; il modulo le nomina. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](#ruoli-qui).
 - **Indica il conto bancario**, o di’ che non c’è più. Un conto che non supera il controllo resta ed è contrassegnato.
 
 La cronologia conserva ogni versione. Un importo che nessuno ha indicato si legge «Importo non indicato» e non conta mai come zero. Se qualcun altro ha modificato l’impiego mentre scrivevi, il modulo lo dice, rilegge e conserva i tuoi dati.
@@ -7015,6 +7039,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 - I campi contrassegnati **Dalle informazioni dello spazio** seguono i dati propri dello spazio. **Usa le informazioni dello spazio** li ripristina dopo che li ha modificati.
 - **Ripristina tutti i dati pubblici dalle informazioni dello spazio** sostituisce ogni campo che ha un corrispondente nello spazio.
 - Gli amministratori possono scegliere da sé se essere mostrati come amministratori pubblici.
+- La pagina di un'attività di prova porta il segno **Prova** per ogni visitatore. Finché è pubblicato anche il lato reale, Scoprire mostra solo quello; la pagina del lato di prova si apre comunque dal suo indirizzo.
 
 **Vedi anche:** [Scoprire e la rete pubblica](#scopri)
 
@@ -7507,9 +7532,33 @@ Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, co
 - Ogni riga di impostazione mostra il valore attuale, quindi raramente serve aprirla per conoscere la risposta.
 - La Sua pagina è più breve: nessuno può concedersi dei diritti da solo.
 - Se la pagina non è attivata per il Suo spazio, le stesse azioni compaiono in un elenco quando tocca la riga.
-- La pagina indica anche l'insegnante e il fornitore che la persona è inoltre, se può leggere gli insegnanti o i fornitori; quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
+- **Ruoli qui** mostra che cosa è la persona per la Sua attività e permette di aggiungere un ruolo; veda [Ruoli qui](#ruoli-qui). Quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
 
 **Vedi anche:** [Le azioni sul membro](#le-azioni-sul-membro) · [Ruoli e comproprietari](#la-matrice-dei-ruoli)
+
+<!-- anchor: user.members.roles-here -->
+### Ruoli qui
+
+**Destinatari:** Amministratore · Proprietario
+
+Una persona può essere più cose per la Sua attività: membro, cliente, insegnante, dipendente, fornitore. Lei vuole vederle insieme, aggiungerne una senza riscrivere il nome e terminarne una senza toccare le altre.
+
+**Passaggi**
+
+1. Apra la [pagina del membro](#la-pagina-del-membro) o la scheda di un [cliente fatturato](#clienti-fatturati) e cerchi **Ruoli qui**. Ogni ruolo ha una riga, con le date quando sono note; tocchi una riga con la freccia per aprire la scheda.
+2. Per dare alla persona un altro ruolo, lo scelga sotto **Aggiungi un ruolo**. Si apre il modulo che già conosce, compilato e collegato alla persona.
+3. Per terminare un ruolo, vada dove si è sempre terminato. Prima, l'attività nomina i ruoli che restano e, per chi insegna, quante lezioni sono ancora previste.
+4. Spunti un ruolo di quell'elenco per terminarlo oggi insieme. Le caselle partono vuote: ciò che non spunta resta com'è.
+
+**Buono a sapersi**
+
+- Vede solo i ruoli che ha il diritto di leggere. **Aggiungi un ruolo** offre solo ciò che manca, è attivo e può essere dato da Lei.
+- Un ruolo non dà accesso allo spazio né diritti nell'app.
+- Chi insegna o è dipendente è prima di tutto membro: i due ruoli sono offerti sulla pagina di un membro attivo.
+- Se un ruolo spuntato non si può terminare, viene nominato e può riprovare. Ciò che è già terminato resta terminato.
+- Quando un membro se ne va, la sua scheda di insegnante resta, senza più collegamento alla persona.
+
+**Vedi anche:** [Terminare un'iscrizione](#terminare-uniscrizione) · [Impiego e dipendenti](#impiego-e-dipendenti)
 
 <!-- anchor: user.members.actions -->
 ### Le azioni sul membro
@@ -7577,6 +7626,7 @@ Qualcuno lascia il Suo spazio. Lei termina la sua iscrizione e decide se continu
 
 **Da sapere**
 
+- Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](#ruoli-qui).
 - La domanda compare quando **Clienti fatturati** è attivo e Lei può gestire sia i membri sia i clienti fatturati. Chi è già cliente lo resta, e l'attività lo dice. Un cliente non ha accesso allo spazio e non può prenotare nulla.
 - Se il Suo spazio vuole la conferma di un validatore, la persona resta membro fino alla decisione. La Sua scelta attende con la richiesta; se la richiesta viene rifiutata, decade.
 - Può decidere più tardi: sulla pagina della persona uscita, scelga **Mantieni come cliente**, oppure **Riporta tra i clienti** quando la sua scheda è stata archiviata. L'iscrizione resta terminata. Non è proposto se i dati della persona sono stati cancellati.

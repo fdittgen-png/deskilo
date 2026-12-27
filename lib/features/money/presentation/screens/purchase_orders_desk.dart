@@ -175,9 +175,11 @@ class _OrdersTable extends StatelessWidget {
           label: l.purchaseOrderExpected,
           staysBeside: false,
           flex: 3,
-          sortKey: (o) => o.expectedOn ?? DateTime(0),
-          cell: (_, o) =>
-              Text(o.expectedOn == null ? '' : dates.format(o.expectedOn!)),
+          sortKey: (o) => o.expectedDay ?? DateTime(0),
+          cell: (_, o) => Text(switch (o.expectedDay) {
+            final day? => dates.format(day),
+            null => '',
+          }),
         ),
         RecordColumn(
           id: 'total',
@@ -199,7 +201,7 @@ class _OrdersTable extends StatelessWidget {
             Text(
               [
                 o.supplierName,
-                if (o.expectedOn case final day?) dates.format(day),
+                if (o.expectedDay case final day?) dates.format(day),
               ].join(' · '),
             ),
             // how much came of a closed order takes a line of its own

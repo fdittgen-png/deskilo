@@ -384,7 +384,7 @@ void main() {
         },
       );
       expect(_later, findsNothing);
-      await _tap(tester, find.byKey(const ValueKey('former-member-retry')));
+      await _tap(tester, find.byKey(const ValueKey('person-roles-retry')));
       expect(_later, findsOneWidget);
     });
   });

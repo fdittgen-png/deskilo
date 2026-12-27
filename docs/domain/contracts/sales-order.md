@@ -349,7 +349,24 @@ customer's link with the right to invoice, the buyer at its supplier's link with
 | The sender | Its own command goes through either way and nothing is half written. It reads that the order or the change was accepted, not how. |
 | Who answered | The member who switched it on, with a mark that only the own side reads. |
 
-pgTAP 1004, 1418 and 1419 run these rules; `scripts/linked_order_race.sh` runs what two processes do at the same moment.
+### What the seller ships
+
+The buyer reads when the seller ships and what is on its way. Nothing of it waits for an answer, and nothing of it is a receipt.
+
+| Rule | Where |
+|---|---|
+| The day the seller ships stands beside the day the buyer wants, for the order and for each line: `seller_ships_on` on the purchase order and its lines. Said, moved or cleared by the seller, it follows in the same transaction. The day wanted, the revision and `sync_state` do not move | `set_order_ship_dates_v1`, `interworkspace_tell_shipment` |
+| The expected day is the seller's day of the line, else of the order, else the day wanted | `order_supply_v1` |
+| A delivery is told with its day, its number among the deliveries of this order, the quantity per line of the purchase order, and the carrier and tracking code, also when they are said later. No address, person, note, lot, serial number, warehouse or cost, and no id of the seller's | `interworkspace_deliveries` |
+| A delivered line that belongs to no line of the purchase order, or is counted in another unit, is left out and counted, without its words. Once the buyer agrees to the line, it is told | `interworkspace_tell_shipment` |
+| Goods that came back to the seller, by a return, a correction, a credit note or a void, are said on the delivery (`taken_back`); it stays in the list | `goods_delivery_line_back` |
+| On its way is what was shipped and did not come back, less all that arrived of the line, accepted or rejected, over all receipts, and never below zero. A receipt proposes that, but no more than the line has left | `interworkspace_shipment` in `counterparts_v1` |
+| What arrived, the state of the order, stock, bills and postings move only with the buyer's own receipt and bill | `record_purchase_order_receipt_v1` |
+| Nothing is told while the link has ended, the function is off at either side, or one of the two documents is a draft, nor to a purchase order that was cancelled or closed. The seller's command goes through all the same, and the buyer keeps what it was told | `interworkspace_tells` |
+| An order that is joined, amended, sent or switched on again takes what stands then, once | the triggers on `interworkspace_orders`, `purchase_orders` and `workspaces` |
+| The seller reads nothing of what the buyer was told or received | `interworkspace_side` |
+
+pgTAP 1004, 1418, 1419 and 1442 run these rules; `scripts/linked_order_race.sh` runs what two processes do at the same moment.
 
 ## What is still needed
 

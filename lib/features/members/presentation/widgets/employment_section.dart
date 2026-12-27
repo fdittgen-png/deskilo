@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/roles_left_seam.dart';
 import '../../../../core/privacy/recording_banner.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/state/keeps_shown_people.dart';
@@ -62,6 +63,18 @@ class _Employment extends ConsumerWidget {
   final bool changes;
   final String? Function(String memberId) nameOf;
 
+  /// Asks for the last day, with the other roles of the person beside it, and ends those that were ticked once it is saved.
+  Future<bool> _end(BuildContext context, WidgetRef ref) async {
+    final left = ref.read(rolesLeftProvider)?.call(
+      context,
+      holder: (workspaceId: place.workspaceId, personId: place.memberId, name: nameOf(place.memberId) ?? ''),
+      ending: PersonRole.employed,
+    );
+    final saved = await showEmploymentEndSheet(context, place: place, read: employment, left: left);
+    if (saved) await left?.endTicked();
+    return saved;
+  }
+
   /// Opens a form, unless the app is being filmed: what the page shows then is invented and must not be saved.
   void _open(BuildContext context, WidgetRef ref, Future<bool> Function() form) {
     if (!refusedWhileRecording(context, ref)) unawaited(form());
@@ -102,7 +115,7 @@ class _Employment extends ConsumerWidget {
                     key: const ValueKey('employment-end'),
                     icon: const Icon(Icons.event_busy_outlined),
                     label: Text(l10n.employmentEnd),
-                    onPressed: () => _open(context, ref, () => showEmploymentEndSheet(context, place: place, read: employment)),
+                    onPressed: () => _open(context, ref, () => _end(context, ref)),
                   ),
               ],
             ),

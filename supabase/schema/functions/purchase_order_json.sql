@@ -9,7 +9,7 @@ AS $function$
   select jsonb_build_object(
     'id', o.id, 'reference', o.reference, 'year', o.year, 'number', o.number, 'document_number', o.document_number,
     'supplier_id', o.supplier_id, 'supplier_name', s.name, 'state', o.state,
-    'currency', o.currency, 'expected_on', o.expected_on, 'note', o.note,
+    'currency', o.currency, 'expected_on', o.expected_on, 'seller_ships_on', o.seller_ships_on, 'note', o.note,
     'recipient_email', o.recipient_email, 'revision', o.revision,
     'sent_at', o.sent_at, 'sent_via', o.sent_via, 'cancelled_at', o.cancelled_at,
     'cancel_reason', o.cancel_reason,
@@ -19,7 +19,7 @@ AS $function$
                'line_no', l.line_no, 'service_id', l.service_id, 'description', l.description,
                'quantity', l.quantity, 'unit', l.unit, 'unit_price_cents', l.unit_price_cents,
                'vat_rate_percent', l.vat_rate_percent, 'received_quantity', l.received_quantity,
-               'rejected_quantity', l.rejected_quantity)
+               'rejected_quantity', l.rejected_quantity, 'seller_ships_on', l.seller_ships_on)
              order by l.line_no) from public.purchase_order_lines l where l.order_id = o.id), '[]'::jsonb),
     'project_id', o.project_id)
     -- the name of the project only for who reads the project book

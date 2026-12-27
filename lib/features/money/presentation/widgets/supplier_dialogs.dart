@@ -83,6 +83,33 @@ Future<SupplierDialogResult?> showSupplierDialog(
   ),
 );
 
+/// Opens the form of a new supplier filled in with [start], for a person the business knows already.
+Future<SupplierDialogResult?> showSupplierDialogFor(
+  BuildContext context,
+  SupplierStart? start, {
+  required Future<String?> Function(SupplierDraft draft) onSave,
+  required TaxReferenceSet reference,
+  required ({String country, String? lookupWorkspaceId, AskByCode? byCode}) business,
+  required SuppliersCompared compared,
+}) => showTask<SupplierDialogResult>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => _SupplierDialog(
+    supplier: null,
+    start: start,
+    onSave: onSave,
+    homeCountry: business.country,
+    lookupWorkspaceId: business.lookupWorkspaceId,
+    existing: compared.existing,
+    labelOf: compared.labelOf,
+    reference: reference,
+    fromCode: business.byCode,
+  ),
+);
+
+/// What the form of a new supplier opens with when the business knows them already: the party and how to reach them.
+typedef SupplierStart = ({PartyValues party, String contact});
+
 /// The widget keys of the part every business is entered in, as the recorder and the tests drive them here.
 const PartyKeys _partyKeys = (
   vat: 'supplier-tax-id',
@@ -115,7 +142,11 @@ class _SupplierDialog extends StatefulWidget {
     required this.labelOf,
     required this.reference,
     this.fromCode,
+    this.start,
   });
+
+  /// What a new supplier starts with; null for one nothing is known of.
+  final SupplierStart? start;
 
   final AskByCode? fromCode;
   final Supplier? supplier;
@@ -145,7 +176,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
 
   /// The business the form opened with.
   late final PartyValues _start = switch (_read) {
-    null => PartyValues.startingIn(widget.homeCountry),
+    null => widget.start?.party ?? PartyValues.startingIn(widget.homeCountry),
     final s => PartyValues(
       name: s.name,
       vatId: s.taxIdEntered,
@@ -161,7 +192,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   late final FormControllers _fields = FormControllers({
     ...PartyFields.texts(_start),
     _number: _read?.number ?? '',
-    _contact: _read?.contact ?? '',
+    _contact: _read?.contact ?? widget.start?.contact ?? '',
   });
   late bool _group = _read?.taxIdKind == SupplierIdKind.vatGroup;
 

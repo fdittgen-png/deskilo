@@ -52795,6 +52795,15 @@
   "@orderShipDaysTitle": {
     "description": "#5077 sales orders: the card and the sheet of the days the seller promises to ship the order and its lines"
   },
+  "orderShipmentReader": "{business} reads the ship days and deliveries you enter here.",
+  "@orderShipmentReader": {
+    "description": "on the forms for ship days and deliveries of an order shared with a linked customer: who reads them",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "orderShipsAfterWanted": "Ships on {date}, after the day wanted",
   "@orderShipsAfterWanted": {
     "description": "#5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)",
@@ -56233,6 +56242,91 @@
   "@permWriteClientRecords": {
     "description": "#4182 the roles page: the right to write notes in a client record"
   },
+  "personRoleCustomer": "Customer",
+  "@personRoleCustomer": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEmployed": "Employed here",
+  "@personRoleEmployed": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleEnded": "Ended",
+  "@personRoleEnded": {
+    "description": "a role that is over, without a known day"
+  },
+  "personRoleFromTo": "{from} to {until}",
+  "@personRoleFromTo": {
+    "description": "the first and the last day of a role",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleMember": "Member",
+  "@personRoleMember": {
+    "description": "a role of a person in the business"
+  },
+  "personRoleSince": "Since {date}",
+  "@personRoleSince": {
+    "description": "since when a person has a role",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleSupplierNotLinked": "The supplier is saved, but not yet linked to {name}.",
+  "@personRoleSupplierNotLinked": {
+    "description": "after a new supplier was saved for a person: the link to the person did not go through",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleTeacher": "Teacher",
+  "@personRoleTeacher": {
+    "description": "a role of a person in the business: gives classes"
+  },
+  "personRoleTeacherNotLinked": "The teacher is saved, but not yet linked to {name}. Save again to link them.",
+  "@personRoleTeacherNotLinked": {
+    "description": "the form of a new teacher: the teacher was saved, the link to the person was not; saving again sends the link alone",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleTeacherOfAnother": "This teacher record belongs to another member. It was not linked to {name}, and nothing was changed.",
+  "@personRoleTeacherOfAnother": {
+    "description": "the form of a new teacher: the saved record was linked to another member meanwhile, so it is not linked to the person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personRoleUntil": "Until {date}",
+  "@personRoleUntil": {
+    "description": "the last day of a role that ended or will end",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personRolesNoAccess": "A role gives no access to anything by itself.",
+  "@personRolesNoAccess": {
+    "description": "under the heading of the roles of a person: a role is no right"
+  },
+  "personRolesTitle": "Roles here",
+  "@personRolesTitle": {
+    "description": "the heading of the section that lists what a person is in the business: customer, member, teacher, employed, supplier"
+  },
   "personalBirthday": "Birthday",
   "@personalBirthday": {
     "description": "Shown as the text in birthday field (profile), and 2 other places."
@@ -57409,6 +57503,14 @@
   "portalSendCode": "Send sign-in code",
   "@portalSendCode": {
     "description": "Shown as the text in connection dialog (directory)."
+  },
+  "portalTestBusiness": "A test business: nothing here is booked or invoiced for real.",
+  "@portalTestBusiness": {
+    "description": "Under the name of a published test business, on its public page (directory)."
+  },
+  "portalTestPublish": "This is a test business. Everybody can see it once it is visible in the public directory.",
+  "@portalTestPublish": {
+    "description": "Before the switch that makes a test business visible in the public directory (public page editor, setup)."
   },
   "portalUseCode": "Use an email code",
   "@portalUseCode": {
@@ -61185,6 +61287,19 @@
   "@purchaseOrderNote": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderOnItsWay": "On its way",
+  "@purchaseOrderOnItsWay": {
+    "description": "heading over the deliveries a linked supplier sent that have not all arrived"
+  },
+  "purchaseOrderOnItsWayHint": "This is what {business} says it sent, not what arrived. Once the goods are here, record the delivery.",
+  "@purchaseOrderOnItsWayHint": {
+    "description": "under the deliveries of a linked supplier: they are no receipt",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderPickDate": "Pick the expected delivery date",
   "@purchaseOrderPickDate": {
     "description": "#3307 purchase orders"
@@ -61286,6 +61401,15 @@
   "@purchaseOrderReceiveRejectionReasonNeeded": {
     "description": "#4968 purchase controls"
   },
+  "purchaseOrderReceiveShipped": "The quantities are what {business} shipped. Check them against what arrived.",
+  "@purchaseOrderReceiveShipped": {
+    "description": "on the delivery form of an order whose linked supplier said what it shipped",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderReceiveSubmit": "Record the delivery",
   "@purchaseOrderReceiveSubmit": {
     "description": "Button that records the delivery of an order as entered"
@@ -61358,6 +61482,30 @@
       }
     }
   },
+  "purchaseOrderSellerShips": "{business} says it ships on {date}",
+  "@purchaseOrderSellerShips": {
+    "description": "the day the linked supplier says it ships an order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSellerShipsLine": "{line}: ships on {date}",
+  "@purchaseOrderSellerShipsLine": {
+    "description": "the day the linked supplier says it ships one line of an order",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderSendAgain": "Press \"Mark as sent\" to try again.",
   "@purchaseOrderSendAgain": {
     "description": "The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)"
@@ -61399,6 +61547,44 @@
   "purchaseOrderSendUnconfirmed": "No confirmed answer came back. Check with the supplier before sending again.",
   "@purchaseOrderSendUnconfirmed": {
     "description": "#3307 purchase order e-mail"
+  },
+  "purchaseOrderSent": "What was sent",
+  "@purchaseOrderSent": {
+    "description": "heading over the deliveries a linked supplier sent, none of which is on its way any more"
+  },
+  "purchaseOrderSentAllBack": "All of it was sent back",
+  "@purchaseOrderSentAllBack": {
+    "description": "a delivery all of which went back to the supplier"
+  },
+  "purchaseOrderSentBack": "Sent back: {quantity}",
+  "@purchaseOrderSentBack": {
+    "description": "how much of a line of a delivery went back to the supplier; the quantity arrives formatted, with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentDelivery": "Delivery {number}, sent on {date}",
+  "@purchaseOrderSentDelivery": {
+    "description": "one delivery a linked supplier sent: its number for this order, a reference, and its day, which arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentLeftOut": "{count, plural, one{{count} line of it is not on this order} other{{count} lines of it are not on this order}}",
+  "@purchaseOrderSentLeftOut": {
+    "description": "how many lines of a delivery of a linked supplier are not on the purchase order",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "purchaseOrderSentLinked": "Ordered through the link with this supplier",
   "@purchaseOrderSentLinked": {
@@ -64027,6 +64213,26 @@
   "recordsFilter": "Filter",
   "@recordsFilter": {
     "description": "#3606 records table"
+  },
+  "recordsJoinChanged": "One of the two records changed in the meantime. Open the preview again and check it.",
+  "@recordsJoinChanged": {
+    "description": "the preview of joining two records is out of date"
+  },
+  "recordsJoinDetailsNotSeen": "Some details of these records are not shown to you. They have to be compared by somebody who may read them.",
+  "@recordsJoinDetailsNotSeen": {
+    "description": "the person joining two records does not read every detail that decides"
+  },
+  "recordsJoinOwnRecord": "Somebody else has to do this: one of these records is your own.",
+  "@recordsJoinOwnRecord": {
+    "description": "one of the two records belongs to the person who joins or separates them"
+  },
+  "recordsJoinRefused": "These two records cannot be joined.",
+  "@recordsJoinRefused": {
+    "description": "two records of a person or company cannot be joined"
+  },
+  "recordsJoinUsed": "This joining cannot be taken back any more: something that moved was used or changed since.",
+  "@recordsJoinUsed": {
+    "description": "a joining of two records cannot be undone after use"
   },
   "recordsLocationAoNotice": "A German business keeps its electronic books in Germany or another EU member state (§ 146 Abs. 2a AO). Nothing declares this installation there.",
   "@recordsLocationAoNotice": {
@@ -69351,6 +69557,22 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "End role",
+  "@roleEndConfirm": {
+    "description": "the button that ends the role"
+  },
+  "roleEndTitle": "{role, select, customer{{name} stops being a customer} teacher{{name} stops being a teacher} supplier{{name} stops being a supplier} other{A role of {name} ends}}",
+  "@roleEndTitle": {
+    "description": "the title of the task that ends one role of a person; role is customer, teacher, supplier or another word",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "roleGiveFailed": "The role was not given.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -69410,6 +69632,44 @@
   "rolesIntroReadOnly": "Read-only: these are the permissions each role holds. Your role is highlighted.",
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
+  },
+  "rolesLeftClasses": "{count, plural, one{{count} class ahead} other{{count} classes ahead}}",
+  "@rolesLeftClasses": {
+    "description": "under a teacher in the list of roles that stay: how many planned classes they still give, never zero",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesLeftClassesUnread": "The classes ahead could not be read.",
+  "@rolesLeftClassesUnread": {
+    "description": "the planned classes of a teacher could not be read"
+  },
+  "rolesLeftHint": "Tick a role to end it today too.",
+  "@rolesLeftHint": {
+    "description": "under the lead: each role in the list has a box"
+  },
+  "rolesLeftLead": "{name} stays here as:",
+  "@rolesLeftLead": {
+    "description": "before a role ends: over the list of the other roles the person keeps",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesLeftNotEnded": "Not ended yet",
+  "@rolesLeftNotEnded": {
+    "description": "under a role that should have ended and did not"
+  },
+  "rolesLeftRetry": "Not every role was ended. What went through stays. Try again for the rest.",
+  "@rolesLeftRetry": {
+    "description": "several roles were ended and some failed; the button tries those again"
+  },
+  "rolesLeftUnread": "Not every role could be read. More may stay than is named here.",
+  "@rolesLeftUnread": {
+    "description": "before a role ends: a list of roles could not be read"
   },
   "rolesOfSpaceAdd": "Add a role",
   "@rolesOfSpaceAdd": {

@@ -71,6 +71,7 @@ begin
     select jsonb_agg(l order by l ->> 'return_line_id') from jsonb_array_elements(p_lines) l))::text);
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'stock_return', v_digest);
   if v_done is not null then return v_done; end if;
+  perform public.interworkspace_hold_orders(array(select public.interworkspace_orders_moved(p_workspace_id, v_sources)));
   perform pg_advisory_xact_lock(hashtextextended('stock_return:' || p_workspace_id::text || ':' || p_return_id::text, 0));
   select * into v_first from public.stock_returns where workspace_id = p_workspace_id and return_id = p_return_id;
   if v_first.id is not null then

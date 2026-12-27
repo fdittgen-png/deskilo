@@ -12,7 +12,7 @@ AS $function$
     select i.id, i.number, i.issued_at,
            (select max(mat.due_on) from public.invoice_maturities mat
              where mat.invoice_id = i.id) as due_on,
-           i.member_id, i.member_name, i.currency, i.total_cents::bigint as total_cents,
+           public.member_record_kept(i.member_id) as member_id, i.member_name, i.currency, i.total_cents::bigint as total_cents,
            -- a credit note is listed while something is to be paid back on it and no payout stands
            case when i.total_cents < 0 and m.id is null
                 then public.credit_note_refund_due_cents(i.id) else 0 end as refund_due,

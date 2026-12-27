@@ -19,6 +19,7 @@ declare
   v_stray boolean;
 begin
   perform public.customer_order_actor(p_workspace_id);
+  perform public.interworkspace_hold(p_workspace_id, p_order_id, null);
   select * into v_o from public.customer_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
   if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
@@ -80,6 +81,7 @@ begin
   end if;
   update public.customer_orders set ship_dates_version = ship_dates_version + 1
    where id = v_o.id returning * into v_o;
+  perform public.interworkspace_tell_source(p_workspace_id, 'order', v_o.id);
   return jsonb_build_object('order_id', v_o.id, 'ship_dates_version', v_o.ship_dates_version,
                             'ship_confirmed_on', p_header_date);
 end

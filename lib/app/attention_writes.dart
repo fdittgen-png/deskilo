@@ -116,10 +116,11 @@ const attentionWrites = <String, Set<String>>{
     'session_change_set_publish', 'session_course_book_v1', 'session_course_cancel_v1',
     'session_entitlement_sell_v1', 'session_entry_save', 'session_first_class_v1',
     'session_join_request_decide_v1', 'session_move_booking_v1', 'session_place_settle_v1',
-    'session_room_hire_invoice_v1', 'session_withdrawal_settle_v1', 'stock_consume_v1', 'stock_count_decide_v1',
-    'stock_hu_move_v1', 'stock_loss_v2', 'stock_move_v1', 'stock_movements', 'stock_reorder_points',
-    'stock_return_v1', 'stock_transfer_load_v1', 'stock_transfer_receive_v1', 'stock_transfer_v1',
-    'take_counterpart_v1', 'take_on_apply_v1', 'take_on_check_v1', 'take_on_undo_v1',
+    'session_room_hire_invoice_v1', 'session_withdrawal_settle_v1', 'set_delivery_tracking_v1',
+    'set_order_ship_dates_v1', 'stock_consume_v1', 'stock_count_decide_v1', 'stock_hu_move_v1', 'stock_loss_v2',
+    'stock_move_v1', 'stock_movements', 'stock_reorder_points', 'stock_return_v1', 'stock_transfer_load_v1',
+    'stock_transfer_receive_v1', 'stock_transfer_v1', 'take_counterpart_v1', 'take_on_apply_v1',
+    'take_on_check_v1', 'take_on_undo_v1',
   },
   // a count recorded or decided
   'stockCounts': {

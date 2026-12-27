@@ -726,7 +726,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
-- A practitioner is never deleted: retire them, and bring them back from the retired list.
+- A practitioner is never deleted: retire them, and bring them back from the retired list. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](help:user.money.customers.link) for the code).
 
@@ -1140,7 +1140,7 @@ While the feature "Employees" is on, a member's record has the section **Employm
 
 - **Add terms** from a day. Terms that are still open end the day before; the form says so before you save.
 - **Correct these terms** when something was stated wrongly.
-- **End the employment** on its last day. Terms that would begin later are taken back; the form names them.
+- **End the employment** on its last day. Terms that would begin later are taken back; the form names them. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - **State the bank account**, or say that there is none any more. An account that does not pass the check is kept and marked.
 
 The history keeps every version. An amount nobody gave reads "Amount not given" and is never counted as zero. If somebody else changed the employment while you were typing, the form says so, reads it again and keeps your entries.
@@ -1782,6 +1782,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 - Fields marked **From workspace information** follow the workspace's own details. **Use workspace information** puts them back after you changed them.
 - **Reset all public data to workspace information** replaces every field that has a workspace counterpart.
 - Administrators can choose for themselves whether they are shown as public administrators.
+- The page of a test business is marked **Test** for every visitor. While the real side is published too, Discover lists only the real one; the page of the test side still opens by its address.
 
 **See also:** [Discover and the public network](help:user.collaborate.discover)
 

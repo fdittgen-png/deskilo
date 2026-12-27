@@ -22,6 +22,7 @@ begin
   if char_length(v_code) > 64 or v_code ~ '[[:cntrl:]]' then
     raise exception 'the tracking code has up to 64 characters' using errcode = 'DKJ08', detail = 'tracking_code';
   end if;
+  perform public.interworkspace_hold_source(d.workspace_id, d.source_kind, d.source_id) from public.goods_deliveries d where d.id = p_delivery_id and d.workspace_id = p_workspace_id;
   select * into v_row from public.goods_deliveries d
    where d.id = p_delivery_id and d.workspace_id = p_workspace_id for update;
   if v_row.id is null then
@@ -32,6 +33,7 @@ begin
        set carrier_name = v_carrier, tracking_code = v_code, tracked_at = now(), tracked_by_member_id = v_actor.id
      where id = v_row.id;
   end if;
+  perform public.interworkspace_tell_source(p_workspace_id, v_row.source_kind, v_row.source_id);
   return jsonb_build_object('delivery_id', v_row.id, 'carrier_name', v_carrier, 'tracking_code', v_code);
 end;
 $function$

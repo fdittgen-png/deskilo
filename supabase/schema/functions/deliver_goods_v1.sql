@@ -64,6 +64,7 @@ begin
     end if;
     return jsonb_build_object('delivery_id', v_done.id, 'replayed', true);
   end if;
+  perform public.interworkspace_hold_source(p_workspace_id, p_source_kind, p_source_id);
   -- the source, locked: two deliveries of one source take turns
   if p_source_kind = 'invoice' then
     perform 1 from public.invoices i where i.id = p_source_id and i.workspace_id = p_workspace_id for update;
@@ -303,6 +304,7 @@ begin
     v_out := v_out || jsonb_build_array(jsonb_build_object(
       'line_id', v_line_id, 'quantity', trim_scale(v_qty)::text, 'left', trim_scale(v_left - v_qty)::text));
   end loop;
+  perform public.interworkspace_tell_source(p_workspace_id, p_source_kind, p_source_id);
   return jsonb_build_object('delivery_id', v_delivery, 'replayed', false, 'delivered_on', v_day, 'lines', v_out);
 end
 $function$
