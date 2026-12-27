@@ -19,6 +19,7 @@ import '../domain/membership_repository.dart';
 import '../domain/new_member_defaults.dart';
 import '../domain/overage_policy.dart';
 import 'supabase_managed_identity.dart';
+import 'supabase_member_status.dart';
 import 'supabase_workspace_rows.dart';
 
 mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
@@ -435,14 +436,8 @@ mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
   }
 
   @override
-  Future<void> updateMemberStatus(String memberId, MemberStatus status) async {
-    // #982 — through the member_status_change policy.
-    final answer = await client.rpc<dynamic>(
-      'request_member_status_change',
-      params: {'p_member_id': memberId, 'p_status': status.name},
-    );
-    applyOrPendingVoid(answer);
-  }
+  Future<void> updateMemberStatus(String memberId, MemberStatus status, {String? requestId}) =>
+      sendMemberStatus(client, memberId, status, requestId: requestId);
 
   @override
   Future<List<Member>> fetchMyMembers() async {

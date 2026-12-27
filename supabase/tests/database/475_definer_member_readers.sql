@@ -90,7 +90,7 @@ insert into listed (sig, reason) values
    'sets the co-owner state of one subject id: frozen for a customer-only row (members_customer_frozen)'),
   ('schedule_member_pause(uuid,date,date,uuid)',
    'a dated pause of one subject id under the right to manage members: a customer-only row never changes status by a command (members_customer_frozen)'),
-  ('request_member_status_change(uuid,text)',
+  ('request_member_status_change(uuid,text,uuid)',
    'a member''s own request to pause or leave, by login; a customer-only subject has none, and its status never changes by a command (members_customer_frozen)'),
   ('admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid)',
    'checks whether the member it books for has a login: returns the id of the request; a customer-only subject is refused, being no active member'),

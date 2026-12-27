@@ -470,8 +470,9 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     newMemberDefaults[workspaceId] = defaults;
   }
 
+  /// Sets the status on the row of the member; what a request id means is kept in FakeMemberTerms.
   @override
-  Future<void> updateMemberStatus(String memberId, MemberStatus status) async {
+  Future<void> updateMemberStatus(String memberId, MemberStatus status, {String? requestId}) async {
     if (myMember.id == memberId) {
       myMember = myMember.copyWith(status: status);
       return;

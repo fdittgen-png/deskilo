@@ -12,6 +12,7 @@ import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../money/domain/payment_method.dart';
 import '../../../money/presentation/payment_method_labels.dart';
 import '../../domain/event_decision.dart';
+import '../../domain/event_payload_from_json.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../event_destination.dart';
@@ -71,6 +72,7 @@ class EventFeedTile extends ConsumerWidget {
             decisions: decisions,
             names: facts.names,
             sequential: policyFor(event.type.dbName, facts.policies).sequential,
+            subjectLeft: event.subjectLeft,
           ),
           if (progress != null) Text(progress),
           if (event.isPending) WaitingRequest(event: event, line: line),

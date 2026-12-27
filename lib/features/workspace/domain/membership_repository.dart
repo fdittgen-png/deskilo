@@ -70,7 +70,9 @@ abstract class MembershipRepository {
   /// ADR 0008) / change membership status.
   Future<void> updateMemberSubscription(String memberId, int pct);
 
-  Future<void> updateMemberStatus(String memberId, MemberStatus status);
+  /// Changes the status of [memberId], or asks for it where a validator decides. The same [requestId] gets the first answer
+  /// again, also after a lost one; without an id each call is a request of its own.
+  Future<void> updateMemberStatus(String memberId, MemberStatus status, {String? requestId});
 
   /// Owner-only: set how the member is treated once they have used their
   /// whole monthly entitlement (migration 0041).

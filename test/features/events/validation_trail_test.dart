@@ -25,6 +25,7 @@ Future<void> _pump(
   int requiredCount = 1,
   bool pending = false,
   bool sequential = false,
+  bool subjectLeft = false,
   String? title,
 }) async {
   await tester.pumpWidget(MaterialApp(
@@ -37,6 +38,7 @@ Future<void> _pump(
         requiredCount: requiredCount,
         pending: pending,
         sequential: sequential,
+        subjectLeft: subjectLeft,
         title: title,
       ),
     ),
@@ -117,5 +119,14 @@ void main() {
     await _pump(tester,
         decisions: [_d('d1', 'm1', true, 10)], title: 'Validation trail');
     expect(find.text('Validation trail'), findsOneWidget);
+  });
+
+  testWidgets('it says that the person it is about was not asked because they had left', (tester) async {
+    const line = 'The person it is about was not asked: they had left.';
+    await _pump(tester, decisions: [_d('d1', 'm1', true, 5)], subjectLeft: true);
+    expect(find.text(line), findsOneWidget);
+    expect(find.textContaining('Ana'), findsOneWidget);
+    await _pump(tester, decisions: [_d('d1', 'm1', true, 5)]);
+    expect(find.text(line), findsNothing);
   });
 }

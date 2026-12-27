@@ -15212,6 +15212,10 @@
   "invoiceMonthIssued": "Ausgestellt",
   "invoiceMonthIssuing": "Wird ausgestellt…",
   "invoiceMonthLeaveBlocked": "Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist.",
+  "invoiceMonthLeftMember": "Diese Person ist kein Mitglied mehr. Ein Monat wird hier nur Mitgliedern berechnet. Ist sie weiterhin Ihr Kunde, schreiben Sie ihr eine Rechnung für Waren oder Leistungen.",
+  "@invoiceMonthLeftMember": {
+    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+  },
   "invoiceMonthNeedsFix": "Muss ergänzt werden",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 muss ergänzt werden} other{{count} müssen ergänzt werden}}",
   "invoiceMonthNeedsFixLine": "Muss ergänzt werden: {missing}",
@@ -25754,11 +25758,15 @@
   "registerPaymentAmount": "Betrag",
   "registerPaymentDate": "Bezahlt am",
   "registerPaymentDone": "Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.",
+  "registerPaymentDoneLeft": "Zahlung erfasst. Die Person ist ausgetreten, deshalb bestätigt Ihr Betrieb sie.",
+  "@registerPaymentDoneLeft": {
+    "description": "After a payment was registered for somebody who left and has an account: a validator of the business confirms it"
+  },
   "registerPaymentDoneNoAccount": "Zahlung erfasst.",
   "@registerPaymentDoneNoAccount": {
     "description": "after registering a payment for a person without an account"
   },
-  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.",
+  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine ausgetretene Person bestätigt Ihr Betrieb sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.",
   "registerPaymentMember": "Mitglied",
   "registerPaymentMethod": "Zahlungsart",
   "registerPaymentSubmit": "Erfassen",
@@ -27378,6 +27386,7 @@
   "requestPersonAway": "Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.",
   "requestRuleStuck": "Nach ihrer Regel kann sie im Moment niemand abschließen.",
   "requestSince": "Wartet seit: {when}",
+  "requestSubjectLeft": "Die betroffene Person wurde nicht gefragt: Sie war bereits ausgetreten.",
   "requestWithdraw": "Zurückziehen",
   "requestWithdrawBody": "Es ändert sich nichts, und niemand wird mehr gefragt. Sie können später erneut anfragen.",
   "requestWithdrawFailed": "Die Anfrage konnte nicht zurückgezogen werden. Versuchen Sie es erneut.",

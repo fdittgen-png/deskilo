@@ -102,5 +102,9 @@
         "type": "String"
       }
     }
+  },
+  "registerPaymentDoneLeft": "Pagamento registrato. La persona è uscita, quindi lo conferma la sua azienda.",
+  "@registerPaymentDoneLeft": {
+    "description": "After a payment was registered for somebody who left and has an account: a validator of the business confirms it"
   }
 }
