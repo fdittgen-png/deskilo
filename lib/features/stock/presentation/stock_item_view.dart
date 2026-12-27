@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/kit_action_button.dart';
@@ -25,6 +26,7 @@ import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_item_attention.dart';
 import '../domain/stock_registry.dart';
+import '../providers/item_composition_providers.dart';
 import '../providers/item_customer_codes_provider.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
@@ -201,6 +203,8 @@ class StockItemView extends ConsumerWidget {
     ref.watch(stockPlaceConfigsProvider(workspaceId));
     final acts = _actions(context, ref);
     final several = ref.watch(stockSeveralPlacesProvider(workspaceId));
+    final composed = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockRecipes) &&
+        (ref.watch(itemCompositionListProvider((workspaceId: workspaceId, itemId: itemId))).settled?.any((c) => c.parts.isNotEmpty) ?? false);
     final opens = ref.watch(stockOpeningOfferProvider(workspaceId)).value?.contains(itemId) ?? false;
     // null: a business with one place says nothing about an item without a home place
     String? home(StockRegistryRow r) {
@@ -234,7 +238,8 @@ class StockItemView extends ConsumerWidget {
         StockItemPlaces(workspaceId: workspaceId, itemId: itemId),
       ],
       actions: [
-        if (opens)
+        // the page reads the components for their own card: what is packed from them is received nowhere
+        if (opens && !composed)
           KitActionButton(
             key: stockItemActionKey(StockItemActionKind.opening, _main),
             label: l10n.stockMoveReasonOpening,

@@ -24685,6 +24685,11 @@
   "refusalClassOwnNameMissing": "Su cuenta aún no tiene nombre. Indíquelo en su perfil y guarde de nuevo.",
   "refusalClassTeacherUnknown": "Esta persona ya no da clases aquí. Elija a otra.",
   "refusalClassWeekdays": "Elija cada día de la semana una sola vez.",
+  "refusalComponentExpired": "Queda muy poco {component} sin caducar, y lo caducado nunca se vende. No se ha vendido ni retirado nada.",
+  "refusalComponentPieces": "{component} se sigue pieza a pieza, y dentro de un artículo compuesto no se pueden nombrar sus piezas. Venda {component} en una línea propia. No se ha vendido ni retirado nada.",
+  "refusalComponentShort": "No hay suficiente {component} para esta venta. No se ha vendido ni retirado nada.",
+  "refusalComponentShortBy": "No hay suficiente {component}: hay {held} y hacen falta {asked}. No se ha vendido ni retirado nada.",
+  "refusalComponentUnit": "La cantidad de {component} ya no se puede convertir a su unidad de existencias. Añada la conversión en la página de {component} y repita la venta.",
   "refusalCounterCashEntry": "Este apunte de efectivo no se acepta: el motivo no está en la lista, el importe supera su límite, o las cuentas no suman.",
   "refusalCounterChanged": "Este ticket cambió mientras tanto: ábralo de nuevo.",
   "refusalCounterCorrectionBeyond": "Una corrección no puede ir más allá de lo que queda de la línea original.",
@@ -32122,6 +32127,7 @@
   "@standaloneFieldLot": {
     "description": "#4433 goods sold on an invoice: standaloneFieldLot"
   },
+  "standaloneFieldOfComponent": "{component} (componente): {fact}",
   "standaloneFieldPieces": "las etiquetas de las piezas, como códigos de etiqueta",
   "@standaloneFieldPieces": {
     "description": "#4433 goods sold on an invoice: standaloneFieldPieces"

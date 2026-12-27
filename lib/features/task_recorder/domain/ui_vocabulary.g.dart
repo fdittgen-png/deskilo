@@ -4511,6 +4511,7 @@ const Set<String> uiKeys = {
   'ny-site-main',
   'ny-site-queens',
   'ny-stock',
+  'occurrences-retry',
   'office-palette-editor-close',
   'offset-amount',
   'offset-cancel',

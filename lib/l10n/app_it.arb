@@ -24685,6 +24685,11 @@
   "refusalClassOwnNameMissing": "Il Suo account non ha ancora un nome. Lo inserisca nel profilo e salvi di nuovo.",
   "refusalClassTeacherUnknown": "Questa persona non tiene più lezioni qui. Ne scelga un'altra.",
   "refusalClassWeekdays": "Scelga ogni giorno della settimana una sola volta.",
+  "refusalComponentExpired": "Di {component} ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.",
+  "refusalComponentPieces": "{component} è tracciato pezzo per pezzo, e in un articolo composto i suoi pezzi non si possono indicare. Venda {component} su una riga a parte. Non è stato venduto né prelevato nulla.",
+  "refusalComponentShort": "Per questa vendita {component} non basta. Non è stato venduto né prelevato nulla.",
+  "refusalComponentShortBy": "{component} non basta: ce ne sono {held}, ne servono {asked}. Non è stato venduto né prelevato nulla.",
+  "refusalComponentUnit": "La quantità di {component} non si può più convertire nella sua unità di magazzino. Aggiunga la conversione nella pagina di {component}, poi ripeta la vendita.",
   "refusalCounterCashEntry": "Questa registrazione di contante non è accettata: il motivo non è nell'elenco, l'importo supera il Suo limite, oppure i conteggi non tornano.",
   "refusalCounterChanged": "Questo scontrino è cambiato nel frattempo: lo riapra.",
   "refusalCounterCorrectionBeyond": "Una correzione non può superare ciò che resta della riga originale.",
@@ -32122,6 +32127,7 @@
   "@standaloneFieldLot": {
     "description": "#4433 goods sold on an invoice: standaloneFieldLot"
   },
+  "standaloneFieldOfComponent": "{component} (componente): {fact}",
   "standaloneFieldPieces": "le etichette dei pezzi, come codici di etichetta",
   "@standaloneFieldPieces": {
     "description": "#4433 goods sold on an invoice: standaloneFieldPieces"

@@ -121,7 +121,9 @@ class DemoTillSale {
           grossMinor: amount,
           goods:
               DemoStockRegistry.catalogue.containsKey(l.itemId) ||
-              l.pieces.isNotEmpty,
+              l.pieces.isNotEmpty ||
+              // what the stock ledger serves is goods, whatever the seed's own list names
+              (l.depositFor == null && (_goods?.call()?.sells(l.itemId) ?? false)),
           pieces: l.pieces,
         ),
       );

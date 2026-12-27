@@ -59,6 +59,10 @@ class DemoStockExpiry implements StockExpiry {
 
   static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
+  /// The day the lot [code] of [itemId] expires; null where the Demo knows none.
+  DateTime? expiresOn(String itemId, String? code) =>
+      lots().where((l) => l.itemId == itemId && l.lotCode == code).firstOrNull?.expiresOn;
+
   /// The lots the Demo keeps with their dates, the gift basket's among them: what a lot code names (#4436).
   List<({String itemId, String itemName, String lotCode, DateTime expiresOn})> lots() {
     final today = _day(_now());
