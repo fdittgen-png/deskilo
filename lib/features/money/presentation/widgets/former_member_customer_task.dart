@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -83,6 +85,7 @@ class _KeepTaskState extends ConsumerState<_KeepTask> {
     return TaskChoice(
       key: const ValueKey('keep-former-member'),
       title: l10n.formerMemberKeepTitle(widget.name),
+      help: HelpDot(l10n.formerMemberKeep, anchor: HelpAnchor.membersLeaving),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

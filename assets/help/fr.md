@@ -3673,6 +3673,8 @@ Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
 
+Qui est parti comme membre et reste client figure dans la même liste, avec la ligne « Était membre jusqu'en » et le mois. La personne est proposée partout où vous choisissez un client et facturée sur la fiche qu'elle avait ; elle ne peut rien réserver. Comment on y arrive : [Mettre fin à une adhésion](help:user.members.leaving).
+
 **Groupes de clients.** Classez vos clients dans vos propres groupes : ouvrez **Paramètres**, puis **Données de référence**, puis **Groupes de clients**, touchez **Nouveau groupe** et donnez un **Code** (20 caractères au plus, jamais deux fois le même) et un **Nom**. Dès qu’un groupe existe, la fiche d’un client propose **Groupe de clients**, et la liste a une pastille par groupe qui ne garde que ses clients. Un groupe devenu inutile s’archive : il reste sur les clients qui l’ont et n’est donné à aucun autre, jusqu’à ce que **Reprendre** le propose de nouveau. Créer et modifier des groupes demande le droit de gérer les clients facturés.
 
 **Autres adresses.** La fiche d’un client présente, sous **Autres adresses**, les lieux que vous gardez en plus de son adresse de facturation, comme un entrepôt ou une seconde boutique. Choisissez **Nouvelle adresse** et indiquez le **Nom de l’adresse**, le **Destinataire**, l’adresse postale, le pays et, si besoin, un téléphone et une note. Activez **Par défaut pour la livraison** sur celle où vont d’ordinaire les marchandises : un client a au plus une adresse par défaut, et une nouvelle la remplace. **Archiver** garde l’adresse dans la fiche, marquée **Archivé** ; une adresse par défaut archivée laisse le client sans aucune, et **Reprendre** la ramène sans la remettre par défaut. Ces adresses ne changent jamais une facture : elle nomme l’adresse de facturation du client. Les ajouter et les modifier demande le droit de gérer les clients facturés.
@@ -7087,7 +7089,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 **Étapes**
 
 1. Ouvrez la [page d'un membre](help:user.members.page) et allez à **Gérer**.
-2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](help:user.members.co-ownership), ou choisissez **Transformer en borne**.
+2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](help:user.members.co-ownership), choisissez **Transformer en borne** ou **Mettre fin à l’adhésion** (voir [Mettre fin à une adhésion](help:user.members.leaving)).
 3. Dans **Règles de réservation**, réglez la [Limite de réservations](help:user.members.reservation-limit), les [Réservations simultanées](help:user.members.simultaneous) et le [Traitement TVA](help:user.members.vat-treatment) ; l'interrupteur **Réservations d'un espace entier** apparaît quand la fonctionnalité est activée.
 4. Dans **Facturation**, réglez l'[Abonnement](help:user.members.subscription), [Quand les jours sont épuisés](help:user.members.overage-policy) et la [Négociation tarifaire](help:user.members.negotiation).
 5. Dans **Badges et accès**, ouvrez **Badges** pour délivrer ou révoquer les badges de la personne.
@@ -7123,6 +7125,28 @@ Un nouvel arrivant attend votre décision, ou un membre fait une pause, et vous 
 - Une suspension et un changement de part comptent par mois entiers, à partir du premier mois dont le premier jour tombe à leur date ou après ; rien n'est calculé au prorata. Un mois déjà facturé garde ce que dit sa facture ; un changement compte à partir du premier mois pas encore facturé. Un mois suspendu dès son premier jour ne doit aucun abonnement et n'inclut aucune demi-journée ; une suspension qui commence le 15 laisse ce mois facturé en entier et libère le suivant. L'onglet **Formule** d'un membre liste les changements programmés, avec les mois facturés et libérés, et le premier relevé où figure un changement de part. Pour changer une formule, choisissez **Dès que possible** ou **À partir du premier d'un mois** ; une suspension prend le jour où elle commence et, s'il est connu, le jour **De nouveau actif le**. Avant d'appliquer, la tâche dit ce que le changement signifie en argent et combien de réservations tombent dans les mois libérés ; une date impossible est refusée avec la plus proche possible.
 
 **Voir aussi:** [Inviter un membre](help:user.members.invite)
+
+### Mettre fin à une adhésion
+
+**Public:** Administrateur·rice · Propriétaire
+
+Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si vous continuez à lui adresser des factures.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](help:user.members.page), allez à **Gérer** et choisissez **Mettre fin à l’adhésion**. Il vous faut le droit de gérer les membres.
+2. Lisez ce qui prend fin et ce qui reste. L'adhésion prend fin aujourd'hui : la personne ne peut plus ouvrir l'espace, y utiliser un badge ni réserver, et un changement de formule ou une pause prévus sont annulés. Les factures émises et les montants dus restent tels quels ; les réservations déjà faites restent jusqu'à ce que quelqu'un les annule.
+3. Sous **Toujours client ?**, choisissez **Oui, garder comme client** pour continuer à facturer la personne sur la même fiche, ou **Non, plus client**. Oui est proposé quand une facture est encore ouverte ou une commande encore en cours, et la raison figure sous la question.
+4. Choisissez **Mettre fin à l’adhésion**.
+
+**Bon à savoir**
+
+- La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
+- Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
+- Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.
+- Personne ne met fin ici à sa propre adhésion, et un propriétaire transmet d'abord l'espace.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Membres en attente et en pause](help:user.members.pending)
 
 ### L'abonnement d'un membre
 

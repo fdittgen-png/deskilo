@@ -3673,6 +3673,8 @@ Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wähl
 
 **Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
 
+Wer als Mitglied ausgetreten und weiterhin Kunde ist, steht in derselben Liste, mit der Zeile „War Mitglied bis“ und dem Monat. Die Person wird überall angeboten, wo Sie einen Kunden wählen, und erhält Rechnungen auf dem Datensatz, den sie hatte; buchen kann sie nichts. Wie es dazu kommt: [Eine Mitgliedschaft beenden](help:user.members.leaving).
+
 **Kundengruppen.** Teilen Sie Ihre Kunden in eigene Gruppen ein: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kundengruppen**, tippen Sie auf **Neue Gruppe** und geben Sie einen **Code** (höchstens 20 Zeichen, keiner doppelt) und einen **Namen** an. Sobald es eine Gruppe gibt, bietet das Formular eines Kunden **Kundengruppe** an, und die Liste hat je Gruppe einen Filter, der nur deren Kunden zeigt. Eine nicht mehr benötigte Gruppe wird archiviert: Sie bleibt bei den Kunden, die sie haben, und wird keinem weiteren gegeben, bis **Zurückholen** sie wieder anbietet. Gruppen anlegen und ändern darf, wer Rechnungskunden verwalten darf.
 
 **Weitere Adressen.** Der Datensatz eines Kunden nennt unter **Weitere Adressen** die Orte, die Sie neben seiner Rechnungsanschrift führen, etwa ein Lager oder ein zweites Geschäft. Wählen Sie **Neue Adresse** und geben Sie den **Namen der Adresse**, den **Empfänger**, die Anschrift, das Land und bei Bedarf ein Telefon und eine Notiz an. Schalten Sie **Standard für Lieferungen** bei der Adresse ein, an die Waren gewöhnlich gehen: Ein Kunde hat höchstens einen Standard, und ein neuer ersetzt ihn. **Archivieren** behält eine Adresse im Datensatz, als **Archiviert** markiert; ein archivierter Standard lässt den Kunden ohne Standard, und **Zurückholen** bringt die Adresse zurück, ohne sie wieder zum Standard zu machen. Diese Adressen ändern nie eine Rechnung: Sie nennt die Rechnungsanschrift des Kunden. Anlegen und ändern darf sie, wer Rechnungskunden verwalten darf.
@@ -7087,7 +7089,7 @@ Sie möchten wissen, welche Einstellung wo liegt und wer sie ändern darf.
 **Schritte**
 
 1. Öffnen Sie eine [Mitgliederseite](help:user.members.page) und gehen Sie zu **Verwalten**.
-2. Wählen Sie unter **Mitgliedschaft** **Mitgliedschaft pausieren** oder **Mitgliedschaft reaktivieren**, legen Sie die [Mit-Inhaberschaft](help:user.members.co-ownership) fest oder wählen Sie **Zum Kiosk-Gerät machen**.
+2. Wählen Sie unter **Mitgliedschaft** **Mitgliedschaft pausieren** oder **Mitgliedschaft reaktivieren**, legen Sie die [Mit-Inhaberschaft](help:user.members.co-ownership) fest, wählen Sie **Zum Kiosk-Gerät machen** oder **Mitgliedschaft beenden** (siehe [Eine Mitgliedschaft beenden](help:user.members.leaving)).
 3. Legen Sie unter **Buchungsregeln** das [Reservierungslimit](help:user.members.reservation-limit), die [Gleichzeitigen Reservierungen](help:user.members.simultaneous) und die [USt-Behandlung](help:user.members.vat-treatment) fest; der Schalter **Buchungen ganzer Bereiche** erscheint, wenn die Funktion eingeschaltet ist.
 4. Legen Sie unter **Abrechnung** das [Abo](help:user.members.subscription), [Wenn die Tage aufgebraucht sind](help:user.members.overage-policy) und die [Preisverhandlung](help:user.members.negotiation) fest.
 5. Öffnen Sie unter **Ausweise & Zugang** **Badges**, um die Badges der Person auszustellen oder zu widerrufen.
@@ -7123,6 +7125,28 @@ Ein Neuzugang wartet auf Ihre Entscheidung oder ein Mitglied macht eine Pause, u
 - Eine Pause und eine Änderung des Anteils zählen in ganzen Monaten, ab dem ersten Monat, dessen erster Tag auf ihr Datum oder danach fällt; nichts wird anteilig berechnet. Ein bereits abgerechneter Monat behält, was seine Rechnung sagt; eine Änderung zählt ab dem ersten noch nicht abgerechneten Monat. Ein ab dem Monatsersten pausierter Monat schuldet keine Abonnementgebühr und enthält keine Halbtage; eine Pause ab dem 15. lässt diesen Monat voll berechnet und macht den nächsten frei. Der Reiter **Tarif** eines Mitglieds listet die geplanten Änderungen mit den berechneten und freien Monaten und der ersten Abrechnung, auf der eine Änderung des Anteils erscheint. Beim Ändern eines Tarifs wählen Sie **So bald wie möglich** oder **Ab dem Ersten eines Monats**; eine Pause nimmt den Tag, an dem sie beginnt, und, falls bekannt, den Tag **Wieder aktiv am**. Vor dem Anwenden sagt die Aufgabe, was die Änderung an Geld bedeutet und wie viele Buchungen in die freien Monate fallen; ein nicht mögliches Datum wird mit dem frühesten möglichen abgelehnt.
 
 **Siehe auch:** [Ein Mitglied einladen](help:user.members.invite)
+
+### Eine Mitgliedschaft beenden
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Jemand verlässt Ihren Space. Sie beenden die Mitgliedschaft und entscheiden, ob Sie der Person weiterhin Rechnungen stellen.
+
+**Schritte**
+
+1. Öffnen Sie die [Mitgliederseite](help:user.members.page), gehen Sie zu **Verwalten** und wählen Sie **Mitgliedschaft beenden**. Sie brauchen das Recht, Mitglieder zu verwalten.
+2. Lesen Sie, was endet und was bleibt. Die Mitgliedschaft endet heute: Die Person kann den Space nicht mehr öffnen, hier kein Badge mehr benutzen und nichts mehr buchen; ein geplanter Tarifwechsel oder eine geplante Pause entfällt. Ausgestellte Rechnungen und offene Beträge bleiben, wie sie sind; bereits gemachte Buchungen bleiben, bis jemand sie storniert.
+3. Wählen Sie unter **Weiterhin Kunde?** entweder **Ja, als Kunde behalten**, um der Person weiterhin auf demselben Datensatz Rechnungen zu stellen, oder **Nein, nicht mehr Kunde**. Ja ist vorgeschlagen, wenn noch eine Rechnung offen ist oder ein Auftrag läuft; der Grund steht unter der Frage.
+4. Wählen Sie **Mitgliedschaft beenden**.
+
+**Gut zu wissen**
+
+- Die Frage erscheint, wenn **Rechnungskunden** eingeschaltet ist und Sie sowohl die Mitglieder als auch die Rechnungskunden verwalten dürfen. Wer schon Kunde ist, bleibt es, und die Aufgabe sagt es. Ein Kunde hat keinen Zugang zum Space und kann nichts buchen.
+- Verlangt Ihr Space dafür eine Bestätigung, bleibt die Person bis zur Entscheidung Mitglied. Ihre Wahl wartet mit der Anfrage; wird die Anfrage abgelehnt, entfällt sie.
+- Sie können auch später entscheiden: Wählen Sie auf der Seite der ausgetretenen Person **Als Kunde behalten** oder, wenn ihr Datensatz archiviert wurde, **Als Kunde zurückholen**. Die Mitgliedschaft bleibt beendet. Wurden die Daten der Person gelöscht, wird das nicht angeboten.
+- Niemand beendet hier die eigene Mitgliedschaft, und ein Inhaber übergibt zuerst den Space.
+
+**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Ausstehende und pausierte Mitglieder](help:user.members.pending)
 
 ### Das Abo eines Mitglieds
 

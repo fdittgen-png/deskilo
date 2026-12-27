@@ -331,6 +331,7 @@
   "user.members.page": "La pagina del membro",
   "user.members.actions": "Le azioni sul membro",
   "user.members.pending": "Membri in attesa e in pausa",
+  "user.members.leaving": "Terminare un'iscrizione",
   "user.members.subscription": "L'abbonamento di un membro",
   "user.members.overage-policy": "Quando i giorni finiscono",
   "user.members.reservation-limit": "Limite di prenotazioni",

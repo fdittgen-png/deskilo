@@ -11,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/data/app_failure_from.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/failure/problem_report.dart';
+import '../../core/help/help_anchors.dart';
+import '../../core/help/help_dot.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
@@ -190,6 +192,7 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
     return TaskChoice(
       key: const ValueKey('end-membership'),
       title: l10n.endMembershipTitle(widget.name),
+      help: HelpDot(l10n.endMembership, anchor: HelpAnchor.membersLeaving),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
