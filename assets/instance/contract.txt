@@ -6718,7 +6718,7 @@ routine public.member_field_readable(p_member_id uuid, p_definition_id uuid) -> 
 routine public.member_first_open_period(p_member_id uuid, p_day date) -> date | function | definer | stable | exec:service_role | body:9a9cb1e6deac
 routine public.member_frozen_terms(p_member_id uuid, p_first date) -> member_period_terms | function | definer | stable | exec:service_role | body:f8146efdc728
 routine public.member_has_permission(p_member_id uuid, perm text) -> boolean | function | definer | stable | exec:service_role | body:4fad33110336
-routine public.member_is_somebody(p_member members) -> boolean | function | definer | stable | exec:service_role | body:240b50bce8f9
+routine public.member_is_somebody(p_member members) -> boolean | function | definer | stable | exec:service_role | body:754c09ae9ce9
 routine public.member_issuer_country(p_workspace_id uuid, p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:9ea72c30fdf0
 routine public.member_left_on(p_member uuid) -> date | function | definer | stable | exec:service_role | body:7c952761b8eb
 routine public.member_may_give_role(p_giver uuid, p_role workspace_roles) -> boolean | function | definer | stable | exec:service_role | body:cdf8bdeace64
@@ -6761,7 +6761,7 @@ routine public.members_administrator_holding() -> trigger | function | definer |
 routine public.members_customer_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:1ab650aa6854
 routine public.members_customer_group_rules() -> trigger | function | invoker | volatile | exec:service_role | body:8ef0910225ad
 routine public.members_invitation_roles() -> trigger | function | definer | volatile | exec:service_role | body:bd2f17c947c3
-routine public.members_joined_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:7b0322c28531
+routine public.members_joined_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:cf762e637d48
 routine public.members_mcp_invalidate() -> trigger | function | definer | volatile | exec:service_role | body:780fabdcf82f
 routine public.members_mirror_to_twin() -> trigger | function | definer | volatile | exec:service_role | body:8de2272104f1
 routine public.members_prod_access_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:508694403539

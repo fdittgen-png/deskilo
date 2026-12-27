@@ -214,13 +214,13 @@ returns trigger language plpgsql set search_path = public as $fn$
 begin
   if new.joined_into is distinct from old.joined_into
      and coalesce(current_setting('deskilo.records_joining', true), '') <> 'on' then
-    perform public.refuse('DKU22', null, 'records are joined and separated by their own commands');
+    raise exception 'records are joined and separated by their own commands' using errcode = 'DKU22';
   end if;
   if old.joined_into is not null and new.joined_into is not null
      and ((new.user_id is not null and old.user_id is null) or (new.status <> old.status and new.status <> 'exited')
           or (new.plan_id is not null and new.plan_id is distinct from old.plan_id)
           or (new.is_admin and not old.is_admin) or (new.is_owner and not old.is_owner)) then
-    perform public.refuse('DKU22', '{"reasons": ["joined"]}'::jsonb, 'this record was joined with another');
+    raise exception 'this record was joined with another' using errcode = 'DKU22', detail = '{"reasons": ["joined"]}';
   end if;
   return new;
 end;
@@ -245,7 +245,13 @@ $fn$;
 -- What is asked before a record is offered, invoiced or booked for says no to a joined one.
 select pg_temp.patch('public.billing_customer_ok(uuid,uuid)', 'and not m.is_kiosk', 'and not m.is_kiosk and m.joined_into is null');
 select pg_temp.patch('public.session_bookable(uuid,uuid)', 'and m.id = p_member_id', 'and m.id = p_member_id and m.joined_into is null');
-select pg_temp.patch('public.member_is_somebody(members)', 'select not p_member.is_kiosk', 'select not p_member.is_kiosk and p_member.joined_into is null');
+-- Whether a record of a person is one that is answered at all: no terminal, nobody whose data were erased, and none that was joined.
+create or replace function public.member_is_somebody(p_member public.members)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select not p_member.is_kiosk and p_member.joined_into is null
+         and not (p_member.status in ('exited', 'pending') and public.member_erased(p_member.id))
+$fn$;
+revoke execute on function public.member_is_somebody(public.members) from public, anon, authenticated;
 select pg_temp.patch('public.billing_customers_v1(uuid,boolean)', 'where b.workspace_id = p_workspace', 'where b.workspace_id = p_workspace and m.joined_into is null');
 
 -- ── 3. the preview ───────────────────────────────────────────────────────────────────────────────────────────────────
