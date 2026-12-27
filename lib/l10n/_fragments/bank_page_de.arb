@@ -10,5 +10,10 @@
   "bankPageChoose": "Importieren Sie eine Datei oder wählen Sie einen Auszug: Seine Bewegungen erscheinen hier zur Zuordnung.",
   "bankPageStatements": "Importierte Auszüge",
   "bankNoticeMap": "Bewegungen zuordnen",
-  "bankPageBack": "Zurück zu den Auszügen"
+  "bankPageBack": "Zurück zu den Auszügen",
+  "bankWorkNone": "Es ist nichts mehr zuzuordnen.",
+  "bankWorkStatementDone": "In diesem Auszug ist nichts mehr zuzuordnen.",
+  "bankWorkNext": "Weiter: {statement}, {open, plural, one{{open} offen} other{{open} offen}}",
+  "bankWorkCompleted": "Erledigte Auszüge",
+  "bankLinesDone": "Erledigt ({count, plural, one{{count}} other{{count}}})"
 }

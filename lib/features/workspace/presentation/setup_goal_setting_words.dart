@@ -6,9 +6,6 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/setup_first_goal.dart';
 import 'setup_step_words.dart';
 
-/// The setting that holds the owner's choice of the first goal.
-const setupGoalSettingKey = 'business.first_goal';
-
 /// The name of the setting [key] when it is the first goal, else what [rest] says of it.
 String setupGoalSettingLabel(AppLocalizations l10n, String key, String Function(AppLocalizations, String) rest) =>
     key == setupGoalSettingKey ? l10n.settingLabelBusinessFirstGoal : rest(l10n, key);

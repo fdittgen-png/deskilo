@@ -9,6 +9,7 @@
 // money nor the workspace imports the other for it.
 
 import '../../core/navigation/routes.dart';
+import '../../features/money/domain/bank/bank_records.dart' show BankStatementsToDo;
 import '../../features/money/domain/einvoice_inbox.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/bank_statement_providers.dart'
@@ -184,11 +185,11 @@ final _bankLinesAttention = AttentionSource(
     if (id == null) return const [];
     final statements = await ref.watch(bankStatementsProvider(id).future);
     return _one(
-      statements.fold(0, (sum, s) => sum + s.openCount),
+      statements.toDoCount,
       kind: AttentionKind.money,
       subject: 'bankLines',
       action: AttentionAction.matchBankLines,
-      route: '/money/bank',
+      route: Routes.moneyBankToMatch,
     );
   },
 );

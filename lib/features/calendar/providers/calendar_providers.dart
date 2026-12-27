@@ -42,6 +42,7 @@ Future<CalendarPage> calendarItems(Ref ref, CalendarQuery query) async {
     'calendar',
     'calendar items',
     () => repository.fetchItems(workspaceId, query),
+    source: calendarItemsProvider.name,
   );
 }
 
@@ -55,6 +56,7 @@ Future<AccessMap> whoCanAccessMe(Ref ref) async {
     'privacy',
     'who can access me',
     () => repository.whoCanAccessMe(workspaceId),
+    source: whoCanAccessMeProvider.name,
   );
 }
 
@@ -69,5 +71,6 @@ Future<List<DataAccessEntry>> dataAccessLog(Ref ref) async {
     'privacy',
     'access log',
     () => repository.fetchAccessLog(workspaceId),
+    source: dataAccessLogProvider.name,
   );
 }

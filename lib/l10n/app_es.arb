@@ -1647,6 +1647,7 @@
   "bankLineSetAside": "Apartado: {kind}",
   "bankLineSuggested": "Propuesta: {number} ({why})",
   "bankLineToClarify": "Por aclarar: {note}",
+  "bankLinesDone": "Tratados ({count, plural, one{{count}} other{{count}}})",
   "bankMarkAmount": "importe igual",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2199,6 +2200,10 @@
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
   },
+  "bankWorkCompleted": "Extractos completados",
+  "bankWorkNext": "Siguiente: {statement}, {open, plural, one{{open} pendiente} other{{open} pendientes}}",
+  "bankWorkNone": "No queda nada por conciliar.",
+  "bankWorkStatementDone": "No queda nada por conciliar en este extracto.",
   "baseRoleNote": "Cada persona tiene exactamente un rol base: Usuario, Administrador, Copropietario o Propietario. Los demás roles se suman; ninguno quita nada.",
   "@baseRoleNote": {
     "description": "the mandatory base role"
@@ -31104,7 +31109,6 @@
   "setupEmployeesNoRight": "Aún no tiene ninguno de los dos derechos. La página del personal se abre en cuanto su rol tenga uno de ellos.",
   "setupEmployeesOpen": "Abrir el personal empleado",
   "setupEmployeesRoles": "Abrir los roles",
-  "setupFirstGoalBooking": "Reciba la primera reserva",
   "setupFirstGoalCount": "{done} de {total} hechos",
   "setupFirstGoalFee": "Cobre la primera cuota de socio",
   "setupFirstGoalInvoice": "Envíe su primera factura",

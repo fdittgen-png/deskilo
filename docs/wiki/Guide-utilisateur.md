@@ -633,7 +633,7 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
 <p><img src="images/user-start-guide-goal.fr.b13625c10.jpg" width="280"></p>
 
@@ -642,21 +642,40 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 **Étapes**
 
 1. Créez ou ouvrez votre entreprise dans l’application.
-2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, pour un objectif qui a des étapes, une ligne dit où vous en êtes : « 0 sur 2 fait ».
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
-6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour votre facture ou votre cotisation, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour un autre objectif, touchez son bouton. Il ouvre la page où vous le faites : une nouvelle facture, un nouveau devis, le calendrier, le plan, les cotisations ou la page où l’on saisit du temps.
 
-Le guide dit aussi si cette première réservation ou facture est vraiment possible. Une phrase comme **Vous pouvez prendre votre première réservation.** signifie que DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
+**Prêt** signifie que la première chose peut vraiment se faire maintenant. Une phrase comme **Vous pouvez prendre votre première réservation.** ne s’affiche que si DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
-*Le premier objectif de chaque genre d’activité*
+**Choisir un autre premier objectif**
 
-| Genre d’activité | Premier objectif | Ses étapes |
+Le genre de votre activité ne fait que suggérer un objectif. C’est vous qui décidez.
+
+1. Dans le guide de mise en place, allez à la carte **Que voulez-vous faire en premier ?** et touchez **Changer**. La carte n’apparaît pas quand il n’y a pas d’autre objectif à choisir, ni une fois l’objectif suggéré atteint.
+2. Cochez un objectif. **Suggéré** figure sous celui qui est habituel pour votre genre d’activité.
+3. Touchez **Commencer par là**. Le guide mène maintenant à cet objectif.
+
+La liste contient les objectifs dont la fonctionnalité est activée. Choisir un objectif n’active aucune fonctionnalité. Deux objectifs demandent une fonctionnalité que toutes les entreprises n’ont pas :
+
+- **Envoyez votre premier devis** demande **Devis clients**. Son étape est **Identité légale**, et il faut un client.
+- **Saisissez votre premier temps** demande **Temps des membres**. Il n’a pas d’étape ; il faut un projet ouvert.
+
+Un indépendant et une entreprise de services les trouvent juste après la facture.
+
+Votre choix est aussi un réglage : **Valeurs des réglages** > **Activité** > **Ce qu’il faut faire d’abord**. Vous pouvez y revenir à **Ce qui convient au type d’activité** ou prendre **Plus d’objectif**.
+
+Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier devis est envoyé.**, et propose le suivant. Touchez **Ensuite : Envoyez votre première facture** pour continuer, ou **Rien de plus** pour un guide sans objectif. Rien ne s’ouvre tout seul.
+
+*L’objectif que l’application suggère à chaque genre d’activité*
+
+| Genre d’activité | Objectif suggéré | Ses étapes |
 |---|---|---|
-| **Espace de coworking** | Prenez la première réservation | **Places sur le plan** · **Tarifs et formules** |
-| **Studio** | Prenez la première réservation | **Cours et rendez-vous** · **Planning hebdomadaire** |
-| **Cabinet** · **Salon** | Prenez la première réservation | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Espace de coworking** | Prenez la première réservation d’une place | **Places sur le plan** · **Tarifs et formules** |
+| **Studio** | Prenez la première réservation d’un cours | **Cours et rendez-vous** · **Planning hebdomadaire** |
+| **Cabinet** · **Salon** | Prenez votre premier rendez-vous | **Cours et rendez-vous** · **Intervenants et horaires** |
 | **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
 | **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
 
@@ -665,7 +684,7 @@ Le guide dit aussi si cette première réservation ou facture est vraiment possi
 - Une étape qui en attend une autre dit laquelle. Si une fonctionnalité est désactivée, ses étapes disparaissent et l’objectif suivant qui convient à votre entreprise prend la place.
 - **Plus tard** contient les étapes qui peuvent attendre, **Fait** celles qui sont terminées. Les deux sont repliés ; le nombre après le nom dit combien il y en a.
 - Après **Garder**, **Annuler** retire votre accord jusqu’à la fermeture de l’application.
-- Une fois l’objectif atteint, le titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
+- Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
@@ -2579,7 +2598,8 @@ Vous voulez savoir ce que l'application envoie quand quelque chose se passe mal,
 **Bon à savoir**
 
 - Un rapport part uniquement vers l'installation à laquelle vous êtes connecté, jamais vers une autre société. Son opérateur le lit ; les entreprises dont vous êtes membre ne le voient pas.
-- Il indique la version de l'application, la plateforme, le type d'erreur et l'endroit de l'application où elle s'est produite. Il ne contient jamais ce que vous avez saisi, le texte de l'erreur, une adresse e-mail, un nom ou une clé.
+- Il indique la version de l'application, la plateforme, le type d'erreur, l'endroit de l'application où elle s'est produite et le nom que le programme donne lui-même à la partie en échec. Il ne contient jamais ce que vous avez saisi, le texte de l'erreur, une adresse e-mail, le nom d'une personne ou une clé.
+- Un refus auquel l'application s'attend, par exemple une place déjà prise, n'est pas une erreur et n'est pas envoyé.
 - Chaque personne envoie au plus un nombre fixé de rapports par heure, un rapport a une taille maximale, et l'installation supprime les rapports après un nombre de jours fixé. L'opérateur règle les trois.
 - Désactivé, rien ne quitte l'appareil : l'erreur reste dans le journal de cet appareil. Un assistant relié à votre compte n'envoie jamais de rapport.
 - Là où une entreprise active **Temps des formulaires**, ce même réglage permet aussi à l'app d'envoyer le temps qu'a mis chaque formulaire à s'afficher et ce qu'il a attendu : le modèle d'adresse du formulaire, le nom de ce qu'il a chargé et la durée de chaque partie. Jamais un identifiant, une saisie, une adresse e-mail ou un nom ; l'installation les nettoie encore avant de les garder. Désactivé, aucun temps ne quitte l'appareil.
@@ -3550,7 +3570,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 
 **Étapes**
 
-1. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
+1. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**. La tâche **Rapprocher 17 mouvements bancaires** sous **À traiter**, et **Lignes bancaires à rapprocher** dans la comptabilité, mènent droit à ce travail : si un seul relevé a des mouvements à traiter, il s'ouvre avec ceux-ci en haut et les mouvements traités en dessous. Si plusieurs en ont, ces relevés viennent en premier, chacun avec son nombre à traiter.
 2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
 3. Argent reçu d'un client sans facture pour l'instant : touchez le mouvement, puis **Pas une facture** et **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
@@ -10192,7 +10212,7 @@ Vous exploitez l'installation et voulez voir ce qui s'est mal passé dans les ap
 
 **Bon à savoir**
 
-- Un rapport indique l'endroit de l'application et le type d'erreur, son code, la version de l'application, la plateforme et l'heure. Il ne contient jamais ce qu'une personne a saisi, une adresse e-mail, un nom ou une clé.
+- Un rapport a pour titre le nom que le programme donne à la partie en échec ; une application plus ancienne n'en envoie pas, et le type d'erreur prend alors sa place. En dessous figurent le type d'erreur et l'endroit de l'application, la version de l'application, la plateforme, l'heure et son code. Il ne contient jamais ce qu'une personne a saisi, une adresse e-mail, le nom d'une personne ou une clé.
 - Seul l'opérateur de l'installation les lit ; les entreprises de l'installation ne les voient jamais.
 - Dans les paramètres, **Rapports d'erreur par personne et par heure**, **Taille maximale d'un rapport d'erreur** et **Durée de conservation des rapports d'erreur** fixent combien en arrivent, leur taille et leur durée. Chaque personne peut désactiver les rapports sur son appareil.
 

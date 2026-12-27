@@ -194,8 +194,10 @@ final memberProfileOnceProvider = FutureProvider.autoDispose.family<Profile?, St
 /// workspace, as the names above print it; empty when no member has it.
 @riverpod
 Future<String> accountMemberName(Ref ref, String userId) async {
+  // Asked before the wait: the page may be left while the members are read.
+  final namesAnswer = ref.watch(memberNamesProvider.future)..ignore();
   final members = await ref.watch(workspaceMembersProvider.future);
-  final names = await ref.watch(memberNamesProvider.future);
+  final names = await namesAnswer;
   for (final m in members) {
     if (m.userId == userId) return names[m.id] ?? '';
   }
