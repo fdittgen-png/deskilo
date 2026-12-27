@@ -75,7 +75,8 @@ import 'routing/demo_routing_features.dart'
         goodsOnDeliveryProvider,
         linkedInvoiceRepositoryProvider,
         partyLinkRepositoryProvider,
-        personalBillingAccessRepositoryProvider;
+        personalBillingAccessRepositoryProvider,
+        providerFeeRepositoryProvider;
 import 'routing/demo_space_stock_kit.dart' show DemoStocks;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
@@ -233,13 +234,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #3307 — the orders to their suppliers.
     ...demoPurchaseOrderOverrides(fixture, orderSpaces),
     // #3866 — every space reads its own books and accounting connection.
-    bookProfileRepositoryProvider.overrideWith(
-      (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.books)),
-    ),
+    ..._booksOverrides(stores),
     retentionHoldRepositoryProvider.overrideWithValue(fixture.holds),
-    bookPeriodRepositoryProvider.overrideWith(
-      (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.periods)),
-    ),
     accountingConnectionRepositoryProvider.overrideWith(
       (ref) {
         final accounting = demoPickSpace(ref, demoMapSpaces(stores, (s) => s.accounting));
@@ -457,6 +453,19 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
     return counted;
   }
 }
+
+/// The books of the space that is open: who keeps them, their periods, and how the fees of its providers are taxed.
+List<Override> _booksOverrides(DemoSpaces<DemoSpaceStores> stores) => [
+  bookProfileRepositoryProvider.overrideWith(
+    (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.books)),
+  ),
+  bookPeriodRepositoryProvider.overrideWith(
+    (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.periods)),
+  ),
+  providerFeeRepositoryProvider.overrideWith(
+    (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.providerFees)),
+  ),
+];
 
 /// The joinings of the business that is open. What the desk of a business sold stands once its desk is read, so that is read
 /// first: a joining moves the passes. Whoever is employed there is joined with nobody.

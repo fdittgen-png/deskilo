@@ -31,5 +31,6 @@ AS $function$
     'invoice', public.session_fee_bill(t.invoice_id),
     'difference_minor', case when t.invoice_id is not null
       then (public.session_fee_bill(t.invoice_id) ->> 'gross_minor')::bigint - public.session_fee_total(t.id) end,
-    'accepted_difference_minor', t.accepted_difference_minor);
+    'accepted_difference_minor', t.accepted_difference_minor,
+    'on_confirm', public.session_fee_on_confirm(t.workspace_id, t.supplier_id));
 $function$

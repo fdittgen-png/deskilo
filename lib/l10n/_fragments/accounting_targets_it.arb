@@ -59,6 +59,7 @@
   "acctKindWriteOff": "Stralcio",
   "acctKindExpense": "Spesa",
   "acctKindSupplierBill": "Fattura fornitore",
+  "acctKindSupplierBillWithdrawn": "Documento ritirato, sostituito dalla fattura",
   "acctKindSupplierCreditNote": "Nota di credito fornitore",
   "acctKindSupplierPayment": "Pagamento a un fornitore",
   "acctKindVatRelease": "IVA divenuta esigibile",

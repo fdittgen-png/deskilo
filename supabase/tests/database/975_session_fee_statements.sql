@@ -359,9 +359,9 @@ select is(pg_temp.submit((select v from kept where k = 'a1')) || pg_temp.decide(
 do $do$ begin perform pg_temp.propose(1, 1151, 352, 2); perform pg_temp.confirm(1, 1251, 352, 2, ', true'); perform pg_temp.decide(pg_temp.doc(352, 2), true); end $do$;
 insert into kept values ('g5', pg_temp.doc(352, 2)), ('a2', pg_temp.bill(352, 'A-2', 1500, 250));
 insert into kept values ('cn', pg_temp.bill(352, 'A-2C', 1500, null, jsonb_build_object('kind', 'credit_note', 'original_document_id', (select v from kept where k = 'g5'))));
-select is(pg_temp.f(pg_temp.link(1, 1351, 352, 2, (select v from kept where k = 'a2')), 'x'), 'DKO18 approved_without_tax', 'an invoice with input tax waits');
+select is(pg_temp.owed((select v from kept where k = 'g5')), '1 1500', 'an approved bill is owed');
 select is(pg_temp.f(pg_temp.run_as(2, format('select public.apply_supplier_credit_note_v1(%L, %L, 1, %L)::text', pg_temp.u(101), (select v from kept where k = 'cn'), gen_random_uuid())), 'state'),
-          'approved', 'until a credit note gives the bill back');
+          'approved', 'a credit note of the supplier gives it back');
 select is(pg_temp.f(pg_temp.link(1, 1352, 352, 2, (select v from kept where k = 'a2')), 'statement.document.purchase_id') = (select v from kept where k = 'a2')
           and pg_temp.owed((select v from kept where k = 'g5')) = '1 0', true, 'then the invoice takes its place and nothing is left owed on the bill');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'sessions.fee_on_confirm', '"await"');

@@ -60,6 +60,7 @@ class DatevPurchases {
 
 const _texts = {
   PostingKind.supplierBill: 'Eingangsrechnung',
+  PostingKind.supplierBillWithdrawn: 'Eingangsrechnung zurückgezogen',
   PostingKind.supplierCreditNote: 'Lieferantengutschrift',
   PostingKind.supplierPayment: 'Zahlung Lieferant',
 };

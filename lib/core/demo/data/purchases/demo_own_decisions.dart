@@ -44,7 +44,10 @@ typedef DemoSoleRecord = ({
   String reference,
 });
 
-const _approve = 'approveExpenses';
+/// The right that approves a bill and applies a credit note, by its wire name.
+const approveExpensesRight = 'approveExpenses';
+
+const _approve = approveExpensesRight;
 const _pay = 'recordOutgoingPayments';
 const _invoice = 'issueInvoices';
 
@@ -127,6 +130,21 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseExchangeRates, DemoPurch
     final DemoOwnStep step = (right: _approve, also: null, amountCents: cents);
     if (_rule(facts, step) == null) _refuseOwn(facts, step, 'another person must approve this cost');
   }
+
+  /// Refuses [step] with the server's [message] when somebody else has to take it; decides and records nothing.
+  Future<void> requireOwn(String workspaceId, DemoOwnStep? step, {required String message}) async {
+    final facts = step == null ? null : await decisionFacts?.call(workspaceId);
+    if (step != null && facts != null && _rule(facts, step) == null) _refuseOwn(facts, step, message);
+  }
+
+  /// The document [d] as a decision taken alone names it.
+  DemoSoleRecord recordOf(PurchaseDetail d, SoleDecisionKind what) => (
+    what: what,
+    amountCents: d.grossCents,
+    currency: d.summary.currency.isEmpty ? functionalCurrency : d.summary.currency,
+    purchaseId: d.summary.id,
+    reference: d.summary.reference,
+  );
 
   /// Does [act], a step on what is the actor's own when [step] is given: refused with the server's [message] and who
   /// can take it, or recorded as [record] when it was taken alone.
@@ -321,4 +339,5 @@ PurchaseObligation _owned(PurchaseObligation o, {required bool mine, required Ob
       appliedInvoice: o.appliedInvoice,
       hold: o.hold,
       creditNotes: o.creditNotes,
+      withdrawal: o.withdrawal,
     );

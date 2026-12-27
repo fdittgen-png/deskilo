@@ -9,6 +9,9 @@
  "settingHintSessionsFeeOnConfirm": "Sofort einen Beleg zur Genehmigung über den bestätigten Betrag anlegen, oder keinen anlegen und auf die Rechnung der Lehrkraft warten. In beiden Fällen wird das Honorar einmal geschuldet.",
  "settingChoiceSessionsFeeOnConfirmGenerate": "Beleg zur Genehmigung anlegen",
  "settingChoiceSessionsFeeOnConfirmAwait": "Auf die Rechnung der Lehrkraft warten",
+ "sessionFeeOnConfirmTitle": "Beim Bestätigen einer Abrechnung dieses Lieferanten",
+ "sessionFeeOnConfirmVat": "Das Warten ist vorgeschlagen, weil dieser Lieferant eine Umsatzsteuer-Identifikationsnummer hat: Seine Rechnung weist die Umsatzsteuer aus, ein Beleg der App nicht",
+ "sessionFeeOnConfirmScope": "Das gilt für alle, die über diesen Lieferanten unterrichten",
  "refusalSessionFeeUnknown": "Das gibt es hier nicht mehr. Öffnen Sie die Honorare erneut und wählen Sie noch einmal",
  "refusalSessionFeeRuleOverlap": "Eine andere Regel für dieselbe Arbeit gilt bereits an einem dieser Tage. Beenden Sie sie zuerst",
  "refusalSessionFeeRuleUsed": "Mit dieser Regel wurde eine Abrechnung bestätigt. Beenden Sie sie und legen Sie eine neue an",
@@ -24,6 +27,7 @@
  "refusalSessionFeeNothingToCorrect": "Dieser Termin wurde bereits mit diesem Honorar abgerechnet",
  "refusalSessionFeeInvoice": "Wählen Sie eine offene, unbezahlte Rechnung dieses Lieferanten in derselben Währung, die keine andere Abrechnung verwendet",
  "refusalSessionFeeInvoiceApproved": "Die genehmigte Rechnung dieser Abrechnung kann nicht ausgetauscht werden",
- "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
+ "refusalSessionFeeWithdrawalRight": "Der Beleg dieser Abrechnung ist genehmigt. Nur wer Ausgaben genehmigen darf, kann ihn für die Rechnung zurückziehen. Es wurde nichts geändert",
+ "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist teilweise bezahlt oder gutgeschrieben und bleibt deshalb bestehen. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
  "refusalSessionFeeOther": "Das Honorar wurde abgelehnt"
 }

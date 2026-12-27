@@ -2,7 +2,6 @@
 
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
-import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -18,7 +17,24 @@ import 'demo_space_ids.dart' show demoFreelancerSpaceId, demoStudioSpaceId;
 import 'demo_space_pick.dart';
 import 'routing/demo_decision_facts.dart';
 import 'routing/demo_routing_features.dart'
-    show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
+    show
+        InMemoryAccountingExportProfiles,
+        InMemoryChargeCodes,
+        InMemoryExpenseCategories,
+        InMemoryPaymentTermProfiles,
+        InMemoryServiceCategories,
+        InMemorySupplierContacts,
+        InMemoryVatFilingProfiles,
+        accountingExportProfileRepositoryProvider,
+        chargeCodeRepositoryProvider,
+        expenseCategoryRepositoryProvider,
+        paymentTermProfileRepositoryProvider,
+        purchaseRepositoryProvider,
+        purchaseTaxRepositoryProvider,
+        serviceCategoryRepositoryProvider,
+        supplierContactRepositoryProvider,
+        supplierRepositoryProvider,
+        vatFilingProfileRepositoryProvider;
 import 'routing/demo_take_on.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_studio_activities.dart' show demoStudioActivities;

@@ -1229,6 +1229,10 @@
   "@acctKindSupplierBill": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindSupplierBillWithdrawn": "Bill withdrawn, replaced by invoice",
+  "@acctKindSupplierBillWithdrawn": {
+    "description": "Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it"
+  },
   "acctKindSupplierCreditNote": "Supplier credit note",
   "@acctKindSupplierCreditNote": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
@@ -10496,6 +10500,19 @@
       }
     }
   },
+  "billStateWithdrawn": "Withdrawn: replaced by an invoice",
+  "@billStateWithdrawn": {
+    "description": "State of a bill that gave way to an invoice without a number"
+  },
+  "billStateWithdrawnFor": "Withdrawn: replaced by invoice {reference}",
+  "@billStateWithdrawnFor": {
+    "description": "State of a bill that gave way to an invoice; reference is the number of the invoice",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "billSubscription": "Subscription {pct}",
   "@billSubscription": {
     "description": "Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -13417,6 +13434,10 @@
   "booksStepExport": "Journals and export",
   "@booksStepExport": {
     "description": "Page of the books"
+  },
+  "booksStepFees": "Fees of payment providers",
+  "@booksStepFees": {
+    "description": "Page of the books: the step about the fees payment providers keep"
   },
   "booksStepKeeper": "Who keeps the books",
   "@booksStepKeeper": {
@@ -56216,6 +56237,39 @@
   "@periodCheckFailed": {
     "description": "shown when no answer came, for example because it took too long"
   },
+  "periodCheckFeeKindMissing": "{provider}: how its fees are taxed is not chosen yet. Until then {amount} counts as a service from abroad.",
+  "@periodCheckFeeKindMissing": {
+    "description": "a line of the check: a provider without a choice; the amount arrives formatted with its currency",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckFeeOtherCurrency": "{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.",
+  "@periodCheckFeeOtherCurrency": {
+    "description": "a line of the check: fees in another currency are not posted; the amount arrives formatted with its currency",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckFeeVatToCheck": "Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.",
+  "@periodCheckFeeVatToCheck": {
+    "description": "a line of the check: the app does not say whether VAT is owed; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "periodCheckIntro": "Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.",
   "@periodCheckIntro": {
     "description": "one line under the heading: what the check compares, and that it changes nothing"
@@ -56481,6 +56535,10 @@
   "periodCheckTitle": "Does the period add up?",
   "@periodCheckTitle": {
     "description": "heading of the check on the accounting page and in the hand-over: whether the figures of a period agree"
+  },
+  "periodCheckToClear": "To be clarified",
+  "@periodCheckToClear": {
+    "description": "heading of the lines a person has to clear up and that are no difference"
   },
   "periodCheckUnchanged": "Nothing has changed since the check of {when}.",
   "@periodCheckUnchanged": {
@@ -61405,6 +61463,116 @@
   "@provenanceWorkspaceSetting": {
     "description": "Shown as the text in work hours provenance row (workspace)."
   },
+  "providerFeeChoice": "{kind}, from {day}",
+  "@providerFeeChoice": {
+    "description": "one choice and the day it holds from",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeDayClosed": "The books of this day are closed. Choose a later day.",
+  "@providerFeeDayClosed": {
+    "description": "refusal of a day inside or before a closed period"
+  },
+  "providerFeeDayClosedTo": "The books are closed up to {day}. Choose a later day.",
+  "@providerFeeDayClosedTo": {
+    "description": "refusal of a day inside or before a closed period, with the last closed day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeFirstOpenDay": "The first day whose books are open is {day}. Earlier days stay as they are.",
+  "@providerFeeFirstOpenDay": {
+    "description": "under the day the choice holds from",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeKindMissing": "Choose how the fee is taxed.",
+  "@providerFeeKindMissing": {
+    "description": "shown when nothing was chosen"
+  },
+  "providerFeeNotChosen": "Not chosen yet. Until then the fee counts as a service from abroad.",
+  "@providerFeeNotChosen": {
+    "description": "under a provider without a choice"
+  },
+  "providerFeeQuestion": "How is the fee taxed?",
+  "@providerFeeQuestion": {
+    "description": "question above the three kinds"
+  },
+  "providerFeeReverseCharge": "Service from abroad, VAT owed by us",
+  "@providerFeeReverseCharge": {
+    "description": "how a provider's fee is taxed: reverse charge"
+  },
+  "providerFeeReverseChargeEffect": "The VAT is added to the fee, owed and deducted.",
+  "@providerFeeReverseChargeEffect": {
+    "description": "what this choice does in the books"
+  },
+  "providerFeeSaved": "{provider}: {kind}, from {day}",
+  "@providerFeeSaved": {
+    "description": "said after a choice was saved",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeTaskTitle": "Fee of {provider}",
+  "@providerFeeTaskTitle": {
+    "description": "title of the task that chooses how a provider's fee is taxed",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeUnknownKind": "A choice this version of the app does not know",
+  "@providerFeeUnknownKind": {
+    "description": "a choice made in a newer version of the app"
+  },
+  "providerFeeVatFree": "Free of VAT",
+  "@providerFeeVatFree": {
+    "description": "how a provider's fee is taxed: no VAT"
+  },
+  "providerFeeVatFreeEffect": "The whole fee is an expense, without VAT.",
+  "@providerFeeVatFreeEffect": {
+    "description": "what this choice does in the books"
+  },
+  "providerFeeVatOnInvoice": "With VAT on the provider's invoice",
+  "@providerFeeVatOnInvoice": {
+    "description": "how a provider's fee is taxed: the provider charges VAT"
+  },
+  "providerFeeVatOnInvoiceEffect": "The VAT is contained in the fee and deducted.",
+  "@providerFeeVatOnInvoiceEffect": {
+    "description": "what this choice does in the books"
+  },
+  "providerFeesIntro": "A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider's invoice tells you.",
+  "@providerFeesIntro": {
+    "description": "one line above the providers: what is asked, and where the answer stands"
+  },
+  "providerFeesNoVat": "This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.",
+  "@providerFeesNoVat": {
+    "description": "note above the providers of a business that charges no VAT"
+  },
+  "providerFeesNone": "No payment provider yet. Once you take payments with one, it is listed here.",
+  "@providerFeesNone": {
+    "description": "shown when the business has no payment provider"
+  },
   "publicHolidaysAction": "Add public holidays",
   "@publicHolidaysAction": {
     "description": "#1274 the action that opens the holiday preview"
@@ -62793,6 +62961,40 @@
   "@purchaseUnverified": {
     "description": "#2577 the three status chips of a purchase document"
   },
+  "purchaseWithdrawnAbout": "The supplier's own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.",
+  "@purchaseWithdrawnAbout": {
+    "description": "On the page of a withdrawn bill: what happened, where the day is not known"
+  },
+  "purchaseWithdrawnAboutOn": "On {day} the supplier's own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.",
+  "@purchaseWithdrawnAboutOn": {
+    "description": "On the page of a withdrawn bill: what happened and on which day; the day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseWithdrawnToBill": "The withdrawn bill",
+  "@purchaseWithdrawnToBill": {
+    "description": "Opens the bill that was withdrawn, from the document that withdraws it"
+  },
+  "purchaseWithdrawnToInvoice": "The invoice that replaced it",
+  "@purchaseWithdrawnToInvoice": {
+    "description": "Opens the invoice that took the place of a withdrawn bill, where it has no number"
+  },
+  "purchaseWithdrawnToInvoiceNumber": "Invoice {reference}",
+  "@purchaseWithdrawnToInvoiceNumber": {
+    "description": "Opens the invoice that took the place of a withdrawn bill; reference is its number",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseWithdrawnToWithdrawal": "The withdrawal in the books",
+  "@purchaseWithdrawnToWithdrawal": {
+    "description": "Opens the document that withdraws the bill, from the page of the bill"
+  },
   "purchasesAddBill": "Add supplier bill",
   "@purchasesAddBill": {
     "description": "#2573 purchases"
@@ -63034,6 +63236,10 @@
   "purchasesKindReceipt": "Member receipt",
   "@purchasesKindReceipt": {
     "description": "#2573 purchases"
+  },
+  "purchasesKindWithdrawal": "Withdrawal of a bill",
+  "@purchasesKindWithdrawal": {
+    "description": "What the document is that the app wrote to withdraw a bill of its own"
   },
   "purchasesLegacyTag": "Filed before purchase documents: supplier, date and classification are not verified.",
   "@purchasesLegacyTag": {
@@ -67017,7 +67223,7 @@
   "@refusalSessionEntryChanged": {
     "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
   },
-  "refusalSessionFeeBillApproved": "The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice",
+  "refusalSessionFeeBillApproved": "A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice",
   "@refusalSessionFeeBillApproved": {
     "description": "refusal DKO18 approved_without_tax, approved_other_amount, two_payables"
   },
@@ -67084,6 +67290,10 @@
   "refusalSessionFeeUnknown": "This is no longer here. Open the fees again and choose once more",
   "@refusalSessionFeeUnknown": {
     "description": "refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business"
+  },
+  "refusalSessionFeeWithdrawalRight": "The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed",
+  "@refusalSessionFeeWithdrawalRight": {
+    "description": "refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill"
   },
   "refusalSessionFreezeOverlap": "These dates overlap a freeze of the same pass.",
   "@refusalSessionFreezeOverlap": {
@@ -74747,6 +74957,18 @@
   "@sessionFeeEveryService": {
     "description": "the services a fee is for: all of them"
   },
+  "sessionFeeExchangeAhead": "If you link the supplier's invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.",
+  "@sessionFeeExchangeAhead": {
+    "description": "On a fee statement whose bill is approved, before the invoice of the teacher is linked"
+  },
+  "sessionFeeExchangeRight": "You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.",
+  "@sessionFeeExchangeRight": {
+    "description": "Beside the exchange of an approved bill: the reader has no right to approve expenses"
+  },
+  "sessionFeeExchangeWaits": "This invoice still has to be approved before it is owed.",
+  "@sessionFeeExchangeWaits": {
+    "description": "On a fee statement whose bill is the supplier's invoice, while it waits for approval"
+  },
   "sessionFeeFrom": "from {day}",
   "@sessionFeeFrom": {
     "description": "since when a fee applies; day arrives formatted",
@@ -74885,6 +75107,18 @@
         "type": "String"
       }
     }
+  },
+  "sessionFeeOnConfirmScope": "This holds for everybody who teaches through this supplier",
+  "@sessionFeeOnConfirmScope": {
+    "description": "whom the choice about the bills of a supplier is for"
+  },
+  "sessionFeeOnConfirmTitle": "When a statement of this supplier is confirmed",
+  "@sessionFeeOnConfirmTitle": {
+    "description": "above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice"
+  },
+  "sessionFeeOnConfirmVat": "Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not",
+  "@sessionFeeOnConfirmVat": {
+    "description": "why waiting for the invoice is chosen before anybody chose"
   },
   "sessionFeeOpenRoster": "Open the attendance",
   "@sessionFeeOpenRoster": {
@@ -83827,7 +84061,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {

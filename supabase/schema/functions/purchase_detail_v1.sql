@@ -53,7 +53,8 @@ begin
                              from public.purchase_lines l where l.purchase_id = n.id), '[]'::jsonb))
         order by n.original_date nulls last, n.created_datetime, n.id)
         from public.purchase_documents n
-       where v_wide and n.workspace_id = d.workspace_id and n.original_document_id = d.id and n.kind = 'credit_note'), '[]'::jsonb),
+       where v_wide and n.workspace_id = d.workspace_id and n.original_document_id = d.id and n.kind = 'credit_note' and n.gives_way_to is null), '[]'::jsonb),
+    'withdrawal', case when v_wide then public.purchase_withdrawal_json(d.id) end,
     'credit_note_rule', v_rule,
     'received_on', d.received_on, 'service_from', d.service_from, 'service_to', d.service_to,
     'due_on', d.due_on, 'payer_kind', d.payer_kind, 'payer_member_id', d.payer_member_id,

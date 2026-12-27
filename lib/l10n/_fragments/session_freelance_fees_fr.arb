@@ -9,6 +9,9 @@
  "settingHintSessionsFeeOnConfirm": "Créer aussitôt la pièce à approuver pour le montant confirmé, ou n’en créer aucune et attendre la facture du professeur. Dans les deux cas, les honoraires sont dus une seule fois.",
  "settingChoiceSessionsFeeOnConfirmGenerate": "Créer la pièce à approuver",
  "settingChoiceSessionsFeeOnConfirmAwait": "Attendre la facture du professeur",
+ "sessionFeeOnConfirmTitle": "À la confirmation d’un relevé de ce fournisseur",
+ "sessionFeeOnConfirmVat": "L’attente est proposée, car ce fournisseur a un numéro de TVA : sa facture indique la TVA, une pièce créée par l’application non",
+ "sessionFeeOnConfirmScope": "Cela vaut pour toutes les personnes qui enseignent par ce fournisseur",
  "refusalSessionFeeUnknown": "Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau",
  "refusalSessionFeeRuleOverlap": "Une autre règle pour le même travail s’applique déjà un de ces jours. Terminez-la d’abord",
  "refusalSessionFeeRuleUsed": "Un relevé confirmé a été fait avec cette règle. Terminez-la et ajoutez-en une nouvelle",
@@ -24,6 +27,7 @@
  "refusalSessionFeeNothingToCorrect": "Cette séance a déjà été relevée à ce montant",
  "refusalSessionFeeInvoice": "Choisissez une facture ouverte et impayée de ce fournisseur, dans la même devise, qu’aucun autre relevé n’utilise",
  "refusalSessionFeeInvoiceApproved": "La facture approuvée de ce relevé ne peut pas être échangée",
- "refusalSessionFeeBillApproved": "La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture",
+ "refusalSessionFeeWithdrawalRight": "La pièce de ce relevé est approuvée. Seule une personne autorisée à approuver les dépenses peut la retirer au profit de la facture. Rien n’a été modifié",
+ "refusalSessionFeeBillApproved": "La pièce de ce relevé est en partie payée ou créditée : elle reste donc en place. Enregistrez d’abord un avoir du fournisseur, puis liez la facture",
  "refusalSessionFeeOther": "Les honoraires ont été refusés"
 }

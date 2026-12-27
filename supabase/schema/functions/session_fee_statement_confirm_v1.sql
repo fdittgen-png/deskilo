@@ -22,7 +22,7 @@ begin
   perform public.session_fee_lock(p_workspace_id);
   t := public.session_fee_statement_hold(p_workspace_id, p_statement_id);
   select * into d from public.purchase_documents x where x.id = t.document_id for update;
-  v_make := coalesce(public.setting_value(p_workspace_id, 'sessions.fee_on_confirm') #>> '{}', '') = 'generate';
+  v_make := public.session_fee_on_confirm(p_workspace_id, t.supplier_id) = 'generate';
   if t.state = 'confirmed' then
     if p_replace_rejected and v_make and d.state in ('rejected', 'cancelled') then
       update public.session_fee_statements x

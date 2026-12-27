@@ -926,6 +926,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindSupplierBill => 'Facture fournisseur';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Pièce retirée, remplacée par la facture';
+
+  @override
   String get acctKindSupplierCreditNote => 'Avoir fournisseur';
 
   @override
@@ -7981,6 +7985,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawn => 'Retirée : remplacée par une facture';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Retirée : remplacée par la facture $reference';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abonnement $pct';
   }
@@ -10239,6 +10251,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get booksStepExport => 'Journaux et export';
+
+  @override
+  String get booksStepFees => 'Frais des prestataires de paiement';
 
   @override
   String get booksStepKeeper => 'Qui tient les comptes';
@@ -42485,6 +42500,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'La vérification n’a pas pu être lue. Relancez-la ou choisissez une période plus courte.';
 
   @override
+  String periodCheckFeeKindMissing(String provider, String amount) {
+    return '$provider : la taxation de ses frais n\'est pas encore choisie. D\'ici là, $amount comptent comme un service de l\'étranger.';
+  }
+
+  @override
+  String periodCheckFeeOtherCurrency(String provider, String amount) {
+    return '$provider a retenu $amount de frais. Ils ne sont pas dans les livres, car les livres sont tenus dans une autre monnaie.';
+  }
+
+  @override
+  String periodCheckFeeVatToCheck(String amount) {
+    return 'Frais pour services de l\'étranger les jours sans TVA : $amount. À vérifier avec votre comptable.';
+  }
+
+  @override
   String get periodCheckIntro =>
       'Compare ce que les clients devaient au début, ce qui a changé et ce qu’ils doivent à la fin. La vérification montre, elle ne modifie rien.';
 
@@ -42672,6 +42702,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get periodCheckTitle => 'La période est-elle juste ?';
+
+  @override
+  String get periodCheckToClear => 'À clarifier';
 
   @override
   String periodCheckUnchanged(String when) {
@@ -46561,6 +46594,85 @@ class AppLocalizationsFr extends AppLocalizations {
   String get provenanceWorkspaceSetting => 'Réglage de l\'espace';
 
   @override
+  String providerFeeChoice(String kind, String day) {
+    return '$kind, à partir du $day';
+  }
+
+  @override
+  String get providerFeeDayClosed =>
+      'Les livres de ce jour sont clôturés. Choisissez un jour ultérieur.';
+
+  @override
+  String providerFeeDayClosedTo(String day) {
+    return 'Les livres sont clôturés jusqu\'au $day. Choisissez un jour ultérieur.';
+  }
+
+  @override
+  String providerFeeFirstOpenDay(String day) {
+    return 'Le premier jour dont les livres sont ouverts est le $day. Les jours précédents restent tels quels.';
+  }
+
+  @override
+  String get providerFeeKindMissing =>
+      'Choisissez comment ces frais sont taxés.';
+
+  @override
+  String get providerFeeNotChosen =>
+      'Pas encore choisi. D\'ici là, les frais comptent comme un service de l\'étranger.';
+
+  @override
+  String get providerFeeQuestion => 'Comment ces frais sont-ils taxés ?';
+
+  @override
+  String get providerFeeReverseCharge =>
+      'Service de l\'étranger, TVA due par nous';
+
+  @override
+  String get providerFeeReverseChargeEffect =>
+      'La TVA s\'ajoute aux frais ; elle est due et déduite.';
+
+  @override
+  String providerFeeSaved(String provider, String kind, String day) {
+    return '$provider : $kind, à partir du $day';
+  }
+
+  @override
+  String providerFeeTaskTitle(String provider) {
+    return 'Frais de $provider';
+  }
+
+  @override
+  String get providerFeeUnknownKind =>
+      'Un choix que cette version de l\'app ne connaît pas';
+
+  @override
+  String get providerFeeVatFree => 'Sans TVA';
+
+  @override
+  String get providerFeeVatFreeEffect =>
+      'La totalité des frais est une charge, sans TVA.';
+
+  @override
+  String get providerFeeVatOnInvoice =>
+      'Avec TVA sur la facture du prestataire';
+
+  @override
+  String get providerFeeVatOnInvoiceEffect =>
+      'La TVA est comprise dans les frais et déduite.';
+
+  @override
+  String get providerFeesIntro =>
+      'Un prestataire de paiement retient des frais sur chaque paiement. Indiquez pour chacun comment ces frais sont taxés. Le contrat ou la facture du prestataire le dit.';
+
+  @override
+  String get providerFeesNoVat =>
+      'Cette entreprise ne facture pas de TVA : chaque frais est donc comptabilisé en charge sans TVA, quel que soit votre choix. La vérification d\'une période indique les frais pour services de l\'étranger, pour votre comptable.';
+
+  @override
+  String get providerFeesNone =>
+      'Pas encore de prestataire de paiement. Dès que vous encaissez avec l\'un d\'eux, il apparaît ici.';
+
+  @override
   String get publicHolidaysAction => 'Ajouter les jours fériés';
 
   @override
@@ -47589,6 +47701,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseUnverified => 'Non vérifié (classé avant les achats)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'La facture du fournisseur a pris la place de celle que l\'application avait écrite. Plus rien n\'est dû pour celle-ci.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'Le $day, la facture du fournisseur a pris la place de celle que l\'application avait écrite. Plus rien n\'est dû pour celle-ci.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'La facture retirée';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'La facture qui la remplace';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Facture $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal => 'Le retrait dans la comptabilité';
+
+  @override
   String get purchasesAddBill => 'Ajouter une facture fournisseur';
 
   @override
@@ -47758,6 +47893,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Reçu de membre';
+
+  @override
+  String get purchasesKindWithdrawal => 'Retrait d\'une facture';
 
   @override
   String get purchasesLegacyTag =>
@@ -51007,7 +51145,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
+      'La pièce de ce relevé est en partie payée ou créditée : elle reste donc en place. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -51071,6 +51209,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'La pièce de ce relevé est approuvée. Seule une personne autorisée à approuver les dépenses peut la retirer au profit de la facture. Rien n’a été modifié';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -57225,6 +57367,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionFeeEveryService => 'Tous les services';
 
   @override
+  String get sessionFeeExchangeAhead =>
+      'Si vous liez la facture du fournisseur, la facture approuvée est retirée, tant que rien n\'a été payé ni crédité dessus. La facture liée doit ensuite encore être approuvée.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'Vous ne pouvez pas retirer la facture approuvée : une personne qui peut approuver les dépenses doit lier la nouvelle.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'Cette facture doit encore être approuvée avant d\'être due.';
+
+  @override
   String sessionFeeFrom(String day) {
     return 'à partir du $day';
   }
@@ -57318,6 +57472,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionFeeNoneYet(String month) {
     return 'Aucun relevé n’est encore établi pour $month. Il liste chaque séance donnée par les intervenants, avec ses honoraires.';
   }
+
+  @override
+  String get sessionFeeOnConfirmScope =>
+      'Cela vaut pour toutes les personnes qui enseignent par ce fournisseur';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'À la confirmation d’un relevé de ce fournisseur';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'L’attente est proposée, car ce fournisseur a un numéro de TVA : sa facture indique la TVA, une pièce créée par l’application non';
 
   @override
   String get sessionFeeOpenRoster => 'Ouvrir les présences';
@@ -64568,6 +64734,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'billRejected': 'Facture refusée',
       'holdReleased': 'Facture débloquée',
       'creditApplied': 'Avoir appliqué',
+      'billWithdrawn': 'Pièce retirée au profit de la facture',
       'claimOffset': 'Propre remboursement compensé',
       'claimPaid': 'Propre remboursement payé',
       'paymentReversed': 'Paiement de son propre remboursement annulé',

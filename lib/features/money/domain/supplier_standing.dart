@@ -39,7 +39,7 @@ Map<String, SupplierStanding> supplierStandings(
 SupplierStanding _standing(List<PurchaseSummary> docs, int year) {
   final bills = [
     for (final p in docs)
-      if (p.kind == PurchaseKind.bill && p.receivedOn != null) p,
+      if (p.kind == PurchaseKind.bill && !p.withdrawn && p.receivedOn != null) p,
   ]..sort((a, b) => b.receivedOn!.compareTo(a.receivedOn!));
   final currency = bills.firstOrNull?.currency ?? docs.first.currency;
   var total = 0;

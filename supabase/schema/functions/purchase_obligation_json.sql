@@ -38,7 +38,8 @@ begin
     'credit_notes', case when p_ob.creditor_kind = 'supplier' then coalesce((
         select jsonb_agg(public.purchase_credit_note_json(n.id) order by n.decided_at, n.id) from public.purchase_documents n
          where n.workspace_id = p_ob.workspace_id and n.original_document_id = p_ob.purchase_id
-           and n.kind = 'credit_note' and n.state = 'approved'), '[]'::jsonb) else '[]'::jsonb end,
+           and n.kind = 'credit_note' and n.state = 'approved' and n.gives_way_to is null), '[]'::jsonb) else '[]'::jsonb end,
+    'withdrawal', case when p_ob.creditor_kind = 'supplier' then public.purchase_withdrawal_json(p_ob.purchase_id) end,
     'allocations', coalesce((select jsonb_agg(jsonb_build_object(
         'id', a.id, 'kind', a.kind, 'amount_cents', a.amount_cents,
         'payment_id', a.payment_id, 'original_allocation_id', a.original_allocation_id,

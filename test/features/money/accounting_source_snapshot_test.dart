@@ -278,6 +278,20 @@ void main() {
     _refused(b, AccountingSourceFailure.inconsistent);
   });
 
+  test('a withdrawn bill and the document that withdraws it say so, every other document does not', () {
+    expect(_parse(_answer()).purchases.single.withdrawal, isNull);
+    final marked = _answer();
+    ((marked['purchases']! as List)[0]! as Map)['withdrawal'] = {
+      'id': 'pd-9',
+      'date': '2026-03-20',
+      'bill_id': 'pd-1',
+      'invoice_id': 'pd-2',
+      'invoice_reference': 'RE-7',
+    };
+    final bill = _parse(marked).purchases.single;
+    expect((bill.withdrawal?.billId, bill.withdrawal?.invoiceReference), ('pd-1', 'RE-7'));
+  });
+
   test('#2587: the purchases come with their lines; missing or off their '
       'totals stops', () {
     final ok = _parse(_answer());

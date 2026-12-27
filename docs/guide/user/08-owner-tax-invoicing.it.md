@@ -1720,6 +1720,7 @@ Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato
 - Si controllano cinque parti: **Saldi dei clienti**, **Registrazioni contabili**, **Pagamenti dei fornitori di pagamento**, **Controlli permanenti** e **Inviato al commercialista**. Il periodo quadra solo quando quadrano tutte e cinque.
 - **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
 - **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
+- **Da chiarire** mostra ciò che qualcuno deve scegliere o chiedere, come un fornitore di pagamento le cui commissioni non hanno ancora una scelta. Non conta come differenza.
 - **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
 - Il controllo nomina anche una fattura quando un periodo chiuso contiene un altro importo incassato rispetto ai pagamenti di quei giorni. Decide Lei: riapra il periodo con un motivo e lo esporti di nuovo, oppure faccia registrare la differenza dal Suo commercialista in un periodo aperto. Troppo nel periodo chiuso: clienti in dare, banca in avere. Troppo poco: il contrario.
 - Un pagamento che approva dopo la chiusura del suo mese è registrato il giorno dell'approvazione. Il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
@@ -1781,7 +1782,7 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 
 **Passaggi**
 
-1. Apra [Contabilità](app:/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra tre passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
+1. Apra [Contabilità](app:/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra quattro passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
 2. Risponda a **Chi tiene la sua contabilità?**: **Io, qui** o **Il mio commercialista**. Emittente, valuta e inizio dell’anno sono compilati; **Cambia** li mostra. **Io, qui** aggiunge anche i conti proposti.
 3. In **Conti**, aggiunga un conto o ne tocchi uno per modificarlo. In **Tipi di scrittura**, tocchi **Cambia** accanto a un tipo, scelga il conto e il giorno da cui vale, e salvi.
 4. In **Registri ed esportazione**, tocchi un file. Un file che non si può creare dice perché, con un pulsante verso il passo che risolve il problema.
@@ -1793,6 +1794,31 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 - Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
 - Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
 - Una modifica vale dal suo giorno e non riscrive nulla di precedente.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Commissioni dei fornitori di pagamento
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Un fornitore di pagamento trattiene una commissione su ogni pagamento. Lei indica una volta per fornitore come è tassata la commissione, e i libri seguono.
+
+**Passaggi**
+
+1. Apra [Contabilità](app:/money/accounting/chart) e scelga **Commissioni dei fornitori di pagamento**. Un fornitore senza scelta mostra **Da fare**.
+2. Tocchi il fornitore e scelga uno dei tre tipi. Il contratto o la fattura del fornitore dice quale.
+3. Controlli il giorno in **Vale dal** e salvi. L'app propone il primo giorno con i libri aperti.
+
+**Da sapere**
+
+- **Servizio dall'estero, IVA dovuta da noi**: l'IVA si aggiunge alla commissione, è dovuta e detratta.
+- **Con IVA sulla fattura del fornitore**: l'IVA è compresa nella commissione. Il costo è la commissione senza l'IVA.
+- **Senza IVA**: l'intera commissione è un costo.
+- Un'attività che non addebita IVA registra ogni commissione come costo senza IVA, qualunque sia la scelta. Quando l'attività inizia o smette di addebitare l'IVA, ogni commissione segue la situazione del proprio giorno.
+- Finché non sceglie, la commissione vale come servizio dall'estero, e il controllo di un periodo indica il fornitore.
+- Una scelta successiva lascia i giorni precedenti come sono. Un giorno dentro o prima di un periodo chiuso è rifiutato. I mesi chiusi o esportati prima che questa scelta esistesse conservano le loro cifre.
+- Le commissioni in una valuta diversa da quella dei suoi libri non sono registrate. Il controllo di un periodo indica il fornitore e l'importo.
+
+**Vedi anche:** [Il periodo quadra?](help:user.money.accounting.period-check) · [La contabilità](help:user.invoicing.chart-of-accounts)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Dove sono conservate le scritture

@@ -466,6 +466,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('book_accounts'),
   ExportSource.everyColumn('book_mappings'),
   ExportSource.everyColumn('book_periods'),
+  // how the fees of payment providers are taxed, and the VAT status of the business by the day
+  ExportSource.everyColumn('provider_fee_kinds'), ExportSource.everyColumn('workspace_vat_statuses'),
   ExportSource.everyColumn('vat_declarations'),
   ExportSource.everyColumn('einvoice_inbox'), ExportSource.everyColumn('einvoice_deliveries'), ExportSource.everyColumn('invoice_link_deliveries'),
   ExportSource.everyColumn('guest_participations'),

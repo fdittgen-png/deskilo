@@ -1,0 +1,14 @@
+{
+  "purchasesKindWithdrawal": "Retrait d'une facture",
+  "billStateWithdrawn": "Retirée : remplacée par une facture",
+  "billStateWithdrawnFor": "Retirée : remplacée par la facture {reference}",
+  "purchaseWithdrawnAbout": "La facture du fournisseur a pris la place de celle que l'application avait écrite. Plus rien n'est dû pour celle-ci.",
+  "purchaseWithdrawnAboutOn": "Le {day}, la facture du fournisseur a pris la place de celle que l'application avait écrite. Plus rien n'est dû pour celle-ci.",
+  "purchaseWithdrawnToInvoice": "La facture qui la remplace",
+  "purchaseWithdrawnToInvoiceNumber": "Facture {reference}",
+  "purchaseWithdrawnToBill": "La facture retirée",
+  "purchaseWithdrawnToWithdrawal": "Le retrait dans la comptabilité",
+  "sessionFeeExchangeAhead": "Si vous liez la facture du fournisseur, la facture approuvée est retirée, tant que rien n'a été payé ni crédité dessus. La facture liée doit ensuite encore être approuvée.",
+  "sessionFeeExchangeRight": "Vous ne pouvez pas retirer la facture approuvée : une personne qui peut approuver les dépenses doit lier la nouvelle.",
+  "sessionFeeExchangeWaits": "Cette facture doit encore être approuvée avant d'être due."
+}
