@@ -137,7 +137,11 @@ class MemberTimeScreen extends ConsumerWidget {
                 ),
         ),
         if (book.times.isNotEmpty) ...[
-          ProjectPeriodField(period: period, onChanged: (period) => setAddressQuery(context, period.query)),
+          ProjectPeriodField(
+            key: const ValueKey('member-time-period'),
+            period: period,
+            onChanged: (period) => setAddressQuery(context, period.query),
+          ),
           if (times.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
@@ -146,8 +150,7 @@ class MemberTimeScreen extends ConsumerWidget {
           else
             // time that waits or came back counts for nothing yet: it is in no total
             Text(
-              '${l10n.dataReportColumnHours}: ${projectTimeText(l10n, appFormatOf(context), memberMinutesPosted(times))}'
-              ' · ${l10n.projectWorkByDay}',
+              l10n.projectWorkCounted(projectTimeText(l10n, appFormatOf(context), memberMinutesPosted(times))),
               key: const ValueKey('member-time-total'),
             ),
         ],

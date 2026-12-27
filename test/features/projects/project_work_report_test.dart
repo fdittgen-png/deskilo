@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:deskilo/core/demo/data/demo_projects.dart';
 import 'package:deskilo/features/projects/data/project_repository.dart';
+import 'package:deskilo/features/projects/domain/member_time.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/domain/project_amount.dart';
 import 'package:deskilo/features/projects/domain/project_invoice_choice.dart';
@@ -162,6 +163,12 @@ void main() {
     expect(kept(const ProjectWorkFilter(milestone: 'gone')), isEmpty);
     expect(kept(const ProjectWorkFilter(kind: ProjectKind.sale)), ['sale']);
     expect(kept(const ProjectWorkFilter(state: ProjectEntryState.invoiced)), ['sale']);
+  });
+
+  test('of a member\'s own time only what counts for the project is added up', () {
+    MemberTime time(MemberTimeState state) =>
+        MemberTime(id: state.name, project: 'p-3', day: _today, label: 'Design', minutes: 60, state: state);
+    expect(memberMinutesPosted(MemberTimeState.values.map(time)), 60);
   });
 
   test('nothing recorded and nothing found are two things', () {

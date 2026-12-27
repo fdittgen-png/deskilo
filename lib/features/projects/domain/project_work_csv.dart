@@ -17,7 +17,7 @@ import 'project_work_report.dart';
 enum ProjectWorkColumn { day, kind, description, person, milestone, minutes, quantity, price, net, state, supplier, cost, costWithVat }
 
 /// The columns a person reads: those of the [milestones] while the business has them, those of the costs when [seesCost].
-List<ProjectWorkColumn> projectWorkColumns({required bool milestones, required bool seesCost}) => [
+List<ProjectWorkColumn> _columns({required bool milestones, required bool seesCost}) => [
   for (final column in ProjectWorkColumn.values)
     if (switch (column) {
       ProjectWorkColumn.milestone => milestones,
@@ -53,7 +53,7 @@ Uint8List projectWorkCsv(
   required List<(String, String)> head,
   required ProjectWorkCsvWords words,
 }) {
-  final columns = projectWorkColumns(milestones: milestones, seesCost: report.seesCost);
+  final columns = _columns(milestones: milestones, seesCost: report.seesCost);
   final lines = [
     for (final (name, value) in head) '${csvCell(name)},${csvCell(value)}',
     '',

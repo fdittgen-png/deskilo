@@ -1185,7 +1185,7 @@
   "@projectWorkCostWithVat": {
     "description": "A column of the exported work, for costs recorded with VAT."
   },
-  "projectWorkMinutes": "Minutes",
+  "projectWorkMinutes": "Time in minutes",
   "@projectWorkMinutes": {
     "description": "A column of the exported work."
   },
@@ -1195,7 +1195,7 @@
   },
   "projectWorkLater": "Planned for later and not counted: {time}, {amount}",
   "@projectWorkLater": {
-    "description": "Under the totals of the work shown: what has a day after today.",
+    "description": "Under the totals of the work shown: what has a day after today. time and amount are formatted with their units.",
     "placeholders": {
       "time": {
         "type": "String"
@@ -1221,5 +1221,14 @@
   "projectWorkExport": "Export (CSV)",
   "@projectWorkExport": {
     "description": "Saves the work shown as a file."
+  },
+  "projectWorkCounted": "{time} counted, by work day",
+  "@projectWorkCounted": {
+    "description": "Over a member's own time: the hours of the entries shown that count for their projects. time is formatted with its unit.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

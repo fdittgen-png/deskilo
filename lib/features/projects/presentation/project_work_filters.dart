@@ -83,12 +83,16 @@ class ProjectWorkFilters extends StatelessWidget {
     openBoardFilters<ProjectWorkFilter>(
       context,
       filter: filter,
-      onChanged: onChanged,
+      onChanged: onChanged, // recorder-key-exempt: the fields of the task carry the keys
       fields: (context, filter, onChanged) => Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ProjectPeriodField(period: filter.period, onChanged: (period) => onChanged(filter.within(period))),
+          ProjectPeriodField(
+            key: const ValueKey('project-work-sheet-period'),
+            period: filter.period,
+            onChanged: (period) => onChanged(filter.within(period)),
+          ),
           const FormGap(),
           choiceFields(choicesOf)(context, filter, onChanged),
         ],
@@ -112,6 +116,7 @@ class ProjectWorkFilters extends StatelessWidget {
         runSpacing: AppSpacing.sm,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
+          // content-fit: the choices stand side by side where the list itself has room, also beside the projects table
           if (box.maxWidth < _wide)
             OutlinedButton.icon(
               key: const ValueKey('project-work-filter'),
@@ -120,7 +125,11 @@ class ProjectWorkFilters extends StatelessWidget {
               label: Text(l10n.projectWorkFilters(filter.count)),
             )
           else ...[
-            ProjectPeriodField(period: filter.period, onChanged: (period) => onChanged(filter.within(period))),
+            ProjectPeriodField(
+              key: const ValueKey('project-work-period'),
+              period: filter.period,
+              onChanged: (period) => onChanged(filter.within(period)),
+            ),
             for (final choice in choicesOf(filter))
               SizedBox(
                 width: _choiceWidth,

@@ -21,7 +21,7 @@ import 'project_period_field.dart';
 import 'project_words.dart';
 
 /// The heading of [column].
-String projectWorkColumnTitle(AppLocalizations l10n, ProjectWorkColumn column) => switch (column) {
+String _columnTitle(AppLocalizations l10n, ProjectWorkColumn column) => switch (column) {
   ProjectWorkColumn.day => l10n.numberSequenceDatePart,
   ProjectWorkColumn.kind => l10n.myReservationsColumnKind,
   ProjectWorkColumn.description => l10n.moneyDescriptionLabel,
@@ -37,49 +37,55 @@ String projectWorkColumnTitle(AppLocalizations l10n, ProjectWorkColumn column) =
   ProjectWorkColumn.costWithVat => l10n.projectWorkCostWithVat,
 };
 
-/// Saves [report], the work of [shown] a person sees, as a file. Its head names the project, what of [choices] narrows it
-/// and what its days are; [milestones] are the names by their ids, null where the business has none.
-Future<void> exportProjectWork(
-  BuildContext context,
-  WidgetRef ref, {
-  required ProjectWorkReport report,
-  required ProjectShown shown,
-  required List<BoardFilterChoice<ProjectWorkFilter>> choices,
-  required Map<String, String>? milestones,
-}) async {
-  final l10n = context.l10n, format = appFormatOf(context);
-  final bytes = projectWorkCsv(
-    report,
-    currency: format.currencyCode,
-    milestones: milestones != null,
-    head: [
-      (l10n.projectsKindProject, shown.project.title),
-      (l10n.projectsColPeriod, projectWorkPeriodText(l10n, format, report.filter.period)),
-      for (final choice in choices)
-        if (choice.chosen case final chosen?) (choice.label, choice.values[chosen] ?? chosen),
-      (l10n.projectWorkBasis, l10n.projectWorkByDay),
-    ],
-    words: ProjectWorkCsvWords(
-      titleOf: (column) => projectWorkColumnTitle(l10n, column),
-      kindOf: (e) => projectKindName(l10n, e.kind, given: e.kindName),
-      personOf: (e) => shown.people.nameOf(e.worker) ?? '',
-      supplierOf: (e) => shown.supplierOf(e) ?? '',
-      milestoneOf: (e) => milestones?[e.milestone] ?? '',
-      quantityOf: (e) => switch (e.quantity) {
-        final quantity? => projectQuantityText(l10n, format, quantity, e.unit),
-        null => '',
-      },
-      stateOf: (ProjectEntry e) => switch (e.state) {
-        final state? => projectEntryStateText(l10n, state),
-        null => '',
-      },
-    ),
-  );
-  final name = '${safeFileSlug(shown.project.title)}-${shown.today}.csv';
-  Future<void> deliver() async {
-    final delivery = await deliverFile(context, ref, bytes: bytes, fileName: name);
-    if (context.mounted) announceFileDelivery(context, delivery, retry: deliver);
-  }
+/// The export of a project's work list, started by a person on its page.
+class ProjectWorkExport {
+  const ProjectWorkExport(this.context, this.ref);
 
-  await deliver();
+  final BuildContext context;
+  final WidgetRef ref;
+
+  /// Saves [report], the work of [shown] a person sees, as a file. Its head names the project, what of [choices] narrows it
+  /// and what its days are; [milestones] are the names by their ids, null where the business has none.
+  Future<void> save({
+    required ProjectWorkReport report,
+    required ProjectShown shown,
+    required List<BoardFilterChoice<ProjectWorkFilter>> choices,
+    required Map<String, String>? milestones,
+  }) async {
+    final l10n = context.l10n, format = appFormatOf(context);
+    final bytes = projectWorkCsv(
+      report,
+      currency: format.currencyCode,
+      milestones: milestones != null,
+      head: [
+        (l10n.projectsKindProject, shown.project.title),
+        (l10n.projectsColPeriod, projectWorkPeriodText(l10n, format, report.filter.period)),
+        for (final choice in choices)
+          if (choice.chosen case final chosen?) (choice.label, choice.values[chosen] ?? chosen),
+        (l10n.projectWorkBasis, l10n.projectWorkByDay),
+      ],
+      words: ProjectWorkCsvWords(
+        titleOf: (column) => _columnTitle(l10n, column),
+        kindOf: (e) => projectKindName(l10n, e.kind, given: e.kindName),
+        personOf: (e) => shown.people.nameOf(e.worker) ?? '',
+        supplierOf: (e) => shown.supplierOf(e) ?? '',
+        milestoneOf: (e) => milestones?[e.milestone] ?? '',
+        quantityOf: (e) => switch (e.quantity) {
+          final quantity? => projectQuantityText(l10n, format, quantity, e.unit),
+          null => '',
+        },
+        stateOf: (ProjectEntry e) => switch (e.state) {
+          final state? => projectEntryStateText(l10n, state),
+          null => '',
+        },
+      ),
+    );
+    final name = '${safeFileSlug(shown.project.title)}-${shown.today}.csv';
+    Future<void> deliver() async {
+      final delivery = await deliverFile(context, ref, bytes: bytes, fileName: name);
+      if (context.mounted) announceFileDelivery(context, delivery, retry: deliver);
+    }
+
+    await deliver();
+  }
 }

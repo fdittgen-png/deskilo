@@ -67,6 +67,7 @@ class ProjectPeriodField extends ConsumerWidget {
         ),
         InputChip(
           key: const ValueKey('project-period-days'),
+          showCheckmark: false,
           avatar: const Icon(Icons.date_range_outlined),
           label: Text(projectWorkPeriodText(l10n, format, period)),
           onPressed: () => _pick(context, today),

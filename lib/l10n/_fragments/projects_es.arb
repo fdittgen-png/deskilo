@@ -206,10 +206,11 @@
   "projectWorkNet": "Ventas netas",
   "projectWorkCost": "Coste sin IVA",
   "projectWorkCostWithVat": "Coste con IVA",
-  "projectWorkMinutes": "Minutos",
+  "projectWorkMinutes": "Tiempo en minutos",
   "projectWorkPrice": "Precio sin IVA",
   "projectWorkLater": "Previsto para más tarde y no contado: {time}, {amount}",
   "projectWorkInvoiceSelected": "{count, plural, =0{Facturar la selección} one{Facturar la selección ({count})} other{Facturar la selección ({count})}}",
   "projectWorkNotOnInvoice": "Solo el tiempo y las ventas van en una factura.",
-  "projectWorkExport": "Exportar (CSV)"
+  "projectWorkExport": "Exportar (CSV)",
+  "projectWorkCounted": "{time} contadas, por día de trabajo"
 }

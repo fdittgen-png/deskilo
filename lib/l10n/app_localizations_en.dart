@@ -44268,6 +44268,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectWorkCostWithVat => 'Cost with VAT';
 
   @override
+  String projectWorkCounted(String time) {
+    return '$time counted, by work day';
+  }
+
+  @override
   String get projectWorkExport => 'Export (CSV)';
 
   @override
@@ -44311,7 +44316,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectWorkMilestoneGone => 'This milestone is no longer there.';
 
   @override
-  String get projectWorkMinutes => 'Minutes';
+  String get projectWorkMinutes => 'Time in minutes';
 
   @override
   String get projectWorkNet => 'Net sales';

@@ -87,6 +87,16 @@ void main() {
     expect(_rows(tester), ['s-1']);
   });
 
+  testWidgets('the days are chosen from the calendar, which is left again without a change', (tester) async {
+    await _open(tester, at: '$_work&from=2026-12-21&to=2026-12-27');
+    await tester.tap(_key('project-period-days'));
+    await settle(tester);
+    expect(find.byType(DateRangePickerDialog), findsOneWidget);
+    Navigator.of(tester.element(find.byType(DateRangePickerDialog))).pop();
+    await settle(tester);
+    expect(_rows(tester), ['t-1']);
+  });
+
   testWidgets('a phone has one button with the number of filters, and a sheet behind it', (tester) async {
     await _open(tester, at: '$_work&kind=time', width: 390);
     expect(_key('project-period-week'), findsNothing);

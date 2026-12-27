@@ -68106,6 +68106,12 @@ abstract class AppLocalizations {
   /// **'Cost with VAT'**
   String get projectWorkCostWithVat;
 
+  /// Over a member's own time: the hours of the entries shown that count for their projects. time is formatted with its unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} counted, by work day'**
+  String projectWorkCounted(String time);
+
   /// Saves the work shown as a file.
   ///
   /// In en, this message translates to:
@@ -68136,7 +68142,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Invoice selected} one{Invoice selected ({count})} other{Invoice selected ({count})}}'**
   String projectWorkInvoiceSelected(int count);
 
-  /// Under the totals of the work shown: what has a day after today.
+  /// Under the totals of the work shown: what has a day after today. time and amount are formatted with their units.
   ///
   /// In en, this message translates to:
   /// **'Planned for later and not counted: {time}, {amount}'**
@@ -68151,7 +68157,7 @@ abstract class AppLocalizations {
   /// A column of the exported work.
   ///
   /// In en, this message translates to:
-  /// **'Minutes'**
+  /// **'Time in minutes'**
   String get projectWorkMinutes;
 
   /// A total over the work shown, before VAT.

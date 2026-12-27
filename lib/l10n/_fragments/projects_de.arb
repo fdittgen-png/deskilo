@@ -206,10 +206,11 @@
   "projectWorkNet": "Umsatz netto",
   "projectWorkCost": "Kosten vor MwSt.",
   "projectWorkCostWithVat": "Kosten mit MwSt.",
-  "projectWorkMinutes": "Minuten",
+  "projectWorkMinutes": "Zeit in Minuten",
   "projectWorkPrice": "Preis vor MwSt.",
   "projectWorkLater": "Für später geplant und nicht mitgezählt: {time}, {amount}",
   "projectWorkInvoiceSelected": "{count, plural, =0{Auswahl abrechnen} one{Auswahl abrechnen ({count})} other{Auswahl abrechnen ({count})}}",
   "projectWorkNotOnInvoice": "Nur Zeiten und Verkäufe kommen auf eine Rechnung.",
-  "projectWorkExport": "Exportieren (CSV)"
+  "projectWorkExport": "Exportieren (CSV)",
+  "projectWorkCounted": "{time} gezählt, nach Arbeitstag"
 }

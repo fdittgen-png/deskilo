@@ -44699,6 +44699,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectWorkCostWithVat => 'Kosten mit MwSt.';
 
   @override
+  String projectWorkCounted(String time) {
+    return '$time gezählt, nach Arbeitstag';
+  }
+
+  @override
   String get projectWorkExport => 'Exportieren (CSV)';
 
   @override
@@ -44743,7 +44748,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diesen Meilenstein gibt es nicht mehr.';
 
   @override
-  String get projectWorkMinutes => 'Minuten';
+  String get projectWorkMinutes => 'Zeit in Minuten';
 
   @override
   String get projectWorkNet => 'Umsatz netto';

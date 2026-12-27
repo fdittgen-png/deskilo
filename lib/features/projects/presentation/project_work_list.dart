@@ -79,6 +79,7 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
     return (
       ticked: _ticked.contains(entry.id),
       reason: reason,
+      // recorder-key-exempt: the box of the entry carries the key
       onChanged: (on) => setState(() => on ? _ticked.add(entry.id) : _ticked.remove(entry.id)),
     );
   }
@@ -124,7 +125,12 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: AppSpacing.sm),
-        ProjectWorkFilters(filter: filter, choicesOf: choicesOf, onChanged: widget.onFilter),
+        ProjectWorkFilters(
+          key: const ValueKey('project-work-filters'),
+          filter: filter,
+          choicesOf: choicesOf,
+          onChanged: widget.onFilter,
+        ),
         ..._gone(filter, people, milestones?.titles),
         if (!report.recorded)
           empty
@@ -161,7 +167,7 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
         if (_ticked.contains(e.id) && e.invoiceable) e.id,
     };
     return [
-      ProjectWorkTotalsLine(totals: report.totals, seesCost: report.seesCost),
+      _TotalsLine(totals: report.totals, seesCost: report.seesCost),
       Wrap(
         spacing: AppSpacing.sm,
         children: [
@@ -177,7 +183,12 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
               icon: const Icon(Icons.download_outlined),
               label: Text(l10n.projectWorkExport),
               onPressed: () => unawaited(
-                exportProjectWork(context, ref, report: report, shown: shown, choices: choices, milestones: milestones),
+                ProjectWorkExport(context, ref).save(
+                  report: report,
+                  shown: shown,
+                  choices: choices,
+                  milestones: milestones,
+                ),
               ),
             ),
         ],
@@ -206,8 +217,8 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
 }
 
 /// What the rows shown come to, and by which day they are counted.
-class ProjectWorkTotalsLine extends StatelessWidget {
-  const ProjectWorkTotalsLine({super.key, required this.totals, required this.seesCost});
+class _TotalsLine extends StatelessWidget {
+  const _TotalsLine({required this.totals, required this.seesCost});
 
   final ProjectWorkTotals totals;
 
