@@ -7,7 +7,7 @@
   "leaseUseNoPlaces": "Il contratto non copre alcun luogo in questa settimana.",
   "leaseUseBookable": "Si può prenotare",
   "leaseUseNotBookable": "Non si può prenotare",
-  "leaseUseRooms": "{count, plural, one{Sala dei corsi: {names}} other{Sale dei corsi: {names}}}",
+  "leaseUseRooms": "{count, plural, one{{count} sala dei corsi: {names}} other{{count} sale dei corsi: {names}}}",
   "leaseUseUnused": "Non usato questa settimana",
   "leaseUseClasses": "{count, plural, one{{count} lezione} other{{count} lezioni}}",
   "leaseUseBookings": "{count, plural, one{{count} prenotazione} other{{count} prenotazioni}}",

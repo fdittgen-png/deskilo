@@ -39,7 +39,7 @@
   "@leaseUseNotBookable": {
     "description": "Nothing in the place can be booked"
   },
-  "leaseUseRooms": "{count, plural, one{Class room: {names}} other{Class rooms: {names}}}",
+  "leaseUseRooms": "{count, plural, one{{count} class room: {names}} other{{count} class rooms: {names}}}",
   "@leaseUseRooms": {
     "description": "The class rooms on a place, by name",
     "placeholders": {

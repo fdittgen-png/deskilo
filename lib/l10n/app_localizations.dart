@@ -49793,7 +49793,7 @@ abstract class AppLocalizations {
   /// The class rooms on a place, by name
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{Class room: {names}} other{Class rooms: {names}}}'**
+  /// **'{count, plural, one{{count} class room: {names}} other{{count} class rooms: {names}}}'**
   String leaseUseRooms(int count, String names);
 
   /// The button and the page that show how the places of a lease are used in a week

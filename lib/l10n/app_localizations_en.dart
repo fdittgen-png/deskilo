@@ -32589,8 +32589,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Class rooms: $names',
-      one: 'Class room: $names',
+      other: '$count class rooms: $names',
+      one: '$count class room: $names',
     );
     return '$_temp0';
   }

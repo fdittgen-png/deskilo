@@ -143,7 +143,7 @@ void main() {
     await _tap(tester, _key('lease-use-demo-lease-premises'));
     expect(leases.weeks, [_monday]);
     expect(find.textContaining('Yoga · Yoga hall'), findsOneWidget);
-    expect(find.text('Class room: Yoga hall'), findsOneWidget);
+    expect(find.text('1 class room: Yoga hall'), findsOneWidget);
     expect(find.textContaining('Table 4'), findsOneWidget);
     expect(find.text('59 more are not listed.'), findsOneWidget);
     expect(find.text('Unused this week'), findsOneWidget);
