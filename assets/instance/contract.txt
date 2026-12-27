@@ -8471,7 +8471,7 @@ routine public.take_on_answer(p_batch uuid) -> jsonb | function | definer | vola
 routine public.take_on_any_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:58bf70d7495e
 routine public.take_on_apply_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:589c5613229b
 routine public.take_on_batch_held(p_workspace uuid, p_batch uuid, p_alone boolean) -> take_on_batches | function | definer | volatile | exec:service_role | body:05a62d4497fd
-routine public.take_on_batch_read(p_workspace uuid, p_batch uuid) -> take_on_batches | function | definer | stable | exec:service_role | body:a18e11f2bff0
+routine public.take_on_batch_read(p_workspace uuid, p_batch uuid) -> take_on_batches | function | definer | stable | exec:service_role | body:309f202f1fdf
 routine public.take_on_bring_customer(p_row take_on_rows, p_member uuid) -> uuid | function | definer | volatile | exec:service_role | body:d32501972661
 routine public.take_on_bring_item(p_row take_on_rows, p_item uuid) -> uuid | function | definer | volatile | exec:service_role | body:7c6b1587fbeb
 routine public.take_on_check_v1(p_workspace uuid, p_batch uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0bd470641a11
@@ -8488,7 +8488,7 @@ routine public.take_on_hold(p_kind text, p_ids uuid[]) -> void | function | defi
 routine public.take_on_in_use(p_batch take_on_batches, p_rows uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d2cdf3b5fec7
 routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:f8170cd03f15
 routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:44a95a234e36
-routine public.take_on_lines_v1(p_workspace uuid, p_batch uuid, p_filter text, p_after integer, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:02c42967742b
+routine public.take_on_lines_v1(p_workspace uuid, p_batch uuid, p_filter text, p_after integer, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d14685635a23
 routine public.take_on_marked_lines(p_batch uuid) -> SETOF integer | function | definer | stable | exec:service_role | body:bd8187389c18
 routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:a8367255d542
 routine public.take_on_money_digits(p_workspace uuid) -> integer | function | definer | stable | exec:service_role | body:f55f3507480d

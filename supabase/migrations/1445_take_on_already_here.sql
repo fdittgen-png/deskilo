@@ -459,6 +459,7 @@ returns public.take_on_batches language plpgsql stable security definer set sear
 declare
   b public.take_on_batches;
 begin
+  perform public.take_on_any_guard(p_workspace);
   select * into b from public.take_on_batches where id = p_batch and workspace_id = p_workspace;
   if b.id is null or not public.take_on_may(p_workspace, b.kind) then
     perform public.refuse('DKG11', '{"field": "batch", "reason": "unknown"}'::jsonb, 'this file is not known here');
@@ -468,7 +469,7 @@ end;
 $fn$;
 revoke execute on function public.take_on_batch_read(uuid, uuid) from public, anon, authenticated;
 comment on function public.take_on_batch_read(uuid, uuid) is
-  'A file for whoever may bring such a file; for everybody else it is unknown, as one that does not exist.';
+  'A file for whoever may bring such a file; for whoever brings files of another kind it is unknown, as one that does not exist.';
 
 create function public.take_on_lines_v1(p_workspace uuid, p_batch uuid, p_filter text default 'all', p_after integer default 0,
                                         p_limit integer default 100)

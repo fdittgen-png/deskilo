@@ -9,6 +9,7 @@ AS $function$
 declare
   b public.take_on_batches;
 begin
+  perform public.take_on_any_guard(p_workspace);
   select * into b from public.take_on_batches where id = p_batch and workspace_id = p_workspace;
   if b.id is null or not public.take_on_may(p_workspace, b.kind) then
     perform public.refuse('DKG11', '{"field": "batch", "reason": "unknown"}'::jsonb, 'this file is not known here');

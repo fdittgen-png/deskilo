@@ -2,7 +2,7 @@
 -- A file that is taken over marks the lines of people and companies who are here already, by the rules of the forms (1445): what is
 -- marked, what one reader alone is told, and that a line says nothing at all of a record its reader does not see.
 begin;
-select plan(56);
+select plan(57);
 
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text; j jsonb;
@@ -150,7 +150,9 @@ select is(pg_temp.run_as(1, format('select public.take_on_remarked_v1(%L, %L)::t
 -- ── the ways in ──
 select is(pg_temp.run_as(1, 'select count(*)::text from public.take_on_row_remarks'), 'ERR 42501', 'no client reads what one reader is told');
 select is(pg_temp.run_as(4, format('select public.take_on_lines_v1(%L, %L)::text', pg_temp.u(101), (select file from brought where what = 'vat'))),
-  'ERR DKG11 batch/unknown', 'who may not bring such a file does not know it');
+  'ERR DKN01', 'who may bring no file at all is told so before a file is said to be unknown');
+select is(pg_temp.run_as(3, format('select public.take_on_lines_v1(%L, %L)::text', pg_temp.u(101), (select file from brought where what = 'vat'))),
+  'ERR DKG11 batch/unknown', 'who brings files of another kind does not know this one');
 select is(pg_temp.run_as(2, format('select public.take_on_lines_v1(%L, %L, ''odd'')::text', pg_temp.u(101), (select file from brought where what = 'vat'))),
   'ERR DKG11 filter/unknown', 'an unknown choice of lines is refused');
 select is((select count(*) from unnest(array['authenticated', 'anon']) w where has_function_privilege(w, 'public.same_person_hits(uuid,jsonb,text,uuid,jsonb,uuid[])', 'execute')),
