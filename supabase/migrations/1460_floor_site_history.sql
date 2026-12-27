@@ -578,8 +578,9 @@ end;
 $fn$;
 revoke execute on function public.lease_places_check(public.premises_leases, date) from public, anon, authenticated;
 
--- Refuses the new sites of floors that bring a place under two leases on any day from p_from on.
-create function public.lease_floors_check(p_workspace_id uuid, p_levels uuid[], p_from date)
+-- Refuses the new sites of floors that bring a place under two leases on any day from p_from on; without a day, on any day of
+-- the leases that run.
+create function public.lease_floors_check(p_workspace_id uuid, p_levels uuid[], p_from date default null)
 returns void language plpgsql security definer set search_path = 'public' as $fn$
 declare l public.premises_leases;
 begin

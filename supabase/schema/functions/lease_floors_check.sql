@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.lease_floors_check(p_workspace_id uuid, p_levels uuid[], p_from date)
+CREATE OR REPLACE FUNCTION public.lease_floors_check(p_workspace_id uuid, p_levels uuid[], p_from date DEFAULT NULL::date)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER

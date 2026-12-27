@@ -6598,7 +6598,7 @@ routine public.lease_change_apply() -> trigger | function | definer | volatile |
 routine public.lease_days_covered(p_lease premises_leases, p_ids uuid[]) -> datemultirange | function | definer | stable | exec:service_role | body:c78614e43521
 routine public.lease_first_amount_save(p_lease premises_leases, p_payload jsonb) -> premises_leases | function | definer | volatile | exec:service_role | body:41fdee32903f
 routine public.lease_floor_moved() -> trigger | function | definer | volatile | exec:service_role | body:701d23b2b98a
-routine public.lease_floors_check(p_workspace_id uuid, p_levels uuid[], p_from date) -> void | function | definer | volatile | exec:service_role | body:601894f9a3a3
+routine public.lease_floors_check(p_workspace_id uuid, p_levels uuid[], p_from date) -> void | function | definer | volatile | exec:service_role | body:971b6eb9c745
 routine public.lease_left_json(p_lease premises_leases, p_before jsonb) -> jsonb | function | definer | stable | exec:service_role | body:d75700cc45a6
 routine public.lease_notice_held(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:1b2c22dfe859
 routine public.lease_place_bookable(p_workspace_id uuid, p_id uuid) -> boolean | function | definer | stable | exec:service_role | body:f63899938a1a
