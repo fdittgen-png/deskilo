@@ -3296,6 +3296,7 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 - Dopo la disdetta, gli importi programmati si fermano al giorno in cui il contratto termina. Le scadenze già presentate restano.
 - Un conguaglio detrae gli anticipi pagati nel periodo: un saldo è dovuto nel giorno scelto, un'eccedenza è registrata come credito. Un periodo si conguaglia una sola volta.
 - Registrare il contratto richiede **Registrare il contratto di locazione**; lo spazio deve avere attivato **Contratto di locazione dei locali**.
+- **Ripartizione dell'affitto**, su un contratto in corso, dice quale regola divide l'affitto fra le sue sale, o che nessuna lo fa, che due regole lo reclamano o che è la fattura stessa a indicare il posto. Si legge dall'ultima fattura approvata collegata all'affitto. Tocchi la riga per aprire la regola, se può modificare le regole. Vede la riga se può leggere il contratto e le cifre dei costi. Altro nella [guida del titolare](help:user.invoicing.bi-costs).
 
 **Vedi anche:** [Le scadenze del canone e le fatture che le coprono](help:user.money.purchases.commitments) · [Saldi dei fornitori](help:user.money.suppliers.balance)
 
@@ -9689,6 +9690,8 @@ Vuole il lato acquisti dell'analisi: ciò che lo spazio ha speso, deve ancora e 
 
 **Da sapere**
 
+- Una regola può indicare un'intera **sede**, non solo un piano, una sala, un tavolo o un posto. La quota della sede va alle sue sale in parti uguali, al centesimo; una sala che ha anche un proprio peso riceve entrambe. Un piano che non indica alcuna sede conta per la sede predefinita. Per dividere diversamente l'affitto di un edificio, per esempio in base alla superficie, tolga la sede dalla regola e dia un peso a ogni sala.
+- Una sede senza sale tiene la sua quota. Nelle righe dietro gli importi si trova sotto la sede, con la regola che l'ha lasciata lì. Le sale di una sede sono quelle della pianta di oggi, anche per i mesi passati.
 - Le cifre dicono che cosa contano. **Fatturato meno costi operativi registrati** non è un utile: non contiene ammortamenti né stipendi, e delle spese bancarie solo quelle registrate. **Pagato (registrato)** sono pagamenti registrati, non un saldo bancario riconciliato. Sotto, la scheda dice quanto ne ha confermato la banca: la parte di quei pagamenti che le righe bancarie importate riportano, contata nel mese in cui ogni pagamento è stato dichiarato, anche se la banca l'ha registrato più tardi. Un pagamento tornato indietro non è confermato.
 - Gli ammortamenti sono noti solo se i valori contabili confermati dal Suo commercialista coprono esattamente i mesi scelti; altrimenti sono sconosciuti, mai 0.
 - Un costo che nessuna regola ripartisce resta non attribuito, mai diviso in parti uguali. La ripartizione è un'analisi: nessun membro viene fatturato e nessun documento cambia.

@@ -12,13 +12,13 @@ declare
 begin
   perform public.lease_actor(p_workspace_id, false);
   if public.mcp_is_delegated() or not public.kpi_readable(p_workspace_id, 'finance.cost_allocation') then
-    raise exception 'not allowed to read what spreads the rent' using errcode = '42501';
+    perform public.refuse('DKN01', '{"reason": "right"}'::jsonb, 'not allowed to read what spreads the rent');
   end if;
   if not public.feature_effective(p_workspace_id, 'purchaseAnalytics') then
-    raise exception 'the purchase figures are not enabled for this workspace' using errcode = '42501';
+    perform public.refuse('DKN01', null, 'the purchase figures are not enabled for this workspace');
   end if;
   if not exists (select 1 from public.premises_leases l where l.id = p_lease_id and l.workspace_id = p_workspace_id) then
-    raise exception 'unknown lease' using errcode = '22023';
+    perform public.refuse('DKG11', '{"field": "lease", "reason": "unknown"}'::jsonb, 'unknown lease');
   end if;
 
   select d.id, coalesce(d.original_date, d.received_on) as billed_on, d.category into v_bill

@@ -3296,6 +3296,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 - Nach der Kündigung enden die geplanten Beträge am Vertragsende. Bereits vorgelegte Fälligkeiten bleiben erhalten.
 - Eine Abrechnung zieht die im Zeitraum gezahlten Vorauszahlungen ab: Ein Saldo ist am gewählten Tag fällig, ein Überschuss wird als Gutschrift erfasst. Ein Zeitraum wird nur einmal abgerechnet.
 - Den Vertrag zu erfassen braucht **Mietvertrag der Räume erfassen**; der Raum muss **Mietvertrag der Räume** eingeschaltet haben.
+- **Verteilung der Miete** bei einem laufenden Mietvertrag sagt, welche Regel die Miete auf Ihre Räume aufteilt, oder dass es keine tut, dass zwei Regeln sie beanspruchen oder dass die Rechnung selbst den Platz nennt. Das wird aus der neuesten genehmigten Rechnung gelesen, die mit der Miete verknüpft ist. Tippen Sie darauf, um die Regel zu öffnen, wenn Sie Regeln ändern dürfen. Sie sehen die Zeile, wenn Sie den Mietvertrag und die Kostenzahlen lesen dürfen. Mehr im [Leitfaden für Inhaber](help:user.invoicing.bi-costs).
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments) · [Lieferantensalden](help:user.money.suppliers.balance)
 
@@ -9689,6 +9690,8 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 
 **Gut zu wissen**
 
+- Eine Regel kann einen ganzen **Standort** nennen, nicht nur eine Etage, einen Raum, einen Tisch oder einen Platz. Der Anteil des Standorts geht zu gleichen Teilen an seine Räume, auf den Cent genau; ein Raum mit eigenem Gewicht bekommt beides. Eine Etage ohne Standort zählt zum Hauptstandort. Um die Miete eines Gebäudes anders aufzuteilen, etwa nach Fläche, nehmen Sie den Standort aus der Regel und geben Sie jedem Raum sein eigenes Gewicht.
+- Ein Standort ohne Raum behält seinen Anteil. In den Zeilen hinter den Beträgen steht er unter dem Standort, mit der Regel, die ihn dort gelassen hat. Die Räume eines Standorts sind die des heutigen Plans, auch für frühere Monate.
 - Die Zahlen sagen, was sie zählen. **Fakturiert abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen und Löhne fehlen, und von den Bankgebühren zählen nur die erfassten. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand. Darunter sagt die Karte, wie viel davon die Bank bestätigt hat: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.
 - Abschreibungen sind nur bekannt, wenn bestätigte Buchwerte Ihrer Steuerberatung genau die gewählten Monate abdecken; sonst unbekannt, nie 0.
 - Kosten, die keine Regel verteilt, bleiben unverteilt, nie gleichmäßig geteilt. Die Verteilung ist eine Analyse: Kein Mitglied wird belastet und kein Beleg ändert sich.

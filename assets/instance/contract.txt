@@ -6589,7 +6589,7 @@ routine public.lease_places_meet(p_workspace_id uuid, p_kinds text[], p_ids uuid
 routine public.lease_places_save(p_lease premises_leases, p_payload jsonb, p_start date, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:d0487961a70b
 routine public.lease_places_standing(p_workspace_id uuid, p_kinds text[], p_ids uuid[], p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(place_id uuid, inner_ids uuid[], what text, what_id uuid, item jsonb, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:service_role | body:a45073632211
 routine public.lease_places_use_v1(p_workspace_id uuid, p_lease_id uuid, p_on date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:103ba1907bab
-routine public.lease_rent_spread_v1(p_workspace_id uuid, p_lease_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:967c4ba43700
+routine public.lease_rent_spread_v1(p_workspace_id uuid, p_lease_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:36b03ff984b6
 routine public.lease_settlements_guard() -> trigger | function | invoker | volatile | exec:service_role | body:e867aaafd40c
 routine public.lease_terms_guard() -> trigger | function | invoker | volatile | exec:service_role | body:baa7e1bb94af
 routine public.leave_account_group(p_group uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:ec452b395726

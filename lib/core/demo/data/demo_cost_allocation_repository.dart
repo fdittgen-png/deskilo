@@ -62,6 +62,26 @@ typedef _Shared = ({
   bool conflict,
 });
 
+/// [shares] with the part of each site on its offices in equal parts, the units left one by one from the first office on.
+/// A site without an office keeps its part; an office that takes from two weights is one share with the sum.
+List<AllocationShare> _landed(
+  List<AllocationShare> shares,
+  List<String> Function(String siteId) officesOf,
+) {
+  final landed = <(String, String), int>{};
+  void add(String kind, String id, int minor) => landed[(kind, id)] = (landed[(kind, id)] ?? 0) + minor;
+  for (final s in shares) {
+    final offices = s.resourceKind == 'site' ? officesOf(s.resourceId) : const <String>[];
+    if (offices.isEmpty) add(s.resourceKind, s.resourceId, s.minor);
+    final part = s.minor.abs();
+    for (final (i, id) in offices.indexed) {
+      add('office', id, s.minor.sign * (part ~/ offices.length + (i < part % offices.length ? 1 : 0)));
+    }
+  }
+  final keys = landed.keys.toList()..sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
+  return [for (final k in keys) AllocationShare(resourceKind: k.$1, resourceId: k.$2, minor: landed[k]!)];
+}
+
 class DemoCostAllocationRepository implements CostAllocationRepository {
   DemoCostAllocationRepository({
     required this.purchases,
@@ -227,7 +247,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         continue;
       }
       // the places that receive something in the end
-      final positive = demoLandedShares([
+      final positive = _landed([
         for (final w in x.rule!.weights)
           if (w.weight > 0) AllocationShare(resourceKind: w.resourceKind, resourceId: w.resourceId, minor: 0),
       ], _officesOf).length;
@@ -426,7 +446,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         line: line,
         outcome: AllocationOutcome.rule,
         rule: rule,
-        shares: demoLandedShares(shares ?? const [], _officesOf),
+        shares: _landed(shares ?? const [], _officesOf),
         conflict: false,
       );
     }
@@ -483,7 +503,8 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
   @override
   Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId) async {
     final bills = await rentBillsOf?.call(workspaceId, leaseId) ?? const <String>{};
-    final (all, _) = _lines(await demoPurchaseDocuments(purchases, workspaceId), _currency(workspaceId), '0000-01', '9999-12');
+    final documents = await demoPurchaseDocuments(purchases, workspaceId);
+    final (all, _) = _lines(documents, _currency(workspaceId), '0000-01', '9999-12');
     final linked = [
       for (final l in all)
         if (bills.contains(l.purchaseId)) l,
@@ -492,13 +513,16 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     final newest = linked.first;
     final ways = <(RentSpreadState, AllocationRule?)>{
       for (final x in linked.where((l) => l.purchaseId == newest.purchaseId).map(_share))
-        switch (x) {
-          (conflict: true, line: _, outcome: _, rule: _, shares: _) => (RentSpreadState.conflict, null),
-          (outcome: AllocationOutcome.placed, line: _, rule: _, shares: _, conflict: _) => (RentSpreadState.placed, null),
-          (outcome: AllocationOutcome.site, line: _, rule: _, shares: _, conflict: _) => (RentSpreadState.site, null),
-          (rule: final rule?, shares: [_, ...], line: _, outcome: _, conflict: _) => (RentSpreadState.rule, rule),
-          _ => (RentSpreadState.none, null),
-        },
+        if (x.conflict)
+          (RentSpreadState.conflict, null)
+        else if (x.outcome == AllocationOutcome.placed)
+          (RentSpreadState.placed, null)
+        else if (x.outcome == AllocationOutcome.site)
+          (RentSpreadState.site, null)
+        else if (x.rule != null && x.shares.isNotEmpty)
+          (RentSpreadState.rule, x.rule)
+        else
+          (RentSpreadState.none, null),
     };
     final (state, rule) = ways.length == 1 ? ways.single : (RentSpreadState.mixed, null);
     return LeaseRentSpread(

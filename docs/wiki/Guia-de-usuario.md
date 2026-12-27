@@ -3445,6 +3445,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 - Tras el preaviso, los importes programados se detienen el día en que termina el contrato. Los vencimientos ya presentados se conservan.
 - Una liquidación descuenta los anticipos pagados en el período: un saldo se debe el día elegido, un excedente se registra como crédito. Un período se liquida una sola vez.
 - Registrar el contrato requiere **Registrar el contrato de alquiler**; el espacio debe tener activado **Contrato de alquiler del local**.
+- **Reparto del alquiler**, en un contrato en curso, dice qué regla reparte el alquiler entre sus salas, o que ninguna lo hace, que dos reglas lo reclaman o que la propia factura nombra el lugar. Se lee en la última factura aprobada vinculada al alquiler. Toque la línea para abrir la regla, si puede cambiar reglas. Ve la línea si puede leer el contrato y las cifras de costes. Más en la [guía del propietario](#costes-vencimientos-y-costes-compartidos-en-el-análisis).
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](#los-vencimientos-de-renta-y-las-facturas-que-los-cubren) · [Saldos de proveedores](#saldos-de-proveedores)
 
@@ -10206,6 +10207,8 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 
 **Conviene saber**
 
+- Una regla puede nombrar una **sede** entera, no solo una planta, una sala, una mesa o un puesto. La parte de la sede va a sus salas a partes iguales, al céntimo; una sala que además tiene su propio peso recibe las dos. Una planta que no nombra ninguna sede cuenta para la sede predeterminada. Para repartir de otro modo el alquiler de un edificio, por ejemplo por superficie, quite la sede de la regla y dé un peso a cada sala.
+- Una sede sin ninguna sala conserva su parte. En las líneas detrás de los importes figura bajo la sede, con la regla que la dejó ahí. Las salas de una sede son las del plano de hoy, también para los meses anteriores.
 - Las cifras dicen lo que cuentan. **Facturado menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones ni nóminas, y de las comisiones bancarias solo las que registró. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado. Debajo, la tarjeta dice cuánto confirmó el banco: la parte de esos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró cada pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.
 - La amortización solo se conoce si los valores contables confirmados por su asesor cubren exactamente los meses elegidos; si no, es desconocida, nunca 0.
 - Un coste que ninguna regla reparte queda sin asignar, nunca dividido a partes iguales. El reparto es un análisis: no se factura a ningún miembro ni cambia ningún documento.
