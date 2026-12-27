@@ -17,5 +17,9 @@
   "orderBelowDeposits": "Le nouveau total est inférieur de {amount} aux factures d'acompte de cette commande. Annulez d'abord l'une d'elles par un avoir, puis confirmez la modification.",
   "orderDepositCompleteCustomer": "Compléter le client",
   "orderDepositCompleteBusiness": "Compléter les informations de l'entreprise",
-  "orderDepositNotMade": "La facture d'acompte n'a pas été établie."
+  "orderDepositNotMade": "La facture d'acompte n'a pas été établie.",
+  "orderDepositPaymentWaits": "Un paiement de la facture d'acompte {number} de cette commande attend sa confirmation. Rien d'autre n'est enregistré d'ici là.",
+  "orderPaymentUnreached": "La réponse n'est pas revenue : on ne sait pas si le paiement a été enregistré. Appuyez de nouveau sur le bouton sans rien changer : le même paiement n'est jamais enregistré deux fois. Ou revenez à la commande pour voir où elle en est.",
+  "orderPaymentAlreadySent": "La réponse au premier paiement envoyé s'est perdue, et il est peut-être déjà enregistré. Rien de plus n'a été enregistré maintenant. Revenez à la commande et regardez ses paiements avant d'en enregistrer un autre.",
+  "orderPaymentBack": "Revenir à la commande"
 }

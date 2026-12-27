@@ -14,7 +14,13 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_providers.dart';
+
+/// Whose order it is.
+const OrderDepositCustomer _customer = (workspaceId: 'w', id: 'c-1', name: 'Atelier Lumi');
 
 final _en = AppLocalizationsEn();
 const _format = AppFormat(locale: 'en', currencyCode: 'EUR');
@@ -43,10 +49,13 @@ OrderPayment _read(Map<String, Object?> json) => OrderPayment.fromJson(JsonReade
 
 /// Shows what [answer] says, as the form does under its amount.
 Future<void> _show(WidgetTester tester, OrderPaymentDepositAnswer answer) => tester.pumpWidget(
-  MaterialApp(
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    home: Scaffold(body: ListenableBuilder(listenable: answer, builder: (context, _) => answer.view(context))),
+  ProviderScope(
+    overrides: standardTestOverrides(),
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: ListenableBuilder(listenable: answer, builder: (context, _) => answer.view(context))),
+    ),
   ),
 );
 
@@ -93,7 +102,7 @@ void main() {
 
   testWidgets('the form asks once the amount rests, and an old answer never stands beside a new amount', (tester) async {
     final asked = <int, Completer<CommandOutcome<PaymentDeposit>>>{};
-    final answer = OrderPaymentDepositAnswer(customerId: 'c-1', ask: (minor) => (asked[minor] = Completer()).future);
+    final answer = OrderPaymentDepositAnswer(customer: _customer, ask: (minor) => (asked[minor] = Completer()).future);
     addTearDown(answer.dispose);
     await _show(tester, answer);
     answer.amountChanged(30000);
@@ -122,7 +131,7 @@ void main() {
 
   testWidgets('what is missing is named with its way, and the payment can be recorded', (tester) async {
     final answer = OrderPaymentDepositAnswer(
-      customerId: 'c-1',
+      customer: _customer,
       ask: (_) async => const CommandDone(PaymentDeposit(PaymentDepositState.missing, missing: ['buyer_address'])),
     );
     addTearDown(answer.dispose);
@@ -138,7 +147,7 @@ void main() {
   testWidgets('an unread answer holds the payment up until it is read; a changed VAT is said beside the new one', (tester) async {
     var reads = 0;
     final answer = OrderPaymentDepositAnswer(
-      customerId: 'c-1',
+      customer: _customer,
       ask: (_) async => ++reads == 1
           ? CommandUnreached(appFailureFrom(TimeoutException('no answer')))
           : CommandDone(PaymentDeposit(PaymentDepositState.made, vatMinor: reads)),

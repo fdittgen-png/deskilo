@@ -53259,6 +53259,16 @@
   "@orderDepositPaymentHint": {
     "description": "Above the form of an order payment that makes a deposit invoice"
   },
+  "orderDepositPaymentWaits": "A payment on the deposit invoice {number} of this order waits for its confirmation. Nothing more is recorded until then.",
+  "@orderDepositPaymentWaits": {
+    "description": "On the page of an order: the money of its unpaid deposit invoice was recorded and is not confirmed yet; the number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "2026-014"
+      }
+    }
+  },
   "orderDepositUnpaidNamed": "The deposit invoice {number} of this order is not paid: {amount} is open. The payment is recorded on that invoice.",
   "@orderDepositUnpaidNamed": {
     "description": "An unpaid deposit invoice of the order: its money is recorded there; the number is a reference, the amount arrives formatted",
@@ -53586,6 +53596,14 @@
       }
     }
   },
+  "orderPaymentAlreadySent": "The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.",
+  "@orderPaymentAlreadySent": {
+    "description": "In the form of an order payment: an earlier payment sent from this form may be recorded, this changed one was not"
+  },
+  "orderPaymentBack": "Back to the order",
+  "@orderPaymentBack": {
+    "description": "Button in the form of an order payment: closes it and shows the order again"
+  },
   "orderPaymentMethodFact": "the payment method, which is one of the methods of the list",
   "@orderPaymentMethodFact": {
     "description": "what an order refused for its payment method lacks, inside the sentence that says the order is not complete"
@@ -53619,6 +53637,10 @@
         "type": "String"
       }
     }
+  },
+  "orderPaymentUnreached": "The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.",
+  "@orderPaymentUnreached": {
+    "description": "In the form of an order payment: no answer came, the same press sends the same payment"
   },
   "orderPaymentVoid": "Invoice cancelled",
   "@orderPaymentVoid": {

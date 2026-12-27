@@ -46,6 +46,9 @@ abstract class PaymentAnswer extends ChangeNotifier {
   Widget view(BuildContext context);
 }
 
+/// A button that closes the form, and the answers it is offered after.
+typedef LeavePayment = ({String label, bool Function(CommandOutcome<Object?> outcome) offered});
+
 /// What a caller already knows of the payment, and how it is recorded: the sheet then names the customer instead of
 /// asking for them, and starts with the method and the amount.
 class RegisterPaymentFor {
@@ -58,6 +61,7 @@ class RegisterPaymentFor {
     this.instead,
     this.record,
     this.refusalText,
+    this.leave,
     this.answer,
   });
 
@@ -82,6 +86,10 @@ class RegisterPaymentFor {
 
   /// The words for a payment [record] did not record; null for none of its own.
   final String? Function(CommandOutcome<Object?> outcome)? refusalText;
+
+  /// The way out below [refusalText] for an answer that is [LeavePayment.offered] one: the form closes and nothing more is
+  /// sent from it. Null offers none.
+  final LeavePayment? leave;
 
   /// What is said under the amount; the sheet disposes it. Null says nothing and holds nothing up.
   final PaymentAnswer? answer;
@@ -136,6 +144,9 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
 
   /// Why the caller's command did not record the payment.
   String? _refused;
+
+  /// Whether the way out of the form is offered below [_refused].
+  bool _mayLeave = false;
 
   bool _listening = false;
 
@@ -195,6 +206,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     // who confirms it is said before the answer comes: the lists may be read again by then
     final done = _doneText(l10n, memberId);
     String? refused;
+    var mayLeave = false;
     // The month a payment belongs to is the decision, and it lives in
     // application/record_payment.dart — not in this widget (#1449).
     final payments = ref.read(paymentsProvider);
@@ -219,6 +231,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                 paidOn: paidOn,
               );
         refused = widget.target?.refusalText?.call(outcome);
+        mayLeave = widget.target?.leave?.offered(outcome) ?? false;
         if (refused == null) valueOrThrow(outcome);
       },
     );
@@ -226,6 +239,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     setState(() {
       _busy = false;
       _refused = refused;
+      _mayLeave = mayLeave;
     });
     if (!ok || refused != null) return;
     ref.invalidate(eventsProvider);
@@ -384,6 +398,15 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                         words,
                         key: const ValueKey('register-payment-refused'),
                         style: TextStyle(color: Theme.of(context).colorScheme.error),
+                      ),
+                    ),
+                  if (target?.leave case final leave? when _refused != null && _mayLeave)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        key: const ValueKey('register-payment-leave'),
+                        onPressed: _busy ? null : () => Navigator.of(context).pop(false),
+                        child: Text(leave.label),
                       ),
                     ),
                   const SizedBox(height: AppSpacing.lg),

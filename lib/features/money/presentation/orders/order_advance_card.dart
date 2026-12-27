@@ -11,7 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
@@ -19,6 +21,7 @@ import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/payment_claims.dart';
 import '../../providers/customer_order_providers.dart';
@@ -26,10 +29,10 @@ import '../../providers/money_providers.dart';
 import '../claim_refusal_text.dart';
 import '../invoicing/assign_payment_sheet.dart';
 import '../invoicing/invoice_payment_sheet.dart';
-import '../invoicing/invoicing_reads.dart' show paymentFormWaysProvider;
+import '../invoicing/invoicing_reads.dart' show invoicingReceivablesProvider, paymentFormWaysProvider;
 import '../quotes/quote_deposit_sheet.dart';
 import '../widgets/register_payment_sheet.dart';
-import 'order_deposits_card.dart' show orderDepositTables;
+import 'order_deposits_card.dart' show depositPaymentWaits, orderDepositTables;
 import 'order_payment_deposit.dart';
 import 'order_text.dart';
 
@@ -62,8 +65,8 @@ class OrderAdvanceCard extends ConsumerWidget {
   /// Records the payment on the deposit invoice that waits for its money: a second document for it never comes about.
   Future<void> _recordOnDeposit(BuildContext context, WidgetRef ref, OrderDeposit deposit) async {
     final invoice = ref.read(shownInvoicesProvider).settled?.where((i) => i.id == deposit.invoiceId).firstOrNull;
-    // the invoices are not read yet: the invoice's own page records the payment as well
-    if (invoice == null) return context.go(Routes.invoice(deposit.invoiceId));
+    // not read whether a payment waits already: the invoice's own page says so, and records the payment as well
+    if (invoice == null || ref.read(invoicingReceivablesProvider) == null) return context.go(Routes.invoice(deposit.invoiceId));
     final saved = SavedTables(ref, orderDepositTables);
     await InvoicePaymentForm.open(context, ref, invoice);
     await saved.readAgain();
@@ -82,9 +85,11 @@ class OrderAdvanceCard extends ConsumerWidget {
     final answer = payment.deposits == null
         ? null
         : OrderPaymentDepositAnswer(
-            customerId: order.subjectId,
+            customer: (workspaceId: workspaceId, id: order.subjectId, name: customer),
             ask: (amountMinor) => commands.paymentDeposit(workspaceId, order.id, amountMinor: amountMinor),
           );
+    // a payment was sent and nobody knows whether it was recorded: the order is read again when the form closes
+    var unsure = false;
     final done = await showRegisterPaymentSheet(
       context,
       ref,
@@ -112,22 +117,33 @@ class OrderAdvanceCard extends ConsumerWidget {
           if (outcome case CommandRefused(refusal: Refusal(cause: OrderRefusal(kind: OrderRefusalKind.depositVatChanged)))) {
             answer?.askAgain(vatChanged: true);
           }
+          unsure = unsure || _mayBeRecorded(outcome);
           return outcome;
         },
         refusalText: (outcome) => switch (outcome) {
           CommandDone() => null,
           CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) =>
             orderRefusalText(l10n, refusal, format: format),
+          CommandRefused(refusal: Refusal(code: DkCode.dkc15)) => l10n.orderPaymentAlreadySent,
           CommandRefused(:final refusal) => switch (ClaimRefusal.of(refusal.code)) {
             final reason? => claimRefusalText(l10n, reason),
-            null => l10n.orderUnreached,
+            null => l10n.orderPaymentUnreached,
           },
-          _ => l10n.orderUnreached,
+          _ => l10n.orderPaymentUnreached,
         },
+        leave: (label: l10n.orderPaymentBack, offered: _mayBeRecorded),
       ),
     );
-    if (done && context.mounted) _readAgain(ref);
+    if ((done || unsure) && context.mounted) _readAgain(ref);
   }
+
+  /// Whether a payment of this form may be recorded although [outcome] does not say so: its answer was lost, now or before
+  /// something was changed in the form.
+  static bool _mayBeRecorded(CommandOutcome<Object?> outcome) => switch (outcome) {
+    CommandDone() => false,
+    CommandRefused(:final refusal) => refusal.code == DkCode.dkc15,
+    _ => true,
+  };
 
   Future<void> _assign(BuildContext context, WidgetRef ref, OrderAdvance advance) async {
     await showAssignPayment(
@@ -138,6 +154,28 @@ class OrderAdvanceCard extends ConsumerWidget {
       currency: appFormatOf(context).currencyCode,
     );
     if (context.mounted) _readAgain(ref);
+  }
+
+  /// What came in, what waits for its confirmation, and the [unpaid] deposit the next payment belongs to; it [waits] when
+  /// that payment is recorded already.
+  List<Widget> _said(AppLocalizations l10n, AppFormat format, {required OrderDeposit? unpaid, required bool waits}) {
+    final payment = order.payment;
+    final pending = payment.advancePendingMinor > 0;
+    return [
+      if (payment.advanceMinor > 0)
+        Text(l10n.orderAdvanceReceived(format.money(payment.advanceMinor)), key: const ValueKey('order-advance')),
+      if (pending)
+        Text(l10n.orderAdvancePending(format.money(payment.advancePendingMinor)), key: const ValueKey('order-advance-pending')),
+      if (pending && (payment.deposits?.applies ?? false))
+        Text(l10n.orderDepositWhenConfirmed, key: const ValueKey('order-deposit-when-confirmed')),
+      if (unpaid != null && waits)
+        Text(l10n.orderDepositPaymentWaits(unpaid.number), key: const ValueKey('order-deposit-waits')),
+      if (unpaid != null && !waits)
+        Text(
+          l10n.orderDepositUnpaidNamed(unpaid.number, format.money(unpaid.dueMinor)),
+          key: const ValueKey('order-deposit-unpaid'),
+        ),
+    ];
   }
 
   @override
@@ -152,6 +190,7 @@ class OrderAdvanceCard extends ConsumerWidget {
     final proposed = canIssue && order.invoice != null && payment.openMinor > 0 ? payment.advances : const <OrderAdvance>[];
     final mayAsk = records && orderOffersDeposit(ref, order);
     final unpaid = records ? payment.deposits?.unpaid : null;
+    final waits = unpaid != null && depositPaymentWaits(ref, unpaid);
     // read here, so that the form of the invoice's payment can propose what is due when it opens
     if (unpaid != null) {
       ref
@@ -168,27 +207,15 @@ class OrderAdvanceCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.sm,
           children: [
-            if (payment.advanceMinor > 0)
-              Text(l10n.orderAdvanceReceived(format.money(payment.advanceMinor)), key: const ValueKey('order-advance')),
-            if (payment.advancePendingMinor > 0)
-              Text(
-                l10n.orderAdvancePending(format.money(payment.advancePendingMinor)),
-                key: const ValueKey('order-advance-pending'),
-              ),
-            if (payment.advancePendingMinor > 0 && (payment.deposits?.applies ?? false))
-              Text(l10n.orderDepositWhenConfirmed, key: const ValueKey('order-deposit-when-confirmed')),
-            if (unpaid != null)
-              Text(
-                l10n.orderDepositUnpaidNamed(unpaid.number, format.money(unpaid.dueMinor)),
-                key: const ValueKey('order-deposit-unpaid'),
-              ),
+            ..._said(l10n, format, unpaid: unpaid, waits: waits),
             for (final advance in proposed)
               FilledButton(
                 key: ValueKey('order-assign-advance-${advance.paymentId}'),
                 onPressed: () => unawaited(_assign(context, ref, advance)),
                 child: Text(l10n.orderAssignAdvance(format.money(min(advance.leftMinor, payment.openMinor)))),
               ),
-            if (records)
+            // while a payment of the deposit waits, the same money is not asked for again
+            if (records && !waits)
               OutlinedButton(
                 key: const ValueKey('order-record-payment'),
                 onPressed: () => unawaited(

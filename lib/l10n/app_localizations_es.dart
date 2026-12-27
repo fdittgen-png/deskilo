@@ -40076,6 +40076,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una vez confirmado, el pago recibe su propia factura de anticipo. La factura final la descuenta.';
 
   @override
+  String orderDepositPaymentWaits(String number) {
+    return 'Un pago de la factura de anticipo $number de este pedido está a la espera de su confirmación. Hasta entonces no se registra nada más.';
+  }
+
+  @override
   String orderDepositUnpaidNamed(String number, String amount) {
     return 'La factura de anticipo $number de este pedido no está pagada: quedan $amount pendientes. El pago se registra en esa factura.';
   }
@@ -40298,6 +40303,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'La respuesta al primer pago enviado se perdió, y puede que ya esté registrado. Ahora no se ha registrado nada más. Vuelva al pedido y mire sus pagos antes de registrar otro.';
+
+  @override
+  String get orderPaymentBack => 'Volver al pedido';
+
+  @override
   String get orderPaymentMethodFact =>
       'la forma de pago, que es una de las formas de la lista';
 
@@ -40320,6 +40332,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String orderPaymentUnpaid(String amount) {
     return 'Sin pagar · $amount pendiente';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'La respuesta no llegó, así que no se sabe si el pago se registró. Pulse de nuevo el botón sin cambiar nada: el mismo pago nunca se registra dos veces. O vuelva al pedido para ver en qué punto está.';
 
   @override
   String get orderPaymentVoid => 'Factura anulada';

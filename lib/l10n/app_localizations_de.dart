@@ -40220,6 +40220,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sobald die Zahlung bestätigt ist, erhält sie eine eigene Anzahlungsrechnung. Die Schlussrechnung zieht sie ab.';
 
   @override
+  String orderDepositPaymentWaits(String number) {
+    return 'Eine Zahlung auf die Anzahlungsrechnung $number dieses Auftrags wartet auf ihre Bestätigung. Bis dahin wird nichts weiter erfasst.';
+  }
+
+  @override
   String orderDepositUnpaidNamed(String number, String amount) {
     return 'Die Anzahlungsrechnung $number dieses Auftrags ist nicht bezahlt: $amount sind offen. Die Zahlung wird bei dieser Rechnung erfasst.';
   }
@@ -40442,6 +40447,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'Die Antwort auf die zuerst gesendete Zahlung ging verloren, sie kann schon erfasst sein. Jetzt wurde nichts weiter erfasst. Gehen Sie zum Auftrag zurück und sehen Sie seine Zahlungen an, bevor Sie eine weitere erfassen.';
+
+  @override
+  String get orderPaymentBack => 'Zurück zum Auftrag';
+
+  @override
   String get orderPaymentMethodFact =>
       'die Zahlungsart, die eine der Zahlungsarten der Liste ist';
 
@@ -40464,6 +40476,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderPaymentUnpaid(String amount) {
     return 'Unbezahlt · $amount offen';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'Die Antwort kam nicht zurück, daher ist unklar, ob die Zahlung erfasst wurde. Drücken Sie noch einmal auf die Schaltfläche, ohne etwas zu ändern: Dieselbe Zahlung wird nie zweimal erfasst. Oder gehen Sie zum Auftrag zurück, um seinen Stand zu sehen.';
 
   @override
   String get orderPaymentVoid => 'Rechnung storniert';

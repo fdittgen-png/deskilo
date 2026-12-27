@@ -20,6 +20,7 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/money_providers.dart';
+import '../invoicing/invoicing_reads.dart' show invoicingReceivablesProvider;
 import '../quotes/quote_deposit_card.dart' show depositPaymentWords;
 import '../quotes/quote_deposit_hold.dart' show QuoteDepositHold, depositCreditOffered;
 import '../quotes/quote_text.dart' show quoteDate;
@@ -30,12 +31,21 @@ import 'order_text.dart';
 /// What a write that touches an order's deposits changes for the pages that show them.
 const orderDepositTables = ['customer_orders', 'customer_quote_deposits', 'customer_quotes', 'invoices'];
 
+/// Whether a payment on the invoice of [deposit] waits for its confirmation, read as the invoice's own page reads it; false
+/// while that is not read.
+bool depositPaymentWaits(WidgetRef ref, OrderDeposit deposit) =>
+    deposit.unpaid &&
+    (ref.watch(invoicingReceivablesProvider)?.any((r) => r.invoiceId == deposit.invoiceId && r.paymentWaits) ?? false);
+
 /// The deposits of [order]; nothing while it has none, or its server does not name them.
 class OrderDepositsCard extends ConsumerStatefulWidget {
-  const OrderDepositsCard({super.key, required this.order, required this.workspaceId, required this.canIssue});
+  const OrderDepositsCard({super.key, required this.order, required this.workspaceId, required this.customer, required this.canIssue});
 
   final CustomerOrder order;
   final String workspaceId;
+
+  /// The customer's name, empty while the customers are not read.
+  final String customer;
   final bool canIssue;
 
   @override
@@ -115,6 +125,8 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
     final told = widget.order.deposit;
     final paid = told != null && told.invoiceId == deposit.invoiceId
         ? depositPaymentWords(context, told)
+        : depositPaymentWaits(ref, deposit)
+        ? l10n.quoteDepositAwaiting
         : deposit.unpaid
         ? l10n.orderDepositOpen(format.money(deposit.dueMinor))
         : l10n.quoteDepositPaid;
@@ -159,7 +171,10 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
       children: [
         Text(l10n.orderDepositMissingFor(format.money(gap.amountMinor), standaloneMissingList(l10n, gap.missing))),
         if (widget.canIssue) ...[
-          OrderDepositWays(missing: gap.missing, customerId: widget.order.subjectId),
+          OrderDepositWays(
+            missing: gap.missing,
+            customer: (workspaceId: widget.workspaceId, id: widget.order.subjectId, name: widget.customer),
+          ),
           if (widget.order.payment.deposits?.applies ?? false)
             OutlinedButton(
               key: ValueKey('order-deposit-make-${gap.paymentId}'),

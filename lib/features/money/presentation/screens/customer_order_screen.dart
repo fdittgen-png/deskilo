@@ -432,6 +432,7 @@ class _Content extends ConsumerWidget {
           OrderDepositsCard(
             order: order,
             workspaceId: workspaceId,
+            customer: names[order.subjectId] ?? '',
             canIssue: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
           ),
           if (order.deposit case final deposit? when order.payment.deposits == null) ...[const SizedBox(height: AppSpacing.md), QuoteDepositCard(deposit: deposit, keys: 'order')],

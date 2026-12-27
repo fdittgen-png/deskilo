@@ -17,5 +17,9 @@
   "orderBelowDeposits": "Die neue Summe liegt {amount} unter den Anzahlungsrechnungen dieses Auftrags. Stornieren Sie zuerst eine davon mit einer Gutschrift und bestätigen Sie dann die Änderung.",
   "orderDepositCompleteCustomer": "Kundendaten ergänzen",
   "orderDepositCompleteBusiness": "Angaben des Unternehmens ergänzen",
-  "orderDepositNotMade": "Die Anzahlungsrechnung wurde nicht erstellt."
+  "orderDepositNotMade": "Die Anzahlungsrechnung wurde nicht erstellt.",
+  "orderDepositPaymentWaits": "Eine Zahlung auf die Anzahlungsrechnung {number} dieses Auftrags wartet auf ihre Bestätigung. Bis dahin wird nichts weiter erfasst.",
+  "orderPaymentUnreached": "Die Antwort kam nicht zurück, daher ist unklar, ob die Zahlung erfasst wurde. Drücken Sie noch einmal auf die Schaltfläche, ohne etwas zu ändern: Dieselbe Zahlung wird nie zweimal erfasst. Oder gehen Sie zum Auftrag zurück, um seinen Stand zu sehen.",
+  "orderPaymentAlreadySent": "Die Antwort auf die zuerst gesendete Zahlung ging verloren, sie kann schon erfasst sein. Jetzt wurde nichts weiter erfasst. Gehen Sie zum Auftrag zurück und sehen Sie seine Zahlungen an, bevor Sie eine weitere erfassen.",
+  "orderPaymentBack": "Zurück zum Auftrag"
 }

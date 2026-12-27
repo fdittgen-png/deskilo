@@ -40158,6 +40158,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una volta confermato, il pagamento riceve una propria fattura di acconto. La fattura finale la detrae.';
 
   @override
+  String orderDepositPaymentWaits(String number) {
+    return 'Un pagamento della fattura di acconto $number di questo ordine è in attesa di conferma. Fino ad allora non si registra altro.';
+  }
+
+  @override
   String orderDepositUnpaidNamed(String number, String amount) {
     return 'La fattura di acconto $number di questo ordine non è pagata: restano $amount. Il pagamento si registra su quella fattura.';
   }
@@ -40380,6 +40385,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'La risposta al primo pagamento inviato è andata persa, e potrebbe essere già registrato. Ora non è stato registrato altro. Torni all\'ordine e guardi i suoi pagamenti prima di registrarne un altro.';
+
+  @override
+  String get orderPaymentBack => 'Torna all\'ordine';
+
+  @override
   String get orderPaymentMethodFact =>
       'il metodo di pagamento, che è uno dei metodi dell\'elenco';
 
@@ -40402,6 +40414,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String orderPaymentUnpaid(String amount) {
     return 'Non pagata · $amount da pagare';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'La risposta non è tornata, quindi non si sa se il pagamento è stato registrato. Prema di nuovo il pulsante senza cambiare nulla: lo stesso pagamento non viene mai registrato due volte. Oppure torni all\'ordine per vedere a che punto è.';
 
   @override
   String get orderPaymentVoid => 'Fattura annullata';

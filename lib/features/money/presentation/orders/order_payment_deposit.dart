@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
@@ -11,21 +12,30 @@ import '../../../../core/failure/problem_report.dart' show causeUnknown;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_durations.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
+import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider;
+import '../../providers/billing_customer_providers.dart';
+import '../invoicing/customer_details_way.dart';
 import '../standalone/standalone_missing_text.dart';
 import '../widgets/register_payment_sheet.dart';
 import 'order_text.dart';
 
+/// The customer of an order whose details a deposit invoice needs, in the business [workspaceId].
+typedef OrderDepositCustomer = ({String workspaceId, String id, String name});
+
 /// Asks the server about each amount of one opened form and says its answer.
 class OrderPaymentDepositAnswer extends PaymentAnswer {
-  OrderPaymentDepositAnswer({required this.ask, required this.customerId});
+  OrderPaymentDepositAnswer({required this.ask, required this.customer});
 
   /// Asks what a payment of this amount makes.
   final Future<CommandOutcome<PaymentDeposit>> Function(int amountMinor) ask;
-  final String customerId;
+
+  /// Whose details complete the invoice.
+  final OrderDepositCustomer customer;
 
   int? _amount;
   CommandOutcome<PaymentDeposit>? _said;
@@ -114,7 +124,7 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
           l10n.orderDepositCannotBeMade(standaloneMissingList(l10n, missing)),
           key: const ValueKey('order-payment-deposit-missing'),
         ),
-        OrderDepositWays(missing: missing, customerId: customerId, onLeave: () => Navigator.of(context).pop(false)),
+        OrderDepositWays(missing: missing, customer: customer, onLeave: () => Navigator.of(context).pop(false)),
       ],
       CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) => [
         Text(orderRefusalText(l10n, refusal, format: format), key: const ValueKey('order-payment-deposit-refused'), style: error),
@@ -137,34 +147,57 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
 }
 
 /// The ways to complete what a deposit invoice is [missing]: the customer's page, the details of the business.
-class OrderDepositWays extends StatelessWidget {
-  const OrderDepositWays({super.key, required this.missing, required this.customerId, this.onLeave});
+class OrderDepositWays extends ConsumerWidget {
+  const OrderDepositWays({super.key, required this.missing, required this.customer, this.onLeave});
 
   final List<String> missing;
-  final String customerId;
+  final OrderDepositCustomer customer;
 
   /// Closes the form the ways stand on before one is taken.
   final VoidCallback? onLeave;
 
+  /// Opens the customer's record where the business keeps one, and otherwise what a member's details are entered in.
+  void _openCustomer(BuildContext context, WidgetRef ref, CustomerDetailsWay way, {required bool kept}) {
+    if (kept) return unawaited(context.push<void>(Routes.moneyCustomer(customer.id)));
+    unawaited(
+      CustomerDetailsOpener(ref).open(
+        context,
+        way: way,
+        workspaceId: customer.workspaceId,
+        memberId: customer.id,
+        name: customer.name,
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    Widget way(String key, String label, String address) => TextButton(
+    final aboutCustomer = missing.any((m) => m.startsWith('buyer_'));
+    final kept =
+        aboutCustomer &&
+        ref.watch(billingCustomersReadableProvider) &&
+        (ref.watch(billingCustomersProvider(customer.workspaceId)).settled?.any((p) => p.subjectId == customer.id && !p.archived) ??
+            false);
+    final details = aboutCustomer ? customerDetailsWay(ref.watch, customer.workspaceId, customer.id) : CustomerDetailsWay.none;
+    Widget way(String key, String label, void Function(BuildContext context) open) => TextButton(
       key: ValueKey('order-deposit-complete-$key'),
       onPressed: () {
-        final router = GoRouter.of(context);
+        // the page below stays when the form these ways stand on is closed
+        final below = Navigator.of(context).context;
         onLeave?.call();
-        router.go(address);
+        open(below);
       },
       child: Text(label),
     );
     return Wrap(
       spacing: AppSpacing.sm,
       children: [
-        if (missing.any((m) => m.startsWith('buyer_')))
-          way('customer', l10n.orderDepositCompleteCustomer, Routes.moneyCustomer(customerId)),
+        // somebody who left, and whom this person may not keep as a customer, has no page with a form
+        if (kept || details != CustomerDetailsWay.none)
+          way('customer', l10n.orderDepositCompleteCustomer, (below) => _openCustomer(below, ref, details, kept: kept)),
         if (missing.any((m) => m.startsWith('seller_')))
-          way('business', l10n.orderDepositCompleteBusiness, Routes.legalIdentity),
+          way('business', l10n.orderDepositCompleteBusiness, (below) => unawaited(below.push<void>(Routes.legalIdentity))),
       ],
     );
   }

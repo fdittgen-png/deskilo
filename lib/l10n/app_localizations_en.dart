@@ -39822,6 +39822,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.';
 
   @override
+  String orderDepositPaymentWaits(String number) {
+    return 'A payment on the deposit invoice $number of this order waits for its confirmation. Nothing more is recorded until then.';
+  }
+
+  @override
   String orderDepositUnpaidNamed(String number, String amount) {
     return 'The deposit invoice $number of this order is not paid: $amount is open. The payment is recorded on that invoice.';
   }
@@ -40043,6 +40048,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.';
+
+  @override
+  String get orderPaymentBack => 'Back to the order';
+
+  @override
   String get orderPaymentMethodFact =>
       'the payment method, which is one of the methods of the list';
 
@@ -40065,6 +40077,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderPaymentUnpaid(String amount) {
     return 'Unpaid · $amount open';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.';
 
   @override
   String get orderPaymentVoid => 'Invoice cancelled';

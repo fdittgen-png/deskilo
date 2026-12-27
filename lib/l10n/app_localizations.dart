@@ -61346,6 +61346,12 @@ abstract class AppLocalizations {
   /// **'Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.'**
   String get orderDepositPaymentHint;
 
+  /// On the page of an order: the money of its unpaid deposit invoice was recorded and is not confirmed yet; the number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'A payment on the deposit invoice {number} of this order waits for its confirmation. Nothing more is recorded until then.'**
+  String orderDepositPaymentWaits(String number);
+
   /// An unpaid deposit invoice of the order: its money is recorded there; the number is a reference, the amount arrives formatted
   ///
   /// In en, this message translates to:
@@ -61682,6 +61688,18 @@ abstract class AppLocalizations {
   /// **'Order {number}'**
   String orderPageTitle(String number);
 
+  /// In the form of an order payment: an earlier payment sent from this form may be recorded, this changed one was not
+  ///
+  /// In en, this message translates to:
+  /// **'The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.'**
+  String get orderPaymentAlreadySent;
+
+  /// Button in the form of an order payment: closes it and shows the order again
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the order'**
+  String get orderPaymentBack;
+
   /// what an order refused for its payment method lacks, inside the sentence that says the order is not complete
   ///
   /// In en, this message translates to:
@@ -61717,6 +61735,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpaid · {amount} open'**
   String orderPaymentUnpaid(String amount);
+
+  /// In the form of an order payment: no answer came, the same press sends the same payment
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.'**
+  String get orderPaymentUnreached;
 
   /// the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it
   ///
