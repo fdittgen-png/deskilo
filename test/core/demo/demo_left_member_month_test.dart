@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The last month of somebody who left, in the Demo, by the rules of the server (the cases of
-// supabase/tests/database/1451_last_month_after_leaving.sql): there on one day of it is enough, the day of leaving counts, the
+// supabase/tests/database/1452_last_month_after_leaving.sql): there on one day of it is enough, the day of leaving counts, the
 // fee is the one of the first day and none in a pause, the use stays, no later month, and gone from the list once invoiced.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_member_months.dart';

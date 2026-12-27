@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- 1451: the last month of somebody who left is invoiced, once.
+-- 1452: the last month of somebody who left is invoiced, once.
 --  * by hand, by the run, and a wrong one is replaced; a month that began after the last day is refused, plan and use;
 --  * whether somebody was there in a month, for somebody who came back or left twice, who erased the membership, who only asked;
 --  * the lines of the last month are the same before and after the leaving: share, agreed price, pause;

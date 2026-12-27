@@ -412,4 +412,4 @@ select pg_temp.patch('public.member_einvoice_address(uuid)', 'coalesce(nullif(ca
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1451);
+select public.set_deskilo_schema_version(1452);
