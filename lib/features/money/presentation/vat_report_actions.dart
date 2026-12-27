@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart' show vatAbroadCategory;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -78,6 +79,10 @@ Future<VatReport> _loadVatReport(
       );
 }
 
+/// The [category] of a VAT report as it is printed: the code of the norm. The word of the return for work on buildings abroad is no
+/// code; the sentence under the basis of the report says it in the reader's language.
+String _printedCategory(String category) => category == vatAbroadCategory ? '' : category;
+
 /// The Liquid data of the VAT report — the same legal mentions and
 /// workspace identity every letter carries, plus the positions.
 Map<String, Object?> _vatReportData(
@@ -126,7 +131,10 @@ Map<String, Object?> _vatReportData(
               reference: reference,
             ),
             goodsApart: vatGoodsTaxPoint(workspace?.countryCode ?? '',
-                asOf: isoDay(report.periodEnd), reference: reference) != null),
+                asOf: isoDay(report.periodEnd), reference: reference) != null) +
+        (report.abroadNetCents == 0
+            ? ''
+            : ' ${vatWords(l10n).vatDeclAbroad(currency.formatMinor(report.abroadNetCents))}'),
     'vat_period_net': currency.formatMinor(report.netCents),
     'vat_period_vat': currency.formatMinor(report.vatCents),
     'vat_period_gross': currency.formatMinor(report.grossCents),
@@ -137,7 +145,7 @@ Map<String, Object?> _vatReportData(
           'date': dateFormat.format(p.issuedAt),
           'customer': p.customer,
           'rate': rate(p.percent),
-          'category': p.category,
+          'category': _printedCategory(p.category),
           'net': currency.formatMinor(p.netCents),
           'vat': currency.formatMinor(p.vatCents),
           'gross': currency.formatMinor(p.grossCents),
@@ -148,7 +156,7 @@ Map<String, Object?> _vatReportData(
       for (final t in report.rateTotals)
         {
           'rate': rate(t.percent),
-          'category': t.category,
+          'category': _printedCategory(t.category),
           'count': '${t.documentCount}',
           'net': currency.formatMinor(t.netCents),
           'vat': currency.formatMinor(t.vatCents),

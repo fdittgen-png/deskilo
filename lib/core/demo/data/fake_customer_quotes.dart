@@ -95,6 +95,26 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   /// The id of the seeded quote [index] (0-based, in seed order).
   String seededId(String workspaceId, int index) => of(workspaceId)[index].id;
 
+  /// The drafts of [subjectId], by id: what goes with them when two records are joined.
+  List<String> draftsOf(String workspaceId, String subjectId) => [
+    for (final q in of(workspaceId))
+      if (q.subjectId == subjectId && q.status == QuoteStatus.draft) q.id,
+  ];
+
+  /// Writes the draft [id] for the customer [subjectId].
+  void moveDraft(String workspaceId, String id, String subjectId) => of(workspaceId).byId(id)?.subjectId = subjectId;
+
+  /// How the quote [id] stands: its state and how often it was written.
+  String draftStands(String workspaceId, String id) {
+    final q = of(workspaceId).byId(id);
+    return q == null ? '' : '${q.status.name} ${[for (final r in q.revisions) r.version].join(' ')}';
+  }
+
+  /// Whether [subjectId] was sent a quote that is still theirs to take, or took one that is not invoiced yet.
+  bool offered(String workspaceId, String subjectId) => of(workspaceId).any(
+    (q) => q.subjectId == subjectId && (q.status == QuoteStatus.sent || q.status == QuoteStatus.accepted),
+  );
+
   /// Seeds a draft (never sent) for [subjectId].
   void seedDraft(
     String workspaceId, {

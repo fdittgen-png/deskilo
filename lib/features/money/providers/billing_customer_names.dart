@@ -15,9 +15,7 @@ import 'money_workspace_seam.dart';
 final billingCustomersReadableProvider = Provider<bool>((ref) {
   final rights = ref.watch(myPermissionsProvider);
   return ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.billingCustomers) &&
-      (rights.contains(WorkspacePermission.manageBillingCustomers) ||
-          rights.contains(WorkspacePermission.issueInvoices) ||
-          rights.contains(WorkspacePermission.viewFinances));
+      rights.any(customerReadingRights.contains);
 });
 
 /// Subject id → what each billing customer of a business is billed as, archived and one-time ones too; nothing for

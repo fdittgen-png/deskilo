@@ -4322,6 +4322,8 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 
 **Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
 
+**Wer schon hier ist.** Eine Zeile über jemanden, den Ihr Betrieb kennt, sagt es in den Worten der Formulare, und wer es ist und als was: **Wahrscheinlich dieselbe Person oder Firma**, **Könnte dieselbe Person oder Firma sein**, oder nur der Name als kleine Zeile. Tippen Sie darauf, um den vorhandenen Eintrag zu öffnen, und wählen Sie **Mit Hinweis**, um nur diese Zeilen zu sehen. Der Hinweis führt nichts zusammen und lehnt nichts ab: Die Zeile wird übernommen, wenn Sie sie nicht aus der Datei nehmen. Siehe [Wer schon hier ist](help:user.members.already-here).
+
 **Artikel ohne Preis.** Eine Zeile mit leerem Preis wird als nicht verkäuflich übernommen. Das Ergebnis sagt, wie viele es sind, und nennt die ersten. Schreiben Sie 0 für das, was kostenlos ist. Möchten Sie einen solchen Artikel später verkaufen, öffnen Sie ihn, wählen **Artikel bearbeiten** und schalten **Ich verkaufe das** ein: Das Formular fragt nach dem Preis.
 
 **Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
@@ -7241,6 +7243,7 @@ Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das
 - Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
 - Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
 - Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
+- Die Zeilen [einer Datei, die Sie übernehmen](help:user.money.from-file), werden ebenso verglichen, und jede sagt, wer schon hier ist.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Ein verwaltetes Profil anlegen](help:user.members.managed) · [Fachkräfte](help:user.sessions.practitioners)
 
@@ -7332,6 +7335,7 @@ Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitgl
 - **Rechnungskunden** muss eingeschaltet sein, und Sie brauchen die Rechte **Mitglieder verwalten** und **Rechnungskunden verwalten**. Wer nur Mitglieder verwaltet, sieht die Zusammenführungen, kann sie aber nicht ändern.
 - Keine Anmeldung, keine Rolle und kein Zugang geht auf den anderen Eintrag über. Hatte jemand [Zugang zu den Rechnungen](help:user.money.customers.access) des Eintrags, der aufgeht, endet dieser Zugang, und das Trennen bringt ihn nicht zurück.
 - Der aufgegangene Eintrag wird in Listen und Suchen nicht mehr angeboten. Ein alter Link zu ihm sagt, dass er aufgegangen ist, und **Zu diesem Eintrag** öffnet den, der bleibt.
+- Eine E-Mail zu einer alten Rechnung, etwa eine Mahnung, geht an die E-Mail-Adresse des Eintrags, der bleibt, wenn er eine hat.
 
 **Siehe auch:** [Rollen hier](help:user.members.roles-here) · [Rechnungskunden](help:user.money.customers.billing) · [Eine Mitgliedschaft beenden](help:user.members.leaving)
 

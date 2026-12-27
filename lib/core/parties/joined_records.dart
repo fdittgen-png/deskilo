@@ -45,6 +45,9 @@ class JoinedRecords {
     return all;
   }
 
+  /// These joinings and those of [others] that are not among them.
+  JoinedRecords withAlso(JoinedRecords others) => others.into.isEmpty ? this : JoinedRecords({...others.into, ...into});
+
   @override
   bool operator ==(Object other) => other is JoinedRecords && mapEquals(into, other.into);
 

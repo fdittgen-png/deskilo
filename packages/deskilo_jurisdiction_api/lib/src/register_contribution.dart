@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'capability_descriptor.dart';
 import 'generated_artifact.dart';
+import 'supply_nature.dart';
 
 /// A party of an issued document, as the registers read it: neutral data, no
 /// application type.
@@ -31,6 +32,7 @@ class RegisterVatLine {
     required this.grossCents,
     required this.netCents,
     required this.vatCents,
+    this.nature = SupplyNature.service,
   });
 
   final double percent;
@@ -38,6 +40,9 @@ class RegisterVatLine {
   final int grossCents;
   final int netCents;
   final int vatCents;
+
+  /// What this part of the category sells; a reverse charge at home and one abroad are two entries.
+  final SupplyNature nature;
 }
 
 /// An issued document, as the registers read it. [voided] documents stay in

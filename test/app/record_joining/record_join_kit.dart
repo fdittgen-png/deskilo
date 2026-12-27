@@ -91,7 +91,6 @@ class JoinKit {
       pastClasses: 0,
       hasLogin: id == 'anna',
       isMember: id == 'anna',
-      worksHere: false,
     ),
   );
 

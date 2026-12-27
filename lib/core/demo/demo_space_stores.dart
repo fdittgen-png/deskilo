@@ -11,8 +11,6 @@
 // #3302, #3797, #3866 — the two spaces that start empty, the development
 // twin and Leipzig, have stores of their own: a record made in one is never
 // read, or written, in another.
-import 'dart:math' show max;
-
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
@@ -48,7 +46,7 @@ import 'demo_place_use.dart';
 import 'demo_plan_places.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_space_ids.dart';
-import 'demo_space_orders.dart' show demoCustomerOrders;
+import 'demo_space_orders.dart' show demoCustomerCodes, demoCustomerOrders;
 import 'demo_space_quotes.dart';
 import 'demo_spaces.dart';
 import 'demo_trade_city_commerce.dart';
@@ -186,6 +184,7 @@ class DemoSpaceStores {
     key,
     billingCustomers,
     demoCustomerOrders(fixture, key),
+    customerQuotes,
   );
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
@@ -612,23 +611,39 @@ _EmptySpaceStores _emptyBooks(
 }
 
 /// The number of the customer [id], who has a billing record only: the server numbers customers and members in one row, so
-/// the Demo counts them on after its last member.
+/// the Demo counts them on after its last member, written as the members' numbers are ("M-0008", then "M-0009").
 String _customerNumber(FakeWorkspaceRepository workspaces, Iterable<String> customers, String id) {
-  final last = [workspaces.myMember, ...workspaces.otherMembers]
-      .fold(0, (highest, m) => max(highest, int.tryParse(m.memberNumber) ?? 0));
+  var (last, prefix, width) = (0, '', 0);
+  for (final m in [workspaces.myMember, ...workspaces.otherMembers]) {
+    final digits = RegExp(r'\d+$').stringMatch(m.memberNumber) ?? '';
+    final count = int.tryParse(digits) ?? 0;
+    if (count <= last) continue;
+    last = count;
+    prefix = m.memberNumber.substring(0, m.memberNumber.length - digits.length);
+    width = digits.length;
+  }
   final before = customers.takeWhile((c) => c != id).length;
-  return '${last + 1 + before}';
+  return '$prefix${'${last + 1 + before}'.padLeft(width, '0')}';
 }
 
 /// The joinings of the space [key], over the same members, customers and invoices its pages show.
-/// Its classes, passes and drafts of orders go to the record that stays; all else keeps the record it was written with.
+/// Its classes, courses, passes, drafts of orders, quotes and invoices, its codes and its other addresses go to the record that stays;
+/// all else keeps the record it was written with.
 DemoRecordJoinings _spaceRecordJoinings(
   DemoFixture fixture,
   DemoSpaceKey key,
   FakeBillingCustomerRepository customers,
   FakeCustomerOrderRepository orders,
+  FakeCustomerQuoteRepository quotes,
 ) {
   final space = fixture.space(key);
+  final invoices = space.money.standaloneInvoiceCommands;
+  final codes = demoCustomerCodes(fixture, key);
+  final addresses = customers.addresses;
+  // a code names its customer, who may be a member or have a billing record only
+  String nameOf(String workspaceId, String id) =>
+      customers.of(workspaceId).where((p) => p.subjectId == id).firstOrNull?.displayName ??
+      space.workspaces.memberNames[id] ?? '';
   final functions = DemoMoneyFunctions(space.workspaces);
   final into = space.workspaces.joinedInto;
   final book = demoClassesOf(space.money).book;
@@ -639,8 +654,15 @@ DemoRecordJoinings _spaceRecordJoinings(
         kind: 'bookings',
         table: 'session_bookings',
         ahead: (_, id) => book.bookingsAheadOf(id),
-        move: (_, row, to) => book.moveBooking(row, to),
+        move: (workspaceId, row, to) => book.moveBooking(row, to, nameOf(workspaceId, to)),
         stands: (_, row) => book.bookingStands(row),
+      ),
+      DemoJoinPart(
+        kind: 'courses',
+        table: 'session_enrolments',
+        ahead: (_, id) => book.courses?.aheadOf(id) ?? const [],
+        move: (workspaceId, row, to) => book.courses?.moveEnrolment(row, to, nameOf(workspaceId, to)),
+        stands: (_, row) => book.courses?.enrolmentStands(row) ?? '',
       ),
       DemoJoinPart(
         kind: 'passes',
@@ -656,12 +678,46 @@ DemoRecordJoinings _spaceRecordJoinings(
         move: orders.moveDraft,
         stands: orders.draftStands,
       ),
+      DemoJoinPart(
+        kind: 'quote_drafts',
+        table: 'customer_quotes',
+        ahead: quotes.draftsOf,
+        move: quotes.moveDraft,
+        stands: quotes.draftStands,
+      ),
+      DemoJoinPart(
+        kind: 'drafts',
+        table: 'standalone_invoice_drafts',
+        ahead: (_, id) => invoices.draftsOf(id),
+        move: (_, row, to) => invoices.moveDraft(row, to),
+        stands: (_, row) => invoices.draftStands(row),
+      ),
+      DemoJoinPart(
+        kind: 'item_codes',
+        table: 'customer_item_codes',
+        ahead: (_, id) => codes.usedBy(id),
+        move: (workspaceId, row, to) => codes.move(row, to, nameOf(workspaceId, to)),
+        stands: (_, row) => codes.stands(row),
+        twin: (_, row, stays) => codes.hasTwin(row, stays),
+      ),
+      DemoJoinPart(
+        kind: 'addresses',
+        table: 'customer_addresses',
+        ahead: (workspaceId, id) => [for (final a in addresses.inUse(workspaceId, id)) a.id],
+        move: addresses.move,
+        stands: addresses.stands,
+        twin: addresses.hasTwin,
+      ),
     ],
     refusedBy: (workspaceId, {required stays, required goes}) => [
       if (book.bothBooked(stays, goes)) 'both_booked',
       if (orders.running(workspaceId, goes)) 'order_open',
+      // an offer is made to one customer, and only they can take it
+      if (quotes.offered(workspaceId, goes)) 'quote_open',
       // whoever teaches here has engagements and fees written for that record
       if (const {demoStudioDaliaMemberId, demoStudioEmilMemberId}.any({stays, goes}.contains)) 'teaches',
+      // a role is never handed on by joining; whoever stays keeps theirs
+      if (space.roles.assignments.values.any((members) => members.contains(goes))) 'works_here',
     ],
     mark: (workspaceId, goes, stays) {
       if (stays == null) {
@@ -701,7 +757,6 @@ DemoRecordJoinings _spaceRecordJoinings(
         invoices: space.money.invoices.where((i) => i.memberId == id).length,
         hasLogin: member?.userId.isNotEmpty ?? false,
         isMember: member != null && !space.workspaces.hasLeft(id),
-        worksHere: false,
       );
     },
   );

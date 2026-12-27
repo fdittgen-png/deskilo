@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/people/same_person.dart';
 import 'package:deskilo/features/take_on/data/supabase_take_on_repository.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_failure.dart';
@@ -294,12 +295,12 @@ void main() {
     });
   });
 
-  test('the lines with a note are counted without a line, and a count that fails is no number', () async {
-    final counted = answering(null, headers: contentRange(0, total: 7));
+  test('the lines with a note are counted for the person who asks, and a count that fails is no number', () async {
+    final counted = answering(7);
     expect(await counted.remarked('ws', 'b'), 7);
-    final asked = sent.single.url.queryParameters;
-    expect(sent.single.method, 'HEAD');
-    expect((asked['workspace_id'], asked['batch_id'], asked['remarks']), ('eq.ws', 'eq.b', 'neq.[]'));
+    expect(sent.single.url.path, endsWith('/rpc/take_on_remarked_v1'));
+    expect(jsonDecode(sent.single.body), {'p_workspace': 'ws', 'p_batch': 'b'});
+    expect(_parameters('take_on_remarked_v1'), {'p_workspace', 'p_batch'});
     expect(await answering(null, status: 500).remarked('ws', 'b'), isNull);
   });
 
@@ -313,12 +314,21 @@ void main() {
           ? null
           : {'code': DkCode.dkg11, 'field': 'key', 'reason': 'repeated', 'line': 1, 'message': 'words'},
       'remarks': [
-        {'alike': 'name', 'record_id': 'r'},
+        {
+          ...{'alike': 'phone', 'record_id': 'c', 'kind': 'customer_contact', 'strength': 'could_be', 'relation': 'works_for'},
+          ...{'name': 'Con Tact', 'of': {'kind': 'customer', 'id': 'm', 'name': 'Dupont'}},
+        },
+        // a record the server does not name, one of a kind this build does not know, and a reason it has no words for
+        {'alike': 'stars', 'record_id': 's', 'kind': 'customer', 'strength': 'probably', 'relation': 'same'},
+        {'alike': 'name', 'record_id': 'x', 'kind': 'robot', 'strength': 'probably', 'relation': 'same', 'name': 'X'},
       ],
       'record_id': null,
       'applied_at': null,
     };
-    final repository = answering([row(2), row(3), row(4)]);
+    final repository = answering({
+      'more': true,
+      'lines': [row(2), row(3)],
+    });
     final page = await repository.lines('ws', 'b', filter: TakeOnFilter.remarked, after: 1, limit: 2);
     expect((page.rows.length, page.more), (2, true));
     expect(
@@ -329,16 +339,47 @@ void main() {
       ],
     );
     expect((page.rows.first.refusal!.reason, page.rows.first.refusal!.otherLine), ('repeated', 1));
-    expect(page.rows.first.remarks.single, (alike: TakeOnAlike.name, recordId: 'r'));
-    final asked = sent.single.url.queryParameters;
+    final [contact, unnamed] = page.rows.first.remarks;
     expect(
-      (asked['workspace_id'], asked['batch_id'], asked['line'], asked['remarks'], asked['limit']),
-      ('eq.ws', 'eq.b', 'gt.1', 'neq.[]', '3'),
+      (contact.kind, contact.id, contact.name, contact.reason, contact.strength, contact.relation, contact.of, contact.ofId),
+      (
+        PersonHitKind.customerContact, 'c', 'Con Tact', 'phone', PersonHitStrength.couldBe, //
+        PersonHitRelation.worksFor, 'Dupont', 'm',
+      ),
     );
+    expect((unnamed.id, unnamed.name, unnamed.reason, unnamed.strength), ('s', '', 'stars', PersonHitStrength.probably));
+    expect(sent.single.url.path, endsWith('/rpc/take_on_lines_v1'));
+    final asked = jsonDecode(sent.single.body) as Map<String, Object?>;
+    expect(asked, {'p_workspace': 'ws', 'p_batch': 'b', 'p_filter': 'remarked', 'p_after': 1, 'p_limit': 2});
+    expect(_parameters('take_on_lines_v1'), asked.keys.toSet());
 
-    final all = answering([row(4)], headers: contentRange(1));
+    final all = answering({
+      'more': false,
+      'lines': [row(4)],
+    });
     expect((await all.allLines('ws', 'b', filter: TakeOnFilter.known)).single.verdict, null);
-    expect(sent.first.url.queryParameters['verdict'], 'eq.known');
+    expect((jsonDecode(sent.single.body) as Map)['p_filter'], 'known');
+  });
+
+  test('all lines are asked for until the server says there are no more', () async {
+    final after = <int>[];
+    final client = SupabaseClient(
+      'http://localhost:54321',
+      'anon',
+      httpClient: MockClient((request) async {
+        final from = (jsonDecode(request.body) as Map)['p_after'] as int;
+        after.add(from);
+        final lines = [
+          for (var n = from + 1; n <= from + 2 && n <= 5; n++) {'line': n, 'key': 'K$n', 'remarks': <Object?>[]},
+        ];
+        final body = jsonEncode({'more': from + 2 < 5, 'lines': lines});
+        return http.Response(body, 200, request: request, headers: {'content-type': 'application/json'});
+      }),
+    );
+    addTearDown(client.dispose);
+    final rows = await SupabaseTakeOnRepository(client).allLines('ws', 'b');
+    expect([for (final row in rows) row.line], [1, 2, 3, 4, 5]);
+    expect(after, [0, 2, 4]);
   });
 
   test('the key of a line of stock is written as the server writes it', () {

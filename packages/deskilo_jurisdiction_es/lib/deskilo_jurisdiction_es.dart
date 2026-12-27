@@ -10,5 +10,6 @@ export 'src/es_vat_filing.dart';
 export 'src/vat_register_es.dart';
 export 'src/vat_register_es_347.dart';
 export 'src/vat_register_es_sii.dart';
-export 'src/verifactu.dart';
+export 'src/verifactu.dart' hide verifactuAmount;
 export 'src/verifactu_submission.dart';
+export 'src/verifactu_xml.dart';

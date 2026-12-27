@@ -6,10 +6,11 @@
 // and per rate the taxable amount, the rate and the tax; a 0 % line names
 // its Natura, the same code the FatturaPA carries (`fatturapa_profile.dart`).
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_jurisdiction_it/deskilo_jurisdiction_it.dart' show fatturaPaNatura;
+import 'package:deskilo_jurisdiction_it/deskilo_jurisdiction_it.dart' show sdiVatTotals;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/text/csv.dart';
+import 'supply_nature.dart';
 
 /// The register's columns, in the words of the art. 23 register.
 const _header = [
@@ -38,21 +39,21 @@ String registroFattureEmesseCsv(
     final id = (buyer?.vatId ?? '').isNotEmpty
         ? buyer!.vatId
         : (buyer?.legalId ?? '');
-    for (final t in invoice.vatTotals) {
+    final parts = [
+      for (final (:total, :nature) in vatTotalsByNature(invoice.vatTotals, invoice.lines))
+        (percent: total.percent, category: total.category, nature: nature, net: total.netCents, vat: total.vatCents),
+    ];
+    for (final t in sdiVatTotals(parts, buyerCountry: buyer?.country ?? '')) {
       rows.add(
         [
           csvCell(invoice.number, quoteEmpty: true),
           isoDay(invoice.issuedAt),
           csvCell(_buyerName(invoice), quoteEmpty: true),
           csvCell(id, quoteEmpty: true),
-          minorToText(t.netCents, invoice.currency),
+          minorToText(t.net, invoice.currency),
           t.percent.toStringAsFixed(2),
-          minorToText(t.vatCents, invoice.currency),
-          if (t.percent == 0)
-            fatturaPaNatura(t.category, buyerCountry: buyer?.country ?? '') ??
-                ''
-          else
-            '',
+          minorToText(t.vat, invoice.currency),
+          t.natura ?? '',
           minorToText(invoice.totalCents, invoice.currency),
           invoice.currency,
         ].join(';'),

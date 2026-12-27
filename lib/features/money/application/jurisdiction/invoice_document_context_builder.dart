@@ -14,6 +14,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 
 import '../../domain/stamp_duty.dart';
+import '../../domain/supply_nature.dart';
 
 DocumentParty _party(InvoiceParty p) => DocumentParty(
   name: p.name,
@@ -78,12 +79,13 @@ InvoiceDocumentContext invoiceDocumentContextOf(
       for (final line in totals.supplies) _line(input, line),
     ],
     vatBreakdown: [
-      for (final t in totals.supplyBreakdown)
+      for (final (:total, :nature) in vatTotalsByNature(totals.supplyBreakdown, invoice.lines))
         DocumentVatTotal(
-          percent: t.percent,
-          category: t.category,
-          netMinor: t.netCents,
-          vatMinor: t.vatCents,
+          percent: total.percent,
+          category: total.category,
+          netMinor: total.netCents,
+          vatMinor: total.vatCents,
+          nature: nature,
         ),
     ],
     payableMinor: invoice.totalCents,
@@ -144,6 +146,8 @@ DocumentLine _line(EInvoiceInput input, InvoiceLine line) {
     netMinor: line.authoritativeNetCents,
     vatPercent: line.vatPercent,
     vatCategory: line.vatCategory,
+    nature: supplyNatureOf(line),
+    placeCountry: line.isWorkAbroad ? line.exactFacts!.placeCountry : '',
     exact: exact == null
         ? null
         : DocumentLineExact(

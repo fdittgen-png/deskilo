@@ -238,6 +238,7 @@ void main() {
         'src/payment_slip_contribution.dart',
         'src/postal_layout_contribution.dart',
         'src/register_contribution.dart',
+        'src/supply_nature.dart',
         'src/validation_result.dart',
         'src/vat_filing_contribution.dart',
       },

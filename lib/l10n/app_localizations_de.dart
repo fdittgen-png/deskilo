@@ -69659,18 +69659,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String takeOnAlike(String alike, String who) {
-    String _temp0 = intl.Intl.selectLogic(alike, {
-      'name': 'Gleicher Name wie $who',
-      'email': 'Gleiche E-Mail-Adresse wie $who',
-      'other': 'Ähnlich wie $who',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String takeOnAlikeUnnamed(String alike) {
     String _temp0 = intl.Intl.selectLogic(alike, {
+      'vat_id': 'Gleiche USt-IdNr. wie ein schon vorhandener Eintrag',
+      'legal_id': 'Gleiche Registernummer wie ein schon vorhandener Eintrag',
+      'phone': 'Gleiche Telefonnummer wie ein schon vorhandener Eintrag',
       'name': 'Gleicher Name wie ein schon vorhandener Eintrag',
       'email': 'Gleiche E-Mail-Adresse wie ein schon vorhandener Eintrag',
       'other': 'Ähnlich wie ein schon vorhandener Eintrag',

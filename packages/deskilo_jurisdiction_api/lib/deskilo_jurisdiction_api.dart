@@ -16,5 +16,6 @@ export 'src/legal_form.dart';
 export 'src/payment_slip_contribution.dart';
 export 'src/postal_layout_contribution.dart';
 export 'src/register_contribution.dart';
+export 'src/supply_nature.dart';
 export 'src/validation_result.dart';
 export 'src/vat_filing_contribution.dart';

@@ -7,6 +7,7 @@ import 'supabase_booking_rules.dart';
 import 'supabase_conversations.dart';
 import 'supabase_managed_identity.dart';
 import 'supabase_membership.dart';
+import 'supabase_my_joined_records.dart';
 import 'supabase_role_permissions.dart';
 import 'supabase_sites.dart';
 import 'supabase_unchosen_plans.dart';
@@ -28,6 +29,7 @@ class SupabaseWorkspaceRepository
         SupabaseManagedIdentity,
         SupabaseUnchosenPlans,
         SupabaseMembership,
+        SupabaseMyJoinedRecords,
         SupabaseBadges,
         SupabaseRolePermissions,
         SupabaseSites,

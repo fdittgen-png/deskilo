@@ -120,6 +120,7 @@ final Map<String, ProviderBase<AsyncValue<Object?>>> _followers = {
   'levelsProvider': levelsProvider,
   'memberNamesProvider': memberNamesProvider,
   'myAccountProvider': myAccountProvider,
+  'myJoinedRecordsProvider': myJoinedRecordsProvider,
   'myMemberProvider': myMemberProvider,
   'myNotesProvider': myNotesProvider,
   'privacyNoticesProvider': privacyNoticesProvider,
