@@ -11,6 +11,8 @@ import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 /// FNV-1a (32-bit) over the UTF-16 code units — stable across runs
 /// and platforms, unlike `Object.hash`.
 int _fnv1a(String s) {
@@ -68,8 +70,7 @@ void main() {
     final ships = RegExp(
         r"insert into public\.privacy_notices \(space_id, version, manifest, status, published_at\)\s+"
         r"(?:select |values \()null, '(\d{4}-\d{2}-\d{2})'");
-    final files = Directory('supabase/migrations').listSync().whereType<File>().toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
+    final files = sqlFiles('supabase/migrations').toList()..sort((a, b) => a.path.compareTo(b.path));
     final shipped = [
       for (final f in files) ...ships.allMatches(f.readAsStringSync()).map((m) => m.group(1)),
     ];
