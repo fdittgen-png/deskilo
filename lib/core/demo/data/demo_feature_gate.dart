@@ -97,3 +97,7 @@ void Function(String toWorkspaceId) demoDeploymentsGate(FakeWorkspaceState state
 /// not know the business itself.
 void Function() demoFeatureGate(FakeWorkspaceState state, WorkspaceFeature feature) =>
     () => demoRequireFeature(state, feature);
+
+/// Whether the business [workspaceId] of [workspaces] has the milestones of its projects.
+bool demoMilestonesOn(FakeWorkspaceState workspaces, String workspaceId) =>
+    demoFeatureRefusal(workspaces, WorkspaceFeature.projectMilestones, workspaceId: workspaceId) == null;

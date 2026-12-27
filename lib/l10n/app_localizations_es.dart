@@ -8278,6 +8278,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esto no parece un número de IVA. Solo se comprueba su forma, no su existencia.';
 
   @override
+  String get billingCustomerWasMember => 'Era miembro';
+
+  @override
+  String billingCustomerWasMemberUntil(String month) {
+    return 'Era miembro hasta $month';
+  }
+
+  @override
   String get billingCustomersAdd => 'Añadir un cliente';
 
   @override
@@ -18752,6 +18760,101 @@ class AppLocalizationsEs extends AppLocalizations {
   String get employmentToday => 'Hoy';
 
   @override
+  String get endMembership => 'Terminar la membresía';
+
+  @override
+  String endMembershipCustomerAlready(String name) {
+    return '$name es también cliente y lo sigue siendo.';
+  }
+
+  @override
+  String get endMembershipCustomerAsk => '¿Sigue siendo cliente?';
+
+  @override
+  String get endMembershipCustomerNo => 'No, ya no es cliente';
+
+  @override
+  String get endMembershipCustomerNoNote =>
+      'También puede decidirlo más tarde, en esta página.';
+
+  @override
+  String endMembershipCustomerUnread(String name) {
+    return 'No se pudo leer si $name puede seguir siendo cliente. Puede terminar la membresía de todos modos y decidirlo más tarde.';
+  }
+
+  @override
+  String get endMembershipCustomerYes => 'Sí, conservar como cliente';
+
+  @override
+  String get endMembershipCustomerYesNote =>
+      'Se le puede seguir facturando, en la misma ficha. Esto no da acceso ni reservas.';
+
+  @override
+  String endMembershipDone(String name) {
+    return '$name ya no es miembro.';
+  }
+
+  @override
+  String endMembershipDoneCustomer(String name) {
+    return '$name ya no es miembro y sigue siendo cliente.';
+  }
+
+  @override
+  String endMembershipEnds(String name) {
+    return 'La membresía termina hoy. Desde entonces, $name ya no puede abrir este espacio, usar aquí un distintivo ni reservar. Un cambio de tarifa o una pausa previstos quedan anulados.';
+  }
+
+  @override
+  String endMembershipNotYetCustomer(String name) {
+    return '$name se ha ido y todavía no es cliente.';
+  }
+
+  @override
+  String get endMembershipRefused => 'La membresía no se terminó.';
+
+  @override
+  String get endMembershipRow =>
+      'La persona deja el espacio. Lo ya facturado se conserva.';
+
+  @override
+  String get endMembershipStays =>
+      'Las facturas emitidas y los importes pendientes quedan como están. Las reservas ya hechas también se conservan, hasta que alguien las cancele.';
+
+  @override
+  String endMembershipTitle(String name) {
+    return '¿Terminar la membresía de $name?';
+  }
+
+  @override
+  String get endMembershipUnknown =>
+      'No llegó respuesta, así que no se sabe si la membresía terminó. Compruebe la conexión e inténtelo de nuevo.';
+
+  @override
+  String endMembershipWaits(String name) {
+    return 'Primero lo decide un validador. Hasta entonces, $name sigue siendo miembro.';
+  }
+
+  @override
+  String get endMembershipWaitsChoice =>
+      'La decisión de seguir siendo cliente espera con ella. Si se rechaza la solicitud, se descarta.';
+
+  @override
+  String get endMembershipWaitsNoChoice =>
+      'La decisión de seguir siendo cliente aún no se ha guardado.';
+
+  @override
+  String get endMembershipWhyBoth =>
+      'Se propone sí porque aún hay una factura pendiente y un pedido en curso.';
+
+  @override
+  String get endMembershipWhyInvoice =>
+      'Se propone sí porque aún hay una factura pendiente.';
+
+  @override
+  String get endMembershipWhyOrder =>
+      'Se propone sí porque aún hay un pedido en curso.';
+
+  @override
   String get engagementBilledOn => 'Facturado en';
 
   @override
@@ -22306,6 +22409,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Registros de privacidad';
 
   @override
+  String get featureProjectMilestonesDesc =>
+      'Indique qué entrega un proyecto y para cuándo. Cada hito tiene su parte del total, y uno con precio se convierte en una línea que facturar en cuanto se alcanza o se acepta.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Hitos del proyecto';
+
+  @override
   String get featureProjectScheduleDesc =>
       'Planifique las tareas de un proyecto y qué depende de qué. El diagrama muestra los hitos, el final y el camino que lo determina.';
 
@@ -24028,6 +24138,28 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get formerMemberBringBack => 'Recuperar como cliente';
+
+  @override
+  String get formerMemberIsCustomer => 'Sigue siendo cliente';
+
+  @override
+  String get formerMemberKeep => 'Conservar como cliente';
+
+  @override
+  String formerMemberKeepTitle(String name) {
+    return '¿Conservar a $name como cliente?';
+  }
+
+  @override
+  String formerMemberKept(String name) {
+    return '$name es ahora cliente.';
+  }
+
+  @override
+  String get formerMemberStaysEnded => 'La membresía sigue terminada.';
 
   @override
   String frEReportingBlocked(String documents) {
@@ -44073,6 +44205,245 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profilesTitle => 'Perfiles';
 
   @override
+  String get projectMilestoneAccept => 'Registrar la aceptación';
+
+  @override
+  String get projectMilestoneAccepted => 'Aceptado';
+
+  @override
+  String get projectMilestoneAcceptedBy => 'Aceptado por';
+
+  @override
+  String get projectMilestoneAcceptedOn => 'Aceptado el';
+
+  @override
+  String get projectMilestoneAccepts => 'El cliente lo acepta';
+
+  @override
+  String get projectMilestoneAcceptsHelp =>
+      'Su precio está listo para facturar cuando registre la aceptación';
+
+  @override
+  String get projectMilestoneAchieve => 'Marcar como alcanzado';
+
+  @override
+  String get projectMilestoneAchieved => 'Alcanzado';
+
+  @override
+  String get projectMilestoneAchievedOn => 'Alcanzado el';
+
+  @override
+  String get projectMilestoneAdd => 'Añadir hito';
+
+  @override
+  String get projectMilestoneAddFirst => 'Añadir el primer hito';
+
+  @override
+  String projectMilestoneAmountProblem(int digits) {
+    return 'Un importe mayor que 0 con un máximo de $digits decimales';
+  }
+
+  @override
+  String get projectMilestoneArchive => 'Archivar';
+
+  @override
+  String get projectMilestoneArchived => 'Archivado';
+
+  @override
+  String get projectMilestoneAwaiting => 'Pendiente de aceptación';
+
+  @override
+  String get projectMilestoneChanged =>
+      'Otra persona ha cambiado este hito entretanto. Lo que ha escrito sigue aquí.';
+
+  @override
+  String get projectMilestoneChoose => 'Elegir hito';
+
+  @override
+  String get projectMilestoneColumn => 'Hito';
+
+  @override
+  String get projectMilestoneColumnInvoice => 'Factura';
+
+  @override
+  String get projectMilestoneColumnPrice => 'Precio sin IVA';
+
+  @override
+  String get projectMilestoneColumnState => 'Estado';
+
+  @override
+  String get projectMilestoneDayBefore => 'Es antes de que se alcanzara.';
+
+  @override
+  String get projectMilestoneDayOutside =>
+      'El día está fuera de las fechas del proyecto.';
+
+  @override
+  String get projectMilestoneDayToCome => 'Ese día aún no ha llegado.';
+
+  @override
+  String projectMilestoneDelivered(String percent) {
+    return '$percent entregado';
+  }
+
+  @override
+  String get projectMilestoneEdit => 'Cambiar hito';
+
+  @override
+  String get projectMilestoneExtra => 'Facturarlo además del precio';
+
+  @override
+  String get projectMilestoneExtraHelp =>
+      'Si no, el precio del hito lo incluye';
+
+  @override
+  String get projectMilestoneFieldDue => 'Fecha prevista';
+
+  @override
+  String get projectMilestoneFieldPrice => 'Precio fijo sin IVA';
+
+  @override
+  String get projectMilestoneFieldTitle => 'Qué se entrega';
+
+  @override
+  String get projectMilestoneGone => 'Ya no existe.';
+
+  @override
+  String projectMilestoneHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tiempos abiertos forman ahora parte del precio y ya no son facturables.',
+      one: '1 tiempo abierto forma ahora parte del precio y ya no es facturable.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectMilestoneInReview => 'En un borrador';
+
+  @override
+  String get projectMilestoneInvoiced => 'Facturado';
+
+  @override
+  String get projectMilestoneIsLine =>
+      'Esta línea pertenece a su hito. Reabra el hito para quitarla.';
+
+  @override
+  String projectMilestoneNext(String title) {
+    return 'Próximo hito: $title';
+  }
+
+  @override
+  String get projectMilestoneNone => 'Sin hito';
+
+  @override
+  String get projectMilestoneNotBillable => 'No facturable';
+
+  @override
+  String get projectMilestoneNotToAccept =>
+      'Ya no hay nada que aceptar: se reabrió o no necesita aceptación.';
+
+  @override
+  String projectMilestoneOf(String title) {
+    return 'Hito: $title';
+  }
+
+  @override
+  String get projectMilestoneOnDocument => 'Está en un borrador o una factura.';
+
+  @override
+  String get projectMilestoneOpenDocument => 'Abrir';
+
+  @override
+  String get projectMilestonePlanned => 'Previsto';
+
+  @override
+  String get projectMilestonePriceHelp =>
+      'Déjelo vacío para facturar el trabajo por horas';
+
+  @override
+  String get projectMilestonePriceInvoiced =>
+      'Está facturado: el precio y la aceptación se mantienen.';
+
+  @override
+  String get projectMilestonePriceOnDraft =>
+      'Su línea está en un borrador: el precio y la aceptación se mantienen hasta que se quite.';
+
+  @override
+  String get projectMilestoneReadAgain => 'Mostrar el estado nuevo';
+
+  @override
+  String get projectMilestoneReady => 'Listo para facturar';
+
+  @override
+  String get projectMilestoneReference => 'Referencia';
+
+  @override
+  String get projectMilestoneRemove => 'Quitar';
+
+  @override
+  String projectMilestoneRemoveTitle(String title) {
+    return '¿Quitar «$title»?';
+  }
+
+  @override
+  String get projectMilestoneReopen => 'Reabrir';
+
+  @override
+  String get projectMilestoneRestore => 'Restaurar';
+
+  @override
+  String get projectMilestoneReview => 'Revisar';
+
+  @override
+  String projectMilestoneShare(String percent) {
+    return '$percent del proyecto';
+  }
+
+  @override
+  String get projectMilestoneTakesNoWork =>
+      'Este hito está archivado o ya no existe. Restáurelo o elija otro.';
+
+  @override
+  String get projectMilestoneUsed =>
+      'Ya se alcanzó alguna vez, o hay trabajo en él. Archívelo en su lugar.';
+
+  @override
+  String get projectMilestoneWeightHelp =>
+      'Qué parte del proyecto representa, frente a los otros hitos';
+
+  @override
+  String get projectMilestoneWeightProblem => 'Número entero de 1 a 1000';
+
+  @override
+  String projectMilestonesArchived(int total) {
+    return 'Archivados ($total)';
+  }
+
+  @override
+  String get projectMilestonesEmpty => 'Aún no hay hitos';
+
+  @override
+  String get projectMilestonesEmptyHelp =>
+      'Un hito es algo que el proyecto entrega para un día. Su peso dice qué parte del total representa, y así el proyecto muestra cuánto lleva. Uno con precio se convierte en una línea por facturar.';
+
+  @override
+  String get projectMilestonesTab => 'Hitos';
+
+  @override
+  String projectMilestonesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hitos con precio esperan la aceptación del cliente.',
+      one: '1 hito con precio espera la aceptación del cliente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectOpenTime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -53520,6 +53891,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPaymentReminders => 'vencido, impagado, moroso';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'hitos, avance, precio cerrado, aceptación, entregables';
 
   @override
   String get searchWordsFunctionProjectSchedule =>

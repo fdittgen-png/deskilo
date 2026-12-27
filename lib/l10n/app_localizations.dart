@@ -12205,6 +12205,18 @@ abstract class AppLocalizations {
   /// **'This does not look like a VAT number. It is only checked for its shape, not verified.'**
   String get billingCustomerVatInvalid;
 
+  /// Beside a customer who left as a member on a day that is not known, in lists, on the record and where a customer is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member'**
+  String get billingCustomerWasMember;
+
+  /// Beside a customer who left as a member, in lists, on the record and where a customer is chosen. month: the month and year they left, as March 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member until {month}'**
+  String billingCustomerWasMemberUntil(String month);
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -28479,6 +28491,144 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get employmentToday;
 
+  /// the row on a member's page and the button of its task: ends the membership of that person
+  ///
+  /// In en, this message translates to:
+  /// **'End membership'**
+  String get endMembership;
+
+  /// instead of the question, for somebody who has a billing record already
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a customer as well, and stays one.'**
+  String endMembershipCustomerAlready(String name);
+
+  /// the question in the task that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'Still a customer?'**
+  String get endMembershipCustomerAsk;
+
+  /// an answer: the person who leaves is no customer
+  ///
+  /// In en, this message translates to:
+  /// **'No, not a customer any more'**
+  String get endMembershipCustomerNo;
+
+  /// under the answer no
+  ///
+  /// In en, this message translates to:
+  /// **'You can still decide this later, on this page.'**
+  String get endMembershipCustomerNoNote;
+
+  /// instead of the question, when the facts could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether {name} can stay a customer could not be read. You can end the membership all the same and decide this later.'**
+  String endMembershipCustomerUnread(String name);
+
+  /// an answer: the person who leaves stays a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, keep as a customer'**
+  String get endMembershipCustomerYes;
+
+  /// under the answer yes, and in the task that keeps somebody who left as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Can still be invoiced, on the same record. This gives no access and no bookings.'**
+  String get endMembershipCustomerYesNote;
+
+  /// said after a membership was ended
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer a member.'**
+  String endMembershipDone(String name);
+
+  /// said after a membership was ended and the person kept as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer a member, and stays a customer.'**
+  String endMembershipDoneCustomer(String name);
+
+  /// what ends with the membership
+  ///
+  /// In en, this message translates to:
+  /// **'The membership ends today. From then on {name} can no longer open this space, use a badge here or make a booking. A change of plan or a pause that was planned is dropped.'**
+  String endMembershipEnds(String name);
+
+  /// the membership ended, the choice to stay a customer did not go through; the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has left, and is not a customer yet.'**
+  String endMembershipNotYetCustomer(String name);
+
+  /// the server refused the end of a membership; a sentence with the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'The membership was not ended.'**
+  String get endMembershipRefused;
+
+  /// under the row that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'They leave the space. What is already invoiced stays.'**
+  String get endMembershipRow;
+
+  /// what stays after the membership ended
+  ///
+  /// In en, this message translates to:
+  /// **'Issued invoices and open amounts stay as they are. Bookings already made stay too, until somebody cancels them.'**
+  String get endMembershipStays;
+
+  /// the title of the task that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'End the membership of {name}?'**
+  String endMembershipTitle(String name);
+
+  /// the end of a membership got no answer
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came, so it is not known whether the membership ended. Check the connection and try again.'**
+  String get endMembershipUnknown;
+
+  /// the end of a membership waits for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'A validator decides this first. Until then {name} stays a member.'**
+  String endMembershipWaits(String name);
+
+  /// under the line that a validator decides, when the person stays a customer
+  ///
+  /// In en, this message translates to:
+  /// **'The choice to stay a customer waits with it. If the request is refused, it is dropped.'**
+  String get endMembershipWaitsChoice;
+
+  /// a validator decides the leaving, and the choice to stay a customer did not go through; the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'The choice to stay a customer was not saved yet.'**
+  String get endMembershipWaitsNoChoice;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an invoice is still open and an order is still running.'**
+  String get endMembershipWhyBoth;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an invoice is still open.'**
+  String get endMembershipWhyInvoice;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an order is still running.'**
+  String get endMembershipWhyOrder;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -34269,6 +34419,18 @@ abstract class AppLocalizations {
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
 
+  /// what the feature switch projectMilestones does
+  ///
+  /// In en, this message translates to:
+  /// **'Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.'**
+  String get featureProjectMilestonesDesc;
+
+  /// the name of the feature switch projectMilestones
+  ///
+  /// In en, this message translates to:
+  /// **'Project milestones'**
+  String get featureProjectMilestonesTitle;
+
   /// calendar: description of the feature that plans a project's tasks and shows its critical path
   ///
   /// In en, this message translates to:
@@ -36920,6 +37082,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 field needs your attention} other{{count} fields need your attention}}'**
   String formErrorSummaryTitle(int count);
+
+  /// on the page of somebody who left and whose billing record is archived: the row and the button
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back as a customer'**
+  String get formerMemberBringBack;
+
+  /// on the page of somebody who left and is a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Still a customer'**
+  String get formerMemberIsCustomer;
+
+  /// on the page of somebody who left: the row and the button that make them a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as a customer'**
+  String get formerMemberKeep;
+
+  /// the title of the task that makes somebody who left a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {name} as a customer?'**
+  String formerMemberKeepTitle(String name);
+
+  /// said after somebody who left was made a customer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a customer now.'**
+  String formerMemberKept(String name);
+
+  /// in the task that makes somebody who left a customer
+  ///
+  /// In en, this message translates to:
+  /// **'The membership stays ended.'**
+  String get formerMemberStaysEnded;
 
   /// #4163 France e-reporting refused: the documents it cannot sort from their frozen facts, each with its reasons.
   ///
@@ -67338,6 +67536,396 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Record acceptance'**
+  String get projectMilestoneAccept;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get projectMilestoneAccepted;
+
+  /// field: the name of who accepted it, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by'**
+  String get projectMilestoneAcceptedBy;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted on'**
+  String get projectMilestoneAcceptedOn;
+
+  /// switch: the milestone needs the customer's acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'The customer accepts it'**
+  String get projectMilestoneAccepts;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Its price is ready to invoice once you record the acceptance'**
+  String get projectMilestoneAcceptsHelp;
+
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as achieved'**
+  String get projectMilestoneAchieve;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get projectMilestoneAchieved;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved on'**
+  String get projectMilestoneAchievedOn;
+
+  /// button and form title for a new milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get projectMilestoneAdd;
+
+  /// button on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first milestone'**
+  String get projectMilestoneAddFirst;
+
+  /// the typed price is not one the server takes [not a count: digits]
+  ///
+  /// In en, this message translates to:
+  /// **'An amount above 0 with at most {digits} decimals'**
+  String projectMilestoneAmountProblem(int digits);
+
+  /// menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get projectMilestoneArchive;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get projectMilestoneArchived;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting acceptance'**
+  String get projectMilestoneAwaiting;
+
+  /// a save was refused because the milestone is at another state
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this milestone meanwhile. What you typed is still here.'**
+  String get projectMilestoneChanged;
+
+  /// menu entry and form title: which milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Choose milestone'**
+  String get projectMilestoneChoose;
+
+  /// column heading: the title of the milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get projectMilestoneColumn;
+
+  /// column heading: how far its invoice line is, and what to do next
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get projectMilestoneColumnInvoice;
+
+  /// column heading: the fixed price
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get projectMilestoneColumnPrice;
+
+  /// column heading: how far the milestone is
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get projectMilestoneColumnState;
+
+  /// refusal of a day of acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'That is before it was achieved.'**
+  String get projectMilestoneDayBefore;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day lies outside the dates of the project.'**
+  String get projectMilestoneDayOutside;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day is still to come.'**
+  String get projectMilestoneDayToCome;
+
+  /// overview: the percentage delivered
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} delivered'**
+  String projectMilestoneDelivered(String percent);
+
+  /// menu entry and form title for a milestone that stands
+  ///
+  /// In en, this message translates to:
+  /// **'Change milestone'**
+  String get projectMilestoneEdit;
+
+  /// switch on time under a milestone with a price
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice it beside the price'**
+  String get projectMilestoneExtra;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise the price of the milestone includes it'**
+  String get projectMilestoneExtraHelp;
+
+  /// field and column: the day a milestone is due
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get projectMilestoneFieldDue;
+
+  /// field: the price of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price before VAT'**
+  String get projectMilestoneFieldPrice;
+
+  /// field: the title of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'What is delivered'**
+  String get projectMilestoneFieldTitle;
+
+  /// refusal: somebody removed the milestone or the entry
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer there.'**
+  String get projectMilestoneGone;
+
+  /// after a price was set: how many time entries it includes now
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}'**
+  String projectMilestoneHeld(int count);
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'On a draft'**
+  String get projectMilestoneInReview;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get projectMilestoneInvoiced;
+
+  /// refusal to remove or move the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'This line belongs to its milestone. Open the milestone again to take it out.'**
+  String get projectMilestoneIsLine;
+
+  /// overview: the next milestone, with its day after it when it has one
+  ///
+  /// In en, this message translates to:
+  /// **'Next milestone: {title}'**
+  String projectMilestoneNext(String title);
+
+  /// heading of the work that belongs to no milestone, and the choice of none
+  ///
+  /// In en, this message translates to:
+  /// **'Without a milestone'**
+  String get projectMilestoneNone;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Not billable'**
+  String get projectMilestoneNotBillable;
+
+  /// refusal of an acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to accept any more: it was opened again, or needs no acceptance.'**
+  String get projectMilestoneNotToAccept;
+
+  /// the milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone: {title}'**
+  String projectMilestoneOf(String title);
+
+  /// why a milestone cannot be opened again, or work not moved
+  ///
+  /// In en, this message translates to:
+  /// **'It is on a draft or an invoice.'**
+  String get projectMilestoneOnDocument;
+
+  /// button: opens the draft or the invoice the milestone stands on
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get projectMilestoneOpenDocument;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get projectMilestonePlanned;
+
+  /// helper under the price
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to invoice the work by the hour'**
+  String get projectMilestonePriceHelp;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'It is invoiced: the price and the acceptance stand.'**
+  String get projectMilestonePriceInvoiced;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Its line is on a draft: the price and the acceptance stand until it is taken off.'**
+  String get projectMilestonePriceOnDraft;
+
+  /// button: replaces what was typed by what the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Show the new state'**
+  String get projectMilestoneReadAgain;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to invoice'**
+  String get projectMilestoneReady;
+
+  /// field: the customer's reference for the acceptance, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get projectMilestoneReference;
+
+  /// menu entry: takes the milestone out for good
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get projectMilestoneRemove;
+
+  /// question before a milestone is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}”?'**
+  String projectMilestoneRemoveTitle(String title);
+
+  /// menu entry: back to planned
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get projectMilestoneReopen;
+
+  /// menu entry on an archived milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get projectMilestoneRestore;
+
+  /// button: opens the choice of the work for an invoice with the lines of this milestone ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get projectMilestoneReview;
+
+  /// helper under the weight: the share it is today
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the project'**
+  String projectMilestoneShare(String percent);
+
+  /// refusal: an archived milestone takes no work and no change
+  ///
+  /// In en, this message translates to:
+  /// **'This milestone is archived or gone. Restore it, or choose another one.'**
+  String get projectMilestoneTakesNoWork;
+
+  /// refusal to remove a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'It was achieved before, or work names it. Archive it instead.'**
+  String get projectMilestoneUsed;
+
+  /// helper under the weight while none is typed
+  ///
+  /// In en, this message translates to:
+  /// **'How much of the project it is, against the other milestones'**
+  String get projectMilestoneWeightHelp;
+
+  /// the typed weight is not one the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'Whole number from 1 to 1000'**
+  String get projectMilestoneWeightProblem;
+
+  /// filter that shows the archived milestones too [not a count: total]
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({total})'**
+  String projectMilestonesArchived(int total);
+
+  /// title of the empty milestones of a project
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet'**
+  String get projectMilestonesEmpty;
+
+  /// what a milestone is for, on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'A milestone is something the project delivers by a day. Its weight says how much of the whole it is, so the project shows how far it is. One with a price becomes one line to invoice.'**
+  String get projectMilestonesEmptyHelp;
+
+  /// the part of a project's page with its milestones
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get projectMilestonesTab;
+
+  /// why a project cannot be closed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 milestone with a price waits for the customer\'s acceptance.} other{{count} milestones with a price wait for the customer\'s acceptance.}}'**
+  String projectMilestonesWait(int count);
+
   /// Why a project is not closed: time of members waits for a decision
   ///
   /// In en, this message translates to:
@@ -81482,6 +82070,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
+
+  /// other words people type to find the function projectMilestones, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'milestones, percent complete, fixed price, acceptance, deliverables'**
+  String get searchWordsFunctionProjectMilestones;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
   ///

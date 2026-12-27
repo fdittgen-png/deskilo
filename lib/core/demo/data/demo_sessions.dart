@@ -356,14 +356,19 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
     final roster = _demoRosterOf(ref);
     final clients = _demoClientsOf(ref);
     final sold = _demoDeskTasksOf(ref).holdingsOf;
+    // who left is not offered for a class, as the server has it
+    DeskCustomersPort bookable(DeskCustomersPort all) => DemoBookableCustomers(all, () async => {
+      for (final m in await ref.read(workspaceMembersProvider.future))
+        if (m.status == MemberStatus.exited) m.id,
+    });
     if (demoStudioHistoryOf(money(ref)) case final years?) {
-      return _StudioDeskCustomers(demoClassesOf(money(ref)).book, years.customers, made: () => clients.made,
+      return bookable(_StudioDeskCustomers(demoClassesOf(money(ref)).book, years.customers, made: () => clients.made,
           rosters: () => roster.sessions, sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws),
-          invoiced: (ws) => _demoInvoicedCustomers(ref, clients, sold, ws));
+          invoiced: (ws) => _demoInvoicedCustomers(ref, clients, sold, ws)));
     }
-    return demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions,
+    return bookable(demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions,
         sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws),
-        invoiced: (ws) => _demoInvoicedCustomers(ref, clients, sold, ws));
+        invoiced: (ws) => _demoInvoicedCustomers(ref, clients, sold, ws)));
   }),
   deskTasksPortProvider.overrideWith((ref) {
     final books = money(ref);

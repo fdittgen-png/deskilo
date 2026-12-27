@@ -202,6 +202,7 @@
         "premisesLease": false,
         "priceNegotiations": false,
         "privacyRecords": false,
+        "projectMilestones": false,
         "projectSchedule": false,
         "projectTime": false,
         "promotions": false,

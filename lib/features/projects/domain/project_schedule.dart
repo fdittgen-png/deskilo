@@ -4,6 +4,8 @@
 // The days of every task, the end and the critical path are never kept: the plan calculates them (schedule_board_core).
 import 'package:schedule_board_core/schedule_board_core.dart';
 
+import 'project_milestone_day.dart';
+
 /// One task. Without days of work it is a milestone.
 class ScheduleTask {
   const ScheduleTask({
@@ -125,6 +127,7 @@ class ProjectSchedule {
     required this.tasks,
     required this.links,
     this.linksUnread = false,
+    this.milestones = const [],
   });
 
   /// The project's.
@@ -141,6 +144,9 @@ class ProjectSchedule {
   /// Whether the server holds links of a kind this app does not know. They are not among [links], so the plan does not
   /// count them and no change made here touches them.
   final bool linksUnread;
+
+  /// The milestones of the project, which the plan marks on their day and does not calculate with.
+  final List<ProjectMilestoneDay> milestones;
 
   /// The task [id], or null.
   ScheduleTask? task(String id) => tasks.where((task) => task.id == id).firstOrNull;

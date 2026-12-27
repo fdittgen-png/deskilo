@@ -3674,6 +3674,8 @@ Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras
 
 **Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
 
+Quien se fue como miembro y sigue siendo cliente aparece en la misma lista, con la línea «Era miembro hasta» y el mes. Se ofrece en todas partes donde usted elige un cliente y se le factura en la ficha que tenía; no puede reservar nada. Cómo se llega ahí: [Termine una membresía](help:user.members.leaving).
+
 **Grupos de clientes.** Clasifique a sus clientes en grupos propios: abra **Ajustes**, luego **Datos maestros**, luego **Grupos de clientes**, toque **Nuevo grupo** e indique un **Código** (20 caracteres como máximo, nunca dos iguales) y un **Nombre**. En cuanto hay un grupo, el formulario de un cliente ofrece **Grupo de clientes**, y la lista tiene un filtro por grupo que muestra solo sus clientes. Un grupo que ya no hace falta se archiva: permanece en los clientes que lo tienen y no se asigna a ningún otro, hasta que **Recuperar** lo ofrece de nuevo. Crear y cambiar grupos requiere el derecho de gestionar clientes facturados.
 
 **Otras direcciones.** La ficha de un cliente muestra, en **Otras direcciones**, los lugares que guarda además de la dirección de facturación, como un almacén o una segunda tienda. Elija **Nueva dirección** e indique el **Nombre de la dirección**, el **Destinatario**, la dirección postal, el país y, si hace falta, un teléfono y una nota. Active **Predeterminada para entregas** en aquella a la que suelen ir las mercancías: un cliente tiene como máximo una predeterminada, y una nueva la sustituye. **Archivar** conserva la dirección en la ficha, marcada como **Archivado**; una predeterminada archivada deja al cliente sin ninguna, y **Recuperar** devuelve la dirección sin hacerla de nuevo la predeterminada. Estas direcciones nunca cambian una factura: esta nombra la dirección de facturación del cliente. Añadirlas y cambiarlas requiere el derecho de gestionar clientes facturados.
@@ -7174,7 +7176,7 @@ Quiere saber dónde está cada ajuste y quién puede cambiarlo.
 **Pasos**
 
 1. Abra una [ficha del miembro](help:user.members.page) y vaya a **Gestionar**.
-2. En **Membresía**, elija **Pausar la membresía** o **Reactivar la membresía**, defina la [Copropiedad](help:user.members.co-ownership) o **Convertir en quiosco**.
+2. En **Membresía**, elija **Pausar la membresía** o **Reactivar la membresía**, defina la [Copropiedad](help:user.members.co-ownership), elija **Convertir en quiosco** o **Terminar la membresía** (véase [Termine una membresía](help:user.members.leaving)).
 3. En **Reglas de reserva**, defina el [Límite de reservas](help:user.members.reservation-limit), las [Reservas simultáneas](help:user.members.simultaneous) y el [Tratamiento del IVA](help:user.members.vat-treatment); el interruptor **Reservas de un espacio entero** aparece cuando la función está activada.
 4. En **Facturación**, defina la [Suscripción](help:user.members.subscription), [Cuando se acaban los días](help:user.members.overage-policy) y la [Negociación de precios](help:user.members.negotiation).
 5. En **Tarjetas y acceso**, abra **Credenciales** para emitir o revocar las credenciales de la persona.
@@ -7210,6 +7212,28 @@ Un recién llegado espera su decisión, o un miembro se toma un descanso, y quie
 - Una pausa y un cambio de cuota cuentan por meses enteros, desde el primer mes cuyo primer día cae en su fecha o después; nada se prorratea. Un mes ya facturado conserva lo que dice su factura; un cambio cuenta desde el primer mes aún no facturado. Un mes en pausa desde su primer día no debe cuota de suscripción ni incluye medias jornadas; una pausa que empieza el 15 deja ese mes cobrado completo y libera el siguiente. La pestaña **Plan** de un miembro lista los cambios programados, con los meses cobrados y libres, y el primer extracto en que aparece un cambio de cuota. Al cambiar un plan, elija **Lo antes posible** o **Desde el primero de un mes**; una pausa toma el día en que empieza y, si se conoce, el día **De nuevo activo el**. Antes de aplicar, la tarea dice lo que el cambio supone en dinero y cuántas reservas caen en los meses liberados; una fecha imposible se rechaza con la más temprana posible.
 
 **Véase también:** [Invite a un miembro](help:user.members.invite)
+
+### Termine una membresía
+
+**Público:** Administrador/a · Propietario
+
+Alguien deja su espacio. Usted termina su membresía y decide si le sigue facturando.
+
+**Pasos**
+
+1. Abra la [ficha del miembro](help:user.members.page), vaya a **Gestionar** y elija **Terminar la membresía**. Necesita el derecho de gestionar miembros.
+2. Lea qué termina y qué se conserva. La membresía termina hoy: la persona ya no puede abrir el espacio, usar aquí un distintivo ni reservar, y un cambio de tarifa o una pausa previstos quedan anulados. Las facturas emitidas y los importes pendientes quedan como están; las reservas ya hechas se conservan hasta que alguien las cancele.
+3. En **¿Sigue siendo cliente?**, elija **Sí, conservar como cliente** para seguir facturando a la persona en la misma ficha, o **No, ya no es cliente**. Se propone sí cuando una factura sigue pendiente o un pedido sigue en curso, y el motivo figura debajo de la pregunta.
+4. Elija **Terminar la membresía**.
+
+**Conviene saber**
+
+- La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
+- Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.
+- Puede decidirlo más tarde: en la ficha de la persona que se fue, elija **Conservar como cliente**, o **Recuperar como cliente** cuando su ficha se archivó. La membresía sigue terminada. No se ofrece si los datos de la persona se borraron.
+- Nadie termina aquí su propia membresía, y un propietario traspasa antes el espacio.
+
+**Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Miembros pendientes y en pausa](help:user.members.pending)
 
 ### La suscripción de un miembro
 
@@ -8803,7 +8827,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista. Mientras **Hitos del proyecto** esté activado, hay una cuarta: [Hitos](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.es.b6547715b.jpg)
 
@@ -8900,6 +8924,33 @@ Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La
 - La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](app:/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
 
 **Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
+
+### Hitos y precios fijos
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cada parte a un precio fijo. Los hitos dicen cuánto está entregado y llevan el precio a una factura cuando la parte está lista.
+
+**Pasos**
+
+1. Active **Hitos del proyecto** en [Funciones](app:/features). La página de un proyecto tiene entonces la pestaña **Hitos**.
+2. Abra un proyecto, toque **Hitos** y después **Añadir el primer hito**.
+3. Diga en **Qué se entrega** de qué se trata. El día en **Fecha prevista** está dentro de las fechas del proyecto; puede omitirlo.
+4. Dele un **Peso**, un número entero. La línea de debajo dice qué porcentaje del proyecto es hoy.
+5. Si acordó un precio, introduzca el **Precio fijo sin IVA**. Active **El cliente lo acepta** si no se factura nada antes del sí del cliente.
+6. Cuando esté listo, toque **Marcar como alcanzado** y después, si el cliente lo acepta, **Registrar la aceptación**. Toque entonces **Revisar** para llevar el precio a una factura.
+
+**Conviene saber**
+
+- **Cuánto está entregado.** El resumen muestra el peso de los hitos alcanzados frente al peso de todos, y cuál viene después. Un hito con el triple de peso cuenta el triple.
+- **Qué incluye el precio.** El tiempo registrado para un hito con precio forma parte de ese precio y no se factura. Active **Facturarlo además del precio** para una hora que se añade. Si fija un precio más tarde, la aplicación dice cuántas horas abiertas forman ahora parte de él.
+- **Para qué hito es un trabajo.** Lo pregunta el formulario de un tiempo, un evento o una venta. Para un trabajo ya registrado, toque **Elegir hito** en su tarjeta. La elección de lo que va en una factura presenta el trabajo por hito.
+- **Una vez en un borrador o una factura**, el precio y la aceptación quedan como están. Quite la línea del borrador para cambiarlos.
+- **Reabrir** deshace que esté alcanzado. **Archivar** aparta un hito, **Restaurar** lo devuelve. **Quitar** solo aparece mientras nunca se alcanzó y ningún trabajo lo nombra.
+- **Cerrar el proyecto.** Mientras un hito con precio espera al cliente, el proyecto sigue abierto y lo dice.
+- Un hito con día figura también en el calendario, para quien factura, y como marca en la **Planificación**. Los hitos que allí planifica como tareas son otra cosa: deciden cuándo termina el proyecto.
+
+**Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Planificar un proyecto](help:user.invoicing.project-schedule)
 
 ### Seguir una factura
 
