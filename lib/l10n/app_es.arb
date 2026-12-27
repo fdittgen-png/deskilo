@@ -22465,9 +22465,27 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "No se han podido borrar sus datos en {business}. Inténtelo de nuevo.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Cancela sus reservas, vacía sus mensajes, borra su perfil. Los registros contables se conservan durante la retención legal, por id, no por nombre (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
+  },
+  "privacyEraseNamed": "Abandonar {business} y borrar mis datos",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "privacyEraseOwner": "Un propietario transfiere primero el negocio (Miembros y planes → Copropiedad).",
   "@privacyEraseOwner": {
@@ -22663,6 +22681,10 @@
   },
   "privacySectionData": "Sus datos",
   "privacySectionDevice": "En este dispositivo",
+  "privacySectionMe": "Yo y este dispositivo",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
+  },
   "privacySectionPolicy": "Consentimiento y política",
   "privacySectionRequests": "Solicitudes de derechos",
   "privacySelfServiceOff": "Este espacio gestiona él mismo las solicitudes de datos. Presente una solicitud de derechos y el administrador de datos personales la responderá.",

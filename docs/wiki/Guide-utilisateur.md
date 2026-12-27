@@ -2528,7 +2528,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 **Étapes**
 
 1. Ouvrez [Confidentialité et données](https://fdittgen-png.github.io/deskilo/#/privacy).
-2. Touchez **Quitter cet espace et effacer mes données**.
+2. Touchez **Quitter … et effacer mes données**. La ligne nomme l'entreprise concernée. Si vous appartenez à plusieurs, ouvrez **Confidentialité et données** depuis Moi et choisissez-y d'abord l'entreprise ; celle qui est ouverte le reste.
 3. Lisez ce que cela va faire, saisissez le mot de confirmation et touchez **Effacer**.
 
 **Bon à savoir**

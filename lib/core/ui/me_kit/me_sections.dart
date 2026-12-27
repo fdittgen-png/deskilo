@@ -6,8 +6,16 @@ import 'me_says.dart';
 import 'me_tokens.dart';
 
 /// One part of a page: its name with what stands at the end of that line, what it is for, and its lines. `padded` for fields
-/// and text, which bring no room of their own.
-typedef MeSection = ({String id, String title, String? about, List<Widget> ends, bool padded, List<Widget> children});
+/// and text, which bring no room of their own; `over` for what the part is narrowed by, above its name.
+typedef MeSection = ({
+  String id,
+  Widget? over,
+  String title,
+  String? about,
+  List<Widget> ends,
+  bool padded,
+  List<Widget> children,
+});
 
 /// The parts of a page under their headings, in the width that reads well; what is said of the whole page above them.
 ///
@@ -36,6 +44,8 @@ class MeSections extends StatelessWidget {
               key: ValueKey('$id-section-${section.id}'),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (section.over case final over?)
+                  Padding(padding: const EdgeInsets.only(top: MeSpace.s4), child: over),
                 MeHeading(
                   section.title,
                   end: section.ends.isEmpty ? null : Row(mainAxisSize: MainAxisSize.min, children: section.ends),

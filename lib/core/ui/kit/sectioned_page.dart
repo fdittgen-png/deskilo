@@ -80,6 +80,7 @@ class PageSection {
     required this.id,
     required this.title,
     required this.children,
+    this.over,
     this.description,
     this.help,
     this.action,
@@ -91,6 +92,10 @@ class PageSection {
   /// `<page id>-card-<id>` (its card).
   final String id;
   final String title;
+
+  /// What the section is narrowed by, above its name (the line of businesses). Only the pages of Me narrow a part, so only
+  /// their layout draws it.
+  final Widget? over;
 
   /// What the section is for, under its title; in the cards layout, a line
   /// on its current state.
@@ -217,8 +222,8 @@ class SectionedPage extends StatelessWidget {
     id: id,
     header: header,
     sections: [
-      for (final PageSection(:id, :title, :description, :help, :action, :padded, :children) in sections)
-        (id: id, title: title, about: description, ends: [?help, ?action], padded: padded, children: children),
+      for (final PageSection(:id, :over, :title, :description, :help, :action, :padded, :children) in sections)
+        (id: id, over: over, title: title, about: description, ends: [?help, ?action], padded: padded, children: children),
     ],
   );
 }

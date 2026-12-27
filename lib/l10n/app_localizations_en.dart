@@ -42892,8 +42892,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'ERASE';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'Erasing your data in $business failed. Please try again.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).';
+
+  @override
+  String privacyEraseNamed(String business) {
+    return 'Leave $business and erase my data';
+  }
 
   @override
   String get privacyEraseOwner =>
@@ -43083,6 +43093,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'On this device';
+
+  @override
+  String get privacySectionMe => 'Me and this device';
 
   @override
   String get privacySectionPolicy => 'Consent and policy';

@@ -2422,7 +2422,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 **Pasos**
 
 1. Abra [Privacidad y datos](app:/privacy).
-2. Toque **Abandonar este espacio y borrar mis datos**.
+2. Toque **Abandonar … y borrar mis datos**. La fila nombra el negocio del que se trata. Si pertenece a varios, abra **Privacidad y datos** desde Yo y elija allí primero el negocio; el que tiene abierto sigue abierto.
 3. Lea lo que va a hacer, escriba la palabra de confirmación y toque **Borrar**.
 
 **Conviene saber**

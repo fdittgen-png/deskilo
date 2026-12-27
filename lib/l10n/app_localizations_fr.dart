@@ -43365,8 +43365,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'EFFACER';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'L’effacement de vos données dans $business a échoué. Veuillez réessayer.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Annule vos réservations, vide vos messages, efface votre profil. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).';
+
+  @override
+  String privacyEraseNamed(String business) {
+    return 'Quitter $business et effacer mes données';
+  }
 
   @override
   String get privacyEraseOwner =>
@@ -43557,6 +43567,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'Sur cet appareil';
+
+  @override
+  String get privacySectionMe => 'Moi et cet appareil';
 
   @override
   String get privacySectionPolicy => 'Consentement et politique';

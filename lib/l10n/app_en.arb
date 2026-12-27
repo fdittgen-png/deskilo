@@ -57113,9 +57113,27 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "Erasing your data in {business} failed. Please try again.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
+  },
+  "privacyEraseNamed": "Leave {business} and erase my data",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "privacyEraseOwner": "An owner hands the business over first (Members & plans → Co-ownership).",
   "@privacyEraseOwner": {
@@ -57373,6 +57391,10 @@
   "privacySectionDevice": "On this device",
   "@privacySectionDevice": {
     "description": "#4608 - privacy & data: the heading of the section with the push and error-report switches of this device"
+  },
+  "privacySectionMe": "Me and this device",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
   },
   "privacySectionPolicy": "Consent and policy",
   "@privacySectionPolicy": {

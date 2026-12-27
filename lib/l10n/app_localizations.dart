@@ -65982,11 +65982,23 @@ abstract class AppLocalizations {
   /// **'ERASE'**
   String get privacyEraseConfirmPhrase;
 
+  /// Privacy & data: said when the request to erase the person's data in one business failed; business is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Erasing your data in {business} failed. Please try again.'**
+  String privacyEraseFailed(String business);
+
   /// #719 - privacy & data
   ///
   /// In en, this message translates to:
   /// **'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
   String get privacyEraseHint;
+
+  /// Privacy & data: the row that leaves one business and erases the person's data there; business is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {business} and erase my data'**
+  String privacyEraseNamed(String business);
 
   /// #719 - privacy & data
   ///
@@ -66299,6 +66311,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On this device'**
   String get privacySectionDevice;
+
+  /// Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business.
+  ///
+  /// In en, this message translates to:
+  /// **'Me and this device'**
+  String get privacySectionMe;
 
   /// #4608 - privacy & data: the heading of the section with the accepted text and the privacy policy
   ///

@@ -113,7 +113,7 @@
 
       "plan": 2,
 
-      "profile": 7,
+      "profile": 6,
 
       "reservations": 5,
 
@@ -315,7 +315,7 @@
 
       "lib/features/profile/presentation/screens/personal_info_screen.dart": 1,
 
-      "lib/features/profile/presentation/screens/privacy_screen.dart": 2,
+      "lib/features/profile/presentation/screens/privacy_screen.dart": 1,
 
       "lib/features/profile/presentation/screens/settings_screen.dart": 1,
 
