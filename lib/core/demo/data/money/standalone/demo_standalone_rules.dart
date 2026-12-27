@@ -65,7 +65,6 @@ typedef DemoLineVat = ({String category, String place});
   required String currency,
   required DemoInvoiceGoods? goods,
   DemoLineVat vat = (category: '', place: ''),
-  Map<String, Object?>? charge,
 }) {
   final (:category, :place) = vat;
   final percent = category.isEmpty ? rate : 0.0;
@@ -109,7 +108,6 @@ typedef DemoLineVat = ({String category, String place});
         if (l.serviceId != null) 'service_id': l.serviceId,
         'sells': ?l.frozenSells,
         if (place.isNotEmpty) 'place_country': place,
-        'charge': ?charge,
         if (l.reservationChargeId != null) 'reservation_charge_id': l.reservationChargeId,
         'quantity': qty.value!.text,
         'unit': {

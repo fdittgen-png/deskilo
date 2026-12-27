@@ -14,6 +14,16 @@ Map<String, Object?>? demoChargeFact(StandaloneLine line, Iterable<StandaloneLin
   return {'code': charge.code, 'with': (follows ? ChargeGoesWith.goods : ChargeGoesWith.service).wire};
 }
 
+/// The [frozen] line made from [line], one of the typed [lines], with what it says of its charge; one that is no charge as it is.
+Map<String, Object?> demoWithCharge(Map<String, Object?> frozen, StandaloneLine line, Iterable<StandaloneLine> lines) {
+  final charge = demoChargeFact(line, lines);
+  if (charge == null) return frozen;
+  return {
+    ...frozen,
+    'commercial': {...(frozen['commercial']! as Map).cast<String, Object?>(), 'charge': charge},
+  };
+}
+
 /// Whether the frozen [line] of a quote is a charge that goes with the goods, as its typed line among [typed] says.
 bool demoChargeOfGoods(Map<Object?, Object?> line, List<StandaloneLine> typed) {
   final own = typed.where((t) => t.lineId != null && t.lineId == line['line_id']).firstOrNull;

@@ -138,10 +138,9 @@ class DemoStandaloneBook {
         currency: currency,
         goods: goods,
         vat: judged.vat,
-        charge: demoChargeFact(l, rental.lines),
       );
       missing.addAll(built.missing);
-      if (built.line case final line?) lines.add(line);
+      if (built.line case final line?) lines.add(demoWithCharge(line, l, rental.lines));
     }
     final sold = missing.isEmpty && !goodsOnDelivery()
         ? demoSoldLines(d.lines, goods)

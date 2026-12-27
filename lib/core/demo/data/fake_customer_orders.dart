@@ -865,11 +865,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       revision: demoCloseRest(
         o,
         delivery,
-        revision: revision,
+        seen: (revision: revision, totalMinor: totalMinor),
         reason: why,
         requestId: requestId,
         freeze: _freeze,
-        totalMinor: totalMinor,
       ),
       reason: why,
       by: actor?.call(),
