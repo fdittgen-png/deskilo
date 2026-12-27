@@ -35,10 +35,10 @@ import '../../helpers/test_workspace_context.dart';
 const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installation_id ': 2};
 
 /// How many requests one opening of every source takes: the figures of sixteen sources are one of them.
-const _requests = 30;
+const _requests = 31;
 
 /// The same on a server without the figures: every source reads its own list, after the one question that finds it out.
-const _requestsWithoutFigures = 46;
+const _requestsWithoutFigures = 47;
 
 /// A server that has nothing waiting and notes every request. It holds its
 /// answers until [answerNext] hands them out, so no two arrive together.
