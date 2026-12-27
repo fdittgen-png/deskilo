@@ -11,19 +11,19 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 
 /// Whether the business [workspaceId] keeps employees; the open one is asked for what is on in it now, another one for what
-/// its row says.
-bool _keepsEmployees(WidgetRef ref, String workspaceId) {
-  if (ref.read(currentWorkspaceProvider).value?.id == workspaceId) {
+/// its row says. Waits for both reads: a business not read yet is not one without employees.
+Future<bool> _keepsEmployees(WidgetRef ref, String workspaceId) async {
+  if ((await ref.read(currentWorkspaceProvider.future))?.id == workspaceId) {
     return ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.employees);
   }
-  final business = ref.read(myWorkspacesProvider).value?.where((w) => w.id == workspaceId).firstOrNull;
+  final business = (await ref.read(myWorkspacesProvider.future)).where((w) => w.id == workspaceId).firstOrNull;
   return resolveEnabledFeatures(business?.featureFlags ?? const {}).contains(WorkspaceFeature.employees);
 }
 
 /// Names the reader's bank account and their terms in the business [workspaceId], where it keeps either.
 Future<ErasurePreview> employmentErasure(WidgetRef ref, String workspaceId) async {
-  if (!_keepsEmployees(ref, workspaceId)) return const ErasurePreview();
   try {
+    if (!await _keepsEmployees(ref, workspaceId)) return const ErasurePreview();
     final me = await ref.read(myMemberOfProvider(workspaceId).future);
     if (me == null) return const ErasurePreview();
     final own = await ref.read(employmentRepositoryProvider).of(workspaceId, me.id);
