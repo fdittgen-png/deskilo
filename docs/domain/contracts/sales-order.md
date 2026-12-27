@@ -256,6 +256,8 @@ and which day counts when the goods of one invoice were delivered on several day
 - The part of a deposit that is asked for such a charge counts as goods. The lines of a deposit split that way say
   `deposit.charges = goods`. An invoice that takes off a deposit without that mark, one split under the older rule, issues its
   charges as services, so that what was asked and what is taken off stay of one kind.
+- Materials of work on a building abroad are stored as goods and are part of that work. A charge beside nothing but such materials
+  is a service (`invoice_charges_settled`; `InvoiceChargeOfGoods` in the app).
 - The accounts do not move: the revenue of a charge is still that of a service. Only the day of its VAT is another one.
 
 The VAT category is the one of a general supply for that customer, as the issuer finds it for goods too: a charge and goods
@@ -280,6 +282,7 @@ VAT in it; a line still without a price counts as nothing.
 | A return order gets no charge, and a draft in another currency than the business's no automatic one | `document_charges_set` |
 | A confirmed revision is never rewritten; a charge after the confirmation comes by amending | trigger `customer_order_revisions_frozen` |
 | Closing the rest of an order shares the amount agreed of each charge again over the goods that were delivered, by the rule of the draft. The amount, the basis, the group, and the number and origin of each line whose rate stays are kept; a charge with a rate of its own is not shared, the free amount is not asked again, and no charge comes or goes | `order_charges_reshared`, asked by `customer_order_rest_worked` for the command and for `customer_order_rest_preview_v1` alike |
+| The page shows the total now and after closing before the person confirms, and sends the total it showed. Goods that leave in between change the total and not the revision: the command then keeps nothing. An app that sends no total closes as before | `customer_order_rest_preview_v1`, `close_customer_order_rest_v1` (`p_total_minor`, DKQ02 `total`) |
 | A code is made and changed by whoever changes the business's settings, at the revision it was read, and read also by whoever issues invoices or reads the finances. Its word never changes; it is switched off, never deleted | `save_charge_code_v1` (DKN01, DKQ01, DKQ02, DKQ06), `charge_codes_v1` |
 
 ## What leaves, from where and on which day

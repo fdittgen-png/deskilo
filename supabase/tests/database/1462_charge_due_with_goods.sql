@@ -3,7 +3,7 @@
 -- service of its own waits for the payment. Each invoice comes from a real order and is then dated 29 December 2026 and paid
 -- on 8 January 2027. Closing the rest shares the amount of a charge again over what was delivered. Rolled back.
 begin;
-select plan(48);
+select plan(56);
 
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
@@ -404,8 +404,9 @@ select is((select sum(gross_cents - net_cents)::text from public.vat_goods_due(p
 create function pg_temp.preview(p_order text, p_revision int default 1, n int default 1) returns text language sql as $$
   select pg_temp.run_as(n, format('select public.customer_order_rest_preview_v1(%L, %L, %s)::text', pg_temp.u(101), p_order, p_revision))
 $$;
-create function pg_temp.close(p_order text, p_revision int default 1) returns text language sql as $$
-  select pg_temp.code(pg_temp.run_as(1, format('select public.close_customer_order_rest_v1(%L, %L, %s, ''Sold out'', %L)::text', pg_temp.u(101), p_order, p_revision, gen_random_uuid())))
+create function pg_temp.close(p_order text, p_revision int default 1, p_total bigint default null, p_request uuid default gen_random_uuid()) returns text language sql as $$
+  select pg_temp.code(pg_temp.run_as(1, format('select public.close_customer_order_rest_v1(%L, %L, %s, ''Sold out'', %L%s)::text', pg_temp.u(101), p_order, p_revision, p_request,
+    case when p_total is not null then ', ' || p_total end)))
 $$;
 select set_config('o.rest', pg_temp.ordered(jsonb_build_array(pg_temp.goods(401, '50', '{"quantity": "2"}'), pg_temp.goods(402, '50', '{"quantity": "2"}'),
   pg_temp.typed('PORT', '10'), pg_temp.typed('ALONE', '7'))), false);
@@ -418,7 +419,7 @@ select is(left(pg_temp.preview(current_setting('o.rest'), 1, 2), 3), 'ERR', 'who
 select set_config('o.shown', pg_temp.preview(current_setting('o.rest')), false);
 select is((current_setting('o.shown')::jsonb ->> 'total_before') || ' ' || (current_setting('o.shown')::jsonb ->> 'total_after') || ' ' || (current_setting('o.shown')::jsonb ->> 'currency'),
   '24518 8040 EUR', 'the total before and after');
-select is(pg_temp.close(current_setting('o.rest')), 'ok', 'the rest is closed');
+select is(pg_temp.close(current_setting('o.rest'), 1, 8040), 'ok', 'the rest is closed at the total that was shown');
 select is(pg_temp.charges(pg_temp.lines(current_setting('o.rest'))), '10@20 7@20', 'one rate is gone and the whole freight has the other');
 select is((select r.frozen #>> '{totals,total_cents}' from public.customer_order_revisions r where r.order_id = current_setting('o.rest')::uuid and r.superseded_at is null),
   current_setting('o.shown')::jsonb ->> 'total_after', 'the total is the one that was shown');
@@ -430,6 +431,26 @@ select is(pg_temp.close(current_setting('o.rest'), 2), 'ERR DKQ16 closed', 'twic
 select set_config('o.gross', pg_temp.ordered(jsonb_build_array(pg_temp.goods(401, '50', '{"quantity": "2"}'), pg_temp.goods(402, '50'), pg_temp.typed('PORT', '12', '{"basis": "gross"}'))), false);
 select is(pg_temp.deliver(current_setting('o.gross'), '{"401": "2"}') || ' ' || pg_temp.close(current_setting('o.gross')), 'ok ok', 'an order with a gross freight');
 select is((select string_agg((e ->> 'unit_price') || ' ' || (e ->> 'basis'), ', ') from jsonb_array_elements(pg_temp.lines(current_setting('o.gross'))) e where e ? 'charge'), '12 gross', 'keeps the amount and the basis');
+
+-- goods leave between the page and the confirmation: the revision stays, the total does not
+select set_config('o.between', pg_temp.ordered(jsonb_build_array(pg_temp.goods(401, '50', '{"quantity": "3"}'), pg_temp.typed('PORT', '10'))), false);
+select is(pg_temp.deliver(current_setting('o.between'), '{"401": "1"}') || ' ' || (pg_temp.preview(current_setting('o.between'))::jsonb ->> 'total_after'), 'ok 7200', 'the page shows 72.00');
+select is(pg_temp.deliver(current_setting('o.between'), '{"401": "1"}') || ' ' || pg_temp.close(current_setting('o.between'), 1, 7200), 'ok ERR DKQ02 total', 'another piece left: that total is refused');
+select is((select count(*)::text from public.customer_order_revisions where order_id = current_setting('o.between')::uuid)
+  || (select coalesce(closed_at::text, ' open') from public.customer_orders where id = current_setting('o.between')::uuid), '1 open', 'and nothing is kept');
+select is(pg_temp.close(current_setting('o.between'), 1, 13200, pg_temp.u(951)), 'ok', 'the total read again closes it');
+select is(pg_temp.close(current_setting('o.between'), 1, 7200, pg_temp.u(951)), 'ok', 'the same request sent again answers as before, whatever total it carries');
+select is((select count(*)::int from pg_proc where proname = 'close_customer_order_rest_v1' and pronamespace = 'public'::regnamespace), 1, 'there is one command');
+
+-- ── materials of work on a building abroad ──
+create function pg_temp.frozen(p_supply text, p_place text, p_category text, p_with text default null) returns jsonb language sql as $$
+  select jsonb_build_object('vat_category', p_category, 'commercial', jsonb_strip_nulls(jsonb_build_object('supply', p_supply, 'place_country', p_place,
+    'charge', case when p_with is not null then jsonb_build_object('code', 'PORT', 'with', p_with) end)))
+$$;
+select is(pg_temp.facts(public.invoice_charges_settled(jsonb_build_array(pg_temp.frozen('goods', 'BE', 'AE'), pg_temp.frozen('general', null, 'S', 'goods')), '[]')),
+  'PORT:service', 'a freight beside nothing but materials of work abroad is no part of the price of goods');
+select is(pg_temp.facts(public.invoice_charges_settled(jsonb_build_array(pg_temp.frozen('goods', 'BE', 'AE'), pg_temp.frozen('goods', null, 'S'),
+  pg_temp.frozen('general', null, 'S', 'goods')), '[]')), 'PORT:goods', 'beside other goods as well it stays with those');
 
 select * from finish();
 rollback;

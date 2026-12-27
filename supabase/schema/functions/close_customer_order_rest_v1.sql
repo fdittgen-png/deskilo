@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.close_customer_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid)
+CREATE OR REPLACE FUNCTION public.close_customer_order_rest_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid, p_total_minor bigint DEFAULT NULL::bigint)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -68,6 +68,10 @@ begin
   -- the lines and the total of what was delivered, as the page showed them before the person confirmed
   v_dry := public.customer_order_rest_worked(v_actor, v_o, v_rev);
   v_lines := v_dry -> 'lines';
+  -- goods can have been delivered since the page was read, without a new revision: nobody closes at a total nobody saw
+  if p_total_minor <> (v_dry #>> '{result,total_cents}')::bigint then
+    raise exception 'the order changed since it was read' using errcode = 'DKQ02', detail = 'total';
+  end if;
   v_over := (select coalesce(sum(a.counted_minor), 0) from public.customer_order_advances(v_o) a)
             - (v_dry #>> '{result,total_cents}')::bigint;
   if v_over > 0 then
