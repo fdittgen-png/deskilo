@@ -147,14 +147,6 @@ class PurchaseOrderRecord extends ConsumerWidget {
               canWrite: canWrite,
               letterhead: (name: w.name, data: sellerLetterhead(w)),
             ),
-            CounterpartCard(
-              workspaceId: w.id,
-              kind: CounterpartKind.purchaseOrder,
-              documentId: o.id,
-              partyId: o.supplierId,
-              revision: o.state == PurchaseOrderState.sent ? o.revision : null,
-              purchase: o,
-            ),
           ],
         ),
         // A read that failed says so and offers the same read again: it is
@@ -399,6 +391,15 @@ class PurchaseOrderDetails extends ConsumerWidget {
           workspaceId: workspaceId,
           canWrite: canWrite,
           letterhead: letterhead,
+        ),
+        // before the lines: a change that waits for an answer is seen as soon as the order opens
+        CounterpartCard(
+          workspaceId: workspaceId,
+          kind: CounterpartKind.purchaseOrder,
+          documentId: order.id,
+          partyId: order.supplierId,
+          revision: order.state == PurchaseOrderState.sent ? order.revision : null,
+          purchase: order,
         ),
         PurchaseOrderReceiptActions(
           order: order,
