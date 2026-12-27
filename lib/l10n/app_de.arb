@@ -3728,7 +3728,7 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
-  "biProjectHoursBasis": "{billable} abrechenbar, auf {count, plural, one{1 Projekt} other{{count} Projekten}}",
+  "biProjectHoursBasis": "{billable} abrechenbar, auf {count, plural, one{{count} Projekt} other{{count} Projekten}}",
   "biProjectHoursDefinition": "Stunden zählen nach dem Tag der Arbeit, bis heute. Zeit, die noch auf ihre Freigabe wartet, bleibt außen vor. Abrechenbar ist alle Zeit, die nicht als nicht abrechenbar markiert ist, ob sie schon berechnet ist oder nicht.",
   "biProjectHoursNone": "In diesem Zeitraum wurden keine Stunden auf Projekten erfasst.",
   "biProjectHoursPart": "{time}, davon {billable} abrechenbar",
@@ -3740,7 +3740,7 @@
   "biProjectMarginParts": "Umsatz und Kosten nach Projekt",
   "biProjectMarginTitle": "Marge der Projekte",
   "biProjectMarginWhole": "Eine Rechnung zählt ganz, auch ihre von Hand eingegebenen Zeilen. Darum kann diese Marge von der auf der Seite des Projekts abweichen.",
-  "biProjectMarginWithVat": "{count, plural, one{Die Marge ist nicht bekannt: 1 Kosteneintrag wurde mit MwSt. erfasst und nennt keinen Betrag ohne MwSt.} other{Die Marge ist nicht bekannt: {count} Kosteneinträge wurden mit MwSt. erfasst und nennen keinen Betrag ohne MwSt.}}",
+  "biProjectMarginWithVat": "{count, plural, one{Die Marge ist nicht bekannt: {count} Kosteneintrag wurde mit MwSt. erfasst und nennt keinen Betrag ohne MwSt.} other{Die Marge ist nicht bekannt: {count} Kosteneinträge wurden mit MwSt. erfasst und nennen keinen Betrag ohne MwSt.}}",
   "biProjectionBasis": "Eine Gerade durch {count, plural, one{die letzte vollständige Periode} other{die letzten {count} vollständigen Perioden}}, fortgeführt. Der schattierte Bereich ist die wahrscheinliche Spanne. Eine Schätzung, kein Versprechen.",
   "@biProjectionBasis": {
     "description": "Business analytics dashboard: biProjectionBasis",

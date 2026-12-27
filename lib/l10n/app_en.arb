@@ -9018,7 +9018,7 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
-  "biProjectHoursBasis": "{billable} billable, on {count, plural, one{1 project} other{{count} projects}}",
+  "biProjectHoursBasis": "{billable} billable, on {count, plural, one{{count} project} other{{count} projects}}",
   "@biProjectHoursBasis": {
     "description": "Under the hours: the part of them that is billed for, a length of time as \"12 h 30 min\", and on how many projects",
     "placeholders": {
@@ -9090,7 +9090,7 @@
   "@biProjectMarginWhole": {
     "description": "How the margin is counted: why it can differ from the page of the project"
   },
-  "biProjectMarginWithVat": "{count, plural, one{The margin is not known: 1 cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}",
+  "biProjectMarginWithVat": "{count, plural, one{The margin is not known: {count} cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}",
   "@biProjectMarginWithVat": {
     "description": "Why no margin is shown: costs were typed only with VAT",
     "placeholders": {

@@ -6911,7 +6911,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count projets',
-      one: '1 projet',
+      one: '$count projet',
     );
     return '$billable facturables, sur $_temp0';
   }
@@ -6965,7 +6965,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'La marge n’est pas connue : $count coûts ont été saisis TVA comprise, sans montant hors TVA',
-      one: 'La marge n’est pas connue : 1 coût a été saisi TVA comprise, sans montant hors TVA',
+      one:
+          'La marge n’est pas connue : $count coût a été saisi TVA comprise, sans montant hors TVA',
     );
     return '$_temp0';
   }

@@ -13,11 +13,11 @@ import 'bi_providers.dart';
 import 'project_kpi_providers.dart';
 
 /// The key of the row of the project [id].
-String projectRowKey(String id) => 'project-$id';
+String _rowKey(String id) => 'project-$id';
 
 /// The id of the project the row [key] stands for; null for the whole and for a row of another kind.
 String? projectOfRow(String key) {
-  final start = projectRowKey('');
+  final start = _rowKey('');
   return key.startsWith(start) ? key.substring(start.length) : null;
 }
 
@@ -69,7 +69,7 @@ Future<BiResult> biProjectHoursResult(Ref ref, String workspaceId, BiPeriod peri
     ),
     groups: [
       for (final p in current.projects)
-        BiRow(key: projectRowKey(p.projectId), label: p.title, current: BiMeasure(numerator: p.minutes)),
+        BiRow(key: _rowKey(p.projectId), label: p.title, current: BiMeasure(numerator: p.minutes)),
     ],
     computedAt: current.computedAt,
   );
@@ -102,7 +102,7 @@ Future<BiResult> biProjectMarginResult(Ref ref, String workspaceId, BiPeriod per
     groups: [
       for (final p in current.projects)
         BiRow(
-          key: projectRowKey(p.projectId),
+          key: _rowKey(p.projectId),
           label: p.title,
           current: BiMeasure(
             numerator: p.marginMinor ?? 0,

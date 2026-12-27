@@ -3728,7 +3728,7 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
-  "biProjectHoursBasis": "{billable} fatturabili, su {count, plural, one{1 progetto} other{{count} progetti}}",
+  "biProjectHoursBasis": "{billable} fatturabili, su {count, plural, one{{count} progetto} other{{count} progetti}}",
   "biProjectHoursDefinition": "Le ore contano secondo il giorno del lavoro, fino a oggi. Il tempo che attende ancora l’approvazione resta escluso. È fatturabile tutto il tempo che non è segnato come non fatturabile, già fatturato o no.",
   "biProjectHoursNone": "In questo periodo non sono state registrate ore sui progetti.",
   "biProjectHoursPart": "{time}, di cui {billable} fatturabili",
@@ -3740,7 +3740,7 @@
   "biProjectMarginParts": "Vendite e costi per progetto",
   "biProjectMarginTitle": "Margine dei progetti",
   "biProjectMarginWhole": "Una fattura conta per intero, anche le righe scritte a mano. Per questo il margine può differire da quello sulla pagina del progetto.",
-  "biProjectMarginWithVat": "{count, plural, one{Il margine non è noto: 1 costo è stato inserito con IVA e non indica l’importo senza IVA} other{Il margine non è noto: {count} costi sono stati inseriti con IVA e non indicano l’importo senza IVA}}",
+  "biProjectMarginWithVat": "{count, plural, one{Il margine non è noto: {count} costo è stato inserito con IVA e non indica l’importo senza IVA} other{Il margine non è noto: {count} costi sono stati inseriti con IVA e non indicano l’importo senza IVA}}",
   "biProjectionBasis": "Una retta tracciata su{count, plural, one{l'ultimo periodo completo} other{gli ultimi {count} periodi completi}}, prolungata. La fascia ombreggiata è l'intervallo probabile. Una stima, non una promessa.",
   "@biProjectionBasis": {
     "description": "Business analytics dashboard: biProjectionBasis",

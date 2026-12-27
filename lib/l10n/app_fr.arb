@@ -3728,7 +3728,7 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
-  "biProjectHoursBasis": "{billable} facturables, sur {count, plural, one{1 projet} other{{count} projets}}",
+  "biProjectHoursBasis": "{billable} facturables, sur {count, plural, one{{count} projet} other{{count} projets}}",
   "biProjectHoursDefinition": "Les heures comptent selon le jour du travail, jusqu’à aujourd’hui. Le temps qui attend encore son approbation n’est pas compté. Est facturable tout temps qui n’est pas marqué comme non facturable, qu’il soit déjà facturé ou non.",
   "biProjectHoursNone": "Aucune heure n’a été saisie sur des projets pendant cette période.",
   "biProjectHoursPart": "{time}, dont {billable} facturables",
@@ -3740,7 +3740,7 @@
   "biProjectMarginParts": "Ventes et coûts par projet",
   "biProjectMarginTitle": "Marge des projets",
   "biProjectMarginWhole": "Une facture compte en entier, y compris ses lignes saisies à la main. C’est pourquoi cette marge peut différer de celle de la page du projet.",
-  "biProjectMarginWithVat": "{count, plural, one{La marge n’est pas connue : 1 coût a été saisi TVA comprise, sans montant hors TVA} other{La marge n’est pas connue : {count} coûts ont été saisis TVA comprise, sans montant hors TVA}}",
+  "biProjectMarginWithVat": "{count, plural, one{La marge n’est pas connue : {count} coût a été saisi TVA comprise, sans montant hors TVA} other{La marge n’est pas connue : {count} coûts ont été saisis TVA comprise, sans montant hors TVA}}",
   "biProjectionBasis": "Une droite tracée sur {count, plural, =0{les {count} dernières périodes complètes} one{la dernière période complète} other{les {count} dernières périodes complètes}}, prolongée. La zone ombrée est la fourchette probable. Une estimation, pas une promesse.",
   "@biProjectionBasis": {
     "description": "Business analytics dashboard: biProjectionBasis",

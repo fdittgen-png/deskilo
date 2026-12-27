@@ -6885,7 +6885,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count proyectos',
-      one: '1 proyecto',
+      one: '$count proyecto',
     );
     return '$billable facturables, en $_temp0';
   }
@@ -6939,7 +6939,8 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'El margen no se conoce: $count costes se introdujeron con IVA y no indican el importe sin IVA',
-      one: 'El margen no se conoce: 1 coste se introdujo con IVA y no indica el importe sin IVA',
+      one:
+          'El margen no se conoce: $count coste se introdujo con IVA y no indica el importe sin IVA',
     );
     return '$_temp0';
   }

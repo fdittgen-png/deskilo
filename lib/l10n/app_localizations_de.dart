@@ -6906,7 +6906,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Projekten',
-      one: '1 Projekt',
+      one: '$count Projekt',
     );
     return '$billable abrechenbar, auf $_temp0';
   }
@@ -6960,7 +6960,8 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Die Marge ist nicht bekannt: $count Kosteneinträge wurden mit MwSt. erfasst und nennen keinen Betrag ohne MwSt.',
-      one: 'Die Marge ist nicht bekannt: 1 Kosteneintrag wurde mit MwSt. erfasst und nennt keinen Betrag ohne MwSt.',
+      one:
+          'Die Marge ist nicht bekannt: $count Kosteneintrag wurde mit MwSt. erfasst und nennt keinen Betrag ohne MwSt.',
     );
     return '$_temp0';
   }

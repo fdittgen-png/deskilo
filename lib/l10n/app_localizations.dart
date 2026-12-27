@@ -10137,7 +10137,7 @@ abstract class AppLocalizations {
   /// Under the hours: the part of them that is billed for, a length of time as "12 h 30 min", and on how many projects
   ///
   /// In en, this message translates to:
-  /// **'{billable} billable, on {count, plural, one{1 project} other{{count} projects}}'**
+  /// **'{billable} billable, on {count, plural, one{{count} project} other{{count} projects}}'**
   String biProjectHoursBasis(String billable, int count);
 
   /// How the hours are counted
@@ -10209,7 +10209,7 @@ abstract class AppLocalizations {
   /// Why no margin is shown: costs were typed only with VAT
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{The margin is not known: 1 cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}'**
+  /// **'{count, plural, one{The margin is not known: {count} cost was typed with VAT and says no amount before VAT} other{The margin is not known: {count} costs were typed with VAT and say no amount before VAT}}'**
   String biProjectMarginWithVat(int count);
 
   /// Business analytics dashboard: biProjectionBasis

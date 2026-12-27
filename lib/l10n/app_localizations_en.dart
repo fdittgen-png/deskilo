@@ -6833,7 +6833,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count projects',
-      one: '1 project',
+      one: '$count project',
     );
     return '$billable billable, on $_temp0';
   }
@@ -6887,7 +6887,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'The margin is not known: $count costs were typed with VAT and say no amount before VAT',
-      one: 'The margin is not known: 1 cost was typed with VAT and says no amount before VAT',
+      one:
+          'The margin is not known: $count cost was typed with VAT and says no amount before VAT',
     );
     return '$_temp0';
   }

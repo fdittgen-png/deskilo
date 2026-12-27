@@ -3728,7 +3728,7 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
-  "biProjectHoursBasis": "{billable} facturables, en {count, plural, one{1 proyecto} other{{count} proyectos}}",
+  "biProjectHoursBasis": "{billable} facturables, en {count, plural, one{{count} proyecto} other{{count} proyectos}}",
   "biProjectHoursDefinition": "Las horas cuentan según el día del trabajo, hasta hoy. El tiempo que aún espera su aprobación no se cuenta. Es facturable todo el tiempo que no está marcado como no facturable, esté ya facturado o no.",
   "biProjectHoursNone": "En este periodo no se registraron horas en proyectos.",
   "biProjectHoursPart": "{time}, de las cuales {billable} facturables",
@@ -3740,7 +3740,7 @@
   "biProjectMarginParts": "Ventas y costes por proyecto",
   "biProjectMarginTitle": "Margen de los proyectos",
   "biProjectMarginWhole": "Una factura cuenta entera, también sus líneas escritas a mano. Por eso este margen puede diferir del que muestra la página del proyecto.",
-  "biProjectMarginWithVat": "{count, plural, one{El margen no se conoce: 1 coste se introdujo con IVA y no indica el importe sin IVA} other{El margen no se conoce: {count} costes se introdujeron con IVA y no indican el importe sin IVA}}",
+  "biProjectMarginWithVat": "{count, plural, one{El margen no se conoce: {count} coste se introdujo con IVA y no indica el importe sin IVA} other{El margen no se conoce: {count} costes se introdujeron con IVA y no indican el importe sin IVA}}",
   "biProjectionBasis": "Una recta trazada sobre {count, plural, one{el último periodo completo} other{los últimos {count} periodos completos}}, prolongada. La banda sombreada es el rango probable. Una estimación, no una promesa.",
   "@biProjectionBasis": {
     "description": "Business analytics dashboard: biProjectionBasis",
