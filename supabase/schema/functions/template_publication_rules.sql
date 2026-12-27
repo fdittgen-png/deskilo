@@ -49,6 +49,8 @@ AS $function$
     'business_kinds', jsonb_build_object('allowed', true),
     'business_settings', jsonb_build_object('allowed', true,
       'reason', 'choices and numbers only; no text, no amount and nothing of a till, the law or the installation'),
+    'setup_answers', jsonb_build_object('allowed', true,
+      'reason', 'yes, no and levels only; who answered and when stays'),
     'units', jsonb_build_object('allowed', true),
     'class_rooms', jsonb_build_object('allowed', true,
       'reason', 'the rooms and their rules; the place on the plan and who hires them stay'),

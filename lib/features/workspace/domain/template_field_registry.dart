@@ -97,7 +97,7 @@ const Map<String, String> entityProcesses = {
   'document_design': 'documentsInformation', 'document_links': 'documentsInformation',
   'number_sequences': 'billingPayments', 'closure_days': 'coordination',
   'invitations': 'workspaceAccess', 'lexicon': 'operations', 'branding': 'operations',
-  'business_kinds': 'operations', 'business_settings': 'operations', 'units': 'operations',
+  'business_kinds': 'operations', 'setup_answers': 'operations', 'business_settings': 'operations', 'units': 'operations',
   'class_rooms': 'spaceManagement', 'activities': 'membershipCommerce', 'passes': 'membershipCommerce',
   'field_definitions': 'workspaceAccess', 'workspace': 'operations', 'template': 'operations',
 };
@@ -332,6 +332,9 @@ List<TemplateFieldSpec> _tables() => [
         'reserve_own_work': _bool,
         for (final c in ['capacity', 'reserve_from_minute', 'reserve_until_minute', 'reserve_ahead_days',
           'reserve_notice_minutes', 'reserve_min_minutes', 'reserve_max_minutes', 'reserve_cancel_hours']) c: _int,
+      }),
+      ..._row('workspace_setup_journeys', 'setup_answers', 'setup_answers', {
+        'answers': TemplateFieldType.map, 'levels': TemplateFieldType.map, 'catalogue_version': _int,
       }),
       ..._row('service_categories', 'activities', 'label', {
         for (final c in ['row_key', 'code', 'label', 'variant']) c: _text,

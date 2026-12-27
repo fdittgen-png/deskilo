@@ -94,8 +94,12 @@ begin
       for v_k in select jsonb_array_elements_text(v_e->'tables') loop
         if p_mode = 'merge' and not v_src_t ? v_k then continue; end if;
         -- the import leaves alone what the source does not carry at all
-        if not v_src_t ? v_k and (v_k = 'business_settings' or exists (
+        if not v_src_t ? v_k and (v_k in ('business_settings', 'workspace_setup_journeys') or exists (
              select 1 from jsonb_array_elements(public.configuration_row_spec()) s where s.value->>'table' = v_k)) then continue; end if;
+        if v_k = 'workspace_setup_journeys' then
+          v_items := v_items || public.configuration_setup_items(p_to, v_src_t->v_k);
+          continue;
+        end if;
         if public.configuration_rows_keyed(v_src_t->v_k) then
           v_items := v_items || public.configuration_rows_items(p_to, v_k, v_src_t->v_k, p_mode);
           continue;

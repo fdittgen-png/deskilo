@@ -9,7 +9,8 @@ AS $function$
 declare
   v_out jsonb; v_spec jsonb; v_table text; v_row jsonb; v_d jsonb; v_id uuid; v_name text; v_m text; v_seen uuid[]; v_taken uuid[];
 begin
-  v_out := public.configuration_settings_import(p_workspace_id, p_ws, p_tables->'business_settings', p_mode);
+  v_out := public.configuration_settings_import(p_workspace_id, p_ws, p_tables->'business_settings', p_mode)
+    || public.configuration_setup_import(p_workspace_id, p_tables->'workspace_setup_journeys');
   for v_spec in select value from jsonb_array_elements(public.configuration_row_spec()) loop
     v_table := v_spec->>'table'; v_seen := '{}';
     if not public.configuration_rows_keyed(p_tables->v_table) then

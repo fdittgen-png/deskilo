@@ -424,6 +424,79 @@ begin
 end;
 $function$;
 
+-- ── the answers of the setup ─────────────────────────────────────────────────────────────────────────────────────
+-- What was said in the setup of a business, as a list of one; empty without any. An assumption and an open question are
+-- no answer, and who answered and when stays here.
+create or replace function public.configuration_setup_export(p_workspace_id uuid)
+returns jsonb language sql stable security definer set search_path to 'public' as $function$
+  select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('answers', x.answers, 'levels', x.levels, 'catalogue_version', x.catalogue_version))), '[]'::jsonb)
+    from (select j.catalogue_version,
+                 (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(j.answers) a(k, v)
+                   where k <> all (coalesce(j.undecided_answers, '{}')) and coalesce(j.answer_sources->>k, '') <> 'inferred') as answers,
+                 (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(j.levels) l(k, v)
+                   where coalesce(j.level_sources->>k, '') <> 'inferred') as levels
+            from public.workspace_setup_journeys j where j.workspace_id = p_workspace_id) x
+   where x.answers <> '{}'::jsonb or x.levels <> '{}'::jsonb;
+$function$;
+
+-- What the arriving answers would do here, as the one item of the preview, or an empty list. A business that answered
+-- for itself, or changed what a configuration brought, keeps its answers: the item says kept_here. Refuses a value that
+-- is no yes or no and no level, so no text can stand in an answer.
+create or replace function public.configuration_setup_items(p_workspace_id uuid, p_rows jsonb)
+returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
+declare
+  v_in jsonb; v_local jsonb := public.configuration_setup_export(p_workspace_id)->0; j public.workspace_setup_journeys; v_own boolean;
+begin
+  if jsonb_typeof(p_rows) is distinct from 'array' or jsonb_array_length(p_rows) = 0 then return '[]'::jsonb; end if;
+  v_in := jsonb_build_object('answers', coalesce(p_rows->0->'answers', '{}'::jsonb), 'levels', coalesce(p_rows->0->'levels', '{}'::jsonb));
+  if jsonb_array_length(p_rows) > 1 or jsonb_typeof(v_in->'answers') <> 'object' or jsonb_typeof(v_in->'levels') <> 'object'
+     or coalesce(p_rows->0->>'catalogue_version', '1') !~ '^[1-9][0-9]{0,5}$' then
+    perform public.refuse('DKG11', '{"field": "workspace_setup_journeys"}'::jsonb, 'the answers of a setup are one row of answers and levels');
+  end if;
+  if exists (select 1 from jsonb_each(v_in->'answers') a where jsonb_typeof(a.value) <> 'boolean' or a.key !~ '^[a-z][a-z_]{0,62}$')
+     or exists (select 1 from jsonb_each(v_in->'levels') l where jsonb_typeof(l.value) <> 'string' or l.key !~ '^[a-z][a-z_]{0,62}$' or (l.value #>> '{}') !~ '^[a-z][a-z_]{0,62}$') then
+    perform public.refuse('DKG11', '{"field": "workspace_setup_journeys"}'::jsonb, 'an answer of the setup is yes or no, and a level is its name');
+  end if;
+  if v_in = '{"answers": {}, "levels": {}}'::jsonb or v_in = v_local - 'catalogue_version' then return '[]'::jsonb; end if;
+  select * into j from public.workspace_setup_journeys where workspace_id = p_workspace_id;
+  v_own := found and (j.answers <> '{}'::jsonb or j.levels <> '{}'::jsonb) and not exists (
+    select 1 from public.configuration_row_origins o where o.workspace_id = p_workspace_id and o.row_table = 'workspace_setup_journeys' and o.row_id = j.id
+       and o.applied = jsonb_build_object('answers', j.answers, 'levels', j.levels, 'answer_sources', j.answer_sources, 'level_sources', j.level_sources));
+  return jsonb_build_array(jsonb_build_object('scope', 'row', 'op', case when v_local is null and not v_own then 'add' else 'change' end, 'key', 'setup_answers',
+    'before', v_local, 'after', case when v_own then v_local else p_rows->0 end, 'attention', v_own)
+    || case when v_own then '{"reason": "kept_here"}'::jsonb else '{}'::jsonb end);
+end;
+$function$;
+
+-- Writes the arriving answers as earlier ones, which the setup shows again to be confirmed, and returns what stayed out.
+create or replace function public.configuration_setup_import(p_workspace_id uuid, p_rows jsonb)
+returns jsonb language plpgsql security definer set search_path to 'public' as $function$
+declare
+  v_item jsonb := public.configuration_setup_items(p_workspace_id, p_rows)->0; j public.workspace_setup_journeys; v_code text;
+begin
+  if v_item is null then return '[]'::jsonb; end if;
+  v_code := case when v_item->>'reason' = 'kept_here' then 'kept_here'
+                 when not public.has_permission(p_workspace_id, 'manageConfiguration') then 'permission' end;
+  if v_code is not null then
+    return jsonb_build_array(jsonb_build_object('entity', 'setup_answers', 'code', v_code, 'name', 'setup_answers', 'reason', 'the answers of the setup stay as they are here'));
+  end if;
+  insert into public.workspace_setup_journeys as w (workspace_id, answers, levels, answer_sources, level_sources, undecided_answers, catalogue_version, updated_by)
+  select p_workspace_id, a, l, (select coalesce(jsonb_object_agg(k, 'earlier'), '{}'::jsonb) from jsonb_object_keys(a) k),
+         (select coalesce(jsonb_object_agg(k, 'earlier'), '{}'::jsonb) from jsonb_object_keys(l) k), '{}', (v_item->'after'->>'catalogue_version')::int, auth.uid()
+    from (select coalesce(v_item->'after'->'answers', '{}'::jsonb) as a, coalesce(v_item->'after'->'levels', '{}'::jsonb) as l) x
+  on conflict on constraint workspace_setup_journeys_key do update
+    set answers = excluded.answers, levels = excluded.levels, answer_sources = excluded.answer_sources, level_sources = excluded.level_sources,
+        undecided_answers = excluded.undecided_answers, catalogue_version = excluded.catalogue_version, version = w.version + 1,
+        last_request_id = null, updated_by = excluded.updated_by, updated_at = now()
+  returning * into j;
+  insert into public.configuration_row_origins (workspace_id, row_table, row_key, row_id, brought, applied)
+  values (p_workspace_id, 'workspace_setup_journeys', public.configuration_row_key('workspace_setup_journeys', p_workspace_id, p_workspace_id), j.id, true,
+          jsonb_build_object('answers', j.answers, 'levels', j.levels, 'answer_sources', j.answer_sources, 'level_sources', j.level_sources))
+  on conflict (workspace_id, row_table, row_key) do update set row_id = excluded.row_id, applied = excluded.applied;
+  return '[]'::jsonb;
+end;
+$function$;
+
 -- ── import and preview of the rows ───────────────────────────────────────────────────────────────────────────────
 -- The local rows that the keys of an arriving list already stand for.
 create or replace function public.configuration_rows_taken(p_workspace_id uuid, p_table text, p_rows jsonb)
@@ -432,13 +505,14 @@ returns uuid[] language sql stable security definer set search_path to 'public' 
     from (select public.configuration_row_find(p_workspace_id, p_table, e.value->>'row_key') as id from jsonb_array_elements(p_rows) e) x;
 $function$;
 
--- Writes every keyed table of a configuration, the kinds and the settings; returns what was left out, each with its code.
+-- Writes every keyed table of a configuration, the kinds, the settings and the answers of the setup; returns what was left out, each with its code.
 create or replace function public.configuration_rows_import(p_workspace_id uuid, p_ws jsonb, p_tables jsonb, p_mode text)
 returns jsonb language plpgsql security definer set search_path to 'public' as $function$
 declare
   v_out jsonb; v_spec jsonb; v_table text; v_row jsonb; v_d jsonb; v_id uuid; v_name text; v_m text; v_seen uuid[]; v_taken uuid[];
 begin
-  v_out := public.configuration_settings_import(p_workspace_id, p_ws, p_tables->'business_settings', p_mode);
+  v_out := public.configuration_settings_import(p_workspace_id, p_ws, p_tables->'business_settings', p_mode)
+    || public.configuration_setup_import(p_workspace_id, p_tables->'workspace_setup_journeys');
   for v_spec in select value from jsonb_array_elements(public.configuration_row_spec()) loop
     v_table := v_spec->>'table'; v_seen := '{}';
     if not public.configuration_rows_keyed(p_tables->v_table) then
@@ -584,6 +658,9 @@ revoke execute on function public.configuration_row_write(uuid,text,uuid,jsonb,j
 revoke execute on function public.configuration_setting_travels(text) from public, anon, authenticated;
 revoke execute on function public.configuration_settings_export(uuid) from public, anon, authenticated;
 revoke execute on function public.configuration_settings_import(uuid,jsonb,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_setup_export(uuid) from public, anon, authenticated;
+revoke execute on function public.configuration_setup_items(uuid,jsonb) from public, anon, authenticated;
+revoke execute on function public.configuration_setup_import(uuid,jsonb) from public, anon, authenticated;
 revoke execute on function public.configuration_rows_taken(uuid,text,jsonb) from public, anon, authenticated;
 revoke execute on function public.configuration_rows_import(uuid,jsonb,jsonb,text) from public, anon, authenticated;
 revoke execute on function public.configuration_rows_items(uuid,text,jsonb,text) from public, anon, authenticated;
@@ -609,6 +686,9 @@ begin
       $n$jsonb_build_object('key', 'business_kinds', 'kind', 'configuration', 'requires', '[]'::jsonb,
       'merge_policy', 'replace_setting', 'group', 'roles_access',
       'workspace_keys', '["business_kind","business_more_kinds"]'::jsonb, 'tables', '[]'::jsonb),
+    jsonb_build_object('key', 'setup_answers', 'kind', 'configuration', 'requires', '[]'::jsonb,
+      'merge_policy', 'replace_setting', 'group', 'roles_access',
+      'workspace_keys', '[]'::jsonb, 'tables', '["workspace_setup_journeys"]'::jsonb),
     jsonb_build_object('key', 'business_settings', 'kind', 'configuration', 'requires', '[]'::jsonb,
       'merge_policy', 'keyed_update', 'group', 'hours_booking',
       'workspace_keys', '[]'::jsonb, 'tables', '["business_settings"]'::jsonb),
@@ -631,7 +711,8 @@ begin
       'session_rooms', public.configuration_rows_export(p_workspace_id, 'session_rooms'),
       'service_categories', public.configuration_rows_export(p_workspace_id, 'service_categories'),
       'session_entitlement_products', public.configuration_rows_export(p_workspace_id, 'session_entitlement_products'),
-      'business_settings', public.configuration_settings_export(p_workspace_id),$n$),
+      'business_settings', public.configuration_settings_export(p_workspace_id),
+      'workspace_setup_journeys', public.configuration_setup_export(p_workspace_id),$n$),
     ('export_workspace_configuration(uuid)', $p$'lexicon',\s*coalesce\(w\.lexicon$p$,
       $n$'business_kind', coalesce(public.setting_value(p_workspace_id, 'business.kind') #>> '{}', ''),
       'business_more_kinds', coalesce(public.setting_value(p_workspace_id, 'business.more_kinds') #>> '{}', ''),
@@ -647,8 +728,12 @@ begin
     ('configuration_change_set(uuid,jsonb,text[],text)', $p$if p_mode = 'merge' and not v_src_t \? v_k then continue; end if;$p$,
       $n$if p_mode = 'merge' and not v_src_t ? v_k then continue; end if;
         -- the import leaves alone what the source does not carry at all
-        if not v_src_t ? v_k and (v_k = 'business_settings' or exists (
+        if not v_src_t ? v_k and (v_k in ('business_settings', 'workspace_setup_journeys') or exists (
              select 1 from jsonb_array_elements(public.configuration_row_spec()) s where s.value->>'table' = v_k)) then continue; end if;
+        if v_k = 'workspace_setup_journeys' then
+          v_items := v_items || public.configuration_setup_items(p_to, v_src_t->v_k);
+          continue;
+        end if;
         if public.configuration_rows_keyed(v_src_t->v_k) then
           v_items := v_items || public.configuration_rows_items(p_to, v_k, v_src_t->v_k, p_mode);
           continue;
@@ -665,11 +750,14 @@ begin
       end if;
       if v_k = 'lexicon' then$n$),
     ('entity_row_key(text,jsonb)', $p$when 'workspace_roles' then$p$, $n$when 'business_settings' then p_row->>'key'
+    when 'workspace_setup_journeys' then 'setup_answers'
     when 'workspace_roles' then$n$),
     ('template_publication_rules()', $p$'features', jsonb_build_object\('allowed', true\)$p$,
       $n$'business_kinds', jsonb_build_object('allowed', true),
     'business_settings', jsonb_build_object('allowed', true,
       'reason', 'choices and numbers only; no text, no amount and nothing of a till, the law or the installation'),
+    'setup_answers', jsonb_build_object('allowed', true,
+      'reason', 'yes, no and levels only; who answered and when stays'),
     'units', jsonb_build_object('allowed', true),
     'class_rooms', jsonb_build_object('allowed', true,
       'reason', 'the rooms and their rules; the place on the plan and who hires them stay'),
@@ -802,6 +890,9 @@ insert into public.template_field_entries (field_id, entry) values
 ('tables.workspace_units[].row_key', '{"entity":"units","type":"text","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
 ('tables.workspace_units[].sort_order', '{"entity":"units","type":"integer","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
 ('tables.workspace_units[].un_ece_code', '{"entity":"units","type":"text","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_setup_journeys[].answers', '{"entity":"setup_answers","type":"map","portability":"literal","absent":"inherit","key":"setup_answers","process":"operations"}'),
+('tables.workspace_setup_journeys[].catalogue_version', '{"entity":"setup_answers","type":"integer","portability":"literal","absent":"inherit","key":"setup_answers","process":"operations"}'),
+('tables.workspace_setup_journeys[].levels', '{"entity":"setup_answers","type":"map","portability":"literal","absent":"inherit","key":"setup_answers","process":"operations"}'),
 ('workspace.business_kind', '{"entity":"business_kinds","type":"text","portability":"literal","absent":"product_default","process":"operations"}'),
 ('workspace.business_more_kinds', '{"entity":"business_kinds","type":"text","portability":"literal","absent":"product_default","process":"operations"}')
 on conflict (field_id) do update set entry = excluded.entry;

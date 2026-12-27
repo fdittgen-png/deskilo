@@ -100,6 +100,7 @@ actually moves.
 | sites | master_data | sites | B | |
 | booking_rules | configuration | booking_rules, desk_opacity | B | |
 | business_kinds | configuration | business_kind, business_more_kinds | B | a business that says what it is keeps it |
+| setup_answers | configuration | workspace_setup_journeys | B | arrive as earlier answers to look at; a business that answered for itself keeps its own; never who answered or when |
 | business_settings | configuration | business_settings | B | choices and numbers; no text, no amount |
 | units | master_data | workspace_units | B | the business's own units |
 | class_rooms | master_data | session_rooms | B | without the place on the plan |
@@ -142,6 +143,7 @@ the row. The designs of the documents are no table: they are one key of `workspa
 | packages | packages | set up by the business |
 | session_entitlement_products | passes | set up by the business |
 | services | services | set up by the business |
+| workspace_setup_journeys | setup_answers | set up by the business |
 | sites | sites | set up by the business |
 | fee_bands | tariffs | set up by the business |
 | workspace_units | units | set up by the business |
@@ -171,7 +173,6 @@ the row. The designs of the documents are no table: they are one key of `workspa
 | counter_cash_reasons, till_categories, till_layouts | stays | not yet: comes with the arrangement of the till; a layout names tills and items by id |
 | item_codes, item_composition_parts, item_compositions, item_dimension_values, item_dimensions, item_groups, item_units, item_variant_values, item_variants, unit_conversions | stays | not yet: groups, variants, codes and units of an item; codes and factors belong to the items of this business |
 | bi_cost_allocation_rules, bi_views, charge_codes, customer_groups, expense_categories, guest_pass_offers, payment_term_profiles, price_rule_fallbacks, price_rule_lines, retention_policies, room_rental_audience, room_rental_fees, session_settings, space_rental_fees | stays | not yet: a list, a price or a rule the business sets up itself |
-| workspace_setup_journeys | stays | not yet: the answers of the setup |
 
 ## Field-level dispositions (#1655)
 

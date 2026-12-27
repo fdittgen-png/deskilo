@@ -2,7 +2,7 @@
 -- A configuration that is brought in twice, by hand, empty or from the test side of a business: every arriving row has
 -- its own local row, the preview says what the import does, and nothing is switched on, written or named that must not be.
 begin;
-select plan(32);
+select plan(52);
 
 create or replace function pg_temp.id(p text) returns uuid language sql as $$ select current_setting('deskilo.same.' || p)::uuid $$;
 -- the caller from here on, without a change of the database role
@@ -134,6 +134,115 @@ select throws_ok(format('select pg_temp.check_text(%L, %L, %L)', x.tab, x.field,
                ('services', 'description', '"ask Kim [K"', 'with an open bracket in it')) x(tab, field, val, says);
 select lives_ok($q$select pg_temp.check_text('services', 'description', '"by JX Jo Berg"')$q$, 'a dot and a bracket of a name stand for themselves');
 select lives_ok($q$select pg_temp.check_text('service_categories', 'rooms', '["r0123456789012345678901234567890a"]')$q$, 'the key of a row is no telephone number');
+
+-- ── the answers of the setup ──
+create or replace function pg_temp.journey(p text) returns text language sql as $$
+  select (answers || levels)::text || ' ' || (answer_sources || level_sources)::text from public.workspace_setup_journeys where workspace_id = pg_temp.id(p) $$;
+create or replace function pg_temp.setup_of(p text) returns jsonb language sql as $$ select public.export_workspace_configuration(pg_temp.id(p))->'tables'->'workspace_setup_journeys' $$;
+do $$ begin
+  perform public.setup_journey_store(pg_temp.id('a'), '{"sells": true, "guessed": true, "later": false}', '{"billing": "simple"}', null, gen_random_uuid(),
+    '{"sells": "owner", "guessed": "inferred", "later": "owner"}', '{"billing": "owner"}', array['later'], 3);
+end $$;
+select is(pg_temp.setup_of('a'), '[{"answers": {"sells": true}, "levels": {"billing": "simple"}, "catalogue_version": 3}]'::jsonb,
+  'what was said in the setup travels: no assumption, no open question, nobody and no day');
+select is(pg_temp.setup_of('b'), '[]'::jsonb, 'a business without a setup states none');
+select is(pg_temp.seen('b', 'setup_answers', jsonb_build_object('workspace_setup_journeys', pg_temp.setup_of('a'))), 'add:setup_answers', 'the preview names the answers');
+do $$ begin perform set_config('deskilo.same.setup', pg_temp.bring('b', 'workspace_setup_journeys', pg_temp.setup_of('a'), 'merge'), false); end $$;
+select is(current_setting('deskilo.same.setup') || pg_temp.journey('b'), '{"sells": true, "billing": "simple"} {"sells": "earlier", "billing": "earlier"}',
+  'they arrive as earlier answers to look at, not as said by the owner');
+select is(pg_temp.seen('b', 'setup_answers', jsonb_build_object('workspace_setup_journeys', pg_temp.setup_of('b'))), '', 'the same answers again change nothing');
+do $$ begin
+  perform public.setup_journey_store(pg_temp.id('a'), '{"sells": false}', '{"billing": "full"}', 1, gen_random_uuid(), '{"sells": "owner"}', '{"billing": "owner"}', null, 3);
+  perform set_config('deskilo.same.setup', pg_temp.bring('b', 'workspace_setup_journeys', pg_temp.setup_of('a'), 'merge'), false);
+end $$;
+select is(current_setting('deskilo.same.setup') || pg_temp.journey('b'), '{"sells": false, "billing": "full"} {"sells": "earlier", "billing": "earlier"}',
+  'a later version replaces answers nobody touched here');
+do $$ begin
+  perform public.setup_journey_store(pg_temp.id('b'), '{"sells": true}', '{"billing": "full"}', 2, gen_random_uuid(), '{"sells": "owner"}', '{"billing": "owner"}', null, 3);
+end $$;
+select is((select string_agg(pg_temp.bring('b', 'workspace_setup_journeys', pg_temp.setup_of('a'), m), ' ') from unnest(array['merge', 'mirror']) m), 'kept_here:setup_answers kept_here:setup_answers',
+  'a business that answered for itself keeps its answers, and it is named');
+select is(pg_temp.journey('b'), '{"sells": true, "billing": "full"} {"sells": "owner", "billing": "owner"}', 'they stand as they were');
+select is((select e->'items'->0->>'reason' from jsonb_array_elements(public.configuration_change_set(pg_temp.id('b'), jsonb_build_object('tables', jsonb_build_object('workspace_setup_journeys', pg_temp.setup_of('a'))),
+  array['setup_answers'], 'merge')->'entities') e), 'kept_here', 'and the preview says so too');
+select throws_ok($q$select pg_temp.bring('c', 'workspace_setup_journeys', '[{"answers": {"who": "Anna"}, "levels": {}}]', 'merge')$q$, 'DKG11', null, 'an answer is yes or no: a text in its place is refused');
+do $$ begin
+  insert into public.members (workspace_id, user_id) values (pg_temp.id('c'), '00000000-0000-4000-8000-000000001467');
+  perform pg_temp.as_user(7);
+  perform set_config('deskilo.same.setup', pg_temp.bring('c', 'workspace_setup_journeys', '[{"answers": {"sells": true}, "levels": {}}]', 'merge'), false);
+  perform pg_temp.as_user(6);
+end $$;
+select is(current_setting('deskilo.same.setup') || coalesce(pg_temp.journey('c'), ''), 'permission:setup_answers', 'who may not configure the business does not answer for it');
+select is((public.template_publication_rules()->'setup_answers'->>'allowed'), 'true', 'they may be shared');
+
+-- ── a file and back ──
+-- a configuration in words: every key by the name of its row, the lists of names sorted, what another business has of its own left out
+create or replace function pg_temp.told(p_config jsonb) returns jsonb language plpgsql as $$
+declare v_text text := (p_config->'tables')::text; r record; v jsonb;
+begin
+  for r in select e.value->>'row_key' as k, t.key || '/' || coalesce(e.value->>'name', e.value->>'label', '') || coalesce(e.value->>'code', '') as n
+             from jsonb_each(p_config->'tables') t, jsonb_array_elements(case when jsonb_typeof(t.value) = 'array' then t.value else '[]'::jsonb end) e where e.value ? 'row_key' loop
+    v_text := replace(v_text, r.k, r.n);
+  end loop;
+  select jsonb_object_agg(t.key, case when t.key = 'floor_plan' or jsonb_typeof(t.value) <> 'array' then t.value else coalesce((
+      select jsonb_agg(x.row order by x.row::text) from (
+        select e.value || case when e.value ? 'rooms' then jsonb_build_object('rooms', (select jsonb_agg(m order by m) from jsonb_array_elements(e.value->'rooms') m)) else '{}'::jsonb end
+                       || case when e.value ? 'activities' then jsonb_build_object('activities', (select jsonb_agg(m order by m) from jsonb_array_elements(e.value->'activities') m)) else '{}'::jsonb end as row
+          from jsonb_array_elements(t.value) e) x), '[]'::jsonb) end) into v from jsonb_each(v_text::jsonb) t;
+  return jsonb_build_object('tables', v, 'workspace', p_config->'workspace');
+end $$;
+-- the parts of two configurations that do not say the same
+create or replace function pg_temp.unlike(p_one jsonb, p_two jsonb) returns text language sql as $$
+  select coalesce(string_agg(s || '.' || coalesce(a.key, b.key), ',' order by s || '.' || coalesce(a.key, b.key)), '') from unnest(array['tables', 'workspace']) s,
+    lateral jsonb_each(pg_temp.told(p_one)->s) a full join lateral jsonb_each(pg_temp.told(p_two)->s) b on b.key = a.key where a.value is distinct from b.value $$;
+do $$
+declare v_from uuid := pg_temp.id('c'); v_room uuid; v_cat uuid; v_class uuid; v_file jsonb;
+begin
+  delete from public.members where workspace_id = v_from and user_id = '00000000-0000-4000-8000-000000001467';
+  perform public.store_setting(v_from, 'business.kind', to_jsonb((select code from public.business_kinds where active order by sort_order desc limit 1)), '', null);
+  perform public.store_setting(v_from, 'sessions.cancel_deadline_hours', '7', '', null);
+  insert into public.session_rooms (workspace_id, name, kind, capacity) values (v_from, 'Blue room', 'hall', 14), (v_from, 'Small room', 'hall', 4);
+  insert into public.service_categories (workspace_id, code, label, session_cancel_hours) values (v_from, 'aerial_yoga', 'Aerial yoga', 5) returning id into v_cat;
+  insert into public.service_category_rooms (workspace_id, category_id, room_id) select v_from, v_cat, r.id from public.session_rooms r where r.workspace_id = v_from;
+  insert into public.services (workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, session_max_places, session_waiting_list, category_id)
+    values (v_from, 'Morning flow', 1800, 75, 'class', 12, 11, true, v_cat) returning id into v_class;
+  insert into public.services (workspace_id, name, price_cents, duration_minutes, offered_as) values (v_from, 'First talk', 3000, 30, 'appointment');
+  insert into public.session_entitlement_products (workspace_id, kind, name, sessions, validity_days, category_ids, price_minor, currency)
+    values (v_from, 'session_pass', 'Ten classes', 10, 180, array[v_cat], 15000, 'EUR');
+  insert into public.workspace_units (workspace_id, code, label, dimension, factor_num, factor_den) values (v_from, 'mat_roll', 'Roll of mats', 'count', 12, 1);
+  perform public.setup_journey_store(v_from, '{"sells": true}', '{"billing": "simple"}', null, gen_random_uuid(), '{"sells": "owner"}', '{"billing": "owner"}', null, 3);
+  v_file := public.export_workspace_configuration(v_from);
+  perform set_config('deskilo.same.file', v_file::text, false);
+  perform set_config('deskilo.same.answer', public.import_workspace_configuration(pg_temp.id('d'), v_file, 'mirror')::text, false);
+end $$;
+select ok(jsonb_array_length(current_setting('deskilo.same.file')::jsonb->'tables'->'services') = 2 and jsonb_array_length(current_setting('deskilo.same.file')::jsonb->'tables'->'service_categories') > 0,
+  'the file holds the classes and their activity');
+select is(pg_temp.unlike(current_setting('deskilo.same.file')::jsonb, public.export_workspace_configuration(pg_temp.id('d'))), '', 'brought into another business and written out there, the file says the same');
+select is(coalesce(current_setting('deskilo.same.answer')::jsonb->'refused', '[]'::jsonb), '[]'::jsonb, 'and nothing was left out');
+select isnt(public.export_workspace_configuration(pg_temp.id('d'))->'tables'->'services'->0->>'row_key', current_setting('deskilo.same.file')::jsonb->'tables'->'services'->0->>'row_key', 'the rows have keys of their own there');
+
+do $$ begin update public.services set duration_minutes = 60 where workspace_id = pg_temp.id('d') and name = 'First talk'; end $$;
+select is(pg_temp.unlike(current_setting('deskilo.same.file')::jsonb, public.export_workspace_configuration(pg_temp.id('d'))), 'tables.services', 'one length changed there, and the comparison finds it');
+
+-- ── from the test side to the real one ──
+do $$
+declare v_parts text[] := array['vat', 'business_kinds', 'setup_answers', 'business_settings', 'units', 'class_rooms', 'activities', 'services', 'passes'];
+begin
+  perform set_config('deskilo.same.real', public.create_workspace('Same c', 'FR', 'EUR', 'Europe/Paris', 'prod', false, null)::text, false);
+  update public.workspaces set pair_id = '00000000-0000-4000-8000-0000000146f1',
+         feature_flags = coalesce(feature_flags, '{}') || '{"sessions": true, "sessionPasses": true, "configurableSettings": true, "environmentPairs": true, "deployments": true}'
+   where id in (pg_temp.id('c'), pg_temp.id('real'));
+  perform set_config('deskilo.same.deployed', public.deploy_entities(pg_temp.id('c'), pg_temp.id('real'), v_parts)::text, false);
+  perform set_config('deskilo.same.test', public.export_entities(pg_temp.id('c'), v_parts)::text, false);
+  perform set_config('deskilo.same.there', public.export_entities(pg_temp.id('real'), v_parts)::text, false);
+  perform set_config('deskilo.same.again', public.preview_deployment(pg_temp.id('c'), pg_temp.id('real'), v_parts)::text, false);
+end $$;
+select is(pg_temp.unlike(current_setting('deskilo.same.test')::jsonb, current_setting('deskilo.same.there')::jsonb), '', 'after a deployment the real side says the same as the test side');
+select results_eq($q$select s.offered_as, s.price_cents, s.category, p.name, p.price_minor, p.active from public.services s
+    join public.session_entitlement_products p on p.workspace_id = s.workspace_id and s.category_id = any (p.category_ids) where s.workspace_id = pg_temp.id('real') and s.name = 'Morning flow'$q$,
+  $q$values ('class'::text, 1800, 'Aerial yoga'::text, 'Ten classes'::text, 15000::bigint, true)$q$, 'the class and the pass for its activity are there, priced and open');
+select is((select coalesce(string_agg((e->>'key') || ' ' || (i->>'op') || ' ' || (i->>'key'), ','), '') from jsonb_array_elements(current_setting('deskilo.same.again')::jsonb->'entities') e, jsonb_array_elements(e->'items') i), '',
+  'and a second deployment has nothing left to do');
 
 select * from finish();
 rollback;

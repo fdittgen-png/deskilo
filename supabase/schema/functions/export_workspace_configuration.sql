@@ -69,6 +69,7 @@ begin
       'service_categories', public.configuration_rows_export(p_workspace_id, 'service_categories'),
       'session_entitlement_products', public.configuration_rows_export(p_workspace_id, 'session_entitlement_products'),
       'business_settings', public.configuration_settings_export(p_workspace_id),
+      'workspace_setup_journeys', public.configuration_setup_export(p_workspace_id),
       'workspace_field_definitions',
         public.field_definitions_export(p_workspace_id),
       'workspace_roles', public.workspace_roles_export(p_workspace_id),
