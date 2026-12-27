@@ -27,7 +27,7 @@ const _maxExemptions = 7;
 /// one `SuministroLRFacturasEmitidas` of new records (`A0`), each in the
 /// month it was issued (`PeriodoLiquidacion`). A buyer identified by a
 /// Spanish NIF gets the breakdown by invoice; any other the breakdown by
-/// type of operation (services). Throws [VatFilingFileException] when the
+/// type of operation (services, and the delivery of exported goods). Throws [VatFilingFileException] when the
 /// space's NIF is not one.
 String siiFacturasEmitidasXml(
   List<RegisterDocument> documents, {
@@ -118,8 +118,11 @@ class _Record {
     el('TipoFactura', type);
     // A credit note of this app states the difference (por diferencias).
     if (type.startsWith('R')) el('TipoRectificativa', 'I');
-    final export = invoice.vatTotals.any((t) => op(t).key == '02');
+    final keys = {for (final t in invoice.vatTotals) op(t).key};
+    final export = keys.contains('02');
     el('ClaveRegimenEspecialOTrascendencia', export ? '02' : '01');
+    // Key 02 alone allows exempt operations only, so what stands beside an export names its own key.
+    if (export && keys.length > 1) el('ClaveRegimenEspecialOTrascendenciaAdicional1', '01');
     el('ImporteTotal', amount(invoice.totalCents));
     el(
       'DescripcionOperacion',
@@ -145,27 +148,36 @@ class _Record {
     );
   }
 
-  /// By invoice for a Spanish buyer or none; by type of operation
-  /// (services) for one identified abroad.
+  /// Whether [t] is goods exported outside the Union: a delivery, no service.
+  bool _exportedGoods(RegisterVatLine t) => t.nature == SupplyNature.goods && op(t).key == '02';
+
+  /// By invoice for a Spanish buyer or none; by type of operation for one
+  /// identified abroad: the services first, then the exported goods, as the
+  /// schema orders them.
   void _desglose() {
     if (domestic || buyer.id.isEmpty) {
-      b.element('sii:DesgloseFactura', nest: _breakdown);
-    } else {
-      b.element(
-        'sii:DesgloseTipoOperacion',
-        nest: () => b.element('sii:PrestacionServicios', nest: _breakdown),
-      );
+      b.element('sii:DesgloseFactura', nest: () => _breakdown(invoice.vatTotals));
+      return;
     }
+    final goods = [for (final t in invoice.vatTotals) if (_exportedGoods(t)) t];
+    final services = [for (final t in invoice.vatTotals) if (!_exportedGoods(t)) t];
+    b.element(
+      'sii:DesgloseTipoOperacion',
+      nest: () {
+        if (services.isNotEmpty || goods.isEmpty) b.element('sii:PrestacionServicios', nest: () => _breakdown(services));
+        if (goods.isNotEmpty) b.element('sii:Entrega', nest: () => _breakdown(goods));
+      },
+    );
   }
 
-  /// Sujeta (the exempt causes, then the taxed rates) and NoSujeta.
-  void _breakdown() {
+  /// Sujeta (the exempt causes, then the taxed rates) and NoSujeta of [totals].
+  void _breakdown(List<RegisterVatLine> totals) {
     final exempt = [
-      for (final t in invoice.vatTotals)
+      for (final t in totals)
         if (op(t).exemption.isNotEmpty) t,
     ];
     final taxed = [
-      for (final t in invoice.vatTotals)
+      for (final t in totals)
         if (op(t).exemption.isEmpty && op(t).qualification.startsWith('S')) t,
     ];
     if (exempt.length > _maxExemptions || taxed.length > _maxTaxedRates) {
@@ -180,7 +192,7 @@ class _Record {
         },
       );
     }
-    int notSubject(String qualification) => invoice.vatTotals
+    int notSubject(String qualification) => totals
         .where((t) => op(t).qualification == qualification)
         .fold(0, (sum, t) => sum + t.netCents);
     final art7 = notSubject('N1');

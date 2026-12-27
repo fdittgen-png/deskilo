@@ -29342,6 +29342,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Diese Person ist kein Mitglied mehr. Ein Monat wird hier nur Mitgliedern berechnet. Ist sie weiterhin Ihr Kunde, schreiben Sie ihr eine Rechnung für Waren oder Leistungen.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Muss ergänzt werden';
 
   @override
@@ -51541,11 +51545,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Zahlung erfasst. Die Person ist ausgetreten, deshalb bestätigt Ihr Betrieb sie.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Zahlung erfasst.';
 
   @override
   String get registerPaymentHint =>
-      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.';
+      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine ausgetretene Person bestätigt Ihr Betrieb sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.';
 
   @override
   String get registerPaymentMember => 'Mitglied';
@@ -53427,6 +53435,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String requestSince(String when) {
     return 'Wartet seit: $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'Die betroffene Person wurde nicht gefragt: Sie war bereits ausgetreten.';
 
   @override
   String get requestWithdraw => 'Zurückziehen';

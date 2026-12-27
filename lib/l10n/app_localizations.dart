@@ -44496,6 +44496,12 @@ abstract class AppLocalizations {
   /// **'Issuing is running. Wait for it to finish.'**
   String get invoiceMonthLeaveBlocked;
 
+  /// The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer a member. A month is invoiced here for members only. If they are still your customer, write them an invoice for goods or services.'**
+  String get invoiceMonthLeftMember;
+
   /// #3587 R1-e: status of a customer whose details block the invoice
   ///
   /// In en, this message translates to:
@@ -77950,6 +77956,12 @@ abstract class AppLocalizations {
   /// **'Payment registered — the member confirms it from their side.'**
   String get registerPaymentDone;
 
+  /// After a payment was registered for somebody who left and has an account: a validator of the business confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'Payment registered. The person has left, so your business confirms it.'**
+  String get registerPaymentDoneLeft;
+
   /// after registering a payment for a person without an account
   ///
   /// In en, this message translates to:
@@ -77959,7 +77971,7 @@ abstract class AppLocalizations {
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it; for somebody who has left, your business confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).
@@ -80941,6 +80953,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting since {when}'**
   String requestSince(String when);
+
+  /// Under the decisions of a request: the person it is about had left the workspace and was not asked
+  ///
+  /// In en, this message translates to:
+  /// **'The person it is about was not asked: they had left.'**
+  String get requestSubjectLeft;
 
   /// Button: takes one's own waiting request back
   ///

@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A request about a person with an account waits for that person, also while they are paused or after they left: the
+-- A request about a person with an account waits for that person, also while they are paused or wait to be let in (who left is
+-- not waited for: 1448_membership_end_once.sql): the
 -- owner who asked does not decide it alone, reads for whom it waits, and can take it back. A person without an account
 -- cannot answer, so the owner alone decides.
 begin;
@@ -16,12 +17,12 @@ insert into public.workspaces(id,name,country_code,currency_code,timezone,create
  ('00000000-0000-4000-8000-0000543964b1','One owner','FR','EUR','Europe/Paris','00000000-0000-4000-8000-0000543964a1','prod','{}',
   '{"moneyTab":true,"services":true,"invoicing":true}');
 delete from public.validation_policies where workspace_id = '00000000-0000-4000-8000-0000543964b1';
--- Olga owns the business; Ben is paused and Eva has left, both with an account; Dora has none. Marc comes later.
+-- Olga owns the business; Ben is paused and Eva waits to be let in, both with an account; Dora has none. Marc comes later.
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status,managed_name) values
  ('00000000-0000-4000-8000-0000543964c1','00000000-0000-4000-8000-0000543964b1','00000000-0000-4000-8000-0000543964a1',true,true,'active',''),
  ('00000000-0000-4000-8000-0000543964c2','00000000-0000-4000-8000-0000543964b1','00000000-0000-4000-8000-0000543964a2',false,true,'paused',''),
  ('00000000-0000-4000-8000-0000543964c4','00000000-0000-4000-8000-0000543964b1','00000000-0000-4000-8000-0000543964a4',false,false,'paused',''),
- ('00000000-0000-4000-8000-0000543964c5','00000000-0000-4000-8000-0000543964b1','00000000-0000-4000-8000-0000543964a5',false,false,'exited',''),
+ ('00000000-0000-4000-8000-0000543964c5','00000000-0000-4000-8000-0000543964b1','00000000-0000-4000-8000-0000543964a5',false,false,'pending',''),
  ('00000000-0000-4000-8000-0000543964c6','00000000-0000-4000-8000-0000543964b1',null,false,false,'active','Dora');
 insert into public.levels(id,workspace_id,name) values
  ('00000000-0000-4000-8000-0000543964d1','00000000-0000-4000-8000-0000543964b1','L');

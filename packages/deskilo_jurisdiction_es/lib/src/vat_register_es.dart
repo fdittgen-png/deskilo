@@ -24,7 +24,9 @@ typedef EsOperation = ({String qualification, String exemption, String key});
 /// too, whether a service is subject at all.
 ///
 /// Source: AEAT, answers for developers of invoicing systems, version 1.4, chapter 23, cases three and four: a service
-/// located outside the territory is N2 with ClaveRegimen 01, for a customer in the Union and for one outside it.
+/// located outside the territory is N2 with ClaveRegimen 01, for a customer in the Union and for one outside it. Chapter 22 calls
+/// an export exempt; E2 is the exemption of art. 21 in the schema of the SII, and key 02 is that of
+/// exports in its validations of 2019, which let key 02 stand with an exempt operation only.
 EsOperation esOperationOf(String category, String buyerCountry, {SupplyNature nature = SupplyNature.service}) =>
     switch (category) {
       _ when nature == SupplyNature.workAbroad => (qualification: 'N2', exemption: '', key: '01'),
@@ -41,6 +43,8 @@ EsOperation esOperationOf(String category, String buyerCountry, {SupplyNature na
       'Z' => (qualification: '', exemption: 'E2', key: '02'),
       // an intra-EU supply of goods, exempt under art. 25
       'K' => (qualification: '', exemption: 'E5', key: '01'),
+      // the same for goods that leave the Union
+      'G' when nature == SupplyNature.goods => (qualification: '', exemption: 'E2', key: '02'),
       // not subject by the place-of-supply rules
       'G' || 'O' => (qualification: 'N2', exemption: '', key: '01'),
       _ => (qualification: 'S1', exemption: '', key: '01'),

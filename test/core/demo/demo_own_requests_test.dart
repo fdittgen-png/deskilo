@@ -117,7 +117,7 @@ void main() {
     expect(await alone(), hasLength(1));
   });
 
-  testWidgets('a request about a person with an account waits for that person, whatever their status', (tester) async {
+  testWidgets('a request about a person with an account waits for that person while they are a member', (tester) async {
     final app = await _open(tester);
     final events = app.read(eventRepositoryProvider) as FakeEventRepository;
     final spaces = app.read(workspaceRepositoryProvider);
@@ -127,7 +127,7 @@ void main() {
         if (m.id != me && m.status == MemberStatus.active) m,
     ];
     final subject = others.firstWhere((m) => !m.isAdmin && !m.isOwner && !m.isManaged).id;
-    for (final status in [MemberStatus.paused, MemberStatus.exited]) {
+    for (final status in [MemberStatus.paused, MemberStatus.pending]) {
       for (final m in others) {
         await spaces.updateMemberStatus(m.id, status);
       }
@@ -158,6 +158,42 @@ void main() {
         }
         expect((await events.fetchEvent(id))!.status, EventStatus.withdrawn, reason: id);
       }
+    }
+  });
+
+  testWidgets('who left is not waited for: the business decides, and the request keeps why they were not asked', (tester) async {
+    final app = await _open(tester);
+    final events = app.read(eventRepositoryProvider) as FakeEventRepository;
+    final spaces = app.read(workspaceRepositoryProvider);
+    final me = (await app.read(myMemberProvider.future))!.id;
+    final others = [
+      for (final m in await spaces.fetchMembers('ws-1'))
+        if (m.id != me && m.status == MemberStatus.active) m,
+    ];
+    final subject = others.firstWhere((m) => !m.isAdmin && !m.isOwner && !m.isManaged).id;
+    for (final m in others) {
+      await spaces.updateMemberStatus(m.id, MemberStatus.exited);
+    }
+    for (final (type, yes) in [(EventType.payment, true), (EventType.serviceCharge, false)]) {
+      events.events.add(
+        WorkspaceEvent(
+          id: type.name,
+          workspaceId: 'ws-1',
+          type: type,
+          action: EventAction.submitted,
+          actorMemberId: me,
+          subjectMemberId: subject,
+          payload: const {'amount_cents': 900},
+          status: EventStatus.pending,
+          createdAt: events.now(),
+        ),
+      );
+      final read = (await events.fetchDecisionOverview('ws-1')).requests[type.name]!;
+      expect((read.alone, read.short, read.away), (true, false, false), reason: 'nobody else is there to decide');
+      await events.respond(type.name, accept: yes);
+      final decided = (await events.fetchEvent(type.name))!;
+      expect(decided.status, yes ? EventStatus.confirmed : EventStatus.rejected);
+      expect(decided.payload['subject_left'], isTrue);
     }
   });
 

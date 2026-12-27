@@ -14,12 +14,21 @@ const _verifactuNamespace =
     'dep/aplicaciones/es/aeat/tike/cont/ws/SuministroInformacion.xsd';
 
 /// Whether [total] is not subject to Spanish VAT for a buyer in [buyerCountry]: outside the scope, or a service or work on a
-/// building located outside the territory, by the table the SII reads ([esOperationOf]). Goods sent abroad are no service
-/// and keep their entry.
+/// building located outside the territory, by the table the SII reads ([esOperationOf]). Goods under a reverse charge are no
+/// service and keep their entry.
 bool _notSubject(RegisterVatLine total, String buyerCountry) =>
     total.category == 'O' ||
     (total.nature != SupplyNature.goods &&
         esOperationOf(total.category, buyerCountry, nature: total.nature).qualification == 'N2');
+
+/// The cause and the regime key of [total] where it is exempt: an operation exempt at home (art. 20 LIVA), or goods exported
+/// outside the Union, by the table the SII reads ([esOperationOf]). Null for everything else.
+({String cause, String key})? _exemption(RegisterVatLine total, String buyerCountry) {
+  if (total.category == 'E') return (cause: 'E1', key: '01');
+  if (total.category != 'G') return null;
+  final operation = esOperationOf(total.category, buyerCountry, nature: total.nature);
+  return operation.exemption.isEmpty ? null : (cause: operation.exemption, key: operation.key);
+}
 
 /// The software that produced the record (SistemaInformatico). The
 /// producer's NIF is the software maker's, which an instance operator
@@ -98,15 +107,16 @@ String verifactuRecordXml(
         'sum1:Desglose',
         nest: () {
           for (final t in r.breakdown) {
+            final exemption = _exemption(t, r.buyerCountry);
             b.element(
               'sum1:DetalleDesglose',
               nest: () {
                 el('Impuesto', '01');
-                el('ClaveRegimen', '01');
+                el('ClaveRegimen', exemption?.key ?? '01');
                 switch (t.category) {
-                  case 'E':
-                    // Exempt (art. 20 LIVA): no rate and no tax.
-                    el('OperacionExenta', 'E1');
+                  case _ when exemption != null:
+                    // Exempt: no rate and no tax.
+                    el('OperacionExenta', exemption.cause);
                     el(
                       'BaseImponibleOimporteNoSujeto',
                       verifactuAmount(t.netCents),

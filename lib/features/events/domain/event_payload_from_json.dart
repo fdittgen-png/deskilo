@@ -91,6 +91,9 @@ extension EventPayloadValues on WorkspaceEvent {
   /// #3914 -- which way the credentials changed.
   CredentialChange get credentialChange => CredentialChange.fromWire(payload['change']);
 
+  /// The request was decided without the person it is about, who had left and is not asked any more.
+  bool get subjectLeft => payload['subject_left'] == true;
+
   /// #3914 -- the credentials are the e-invoice connector's, not a payment provider's.
   bool get einvoiceCredentials => payload['area'] == 'einvoice';
 

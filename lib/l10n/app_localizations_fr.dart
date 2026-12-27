@@ -29357,6 +29357,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'émission est en cours. Attendez qu\'elle se termine.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.';
+
+  @override
   String get invoiceMonthNeedsFix => 'À compléter';
 
   @override
@@ -51592,11 +51596,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Paiement enregistré — le membre le confirme de son côté.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Paiement enregistré. La personne est partie : votre entreprise le confirme.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Paiement enregistré.';
 
   @override
   String get registerPaymentHint =>
-      'Un paiement arrivé à l\'espace — le membre le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l\'accord de quelqu\'un d\'autre. Il peut ensuite être rapproché d\'une facture.';
+      'Un paiement arrivé à l\'espace — le membre le confirme ; pour une personne qui est partie, votre entreprise le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l\'accord de quelqu\'un d\'autre. Il peut ensuite être rapproché d\'une facture.';
 
   @override
   String get registerPaymentMember => 'Membre';
@@ -53480,6 +53488,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String requestSince(String when) {
     return 'En attente depuis : $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'La personne concernée n\'a pas été consultée : elle était déjà partie.';
 
   @override
   String get requestWithdraw => 'Retirer';

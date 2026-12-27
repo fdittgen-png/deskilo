@@ -14,6 +14,8 @@ select plan(6);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
+  ('request_member_status_change(uuid,text,uuid)',
+   'finds the change of status that still waits for its decision, for whoever manages the members; answers only its id and that it waits'),
   ('former_member_stays_customer_v1(uuid,uuid,integer,uuid)',
    'finds the leaving that still waits for its decision, to write the choice on it, for whoever manages the customers and the members; answers no event, only that the choice waits'),
   ('absence_answer(uuid)',
