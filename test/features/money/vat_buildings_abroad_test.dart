@@ -3,6 +3,7 @@
 // Work on a building abroad in the VAT return: taxed where the building stands, so it stands apart and in no box of any country's form.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/vat_declaration_build.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -115,5 +116,31 @@ void main() {
       expect(filled([...others, _zero('abroad', 4700)]), filled(others), reason: country);
       expect(filled([_zero('abroad', 4700)]), filled(const []), reason: country);
     }
+  });
+
+  test('Sage gets it as out of scope, not as a service to a business in another country of the Union', () {
+    List<(String, int, String)> codes(List<InvoiceLine> lines) {
+      final net = lines.fold(0, (sum, l) => sum + l.amountCents);
+      final trail = sageRowsOfInvoices(
+        invoices: [
+          _invoice('sage', DateTime(2026, 9, 3), lines).copyWith(
+            sellerParty: const InvoiceParty(name: 'Demo', country: 'GB'),
+            buyerParty: const InvoiceParty(name: 'Kunde', country: 'FR', memberNumber: 'C-0042'),
+            vatTotals: [InvoiceVatTotal(percent: 0, category: 'AE', grossCents: net, netCents: net, vatCents: 0)],
+          ),
+        ],
+        matches: const {},
+        accounts: SageAccounts(reference: ActiveTaxReference.current),
+        customers: const SageCustomers(memberNumbers: {}, sellerCountry: 'GB'),
+        baseCurrency: 'EUR',
+        groupOf: (t) => ActiveTaxReference.current.groupOfRate('GB', t.percent, t.category),
+      );
+      expect(trail.blockers, isEmpty);
+      return [for (final r in trail.rows) (r.taxCode, r.netMinor, r.countryOfVat)];
+    }
+
+    expect(codes([_line(1500)]), [('T22', 1500, 'FR')]);
+    expect(codes([_line(1500), _line(1000, place: 'DE')]), [('T22', 1500, 'FR'), ('T9', 1000, '')]);
+    expect(codes([_line(1000, place: 'DE')]), [('T9', 1000, '')]);
   });
 }
