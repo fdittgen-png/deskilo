@@ -34,8 +34,8 @@ begin
           and v_entity->>'key' = 'vat') then
       v_present := false;
       for v_key in select jsonb_array_elements_text(v_entity->'tables') loop
-        v_present := v_present or coalesce(v_t->v_key, 'null') not in ('null', '[]', '{}', '""');
-        v_t := v_t - v_key;
+        v_present := v_present or not public.configuration_rows_keyed(v_t->v_key) and coalesce(v_t->v_key, 'null') not in ('null', '[]', '{}', '""');
+        v_t := public.configuration_rows_fence(v_t, v_key);
       end loop;
       for v_key in select jsonb_array_elements_text(v_entity->'workspace_keys') loop
         v_present := v_present or coalesce(v_ws->v_key, 'null') not in ('null', '[]', '{}', '""');

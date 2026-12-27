@@ -13,6 +13,7 @@ AS $function$
     when 'workspace_documents' then (p_row->>'title') || '@' || (p_row->>'url')
     when 'number_sequences' then p_row->>'journal'
     when 'workspace_field_definitions' then p_row->>'key'
+    when 'business_settings' then p_row->>'key'
     when 'workspace_roles' then p_row->>'key'
     else p_row->>'name' end;
 $function$

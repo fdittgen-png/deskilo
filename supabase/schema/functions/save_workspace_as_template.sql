@@ -48,6 +48,7 @@ begin
       coalesce((select jsonb_agg(e) from jsonb_array_elements_text(v_config->'entities') e
                  where e <> 'floor_plan'), '[]'::jsonb));
   end if;
+  perform public.configuration_text_check(p_workspace_id, v_config);
   if 'invitations' = any (v_publishable) then
     perform public.template_wording_check(p_workspace_id, v_config);
   end if;

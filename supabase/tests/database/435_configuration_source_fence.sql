@@ -94,7 +94,7 @@ select ok(exists (select 1 from jsonb_array_elements(current_setting('deskilo.fe
                    where e->>'entity' = 'services' and e->>'reason' like '%EUR%GBP%'),
   'the reason names both currencies');
 select is((select count(*)::int from public.plans where workspace_id = pg_temp.ws('london') and name = 'Resident fence')
-        + (select count(*)::int from public.services where workspace_id = pg_temp.ws('london') and name = 'Coffee fence'), 0,
+        + (select count(*)::int from public.services where workspace_id = pg_temp.ws('london') and name = 'Coffee fence' and (price_cents <> 0 or active)), 0,
   'no plan or service arrives as a bare number in another currency');
 select is((select count(*)::int from public.vat_rates where workspace_id = pg_temp.ws('london') and label = 'TVA 20 % fence'), 0,
   'no tax rate arrives in another country');
@@ -146,8 +146,10 @@ select is((select (current_setting('deskilo.fence.r_lyon')::jsonb ? 'refused',
                    (select count(*) from public.services where workspace_id = pg_temp.ws('lyon') and name = 'Coffee fence'))::text),
   '(f,1,1)', 'the same currency and country: everything applied, nothing refused');
 select set_config('deskilo.fence.r_leeds', public.import_workspace_configuration(pg_temp.ws('leeds'),
-  jsonb_set(current_setting('deskilo.fence.export')::jsonb, '{workspace}',
-    (current_setting('deskilo.fence.export')::jsonb->'workspace') - 'currency_code' - 'country_code'), 'merge')::text, false);
+  -- a file of before: neither fact, and rows without a key
+  jsonb_set(jsonb_set(current_setting('deskilo.fence.export')::jsonb #- '{tables,session_entitlement_products}', '{tables,services}',
+      (select jsonb_agg(e - 'row_key' - 'currency' - 'activity') from jsonb_array_elements(current_setting('deskilo.fence.export')::jsonb->'tables'->'services') e)),
+    '{workspace}', (current_setting('deskilo.fence.export')::jsonb->'workspace') - 'currency_code' - 'country_code'), 'merge')::text, false);
 select is((select (current_setting('deskilo.fence.r_leeds')::jsonb ? 'refused',
                    (select count(*) from public.services where workspace_id = pg_temp.ws('leeds') and name = 'Coffee fence'))::text),
   '(f,1)', 'a payload that states neither applies as before');
@@ -164,7 +166,7 @@ select set_config('deskilo.fence.r_bristol', public.apply_workspace_template(pg_
   current_setting('deskilo.fence.tpl')::uuid)::text, false);
 select ok(pg_temp.refused(current_setting('deskilo.fence.r_bristol')::jsonb) like '%services%',
   'a template from a business in euros has its prices refused in a business in pounds');
-select is((select count(*)::int from public.services where workspace_id = pg_temp.ws('bristol') and name = 'Coffee fence'), 0,
+select is((select count(*)::int from public.services where workspace_id = pg_temp.ws('bristol') and name = 'Coffee fence' and (price_cents <> 0 or active)), 0,
   'and none arrives');
 reset role;
 
