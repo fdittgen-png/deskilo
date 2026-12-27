@@ -15,6 +15,7 @@ import '../l10n/context_l10n.dart';
 import '../privacy/recording_providers.dart';
 import '../theme/app_spacing.dart';
 import '../trace/trace_logger.dart';
+import '../ui/adaptive/task_surface.dart';
 import '../ui/form_kit.dart';
 import 'same_person.dart';
 import 'same_person_port_provider.dart';
@@ -22,7 +23,7 @@ import 'same_person_port_provider.dart';
 /// The question of one open form: what it holds is compared each time a field is left, and what the person answered is
 /// kept until the form saved its record.
 class AlreadyHere extends ChangeNotifier {
-  AlreadyHere({required this.port, required this.workspaceId, required this.facts, required this.take, this.about, this.filmed}) {
+  AlreadyHere({required this.port, required this.workspaceId, required this.facts, required this.take, this.about, this.leaves = false, this.filmed}) {
     // what the form opened with was not typed here: it is no reason to ask
     _asked = facts().key;
     FocusManager.instance.addListener(_left);
@@ -35,12 +36,14 @@ class AlreadyHere extends ChangeNotifier {
     required PersonFacts Function() facts,
     required VoidCallback? Function(PersonHit hit) take,
     String? about,
+    bool leaves = false,
   }) : this(
          port: () => scope.read(samePersonPortProvider),
          workspaceId: workspaceId,
          facts: facts,
          take: take,
          about: about,
+         leaves: leaves,
          filmed: () => scope.read(recordingPrivacyProvider),
        );
 
@@ -59,6 +62,9 @@ class AlreadyHere extends ChangeNotifier {
 
   /// The id of the person the form was opened for, when there is one: that they are here is known and not said.
   final String? about;
+
+  /// Whether taking one closes the form around the lines; a form that closes itself says no.
+  final bool leaves;
 
   /// The facts last asked about, by their key; null when the question about them failed.
   String? _asked;
@@ -147,6 +153,13 @@ class AlreadyHere extends ChangeNotifier {
   }
 }
 
+/// Closes the form of [context] for somebody who is here: the person chose this way out, so what was typed is not asked
+/// about.
+void _leaveForm(BuildContext context) {
+  TaskSession.maybeOf(context)?.completed();
+  Navigator.of(context).pop();
+}
+
 /// The hits of [here] whose reason is one of [reasons], each under the field it was found by; all of them without.
 class AlreadyHereLines extends StatelessWidget {
   const AlreadyHereLines(this.here, {this.reasons, super.key});
@@ -188,7 +201,13 @@ class _HitLine extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final same = hit.relation == PersonHitRelation.same;
-    final take = same ? here.take(hit) : null;
+    final taken = same ? here.take(hit) : null;
+    final take = taken == null
+        ? null
+        : () {
+            taken();
+            if (here.leaves) _leaveForm(context);
+          };
     final quiet = hit.strength == PersonHitStrength.nameOnly;
     return Padding(
       key: ValueKey('already-here-${hit.id}'),
