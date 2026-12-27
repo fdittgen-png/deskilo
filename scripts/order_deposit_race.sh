@@ -6,21 +6,22 @@
 #   (b) a payment being confirmed against the final invoice: the invoice waits, then takes the new deposit off;
 #   (c) a payment being taken back against the final invoice: the invoice waits, then leaves the credited deposit out;
 #   (d) a payment being confirmed against another one of the order being taken back: the second waits, then both stand.
-# Fresh ids per run; issued invoices cannot be deleted, so nothing is cleaned up but the scratch folder.
+# Fresh ids per run and the business named by it; issued invoices cannot be deleted, so its rows stay.
 set -euo pipefail
 url=${1:?usage: order_deposit_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
+RUN="$$"
 ws=$(uid); owner=$(uid); second=$(uid); rate=$(uid)
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 . "$(dirname "${BASH_SOURCE[0]}")/lib/race.sh"
 psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', u || '@deposit-race.test', '', now(), now(), now()
+select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', u || '-$RUN@deposit-race.test', '', now(), now(), now()
   from unnest(array['$owner','$second']::uuid[]) u;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, role_permissions)
-values ('$ws', 'Deposit race', 'FR', 'EUR', 'Europe/Paris', '$owner', 'prod',
+values ('$ws', 'Deposit race $RUN', 'FR', 'EUR', 'Europe/Paris', '$owner', 'prod',
         '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true}', 'vat_registered', 'FR40303265045',
         '30326504500014', '4 avenue de Castelnau', 'Pezenas', '34120', '4 avenue de Castelnau, 34120 Pezenas', '{"admin": ["viewFinances"]}');
 update public.workspaces set vat_regime_confirmed_at = now() where id = '$ws' and vat_regime_confirmed_at is null;
