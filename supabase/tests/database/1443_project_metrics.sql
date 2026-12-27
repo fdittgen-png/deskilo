@@ -5,7 +5,7 @@
 -- margin away. Who may not read the costs is refused the margin, and the hours tell them nothing of a cost: the answer is the
 -- same whatever the work cost. With the function off, for an assistant and for another business there is no answer. Rolled back.
 begin;
-select plan(38);
+select plan(41);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001443' || lpad(n::text, 4, '0'))::uuid;
@@ -196,6 +196,14 @@ select is(jsonb_build_array(pg_temp.hours(), pg_temp.margin()), '[{"refused": "4
 
 -- ── months, the batch, the function off ──
 do $$ begin perform pg_temp.act_as(1, '{"aal": "aal2"}'); end $$;
+-- time that waits for a decision, or was returned
+insert into made (what, facts) values ('without', pg_temp.hours());
+do $$ begin perform pg_temp.work(512, 403); end $$;
+select isnt(pg_temp.hours(), (select facts from made where what = 'without'), 'an hour of a member counts');
+update public.project_entries set review = 'awaiting' where id = pg_temp.u(512);
+select is(pg_temp.hours(), (select facts from made where what = 'without'), 'while it waits for a decision it is in no figure');
+update public.project_entries set review = 'returned' where id = pg_temp.u(512);
+select is(pg_temp.hours(), (select facts from made where what = 'without'), 'nor once it was returned');
 select is(array[pg_temp.hours('2026-05', '2026-04') ->> 'refused', pg_temp.margin('2026-13', '2026-13') ->> 'refused', pg_temp.margin('2020-01', '2026-01') ->> 'refused'],
   array['22023', '22023', 'DKB02'], 'months the wrong way round, no month, and too many of them');
 select is(array[pg_temp.batch('projects.hours', 'kpi_project_hours'), pg_temp.batch('projects.margin', 'kpi_project_margin')],

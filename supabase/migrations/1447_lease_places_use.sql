@@ -323,7 +323,7 @@ begin
     v_before := public.lease_places_json(l.id);$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$  v_result := public.premises_lease_json(l);$o$,
     $n$  v_result := public.premises_lease_json(l) || public.lease_left_json(l, v_before);$n$);
-  if v_def is null then raise exception '1446: save_premises_lease_v1 anchor missing' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1447: save_premises_lease_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $patch$;
@@ -497,4 +497,4 @@ end;
 $fn$;
 revoke execute on function public.delete_site(uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1446);
+select public.set_deskilo_schema_version(1447);

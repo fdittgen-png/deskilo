@@ -22,8 +22,10 @@
 import type { NineBoxes } from "./hmrc_mtd.ts";
 
 const ACQUISITION = "acquisition";
+// Work on buildings abroad is taxed where the building stands: in no box.
+const ABROAD = "abroad";
 
-type Line = { input: boolean; acquisition: boolean; net: number; vat: number };
+type Line = { input: boolean; inNoBox: boolean; net: number; vat: number };
 
 function lineOf(raw: unknown): Line | null {
   if (typeof raw !== "object" || raw === null) return null;
@@ -33,7 +35,7 @@ function lineOf(raw: unknown): Line | null {
   if (!Number.isSafeInteger(net) || !Number.isSafeInteger(vat)) return null;
   return {
     input: l.direction === "input",
-    acquisition: l.category === ACQUISITION,
+    inNoBox: l.category === ACQUISITION || l.category === ABROAD,
     net: net as number,
     vat: vat as number,
   };
@@ -65,7 +67,7 @@ export function nineBoxesFromLines(lines: unknown): NineBoxes | null {
   for (const raw of lines) {
     const l = lineOf(raw);
     if (!l) return null;
-    if (l.acquisition) continue;
+    if (l.inNoBox) continue;
     if (l.input) {
       inputVat += l.vat;
       inputNet += l.net;

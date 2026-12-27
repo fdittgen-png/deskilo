@@ -5134,6 +5134,13 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Per un edificio all’estero si può fatturare solo a un’impresa. Se il cliente lo è, lo indichi nei suoi dati",
+  "buildingPlaceAskOwes": "Confermi che il cliente deve l’IVA nel paese dell’edificio, oppure cambi il paese",
+  "buildingPlaceCountry": "Paese dell’edificio",
+  "buildingPlaceNotExpected": "Il paese di un edificio riguarda solo i lavori su un edificio o un terreno.",
+  "buildingPlaceOwes": "Il cliente deve l’IVA in questo paese",
+  "buildingPlaceOwesWhy": "Senza questa indicazione non si può emettere alcuna fattura. A un cliente privato non si può fatturare così.",
+  "buildingPlaceUnknown": "Scelga il paese dell’edificio dall’elenco.",
   "businessActivitiesHint": "Selezioni tutto ciò che offre. Ogni scelta diventa una categoria di servizi con parole proprie. Sale, insegnanti e regole di prenotazione si impostano dopo in Categorie di servizi.",
   "businessActivitiesNotSaved": "Non salvato: {names}. Il motivo è indicato accanto a ciascuno.",
   "businessActivitiesTitle": "Quali corsi e sedute offre?",
@@ -20556,6 +20563,9 @@
   "noPlacesSetupHoursHint": "I giorni di apertura dell’attività e le sue chiusure.",
   "noPlacesSetupPricingHint": "Quanto costa l’offerta: prezzi e piani.",
   "noPlacesSetupServicesHint": "Ciò che si offre ai clienti: ogni servizio, la sua durata e il suo prezzo.",
+  "noVatBuildingAbroad": "l’edificio si trova in questo paese: {country}, l’IVA è dovuta lì",
+  "noVatCustomerOwes": "il cliente deve l’IVA",
+  "noVatSetOnCustomer": "impostato così per questo cliente",
   "notFoundBody": "Non c'è nessuna pagina a questo indirizzo. Il link potrebbe essere scritto male, oppure la pagina è stata spostata.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"
@@ -23307,6 +23317,7 @@
   "projectsFieldHours": "Ore previste",
   "projectsFieldLead": "Responsabile",
   "projectsFieldName": "Nome",
+  "projectsFieldPlace": "Luogo (facoltativo)",
   "projectsFieldRole": "Ruolo",
   "projectsFieldSell": "Prezzo IVA esclusa",
   "projectsFieldSellHourly": "Prezzo IVA esclusa / h",
@@ -38977,6 +38988,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Lavori su immobili all'estero: {amount} IVA esclusa. Sono tassati dove si trova l'immobile e non sono in nessun rigo di questa dichiarazione. Indichi l'importo dove il Suo ufficio fiscale lo richiede.",
   "vatDeclAcquisitionTax": "Imposta sull'acquisto",
   "vatDeclAeat303": "File AEAT (Modelo 303)",
   "@vatDeclAeat303": {

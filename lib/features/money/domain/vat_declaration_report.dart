@@ -79,7 +79,7 @@ Map<String, Object?> vatDeclarationReportData({
   'vat_period_net': money(declaration.totalNetCents),
   'vat_period_vat': money(declaration.totalVatCents),
   'vat_rate_totals': [
-    for (final line in declaration.lines)
+    for (final line in declaration.boxLines)
       {
         // #2357 — a correction line names the return it corrects; an
         // input line says it is deductible VAT; the acquisition tax says so.

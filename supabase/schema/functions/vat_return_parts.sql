@@ -21,6 +21,8 @@ declare
   inv record;
   ins record;
   v_rates numeric[];
+  v_abroad boolean[]; -- whether the group is work on buildings abroad, which stands in no box
+  v_cats text[];
   v_gross bigint[];
   v_net bigint[];
   v_total bigint;
@@ -125,17 +127,29 @@ begin
      order by i.issued_at, i.id
   loop
     -- Gross and per-line net per rate, the rates highest first.
-    select array_agg(x.r order by x.r desc), array_agg(x.g order by x.r desc),
-           array_agg(x.n order by x.r desc)
-      into v_rates, v_gross, v_net
-      from (select coalesce((l ->> 'vat_percent')::numeric, 0) as r,
+    select array_agg(x.r order by x.r desc, x.a), array_agg(x.g order by x.r desc, x.a),
+           array_agg(x.n order by x.r desc, x.a), array_agg(x.a order by x.r desc, x.a)
+      into v_rates, v_gross, v_net, v_abroad
+      from (select coalesce((l ->> 'vat_percent')::numeric, 0) as r, public.invoice_line_abroad(l) as a,
                    sum((l ->> 'amount_cents')::numeric::bigint)::bigint as g,
                    sum(public.invoice_line_net_cents(l))::bigint as n
               from jsonb_array_elements(
                      case when jsonb_typeof(inv.lines) = 'array' then inv.lines
                           else '[]'::jsonb end) l
-             group by 1) x;
+             group by 1, 2) x;
     continue when v_rates is null;
+    v_cats := '{}';
+    for k in 1 .. array_length(v_rates, 1) loop
+      v_cats := array_append(v_cats, case when v_abroad[k] then 'abroad' else coalesce(
+        (select t ->> 'category' from jsonb_array_elements(inv.vat_totals) t
+          where (t ->> 'percent')::numeric = v_rates[k] and coalesce(t ->> 'category', '') <> ''
+            -- beside work abroad the total of the same rate may be that work's own: only a category of the other lines counts
+            and (not true = any (v_abroad) or exists (
+                  select 1 from jsonb_array_elements(inv.lines) l
+                   where l ->> 'vat_category' = t ->> 'category' and coalesce((l ->> 'vat_percent')::numeric, 0) = v_rates[k]
+                     and not public.invoice_line_abroad(l))) limit 1),
+        case when v_rates[k] > 0 then 'S' else v_zero end) end);
+    end loop;
 
     v_total := 0;
     for k in 1 .. array_length(v_rates, 1) loop v_total := v_total + v_gross[k]; end loop;
@@ -146,7 +160,9 @@ begin
     if inv.legal_snapshot ->> 'vat_exigibility_goods' = 'delivery' then
       for due in
         select g.due_on as d, g.percent as pct, g.gross_cents as gross, g.net_cents as net
-          from public.vat_goods_due(inv.lines, v_issued, inv.total_cents < 0 or inv.credit_of_invoice_id is not null) g
+          -- materials of work abroad are part of that work, so they are dated with it
+          from public.vat_goods_due((select jsonb_agg(l order by o) from jsonb_array_elements(inv.lines) with ordinality t(l, o)
+                                      where not public.invoice_line_abroad(l)), v_issued, inv.total_cents < 0 or inv.credit_of_invoice_id is not null) g
       loop
         k := array_position(v_rates, due.pct);
         v_gross[k] := v_gross[k] - due.gross;
@@ -156,10 +172,7 @@ begin
         invoice_id := inv.id;
         tax_point := due.d;
         percent := trim_scale(due.pct);
-        category := coalesce(
-          (select t ->> 'category' from jsonb_array_elements(inv.vat_totals) t
-            where (t ->> 'percent')::numeric = due.pct and coalesce(t ->> 'category', '') <> '' limit 1),
-          case when due.pct > 0 then 'S' else v_zero end);
+        category := v_cats[k];
         credit_note := inv.total_cents < 0;
         gross_cents := due.gross;
         net_cents := due.net;
@@ -340,11 +353,7 @@ begin
         invoice_id := inv.id;
         tax_point := v_on[i];
         percent := trim_scale(v_rates[k]);
-        category := coalesce(
-          (select t ->> 'category' from jsonb_array_elements(inv.vat_totals) t
-            where (t ->> 'percent')::numeric = v_rates[k]
-              and coalesce(t ->> 'category', '') <> '' limit 1),
-          case when v_rates[k] > 0 then 'S' else v_zero end);
+        category := v_cats[k];
         credit_note := inv.total_cents < 0;
         gross_cents := v_g;
         net_cents := v_n;

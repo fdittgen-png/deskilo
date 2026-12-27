@@ -154,6 +154,7 @@ class DocumentComposer extends ConsumerWidget {
           ..takeRentalsOff(id)
           // another customer, another word on the charges
           ..charges.refusedBy = null
+          ..customerChosen(id)
           ..subject = id;
         onChanged();
       },
@@ -217,6 +218,7 @@ class DocumentComposer extends ConsumerWidget {
             services: services,
             onNewService: makesServices ? () => LineServiceField.makeNew(context, ref, workspaceId) : null,
             pieces: namesPieces,
+            asksPlace: pieces,
             units: units,
             workspaceId: workspaceId,
             pricing: pricing,

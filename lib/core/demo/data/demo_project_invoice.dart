@@ -292,7 +292,7 @@ class DemoProjectInvoicing {
       itemId: e['item'] as String?,
       variantId: e['variant'] as String?,
       vatRateId: _project['vat_rate_id'] as String?,
-    );
+    ).withPlace(_project['place_country'] as String?, owes: _project['place_vat_reviewed'] == true);
   }
 
   /// Puts the suppliers' part of [work] that has no bill yet on one bill draft for each supplier, a line each, and answers

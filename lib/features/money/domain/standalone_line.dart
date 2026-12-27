@@ -38,6 +38,8 @@ class StandaloneLine {
     this.charge,
     this.textFacts,
     this.sells,
+    this.placeCountry,
+    this.placeVatReviewed = false,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -102,7 +104,24 @@ class StandaloneLine {
   final Map<String, Object?>? textFacts;
 
   /// Whether the line is work connected with a property, taxed where the property lies.
-  bool get onProperty => supply == 'property';
+  bool get onProperty => isOnProperty(supply);
+
+  /// Whether a line or a service that supplies [supply] is work connected with a property.
+  static bool isOnProperty(String? supply) => supply == 'property';
+
+  /// The country the building of the line stands in; null for one in the business's own country and for any other line.
+  final String? placeCountry;
+
+  /// Whether it was said that the customer owes the VAT in [placeCountry].
+  final bool placeVatReviewed;
+
+  /// The same line on a building in [country] (null: at home), where the customer owes the VAT when [owes]. A line that is
+  /// no work on a building keeps neither.
+  StandaloneLine withPlace(String? country, {required bool owes}) => _copy(
+    (c) => c
+      ..placeCountry = onProperty ? country : null
+      ..placeVatReviewed = onProperty && country != null && owes,
+  );
 
   /// What a person said the line sells, `goods` or `service`; null while nobody said it. It moves no VAT: [supply] does.
   final String? sells;
@@ -191,6 +210,7 @@ class StandaloneLine {
     'base_quantity': baseQuantity,
     'supply': supply,
     if (vatRateId != null) 'vat_rate_id': vatRateId,
+    if (placeCountry != null) ...{'place_country': placeCountry, 'place_vat_reviewed': placeVatReviewed},
     if (itemId != null) 'item_id': itemId,
     if (itemId != null && variantId != null) 'variant_id': variantId,
     if (serviceId != null) 'service_id': serviceId,
@@ -259,6 +279,8 @@ class StandaloneLine {
       baseQuantity: r.stringOr('base_quantity', '1'),
       supply: r.stringOr('supply', 'general'),
       vatRateId: r.stringOrNull('vat_rate_id'),
+      placeCountry: r.stringOrNull('place_country'),
+      placeVatReviewed: r.raw('place_vat_reviewed') == true,
       itemId: r.stringOrNull('item_id'),
       variantId: r.stringOrNull('variant_id'),
       serviceId: r.stringOrNull('service_id'),
@@ -290,6 +312,8 @@ class _LineCopy {
       grossPrice = _from.grossPrice,
       supply = _from.supply,
       vatRateId = _from.vatRateId,
+      placeCountry = _from.placeCountry,
+      placeVatReviewed = _from.placeVatReviewed,
       itemId = _from.itemId,
       pieceTags = _from.pieceTags,
       serviceId = _from.serviceId,
@@ -310,6 +334,8 @@ class _LineCopy {
   bool grossPrice;
   String supply;
   String? vatRateId;
+  String? placeCountry;
+  bool placeVatReviewed;
   String? itemId;
   List<String> pieceTags;
   String? serviceId;
@@ -334,6 +360,8 @@ class _LineCopy {
     baseQuantity: _from.baseQuantity,
     supply: supply,
     vatRateId: vatRateId,
+    placeCountry: placeCountry,
+    placeVatReviewed: placeVatReviewed,
     itemId: itemId,
     pieceTags: pieceTags,
     serviceId: serviceId,

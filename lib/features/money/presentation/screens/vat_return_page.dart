@@ -25,6 +25,7 @@ import '../../domain/vat_return_documents.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
 import '../../providers/vat_declaration_providers.dart';
+import '../vat_tax_point_labels.dart';
 import '../widgets/till_sales_left_out_section.dart';
 import '../widgets/vat_left_out_section.dart';
 
@@ -82,6 +83,11 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
               start: r.declaration.periodStart,
               end: r.declaration.periodEnd,
             ),
+            if (r.declaration.abroadNetCents != 0)
+              Padding(
+                padding: AppSpacing.mdAll,
+                child: Text(vatAbroadNote(l, appFormatOf(context), r.declaration), key: const ValueKey('vat-return-abroad')),
+              ),
           ],
         ),
         boxes: r.boxes,

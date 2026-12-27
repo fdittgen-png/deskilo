@@ -1,10 +1,10 @@
 # restates give_lease_notice_v1 (0474, patched by 0506, 1365 and 1428) from its snapshot (supabase/schema/functions,
 # pg_get_functiondef of the replayed schema), which carries the patches: the notice that waits for a second person, the cut of the
 # dates planned after the end, and the day of the business. Against it the change is what ends with the lease in both answers, and
-# a code for each refusal, whose words stay. pgTAP 218, 225, 236, 408, 1444 and 1446 run it.
-give_lease_notice_v1@1446
+# a code for each refusal, whose words stay. pgTAP 218, 225, 236, 408, 1444 and 1447 run it.
+give_lease_notice_v1@1447
 # set_level_site and delete_site (0168, patched by 0180, 0745 and 1403) are restated from their snapshots, which carry the patches:
 # the right to the sites and its refusal code, and the function of several sites. Against them the change is the lock of the
-# business before a floor is written, and a code for the refusals without one. pgTAP 148 and 1446 run them.
-set_level_site@1446
-delete_site@1446
+# business before a floor is written, and a code for the refusals without one. pgTAP 148 and 1447 run them.
+set_level_site@1447
+delete_site@1447

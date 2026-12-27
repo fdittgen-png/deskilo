@@ -143,7 +143,7 @@ select is(pg_temp.got(3, 'add', pg_temp.hours(501, '{"minutes": 60}')), 'DKG30 t
 select is((select string_agg(k, ' ' order by k collate "C") from jsonb_object_keys(pg_temp.got(3, 'mine')::jsonb) k), 'entries events projects', 'mine has three parts');
 select is((select string_agg(distinct k, ' ' order by k) from jsonb_array_elements(pg_temp.got(3, 'mine')::jsonb -> part) x, jsonb_object_keys(x) k), keys, 'the keys of ' || part)
   from (values ('projects', 'closed_on ends id starts title'), ('entries', 'at_time day id label minutes project reason state'),
-    ('events', 'at_time day done_on id label minutes project')) c(part, keys);
+    ('events', 'at_time day done_on id label minutes place project')) c(part, keys);
 select is((select string_agg(right(x ->> 'id', 3), ' ' order by x ->> 'id') from jsonb_array_elements(pg_temp.got(n, 'mine')::jsonb -> part) x), ids, 'person ' || n || ', ' || part)
   from (values (3, 'projects', '401'), (3, 'entries', '501 521'), (3, 'events', '305'), (7, 'projects', '402'), (7, 'entries', '511'), (7, 'events', null)) c(n, part, ids);
 select is((select string_agg(x ->> 'state', ' ' order by x ->> 'id') from jsonb_array_elements(pg_temp.got(3, 'mine')::jsonb -> 'entries') x), 'posted awaiting',

@@ -14,6 +14,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../domain/invoice_line_text.dart' show lineQuantityText, rentalLineText;
 import '../../domain/previewed_document.dart';
 import '../report_strings_l10n.dart' show reportStringsOf;
+import 'line_no_vat_reason.dart';
 
 /// What the server would freeze: each line with its exact quantity and unit,
 /// the tax and the total, as it answered.
@@ -44,8 +45,13 @@ class PreviewedDocumentCard extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        _lineWords(context, line),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(_lineWords(context, line)),
+                          if (lineNoVatReason(l, line) case final reason?)
+                            Text(reason, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                        ],
                       ),
                     ),
                     Text(format.formatMinor(line.exactFacts?.amounts.netMinor ?? line.amountCents)),

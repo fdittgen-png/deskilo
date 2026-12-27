@@ -71,7 +71,8 @@ extension InvoiceGoodsTaxPoint on Invoice {
   /// have one. A credit note is due when it is issued.
   List<GoodsDue> goodsDue(DateTime issued) {
     if (!datesGoodsApart) return const [];
-    final goods = lines.where((l) => l.dueAtDelivery).toList();
+    // materials of work abroad are part of that work, so they are dated with it
+    final goods = lines.where((l) => l.dueAtDelivery && !l.isWorkAbroad).toList();
     DateTime? last;
     for (final line in goods) {
       final day = line._deliveryDay;
