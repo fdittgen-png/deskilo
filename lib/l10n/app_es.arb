@@ -12384,6 +12384,7 @@
   "financesIHavePaid": "He pagado",
   "financesInPayment": "En pago",
   "financesInPaymentSince": "En pago desde el {date}",
+  "financesIssuedOn": "Emitido el {date}",
   "financesLinkAction": "Abrir para {space}",
   "@financesLinkAction": {
     "placeholders": {
@@ -20124,6 +20125,7 @@
   },
   "mySpacesAll": "Todos mis lugares",
   "mySpacesCount": "{count, plural, =0{Ningún lugar} one{1 lugar} other{{count} lugares}}",
+  "mySpacesCountOf": "{shown} de {count}",
   "mySpacesDiscover": "Descubrir lugares",
   "mySpacesFilterActive": "Activos",
   "mySpacesFilterAll": "Todos",
@@ -20133,6 +20135,7 @@
   "mySpacesHostHere": "En este servidor",
   "mySpacesLayoutGrid": "Ver en cuadrícula",
   "mySpacesLayoutList": "Ver en lista",
+  "mySpacesLookInDiscover": "Buscar en Descubrir",
   "mySpacesManage": "Gestionar los negocios de este servidor",
   "mySpacesNoMatch": "Ningún lugar coincide con su búsqueda.",
   "mySpacesOpen": "Abrir",

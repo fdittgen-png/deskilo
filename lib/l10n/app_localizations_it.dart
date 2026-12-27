@@ -23471,6 +23471,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String financesIssuedOn(String date) {
+    return 'Emesso il $date';
+  }
+
+  @override
   String financesLinkAction(String space) {
     return 'Apri per $space';
   }
@@ -37851,6 +37856,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String mySpacesCountOf(int shown, int count) {
+    return '$shown di $count';
+  }
+
+  @override
   String get mySpacesDiscover => 'Scopri i posti';
 
   @override
@@ -37876,6 +37886,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mySpacesLayoutList => 'Mostra come elenco';
+
+  @override
+  String get mySpacesLookInDiscover => 'Cerca in Scopri';
 
   @override
   String get mySpacesManage => 'Gestisci le attività di questo server';

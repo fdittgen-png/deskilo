@@ -36123,6 +36123,12 @@ abstract class AppLocalizations {
   /// **'In payment since {date}'**
   String financesInPaymentSince(String date);
 
+  /// Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note
+  ///
+  /// In en, this message translates to:
+  /// **'Issued on {date}'**
+  String financesIssuedOn(String date);
+
   /// Shown as a text in my finances link card (money). Placeholders: {space} (String).
   ///
   /// In en, this message translates to:
@@ -57849,6 +57855,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No place} one{1 place} other{{count} places}}'**
   String mySpacesCount(int count);
 
+  /// My places while a search or a view narrows them: how many are shown of all there are
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {count}'**
+  String mySpacesCountOf(int shown, int count);
+
   /// #2554 My spaces: link to Discover
   ///
   /// In en, this message translates to:
@@ -57902,6 +57914,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show as a list'**
   String get mySpacesLayoutList;
+
+  /// My places, where the search finds nothing: the button that asks the same words in Discover
+  ///
+  /// In en, this message translates to:
+  /// **'Look in Discover'**
+  String get mySpacesLookInDiscover;
 
   /// #2554 My spaces: link to the management of this server's spaces
   ///

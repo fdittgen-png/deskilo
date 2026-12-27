@@ -1,6 +1,7 @@
 {
   "@@locale": "it",
   "mySpacesCount": "{count, plural, =0{Nessun posto} one{1 posto} other{{count} posti}}",
+  "mySpacesCountOf": "{shown} di {count}",
   "mySpacesHostHere": "Su questo server",
   "mySpacesHostElsewhere": "Su un'altra installazione",
   "mySpacesOpen": "Apri",
@@ -9,6 +10,7 @@
   "mySpacesRequestStatus": "Stato della richiesta",
   "mySpacesUnavailable": "Non è stato possibile leggere i Suoi posti.",
   "mySpacesNoMatch": "Nessun posto corrisponde alla Sua ricerca.",
+  "mySpacesLookInDiscover": "Cerca in Scopri",
   "mySpacesDiscover": "Scopri i posti",
   "mySpacesManage": "Gestisci le attività di questo server",
   "mySpacesAll": "Tutti i miei posti",

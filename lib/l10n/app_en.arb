@@ -31153,6 +31153,15 @@
       }
     }
   },
+  "financesIssuedOn": "Issued on {date}",
+  "@financesIssuedOn": {
+    "description": "Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "financesLinkAction": "Open for {space}",
   "@financesLinkAction": {
     "description": "Shown as a text in my finances link card (money). Placeholders: {space} (String).",
@@ -50117,6 +50126,18 @@
       }
     }
   },
+  "mySpacesCountOf": "{shown} of {count}",
+  "@mySpacesCountOf": {
+    "description": "My places while a search or a view narrows them: how many are shown of all there are",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mySpacesDiscover": "Discover places",
   "@mySpacesDiscover": {
     "description": "#2554 My spaces: link to Discover"
@@ -50152,6 +50173,10 @@
   "mySpacesLayoutList": "Show as a list",
   "@mySpacesLayoutList": {
     "description": "#2554 My spaces: show the spaces as a single list"
+  },
+  "mySpacesLookInDiscover": "Look in Discover",
+  "@mySpacesLookInDiscover": {
+    "description": "My places, where the search finds nothing: the button that asks the same words in Discover"
   },
   "mySpacesManage": "Manage businesses on this server",
   "@mySpacesManage": {

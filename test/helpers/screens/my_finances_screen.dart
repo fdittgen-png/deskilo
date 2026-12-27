@@ -66,6 +66,7 @@ Future<void> show(
   FinanceOverview overview, {
   String? workspaceId,
   FakeWorkspaceRepository? workspace,
+  FakeAuthRepository? auth,
   bool settles = true,
 }) async {
   tester.view.physicalSize = const Size(800, 1400);
@@ -75,7 +76,7 @@ Future<void> show(
   await tester.pumpWidget(
     ProviderScope(
       overrides: standardTestOverrides(
-        auth: FakeAuthRepository.signedIn(),
+        auth: auth ?? FakeAuthRepository.signedIn(),
         accountActivity: repo,
         workspace: workspace,
       ),

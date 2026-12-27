@@ -230,7 +230,7 @@ class FinanceDocumentEntry extends ConsumerWidget {
           )
         : dated
         ? null
-        : TextSpan(text: date.format(format.wall(invoice.issuedAt)));
+        : TextSpan(text: context.l10n.financesIssuedOn(date.format(format.wall(invoice.issuedAt))));
     if (isTest) {
       return Wrap(
         spacing: MeSpace.s2,

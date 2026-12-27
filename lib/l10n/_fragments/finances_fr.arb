@@ -99,6 +99,7 @@
       }
     }
   },
+  "financesIssuedOn": "Émis le {date}",
   "financesRemindedTimes": "Relancée ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",

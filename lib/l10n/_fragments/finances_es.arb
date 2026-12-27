@@ -99,6 +99,7 @@
       }
     }
   },
+  "financesIssuedOn": "Emitido el {date}",
   "financesRemindedTimes": "Recordada ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",

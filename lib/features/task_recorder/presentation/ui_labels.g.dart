@@ -7666,6 +7666,7 @@ Map<String, _Getter> _part11() => {
   'moneyAmountLabel': (l) => l.moneyAmountLabel,
   'moneyOpenInvoicesTitle': (l) => l.moneyOpenInvoicesTitle,
   'myReservationsActionFailed': (l) => l.myReservationsActionFailed,
+  'mySpacesLookInDiscover': (l) => l.mySpacesLookInDiscover,
   'negotiationMineColumn': (l) => l.negotiationMineColumn,
   'newMemberSubscriptionLess': (l) => l.newMemberSubscriptionLess,
   'newMemberSubscriptionMore': (l) => l.newMemberSubscriptionMore,

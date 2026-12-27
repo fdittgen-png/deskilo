@@ -99,6 +99,7 @@
       }
     }
   },
+  "financesIssuedOn": "Ausgestellt am {date}",
   "financesRemindedTimes": "Erinnert ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",

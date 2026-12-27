@@ -99,6 +99,15 @@
       }
     }
   },
+  "financesIssuedOn": "Issued on {date}",
+  "@financesIssuedOn": {
+    "description": "Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "financesRemindedTimes": "Reminded ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances. The number is not a count: it is a multiplier written with the times sign, which has no plural. The number count is a multiplier written with the times sign, which has no plural. [not a count: count]",

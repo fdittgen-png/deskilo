@@ -99,6 +99,7 @@
       }
     }
   },
+  "financesIssuedOn": "Emesso il {date}",
   "financesRemindedTimes": "Sollecitata ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",
