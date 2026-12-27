@@ -83,6 +83,26 @@ class PurchaseOrderLines extends ConsumerWidget {
     );
   }
 
+  /// The words of the line [l] and, where the supplier's code is left out for being one of several, what to write into them.
+  Widget _item(BuildContext context, PurchaseOrderLine l, {TextStyle? style}) {
+    final words = Text(l.description, style: style, textAlign: TextAlign.start);
+    if (!l.severalCodes) return words;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppSpacing.xs,
+      children: [
+        words,
+        Text(
+          context.l10n.purchaseOrderLineSayWhich,
+          key: ValueKey('purchase-order-say-which-${l.lineNo}'),
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+          textAlign: TextAlign.start,
+        ),
+      ],
+    );
+  }
+
   /// A row per line under the headings, the figures at the end of their columns.
   Widget _table(BuildContext context, List<_Column> columns) {
     final theme = Theme.of(context);
@@ -111,7 +131,7 @@ class PurchaseOrderLines extends ConsumerWidget {
             Row(
               key: ValueKey('purchase-order-line-${order.reference}-${l.lineNo}'),
               children: [
-                cell(Text(l.description, textAlign: TextAlign.start), figure: false),
+                cell(_item(context, l), figure: false),
                 for (final c in columns) cell(c.cell(l)),
               ],
             ),
@@ -137,7 +157,7 @@ class PurchaseOrderLines extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(l.description, style: theme.titleSmall),
+                  _item(context, l, style: theme.titleSmall),
                   for (final c in columns)
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.xs),

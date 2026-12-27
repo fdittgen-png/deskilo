@@ -22,6 +22,7 @@ class PurchaseOrderLine {
     this.vatRatePercent,
     this.vatRateId,
     this.sellerShipsOn,
+    this.severalCodes = false,
     ExactQuantity? receivedQuantity,
     ExactQuantity? rejectedQuantity,
   }) : receivedQuantity = receivedQuantity ?? ExactQuantity.zero,
@@ -39,6 +40,7 @@ class PurchaseOrderLine {
       vatRatePercent: r.doubleOrNull('vat_rate_percent'),
       vatRateId: r.stringOrNull('vat_rate_id'),
       sellerShipsOn: DateTime.tryParse(r.stringOr('seller_ships_on')),
+      severalCodes: r.boolOr('several_codes', fallback: false),
       receivedQuantity: orderQuantityOf(r.raw('received_quantity')),
       rejectedQuantity: orderQuantityOf(r.raw('rejected_quantity')),
     );
@@ -62,6 +64,10 @@ class PurchaseOrderLine {
 
   /// The day the linked seller says it ships this line; null while it said none.
   final DateTime? sellerShipsOn;
+
+  /// Whether the linked supplier has several codes for the item and none fits alone: the order names none, so the text of
+  /// the line has to say which size is meant.
+  final bool severalCodes;
 
   /// What arrived of the line, exactly (#4963).
   final ExactQuantity receivedQuantity;
