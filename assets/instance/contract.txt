@@ -6334,7 +6334,7 @@ routine public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean,
 routine public.interworkspace_pair_held(p_a uuid, p_b uuid) -> boolean | function | definer | volatile | exec:service_role | body:d60737066673
 routine public.interworkspace_paired(p_matches jsonb, p_sales jsonb, p_purchase jsonb) -> TABLE(sale jsonb, purchase jsonb) | function | invoker | immutable | exec:service_role | body:76c2f97ba1ea
 routine public.interworkspace_purchase_changed() -> trigger | function | definer | volatile | exec:service_role | body:fc8190027901
-routine public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid, p_item uuid, OUT code text, OUT several boolean) -> record | function | definer | stable | exec:service_role | body:8a977055529c
+routine public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid, p_item uuid) -> TABLE(code text, several boolean) | function | definer | stable | exec:service_role | body:e6ad9aa46a91
 routine public.interworkspace_purchase_sent() -> trigger | function | definer | volatile | exec:service_role | body:476da61b4926
 routine public.interworkspace_purchase_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:944626fda147
 routine public.interworkspace_received(p_workspace_id uuid, p_id uuid, OUT me uuid, OUT found_order interworkspace_orders) -> record | function | definer | volatile | exec:service_role | body:45cf0b9fa4a5

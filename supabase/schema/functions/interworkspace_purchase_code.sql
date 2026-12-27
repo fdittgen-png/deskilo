@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid, p_item uuid, OUT code text, OUT several boolean)
- RETURNS record
+CREATE OR REPLACE FUNCTION public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid, p_item uuid)
+ RETURNS TABLE(code text, several boolean)
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO ''

@@ -14,8 +14,8 @@
 
 -- The code of the supplier that fits an item without a chosen variant: the only active one, else the only one that names no
 -- variant, else the preferred of those. several: there are codes and none of them fits alone.
-create function public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid, p_item uuid, out code text, out several boolean)
- returns record
+create function public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid, p_item uuid)
+ returns table(code text, several boolean)
  language sql
  stable security definer
  set search_path to ''
@@ -47,6 +47,7 @@ as $function$
 $function$;
 revoke execute on function public.purchase_line_says_no_code(public.purchase_orders, uuid) from public, anon, authenticated;
 
+-- restates 1411
 CREATE OR REPLACE FUNCTION public.interworkspace_purchase_terms(p_order purchase_orders)
  RETURNS jsonb
  LANGUAGE sql
@@ -67,7 +68,9 @@ AS $function$
      where l.order_id = p_order.id)))
     from public.workspaces w where w.id = p_order.workspace_id;
 $function$;
+revoke execute on function public.interworkspace_purchase_terms(public.purchase_orders) from public, anon;
 
+-- restates 1442
 CREATE OR REPLACE FUNCTION public.interworkspace_shipment(p_order interworkspace_orders)
  RETURNS jsonb
  LANGUAGE sql
@@ -107,7 +110,9 @@ AS $function$
               from told t group by t.number, t.delivered_on, t.carrier_name, t.tracking_code, t.left_out) g)) end
     from public.purchase_orders o where o.id = p_order.purchase_order_id;
 $function$;
+revoke execute on function public.interworkspace_shipment(public.interworkspace_orders) from public, anon;
 
+-- restates 1402
 CREATE OR REPLACE FUNCTION public.purchase_order_json(p_order uuid)
  RETURNS jsonb
  LANGUAGE sql
@@ -139,5 +144,6 @@ AS $function$
     from public.purchase_orders o join public.suppliers s on s.id = o.supplier_id
    where o.id = p_order;
 $function$;
+revoke execute on function public.purchase_order_json(uuid) from public, anon;
 
 select public.set_deskilo_schema_version(1450);
