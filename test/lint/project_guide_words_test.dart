@@ -141,6 +141,8 @@ void main() {
         l10n.permExportData,
         l10n.permManagePurchases,
         l10n.projectsKindTime,
+        l10n.biProjectHoursTitle,
+        l10n.biProjectMarginTitle,
       ];
       final said = _section(language, anchor: '<!-- anchor: user.invoicing.project-report -->');
       expect(_missing(report, said), isEmpty);

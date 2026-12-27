@@ -29,6 +29,7 @@ import '../domain/bi_saved_view.dart';
 import '../domain/bi_windowed_figure.dart';
 import '../domain/kpi_classes.dart';
 import '../domain/kpi_contract.dart';
+import '../domain/kpi_projects.dart';
 import '../domain/kpi_session_sales.dart';
 import 'bi_bank_reader.dart';
 import 'bi_cost_allocation_reader.dart';
@@ -37,6 +38,7 @@ import 'bi_evolution.dart';
 import 'bi_fresh_read.dart';
 import 'bi_item_reader.dart';
 import 'bi_overview_reader.dart';
+import 'bi_project_reader.dart';
 import 'bi_purchase_reader.dart';
 import 'bi_sales_reader.dart';
 import 'bi_session_reader.dart';
@@ -188,6 +190,8 @@ Future<BiResult> biModuleResult(
       period,
       compared,
     ),
+    projectHoursKpiId => biProjectHoursResult(ref, workspaceId, period, compared),
+    projectMarginKpiId => biProjectMarginResult(ref, workspaceId, period, compared),
     _ when heldKpiIds.contains(moduleId) => biSessionResult(ref, workspaceId, moduleId, context, period, compared),
     _ when isSessionSalesKpi(moduleId) => biSessionSalesResult(ref, workspaceId, moduleId, context, period, compared),
     'finance.cost_allocation' => biCostAllocationResult(

@@ -193,6 +193,7 @@ import 'package:deskilo/features/workspace/domain/kiosk_device.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/kpi_customers.dart';
 import 'package:deskilo/features/workspace/domain/kpi_items.dart';
+import 'package:deskilo/features/workspace/domain/kpi_projects.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_vendors.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_bundle.dart';
@@ -210,6 +211,7 @@ import 'package:deskilo/features/workspace/providers/kiosk_device_providers.dart
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/features/workspace/providers/organisation_providers.dart';
+import 'package:deskilo/features/workspace/providers/project_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/sales_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/template_search_providers.dart';
 import 'package:deskilo/features/workspace/providers/vendor_kpi_providers.dart';
@@ -411,6 +413,7 @@ List<Override> standardTestOverrides({
   VendorKpiRepository? vendorKpis,
   SalesKpiRepository? salesKpis,
   ItemKpiRepository? itemKpis,
+  ProjectKpiRepository? projectKpis,
   AccessoryRepository? accessories,
   PlaceFeedbackRepository? placeFeedback,
   ReservationRepository? reservations,
@@ -710,6 +713,9 @@ List<Override> standardTestOverrides({
     // #3294 step 4 — nor the item figures.
     itemKpiRepositoryProvider.overrideWithValue(
         itemKpis ?? const UnavailableItemKpiRepository()),
+    // Nor the figures over the projects.
+    projectKpiRepositoryProvider.overrideWithValue(
+        projectKpis ?? const UnavailableProjectKpiRepository()),
     // #988 — the deployment engine, in memory.
     deploymentRepositoryProvider
         .overrideWithValue(deployment ?? FakeDeploymentRepository()),

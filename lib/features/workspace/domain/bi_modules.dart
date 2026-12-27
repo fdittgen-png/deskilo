@@ -12,6 +12,7 @@ library;
 
 import 'bi_modules_classes.dart';
 import 'bi_modules_first_figures.dart';
+import 'bi_modules_projects.dart';
 import 'bi_modules_purchasing.dart';
 import 'bi_query.dart';
 import 'kpi_contract.dart';
@@ -24,6 +25,7 @@ enum BiArea {
   capacity,
   people,
   finance,
+  projects,
   treasury,
   operations,
   planning,
@@ -219,10 +221,7 @@ const biModules = <BiModule>[
     id: 'purchases.member_reimbursements_due',
     area: BiArea.finance,
     feature: WorkspaceFeature.purchaseAnalytics,
-    permissions: {
-      WorkspacePermission.viewAnalytics,
-      WorkspacePermission.viewFinances,
-    },
+    permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     // #2577 — the purchases page: the documents behind the figure.
     drill: BiDrill(
       route: '/money/purchases',
@@ -455,6 +454,7 @@ const biModules = <BiModule>[
   ...purchasingBiModules,
   ...classBiModules,
   ...firstFigureBiModules,
+  ...projectBiModules,
 ];
 
 /// #3294 — the invoices behind a customer figure, for its months.

@@ -9505,6 +9505,7 @@ You want to know what was done on a project in a week or a month, by whom and fo
 - **Who sees what.** **Print (PDF)** and **Export (CSV)** need the right **Export accounting and data**. **Cost before VAT** and the work of suppliers are there with the right **Capture supplier bills**, on the page, in the file and on paper. Look at the columns before you give a sheet to a customer: it shows your costs if you may read them.
 - The address of the page keeps the filters: a link you share opens the same list for whoever may see it.
 - **For your own time**, the page **Time** has the same choice of days. It says how many hours of the days shown count; time that still waits for an answer does not.
+- **Across all projects**, [Business analytics](https://fdittgen-png.github.io/deskilo/#/bi) shows **Hours on projects** and **Margin of the projects** for the period you choose, and a line leads to its project. The margin needs the rights to see finances and to capture supplier bills. An invoice counts there whole, also its lines typed by hand, so the margin can differ from the one on the page of the project.
 
 **See also:** [Run a customer project](#run-a-customer-project) · [Milestones and fixed prices](#milestones-and-fixed-prices) · [Record your time](#record-your-time-on-a-project)
 

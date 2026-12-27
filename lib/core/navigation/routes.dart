@@ -328,6 +328,10 @@ abstract final class Routes {
   static String moneyOrderEditMissing(String id) => '/money/orders/$id/edit?show=missing';
   /// The page of the project [id], open at [tab].
   static String moneyProject(String id, {ProjectTab tab = ProjectTab.overview}) => '/money/projects/$id${tab.query}';
+
+  /// The work of the project [id] between the days [from] and [to], `yyyy-mm-dd` and both included.
+  static String moneyProjectWork(String id, {required String from, required String to}) =>
+      '/money/projects/$id${ProjectTab.work.query}&from=$from&to=$to';
   static String projectSchedule(String id) => '/money/projects/$id/schedule';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
