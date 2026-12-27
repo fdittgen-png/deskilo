@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The order of the Demo of which a part is on its way: Kessler Conseil sent three of five rollers yesterday. Read as the
-// Atelier, which receives them, and as Kessler Conseil, which follows them, on a phone and on a desk.
+// Of the order of rollers the Demo opens with, the Atelier reads three of five on their way and receives none of them until it
+// records them, and Kessler Conseil, which sent them, reads its own day and delivery: on a phone and on a desk.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/real_async.dart';
 import '../../helpers/screens/demo_journeys.dart' show pumpDemo;
 
 const _rollers = 'Foam roller', _code = '6A12345678901';
@@ -44,10 +45,8 @@ Future<void> _go(WidgetTester tester, String path) async {
 /// Waits until [wanted] is on the page: a business opened for the first time is laid down in steps of real time, which the
 /// bounded frames do not wait for.
 Future<void> _until(WidgetTester tester, Finder wanted) async {
-  for (var i = 0; i < 12 && wanted.evaluate().isEmpty; i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
-    await _settle(tester);
-  }
+  await untilRealAndPumped(tester, () => wanted.evaluate().isNotEmpty, what: 'the page with $wanted');
+  await _settle(tester);
   expect(wanted, findsOneWidget);
 }
 

@@ -112,7 +112,7 @@ const demoRollerOrder = DemoSharedOrder(
 );
 
 /// All of them, in the order Kessler Conseil confirmed them.
-const demoSharedOrders = [demoBandOrder, demoCushionOrder, demoRollerOrder];
+const _sharedOrders = [demoBandOrder, demoCushionOrder, demoRollerOrder];
 
 /// The unit both documents count in; lines belong together by their words and their unit.
 const _unit = 'pc';
@@ -120,7 +120,7 @@ const _unit = 'pc';
 /// Files the Atelier's side of them into its [orders] to suppliers: sent through the link, nothing of them arrived.
 void seedDemoSharedPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
   final seller = orders.suppliers().firstWhere((s) => s.id == demoMemberSupplierId);
-  for (final o in demoSharedOrders) {
+  for (final o in _sharedOrders) {
     final sent = addCalendarDays(now, -o.sentDaysAgo);
     orders.orders.add(
       PurchaseOrder(
@@ -156,7 +156,7 @@ void seedDemoSharedPurchaseOrders(FakePurchaseOrderRepository orders, DateTime n
 /// Takes Kessler Conseil's side of them into its [orders] for its customer [atelier].
 void seedDemoSharedSalesOrders(FakeCustomerOrderRepository orders, DateTime now, {required String atelier}) {
   final today = DateTime(now.year, now.month, now.day);
-  for (final o in demoSharedOrders) {
+  for (final o in _sharedOrders) {
     // what is delivered line by line is goods; the other two are not delivered in the Demo
     final supply = o.shipped == null ? 'general' : 'goods';
     final ordered = [for (final l in o.lines) _sold(l, l.quantity, l.cents, supply)];
@@ -185,7 +185,7 @@ void seedDemoSharedSalesOrders(FakeCustomerOrderRepository orders, DateTime now,
 
 /// Lays down what Kessler Conseil delivered of its [orders] before the Demo opened, among its deliveries [port].
 void seedDemoSharedDelivery(FakeCustomerOrderRepository orders, DemoGoodsDelivery port, DateTime now) {
-  for (final o in demoSharedOrders) {
+  for (final o in _sharedOrders) {
     final sent = o.shipped;
     if (sent == null) continue;
     final line = o.lines.first.saleId;

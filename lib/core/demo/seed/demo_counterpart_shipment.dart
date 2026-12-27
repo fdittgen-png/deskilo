@@ -71,7 +71,7 @@ class DemoSharedShipments implements SharedOrderShipments {
 
   /// Keeps the seller's delivery [id] in [row] as [say] words it under its number: the one it has, else the next one.
   void _keep(SharedOrderRow row, String id, SentDelivery Function(int number) say) {
-    final at = row.told.indexWhere((t) => t.id == id);
+    final at = row.told.indexOfId(id);
     if (at < 0) {
       row.told.add((id: id, said: say(row.told.length + 1)));
     } else {
