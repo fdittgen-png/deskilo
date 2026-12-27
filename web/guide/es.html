@@ -2966,7 +2966,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
 <li>Prepare la factura o el abono como siempre, hasta el último paso antes de emitir.</li>
-<li>Mire la línea marcada <strong>Va directamente a</strong> con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted.</li>
+<li>Mire la línea marcada <strong>Va directamente a</strong> con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted. Si el cliente está vinculado con varias empresas, la aplicación pregunta en su lugar <strong>¿A qué empresa va?</strong> y nombra cada una: elija una, o <strong>A ninguna de ellas</strong>.</li>
 <li>Emita la factura. Se entrega justo después, y la aplicación dice <strong>Entregada a</strong> con el nombre de la empresa.</li>
 <li>Abra la factura más tarde para ver cómo está: <strong>Entregada a</strong> con el nombre y el día, o <strong>No entregada</strong> con <strong>Enviar de nuevo</strong>.</li>
 </ol>
@@ -2975,9 +2975,12 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li><strong>No entregada.</strong> La factura está emitida y queda como está; solo falló el camino hacia la otra empresa, o se quitó la marca. <strong>Enviar de nuevo</strong> la entrega; por muchas veces que la envíe, la otra empresa la tiene una sola vez.</li>
 <li><strong>Allí no se reciben facturas.</strong> Si la otra empresa no lleva sus compras en DesKilo, la aplicación dice que no recibe facturas aquí. Envíe el PDF como antes.</li>
 <li><strong>Una factura anterior.</strong> Una factura emitida antes de confirmarse el vínculo no se envía sola. Ábrala, elija <strong>Más</strong> y luego <strong>Enviar a</strong> con el nombre de la empresa.</li>
+<li><strong>Varias empresas vinculadas.</strong> La aplicación no elige ninguna por usted. Sin respuesta, la factura se emite, no va a ninguna parte, y la aplicación dice <strong>No entregada: elija en la factura a qué empresa va</strong>. Abra la factura y elija <strong>Enviar a</strong> con el nombre de la empresa; hay un botón para cada una. También puede hacerlo después de <strong>A ninguna de ellas</strong>. Cuando una empresa tiene la factura, no va a ninguna otra.</li>
+<li><strong>El abono sigue a su factura.</strong> Va a la empresa que tiene la factura, y la aplicación no vuelve a preguntar.</li>
+<li><strong>Cuando el vínculo ha terminado.</strong> La empresa conserva la factura que tiene. Un abono de esa factura dice <strong>No va a …: el vínculo ha terminado</strong>, con el nombre de la empresa, y no va a ninguna otra. Envíelo en PDF.</li>
 <li><strong>Varias facturas a la vez.</strong> Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.</li>
 <li>Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.</li>
-<li>La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.</li>
+<li>La línea falta mientras el vínculo espera su respuesta. Una factura anulada no se puede enviar.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.customers.link">Trabajar con una empresa vinculada</a> · <a href="#user.money.invoices.standalone">Una factura de cliente sin mes</a> · <a href="#user.money.purchases.linked">Una factura de una empresa vinculada</a></p>
 </div></article><article class="section no-media" id="user.money.invoices.standalone" data-roles="admin owner"><header><h3>Una factura de cliente sin mes <a class="permalink" href="#user.money.invoices.standalone" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un entregable acordado) y quiere facturarlo ya, sin reserva, suscripción ni mes detrás. Necesita el derecho de emitir facturas y la función <strong>Facturas independientes</strong>.</p>
@@ -3189,6 +3192,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li><strong>Cuando se devuelve.</strong> Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con <strong>Enviar de nuevo</strong>.</li>
 <li><strong>Un artículo, varias tallas.</strong> Cuando el proveedor tiene un código para cada talla y ninguno para el artículo, su pedido no indica ningún código. La línea le pide entonces que diga la talla en el texto; si usted es el proveedor, una línea cuyo artículo tiene varias tallas espera en su borrador hasta que haya elegido una.</li>
 <li><strong>Importes netos.</strong> Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.</li>
+<li><strong>Una empresa real y una empresa de prueba</strong> no intercambian nada, en ningún sentido: ni presupuestos ni pedidos. La aplicación dice <strong>Una empresa real y una empresa de prueba no intercambian pedidos.</strong></li>
 <li><strong>Cuando termina el vínculo,</strong> los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.orders.received">Enviado por empresas vinculadas</a> · <a href="#user.money.customers.link">Trabajar con una empresa vinculada</a> · <a href="#user.money.quotes">Presupuestos</a></p>

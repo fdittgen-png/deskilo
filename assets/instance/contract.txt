@@ -5542,6 +5542,7 @@ routine public.business_payables_page_v1(p_workspace_id uuid, p_currency text, p
 routine public.business_receivable_rows(p_workspace_id uuid) -> TABLE(id uuid, number text, issued_at timestamp with time zone, due_on date, member_id uuid, member_name text, currency text, total_cents bigint, still_due_cents bigint, awaiting_cents bigint, bucket text) | function | definer | stable | exec:service_role | body:b6435079265b
 routine public.business_receivables_page_v1(p_workspace_id uuid, p_currency text, p_bucket text, p_after_issued timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b92c1d4f910a
 routine public.business_receivables_summary_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:108c88dece61
+routine public.businesses_share_environment(p_a uuid, p_b uuid) -> boolean | function | definer | stable | exec:service_role | body:9dd7bc1c0c1b
 routine public.buy_package(p_workspace_id uuid, p_package_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:f8ed8385545b
 routine public.buy_package_once(p_workspace_id uuid, p_package_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d35f45a167a0
 routine public.calendar_items(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_kinds text[], p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3eee4ee1d62d
@@ -5963,7 +5964,7 @@ routine public.delete_revoked_badge(p_badge_id uuid) -> void | function | define
 routine public.delete_site(p_site_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:edd9e86aefaf
 routine public.delete_workspace_template(p_template_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:9df2586e6a5e
 routine public.deliver_goods_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb, p_request_id uuid, p_day date, p_place_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7b6000417099
-routine public.deliver_linked_invoice_v1(p_invoice_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cee3792de658
+routine public.deliver_linked_invoice_v1(p_invoice_id uuid, p_request_id uuid, p_business_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d5c7bed3d81b
 routine public.deploy_entities(p_from uuid, p_to uuid, p_entities text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e9ab8ff5eca4
 routine public.deployable_entities() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f7ebbed8fedf
 routine public.deployment_direction(p_from uuid, p_to uuid) -> text | function | definer | stable | exec:service_role | body:cb650fe1e2aa
@@ -6332,7 +6333,7 @@ routine public.interworkspace_orders_moved(p_workspace_id uuid, p_movements uuid
 routine public.interworkspace_orders_of(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> SETOF uuid | function | definer | stable | exec:service_role | body:5ca19db67a1c
 routine public.interworkspace_orders_pair_kept() -> trigger | function | invoker | volatile | exec:service_role | body:5d17536ad7d0
 routine public.interworkspace_own(p_workspace_id uuid, p_id uuid, OUT me uuid, OUT side text, OUT found_order interworkspace_orders) -> record | function | definer | volatile | exec:service_role | body:bbfb32e3193e
-routine public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid, p_supplier uuid) -> TABLE(billing_link_id uuid, member_id uuid, party_link_id uuid, supplier_id uuid) | function | definer | volatile | exec:service_role | body:5873cbf81a6c
+routine public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid, p_supplier uuid) -> TABLE(billing_link_id uuid, member_id uuid, party_link_id uuid, supplier_id uuid) | function | definer | volatile | exec:service_role | body:befabb72576a
 routine public.interworkspace_pair_held(p_a uuid, p_b uuid) -> boolean | function | definer | volatile | exec:service_role | body:d60737066673
 routine public.interworkspace_paired(p_matches jsonb, p_sales jsonb, p_purchase jsonb) -> TABLE(sale jsonb, purchase jsonb) | function | invoker | immutable | exec:service_role | body:76c2f97ba1ea
 routine public.interworkspace_purchase_changed() -> trigger | function | definer | volatile | exec:service_role | body:fc8190027901
@@ -6409,7 +6410,7 @@ routine public.invoice_line_net_cents(p_line jsonb) -> bigint | function | invok
 routine public.invoice_line_tracks_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:080930b693d8
 routine public.invoice_lines_for(p_member_id uuid, p_period text) -> jsonb | function | definer | stable | exec:service_role | body:d998689dd8db
 routine public.invoice_lines_for(p_member_id uuid, p_period text, p_kind text) -> jsonb | function | definer | stable | exec:service_role | body:4ab86eeb0aaa
-routine public.invoice_link_deliveries_v1(p_workspace_id uuid) -> TABLE(invoice_id uuid, delivered_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:cd71d25ab8b0
+routine public.invoice_link_deliveries_v1(p_workspace_id uuid) -> TABLE(invoice_id uuid, delivered_at timestamp with time zone, business_id uuid, business text) | function | definer | stable | exec:authenticated,service_role | body:f58e1dd15200
 routine public.invoice_match_blocker(p_invoice uuid) -> text | function | definer | stable | exec:service_role | body:6002dc9d4b2e
 routine public.invoice_match_event_status_at(p_event_id uuid, p_cutoff timestamp with time zone) -> text | function | definer | stable | exec:service_role | body:3b256535288c
 routine public.invoice_match_history_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:1234672ab8da

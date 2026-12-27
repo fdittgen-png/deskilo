@@ -3785,7 +3785,7 @@ When your customer is a linked business, you want your invoice to arrive there w
 **Steps**
 
 1. Prepare the invoice or the credit note as always, up to the last step before you issue it.
-2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself.
+2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself. If the customer is linked with several businesses, the app asks **Which business does it go to?** instead and names each of them: choose one, or **To none of them**.
 3. Issue. The invoice is delivered right after it was issued, and the app says **Delivered to** with the name of the business.
 4. Open the invoice later to see where it stands: **Delivered to** with the name and the day, or **Not delivered** with **Send again**.
 
@@ -3794,9 +3794,12 @@ When your customer is a linked business, you want your invoice to arrive there w
 - **Not delivered.** The invoice is issued and stays as it is; only the way to the other business did not work out, or the tick was taken away. **Send again** delivers it; however often you send it, the other business has it once.
 - **No invoices taken there.** If the other business does not keep its purchases in DesKilo, the app says that it does not take invoices here. Send the PDF as before.
 - **An older invoice.** An invoice issued before the link was confirmed is not sent by itself. Open it, choose **More** and then **Send to** with the name of the business.
+- **Several linked businesses.** The app chooses none for you. Without an answer the invoice is issued, goes nowhere, and the app says **Not delivered: choose on the invoice which business it goes to**. Open the invoice and choose **Send to** with the name of the business; there is one button for each. You can also do this after **To none of them**. Once one business has the invoice, it goes to no other.
+- **The credit note follows its invoice.** It goes to the business that has the invoice, and the app does not ask again.
+- **When the link has ended.** The business keeps the invoice it has. A credit note for it says **Does not go to …: the link has ended**, with the name of the business, and goes to no other business. Send it as a PDF.
 - **Several invoices at once.** Each customer has a line of its own, and the invoices are delivered one after the other. Those that were not delivered are named.
 - You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
-- The line is missing while the link waits for its answer, and for a customer linked to more than one business. A cancelled invoice cannot be sent.
+- The line is missing while the link waits for its answer. A cancelled invoice cannot be sent.
 
 **See also:** [Work with a linked business](help:user.money.customers.link) · [A customer invoice without a month](help:user.money.invoices.standalone) · [An invoice of a linked business](help:user.money.purchases.linked)
 
@@ -4120,6 +4123,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
 - **One item, several sizes.** When the supplier has a code for each size and none for the item, your order names no code. The line then asks you to say in the text which size you want; if you are the supplier, a line whose item has several sizes waits in your draft until you have chosen one.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **A real business and a test business** exchange nothing, in neither direction: no quote and no order. The app says **A real business and a test business exchange no orders.**
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
 **See also:** [Sent by linked businesses](help:user.money.orders.received) · [Work with a linked business](help:user.money.customers.link) · [Quotes](help:user.money.quotes)

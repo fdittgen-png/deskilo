@@ -51614,10 +51614,16 @@ abstract class AppLocalizations {
   /// **'Delivered to {business} · {day}'**
   String linkedDeliveredOn(String business, String day);
 
+  /// Why an invoice was not delivered: its customer is linked with several businesses and none was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: choose on the invoice which business it goes to'**
+  String get linkedDeliveryChoose;
+
   /// Why an invoice was not delivered.
   ///
   /// In en, this message translates to:
-  /// **'Not delivered: a copy of a business delivers nothing'**
+  /// **'Not delivered: a real business and a test business exchange no invoices'**
   String get linkedDeliveryCopy;
 
   /// The result of several invoices issued in one go; those not delivered are named below it.
@@ -51625,6 +51631,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done, plural, =0{No invoice delivered} one{{done} invoice delivered} other{{done} invoices delivered}}'**
   String linkedDeliveryCount(int done);
+
+  /// Of a credit note: its invoice is at this business, and the two are linked no more.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not go to {business}: the link has ended'**
+  String linkedDeliveryEnded(String business);
 
   /// Why an invoice was not delivered.
   ///
@@ -51644,6 +51656,12 @@ abstract class AppLocalizations {
   /// **'Not delivered'**
   String get linkedDeliveryNotDelivered;
 
+  /// Why an invoice was not delivered: it, or the invoice a credit note lowers, was delivered to this business first.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: the invoice belongs to {business} and goes to no other business'**
+  String linkedDeliveryOther(String business);
+
   /// Sends the invoice to the linked business once more.
   ///
   /// In en, this message translates to:
@@ -51655,6 +51673,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goes straight to {business}'**
   String linkedDeliveryTo(String business);
+
+  /// The last answer of the question which linked business an invoice goes to: it is sent as a PDF as ever.
+  ///
+  /// In en, this message translates to:
+  /// **'To none of them'**
+  String get linkedDeliveryToNone;
+
+  /// Over the names of the businesses a customer is linked with, before the invoice or its credit note is issued.
+  ///
+  /// In en, this message translates to:
+  /// **'Which business does it go to?'**
+  String get linkedDeliveryWhich;
 
   /// Use theirs was refused: somebody changed the supplier since it was read.
   ///
@@ -51863,7 +51893,7 @@ abstract class AppLocalizations {
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
-  /// **'A copy of a business exchanges no orders with a live one.'**
+  /// **'A real business and a test business exchange no orders.'**
   String get linkedOrderRefusedCopy;
 
   /// why a proposal to a linked business, or the answer to one, was refused

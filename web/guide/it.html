@@ -2966,7 +2966,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
 <li>Prepari la fattura o la nota di credito come sempre, fino all’ultimo passaggio prima dell’emissione.</li>
-<li>Guardi la riga spuntata <strong>Va direttamente a</strong> con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé.</li>
+<li>Guardi la riga spuntata <strong>Va direttamente a</strong> con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé. Se il cliente è collegato a più aziende, l’app chiede invece <strong>A quale azienda va?</strong> e le nomina una per una: ne scelga una, oppure <strong>A nessuna di queste</strong>.</li>
 <li>Emetta la fattura. Viene consegnata subito dopo, e l’app dice <strong>Consegnata a</strong> con il nome dell’azienda.</li>
 <li>Apra la fattura più tardi per vedere a che punto è: <strong>Consegnata a</strong> con il nome e il giorno, oppure <strong>Non consegnata</strong> con <strong>Invia di nuovo</strong>.</li>
 </ol>
@@ -2975,9 +2975,12 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li><strong>Non consegnata.</strong> La fattura è emessa e resta com’è; solo la strada verso l’altra azienda non ha funzionato, oppure la spunta è stata tolta. <strong>Invia di nuovo</strong> la consegna; per quante volte la invii, l’altra azienda la ha una volta sola.</li>
 <li><strong>Lì non si ricevono fatture.</strong> Se l’altra azienda non tiene i suoi acquisti in DesKilo, l’app dice che non riceve fatture qui. Invii il PDF come prima.</li>
 <li><strong>Una fattura precedente.</strong> Una fattura emessa prima della conferma del collegamento non parte da sola. La apra, scelga <strong>Altro</strong> e poi <strong>Invia a</strong> con il nome dell’azienda.</li>
+<li><strong>Più aziende collegate.</strong> L’app non ne sceglie nessuna per Lei. Senza risposta la fattura viene emessa, non va da nessuna parte, e l’app dice <strong>Non consegnata: scelga nella fattura a quale azienda va</strong>. Apra la fattura e scelga <strong>Invia a</strong> con il nome dell’azienda; c’è un pulsante per ciascuna. Può farlo anche dopo <strong>A nessuna di queste</strong>. Quando un’azienda ha la fattura, questa non va a nessun’altra.</li>
+<li><strong>La nota di credito segue la sua fattura.</strong> Va all’azienda che ha la fattura, e l’app non lo chiede di nuovo.</li>
+<li><strong>Quando il collegamento è terminato.</strong> L’azienda conserva la fattura che ha. Una nota di credito su quella fattura dice <strong>Non va a …: il collegamento è terminato</strong>, con il nome dell’azienda, e non va a nessun’altra. La invii in PDF.</li>
 <li><strong>Più fatture insieme.</strong> Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.</li>
 <li>Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.</li>
-<li>La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.</li>
+<li>La riga manca finché il collegamento attende la sua risposta. Una fattura annullata non si può inviare.</li>
 </ul>
 <p><strong>Vedere anche:</strong> <a href="#user.money.customers.link">Lavorare con un’azienda collegata</a> · <a href="#user.money.invoices.standalone">Una fattura cliente senza mese</a> · <a href="#user.money.purchases.linked">Una fattura di un’azienda collegata</a></p>
 </div></article><article class="section no-media" id="user.money.invoices.standalone" data-roles="admin owner"><header><h3>Una fattura cliente senza mese <a class="permalink" href="#user.money.invoices.standalone" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un risultato concordato) e vuole fatturarlo subito, senza prenotazione, abbonamento o mese alle spalle. Servono il diritto di emettere fatture e la funzione <strong>Fatture singole</strong>.</p>
@@ -3189,6 +3192,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li><strong>Quando torna indietro.</strong> Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con <strong>Invia di nuovo</strong>.</li>
 <li><strong>Un articolo, più taglie.</strong> Quando il fornitore ha un codice per ogni taglia e nessuno per l’articolo, il Suo ordine non indica alcun codice. La riga Le chiede allora di indicare la taglia nel testo; se Lei è il fornitore, una riga il cui articolo ha più taglie attende nella Sua bozza finché non ne ha scelta una.</li>
 <li><strong>Importi netti.</strong> Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.</li>
+<li><strong>Un’azienda reale e un’azienda di prova</strong> non si scambiano nulla, in nessuna direzione: né preventivi né ordini. L’app dice <strong>Un’azienda reale e un’azienda di prova non si scambiano ordini.</strong></li>
 <li><strong>Quando il collegamento termina,</strong> i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.orders.received">Inviato da aziende collegate</a> · <a href="#user.money.customers.link">Lavorare con un’azienda collegata</a> · <a href="#user.money.quotes">Preventivi</a></p>

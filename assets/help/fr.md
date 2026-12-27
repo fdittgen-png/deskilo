@@ -3785,7 +3785,7 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 **Étapes**
 
 1. Préparez la facture ou l'avoir comme d'habitude, jusqu'à la dernière étape avant l'émission.
-2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même.
+2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même. Si le client est lié à plusieurs entreprises, l'application demande à la place **À quelle entreprise va-t-elle ?** et nomme chacune d'elles : choisissez-en une, ou **À aucune d’elles**.
 3. Émettez la facture. Elle est remise aussitôt après, et l'application affiche **Remise à** avec le nom de l'entreprise.
 4. Ouvrez la facture plus tard pour savoir où elle en est : **Remise à** avec le nom et le jour, ou **Non remise** avec **Renvoyer**.
 
@@ -3794,9 +3794,12 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 - **Non remise.** La facture est émise et reste telle quelle ; seul le chemin vers l'autre entreprise n'a pas abouti, ou la ligne a été décochée. **Renvoyer** la remet ; quel que soit le nombre d'envois, l'autre entreprise ne l'a qu'une fois.
 - **Pas de factures reçues là-bas.** Si l'autre entreprise ne tient pas ses achats dans DesKilo, l'application dit qu'elle ne reçoit pas de factures ici. Envoyez le PDF comme avant.
 - **Une facture plus ancienne.** Une facture émise avant la confirmation du lien ne part pas d'elle-même. Ouvrez-la, choisissez **Plus**, puis **Envoyer à** avec le nom de l'entreprise.
+- **Plusieurs entreprises liées.** L'application n'en choisit aucune pour vous. Sans réponse, la facture est émise, ne va nulle part, et l'application affiche **Non remise : choisissez sur la facture à quelle entreprise elle va**. Ouvrez la facture et choisissez **Envoyer à** avec le nom de l'entreprise ; il y a un bouton pour chacune. C'est aussi possible après **À aucune d’elles**. Dès qu'une entreprise a la facture, celle-ci ne va à aucune autre.
+- **L'avoir suit sa facture.** Il va à l'entreprise qui a la facture, et l'application ne pose pas la question une seconde fois.
+- **Quand le lien a pris fin.** L'entreprise garde la facture qu'elle a. Un avoir sur cette facture affiche **Ne va pas à … : la liaison a pris fin**, avec le nom de l'entreprise, et ne va à aucune autre. Envoyez-le en PDF.
 - **Plusieurs factures à la fois.** Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.
 - Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
-- La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
+- La ligne manque tant que le lien attend sa réponse. Une facture annulée ne peut pas être envoyée.
 
 **Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture client sans mois](help:user.money.invoices.standalone) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
 
@@ -4120,6 +4123,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 - **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
 - **Un article, plusieurs tailles.** Quand le fournisseur a un code pour chaque taille et aucun pour l’article, votre commande n’indique aucun code. La ligne vous demande alors de préciser la taille dans le texte ; si vous êtes le fournisseur, une ligne dont l’article a plusieurs tailles attend dans votre brouillon que vous en ayez choisi une.
 - **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
+- **Une entreprise réelle et une entreprise de test** n’échangent rien, dans aucun sens : ni devis ni commande. L’application affiche **Une entreprise réelle et une entreprise de test n’échangent pas de commandes.**
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
 
 **Voir aussi:** [Envoyé par des entreprises liées](help:user.money.orders.received) · [Travailler avec une entreprise liée](help:user.money.customers.link) · [Devis](help:user.money.quotes)

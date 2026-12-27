@@ -34054,8 +34054,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get linkedDeliveryChoose =>
+      'Nicht zugestellt: Auf der Rechnung wählen, an welchen Betrieb sie geht';
+
+  @override
   String get linkedDeliveryCopy =>
-      'Nicht zugestellt: Die Kopie eines Betriebs stellt nichts zu';
+      'Nicht zugestellt: Ein echter Betrieb und ein Testbetrieb tauschen keine Rechnungen aus';
 
   @override
   String linkedDeliveryCount(int done) {
@@ -34067,6 +34071,11 @@ class AppLocalizationsDe extends AppLocalizations {
       zero: 'Keine Rechnung zugestellt',
     );
     return '$_temp0';
+  }
+
+  @override
+  String linkedDeliveryEnded(String business) {
+    return 'Geht nicht an $business: Die Verknüpfung ist beendet';
   }
 
   @override
@@ -34082,12 +34091,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedDeliveryNotDelivered => 'Nicht zugestellt';
 
   @override
+  String linkedDeliveryOther(String business) {
+    return 'Nicht zugestellt: Die Rechnung gehört zu $business und geht an keinen anderen Betrieb';
+  }
+
+  @override
   String get linkedDeliverySendAgain => 'Erneut senden';
 
   @override
   String linkedDeliveryTo(String business) {
     return 'Geht direkt an $business';
   }
+
+  @override
+  String get linkedDeliveryToNone => 'An keinen davon';
+
+  @override
+  String get linkedDeliveryWhich => 'An welchen Betrieb geht sie?';
 
   @override
   String get linkedDetailsChanged =>
@@ -34228,7 +34248,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkedOrderRefusedCopy =>
-      'Die Kopie eines Betriebs tauscht keine Bestellungen mit einem echten Betrieb aus.';
+      'Ein echter Betrieb und ein Testbetrieb tauschen keine Bestellungen aus.';
 
   @override
   String get linkedOrderRefusedCurrency =>
