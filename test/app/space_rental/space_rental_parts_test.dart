@@ -2,6 +2,7 @@
 //
 // The page of rooms and rentals: its two parts, who sees which, the rentals to come, and how a place without a price and a
 // parking area read.
+import 'package:deskilo/app/open_rights.dart';
 import 'package:deskilo/app/route_env.dart';
 import 'package:deskilo/app/routes/accounting_book_routes.dart';
 import 'package:deskilo/app/space_rental/rentals_to_come.dart';
@@ -156,6 +157,7 @@ Future<void> _pump(
         ),
         enabledFeaturesSyncProvider.overrideWithValue(features),
         myPermissionsProvider.overrideWithValue(held),
+        openRightsProvider.overrideWithValue((business: true, whole: true, error: null)),
       ],
       child: address != null
           ? _App(address)

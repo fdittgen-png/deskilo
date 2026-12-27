@@ -59,6 +59,8 @@ Future<Hub> pumpCard(
   LinkLauncher? launcher,
   // #3282 — the card as the Demo shows it.
   bool demo = false,
+  // false when an answer the page waits for stays out
+  bool settles = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -112,7 +114,14 @@ Future<Hub> pumpCard(
           : const DeskiloApp(),
     ),
   );
-  await tester.pumpAndSettle();
-  await openReserveHub(tester);
+  if (settles) {
+    await tester.pumpAndSettle();
+  } else {
+    // past the splash; the waiting view turns for as long as the page waits
+    await tester.pump(const Duration(seconds: 7));
+    await tester.pump(const Duration(seconds: 1));
+  }
+  // the app starts on the hub, which is where a page that waits stays
+  if (settles) await openReserveHub(tester);
   return (reservations: repo, workspace: ws, hints: store);
 }

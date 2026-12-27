@@ -25,11 +25,11 @@ import '../features/workspace/application/pending_invitation.dart';
 import '../features/workspace/domain/member.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/providers/workspace_providers.dart';
-import '../features/workspace/providers/workspace_roles_providers.dart';
 import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'entry_intent.dart';
 import 'entry_intents.dart';
 import 'entry_resumption.dart';
+import 'page_waits.dart';
 import 'resume_places.dart';
 import 'route_access.dart';
 import 'route_env.dart';
@@ -63,6 +63,7 @@ String? appRedirect(RouteEnv env, GoRouterState state) {
   // being updated that is a rebuild twice in one frame. The policy
   // knows AuthFact.loading for its table; the router never sends it.
   if (auth.isLoading) return null;
+  ref.read(pageWaitsProvider).asks(state.uri.path);
   // A cold start opens where the account was last; the policy then
   // decides about that location as about any other.
   if (startRedirect(ref, state.uri) case final start?) return start;
@@ -82,26 +83,22 @@ String? appRedirect(RouteEnv env, GoRouterState state) {
   }
   // #4866 — a page the person's role does not open: their own start page,
   // with the word why.
-  if (decision.redirect == null &&
-      _refusedByPermissions(env, facts, state.uri.path)) {
-    return env.closed(RouteRefusal.notOpen);
-  }
-  return decision.redirect;
+  return decision.redirect ?? _refusedByPermissions(env, facts, state.uri.path);
 }
 
 /// Beyond what every member has, a screen opens only for someone who
-/// holds one of its permissions (route_access.dart). Skipped while the
-/// roles are still being read: a delegate's grants arrive with them, and a
-/// deep link must not bounce on the first frame.
-bool _refusedByPermissions(RouteEnv env, RouteFacts facts, String path) {
-  final ref = env.ref;
-  return facts.membership == MembershipFact.active &&
-      !_isKioskAccount(env, ref.read(myMemberProvider).value) &&
-      !ref.read(workspaceRoleAssignmentsProvider).isLoading &&
-      // Permissions come from the workspace's matrix: until it is read,
-      // nobody holds anything yet and nobody is bounced for it.
-      ref.read(currentWorkspaceProvider).value != null &&
-      !mayOpen(path, env.permissions);
+/// holds one of its permissions (route_access.dart); whoever does not is sent
+/// to their start page. Until the rights are known the page waits: a
+/// delegate's grants arrive with the roles, and a deep link must not bounce.
+String? _refusedByPermissions(RouteEnv env, RouteFacts facts, String path) {
+  final admitted = facts.membership == MembershipFact.active || facts.membership == MembershipFact.loading;
+  if (!admitted || !asksForRight(path)) return null;
+  if (_isKioskAccount(env, env.ref.read(myMemberProvider).value)) return null;
+  return env.refusedOrWaits(
+    path,
+    () => mayOpen(path, env.permissions) ? null : RouteRefusal.notOpen,
+    env.closed,
+  );
 }
 
 bool _isKioskAccount(RouteEnv env, Member? me) =>
