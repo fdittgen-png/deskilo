@@ -58,7 +58,9 @@ SupplierCredit? demoCreditOf(DemoPurchaseBook b, PurchaseDetail note) {
 PurchaseObligation demoAsRead(DemoPurchaseBook b, PurchaseObligation o) {
   final notes = [
     if (o.creditorKind == CreditorKind.supplier)
-      for (final n in demoNotesOf(b, o.purchaseId)) ?demoCreditOf(b, n),
+      for (final n in demoNotesOf(b, o.purchaseId))
+        // nobody gave a withdrawal: the payable names it by itself
+        if (n.summary.isCreditNote) ?demoCreditOf(b, n),
   ];
   return notes.isEmpty ? o : demoWithNotes(o, notes);
 }

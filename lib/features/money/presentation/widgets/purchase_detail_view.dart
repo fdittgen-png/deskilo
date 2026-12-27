@@ -30,6 +30,7 @@ import 'purchase_link_inbox.dart';
 import 'purchase_new_account.dart';
 import 'purchase_recurring_offer.dart';
 import 'purchase_status_chips.dart';
+import 'purchase_withdrawal_links.dart';
 import 'supplier_credit_note_links.dart';
 import 'supplier_credit_note_opener.dart';
 
@@ -87,8 +88,11 @@ class PurchaseDetailView extends ConsumerWidget {
   /// Whether the document carries its title and its way out; false on a page whose bar has both.
   final bool titled;
 
+  /// Whether the reader may still change something on [detail]: a withdrawn bill and its withdrawal stay as they are.
+  bool _editable(PurchaseDetail detail) => canCapture && detail.summary.withdrawal == null;
+
   /// Records the credit note of the bill [detail]; the server names a rule only to who may record one.
-  VoidCallback? _creditOf(BuildContext context, PurchaseDetail detail) => canCapture && detail.creditNoteRule != null
+  VoidCallback? _creditOf(BuildContext context, PurchaseDetail detail) => _editable(detail) && detail.creditNoteRule != null
       ? () => recordSupplierCreditNote(context, workspaceId, billId: purchaseId)
       : null;
 
@@ -101,10 +105,11 @@ class PurchaseDetailView extends ConsumerWidget {
   }
 
   /// The claims told below the lines. What a held bill waits for stands with its state: it is told here only once
-  /// something was paid or credited on it.
+  /// something was paid or credited on it. On a withdrawn bill nobody paid or credited anything.
   List<PurchaseObligation> _claimsBelow(PurchaseDetail detail) => [
     for (final o in detail.obligations)
-      if (detail.summary.kind != PurchaseKind.bill || !o.releasable || o.allocations.isNotEmpty) o,
+      if (detail.summary.withdrawal == null)
+        if (detail.summary.kind != PurchaseKind.bill || !o.releasable || o.allocations.isNotEmpty) o,
   ];
 
   /// The supplier of [detail], its reference, its category and its due day, as far as they do not stand at the top.
@@ -120,10 +125,10 @@ class PurchaseDetailView extends ConsumerWidget {
     return [
       Text(l10n.labelWithValue(l10n.purchasesSupplier, supplier)),
       // a bill's number and its due day while it is to pay stand at the top already
-      if (s.reference.isNotEmpty && !isBill)
+      if (s.reference.isNotEmpty && !isBill && !s.withdraws)
         Text(l10n.labelWithValue(l10n.purchasesReference, s.reference)),
-      PurchaseCategoryDetail(workspaceId: workspaceId, detail: detail, canCapture: canCapture),
-      if (detail.dueOn != null && !(isBill && billStateOf(s, detail.obligations).kind == BillStateKind.toPay))
+      PurchaseCategoryDetail(workspaceId: workspaceId, detail: detail, canCapture: _editable(detail)),
+      if (s.withdrawal == null && detail.dueOn != null && !(isBill && billStateOf(s, detail.obligations).kind == BillStateKind.toPay))
         Text(
           l10n.purchasesDueOn(
             appFormatOf(context).dates(DateShape.date).format(detail.dueOn!),
@@ -186,6 +191,22 @@ class PurchaseDetailView extends ConsumerWidget {
     ];
   }
 
+  /// What can be done with [detail] and what belongs to it: payments, credit notes, the order, the bank, a cost that comes
+  /// back. Nothing of it on a withdrawn bill and on its withdrawal.
+  List<Widget> _steps(PurchaseDetail detail, VoidCallback? onCredit) {
+    final s = detail.summary;
+    if (s.withdrawal != null) return const [];
+    return [
+      if (s.kind == PurchaseKind.bill)
+        for (final o in detail.obligations)
+          PurchaseClaimSteps(workspaceId: workspaceId, claim: o, canPay: canPay, canRelease: canDecide, onCredit: onCredit),
+      SupplierCreditNoteLinks(workspaceId: workspaceId, detail: detail, canDecide: canDecide),
+      PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
+      PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
+      PurchaseRecurringOffer(workspaceId: workspaceId, detail: detail), // #5203 -- this comes back every month
+    ];
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -205,8 +226,9 @@ class PurchaseDetailView extends ConsumerWidget {
       children: [
         const SizedBox(height: AppSpacing.sm),
         PurchaseNotice(notice),
-        if (isBill) PurchaseBillStateLine(workspaceId: workspaceId, detail: detail),
-        PurchaseStatusChips(workspaceId: workspaceId, detail: detail),
+        if (isBill || s.withdraws) PurchaseBillStateLine(workspaceId: workspaceId, detail: detail),
+        PurchaseWithdrawalLinks(workspaceId: workspaceId, detail: detail, canDecide: canDecide),
+        if (s.withdrawal == null) PurchaseStatusChips(workspaceId: workspaceId, detail: detail),
         // a credit note is applied to its bill, never sent for approval: its own section says who can
         if (isBill && s.state == PurchaseState.draft) Text(l10n.purchasesDraftNote),
         if (s.legacy) Text(l10n.purchasesLegacyTag),
@@ -216,13 +238,7 @@ class PurchaseDetailView extends ConsumerWidget {
         ],
         PurchaseNewAccount(workspaceId: workspaceId, purchaseId: purchaseId),
         PurchaseDecisionSection(workspaceId: workspaceId, detail: detail, canCapture: canCapture, canDecide: canDecide, closeOnDecision: approval != null),
-        if (isBill)
-          for (final o in detail.obligations)
-            PurchaseClaimSteps(workspaceId: workspaceId, claim: o, canPay: canPay, canRelease: canDecide, onCredit: onCredit),
-        SupplierCreditNoteLinks(workspaceId: workspaceId, detail: detail, canDecide: canDecide),
-        PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
-        PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
-        PurchaseRecurringOffer(workspaceId: workspaceId, detail: detail), // #5203 -- this comes back every month
+        ..._steps(detail, onCredit),
         // #4173 — the goods put away against this bill's order, each opening its movement.
         if (_hasGoods(ref, detail))
           ?ref.watch(purchaseOrderStockSeamProvider)?.goodsOfDocument(context, ref, workspaceId: workspaceId, kind: 'bill', id: purchaseId),
@@ -235,7 +251,7 @@ class PurchaseDetailView extends ConsumerWidget {
           PurchaseExchangeRateTile(
             workspaceId: workspaceId,
             summary: s,
-            canEdit: canCapture || canDecide,
+            canEdit: s.withdrawal == null && (canCapture || canDecide),
           ),
         if (detail.taxPartial && detail.lines.any((l) => l.taxStated))
           Text(l10n.purchasesTaxPartial),
@@ -249,7 +265,7 @@ class PurchaseDetailView extends ConsumerWidget {
             onCredit: onCredit,
           ),
         // #2573 — a received supplier invoice as its evidence.
-        if (canCapture &&
+        if (_editable(detail) &&
             s.state != PurchaseState.rejected &&
             s.state != PurchaseState.cancelled)
           Align(

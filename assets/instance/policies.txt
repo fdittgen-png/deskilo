@@ -630,6 +630,8 @@ public.project_tasks.mcp_delegated_deny
 public.project_tasks.project_tasks_select
 public.provenance_envelopes.mcp_delegated_deny
 public.provenance_envelopes.provenance_envelopes_select
+public.provider_fee_kinds.mcp_delegated_deny
+public.provider_fee_kinds.provider_fee_kinds_select
 public.provider_payouts.mcp_delegated_deny
 public.provider_payouts.provider_payouts_select
 public.provider_settlement_costs.mcp_delegated_deny
@@ -1078,6 +1080,8 @@ public.workspace_templates.personal_native_session
 public.workspace_templates.workspace_templates_read
 public.workspace_units.mcp_delegated_deny
 public.workspace_units.workspace_units_select
+public.workspace_vat_statuses.mcp_delegated_deny
+public.workspace_vat_statuses.workspace_vat_statuses_select
 public.workspaces.mcp_delegated_deny
 public.workspaces.personal_native_session
 public.workspaces.workspaces_delete

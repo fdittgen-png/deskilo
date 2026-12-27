@@ -4,6 +4,7 @@
 // month, and those of a month already confirmed that were settled since.
 import '../domain/practitioner_engagements.dart';
 import '../domain/session_engagement_choice.dart' show engagementsInForce;
+import '../domain/session_fee_on_confirm.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
 import '../domain/session_fee_worth.dart';
@@ -44,6 +45,9 @@ class SessionFeeStore {
 
   final List<SessionFeeRule> rules;
   final List<KeptFeeStatement> statements = [];
+
+  /// The choice saved for a supplier: whether its confirmed statements write a bill.
+  final Map<String, FeeOnConfirm> onConfirm = {};
 
   /// What each request was answered, so that one sent again does nothing twice.
   final Map<String, Object> answered = {};

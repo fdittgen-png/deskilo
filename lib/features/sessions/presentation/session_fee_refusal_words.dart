@@ -27,6 +27,7 @@ String sessionFeeRefusalWords(AppLocalizations l10n, String? details) =>
       SessionFeeRefusalReason.dates ||
       SessionFeeRefusalReason.label ||
       SessionFeeRefusalReason.lineKind ||
+      SessionFeeRefusalReason.onConfirm ||
       SessionFeeRefusalReason.periodMissing => l10n.refusalSessionFeeEntry,
       SessionFeeRefusalReason.periodFuture ||
       SessionFeeRefusalReason.periodRunning => l10n.refusalSessionFeePeriod,
@@ -52,6 +53,8 @@ String sessionFeeRefusalWords(AppLocalizations l10n, String? details) =>
       SessionFeeRefusalReason.approvedWithoutTax ||
       SessionFeeRefusalReason.approvedOtherAmount ||
       SessionFeeRefusalReason.twoPayables => l10n.refusalSessionFeeBillApproved,
+      SessionFeeRefusalReason.withdrawalRight =>
+        l10n.refusalSessionFeeWithdrawalRight,
       SessionFeeRefusalReason.other => causeUnknown(
         l10n,
         l10n.refusalSessionFeeOther,

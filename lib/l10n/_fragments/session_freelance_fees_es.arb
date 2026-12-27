@@ -9,6 +9,9 @@
  "settingHintSessionsFeeOnConfirm": "Crear enseguida el documento por aprobar con el importe confirmado, o no crear ninguno y esperar la factura del profesor. En ambos casos los honorarios se deben una sola vez.",
  "settingChoiceSessionsFeeOnConfirmGenerate": "Crear el documento por aprobar",
  "settingChoiceSessionsFeeOnConfirmAwait": "Esperar la factura del profesor",
+ "sessionFeeOnConfirmTitle": "Al confirmar una liquidación de este proveedor",
+ "sessionFeeOnConfirmVat": "Se propone esperar porque este proveedor tiene un número de IVA: su factura indica el IVA, un documento creado por la aplicación no",
+ "sessionFeeOnConfirmScope": "Vale para todas las personas que enseñan a través de este proveedor",
  "refusalSessionFeeUnknown": "Esto ya no está aquí. Abra de nuevo los honorarios y elija otra vez",
  "refusalSessionFeeRuleOverlap": "Otra regla para el mismo trabajo ya se aplica en uno de estos días. Termínela primero",
  "refusalSessionFeeRuleUsed": "Una liquidación confirmada se hizo con esta regla. Termínela y añada una nueva",
@@ -24,6 +27,7 @@
  "refusalSessionFeeNothingToCorrect": "Esta sesión ya se liquidó con ese importe",
  "refusalSessionFeeInvoice": "Elija una factura abierta y sin pagar de este proveedor, en la misma moneda, que ninguna otra liquidación use",
  "refusalSessionFeeInvoiceApproved": "La factura aprobada de esta liquidación no se puede cambiar",
- "refusalSessionFeeBillApproved": "El documento de esta liquidación ya está aprobado. Registre primero una nota de abono del proveedor y después vincule la factura",
+ "refusalSessionFeeWithdrawalRight": "El documento de esta liquidación está aprobado. Solo quien puede aprobar gastos puede retirarlo en favor de la factura. No se ha cambiado nada",
+ "refusalSessionFeeBillApproved": "El documento de esta liquidación está pagado o abonado en parte y por eso se mantiene. Registre primero una nota de abono del proveedor y después vincule la factura",
  "refusalSessionFeeOther": "Los honorarios fueron rechazados"
 }

@@ -63,6 +63,7 @@ import 'package:deskilo/core/demo/data/personal_message_directory_repository.dar
 import 'package:deskilo/core/demo/data/personal_preferences_repository.dart';
 import 'package:deskilo/core/demo/data/place_feedback_repository.dart';
 import 'package:deskilo/core/demo/data/plan_resource_repository.dart';
+import 'package:deskilo/core/demo/data/provider_fee_repository.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/demo/data/stores.dart';
 import 'package:deskilo/core/demo/data/template_search_repository.dart';
@@ -154,6 +155,7 @@ import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_original_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
+import 'package:deskilo/features/money/providers/provider_fee_providers.dart';
 import 'package:deskilo/features/money/providers/recorded_payments_providers.dart'
     show recordedPaymentsRepositoryProvider;
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
@@ -320,6 +322,7 @@ List<Override> standardTestOverrides({
   ExpenseCategoryRepository? expenseCategories,
   ServiceCategoryRepository? serviceCategories,
   AccountingExportProfileRepository? accountingExportProfiles,
+  ProviderFeeRepository? providerFees,
   PrivacyRecordRepository? privacyRecords,
   VatFilingProfileRepository? vatFilingProfiles,
   PaymentTermProfileRepository? paymentTermProfiles,
@@ -495,6 +498,7 @@ List<Override> standardTestOverrides({
     expenseCategoryRepositoryProvider.overrideWith((ref) => expenseCategories ?? InMemoryExpenseCategories()),
     serviceCategoryRepositoryProvider.overrideWith((ref) => serviceCategories ?? InMemoryServiceCategories()),
     accountingExportProfileRepositoryProvider.overrideWith((ref) => accountingExportProfiles ?? InMemoryAccountingExportProfiles()),
+    providerFeeRepositoryProvider.overrideWith((ref) => providerFees ?? FakeProviderFeeRepository(today: DateTime(2026, 7, 15))),
     privacyRecordRepositoryProvider.overrideWith((ref) => privacyRecords ?? InMemoryPrivacyRecords()),
     vatFilingProfileRepositoryProvider.overrideWith((ref) => vatFilingProfiles ?? InMemoryVatFilingProfiles()),
     // #4522 — the business's payment-term profiles, in memory: none until a test gives some.

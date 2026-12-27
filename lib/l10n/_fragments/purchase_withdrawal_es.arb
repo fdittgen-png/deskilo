@@ -1,0 +1,14 @@
+{
+  "purchasesKindWithdrawal": "Anulación de una factura",
+  "billStateWithdrawn": "Anulada: sustituida por una factura",
+  "billStateWithdrawnFor": "Anulada: sustituida por la factura {reference}",
+  "purchaseWithdrawnAbout": "La factura del proveedor ha ocupado el lugar de la que escribió la aplicación. Por esta ya no se debe nada.",
+  "purchaseWithdrawnAboutOn": "El {day} la factura del proveedor ocupó el lugar de la que escribió la aplicación. Por esta ya no se debe nada.",
+  "purchaseWithdrawnToInvoice": "La factura que la sustituye",
+  "purchaseWithdrawnToInvoiceNumber": "Factura {reference}",
+  "purchaseWithdrawnToBill": "La factura anulada",
+  "purchaseWithdrawnToWithdrawal": "La anulación en la contabilidad",
+  "sessionFeeExchangeAhead": "Si vincula la factura del proveedor, la factura aprobada se anula, siempre que no se haya pagado ni abonado nada de ella. Después aún hay que aprobar la factura vinculada.",
+  "sessionFeeExchangeRight": "Usted no puede anular la factura aprobada: debe vincular la nueva alguien que pueda aprobar gastos.",
+  "sessionFeeExchangeWaits": "Esta factura aún debe aprobarse antes de que se deba."
+}

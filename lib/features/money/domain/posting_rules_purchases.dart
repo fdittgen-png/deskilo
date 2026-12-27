@@ -51,6 +51,7 @@ List<Posting> purchasePostingsOf({
     if (d.summary.state == PurchaseState.approved &&
         (d.summary.kind == PurchaseKind.memberReceipt ||
             d.booking.creditApplied ||
+            d.summary.withdraws ||
             d.obligations.any(
               (o) => o.creditorKind == CreditorKind.supplier,
             ))) ...[
@@ -217,6 +218,8 @@ Posting? _bill(
     date: day,
     kind: member
         ? PostingKind.memberReceipt
+        : d.summary.withdraws
+        ? PostingKind.supplierBillWithdrawn
         : sign < 0
         ? PostingKind.supplierCreditNote
         : PostingKind.supplierBill,

@@ -299,6 +299,10 @@
   "@acctKindSupplierBill": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindSupplierBillWithdrawn": "Bill withdrawn, replaced by invoice",
+  "@acctKindSupplierBillWithdrawn": {
+    "description": "Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it"
+  },
   "acctKindSupplierCreditNote": "Supplier credit note",
   "@acctKindSupplierCreditNote": {
     "description": "#2370 Transfers list: the kind of document event a line carried."

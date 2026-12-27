@@ -108,6 +108,7 @@ const Map<PostingKind, String> _ledgerType = {
   PostingKind.receipt: 'SR',
   PostingKind.refund: 'SP',
   PostingKind.supplierBill: 'PI',
+  PostingKind.supplierBillWithdrawn: 'PC',
   PostingKind.supplierCreditNote: 'PC',
   PostingKind.supplierPayment: 'PP',
 };

@@ -16,6 +16,7 @@ import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider, enabledFeaturesSyncProvider, myPermissionsProvider;
 import '../application/session_fee_commands.dart';
 import '../data/supabase_session_fees.dart';
+import '../domain/session_fee_on_confirm.dart';
 import '../domain/session_fee_port.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
@@ -26,6 +27,7 @@ import 'recorded_session_providers.dart' show shownWithPractitioners;
 export '../data/in_memory_fee_books.dart' show FeeBills, FeeBooks, GivenSession, GivenSessionState, InMemoryFeeBills;
 export '../data/in_memory_fee_lines.dart' show SessionFeeStore;
 export '../data/in_memory_session_fees.dart' show InMemorySessionFees;
+export '../domain/session_fee_on_confirm.dart';
 export '../domain/session_fee_port.dart';
 export '../domain/session_fee_rules.dart';
 export '../domain/session_fee_statements.dart';
@@ -105,11 +107,24 @@ final unlinkedFeeBillsProvider = FutureProvider.autoDispose
       ];
     }, name: 'unlinkedFeeBillsProvider');
 
-/// Whether a confirmed statement makes a bill in [workspaceId], or the supplier's invoice is awaited.
+/// The setting of the business [workspaceId]: whether a confirmed statement makes a bill, or the supplier's invoice is awaited.
+/// A statement says itself what holds for its supplier ([SessionFeeStatement.makesBill]).
 final feeMakesBillProvider = FutureProvider.autoDispose.family<bool, String>((ref, workspaceId) async {
   final rules = await ref.watch(settingsSetProvider(workspaceId).future);
   return (rules.effective['sessions.fee_on_confirm'] ?? SettingDefaults.sessionsFeeOnConfirm) == 'generate';
 }, name: 'feeMakesBillProvider');
+
+/// What confirming a statement of one supplier does, for the sheet that changes it.
+final feeOnConfirmProvider = FutureProvider.autoDispose
+    .family<FeeOnConfirmChoice, ({String workspaceId, String supplierId})>((ref, key) async {
+      final usual = ref.watch(feeMakesBillProvider(key.workspaceId).future);
+      final terms = ref.watch(sessionFeePortProvider).supplierTerms(key.workspaceId, key.supplierId)..ignore();
+      final makesBill = await usual;
+      return FeeOnConfirmChoice(
+        terms: await terms,
+        usual: makesBill ? FeeOnConfirm.writeBill : FeeOnConfirm.awaitInvoice,
+      );
+    }, name: 'feeOnConfirmProvider');
 
 /// The confirmed statements the signed-in teacher has lines on.
 final myFeeStatementsProvider = FutureProvider.autoDispose.family<List<MyFeeStatement>, String>(
@@ -142,6 +157,7 @@ void refreshFees(void Function(ProviderOrFamily provider) invalidate, String wor
   sessionFeeRulesProvider,
   sessionFeeMonthProvider,
   supplierFeesProvider,
+  feeOnConfirmProvider,
   myFeeStatementsProvider,
   purchasesProvider(workspaceId),
   payablesProvider(workspaceId),

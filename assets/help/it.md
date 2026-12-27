@@ -6376,7 +6376,10 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 
 - Se dopo la conferma un pagamento viene rimborsato o una fattura corretta, il rendiconto confermato resta com’è. Il successivo aperto indica la sessione sotto **Sessioni con valore cambiato**, con il valore e il compenso di allora e di ora. **Riporta la differenza** apre la rettifica già compilata; nulla viene corretto finché Lei non la salva.
 - L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
-- Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
+- **Un fornitore, un'altra scelta**: dove imposta il compenso, **Alla conferma di un rendiconto di questo fornitore** lo decide solo per questo fornitore: **Creare il documento da approvare** o **Attendere la fattura dell’insegnante**. Vale per tutti coloro che insegnano tramite lui. Per un fornitore con partita IVA l'attesa è proposta, perché la sua fattura indica l'IVA e un documento creato qui no.
+- La fattura del fornitore prende il posto del documento creato qui, anche quando è già approvato, purché non sia stato pagato o accreditato nulla. Il documento approvato viene allora ritirato: **Acquisti** lo mostra sostituito dalla fattura, un **Ritiro di una fattura** con la data di oggi lo toglie dai libri, e nessun mese precedente cambia. La fattura deve ancora essere approvata prima di essere dovuta. In entrambi i casi i compensi sono dovuti una volta sola.
+- Per ritirare un documento approvato serve l'autorizzazione **Approvare le spese**. Se ha registrato Lei stesso la fattura, la collega un'altra persona con questa autorizzazione, a meno che la Sua attività non Le permetta di decidere da solo.
+- Un documento su cui è stato pagato o accreditato qualcosa resta. Una fattura dell'importo ancora dovuto che non indica imposte vi viene allegata; ogni altra è rifiutata. Se un pagamento è stato registrato per errore, lo storni sul documento e colleghi di nuovo la fattura. Altrimenti una nota di credito del fornitore riprende ciò che è di troppo e un'altra fattura aggiunge ciò che manca.
 - **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
 - Se il documento è stato respinto, non è dovuto nulla: tocchi **Crea di nuovo il documento**, oppure colleghi un'altra fattura.
 - Un mese confermato resta com'è. Sul rendiconto successivo, tocchi **Correggi una sessione precedente**, scelga la sessione e indichi il compenso giusto: vi si aggiunge solo l'importo che manca, o pagato in più.
@@ -9556,6 +9559,7 @@ Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato
 - Si controllano cinque parti: **Saldi dei clienti**, **Registrazioni contabili**, **Pagamenti dei fornitori di pagamento**, **Controlli permanenti** e **Inviato al commercialista**. Il periodo quadra solo quando quadrano tutte e cinque.
 - **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
 - **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
+- **Da chiarire** mostra ciò che qualcuno deve scegliere o chiedere, come un fornitore di pagamento le cui commissioni non hanno ancora una scelta. Non conta come differenza.
 - **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
 - Il controllo nomina anche una fattura quando un periodo chiuso contiene un altro importo incassato rispetto ai pagamenti di quei giorni. Decide Lei: riapra il periodo con un motivo e lo esporti di nuovo, oppure faccia registrare la differenza dal Suo commercialista in un periodo aperto. Troppo nel periodo chiuso: clienti in dare, banca in avere. Troppo poco: il contrario.
 - Un pagamento che approva dopo la chiusura del suo mese è registrato il giorno dell'approvazione. Il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
@@ -9614,7 +9618,7 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 
 **Passaggi**
 
-1. Apra [Contabilità](app:/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra tre passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
+1. Apra [Contabilità](app:/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra quattro passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
 2. Risponda a **Chi tiene la sua contabilità?**: **Io, qui** o **Il mio commercialista**. Emittente, valuta e inizio dell’anno sono compilati; **Cambia** li mostra. **Io, qui** aggiunge anche i conti proposti.
 3. In **Conti**, aggiunga un conto o ne tocchi uno per modificarlo. In **Tipi di scrittura**, tocchi **Cambia** accanto a un tipo, scelga il conto e il giorno da cui vale, e salvi.
 4. In **Registri ed esportazione**, tocchi un file. Un file che non si può creare dice perché, con un pulsante verso il passo che risolve il problema.
@@ -9626,6 +9630,30 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 - Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
 - Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
 - Una modifica vale dal suo giorno e non riscrive nulla di precedente.
+
+### Commissioni dei fornitori di pagamento
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Un fornitore di pagamento trattiene una commissione su ogni pagamento. Lei indica una volta per fornitore come è tassata la commissione, e i libri seguono.
+
+**Passaggi**
+
+1. Apra [Contabilità](app:/money/accounting/chart) e scelga **Commissioni dei fornitori di pagamento**. Un fornitore senza scelta mostra **Da fare**.
+2. Tocchi il fornitore e scelga uno dei tre tipi. Il contratto o la fattura del fornitore dice quale.
+3. Controlli il giorno in **Vale dal** e salvi. L'app propone il primo giorno con i libri aperti.
+
+**Da sapere**
+
+- **Servizio dall'estero, IVA dovuta da noi**: l'IVA si aggiunge alla commissione, è dovuta e detratta.
+- **Con IVA sulla fattura del fornitore**: l'IVA è compresa nella commissione. Il costo è la commissione senza l'IVA.
+- **Senza IVA**: l'intera commissione è un costo.
+- Un'attività che non addebita IVA registra ogni commissione come costo senza IVA, qualunque sia la scelta. Quando l'attività inizia o smette di addebitare l'IVA, ogni commissione segue la situazione del proprio giorno.
+- Finché non sceglie, la commissione vale come servizio dall'estero, e il controllo di un periodo indica il fornitore.
+- Una scelta successiva lascia i giorni precedenti come sono. Un giorno dentro o prima di un periodo chiuso è rifiutato. I mesi chiusi o esportati prima che questa scelta esistesse conservano le loro cifre.
+- Le commissioni in una valuta diversa da quella dei suoi libri non sono registrate. Il controllo di un periodo indica il fornitore e l'importo.
+
+**Vedi anche:** [Il periodo quadra?](help:user.money.accounting.period-check) · [La contabilità](help:user.invoicing.chart-of-accounts)
 
 ### Dove sono conservate le scritture
 

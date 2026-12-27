@@ -18,6 +18,9 @@ declare
   v_difference bigint;
   v_credited bigint := 0;
   v_paid bigint := 0;
+  v_gives_way boolean;
+  v_rule text;
+  v_withdrawal uuid;
 begin
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'fee_invoice', v_digest);
   if v_done is not null then return v_done; end if;
@@ -59,7 +62,24 @@ begin
     select coalesce(sum(a.amount_cents) filter (where a.kind = 'credit'), 0), coalesce(sum(a.amount_cents) filter (where a.kind <> 'credit'), 0)
       into v_credited, v_paid from public.purchase_settlement_allocations a where a.obligation_id = o.id;
   end if;
-  if o.id is not null and (v_credited < o.amount_cents or v_paid <> 0) then
+  -- a bill the app wrote that nobody paid or credited is withdrawn below, whatever the invoice states
+  v_gives_way := coalesce(o.state in ('open', 'held') and v_credited = 0 and v_paid = 0, false);
+  -- withdrawing it undoes a decision: it asks what applying a credit note asks, and before anything is written
+  if v_gives_way then
+    if not public.has_permission(p_workspace_id, 'approveExpenses') then
+      perform public.refuse('DKO18', '{"reason": "withdrawal_right"}'::jsonb,
+        'the approved bill is withdrawn by somebody who may approve expenses');
+    end if;
+    -- one's own as in the decision on a bill: captured or submitted
+    if i.submitter_member_id = v_me or i.submitted_by_member_id = v_me then
+      v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, public.purchase_amount_functional(d.id, o.amount_cents, v_me));
+      if v_rule is null then
+        perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+          'another person must withdraw the bill for an invoice you captured');
+      end if;
+    end if;
+  end if;
+  if o.id is not null and not v_gives_way and (v_credited < o.amount_cents or v_paid <> 0) then
     -- the generated bill stays the one that is owed
     if i.state = 'approved' then
       perform public.refuse('DKO18', '{"reason": "two_payables"}'::jsonb,
@@ -84,6 +104,12 @@ begin
     if v_difference <> 0 and v_difference is distinct from p_accept_difference_minor then
       return public.session_fee_answer(t.id, 'difference')
              || jsonb_build_object('invoice', public.session_fee_bill(i.id), 'difference_minor', v_difference);
+    end if;
+    if v_gives_way then
+      v_withdrawal := public.purchase_bill_withdraw(d.id, i.id, v_me, p_request_id);
+      if v_rule in ('sole', 'test_side') then
+        perform public.record_sole_decision(p_workspace_id, v_me, 'bill_withdrawn', o.amount_cents, o.currency, v_withdrawal);
+      end if;
     end if;
     if t.document_origin = 'generated' and d.state in ('draft', 'pending') then
       update public.purchase_documents x set state = 'cancelled' where x.id = d.id;

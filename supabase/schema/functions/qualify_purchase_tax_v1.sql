@@ -44,6 +44,10 @@ begin
     perform public.refuse('DKG11', '{"field": "purchase", "reason": "not_a_bill"}'::jsonb,
       'only the tax of a supplier bill or credit note is stated here');
   end if;
+  -- the withdrawal mirrors its bill: the tax of one of them alone would stay in the return
+  if public.purchase_withdrawal_json(d.id) is not null then
+    perform public.refuse('DKD01', '{"state": "withdrawn"}'::jsonb, 'this bill was withdrawn: the tax is stated on the invoice that took its place');
+  end if;
   if d.state <> 'approved' then
     perform public.refuse('DKD01', jsonb_build_object('state', d.state), 'the tax is stated here once the bill is approved');
   end if;

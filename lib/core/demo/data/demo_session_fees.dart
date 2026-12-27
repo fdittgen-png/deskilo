@@ -82,6 +82,17 @@ class _DemoFeeBills implements FeeBills {
   }
 
   @override
+  Future<({int creditedMinor, int paidMinor})?> settled(String purchaseId) async => purchases.settledOf(purchaseId);
+
+  @override
+  Future<void> requireGivingWay(String purchaseId, {required String invoiceId}) =>
+      purchases.requireWithdrawal(workspaceId, purchaseId, invoiceId: invoiceId);
+
+  @override
+  Future<void> giveWay(String purchaseId, {required String invoiceId}) =>
+      purchases.withdrawBill(workspaceId, purchaseId, invoiceId: invoiceId);
+
+  @override
   Future<void> withdraw(String purchaseId) async {
     final i = purchases.doc(purchaseId);
     if (i >= 0) purchases.held[i] = demoInState(purchases.held[i], PurchaseState.cancelled);
@@ -98,6 +109,10 @@ final _feesKept = Expando<SessionFeeStore>('demo fees');
       final InMemorySessionFees kept when kept.mayRead => kept.classFee,
       _ => null,
     };
+
+/// Whether the supplier [id] of [kept] has a VAT number, checked or as somebody typed it.
+bool _hasVatNumber(FakeSupplierRepository kept, String id) =>
+    kept.suppliers.any((s) => s.id == id && (s.taxIdentifier.isNotEmpty || s.taxIdEntered.isNotEmpty));
 
 /// The fees of the open Demo business whose money is [money].
 Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFeePortProvider.overrideWith((ref) {
@@ -126,6 +141,8 @@ Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFe
     serviceNames: {for (final s in owner.services) s.id: s.name},
     bills: _DemoFeeBills(purchases, workspaceId),
     generates: () => generates,
+    hasVatNumber: (id) => _hasVatNumber(suppliers, id),
+    approvesExpenses: () => held.contains(WorkspacePermission.approveExpenses),
     myPractitionerIds: () => {
       for (final p in practitioners)
         if (me != null && p.memberId == me) p.id,
