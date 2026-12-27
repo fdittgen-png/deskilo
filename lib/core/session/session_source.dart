@@ -42,4 +42,5 @@ final sessionStateProvider = StreamProvider<String?>(
     UnreadableRows.instance.account(id);
     return id;
   }),
+  name: 'sessionStateProvider',
 );

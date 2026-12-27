@@ -9,6 +9,7 @@ import '../../../core/trace/trace_logger.dart';
 final spacePrefsProvider =
     AsyncNotifierProvider<_SpacePrefsNotifier, SpacePrefs>(
       _SpacePrefsNotifier.new,
+      name: 'spacePrefsProvider',
     );
 
 class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {

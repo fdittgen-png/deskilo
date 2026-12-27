@@ -226,12 +226,14 @@ final privacyRecordRepositoryProvider = Provider<PrivacyRecordRepository>(
 final retentionPoliciesProvider = FutureProvider.autoDispose.family<List<RetentionPolicy>, String>(
   (ref, workspaceId) => ref.watch(privacyRecordRepositoryProvider).policies(workspaceId),
   retry: (_, _) => null,
+  name: 'retentionPoliciesProvider',
 );
 
 /// #4534 -- every data store of [workspaceId], active and retired.
 final privacyDataStoresProvider = FutureProvider.autoDispose.family<List<PrivacyDataStore>, String>(
   (ref, workspaceId) => ref.watch(privacyRecordRepositoryProvider).stores(workspaceId),
   retry: (_, _) => null,
+  name: 'privacyDataStoresProvider',
 );
 
 /// #4534 -- what the owner does to the records.

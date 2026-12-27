@@ -16,6 +16,7 @@ final workspaceUnitsProvider = Provider<WorkspaceUnits>((ref) => SupabaseWorkspa
 final workspaceUnitListProvider = FutureProvider.autoDispose.family<List<WorkspaceUnit>, String>(
   (ref, workspaceId) => ref.watch(workspaceUnitsProvider).units(workspaceId),
   retry: (_, _) => null,
+  name: 'workspaceUnitListProvider',
 );
 
 /// #4442 -- the units a picker of what an item is counted in offers for [workspaceId]: the six of before while the feature is off,
@@ -39,4 +40,5 @@ final unitConversionsProvider = Provider<UnitConversions>((ref) => SupabaseUnitC
 final unitConversionListProvider = FutureProvider.autoDispose.family<List<UnitConversion>, String>(
   (ref, workspaceId) => ref.watch(unitConversionsProvider).conversions(workspaceId),
   retry: (_, _) => null,
+  name: 'unitConversionListProvider',
 );

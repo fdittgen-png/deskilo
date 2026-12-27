@@ -4,6 +4,7 @@
 // read from what the server holds, so nothing is lost with a window or a device.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/data/read_to_end.dart';
 import '../../core/time/business_calendar.dart';
 import '../../core/time/clock.dart';
 import '../../features/events/providers/waiting_bookings.dart';
@@ -17,11 +18,12 @@ import '../../features/reservations/providers/reservation_providers.dart';
 
 /// The standing bookings of the reader that no event names, in the order of their days. One that waits for a decision is
 /// left out until it stands. As far ahead as the person's own list of bookings may be asked for.
-/// The reader sees the `book` of all projects or only their own work.
+/// The reader sees the `book` of all projects or only their own work. That is asked for last and only where a booking stands,
+/// so the reading is held until then.
 final standingBookingsProvider = FutureProvider.autoDispose.family<List<ProjectPlaceOffer>, ({String workspace, bool book})>((
   ref,
   ask,
-) async {
+) => readToEnd(ref, () async {
   final calendar = ref.watch(businessCalendarProvider), now = ref.watch(clockProvider).now();
   final waiting = ref.watch(waitingBookingIdsProvider);
   final limits = ref.watch(myReservationsLimitsProvider.future), hosts = ref.watch(myReservationsSourcesProvider.future);
@@ -53,4 +55,4 @@ final standingBookingsProvider = FutureProvider.autoDispose.family<List<ProjectP
         if (!waiting.contains(r.id) && !named.contains(r.id))
           (booking: r.id, place: r.placeLabel, starts: r.startsAt, ends: r.endsAt),
   ];
-}, name: 'standingBookingsProvider');
+}), name: 'standingBookingsProvider');

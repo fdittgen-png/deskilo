@@ -39,6 +39,7 @@ Future<BusinessProfile> businessProfile(Ref ref) async =>
 /// The kinds the selected workspace itself said it is ([saidBusinessKinds]); null while it never said one.
 final saidBusinessKindsProvider = FutureProvider.autoDispose<Set<KnownBusinessKind>?>(
   (ref) async => saidBusinessKinds(await ref.watch(currentSettingsProvider.future)),
+  name: 'saidBusinessKindsProvider',
 );
 
 /// What the kind chooser does.
@@ -92,4 +93,4 @@ AsyncValue<SetupStatus> visibleSetupStatus(Ref ref, String workspaceId) {
 
 /// #4619 — the business's floors, the places in use a kind sheet keeps by default. Wired by the app from the plan
 /// (feature_sheets_wiring.dart): the workspace never imports it. Without the wiring, none.
-final placesInUseProvider = FutureProvider<int>((ref) async => 0);
+final placesInUseProvider = FutureProvider<int>((ref) async => 0, name: 'placesInUseProvider');

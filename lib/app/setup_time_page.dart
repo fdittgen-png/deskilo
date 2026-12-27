@@ -4,6 +4,7 @@
 // them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
+import '../core/data/read_to_end.dart';
 import '../core/navigation/routes.dart';
 import '../core/time/business_calendar.dart';
 import '../core/time/clock.dart';
@@ -17,8 +18,11 @@ final setupTimePageFromProjects = setupTimePageProvider.overrideWith((ref) async
   // read without waiting: after a wait the projects would be watched too late; this runs again once the business is known
   final workspace = ref.watch(currentWorkspaceProvider).value;
   if (workspace == null) return null;
-  final book = await ref.watch(projectListProvider(workspace.id).future);
-  final today = isoDay(projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now()));
+  // the day is the one the business has when its projects are there
+  final (book, today) = await readToEnd(ref, () async => (
+    await ref.watch(projectListProvider(workspace.id).future),
+    isoDay(projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now())),
+  ));
   final running = [
     for (final project in book.openProjects)
       if (project.starts.compareTo(today) <= 0) project,

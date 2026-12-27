@@ -35,6 +35,7 @@ final submitToHmrcProvider = Provider<SubmitToHmrc>(
 /// The UK VAT number and live HMRC connection of [workspaceId].
 final hmrcStateProvider = FutureProvider.autoDispose.family<HmrcState, String>(
   (ref, workspaceId) => ref.watch(hmrcRepositoryProvider).state(workspaceId),
+  name: 'hmrcStateProvider',
 );
 
 /// The device id HMRC asks for: a random UUID this browser keeps.
@@ -97,4 +98,4 @@ final hmrcClientValuesProvider = FutureProvider.autoDispose<HmrcClientValues?>((
     windowSize: 'width=${facts.windowWidth}&height=${facts.windowHeight}',
     doNotTrack: facts.doNotTrack,
   );
-});
+}, name: 'hmrcClientValuesProvider');

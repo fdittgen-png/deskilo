@@ -46,7 +46,7 @@ final recordedSupplierKeysProvider = FutureProvider.autoDispose.family<Map<Strin
     TraceLogger.instance.warn('money', 'supplier links not read while filming', error: e, stackTrace: st);
     return const {};
   }
-});
+}, name: 'recordedSupplierKeysProvider');
 
 /// [read] as a page of [workspaceId] shows it: the server's own words, and while the app is being filmed what [invent]
 /// makes of them with the keys of the suppliers. A read that fails fails here with the same error.
@@ -65,19 +65,20 @@ final suppliersAsSentProvider = FutureProvider.autoDispose.family<List<Supplier>
   if (!ref.watch(recordingPrivacyProvider)) return read;
   read.ignore();
   return ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId);
-});
+}, name: 'suppliersAsSentProvider');
 
 /// The country a supplier is really in, empty where none is said: the VAT of an order follows it, also while the app is being filmed
 /// and the pages show an invented supplier. It carries no name.
 final supplierCountryProvider = FutureProvider.autoDispose.family<String, ({String workspaceId, String supplierId})>((ref, key) async {
   final suppliers = await ref.watch(suppliersAsSentProvider(key.workspaceId).future);
   return suppliers.where((s) => s.id == key.supplierId).firstOrNull?.countryCode ?? '';
-});
+}, name: 'supplierCountryProvider');
 
 /// Which present members and billing customers each linked supplier of a business is: one row for each of them, a row
 /// without a member when the person has left.
 final supplierPartyMembersProvider = FutureProvider.autoDispose.family<List<SupplierPartyMember>, String>(
   (ref, workspaceId) => ref.watch(supplierRepositoryProvider).fetchPartyMembers(workspaceId),
+  name: 'supplierPartyMembersProvider',
 );
 
 /// The source records waiting for a person to pick their supplier, named by invented people while the app is filmed.

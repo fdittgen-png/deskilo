@@ -28,10 +28,12 @@ typedef CustomerKey = ({String workspaceId, String subjectId});
 final customerContactsProvider = FutureProvider.autoDispose.family<List<CustomerContact>, CustomerKey>(
   (ref, key) => ref.watch(customerContactCommandsProvider).contacts(key.workspaceId, key.subjectId),
   retry: (_, _) => null,
+  name: 'customerContactsProvider',
 );
 
 /// The persons an order of one customer may name, in the order the server offers them.
 final orderContactSuggestionsProvider = FutureProvider.autoDispose.family<List<OrderContactSuggestion>, CustomerKey>(
   (ref, key) => ref.watch(customerContactCommandsProvider).suggestions(key.workspaceId, key.subjectId),
   retry: (_, _) => null,
+  name: 'orderContactSuggestionsProvider',
 );

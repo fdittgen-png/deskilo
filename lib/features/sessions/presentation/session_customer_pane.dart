@@ -31,6 +31,7 @@ import 'session_roster_words.dart' show rosterStateWords;
 final _deskCustomerBookingsProvider = FutureProvider.autoDispose
     .family<List<DeskCustomerBooking>, ({String workspaceId, String memberId})>(
       (ref, key) => ref.watch(deskCustomersPortProvider).bookingsOf(key.workspaceId, key.memberId),
+      name: '_deskCustomerBookingsProvider',
     );
 
 /// The tasks the reader may run on a customer now: their rights, with the session passes on.

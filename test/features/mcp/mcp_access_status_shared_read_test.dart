@@ -20,6 +20,8 @@ import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/left_early.dart';
+
 const _home = 'aaaaaaaa-0000-4000-8000-000000000001';
 const _other = 'bbbbbbbb-0000-4000-8000-000000000002';
 
@@ -55,6 +57,7 @@ VerifiedMcpTarget _target(String installation) => VerifiedMcpTarget(
 void main() {
   late _Counting identity;
   late int sharedReads;
+  late McpClientRegistry registry;
   late ProviderContainer container;
   late VerifiedMcpTarget home;
   late VerifiedMcpTarget other;
@@ -71,7 +74,7 @@ void main() {
       identity: identity,
       secondFactor: FakeSecondFactorRepository(),
     );
-    final registry = McpClientRegistry((key, _) => _Client(key, repos));
+    registry = McpClientRegistry((key, _) => _Client(key, repos));
     await registry.register(home);
     await registry.register(other);
     container = ProviderContainer(
@@ -90,6 +93,19 @@ void main() {
     );
     addTearDown(container.dispose);
   });
+
+  final status = mcpAccessStatusProvider(_target(_home).workspace('ws-1'));
+  leftEarly('the status of the assistants', status, status.future, (answer) => [
+    mcpClientRegistryProvider.overrideWithValue(registry),
+    mcpCommandsProvider.overrideWithValue(McpCommands(registry)),
+    activeMcpTargetProvider.overrideWith((ref) async {
+      await answer;
+      return home;
+    }),
+    myDatabaseCapabilitiesProvider.overrideWith(
+      (ref) async => const DatabaseCapabilities(eligibility: McpEligibility.notRequested),
+    ),
+  ]);
 
   Future<void> statusOf(McpContextRef scope) async {
     final p = mcpAccessStatusProvider(scope);

@@ -9,6 +9,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/cache/cache_store.dart';
+import '../../../core/data/read_to_end.dart';
 import '../../../core/files/file_saver.dart';
 import '../../../core/instance/schema_compatibility.dart';
 import '../../../core/places/place_class_span.dart';
@@ -238,7 +239,7 @@ void retryReservationsAcrossWindow(WidgetRef ref, DateTime start, DateTime end) 
 final installationProvider = FutureProvider<String>((ref) async {
   final host = (await ref.watch(activeBackendProvider.future)).host.trim();
   return host.isEmpty ? 'deskilo' : host;
-});
+}, name: 'installationProvider');
 
 /// #1643 — the calendar-file command, wired to the seams it needs so the
 /// button that asks for a file resolves no repository of its own.
@@ -389,7 +390,7 @@ final bookingPricesProvider = FutureProvider.autoDispose
           .watch(bookingPriceReadsProvider)
           .prices(period.workspaceId, from: period.from, to: period.to);
       return {for (final p in prices) p.reservationId: p};
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'bookingPricesProvider');
 
 /// #4690 1b -- who reads the classes that hold placed rooms; nothing until the app wires the server
 /// (app/session_wiring.dart placeClassSpansFromApp).
@@ -402,12 +403,13 @@ typedef _PlaceClassWindow = ({String workspaceId, DateTime from, DateTime to});
 final placeClassSpansProvider = FutureProvider.autoDispose.family<List<PlaceClassSpan>, _PlaceClassWindow>(
   (ref, w) => ref.watch(placeClassSpansReaderProvider).spans(w.workspaceId, from: w.from, to: w.to),
   retry: (_, _) => null,
+  name: 'placeClassSpansProvider',
 );
 
 /// #4795 slice 6 -- the seats, rooms and parking slots of every level of the business, by id: what kind of place a
-/// booking of the period's list books.
-final periodPlaceSeatsProvider = FutureProvider.autoDispose((ref) async {
+/// booking of the period's list books. Held until the plan of each level is asked for.
+final periodPlaceSeatsProvider = FutureProvider.autoDispose((ref) => readToEnd(ref, () async {
   final levels = await ref.watch(levelsProvider.future);
-  final plans = [for (final level in levels) await ref.watch(floorPlanProvider(level.id).future)];
+  final plans = await Future.wait([for (final level in levels) ref.watch(floorPlanProvider(level.id).future)]);
   return {for (final plan in plans) for (final seat in plan.seats) seat.id: seat};
-});
+}), name: 'periodPlaceSeatsProvider');

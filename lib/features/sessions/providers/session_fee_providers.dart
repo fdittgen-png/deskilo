@@ -51,6 +51,7 @@ final feesShownProvider = Provider.autoDispose<bool>((ref) {
 final sessionFeeRulesProvider = FutureProvider.autoDispose
     .family<List<SessionFeeRule>, ({String workspaceId, String practitionerId})>(
       (ref, key) => ref.watch(sessionFeePortProvider).rules(key.workspaceId, practitionerId: key.practitionerId),
+      name: 'sessionFeeRulesProvider',
     );
 
 /// The [read] of the statements as a page of [workspaceId] shows it: while the app is being filmed the suppliers and the
@@ -70,6 +71,7 @@ final sessionFeeMonthProvider = FutureProvider.autoDispose
         key.workspaceId,
         ref.watch(sessionFeePortProvider).statements(key.workspaceId, day: key.month),
       ),
+      name: 'sessionFeeMonthProvider',
     );
 
 /// Every statement of one supplier, the latest month first.
@@ -80,6 +82,7 @@ final supplierFeesProvider = FutureProvider.autoDispose
         key.workspaceId,
         ref.watch(sessionFeePortProvider).statements(key.workspaceId, supplierId: key.supplierId),
       ),
+      name: 'supplierFeesProvider',
     );
 
 /// The bills of one supplier that belong to no fee statement and may still be owed, the latest first: those dated from
@@ -100,13 +103,13 @@ final unlinkedFeeBillsProvider = FutureProvider.autoDispose
               !(b.dated?.isBefore(key.from) ?? false))
             b,
       ];
-    });
+    }, name: 'unlinkedFeeBillsProvider');
 
 /// Whether a confirmed statement makes a bill in [workspaceId], or the supplier's invoice is awaited.
 final feeMakesBillProvider = FutureProvider.autoDispose.family<bool, String>((ref, workspaceId) async {
   final rules = await ref.watch(settingsSetProvider(workspaceId).future);
   return (rules.effective['sessions.fee_on_confirm'] ?? SettingDefaults.sessionsFeeOnConfirm) == 'generate';
-});
+}, name: 'feeMakesBillProvider');
 
 /// The confirmed statements the signed-in teacher has lines on.
 final myFeeStatementsProvider = FutureProvider.autoDispose.family<List<MyFeeStatement>, String>(
@@ -116,6 +119,7 @@ final myFeeStatementsProvider = FutureProvider.autoDispose.family<List<MyFeeStat
     ref.watch(sessionFeePortProvider).mine(workspaceId),
     (sent, keys) => [for (final s in sent) recordingMyFees(s, keys)],
   ),
+  name: 'myFeeStatementsProvider',
 );
 
 /// Whether the signed-in person is offered their own fee statements. A confirmed statement with their lines says that they

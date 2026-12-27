@@ -175,14 +175,16 @@ String _$financeReadLimitsHash() => r'4e0a7f2bb0413cb13f43b3153f4a7f3f8e03e51f';
 
 /// The full history's reads of my connected hosts: at most
 /// `personal.read_concurrency` at once, as on Me › Finances. Closed with
-/// the last page that uses it, so nothing waits behind a gone view.
+/// the last page that uses it, so nothing waits behind a gone view; a page
+/// that leaves before the limits are there closes them once they are.
 
 @ProviderFor(financeHistoryReads)
 final financeHistoryReadsProvider = FinanceHistoryReadsProvider._();
 
 /// The full history's reads of my connected hosts: at most
 /// `personal.read_concurrency` at once, as on Me › Finances. Closed with
-/// the last page that uses it, so nothing waits behind a gone view.
+/// the last page that uses it, so nothing waits behind a gone view; a page
+/// that leaves before the limits are there closes them once they are.
 
 final class FinanceHistoryReadsProvider
     extends
@@ -194,7 +196,8 @@ final class FinanceHistoryReadsProvider
     with $FutureModifier<BoundedReads>, $FutureProvider<BoundedReads> {
   /// The full history's reads of my connected hosts: at most
   /// `personal.read_concurrency` at once, as on Me › Finances. Closed with
-  /// the last page that uses it, so nothing waits behind a gone view.
+  /// the last page that uses it, so nothing waits behind a gone view; a page
+  /// that leaves before the limits are there closes them once they are.
   FinanceHistoryReadsProvider._()
     : super(
         from: null,
@@ -222,7 +225,7 @@ final class FinanceHistoryReadsProvider
 }
 
 String _$financeHistoryReadsHash() =>
-    r'74fedfb466d1809fa5691cb1ef05055aa829f396';
+    r'a88aff7bd7dc079006a1d57e155967b6cd5e175b';
 
 /// #2557 C7 — one page of my [kind] history on the connected host [host],
 /// through that host's own verified client ([financeHostReader]), waited

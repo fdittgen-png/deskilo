@@ -29,6 +29,7 @@ final clientBookingOptionsProvider = FutureProvider.autoDispose.family<ClientBoo
     ref.watch(clientBookingPortProvider).options(workspaceId),
     recordingBookingOptions,
   ),
+  name: 'clientBookingOptionsProvider',
 );
 
 /// Which place is asked about: a class of a business, and the client; null for one not made yet.
@@ -38,4 +39,5 @@ typedef ClientPlaceKey = ({String workspaceId, String sessionId, String? memberI
 final clientPlaceProvider = FutureProvider.autoDispose.family<ClientPlace, ClientPlaceKey>(
   (ref, key) =>
       ref.watch(clientBookingPortProvider).place(key.workspaceId, sessionId: key.sessionId, memberId: key.memberId),
+  name: 'clientPlaceProvider',
 );

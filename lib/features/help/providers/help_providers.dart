@@ -51,4 +51,5 @@ final guideIndexProvider = FutureProvider.family<GuideIndex, String>(
     await ref.watch(helpContentProvider(languageCode).future),
     anchors: await ref.watch(helpAnchorsProvider(languageCode).future),
   ),
+  name: 'guideIndexProvider',
 );

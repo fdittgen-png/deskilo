@@ -8,6 +8,7 @@ import 'package:flutter/material.dart' show Color;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/data/read_to_end.dart';
 import '../../../core/images/emblem_bytes.dart';
 import '../application/set_wording_term.dart';
 import '../application/set_workspace_emblem.dart';
@@ -47,8 +48,10 @@ WorkspaceColours workspaceColours(Ref ref) => WorkspaceColours(
 /// nothing. The FLAG is checked here rather than at the 33 call sites —
 /// a gate threaded through every legend label and tab title would be a
 /// gate nobody could see.
+///
+/// The words are asked for only where the function is on, so it is held until that is known.
 @riverpod
-Future<Map<String, dynamic>> lexicon(Ref ref) async {
+Future<Map<String, dynamic>> lexicon(Ref ref) => readToEnd(ref, () async {
   // #1218 — the repository is watched BEFORE the gap.
   final repository = ref.watch(workspaceRepositoryProvider);
   final features = await ref.watch(enabledFeaturesProvider.future);
@@ -58,7 +61,7 @@ Future<Map<String, dynamic>> lexicon(Ref ref) async {
   final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return const {};
   return repository.fetchLexicon(workspaceId);
-}
+});
 
 /// #1289 — the active workspace's brand seed (opaque ARGB), or null for
 /// the product's own palette: null while the flag is off, while nothing

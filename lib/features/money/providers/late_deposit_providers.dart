@@ -16,4 +16,5 @@ final lateDepositPortProvider = Provider<LateDepositPort>(
 /// The lapsed deposits of [workspaceId] that money arrived for, the open ones first.
 final lateDepositsProvider = FutureProvider.autoDispose.family<List<LateDeposit>, String>(
   (ref, workspaceId) => ref.watch(lateDepositPortProvider).list(workspaceId),
+  name: 'lateDepositsProvider',
 );

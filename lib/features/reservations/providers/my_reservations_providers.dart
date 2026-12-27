@@ -18,6 +18,7 @@ import '../../../core/backend/context_clients.dart'
     show ActiveInstallationHostResolver, ResolvedWorkspaceHost;
 import '../../../core/data/host_read_loop.dart';
 import '../../../core/data/host_read_rpc.dart';
+import '../../../core/data/read_to_end.dart';
 import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/session/session_source.dart';
 import '../../../core/settings/active_settings.dart';
@@ -186,7 +187,7 @@ class MyReservationsComposer extends _$MyReservationsComposer {
   HostReadLoop<MyReservationsSource, MyReservationItem, MyReservationsCursor>? _loop;
 
   @override
-  Future<MyReservationsComposition> build(MyReservationsQuery query) async {
+  Future<MyReservationsComposition> build(MyReservationsQuery query) => readToEnd(ref, () async {
     final generation = ++_generation;
     final principal = ref.watch(sessionStateProvider.select((s) => s.value));
     // C4 -- what this query showed before, only for the same account.
@@ -231,7 +232,7 @@ class MyReservationsComposer extends _$MyReservationsComposer {
       direction: query.direction,
       principal: principal,
     );
-  }
+  });
 
   /// Whether a read started in [generation] may still change the view: the
   /// same build, the same signed-in account.

@@ -19,6 +19,7 @@ final settlementReviewListProvider = FutureProvider.autoDispose
           .watch(settlementReviewsRepositoryProvider)
           .fetchSettlementReviews(workspaceId),
       retry: (_, _) => null,
+      name: 'settlementReviewListProvider',
     );
 
 /// Ending a review (the hand-off), for the widgets.

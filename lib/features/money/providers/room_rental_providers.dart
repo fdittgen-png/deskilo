@@ -37,6 +37,7 @@ final roomRentalsProvider = FutureProvider.autoDispose
           rooms: read.rooms,
         ),
       ),
+      name: 'roomRentalsProvider',
     );
 
 /// Whether a floor is rented from someone else; null while the business rents no rooms, or while that is not read.
@@ -51,4 +52,5 @@ final roomPlansProvider = FutureProvider.autoDispose
     .family<List<RoomPlan>, String>(
       (ref, workspaceId) =>
           ref.watch(roomRentalRepositoryProvider).fetchPlans(workspaceId),
+      name: 'roomPlansProvider',
     );

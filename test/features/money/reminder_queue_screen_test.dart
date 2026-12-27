@@ -152,10 +152,14 @@ void main() {
   }
 
   /// A share builds a PDF: real async work, as the old reminder test does.
+  /// What it reads before takes several turns, so each gets its turn here.
   Future<void> tapReal(WidgetTester tester, Finder f) async {
     await tester.runAsync(() async {
       await tester.tap(f);
-      await tester.pumpAndSettle();
+      for (var turn = 0; turn < 20; turn++) {
+        await tester.pumpAndSettle();
+        await Future<void>.delayed(Duration.zero);
+      }
     });
     await tester.pumpAndSettle();
   }

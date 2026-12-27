@@ -53,7 +53,7 @@ final carnetsLeftProvider = FutureProvider.autoDispose.family<int?, ({String mem
     read: () => ref.watch(creditRepositoryProvider).memberCreditBalance(ask.memberId, at: ask.at),
     fallback: (_) => null,
   );
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'carnetsLeftProvider');
 
 /// The space's currency, which its books are kept in; null until the space
 /// is read.
@@ -154,9 +154,11 @@ final invoicingBusinessProvider = Provider.autoDispose<InvoicingBusiness>((
 @riverpod
 Future<int> monthOpenDays(Ref ref) async {
   final now = ref.watch(clockProvider).now();
+  final weekdays = ref.watch(openWeekdaysProvider.future);
+  final closures = ref.watch(closureDaysProvider.future);
   return openDaysIn(
     DateTime(now.year, now.month),
-    await ref.watch(openWeekdaysProvider.future),
-    [for (final c in await ref.watch(closureDaysProvider.future)) c.day],
+    await weekdays,
+    [for (final c in await closures) c.day],
   );
 }

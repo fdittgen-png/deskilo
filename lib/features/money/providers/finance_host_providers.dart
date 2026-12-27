@@ -12,6 +12,7 @@ import '../../../core/backend/connected_pool_host_resolver.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/context_clients.dart'
     show ActiveInstallationHostResolver;
+import '../../../core/data/read_to_end.dart';
 import '../../../core/session/session_source.dart';
 import '../../../core/settings/active_settings.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -71,14 +72,15 @@ Duration? financeLimitsRetry(int retryCount, Object error) => null;
 
 /// The full history's reads of my connected hosts: at most
 /// `personal.read_concurrency` at once, as on Me › Finances. Closed with
-/// the last page that uses it, so nothing waits behind a gone view.
+/// the last page that uses it, so nothing waits behind a gone view; a page
+/// that leaves before the limits are there closes them once they are.
 @Riverpod(retry: financeLimitsRetry)
-Future<BoundedReads> financeHistoryReads(Ref ref) async {
+Future<BoundedReads> financeHistoryReads(Ref ref) => readToEnd(ref, () async {
   final limits = await ref.watch(financeReadLimitsProvider.future);
   final reads = BoundedReads(limits.concurrency);
   ref.onDispose(reads.close);
   return reads;
-}
+});
 
 /// #2557 C7 — one page of my [kind] history on the connected host [host],
 /// through that host's own verified client ([financeHostReader]), waited
