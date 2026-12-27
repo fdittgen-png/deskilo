@@ -9,13 +9,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import '../codes/dk_code.dart';
 import '../failure/app_failure.dart';
 
-/// The reasons against a joining this app has words for, as the server names them.
-const recordJoinReasons = {
-  'same_record', 'joined', 'nobody', 'both_login', 'login_goes', 'member_goes', 'own_record', 'details_not_seen', 'vat_id',
-  'legal_id', 'person_and_company', 'both_linked', 'client_record', 'place_booked', 'both_booked', 'order_open', 'quote_open',
-  'teaches', 'works_here', 'unbilled', 'decision_open', 'legal_hold', 'payment_open', 'hire_open',
-};
-
 /// The kinds of rows that move with a joining and that this app has words for, as the server names them.
 const recordJoinKinds = {
   'bookings', 'courses', 'passes', 'subscriptions', 'places', 'drafts', 'quote_drafts', 'order_drafts', 'contacts', 'addresses',

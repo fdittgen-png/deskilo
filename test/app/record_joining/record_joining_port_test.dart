@@ -3,6 +3,7 @@
 // Joining two records: the app has words for all the server can say, and the Demo refuses as the server does.
 import 'dart:io';
 
+import 'package:deskilo/app/record_joining/record_join_words.dart';
 import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
 import 'package:deskilo/features/money/data/supabase_record_joinings.dart';
@@ -40,7 +41,7 @@ void main() {
       // the two details that are compared name themselves
       ...RegExp('[a-z_]+').allMatches(RegExp(r"v_key in array array\[([^\]]+)\]").firstMatch(sql)![1]!).map((m) => m[0]!),
     };
-    expect(recordJoinReasons, reasons);
+    expect(recordJoinReasonWords.keys.toSet(), reasons);
     expect(recordJoinKinds, found(rows, r"'moves', '([a-z_]+)'"));
   });
 

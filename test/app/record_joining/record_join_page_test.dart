@@ -154,7 +154,7 @@ void main() {
   });
 
   test('every reason and every kind the server knows has words of its own', () {
-    for (final reason in recordJoinReasons) {
+    for (final reason in recordJoinReasonWords.keys) {
       expect(recordJoinReasonText(_en, reason), isNot(recordJoinReasonText(_en, 'new')), reason: reason);
     }
     for (final kind in recordJoinKinds) {

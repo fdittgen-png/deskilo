@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What the pages say about joining two records: what moves, what stays, what speaks against it and what was used since.
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/country_names.dart';
 import '../../core/l10n/names_joined.dart';
@@ -17,6 +19,7 @@ String recordTag(AppLocalizations l10n, String name, String? number) => [
 ].join(', ');
 
 /// How many things of one [kind], as the server names it, move with a joining: a part of [recordJoinMovesText].
+@visibleForTesting
 String recordJoinKindText(AppLocalizations l10n, String kind, int n) => switch (kind) {
   'bookings' => l10n.recordJoinKindBookings(n),
   'courses' => l10n.recordJoinKindCourses(n),
@@ -69,7 +72,8 @@ List<String> recordJoinReasonTexts(AppLocalizations l10n, List<String> reasons) 
 }.toList();
 
 /// The sentence for each reason against a joining, by the server's name of it.
-final _reasonTexts = <String, String Function(AppLocalizations)>{
+@visibleForTesting
+final recordJoinReasonWords = <String, String Function(AppLocalizations)>{
   'same_record': (l10n) => l10n.recordJoinReasonSameRecord,
   'joined': (l10n) => l10n.recordJoinReasonJoined,
   'nobody': (l10n) => l10n.recordJoinReasonNobody,
@@ -98,7 +102,8 @@ final _reasonTexts = <String, String Function(AppLocalizations)>{
 
 /// The [reason] against a joining, as the server names it, with what can be done; one general sentence for a reason this app
 /// does not know.
-String recordJoinReasonText(AppLocalizations l10n, String reason) => _reasonTexts[reason]?.call(l10n) ?? l10n.recordJoinReasonOther;
+@visibleForTesting
+String recordJoinReasonText(AppLocalizations l10n, String reason) => recordJoinReasonWords[reason]?.call(l10n) ?? l10n.recordJoinReasonOther;
 
 /// What keeps two joined records together: the [tables] something of which was used or changed since.
 String recordJoinUsedText(AppLocalizations l10n, List<String> tables) => tables.contains('separated')
