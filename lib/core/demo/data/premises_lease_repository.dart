@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../features/money/domain/lease_places.dart';
 import '../../../features/money/domain/premises_lease.dart';
+import '../../codes/dk_code.dart';
+import '../../places/plan_places.dart';
 import '../../time/calendar_days.dart';
 import 'lease_commitment_repository.dart';
 import 'money/demo_contract_periods.dart' show demoNextDue;
+import 'purchases/demo_purchase_rules.dart' show demoRefused;
 
 /// #2569 — the lease in memory, with the server's rules that the screen
 /// shows: a term supersedes the one in force of its kind the day before it
@@ -18,6 +22,9 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
 
   /// Where the periods of the charges are written; null (a lease alone, in a test) writes none.
   DemoLeasePeriods? periods;
+
+  /// The plan the places of a lease are on; null (a lease alone, in a test) takes every place as it is sent.
+  PlanPlaces Function()? plan;
 
   /// [term] of the lease [leaseId] with its periods settled, or as it is where none are written.
   LeaseTerm _settled(String leaseId, LeaseTerm term) => periods?.settle(leaseId, term) ?? term;
@@ -46,6 +53,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     PremisesLease l, {
     LeaseStatus? status,
     List<LeaseTerm>? terms,
+    bool keepsFirst = true,
     ({DateTime given, DateTime end, String reason})? notice,
     List<LeaseSettlement>? settlements,
   }) => PremisesLease(
@@ -55,6 +63,9 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     supplierName: l.supplierName,
     premises: l.premises,
     coveredLevels: l.coveredLevels,
+    places: l.places,
+    firstAmountCents: keepsFirst ? l.firstAmountCents : null,
+    firstEveryMonths: keepsFirst ? l.firstEveryMonths : null,
     areaM2: l.areaM2,
     siteId: l.siteId,
     responsibleMemberId: l.responsibleMemberId,
@@ -87,6 +98,8 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     if (replay != null) return replay;
     final id = draft.leaseId;
     if (id == null) {
+      final places = _placesOf(draft, null);
+      _checkCovered(places);
       final deadline = draft.fixedUntil == null
           ? null
           : DateTime(
@@ -101,6 +114,9 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
         supplierName: draft.supplierId,
         premises: draft.premises,
         coveredLevels: draft.coveredLevels,
+        places: places,
+        firstAmountCents: draft.first?.cents,
+        firstEveryMonths: draft.first?.everyMonths,
         areaM2: draft.areaM2,
         responsibleMemberId: draft.responsibleMemberId,
         contractDocumentId: draft.contractDocumentId,
@@ -117,6 +133,11 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     }
     final l = _current(id, draft.revision);
     if (l.terminated) throw StateError('a terminated lease is not edited');
+    if (draft.first != null && l.status != LeaseStatus.draft) {
+      throw demoRefused(DkCode.dkg11, 'a lease that runs has its amounts as terms', {'field': 'first_amount_cents', 'reason': 'not_draft'});
+    }
+    final places = _placesOf(draft, l);
+    _checkCovered(places, id: l.id);
     // an amend changes what the draft carries and keeps the rest, as the server does
     final amended = _copy(l);
     return _put(
@@ -127,6 +148,9 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
         supplierName: amended.supplierName,
         premises: draft.premises,
         coveredLevels: draft.coveredLevels,
+        places: places,
+        firstAmountCents: draft.first == null ? amended.firstAmountCents : draft.first!.cents,
+        firstEveryMonths: draft.first == null ? amended.firstEveryMonths : draft.first!.everyMonths,
         areaM2: draft.areaM2,
         siteId: amended.siteId,
         responsibleMemberId: draft.responsibleMemberId ?? amended.responsibleMemberId,
@@ -145,6 +169,102 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     );
   }
 
+  /// The places of [draft] as the lease [had] will hold them, each with its first day and its name on the plan. One from before
+  /// the lease, one until a day before it begins and one the plan does not have are refused; a place [had] already may be gone.
+  List<LeasePlace> _placesOf(LeaseDraft draft, PremisesLease? had) {
+    final starts = had == null || had.status == LeaseStatus.draft ? draft.startsOn : had.startsOn;
+    final sent = draft.places;
+    if (sent == null) {
+      return [
+        for (final p in had?.places ?? const <LeasePlace>[]) p.from == had?.startsOn ? _named(p, starts) : p,
+      ];
+    }
+    final on = plan?.call();
+    for (final (n, p) in sent.indexed) {
+      final from = p.from ?? starts;
+      final name = on?[p.ref]?.name ?? p.name;
+      Never refuse(String field, String reason, Map<String, Object?> more) => throw demoRefused(
+        DkCode.dkg11,
+        'the place $name of a lease is refused: $reason',
+        {'field': 'places[$n].$field', 'reason': reason, ...more},
+      );
+      if (on != null && on[p.ref] == null && !(had?.places.any((h) => h.ref == p.ref) ?? false)) {
+        refuse('id', 'unknown', {'kind': p.kind, 'id': p.id});
+      }
+      if (from.isBefore(starts)) refuse('from', 'before_start', {'name': name, 'starts_on': isoDay(starts)});
+      if (p.to?.isBefore(from) ?? false) refuse('to', 'before_from', {'name': name, 'from': isoDay(from)});
+    }
+    return [for (final p in sent) _named(p, p.from ?? starts)];
+  }
+
+  /// [place] from the day [from] on, with its name and path as the plan has them now.
+  LeasePlace _named(LeasePlace place, DateTime from) {
+    final on = plan?.call();
+    final at = on?[place.ref];
+    return LeasePlace(
+      kind: place.kind,
+      id: place.id,
+      name: on == null ? place.name : at?.name ?? '',
+      path: [
+        if (on == null) ...place.path,
+        if (on != null && at != null) ...[for (final up in on.above(at).toList().reversed) up.name, at.name],
+      ],
+      from: from,
+      to: place.to,
+    );
+  }
+
+  /// Refuses [places] of the lease [id] that cover a place twice at one time, or one a running lease covers: the place itself,
+  /// what it is part of or what is part of it.
+  void _checkCovered(List<LeasePlace> places, {String? id}) {
+    final on = plan?.call();
+    bool inside(LeasePlace a, LeasePlace b) {
+      final at = on?[a.ref];
+      return a.ref == b.ref || (at != null && on!.above(at).any((up) => up.ref == b.ref));
+    }
+
+    Map<String, Object?> said(LeasePlace p) => {'kind': p.kind, 'id': p.id, 'name': on?[p.ref]?.name ?? p.name, 'path': p.path};
+    for (final (n, a) in places.indexed) {
+      for (final (m, b) in places.indexed) {
+        if (n == m || !inside(a, b) || _bothCovered(a, b.from, b.to) == null) continue;
+        throw demoRefused(DkCode.dkg11, 'a place of a lease is named twice', {
+          'field': 'places',
+          'reason': a.ref == b.ref ? 'twice' : 'part_of',
+          'place': said(a),
+          'other': said(b),
+        });
+      }
+    }
+    for (final l in leases) {
+      if (l.id == id || l.status == LeaseStatus.draft || l.status == LeaseStatus.ended) continue;
+      for (final b in l.places) {
+        final end = l.effectiveEnd;
+        final last = b.to == null || (end != null && end.isBefore(b.to!)) ? end : b.to;
+        for (final a in places) {
+          final both = inside(a, b) || inside(b, a) ? _bothCovered(a, b.from, last) : null;
+          if (both == null) continue;
+          throw demoRefused(DkCode.dkg11, 'a running lease covers this place already', {
+            'field': 'places',
+            'reason': 'covered',
+            'place': said(a),
+            'other': said(b),
+            'lease': {'id': l.id, 'premises': l.premises, 'supplier_name': l.supplierName},
+            'from': isoDay(both.from),
+            'to': both.to == null ? null : isoDay(both.to!),
+          });
+        }
+      }
+    }
+  }
+
+  /// The days on which [a] and a place covered from [from] until [to] are both covered, or null when there are none.
+  static ({DateTime from, DateTime? to})? _bothCovered(LeasePlace a, DateTime? from, DateTime? to) {
+    if (a.from == null || from == null || (to != null && to.isBefore(from))) return null;
+    final first = a.from!.isAfter(from) ? a.from! : from;
+    final last = a.to == null || (to != null && to.isBefore(a.to!)) ? to : a.to;
+    return last != null && last.isBefore(first) ? null : (from: first, to: last);
+  }
+
   @override
   Future<PremisesLease> addTerm(
     String workspaceId,
@@ -157,6 +277,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     if (command.effectiveFrom.isBefore(l.startsOn)) {
       throw StateError('a term cannot start before the lease');
     }
+    if (l.status == LeaseStatus.draft) _checkCovered(l.places, id: l.id);
     final terms = <LeaseTerm>[];
     for (final t in l.terms) {
       final sameCharge = t.kind == command.kind && t.label == command.label;
@@ -183,7 +304,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       ),
     );
     return _put(
-      _copy(l, status: LeaseStatus.active, terms: terms),
+      _copy(l, status: LeaseStatus.active, terms: terms, keepsFirst: false),
       command.requestId,
     );
   }
